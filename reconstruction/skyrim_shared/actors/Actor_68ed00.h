@@ -13,7 +13,7 @@
 // operator new, a_size: GUESS(low)
 // sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started: GUESS(low)
+// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started, target: GUESS(low)
 // Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -81,7 +81,7 @@ enum class SIT_SLEEP_STATE : std::int32_t
 };
 
 // Whether the actor sits or sleeps. One on a mount does not count, unless a_ignoreMount is set.
-// The out-of-line copy is the matched function at 0x679460 (skyrim_shared/actors/Actor_679460.cpp).
+// The game also has this function by itself, at 0x679460.
 inline bool Actor::IsSittingOrSleeping(bool a_ignoreMount) const
 {
     if (a_ignoreMount || !IsOnMount()) {
