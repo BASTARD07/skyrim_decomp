@@ -5,10 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:26 resembles BSIntrusiveRefCounted::DecRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_8_f4.cpp:241 resembles BSTSmartPointer::~BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:435 resembles BSReadLockGuard::~BSReadLockGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:423 resembles BSWriteLockGuard::BSWriteLockGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_4_f4.cpp:452 resembles BSWriteLockGuard::~BSWriteLockGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c90990.cpp:130 resembles BSSpinLock::TryLock (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_6_f4.cpp:246 resembles ScopedMemoryContext::~ScopedMemoryContext (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -37,18 +33,13 @@
 // NiAVObject::AsFadeNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4global/f4g_1401c1e60.cpp:120
 // NiAVObject::IsUnk20, NiAVObject::kUnk20: GUESS(low)
 // BSFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForRead, BSReadWriteLock::UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock::writerThread, BSReadWriteLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4global/f4g_1405eb1f0.cpp:133 and src/f4global/f4g_1403fc750.cpp:26
-// BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadLockGuard::lock: GUESS(low)
-// BSWriteLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSWriteLockGuard::lock: GUESS(low)
 // ActorHandleArray, ActorHandleScrapArray, g_tlsMemoryContext, g_tes32303b8: GUESS(low)
 // GetCurrentThreadId: OBSERVED; an import of the image
 // BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BSSpinLock::TryLock, BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSpinLockGuard, BSSpinLockGuard::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard::lock: GUESS(low)
+// BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from BSReadWriteLock.h, labelled there
 // Setting, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::u, Setting::Data::f, Setting::Data::s, Setting::GetFloat, Setting::GetString, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ScopedMemoryContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScopedMemoryContext::savedContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140d80000_9_f4.cpp:417
@@ -165,6 +156,7 @@
 // a_rhs, a_context, a_other, a_actor, a_secondTarget, a_set, a_isPlayer, a_package, a_arg2, a_handle, a_arg4, a_arg5, a_arg6, a_interaction, a_list, a_arg, a_ignoreDisabled, a_ignoreWorldspace, a_arg3, a_target, a_point, a_state, a_furniture, a_door, a_activated, a_flag, a_form, a_force, a_crime, a_skipped, a_hour, a_function, a_ref, a_radius, a_priority, a_distance, a_out, a_changed, a_pursuer, a_reason, a_cell: GUESS(low)
 #pragma once
 
+#include "BSReadWriteLock.h"
 #include "BSPointerHandleManagerInterface.h"
 #include <cmath>
 
@@ -277,49 +269,6 @@ static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject::flags offset");
 
 class BSFadeNode : public NiAVObject
 {
-};
-
-// A lock that any number of readers or one writer may hold.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();     // callee at 0xce3250
-    void LockForWrite();    // callee at 0xce32d0
-    void UnlockForRead();   // callee at 0xce3510
-    void UnlockForWrite();  // callee at 0xce3520
-
-    std::uint32_t writerThread;  // 0
-    std::uint32_t lockCount;     // 4
-};
-
-// Holds the lock for reading while it lives.
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForRead();
-        }
-    }
-
-    BSReadWriteLock* lock;  // 0
-};
-
-// Holds the lock for writing while it lives.
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForWrite(); }
-    ~BSWriteLockGuard()
-    {
-        if (lock) {
-            lock->UnlockForWrite();
-        }
-    }
-
-    BSReadWriteLock* lock;  // 0
 };
 
 class PlayerCharacter;
