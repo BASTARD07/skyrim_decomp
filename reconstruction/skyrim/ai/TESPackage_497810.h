@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (CC0-1.0); nothing was adapted from it
 // Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
-// TESAmbushPackageData, TESEatPackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseItemPackageData, TESDialoguePackageData, TESUseWeaponPackageData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESAmbushPackageData, TESEatPackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseItemPackageData, TESDialoguePackageData, TESUseWeaponPackageData, ploc: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); ploc is the one local its notes list for this function
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // pSearchLocation, iFollowPackRadius, fFov, ptopic, pTargetLocation, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType, pAttackTarget, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, pWeapon: SYMBOLS(fo4-pdb); the names the merged headers for 0x4a0970, 0x49fff0 and 0x4a1720 give these members
 // TESTopic, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only

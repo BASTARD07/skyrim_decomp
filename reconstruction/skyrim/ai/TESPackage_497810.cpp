@@ -135,10 +135,11 @@ void TESPackage::SetPackageType(std::int32_t a_type)
             packData.packageSpecificFlags = 0;
             packData.packType = static_cast<std::int8_t>(a_type);
             if (a_type == kAmbush && !GetPackageSecondLocation()) {
-                // The package keeps a copy of the place, so the one made here is deleted again.
-                PackageLocation* location = new PackageLocation();
-                SetPackageSecondLocation(location);
-                delete location;
+                // An ambush needs a place to hide at, so it starts with an empty one. SetPackageSecondLocation copies the
+                // place it is given and leaves the caller as its owner, who therefore deletes it.
+                PackageLocation* ploc = new PackageLocation();
+                SetPackageSecondLocation(ploc);
+                delete ploc;
             }
         }
     }

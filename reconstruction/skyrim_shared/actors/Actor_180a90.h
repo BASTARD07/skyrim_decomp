@@ -40,7 +40,7 @@
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // Actor::InitiateDialogue, a_target, a_loc1, a_loc2, GetHeading, a_ignoreRaceSettings, SetPosition, a_pos, a_updateCharController, PROCESS_TYPE::kHigh, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::IsSittingOrSleeping, a_ignoreMount: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_679460.h
+// Actor::IsSittingOrSleeping, a_ignoreMount: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_679460.cpp
 // ClearRunOncePackage, ComputeLastTimeProcessed, GetActorMover, IsLimbGone, ActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
 // AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
