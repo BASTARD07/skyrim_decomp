@@ -9,6 +9,7 @@
 // BSAnimationGraphVariableCache, animationGraph, BSAnimationGraphManager::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AnimVariableCacheInfo: GUESS(low); as in the merged AnimationStreamLoadGame_553230.h
 // Functionbc0b20, Functionbc22d0, a_channels, a_input, a_flag, unk* fields: GUESS(low)
+// BSAnimationGraphManager::GetGraphVariableBool, BSAnimationGraphManager::GetGraphVariableInt, BSAnimationGraphManager::GetGraphVariableFloat, BSAnimationGraphManager::GetGraphVariableNiPoint3: GUESS(low)
 // BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
@@ -21,6 +22,8 @@
 #include "../../declarations/BSTEventSink.h"
 
 class BShkbAnimationGraph;
+class BSFixedString;
+struct NiPoint3;
 struct AnimVariableCacheInfo;
 struct BSAnimationGraphEvent;
 
@@ -47,6 +50,11 @@ public:
     ~BSAnimationGraphManager() override;  // 00
     BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01
 
+    // Read a variable of the active graph under the memory context of animation and the update lock.
+    bool GetGraphVariableBool(const BSFixedString& a_name, bool& a_out);
+    bool GetGraphVariableInt(const BSFixedString& a_name, std::int32_t& a_out);
+    bool GetGraphVariableFloat(const BSFixedString& a_name, float& a_out);
+    bool GetGraphVariableNiPoint3(const BSFixedString& a_name, NiPoint3& a_out);
     bool Functionbc0b20(void* a_input);                                      // 0xbc0b20
     bool Functionbc22d0(void* a_input, bool a_flag);                         // callee at 0xbc22d0
     void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels);  // body in BSAnimationGraphManager_bc0b20.h
