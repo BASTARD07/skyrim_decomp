@@ -35,7 +35,7 @@ public:
     GASValuecf69d0() : type(kUndefined) {}
     explicit GASValuecf69d0(bool a_boolean) : boolean(a_boolean), type(kBoolean) {}
     explicit GASValuecf69d0(Characterd0bc90* a_character);  // callee at 0xd0bc90, compared as Functiond0bc90
-    GASValuecf69d0(const GASValuecf69d0& a_other);          // callee at 0xd0b700, compared as GASValue::AssignFrom
+    GASValuecf69d0(const GASValuecf69d0& a_other);          // callee at 0xd0b700, declared only; the CrashLogger PDB calls it GASValue::AssignFrom
     ~GASValuecf69d0();                                      // callee at 0xd0be30, compared as GASValue::~GASValue
 
     void DropRefs();  // callee at 0xd0cd70
