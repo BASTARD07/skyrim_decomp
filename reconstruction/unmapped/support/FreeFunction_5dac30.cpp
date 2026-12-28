@@ -1,9 +1,10 @@
-// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30; community declarations through the included headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10; MIT because the included headers carry CommonLibSSE-NG declarations.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30, the second with a sibling body named in its header; the included headers, the sources named there; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x5dac30 VisitGraphs_5dac30
+// CI hash: 0x5dac30 ?VisitGraphs_5dac30@@YAXPEBVBSAnimationGraphManager@@AEAVHasRagdollFunctor@RagdollSystemUtils@@@Z
 #include "FreeFunction_5dac30.h"
 
 // Hands the graphs of a manager to the functor, one after another, until it asks to stop.

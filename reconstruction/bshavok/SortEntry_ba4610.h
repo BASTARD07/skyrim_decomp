@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing, Fallout 4 sibling implementation through hkDefaultMemoryTracker_abde70.h).
-// Code origin: original declarations written from the pinned image listing, explicit instantiation of a shared sibling template.
+// Source exposure: mixed (the pinned image listing, Fallout 4 sibling implementation through hkDefaultMemoryTracker_abde70.h, hkBool.h, labelled there).
+// Code origin: the element and comparator types from the pinned image listing; an explicit instantiation of the shared sibling template.
 // SortEntry_ba4610, value00, value08, value10, EntryLess_ba4610, a_lhs, a_rhs: GUESS(low)
 // hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through hkDefaultMemoryTracker_abde70.h
-// hkBool: declared and labelled in hkBool.h
+// hkBool: from bshavok/hkBool.h, labelled there
 #pragma once
 
 #include "hkBool.h"

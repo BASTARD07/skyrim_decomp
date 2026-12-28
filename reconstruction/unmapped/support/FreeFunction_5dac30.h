@@ -1,10 +1,10 @@
-// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30, the second with a sibling body named in its header; community declarations through the included headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10; MIT because the included headers carry CommonLibSSE-NG declarations.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30, the second with a sibling body named in its header; the included headers, the sources named there; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10.
+// SPDX-License-Identifier: CC0-1.0
 // VisitGraphs_5dac30, a_manager, a_functor, context, lock, result, i: GUESS(low)
-// BSAnimationGraphManager, BSSpinLockGuard, AutoMemContext, kMemoryContext3A, updateLock, graphs, QSize: declared and labelled in BSAnimationGraphManager_7dd8c0.h
-// BSContainer::ForEachResult: declared and labelled in bscore/BSTArray_3ac6e0.h
-// RagdollSystemUtils, HasRagdollFunctor: GUESS(medium); as labelled in skyrim_shared/actors/HasRagdollFunctor_555f30.h
+// BSAnimationGraphManager, BSSpinLockGuard, AutoMemContext, kMemoryContext3A, updateLock, graphs, QSize: from the included headers, labelled there
+// BSContainer::ForEachResult: from the included headers, labelled there
+// RagdollSystemUtils, HasRagdollFunctor: GUESS(medium); the names of the merged unit at 0x555f30
 // a_graph: GUESS(low)
 // BSTSmartPointer, BShkbAnimationGraph, kContinue: from the included headers, labelled there
 #pragma once
