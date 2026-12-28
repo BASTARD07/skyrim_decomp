@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, the contributor-owned pack and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSIdleCollection, BGSIdleCollection::~BGSIdleCollection, BGSIdleCollection::InitializeDataComponent, BGSIdleCollection::ClearDataComponent, BGSIdleCollection::CopyComponent, BGSIdleCollection::idleFlags, BGSIdleCollection::idleCount, BGSIdleCollection::idles, BGSIdleCollection::timerCheckForIdle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,16 +8,15 @@
 
 #include "skyrim/ai/TESPackage_498630.h"
 
+class TESIdleForm;
+
 class BGSIdleCollection : public BaseFormComponent
 {
 public:
     // Allocates the idle collection through the game memory manager.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryGuard);
-        }
-        return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, 0);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     BGSIdleCollection();
@@ -30,7 +29,7 @@ public:
     std::int8_t idleCount;     // 09
     std::uint16_t unknown0A;   // 0A
     std::uint32_t unknown0C;   // 0C
-    void* idles;               // 10
+    TESIdleForm** idles;       // 10
     float timerCheckForIdle;   // 18
     std::uint32_t unknown1C;   // 1C
 };

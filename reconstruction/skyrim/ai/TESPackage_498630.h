@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, the contributor-owned pack and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
@@ -7,27 +7,21 @@
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackageData, TESDialoguePackageData: EXE_RTTI
 // TESDialoguePackageData, TESDialoguePackageData::TESDialoguePackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESPackage::Function498630, TESPackage::Function498450, TESPackage::packageData, TESPackage::packageType, TESPackage::unknown38, TESPackage::unknown50, TESDialoguePackageData::fFov, BGSIdleCollection::BGSIdleCollection, g_memoryGuard, g_memoryManager: GUESS(low)
+// TESDialoguePackageData::fFov: SYMBOLS(fo4-pdb)
+// TESPackage::Function498630, TESPackage::Function498450, TESPackage::packageData, TESPackage::packageType, TESPackage::unknown20, TESPackage::unknown25, TESPackage::unknown38, TESPackage::unknown50, TESDialoguePackageData::unknown0C, kPackageDialogue, kPackageInGameDialogue: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "bscore/MemoryManager.h"
+
+constexpr std::uint8_t kPackageDialogue = 15;
+constexpr std::uint8_t kPackageInGameDialogue = 28;
 
 class Actor;
 class TESDialoguePackageData;
 class BGSIdleCollection;
-
-struct MemoryManager
-{
-    std::uint8_t unknown00[0x480];
-
-    void EnsureInit(std::uint32_t* a_state);
-    void* Allocate(std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
-};
-extern MemoryManager g_memoryManager;
-extern std::uint32_t g_memoryGuard;
 
 class TESPackageData
 {
@@ -41,10 +35,7 @@ public:
     // Allocates the dialogue package data through the game memory manager.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryGuard);
-        }
-        return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, 0);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
     TESDialoguePackageData();

@@ -12,7 +12,7 @@
 // Creates the dialogue package data for the dialogue package kinds and stores a value in it.
 void TESPackage::Function498630(float a_value)
 {
-    if (packageType != 0x0F && packageType != 0x1C) {
+    if (packageType != kPackageDialogue && packageType != kPackageInGameDialogue) {
         return;
     }
 
