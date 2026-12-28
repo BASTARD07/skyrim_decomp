@@ -26,10 +26,10 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext& a_context) const
                 ObjectListIterInterface::ConstIterator       item = items->Begin();
                 const ObjectListIterInterface::ConstIterator end = items->End();
                 while (item != end) {
-                    // NOTE: original - the step comes first, so the first entry is passed over and the place after the last one is read. The two
-                    // ends are compared in the merged unmapped/support/Obj451650.cpp and unmapped/support/FreeFunction_451680.cpp.
-                    ++item;
-                    const RefrPointer ref(item->GetRefOrContainer(targetContext));
+                    // BUG: original steps on before it reads where it surely meant to do so afterwards, so the first entry is passed over
+                    // and the last round reads the place behind the last entry. The merged BGSProcedureEscort_466c20.cpp walks the same
+                    // kind of list the right way.
+                    const RefrPointer ref((++item)->GetRefOrContainer(targetContext));
                     if (ref) {
                         Actor* const actor = ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(ref.get()) : nullptr;
                         if (actor && ConsiderPursuingActor(actor, a_context)) {

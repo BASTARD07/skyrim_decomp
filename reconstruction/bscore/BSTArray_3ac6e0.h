@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
 // Code origin: declarations after the community headers and the pinned image listing; the bodies named under Adapted bodies follow the sources named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTArrayIterator and the array's begin, end and ForEach from the first four files below; BSTArray::SetSize and BSTArray::Clear from the fifth; BSTArray::InsertSorted and BSTArray::GetSortedIndex from the merged gamebryo/nimain/BSBoneLODExtraData_fffbf0.h, which have the form of the sixth and seventh (CC0-1.0). BSTArray::Compare was drafted before those were read; it has the same form
+// Adapted bodies: BSTArrayIterator and the array's begin, end and ForEach from the first four files below; BSTArray::SetSize and BSTArray::Clear from the fifth; BSTArray::InsertSorted, its step BSTArray::InsertAt and BSTArray::GetSortedIndex from the merged gamebryo/nimain/BSBoneLODExtraData_fffbf0.h, which have the form of the sixth and seventh (CC0-1.0); that the step stands by itself follows the merged bscore/BSTArray_872930.h. BSTArray::Compare was drafted before those were read; it has the same form
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_a_o2.cpp:1130
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_o2.cpp:91
@@ -24,7 +24,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size, begin, end, BSContainer, ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units. The merged headers of the array each have a part of it: no iteration, no resize or other member names
 // QSize, BSTArrayIterator, iterator, pEntry, apEntry, aRhs, ForEach, arFunctor, eResult, it, itEnd, SetSize, Clear, ConstructDefaultItems, DestructItems, aiNewSize, abFreeMemory, aiStartIndex, aiCount, QBuffer, QAllocSize, Allocate, Reallocate, Deallocate, Compare, GetSortedIndex, InsertSorted, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit bscore/BSTArrayAppendBase.cpp calls the function AppendIndex, on a stand-in class
-// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, item, count, result, slot, found, total, low, high, middle, entry, order, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
+// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, item, count, result, slot, found, total, low, high, middle, entry, order, InsertAt, opened, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
 // The body behind BSTArrayHeapAllocator::Deallocate is shared by several classes in the image; main compares it as BGSTypedKeywordValueArray::Clear
 // array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // BSTArrayAllocatorFunctor, BSTArrayReserve, IAllocatorFunctor: from the included headers, labelled there
@@ -181,16 +181,21 @@ public:
     // Inserts an element in key order; an equal key goes in front of the one already there.
     void InsertSorted(const T& a_item)
     {
-        std::uint32_t index = GetSortedIndex(a_item);
-        // NOTE: original: GetSortedIndex always gives a place, so this test never holds.
-        if (index == 0xFFFFFFFFu) {
-            return;
+        const std::uint32_t index = GetSortedIndex(a_item);
+        if (index != 0xFFFFFFFFu) {
+            InsertAt(index, a_item);
         }
+    }
 
-        if (InsertSlotce0ab0(array_reserve::BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(*this), this->data, this->capacity, index, sizeof(T))) {
-            T* slot = static_cast<T*>(this->data) + index;
-            new (slot) T(a_item);
+    // Opens a gap at a place and puts a copy of the element there; false when the storage could not grow.
+    bool InsertAt(std::uint32_t a_index, const T& a_item)
+    {
+        const bool opened =
+            InsertSlotce0ab0(array_reserve::BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(*this), this->data, this->capacity, a_index, sizeof(T));
+        if (opened) {
+            new (static_cast<T*>(this->data) + a_index) T(a_item);
         }
+        return opened;
     }
 
     // Binary search over the keys: the index of a match, else the index where the key belongs.

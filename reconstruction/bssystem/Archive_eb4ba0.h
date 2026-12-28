@@ -244,6 +244,9 @@ public:
     bool FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag);
     bool UnkEB91E0(BSFileEntry* a_file, const char* a_fileName);
 
+    // The entry at a place in the directory.
+    BSFileEntry* GetFileEntry(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex) const { return &directories[a_dirIndex].files[a_fileIndex]; }
+
     // Whether a file entry is in use and agrees with the archive's compression flag.
     bool IsFileEntryValid(BSFileEntry* a_file, bool a_ignore) const
     {

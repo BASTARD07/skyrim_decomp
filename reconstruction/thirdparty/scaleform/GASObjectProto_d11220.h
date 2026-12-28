@@ -11,6 +11,7 @@
 #pragma once
 
 #include "../../unmapped/support/FreeFunction_d11540.h"
+#include "GASObject_d10ed0.h"
 #include "GASRefCountCollector.h"
 #include "GHashSetBase_de8370.h"
 
@@ -23,13 +24,12 @@ struct GASNameFunction;
 class GASGlobalContext
 {
 public:
-    void* Acquire();  // callee at 0xd27aa0, declared only
+    GASRefCountCollector* Acquire();  // callee at 0xd27aa0, declared only
 };
 
 // What script code needs to work with strings; only the first member is declared.
-class GASStringContext
+struct GASStringContext
 {
-public:
     GASGlobalContext* globalContext;  // 00
 };
 
@@ -63,65 +63,15 @@ struct FunctionReferenced11220
 };
 static_assert(sizeof(FunctionReferenced11220) == 0x18, "FunctionReferenced11220 size");
 
-// The counted base of script objects.
-class GASRefCountBase
+// Makes an empty object that belongs to the collector of a_stringContext, then clears its prototype like the merged constructors.
+inline GASObject::GASObject(GASStringContext* a_stringContext) :
+    GRefCountBaseGC(a_stringContext->globalContext ? a_stringContext->globalContext->Acquire() : nullptr),
+    unk58(nullptr),
+    unk60(false),
+    unk61(false)
 {
-public:
-    // Starts with one reference and notes the value that the global context handed out.
-    explicit GASRefCountBase(void* a_unk08) : unk08(a_unk08), refCount(1) {}
-
-    virtual void Slot00();       // 00
-    virtual void Slot01();       // 01
-    virtual ~GASRefCountBase();  // 02
-
-    void*         unk08;     // 08
-    std::uint32_t refCount;  // 10
-    std::uint64_t unk18;     // 18
-};
-static_assert(sizeof(GASRefCountBase) == 0x20, "GASRefCountBase size");
-
-// The base through which script code reaches the members of an object; it starts without a prototype.
-class GASObjectInterface
-{
-public:
-    virtual ~GASObjectInterface();  // 00
-
-    // Drops the reference to the prototype and forgets it.
-    void ClearPrototype()
-    {
-        FunctionReferenced11220::Release(__proto__);
-        __proto__ = nullptr;
-    }
-
-    std::uint64_t unk08 = 0;            // 08
-    GCNode*       __proto__ = nullptr;  // 10
-};
-static_assert(sizeof(GASObjectInterface) == 0x18, "GASObjectInterface size");
-
-// The common script object.
-class GASObject : public GASRefCountBase, public GASObjectInterface
-{
-public:
-    // Builds an object without members and without a prototype.
-    explicit GASObject(GASStringContext* a_context) :
-        GASRefCountBase(a_context->globalContext ? a_context->globalContext->Acquire() : nullptr),
-        unk38(nullptr),
-        unk58(nullptr),
-        unk60(0)
-    {
-        // NOTE: original drops the prototype once more here, although the base has just started without one
-        ClearPrototype();
-    }
-    ~GASObject() override;
-
-    void*                   unk38;  // 38
-    FunctionReferenced11220 unk40;  // 40
-    void*                   unk58;  // 58
-    std::uint16_t           unk60;  // 60
-};
-static_assert(offsetof(GASObject, unk38) == 0x38, "GASObject::unk38 offset");
-static_assert(offsetof(GASObject, unk58) == 0x58, "GASObject::unk58 offset");
-static_assert(sizeof(GASObject) == 0x68, "GASObject size");
+    __proto__ = nullptr;
+}
 
 // The property flags that a member is added with.
 struct MemberFlagsd11220

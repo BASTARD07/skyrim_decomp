@@ -3,33 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x38dec0 BGSEntryPointPerkEntry_38dec0::SetGraphVariableFunction
-// Adapted bodies: none
+// Adapted bodies: BSFixedStringCS::QClassType from the merged unmapped/leaves/ClassTypeLeaf17eed0.cpp
 #include "BGSEntryPointPerkEntry_38dec0.h"
 
 #include <cstring>
 
-namespace
-{
-    // The empty name that a missing variable name falls back to.
-    inline const BSFixedString& EmptyName()
-    {
-        // literal: OBSERVED; empty string
-        static BSFixedString name("");
-        return name;
-    }
+#include "bscore/BSFixedStringCS_14dd760.h"
 
-    // A name made from text, or the empty name without text.
-    class GraphVariableName : public BSFixedString
-    {
-    public:
-        explicit GraphVariableName(const char* a_text) :
-            BSFixedString(a_text)
-        {
-            if (!a_text) {
-                BSFixedString::operator=(EmptyName());
-            }
-        }
-    };
+// The shared empty string. Its own copy is the merged unmapped/leaves/ClassTypeLeaf17eed0; here the compiler expands it.
+inline const BSFixedString& BSFixedStringCS::QClassType()
+{
+    // literal: OBSERVED; empty string
+    static BSFixedString typeString("");
+    return typeString;
 }
 
 // When the function id and argument count match and every argument is set, sets the named boolean
@@ -52,6 +38,6 @@ void BGSEntryPointPerkEntry_38dec0::SetGraphVariableFunction(void*, std::uint32_
     if (!graph || std::strlen(a_data->GetVariableName()) == 0) {
         return;
     }
-    GraphVariableName name(a_data->GetVariableName());
+    const BSFixedStringCS name(a_data->GetVariableName());
     graph->SetGraphVariableBool(name, true);
 }

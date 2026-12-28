@@ -24,12 +24,12 @@ namespace
     constexpr std::uint32_t kOffsetMask = 0x7FFFFFFF;
 }
 
-// Opens the file at a place in the directory; null when its entry is unused or does not fit the archive.
+// Opens the file at a place in the directory; null when its entry is unused or does not fit the archive. The steps are those of the
+// merged OpenArchiveFile (unmapped/support/FreeFunction_eb8890.cpp), which is given the entry by its caller.
 ArchiveFile* Archive::GetFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName)
 {
     ArchiveFile* file = nullptr;
-    BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
-    // NOTE: original also tests the address of the entry
+    BSFileEntry* entry = GetFileEntry(a_dirIndex, a_fileIndex);
     if (entry && IsFileEntryValid(entry, false)) {
         const std::uint32_t offset = entry->offset & kOffsetMask;
         if (TestBit(flags, kCompressedFlagBit) == TestBit(entry->size, kCompressionToggleBit)) {
