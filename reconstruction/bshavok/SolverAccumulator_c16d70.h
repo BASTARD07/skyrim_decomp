@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4451 resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports the short operator+ as similar to the two sibling files named here; they were not opened while drafting.
 // type, context, deactivationClass, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24)
-// SolverAccumulator: GUESS(low) STANDIN; hkpVelocityAccumulator in CRASHLOGGER_PDB(59818@2026.10.24), which ends at 0x10. VelocityExport_10d9270.h has the whole record too, but only with the axes at 0x40
+// SolverAccumulator: GUESS(low) STANDIN; models hkpVelocityAccumulator from the CrashLogger PDB (which ends at 0x10) and VelocityExport_10d9270.h
 // RotationAxes, StepSums: GUESS(low); the two uses of the space at 0x40
 // linearVelocity, angularVelocity, weight, axes, sums, linear, angular, rotation, unk70, columnX, columnY, columnZ, GetColumn, storage: GUESS(low)
 // AccumulatorType, kMoving, kKeyframed, kWeightless, kEnd, StoredAccumulatorType: GUESS(low)
