@@ -23,6 +23,7 @@ bool BGSSceneActionDialogue::LoadSceneAction(TESFile* a_mod)
     bool loaded = BGSSceneAction::LoadSceneAction(a_mod);
     bool done = false;
     while (!done && loaded) {
+        // NOTE: a quirk of the original. Nothing checks whether there is a next subrecord, so the end mark must be there.
         a_mod->SeekNextSubrecord();
         switch (a_mod->GetCurrentSubRecordType()) {
         case kDATA:

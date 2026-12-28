@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSPerkEntry, ~BGSPerkEntry, CheckConditionFilters, GetFunction, GetFunctionData, GetType, PERK_ENTRY_TYPE, ClearData, InitItem, SetParent, GetID, ApplyPerkEntry, RemovePerkEntry, Header, rank, priority, unk2, unk4, header, a_numArgs, a_args, a_owner, a_parent, a_actor, Actor, BGSPerk, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSQuestPerkEntry, LoadPerk, quest, questStage, unk1A, unk1C: GUESS(low)
+// BGSQuestPerkEntry, LoadPerk: CRASHLOGGER_PDB(59818@2026.10.24)
+// quest, questStage, unk1A, unk1C: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

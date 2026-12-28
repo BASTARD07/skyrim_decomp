@@ -20,8 +20,6 @@ constexpr std::uint32_t kQuestDataSize = 8;
 // Reads the quest and its stage, up to the end mark of the perk entry.
 bool BGSQuestPerkEntry::LoadPerk(TESFile* a_mod)
 {
-    // NOTE: a quirk of the original. The value stays unset when the data ends early.
-    std::int8_t byteValue;
     for (std::int32_t chunkID = a_mod->GetCurrentSubRecordType(); chunkID != 0; chunkID = a_mod->GetCurrentSubRecordType()) {
         switch (chunkID) {
         case kDATA:
@@ -30,6 +28,7 @@ bool BGSQuestPerkEntry::LoadPerk(TESFile* a_mod)
                 return false;
             }
             ChunkReader reader(a_mod);
+            std::int8_t byteValue;
             reader.ReadForm(quest);
             if (a_mod->formVersion < kWideStageFormVersion) {
                 reader.Read(byteValue);

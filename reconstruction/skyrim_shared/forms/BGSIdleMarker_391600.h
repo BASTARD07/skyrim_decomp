@@ -22,7 +22,8 @@
 
 class TESIdleForm;
 
-// One place of an idle list, which lives on the engine heap.
+// One place of an idle list, which lives on the engine heap. It stands for the plain form pointers of the community declaration,
+// so that the list can be made and freed with its own new and delete.
 struct IdleSlot
 {
     static void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }

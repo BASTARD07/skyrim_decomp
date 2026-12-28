@@ -69,7 +69,7 @@ bool BGSHazard::Load(TESFile* a_mod)
             LoadData(a_mod, &data, sizeof(data));
             break;
         }
-        // The file keeps its numbers in the other byte order.
+        // The common reader of the data block leaves the byte order alone, so the numbers are turned around here.
         if (chunkID == kDATA && a_mod->isBigEndian) {
             ByteOrder::Swap(data.limit);
             ByteOrder::Swap(data.radius);
