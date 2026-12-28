@@ -6,7 +6,8 @@
 // Adapted bodies: SendPadCommand_ea67c0, from src/f4staging/f4blk_141b30000_8_o2.cpp (0x141b384c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xea67c0 SendPadCommand_ea67c0
 // CI hash: 0xea67c0 ?SendPadCommand_ea67c0@@YAHIPEAUPadCommand_ea3440@@GPEAX@Z
-// bytes, memory, node, head: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
+// firstFree: GUESS(low); name chosen here
+// bytes, memory, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "FreeFunction_ea67c0.h"
 
 #include <cstdlib>
@@ -27,11 +28,11 @@ int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std:
     std::memcpy(memory, command, bytes);
     EnterCriticalSection(&g_sendLock_3280858);
     QueuedSend_ea67c0* node = nullptr;
-    QueuedSend_ea67c0* head = g_freeSends_3280d88;
-    if (head) {
-        node = head;
-        g_freeSends_3280d88 = head->next;
-        head->next = nullptr;
+    QueuedSend_ea67c0* firstFree = g_freeSends_3280d88;
+    if (firstFree) {
+        node = firstFree;
+        g_freeSends_3280d88 = firstFree->next;
+        firstFree->next = nullptr;
     }
     LeaveCriticalSection(&g_sendLock_3280858);
     if (!node) {
