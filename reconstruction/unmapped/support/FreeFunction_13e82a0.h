@@ -45,7 +45,7 @@ struct Items13e82a0
 static_assert(offsetof(Items13e82a0, size) == 0x18, "Items13e82a0 size");
 static_assert(offsetof(Items13e82a0, local) == 0x20, "Items13e82a0 local");
 
-// The image has one out-of-line reserve for records of this size.
+// noinline: the target calls this instance out of line
 template <>
 void std::vector<Text13e82a0>::reserve(std::size_t);  // callee at 0x1405e80, declared only
 
@@ -64,6 +64,6 @@ using Convert13e82a0 = void (*)(std::uint64_t a_item, Text13e82a0* a_out, JsonFi
 
 int JsonReadArray_13f1260(void* a_doc, const char* a_key, Items13e82a0* a_items);
 void Append_1404d50(Texts13e82a0* a_texts);
-Text13e82a0* Back_1404390(Texts13e82a0* a_texts);
+Text13e82a0* Back_1404390(Texts13e82a0* a_texts);  // callee at 0x1404390, declared only
 
 bool Function13e82a0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key, Convert13e82a0 a_convert, Texts13e82a0* a_out, bool a_quietMissing, bool a_quietType);  // compared: 0x13e82a0

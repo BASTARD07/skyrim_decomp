@@ -7,7 +7,7 @@
 // CI hash: 0xb4d080 ?setAngularVelocityAsCriticalOperation@hkpRigidBody_b4cff0@@QEAAXAEBUhkVector4@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
-// The CrashLogger PDB prototype lists no parameter; each body here reads its vector from the second argument register.
+// The CrashLogger PDB prototype lists no parameter; each body here uses one vector, so one is declared.
 #include "hkpRigidBody_b4cff0.h"
 
 // Sets the linear velocity now, or queues the change while the world is locked for critical operations.

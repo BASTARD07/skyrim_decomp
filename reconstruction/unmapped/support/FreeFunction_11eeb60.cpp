@@ -9,7 +9,7 @@
 
 namespace
 {
-    // The place of the first item equal to a_value, or BSScrapArray<...>::kNoRoom.
+    // The place of the first item equal to a_value, or 0xFFFFFFFF when there is none.
     inline std::uint32_t Find_11eeb60(const BSScrapArray<const Node_11eeb60*>& a_array, const Node_11eeb60* const& a_value)
     {
         std::uint32_t found = 0xFFFFFFFFu;
