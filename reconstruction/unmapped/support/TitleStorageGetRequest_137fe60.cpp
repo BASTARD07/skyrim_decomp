@@ -36,6 +36,7 @@ FinishedResponse TitleStorageGetRequest_137fe60::Read(ServiceReply& a_reply)
         SetResponseText(message.text);
         return Fail(state.code);
     }
+    // no error: the record was read. The number worked out above is told only when the request fails.
     response->params.result = 0;
     SetValue(std::move(value));
     return TakeResponse();
