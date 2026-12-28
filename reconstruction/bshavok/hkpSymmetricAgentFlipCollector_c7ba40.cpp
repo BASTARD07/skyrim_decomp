@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpSymmetricAgentFlipCollector_c7ba40.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor.
+// emission helper, not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor.
 hkpSymmetricAgentFlipCollector::hkpSymmetricAgentFlipCollector()
 {
 }

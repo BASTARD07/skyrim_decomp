@@ -7,8 +7,7 @@
 // Adapted bodies: none
 #include "hkSolverAllocator_10e0d90.h"
 
-// Not compared: makes an object so that the compiler emits the vftable and, beside it, the deleting destructor.
-hkSolverAllocator* NewSolverAllocator_10e0d90()
+// emission helper, not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor.
+hkSolverAllocator::hkSolverAllocator()
 {
-    return new hkSolverAllocator();
 }

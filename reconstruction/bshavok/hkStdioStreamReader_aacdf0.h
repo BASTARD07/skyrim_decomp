@@ -15,7 +15,8 @@
 class ReferencedObject_aacdf0
 {
 public:
-    // Two halves in one word: no recorded size, one reference.
+    // The size tag and the reference count of a Havok object, set by one store of the whole word:
+    // no recorded size, one reference.
     ReferencedObject_aacdf0() : sizeAndReferences(0x1FFFF) {}
     virtual ~ReferencedObject_aacdf0();  // 00
 

@@ -2,35 +2,26 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // hkpSymmetricAgentFlipCollector: EXE_RTTI
-// PointCollector_c7ba40, earlyOutDistance, MemoryRouter_c7ba40, allocator58, unk00, g_memoryRouterTlsSlot_c7ba40, TlsGetValue, unk10, a_ptr, router: GUESS(low) STANDIN
+// PointCollector_c7ba40, unk10, a_ptr, a_point: GUESS(low) STANDIN
+// AddCdPoint, Reset, earlyOutDistance: CRASHLOGGER_PDB(59818@2026.10.24); the slots of the base class hkpCdPointCollector
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkMemoryAllocator_aaa830.h"
+#include "bshavok/hkSizedBlock.h"
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+struct hkpCdPoint;
 
-// The memory services of a thread; only the block allocator is reached here.
-struct MemoryRouter_c7ba40
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* allocator58;  // 58
-};
-extern std::uint32_t g_memoryRouterTlsSlot_c7ba40;
-
-// The base class owns the delete operator, which frees a block of the size of the base class.
+// Stands for hkpCdPointCollector with its destructor inline. The base class owns the delete operator, which frees a block of the size of the base class.
 class PointCollector_c7ba40
 {
 public:
-    virtual ~PointCollector_c7ba40() {}  // 00
+    virtual ~PointCollector_c7ba40() {}                  // 00
+    virtual void AddCdPoint(const hkpCdPoint& a_point);  // 01
+    virtual void Reset();                                // 02
 
-    static void operator delete(void* a_ptr)
-    {
-        auto* const router = static_cast<MemoryRouter_c7ba40*>(TlsGetValue(g_memoryRouterTlsSlot_c7ba40));
-        router->allocator58->BlockFree(a_ptr, static_cast<int>(sizeof(PointCollector_c7ba40)));
-    }
+    static void operator delete(void* a_ptr) { hkSizedBlock::Free(a_ptr, sizeof(PointCollector_c7ba40)); }
 
     float earlyOutDistance;  // 08
 };
@@ -40,6 +31,8 @@ class hkpSymmetricAgentFlipCollector : public PointCollector_c7ba40
 {
 public:
     hkpSymmetricAgentFlipCollector();
+
+    void AddCdPoint(const hkpCdPoint& a_point) override;  // 01, callee at 0xcc3930
 
     PointCollector_c7ba40* unk10;  // 10
 };

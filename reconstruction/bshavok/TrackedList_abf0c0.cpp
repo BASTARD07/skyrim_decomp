@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "TrackedList_abf0c0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor.
+// emission helper, not compared: defined so that the compiler emits the vftable and, beside it, the deleting destructor.
 TrackedList_abf0c0::TrackedList_abf0c0()
 {
 }
