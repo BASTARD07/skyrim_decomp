@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included unmapped/support/CallableBase_130e760.h, unmapped/support/FreeFunction_1305b10.h, unmapped/support/FreeFunction_1322c70.h and unmapped/support/RequestJob1446840.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included unmapped/support/FixedString_1349f30.h, unmapped/support/CallableBase_130e760.h, unmapped/support/FreeFunction_1305b10.h, unmapped/support/FreeFunction_1322c70.h and unmapped/support/RequestJob1446840.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; the way the callbacks and the request jobs are made is that of the merged Login13b7260_13b7260.cpp; names as labelled.
 // LoginOperation13a96a0, LoginHandlers13a96a0, LoginHandlers1432830, SendFollowUpRequests, HandleAccountReply, OnSystemsReply, OnConnectReply, ReportResult: GUESS(low) STANDIN
@@ -8,7 +8,7 @@
 // OnlineState12fc810, GetOnlineState_12fc810, WantsNotificationSystems_12fe120, WantsNotifications_12fe100, StartKind2Request_12f7310: GUESS(low) STANDIN
 // ConnectJob1425410, MakeConnectJob, memory, source, unk068, queues, callback, request, isFinished, DeleteJob_138be50, DeleteAccountCallback_13a6b50, DeleteAccountRequest_13a6e10: GUESS(low) STANDIN
 // a_reply, a_handler, a_callable, a_deleter, a_callback, a_source, a_unk68, a_queues, a_job, a_request: GUESS(low)
-// Slot02, Slot03, Slot06, AsyncSlot00, AsyncSlot01: the names of the base classes in the included headers, labelled there
+// Slot02, Slot03, Slot06, AsyncSlot00, AsyncSlot01: from the included headers, labelled there
 // Element1305a30, Holder1305a60, SourcedOperation13af5d0, PrimaryBase130a390, SecondaryBase130a390, Node130a390, AccountCallback, AccountRequest13addd0, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0: from the included headers, labelled there
 // Adapted bodies: MakeConnectJob follows MakeLoginRequest of unmapped/support/RequestJob1446840.h (this project, CC0-1.0).
 #pragma once
@@ -67,7 +67,7 @@ static_assert(sizeof(ReportCallback12f7310) == 0x6D8, "ReportCallback12f7310 siz
 class NotificationClient13951a0
 {
 public:
-    // The merged unit of 0x13951a0 declares it as Account13951a0::MakeNamesRequest, for a view of the session it is sent for.
+    // The merged unit of 0x13951a0 has it under a name of its own, for a view of the session it is sent for.
     bnet::UniquePtr<ServiceRequestBase> MakeSystemsRequest_13951a0(const SystemsCallback& a_callback) const;  // callee at 0x13951a0
 };
 
