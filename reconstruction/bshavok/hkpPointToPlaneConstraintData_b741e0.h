@@ -7,7 +7,7 @@
 // SetInBodySpace, a_pivotA, a_pivotB, a_planeNormalB: GUESS(low)
 // col0, rotation, transformA, transformB, translation, hkpConstraintData, hkpSetLocalTransformsConstraintAtom, LinearAtom, axisIndex: from bshavok/hkpConstraintData_b4f760.h, labelled there
 // setIdentity: from bshavok/hkpConstraintData_b4f760.h, labelled there
-// VectorDirection, Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection_b38940.h, labelled there
+// VectorDirection, Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection.h, labelled there
 #pragma once
 
 #include <cstddef>

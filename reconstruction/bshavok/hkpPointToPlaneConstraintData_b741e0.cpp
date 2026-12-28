@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/hkpPointToPlaneConstraintData_b741e0.h and bshavok/VectorDirection_b38940.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkpPointToPlaneConstraintData_b741e0.h and bshavok/VectorDirection.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -8,7 +8,7 @@
 // columns, axis: GUESS(low)
 #include "hkpPointToPlaneConstraintData_b741e0.h"
 
-#include "bshavok/VectorDirection_b38940.h"
+#include "bshavok/VectorDirection.h"
 
 // Takes the two points and the normal of the plane, and completes the normal to three axes at right angles.
 void hkpPointToPlaneConstraintData::SetInBodySpace(const hkVector4& a_pivotA, const hkVector4& a_pivotB, const hkVector4& a_planeNormalB)
