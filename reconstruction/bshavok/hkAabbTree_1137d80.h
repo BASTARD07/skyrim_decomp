@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkAabbTreeNodePool_1137d80, NewNode, GetNode, Grow, ReserveAtLeast, ConstructNodes, AddFreeNumbers, a_count, a_heldNode, a_heldIndex, From, a_manager, a_nodes, a_list, a_first, a_array, a_index: GUESS(low) STANDIN
 // hkAabbTree, Node, NodeManager, m_nodes, m_freeList: CRASHLOGGER_PDB(59818@2026.10.24); from hkAabbTree_11370b0.h
-// count, oldCount: GUESS(low)
+// count, oldCount, capacity, doubled, i: GUESS(low)
 // hkAabbTreeData, hkAabbTreeAabb, hkAabbTreeAabb16, kNoNode, parentAndFlag: from bshavok/hkAabbTree_11370b0.h, labelled there
 // hkArrayUtil, _reserve, kCapacityMask: from bshavok/hkArrayUtil.h, labelled there
 // hkContainerHeapAllocator, getAllocator: from bshavok/hkContainerHeapAllocator.h, labelled there

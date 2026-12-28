@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1044 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // InitStruct, InitString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the form of src/f4global/f4g_142081630.cpp:446
 // a_source, a_dest, a_size, size, src: GUESS(low)
-// flags, thisPtr, pdesc, putf8str, pheap, lengthIsSize, dst, poldData, pnewData: GUESS(low)
+// flags, thisPtr, pdesc, putf8str, pheap, lengthIsSize, dst, poldData, pnewData, heap, ht, old, p: GUESS(low)
 #pragma once
 
 #include <cstddef>
