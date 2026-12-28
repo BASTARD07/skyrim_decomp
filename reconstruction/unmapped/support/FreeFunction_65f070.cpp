@@ -10,7 +10,7 @@
 #include "FreeFunction_65f070.h"
 
 // Reacts to an event number: 2 shows the console's native menu, 3 hides it again, 4 calls the managers one after the other
-// and clears g_object3220a98 (guess: the shutdown), 5 and 6 each hand over to one function. Any other number does nothing.
+// and lets go of one global object (guess: the shutdown), 5 and 6 each hand over to one function. Any other number does nothing.
 void Function65f070(std::uint32_t a_event)
 {
     switch (a_event) {
