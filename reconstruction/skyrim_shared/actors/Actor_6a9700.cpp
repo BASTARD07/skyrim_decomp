@@ -11,7 +11,7 @@ MovementMessageResult Actor::Function6a9700(const MovementMessageApproachingDoor
     BSTSmartPointer<CountedObject> local = a_message.unk10;
     if (local.operator->() && currentProcess && local.operator->()->GetPercent() > 0.0f && currentProcess->GetFadeState() == HighProcessData::kNormal) {
         currentProcess->FadeOut(this, nullptr, false);
-        reinterpret_cast<Holder_10_461_u8*>(currentProcess)->Op703340(1);
+        currentProcess->SetApproachingAutoTeleportDoor(true);
     }
     return static_cast<MovementMessageResult>(1);
 }
