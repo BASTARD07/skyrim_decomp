@@ -172,8 +172,13 @@ public:
     // guess: whether the shout in use has this spell and counts its spells as powers.
     // The merged Actor_6d9340.h declares the parameter as an actor; this caller passes the spell.
     bool            Function6d9340(MagicItem* a_spell);                                      // callee at 0x6d9340
+    void            SendSwitchRaceComplete5d56c0();                                          // compared: 0x5d56c0
+
+    std::uint8_t unkC0[0x1BB];                // C0
+    std::uint8_t switchRaceEventPending : 1;  // 27B, bit 0
+    std::uint8_t unk27BHigh : 7;              // 27B
 };
-static_assert(sizeof(Actor) == 0xC0, "Actor partial size");
+static_assert(sizeof(Actor) == 0x280, "Actor partial size");
 
 extern Actor* g_actor31df300;  // data at 0x31df300, the player
 
