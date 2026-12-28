@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; source copied from the unit of 0x158d0e0).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: stamped as a twin of 0x158d0e0 (bsshader/BSSkyShaderTechniques_158d0e0, same change); only the texts differ.
 // SPDX-License-Identifier: CC0-1.0
 // BSUtilityShaderVertexConstants, BSUtilityShaderVertexConstants::GetString: OBSERVED; both names stand in the fallback text of the function; that the scope is a class is a guess

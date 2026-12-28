@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1522190 GetRegisterCount1522190
 // CI hash: 0x1522190 ?GetRegisterCount1522190@@YAII@Z
-// Compared again on current main with the CI hash line above; no statement changed.
 // Adapted bodies: the compared body, from its twin 0x1522030 (unmapped/support/FreeFunction_1522030.cpp).
 #include "FreeFunction_1522190.h"
 

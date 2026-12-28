@@ -8,7 +8,6 @@
 // CI hash: 0x10f3840 ?getIndex@hkgpConvexHull@@QEBAHPEBUTriangle@1@@Z
 // 0x10f3930 hkgpConvexHull::getPlaneIndex
 // CI hash: 0x10f3930 ?getPlaneIndex@hkgpConvexHull@@QEBAHPEBUTriangle@1@@Z
-// Compared again on current main with the CI hash lines above; no statement changed.
 // Adapted bodies: none.
 #include "hkgpConvexHull_10f36d0.h"
 

@@ -1,9 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing; source copied from the unit of 0x1521f40).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: stamped as a twin of 0x1521f40 (bsshader/BSGrassShaderVertexConstants_1521f40, same change); only the texts differ.
 // SPDX-License-Identifier: CC0-1.0
 // 0x15220a0 BSGrassShaderPixelConstants::GetString
 // CI hash: 0x15220a0 ?GetString@BSGrassShaderPixelConstants@@SAPEBDI@Z
-// Compared again on current main with the CI hash line above; no statement changed.
 // Adapted bodies: the compared body, from its twin 0x1521f40 (bsshader/BSGrassShaderVertexConstants_1521f40.cpp)
 #include "BSGrassShaderPixelConstants_15220a0.h"
 
