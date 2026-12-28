@@ -13,7 +13,9 @@ void GFxExporterInfo_df67f0::Set(std::uint16_t a_format, std::uint32_t a_version
 {
     format = a_format;
     version = a_version;
+    // literal: OBSERVED; empty string
     prefixText = a_prefix ? a_prefix : "";
+    // literal: OBSERVED; empty string
     nameText = a_name ? a_name : "";
     name = nameText.c_str();
     prefix = prefixText.c_str();

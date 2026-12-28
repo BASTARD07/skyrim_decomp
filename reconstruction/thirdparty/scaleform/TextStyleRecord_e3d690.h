@@ -38,6 +38,7 @@ class TextStyle_e3d690
 {
 public:
     // Makes a copy in the same heap. It has one reference.
+    // NOTE: a quirk of the original. The link text uses the heap of the font name, not its own.
     TextStyle_e3d690(const TextStyle_e3d690& a_other) :
         refCount(1),
         fontName(a_other.fontName, a_other.fontName.heap),

@@ -44,6 +44,7 @@ public:
                 moveElements(_data + a_index, _data + _size, 1);
             }
         }
+        // The general step of the array; removing one element moves one.
         static void moveElements(StateInfo** a_target, StateInfo* const* a_source, int a_count)
         {
             for (int i = 0; i < a_count; ++i) {

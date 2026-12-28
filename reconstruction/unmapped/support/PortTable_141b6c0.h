@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// PortTable_141b6c0, FindPort, a_name, unk00, lock, ports, Lock_141b6c0, Acquire, Release, LockGuard_141b6c0, PortMap_141b6c0, Entry_141b6c0, Find, End, text, port, unk08, unk10, unk18, inlineText, inlineEntries, OptionalPort_141b6c0, value, hasValue, first, count, entry, guard: GUESS(low); the class that owns the function is unknown, and that the number is a port is a guess from its width
+// PortTable_141b6c0, FindPort, a_name, unk00, lock, ports, Lock_141b6c0, Acquire, Release, LockGuard_141b6c0, PortMap_141b6c0, Entry_141b6c0, Find, End, text, port, unk08, unk10, unk18, inlineText, inlineEntries, OptionalPort_141b6c0, value, hasValue, first, heapEnd, count, entry, guard: GUESS(low); the class that owns the function is unknown, and that the number is a port is a guess from its width
 // The entries have the size and the text of Entry_1418a40 in the merged unmapped/support/FreeFunction_1418a40.h, which leaves the part with the number untyped
 #pragma once
 
@@ -69,10 +69,10 @@ public:
     // Returns the end when there is no entry with the name.
     Entry_141b6c0* Find(const char* const& a_name);  // callee at 0x1418a40
 
-    Entry_141b6c0* End() { return first != unk08 ? first + count : inlineEntries + count; }
+    Entry_141b6c0* End() { return first != heapEnd ? first + count : inlineEntries + count; }
 
     Entry_141b6c0* first;             // 00
-    Entry_141b6c0* unk08;             // 08
+    Entry_141b6c0* heapEnd;           // 08, the same as first while the entries lie in the map itself
     Entry_141b6c0* unk10;             // 10
     std::size_t    count;             // 18
     Entry_141b6c0  inlineEntries[4];  // 20

@@ -9,8 +9,9 @@
 
 constexpr std::uint64_t kPresent = 1;
 
-// Adds a copy of the text to the map, unless there is one, and returns the text in the map.
-// forceinline: the target has the body in place, which a plain inline function does not give
+// Adds a copy of the text to the map, or refreshes the entry that is there already, and returns the text in the map.
+// A general helper: its second branch does not run for a caller that has just looked for the text.
+// hot path: the memory tracker passes every type name it meets through this helper
 __forceinline const char* addName(NameMap_abe3e0& a_map, const char* a_text)
 {
     const NameMap_abe3e0::Iterator found = a_map.find(a_text);
