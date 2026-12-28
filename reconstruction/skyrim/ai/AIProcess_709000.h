@@ -284,6 +284,14 @@ enum SIT_SLEEP_STATE
 };
 
 // Somebody who acts on their own.
+// The part of an actor that says what it is doing.
+class ActorState
+{
+public:
+    virtual ~ActorState();                       // 00
+    bool DoSetMoveMode(std::uint16_t a_mode);    // external: 0x6e1490
+};
+
 class Actor : public TESObjectREFR
 {
 public:
@@ -368,7 +376,8 @@ public:
     SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(nSitSleepState); }
     void SetAmbushing(bool abAmbushing) { bAmbushing = abAmbushing; }
 
-    std::uint64_t unk68[12];       // 68
+    std::uint64_t unk68[11];       // 68
+    ActorState    actorState;      // C0
     std::uint32_t nMoveMode : 14;  // C8
     std::uint32_t nSitSleepState : 4;
     std::uint32_t unkC8_18 : 14;
@@ -691,6 +700,8 @@ public:
     void LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer);  // compared: 0x728ae0
 
 private:
+    // Walks after the target of the package like ProcessFollowOneHour_MiddleHigh, in the given move mode.
+    void ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, std::int32_t aiMoveMode);  // compared: 0x72d040
     // Waits at the second place of the package, in cover where there is some, until somebody to attack comes by.
     void ProcessAmbushWait_High(Actor* apActor);  // compared: 0x711cc0
     // Walks after the target of the package once it has moved far enough; true when no path could be asked for.
