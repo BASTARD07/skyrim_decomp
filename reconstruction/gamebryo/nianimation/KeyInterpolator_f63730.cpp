@@ -9,13 +9,8 @@
 #include <intrin.h>
 
 KeyInterpolator_f63730::KeyInterpolator_f63730(KeyData_f63730* dataValue) :
-    NiInterpolator()
+    NiInterpolator(), transformValue(g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380)
 {
-    transformValue.translate.x = g_unsetTranslate20cf250.x;
-    transformValue.translate.y = g_unsetTranslate20cf250.y;
-    transformValue.translate.z = g_unsetTranslate20cf250.z;
-    transformValue.rotate = g_identityRotation331dde8;
-    transformValue.scale = g_unsetScale1a53380;
     transformData = dataValue;
     if (transformData) {
         // Increment the new reference count atomically.
