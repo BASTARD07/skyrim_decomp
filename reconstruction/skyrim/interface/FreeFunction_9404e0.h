@@ -26,7 +26,7 @@ extern Setting g_sBooks;          // data at 0x20ad728
 extern Setting g_sKeys;           // data at 0x20ad740
 extern Setting g_sMisc;           // data at 0x20ad710
 
-// The item categories, one bit each, as the movies of the item menus filter their lists. Bit 0 is not used here.
+// The item categories, one bit each, as the movies of the item menus filter their lists. No category is bit 0; kAllCategories sets it as well.
 enum ItemCategory : std::int32_t
 {
     kWeapons = 1 << 1,

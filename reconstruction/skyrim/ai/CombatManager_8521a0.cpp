@@ -7,8 +7,9 @@
 // Adapted bodies: none.
 #include "CombatManager_8521a0.h"
 
-// guess: brings an actor into the fight of a group. When the actor fights in another group, the group may take that one in;
-// an actor without a controller gets a new one if the group accepts it.
+// guess: brings an actor into the fight of a group. When the actor fights in another group and
+// a_group accepts that one, Function819730 of the other group is called. An actor without a controller gets a new one if
+// a_group accepts the actor.
 CombatController* CombatManager::Function8521a0(Actor* a_attacker, CombatGroup* a_group)
 {
     AutoMemContext context(kCombatMemContext);
