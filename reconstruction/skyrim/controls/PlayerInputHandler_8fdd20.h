@@ -5,7 +5,7 @@
 // ThirdPersonState::ProcessButton, ThirdPersonState: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerInputHandler, TESCameraState, PlayerCamera, PlayerCamera::ForceFirstPerson, InputEvent, ButtonEvent, QUserEvent, value, heldDownSecs, UserEvents, togglePOV, zoomIn, zoomOut, NiPoint2, PlayerControlsData, camera, currentZoomOffset, targetZoomOffset, savedZoomOffset, unk8C, freeRotation, freeRotationEnabled, stateNotActive, toggleAnimCam, ActorState1, Actor::actorState1, knockState, BSFixedString, ProcessThumbstick, ProcessMouseMove, ThumbstickEvent, MouseMoveEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls, Actor, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// povHeld, IsReleased, unk4B: GUESS(low)
+// povHeld, IsReleased: GUESS(low)
 // g_userEvents32048d0, g_playerControls31a5698, g_player3230778, g_zeroPoint331c658, g_longPressSeconds20b8658, g_repeatHoldEnabled20ba708, g_repeatHoldSeconds20ba0f8, g_minZoom20ba570, g_zoomStep20ba5b8: GUESS(low)
 // Partial declarations for this unit: the classes' other units keep their own views.
 // Adapted bodies: none. The origin check reports the short bodies below as similar; neither file was opened and nothing was adapted from them.
@@ -13,6 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_5_o2.cpp:461 resembles NiPoint2::operator= (CC0-1.0)
 // PlayerControls::IsCamSwitchControlsEnabled, Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsDown, a_event, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerControls::fovSlideMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
@@ -21,6 +22,7 @@
 
 struct NiPoint2
 {
+    // Copies both coordinates.
     NiPoint2& operator=(const NiPoint2& a_rhs)
     {
         x = a_rhs.x;
@@ -35,6 +37,7 @@ struct NiPoint2
 // A pooled string: equal strings share their text.
 struct BSFixedString
 {
+    // Equal texts have the same address.
     bool operator==(const BSFixedString& a_rhs) const { return data == a_rhs.data; }
 
     const char* data;  // 00
@@ -79,7 +82,7 @@ public:
     bool IsCamSwitchControlsEnabled() const;  // callee at 0x7ae030
 
     std::uint8_t unk00[0x4B];  // 00
-    bool         unk4B;        // 4B
+    bool         fovSlideMode;  // 4B, 27 of the embedded controls data
 };
 
 struct ActorState1

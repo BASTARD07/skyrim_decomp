@@ -92,8 +92,10 @@ struct HitData
     static constexpr std::uint32_t kBash = 14;
     static constexpr std::uint32_t kTimedBash = 15;
 
+    // Whether the flag with this bit number is set.
     bool HasFlag(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
 
+    // Copies of the handles of the two actors.
     BSPointerHandle<Actor> GetAggressor() const { return aggressor; }
     BSPointerHandle<Actor> GetTarget() const { return target; }
 

@@ -94,8 +94,10 @@ void Release20c650(ModelEntry* a_entry) noexcept;  // callee at 0x20c650
 // Holds one use of a model in the model database.
 struct ModelHandle
 {
+    // Gives the use back.
     ~ModelHandle() { Release20c650(_entry); }
 
+    // Gives the use back and names no model.
     void Reset()
     {
         if (_entry)

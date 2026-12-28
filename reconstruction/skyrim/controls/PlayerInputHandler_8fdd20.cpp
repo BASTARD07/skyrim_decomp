@@ -42,7 +42,7 @@ void ThirdPersonState::ProcessButton(ButtonEvent* a_event, PlayerControlsData*)
     }
     else if (a_event->IsDown()
         && (a_event->QUserEvent() == g_userEvents32048d0->zoomIn || a_event->QUserEvent() == g_userEvents32048d0->zoomOut)
-        && !g_playerControls31a5698->unk4B
+        && !g_playerControls31a5698->fovSlideMode
         && !toggleAnimCam
         && !stateNotActive)
     {

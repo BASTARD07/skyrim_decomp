@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public FNV and F4 sibling decompilations).
 // Code origin: written from the pinned image listing after reading the sibling bodies of the same method named below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_5_f2.cpp:235
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:14335
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -173,6 +173,7 @@ public:
     virtual void Unk_26();  // 26
     virtual void Update(NiUpdateData& a_data);  // 27
 
+    // Whether one bit of the flags is set.
     bool GetBit(unsigned int a_bit) const { return ((usFlags >> a_bit) & 1) != 0; }
 
     std::uint16_t     usFlags;            // 10
