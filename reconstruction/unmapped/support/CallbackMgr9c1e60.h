@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; bscore/BSSpinLockGuard_9c2260.h, bscore/BSStorage.h).
-// Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.h (CC0-1.0).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; community declarations from CommonLibSSE-NG through the adapted unmapped/support/AnimCallbackMgr9af850.h; bscore/BSSpinLockGuard_9c2260.h, bscore/BSStorage.h).
+// Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.h, which is MIT because of its CommonLibSSE-NG declarations; this unit carries the same licence line.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CallbackMgr9c1e60, Table9c1e60, SaveVisitor9c1e60, Save, Visit, GetSize, saved, storage, capacity, freeCount, unk00, lock, table, a_visitor, a_storage: GUESS(low) STANDIN
 // BSSpinLock, BSSpinLockGuard, BSStorage: from the included headers, labelled there
 // KindA9c1e60, KindB9c1e60, Kind, guard, status, unk14, visitor: GUESS(low) STANDIN
@@ -31,7 +31,7 @@ public:
     // The number of registrations in the table.
     std::uint32_t GetSize() const { return capacity - freeCount; }
 
-    void Visit(SaveVisitor9c1e60& a_visitor) const;  // callees at 0x9c2500 and 0x9cdcb0, declared only
+    void Visit(SaveVisitor9c1e60& a_visitor) const;  // callees at 0x9c2500 and 0x9cde70, declared only
 
     std::uint32_t unk00;      // 00
     std::uint32_t capacity;   // 04
