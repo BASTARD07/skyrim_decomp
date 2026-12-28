@@ -12,7 +12,6 @@
 // CI hash: 0x508860 ?ProcessStatus@?$PooledEntryDBBase@UTraits509070@@@BSResource@@QEAAXPEAV?$Entry@UTraits509070@@@2@@Z
 // 0x514060 BSResource::PooledEntryDBBase<Traits5144f0>::ProcessStatus
 // CI hash: 0x514060 ?ProcessStatus@?$PooledEntryDBBase@UTraits5144f0@@@BSResource@@QEAAXPEAV?$Entry@UTraits5144f0@@@2@@Z
-// Traits509070: from bssystem/EntryDBBase_fd4ce0.h, labelled there
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
 #include "PooledEntryDBBase_42d600.h"
 #include "EntryDBBase_fd4ce0.h"
