@@ -1,9 +1,12 @@
 // Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h and bssystem/EntryDBBase_bc8220.h, community headers, names of the 2013 linker map and CrashLogger PDB names, none taken here).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ModelLoadArgs, unk00, unk08, name, BSResource::LoadArgs, BSResource::LoadArgsCount, value: GUESS(low) STANDIN; for a model unk00 and the first half of unk08 are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h
-// PooledEntryDBBase, ProcessStatus, argsPool: from bssystem/PooledEntryDBBase_42d600.h, labelled there
-// BSResource: from bssystem/EntryDBBase_20bd20.h; Traits152e60: from EntryDBBase_20bed0.h; Traits5471e0: from EntryDBBase_bc8220.h; BSFixedString: from bscore/BSFixedString.h; all labelled there
+// ModelLoadArgs, unk00, unk08, name, value: GUESS(low) STANDIN; for a model unk00 and the first half of unk08 are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h
+// PooledEntryDBBase, ProcessStatus, argsPool, BSResource::LoadArgsCount: from bssystem/PooledEntryDBBase_42d600.h, labelled there
+// BSResource, BSResource::LoadArgs: from bssystem/EntryDBBase_20bd20.h, labelled there
+// Traits152e60: from bssystem/EntryDBBase_20bed0.h, labelled there
+// Traits5471e0: from bssystem/EntryDBBase_bc8220.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
