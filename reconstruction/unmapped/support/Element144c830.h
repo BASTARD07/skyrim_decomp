@@ -15,13 +15,13 @@ struct Element144c830
 {
     // Nothing is set besides what the text's own constructor sets.
     Element144c830() {}
-    // Takes over the text of the other item.
+    // An item made from another one; the body is not part of this unit.
     Element144c830(Element144c830&&);  // callee at 0x13f2320, declared only
 
     GrowingText<64> text00;  // 00
 };
 static_assert(sizeof(Element144c830) == 0x60, "Element144c830 size");
 
-// noinline: own body at its own RVA 0x144b070 (a function of its own in the project's list); emplace_back calls it there.
+// A function of its own in the project's list, not part of this unit; emplace_back calls it.
 template <>
 void bnet::impl::FixedVector<Element144c830, 3, 1, 1, GrowthAllocator<Element144c830>>::destroyLocal();  // callee at 0x144b070
