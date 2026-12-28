@@ -106289,6 +106289,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | - | `Function1547d20` (GUESS) | `sse-steam-1-7-104` / `0x1547d20` / 2796 | - | - | mapped | - | - |
 | `bsshader/BSLightingShader_1548820` | `BSLightingShader::Function1548820` (GUESS) | `sse-steam-1-7-104` / `0x1548820` / 3344 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1548820.json` | matched | full | - |
 | `unmapped/leaves/Leaf1549540` | `Leaf1549540::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x1549540` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1549540.json` | matched | family | open |
+| `bsshader/BSLightingShader_1549550` | `BSLightingShader::Function1549550` (GUESS) | `sse-steam-1-7-104` / `0x1549550` / 5028 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x1549550.json` | matched | full | - |
 | `bsshader/BSLightingShader_154a900` | `BSLightingShader::Function154a900` (GUESS) | `sse-steam-1-7-104` / `0x154a900` / 173 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x154a900.json` | matched | full | - |
 | `unmapped/support/FreeFunction_154a9c0` | `Function154a9c0` (GUESS) | `sse-steam-1-7-104` / `0x154a9c0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x154a9c0.json` | matched | full | - |
 | `bsshader/BSLightingShader_154a9d0` | `BSLightingShader::Function154a9d0` (GUESS) | `sse-steam-1-7-104` / `0x154a9d0` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x154a9d0.json` | matched | full | - |
