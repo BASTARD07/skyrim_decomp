@@ -1,14 +1,20 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; merged units of this project: bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the two callees are declared as in BSPathSmootherPOVSearch_123bfb0.h.
 // SPDX-License-Identifier: CC0-1.0
 // BSPathSmootherPOVSearch: CRASHLOGGER_PDB(59818@2026.10.24)
 // sub_141124AC0, ProcessItem_123b930, POVItem_123bfb0, POVContextA_123bfb0, POVContextB_123bfb0, POVItemArray_123bfb0 and its members: GUESS(low) STANDIN; as in BSPathSmootherPOVSearch_123bfb0.h
-// VisitNode, PathStep12389c0, StepKind12389c0, kind, triangle, first, second, step, arrays, goalItem, unk*, a_*: GUESS(low)
+// VisitNode, Function123b640, PathStep12389c0, StepKind12389c0, PathAgent123b640, kind, triangle, first, second, step, agent, portals, closedPortals, arrays, goalItem, unk*, a_*: GUESS(low)
+// BSTArray, BSScrapArrayAllocator, Element123ca80: from bscore/BSTArray_ce0a20.h and bscore/BSTArray_123ca80.h, labelled there; only named here
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+template <class T, class A>
+class BSTArray;
+class BSScrapArrayAllocator;
+struct Element123ca80;
+struct PathAgent123b640;
 class POVItem_123bfb0;
 class POVContextB_123bfb0;
 
@@ -62,10 +68,19 @@ public:
         POVContextB_123bfb0*        a_ctxB,
         std::uint32_t               a_maxProcessed);  // callee at 0x123bfb0
 
-    std::uint8_t         unk008[0x218];  // 008
-    POVItemArray_123bfb0 arrays[6];      // 220
-    POVItem_123bfb0*     unk2E0;         // 2E0
-    POVItem_123bfb0*     goalItem;       // 2E8
+    // Closes the portals that the agent does not fit through: those that are too narrow, and those whose two ends both lie too near to one obstacle. Returns true when there is one.
+    bool Function123b640();  // compared: 0x123b640
+
+    std::uint8_t                                     unk008[0x1A0];  // 008
+    PathAgent123b640*                                agent;          // 1A8
+    std::uint8_t                                     unk1B0[0x60];   // 1B0
+    BSTArray<Element123ca80, BSScrapArrayAllocator>* portals;        // 210
+    BSTArray<Element123ca80, BSScrapArrayAllocator>* closedPortals;  // 218
+    POVItemArray_123bfb0                             arrays[6];      // 220
+    POVItem_123bfb0*                                 unk2E0;         // 2E0
+    POVItem_123bfb0*                                 goalItem;       // 2E8
 };
+static_assert(offsetof(BSPathSmootherPOVSearch, agent) == 0x1A8, "BSPathSmootherPOVSearch::agent offset");
+static_assert(offsetof(BSPathSmootherPOVSearch, portals) == 0x210, "BSPathSmootherPOVSearch::portals offset");
 static_assert(offsetof(BSPathSmootherPOVSearch, arrays) == 0x220, "BSPathSmootherPOVSearch::arrays offset");
 static_assert(offsetof(BSPathSmootherPOVSearch, goalItem) == 0x2E8, "BSPathSmootherPOVSearch::goalItem offset");
