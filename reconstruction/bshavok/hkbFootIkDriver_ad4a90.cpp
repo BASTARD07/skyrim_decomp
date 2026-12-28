@@ -19,8 +19,9 @@ void hkbFootIkDriver::AlignToGround(const hkbContext& a_context, hkbRaycastInter
         hkVector4 direction = g_vector19ba670;
         const hkQsTransform& worldFromModel = *a_output.GetTrackData<hkQsTransform>(hkbGeneratorOutput::kWorldFromModel);
         FindGroundNormal(a_context, worldFromModel, a_raycast, direction);
+        const hkVector4 modelUp = a_context.character->setup->data->modelUpMS;
         hkVector4 up;
-        up.quad = Rotate(worldFromModel.rotation.vec.quad, a_context.character->setup->data->modelUpMS.quad);
+        up.quad = Rotate(worldFromModel.rotation.vec.quad, modelUp.quad);
         Normalize3(up);
         if (!IsNear3(direction, up, 0.001f)) {
             hkQuaternion turn;

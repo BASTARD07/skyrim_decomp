@@ -61,12 +61,10 @@ inline void Normalize4(hkVector4& a_vector)
 // Turns a vector by a rotation.
 inline __m128 Rotate(const __m128& a_rotation, const __m128& a_vector)
 {
-    const __m128 v = a_vector;
-    const __m128 q = a_rotation;
-    const __m128 w = _mm_shuffle_ps(q, q, 0xFF);  // the fourth lane everywhere
-    const __m128 along = _mm_mul_ps(Dot3(q, v), q);  // multiplies all lanes at once
-    const __m128 side = _mm_mul_ps(Cross(q, v), w);  // multiplies all lanes at once
-    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), v);  // multiplies and adds all lanes at once
+    const __m128 w = _mm_shuffle_ps(a_rotation, a_rotation, 0xFF);  // the fourth lane everywhere
+    const __m128 along = _mm_mul_ps(Dot3(a_rotation, a_vector), a_rotation);  // multiplies all lanes at once
+    const __m128 side = _mm_mul_ps(Cross(a_rotation, a_vector), w);  // multiplies all lanes at once
+    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), a_vector);  // multiplies and adds all lanes at once
     result = _mm_add_ps(result, along);  // adds all lanes at once
     result = _mm_add_ps(side, result);  // adds all lanes at once
     return _mm_add_ps(result, result);  // adds all lanes at once
@@ -75,12 +73,10 @@ inline __m128 Rotate(const __m128& a_rotation, const __m128& a_vector)
 // Turns a vector back, by the inverse of a rotation.
 inline __m128 RotateInverse(const __m128& a_rotation, const __m128& a_vector)
 {
-    const __m128 v = a_vector;
-    const __m128 q = a_rotation;
-    const __m128 w = _mm_shuffle_ps(q, q, 0xFF);  // the fourth lane everywhere
-    const __m128 along = _mm_mul_ps(Dot3(q, v), q);  // multiplies all lanes at once
-    const __m128 side = _mm_mul_ps(Cross(v, q), w);  // multiplies all lanes at once
-    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), v);  // multiplies and adds all lanes at once
+    const __m128 w = _mm_shuffle_ps(a_rotation, a_rotation, 0xFF);  // the fourth lane everywhere
+    const __m128 along = _mm_mul_ps(Dot3(a_rotation, a_vector), a_rotation);  // multiplies all lanes at once
+    const __m128 side = _mm_mul_ps(Cross(a_vector, a_rotation), w);  // multiplies all lanes at once
+    __m128       result = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), _mm_set1_ps(-0.5f)), a_vector);  // multiplies and adds all lanes at once
     result = _mm_add_ps(result, along);  // adds all lanes at once
     result = _mm_add_ps(side, result);  // adds all lanes at once
     return _mm_add_ps(result, result);  // adds all lanes at once
