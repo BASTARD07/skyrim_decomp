@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h, community headers and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: LoadArgsPool::Free is adapted, see Adapted bodies; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x42d600 BSResource::PooledEntryDBBase<Traits42ded0>::ProcessStatus

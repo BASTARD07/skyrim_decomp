@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_152e60.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: LoadArgsPool::Free is adapted, see Adapted bodies; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, argsPool, EntryT: GUESS(low) STANDIN
 // NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, LoadArgs, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
