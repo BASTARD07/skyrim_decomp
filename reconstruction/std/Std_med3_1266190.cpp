@@ -4,7 +4,6 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// Std_med3_1266190, Item1266190, Pred1266190, key, a_lhs, a_rhs: from std/Std_med3_1266190.h, labelled there
 // 0x126fd00 Pred1266190::operator()
 // CI hash: 0x126fd00 ??RPred1266190@@QEBA_NV?$shared_ptr@UItem1266190@@@std@@0@Z
 // 0x1266190 std::_Med3_unchecked
