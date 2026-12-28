@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; unmapped/support/FreeFunction_126ff30.h, unmapped/support/GrowthAllocator.h).
 // Code origin: adapted from unmapped/support/Element1459d00_1457d80.h (CC0-1.0); the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Obj126ff30, Function126ff30, GrowthAllocator: from the included headers, labelled there
