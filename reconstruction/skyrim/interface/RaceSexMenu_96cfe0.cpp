@@ -9,7 +9,8 @@
 // limited, args: GUESS(low)
 #include "RaceSexMenu_96cfe0.h"
 
-// Tells the movie whether the menu is limited, then sends it the list of slider categories: a name and a tab bit for each.
+// Tells the movie whether the menu is limited, then sends it the list of slider categories: a name and a number for each.
+// guess: the numbers are the bits of the tabs.
 void RaceSexMenu::Function96cfe0()
 {
     GFxValue limited(g_flag3258470);

@@ -34,6 +34,7 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const AStarNode* a_node, NodeCo
 
         step.pToTriangle = &step.hToTri.pNavMesh->triangles[step.hToTri.usTriangle];
         step.ToNodeCenter = step.hToTri.pNavMesh->GetTriangleCenter(step.hToTri.usTriangle);
+        // NOTE: original tests the triangles only after their use, as the merged BSNavmeshSearch::GetNodeConnections does.
         if (!unk1B8 || !step.pToTriangle || !step.pFromTriangle) {
             continue;
         }

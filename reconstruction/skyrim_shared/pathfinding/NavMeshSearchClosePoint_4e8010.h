@@ -7,7 +7,8 @@
 // NavMeshSearchClosePoint: EXE_RTTI STANDIN; declared again because the merged header Pathing_4d7ec0.h gives the search base another node type
 // GetNodeConnections, IsGoalNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
 // request, startTriangle, searchRadius, unk18C, unk198, unk1A4, unk1B0, unk1B8, isRestricted: GUESS(low); as in the merged Pathing_4d7ec0.h
-// NavmeshSearchFilter4ea290, NavmeshSearchFilter4ea290::Function4ea290, a_data, a_inOutCost, IsPreferredTriangle, a_triangle, a_node, a_connections: GUESS(low)
+// NavmeshSearchFilter4ea290, NavmeshSearchFilter4ea290::Function4ea290, a_data, a_inOutCost, a_triangle, a_node, a_connections: GUESS(low)
+// IsPreferredTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) for the meaning of the bit, as in skyrim_shared/pathfinding/BSNavmeshRaycast_120c9e0.h; the name of the function is ours
 // g_float20d40d8: GUESS(low); as in the merged BSNavmeshSearch_11ff670.h
 // RandomGenerator, AStarSearch, AStarNode, NodeConnections, NavmeshSearchTraversalData, BSFastNavmeshTriLocation, BSNavmeshTriangle, PathingRequestClosePoint, NiPoint3: from the included headers, labelled there
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
@@ -27,7 +28,7 @@
 // Tells whether a triangle carries the flag that marks preferred ground.
 inline bool IsPreferredTriangle(const BSNavmeshTriangle& a_triangle)
 {
-    return (a_triangle.triangleFlags >> 6) & 1;
+    return (a_triangle.triangleFlags & (1u << 6)) != 0;
 }
 
 // The object that says which edges the search may cross.

@@ -126,7 +126,7 @@ struct BSNavmeshTriangle
 {
     std::uint16_t vertices[3];     // 00
     std::uint16_t triangles[3];    // 06
-    std::uint32_t triangleFlags;   // 0C: the triangle flags below, the traversal flags above them, read as one word
+    std::uint32_t triangleFlags;   // 0C: one word, as in skyrim_shared/pathfinding/BSNavmesh_11df610.h
 };
 static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
