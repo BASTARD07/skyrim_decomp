@@ -9,6 +9,8 @@
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::IsTargetAtSecondLocation, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetSecondLocationCoord, TESPackage::GetSecondLocationReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_radius: GUESS(low)
+// TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged skyrim/ai/TESPackage_680db0.h
+// TESPackage::HasPackFlag, TESPackage::LacksPackFlag, TESPackage::SetPackFlag, TESPackage::SetPackFlagInverted, TESPackage::HasBehaviorFlag, TESPackage::SetBehaviorFlag, a_source, a_bit, a_set, a_clear, mask: GUESS(low); names chosen here
 // IsSameSpace, a_cell, a_world, a_otherCell, a_otherWorld: GUESS(low); f4blk_140710000_c_f5.cpp:198, read after the match, has the same steps written out
 // TESPackageData: EXE_RTTI STANDIN
 // PrimaryData, PrimaryData::primary, DialogueData, DialogueData::first, DialogueData::second, WeaponData, WeaponData::value: STANDIN GUESS(low); from the merged unit skyrim/ai/TESPackage_4972b0.cpp
@@ -173,6 +175,47 @@ public:
     virtual bool IsPackageOwner(Actor* a_actor);                                                                 // 3F
 
     bool IsTargetAtSecondLocation(Actor* a_actor, float a_radius);  // compared: 0x49c240
+    void CopyAllFlags(const TESPackage& a_source);                    // compared: 0x496fb0
+
+    // Whether the option flag at a bit is set.
+    bool HasPackFlag(std::uint32_t a_bit) const { return ((packData.packFlags >> a_bit) & 1) != 0; }
+
+    // Whether the option flag at a bit is clear.
+    bool LacksPackFlag(std::uint32_t a_bit) const { return !HasPackFlag(a_bit); }
+
+    // Sets or clears the option flag at a bit.
+    void SetPackFlag(std::uint32_t a_bit, bool a_set)
+    {
+        if (a_set) {
+            packData.packFlags |= 1u << a_bit;
+        } else {
+            packData.packFlags &= ~(1u << a_bit);
+        }
+    }
+
+    // Clears the option flag at a bit when the argument is true and sets it otherwise.
+    void SetPackFlagInverted(std::uint32_t a_bit, bool a_clear)
+    {
+        if (!a_clear) {
+            packData.packFlags |= 1u << a_bit;
+        } else {
+            packData.packFlags &= ~(1u << a_bit);
+        }
+    }
+
+    // Whether the behavior flag at a bit is set.
+    bool HasBehaviorFlag(std::uint32_t a_bit) const { return ((packData.foBehaviorFlags >> a_bit) & 1) != 0; }
+
+    // Sets or clears the behavior flag at a bit.
+    void SetBehaviorFlag(std::uint32_t a_bit, bool a_set)
+    {
+        std::uint16_t mask = static_cast<std::uint16_t>(1u << a_bit);
+        if (a_set) {
+            packData.foBehaviorFlags |= mask;
+        } else {
+            packData.foBehaviorFlags &= static_cast<std::uint16_t>(~mask);
+        }
+    }
 
     // The location that the data of this kind of package keeps, or null. The body follows the merged unit
     // skyrim/ai/TESPackage_4972b0.cpp, which compares it.

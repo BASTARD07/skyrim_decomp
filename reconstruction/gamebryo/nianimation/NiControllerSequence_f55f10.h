@@ -90,6 +90,7 @@ public:
     static_assert(sizeof(IDTag) == 0x28, "NiControllerSequence::IDTag size");
 
     // Empties a slot and hands out the interpolator it held.
+    // 0xf56030 NiControllerSequence::TakeInterpolator
     void TakeInterpolator(std::uint32_t a_index, NiPointer<NiInterpolator>& a_removed)
     {
         const NiPointer<NiInterpolator> interpolator = interpArray[a_index].interpolator;
