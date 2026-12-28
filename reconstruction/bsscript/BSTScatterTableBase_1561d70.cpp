@@ -5,8 +5,7 @@
 // 0x1561d70 BSTScatterTableBase<std::uint32_t, std::uint32_t>::KillTable
 // Adapted bodies: PassTable1561d70::ReleaseEntries and KillTable, from reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp.
 // CI hash: 0x1561d70 ?KillTable@?$BSTScatterTableBase@II@@QEAAXXZ
-// ReleaseEntries, storage: GUESS(low)
-// PassTable1561d70, DestroyPassEntry1562020: from bsscript/BSTScatterTableBase_1561d70.h, labelled there
+// storage: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSTScatterTableBase_1561d70.h"
 

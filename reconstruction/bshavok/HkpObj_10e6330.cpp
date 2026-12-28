@@ -8,7 +8,7 @@
 // Adapted bodies: HkpObj_10e6330::ComputeSectionAabb, from HkpObj_10e6440::ComputeSectionAabb in bshavok/HkpObj_10e6440.cpp.
 #include "HkpObj_10e6330.h"
 
-// Takes the transform of the piece or none, unpacks its vertices and finds the box around them.
+// Unpacks the placed vertices of a piece and finds the box around them.
 void HkpObj_10e6330::ComputeSectionAabb(const Section10e6330* a_section, hkAabb& a_aabb)
 {
     hkQsTransform transform;

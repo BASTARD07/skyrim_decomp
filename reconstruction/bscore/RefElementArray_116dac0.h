@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through GRefCountImpl.h and BSTArrayBase_86e2a0.h, the sources those headers name).
 // Code origin: adapted from this project's reconstruction of 0x202aa0 (bscore/NiPointerArray_202aa0).
 // SPDX-License-Identifier: CC0-1.0
-// GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there
-// BSTArrayBase: from bscore/BSTArrayBase_86e2a0.h, labelled there
+// GRefCountImpl, Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
+// BSTArrayBase, RemoveElements, _size: from bscore/BSTArrayBase_86e2a0.h, labelled there
 // RefHolder116dac0, RefHolder116dac0::object, RefElementArray, RefElementArray::RemoveRange, RefElementArray::Clear, RefElementArray::items, RefElementArray::capacity, RefElementArray::unk0C, RefElementArray::count, RefObject116dac0, a_first, a_removed: GUESS(low)
 #pragma once
 

@@ -4,6 +4,7 @@
 // Adapted bodies: RefElementArray::RemoveRange and RefElementArray::Clear from NiPointerArray of this project.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x116dac0 RefElementArray::RemoveRange
+// CI hash: 0x116dac0 ?RemoveRange@?$RefElementArray@URefHolder116dac0@@@@QEAAXII@Z
 #include "RefElementArray_116dac0.h"
 
 template void RefElementArray<RefHolder116dac0>::RemoveRange(std::uint32_t, std::uint32_t);
