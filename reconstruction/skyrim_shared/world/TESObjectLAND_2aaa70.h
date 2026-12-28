@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layout sizes; the pinned image listing; merged units of this project; the Fallout 4 sibling only as a resemblance the origin check reports, not opened).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layout sizes; the image's run-time type information; the pinned image listing; merged units of this project; the Fallout 4 sibling only as a resemblance the origin check reports, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:236 resembles TESObjectLAND::GetTexturePercent (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -7,11 +7,15 @@
 // TESObjectLAND, TESObjectLAND::data, TESLandTexture, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, LoadedLandData::heights, LoadedLandData::percents, LoadedLandData::defQuadTextures, LoadedLandData::quadTextures, TESForm, TESChildCell, TESObjectCELL, QueuedFile, NiNode, NiPoint3, OBJ_LAND, OBJ_LAND::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::GetLandCoords: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger files GetLandCoords under TESObjectCELL, the image calls it with the land as the first argument
 // TESObjectLAND::Function2aaa70, TESObjectLAND::GetTexturePercent, TESObjectLAND::GetQuadTexture, TESObjectLAND::GetDefaultQuadTexture, LandCoords, LandCoords::quadrant, LandCoords::offsetX, LandCoords::offsetY, LandCoords::vertex, LandCoords::vertices, LandCoords::upperTriangle, LandCoords::mirrored, LandCoords::unk00, LandCoords::unk24, LandCoords::unk30, LandCoords::unk38, LandCoords::unk39, LandCoords::unk3A, LandCoords::unk3B, LandCoords::unk4E, LoadedLandData::unk2D48, OBJ_LAND::unk01, TESForm::vtable, TESForm::unk08, TESChildCell::vtable, kTextureLayers, kBlendLayers, kVerticesPerQuadrant, kPercentScale, kFullShare, position, mode, texture, coords, total, best, bestLayer, layer, share, quadrant, vertex: GUESS(low)
+// TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject: EXE_RTTI
+// TESObjectLAND::GetGeometryAt, normal, faceNormal: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+class NiAVObject;
 class NiNode;
 class QueuedFile;
 
@@ -106,6 +110,15 @@ public:
     // The texture that covers most of the land under the point: the strongest layer when it outweighs
     // the base texture, else the base texture of the quadrant.
     TESLandTexture* Function2aaa70(const NiPoint3& position);  // compared: 0x2aaa70
+
+    // The geometry of the quadrant that a point lies in, or null.
+    NiAVObject* GetGeometryAt(const NiPoint3& position);  // compared: 0x2b0f50
+
+    // Gives the normal of the land under a point; false when the point is not on the land.
+    bool GetNormalAtPosition(const NiPoint3& position, NiPoint3& normal, NiPoint3& faceNormal);  // compared: 0x2b1af0
+
+    // callee at 0x2b1b70, not compared here
+    bool ComputeNormalAtPosition(const LandCoords& coords, NiPoint3& normal, NiPoint3& faceNormal);
 
     // callee at 0x2aeef0, not compared here
     bool GetLandCoords(LandCoords& coords, const NiPoint3& position, std::uint32_t mode);
