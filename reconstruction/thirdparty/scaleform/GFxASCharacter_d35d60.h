@@ -150,7 +150,6 @@ struct EventHandlerTable_d35d60
     EventHandlerEntry_d35d60 entries[1];  // 10
 };
 
-// Event code to handler list hash.
 // A key and a list that are not in a table yet.
 struct EventHandlerRef_d35d60
 {
@@ -160,6 +159,7 @@ struct EventHandlerRef_d35d60
     const EventHandlerList_d35d60* handlers;  // 08
 };
 
+// Event code to handler list hash.
 struct EventHandlerHash_d35d60
 {
     std::int64_t FindIndex_d30130(const EventKey_d35d60& a_key) const;  // callee at 0xd30130, declared only

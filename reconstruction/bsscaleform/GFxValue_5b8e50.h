@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:754 resembles GFxValue::GetMember (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_c_o2.cpp:47 resembles GFxValue::Invoke (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxValue, GFxValue::ValueType, ValueType::kUndefined, ValueType::kBoolean, ValueType::kObject, ValueType::kArray, ValueType::kDisplayObject, ValueType::kTypeMask, GFxValue::ObjectInterface, ObjectInterface::GetMember, ObjectInterface::ObjectRelease, GFxValue::kManagedBit, GFxValue::IsManagedValue, GFxValue::GetType, GFxValue::IsBool, GFxValue::GetBool, GFxValue::IsDisplayObject, GFxValue::IsObject, GFxValue::GetMember, GFxValue::Invoke, GFxValue::unk*, GFxValue::boolean, a_name, a_val, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24)
+// ObjectInterface::Invoke, ObjectInterface::PushBack, ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxValue::PushBack, GFxValue::ClearElements, a_val, a_index, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::object, a_isDisplayObject, a_object: GUESS(low)
 #pragma once
 

@@ -21,7 +21,7 @@ BSFadeNode* TESObjectCELL::Function2db5e0(TESObjectREFR* a_reference, bool a_ins
             const bool objectSpan = HasFlag13();
             fadeNode->Function224ae0(objectSpan ? g_objectFadeSpan207ba40 : static_cast<float>(g_gridsToLoad2079eb0), objectSpan);
             const bool stippled = g_stippleFade20d6cd0 && fadeNode->usesStipple;
-            if ((NeverFades(a_reference->GetObjectReference()) && !stippled) || a_reference->GetObjectReference()->IsHeadingMarker()) {
+            if ((IsTreeLike(a_reference->GetObjectReference()) && !stippled) || a_reference->GetObjectReference()->IsHeadingMarker()) {
                 fadeNode->KeepFullStrength();
             } else if (a_reference->Function2e49c0()) {
                 fadeNode->nodeKind = BSFadeNode::kObjectNodeKind;

@@ -13,12 +13,7 @@ bool ObjectInterface_cf6160::Invoke(void* a_data, GFxValued00200* a_result, cons
 {
     ScriptObjectcf6160* object = static_cast<ScriptObjectcf6160*>(a_data);
     if (a_isDisplayObject) {
-        Charactercf6160* const character = ResolveCharacter(object, movieRoot);
-        if (!character) {
-            return false;
-        }
-        object = &character->scriptObject;
-        // NOTE: original tests this pointer into the character for null, too
+        object = ResolveCharacter(object, movieRoot);
         if (!object) {
             return false;
         }

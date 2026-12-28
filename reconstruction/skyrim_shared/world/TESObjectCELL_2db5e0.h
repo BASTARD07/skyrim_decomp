@@ -8,9 +8,9 @@
 // BSFadeNode::nodeKind, BSFadeNode::kGridNodeKind, BSFadeNode::Function224ae0, a_gridSpan, a_includeObjectFade: GUESS(low); as in the merged gamebryo/nimain/BSFadeNode_224ae0.h
 // gBGSSaveLoadGame, BGSSaveLoadGame, globalFlags: STANDIN GUESS(low); as in the merged skyrim_shared/saveload/BGSSaveLoadGame_618000.h
 // TESObjectREFR, TESBoundObject, FormType: from TESObjectREFR_785fe0.h, labelled there
-// TESObjectCELL::Function2db5e0, TESObjectCELL::HasFlag13, TestBit, TES::GetSkyCell, BSFadeNode::KeepFullStrength, BSFadeNode::MarkTopFadeNode, NeverFades, UpdateFade14e6a30, kObjectNodeKind, kNeverFadesBit, kFlag13, kLoadingBit: GUESS(low)
+// TESObjectCELL::Function2db5e0, TESObjectCELL::HasFlag13, TestBit, TES::GetSkyCell, BSFadeNode::KeepFullStrength, BSFadeNode::MarkTopFadeNode, IsTreeLike, UpdateFade14e6a30, kObjectNodeKind, kTreeLODBit, kFlag13, kLoadingBit: GUESS(low)
 // g_tes32303b8, g_worldSceneGraph3230740, g_objectFadeSpan207ba40, g_gridsToLoad2079eb0, g_stippleFade20d6cd0, g_flag219e5f6: GUESS(low)
-// a_reference, a_instant, a_bits, a_bit, a_node, a_camera, fadeNode, wholeSpan, stippled, unk*, upperBits, usesStipple: GUESS(low)
+// a_reference, a_instant, a_bits, a_bit, a_node, a_camera, fadeNode, objectSpan, skyCell, stippled, unk*, upperBits, usesStipple: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -128,12 +128,12 @@ public:
     bool HasFlag13() const { return TestBit(formFlags, kFlag13); }
 };
 
-constexpr std::uint32_t kNeverFadesBit = 6;  // the flag of a base object that lets it show at any distance
+constexpr std::uint32_t kTreeLODBit = 6;  // the flag of a base object that has a tree as its distant form
 
-// Whether objects of this kind are shown at any distance.
-inline bool NeverFades(const TESBoundObject* a_object)
+// Whether the object is a tree or has a tree as its distant form.
+inline bool IsTreeLike(const TESBoundObject* a_object)
 {
-    return TestBit(a_object->formFlags, kNeverFadesBit) || a_object->formType == FormType::Tree;
+    return TestBit(a_object->formFlags, kTreeLODBit) || a_object->formType == FormType::Tree;
 }
 
 void UpdateFade14e6a30(BSFadeNode* a_node, NiCamera* a_camera, bool a_instant);  // callee at 0x14e6a30

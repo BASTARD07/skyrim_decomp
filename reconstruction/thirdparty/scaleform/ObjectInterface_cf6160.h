@@ -4,9 +4,9 @@
 // ObjectInterface_cf6160: STANDIN GUESS(low); a partial view of GFxValue::ObjectInterface, whose view in ObjectInterface.h knows no movie that values can be made for
 // ObjectInterface_cf6160::Invoke, ObjectInterface_cf6160::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectInterface_cf6160::movieRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptObjectcf6160, ScriptObjectcf6160::GetMember, Charactercf6160, CallFunction, CreateString, scriptObject, unk00: STANDIN GUESS(low)
+// ScriptObjectcf6160, ScriptObjectcf6160::GetMember, Charactercf6160, CharacterBasecf6160, CallFunction, CreateString, unk08: STANDIN GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low)
-// a_data, a_result, a_name, a_arguments, a_count, a_isDisplayObject, a_movieRoot, a_context, a_value, a_function, a_object, a_environment, a_topIndex, a_functionName, a_text, context, length, object, character, environment, function, result, argument, found, called, i: GUESS(low)
+// a_data, a_result, a_name, a_arguments, a_count, a_isDisplayObject, a_movieRoot, a_context, a_value, a_function, a_object, a_environment, a_topIndex, a_functionName, a_text, context, length, object, environment, function, result, argument, found, called, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,13 +33,20 @@ public:
     virtual bool GetMember(GlobalContextd85f20** a_context, const Stringd85f20& a_name, GASValuecf69d0* a_value);  // 0B
 };
 
-// A character on the stage; it holds its object for the scripts.
-struct Charactercf6160
+// What a character on the stage is besides an object for the scripts. Partial view: only the size counts here.
+class CharacterBasecf6160
 {
-    std::uint8_t       unk00[0x98];   // 00
-    ScriptObjectcf6160 scriptObject;  // 98
+public:
+    virtual ~CharacterBasecf6160();  // 00
+
+    std::uint64_t unk08[18];  // 08
 };
-static_assert(offsetof(Charactercf6160, scriptObject) == 0x98, "Charactercf6160::scriptObject offset");
+static_assert(sizeof(CharacterBasecf6160) == 0x98, "CharacterBasecf6160 size");
+
+// A character on the stage; it is an object for the scripts as well.
+class Charactercf6160 : public CharacterBasecf6160, public ScriptObjectcf6160
+{
+};
 
 // Runs a function whose arguments are on the stack, the first one at a_topIndex.
 bool CallFunction(const GASValuecf69d0& a_function, GASValuecf69d0* a_result, ScriptObjectcf6160* a_object, Environmentd85f20* a_environment,

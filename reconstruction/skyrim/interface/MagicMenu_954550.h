@@ -10,7 +10,7 @@
 // ItemList::view, ItemList::root, ItemList::items, MagicMenu::itemCard, ItemCard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ItemList::needsUpdate: GUESS(low); as in MagicItemList_956ef0.h
 // ItemArray, ItemArray::Iterator, ItemArray::Compare, ItemArray::Begin, ItemArray::End, ItemArray::Sort, ItemArray::Partition, ItemArray::SortRange, ItemArray::data, ItemArray::capacity, ItemArray::size: GUESS(low) STANDIN; a partial view of BSTArray
-// ItemList::Clear, ItemList::AddItem, ItemList::Refresh, ItemList::NotifyMovie, MagicMenu::Function9542f0, current, last, pivot, it, a_items, a_index, a_other, a_compare, a_first, a_last: GUESS(low)
+// ItemList::Clear, ItemList::AddItem, ItemList::Refresh, ItemList::NotifyMovie, MagicMenu::Function9542f0, current, pivot, it, a_items, a_index, a_other, a_compare, a_first, a_last: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:112 resembles ItemArray::Iterator::operator* (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b1e50.cpp:108 resembles ItemArray::Iterator::operator++ (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MagicMenu::itemList, a_form, a_text, a_sound, a_queueOnce, g_equipManager31a42f8, g_enabledMember1842800: GUESS(low)
@@ -91,24 +91,29 @@ public:
         Iterator Begin() { return size == 0 ? Iterator() : Iterator(data, 0); }
         Iterator End() { return size == 0 ? Iterator() : Iterator(data, size); }
 
+        // Sorts all entries.
         void Sort(const Compare& a_compare)
         {
             if (size > 1) {
-                const std::uint32_t last = size - 1;
-                if (last > 0) {
-                    const std::uint32_t pivot = Partition(a_compare, 0, last);
-                    if (pivot > 0) {
-                        SortRange(a_compare, 0, pivot - 1);
-                    }
-                    if (pivot < size - 1) {
-                        SortRange(a_compare, pivot + 1, last);
-                    }
-                }
+                SortRange(a_compare, 0, size - 1);
             }
         }
 
         std::uint32_t Partition(const Compare& a_compare, std::uint32_t a_first, std::uint32_t a_last);  // callee at 0x954a20, compared as Function954a20
-        void          SortRange(const Compare& a_compare, std::uint32_t a_first, std::uint32_t a_last);  // callee at 0x954b80, compared as Owner954b80::Function954b80
+
+        // Sorts the entries from a_first to a_last. The image also has this function on its own at 0x954b80, compared as Owner954b80::Function954b80.
+        void SortRange(const Compare& a_compare, std::uint32_t a_first, std::uint32_t a_last)
+        {
+            if (a_first < a_last) {
+                const std::uint32_t pivot = Partition(a_compare, a_first, a_last);
+                if (pivot > 0) {
+                    SortRange(a_compare, a_first, pivot - 1);
+                }
+                if (pivot < size - 1) {
+                    SortRange(a_compare, pivot + 1, a_last);
+                }
+            }
+        }
 
         Item**        data;      // 00
         std::uint32_t capacity;  // 08
