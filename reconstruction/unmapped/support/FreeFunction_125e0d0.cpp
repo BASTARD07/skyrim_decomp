@@ -1,0 +1,19 @@
+// Source exposure: mixed (CrashLogger PDB name for 0xce0980; the pinned image listing and its exception data).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x125e0d0 Function125e0d0
+// Adapted bodies: none
+#include "FreeFunction_125e0d0.h"
+
+// Finds and erases the first entry whose name pointer matches a_entry's name pointer.
+void Function125e0d0(Owner_125e0d0* a_owner, std::shared_ptr<Entry_125e0d0> a_entry)
+{
+    for (auto it = a_owner->entries.begin(); it != a_owner->entries.end(); ++it) {
+        const char* lhs = (*it)->name.c_str();
+        const char* rhs = a_entry->name.c_str();
+        if (lhs == rhs) {
+            a_owner->entries.erase(it);
+            break;
+        }
+    }
+}
