@@ -14,12 +14,14 @@ namespace
     constexpr std::uint32_t kFloatBits = kTypeBits + 32;
     // A number takes one of three lengths, by its size.
     constexpr std::uint32_t kShortLimit = 0x20;
-    constexpr std::uint32_t kMediumLimit = 0x2000;
+    constexpr std::uint32_t kGroupBits = 5;
+    constexpr std::uint32_t kMediumGroups = 0x100;
     constexpr std::uint32_t kShortBits = kTypeBits + 6;
     constexpr std::uint32_t kMediumBits = kShortBits + 9;
     constexpr std::uint32_t kLongBits = kMediumBits + 19;
 
-    // Moves the sign to the lowest bit, so that small negative numbers stay short.
+    // Doubles the number, or its complement when it is negative, so that small negative numbers stay short.
+    // NOTE: original does not put the sign into the lowest bit that this frees.
     inline std::uint32_t ZigZag(std::int32_t a_value)
     {
         if (a_value >= 0) {
@@ -44,7 +46,7 @@ std::uint32_t BSScript::ByteCode::Argument::GetBitStreamSize(std::uint32_t a_loc
             bits = kShortBits;
             if (zigzag >= kShortLimit) {
                 bits = kMediumBits;
-                if ((zigzag & ~(kShortLimit - 1)) >= kMediumLimit) {
+                if ((zigzag >> kGroupBits) >= kMediumGroups) {
                     bits = kLongBits;
                 }
             }

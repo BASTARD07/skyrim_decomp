@@ -7,7 +7,7 @@
 // Argument, Argument::GetBitStreamSize, Argument::GetIntLiteral, Argument::GetLocalVarIndex, Argument::GetMemberVarIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // Type, type, value, cValBuffer, BSBitReader, BSStorage, WritableStringTable, kNone, kIdentifier, kInt, kFloat, kBool, kLocalVar, kMemberVar: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Read, GetIdentifier, a_reader, Write, a_table, a_output, a_out, kTypeBits, kWordBits, kFloatBits, kShortLimit, kMediumLimit, kShortBits, kMediumBits, kLongBits, zigzag, ZigZag, a_value, bits, a_localVarBits, a_memberVarBits: GUESS(low)
+// Read, GetIdentifier, a_reader, Write, a_table, a_output, a_out, kTypeBits, kWordBits, kFloatBits, kShortLimit, kGroupBits, kMediumGroups, kShortBits, kMediumBits, kLongBits, zigzag, ZigZag, a_value, bits, a_localVarBits, a_memberVarBits: GUESS(low)
 // kString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

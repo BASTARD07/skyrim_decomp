@@ -149,6 +149,7 @@ public:
     {
         std::uint32_t                       filter = 0;
         const HavokCollidable_404540* const collidable = GetCollidable();
+        // NOTE: original also tests the body itself, although a collidable is only there with a body.
         if (referencedObject && collidable) {
             filter = collidable->filterInfo;
         }
