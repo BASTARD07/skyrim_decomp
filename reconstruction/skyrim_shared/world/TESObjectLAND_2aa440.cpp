@@ -1,13 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing).
 // Code origin: adapted from the sibling decompilation and written from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0x2aa440 TESObjectLAND::Function2aa440
 // CI hash: 0x2aa440 ?Function2aa440@TESObjectLAND@@QEAAXPEAPEAV1@_NPEA_N@Z
-// cellX, cellY, cell: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_d_o2.cpp:134 (CC0-1.0)
 // Adapted bodies: TESObjectLAND::Function2aa440, from src/f4staging/f4blk_140390000_d_o2.cpp (0x14039d150) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-#include "skyrim/controls/TESDataHandler_1bbc80.h"
+#include "TESObjectLAND_2aa440.h"
 
 // Fills a_lands with the land of the eight neighbouring cells. A neighbour whose land has no loaded data counts as missing, unless
 // the caller asks for loading and gives the list of flags in which the loaded ones are marked.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function635bb0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp

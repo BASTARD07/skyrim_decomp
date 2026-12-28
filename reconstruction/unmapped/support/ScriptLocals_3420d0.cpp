@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/BSSimpleList.h and bscore/MemoryManager.h, labelled there; EXE_RTTI class names of the pinned image; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ScriptLocals_3420d0::CopyActionList.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

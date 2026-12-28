@@ -24,13 +24,16 @@
 template <class T>
 struct SharedUses_4d5d20
 {
+    // Takes one more use.
     static void Acquire(T* apObject)
     {
+        // other threads count too, so the step must be atomic
         _InterlockedIncrement(&apObject->uiRefCount);
     }
     // Gives one use back and deletes the object after the last one.
     static void Release(T* apObject)
     {
+        // only the thread that gives the last use back may delete
         if (_InterlockedExchangeAdd(&apObject->uiRefCount, -1) - 1 == 0) {
             delete apObject;
         }
@@ -41,14 +44,14 @@ template <class T>
 using SharedPointer_4d5d20 = BSTSmartPointer<T, SharedUses_4d5d20>;
 
 // The object an obstacle belongs to, up to its number.
-// pad00, uiFormID: GUESS(low)
+// ObstacleRef_4d5d20::pad00, uiFormID: GUESS(low)
 struct ObstacleRef_4d5d20
 {
     char pad00[0x10];
     std::uint32_t uiFormID;
 };
 
-// pad00, pReference: GUESS(low)
+// BSNavmeshObstacleData_4d5d20::pad00, pReference: GUESS(low)
 struct BSNavmeshObstacleData_4d5d20
 {
     char pad00[0x10];
@@ -56,7 +59,7 @@ struct BSNavmeshObstacleData_4d5d20
 };
 
 // A door as the path finder sees it.
-// uiRefCount: GUESS(low)
+// BSPathingDoor_4d5d20::uiRefCount: GUESS(low)
 class BSPathingDoor_4d5d20
 {
   public:
@@ -68,7 +71,7 @@ class BSPathingDoor_4d5d20
 typedef int (*CompareOperations_4d5d20)(const void* aLeft, const void* aRight);
 
 // One entry of the two lists of changes that a task collects.
-// pInfo, uiUnknown08, uiUnknown10: GUESS(low)
+// NavMeshCut_4d5d20::pInfo, uiUnknown08, NavMeshCut_4d5d20::uiUnknown10: GUESS(low)
 struct NavMeshCut_4d5d20
 {
     class BSNavmeshInfo_4d5d20* pInfo;
@@ -77,7 +80,7 @@ struct NavMeshCut_4d5d20
 };
 
 // The navigation data of a mesh.
-// uiRefCount, arObstacle, arCuts, arDoor, aiDoorID: GUESS(low)
+// BSNavmesh_4d5d20::uiRefCount, arObstacle, arCuts, arDoor, aiDoorID: GUESS(low)
 class BSNavmesh_4d5d20
 {
   public:
@@ -90,7 +93,7 @@ class BSNavmesh_4d5d20
 };
 
 // The part of a mesh that comes before the navigation data.
-// pad00: GUESS(low)
+// NavMeshBase_4d5d20::pad00: GUESS(low)
 class NavMeshBase_4d5d20
 {
   public:
@@ -131,7 +134,7 @@ class Pathing_4d5d20
 };
 
 // One change that was asked for.
-// spObstacle, eType, eResult, uiUnknown10: GUESS(low)
+// spObstacle, eType, eResult, ObstacleTaskNavMeshOperation_4d5d20::uiUnknown10: GUESS(low)
 struct ObstacleTaskNavMeshOperation_4d5d20
 {
     NiPointer<BSNavmeshObstacleData_4d5d20> spObstacle;
@@ -176,7 +179,7 @@ class Task_4d5d20
 };
 
 // A batch of obstacle changes for one navigation mesh.
-// pInfo, spSrcMesh, spNewNavMesh, Operations, Cuts58, Cuts70: GUESS(low)
+// ObstacleTaskData_4d5d20::pInfo, spSrcMesh, spNewNavMesh, Operations, Cuts58, Cuts70: GUESS(low)
 class ObstacleTaskData_4d5d20 : public Task_4d5d20
 {
   public:
