@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image and cited public declarations; CommonLibSSE-NG declarations; sibling source).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf7f300 NiLookAtController::Functionf7f300
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
