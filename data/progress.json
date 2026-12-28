@@ -121198,7 +121198,9 @@
 {"id":"sse-steam-1-7-104-0x340f00","build_id":"sse-steam-1-7-104","rva":3411712,"size":1457,"status":"matched","name":"TESLoadScreen::Function340f00","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x340f00.json","report":"reports/sse-steam-1-7-104/0x340f00.json"},
 {"id":"sse-steam-1-7-104-0x3945f0","build_id":"sse-steam-1-7-104","rva":3753456,"size":1613,"status":"matched","name":"BGSNote::Function3945f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3945f0.json","report":"reports/sse-steam-1-7-104/0x3945f0.json"},
 {"id":"sse-steam-1-7-104-0x396cc0","build_id":"sse-steam-1-7-104","rva":3763392,"size":1433,"status":"matched","name":"BGSPerk::Function396cc0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x396cc0.json","report":"reports/sse-steam-1-7-104/0x396cc0.json"},
-{"id":"sse-steam-1-7-104-0x39e0a0","build_id":"sse-steam-1-7-104","rva":3793056,"size":1379,"status":"matched","name":"BGSRagdoll::Function39e0a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x39e0a0.json","report":"reports/sse-steam-1-7-104/0x39e0a0.json"}
+{"id":"sse-steam-1-7-104-0x39e0a0","build_id":"sse-steam-1-7-104","rva":3793056,"size":1379,"status":"matched","name":"BGSRagdoll::Function39e0a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x39e0a0.json","report":"reports/sse-steam-1-7-104/0x39e0a0.json"},
+{"id":"sse-steam-1-7-104-0x148530","build_id":"sse-steam-1-7-104","rva":1344816,"size":286,"status":"matched","name":"Effect::Function148530","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x148530.json","report":"reports/sse-steam-1-7-104/0x148530.json"},
+{"id":"sse-steam-1-7-104-0x431310","build_id":"sse-steam-1-7-104","rva":4395792,"size":222,"status":"matched","name":"BSFaceGenKeyframeMultiple::Function431310","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x431310.json","report":"reports/sse-steam-1-7-104/0x431310.json"}
   ],
   "milestones": [
     {
@@ -121240,7 +121242,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T18:35:06Z",
+  "updated_at": "2026-12-28T18:40:09Z",
   "work_items": [
     {
       "id": "pin-target",
