@@ -5,6 +5,7 @@
 // BSResource, EntryDBBase, Entry, StreamPtr, ErrorCode, LoadEntry, LoadArgs, ReleaseQueueCount, Traits152e60, Traits42e280, OpenStream: from EntryDBBase_20bd20.h and EntryDBBase_152e60.h, labelled there
 // Traits, GetStream, DoGetName, rootLocation, data, userData, value, kNone, kNotExist, kStateOpening: from EntryDBBase_20bd20.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// EntryDB_246390, ReleaseEntries: from EntryDB_246390.cpp, labelled there
 // Create: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, which the merged bsmain/BSModelDB_fc86e0.h gives to the function of the model database
 // CreateResource, result, stream, streamName, a_entry, a_name, a_args, a_state, a_stream, a_data, a_userData: GUESS(low) STANDIN
 #pragma once
