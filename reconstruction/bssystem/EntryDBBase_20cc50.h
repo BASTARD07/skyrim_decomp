@@ -30,7 +30,7 @@ namespace BSResource
             const long state = current & EntryT::kStateMask;
             if (current == (EntryT::kStateNew | 1)) {
                 // Nobody has asked for this entry before.
-                TryExchange(a_entry->stream, a_entry->stream, opened);
+                TryExchange(a_entry->stream, a_entry->stream.ptr, opened);
                 if (opened) {
                     // Another thread may have changed the state since it was read.
                     current = _InterlockedCompareExchange(&a_entry->ctrl, EntryT::kStateLoading | 1, EntryT::kStateNew | 1);
@@ -57,7 +57,7 @@ namespace BSResource
                 current = a_entry->ctrl;
             } else if (state == EntryT::kStateReleased) {
                 // The stream is kept, so the entry can be loaded again.
-                TryExchange(a_entry->stream, a_entry->stream, opened);
+                TryExchange(a_entry->stream, a_entry->stream.ptr, opened);
                 if (!opened) {
                     result = ErrorCode::kNotExist;
                     break;
