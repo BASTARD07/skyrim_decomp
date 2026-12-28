@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FreeFunction_c38e60, volume, firstMoments, secondMoments, productMoments: from bshavok/FreeFunction_c38e60.h, labelled there
-// ComputeTensor_c39890, a_totals, a_mass, a_density, a_center, a_inertia: GUESS(low); the declaration of FreeFunction_c38e60.h, whose caller needs it
+// ComputeTensor_c39890: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the body
+// a_totals, a_mass, a_density, a_center, a_inertia: GUESS(low); the parameters as FreeFunction_c38e60.h declares them for its caller
 // Adapted bodies: none in this file; ComputeTensor_c39890 in the .cpp follows the sibling source named there
 #pragma once
 

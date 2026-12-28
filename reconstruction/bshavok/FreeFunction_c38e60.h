@@ -2,7 +2,8 @@
 // Source exposure: mixed (the pinned image listing and, through shared headers, community declarations, CrashLogger names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // FreeFunction_c38e60, unk00, volume, firstMoments, secondMoments, productMoments, unk8C: GUESS(low) STANDIN
-// BoundingBox, a_box, a_center, AccumulateCentered, a_totals, offset, tensor, Accumulate_c3a380, ComputeTensor_c39890, a_density, a_inertia, ComputeInertia_c38e60, a_cloud, a_mass, a_out, center, halfExtents, box, totals, axis, minimum, other, value: GUESS(low)
+// BoundingBox, a_box, a_center, AccumulateCentered, a_totals, offset, tensor, Accumulate_c3a380, a_density, a_inertia, ComputeInertia_c38e60, a_cloud, a_mass, a_out, center, halfExtents, box, totals, axis, minimum, other, value: GUESS(low)
+// ComputeTensor_c39890: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the body, which stands in FreeFunction_c39890.cpp
 // g_signBits1864da0, VertexCloud, hkpMassProperties, ComputeExtents, ComputeBoxVolume, hkVector4: declared and labelled in the included headers
 #pragma once
 
