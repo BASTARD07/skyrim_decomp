@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through leaves/VectorTransforms.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0, ComputeQuat, FindClosest, Normalize, bones, a_pose, a_outQuat, a_outError, Functionaa4730, a_rotation, a_basis: GUESS(low)
+// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0, ComputeQuat, FindClosest, Normalize, bones, a_pose, a_outQuat, a_outError, Functionaa4730, a_rotation, a_basis, a_quat, quat, unk10, unk00, unk08, unk0C, data, count, sub: GUESS(low)
 // hkVector4, quad, hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TransformData, TransformData::Basis: from leaves/VectorTransforms.h, labelled there
+// TransformData, TransformData::Basis, x, y, z: from leaves/VectorTransforms.h, labelled there
 #pragma once
 
 #include <cstdint>

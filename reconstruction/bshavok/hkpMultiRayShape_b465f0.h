@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiRayShape: EXE_RTTI
-// g_class32624f0, Ray, start, end, RayArray, kNotOwned, CalcContentStatistics, rays, distance, g_raysName: GUESS(low); offsets and sizes are from the listing
+// g_class32624f0, Ray, start, end, RayArray, kNotOwned, CalcContentStatistics, rays, distance, g_raysName, a_rays, a_count, a_distance: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>

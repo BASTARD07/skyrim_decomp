@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkArrayOps.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkArrayOps.h, the sources named there; bshavok/VectorLanes_aa2540.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
@@ -6,6 +6,7 @@
 // CI hash: 0xba1790 ?AddUprightSurface@@YA_NMAEBUhkVector4@@HAEAU?$hkArray@UhkpSurfaceConstraintInfo@@@@@Z
 // Adapted bodies: none
 // cosine, added: GUESS(low)
+// VectorLanes, Dot3, Normalized3: from bshavok/VectorLanes_aa2540.h, labelled there
 #include "FreeFunction_ba1790.h"
 #include "VectorLanes_aa2540.h"
 

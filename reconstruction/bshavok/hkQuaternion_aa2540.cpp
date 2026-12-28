@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; bshavok/VectorLanes_aa2540.h, labelled there; through hkQuaternion_ad7100.h and hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
@@ -6,10 +6,9 @@
 // CI hash: 0xaa2540 ?SetPartOfTurn@hkQuaternion@@QEAAXMAEBUhkVector4@@0@Z
 // Adapted bodies: none
 // cosine, squared, w, scale, turn: GUESS(low)
+// VectorLanes, CrossProduct, Dot3, Normalized4: from bshavok/VectorLanes_aa2540.h, labelled there
 #include "hkQuaternion_aa2540.h"
 #include "VectorLanes_aa2540.h"
-
-extern const hkVector4 g_vector19ba510;  // no turn: zero in the first three lanes, one in the last
 
 // The turn that takes one direction a part of the way to another one. Both have length one.
 void hkQuaternion::SetPartOfTurn(float a_part, const hkVector4& a_from, const hkVector4& a_to)

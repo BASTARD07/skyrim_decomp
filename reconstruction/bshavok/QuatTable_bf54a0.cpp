@@ -1,12 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; bshavok/VectorLanes_aa2540.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // 0xbf54a0 QuatTable_bf54a0::FindClosest
 // 0xbf57d0 QuatTable_bf54a0::ComputeQuat
+// CI hash: 0xbf54a0 ?FindClosest@QuatTable_bf54a0@@QEAAHPEBUhkQsTransform@@PEAM@Z
 // CI hash: 0xbf57d0 ?ComputeQuat@QuatTable_bf54a0@@QEAAXPEBUhkQsTransform@@PEAT__m128@@@Z
 // Adapted bodies: none
-// first, second, third, along, across, normal, axes, rotation: GUESS(low)
+// first, second, third, along, across, normal, axes, rotation, query, bestIndex, i, prod, shuf1, sum1, shuf2, dotVec, dot, err: GUESS(low)
+// VectorLanes, Normalized3, CrossProduct: from bshavok/VectorLanes_aa2540.h, labelled there
 #include "QuatTable_bf54a0.h"
 #include "VectorLanes_aa2540.h"
 

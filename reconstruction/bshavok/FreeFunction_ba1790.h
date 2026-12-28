@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkVector4, quad, hkpSurfaceConstraintInfo, plane, velocity, staticFriction, extraUpStaticFriction, extraDownStaticFriction, dynamicFriction, priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddUprightSurface: GUESS(low)
+// AddUprightSurface, a_other, a_limit, a_up, a_index, a_surfaces: GUESS(low)
+// hkArrayOps, ReserveOne: from bshavok/hkArrayOps.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -12,7 +13,7 @@
 #include "hkArrayOps.h"
 
 // Four floats in one register. The merged views of hkVector4 hand the vector back from an assignment; here an assignment gives nothing back.
-struct alignas(16) hkVector4
+struct hkVector4
 {
     hkVector4() {}
     hkVector4(const hkVector4& a_other) : quad(a_other.quad) {}
