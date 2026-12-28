@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "388b403f54489a553ce219f4fa83a9b09337f264993f3863ec562b46f6380ec1",
+        "object_sha256": "23112130156ba3ca62182668efdc314c7fa459b8832283b6030242b63a0ff03b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bssystem/EntryDBBase_20bd20.h",
           "reconstruction/bssystem/REntryCache_20c710.cpp",
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "23abf6bcfdc629127bbcc3a33ad7d9d3ed7bc11c",
+    "base_sha": "ec216bcc9f5253487629ef70741625299f202837",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "defdce67fa374777ba261f2ee66e065e1382b537",
+    "head_sha": "c4302ae00adea079a5287aa0d36f84d627854922",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52201881699,
+    "run_id": 52248244185,
     "rva": "0x2471b0",
     "schema": 2,
-    "source_sha256": "b7a5e4b902e1c02c344cac464f663d2e774878256fad679d820ebaea74f9c24b",
+    "source_sha256": "4b6f1fd1f8f0a6f187a86c0f31f6ba494be75feaf656d644a03f7009a5e4f90b",
     "status": "pass",
     "symbols": [
       "?Rehash@?$REntryCache@UTraits245760@@@BSResource@@QEAAXXZ"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "dec22773d2bb70cabfe98eff3fe8606259e44b61e43276ef23baf28f8b2f012a",
           "code_sections": 2,
-          "object_sha256": "388b403f54489a553ce219f4fa83a9b09337f264993f3863ec562b46f6380ec1"
+          "object_sha256": "23112130156ba3ca62182668efdc314c7fa459b8832283b6030242b63a0ff03b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/REntryCache_20c710.cpp",
-          "source_revision": "b7a5e4b902e1c02c344cac464f663d2e774878256fad679d820ebaea74f9c24b"
+          "source_revision": "4b6f1fd1f8f0a6f187a86c0f31f6ba494be75feaf656d644a03f7009a5e4f90b"
         },
         "symbol_map_sha256": "2a468c491d129c97df5ac63d9537a2499fad2409993fd10810e8caede7c05ba4",
         "target": {
@@ -204,9 +205,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/REntryCache_20c710.cpp",
-    "digest": "b7a5e4b902e1c02c344cac464f663d2e774878256fad679d820ebaea74f9c24b",
+    "digest": "4b6f1fd1f8f0a6f187a86c0f31f6ba494be75feaf656d644a03f7009a5e4f90b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bssystem/EntryDBBase_20bd20.h",
       "reconstruction/bssystem/REntryCache_20c710.cpp",
