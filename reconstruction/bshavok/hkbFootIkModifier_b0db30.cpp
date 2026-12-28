@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkbFootIkModifier_b0db30.h, PoseContext_ad4a90.h and RotationMath_ad6d00.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkbFootIkModifier_b0db30.h, PoseContext_ad4a90.h and RotationMath_ad6d00.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json

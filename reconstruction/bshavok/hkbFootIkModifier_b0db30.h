@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkQuaternion_ad7100.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkQuaternion_ad7100.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier_b0db30: EXE_RTTI STANDIN; hkbFootIkModifier as far as these functions need it; the merged classes of that name stand on other headers
