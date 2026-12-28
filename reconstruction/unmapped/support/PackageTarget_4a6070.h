@@ -1,21 +1,20 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: GetDescription and three small bodies are adapted from the sibling decompilation; the declarations are as labelled below.
-// Adapted bodies: PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject and PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Code origin: GetDescription and three small bodies are adapted from the sibling decompilation and the string's three members from the community header; the declarations are as labelled below.
+// Adapted bodies: PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject and PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0; LocalBSString::LocalBSString, LocalBSString::~LocalBSString and LocalBSString::c_str, after BSStringT of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h, MIT.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:328
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:374
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view; declared again because the merged views of the class have none of its functions used here
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSString, Function127190, Set, _data, _size, _capacity, Package, TESForm, TESPackage, GetFormType, GetFormEditorID, parentCell, BGSBaseAlias, GetAlias, FormType, ownerQuest, ObjectRefHandlePtr, MemoryManager, Instance, Deallocate: from unmapped/support/PackageLocation_4a48c0.h, labelled there
 // ObjectRefHandle, kNullHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
-// LocalBSString: STANDIN GUESS(low); BSString has this constructor, destructor and c_str in the community header, but the merged class is declared without them and other merged units make arrays of it, so they stand in a class of their own here
+// LocalBSString, LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSStringT of the community header under a name of its own, because the merged class is declared without these three and other merged units make arrays of it
 // operator delete[], a_block: GUESS(low); the array delete that the string uses, as in bscore/BSString.h
 // a_description, a_parent, g_packageObjectTypeNames, g_interruptTargetNames: GUESS(low)
 // reference, valueText, formID, countText, aliasName, alias: GUESS(low)
 // 0x4a6070 PackageTarget::GetDescription
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LocalBSString::LocalBSString, LocalBSString::~LocalBSString, LocalBSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); after the BSStringT of the community header
 // kText_17e3854, kText_17f6b9c, kText_18c5708, kText_18d6248, kText_18d6260, kText_18d64b8, kText_18d64c8, kText_18d64d8, kText_18d64e0, kText_18d64f0, kText_18d6500, kText_18d6510, kText_18d6528: GUESS(low); named after their place in the image
 #pragma once
 

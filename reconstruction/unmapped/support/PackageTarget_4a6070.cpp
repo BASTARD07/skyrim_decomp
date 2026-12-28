@@ -1,11 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the included unmapped/support/PackageLocation_4a48c0.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: GetDescription and three small bodies are adapted from the sibling decompilation; the declarations are as labelled below.
+// Code origin: GetDescription and three small bodies are adapted from the sibling decompilation and the string's three members from the community header; the declarations are as labelled below.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4a6070 PackageTarget::GetDescription
 // CI hash: 0x4a6070 ?GetDescription@PackageTarget@@QEAAXAEAVBSString@@PEAVTESForm@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:374
-// Adapted bodies: PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject and PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: PackageTarget::GetDescription, PackageTarget::GetTargReference, PackageTarget::GetTargObject and PackageTarget::GetTargObjectType, from src/f4global/f4g_140729bc0.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0; LocalBSString::LocalBSString, LocalBSString::~LocalBSString and LocalBSString::c_str, after BSStringT of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h, MIT.
 #include "PackageTarget_4a6070.h"
 
 // Writes a short text about this target for the editor and the console.

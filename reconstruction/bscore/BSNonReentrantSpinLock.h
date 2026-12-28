@@ -5,6 +5,7 @@
 // Community source: BSNonReentrantSpinLock::Lock and BSNonReentrantSpinLock::Unlock resemble powerof3/CommonLibSSE@654e55f src/RE/B/BSAtomic.cpp:12 and :20 (found by the origin check after drafting; that file was not opened; nothing was adapted from it; GPL-3.0)
 // Adapted bodies: none
 // a_milliseconds: GUESS(low)
+// BSNonReentrantSpinLock::TryLock: GUESS(low); the sibling has the name on its other lock class, not on this one
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling waits longer after many tries and frees the word in another way
 #pragma once
 
@@ -24,6 +25,16 @@ public:
             Sleep(0);
         }
         _mm_mfence();  // full fence after taking the word
+    }
+
+    // Takes the word if it is free.
+    bool TryLock()
+    {
+        const bool taken = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;  // take the free word atomically
+        if (taken) {
+            _mm_mfence();  // full fence after taking the word
+        }
+        return taken;
     }
 
     // Frees the word.

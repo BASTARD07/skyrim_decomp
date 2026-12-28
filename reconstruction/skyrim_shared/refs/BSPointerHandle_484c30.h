@@ -1,23 +1,24 @@
 // Source exposure: mixed (community declarations; the FNV sibling; the Fallout 3 sibling; the FO4 sibling; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; taken from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/HandleManager18ff80.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, declared again because the counted base that header brings writes its release in another way
+// NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::reset, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPointer, NiPointer::get, BSPointerHandle, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, declared again because the counted base that header brings writes its release in another way
 // BSHandleRefObject: declared and labelled in unmapped/support/BSHandleRefObject_194050.h, whose release is written as in the community source: the count after an atomic decrement
 // NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: STANDIN GUESS(low)
-// BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
+// BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // HandleManager17ebe0: STANDIN GUESS(low); the image looks some handles up through 0x17ebe0, a second copy of the lookup; the merged units skyrim_shared/pathfinding/Pathing_4d7130.h and skyrim/ai/HandleOwner71fc90_71fc90.h use the same name
 // HandleManager17ebe0::GetSmartPointer: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type: STANDIN GUESS(low); from skyrim_shared/refs/HandleManager18ff80.h, which comes with the other counted base
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a40000_o2.cpp:2915 resembles NiPointer::operator= (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles HandleManager17ebe0::GetSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a40000_o2.cpp:2915 resembles NiPointer::operator= (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles HandleManager17ebe0::GetSmartPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -45,7 +46,6 @@ public:
     NiPointer() : ptr(nullptr) {}
 
     // Holds an object that the caller has as a plain pointer.
-    // NiPointer::NiPointer, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     explicit NiPointer(T* a_rhs) : ptr(a_rhs)
     {
         if (a_rhs) {
@@ -53,6 +53,7 @@ public:
         }
     }
 
+    // Drops the reference that the pointer holds.
     ~NiPointer()
     {
         if (ptr) {
@@ -60,6 +61,7 @@ public:
         }
     }
 
+    // Holds the given object in place of the old one.
     NiPointer& operator=(T* a_rhs)
     {
         T* const old = ptr;
@@ -75,6 +77,7 @@ public:
         return *this;
     }
 
+    // Holds the object of the other pointer in place of the old one.
     NiPointer& operator=(const NiPointer& a_rhs)
     {
         if (ptr != a_rhs.ptr) {
@@ -90,6 +93,7 @@ public:
         return *this;
     }
 
+    // Drops the reference and holds nothing.
     void reset()
     {
         T* const old = ptr;
@@ -99,6 +103,7 @@ public:
         }
     }
 
+    // Returns the held object; the two operators below serve calls through the pointer and tests.
     T* get() const { return ptr; }
     T* operator->() const { return ptr; }
     explicit operator bool() const { return ptr != nullptr; }

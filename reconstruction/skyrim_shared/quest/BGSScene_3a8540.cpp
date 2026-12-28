@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
+// Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, bscore/BSNonReentrantSpinLock.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none known
@@ -48,7 +48,7 @@ void BGSScene::Function3a8540()
         return;
     }
     if (first->GetCurrentScene() || second->GetCurrentScene()) {
-        // NOTE: original asks for the delay a second time here, although the test above has just answered it
+        // NOTE: original tests the delay again after asking both actors for their scene, though the test above found it run out
         if (g_sceneFloat > 0.0f) {
             return;
         }
@@ -56,16 +56,16 @@ void BGSScene::Function3a8540()
         Obj1b5300::Function1b5300(kText_18594f8, first->GetFormEditorID(), second->GetFormEditorID());
         return;
     }
-    if (!first->TryLock()) {
+    if (!first->lock280.TryLock()) {
         return;
     }
     // both aliases may hold the same actor, whose lock is taken once
     bool secondLocked = first == second;
     if (!secondLocked) {
-        secondLocked = second->TryLock();
+        secondLocked = second->lock280.TryLock();
     }
     if (!secondLocked) {
-        first->Unlock();
+        first->lock280.Unlock();
         return;
     }
     if (first->currentProcess && second->currentProcess &&
@@ -82,7 +82,7 @@ void BGSScene::Function3a8540()
         SetSceneActive(false);
     }
     if (first != second) {
-        second->Unlock();
+        second->lock280.Unlock();
     }
-    first->Unlock();
+    first->lock280.Unlock();
 }
