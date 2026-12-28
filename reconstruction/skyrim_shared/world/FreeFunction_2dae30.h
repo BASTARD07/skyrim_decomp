@@ -5,7 +5,7 @@
 // AddReferencesToFormGroups, AddToFormGroups, reference, a_cell, add, it, last: GUESS(low)
 // FormGroups296650, Add, a_reference: GUESS(low); as in the merged unmapped/support/FormGroups296650_296650.h
 // TESObjectCELL, EnterReferenceListLock, ExitReferenceListLock, references, entries: from skyrim_shared/world/TESObjectCELL_2db380.h, labelled there
-// g_loadedReferences31a5730: GUESS(low); the merged skyrim/ai/ActorProcess_6f5820.h gives this object the type BGSLoadedReferenceCollection
+// g_loadedReferences31a5730: GUESS(low); declared with FormGroups296650, the class whose Add is called on it. The merged skyrim/ai/ActorProcess_6f5820.h declares the same object as BGSLoadedReferenceCollection, a class without that function
 #pragma once
 
 #include "TESObjectCELL_2db380.h"

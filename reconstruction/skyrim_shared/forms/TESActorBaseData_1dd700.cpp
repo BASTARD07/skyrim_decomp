@@ -6,7 +6,7 @@
 // 0x1dd700 TESActorBaseData::AddFaction
 // CI hash: 0x1dd700 ?AddFaction@TESActorBaseData@@QEAAXPEAVTESFaction@@C@Z
 // Adapted bodies: AppendFaction adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the included header.
-// kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, actor (local names): GUESS(low)
+// kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, base (local names): GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 #include "TESActorBaseData_1dd700.h"
 
@@ -41,8 +41,10 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
         if (!found) {
             AppendFaction(factions, FACTION_RANK(a_faction, a_rank));
         }
-        if (auto* actor = static_cast<TESActorBase*>(this)) {
-            actor->AddChange(kChangeFactions);
+        // NOTE: the owner is tested although it cannot be null here; the match needs the test.
+        TESActorBase* base = static_cast<TESActorBase*>(this);
+        if (base) {
+            base->AddChange(kChangeFactions);
         }
     }
 }

@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community declarations; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; bscore/BSTScatterTable.h, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
-// Adapted bodies: HashKey, StolenItemValueTable::Find and StolenItemValueTable::SetAt, from skyrim_shared/actors/PlayerCharacter_758e70.h; the four Get and Set helpers, from PlayerCharacter_759680.cpp, PlayerCharacter_759720.cpp and PlayerCharacter_7598e0.cpp in the same folder
+// Adapted bodies: the HashKey for a faction, StolenItemValueTable::Find and StolenItemValueTable::SetAt, from skyrim_shared/actors/PlayerCharacter_758e70.h; the four Get and Set helpers, from PlayerCharacter_759680.cpp, PlayerCharacter_759720.cpp and PlayerCharacter_7598e0.cpp in the same folder
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter_7597d0: EXE_RTTI STANDIN; PlayerCharacter with only the table of stolen values
 // TESFaction, StolenItemValueStruct, unwitnessed, witnessed, stolenItemValueMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_crc, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
 // GetUnwitnessedStolenValue, GetWitnessedStolenValue, SetUnwitnessedStolenValue, SetWitnessedStolenValue, stolen: GUESS(low)
-// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, Key, Value, pNext, pTable, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, Key, Value, pNext, pTable, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
 #include <cstddef>
