@@ -3,6 +3,7 @@
 // Adapted bodies: PropagateRoomVisibility, PortalViableEdgeMask from the project draft at 7fb18d0f, drafts/sse-steam-1-7-104/15100b0.cpp (MIT); container/scope helpers credited in ShadowSceneNode_15100b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x15100b0 ShadowSceneNode::PropagateRoomVisibility
+// CI hash: 0x15100b0 ?PropagateRoomVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundRoom@@PEAVBSCullingProcess@@PEAVNiFrustumPlanes@@_N3@Z
 // Labels: v2
 // PropagateRoomVisibility: CRASHLOGGER_PDB(59818@2026.10.24)
 // PortalViableEdgeMask, accumulated: GUESS(low)
