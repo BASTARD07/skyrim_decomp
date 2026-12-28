@@ -36,7 +36,7 @@
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot, CombatState::Function856ce0, CombatState::Function856df0, CombatInventory::Function8c3d10: GUESS(low)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot, CombatState::Function856ce0, CombatState::Function856df0, CombatState::Function8b3ea0, CombatInventory::Function8c3d10: GUESS(low)
 // CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
 // CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged, CombatController::CheckCombatArea: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorEquipContext::Function88ccf0, Function88cde0, Function88ce80, Function55fc90: GUESS(low)
@@ -100,6 +100,7 @@ public:
     bool BoostConfidence();  // callee at 0x856a80
     bool Function856ce0() const;  // callee at 0x856ce0
     bool Function856df0() const;  // callee at 0x856df0
+    bool Function8b3ea0() const;  // callee at 0x8b3ea0
 };
 
 class CombatInventory

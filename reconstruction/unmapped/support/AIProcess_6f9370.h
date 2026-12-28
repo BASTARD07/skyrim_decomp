@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSSpinLock.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSSpinLock.h, bscore/OwningArray5b6ed0.h, bscore/Pair734e10.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
@@ -10,6 +10,10 @@
 // AIProcess::SetEquippedHandItem, AIProcess::SetEquippedHandItemEntry, AIProcess::SetupSpecialIdle, AITimer::LoadGame, AITimeStamp::LoadGame, BGSLoadGameBuffer::LoadDataEndian, ExtraDataList::GetInventoryChanges, reservationSlot, avoidWaitTimer, allowRotation, hourLastProcessed, dateLastProcessed, WeaponAnimationLoadedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::LoadGame (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::LoadGame (name only): CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); used with the author's permission as reported by the maintainer; as in the merged units skyrim/ai/ActorProcess.cpp and skyrim/ai/ActorProcess_6e9330.cpp
+// TESForm::GetEquippedItemTypeId: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::Function6f2c20, arg2, AnimationSetEntry::objects, leftWeaponType, rightWeaponType, unk1FC: GUESS(low)
+// ObjectArray734e10: GUESS(low); declared in the included bscore/Pair734e10.h
 // PathingStreamLoadGame: EXE_RTTI
 // HeapObject::operator new, NiPoint3::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of AIProcess, labelled the same in the merged skyrim_shared/refs/TESObjectREFR_2e0660.h
@@ -47,6 +51,7 @@
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSSpinLock.h"
 #include "bscore/OwningArray5b6ed0.h"
+#include "bscore/Pair734e10.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/AutoMemContext.h"
@@ -154,6 +159,7 @@ class TESForm : public HeapObject
 public:
     virtual ~TESForm();
     static TESForm* LookupByID(std::uint32_t formID);  // external: 0x1e5860
+    static std::uint16_t GetEquippedItemTypeId(TESForm* item);  // callee at 0x1d74a0
     // The form with that id as the wanted class, or nothing.
     template <class T>
     static T* LookupByID(std::uint32_t formID)
@@ -681,10 +687,11 @@ template <>
 bool HeapArray<KnowledgeEntry>::SetSize(std::uint32_t a_size);  // callee at 0x71fb50
 
 
+// One animation set of an actor.
 struct AnimationSetEntry
 {
-    void*        object;       // 00
-    std::uint8_t unk08[0x18];  // 08
+    void*             object;   // 00, the request while the set is loading
+    ObjectArray734e10 objects;  // 08, what was loaded
 };
 class AIProcess;
 
@@ -857,7 +864,9 @@ struct MiddleHighProcessData
     std::uint8_t unk1D0[0x18];  // 1D0
     BSSpinLock animationSetLock;  // 1E8
     BSTSmartPointer<IAnimationSetCallbackFunctor> weaponSetCallback;  // 1F0
-    std::uint8_t unk1F8[0x8];  // 1F8
+    std::uint16_t leftWeaponType;  // 1F8, the types the weapon set was loaded for
+    std::uint16_t rightWeaponType;  // 1FA
+    std::uint8_t unk1FC[0x4];  // 1FC
     std::uint32_t unk200;  // 200
     std::uint8_t unk204[0x4];  // 204
     ObjectRefHandle occupiedFurniture;  // 208
@@ -1095,6 +1104,9 @@ public:
     // Reads the state of the process back from a saved game.
     // The CrashLogger PDB knows only the name of it; its entry has no parameters.
     void LoadGame(Actor& actor, BGSLoadFormBuffer* buffer);  // compared: 0x6f9370
+    bool Function6f2c20(Actor* actor, bool arg2);  // compared: 0x6f2c20
+    TESForm* GetEquippedLeftHand() const;  // callee at 0x6eb4a0
+    TESForm* GetEquippedRightHand() const;  // callee at 0x6eb4b0
     void AddEquippedObject6eb1a0(TESForm* object, BGSEquipSlot* slot);  // external: 0x6eb1a0
     bool SetEquippedHandItemEntry(InventoryEntryData* entry, bool inLeftHand);  // external: 0x720ba0
     void SetEquippedHandItem(InventoryEntryData* entry, bool leftHand, NiAVObject* model);  // external: 0x720740

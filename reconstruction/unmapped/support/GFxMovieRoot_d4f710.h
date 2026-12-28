@@ -7,10 +7,9 @@
 
 #include "../../thirdparty/scaleform/GFxMovieRoot_d51eb0.h"
 
+// GainFocus and LoseFocus are declared on the base.
 struct FocusCharacter_d4f710 : GFxMovieRoot_d51eb0Character
 {
-    virtual void GainFocus(unsigned a_controller);
-    virtual bool LoseFocus(FocusCharacter_d4f710* a_next, unsigned a_controller, unsigned a_method);
 };
 void NotifyFocus_d4f710(GFxMovieRoot_d51eb0Environment*, FocusCharacter_d4f710*, unsigned, unsigned);  // callee at 0xdc5be0
 

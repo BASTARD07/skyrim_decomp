@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "306e76dc2fef50497a32f239104bee359c54e71bbbfb3679290aaa9199512360",
+        "object_sha256": "d169d248280b1905dd34a09e4a800f0afac043aea4c0419b9d7a1810c9441fd4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
@@ -45,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3f0004bdc85642b1b41082df6a94dec39102cc9a",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "469c48f0792821e120d78372f539d54e93e81c9c",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +69,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52255476939,
+    "run_id": 52321995204,
     "rva": "0xe5aeb0",
     "schema": 2,
-    "source_sha256": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868",
+    "source_sha256": "b9fa3ffd4a852dac284a31d1c04358fb1a455b470bc39157875703220d0eba96",
     "status": "pass",
     "symbols": [
       "?Assign@?$GHashSetBase_e5aca0@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBV1@@Z"
@@ -108,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "d767faa9e143ebae623c9399cfb5252862bf8d7ee1980a11b607f8152eb5c461",
           "code_sections": 1,
-          "object_sha256": "306e76dc2fef50497a32f239104bee359c54e71bbbfb3679290aaa9199512360"
+          "object_sha256": "d169d248280b1905dd34a09e4a800f0afac043aea4c0419b9d7a1810c9441fd4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
-          "source_revision": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868"
+          "source_revision": "b9fa3ffd4a852dac284a31d1c04358fb1a455b470bc39157875703220d0eba96"
         },
         "symbol_map_sha256": "ea4f93376d4d3c0cc2c56bbe7ea2f19474a29610aaef22bcbfb0ed92e8869363",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GHashSetBase_e5aca0.cpp",
-    "digest": "fcafd55fdb403041b84297b04e28608756fcae3f5045095e5230ba6cf0793868",
+    "digest": "b9fa3ffd4a852dac284a31d1c04358fb1a455b470bc39157875703220d0eba96",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",

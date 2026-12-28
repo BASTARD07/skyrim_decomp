@@ -16,6 +16,8 @@
 // a_activated, a_avoid, a_checkConditions, a_complete, a_delta, a_driven, a_idleTarget, a_point, a_quick, a_skipStop, a_arg, a_worldSpace, unk<offset>, Slot<number>: GUESS(low)
 // NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
 // a_action, a_cell, a_location, a_radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Get3D2, NiAVObject, TESObjectREFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function6a1020, Function7252c0: GUESS(low); the number is an address
 // SetRunOncePackage, a_package, SetTargetActivated: GUESS(low)
 #pragma once
 
@@ -28,6 +30,7 @@
 class AIProcess;
 class Actor;
 class BSPathingAvoidNodeArray;
+class NiAVObject;
 class TESIdleForm;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -173,7 +176,7 @@ public:
     virtual void Slot06D();
     virtual void Slot06E();
     virtual void Slot06F();
-    virtual void Slot070();
+    virtual NiAVObject* Get3D2() const;  // 70
     virtual void Slot071();
     virtual void Slot072();
     virtual void Slot073();
@@ -229,8 +232,11 @@ public:
     // Whether this reference is switched off or has been removed from the world.
     bool IsDisabledOrDeleted() const { return (formFlags & (kDisabled | kDeleted)) != 0; }
 
-    std::uint64_t unk30[13];  // 30
+    std::uint64_t unk30[2];         // 30
+    TESForm*      objectReference;  // 40
+    std::uint64_t unk48[10];        // 48
 };
+static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::objectReference offset");
 static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -254,6 +260,7 @@ public:
     virtual void Slot0A8();
     virtual void SetPosition(const NiPoint3& a_pos, bool a_updateCharController);  // A9
 
+    std::uint32_t Function6a1020();           // compared: 0x6a1020
     void SetRotationZ(float a_angle);         // callee at 0x6740b0
     void Function687080(bool a_arg);          // callee at 0x687080
     bool SetPathfindingGoal(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius,
@@ -329,6 +336,7 @@ public:
     bool            SetTargetForPackage(Actor* a_actor);                    // callee at 0x7200b0
     void            SetRunOncePackage(TESPackage* a_package, Actor* a_actor);  // callee at 0x721f70
     ObjectRefHandle GetOccupiedFurniture725300() const;                     // callee at 0x725300
+    std::uint32_t   Function7252c0() const;                                 // callee at 0x7252c0, the place at that furniture
     bool            Function725400(Actor* a_actor);                         // callee at 0x725400
 
     // Has the actor go to the furniture of the package, if there is one, and feed on the target.

@@ -1,7 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x639f80 BGSSaveGameBuffer::SaveBlock16
 // CI hash: 0x639f80 ?SaveBlock16@BGSSaveGameBuffer@@QEAAXXZ
 // 0x63a250 BGSSaveGameBuffer::dtor_deleting
@@ -53,19 +52,19 @@ void BGSSaveGameBuffer::SaveBlock16()
     SaveBytes(&block, sizeof(block));
 }
 
-// GetActor: a plain save buffer belongs to no actor.
+// GetActor: the target returns a null pointer.
 Actor* BGSSaveGameBuffer::GetActor()
 {
     return nullptr;
 }
 
-// GetForm: a plain save buffer belongs to no form.
+// GetForm: the target returns a null pointer.
 TESForm* BGSSaveGameBuffer::GetForm()
 {
     return nullptr;
 }
 
-// GetReference: a plain save buffer belongs to no reference.
+// GetReference: the target returns a null pointer.
 TESObjectREFR* BGSSaveGameBuffer::GetReference()
 {
     return nullptr;
@@ -95,7 +94,7 @@ void BGSSaveGameBuffer::sub_1405A06B0(SaveList* a_list)
     if (a_list->map)
     {
         SaveData3(a_list->map, 0);
-        SaveValue(a_list->field8);
+        SaveDataEndian(a_list->field8, 4, 4, 0);
 
         std::uint32_t count = a_list->map->count;
         SaveVariable(count);
