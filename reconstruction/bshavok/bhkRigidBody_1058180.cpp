@@ -14,6 +14,7 @@ void bhkRigidBody::Unk_2B(bool a_free)
     AutoMemContext context(kWrapperMemoryContext);
     if (a_free && cinfo) {
         bhkRigidBodyCinfo* info = static_cast<bhkRigidBodyCinfo*>(cinfo);
+        // ends the record only; its memory came from the scrap heap and goes back there
         info->~bhkRigidBodyCinfo();
         GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(info);
         cinfo = nullptr;
