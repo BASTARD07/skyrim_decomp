@@ -66,28 +66,24 @@ bool TESPackage::Load(TESFile* a_file)
         case kPKDD: {
             PACK_DIALOGUE_DATA record = {};
             ReadRecord(a_file, record);
-            delete data;
-            data = nullptr;
+            SAFE_DELETE(data);
             data = new TESDialoguePackageData(record);
             break;
         }
         case kPKFD: {
             PackageFollowRecord record = {};
             ReadRecord(a_file, record);
-            delete data;
-            data = nullptr;
+            SAFE_DELETE(data);
             data = new TESFollowPackageData(record);
             break;
         }
         case kPKE2: {
             PackageEscortRecord record = {};
             ReadRecord(a_file, record);
-            delete data;
-            data = nullptr;
+            SAFE_DELETE(data);
             data = new TESEscortPackageData(record);
             break;
         }
-        // NOTE: original quirk: the next two kinds do not clear the pointer before the new data is made.
         case kPKW3: {
             PACK_USE_WEAPON_DATA_PKW3 record = {};
             ReadRecord(a_file, record);
@@ -109,8 +105,7 @@ bool TESPackage::Load(TESFile* a_file)
             if (a_file->isBigEndian) {
                 record.Endian();
             }
-            delete data;
-            data = nullptr;
+            SAFE_DELETE(data);
             data = new TESCustomPackageData(a_file, record);
             continue;  // the data has read its own subrecords, the file stands at the next one already
         }

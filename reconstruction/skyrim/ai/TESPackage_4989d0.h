@@ -13,7 +13,7 @@
 // PackageLocationRecord, PackageTargetRecord, ShortPackageTargetRecord, PackageCustomRecord, PackageEscortRecord, PackageFollowRecord, PackagePatrolRecord, OldPackageRecord: GUESS(low)
 // type, value, radius, amount, flags, interruptOverride, behaviorFlags, specificFlags, pAttackTarget, kOldPackageVersion, kDefaultMaxSpeed, kPackageForm, unk00, unk04, unk08, unk0A, unk0C, unk10, unk18, unk20, unk28, unk30, unk38: GUESS(low)
 // PackageChunk, kEDID, kVMAD, kOBND, kPKDT, kPLDT, kPKDD, kPKFD, kPKE2, kPKW3, kPKPT, kPKCU, kPLD2, kPTD2, kPT2A, kPSDT, kPTDT, kPTDA, kCNAM, kQNAM, kCTDA, kIDLA, kIDLB, kIDLC, kIDLF, kIDLN, kIDLT, kPOBA, kPOEA, kPOCA: GUESS(low); after the four letters of the subrecords
-// ReadRecord, ReadTargetRecord, Record, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
+// ReadRecord, ReadTargetRecord, SAFE_DELETE, Record, a_pointer, a_size, a_file, a_record, a_location, a_target, a_schedule: GUESS(low)
 // context, buffer, editorID, record, location, dialogueData, schedule, target, formID, empty: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Swap, MemoryManager, Instance, Allocate: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h and bscore/MemoryManager.h, labelled there
 // FormIDStorage, Store, TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFile_262b20.h, labelled there
@@ -91,6 +91,13 @@ inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
     }
     ReadRecord(a_file, a_record);
 }
+
+// Deletes an object and clears the pointer to it.
+#define SAFE_DELETE(a_pointer) \
+    do {                       \
+        delete (a_pointer);    \
+        (a_pointer) = nullptr; \
+    } while (0)
 
 // The number of a package record among the forms.
 constexpr std::uint8_t kPackageForm = 0x4F;
