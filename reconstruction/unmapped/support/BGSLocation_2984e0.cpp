@@ -32,7 +32,7 @@ bool BGSLocation::Load(TESFile* a_file)
 
     while (std::int32_t chunk = a_file->GetCurrentSubRecordType()) {
         switch (chunk) {
-        case ChunkTag("EDID"): {
+        case kEDID: {
             AutoMemContext editorContext(0x65);
             AutoScrapBuffer scrap(a_file->actualChunkSize, 8);
             char* name = ScrapArray<char>(scrap);
@@ -40,47 +40,47 @@ bool BGSLocation::Load(TESFile* a_file)
             SetFormEditorID(name);
             break;
         }
-        case ChunkTag("FULL"):
+        case kFULL:
             TESFullName::LoadFullNameChunk(this, a_file);
             break;
-        case ChunkTag("KSIZ"):
+        case kKSIZ:
             LoadKeywords(a_file);
             break;
-        case ChunkTag("OBND"):
+        case kOBND:
             LoadObjectBound(a_file);
             break;
-        case ChunkTag("VMAD"):
+        case kVMAD:
             LoadScriptData(a_file);
             break;
-        case ChunkTag("PNAM"):
+        case kPNAM:
             id = 0;
             ReadValue(a_file, id);
             FormIDStorage::Store(parentLoc, id);
             break;
-        case ChunkTag("FNAM"):
+        case kFNAM:
             id = 0;
             ReadValue(a_file, id);
             FormIDStorage::Store(unreportedCrimeFaction, id);
             break;
-        case ChunkTag("NAM1"):
+        case kNAM1:
             id = 0;
             ReadValue(a_file, id);
             FormIDStorage::Store(musicType, id);
             break;
-        case ChunkTag("MNAM"):
+        case kMNAM:
             id = 0;
             ReadValue(a_file, id);
             worldLocMarker = id;
             break;
-        case ChunkTag("NAM0"):
+        case kNAM0:
             id = 0;
             ReadValue(a_file, id);
             horseLocMarker = id;
             break;
-        case ChunkTag("RNAM"):
+        case kRNAM:
             ReadValue(a_file, worldLocRadius);
             break;
-        case ChunkTag("ACPR"): {
+        case kACPR: {
             if (!overrideData) {
                 overrideData = new OverrideData;
             }
@@ -106,7 +106,7 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("RCPR"): {
+        case kRCPR: {
             if (!overrideData) {
                 overrideData = new OverrideData;
             }
@@ -123,8 +123,8 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("ACUN"):
-        case ChunkTag("LCUN"): {
+        case kACUN:
+        case kLCUN: {
             std::uint32_t count = a_file->actualChunkSize / 12;
             UniqueNPCData* data = static_cast<UniqueNPCData*>(GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(count * sizeof(UniqueNPCData), 8));
             {
@@ -147,7 +147,7 @@ bool BGSLocation::Load(TESFile* a_file)
             GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(data);
             break;
         }
-        case ChunkTag("RCUN"): {
+        case kRCUN: {
             std::uint32_t size = a_file->actualChunkSize;
             std::uint32_t count = size >> 2;
             AutoScrapBuffer scrap(size, 8);
@@ -169,8 +169,8 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("ACSR"):
-        case ChunkTag("LCSR"): {
+        case kACSR:
+        case kLCSR: {
             std::uint32_t count = a_file->actualChunkSize >> 4;
             SpecialRefData* data = static_cast<SpecialRefData*>(GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(count * sizeof(SpecialRefData), 8));
             {
@@ -195,7 +195,7 @@ bool BGSLocation::Load(TESFile* a_file)
             GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(data);
             break;
         }
-        case ChunkTag("RCSR"): {
+        case kRCSR: {
             std::uint32_t size = a_file->actualChunkSize;
             std::uint32_t count = size >> 2;
             AutoScrapBuffer scrap(size, 8);
@@ -212,8 +212,8 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("ACEC"):
-        case ChunkTag("LCEC"): {
+        case kACEC:
+        case kLCEC: {
             std::uint32_t count = a_file->actualChunkSize >> 2;
             if (count > 1) {
                 std::uint32_t* words = static_cast<std::uint32_t*>(GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(count * sizeof(std::uint32_t), 8));
@@ -229,7 +229,7 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("RCEC"): {
+        case kRCEC: {
             std::uint32_t size = a_file->actualChunkSize;
             std::uint32_t count = size >> 2;
             if (count > 1) {
@@ -246,8 +246,8 @@ bool BGSLocation::Load(TESFile* a_file)
             }
             break;
         }
-        case ChunkTag("ACID"):
-        case ChunkTag("LCID"): {
+        case kACID:
+        case kLCID: {
             std::uint32_t count = a_file->actualChunkSize >> 2;
             std::uint32_t* ids = static_cast<std::uint32_t*>(GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(count * sizeof(std::uint32_t), 8));
             a_file->ReadWords1d8e30(ids, count);
@@ -262,8 +262,8 @@ bool BGSLocation::Load(TESFile* a_file)
             GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(ids);
             break;
         }
-        case ChunkTag("ACEP"):
-        case ChunkTag("LCEP"): {
+        case kACEP:
+        case kLCEP: {
             std::uint32_t count = static_cast<std::uint32_t>(a_file->actualChunkSize / sizeof(EnableParentEntry));
             EnableParentEntry* entries = static_cast<EnableParentEntry*>(GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Allocate(count * sizeof(EnableParentEntry), 8));
             a_file->ReadData(entries, count * sizeof(EnableParentEntry));

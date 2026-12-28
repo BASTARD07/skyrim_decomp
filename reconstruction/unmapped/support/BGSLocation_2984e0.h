@@ -1,13 +1,14 @@
-// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_3c39c0.h, bscore/BSTHashMap_3c3ec0.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/FormChunkReader29ec80.h, skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESFullName_3c8410.h, with their sources labelled there).
+// Source exposure: mixed (the sibling momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing; bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSTArray_3c39c0.h, bscore/BSTHashMap_3c3ec0.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/FormChunkReader29ec80.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFullName_3c8410.h and skyrim_shared/refs/BSPointerHandle_4792c0.h, with their sources labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14037dbc0.cpp
 // Adapted bodies: BGSLocation::Load, from src/f4global/f4g_14037dbc0.cpp there; the helpers it calls are written for this unit
 // BGSLocation::Load, SetLocationForCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLocation, parentLoc, unreportedCrimeFaction, musicType, worldLocMarker, worldLocRadius, horseLocMarker, specialRefs, uniqueNPCs, overrideData, fileOffset, SpecialRefData, UniqueNPCData, UnloadedRefData, OverrideData, addedData, removedData, type, refID, parentSpaceID, cellKey, editorLoc, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, actualChunkSize, filesize, isBigEndian, CreateRefHandle, ScrapHeap::Allocate, ScrapHeap::Deallocate, a_alignment, a_buf, a_file, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLocationRefType, BGSMusicType, TESFaction, TESFile, TESNPC, TESObjectREFR, TESWorldSpace, ObjectRefHandle, GetThreadScrapHeap, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views and the free form of a member
-// AutoMemContext, AutoScrapBuffer, QPtr, BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SetAllocSize, QAllocSize, Add, Remove, _size, BSTHashMap, SetAt, SetAtImpl, ByteOrder, Swap, MemoryManager, Instance, MemoryManager::Allocate, FormChunkReader29ec80, ReadReference, ReadWord, FormIDStorage, Store, TESFullName, LoadFullNameChunk, TESForm, BGSKeywordForm, FormType, formFlags, formID, formType, PrepareLoad, SetInitialized, SetFormEditorID, LoadKeywords, LoadObjectBound, LoadScriptData, AsReference2: from the included headers, labelled there
-// AddCompileIndex, AddFormCompileIndex, ChunkTag, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetRefEnableParent, T, a_array, a_bit, a_block, a_count, a_data, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_name, a_owner, a_refID, a_rhs, a_scrap, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, npc, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, value, words, world: GUESS(low)
+// BGSLocationRefType, BGSMusicType, TESFaction, TESFile, TESNPC, TESObjectREFR, TESWorldSpace, GetThreadScrapHeap, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views and the free form of a member
+// AutoMemContext, AutoScrapBuffer, QPtr, BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, SetAllocSize, QAllocSize, Add, Remove, _size, BSTHashMap, SetAt, SetAtImpl, ByteOrder, Swap, MemoryManager, Instance, MemoryManager::Allocate, FormChunkReader29ec80, ReadReference, ReadWord, FormIDStorage, Store, TESFullName, LoadFullNameChunk, TESForm, BGSKeywordForm, FormType, formFlags, formID, formType, PrepareLoad, SetInitialized, SetFormEditorID, LoadKeywords, LoadObjectBound, LoadScriptData, AsReference2, ObjectRefHandle, BSPointerHandle: from the included headers, labelled there
+// AddCompileIndex, AddFormCompileIndex, EnableParentData, EnableParentEntry, GetFileForForm, GetMasterFile, HasFlag, IsBigEndian, LookupForm, LookupFormByID, LookupWorldSpace, QSize, ReadValue, ReadWords1d8e30, ReserveAdditional, ResolveForm, ScrapArray, SetRefEnableParent, T, a_array, a_bit, a_block, a_count, a_data, a_form, a_formID, a_id, a_index, a_key, a_location, a_manager, a_memory, a_owner, a_refID, a_scrap, a_unk, a_value, a_words, capacity, chunk, count, data, disabled, editorContext, entries, entry, flags, form, g_enableParents_207b6b8, g_initiallyDisabled_207b6e8, i, id, ids, j, list, loadContext, name, needed, npc, overrides, parent, parentID, ref, refs, scrap, size, stream, unk000, unk2AC, unkA8, used, words, world: GUESS(low)
+// LocationChunk, kEDID, kFULL, kKSIZ, kOBND, kVMAD, kPNAM, kFNAM, kNAM1, kMNAM, kNAM0, kRNAM, kACPR, kRCPR, kACUN, kLCUN, kRCUN, kACSR, kLCSR, kRCSR, kACEC, kLCEC, kRCEC, kACID, kLCID, kACEP, kLCEP: GUESS(low); after the four letters of the subrecords
 #pragma once
 
 #include <cstddef>
@@ -22,6 +23,7 @@
 #include "../../skyrim_shared/forms/FormChunkReader29ec80.h"
 #include "../../skyrim_shared/forms/FormIDStorage.h"
 #include "../../skyrim_shared/forms/TESFullName_3c8410.h"
+#include "../../skyrim_shared/refs/BSPointerHandle_4792c0.h"
 
 class BGSLocation;
 class BGSMusicType;
@@ -45,11 +47,36 @@ inline T* ScrapArray(const AutoScrapBuffer& a_scrap)
     return static_cast<T*>(a_scrap.QPtr());
 }
 
-// The value of a chunk's four letters as the file stores them.
-inline constexpr std::int32_t ChunkTag(const char (&a_name)[5])
+// The sub-records of a location record: four letters, first one lowest.
+enum LocationChunk : std::int32_t
 {
-    return a_name[0] | a_name[1] << 8 | a_name[2] << 16 | a_name[3] << 24;
-}
+    kEDID = 0x44494445,
+    kFULL = 0x4C4C5546,
+    kKSIZ = 0x5A49534B,
+    kOBND = 0x444E424F,
+    kVMAD = 0x44414D56,
+    kPNAM = 0x4D414E50,
+    kFNAM = 0x4D414E46,
+    kNAM1 = 0x314D414E,
+    kMNAM = 0x4D414E4D,
+    kNAM0 = 0x304D414E,
+    kRNAM = 0x4D414E52,
+    kACPR = 0x52504341,
+    kRCPR = 0x52504352,
+    kACUN = 0x4E554341,
+    kLCUN = 0x4E55434C,
+    kRCUN = 0x4E554352,
+    kACSR = 0x52534341,
+    kLCSR = 0x5253434C,
+    kRCSR = 0x52534352,
+    kACEC = 0x43454341,
+    kLCEC = 0x4345434C,
+    kRCEC = 0x43454352,
+    kACID = 0x44494341,
+    kLCID = 0x4449434C,
+    kACEP = 0x50454341,
+    kLCEP = 0x5045434C,
+};
 
 // Partial view of a plugin file that is being read.
 class TESFile
@@ -112,18 +139,6 @@ class TESWorldSpace : public TESForm
 {
 public:
     void SetLocationForCellKey(std::uint32_t a_key, BGSLocation* a_location);  // callee at 0x311120
-};
-
-// A reference handle: one 32-bit number.
-class ObjectRefHandle
-{
-public:
-    // Leaves the number unset.
-    ObjectRefHandle() {}
-    // Copies the number.
-    ObjectRefHandle(const ObjectRefHandle& a_rhs) : value(a_rhs.value) {}
-
-    std::uint32_t value;  // 00
 };
 
 // Partial view of a placed reference.
