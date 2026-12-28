@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; CrashLogger PDB names; merged units of this project; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; skyrim/controls/TESDataHandler_1bbc80.h, labelled there; the pinned image listing).
 // Code origin: adapted from the sibling decompilation and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
