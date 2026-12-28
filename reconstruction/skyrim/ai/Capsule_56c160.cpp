@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and Fallout 4 PDB names through skyrim/ai/SweptShape_56b580.h; the pinned image listing).
+// Source exposure: mixed (community headers; Fallout 4 PDB names; declarations of skyrim/ai/SweptShape_56b580.h, labelled there; the pinned image listing).
 // Code origin: adapted from the merged skyrim/ai/SweptShape_56b580.cpp (this project, MIT) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
