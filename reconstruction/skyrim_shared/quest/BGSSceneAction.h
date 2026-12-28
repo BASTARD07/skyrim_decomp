@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSceneAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BGSSceneAction::Unk_02, BGSSceneAction::ClearFlags, BGSSceneAction::Unk_0B, BGSSceneAction::Unk_10, BGSSceneAction::Unk_11, actorID, startPhase, endPhase, unk15, unk16, index, unk1C, BGSScene, BGSScene::parentQuest, TESQuest, TESQuest::GetAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSceneAction::Unk_02, BGSSceneAction::ClearFlags, BGSSceneAction::Unk_0B, BGSSceneAction::Unk_10, BGSSceneAction::Unk_11, actorID, startPhase, endPhase, unk15, unk16, index, unk1C, BGSScene, BGSScene::parentQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags10, flags14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); flags and unk14 there
 // Unk_05: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Loops there
-// Unk_01, Unk_03, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0C, Unk_0D, Unk_0E, Unk_0F: GUESS(low); virtual slots that the compared functions do not use
+// Unk_01, Unk_03, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_12, Unk_13: GUESS(low); virtual slots that the compared functions do not use
+// TESQuest::GetAlias: SYMBOLS(tesv-2013-map); declared in TESQuest_3d31f0.h
 // kNoActor, a_scene: GUESS(low)
 #pragma once
 
@@ -34,6 +35,8 @@ public:
     virtual void Unk_0F();                         // 0F
     virtual void Unk_10();                         // 10; compared: 0x3ab120
     virtual void Unk_11();                         // 11; compared: 0x3ab130
+    virtual void Unk_12();                         // 12
+    virtual void Unk_13();                         // 13
 
     std::uint32_t actorID;     // 08; the ID of the alias in the quest of the scene
     std::uint16_t startPhase;  // 0C
