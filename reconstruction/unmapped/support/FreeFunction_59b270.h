@@ -2,7 +2,7 @@
 // Code origin: the assignment is an original reconstruction; the text's Set is adapted from the accepted header FreeFunction_610d20.h.
 // SPDX-License-Identifier: CC0-1.0
 // Slot00, Slot01, Slot02, a_id, a_length, count, limit, needed, oldData, oldCap, curData, room: GUESS(low)
-// Assign, capacity0A, data00, size08, str00, str18, val10, val28: GUESS(low); members the merged unmapped/support/FreeFunction_597590.h declares without a label
+// Assign, Set, capacity0A, data00, size08, str00, str18, val10, val28: GUESS(low); members the merged unmapped/support/FreeFunction_597590.h declares without a label
 // AllocateBlock, Function10c1d0, Function10c240, Record_597590, Key_597590, String_597590, InitString_597590, ClampLength_610d20, FreeBuffer_610d20, String_610d20: from the included headers, labelled there
 // Adapted bodies: String_597590::Set from String_610d20::Set in the accepted unmapped/support/FreeFunction_610d20.h.
 // Content59b270, Content59b270::GetText, FindContent5869a0, CopyText588950, a_key, a_text, content: GUESS(low)

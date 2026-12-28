@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-// Keeps a request that has been sent until its answer arrives.
+// guess: keeps a request that has been sent until its answer arrives.
 void Function5f7140(BNETRequester::PendingRequests* a_requests, std::uint32_t a_code, const char* a_name, std::int64_t a_handle);  // callee at 0x5f7140
 
 std::int64_t SendReport_5f5350(Owner5f6f50* a_self, std::uint32_t a_code, const char* a_name, std::uint32_t a_number, const char* a_text);  // compared: 0x5f5350

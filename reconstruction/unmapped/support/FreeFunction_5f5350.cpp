@@ -6,7 +6,7 @@
 // Adapted bodies: SendReport_5f5350 from the accepted unmapped/support/FreeFunction_5f4500.cpp (0x5f4500).
 #include "FreeFunction_5f5350.h"
 
-// Reports a piece of content to the platform and keeps the request until its answer arrives, or notes why it could not be sent.
+// Reports a piece of content to the platform and hands the request to the pending ones, or reports why it could not be sent.
 std::int64_t SendReport_5f5350(Owner5f6f50* a_self, std::uint32_t a_code, const char* a_name, std::uint32_t a_number, const char* a_text)
 {
     if (!GetSysUtil_1598ef0()->flag11F) {
