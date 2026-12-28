@@ -2,11 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ModelLoadArgs, unk00, unk08, name, value: GUESS(low) STANDIN; for a model unk00 and the first half of unk08 are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h
-// PooledEntryDBBase, ProcessStatus, argsPool, LoadArgsCount: from bssystem/PooledEntryDBBase_42d600.h, labelled there
+// PooledEntryDBBase, ProcessStatus, argsPool, LoadArgsCount, BSFixedString: from bssystem/PooledEntryDBBase_42d600.h, labelled there
 // BSResource, LoadArgs: from bssystem/EntryDBBase_20bd20.h, labelled there
 // Traits152e60: from bssystem/EntryDBBase_20bed0.h, labelled there
 // Traits5471e0: from bssystem/EntryDBBase_bc8220.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
