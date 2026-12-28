@@ -17,7 +17,6 @@
 #include "bscore/BSTArray_3c39c0.h"
 #include "bscore/BSTEventSource_9718d0.h"
 #include "skyrim/camera/TESCamera_8f9fd0.h"
-#include "skyrim/interface/FxResponseArgsList_945050.h"
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/actors/TESActorBase_3c2940.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"

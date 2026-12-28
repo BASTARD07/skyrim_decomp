@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations (CommonLibSSE-NG); the merged skyrim/interface/IMenu_945050.h, skyrim/interface/FreeFunction_9404e0.h and skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
+// Source exposure: mixed (the pinned image listing; community declarations (CommonLibSSE-NG); the merged skyrim/interface/IMenu_945050.h, skyrim/interface/InventoryMenu_945050.h, skyrim/interface/FreeFunction_9404e0.h and skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
 // Code origin: drafted from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,12 +8,12 @@
 #include "MagicMenu_9539a0.h"
 
 // Hands the magic categories to the menu's movie: for each its text, its filter bit and whether it is the one shown first.
-// Then tells the movie at which category the buttons are hidden.
+// guess: then tells the movie at which category the buttons are hidden.
 void MagicMenu::Function9539a0()
 {
     FxResponseArgsList args;
 
-    args.Add(g_sFavorites.data.s);
+    args.Add(g_textSetting20ad758.data.s);
     args.Add(static_cast<double>(kFavorites));
     args.Add(false);
 

@@ -1,11 +1,21 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included skyrim/interface/IMenu_945050.h; the merged skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
-// Code origin: drafted from the pinned image listing; names are labelled in the header
+// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is drafted from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9404e0 Function9404e0
 // CI hash: 0x9404e0 ?Function9404e0@@YAXPEAVFxResponseArgsList@@PEBD_N@Z
-// Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
+// Adapted bodies: GArray::PushBack in FreeFunction_9404e0.cpp, from the merged unmapped/support/Owner905790_905790.cpp; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
 #include "FreeFunction_9404e0.h"
+
+#include <new>
+
+// Appends a copy of the item. The other menu units only call this function, so the shared header only declares it.
+template <class T>
+inline void GArray<T>::PushBack(const T& a_item)  // own body at 0x905790 for script values, compared in the merged unit unmapped/support/Owner905790_905790.cpp
+{
+    this->ResizeNoConstruct(this, this->size + 1);
+    new (&this->data[this->size - 1]) T(a_item);
+}
 
 // Adds three values for each item category: its text, its filter bits and whether it is the one shown first.
 void Function9404e0(FxResponseArgsList* a_args, const char* a_allText, bool a_otherSide)
@@ -18,7 +28,7 @@ void Function9404e0(FxResponseArgsList* a_args, const char* a_allText, bool a_ot
     a_args->Add(static_cast<double>(GetFilterBits(kAllCategories, a_otherSide)));
     a_args->Add(true);
 
-    a_args->Add(g_sWeapons.data.s);
+    a_args->Add(g_setting20ad698.data.s);
     a_args->Add(static_cast<double>(GetFilterBits(kWeapons, a_otherSide)));
     a_args->Add(false);
 

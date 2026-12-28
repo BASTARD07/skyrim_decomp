@@ -1,12 +1,12 @@
 // Source exposure: mixed (the image's run-time type information; community declarations, sibling symbol-file names and CrashLogger PDB names through the included headers; the pinned image listing). Includes ConcreteExplosionFactory_7e3470.h, bscore/BSTArray_ce0cb0.h and bscore/BSTEventSink.h, labelled there
 // Code origin: the constructor is adapted from the merged unit unmapped/support/ChainExplosion_64b370; everything else is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ChainExplosion: EXE_RTTI; the merged unmapped/support/ChainExplosion_64b370.h has this class over stand-ins of its two bases, here it stands on the merged Explosion that the factory gives back
+// ChainExplosion: EXE_RTTI; the merged unmapped/support/ChainExplosion_64b370.h has this class over stand-ins of its two bases, here it stands on the merged Explosion that the factory gives back; the two handles and origin follow the merged skyrim/magic/ChainExplosion_64b980.h
 // BeamProjectileImpactEvent: EXE_RTTI; declared only
 // Projectile, Projectile::castingSource, Projectile::range, BGSExplosion, BGSExplosion::spawnProjectile, MagicCaster, MagicCaster::GetCastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the constructor reads is declared
 // ExplosionCause, ExplosionCauseSlots, asProjectile, ChainExplosionList, kNoSource, Unk_01 to Unk_14: GUESS(low)
-// ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::unk28, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
-// ChainExplosion::Function64c130, position, list, target, projectile, unk188, ChainExplosion::castingSource, index, scale, strength, active, a_data, a_actor: GUESS(low)
+// ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::origin, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
+// ChainExplosion::Function64c130, SetSource, position, list, targetHandle, projectileHandle, projectile, ChainExplosion::origin, ChainExplosion::castingSource, index, scale, strength, active, a_data, a_actor, a_castingSource, a_strength, a_projectile: GUESS(low)
 // slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData: GUESS(low)
 // Adapted bodies: ChainExplosion::ChainExplosion, from unmapped/support/ChainExplosion_64b370.cpp
 #pragma once
@@ -94,7 +94,7 @@ struct ExplosionData7e3470
     void*           unk08[2];    // 08
     TESObjectREFR*  target;      // 18
     ExplosionCause* cause;       // 20
-    void*           unk28;       // 28
+    void*           origin;      // 28
     void*           unk30;       // 30
     MagicCaster*    caster;      // 38
     NiPoint3        position;    // 40
@@ -118,16 +118,30 @@ public:
 
     void Function64c130(TESObjectREFR* a_actor);  // callee at 0x64c130, declared only
 
-    NiPoint3           position;       // 150
-    ChainExplosionList list;           // 160
-    TESObjectREFR*     target;         // 178
-    TESBoundObject*    projectile;     // 180
-    void*              unk188;         // 188
-    std::uint32_t      castingSource;  // 190
-    std::uint32_t      index;          // 194
-    float              scale;          // 198
-    float              strength;       // 19C
-    bool               active;         // 1A0
+    // Sets what has cast the chain and how strong it is.
+    void SetSource(std::uint32_t a_castingSource, float a_strength)
+    {
+        castingSource = a_castingSource;
+        strength = a_strength;
+    }
+    // Takes both over from a projectile.
+    void SetSource(const Projectile& a_projectile)
+    {
+        castingSource = a_projectile.castingSource;
+        strength = a_projectile.range;
+    }
+
+    NiPoint3           position;                   // 150
+    ChainExplosionList list;                       // 160
+    std::uint32_t      targetHandle = 0;           // 178
+    std::uint32_t      projectileHandle = 0;       // 17C
+    TESBoundObject*    projectile = nullptr;       // 180
+    void*              origin;                     // 188
+    std::uint32_t      castingSource = kNoSource;  // 190
+    std::uint32_t      index = 0;                  // 194
+    float              scale = 1.0f;               // 198
+    float              strength = 1.0f;            // 19C
+    bool               active = false;             // 1A0
 };
 static_assert(offsetof(ChainExplosion, position) == 0x150, "ChainExplosion::position offset");
 static_assert(offsetof(ChainExplosion, list) == 0x160, "ChainExplosion::list offset");

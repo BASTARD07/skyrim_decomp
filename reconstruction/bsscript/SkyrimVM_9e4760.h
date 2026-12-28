@@ -4,16 +4,15 @@
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h);
 //   The origin check also reports AutoMemContext::AutoMemContext and its destructor as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of those bodies is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSSpinLock, Lock, Unlock, BSSpinLockGuard, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard::lock: GUESS(low)
-// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, renderSafeQueueLock, postRenderQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, handlePolicy, objectBindPolicy, profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, BSScript::IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
 // SkyrimVM::Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, VMHandle, unk*, Slot02, Slot03, Slot04, Slot05, Slot06, entry, checks, number: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, Clear, _data, MemoryManager, Instance, Deallocate, BSFixedString, KeyTable, KillTable, Key14fa20, Key29c8f0, BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr: from bscore/BSTArray_3c39c0.h and bscore/MemoryManager.h and bscore/BSFixedString.h and bscore/KeyTable_14fa20.h and bsscript/BSTCommonLLMessageQueue_9ec440.h, labelled there
@@ -179,7 +178,7 @@ using DeferredQueue = BSTMessageQueue<DelayFunctorPtr>;
 
 namespace BSScript
 {
-    // The script machine behind the game's one. Partial view: its destructor and the count of its owners.
+    // The script machine behind the game's one, with its destructor and the count of its owners.
     class IVirtualMachine
     {
     public:
@@ -191,14 +190,14 @@ namespace BSScript
 
 namespace SkyrimScript
 {
-    // The log of a script. Partial view: its destructor.
+    // The log of a script.
     class Logger
     {
     public:
         virtual ~Logger();  // 00
     };
 
-    // Which script objects are held by a handle. Partial view.
+    // Which script objects are held by a handle.
     struct HandlePolicy
     {
         void Function9ba710();  // callee at 0x9ba710
@@ -206,7 +205,7 @@ namespace SkyrimScript
         std::uint64_t unk00;  // 00
     };
 
-    // What waits to be bound to a script object. Partial view.
+    // What waits to be bound to a script object.
     struct ObjectBindPolicy
     {
         void Function9bc510();  // callee at 0x9bc510
@@ -214,7 +213,7 @@ namespace SkyrimScript
         std::uint64_t unk00;  // 00
     };
 
-    // Measures the scripts. Partial view.
+    // Measures the scripts.
     struct Profiler
     {
         void Function9c3260();  // callee at 0x9c3260

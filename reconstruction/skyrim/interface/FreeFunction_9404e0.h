@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included skyrim/interface/IMenu_945050.h; the merged skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
-// Code origin: drafted from the pinned image listing; names as labelled below
+// Code origin: the body named under Adapted bodies is adapted from a merged unit; the rest is drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
-// GFxValue, FxResponseArgsList, FxResponseArgsList::Add: from skyrim/interface/IMenu_945050.h, labelled there
+// Adapted bodies: GArray::PushBack in FreeFunction_9404e0.cpp, from the merged unmapped/support/Owner905790_905790.cpp; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
+// GFxValue, GArray, GArray::PushBack, a_item, ResizeNoConstruct, size, FxResponseArgsList, FxResponseArgsList::Add: from skyrim/interface/IMenu_945050.h, labelled there
 // Setting, data, s: from skyrim_shared/forms/Setting_692eb0.h, labelled there
-// g_sAllItems, g_sWeapons, g_sApparel, g_sPotions, g_sScrolls, g_sFood, g_sIngredients, g_sBooks, g_sKeys, g_sMisc: OBSERVED; the setting names in the image behind a prefix
+// g_sAllItems, g_sApparel, g_sPotions, g_sScrolls, g_sFood, g_sIngredients, g_sBooks, g_sKeys, g_sMisc: OBSERVED; the setting names the image stores with these objects
+// g_setting20ad698: GUESS(low); the name that the merged skyrim/interface/CraftingSubMenu_918c30.h gives this setting
 // Function9404e0, a_args, a_allText, a_otherSide, ItemCategory, kWeapons, kApparel, kPotions, kScrolls, kFood, kIngredients, kBooks, kKeys, kMisc, kAllCategories, kOtherSideShift, GetFilterBits, a_category: GUESS(low)
 #pragma once
 
@@ -15,7 +16,7 @@
 
 // The texts of the item categories.
 extern Setting g_sAllItems;       // data at 0x20ad680
-extern Setting g_sWeapons;        // data at 0x20ad698
+extern Setting g_setting20ad698;  // data at 0x20ad698, the weapons
 extern Setting g_sApparel;        // data at 0x20ad6b0
 extern Setting g_sPotions;        // data at 0x20ad6c8
 extern Setting g_sScrolls;        // data at 0x20ad6f8

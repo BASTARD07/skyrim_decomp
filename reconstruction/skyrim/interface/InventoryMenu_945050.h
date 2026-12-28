@@ -12,7 +12,6 @@
 #include <cstdint>
 
 #include "skyrim/interface/FreeFunction_9404e0.h"
-#include "skyrim/interface/FxResponseArgsList_945050.h"
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/forms/Setting_692eb0.h"
 
