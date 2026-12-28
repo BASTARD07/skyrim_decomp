@@ -2,7 +2,7 @@
 // Code origin: declarations shared with the accepted unit BSFaceGenNiNode_43a110.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenNiNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function43a060, ApplyGroup0Weight, kGroup0Count, a_target, a_index: GUESS(low)
+// Function43a060, ApplyWeight, WeightGroup, kPhoneme, kPhonemeCount, a_target: GUESS(low)
 #pragma once
 
 #include "BSFaceGenNiNode_43a110.h"

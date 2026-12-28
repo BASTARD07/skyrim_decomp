@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: loop-shape
 - Best score: 161/161 aligned matching bytes
-- Attempts: 1
+- Attempts: 2
 
 ## What differed
 
@@ -19,11 +19,15 @@ The group has a fixed range and the current keyframe has its own count.
 
 The earlier reports list several loop forms and a hoisted bound.
 They do not give enough detail to isolate a single change. Both
-functions passed on the first comparison in this batch.
+functions passed on the first comparison in this batch. The shared
+operation below passed on the second attempt after self-review.
 
 ## Spelling that fixed it
 
-Use a signed loop over the group and call a helper for one channel.
+Use a signed loop over the group. Both loops call the same indexed
+operation on the node. It takes the target, channel group and index.
+The group ranges also appear in FaceTargets_43a220::HasTarget.
+The earlier separate local helpers were only ever called in range.
 The helper checks the group limit before getting the current keyframe.
 It compares the index as unsigned against the count of stored weights,
 then forwards a weight only if it is positive and at most one.

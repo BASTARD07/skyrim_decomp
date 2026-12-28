@@ -4,27 +4,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x439df0 BSFaceGenNiNode::Function439df0
 // CI hash: 0x439df0 ?Function439df0@BSFaceGenNiNode@@QEAAXPEAUTarget43a110@@@Z
-// Adapted bodies: the weight test follows BSFaceGenNiNode::Function43a110 in BSFaceGenNiNode_43a110.cpp.
-// Function439df0, ApplyGroup1Weight, kGroup1Count, a_target, a_index, frame, weight, i: GUESS(low)
+// Adapted bodies: none
+// Function439df0, ApplyWeight, WeightGroup, kExpression, kExpressionCount, a_target, i: GUESS(low)
 #include "BSFaceGenNiNode_439df0.h"
 
-inline void BSFaceGenNiNode::ApplyGroup1Weight(Target43a110* a_target, std::int32_t a_index)
-{
-    if (a_index >= kGroup1Count) {
-        return;
-    }
-    const KeyframeView43a110& frame = animationData->frame0C0;
-    if (static_cast<std::uint32_t>(a_index) < frame.count) {
-        const float weight = frame.values[a_index];
-        if (weight > 0.0f && !(weight > 1.0f)) {
-            a_target->unk20->Function438370(1, a_index, a_target->unk00, weight);
-        }
-    }
-}
-
+// Apply the expression weights to this face target.
 void BSFaceGenNiNode::Function439df0(Target43a110* a_target)
 {
-    for (std::int32_t i = 0; i < kGroup1Count; ++i) {
-        ApplyGroup1Weight(a_target, i);
+    for (std::int32_t i = 0; i < kExpressionCount; ++i) {
+        ApplyWeight(a_target, WeightGroup::kExpression, i);
     }
 }
