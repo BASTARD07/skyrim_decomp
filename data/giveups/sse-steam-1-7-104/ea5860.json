@@ -16,22 +16,6 @@
       "best_code": {
         "kind": "none"
       }
-    },
-    {
-      "category": "eh-frame",
-      "tried": [
-        "19.00.23506 and 19.00.23918 with both exception modes: an extra unwind function is always emitted",
-        "19.16.27054: direct unwind pointer, but the inlined tree code does not match"
-      ],
-      "still_differs": "the body agrees; the unwind action of the original points straight at the import thunk of the terminate function",
-      "suspected_cause": "built with a later Visual Studio 2015 update that the gate does not accept",
-      "model": "claude-opus-5-6",
-      "harness": "sr",
-      "lane": "contributor",
-      "best_code": {
-        "kind": "note",
-        "ref": "docs/cookbook-notes/ea5860-unwind-action-is-terminate.md"
-      }
     }
   ]
 }
