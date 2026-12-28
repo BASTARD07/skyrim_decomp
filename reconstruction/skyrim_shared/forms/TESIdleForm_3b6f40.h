@@ -6,12 +6,25 @@
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // animEventName, animFileName, parentIdle, prevIdle, replayDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/forms/TESIdleForm_3b6750.h
 // kIdleForm, unk06: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
-// a_idle, a_form, a_file, a_conditions, chunkID, editorID, kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD, formIDs, name: GUESS(low)
+// a_idle, a_form, a_file, a_conditions, chunkID, editorID, formIDs, name: GUESS(low)
+// kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD: GUESS(low); the types of the subrecords, written as in skyrim_shared/forms/TESObjectTREE_287f60.h
 // Function1e6900, Function1e6640, Function4a6870, TESIdleManager, TESIdleManager::Function3b8480, g_idleManager21a05f0: GUESS(low); the names that merged units use for these addresses
 #pragma once
 
+#include <cstdint>
+
 #include "TESFile_262b20.h"
 #include "TESIdleForm_3b6750.h"
+
+// The types of the subrecords of an idle.
+constexpr std::int32_t kANAM = 0x4D414E41;  // four letters, first one lowest
+constexpr std::int32_t kCTDA = 0x41445443;  // four letters, first one lowest
+constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
+constexpr std::int32_t kDNAM = 0x4D414E44;  // four letters, first one lowest
+constexpr std::int32_t kEDID = 0x44494445;  // four letters, first one lowest
+constexpr std::int32_t kENAM = 0x4D414E45;  // four letters, first one lowest
+constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
+constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 
 void Function1e6900(TESForm* a_form, TESFile* a_file);                  // callee at 0x1e6900
 void Function1e6640(TESForm* a_form, TESFile* a_file);                  // callee at 0x1e6640

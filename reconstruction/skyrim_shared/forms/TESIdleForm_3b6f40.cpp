@@ -14,15 +14,6 @@
 #include "bscore/ByteOrder.h"
 #include "skyrim_shared/forms/FormIDStorage.h"
 
-constexpr std::int32_t kANAM = 0x4D414E41;  // four letters, first one lowest
-constexpr std::int32_t kCTDA = 0x41445443;  // four letters, first one lowest
-constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
-constexpr std::int32_t kDNAM = 0x4D414E44;  // four letters, first one lowest
-constexpr std::int32_t kEDID = 0x44494445;  // four letters, first one lowest
-constexpr std::int32_t kENAM = 0x4D414E45;  // four letters, first one lowest
-constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
-constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
-
 // Reads the record of an idle: its names, its conditions, its data and the numbers of its parent and of the idle before it.
 bool TESIdleForm::Load(TESFile* a_file)
 {
@@ -64,7 +55,7 @@ bool TESIdleForm::Load(TESFile* a_file)
             name[0] = 0;
             a_file->ReadData(name, sizeof(name));
             if (name[0]) {
-                animEventName = name;
+                animEventName = name;  // the text goes into the pool of strings
             }
             break;
         }
