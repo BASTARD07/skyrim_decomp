@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -14,7 +14,7 @@
 void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
 {
     {
-        MemoryContextScope memoryContext(kProcessMemoryContext);
+        AutoMemContext memoryContext(kProcessMemoryContext);
         buffer->Load(hourLastProcessed);
         buffer->Load(dateLastProcessed);
         bool hasCachedValues = false;
@@ -65,7 +65,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
     if (!middleHigh) {
         return;
     }
-    MemoryContextScope middleContext(kMiddleHighMemoryContext);
+    AutoMemContext middleContext(kMiddleHighMemoryContext);
     Actor* loadedActor = buffer->GetActor();
     buffer->Load(middleHigh->alphaMult);
     buffer->Load(middleHigh->scriptRefractPower);
@@ -184,7 +184,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(middleHigh->unk32E);
     }
     if (high) {
-        MemoryContextScope highContext(kHighMemoryContext);
+        AutoMemContext highContext(kHighMemoryContext);
         Actor* attacker = buffer->GetActor();
         buffer->Load(high->greetingPlayer);
         buffer->Load(high->unk45A);

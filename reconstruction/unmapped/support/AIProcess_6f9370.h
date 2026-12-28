@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSSpinLock.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSSpinLock.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/AutoMemContext.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
@@ -25,7 +25,7 @@
 // BSSimpleList, AddHead: from bscore/BSSimpleList.h, labelled there
 // Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // ACTIONPRIORITY, kTry: from skyrim/ai/ActionInput_6a4840.h, labelled there
-// MemoryContextScope: GUESS(low); declared in the included bscore/MemoryContextScope.h
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Unlockce0f40, Functionce0f40: GUESS(low) STANDIN; declared in the included bscore/Unlockce0f40.h
 // Owner72bae0, Owner72bae0::Function72bae0: GUESS(low); declared in the included unmapped/support/Owner72bae0_72bae0.h
 // point1, point2: GUESS(low); declared in the included skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h
@@ -50,7 +50,7 @@
 #include "bscore/OwningArray5b6ed0.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
-#include "bscore/MemoryContextScope.h"
+#include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "bscore/Unlockce0f40.h"
 #include "skyrim/ai/ActionInput_6a4840.h"
@@ -1094,6 +1094,7 @@ class AIProcess
 {
 public:
     // Reads the state of the process back from a saved game.
+    // The CrashLogger PDB knows only the name of it; its entry has no parameters.
     void LoadGame(Actor& actor, BGSLoadFormBuffer* buffer);  // compared: 0x6f9370
     void AddEquippedObject6eb1a0(TESForm* object, BGSEquipSlot* slot);  // external: 0x6eb1a0
     bool SetEquippedHandItemEntry(InventoryEntryData* entry, bool inLeftHand);  // external: 0x720ba0
