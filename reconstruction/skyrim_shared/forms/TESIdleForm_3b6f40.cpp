@@ -7,8 +7,10 @@
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/TESObjectBOOK_27f870.cpp (TESObjectBOOK::Load).
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
-// AutoMemContext: from bscore/AutoMemContext.h; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h; ByteOrder: from bscore/ByteOrder.h; FormIDStorage: from skyrim_shared/forms/FormIDStorage.h; all labelled there
-// a_mod, chunkID, editorID, kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD, formIDs, name: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
 #include "TESIdleForm_3b6f40.h"
 
 #include "bscore/AutoMemContext.h"
