@@ -26,15 +26,16 @@ stored only in a plain local is treated as dead across the call.
 
 ## Spelling that fixed it
 
-Save the computed speed into a named single-field locals struct before the
-actor-value call, then reload it from that struct afterwards:
+Hold the intermediates of the computation (maximum, clamped carried
+weight, encumbrance slowdown, computed speed) in one small calculation
+struct, and read the speed back out of it after the actor-value call:
 
 ```cpp
-locals.speed = (1.0f - slow) * gBase;
+calc.speed = (1.0f - calc.slow) * gBase;
 float mult = GetActorValue(30) * 0.01f;
-float out = locals.speed;
+float out = calc.speed;
 if (mult > 0.0f) out *= mult;
 ```
 
-The array and pointer/reference spellings of the same save were also exact;
-the struct form shipped.
+Array and pointer/reference spellings of grouping the intermediates
+were also exact; the calculation-struct form shipped.

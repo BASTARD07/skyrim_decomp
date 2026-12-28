@@ -7,29 +7,26 @@
 // Adapted bodies: none
 #include "ActorValueOwner_420980.h"
 
-
-namespace
-{
-    // The intermediate values of the speed computation, gathered while the
-    // actor value is read.
-    struct SpeedComputationLocals
-    {
-        float speed;
-    };
-}
-
 // The move speed for a carried weight: clamped by the maximum carry weight,
 // slowed by encumbrance, scaled by the speed multiplier actor value, and
 // boosted while running.
 float ActorValueOwner::Function420980(float a_carried, void* /*a_unused*/, bool a_running)
 {
-    SpeedComputationLocals locals;
-    const float wMax = fMaxCarryWeight420980;
-    const float cur = wMax < a_carried ? wMax : a_carried;
-    const float slow = (cur + fCarriedWeightOffset420980) / (wMax - fCarriedWeightOffset420980) * fEncumbranceFactor420980;
-    locals.speed = (1.0f - slow) * fBaseMoveSpeed420980;
+    // The intermediate values of the speed computation.
+    struct Calculation
+    {
+        float wMax;
+        float cur;
+        float slow;
+        float speed;
+    };
+    Calculation calc;
+    calc.wMax = fMaxCarryWeight420980;
+    calc.cur = calc.wMax < a_carried ? calc.wMax : a_carried;
+    calc.slow = (calc.cur + fCarriedWeightOffset420980) / (calc.wMax - fCarriedWeightOffset420980) * fEncumbranceFactor420980;
+    calc.speed = (1.0f - calc.slow) * fBaseMoveSpeed420980;
     const float mult = GetActorValue(static_cast<std::int32_t>(ActorValue420980::kSpeedMult)) * 0.01f;
-    float out = locals.speed;
+    float out = calc.speed;
     if (mult > 0.0f) {
         out *= mult;
     }
