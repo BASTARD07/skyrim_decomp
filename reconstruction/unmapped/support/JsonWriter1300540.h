@@ -44,13 +44,13 @@ public:
     // Adds a_text, behind a separator if the open level has items already.
     void Add(const char* a_text);  // compared: 0x1300540
 
-    void BeginObject();                   // callee at 0x1301070, declared only
-    void EndObject();                     // callee at 0x13010b0, declared only
+    void BeginObject();                // callee at 0x1301070, declared only
+    void EndObject();                  // callee at 0x13010b0, declared only
     void BeginArray(const char* a_name);  // callee at 0x1300c80, declared only
     void EndArray();                      // callee at 0x1300d40, declared only
-    void Separate();                      // callee at 0x13006c0, declared only. Writes the separator that the next item needs.
-    void AddName(const char* a_name);     // callee at 0x13005b0, declared only
-    void Append(const char* a_text);      // callee at 0x128b8d0, declared only
+    void Separate();                   // callee at 0x13006c0, declared only. Writes the separator that the next item needs.
+    void AddName(const char* a_name);  // callee at 0x13005b0, declared only
+    void Append(const char* a_text);   // callee at 0x128b8d0, declared only
 
     // Adds one named text to the open object. 0x128ab20, merged as Function128ab20 with the writer untyped.
     void AddText(const char* a_name, const char* a_value)

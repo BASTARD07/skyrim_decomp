@@ -1,8 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (pinned image and CrashLogger names through OperationProxy_12ed8d0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Inner1484160, BaseCallback1484160, DerivedCallback1484160, UniquePtr1484160, Release, Queue1484160, Base1484160, Obj1484160, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, IsReady_12ed8d0, Add_12dd9e0, data, release, unk00, error08, unk10, stopped, unk12, unk38, unk40, unk140, unk148, check218, callback240, queue250, T, U, a_other, a_check, a_queue, a_callback: GUESS(low) STANDIN
+// Inner1484160, BaseCallback1484160, DerivedCallback1484160, UniquePtr1484160, Release, Queue1484160, Base1484160, Obj1484160, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Add_12dd9e0, data, release, unk00, error08, unk10, stopped, unk12, unk38, unk40, unk140, unk148, check218, unk238, callback240, queue250, T, U, a_other, a_queue, a_callback: GUESS(low) STANDIN
 #pragma once
+
+#include "OperationProxy_12ed8d0.h"
 
 #include <atomic>
 #include <cstddef>
@@ -59,7 +61,6 @@ struct UniquePtr1484160
 };
 static_assert(sizeof(UniquePtr1484160<BaseCallback1484160>) == 0x10, "UniquePtr1484160 size");
 
-bool IsReady_12ed8d0(void* a_check);  // callee: 0x12ed8d0
 
 struct Queue1484160
 {
@@ -96,7 +97,8 @@ public:
     std::uint8_t                             unk40[0x100];   // 040
     std::uint64_t                            unk140;         // 140
     std::uint8_t                             unk148[0xD0];   // 148
-    std::uint8_t                             check218[0x28]; // 218
+    OperationProxy_12ed8d0                   check218; // 218
+    std::uint8_t                             unk238[8];      // 238
     UniquePtr1484160<DerivedCallback1484160> callback240;    // 240
     Queue1484160                            queue250;       // 250
 };
