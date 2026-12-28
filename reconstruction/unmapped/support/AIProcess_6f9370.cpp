@@ -224,7 +224,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk2C4);
         buffer->Load(high->unk2C8);
         buffer->Load(high->unk44F);
-        // The save holds this flag in three places. Each one has to be taken out of the buffer; the last one counts.
+        // NOTE: original loads this member three times, here and twice below; the last value stays.
         buffer->Load(high->unk44E);
         buffer->Load(high->unk2CC);
         buffer->Load(high->voiceTimer);
