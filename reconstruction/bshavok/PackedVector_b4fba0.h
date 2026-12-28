@@ -30,8 +30,8 @@ struct PackedVector
         const __m128 guess = _mm_rsqrt_ss(a_lengthSquared);                     // a first estimate of one over the root
         const __m128 three = _mm_set_ss(3.0f);                                  // only the first lane is used
         const __m128 half = _mm_set_ss(0.5f);                                   // only the first lane is used
-        const __m128 better = _mm_mul_ss(_mm_mul_ss(half, guess),               // one step that improves the estimate
-            _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(a_lengthSquared, guess), guess)));
+        // One step of Newton's method improves the estimate.
+        const __m128 better = _mm_mul_ss(_mm_mul_ss(half, guess), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(a_lengthSquared, guess), guess)));
         const __m128 inverse = _mm_andnot_ps(isZero, better);                   // zero for a length of zero
         return _mm_shuffle_ps(inverse, inverse, 0);                             // the first lane everywhere
     }

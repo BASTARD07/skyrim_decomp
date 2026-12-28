@@ -4,7 +4,8 @@
 // hkpPrismaticConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, motor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
 // RuntimeOffset, kMotorInitialized, kPreviousTarget, friction, ang, lin0, lin1, linLimit: GUESS(low)
-// SetInBodySpace: GUESS(low), after hkpBallAndSocketConstraintData, whose function of this kind has that name; a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB: GUESS(low)
+// SetInBodySpace: GUESS(low); after hkpBallAndSocketConstraintData, whose function of this kind has that name
+// a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB: GUESS(low)
 // SetFromWorldAxis, a_bodyA, a_bodyB, a_pivot, a_axis: GUESS(low)
 #pragma once
 

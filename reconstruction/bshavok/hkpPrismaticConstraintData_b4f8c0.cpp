@@ -1,15 +1,17 @@
 // Source exposure: mixed (the pinned image listing; through hkpPrismaticConstraintData_b4f760.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SetRelativeRotation, a_out, a_body, a_frame, first, second, third, axis, frame: GUESS(low)
+// atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bshavok/hkpPrismaticConstraintData_b4f760.h
+// hkpPrismaticConstraintData, SetFromWorldAxis, a_bodyA, a_bodyB, a_pivot, a_axis: declared and labelled in bshavok/hkpPrismaticConstraintData_b4f760.h
+// PackedVector: declared and labelled in bshavok/PackedVector_b4fba0.h
+// SetTransformedInversePosition: declared and labelled in bshavok/hkpPrismaticConstraintData_b4f8c0.h
+// SetRelativeRotation, a_out, a_body, a_frame, first, second, third, axis, frame, i, x, y, z: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb4f8c0 hkpPrismaticConstraintData::SetFromWorldAxis
 // Adapted bodies: none.
-#include "hkpPrismaticConstraintData_b4f760.h"
-#include "PackedVector_b4fba0.h"
-#include "RotationMath.h"
+#include "hkpPrismaticConstraintData_b4f8c0.h"
 
-void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transform, const hkVector4& a_point);  // callee at 0xaa7200
+#include "RotationMath.h"
 
 namespace
 {
