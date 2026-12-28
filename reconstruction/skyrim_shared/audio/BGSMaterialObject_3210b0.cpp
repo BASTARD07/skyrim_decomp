@@ -6,7 +6,7 @@
 // Adapted bodies: adapted from this project's reconstruction of 0x321c40 (skyrim_shared/audio/BGSMaterialObject_320fc0).
 // 0x3210b0 BGSMaterialObject::~BGSMaterialObject
 // CI hash: 0x3210b0 ??1BGSMaterialObject@@UEAA@XZ
-#include "BGSMaterialObject_320fc0.h"
+#include "BGSMaterialObject_3210b0.h"
 
 // Frees the raw blocks and lets go of the property list in the memory context of the form type; members and bases follow by themselves.
 BGSMaterialObject::~BGSMaterialObject()

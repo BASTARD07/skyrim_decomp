@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // 0x6f04f0 AIProcess::SetProcessLevelMiddleHigh
 // Adapted bodies: none.
-#include "../../skyrim/ai/AIProcess_6f0650.h"
+#include "AIProcess_6f04f0.h"
 
 // Moves the process to the middle-high level: coming from below it gets the data it lacks, coming from above it loses the high data.
 void AIProcess::SetProcessLevelMiddleHigh()

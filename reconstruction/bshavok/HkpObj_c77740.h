@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
 // HkpObj_c77740, InnerAllocator_c77740, AllocInfo_c77740, AllocSlot_c77740, AllocMap_c77740, CrossThreadList_c77740, GetCurrentThreadId_c77740, EnterCriticalSection, LeaveCriticalSection: GUESS(low)
+// criticalSection, innerAllocator, allocMap, crossThreadList, unk38, BufAlloc, BufRealloc, Find, RemoveAt, Insert, Record, Slot00, Slot01, Slot02, Slot03, Slot04: GUESS(low)
+// RTL_CRITICAL_SECTION: from bscore/BSCriticalSection_5eec80.h, labelled there
 #pragma once
 
 #include <cstddef>

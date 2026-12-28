@@ -15,7 +15,7 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
 {
     // Steps to the same directory first.
     // literal: OBSERVED; copied inline
-    const char acSlashDotSlash[] = "\\.\\";
+    const char acSlashDotSlash[] = "\\" "." "\\";
     char* pcNext = strstr(pcPath, acSlashDotSlash);
     while (pcNext) {
         std::size_t uiLen = strlen(pcNext);
