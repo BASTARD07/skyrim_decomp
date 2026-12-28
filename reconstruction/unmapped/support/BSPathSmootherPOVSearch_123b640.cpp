@@ -1,10 +1,11 @@
-// Source exposure: mixed (merged units of this project: the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (merged units of this project: the included headers, labelled there; the pinned image listing; FO4 sibling: only the origin check's report, its file was not opened).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x123b640 BSPathSmootherPOVSearch::Function123b640
 // CI hash: 0x123b640 ?Function123b640@BSPathSmootherPOVSearch@@QEAA_NXZ
-// Adapted bodies: none
+// Adapted bodies: none known. The origin check reports SqrDistance as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_c_f2_mnipoint3copy-nipoint3ops.cpp:168 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140dc0000_c_f2_mnipoint3copy-nipoint3ops.cpp:168 resembles SqrDistance (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathSmootherPOVSearch::Function123b640, kRoundObstacle, kPassageMargin, kObstacleMargin, SqrDistance, a_left, a_right, way, blocked, passage, sqrPassage, first, second, obstacles, covered, obstacle, reach, sqrReach, i, j: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #include "BSPathSmootherPOVSearch_123b640.h"
