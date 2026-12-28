@@ -1,4 +1,13 @@
-// Source exposure: mixed (local target analysis and permitted sibling).
+// NiPointer::~NiPointer body adapted from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 (CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771
+// NiPointer::~NiPointer body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540
+// NiPointer::operator= body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_e_f4.cpp:36
+// NiRefObject::IncRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29
+// NiRefObject::DecRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626// Source exposure: mixed (local target analysis and permitted sibling).
 // Origin: independently reconstructed from target and sibling hints.
 // names: GUESS(low); signatures and type names are hypotheses.
 // TESLandTexture::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); adapted initialization.
