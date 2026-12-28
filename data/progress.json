@@ -10404,7 +10404,7 @@
 {"id":"sse-steam-1-7-104-0x7b8f70","build_id":"sse-steam-1-7-104","rva":8097648,"size":242,"status":"matched","name":"DialoguePackage::SaveGame","name_origin":"COMMUNITY","name_source":"@e34a70c3","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7b8f70.json","report":"reports/sse-steam-1-7-104/0x7b8f70.json"},
 {"id":"sse-steam-1-7-104-0x7b9070","build_id":"sse-steam-1-7-104","rva":8097904,"size":216,"status":"matched","name":"DialoguePackage::LoadGame","name_origin":"COMMUNITY","name_source":"@77130b48","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7b9070.json","report":"reports/sse-steam-1-7-104/0x7b9070.json"},
 {"id":"sse-steam-1-7-104-0x7b9150","build_id":"sse-steam-1-7-104","rva":8098128,"size":5,"status":"matched","named":false,"name":"LeafForward7b9150::Forward","name_origin":"GUESS","name_source":"@a2d28f99","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x7b9150.json"},
-{"id":"sse-steam-1-7-104-0x7b9160","build_id":"sse-steam-1-7-104","rva":8098144,"size":101,"status":"mapped","name":"DialoguePackage::IsPackageOwner","name_origin":"COMMUNITY","name_source":"@3576ce45","owner":"awarebayes","evidence":"findings/p92-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x7b9160","build_id":"sse-steam-1-7-104","rva":8098144,"size":101,"status":"matched","name":"DialoguePackage::IsPackageOwner","name_origin":"COMMUNITY","name_source":"@3576ce45","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7b9160.json","report":"reports/sse-steam-1-7-104/0x7b9160.json"},
 {"id":"sse-steam-1-7-104-0x7b9ac0","build_id":"sse-steam-1-7-104","rva":8100544,"size":6,"status":"matched","named":false,"name":"Leaf7b9ac0::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x7b9ac0.json"},
 {"id":"sse-steam-1-7-104-0x7bc0b0","build_id":"sse-steam-1-7-104","rva":8110256,"size":43,"status":"matched","name":"DeletingLeaf7bc0b0::~DeletingLeaf7bc0b0","name_origin":"GUESS","name_source":"@a5594f09","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x7bc0b0.json","report":"reports/sse-steam-1-7-104/0x7bc0b0.json"},
 {"id":"sse-steam-1-7-104-0x7bc0e0","build_id":"sse-steam-1-7-104","rva":8110304,"size":6,"status":"matched","named":true,"name":"Leaf7bc0e0::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x7bc0e0.json"},
@@ -119861,7 +119861,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T02:17:06Z",
+  "updated_at": "2026-12-28T02:21:46Z",
   "work_items": [
     {
       "id": "pin-target",
