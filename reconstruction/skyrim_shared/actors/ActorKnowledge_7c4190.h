@@ -7,7 +7,8 @@
 // ActorKnowledge::factionFightReaction, ActorKnowledge::shouldAttackTargetTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::references, NiRefObject::AddReference, NiRefObject::DropReference, NiRefObject::Destroy, NiPointer, NiPointer::pointee, NiPointer::Assign: GUESS(low); the reference-count helpers follow ActorKnowledge_7c4030.h, this repository
 // DetectionQueue, DetectionQueue::Enqueue, g_detectionQueue3250828, g_unqueuedTime17f4248: GUESS(low); names follow ActorKnowledge_7c4580.h and ActorKnowledge_7c4030.h, this repository
-// DetectionState::DetectionState, DetectionState::unknown10, DetectionState::LoadFromSaveGame_14071B010: GUESS(low); the layout follows DetectionState_7c6510.h and DetectionState_7c68d0.h, this repository
+// DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk17, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// DetectionState::DetectionState, DetectionState::LoadFromSaveGame_14071B010: GUESS(low); the layout follows DetectionState_7c6510.h and DetectionState_7c68d0.h, this repository
 // AITimeStamp, AITimeStamp::timeStamp, AITimeStamp::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); the call matches AITimeStamp_736ff0
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, Function442b40: from unmapped/support/FreeFunction_442b40.h and its includes, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -46,6 +47,14 @@ public:
     long references;
 };
 
+struct NiPoint3
+{
+    float x;
+    float y;
+    float z;
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
+
 class DetectionState : public NiRefObject
 {
 public:
@@ -56,8 +65,26 @@ public:
     DetectionState();
     void LoadFromSaveGame_14071B010(BGSLoadGameBuffer* a_buffer);
 
-    std::uint8_t unknown10[0x38];
+    std::int32_t level;
+    bool hasLOS;
+    bool unk15;
+    bool unk16;
+    std::uint8_t unk17;
+    float unk18;
+    NiPoint3 unk1C;
+    float unk28;
+    NiPoint3 unk2C;
+    float unk38;
+    NiPoint3 unk3C;
 };
+static_assert(offsetof(DetectionState, level) == 0x10, "DetectionState level offset");
+static_assert(offsetof(DetectionState, hasLOS) == 0x14, "DetectionState hasLOS offset");
+static_assert(offsetof(DetectionState, unk18) == 0x18, "DetectionState unk18 offset");
+static_assert(offsetof(DetectionState, unk1C) == 0x1C, "DetectionState unk1C offset");
+static_assert(offsetof(DetectionState, unk28) == 0x28, "DetectionState unk28 offset");
+static_assert(offsetof(DetectionState, unk2C) == 0x2C, "DetectionState unk2C offset");
+static_assert(offsetof(DetectionState, unk38) == 0x38, "DetectionState unk38 offset");
+static_assert(offsetof(DetectionState, unk3C) == 0x3C, "DetectionState unk3C offset");
 static_assert(sizeof(DetectionState) == 0x48, "DetectionState size");
 
 template <class T>
