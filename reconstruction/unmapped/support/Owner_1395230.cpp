@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names of the executable and CrashLogger PDB names, through the included headers; the pinned image listing).
+// Source exposure: mixed (type names of the executable through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; UniquePtr is from the merged unmapped/support/UniquePtr.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1395230 Owner_1395230::Function1395230

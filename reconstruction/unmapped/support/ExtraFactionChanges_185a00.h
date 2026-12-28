@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraFactionChanges, FACTION_RANK: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // faction, rank, factionChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FactionIterator_185a00, FactionArray_185a00, Function185a00, begin, end, cur, data, capacity, unk0C, size, unk04, unk00, a_faction, a_rank: GUESS(low)
+// FactionIterator_185a00, FactionArray_185a00, Function185a00, begin, end, cur, data, capacity, unk0C, size, unk04, unk00, a_faction, a_rank, a_rhs: GUESS(low)
 #pragma once
 
 #include <cstddef>

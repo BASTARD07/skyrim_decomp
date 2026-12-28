@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through HavokObj_b97e50.h).
 // Code origin: original reconstruction from the pinned image listing; uses the merged Objaaece0.h and HavokObj_b97e50.h.
 // SPDX-License-Identifier: CC0-1.0
-// WriterHolder_104dea0, Owner_104dea0, VFunc00, VFunc01, VFunc02, VFunc03, VFunc04, VFunc05, VFunc06, VFunc07, VFunc08, VFunc09, VFunc0A, VFunc0B, VFunc0C, VFunc0D, VFunc0E, VFunc0F, VFunc10, VFunc11, VFunc12, VFunc13, VFunc14, VFunc15, VFunc16, VFunc17, VFunc18, VFunc19, VFunc1A, VFunc1B, VFunc1C, VFunc1D, VFunc1E, VFunc1F, VFunc20, VFunc21, VFunc22, VFunc23, VFunc24, VFunc25, VFunc26, GetPhysicsData, Function104dea0, writer: GUESS(low) STANDIN
+// Owner_104dea0, VFunc00, VFunc01, VFunc02, VFunc03, VFunc04, VFunc05, VFunc06, VFunc07, VFunc08, VFunc09, VFunc0A, VFunc0B, VFunc0C, VFunc0D, VFunc0E, VFunc0F, VFunc10, VFunc11, VFunc12, VFunc13, VFunc14, VFunc15, VFunc16, VFunc17, VFunc18, VFunc19, VFunc1A, VFunc1B, VFunc1C, VFunc1D, VFunc1E, VFunc1F, VFunc20, VFunc21, VFunc22, VFunc23, VFunc24, VFunc25, VFunc26, GetPhysicsData, Function104dea0: GUESS(low) STANDIN
 // Objaaece0: from Objaaece0.h, labelled there; HavokObj_b97e50, Result_b97e50, Flags_b97e50: from bshavok/HavokObj_b97e50.h, labelled there
 #pragma once
 
@@ -9,11 +9,6 @@
 
 #include "../../bshavok/HavokObj_b97e50.h"
 #include "Objaaece0.h"
-
-struct WriterHolder_104dea0
-{
-    void* writer;
-};
 
 class Owner_104dea0
 {

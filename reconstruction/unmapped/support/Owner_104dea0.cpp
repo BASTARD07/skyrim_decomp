@@ -9,9 +9,10 @@
 // Saves the physics data into a temporary stream object and returns whether the save succeeded.
 bool Owner_104dea0::Function104dea0()
 {
-    Objaaece0            stream;
-    WriterHolder_104dea0 holder{ reinterpret_cast<void*>(stream.unk10) };
-    void*                data = GetPhysicsData();
-    Result_b97e50        result = HavokObj_b97e50::Functionb97e50(data, holder.writer, Flags_b97e50{ 1 }, nullptr, false);
+    Objaaece0     stream;
+    Flags_b97e50  flags{ 1 };
+    void*         writer = reinterpret_cast<void*>(stream.unk10);
+    void*         data = GetPhysicsData();
+    Result_b97e50 result = HavokObj_b97e50::Functionb97e50(data, writer, flags, nullptr, false);
     return result.value != 0;
 }
