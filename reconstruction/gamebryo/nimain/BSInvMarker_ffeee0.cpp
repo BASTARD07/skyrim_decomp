@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xffeee0 BSInvMarker::SaveBinary
-// Adapted bodies: none in this file; the stream helper behind it is described in BSInvMarker_ffeb50.cpp.
+// CI hash: 0xffeee0 ?SaveBinary@BSInvMarker@@UEAAXAEAVNiStream@@@Z
+// Adapted bodies: none in this file
 #include "BSInvMarker_ffeee0.h"
 
 // Saves what every extra data object keeps, then the marker's own values.

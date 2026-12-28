@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TextureCreator, TextureCreator::createTask: EXE_RTTI
 // CreateTaskQueue: GUESS(low)
+// SynchronizedQueue, Reset, LockFreeQueueNode: from unmapped/support/SynchronizedQueue_19e1a0.h, labelled there
 // Adapted bodies: none; the constructor below completes the one of the template for a plain pointer
 #pragma once
 

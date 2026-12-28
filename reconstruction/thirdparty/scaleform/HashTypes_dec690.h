@@ -1,11 +1,11 @@
-// Source exposure: mixed (community headers and CrashLogger PDB names, both through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through GHashSetBase.h and HeapString.h, labelled there; the pinned image listing).
 // Code origin: adapted from the shared templates in GHashSetBase.h and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyHash from GFixedSizeHash in GHashSetBase.h, which adapts it from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
-// HashTypes_dec690, KeyHash, Node, a_key, data, size, hash: GUESS(low); the original names are not known
-// SetRawCapacity, Table, Allocator, Entry, a_memAddr, a_newSize, newHash, lastIndex, entry, bits: as in GHashSetBase.h, labelled there
-// GHashSetBase, GHash, GHashNode, NodeHashF, GHashsetCachedEntry, AutoHashAllocator, UPInt: from GHashSetBase.h, labelled there
-// HeapString: from HeapString.h, labelled there
+// HashTypes_dec690, KeyHash, Node, Table, a_key, data, size, hash: GUESS(low); the original names are not known
+// GHashSetBase, GHash, GHashNode, NodeHashF, NodeRef, GHashsetCachedEntry, AutoHashAllocator, GFixedSizeHash, SetRawCapacity, Allocator, Entry, Container, BaseType, ValueType, TableType, UPInt, SPInt: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// Add, Alloc, Clear, Free, GetEntry, IsEmpty, glog2f, kMinSize, kUnusedEntry, table, entryCount, sizeMask, nextInChain, value, a_memAddr, a_newSize, bits, newHash, lastIndex, entry: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// HeapString: from thirdparty/scaleform/HeapString.h, labelled there
 #pragma once
 
 #include <cstdint>

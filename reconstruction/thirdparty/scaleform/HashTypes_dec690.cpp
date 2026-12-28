@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and CrashLogger PDB names, both through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through GHashSetBase.h and HeapString.h, labelled there; the pinned image listing).
 // Code origin: adapted from the shared template in GHashSetBase.h and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
@@ -55,11 +55,10 @@ void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAdd
     table = newHash.table;
     newHash.table = nullptr;
 }
-// Emission helper, not compared: it makes the compiler write the functions with which the table grows by itself.
+// Emission helper, not compared: the insertion, with which the table grows by itself.
 template void HashTypes_dec690::Table::Container::BaseType::Add(
     void*, const HashTypes_dec690::Table::Container::ValueType::NodeRef&, UPInt);
 
-// Emission helper, not compared: this second caller makes the compiler write the base set's destructor as a function of
-// its own, which the compared grow function calls. In the image the grow function calls 0xde7450 there (not compared
-// here).
+// Emission helper, not compared: a second caller of the base set's destructor, which the compared function calls as a
+// function of its own. In the image that is 0xde7450 (not compared here).
 template HashTypes_dec690::Table::~GHash();

@@ -1,12 +1,10 @@
-// Source exposure: mixed (compared functions from the pinned image; through the included headers, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_892ea0.h, BSTScatterTable.h and NiPoint3_7ab700.h, labelled there: sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this file
 // ScatterTableTraits_891550, Value_891550, Place_891550, unk00, unk08, place, position, a_other: GUESS(low); stand-ins, the original types are not known
-// KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
-// NiPoint3: from NiPoint3_7ab700.h, labelled there
-// ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, SetAtImpl, NoOpPreviousValueFunctor: from BSTScatterTable.h, labelled there
-// Value_892ea0: from ScatterTableTraits_892ea0.h, labelled there
+// KeyType, ValueType, EntryType, HashPolicy, StorageType, ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// Value_892ea0: from unmapped/support/ScatterTableTraits_892ea0.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there
 #pragma once
 
 #include "ScatterTableTraits_892ea0.h"

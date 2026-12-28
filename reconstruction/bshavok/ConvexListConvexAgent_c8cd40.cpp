@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing using the existing factory declarations.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc8cd40 ConvexListConvexAgent::CreateForPair
+// CI hash: 0xc8cd40 ?CreateForPair@ConvexListConvexAgent@@SAPEAVhkpCollisionAgent@@AEBUhkpCdBody@@0AEBUhkpCollisionInput@@PEAVhkpContactMgr@@@Z
 // Adapted bodies: none.
 #include "ConvexListConvexAgent_c8cd40.h"
 

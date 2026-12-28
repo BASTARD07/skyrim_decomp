@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140422180.cpp:150
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2f7420 TESObjectREFR::ApplyEffectShader
+// CI hash: 0x2f7420 ?ApplyEffectShader@TESObjectREFR@@QEAAXPEAVTESEffectShader@@MPEAV1@_N2PEAVNiAVObject@@2@Z
 // Adapted bodies: TESObjectREFR::ApplyEffectShader follows TESObjectREFR::ApplyArtObject (0x36d190), which follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "TESObjectREFR_2f7420.h"
 

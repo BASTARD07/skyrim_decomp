@@ -1,9 +1,13 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, the public Fallout 4 sibling decompilation, sibling sources, community headers, the executable's RTTI and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through ShaderReferenceEffect_5e05e0.h, TESObjectREFR_36d190.h and TESObjectREFR_785fe0.h, labelled there: the public Fallout 4 sibling decompilation, sibling sources, community headers, the executable's RTTI and CrashLogger PDB names).
 // Code origin: the constructors follow the one in TESObjectREFR_36d190.h, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the three constructors follow the constructor of OwnedController in TESObjectREFR_36d190.h, which names its sibling body
-// a_target, a_shader, a_facingTarget, a_attachRoot: GUESS(low)
-// OwnedController, OwnedCameraEffectController, TESEffectShader: declared and labelled in the included headers
+// a_target, a_shader, a_facingTarget, a_attachRoot, a_inheritRotation: GUESS(low)
+// TESObjectREFR::ApplyEffectShader, a_effectShader, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OwnedController::OwnedController, OwnedCameraEffectController::OwnedCameraEffectController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ShaderReferenceEffect, TESEffectShader: from skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there
+// OwnedController, OwnedCameraEffectController, ReferenceEffectController: from skyrim_shared/refs/TESObjectREFR_36d190.h, labelled there
+// NiAVObject, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
 #pragma once
 
 #include "../tempeffects/ShaderReferenceEffect_5e05e0.h"

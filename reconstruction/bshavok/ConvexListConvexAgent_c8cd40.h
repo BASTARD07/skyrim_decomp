@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing and type information, community declarations, CrashLogger PDB names and sibling declarations through the shared headers).
+// Source exposure: mixed (the pinned image listing and type information; through BVTreeAnyAgent_c7bed0.h, hkpConvexListFilter.h, hkpPredGskfAgent_c79a50.h and hkpSymmetricAgent_c7bb30.h, labelled there: community declarations, CrashLogger PDB names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing using the existing factory declarations.
-// ConvexListConvexAgent, CreateForPair, a_bodyA, a_bodyB, a_input, a_manager: GUESS(low); names as in BVTreeAnyAgent_c7bed0.h
+// CreateForPair, a_bodyA, a_bodyB, a_input, a_manager: GUESS(low)
+// ConvexListConvexAgent: from bshavok/BVTreeAnyAgent_c7bed0.h, labelled there
+// SelectAgent, hkpCdBody, hkpCollisionInput: from bshavok/hkpConvexListFilter.h, labelled there
+// hkpPredGskfAgent: from bshavok/hkpPredGskfAgent_c79a50.h, labelled there
+// hkpSymmetricAgent: from bshavok/hkpSymmetricAgent_c7bb30.h, labelled there
 #pragma once
 
 #include "BVTreeAnyAgent_c7bed0.h"
