@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; the pinned image listing).
-// Code origin: written from the pinned image listing; the function is shaped like MapMenu::Function99bac0 of the open pull request 4082 (commit 94f73a4b0a, same contributor, MIT)
+// Code origin: written from the pinned image listing; the function is shaped like MapMenu::Function99bac0 (merged with pull request 4082)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // JournalMenu: EXE_RTTI STANDIN; the function is registered as a script callback by the menu's virtual function 0x9ac4d0
 // GFxValue, FxResponseArgsBase, FxResponseArgs, FxDelegateArgs, a_callArgs, responseArgs: from Journal_SystemTab_9a74a0.h, labelled there

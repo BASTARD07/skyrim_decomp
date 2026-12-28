@@ -139,7 +139,7 @@ not the default) and any "a byte match shows..." disclaimer: the records and git
 `Sibling source:`, `0x<rva> <Name>` and `CI hash: 0x<rva> <symbol>` lines do not count; keep the rest to 6 lines or fewer. The
 PR check fails a new or changed header that is longer or holds licence text. The failure names the file, how many lines it is over and the lines that count. To fix a `header` rejection run `python3 tools/compact_headers.py --apply <files>` (per file; it changes comments only and leaves a file alone if its digest or lint would change). It keeps every `Source exposure`, `Code origin` and `Adapted bodies` line, because the digest hashes them, so it reports a file "unchanged" when the overrun is repeated copies of those lines (a second skeleton block, or a header pasted from another unit, after you added functions to a unit): keep one of each, merge their text, and delete the rest by hand.
 
-Intake also refuses, in the files you change: codegen steering (`#pragma optimize`/`intrinsic`/`function`, `_ReadWriteBarrier`, `noinline` without a `// noinline: <evidence>` comment; R38), decompiler leftovers (`undefined`, `CONCAT44`, `SUB41`, `ZEXT48`, `SEXT48`, `CARRY4`, `SBORROW4`; R39) and comments that name a model or tool, a checkpoint id, a host path or an e-mail address (R40; a comment the file already had on `main` is left alone) and loops that null-test their own iterator (R41). The message gives the rule, line, text and fix; `docs/code-rules.md` has the full rows.
+Intake also refuses, in the files you change, per-file `[match]` rules: locally redefined included types (R1), `extern` globals in `.cpp` files (R2), raw byte-pointer offset casts/macros (R4), wrong vtable slots or `pad*`/`dummy*` virtuals (R13), fake code / `volatile` locals / `pad*` members (R17), inline assembly (R18), codegen steering (R38), decompiler leftovers and Ghidra placeholder names (R39), comments naming a model/tool/path/email (R40), loops that null-test their own iterator (R41), and renamed-decompiler sequential placeholder locals (R42). Pre-existing debt already on `main` is excused on edits (except R38 and R39 `decompiler-type`). The message gives the rule, line, text and fix; `docs/code-rules.md` has the full rows.
 
 A function is claimed only by its `// 0x<rva> <Name>` line (older units also use `RVA 0x<rva>, <n> bytes`
 or `compared at RVA 0x<rva>`). An address in prose, such as a callee or a global in a provenance line, is not
@@ -248,6 +248,10 @@ A lesson about a new cause can still go in `docs/cookbook-notes/`.
 The next person who runs `./sr next`, `claim`, `start` or `facts` for that function sees the records first and does not repeat your tries; `python3 tools/giveup.py show 0x<rva>` prints them.
 A record is a lead, never evidence.
 
+Before giving up on a compiler-codegen diff not in the local cookbook, you can also check `./sr odl <symptom>`
+(abstract compiler symptoms only — never game bytes, disassembly, RVAs or private paths) for verified
+`x64/msvc-19.16` and cross-checked MSVC x64 rules in the Open Decompilation Library (`https://odl.hashemlabs.com`).
+
 If `compare` fails on a function whose image has no exception frame, it also retries the unit without `/EHsc` and prints `MATCH (under <flags>)` with the `Recipe:` line to add;
 the verdict stays a failure until the unit names that recipe (`docs/verification.md`, "Alternative flag sets"). `--no-retry` skips it.
 
@@ -280,14 +284,14 @@ The table below is generated from `tools/verdicts.py`.
 | `compile_error` | Nothing was compared: the unit did not compile, an include did not resolve, or no symbol bound to the RVA. | contributor's fault, no ledger entry today (the strike ledger excludes compile and setup errors) | Compile it locally with the unit's recipe (`./sr compare`), fix the error, include or binding and push. |
 | `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. An accepted function whose definition the PR leaves unchanged is not refused for the unit's other functions. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
-| `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents, R41 a loop that null-tests its own iterator) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
+| `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents, R41 a loop that null-tests its own iterator, R42 renamed-decompiler placeholder locals) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |
 | `debt` | The function already failed to match before this PR; it does not block, is not recorded and is not named in the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, named by the PR or not, and the comment lists it. | none | Nothing is asked of this PR, unless the comment lists the function as holding it. |
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
 The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
-list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R41 finding says the same for `refused_rules`.
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R42 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 
