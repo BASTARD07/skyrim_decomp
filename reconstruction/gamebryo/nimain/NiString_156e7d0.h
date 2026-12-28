@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_5_o2.cpp:135
 // NiString::Resize, NiString::GetRealBufferSize, NiString::GetLength, NiString::DecRefCount, NiString::CalcLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiString_156e7d0, BufferHeader, bufferSize, refCount, length, GetHeader, a_handle, a_delta: GUESS(low)
+// NiString_156e7d0, BufferHeader, bufferSize, refCount, length, GetHeader, FreeBuffer, a_handle, a_delta: GUESS(low)
 #pragma once
 
 #include "NiStringBuffer156b540_156b540.h"
@@ -50,14 +50,22 @@ private:
         return GetHeader(a_handle)->length;
     }
 
+    // Frees the buffer of a text; accepts null.
+    static void FreeBuffer(char* a_handle)
+    {
+        if (a_handle) {
+            Unlockeaca30::Functioneaca30(GetHeader(a_handle));
+        }
+    }
+
     // Gives up this string's share of the buffer and frees the buffer with the last share.
     void DecRefCount()
     {
         if (m_kHandle) {
             BufferHeader* header = GetHeader(m_kHandle);
             _InterlockedDecrement64(&header->refCount);  // the buffer is shared between strings
-            if (header->refCount == 0 && m_kHandle) {
-                Unlockeaca30::Functioneaca30(GetHeader(m_kHandle));
+            if (header->refCount == 0) {
+                FreeBuffer(m_kHandle);
             }
             m_kHandle = nullptr;
         }

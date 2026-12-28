@@ -77,7 +77,7 @@ public:
     T* ptr;  // 00
 };
 
-// The storage of an array that keeps up to three pointers inline.
+// The storage of an array that keeps its first pointers inline.
 class SmallArrayStorage11d31c0
 {
 public:

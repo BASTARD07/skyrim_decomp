@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; adapted from the Fallout 4 decompilation; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; adapted from the Fallout 4 sibling decompilation f4_decomp; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: the CompressedArchiveFile body is adapted from the Fallout 4 decompilation; layout and offsets from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xeb9f70 CompressedArchiveFile::CompressedArchiveFile
 // CI hash: 0xeb9f70 ??0CompressedArchiveFile@@QEAA@PEBDPEAVArchive@@III@Z

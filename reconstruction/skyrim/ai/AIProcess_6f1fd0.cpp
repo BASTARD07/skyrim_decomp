@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation; CommonLibSSE-NG names; CrashLogger PDB names).
 // Code origin: adapted from the Fallout 4 decompilation, with this game's layout and callees read from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6f1fd0 AIProcess::ProcessCannibal
 // CI hash: 0x6f1fd0 ?ProcessCannibal@AIProcess@@QEAAXPEAVActor@@@Z
