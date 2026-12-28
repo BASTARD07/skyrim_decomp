@@ -53,7 +53,7 @@ namespace BSResource
         ArchiveSource* ptr;  // 00
     };
 
-    // The same for a pointer that several threads may read and replace.
+    // The same for a second kind of counted pointer.
     struct SharedArchiveSourcePtr
     {
         ~SharedArchiveSourcePtr()

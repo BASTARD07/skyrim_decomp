@@ -4,7 +4,7 @@
 // BGSProcedureAcquireExecState, IProcedureTreeExecState, BGSTypedItem, TESForm, TESObjectREFR, TESBoundObject: EXE_RTTI; TESBoundObject derives through TESObject, which adds no storage and is left out
 // BGSProcedureAcquireExecState::LoadGame, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, TESForm::LookupByID, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadGameBuffer::LoadFormID, ExecStateCreator, ExecStateCreator::Create, ExecStateCreator::Give, ExecStateFactory, ExecStateFactory::GetFactory_45adc0, ExecStateFactory::GetCreator_45d070, g_execStateName31ec6a0, IProcedureTreeExecState::GetTypeName, IProcedureTreeExecState::SaveGame, CreateRefHandle17e640, g_nullRefHandle219e55c: GUESS(low)
+// ExecStateCreator, ExecStateCreator::Create, ExecStateCreator::Give, ExecStateFactory, ExecStateFactory::GetFactory_45adc0, ExecStateFactory::GetCreator_45d070, g_execStateName31ec6a0, IProcedureTreeExecState::GetTypeName, IProcedureTreeExecState::SaveGame, CreateRefHandle17e640, g_nullRefHandle219e55c: GUESS(low)
 // BGSProcedureAcquireExecState::unk08, BGSProcedureAcquireExecState::targetRef, BGSProcedureAcquireExecState::unk10, BGSProcedureAcquireExecState::unk14, BGSProcedureAcquireExecState::targetObject, BGSProcedureAcquireExecState::childState, ObjectRefHandle::native, TESObjectREFR::refCount, unk08, unk20, unk2C, Slot01, Slot02, Slot03, Slot04, a_buffer, a_context: GUESS(low)
 // BGSLoadGameBuffer::ReadFormID: GUESS(low)
 // BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
