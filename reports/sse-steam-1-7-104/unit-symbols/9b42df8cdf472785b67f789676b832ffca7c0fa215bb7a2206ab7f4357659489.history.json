@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b42df8cdf472785b67f789676b832ffca7c0fa215bb7a2206ab7f4357659489.json",
+  "versions": [
+    {
+      "sha256": "9b42df8cdf472785b67f789676b832ffca7c0fa215bb7a2206ab7f4357659489",
+      "base": null,
+      "added": [
+        "__real@56b5e621",
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitItemImpl@NavMeshInfoMap@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetParentSpace@PathingCell@@QEBAPEAVTESForm@@XZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?g_navMeshInfosToRemove@@3VNavMeshIDSet_4c4160@@A",
+        "?g_deduplicateConnections@@3VSetting@@A",
+        "?RemoveDuplicateConnections@NavMeshInfo@@QEAAXXZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?AddToCell@NavMeshInfoMap@@QEAAXPEAVNavMeshInfo@@@Z",
+        "?RemoveFromCell@NavMeshInfoMap@@QEAAXPEAVNavMeshInfo@@@Z",
+        "??1NavMeshInfo@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_validateConnections@@3VSetting@@A",
+        "?CheckConnections@NavMeshInfoMap@@QEAAXXZ",
+        "?DestroyNavMeshID@@YAXAEBI0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?SetInitialized@TESForm@@QEAAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSScrapArray@PEAVNavMeshInfo@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
