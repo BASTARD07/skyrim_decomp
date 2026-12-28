@@ -12,7 +12,7 @@ namespace BSScript
     namespace Internal
     {
         // Reads the number of waiting function messages and then the messages, queueing each. Returns false after a
-        // failed read; a_loaded is cleared and the failure reported when a message cannot be used.
+        // failed read. When a message cannot be read or used, a_loaded is cleared and the failure reported.
         bool VirtualMachine::LoadFunctionMessages(BSStorage& a_storage, bool& a_loaded)
         {
             const AutoMemContext context(kScriptGeneralContext);

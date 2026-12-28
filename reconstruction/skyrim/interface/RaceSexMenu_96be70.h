@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the Fallout 4 sibling, for one name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the scrap array and smart pointer are the merged ones; partial views of the game classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RaceSexMenu, PlayerCharacter, TESNPC, BGSHeadPart, TintMask, NiRTTI, NiObject, NiAVObject, BSTriShape, BSShaderProperty, BSLightingShaderMaterialFacegen, NiSourceTexture, BSFaceGenNiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TintMaskLists: GUESS(low)
+// RaceSexMenu, PlayerCharacter, TESNPC, BGSHeadPart, TintMask, NiRTTI, NiObject, NiAVObject, BSTriShape, BSShaderProperty, BSShaderMaterial, BSLightingShaderMaterialFacegen, NiSourceTexture, BSFaceGenNiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TintMaskLists, TintMaskLists::tintMasks, TintMaskLists::overlayTintMasks, PlayerCharacter::tintLists: GUESS(low)
 // PlayerCharacter::GetFaceNodeSkinned, BGSHeadPart::type, BGSHeadPart::formEditorID, BGSHeadPart::HeadPartType, HeadPartType::kFace, BSShaderProperty::material, BSLightingShaderMaterialFacegen::tintTexture, NiSourceTexture::rendererTexture, NiObject::GetRTTI, NiObject::AsTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC::GenerateFlattenedHeadPartArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateSourceTexture: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -54,7 +54,11 @@ public:
 };
 static_assert(offsetof(NiSourceTexture, rendererTexture) == 0x48, "rendererTexture offset");
 
-class BSLightingShaderMaterialFacegen
+class BSShaderMaterial
+{
+};
+
+class BSLightingShaderMaterialFacegen : public BSShaderMaterial
 {
 public:
     std::uint8_t               unk00[0xA0];  // 00
@@ -66,7 +70,7 @@ class BSShaderProperty : public NiObject
 {
 public:
     std::uint8_t                     unk10[0x68];  // 10
-    BSLightingShaderMaterialFacegen* material;     // 78
+    BSShaderMaterial*                material;     // 78
 };
 static_assert(offsetof(BSShaderProperty, material) == 0x78, "material offset");
 

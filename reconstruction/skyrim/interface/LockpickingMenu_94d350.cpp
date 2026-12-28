@@ -15,7 +15,7 @@ UI_MESSAGE_RESULTS LockpickingMenu::ProcessMessage(UIMessage& a_message)
     case UI_MESSAGE_TYPE::kUserEvent: {
         const BSUIMessageData* data = static_cast<BSUIMessageData*>(a_message.data);
         if (data && data->fixedStr.value == g_userEvents32048d0->cancel.value) {
-            g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->lockpickingMenu, UI_MESSAGE_TYPE::kHide, nullptr);
+            g_messageQueue21a05c0->AddMessage(InterfaceStrings::liveInstance->lockpickingMenu, UI_MESSAGE_TYPE::kHide, nullptr);
         }
         break;
     }

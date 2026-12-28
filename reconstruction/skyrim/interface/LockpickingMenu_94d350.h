@@ -1,22 +1,25 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the Fallout 4 sibling, for two names; the pinned image listing; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSSoundHandle: from the included bsaudio/BSSoundHandle_cc96a0.h, labelled there
+// IUIMessageData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu, IMenu: EXE_RTTI
 // IMenu (and its own types), BSFixedString, InterfaceStrings, MemoryContextScope: from the included shared headers skyrim/interface/IMenu.h, skyrim/interface/InterfaceStrings_660a60.h and bscore/MemoryContextScope.h, labelled there
 // UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UI_MESSAGE_TYPE, kUpdate, kShow, kHide, kUserEvent, BSUIMessageData, BSUIMessageData::fixedStr, UIMessageQueue, UIMessageQueue::AddMessage, UserEvents, UserEvents::cancel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu::pickAngle, LockpickingMenu::lockAngle, LockpickingMenu::lockController, LockpickingMenu::lockIntro: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockpickingMenu::RotateLock, LockpickingMenu::RotateLockpickModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged unit skyrim/interface/LockpickingMenu.h declares them
 // LockpickingMenu::Function94dde0, LockpickingMenu::Function94e440, LockpickingMenu::Function94eb10, LockpickingMenu::Function94f000, LockpickingMenu::Function94f0c0, LockpickingMenu::Function94f2e0, LockpickingMenu::Function94f380: GUESS(low); placeholders
-// LockpickingMenu::tensionSound, BSSoundHandle, Function_cee410, Main, NiControllerManager, NiControllerSequence: GUESS(low)
+// LockpickingMenu::tensionSound, Function_cee410, Main, NiControllerManager, NiControllerSequence: GUESS(low)
 // BSSoundHandle::Stop, Main::threadID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu::unk11C, LockpickingMenu::unk11E, LockpickingMenu::unk120, LockpickingMenu::unk122, a_manager, a_sequence, a_id, a_value: GUESS(low)
 // a_message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_main3230530, g_messageQueue21a05c0, g_interfaceStrings21a05c8, g_userEvents32048d0, g_unk3257ff8, g_lockTurnSpeed20bafc8, g_openDelaySeconds20bb0a0, g_frameTime327560c, g_rumbleId20baf58, g_rumbleId20baf5c, kLockReturnScale, kMillisecondsPerSecond: GUESS(low)
+// g_main3230530, g_messageQueue21a05c0, g_userEvents32048d0, g_unk3257ff8, g_lockTurnSpeed20bafc8, g_openDelaySeconds20bb0a0, g_frameTime327560c, g_rumbleId20baf58, g_rumbleId20baf5c, kLockReturnScale, kMillisecondsPerSecond: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsaudio/BSSoundHandle_cc96a0.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryContextScope.h"
 #include "skyrim/interface/IMenu.h"
@@ -78,14 +81,6 @@ public:
     std::uint32_t threadID;     // 28
 };
 
-class BSSoundHandle
-{
-public:
-    bool Stop();  // callee at 0xcc96a0
-
-    std::uint8_t unk00[0xC];  // 00
-};
-
 class NiControllerManager;
 class NiControllerSequence;
 
@@ -93,7 +88,6 @@ void Function_cee410(std::uint32_t a_id, float a_value);  // callee at 0xcee410
 
 extern Main*             g_main3230530;              // rva: 0x3230530
 extern UIMessageQueue*   g_messageQueue21a05c0;      // rva: 0x21a05c0
-extern InterfaceStrings* g_interfaceStrings21a05c8;  // rva: 0x21a05c8
 extern UserEvents*       g_userEvents32048d0;        // rva: 0x32048d0
 extern std::uint64_t     g_unk3257ff8;               // rva: 0x3257ff8
 extern float             g_lockTurnSpeed20bafc8;     // rva: 0x20bafc8

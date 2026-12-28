@@ -24,7 +24,7 @@ void RaceSexMenu::Function96be70()
                 if (shape) {
                     BSShaderProperty* const property = shape->shaderProperty;
                     if (property && property->GetRTTI() == &g_lightingShaderRtti33d49d8) {
-                        BSLightingShaderMaterialFacegen* const material = property->material;
+                        BSLightingShaderMaterialFacegen* const material = static_cast<BSLightingShaderMaterialFacegen*>(property->material);
                         TintMaskArray* const masks = g_player3230778->tintLists.Function73f650();
                         if (masks->Function43c530(false)) {
                             material->tintTexture = CreateSourceTexture(BSFixedString(g_playerFaceTint197f028));

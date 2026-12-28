@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, IVirtualMachine, IVMObjectBindInterface, IVMSaveLoadInterface, VirtualMachine, Internal, FunctionMessage, Stack, IFuncCallQuery: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine::Severity, Severity::kError, IVirtualMachine::TraceStack, IVirtualMachine::FormatAndPostMessage, FunctionMessage::type, FunctionMessage::stack, FunctionMessage::funcQuery, VirtualMachine::funcMsgQueue, VirtualMachine::overflowFuncMsgs, VirtualMachine::uiWaitingFunctionMessages: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VirtualMachine::LoadFunctionMessages, ReadFunctionMessage, IVirtualMachine::Slot01, a_loaded, a_interface, a_machine, a_handled, kText_1b2b540, unk*: GUESS(low)
+// VirtualMachine::LoadFunctionMessages, FunctionMessage::FunctionMessage, ReadFunctionMessage, IVirtualMachine::Slot01, a_loaded, a_interface, a_machine, a_handled, kText_1b2b540, unk*: GUESS(low)
 // a_storage, a_message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

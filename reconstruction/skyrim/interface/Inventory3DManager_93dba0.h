@@ -6,6 +6,7 @@
 // TESForm::IsCreated, MenuControls, MenuControls::UnregisterHandler, Inventory3DManager::UnloadInventoryItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Inventory3DManager::UnloadModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged Inventory3DManager_93eb20.h uses
 // BSPointerHandle::value, BGSCreatedObjectManager, BGSCreatedObjectManager::DecrementRef, UI3DSceneManager, UI3DSceneManager::Function98adc0, Inventory3DManager::Function93dba0, CreatedFormReference, CreatedFormReference::form: GUESS(low)
+// ReleaseHandle: GUESS(low)
 // TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_createdObjectManager219e588, g_uiSceneManager3230a00, g_menuControls31dfd78, g_byte3257cd8: GUESS(low)
 // unk00, unk08, unk1C, unk40: GUESS(low); neutral names
@@ -21,7 +22,7 @@
 class TESBoundObject;
 class AlchemyItem;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit only gives back the reference.
+// Partial view of the class: this unit only gives back the reference.
 class NiAVObject : public NiRefObject
 {
 };
@@ -31,7 +32,7 @@ enum class FormType : std::uint8_t
     AlchemyItem = 0x2E
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit reads the form type.
+// Partial view of the class: this unit reads the form type.
 class TESForm
 {
 public:
@@ -48,7 +49,7 @@ struct BSPointerHandle
     std::uint32_t value;
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit asks it for its handle.
+// Partial view of the class: this unit asks it for its handle.
 class TESObjectREFR
 {
 public:
