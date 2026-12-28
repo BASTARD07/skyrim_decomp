@@ -1,11 +1,11 @@
-// Near miss: 96.25% | register-schedule
 // Source exposure: mixed (pinned image listing and run-time type information, community declarations, map, sibling and PDB names through included headers).
 // Code origin: original reconstruction from the pinned listing following hkPrismaticConstraintCinfo::LoadBinary and hkLimitedHingeConstraintCinfo::SaveBinary.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x108f3e0 hkLimitedHingeConstraintCinfo::LoadBinary
+// CI hash: 0x108f3e0 ?LoadBinary@hkLimitedHingeConstraintCinfo@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none
-#include "include/108f3e0/hkLimitedHingeConstraintCinfo_108f3e0.h"
+#include "hkLimitedHingeConstraintCinfo_108f3e0.h"
 
 const std::uint32_t kVersionFrictionTorque = 54;
 const float kOldFrictionTorque = 10.0f;
@@ -42,11 +42,15 @@ void hkLimitedHingeConstraintCinfo::LoadBinary(NiStream& a_stream)
 
     if (a_stream.bsVersion < kVersionLengthScale) {
         const VectorFactor factor(kOldLengthScale);
-        ScaleConstraintPivot(data->transforms.transformA.origin, factor);
-        ScaleConstraintPivot(data->transforms.transformB.origin, factor);
+        hkpSetLocalTransformsConstraintAtom& transforms = data->transforms;
+        ScaleConstraintPivot(transforms.transformA.origin, factor);
+        ScaleConstraintPivot(transforms.transformB.origin, factor);
     }
-    if (a_stream.bsVersion < kVersionFrictionTorque && data->angFriction.maxFrictionTorque == kOldFrictionTorque) {
-        data->angFriction.maxFrictionTorque = kDefaultFrictionTorque;
+    if (a_stream.bsVersion < kVersionFrictionTorque) {
+        hkpAngFrictionConstraintAtom& angFriction = data->angFriction;
+        if (angFriction.maxFrictionTorque == kOldFrictionTorque) {
+            angFriction.maxFrictionTorque = kDefaultFrictionTorque;
+        }
     }
     Functionaa4160(data->transforms.transformA);
     Functionaa4160(data->transforms.transformB);
