@@ -22,7 +22,7 @@
 // PackageLocation, Actor::InitiateDialogue, Actor::currentProcess, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SlotA*, Actor::SlotB*, Actor::SlotC*, Actor::SlotD*, Actor::unkA0, Actor::unk100: GUESS(low); slots and gaps that are not used here
-// Actor::lock280, Actor::TryLock, Actor::Unlock, locked: GUESS(medium); an atomic exchange of 0 against 1 with a fence takes it, a store of 0 with a fence frees it
+// Actor::lock280, Actor::TryLock, Actor::Unlock, locked: GUESS(medium); the lock of one actor, held by one thread at a time
 // AIProcess::Function6f3610, AIProcess::Function6f7280, a_actor, a_other, a_arg: GUESS(low)
 #pragma once
 
