@@ -21,13 +21,9 @@ void Function635bb0(FileList_635bb0* list, const char* name, std::uint32_t first
     entry->second = second;
     Node* firstNode = &list->files;
     bool inserted = false;
-    Node* node = firstNode;
-    Node* previous = 0;
-    // Once the entry is in the list there is nothing left to look for.
-    for (; node; previous = node, node = node->m_pkNext) {
-        if (inserted) {
-            break;
-        }
+    Node* previous = nullptr;
+    // Goes on until the entry is in the list or the list is at its end.
+    for (Node* node = firstNode; node && !inserted; previous = node, node = node->m_pkNext) {
         if (!node->m_item) {
             node->m_item = entry;
             inserted = true;
