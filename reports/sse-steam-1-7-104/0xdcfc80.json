@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8bacfc8927ada3330d53d72910a5fbaaa46cf69fef32763b7fc70f930684baa7",
+        "object_sha256": "2646332bd4a03587ebb2f40056eca87e311b51df11966ff3df973de2dbefe100",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
@@ -48,6 +48,7 @@
           "reconstruction/thirdparty/scaleform/GASGlobalContext_d28d60.h",
           "reconstruction/thirdparty/scaleform/GASGlowFilterCtorFunction_de1380.h",
           "reconstruction/thirdparty/scaleform/GASImeCtorFunction_dd3160.h",
+          "reconstruction/thirdparty/scaleform/GASKeyCtorFunction_dbe490.h",
           "reconstruction/thirdparty/scaleform/GASLoadVarsProto_d874f0.h",
           "reconstruction/thirdparty/scaleform/GASMathCtorFunction_db7eb0.h",
           "reconstruction/thirdparty/scaleform/GASMatrixCtorFunction_da35a0.h",
@@ -74,7 +75,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b5a5a14a70bf31fe9de7ecfc571cccbd99d05864",
+    "base_sha": "723fe1bf69606c766a1f7cf8a2e93e61ede131f3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -85,7 +86,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "42ef99a7b2a548cb3b30a40f9579437c60ad757f",
+    "head_sha": "a1bcab0c2b8297d34580224c72d0e66f387fa667",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -98,10 +99,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52243655131,
+    "run_id": 52257570808,
     "rva": "0xdcfc80",
     "schema": 2,
-    "source_sha256": "6351bad014aadc5810b5b78a7743ed711e12396dc3c14d06626a55c33ba7e59f",
+    "source_sha256": "76579cef5517f119bbcfd46a999dcc0bf389c7906cdcef207cd746c91c58bfd9",
     "status": "pass",
     "symbols": [
       "??0TextSnapshotPrototype@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z"
@@ -137,7 +138,7 @@
         "candidate": {
           "code_section_sha256": "69f7175481e5688da2cac56a124399b68ae4cf844ec7f203db0e57cd3aa31c3b",
           "code_sections": 1,
-          "object_sha256": "8bacfc8927ada3330d53d72910a5fbaaa46cf69fef32763b7fc70f930684baa7"
+          "object_sha256": "2646332bd4a03587ebb2f40056eca87e311b51df11966ff3df973de2dbefe100"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASGlobalContext_d28d60.cpp",
-          "source_revision": "6351bad014aadc5810b5b78a7743ed711e12396dc3c14d06626a55c33ba7e59f"
+          "source_revision": "76579cef5517f119bbcfd46a999dcc0bf389c7906cdcef207cd746c91c58bfd9"
         },
         "symbol_map_sha256": "8f5cda6d2688b989cad9df104cc9db6f50503d891e129d5eaba1e76e3bd12100",
         "target": {
@@ -212,7 +213,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASGlobalContext_d28d60.cpp",
-    "digest": "6351bad014aadc5810b5b78a7743ed711e12396dc3c14d06626a55c33ba7e59f",
+    "digest": "76579cef5517f119bbcfd46a999dcc0bf389c7906cdcef207cd746c91c58bfd9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
@@ -235,6 +236,7 @@
       "reconstruction/thirdparty/scaleform/GASGlobalContext_d28d60.h",
       "reconstruction/thirdparty/scaleform/GASGlowFilterCtorFunction_de1380.h",
       "reconstruction/thirdparty/scaleform/GASImeCtorFunction_dd3160.h",
+      "reconstruction/thirdparty/scaleform/GASKeyCtorFunction_dbe490.h",
       "reconstruction/thirdparty/scaleform/GASLoadVarsProto_d874f0.h",
       "reconstruction/thirdparty/scaleform/GASMathCtorFunction_db7eb0.h",
       "reconstruction/thirdparty/scaleform/GASMatrixCtorFunction_da35a0.h",
