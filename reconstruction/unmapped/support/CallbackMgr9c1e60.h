@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; bscore/BSSpinLockGuard_9c2260.h, bscore/BSStorage.h).
-// Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.h (MIT).
+// Source exposure: mixed (the pinned image listing; community declarations from CommonLibSSE-NG through the adapted unmapped/support/AnimCallbackMgr9af850.h; bscore/BSSpinLockGuard_9c2260.h, bscore/BSStorage.h).
+// Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.h, which is MIT because of its CommonLibSSE-NG declarations; this unit carries the same licence line.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CallbackMgr9c1e60, Table9c1e60, SaveVisitor9c1e60, Save, Visit, GetSize, saved, storage, capacity, freeCount, unk00, lock, table, a_visitor, a_storage: GUESS(low) STANDIN
 // BSSpinLock, BSSpinLockGuard, BSStorage: from the included headers, labelled there
