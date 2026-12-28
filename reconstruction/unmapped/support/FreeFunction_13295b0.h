@@ -6,7 +6,7 @@
 // product, contentId, collectionId, authorBuid: GUESS(low); after the names that the values get in the JSON text
 // g_name1aed688, g_event1aed080, g_event1aed068, g_event1aed058: GUESS(low); texts of the image, named by address
 // Function13295b0, Function1329900, Function1329c50, a_service, a_event, a_callback: GUESS(low)
-// Session, StatsParams13d7540, UpdateStatsRequest13d7540, DeleteRequest_1327d30, FailRequest_12db5d0, g_name1aed5f8, g_name1aed630: from unmapped/support/FreeFunction_1328c10.h, labelled there
+// Session, GetPersistentId1305620, StatsParams13d7540, UpdateStatsRequest13d7540, DeleteRequest_1327d30, FailRequest_12db5d0, g_name1aed5f8, g_name1aed630, bnet::AsyncOperationProxy, bnet::UniquePtr, GetContext_12fc5f0, Submit_13485b0, client, Function1305bc0, Format_1328900, Function1328900, VoidCallback, Service_12e8b90, CloneForService, FindSession_13050d0, MakeUnique, PropertyMap_1328900, RequestInfo_1328900, Function13051c0, BeginObject, EndObject, AddText, GetText, callback, session, info, params, text: from unmapped/support/FreeFunction_1328c10.h and the headers it includes, labelled there
 #pragma once
 
 #include "FreeFunction_1328c10.h"
