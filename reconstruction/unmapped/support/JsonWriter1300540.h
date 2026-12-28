@@ -50,7 +50,7 @@ public:
     void AddName(const char* a_name);  // callee at 0x13005b0, declared only
     void Append(const char* a_text);   // callee at 0x128b8d0, declared only
 
-    // Adds one named text to the open object.
+    // Adds one named text to the open object. 0x128ab20, merged as Function128ab20 with the writer untyped.
     void AddText(const char* a_name, const char* a_value)
     {
         Separate();
