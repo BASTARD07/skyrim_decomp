@@ -81,7 +81,7 @@ enum class SIT_SLEEP_STATE : std::uint32_t
     kIsSleeping = 7
 };
 
-// A difference-style comparison of two states.
+// Compares two values of the sit and sleep state, a bit-field of four bits (ActorState1::sitSleepState), as a difference.
 inline std::int32_t CompareState(SIT_SLEEP_STATE a_state, SIT_SLEEP_STATE a_other)
 {
     return static_cast<std::int32_t>(a_state) - static_cast<std::int32_t>(a_other);
