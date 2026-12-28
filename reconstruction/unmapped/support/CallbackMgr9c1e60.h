@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // CallbackMgr9c1e60, Table9c1e60, SaveVisitor9c1e60, KindA, KindB, Save, Visit, GetSize, saved, storage, capacity, freeCount, unk00, lock, table, a_visitor, a_storage: GUESS(low) STANDIN
 // BSSpinLock, BSSpinLockGuard, BSStorage: from the included headers, labelled there
+// KindA9c1e60, KindB9c1e60, Kind, guard, status, unk14, visitor: GUESS(low) STANDIN
+// BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSStorage.h, labelled there
 #pragma once
 
 #include <cstddef>

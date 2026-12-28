@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ReleaseHandle1479060, a_handle, Function14795f0, a_owner, a_queue, a_callback: GUESS(low) STANDIN; Function1479400 with its result held by an owning pointer
 // SocketHandle1479400, CallbackQueue1479400, SecondaryBase130a390, ConnectCallback1479180, bnet::UniquePtr: from the included headers, labelled there
+// acquire, g_allocator3356368, Owner1479060, Function1479060: from the included header and unit Owner1479060_1479060, labelled there
 #pragma once
 
 #include "FreeFunction_1479400.h"

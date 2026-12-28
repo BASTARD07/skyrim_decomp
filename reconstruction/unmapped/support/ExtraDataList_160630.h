@@ -4,6 +4,8 @@
 // BSExtraData, ExtraHealth, ExtraHealth::health, ExtraDataList, ExtraDataType::kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ExtraDataList::SetHealth, GetByType, Remove, Add, next, lock, operator new: GUESS(low)
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard, MemoryManager: from the included headers, labelled there
+// a_extra, a_free, a_health, a_size, a_type, context, locker, extra, unk00: GUESS(low)
+// Allocate, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

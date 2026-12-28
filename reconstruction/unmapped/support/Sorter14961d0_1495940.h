@@ -4,6 +4,8 @@
 // Item14961d0::state, ExchangeStates14961d0, a_first, a_second: GUESS(low)
 // NamedStateInfo14952c0, SwapNamedEntries14952c0: from bscore/FreeFunction_14952c0.h, labelled there
 // Sorter14961d0, Item14961d0, SortRange_1495940: from Sorter14961d0.h, labelled there
+// a_items, a_count, kept, left, right, leftCount, middle, middleIndex, pivot, rest, a_lhs, a_rhs: GUESS(low)
+// data, entry, name: from bscore/FreeFunction_14952c0.h, labelled there; _stricmp: the C runtime's name
 #pragma once
 
 #include "../../bscore/FreeFunction_14952c0.h"

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj126ff30, Function126ff30, GrowthAllocator: from the included headers, labelled there
 // GrowthAllocator<Obj126ff30>::destroy, a_object: GUESS(low)
+// _Assign_range, _Buy, _Ucopy, _Xlength: names of the compiler's standard library
 #pragma once
 
 #include <cstddef>
