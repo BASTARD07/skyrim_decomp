@@ -9,6 +9,10 @@
 // IAllocatorFunctor::Grow, ::Regrow, ::Release, BSTArrayAllocatorFunctor::owner, BSScrapArrayAllocator::Allocate, ::Reallocate, ::heap, ::block, ::room, ::unk14, BSTArray::Items, ::DestroyItems: GUESS(low)
 // a_holder, a_passed3, a_passed4, a_text, a_names, a_allocator, a_allocSize, a_itemSize, a_itemCount, a_newCount, a_oldCount, a_from, a_moved, a_owner, a_item, a_first, functor, items, item, index, left, names, Element, Allocator: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_b_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:196 resembles BSTArray::BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_b_f4.cpp:86 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407858f0.cpp:54 resembles BSTArray::Add (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_8_f4.cpp:288 resembles BSTArray::DestroyItems (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +24,8 @@ class ScrapHeap;
 class BSFixedString
 {
 public:
+    // Starts without a text.
+    BSFixedString() : text(nullptr) {}
     BSFixedString(const BSFixedString& a_text);  // callee at 0xeb1040
     ~BSFixedString();                            // callee at 0xeb1100
 
@@ -44,6 +50,9 @@ public:
     ~BSTArrayBase();
 
     bool InitialReserve(IAllocatorFunctor& a_allocator, std::uint32_t a_itemCount, std::uint32_t a_itemSize);
+
+    // Makes room for a number of items in an array that has room for a_allocSize now (callee at 0xce0c10).
+    bool ReserveItems(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize, std::uint32_t a_itemCount);
 
     // Makes room for one more item; returns its index, or 0xFFFFFFFF when there is none (callee at 0xce0a20).
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);
@@ -95,11 +104,19 @@ template <class Element, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
+    // Starts empty.
+    BSTArray() {}
     // Starts empty, with room for a_itemCount items.
     explicit BSTArray(std::uint32_t a_itemCount)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
         InitialReserve(functor, a_itemCount, sizeof(Element));
+    }
+
+    // Makes room for at least a_itemCount items.
+    void Reserve(std::uint32_t a_itemCount)
+    {
+        ReserveItems(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::room, sizeof(Element), a_itemCount);
     }
 
     // Destroys the items and gives the storage back.
