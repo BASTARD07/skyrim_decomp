@@ -3,7 +3,7 @@
 // Adapted bodies: AddReferencesToFormGroups, the walk from ReferenceEntries::Walk2dba60, the lock around it and the visitor that takes the reference by value from the draft of 0x2dae30 by alphatech-development
 // SPDX-License-Identifier: CC0-1.0
 // AddReferencesToFormGroups, AddToFormGroups, Add, a_reference, reference, a_cell, add, it, last: GUESS(low)
-// BGSLoadedReferenceCollection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class name of the merged skyrim/ai/ActorProcess_6f5820.h
+// BGSLoadedReferenceCollection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the class name of the merged skyrim/ai/ActorProcess_6f5820.h
 // TESObjectCELL, EnterReferenceListLock, ExitReferenceListLock, references, entries: from skyrim_shared/world/TESObjectCELL_2db380.h, labelled there
 // g_loadedReferences31a5730: GUESS(low) STANDIN; the name and type of the merged skyrim/ai/ActorProcess_6f5820.h
 #pragma once

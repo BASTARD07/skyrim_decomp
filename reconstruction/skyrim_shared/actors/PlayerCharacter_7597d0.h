@@ -6,7 +6,7 @@
 // TESFaction, StolenItemValueStruct, unwitnessed, witnessed, stolenItemValueMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StolenItemValueMap, unk00, table, StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_crc, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
 // GetUnwitnessedStolenValue, GetWitnessedStolenValue, SetUnwitnessedStolenValue, SetWitnessedStolenValue, stolen: GUESS(low)
-// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, Key, Value, pNext, pTable, pSentinel, kStorage, uiSize, HashOf, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey, Key, Value, pNext, pTable, pSentinel, kStorage, uiSize, HashOf, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -108,28 +108,24 @@ public:
         return 0;
     }
 
-    // Stores the value stolen without a witness and keeps the other one.
+    // Stores the value stolen without a witness and keeps the other one. a_owner must be a faction.
     void SetUnwitnessedStolenValue(const TESFaction* a_owner, std::int32_t a_value)
     {
-        if (a_owner) {
-            StolenItemValueStruct stolen;
-            stolen.witnessed = 0;
-            stolenItemValueMap.table.Find(a_owner, stolen);
-            stolen.unwitnessed = a_value;
-            stolenItemValueMap.table.SetAt(a_owner, stolen);
-        }
+        StolenItemValueStruct stolen;
+        stolen.witnessed = 0;
+        stolenItemValueMap.table.Find(a_owner, stolen);
+        stolen.unwitnessed = a_value;
+        stolenItemValueMap.table.SetAt(a_owner, stolen);
     }
 
-    // Stores the value stolen before a witness and keeps the other one.
+    // Stores the value stolen before a witness and keeps the other one. a_owner must be a faction.
     void SetWitnessedStolenValue(const TESFaction* a_owner, std::int32_t a_value)
     {
-        if (a_owner) {
-            StolenItemValueStruct stolen;
-            stolen.unwitnessed = 0;
-            stolenItemValueMap.table.Find(a_owner, stolen);
-            stolen.witnessed = a_value;
-            stolenItemValueMap.table.SetAt(a_owner, stolen);
-        }
+        StolenItemValueStruct stolen;
+        stolen.unwitnessed = 0;
+        stolenItemValueMap.table.Find(a_owner, stolen);
+        stolen.witnessed = a_value;
+        stolenItemValueMap.table.SetAt(a_owner, stolen);
     }
 
     std::uint8_t       unk000[0x420];       // 000
