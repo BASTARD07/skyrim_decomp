@@ -37,7 +37,8 @@ struct PointerArray10b6df0
     {
         count = 0;
         if (capacityAndFlags >= 0) {
-            Heap20bce08().FreeBuffer(items, static_cast<std::int32_t>((capacityAndFlags & kCapacityMask) * sizeof(void*)));
+            const std::int32_t capacity = capacityAndFlags & kCapacityMask;
+            Heap20bce08().FreeBuffer(items, capacity * static_cast<std::int32_t>(sizeof(void*)));
         }
         items = nullptr;
         capacityAndFlags = kLocalStorage;
