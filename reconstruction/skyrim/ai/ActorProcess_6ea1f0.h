@@ -3,9 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ActorProcess, TESObjectREFR, TESForm, TESBoundObject: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
 // ActorProcess::genericLocations, ActorProcess::acquireObject, ActorProcess::savedAcquireObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess::objectsToAcquire: GUESS(low); as in the merged skyrim/ai/ActorProcess_6ea540.h
+// ActorProcess::objectsToAcquire: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h (added in this PR)
 // ObjectstoAcquire: CRASHLOGGER_PDB(59818@2026.10.24); the size is recorded there
-// ObjectstoAcquire::hRef, pObject, iAmount, bSteal, bKill: GUESS(low); as in the merged skyrim/ai/ActorProcess_6ea540.h
+// ObjectstoAcquire::hRef, pObject, iAmount, bSteal, bKill: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h (added in this PR)
 // ObjectstoAcquire::~ObjectstoAcquire: GUESS(low); as in the merged skyrim/ai/AIProcess_6ed650.h
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::RemoveReferenceByFormID, AcquireRefPtr, a_formID, ref, entry, object, node, previous, unk00, unk08, unk14, unk1B, unk1C, unk26: GUESS(low); from what the function does

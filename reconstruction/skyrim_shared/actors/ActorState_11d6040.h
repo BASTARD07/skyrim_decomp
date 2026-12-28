@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations and matrix product body; F4 sibling and 2013 map names; the image's run-time type information; merged units; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; NiMatrix3::operator* follows the community body
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiMatrix3::operator* (src/RE/N/NiMatrix3.cpp)
 // ActorState: EXE_RTTI
 // ActorState::~ActorState, ActorState::Slot01, ActorState::Slot02, ActorState::Slot03, ActorState::GetFirstAngles, ActorState::Slot05, ActorState::Slot06, ActorState::GetSecondAngles, ActorState::Function11d6040: GUESS(low); the slot order is that of the merged unit of 0x11d5f80
 // NiPoint3, x, y, z, NiPoint3::NiPoint3, NiMatrix3, entry, NiMatrix3::operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

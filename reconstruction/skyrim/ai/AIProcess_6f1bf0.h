@@ -10,7 +10,7 @@
 // ClearFurniture, StopInteractingQuick: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddToProcedureIndexRunning, SetTargetForPackage, SetPathfindingGoal, GetLocationWorld, BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsCurrentActionComplete, SetCurrentActionComplete, DistanceSquaredTo, GetLocationCell, GetPackageThatIsRunning, IsDisabledOrDeleted, IsActor, kActorType: GUESS(low); the names of merged units
-// furnitureHeading: GUESS(low); as in the merged skyrim/ai/ActorProcess_722310.h
+// furnitureHeading: GUESS(low); as in the skyrim/ai/ActorProcess_722310.h (added in this PR)
 // ProcessVampireFeed: GUESS(low); after kVampireFeed, the community name of the package procedure type, and the sibling's ProcessCannibal
 // GetOccupiedFurniture725300, Function725400, Function6f1f50, Function687080, g_player3230778, g_playerActor31df300, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the number is an address
 // a_activated, a_avoid, a_checkConditions, a_complete, a_delta, a_driven, a_idleTarget, a_point, a_quick, a_skipStop, a_arg, a_worldSpace, unk<offset>, Slot<number>: GUESS(low)
