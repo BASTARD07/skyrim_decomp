@@ -1,18 +1,14 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bssystem/EntryDBBase_fd4ce0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers, names of the 2013 linker map and CrashLogger PDB names, none taken here).
+// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers, names of the 2013 linker map and CrashLogger PDB names, none taken here).
 // Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TryExchange, T, a_target, a_value, a_previous, held, stored: GUESS(low) STANDIN
-// PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT: GUESS(low) STANDIN
-// NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
-// ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low)
-// BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, ReleaseQueueCount, value, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked: from bssystem/EntryDBBase_20bd20.h, labelled there
-// BSFixedString, name: from bscore/BSFixedString.h and EntryDBBase_20bd20.h; TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
-// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: from bssystem/EntryDBBase_152e60.h, labelled there
+// TryExchange, T, a_target, a_value, a_previous, held, stored, PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT, NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, name, value, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex, ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low) STANDIN
+// BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, ReleaseQueueCount, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked, BSFixedString: from bssystem/EntryDBBase_20bd20.h, labelled there
+// CreateResource, Traits42e280: from bssystem/EntryDBBase_20bed0.h, labelled there
+// TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h, labelled there
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0); TryExchange follows BSResource::TryExchange of bssystem/EntryDBBase_20bd20.h, with a plain pointer for the new object; LoadEntry follows EntryDBBase::LoadEntry of bssystem/EntryDBBase_20bed0.h, with the request by pointer, the share of the stream counted by hand and a second kind of loading.
 #pragma once
 
 #include "EntryDBBase_20bed0.h"
-#include "EntryDBBase_fd4ce0.h"
 #include "../bscore/BSFixedString.h"
 #include "../bsshader/TextureQueue_fd6990.h"
 
@@ -24,7 +20,7 @@ namespace BSResource
 {
     // TryExchange for a new object the caller counts by hand. a_value is a reference because it is read again after the exchange.
     template <class T>
-    // noinline: the image calls it out of line at 0x151e20.
+    // noinline: own body at 0x151e20, compared by a merged unit; the image calls it out of line.
     __declspec(noinline) bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
     {
         T* const held = a_target.ptr;
@@ -219,50 +215,3 @@ namespace BSResource
         }
     }
 }
-
-// guess: the database of the head parts
-template <>
-struct BSResource::LoadArgs<Traits42ded0> : BSResource::NamedLoadArgs { };
-
-template <>
-struct BSResource::LoadKind<Traits42ded0>
-{
-    using type = BSResource::LoadsApart;
-};
-
-// guess: the database of the morphs of the head parts
-template <>
-struct BSResource::LoadArgs<Traits42e280> : BSResource::NamedLoadArgs { };
-
-// guess: the database of the distant object blocks
-template <>
-struct BSResource::LoadArgs<Traits508cc0> : BSResource::BlockLoadArgs { };
-
-template <>
-struct BSResource::LoadKind<Traits508cc0>
-{
-    using type = BSResource::LoadsApart;
-};
-
-// guess: the texture database
-template <>
-struct BSResource::LoadArgs<Traits509070> : BSResource::NamedLoadArgs { };
-
-template <>
-struct BSResource::LoadArgsCount<Traits509070>
-{
-    static constexpr std::uint32_t value = 0x400;
-};
-
-// guess: the database of the terrain chunks
-template <>
-struct BSResource::LoadArgs<Traits5144f0> : BSResource::BlockLoadArgs { };
-
-template <>
-struct BSResource::LoadKind<Traits5144f0>
-{
-    using type = BSResource::LoadsApart;
-};
-
-static_assert(offsetof(BSResource::PooledEntryDBBase<Traits42ded0>, argsPool) == 0x168, "argsPool offset");
-static_assert(offsetof(BSResource::PooledEntryDBBase<Traits509070>, argsPool) == 0x438, "argsPool offset of the texture database");
