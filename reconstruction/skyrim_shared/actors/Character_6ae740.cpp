@@ -18,12 +18,11 @@ bool Character::Function6ae740(Movement::MaxSpeeds* a_speeds)
         const std::uint32_t index = Function6a6dd0();
         BGSMovementType*    movementType = race ? race->GetMovementType(index) : nullptr;
         if (!movementType) {
-            movementType = BGSMovementType::ForIndex(index);
+            movementType = BGSDefaultObjectManager::GetDefaultMovementType(index);
         }
         found = movementType != nullptr;
         if (movementType) {
-            const Movement::TypeData& data = movementType->movementTypeData;
-            *a_speeds = data.defaultData;
+            *a_speeds = movementType->movementTypeData.defaultData;
         }
     }
     return found;

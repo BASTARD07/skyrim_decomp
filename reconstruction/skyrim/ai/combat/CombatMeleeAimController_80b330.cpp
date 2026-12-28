@@ -13,7 +13,7 @@ bool CombatMeleeAimController::CheckAim(const NiPoint3& a_location, const NiPoin
     bool result = true;
     CombatActorLock attackerLock(GetAttacker());
     if (attackerLock.actor) {
-        result = CombatUtilities::Function869a20(attackerLock.actor, a_location, NiPoint3(a_targetLocation), -1.0f);
+        result = CombatUtilities::Function869a20(attackerLock.actor, a_location, a_targetLocation, -1.0f);
     }
     return result;
 }

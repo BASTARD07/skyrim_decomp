@@ -46,6 +46,7 @@ namespace Movement
         };
 
         // Starts with every speed at zero.
+        // NOTE: the counters differ in signedness: 0x6ae740 matches with a signed direction and an unsigned type, not with two unsigned ones.
         MaxSpeeds()
         {
             for (std::int32_t direction = 0; direction < static_cast<std::int32_t>(SPEED_DIRECTIONS::kTotal); ++direction) {

@@ -4,7 +4,7 @@
 // CombatPathingRequest, PathingRequest, PathingSolutionPointer_8e50d0, ObjectRefHandle, Actor, TESForm, TESObjectREFR: from CombatPathingRequest_8e50d0.h and the header it includes, labelled there
 // NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BSPathingStreamRead, PathingStreamLoadGame, NiRefObject, CombatObject: STANDIN EXE_RTTI
-// BSPathingStreamRead::DoReadPathingRequest, BSPathingStreamRead::DoReadPathingSolution: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header skyrim_shared/pathfinding/BSTPathingSmartPointerMap.h
+// BSPathingStreamRead::DoReadPathingRequest, BSPathingStreamRead::DoReadPathingSolution, BSPathingStreamRead::DoReadPlayIdleResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header skyrim_shared/pathfinding/BSTPathingSmartPointerMap.h
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -95,14 +95,16 @@ public:
     virtual bool Slot0C() = 0;  // 0C
     virtual bool DoReadPathingRequest();                                            // 0D, arguments left out
     virtual bool DoReadPathingSolution(PathingSolutionPointer_8e50d0& a_solution);  // 0E
+    virtual bool DoReadPlayIdleResult();                                            // 0F, arguments left out
+    virtual ~BSPathingStreamRead();                                                 // 10
 };
 
-// A pathing stream that reads from a save buffer. The slots that it fills are left out.
+// A pathing stream that reads from a save buffer. Its own versions of the last three reads are left out.
 class PathingStreamLoadGame : public BSPathingStreamRead
 {
 public:
     explicit PathingStreamLoadGame(BGSLoadGameBuffer* a_buffer);  // callee at 0x7abae0
-    virtual ~PathingStreamLoadGame();                             // callee at 0x7abb00
+    ~PathingStreamLoadGame() override;                            // 10, callee at 0x7abb00
 
     bool Slot00() override;  // 00
     bool Slot01() override;  // 01

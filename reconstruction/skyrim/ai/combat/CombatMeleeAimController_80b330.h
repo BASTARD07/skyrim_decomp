@@ -13,5 +13,5 @@ class CombatUtilities
 {
 public:
     // guess: whether the actor can get from one point to the other in a straight line; a negative radius stands for a value of its own.
-    static bool Function869a20(Actor* a_actor, const NiPoint3& a_start, const NiPoint3& a_end, float a_radius);  // callee at 0x869a20
+    static bool Function869a20(Actor* a_actor, const NiPoint3& a_start, NiPoint3 a_end, float a_radius);  // callee at 0x869a20
 };

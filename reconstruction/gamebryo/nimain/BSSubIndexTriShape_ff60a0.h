@@ -62,7 +62,12 @@ inline void NiStreamLoadBinary(NiStream& a_stream, T* a_values, std::uint32_t a_
 struct SegmentEntry
 {
     static void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void  operator delete[](void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
+    static void  operator delete[](void* a_ptr)
+    {
+        if (a_ptr) {
+            MemoryManager::Instance().Deallocate(a_ptr, false);
+        }
+    }
 
     std::uint32_t startIndex;     // 00
     std::uint32_t numPrimitives;  // 04

@@ -10,9 +10,7 @@
 void BSSegmentedTriShape::CopyMembers(BSSegmentedTriShape* a_dest, NiCloningProcess& a_cloning)
 {
     NiTriShape::CopyMembers(a_dest, a_cloning);
-    if (a_dest->segmentData) {
-        delete[] a_dest->segmentData;
-    }
+    delete[] a_dest->segmentData;
     if (segmentData) {
         a_dest->numSegments = numSegments;
         a_dest->segmentsChanged = segmentsChanged;

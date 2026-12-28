@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, the FO4 sibling and CrashLogger PDB names, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations, the FO4 sibling and CrashLogger PDB names, through the included headers; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the actor and its process are declared in the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

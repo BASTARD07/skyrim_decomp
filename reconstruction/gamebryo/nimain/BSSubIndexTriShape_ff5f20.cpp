@@ -10,9 +10,7 @@
 void BSSubIndexTriShape::CopyMembers(BSSubIndexTriShape* a_dest, NiCloningProcess& a_cloning)
 {
     BSTriShape::CopyMembers(a_dest, a_cloning);
-    if (a_dest->segmentData) {
-        delete[] a_dest->segmentData;
-    }
+    delete[] a_dest->segmentData;
     if (segmentData) {
         a_dest->numSegments = numSegments;
         a_dest->unknown170 = unknown170;
