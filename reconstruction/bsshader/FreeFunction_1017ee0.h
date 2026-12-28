@@ -23,8 +23,8 @@
 #include "FreeFunction_10187b0.h"
 #include "gamebryo/nimain/NiTransform_f09600.h"
 
-// The image's BSDynamicTriShape with the members this function reaches. The merged views of the class lack the model
-// bound and the renderer data.
+// A dynamic triangle shape as this function makes it. unk158 and unk160 are not used here, they only fill the size up.
+// The merged views of the class lack the model bound and the renderer data.
 class BSDynamicTriShape_1017ee0 : public BSGeometry_10187b0
 {
 public:

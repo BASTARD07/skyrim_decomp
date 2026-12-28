@@ -8,7 +8,8 @@
 // Labels: in the header.
 #include "Obje68780_e68780.h"
 
-// Every list starts empty, the box starts inside out and the four switches at 004 start set.
+// The box starts inside out, the four bytes at 004 start at one and unk1A8 with its thirty lowest bits set; everything
+// else starts at zero or empty.
 Obje68780::Obje68780() :
     unk00(0), unk04{ 1, 1, 1, 1 }, unk08(false), unk10(), unk28(), unk40(), unk58(), unk78(), unk98(), unkB8(), unkD8(),
     unkF0(), unk110(), unk128(), unk140(), unk158(), unk170(), unk190(), unk1A8(0x3FFFFFFF), minX(kLargest),

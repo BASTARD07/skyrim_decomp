@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-// A divisor smaller than this counts as zero.
+// guess: a divisor smaller than this counts as zero.
 static constexpr float kSmallestDivisor = 0.0001f;
 
 // Reads the target and two operands and stores the quotient of two floats. A divisor close to zero is reported.

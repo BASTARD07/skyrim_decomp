@@ -51,7 +51,7 @@ bool TESObjectTREE::Load(TESFile* a_mod)
             LoadScriptData(a_mod);
             break;
         case kPFPC:
-            produceChances = ReadNumber(*a_mod);
+            produceChances = ReadNumber(*a_mod);  // four single bytes, so there is no byte order to change
             break;
         case kMODL:
         case kMODT:
