@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations through the included bsscript/IVirtualMachine.h, bsscript/NativeFunction0.h, bsscript/NativeFunctionValues.h and bsscript/TESObjectARMO_a0a020.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included bsscript/IVirtualMachine.h, bsscript/NativeFunction0.h, bsscript/NativeFunctionValues.h and bsscript/TESObjectARMO_a0a020.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing on the community declarations in NativeFunctionBase.h; the class has the form of NativeFunction0 in the merged NativeFunction0_a0e710.h, here for float results only.
 // FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
