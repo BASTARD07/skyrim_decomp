@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ArrowProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody, hkpLinkedCollidable, hkpTypedBroadPhaseHandle, hkpWorldObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Get3D2, parentCell, GetCollisionObject, GetHavokBody, GetCollidable, GetCollisionFilter, SetCollisionFilter, GetCollidableRW, UpdateCollisionFilter, MoveToWorld, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ArrowProjectile::Function7f4c80, CFilter, GetRigidBody, referencedObject, collisionFilterInfo, Unk01..Unk28: GUESS(low)
+// Get3D2, parentCell, GetCollisionObject, GetbhkWorld, MoveToWorld, referencedObject, collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrowProjectile::Function7f4c80, CFilter, GetHavokBody, GetCollidable, GetCollisionFilter, SetCollisionFilter, GetCollidableRW, UpdateCollisionFilter, Unk01..Unk28: GUESS(low); local helper shapes, not copies of the merged bshavok/bhkRigidBody.h helpers
+// bhkCollisionObject::GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -100,7 +101,7 @@ public:
     virtual void Unk26();  // 26
     virtual void Unk27();  // 27
     virtual void Unk28();  // 28
-    virtual bool MoveToWorld(bhkWorld* a_world);  // 29, callee at 0x1047d00
+    virtual void MoveToWorld(bhkWorld* a_world);  // 29, callee at 0x1047d00
 
     hkpLinkedCollidable* GetCollidableRW();  // callee at 0x1047b20
     void UpdateCollisionFilter();            // callee at 0x1047ba0
@@ -141,7 +142,11 @@ public:
 };
 static_assert(offsetof(bhkRigidBody, referencedObject) == 0x10, "bhkRigidBody::referencedObject offset");
 
-bhkRigidBody* GetRigidBody(bhkCollisionObject* a_collision);  // callee at 0x2fa190
+class bhkCollisionObject
+{
+public:
+    bhkRigidBody* GetRigidBody();  // callee at 0x2fa190
+};
 
 class TESObjectCELL
 {

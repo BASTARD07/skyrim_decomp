@@ -13,7 +13,7 @@ void ArrowProjectile::Function7f4c80(bhkRigidBody* a_body)
         bhkCollisionObject* collision = Get3D2()->GetCollisionObject();
         if (!collision)
             return;
-        a_body = GetRigidBody(collision);
+        a_body = collision->GetRigidBody();
         if (!a_body)
             return;
     }
