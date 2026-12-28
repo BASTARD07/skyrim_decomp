@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; FO3 and FO4 sibling resemblances named below; CrashLogger PDB and community declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; FO3 and FO4 sibling resemblances named below; 2013 map symbol names; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h);
