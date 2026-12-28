@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Functione36170, ParagraphStylee36170, ParagraphStylee36170::Alignment, ParagraphStylee36170::presentMask, StyledParagraphse36170, StyledParagraphse36170::SetAlignment: GUESS(low)
 // g_text1839ab4, g_text1a30260, g_text1839abc, g_text1a37640, a_alignment, a_index, a_paragraphs, a_tokens: GUESS(low)
+// StyleTexte35bf0, StyleTokene35bf0, StyleTokense35bf0 and their members: labelled in the included header
 #pragma once
 
 #include "unmapped/support/StyleTexte35bf0.h"

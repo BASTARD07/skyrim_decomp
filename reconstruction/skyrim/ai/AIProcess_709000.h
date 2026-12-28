@@ -29,6 +29,10 @@
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
 // TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim/ai/Actor.h
 // ToActor, aiDelta: GUESS(low); names chosen here
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e50090.cpp:37 resembles TESPackage::IsWaiting (found by the origin check; CC0-1.0)
+// BSPathfindingTemporary::~BSPathfindingTemporary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorState, Actor::actorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::DoSetMoveMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // BSPathfindingTemporary: the class also stands in the merged skyrim/ai/AIProcess_7197d0.h, whose text it follows

@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // InverseRotatePoints_edf120: GUESS(low)
 // pointCount, rotation, in, out: GUESS(low); parameters
+// NiMatrix3, NiPoint3: labelled in the included headers
 #pragma once
 
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
