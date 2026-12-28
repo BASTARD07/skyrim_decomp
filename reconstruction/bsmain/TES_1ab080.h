@@ -164,7 +164,8 @@ public:
     // memory context the grid load runs under
     static constexpr std::uint32_t kGridLoadMemoryContext = 0x6A;
 
-    // Loads the cells of the grid around the current grid centre, then finishes attaching them.
+    // Creates the cells of the loaded grid around the current centre, then finishes attaching the cells that wait for it and
+    // updates a 3D root that has no children yet. Both passes run between two calls on the havok world (guess: its lock).
     void LoadGridCells();  // compared: 0x1ab080
 
     // callees at 0x1aabb0 and 0x1ab460, not compared here

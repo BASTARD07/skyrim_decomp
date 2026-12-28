@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TES_1ab080.h"
 
-// Creates every cell of the loaded grid around the current centre under the havok world's lock, then
-// finishes attaching the cells that wait for it and updates their 3D.
+// Creates the cells of the loaded grid around the current centre, then finishes attaching the cells that wait for it and
+// updates a 3D root that has no children yet. Both passes run between two calls on the havok world (guess: its lock).
 void TES::LoadGridCells()
 {
     AutoMemContext context(kGridLoadMemoryContext);
