@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; CrashLogger PDB names; sibling symbol map; community headers; the included headers bsscript/Actor_6c5220.h and skyrim/ai/TESPackage_49c240.h, labelled there).
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; CrashLogger PDB names; sibling symbol map; community headers; the included headers bsscript/Actor_6c5220.h and skyrim/ai/TESPackage_49c240.h, labelled there; the FO4 PDB names behind two function names).
 // Code origin: declarations follow the cited sibling files and community headers; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:142 (the compared function)
@@ -120,11 +120,13 @@ public:
         // A changeable place can also be read from.
         ConstIterator(const Iterator& a_other) : pItem(a_other.pItem) {}
 
+        // Steps to the next entry.
         ConstIterator& operator++()
         {
             ++pItem;
             return *this;
         }
+        // Gives access to the entry and tells two places apart.
         const ObjectListItem* operator->() const { return pItem; }
         bool                  operator!=(const ConstIterator& a_rhs) const { return pItem != a_rhs.pItem; }
 

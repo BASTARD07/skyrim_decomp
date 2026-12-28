@@ -5,7 +5,6 @@
 // InlineReplyText, NumberReply138af90, NamedReply141c920: GUESS(low) STANDIN; what the replies carry
 // heap, length, local, Room, number, body, unk00, unk08, unk10, name, a_other: GUESS(low)
 // CopyToNew, MoveToNew, MoveToHeap: GUESS(low); declared in ReplyCallback_12995a0.h
-// Status12eea70: declared and labelled in FreeFunction_130b4b0.h
 // bnet::ReplyCallback, bnet::UniquePtr, bnet_std::void_t, bnet::impl::StdAllocator: declared and labelled in the included headers
 // Status12eea70: from unmapped/support/FreeFunction_130b4b0.h, labelled there
 // Clone, ReplyCallback, impl: from unmapped/support/ReplyCallback_12995a0.h, labelled there

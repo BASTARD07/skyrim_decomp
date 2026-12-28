@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header; CommonLibSSE-NG declarations; through NiPointer.h, sibling decompilation code and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header; CommonLibSSE-NG declarations; through NiPointer.h, sibling decompilation code and sibling symbol-file names; the 2013 linker map).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none; the removal itself is the merged BSTHashMap4b6800::RemoveAt of bscore/BSTHashMap4b6800.h
 // 0x196d50 ModelLoader::Function196d50

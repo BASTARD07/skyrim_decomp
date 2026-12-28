@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; the included header bscore/BSCriticalSection_5eec80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included header bscore/BSCriticalSection_5eec80.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // SPDX-License-Identifier: CC0-1.0
 // HkpObj_c77740, InnerAllocator_c77740, AllocInfo_c77740, AllocSlot_c77740, AllocMap_c77740, CrossThreadList_c77740, GetCurrentThreadId_c77740: GUESS(low)

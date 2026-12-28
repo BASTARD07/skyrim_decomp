@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the image's run-time type information).
 // Code origin: bodies written from the local listings; names and declarations follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1528330 BSLightingShaderMaterialMultiLayerParallax::Create
@@ -38,11 +38,13 @@ BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerPa
 {
 }
 
+// Constructs the material in the given place and returns it.
 BSLightingShaderMaterialMultiLayerParallax* BSLightingShaderMaterialMultiLayerParallax::Ctor()
 {
 	return ::new (this) BSLightingShaderMaterialMultiLayerParallax;
 }
 
+// Materials are allocated by the game's memory manager.
 void* BSLightingShaderMaterialMultiLayerParallax::operator new(std::size_t a_size) throw()
 {
 	if (g_memoryManagerGuard != 2) {
@@ -51,6 +53,7 @@ void* BSLightingShaderMaterialMultiLayerParallax::operator new(std::size_t a_siz
 	return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, false);
 }
 
+// Makes a new material of this class.
 BSShaderMaterial* BSLightingShaderMaterialMultiLayerParallax::Create()
 {
 	return new BSLightingShaderMaterialMultiLayerParallax;
@@ -95,6 +98,7 @@ BSShaderMaterial::Feature BSLightingShaderMaterialMultiLayerParallax::GetFeature
     return static_cast<Feature>(0xb);
 }
 
+// Writes the textures that are set into the array and returns their number.
 std::uint32_t BSLightingShaderMaterialMultiLayerParallax::GetTextures(NiSourceTexture** a_textures)
 {
 	std::uint32_t count = 0;
@@ -135,6 +139,7 @@ struct MultiLayerParallaxCrcRecord
 };
 static_assert(sizeof(MultiLayerParallaxCrcRecord) == 0x24, "MultiLayerParallaxCrcRecord size");
 
+// Hashes a record of the texture set terms, the layer values and the hash of the base class.
 std::uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(std::uint32_t a_seed)
 {
 	MultiLayerParallaxCrcRecord record;
@@ -159,6 +164,7 @@ std::uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(std::uint
 	return out[0];
 }
 
+// Writes the base data and the values of the inner layer.
 void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream& a_stream)
 {
 	BSLightingShaderMaterialBase::SaveBinary(a_stream);

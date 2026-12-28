@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing; the included headers bssystem/Archive_eb4ba0.h and bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing; the included headers bssystem/Archive_eb4ba0.h and bscore/MemoryManager.h, labelled there; the image's run-time type information).
 // Code origin: declarations after the cited sibling; sizes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5dad0.cpp:366 (the declarations of ArchiveFile and CompressedArchiveFile)

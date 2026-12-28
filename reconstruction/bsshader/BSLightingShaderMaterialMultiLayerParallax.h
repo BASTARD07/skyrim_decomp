@@ -1,4 +1,4 @@
-// Source exposure: mixed (class and member names from community headers; sizes, offsets and the compared functions from the pinned image; bsshader/BSLightingShaderMaterialBase.h, labelled there).
+// Source exposure: mixed (class and member names from community headers; sizes, offsets and the compared functions from the pinned image; bsshader/BSLightingShaderMaterialBase.h, labelled there; the image's run-time type information).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLightingShaderMaterialMultiLayerParallax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSLightingShaderMaterialMultiLayerParallax::~BSLightingShaderMaterialMultiLayerParallax, BSLightingShaderMaterialMultiLayerParallax::Ctor, BSLightingShaderMaterialMultiLayerParallax::GetTextures, BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial, BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32, BSLightingShaderMaterialMultiLayerParallax::SaveBinary, BSLightingShaderMaterialMultiLayerParallax::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -95,6 +95,7 @@ public:
     // GetFeature: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     Feature GetFeature() const override;
 	BSLightingShaderMaterialMultiLayerParallax();
+	// Memory comes from the game's memory manager; the second form is for construction in place.
 	static void* operator new(std::size_t a_size) throw();
 	static void* operator new(std::size_t, void* a_place) throw() { return a_place; }
 	BSShaderMaterial* Create() override;

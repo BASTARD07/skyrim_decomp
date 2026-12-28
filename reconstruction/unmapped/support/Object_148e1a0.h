@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426ec8a0.cpp:199 resembles Object::Variables (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Object, Object::~Object, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, unk00, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, type, value, Variables: GUESS(low)
+// ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, type, value, Variables: GUESS(low)
 // numVars, ref: GUESS(low)
 #pragma once
 
@@ -23,6 +23,7 @@ static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
 
 struct TypeInfoPtr
 {
+    // Drops the reference on the type information and deletes it with the last one.
     ~TypeInfoPtr()
     {
         ObjectTypeInfo* obj = ptr;
@@ -50,6 +51,7 @@ static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 struct ScriptVariable
 {
     void Clear();
+    // Releases what the variable holds.
     ~ScriptVariable() { Clear(); }
 
     std::uintptr_t type;   // 0x00
