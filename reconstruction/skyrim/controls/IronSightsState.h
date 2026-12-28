@@ -3,8 +3,8 @@
 // IronSightsState::GetRotation: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/IronSightsState.cpp:37
 // TESCameraState, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declarations adapted from include/RE/T/TESCameraState.h, include/RE/N/NiAVObject.h, include/RE/N/NiObjectNET.h, include/RE/N/NiRefObject.h and include/RE/N/NiTransform.h.
+// IronSightsState::GetCurrentPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the inventory name for this slot
 // names: GUESS(low); names and original signatures are tentative.
-// IronSightsState::GetCurrentPosition: GUESS(low); the pinned community header declares no such name for this slot
 // identityPosition: GUESS(low); the fallback position constant has no public name
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
