@@ -19,7 +19,7 @@ constexpr std::int32_t kDefaultShadowTarget = 4;
 constexpr std::uint32_t kShadowMapFlag = 1 << 10;
 
 // Takes the lowest free slice of the shadow map target; it is also zero when none is free.
-static std::uint32_t TakeShadowmapSlot()
+static inline std::uint32_t TakeShadowmapSlot()
 {
     std::uint32_t slot = 0;
     if (g_freeShadowmapSlots_155d270) {
@@ -33,6 +33,7 @@ static std::uint32_t TakeShadowmapSlot()
     return slot;
 }
 
+// Allocates a shadow-map slice if needed, clears and binds the target, and renders one parabolic cascade.
 void BSShadowParabolicLight_155d270::RenderCascade(ShadowmapDescriptor_155d270& a_descriptor, std::uint32_t& a_cascadeCount, std::uint32_t a_flags)
 {
     sceneAccumArray.Clear();

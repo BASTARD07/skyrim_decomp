@@ -4,14 +4,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154aa10 BSLightingShader::Function154aa10
 // CI hash: 0x154aa10 ?Function154aa10@BSLightingShader@@QEAAXI@Z
-// Adapted bodies: UseCountTable154aa10::SetAtImpl, from the merged unmapped/support/Function_293160.cpp (CC0-1.0) as the merged bsshader/ShaderTable_14e8390.cpp has it.
+// Adapted bodies: UseCountTable154aa10::SetAtImpl, from the merged unmapped/support/Function_293160.cpp (CC0-1.0) as bsshader/ShaderTable_14e8390.cpp (added in this PR) has it.
 //   It is defined in this unit because the engine's tables are templates, whose bodies every user sees; it is not claimed here.
 // hash, table, bucket, cursor, freeSlot, home, prev: GUESS(low); the names the merged unmapped/support/Function_293160.cpp uses
 // previousUses, uses, known: GUESS(low)
 #include "BSLightingShader_154aa10.h"
 
 // Stores a number under a key, the same work as the merged Function_293160::Function293160.
-bool UseCountTable154aa10::SetAtImpl(const std::uint32_t& a_key, const std::uint32_t& a_value, bool*)
+inline bool UseCountTable154aa10::SetAtImpl(const std::uint32_t& a_key, const std::uint32_t& a_value, bool*)
 {
     const std::uint32_t hash = HashKey(a_key);
     for (;;) {

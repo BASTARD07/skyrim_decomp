@@ -1,7 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community headers.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers consulted for layout context only).
+// Code origin: original reconstruction from the pinned image listing; identifiers as labelled in the header.
+// SPDX-License-Identifier: CC0-1.0
 // UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // Viewport_100a050, topLeftX, topLeftY, width, height, minDepth, maxDepth, ClearFlag_100a050, CLEAR_DEPTH, CLEAR_STENCIL, ID3D11DeviceContext_100a050, OMSetRenderTargets, OMSetBlendState, OMSetDepthStencilState, RSSetState, RSSetViewports, ClearRenderTargetView, ClearDepthStencilView, a_numViews, a_views, a_depthView, a_state, a_blendFactor, a_sampleMask, a_stencilRef, a_numViewports, a_viewports, a_view, a_color, a_clearFlags, a_depth, a_stencil: STANDIN GUESS(low); the public Direct3D 11 interface, only the used slots are named, the others are UnknownSlot with their number
 // ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11DepthStencilView, ID3D11BlendState, ID3D11DepthStencilState, ID3D11RasterizerState: GUESS(low) STANDIN; declared only

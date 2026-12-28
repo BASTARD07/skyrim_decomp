@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14e8390 ShaderTable::RegisterVariant_14e8390
-// CI hash: 0x14e8390 ?RegisterVariant_14e8390@ShaderTableShaderTable_151d0d0, theQEAAXI@Z
+// CI hash: 0x14e8390 ?RegisterVariant_14e8390@ShaderTable@@QEAAXI@Z
 // Adapted bodies: CountTable14e8390::SetAtImpl, from the merged unmapped/support/Function_293160.cpp (CC0-1.0); the hash comes from HashKey here.
 //   It is defined in this unit because the engine's tables are templates, whose bodies every user sees; it is not claimed here.
 #include "ShaderTable_14e8390.h"
 
 // Stores a number under a key, the same work as the merged Function_293160::Function293160.
-bool CountTable14e8390::SetAtImpl(const std::uint32_t& a_key, const std::uint32_t& a_value, bool*)
+inline bool CountTable14e8390::SetAtImpl(const std::uint32_t& a_key, const std::uint32_t& a_value, bool*)
 {
     const std::uint32_t hash = HashKey(a_key);
     for (;;) {

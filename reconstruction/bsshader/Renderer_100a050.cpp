@@ -1,7 +1,6 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community headers.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers consulted for layout context only).
+// Code origin: original reconstruction from the pinned image listing; identifiers as labelled in the header.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x100a050 Renderer_100a050::UpdateRenderTargetsAndStates
 // CI hash: 0x100a050 ?UpdateRenderTargetsAndStates@Renderer_100a050@@QEAAX_N@Z

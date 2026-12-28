@@ -1,17 +1,17 @@
 // Source exposure: mixed (community headers and CrashLogger PDB names through the included files; sibling sources through the included files and one merged unit; merged units of the same class; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the spin lock, the scope guard, the arrays and the plain table come from the included merged headers; BSNonReentrantSpinLock and GetAt follow merged headers, see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSNonReentrantSpinLock::Lock and BSNonReentrantSpinLock::Unlock, from the merged gamebryo/niparticle/BSParticleSystemManager_ff0110.h, which has them from momusdigital/f4_decomp@ac7151ed f4g_141cd6540.cpp:231 (CC0-1.0); UseCountTable154aa10::GetAt, from the merged bsshader/BSLightingShader_154ad10.cpp; UseCountTable154aa10::SetAt, from the merged bsshader/ShaderTable_14e8390.h
+// Adapted bodies: BSNonReentrantSpinLock::Lock and BSNonReentrantSpinLock::Unlock, from the merged gamebryo/niparticle/BSParticleSystemManager_ff0110.h, which has them from momusdigital/f4_decomp@ac7151ed f4g_141cd6540.cpp:231 (CC0-1.0); UseCountTable154aa10::GetAt, from the merged bsshader/BSLightingShader_154ad10.cpp; UseCountTable154aa10::SetAt, from bsshader/ShaderTable_14e8390.h (added in this PR)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cd6540.cpp:231
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d7cfa0.cpp:59 resembles BSNonReentrantSpinLock::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Similar community bodies at powerof3/CommonLibSSE@654e55f: BSNonReentrantSpinLock::Lock (src/RE/B/BSAtomic.cpp:12), BSNonReentrantSpinLock::Unlock (src/RE/B/BSAtomic.cpp:20) (found after drafting; not opened while drafting; nothing was adapted from them; GPL-3.0)
 // BSLightingShader: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the technique counts are given their real type here
 // BSLightingShader::unk90, BSLightingShader::currentRawTechnique, BSLightingShader::unk98: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSLightingShader::techniqueUseCounts, BSLightingShader::unkC8, g_techniqueLock3436418, a_technique: GUESS(low); the names the merged bsshader/BSLightingShader_154ad10.h uses
+// BSLightingShader::techniqueUseCounts, BSLightingShader::unkC8, g_techniqueLock3436418, a_technique: GUESS(low); the names bsshader/BSLightingShader_154ad10.h (added in this PR) uses
 // g_bsLightingShader_tls_0x9ec: GUESS(low); the name the merged bsshader/BSLightingShader.h uses
-// g_array_3436420, g_array_3436438: GUESS(low); the names the merged bsshader/BSLightingShader_154afb0.h uses
-// UseCountTable154aa10, UseCountTable154aa10::GetAt, UseCountTable154aa10::SetAt, UseCountTable154aa10::SetAtImpl: GUESS(low); after the table class of the merged bsshader/ShaderTable_14e8390.h
+// g_array_3436420, g_array_3436438: GUESS(low); the names bsshader/BSLightingShader_154afb0.h (added in this PR) uses
+// UseCountTable154aa10, UseCountTable154aa10::GetAt, UseCountTable154aa10::SetAt, UseCountTable154aa10::SetAtImpl: GUESS(low); after the table class of bsshader/ShaderTable_14e8390.h (added in this PR)
 // BSLightingShader::Function154aa10, g_queuedTechniquesLock3436450, a_key, a_value, a_replaced, found, replaced: GUESS(low)
 // From the included headers, labelled there: BSSpinLock and the Windows import Sleep (bscore/ZeroOverheadHeap.h); BSAutoLock (bscore/BSAutoLock_4cb340.h); BSTArray (bscore/BSTArray_3c39c0.h); CRC32Calculator, HashKey (bscore/CRC32Calculator_3f5e10.h); Function_293160, Entry293160 (unmapped/support/Function_293160.h); BSShader (generated/crashlogger_pdb/types/BSShader.h)
 // BSNonReentrantSpinLock::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

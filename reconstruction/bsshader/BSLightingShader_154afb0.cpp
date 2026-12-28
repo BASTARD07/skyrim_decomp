@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers and CrashLogger PDB names through the included files; merged units of the same class; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names, FO4 sibling sources, and 2013 map names through the included header; sibling units of the same class; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x154afb0 BSLightingShader::Function154afb0
 // CI hash: 0x154afb0 ?Function154afb0@BSLightingShader@@QEAAXXZ

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and CrashLogger PDB names through the included files; FO4 sibling sources and sibling symbol map names through merged units; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the class follows the merged bsshader/BSLightingShader_154ad10.h, the lock and the sort the merged headers under Adapted bodies.
+// Code origin: reconstructed from the pinned image listing with adapted helper bodies as cited under Adapted bodies; class layout follows bsshader/BSLightingShader_154ad10.h (added in this PR).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // Base form: shared header generated/crashlogger_pdb/types/BSShader.h for BSShader.
@@ -9,15 +9,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_c_f4.cpp:149 resembles SortRange (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSLightingShader: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLightingShader::unk90, BSLightingShader::currentRawTechnique, BSLightingShader::unk98: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSLightingShader::Function154ad10, BSLightingShader::techniqueUseCounts, BSLightingShader::unkC8, Global32309e0, g_global32309e0: GUESS(low); the names the merged bsshader/BSLightingShader_154ad10.h uses
+// BSLightingShader::Function154ad10, BSLightingShader::techniqueUseCounts, BSLightingShader::unkC8, Global32309e0, g_global32309e0: GUESS(low); the names bsshader/BSLightingShader_154ad10.h (added in this PR) uses
 // BSLightingShader::Function154afb0, Global32309e0::Function15628c0, a_technique, a_group, a_fileName, a_shaderType, a_vertexShaders, a_pixelShaders: GUESS(low)
+// Append, ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); through the merged bscore/BSTArray headers
 // BSNonReentrantSpinLock, BSNonReentrantSpinLock::Lock, BSNonReentrantSpinLock::Unlock, BSNonReentrantSpinLock::uiLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through the merged skyrim_shared/forms/BGSDecalManager_1ffdf0.h
 // BSNonReentrantSpinLockGuard, BSNonReentrantSpinLockGuard::lock, a_lock: GUESS(low); the names the same merged header uses
 // Sleep: OBSERVED; Windows import
 // g_array_3436420, g_array_3436438: GUESS(low); the names of the merged units that set them up (unmapped/support/Element106de0.cpp, bscore/BSTArray_106d10.cpp)
 // kShaderFileFormat, kLightingGroup, g_pendingLock3436450, BSLightingShader_buildingVariants_tls_0x9ec: GUESS(low); the flag has the name the merged unmapped/support/BSLightingShader_1547690.h uses
-// ConstructItems: SYMBOLS(tesv-2013-map); as in the merged bsshader/BSImagespaceShader_14f43e0.h, there a member of BSTArray
-// ItemAt, Append, Partition, QuickSort, SortRange, Sort, Function118990, Leaf1589a70_Invoke, a_index, a_item, a_start, a_count, items, index, i, first, second, value, a_array, a_compare, a_low, a_high, low, high, pivot, middle, a_buffer, a_size, a_format, a_milliseconds: GUESS(low)
+// ItemAt, Partition, QuickSort, SortRange, Sort, Function118990, Leaf1589a70_Invoke, a_index, a_item, a_start, a_count, items, index, i, first, second, value, a_array, a_compare, a_low, a_high, low, high, pivot, middle, a_buffer, a_size, a_format, a_milliseconds: GUESS(low)
 // From the included headers, labelled there: BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor (bscore/BSTArray_3c39c0.h); Order124ff20 (unmapped/support/FreeFunction_124ff20.h); Function_293160 (unmapped/support/Function_293160.h), a table from numbers to numbers
 #pragma once
 
