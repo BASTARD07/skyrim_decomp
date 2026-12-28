@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e6b4aa5850a27be380257f16815d40cca537d014fa0e0888668c403ea5cb548.json",
+  "versions": [
+    {
+      "sha256": "8e6b4aa5850a27be380257f16815d40cca537d014fa0e0888668c403ea5cb548",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Release3DRelatedData@Explosion@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Release3DRelatedData@TESObjectREFR@@UEAAXXZ",
+        "?HasAddonMarkerFlag@BSFadeNode@@SA_NPEAVNiNode@@@Z",
+        "?UpdateAddonNodeVisibility@NiNode@@QEAAXXZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?RemoveLight@ShadowSceneNode@@QEAAXPEAVNiPointLight@@@Z",
+        "?Stop@BSSoundHandle@@QEAA_NXZ",
+        "?GetPortalGraph@TESObjectCELL@@QEBAPEAVBSPortalGraph@@XZ",
+        "?StageAlwaysRenderChildRemove@BSPortalGraph@@QEAAXPEAVNiAVObject@@@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?MarkCollisionObjectsSyncOnUpdateRecursive@NiAVObject@@SAXPEAV1@_N1@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
