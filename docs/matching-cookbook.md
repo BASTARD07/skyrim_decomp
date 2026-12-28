@@ -17,6 +17,14 @@ Newer lessons that are not rules yet are one file each in [cookbook-notes/](cook
 Lessons from drafting large, near-matching functions (measured by a similarity score, none closed by a comparator pass yet) are in
 [near-tier-lessons.md](near-tier-lessons.md): each maps to the rules here and says whether the evidence agrees, or is a candidate rule. Read it for a function over about 1,000 bytes or a first score under 80 percent.
 
+If a compiler diff is not covered here, you can also query the external **Open Decompilation Library** (ODL,
+`https://odl.hashemlabs.com`, which indexes verified `x64/msvc-19.16`, `x64/msvc-19.29`, and `x64/msvc-17.00` probes
+and `c2.dll` backend passes) with `./sr odl <symptom>` (or `./sr odl --passes`), or connect its read-only MCP endpoint
+(`https://odl.hashemlabs.com/mcp`) in your own personal agent config. Send abstract compiler symptoms only — never game
+bytes, disassembly, RVAs, or private symbols (`./sr odl` blocks common byte, disassembly, RVA, path, and
+decompiler/mangled-name patterns locally; still double-check your query). If an ODL rule closes a Skyrim function,
+still record it in `docs/cookbook-notes/` so it can be folded into this cookbook and ranked.
+
 **Before the first draft, read the sibling.** Open the FNV method and the class's small accessors
 that the pack's "Sibling source" section lists; their helper boundaries, argument order and
 accessor forms are a cheap first hypothesis. Adapt, do not assume: FNV is a 32-bit VC++ 2008 build
