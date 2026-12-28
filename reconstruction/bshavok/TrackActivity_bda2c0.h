@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TrackHeader, TrackBuffer, TrackEntry, hkbGeneratorOutput, TrackActivity: GUESS(low) STANDIN; only what these functions need is declared
-// capacity, numData, dataOffset, elementSize, onFraction, flags, type, numBytes, numTracks, unk08, tracks, weight, unk04, IsTrackOn, GetEntries, GetIndices, g_forceActive, HasActiveTrack: GUESS(low); offsets and sizes are from the listing
+// capacity, numData, dataOffset, elementSize, onFraction, flags, type, numBytes, numTracks, unk08, tracks, weight, unk04, IsTrackOn, GetEntries, GetIndices, FindWeight, g_forceActive, HasActiveTrack: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -60,6 +60,18 @@ inline const std::int8_t* GetIndices(const TrackEntry* a_entries, const TrackHea
 {
     const std::int64_t numBytes = (a_header.elementSize * a_header.capacity + static_cast<std::int64_t>(15)) & ~static_cast<std::int64_t>(15);
     return reinterpret_cast<const std::int8_t*>(a_entries) + numBytes;
+}
+
+// guess: a helper of the original. Looks for a bone that has a weight, unless the answer is known already. An index of -1 means that a bone has no element.
+inline void FindWeight(const TrackEntry* a_entries, const std::int8_t* a_indices, std::int32_t a_count, bool& a_isActive)
+{
+    if (a_entries && a_indices) {
+        for (std::int32_t i = 0; i < a_count && !a_isActive; i++) {
+            const std::int8_t index = a_indices[i];
+            const TrackEntry* entry = index != -1 ? a_entries + index : nullptr;
+            a_isActive = entry && entry->weight != 0.0f;
+        }
+    }
 }
 
 extern bool g_forceActive;  // data at 0x20c5c70
