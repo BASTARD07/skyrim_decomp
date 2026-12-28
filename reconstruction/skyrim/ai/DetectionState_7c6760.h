@@ -70,7 +70,7 @@ public:
     void Copy(const DetectionState* a_source);
 
     // Stores the result of one detection check, with the time and the place of what was noticed.
-    void Set(std::int32_t a_level, bool a_hasLOS, bool a_unk15, std::uint8_t a_unk16, const NiPoint3& a_detected, const NiPoint3& a_visible);  // compared: 0x7c6600
+    void Set(std::int32_t a_level, bool a_hasLOS, bool a_unk15, std::int32_t a_unk16, const NiPoint3& a_detected, const NiPoint3& a_visible);  // compared: 0x7c6600
 
     // 10
     std::int32_t level;
