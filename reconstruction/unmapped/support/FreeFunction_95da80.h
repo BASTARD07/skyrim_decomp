@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; FO4 PDB name Instance through bscore/MemoryManager.h, labelled there; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
-// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h, a file under the MIT line below, so this file is under it too); everything else is an original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h), which is an original reconstruction from the pinned image listing; everything else is one too. No text of CommonLibSSE-NG stands in this file.
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
 // BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback: EXE_RTTI
 // String_5b5470, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, capacity, data, size, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
@@ -38,7 +38,8 @@ inline std::uint32_t AllocateText_95da80(std::uint32_t a_size, char*& a_out)
 }
 
 // Copies a text and takes a larger block when the old one is too small for a_maxLen characters, or for the whole text when
-// a_maxLen is zero. Only when such a block is taken is the copy cut to what it was taken for. Returns whether any character is copied.
+// a_maxLen is zero. Only when such a block is taken is the copy cut to what it was taken for. Returns whether the number of characters to copy is not zero.
+// BUG: original: when no block can be had, that number wraps around, and the answer is true although nothing was copied.
 // NOTE: original behaviour: with a block that is large enough already, a_maxLen does not shorten the copy.
 inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)
 {
