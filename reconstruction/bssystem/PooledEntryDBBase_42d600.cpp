@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h, bssystem/EntryDBBase_20bed0.h and bssystem/EntryDBBase_fd4ce0.h, labelled there, also community headers, names of the 2013 linker map and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the included bssystem/PooledEntryDBBase_42d600.h, bssystem/EntryDBBase_20bed0.h and bssystem/EntryDBBase_fd4ce0.h, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
