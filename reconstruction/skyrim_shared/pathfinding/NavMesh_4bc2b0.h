@@ -25,7 +25,8 @@
 // FindRandomPointWithinRadius, MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindTriangleForLocationFilter: EXE_RTTI STANDIN
 // BSNavmesh::kNoTriangle, Function11e2ed0, a_center, a_radius, a_result, a_point, a_filter, a_distance: GUESS(low); the second as in the merged unit BSNavmesh_11e2ed0
-// BSTArray, BSTScatterTable and its parts: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
+// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCut_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
+// BSTArray, BSTScatterTable and its parts, MemoryManager: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
 // Other units that need a navigation mesh include this header.
 // unk00C, unk0A, unk0C, unk24, unk7: GUESS(low); unknown members, named by their offsets
 // DecRefCount::count: GUESS(low); as in the merged gamebryo/nimain/NiPointer.h
@@ -38,6 +39,7 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/BSTScatterTable.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../bsscript/Actor_6c5220.h"
 #include "PathingDoor_4e1950.h"
 
@@ -69,6 +71,7 @@ public:
 
 class bhkRigidBody;
 struct FindTriangleForLocationFilter;
+struct NavMeshCut_4d5d20;
 
 // What an obstacle on the navigation meshes is made from.
 class BSNavmeshObstacleData : public NiRefObject
@@ -282,6 +285,12 @@ public:
     std::uint16_t Function11e2ed0(const NiPoint3& a_point, const FindTriangleForLocationFilter& a_filter);  // callee at 0x11e2ed0
     NiPoint3      MoveAwayFromEdge(const NiPoint3& a_point, float a_distance);                              // callee at 0x11e45d0
 
+    // Put an obstacle or a closed door into the mesh or take it out again; each says whether that was done.
+    bool AddObstacle(const ObstacleDataPointer& a_obstacle, HeapArray<NavMeshCut_4d5d20>& a_cuts);               // callee at 0x11e5ef0
+    bool RemoveObstacle(const ObstacleDataPointer& a_obstacle, HeapArray<NavMeshCut_4d5d20>& a_cuts);            // callee at 0x11e5fa0
+    bool AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& a_door, const ObstacleDataPointer& a_obstacle);  // callee at 0x11e68e0
+    bool RemoveClosedDoor(std::uint32_t a_doorID);                                                            // callee at 0x11e6bc0
+
     std::uint32_t                                                          unk00C;                 // 00C
     HeapArray<BSNavmeshVertex>                                             vertices;               // 010
     HeapArray<BSNavmeshTriangle>                                           triangles;              // 028
@@ -309,6 +318,14 @@ public:
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 public:
+    NavMesh();                                        // callee at 0x4b8f60
+    ~NavMesh() override;                              // 00
+    std::uint32_t  QNavmeshID() override;             // 01 of BSNavmesh
+    TESObjectCELL* GetSaveParentCell() override;      // 01 of TESChildCell
+
+    // The engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     void CopyNavMeshDataTo(BSTSmartPointer<NavMesh>& a_copy) const;  // compared: 0x4bc2b0
     void Function4bc1c0(BSTSmartPointer<NavMesh>& a_copy) const;     // compared: 0x4bc1c0
 };

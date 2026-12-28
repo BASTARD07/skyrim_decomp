@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/bscore/MemoryManager.h, reconstruction/bscore/AutoMemContext.h, reconstruction/bscore/BSTArray_ce0a20.h, reconstruction/bscore/BSTSmartPointer_73cb60.h and reconstruction/gamebryo/nimain/NiPointer.h; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/skyrim_shared/pathfinding/NavMesh_4bc2b0.h, reconstruction/skyrim_shared/pathfinding/PathingDoor_4e1950.h, reconstruction/bsscript/Actor_6c5220.h, reconstruction/bscore/BSTArray_ce0a20.h and reconstruction/bscore/AutoMemContext.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -6,18 +6,21 @@
 // CI hash: 0x4d5d20 ?Process@ObstacleTaskData_4d5d20@@UEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_6_f4.cpp:76
 // Adapted bodies: ObstacleTaskData_4d5d20::Process, from src/f4staging/f4blk_140760000_6_f4.cpp (0x140766d30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "ObstacleTaskData_4d5d20.h"
+
+#include "bscore/AutoMemContext.h"
 
 // Applies the queued obstacle changes to a new copy of the mesh and hands the task back.
 void ObstacleTaskData_4d5d20::Process()
 {
     AutoMemContext kContext(0x4f);
     if (pInfo->GetNavMesh(spSrcMesh)) {
-        spNewNavMesh = new NavMesh_4d5d20();
+        spNewNavMesh.reset(new NavMesh());
         {
-            BSNavmesh_4d5d20* pSrcMesh = spSrcMesh.get();
-            SharedPointer_4d5d20<NavMesh_4d5d20> spmesh(static_cast<NavMesh_4d5d20*>(spNewNavMesh.get()));
-            static_cast<NavMesh_4d5d20*>(pSrcMesh)->MakeCopyForObstacle(spmesh);
+            BSNavmesh* pSrcMesh = spSrcMesh.get();
+            BSTSmartPointer<NavMesh> spmesh(static_cast<NavMesh*>(spNewNavMesh.get()));
+            static_cast<NavMesh*>(pSrcMesh)->CopyNavMeshDataTo(spmesh);
             SortOperations();
             for (std::uint32_t i = 0; i < Cuts70.QSize(); ++i) {
                 Cuts70[i].pInfo = 0;
@@ -44,14 +47,14 @@ void ObstacleTaskData_4d5d20::Process()
                     }
                     break;
                 case 0x40:
-                    if (spNewNavMesh->RemoveClosedDoor(Operations[i].spObstacle->pReference->uiFormID)) {
+                    if (spNewNavMesh->RemoveClosedDoor(reinterpret_cast<const ObstacleOwner_4d5d20*>(Operations[i].spObstacle->unk10)->uiFormID)) {
                         Operations[i].eResult = 0;
                     } else {
                         Operations[i].eResult = 1;
                     }
                     break;
                 case 0x30: {
-                    SharedPointer_4d5d20<BSPathingDoor_4d5d20> spdoor(g_pointer1_4d5d20->MakePathingDoor(Operations[i].spObstacle->pReference->uiFormID));
+                    BSTSmartPointer<BSPathingDoor> spdoor(g_pointer1_4d5d20->MakePathingDoor(reinterpret_cast<const ObstacleOwner_4d5d20*>(Operations[i].spObstacle->unk10)->uiFormID));
                     if (spNewNavMesh->AddClosedDoor(spdoor, Operations[i].spObstacle)) {
                         Operations[i].eResult = 0;
                     } else {

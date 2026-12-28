@@ -4,8 +4,8 @@
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::Function2aa440, TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
-// a_lands, a_forceLoad, a_loaded, a_load, a_refresh, a_x, a_y, unk0000, unk38: GUESS(low)
+// TESObjectLAND::Function2aa440, TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad, TESObjectLAND::StoreNeighborLand, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
+// a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index, a_load, a_refresh, a_x, a_y, unk0000, unk38: GUESS(low)
 // ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::IsDeleted, TESObjectCELL::kDeleted, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -63,6 +63,7 @@ public:
         std::int32_t cellY;            // 49BC
     };
     static_assert(offsetof(LoadedLandData, cellX) == 0x49B8, "LoadedLandData::cellX offset");
+    static_assert(offsetof(LoadedLandData, cellY) == 0x49BC, "LoadedLandData::cellY offset");
 
     void sub_140256770();                        // callee at 0x2ae5d0
     bool LoadLand(bool a_load, bool a_refresh);  // callee at 0x2ad4b0
@@ -74,6 +75,11 @@ public:
     inline void GetCellCoordinates(std::int32_t& a_x, std::int32_t& a_y) const;
     // The world of the parent cell; an interior cell has none.
     inline TESWorldSpace* GetWorldSpace() const;
+    // Whether the data has to be loaded now: it is missing and the caller forces it.
+    bool NeedsLoad(bool a_forceLoad) const { return !loadedData && a_forceLoad; }
+    // Stores the land of one of the eight cells around this one; defined in skyrim_shared/world/TESObjectLAND_2aa440.h.
+    template <std::uint32_t Index>
+    void StoreNeighborLand(const std::int32_t& a_cellX, const std::int32_t& a_cellY, TESObjectLAND** a_lands, bool a_forceLoad, bool* a_loaded) const;
 
     std::uint8_t unk20[0x10];    // 020
     TESObjectCELL* parentCell;   // 030
