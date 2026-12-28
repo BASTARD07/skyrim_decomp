@@ -6,6 +6,7 @@
 // Function15a42f0: from FreeFunction_15a1470.h, labelled there
 // SumOfSquares: from unmapped/support/Obj43e230.h, labelled there; written again here because that unit has it on a stand-in class
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp holds the same function; src/f4global/f4g_14292fa90.cpp holds a second reader with the accessor that Element follows (CC0-1.0)
+// Function15a15c0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, from the file that holds the same function; declared in the included FaceGenCoordinateFile_15a1240.h
 // ResizeMatrix, Element: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members resize and operator() of FR2MatrixVTC
 // Adapted bodies: Function15a15c0, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
 // 0x15a15c0 Function15a15c0

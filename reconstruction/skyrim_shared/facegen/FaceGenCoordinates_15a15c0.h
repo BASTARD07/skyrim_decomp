@@ -4,7 +4,7 @@
 // egmKey, egtKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FaceGenCoordinates: GUESS(low); declared here with its members, FaceGenCoordinateFile_15a1240.h only names the class
 // coefficients, details, image, a_coordinates: GUESS(low)
-// Function15a15c0: from FaceGenCoordinateFile_15a1240.h, labelled there; the body as said under Adapted bodies
+// Function15a15c0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, from the file that holds the same function; declared in the included FaceGenCoordinateFile_15a1240.h
 // FaceGenDetail, scale, inverseLength: from FaceGenDetail_15a36f0.h, labelled there
 // FR2MatrixVTC, FR2MatrixVTC::At, m_data, numRows, numCols: from FR2MatrixVTC_15a4970.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp holds the same function; src/f4global/f4g_14292fa90.cpp holds a second reader with the accessor that Element follows (CC0-1.0)
@@ -20,8 +20,8 @@
 #include "FaceGenDetail_15a36f0.h"
 #include "FreeFunction_15a1470.h"
 
-// What a file of coordinates holds: two keys, the shape and texture coefficients (each symmetric and asymmetric), the
-// details, and an image.
+// What a file of coordinates holds: two keys, two by two sets of coefficients, the details, and an image.
+// guess: the first index is shape or texture, the second symmetric or asymmetric.
 class FaceGenCoordinates
 {
 public:
