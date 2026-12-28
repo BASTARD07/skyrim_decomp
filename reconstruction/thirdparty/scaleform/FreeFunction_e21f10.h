@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and declarations via the included project headers).
 // Code origin: original implementation written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AddShapePathse21f10, ShapeDatae21f10, PathSinke21f10, PathReadere21f10, PathListe21f10: GUESS(low) STANDIN; the classes are not identified
-// ShapeDatae21f10::kInTwips, ShapeDatae21f10::kSinkFlag, ShapeDatae21f10::flags, ShapeDatae21f10::paths, PathListe21f10::data, PathListe21f10::count, PathReadere21f10::PathReadere21f10, PathReadere21f10::AddNextPath, PathReadere21f10::HasPath, PathReadere21f10::shape, PathReadere21f10::position, PathReadere21f10::paths, PathReadere21f10::index, PathReadere21f10::count, PathReadere21f10::scale, PathReadere21f10::kPixelsPerTwip, PathSinke21f10::Reset, PathSinke21f10::SetTolerance, PathSinke21f10::unk68, a_shape, a_sink, a_tolerance: GUESS(low)
+// ShapeDatae21f10::kInTwips, ShapeDatae21f10::kSinkFlag, ShapeDatae21f10::flags, ShapeDatae21f10::paths, ShapeDatae21f10::TestPaths, a_reader, a_transform, a_x, a_y, PathListe21f10::data, PathListe21f10::count, PathReadere21f10::PathReadere21f10, PathReadere21f10::AddNextPath, PathReadere21f10::HasPath, PathReadere21f10::shape, PathReadere21f10::position, PathReadere21f10::paths, PathReadere21f10::index, PathReadere21f10::count, PathReadere21f10::scale, PathReadere21f10::kPixelsPerTwip, PathSinke21f10::Reset, PathSinke21f10::SetTolerance, PathSinke21f10::unk68, a_shape, a_sink, a_tolerance: GUESS(low)
 // PathSinke21f10 is a second view of the object of FreeFunction_e62ae0.h and Obje636a0.h; both views end before the last field written here
+// HitShapeBase, HitTransform: from unmapped/support/FreeFunction_e21390.h, labelled there
 // Adapted bodies: none.
 #pragma once
 

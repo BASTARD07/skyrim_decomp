@@ -1,7 +1,7 @@
 // Source exposure: mixed (project headers with community declarations and the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// LoadVars_d87350, StringValue_d87350, bytesLoaded, bytesTotal, InitializeBroadcaster_d87350, AddListener_d87350, g_firstKey_d87350, g_secondKey_d87350, g_initialValue_d87350, kLoadVarsPrototype: STANDIN GUESS(low)
+// LoadVars_d87350, LoadVarsConstructor_d87900, CreateObject, a_env, StringValue_d87350, bytesLoaded, bytesTotal, InitializeBroadcaster_d87350, AddListener_d87350, g_firstKey_d87350, g_secondKey_d87350, g_initialValue_d87350, kLoadVarsPrototype: STANDIN GUESS(low)
 #pragma once
 
 #include "../../thirdparty/scaleform/GASFnCall_d0c840.h"
@@ -31,6 +31,7 @@ class LoadVarsConstructor_d87900
 {
 public:
     // Makes a LoadVars object on the heap of the environment's global context; null when the heap has no room.
+    // Makes a LoadVars object on the heap of the environment's global context.
     GASObject* CreateObject(GASEnvironment* a_env);  // compared: 0xd87900
 };
 

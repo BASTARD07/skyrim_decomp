@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and declarations via the included project headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// FreeFunction_e21390, TransformRef, HitShape, HitPath, HitTransform, HitCharacter, HitBounds: GUESS(medium) STANDIN; cached test against a point and path iterator
+// FreeFunction_e21390, TransformRef, HitShapeBase, HitShape, HitPath, HitTransform, HitCharacter, HitBounds: GUESS(medium) STANDIN; cached test against a point and path iterator
 // Set, GetBounds, Contains, TestPaths, GetTransform, Matches, Remember, Update, Transform, Release, left, right, top, bottom, bounds, flags, shape, kValidBounds, kTransform, kCachedResult: GUESS(low); checks and argument roles
 // data, limit, position, bit, state, scale, value: GUESS(low); path constructor reads packed coordinates and handles a missing buffer
 // GPointF, x, y: from GRectF.h, labelled there

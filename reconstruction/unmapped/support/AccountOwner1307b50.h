@@ -6,7 +6,7 @@
 // Touch, time, guard: GUESS(low); as in the merged LockedTime_13092b0.h, a partial view of the same class
 // flagB0: GUESS(low); as in the merged FreeFunction_1308e90.h, a partial view of the same class
 // Adapted bodies: Touch, from LockedTime_13092b0::Touch in unmapped/support/LockedTime_13092b0.cpp (this project, CC0-1.0)
-// InstanceCounted, Counted33514b0, EmptyText13f22f0, bnet::UniquePtr, SessionRecord1308620, UserRecord1308620, Obj1386700, DownloadSession, Lock13821d0, Function13821d0, LockGuard_12f9b10, _Xtime_get_ticks, gGlobalAllocFn: declared and labelled in the included headers
+// InstanceCounted, Counted33514b0, EmptyText13f22f0, bnet::UniquePtr, SessionRecord1308620, UserRecord1308620, Obj1386700, DownloadSession, Lock13821d0, Function13821d0, LockGuard_12f9b10, _Xtime_get_ticks, gGlobalAllocFn, bnet::impl::StdAllocator: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
