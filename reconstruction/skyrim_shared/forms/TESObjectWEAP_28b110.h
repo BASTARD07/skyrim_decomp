@@ -318,6 +318,10 @@ class TESObjectWEAP :
 public:
     struct ImpactEffectData
     {
+        ImpactEffectData();  // callee at 0x28d970
+
+        static void* operator new(std::size_t a_size);  // defined in TESObjectWEAP_28b6c0.h
+
         TESModel model;                 // 00
         TESEffectShader* effectShader;  // 28
     };
@@ -358,7 +362,7 @@ public:
     void InitItemImpl() override;  // 13
 
     void Function28b920();                                   // compared: 0x28b920
-    void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // callee at 0x28b6c0
+    void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // compared: 0x28b6c0
     void AttachImpactShader(TESEffectShader* a_shader);   // callee at 0x28c040
 
     // Whether the form is initialised already.
