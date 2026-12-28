@@ -10,11 +10,11 @@
 // kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetPackageType, SetPackageLocation, SetPackageSecondLocation, GetPackageSecondLocation, SetPackageTarget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetTargType, SetTargType, PackageTarget::Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names in the merged units for 0x6ed650 and 0x4a5d10
-// a_type, a_location, a_target: GUESS(low)
+// a_type, a_location, a_packageTarget, a_value, a_actor: GUESS(low)
 // a_packageType, a_owner, a_other, unk01, unk02, unk04, unk07, unk0C, unk14, unk2C, unk5C: GUESS(low)
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // PackageTarget::SetTargReference: CRASHLOGGER_PDB(59818@2026.10.24); PackageTarget::SetTargValue, TESPackage::GetLocationRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units skyrim/ai/ActorProcess_6f3370.h and skyrim/ai/AIProcess_7197d0.h
-// PACKAGE_DATA::kPackageFlag1, a_ref: GUESS(low)
+// PACKAGE_DATA::kPackageFlag1, a_reference: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -47,7 +47,7 @@ public:
 
     std::int32_t GetTargType() const;              // callee at 0x4a5b10
     void         SetTargType(std::int32_t a_type);  // callee at 0x4a5bd0
-    void         SetTargReference(TESObjectREFR* a_ref);  // callee at 0x4a5c40
+    void         SetTargReference(TESObjectREFR* a_reference);  // callee at 0x4a5c40
     void         SetTargValue(std::int32_t a_value);      // callee at 0x4a5cf0
     void         Copy(const PackageTarget& a_other);  // callee at 0x4a5d10
 
@@ -179,7 +179,7 @@ public:
     void             SetPackageSecondLocation(const PackageLocation* a_location);  // callee at 0x497e90
     PackageLocation* GetPackageSecondLocation() const;                             // callee at 0x497530
     std::uint32_t    GetLocationRadius(Actor* a_actor);                            // callee at 0x49a4b0
-    void             SetPackageTarget(const PackageTarget* a_target);              // the function at 0x4982d0
+    void             SetPackageTarget(const PackageTarget* a_packageTarget);       // the function at 0x4982d0
 
     PACKAGE_DATA       packData;        // 20
     std::uint32_t      unk2C;           // 2C

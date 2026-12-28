@@ -39,9 +39,9 @@
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
-// Actor::InitiateDialogue, a_target, a_loc1, a_loc2, GetHeading, a_ignoreRaceSettings, SetPosition, a_pos, a_updateCharController, PROCESS_TYPE::kHigh, ActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::InitiateDialogue, a_target, a_loc1, a_loc2, GetHeading, a_ignoreRaceSettings, SetPosition, a_pos, a_updateCharController, PROCESS_TYPE::kHigh, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsSittingOrSleeping: GUESS(low)
-// ClearRunOncePackage, ComputeLastTimeProcessed, GetActorMover, IsLimbGone, PackageLocation: CRASHLOGGER_PDB(59818@2026.10.24)
+// ClearRunOncePackage, ComputeLastTimeProcessed, GetActorMover, IsLimbGone, ActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
 // AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
 // AIProcess::GetTarget, Function6ff550, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, ActorKnowledge, a_limb, a_value, dialogueItemTarget, unk104: GUESS(low); the first and ActorKnowledge as in the merged units skyrim/ai/Actor.h and unmapped/support/ActorKnowledge_7c3eb0.h

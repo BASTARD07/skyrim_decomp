@@ -9,9 +9,9 @@
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // pSearchLocation, iFollowPackRadius, fFov, ptopic, pTargetLocation, bNOHeadtracking, bDoNotControlTarget, fDistanceStartTalking, bSayTo, eTriggerType, pAttackTarget, bAlwaysHit, bDoNoDamage, bCrouch, bHoldFire, bVolleyFire, bRepeatFire, sBurstCount, sVolleyShotsMin, sVolleyShotsMax, fVolleyWaitMin, fVolleyWaitMax, pWeapon: SYMBOLS(fo4-pdb); the names the merged headers for 0x4a0970, 0x49fff0 and 0x4a1720 give these members
 // TESTopic, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
-// location, distance, searchLocation, flag08, flag09, unk08, unk10, unk18, unk20, unk28, unk30, unk38, a_size, a_location, a_target: GUESS(low); location, distance, searchLocation, flag08 and flag09 as in the merged headers for 0x4a0e50, 0x4a13e0 and 0x4a1070
+// location, distance, searchLocation, flag08, flag09, unk08, unk10, unk18, unk20, unk28, unk30, unk38, a_size: GUESS(low); location, distance, searchLocation, flag08 and flag09 as in the merged headers for 0x4a0e50, 0x4a13e0 and 0x4a1070
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// TESPackage, TESPackageData, PackageLocation, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget: from skyrim/ai/TESPackage_680db0.h, labelled there
+// TESPackage, TESPackageData, PackageLocation, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget, SetPackageType, SetPackageSecondLocation, GetPackageSecondLocation, GetTargType, SetTargType, PACKAGE_DATA, packData, packFlags, packType, packageSpecificFlags, data, a_type, a_location, a_packageTarget, kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: from skyrim/ai/TESPackage_680db0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -158,13 +158,13 @@ inline void TESPackage::SetPackageLocation(const PackageLocation* a_location)
 
 // Copies a target into the package's own one; without a target the own one is deleted. The game also has this function by
 // itself, at 0x4982d0.
-inline void TESPackage::SetPackageTarget(const PackageTarget* a_target)
+inline void TESPackage::SetPackageTarget(const PackageTarget* a_packageTarget)
 {
-    if (a_target) {
+    if (a_packageTarget) {
         if (!packTarg) {
             packTarg = new PackageTarget();
         }
-        packTarg->Copy(*a_target);
+        packTarg->Copy(*a_packageTarget);
     } else {
         delete packTarg;
         packTarg = nullptr;

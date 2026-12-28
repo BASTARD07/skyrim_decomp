@@ -1,9 +1,7 @@
 // Source exposure: see Actor_68ed00.h
-// Code origin: see Actor_68ed00.h; names as labelled there and below
+// Code origin: see Actor_68ed00.h; names as labelled there
 // SPDX-License-Identifier: MIT
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kMemContextActor, kMemContextMover, kHeadLimb, kDialogueProcedure, kDetectionPriority, kSeatDistance: GUESS(low)
 // CI hash: 0x68ed00 ?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z
 // 0x68ed00 Actor::InitiateDialogue
 #include "Actor_68ed00.h"
@@ -41,12 +39,12 @@ bool Actor::InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLo
         package->SetPackageType(kInGameDialogue);
         package->packData.packFlags |= PACKAGE_DATA::kPackageFlag1 | PACKAGE_DATA::kMustComplete;
 
-        PackageLocation location;
+        PackageLocation firstLocation;
         if (a_loc1) {
-            location.Copy(*a_loc1, true);
+            firstLocation.Copy(*a_loc1, true);
         }
-        location.SetLocReference(this);
-        package->SetPackageLocation(&location);
+        firstLocation.SetLocReference(this);
+        package->SetPackageLocation(&firstLocation);
 
         PackageLocation secondLocation;
         if (a_loc2) {

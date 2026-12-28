@@ -5,13 +5,14 @@
 // Adapted bodies: none
 // Actor, ActorState, TESPackage, PackageLocation, PackageTarget, ActorMover, ActorKnowledge, Target7c3eb0, SettingT and AutoMemContext: from the included headers, labelled there
 // DialoguePackage, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_target, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
+// DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_listener, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
 // g_aiSocialDistanceToTriggerEvent, g_aiMaxSocialDistanceToTriggerEvent, g_sandBoxExtraDialogueRange: GUESS(low); after the names the settings have in the game
 // ActorHandleOf, a_actor: GUESS(low); CommonLibSSE-NG gives BSPointerHandle itself such a constructor
 // CompareState, a_state, a_other: GUESS(low); as in the merged unit skyrim_shared/actors/Character_6a1120.h
 // operator new, a_size: GUESS(low); the function at 0x10b9f0 has this body
 // ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, IsTryingToEnterFurniture, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, sub_1407186C0, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from the included headers, labelled there
-// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, location, moverContext, previous, secondLocation, started: GUESS(low)
+// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started: GUESS(low)
+// Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -35,7 +36,7 @@ inline void* operator new(std::size_t a_size)
 class DialoguePackage : public TESPackage
 {
 public:
-    DialoguePackage(const ActorHandle& a_speaker, const ActorHandle& a_target, bool a_arg3);  // callee at 0x7b8d70
+    DialoguePackage(const ActorHandle& a_speaker, const ActorHandle& a_listener, bool a_arg3);  // callee at 0x7b8d70
     ~DialoguePackage() override;  // 00
 
     std::uint32_t   unkE0;    // E0
