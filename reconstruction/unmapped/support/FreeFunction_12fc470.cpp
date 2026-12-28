@@ -8,7 +8,7 @@
 // Looks up a_key in the service root map under lock, returning the default value when absent.
 std::shared_ptr<Val12fc470> Function12fc470(std::shared_ptr<Key12fc470> a_key)
 {
-    LockGuard12fc470 lock(reinterpret_cast<Mutex12fc470*>(g_serviceRoot12fc470->mutexStorage));
+    LockGuard12fc470 lock(&g_serviceRoot12fc470->mutex);
     ValueMap12fc470& values = g_serviceRoot12fc470->values;
     const ValueMap12fc470::iterator found = FindNode12fc470(values.begin(), values.end(), a_key);
     if (found == values.end()) {
