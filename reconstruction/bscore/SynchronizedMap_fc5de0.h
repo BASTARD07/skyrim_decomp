@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_d_o2.cpp:1062 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_2_f4.cpp:453 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Adapted bodies: SynchronizedMap::MapInterface::ScanForDeletedNodes, GetMaxThreads, GetNextDelete and SetNextDelete, from reconstruction/unmapped/support/SynchronizedQueue_19e980.h; SynchronizedMap::MapLink::CompareAndSwap, from TryChangeState of reconstruction/bssystem/BSQueuedResourceCollectionBase_fc8540.h.
+// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the bodies resemble the two named above, which were not opened
 // SynchronizedMap, BSTask, NiPointer: EXE_RTTI STANDIN; the class is named SynchronizedMap<__int64, NiPointer<BSTask>> in the type information
 // ScanForDeletedNodes, GetNextDelete, SetNextDelete, GetMaxThreads: SYMBOLS(tesv-2013-map); the names the merged queue header gives the same steps
 // MapNode, MapInterface: GUESS(low) STANDIN; a node of the map and the access of one thread to it
@@ -109,8 +110,8 @@ public:
         {
             // Other threads walk along the chain and change its links at the same time.
             const bool replaced = _InterlockedCompareExchange64(&a_link->bits, a_new, a_old) == a_old;
-            // The new link must be visible before the hazards are read: a node that was taken out is freed as soon as no thread
-            // announces it.
+            // The new link must be visible before the hazards are read, for a node that was taken out is freed
+            // as soon as no thread announces it.
             _mm_mfence();
             return replaced;
         }
