@@ -36,10 +36,10 @@ struct Tween_15ed2e0
         value = GetFirstValue(present, a_target, a_duration);
         start = present;
         target = a_target;
-        duration = a_duration;
         easing = a_easing;
         elapsed = 0.0f;
         delay = 0.0f;
+        duration = a_duration;
     }
 
     float         value;     // 00
