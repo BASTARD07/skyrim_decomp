@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public sibling momusdigital/f4_decomp; CommonLibSSE-NG declarations; other repository units; the pinned image listing).
+// Source exposure: mixed (the public sibling momusdigital/f4_decomp; CommonLibSSE-NG declarations; other repository units, among them bscore/BSScrapArray.h; the pinned image listing).
 // Code origin: the ray and the classes around it follow skyrim_shared/pathfinding/BSNavmeshRaycast.h, which adapts the public sibling; the navmesh with its reference count, the matcher that holds smart pointers, the accessors of the array and the wording of the arithmetic follow the pinned image listing; the operators of NiPoint3 are plain arithmetic written for this repository, independently of the point classes listed below as similar (only the names are the community ones).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
