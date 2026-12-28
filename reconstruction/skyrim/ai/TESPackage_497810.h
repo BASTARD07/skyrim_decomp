@@ -30,8 +30,7 @@ inline void* operator new(std::size_t a_size)
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-// The data of each kind of package. Partial views: main's headers of these classes bring a base class of their own
-// and cannot stand beside the shared package header.
+// The data of each kind of package, with the constructor that an empty package calls for it.
 class TESAmbushPackageData : public TESPackageData
 {
 public:
