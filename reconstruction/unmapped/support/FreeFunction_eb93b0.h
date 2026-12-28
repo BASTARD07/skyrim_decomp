@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Functioneb93b0, Heap_eb93b0, Owner_eb93b0, g_heapState_eb93b0, g_heap_eb93b0, Init_cde810, Free_cde6a0, GetSingleton, Free, unk00, count1A0, unk1A4, flags208, unk209, buf220, list228, a_state, a_memory, a_aligned, a_self, a_keepArrays: GUESS(low) STANDIN
+// i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,7 @@ struct Heap_eb93b0
     void Init_cde810(std::uint32_t* a_state);          // callee at 0xcde810
     void Free_cde6a0(void* a_memory, bool a_aligned);  // callee at 0xcde6a0
 
+    // The heap, set up on first use.
     static Heap_eb93b0* GetSingleton()
     {
         if (g_heapState_eb93b0 != 2u) {

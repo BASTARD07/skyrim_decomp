@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI and the message text it prints; sibling sources through the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI (EXE_RTTI) and the message text it prints; sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the message stream and the error reporter come from bshavok/hkgpConvexHull_10f36d0.h, this author's own unit for 0x10f36d0 (same change), whose CheckIndices reports its error in the same way.
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,6 +6,7 @@
 // hkErrStream::hkErrStream, hkOstream::operator<<: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included hkgpConvexHull_10f36d0.h
 // hkGskShape::convertVertexIdsToVertices: SYMBOLS(tesv-2013-map)
 // hkGskShape::Slot01, kNotWithCacheText1a990c0, kGskSourceFile1a990f0, a_ids, a_count, a_vertices: GUESS(low)
+// text: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

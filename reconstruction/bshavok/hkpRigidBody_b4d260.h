@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody_b4d260: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkpRigidBody there, the address suffix is added here
 // hkpRigidBody_b4d260::applyAngularImpulseAsCriticalOperation: GUESS(low); after the motion call it makes and the names of its neighbours
-// hkpRigidBody, hkpEntity, hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bhkRigidBody.h
+// hkpRigidBody, hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bhkRigidBody.h
+// a_impulse, world: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "VelocityOperation_b5c280.h"

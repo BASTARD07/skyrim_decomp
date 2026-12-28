@@ -5,6 +5,7 @@
 // BGSProcedureSandbox::InitActorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f4.cpp:880 resembles BGSProcedureSandbox::InitActorLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSProcedureBase, IProcedure, BGSProcedureSandboxExecState, HandleManager17ebe0, BSPointerHandleSmartPointer, BSHandleRefObject, UI, g_ui219e5c0: from the included headers, labelled there
+// a_context, a_handle, a_location, a_visitor, handle, state: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -89,6 +90,7 @@ class BGSProcessContext
 {
 public:
     void   SetNodeFailed();
+    // The actor this context belongs to.
     Actor* GetActor() const { return rParams.pActor; }
 
     BGSProcessParams&        rParams;

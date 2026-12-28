@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling-build symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling-build symbol names, among them SYMBOLS(tesv-2013-map); the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xb4cff0 hkpRigidBody_b4cff0::setLinearVelocityAsCriticalOperation

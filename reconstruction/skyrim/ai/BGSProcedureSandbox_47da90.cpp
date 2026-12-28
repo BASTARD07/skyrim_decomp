@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; the merged procedure headers through the included files).
+// Source exposure: mixed (community headers; the pinned image listing; the merged procedure headers through the included files; a SIBLING name, labelled in the header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x47da90 BGSProcedureSandbox::InitActorLocation
@@ -7,6 +7,7 @@
 
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
+// Gives the visitor the reference or the place the actor starts from; fails the node when there is no valid place.
 void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& a_context, BGSVisitProceduresInitActorLocation& a_visitor)
 {
     auto& state = static_cast<BGSProcedureSandboxExecState&>(a_context.rExecState);

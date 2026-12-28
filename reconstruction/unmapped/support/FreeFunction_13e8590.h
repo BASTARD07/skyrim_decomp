@@ -5,7 +5,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function13e8590, Text13e8590, Items13e8590, Texts13e8590, Convert13e8590, heap, size, local, begin, end, Capacity: GUESS(low)
 // JsonReadArray_13f1260, Append_1404f80, Back_14043c0: GUESS(low)
-// JsonFieldExtractors1 types, log functions and texts, HeapBlock, InlineText: GUESS(low) STANDIN; declared in the included headers
+// JsonFieldExtractors1 types, log functions and texts, HeapBlock, InlineText: GUESS(low) STANDIN; declared in ServiceRequest.h and ../wrappers/JsonFieldExtractors1.h
+// a_convert, a_doc, a_item, a_items, a_key, a_message, a_out, a_quietMissing, a_quietType, a_reader, a_state, a_texts, item, items, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -31,7 +32,9 @@ struct Items13e8590
         size = 0;
     }
 
+    // The first item, wherever the items are.
     std::uint64_t* begin() { return heap.begin != heap.end ? heap.begin : local; }
+    // One past the last item.
     std::uint64_t* end() { return heap.begin != heap.end ? heap.begin + size : local + size; }
 
     HeapBlock<std::uint64_t> heap;      // 00
@@ -48,6 +51,7 @@ void std::vector<Text13e8590>::reserve(std::size_t);  // callee at 0x1405ee0, de
 // The converted records: up to four in place, more in the heap block.
 struct Texts13e8590
 {
+    // The room the records have now.
     std::size_t Capacity() const { return !heap.empty() ? heap.capacity() : 4; }
 
     std::vector<Text13e8590> heap;  // 00

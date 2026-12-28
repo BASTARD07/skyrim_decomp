@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScrapArray, BSScrapArray::Add, BSScrapArray::clear, BSTArrayBase::size, operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included header
 // NAMES: from bscore/BSScrapArray.h, labelled there
-// Function11eeb60, Node_11eeb60, Edge_11eeb60, EdgeArray_11eeb60, AddUnique_11eeb60, Find_11eeb60, nodes, unk00, data, capacity, size, edges, a_self, a_node, a_out, a_array, a_value, a_index: GUESS(low) STANDIN
+// Function11eeb60, Node_11eeb60, Edge_11eeb60, EdgeArray_11eeb60, AddUnique_11eeb60, Find_11eeb60, nodes, unk00, data, capacity, edges, a_self, a_node, a_out, a_array, a_value, a_index: GUESS(low) STANDIN
+// count, found, i, j, neighbor: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -21,6 +22,7 @@ static_assert(sizeof(Edge_11eeb60) == 0x18, "Edge_11eeb60 size");
 
 struct EdgeArray_11eeb60
 {
+    // The edge at a_index.
     Edge_11eeb60* operator[](std::uint32_t a_index) const { return data[a_index]; }
 
     Edge_11eeb60** data;      // 00
