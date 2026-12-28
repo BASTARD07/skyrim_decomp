@@ -7,10 +7,10 @@
 // Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap: declared and labelled in the included header
 // StringData, StringData::size, StringData::refCount, StringData::text: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDesc there
 // String::Pointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDescUnion there
-// StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, String::kHeapTypeMask, String::pointer, StringDH::heap: GUESS(low)
+// StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
 // TextFormat members, kBlack, FontHandle, FontHandle::Release, HtmlImageArray and its members, TextParams and its members, TextSize and its members, DrawTextState and its members: GUESS(low) STANDIN
-// GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, heap, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
-// a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
+// GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
+// a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, image, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
 // Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr, wchar_t: from the included headers, labelled there
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
 #pragma once
@@ -73,9 +73,11 @@ public:
     };
 
     String(const String& a_other);  // callee at 0xcfc640
+    // Gives up its share of the text.
     ~String() { GetData()->Release(); }
 
     std::size_t GetLength() const;  // in characters; callee at 0xcfeb40
+    // The characters, with a zero at the end.
     const char* GetText() const { return GetData()->text; }
 
     // Returns the shared block without the bits of the heap.
@@ -116,6 +118,7 @@ class TextFormat
 public:
     static constexpr std::uint32_t kBlack = 0xFF000000;
 
+    // Black text with no other part set.
     explicit TextFormat(MemoryHeap* a_heap)
         : refCount(1)
         , fontList(a_heap)
@@ -186,6 +189,7 @@ static_assert(sizeof(TextParams) == 0x38, "TextParams has size 0x38");
 // The room that a text takes, in pixels.
 struct TextSize
 {
+    // A room of this width and height.
     TextSize(float a_width, float a_height) : width(a_width), height(a_height) {}
 
     float width;   // 00
@@ -203,7 +207,9 @@ static_assert(offsetof(DrawTextState, defaultParams) == 0x330, "DrawTextState::d
 constexpr float kTwipsPerPixel = 20.0f;
 constexpr float kGutter = 4.0f;  // two pixels on each side of a text
 
+// Pixels as twips, the unit of the layout.
 inline float PixelsToTwips(float a_pixels) { return a_pixels * kTwipsPerPixel; }
+// Twips as pixels.
 inline float TwipsToPixels(float a_twips) { return a_twips / kTwipsPerPixel; }
 
 // The number of characters of a UTF-8 text; with -1 as the size the text ends at its zero.

@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; community headers, sibling sources and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; community headers, sibling sources and sibling names through the included headers bscore/BSStorage.h, bscore/BSTHashMap_3d5c70.h, bscore/ByteOrder.h, bscore/ForEachResult.h, unmapped/support/Owner9c86d0.h and unmapped/support/Owner9c92e0.h, labelled there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SaveEntriesFunctor, SavedTable, Table9c9940, Entry9c9940, Owner9c9b90, WriteInOrder, SaveObject and their members, parameters and locals: GUESS(low) STANDIN
-// WriteFormIDToSave: SIBLING(fo4-private@1b765c70, author-permission); the name only, as in the merged skyrim_shared/saveload/BGSNumericIDIndex_9cf9b0.h
-// BSStorage, WriteBuffer, HashMapTable, BSTHashMap, ScatterTableEntry, BSContainer::ForEachResult, Owner9c86d0, Owner9c92e0, Table9c86d0, Saver9c86d0: from the included headers, labelled there
-// ConstIterator, Count, EntryType, Owner, SaveEntries, WriteKey, a_end, a_formID, a_functor, a_key, a_object, a_start, a_storage, a_value, cur, end, entries, found, functor, it, keysAreForms, last, ok, result, saved, saver, status, storage, to, Owner9c9b90::unk00: GUESS(low)
-// Saver9c86d0::unk00, unk08, unk10, BSStorageDefs, ByteOrder, ErrorCode, Function9c94f0, GameScript, GetKey, Reserve, Swap, Value, Write, bWriteToBuffer, buffer, curPtr, kContinue, kNone, kStop, kStorage, pCurr, pNext, pTable, swapBytes, uiFree, uiSize: from the included headers, labelled there
+// GameScript, WriteFormIDToSave: SIBLING(fo4-private@1b765c70, author-permission); the names only, as in the merged skyrim_shared/saveload/BGSNumericIDIndex_9cf9b0.h
+// BSStorage, WriteBuffer, BSStorageDefs, ErrorCode, kNone, Reserve, Write, WriteValue, swapBytes, bWriteToBuffer, buffer, curPtr, HashMapTable, BSTHashMap, ScatterTableEntry, GetKey, Value, kStorage, pTable, pCurr, pNext, uiFree, uiSize, ByteOrder, Swap, BSContainer::ForEachResult, kContinue, kStop, Owner9c86d0, Table9c86d0, Table9c86d0::Function9c94f0, Saver9c86d0, Saver9c86d0::unk00, unk08, unk10, Owner9c92e0: from the included headers, labelled there
+// Begin, ConstIterator, Count, End, EntryType, FirstUsed, ForEach, Owner, SaveEntries, WriteKey, a_end, a_formID, a_functor, a_key, a_object, a_start, a_storage, a_value, cur, end, entries, found, functor, it, keysAreForms, last, ok, result, saved, saver, status, storage, to, Owner9c9b90::unk00: GUESS(low)
 // Adapted bodies: SavedTable::Begin, End, FirstUsed and ForEach from BSTHashMap::BeginImpl, EndImpl, GetOccupied and ForEachImpl in bscore/BSTHashMap_3d5c70.h; WriteInOrder from BSStorage::WriteValue in bscore/BSStorage.h; SaveObject from Owner9c86d0::Function9c86d0 in unmapped/support/Owner9c86d0.cpp (all this project).
 #pragma once
 
@@ -111,6 +110,7 @@ inline BSStorageDefs::ErrorCode WriteInOrder(BSStorage& a_storage, T& a_value)
 template <class T>
 struct SaveEntriesFunctor
 {
+    // Writes one entry and tells the walk whether to go on.
     BSContainer::ForEachResult operator()(std::uint32_t a_key, T* const& a_object)
     {
         if (keysAreForms) {
@@ -161,6 +161,7 @@ inline bool SaveObject(BSStorage& a_storage, Owner& a_object)
     return saved;
 }
 
+// The same for an object with a map of its own.
 inline bool SaveObject(BSStorage& a_storage, Owner9c9b90& a_object)
 {
     bool saved = a_storage.WriteValue(a_object.entries.Count()) == BSStorageDefs::ErrorCode::kNone;

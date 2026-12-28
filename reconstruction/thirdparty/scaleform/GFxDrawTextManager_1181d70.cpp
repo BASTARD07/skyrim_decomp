@@ -15,7 +15,7 @@
 // CI hash: 0x1182970 ?GetTextSize@GFxDrawTextManager@@QEAA?AUTextSize@@PEBDMPEBUTextParams@@@Z
 // CI hash: 0x1182bc0 ?GetTextSize@GFxDrawTextManager@@QEAA?AUTextSize@@PEB_WMPEBUTextParams@@@Z
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
-// Labels: GFxDrawTextManager_1181d70.h.
+// Labels: in the header of this unit.
 #include "GFxDrawTextManager_1181d70.h"
 
 // Measures an HTML text in lines of the given width, with the images that it names.

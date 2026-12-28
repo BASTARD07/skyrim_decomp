@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; community headers and sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; community headers and sibling names through the included headers bscore/BSTArray_3c39c0.h, bscore/Unlockce0f40.h and skyrim/magic/ActiveEffect_5baf80.h, labelled there).
 // Code origin: written from the pinned image listing; the sort follows the merged bscore/RecordArray90bc40.h.
 // UsedItems, UsedItems::GetMostUsed, UsedItems::items, UsedItems::unk00: GUESS(low) STANDIN
 // ItemCount, ItemCounts, CountedMore, PartitionByCount, SortByCount and their members, parameters and locals: GUESS(low) STANDIN
 // TESObjectWEAP, TESShout: GUESS(low); the callers show a spell between two other kinds of item that have a name
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, MagicItem, MagicSystem::SpellType, Unlockce0f40: from the included headers, labelled there
-// AddNew, Array, At, Entry, Find, Order, Size, Swap, a_array, a_count, a_first, a_high, a_index, a_isAfter, a_item, a_left, a_low, a_right, a_second, count, counts, entries, found, high, index, isAfter, kNotFound, middle, pivot, temp: GUESS(low)
+// AddNew, Array, At, Entry, Find, Order, Size, Swap, a_array, a_count, a_first, a_high, a_index, a_isAfter, a_item, a_left, a_low, a_right, a_second, count, counts, entries, found, high, i, index, isAfter, item, kNotFound, low, middle, pivot, temp: GUESS(low)
 // AddUninitialized, Functionce0f40, GetSpellType, QAllocSize, QBuffer, _size, kAbility, kLesserPower, kLeveledSpell, kPower, kScroll, kSpell: from the included headers, labelled there
 // Adapted bodies: PartitionByCount and SortByCount from RecordArray90bc40::Partition and Sort in bscore/RecordArray90bc40.h (this project).
 #pragma once
@@ -25,6 +25,7 @@ class TESShout;
 template <class T>
 struct ItemCount
 {
+    // An entry for an item with its number so far.
     ItemCount(T* a_item, std::uint32_t a_count)
         : item(a_item)
         , count(a_count)
@@ -44,14 +45,17 @@ public:
 
     static constexpr std::uint32_t kNotFound = 0xFFFFFFFF;
 
+    // The number of entries.
     std::uint32_t Size() const { return this->_size; }
 
+    // The entry at an index. The index is not checked.
     Entry& At(std::uint32_t a_index) const
     {
         Entry* entries = this->QBuffer();
         return entries[a_index];
     }
 
+    // Exchanges two entries.
     void Swap(std::uint32_t a_first, std::uint32_t a_second)
     {
         std::uint8_t temp[sizeof(Entry)];
@@ -84,6 +88,7 @@ public:
 // Tells whether the first of two items was seen more often.
 struct CountedMore
 {
+    // True when the left entry has the larger number.
     template <class Entry>
     bool operator()(const Entry& a_left, const Entry& a_right) const
     {
@@ -135,8 +140,7 @@ template <class T>
 class UsedItems
 {
 public:
-    // Returns the item that the list holds most often, or null when the list is empty. The one for spells leaves out what is not cast
-    // as a spell or a power.
+    // Returns the item that the list holds most often, or null when the list is empty. The one for magic counts only spells, powers, abilities and scrolls.
     T* GetMostUsed() const;  // compared: 0x9a4d40, 0x9a4f70 and 0x9a51a0
 
     std::uint64_t                       unk00;  // 00

@@ -9,10 +9,10 @@
 // CI hash: 0x9a4f70 ?GetMostUsed@?$UsedItems@VTESShout@@@@QEBAPEAVTESShout@@XZ
 // CI hash: 0x9a51a0 ?GetMostUsed@?$UsedItems@VMagicItem@@@@QEBAPEAVMagicItem@@XZ
 // Adapted bodies: PartitionByCount and SortByCount from RecordArray90bc40::Partition and Sort in bscore/RecordArray90bc40.h (this project).
-// Labels: UsedItems_9a4d40.h.
-#include "skyrim/interface/UsedItems_9a4d40.h"
+// Labels: in the header of this unit.
+#include "UsedItems_9a4d40.h"
 
-// Counts how often the list holds each item, sorts by that number and takes the last one.
+// Returns the item that the list holds most often, or null when the list is empty. The one for magic counts only spells, powers, abilities and scrolls.
 template <class T>
 T* UsedItems<T>::GetMostUsed() const
 {

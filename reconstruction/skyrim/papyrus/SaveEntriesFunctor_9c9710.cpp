@@ -8,9 +8,9 @@
 // CI hash: 0x9c9710 ??$ForEach@U?$SaveEntriesFunctor@VOwner9c86d0@@@@@?$SavedTable@IPEAVOwner9c86d0@@@@QEBA?AW4ForEachResult@BSContainer@@AEAU?$SaveEntriesFunctor@VOwner9c86d0@@@@@Z
 // CI hash: 0x9c9dc0 ??$ForEach@U?$SaveEntriesFunctor@VOwner9c92e0@@@@@?$SavedTable@IPEAVOwner9c92e0@@@@QEBA?AW4ForEachResult@BSContainer@@AEAU?$SaveEntriesFunctor@VOwner9c92e0@@@@@Z
 // CI hash: 0x9c9b90 ??$ForEach@U?$SaveEntriesFunctor@VOwner9c9b90@@@@@?$SavedTable@IPEAVOwner9c9b90@@@@QEBA?AW4ForEachResult@BSContainer@@AEAU?$SaveEntriesFunctor@VOwner9c9b90@@@@@Z
-// Adapted bodies: as listed in SaveEntriesFunctor_9c9710.h.
-// Labels: SaveEntriesFunctor_9c9710.h.
-#include "skyrim/papyrus/SaveEntriesFunctor_9c9710.h"
+// Adapted bodies: none in this file. The header discloses its adapted bodies.
+// Labels: in the header of this unit.
+#include "SaveEntriesFunctor_9c9710.h"
 
 // guess: which of the two classes with the same members belongs to which of the first two functions, which are alike.
 template BSContainer::ForEachResult SavedTable<std::uint32_t, Owner9c86d0*>::ForEach(SaveEntriesFunctor<Owner9c86d0>&) const;
