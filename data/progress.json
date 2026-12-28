@@ -120025,7 +120025,16 @@
 {"id":"sse-steam-1-7-104-0x12155c0","build_id":"sse-steam-1-7-104","rva":18961856,"size":200,"status":"matched","name":"MovementControllerNPC::Function12155c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12155c0.json","report":"reports/sse-steam-1-7-104/0x12155c0.json"},
 {"id":"sse-steam-1-7-104-0x12f2510","build_id":"sse-steam-1-7-104","rva":19866896,"size":295,"status":"matched","name":"Function12f2510","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12f2510.json","report":"reports/sse-steam-1-7-104/0x12f2510.json"},
 {"id":"sse-steam-1-7-104-0x143c6e0","build_id":"sse-steam-1-7-104","rva":21219040,"size":110,"status":"matched","name":"Function143c6e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x143c6e0.json","report":"reports/sse-steam-1-7-104/0x143c6e0.json"},
-{"id":"sse-steam-1-7-104-0x4c07c0","build_id":"sse-steam-1-7-104","rva":4982720,"size":49,"status":"matched","name":"NavMesh::Function4c07c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x4c07c0.json","report":"reports/sse-steam-1-7-104/0x4c07c0.json"}
+{"id":"sse-steam-1-7-104-0x4c07c0","build_id":"sse-steam-1-7-104","rva":4982720,"size":49,"status":"matched","name":"NavMesh::Function4c07c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x4c07c0.json","report":"reports/sse-steam-1-7-104/0x4c07c0.json"},
+{"id":"sse-steam-1-7-104-0x1a2050","build_id":"sse-steam-1-7-104","rva":1712208,"size":164,"status":"matched","name":"TES::Function1a2050","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1a2050.json","report":"reports/sse-steam-1-7-104/0x1a2050.json"},
+{"id":"sse-steam-1-7-104-0x3bf5e0","build_id":"sse-steam-1-7-104","rva":3929568,"size":128,"status":"matched","name":"TESNPC::Function3bf5e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3bf5e0.json","report":"reports/sse-steam-1-7-104/0x3bf5e0.json"},
+{"id":"sse-steam-1-7-104-0x3e8410","build_id":"sse-steam-1-7-104","rva":4097040,"size":207,"status":"matched","name":"TESRace::Function3e8410","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3e8410.json","report":"reports/sse-steam-1-7-104/0x3e8410.json"},
+{"id":"sse-steam-1-7-104-0x3ebc10","build_id":"sse-steam-1-7-104","rva":4111376,"size":367,"status":"matched","name":"TESRace::Function3ebc10","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3ebc10.json","report":"reports/sse-steam-1-7-104/0x3ebc10.json"},
+{"id":"sse-steam-1-7-104-0xbe8b30","build_id":"sse-steam-1-7-104","rva":12487472,"size":228,"status":"matched","name":"AnimationFileManagerSingleton::Functionbe8b30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xbe8b30.json","report":"reports/sse-steam-1-7-104/0xbe8b30.json"},
+{"id":"sse-steam-1-7-104-0xcfd780","build_id":"sse-steam-1-7-104","rva":13621120,"size":263,"status":"matched","name":"GString::Functioncfd780","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xcfd780.json","report":"reports/sse-steam-1-7-104/0xcfd780.json"},
+{"id":"sse-steam-1-7-104-0xd00200","build_id":"sse-steam-1-7-104","rva":13632000,"size":378,"status":"matched","name":"GFxMovieView::Functiond00200","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd00200.json","report":"reports/sse-steam-1-7-104/0xd00200.json"},
+{"id":"sse-steam-1-7-104-0xd95550","build_id":"sse-steam-1-7-104","rva":14243152,"size":334,"status":"matched","name":"GFxEditTextCharacter::Functiond95550","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd95550.json","report":"reports/sse-steam-1-7-104/0xd95550.json"},
+{"id":"sse-steam-1-7-104-0xf63730","build_id":"sse-steam-1-7-104","rva":16135984,"size":154,"status":"matched","name":"NiTransformInterpolator::Functionf63730","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf63730.json","report":"reports/sse-steam-1-7-104/0xf63730.json"}
   ],
   "milestones": [
     {
@@ -120067,7 +120076,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T03:55:33Z",
+  "updated_at": "2026-12-28T04:20:41Z",
   "work_items": [
     {
       "id": "pin-target",
