@@ -5,7 +5,7 @@
 // 0x11520d0 TriangleList1147360::Add
 // CI hash: 0x11520d0 ?Add@TriangleList1147360@@QEAAPEAUTriangle1147360@@AEBU2@@Z
 // Adapted bodies: TriangleList1147360::Add from ItemList1151fd0::AppendCopy of bshavok/ItemList1151fd0.cpp
-// a_triangle, block, slot, triangle: GUESS(low)
+// a_triangle, slot, triangle: GUESS(low)
 #include "TriangleList1147360.h"
 
 #include <cstring>

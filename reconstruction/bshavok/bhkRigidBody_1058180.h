@@ -5,7 +5,7 @@
 // bhkRigidBody, bhkRigidBodyCinfo, cinfo, Unk_2B: from bshavok/bhkRigidBody.h, labelled there
 // ScrapHeap, Deallocate, GetThreadScrapHeap: from bshavok/bhkRigidBody_10568d0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include "../bscore/AutoMemContext.h"

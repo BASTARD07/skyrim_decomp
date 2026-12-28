@@ -9,7 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 // Four floats that are loaded at once.
 struct alignas(16) Vector41147360
