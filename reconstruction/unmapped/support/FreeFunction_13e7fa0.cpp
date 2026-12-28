@@ -3,14 +3,14 @@
 // Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.cpp).
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
-// Clear, HeapBlock, length, text: from unmapped/support/ServiceRequest.h, labelled there
+// length, text: from unmapped/support/FreeFunction_13f2020.h, labelled there
 // JsonFieldExtractors1JsonReader, JsonFormatErr_13a06d0, LogConsoleEn_128c380, LogConsole_12d7c70, LogFilter_128c360, LogSinkEn_128c1a0, LogSink_12d7cb0, LogVerbosity_128c340, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, code, doc, errBuf, errState, gLogChannel_20d5040, name: from unmapped/wrappers/JsonFieldExtractors1.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast-gs-reconstruction.json
 // 0x13e7fa0 Function13e7fa0
 // CI hash: 0x13e7fa0 ?Function13e7fa0@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDPEAV?$FixedVector@UElement1404af0@@$05$00$00V?$GrowthAllocator@UElement1404af0@@@@@impl@bnet@@_N3@Z
 #include "FreeFunction_13e7fa0.h"
 
-// noinline: the image calls emplace_back at 0x1404af0, which Element1404af0.cpp compiles.
+// noinline: own body at 0x1404af0, compared by the merged unit unmapped/support/Element1404af0.cpp; the image calls it out of line
 extern template Element1404af0& bnet::impl::FixedVector<Element1404af0, 6, 1, 1, GrowthAllocator<Element1404af0>>::emplace_back<>();
 
 // Reads the array named a_key and copies each string into a new record of a_out.
@@ -18,12 +18,10 @@ extern template Element1404af0& bnet::impl::FixedVector<Element1404af0, 6, 1, 1,
 bool Function13e7fa0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key,
                      Records13e7fa0* a_out, bool a_quietMissing, bool a_quietType)
 {
-    Items13e7fa0 items;
-    // The callee fills this list under the name TextList13f2020; the cast says that both describe one object.
-    const int result = Function13f2020(static_cast<const ConfigNode*>(a_reader->doc), a_key,
-                                       reinterpret_cast<TextList13f2020&>(items));
+    TextList13f2020 items;
+    const int result = Function13f2020(static_cast<const ConfigNode*>(a_reader->doc), a_key, items);
     if (result == 0) {
-        a_out->reserve(items.size);
+        a_out->reserve(items.count);
         for (const ConfigText& item : items) {
             AssignText13e7fa0(a_out->emplace_back().text00, item.text, item.length);
         }

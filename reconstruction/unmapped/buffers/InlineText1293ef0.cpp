@@ -31,6 +31,7 @@ inline void InlineText1293ef0::AppendText(const char* a_text, unsigned __int64 a
     const unsigned __int64 oldLength = length;
     const unsigned __int64 newLength = oldLength + a_count;
     if (heapSize == 0 && newLength <= kInlineCapacity) {
+        // Reports a new length that does not fit, as InlineText13fc410 does.
         GuardedLogEmitters1::Wrap1271e50(this, newLength <= kInlineCapacity, InlineTextShared::text1acd350);
         const unsigned __int64 used = heapCapacityEnd - heapBegin;
         const unsigned __int64 capacity = used ? used - 1 : kInlineCapacity;
