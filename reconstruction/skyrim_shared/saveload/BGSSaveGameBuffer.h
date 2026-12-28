@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names; the 2013 map of this game).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the class and its four virtual slots are declared as in the community headers
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -13,6 +13,7 @@
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
 // SaveValue: GUESS(low)
+// SaveFormID: SYMBOLS(tesv-2013-map); as in the merged BGSSaveGameBuffer_639a80.h
 // SaveEntryArray, SaveEntryMap, gSaveEntryMap, SaveTailSingleton, GetSaveTailSingleton, SaveElement, SaveMap, SaveList, SourceValue, SourceInner, SaveSource, HasSomething, SaveArrayGlobal, gSaveArrayA, gSaveArrayB, gSaveArrayC, SaveRecordEntry, SaveRecord: GUESS(low) STANDIN; partial views with invented names
 // SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
@@ -217,6 +218,7 @@ public:
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);
     void SaveData(const void* a_data);
     void SaveForm(TESForm* a_form, std::uint32_t a_flags);  // callee at 0x639b00
+    void SaveFormID(std::uint32_t a_formID, std::uint32_t a_unusedMetaDataArg);  // callee at 0x639a80
 
     // Writes one plain value in the save's byte order.
     template <class T>

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "87904fa52523f1bc7f19fd782d5832da7eaed34f62d3fb9f3416e57c26e84a57",
+        "object_sha256": "8f8832c43e04c0f35a4fe724dfd6b54f9d59af1eb0c4198a2503b552e7c956fc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -55,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f841a05fb5e15c1a923ee095836c3947f3f0b5f1",
+    "base_sha": "d2cc5aaf97bec3057cc626539d6186792c657ca3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +66,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "2072c9fef1c44c5193aa785084827e81116190fe",
+    "head_sha": "76968ae040e0d1a531c404a808a3378292ffc2d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52285417541,
+    "run_id": 52317854014,
     "rva": "0x68ed00",
     "schema": 2,
-    "source_sha256": "a67798cf59d12eae8cf91716b3e20075c8ad253a0c2b838ed5b5027f55e08d5e",
+    "source_sha256": "bfc10a84b28e6de06714d08f9fcff9b03f11b4e394093c73cd50794b0bc001c2",
     "status": "pass",
     "symbols": [
       "?InitiateDialogue@Actor@@UEAA_NPEAV1@PEAVPackageLocation@@1@Z"
@@ -118,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "649ebe2b38f50905440336e4f9a59bb605eb0c41a93179ce037e83ed02c31dc9",
           "code_sections": 9,
-          "object_sha256": "87904fa52523f1bc7f19fd782d5832da7eaed34f62d3fb9f3416e57c26e84a57"
+          "object_sha256": "8f8832c43e04c0f35a4fe724dfd6b54f9d59af1eb0c4198a2503b552e7c956fc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -238,7 +238,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_68ed00.cpp",
-          "source_revision": "a67798cf59d12eae8cf91716b3e20075c8ad253a0c2b838ed5b5027f55e08d5e"
+          "source_revision": "bfc10a84b28e6de06714d08f9fcff9b03f11b4e394093c73cd50794b0bc001c2"
         },
         "symbol_map_sha256": "3e62d06bff1ce6b695870fe5f587ee6a394433e9801e98ece7c314a5fd6cd5d0",
         "target": {
@@ -251,7 +251,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_68ed00.cpp",
-    "digest": "a67798cf59d12eae8cf91716b3e20075c8ad253a0c2b838ed5b5027f55e08d5e",
+    "digest": "bfc10a84b28e6de06714d08f9fcff9b03f11b4e394093c73cd50794b0bc001c2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
