@@ -22,9 +22,14 @@ namespace MagicSystem
 {
 enum class SpellType : std::uint32_t
 {
+    kSpell = 0,
     kDisease = 1,
+    kPower = 2,
+    kLesserPower = 3,
     kAbility = 4,
-    kAddiction = 10
+    kLeveledSpell = 9,
+    kAddiction = 10,
+    kScroll = 13
 };
 
 enum class CastingType : std::uint32_t
