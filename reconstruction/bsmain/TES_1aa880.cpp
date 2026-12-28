@@ -16,7 +16,7 @@ bool TES::Function1aa880(TESWorldSpace* a_world, std::int32_t a_x, std::int32_t 
     a_y -= g_uGridsToLoad2079eb0 >> 1;
     for (std::uint32_t i = 0; i < g_uGridsToLoad2079eb0; ++i) {
         for (std::uint32_t j = 0; j < g_uGridsToLoad2079eb0; ++j) {
-            TESObjectCELL** const slot = gridCells->Function227120(i, j);
+            TESObjectCELL** const slot = gridCells->GetCellSlot(i, j);
             if (slot) {
                 TESObjectCELL* cell = *slot;
                 if (!cell) {

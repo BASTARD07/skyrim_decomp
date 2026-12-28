@@ -12,7 +12,7 @@ void MistMenu::Function965490(const TESModel* a_model, float a_arg, NiPoint3 a_p
 {
     MistMenu* menu = g_mistMenu3258430;
     if (menu && (!menu->showLoadScreen || Obj17a8970::g_unk3258450.value == Obj17a8980::g_unk3258448.value)) {
-        Obj17a8970::g_unk3258450.Copy(a_model ? a_model->model : *GetEmptyModelName17eed0());
+        Obj17a8970::g_unk3258450.Copy(a_model ? a_model->model : ClassTypeLeaf17eed0::QClassType());
 
         if (g_mistMenu3258430->loadScreenDBHandle && g_mistMenu3258430->loadScreenDBHandle->IsFinished() && g_mistMenu3258430->loadScreenDBHandle->sceneObject) {
             g_uiSceneManager3230a00->DetachChild(g_mistMenu3258430->loadScreenDBHandle->sceneObject);
@@ -23,10 +23,10 @@ void MistMenu::Function965490(const TESModel* a_model, float a_arg, NiPoint3 a_p
             ReleaseModelEntry20c650(old);
         }
         if (a_model) {
-            if (Obj17a8970::g_unk3258450.value != GetNoneModelName545380()->value) {
+            if (Obj17a8970::g_unk3258450.value != ClassTypeLeaf545380::QClassType().value) {
                 a_model->QueueChildData(nullptr, g_tls_0x5d4_965490);
-                const ModelLoadArgs965490 args;
-                RequestModel2_965490(Obj17a8970::g_unk3258450.value, &g_mistMenu3258430->loadScreenDBHandle, args);
+                const ModelLoadArgs args;
+                RequestModel2(Obj17a8970::g_unk3258450.value, &g_mistMenu3258430->loadScreenDBHandle, args);
             }
         }
         if (Obj17a8970::g_unk3258450.value == Obj17a8980::g_unk3258448.value) {

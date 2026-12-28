@@ -1,14 +1,15 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESModel, BSFixedString: from skyrim_shared/forms/TESModel_1939e0.h and bscore/BSFixedString.h; labelled there
 // Obj17a8970::g_unk3258450, Obj17a8980::g_unk3258448: from unmapped/support/Obj17a8970.h and Obj17a8980.h; labelled there
 // MistMenu, MistMenu::loadScreenDBHandle, MistMenu::showLoadScreen, MistMenu::unk108, MistMenu::unk10C, MistMenu::unk136: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// UI3DSceneManager, UI3DSceneManager::DetachChild: CRASHLOGGER_PDB(59818@2026.10.24)
+// ClassTypeLeaf17eed0, ClassTypeLeaf545380: from unmapped/leaves/ClassTypeLeaf545380.h; labelled there
+// RequestModel2, UI3DSceneManager, UI3DSceneManager::DetachChild: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MistMenu::Function965490, a_child: GUESS(low)
 // NiPoint3, NiPoint3::NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// ModelEntry965490::IsFinished, MistMenu::Function965e80, MistMenu::unkA4, ModelEntry965490, ModelEntry965490::flags0C, ModelEntry965490::sceneObject, ModelLoadArgs965490, GetEmptyModelName17eed0, GetNoneModelName545380, ReleaseModelEntry20c650, RequestModel2_965490, g_uiSceneManager3230a00, g_mistMenu3258430, g_defaultText20bb730, g_tls_0x5d4_965490, unk00, unk04, unk10, unkA8, unkC8, unk110, flag08, flag09, flag0A, flag0B: GUESS(low) STANDIN
+// ModelEntry965490::IsFinished, MistMenu::Function965e80, MistMenu::unkA4, ModelEntry965490, ModelEntry965490::flags0C, ModelEntry965490::sceneObject, ModelLoadArgs, ReleaseModelEntry20c650, g_uiSceneManager3230a00, g_mistMenu3258430, g_defaultText20bb730, g_tls_0x5d4_965490, unk00, unk04, unk10, unkA8, unkC8, unk110, flag08, flag09, flag0A, flag0B: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -16,6 +17,7 @@
 
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/forms/TESModel_1939e0.h"
+#include "unmapped/leaves/ClassTypeLeaf545380.h"
 #include "unmapped/support/Obj17a8970.h"
 #include "unmapped/support/Obj17a8980.h"
 
@@ -49,16 +51,16 @@ struct ModelEntry965490
     }
 
     std::uint8_t  unk00[0x0C];  // 00
-    // volatile: the load state is advanced by the loader thread, so every test re-reads it
+    // volatile: loader threads change the state with interlocked operations, as in the merged bssystem/ModelEntry_193770.h
     volatile std::uint32_t flags0C;  // 0C
     std::uint8_t  unk10[0x18];  // 10
     NiAVObject*   sceneObject;  // 28
 };
 static_assert(offsetof(ModelEntry965490, sceneObject) == 0x28, "ModelEntry965490::sceneObject offset");
 
-struct ModelLoadArgs965490
+struct ModelLoadArgs
 {
-    ModelLoadArgs965490() : unk00(0), unk04(3), flag08(true), flag09(false), flag0A(true), flag0B(true) {}
+    ModelLoadArgs() : unk00(0), unk04(3), flag08(true), flag09(false), flag0A(true), flag0B(true) {}
 
     std::uint32_t unk00;   // 00
     std::uint32_t unk04;   // 04
@@ -95,7 +97,5 @@ extern UI3DSceneManager*   g_uiSceneManager3230a00;  // data at 0x3230a00
 extern const char*         g_defaultText20bb730;   // data at 0x20bb730
 extern __declspec(thread) std::uint32_t g_tls_0x5d4_965490;
 
-const BSFixedString* GetEmptyModelName17eed0();  // callee at 0x17eed0
-const BSFixedString* GetNoneModelName545380();   // callee at 0x545380
 void ReleaseModelEntry20c650(ModelEntry965490* a_entry);  // callee at 0x20c650
-std::int32_t RequestModel2_965490(const char* a_path, ModelEntry965490** a_entry, const ModelLoadArgs965490& a_args);  // callee at 0xfc8fe0
+std::int32_t RequestModel2(const char* a_path, ModelEntry965490** a_entry, const ModelLoadArgs& a_args);  // callee at 0xfc8fe0

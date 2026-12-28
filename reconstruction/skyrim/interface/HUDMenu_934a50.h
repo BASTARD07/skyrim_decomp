@@ -4,9 +4,10 @@
 // GFxValue: declared and labelled in the included bsscaleform/GFxValue.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // BSFixedString: declared and labelled in the included bscore/BSFixedString.h
-// HUDMenu, HUDMenu::AdvanceMovie, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESForm, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
+// GetDefaultObject: GUESS(low); as the merged units of skyrim/ai name it
+// HUDMenu, HUDMenu::AdvanceMovie, UI, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESForm, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
 // UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// HUDData, HUDData::flag, MenuState, Function154440, GetGlobalInt, GPtr::ptr, Min, a_lhs, a_rhs, SlotNN, unkNN, a_index: GUESS(low)
+// HUDData, HUDData::flag, GetGlobalInt, GPtr::ptr, Min, a_lhs, a_rhs, SlotNN, unkNN, a_index: GUESS(low)
 // HUDData::type, a_pathToVar, a_value, a_setType, a_deltaT, a_frameCatchUpCount, a_name, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_menuState219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_currentTime1976be0, g_maxAdvance1976e9c, g_lastValueA20bac3c, g_lastValueB20bac40, g_lastValueC20bac44, g_lastValueD20bac48, g_lastValueE20bac4c: GUESS(low); the data at the addresses in their names
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -89,7 +90,7 @@ public:
 static_assert(offsetof(TESGlobal, value) == 0x34, "TESGlobal::value offset");
 
 // guess: gives one of the default objects by its number, or null when there is none.
-TESForm* Function154440(int a_index);  // callee at 0x154440
+TESForm* GetDefaultObject(int a_index);  // callee at 0x154440
 
 class IUIMessageData
 {
@@ -132,16 +133,16 @@ public:
 };
 
 // The part of the menu manager that says whether a menu pauses the game.
-struct MenuState
+struct UI
 {
     std::uint8_t  unk00[0x160];    // 000
     std::uint32_t numPausesGame;   // 160
 
     bool GameIsPaused() const { return numPausesGame > 0; }
 };
-static_assert(offsetof(MenuState, numPausesGame) == 0x160, "MenuState::numPausesGame offset");
+static_assert(offsetof(UI, numPausesGame) == 0x160, "UI::numPausesGame offset");
 
-extern MenuState*              g_menuState219e5c0;
+extern UI*              g_menuState219e5c0;
 extern UIMessageQueue*         g_uiMessageQueue21a05c0;
 extern const InterfaceStrings* g_interfaceStrings21a05c8;
 extern const char              g_currentTime1976be0[];

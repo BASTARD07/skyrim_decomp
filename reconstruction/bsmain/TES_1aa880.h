@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES::Function1aa880: GUESS(low)
 // TES, TESWorldSpace, TESObjectCELL, GridCellArray, BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// GridCellArray::Function227120, Function140ce2570, CellMap1aa880, CellEntry1aa880, CellReadGuard1aa880, TESObjectCELL::IsUsable, TESWorldSpace::GetCell, g_cellLock31df4d0, g_uGridsToLoad2079eb0, g_bufferSize2077768, g_tls_0x5d8, capacity, sentinel, entries, key, value, next, unk00, unk10, unk20, unk80, find, lock, hash, a_world, a_lock, a_hash, a_key, a_value: GUESS(low) STANDIN
+// GridCellArray::GetCellSlot, Function140ce2570, CellMap1aa880, CellEntry1aa880, CellReadGuard1aa880, TESObjectCELL::IsUsable, TESWorldSpace::GetCell, g_cellLock31df4d0, g_uGridsToLoad2079eb0, g_bufferSize2077768, g_tls_0x5d8, capacity, sentinel, entries, key, value, next, unk00, unk10, unk20, unk80, find, lock, hash, a_world, a_lock, a_hash, a_key, a_value: GUESS(low) STANDIN
 // TES::gridCells, TES::exteriorBuffer, TESObjectCELL::formFlags, TESWorldSpace::cellMap, a_x, a_y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -105,7 +105,7 @@ static_assert(offsetof(TESWorldSpace, cellMap) == 0x58, "TESWorldSpace::cellMap 
 class GridCellArray
 {
 public:
-    TESObjectCELL** Function227120(std::uint32_t a_x, std::uint32_t a_y);  // callee at 0x227120
+    TESObjectCELL** GetCellSlot(std::uint32_t a_x, std::uint32_t a_y) const;  // callee at 0x227120
 };
 
 class TES

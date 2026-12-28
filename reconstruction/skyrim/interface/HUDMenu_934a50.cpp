@@ -9,7 +9,7 @@
 // The whole-number value of one of the default globals, 0 when it is missing.
 inline std::int32_t GetGlobalInt(int a_index)
 {
-    const TESGlobal* const global = static_cast<TESGlobal*>(Function154440(a_index));
+    const TESGlobal* const global = static_cast<TESGlobal*>(GetDefaultObject(a_index));
     return global ? static_cast<std::int32_t>(global->value) : 0;
 }
 
@@ -32,6 +32,8 @@ void HUDMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
         const std::int32_t e = GetGlobalInt(0x14E);
 
         const bool changed = !(b == g_lastValueB20bac40 && c == g_lastValueC20bac44 && d == g_lastValueD20bac48 && e == g_lastValueE20bac4c);
+        // NOTE: original: the test for -1 cannot change what is sent, since an update goes out only for a new
+        // value or for an unchanged value of 1. The game makes the test all the same.
         const bool flag = a == -1 || a != g_lastValueA20bac3c;
         if (a != g_lastValueA20bac3c || (g_lastValueA20bac3c == 1 && changed)) {
             g_lastValueA20bac3c = a;
