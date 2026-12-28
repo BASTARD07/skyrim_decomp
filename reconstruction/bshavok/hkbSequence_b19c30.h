@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; a sibling body that was not used; through hkbSequence_b197b0.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
-// Code origin: written from the pinned image listing; the release loops follow the merged unit bshavok/hkaRagdollInstance_bf36d0.cpp.
+// Code origin: the release loops are adapted from the merged unit bshavok/hkaRagdollInstance_bf36d0.cpp; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequence: from bshavok/hkbSequence_b197b0.h, labelled there
 // i: GUESS(low)
