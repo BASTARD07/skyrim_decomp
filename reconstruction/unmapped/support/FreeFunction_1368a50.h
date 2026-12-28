@@ -4,9 +4,10 @@
 // MakeCollectionListUrl1368a50, CollectionListParams1368a50, MakeUrl13d2010, AddCollectionIds, a_params, a_url, a_ids, a_array, a_id: GUESS(low)
 // g_path1af8258, g_name1af83e8: GUESS(low); texts of the image, named by address
 // collectionIds, authorName, authorId, categories: GUESS(low); from the query names
-// ContentFilters13d22f0, AppendList, AppendOptionalText, AppendCategories: declared and labelled in ContentFilters13d22f0.h
+// AppendCategories: declared and labelled in ContentFilters13d22f0.h
 // url, AddString, a_category, a_path: GUESS(low)
-// bnet::Url, QueryArray1406210, AddText, RangeList, count, OptionalText1334f00, InlineText1334f00, Category135f330, name, AppendArray, g_name1ae0c78, g_name1aed630, g_name1af8240, g_separator1b0fde6: declared and labelled in ContentFilters13d22f0.h and the headers it includes
+// bnet::Url, QueryArray1406210, AddText, RangeList, count, OptionalText1334f00, InlineText1334f00, Category135f330, name, g_name1ae0c78, g_separator1b0fde6: declared and labelled in ContentFilters13d22f0.h and the headers it includes
+// AppendArray, AppendList, AppendOptionalText, ContentFilters13d22f0, g_name1aed630, g_name1af8240: from unmapped/support/ContentFilters13d22f0.h, labelled there
 #pragma once
 
 #include "ContentFilters13d22f0.h"

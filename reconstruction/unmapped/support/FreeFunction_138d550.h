@@ -5,7 +5,8 @@
 // context40, firstText48, secondText90, portD8, numberE0, payloadF0, shared310, queue320, callback328: GUESS(low)
 // ByteSpan_138d3c0, SharedTarget_138d3c0, CallbackSource_138d3c0, CallbackTarget_138d3c0, JobBase_138d3c0, SecondBase_138d3c0, Text48_138d3c0, PayloadF0_138d3c0: from unmapped/support/FreeFunction_138d3c0.h, labelled there
 // a_context, a_firstText, a_secondText, a_port, a_span, a_shared, a_queue, a_callback, memory: GUESS(low)
-// requestId08, requestId78, data, size, Clone, Get, load, bnet::UniquePtr: from unmapped/support/FreeFunction_138d3c0.h, labelled there
+// requestId08, requestId78, data, size, Clone, Get, load: from unmapped/support/FreeFunction_138d3c0.h, labelled there
+// bnet::UniquePtr: from unmapped/support/UniquePtr.h, labelled there
 #pragma once
 
 #include "FreeFunction_138d3c0.h"

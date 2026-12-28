@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json
 // Adapted bodies: the lists are written as in MakeSearchUrl in reconstruction/bssystem/BookmarkedContentRequest135f330.h:46
 // 0x1368a50 MakeCollectionListUrl1368a50
+// CI hash: 0x1368a50 ?MakeCollectionListUrl1368a50@@YA?AVUrl@bnet@@AEBUCollectionListParams1368a50@@@Z
 #include "FreeFunction_1368a50.h"
 
 // Puts the address of a request for a list of collections together: the common part, then every value that the caller has given.

@@ -7,6 +7,7 @@
 // 0x1137e90 hkAabbTreeNodePool_1137d80<hkAabbTreeData::hkAabbTreeAabb16, std::uint32_t>::Grow
 // CI hash: 0x1137e90 ?Grow@?$hkAabbTreeNodePool_1137d80@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAXIPEAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PEBI@Z
 // 0x1137fa0 hkAabbTreeNodePool_1137d80<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::Grow
+// CI hash: 0x1137fa0 ?Grow@?$hkAabbTreeNodePool_1137d80@UhkAabbTreeAabb@hkAabbTreeData@@G@@QEAAXGPEAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PEBG@Z
 // Adapted bodies: none
 #include "hkAabbTree_1137d80.h"
 
