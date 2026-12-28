@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "01883e357d9a3a4286031846a82b495d13deef41201b9757f7243ce5c1c43ef9",
+        "object_sha256": "3e0debc0bc5b041c18bb8937e85871c97e9316ebed5124f4227be273ae16b305",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASArrayCtorFunction_d6cea0.cpp",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f95f7b21547a73f596b3ecb2135715175e234a38",
+    "base_sha": "b5a5a14a70bf31fe9de7ecfc571cccbd99d05864",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "90d927f316d656468c0338dbb2dc06d184d4158d",
+    "head_sha": "42ef99a7b2a548cb3b30a40f9579437c60ad757f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52122490908,
+    "run_id": 52243655131,
     "rva": "0xd6cea0",
     "schema": 2,
-    "source_sha256": "3e9a1ab2fb0d461c9265455e97aa1aa8eb442c2f9da20169860a378cacfa07ae",
+    "source_sha256": "9f43c5395e2c5ec1add6ff53a5f4e20e20183226c0c0264bc051807856adf3f6",
     "status": "pass",
     "symbols": [
       "?Register@?$ScriptClassSetup@VGASArrayCtorFunction@@V?$BuiltinPrototype@VGASArrayObject@@$1?g_functions1a2c4f0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "141dab7b87bd8d03e336d536ecefe88cbb870ba71b353770d389595f93b62710",
           "code_sections": 1,
-          "object_sha256": "01883e357d9a3a4286031846a82b495d13deef41201b9757f7243ce5c1c43ef9"
+          "object_sha256": "3e0debc0bc5b041c18bb8937e85871c97e9316ebed5124f4227be273ae16b305"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,9 +166,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASArrayCtorFunction_d6cea0.cpp",
-          "source_revision": "3e9a1ab2fb0d461c9265455e97aa1aa8eb442c2f9da20169860a378cacfa07ae"
+          "source_revision": "9f43c5395e2c5ec1add6ff53a5f4e20e20183226c0c0264bc051807856adf3f6"
         },
-        "symbol_map_sha256": "569008cc77b4aa8e2f2a7851f87262794a288fd24616e43af3c114e6108cc0bc",
+        "symbol_map_sha256": "dff13272bbb237193b16bb0b31fb55a1193c94974a6bb37ef97657744c0bc1f4",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASArrayCtorFunction_d6cea0.cpp",
-    "digest": "3e9a1ab2fb0d461c9265455e97aa1aa8eb442c2f9da20169860a378cacfa07ae",
+    "digest": "9f43c5395e2c5ec1add6ff53a5f4e20e20183226c0c0264bc051807856adf3f6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASArrayCtorFunction_d6cea0.cpp",
@@ -194,8 +194,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/569008cc77b4aa8e2f2a7851f87262794a288fd24616e43af3c114e6108cc0bc.json",
-    "sha256": "569008cc77b4aa8e2f2a7851f87262794a288fd24616e43af3c114e6108cc0bc"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/dff13272bbb237193b16bb0b31fb55a1193c94974a6bb37ef97657744c0bc1f4.json",
+    "sha256": "dff13272bbb237193b16bb0b31fb55a1193c94974a6bb37ef97657744c0bc1f4"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
