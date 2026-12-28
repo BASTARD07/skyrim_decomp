@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "NavMesh_4c07c0.h"
 
+// Zeroes a_count entries of a_array, starting at a_start.
 void NavMesh::Function4c07c0(NavMeshEntryArray4c07c0* a_array, std::uint32_t a_start, std::uint32_t a_count)
 {
     NavMeshEntry4c07c0* entry = &a_array->data[a_start];
@@ -15,6 +16,6 @@ void NavMesh::Function4c07c0(NavMeshEntryArray4c07c0* a_array, std::uint32_t a_s
             entry->lo = 0;
             entry->hi = 0;
             ++entry;
-        } while (--remaining.remaining != 0);
+        } while (remaining.Advance());
     }
 }

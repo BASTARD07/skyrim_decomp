@@ -18,6 +18,8 @@ static_assert(sizeof(NavMeshEntry4c07c0) == 0xc, "NavMeshEntry4c07c0 size");
 struct EntryCountdown4c07c0
 {
     std::uint64_t remaining;  // 00
+
+    bool Advance() { return --remaining != 0; }
 };
 
 struct NavMeshEntryArray4c07c0
