@@ -5,7 +5,9 @@
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::Function2aa440, TESObjectLAND::GetCellCoordinates, TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad, TESObjectLAND::StoreNeighborLand, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
+// TESObjectLAND::GetCellCoordinates: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
+// TESObjectLAND::Function2aa440: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, which stands in TESObjectLAND_2aa440.cpp; the number in the name is the address
+// TESObjectLAND::GetWorldSpace, TESObjectLAND::NeedsLoad, TESObjectLAND::StoreNeighborLand, LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low)
 // a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index, a_load, a_refresh, a_x, a_y, unk0000, unk38: GUESS(low)
 // ProcessLists, ProcessLists::RemoveTempEffectsForCell, GrassManager, GrassManager::RemoveCellGrass: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND, BGSSaveLoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

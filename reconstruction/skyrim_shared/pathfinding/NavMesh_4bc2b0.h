@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_5_o2.cpp:304 resembles BSTScatterTableIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_d_o2_mbstarray.cpp:167 resembles BSTHashMap::SetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_6_f4.cpp:164 resembles NavMesh::operator new (found by the origin check after drafting; CC0-1.0)
+// NavMesh::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 // NavMesh, BSNavmesh, TESChildCell, BSNavmeshObstacleData, BSNavmeshObstacleUndoData: EXE_RTTI STANDIN; partial views
 // CopyNavMeshDataTo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSTScatterTableIterator, entry, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -18,7 +19,7 @@
 // QNavmeshID, extraEdgeInfo, doorPortals, closedDoors, coverArray, meshGrid, obstacles, triangleToObstacleMap, BSNavmesh::unk0F0, parentCell, BSNavmesh::unk110, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/NiRefObject.h has no count, and gamebryo/nimain/NiPointer.h does not go together with bsscript/Actor_6c5220.h
 // GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table, NavMesh::operator new: GUESS(low)
+// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table: GUESS(low)
 // BSTHashMap::begin, BSTHashMap::end, BSTHashMap::GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTHashMap::unk00, BSNavmeshObstacleData::unk10 to unkB8, flag98, flag99, rigidBody, BSNavmeshObstacleUndoData::unk10 to unkA8, a_copy, a_other, a_to, a_position, a_key, a_value: GUESS(low)
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
