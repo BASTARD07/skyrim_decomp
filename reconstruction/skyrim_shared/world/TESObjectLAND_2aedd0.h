@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the Fallout 3 and Fallout 4 siblings only as resemblances the origin check reports, not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // kHideLandBit, kAttachedCellBit, TestBit, a_flags, a_bit, a_index: GUESS(low)

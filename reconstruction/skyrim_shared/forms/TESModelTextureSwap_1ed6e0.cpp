@@ -16,6 +16,7 @@ void TESModelTextureSwap_1ed110::RemoveAlternateTexture(std::uint32_t a_index3D)
             if (alternateTextures[i].index3D == a_index3D) {
                 alternateTextures[i] = alternateTextures[numAlternateTextures - 1];
                 --numAlternateTextures;
+                // NOTE: original ends the loop by moving the index to the end, not with a break.
                 i = numAlternateTextures;
             }
         }

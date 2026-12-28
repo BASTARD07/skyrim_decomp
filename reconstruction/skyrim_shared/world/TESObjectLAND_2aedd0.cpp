@@ -11,11 +11,8 @@ bool TESObjectLAND::IsQuadrantHidden(std::uint32_t a_index)
 {
     bool hidden = TestBit(g_landFlags, kHideLandBit);
     if (parentCell) {
-        if (hidden || parentCell->Unk_2bf880(a_index) ||
-            (TestBit(flags, kAttachedCellBit) && parentCell->unk94 - parentCell->unk98 == 0)) {
-            return true;
-        }
-        hidden = false;
+        hidden = hidden || parentCell->Unk_2bf880(a_index) ||
+                 (TestBit(flags, kAttachedCellBit) && parentCell->unk94 - parentCell->unk98 == 0);
     }
     return hidden;
 }

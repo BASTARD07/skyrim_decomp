@@ -8,7 +8,7 @@
 
 // Makes an empty object for scripts that run in the environment, with the prototype that plain objects have.
 GASObject::GASObject(GASEnvironment* a_environment)
-    : GRefCountBaseGC(GetCollector(a_environment)), unk38(nullptr), unk58(nullptr), unk60(false), unk61(false)
+    : GRefCountBaseGC(GetCollector(a_environment)), unk58(nullptr), unk60(false), unk61(false)
 {
     Set__proto__(&a_environment->stringContext, FindPrototype(a_environment->stringContext.globalContext, kObjectPrototype));
 }

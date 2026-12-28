@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the merged BGSHazard_262530.cpp; community headers; CrashLogger PDB names and layouts; sibling names through the included headers).
+// Source exposure: mixed (the pinned image listing; the merged BGSHazard_262530.cpp; community headers; CrashLogger PDB names and layouts; a name from the Fallout 4 symbol file; parameter names from the public Fallout 4 sibling; sibling names through the included headers).
 // Code origin: original reconstruction from the pinned image listing, in the form of the merged BGSHazard_262530.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProjectile, BGSExplosion, BGSSoundDescriptorForm, BGSTextureSet, BGSCollisionLayer, TESObjectLIGH, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

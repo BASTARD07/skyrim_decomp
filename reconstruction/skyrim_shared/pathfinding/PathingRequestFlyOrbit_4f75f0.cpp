@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; sibling names through the merged PathingRequestFlyLand_4f7010.h; the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; two member names from the public Fallout 4 sibling; sibling names through the merged PathingRequestFlyLand_4f7010.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4f75f0 PathingRequestFlyOrbit_4f75f0::Read

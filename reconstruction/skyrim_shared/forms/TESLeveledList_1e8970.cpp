@@ -16,7 +16,7 @@ void TESLeveledList::FreeLeveledList()
     entries = nullptr;
     numEntries = 0;
 
-    ReleaseMemory(scriptAddedEntries);
+    delete[] scriptAddedEntries;
     scriptAddedEntries = nullptr;
     numScriptAdded = 0;
 }
