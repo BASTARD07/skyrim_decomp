@@ -1,18 +1,22 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkQuaternion_ad7100.h and hkbContext_ad4a90.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkQuaternion_ad7100.h, hkbContext_ad4a90.h and FreeFunction_3fa250.h, the sources named there; unmapped/support/FreeFunction_aa46d0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier_b0db30: EXE_RTTI STANDIN; hkbFootIkModifier as far as these functions need it; the merged classes of that name stand on other headers
 // hkbRaycastInterface, unk00, AlignToGround, FindGroundNormal, a_context, a_raycast, a_output, a_share, a_worldFromModel, a_normal, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low)
 // hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h, labelled there
 // alignWithGroundRotation: OBSERVED; as in bshavok/hkbFootIkModifier_b0ad40.h, from the reflection data of the image
-// hkbContext, hkbGeneratorOutput, hkQsTransform: from bshavok/hkbContext_ad4a90.h, labelled there
+// character, data, g_vector19ba670, hkQsTransform, hkbContext, hkbGeneratorOutput, kWorldFromModel, modelUpMS, setup: from bshavok/hkbContext_ad4a90.h, labelled there
+// AngleOf, GetAxis, IsNear3, Normalize3, Rotate, SetProduct, SetShortestRotation: from bshavok/FreeFunction_3fa250.h, labelled there
+// Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkQuaternion_ad7100.h"
+#include "../unmapped/support/FreeFunction_aa46d0.h"
 #include "hkbContext_ad4a90.h"
+#include "FreeFunction_3fa250.h"
 
 class hkbRaycastInterface;
 
