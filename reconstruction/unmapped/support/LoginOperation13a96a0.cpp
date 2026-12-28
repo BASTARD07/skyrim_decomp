@@ -12,8 +12,7 @@
 
 #include <utility>
 
-// Sends the requests that follow a login: the one for the account, those for the notifications as far as they are wanted,
-// and one whose result is reported.
+// Asks for the account, for the notification systems and for a connection to the notifications, the last two only when the settings want them: nothing of this for kind 3, only the account for kind 0xB. Then starts one more request.
 template <class Handlers>
 void LoginOperation13a96a0<Handlers>::SendFollowUpRequests()
 {
