@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "301247f2209ca7e4421e39419fdf8ceb2fca3828025a1a091a65c2867739f5c5",
+        "object_sha256": "9c31957078e02b2a9ce8d1ab3965b74bacb731b744ae2256a952f6c624456501",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "48b71d310d39585f44a81e997ac4c88ad398ee41",
+    "base_sha": "b5a5a14a70bf31fe9de7ecfc571cccbd99d05864",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a34bec58c2fda6242b60c97facc77bcc9e1f834e",
+    "head_sha": "42ef99a7b2a548cb3b30a40f9579437c60ad757f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52181582287,
+    "run_id": 52243655131,
     "rva": "0xb512a0",
     "schema": 2,
-    "source_sha256": "bfc33d0b8c9902a7de2c0edbff2477e9709125360d7fb17a4bbcadf54c19b036",
+    "source_sha256": "98df296bc0150ac3061a5507cbf81fe7b866f9fb964d24b821bd13a5a2557ae3",
     "status": "pass",
     "symbols": [
       "?FinishLoadedObject@hkpKeyframedRigidMotion@@SAXPEAXH@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "a118546a1fc5aec6b606f1a01ef00e5af96dc182133b3b629cedc8d400f215ac",
           "code_sections": 1,
-          "object_sha256": "301247f2209ca7e4421e39419fdf8ceb2fca3828025a1a091a65c2867739f5c5"
+          "object_sha256": "9c31957078e02b2a9ce8d1ab3965b74bacb731b744ae2256a952f6c624456501"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/hkpKeyframedRigidMotion_b512a0.cpp",
-          "source_revision": "bfc33d0b8c9902a7de2c0edbff2477e9709125360d7fb17a4bbcadf54c19b036"
+          "source_revision": "98df296bc0150ac3061a5507cbf81fe7b866f9fb964d24b821bd13a5a2557ae3"
         },
         "symbol_map_sha256": "535968e3049e358a98f0b0b808cc5168184081f534151e07dbac7961aec6d138",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/hkpKeyframedRigidMotion_b512a0.cpp",
-    "digest": "bfc33d0b8c9902a7de2c0edbff2477e9709125360d7fb17a4bbcadf54c19b036",
+    "digest": "98df296bc0150ac3061a5507cbf81fe7b866f9fb964d24b821bd13a5a2557ae3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
