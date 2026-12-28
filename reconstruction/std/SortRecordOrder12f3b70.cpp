@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x12f3b70 std::_Sort_unchecked<>
 // CI hash: 0x12f3b70 ??$_Sort_unchecked@PEAUSortRecord12f3b70@@USortRecordOrder12f3b70@@@std@@YAXPEAUSortRecord12f3b70@@0_JUSortRecordOrder12f3b70@@@Z
-#include "Sort12f3b70.h"
+#include "SortRecordOrder12f3b70.h"
 
 // 0x12f3b70 std::_Sort_unchecked<>
 // Sorts a range of records: by parts, by a heap when that goes too deep, by insertion when the range is short.

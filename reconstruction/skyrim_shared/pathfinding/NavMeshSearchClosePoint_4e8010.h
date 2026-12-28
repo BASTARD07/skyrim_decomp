@@ -10,6 +10,7 @@
 // NavmeshSearchFilter4ea290, NavmeshSearchFilter4ea290::Function4ea290, a_data, a_inOutCost, IsPreferredTriangle, a_triangle, a_node, a_connections: GUESS(low)
 // g_float20d40d8: GUESS(low); as in the merged BSNavmeshSearch_11ff670.h
 // RandomGenerator, AStarSearch, AStarNode, NodeConnections, NavmeshSearchTraversalData, BSFastNavmeshTriLocation, BSNavmeshTriangle, PathingRequestClosePoint, NiPoint3: from the included headers, labelled there
+// NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
 #pragma once
 
 #include <cmath>
