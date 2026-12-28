@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// UrlPath_13e59d0, InlineText13e59d0, heap, length, inlineText, unk*, Append, a_text, a_separator: GUESS(low); the layout is that of UrlPath14242a0 in unmapped/support/QueryRequest14242a0.h, which declares this constructor
+// UrlPath_13e59d0, InlineText13e59d0, heap, length, inlineText, unk*, Clear, Append, a_text, a_separator: GUESS(low); the layout is that of UrlPath14242a0 in unmapped/support/QueryRequest14242a0.h, which declares this constructor
 // HookAllocator12655f0: from the included header, labelled there
 #pragma once
 
@@ -17,18 +17,21 @@ class InlineText13e59d0
 {
 public:
     // Starts empty.
-    InlineText13e59d0() :
-        length(0)
-    {
-        inlineText[0] = 0;
-    }
+    InlineText13e59d0() { Clear(); }
 
     // Starts empty and adds a text.
     explicit InlineText13e59d0(const char* a_text) :
         InlineText13e59d0()
     {
-        heap.clear();
         Append(a_text);
+    }
+
+    // Empties the text and keeps the heap block.
+    void Clear()
+    {
+        length = 0;
+        inlineText[0] = 0;
+        heap.clear();
     }
 
     void Append(const char* a_text);  // callee at 0x13e5bf0

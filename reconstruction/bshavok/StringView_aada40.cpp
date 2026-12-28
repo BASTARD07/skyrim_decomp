@@ -7,15 +7,16 @@
 // Adapted bodies: none.
 #include "StringView_aada40.h"
 
-// Only the letters of the English alphabet have two sizes here.
 namespace
 {
-    char ToLower(char a_character)
+    // Only the letters of the English alphabet have two sizes here.
+    inline char ToLower(char a_character)
     {
         return static_cast<char>(a_character >= 'A' && a_character <= 'Z' ? a_character + ('a' - 'A') : a_character);
     }
 }
 
+// Compares up to the end of the shorter text.
 std::int32_t StringView_aada40::MatchesIgnoringCase(const char* a_other) const
 {
     for (std::int32_t i = 0; text[i] && a_other[i]; ++i) {
