@@ -10,6 +10,7 @@
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // hFurnitureRef, hFastTravelMarker, PlayerCharacter::kActorCellEventSource: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413b0000_e_f4.cpp:397 (the names hFurnitureRef, hFastTravelMarker and kActorCellEventSource)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/Actor.h
 // AsReference2, angle, location, CenterOnCell_Impl, a_cellName, a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); angle and location are members of OBJ_REFR there, and the event source is a base class of the player
 // BGSActorCellEvent: EXE_RTTI
 // BSTEventSource: from bscore/BSTEventSource_771060.h, labelled there
@@ -151,7 +152,13 @@ public:
     // The form as a reference, or null when it is something else.
     virtual TESObjectREFR* AsReference2();  // 2C
 
-    std::uint8_t unk08[0x18];  // 08
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
