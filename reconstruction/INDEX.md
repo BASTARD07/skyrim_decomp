@@ -53655,7 +53655,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FirstPersonState_8f5a40` | `FirstPersonState::Function8f5a40` (GUESS) | `sse-steam-1-7-104` / `0x8f5a40` / 277 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x8f5a40.json` | matched | full | - |
 | `skyrim/camera/FirstPersonState_8f5b60` | `Function8f5b60` (GUESS) | `sse-steam-1-7-104` / `0x8f5b60` / 215 | `o2-fpfast-reconstruction` | `reports/sse-steam-1-7-104/0x8f5b60.json` | matched | full | - |
 | `skyrim/camera/FreeCameraState_8f5e30` | `FreeCameraState::Begin` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f5e30` / 144 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f5e30.json` | matched | full | - |
-| - | `FreeCameraState::End` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f5ed0` / 109 | - | - | mapped | - | - |
+| `skyrim/camera/FreeCameraState_8f5ed0` | `FreeCameraState::End` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f5ed0` / 109 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f5ed0.json` | matched | full | - |
 | `skyrim/camera/FreeCameraState_8f5f50` | `FreeCameraState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f5f50` / 265 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f5f50.json` | matched | full | - |
 | `skyrim/camera/FreeCameraState_8f6060` | `FreeCameraState::GetRotation` (GUESS) | `sse-steam-1-7-104` / `0x8f6060` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f6060.json` | matched | full | open |
 | `skyrim/camera/FreeCameraState` | `FreeCameraState::GetTranslation` (GUESS) | `sse-steam-1-7-104` / `0x8f60a0` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f60a0.json` | matched | full | open |
@@ -53689,7 +53689,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/controls/IronSightsState_8f76e0` | `IronSightsState::Begin` (GUESS) | `sse-steam-1-7-104` / `0x8f76e0` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f76e0.json` | matched | full | open |
 | `skyrim/controls/IronSightsState_8f7700` | `IronSightsState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f7700` / 605 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f7700.json` | matched | full | - |
 | `skyrim/controls/IronSightsState` | `IronSightsState::GetRotation` (GUESS) | `sse-steam-1-7-104` / `0x8f7970` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f7970.json` | matched | full | open |
-| - | `IronSightsState::GetCurrentPosition` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f79a0` / 78 | - | - | mapped | - | - |
+| `skyrim/controls/IronSightsState` | `IronSightsState::GetCurrentPosition` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f79a0` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f79a0.json` | matched | full | - |
 | `skyrim/camera/PlayerCamera_8f79f0` | `PlayerCamera::ctor` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f79f0` / 288 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f79f0.json` | matched | full | - |
 | `skyrim/camera/PlayerCamera_8f7b20` | `PlayerCamera::Function8f7b20` (GUESS) | `sse-steam-1-7-104` / `0x8f7b20` / 454 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f7b20.json` | matched | full | - |
 | `skyrim/camera/PlayerCamera_8f7cf0` | `PlayerCamera::SetCameraRoot` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f7cf0` / 2438 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f7cf0.json` | matched | full | - |
