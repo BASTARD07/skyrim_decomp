@@ -11,17 +11,18 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 - banned constructs, checked on the spliced logical lines of tools/source_digest.py (backslash-
   newline joined first) and on all text alike, comments and literals included: there is no
   lexer to mislead, so a word in prose is refused too (over-refusal is the accepted direction).
-  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, token
-  pasting `##`, a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
+  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, `__identifier`, token
+  pasting `##` or by a macro of the standard headers (`PASTE_MACRO`), a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
   keyword, `__emit` or a code-generation-only `__declspec` argument, `__declspec(...)` with
   `naked`, `code_seg`, `allocate` or `safebuffers` anywhere in its argument list, digit
   separators (`1'000`, refused so that no literal can hide from the byte-list rule), string
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
-  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
-  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  character names (`\\u`, `\\U`) anywhere. `allocate` is accepted as an allocator's member
+  `T* allocate(std::size_t ...)`, because the C++ standard fixes the name, in whole-line `//` comments that
+  name it, such as labels, and in a string with other words on a line without `/`, `\\` or a character literal, for messages that must keep their
+  text (`mask_allocator_members`). In return no `#define` may name
   `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
   control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
@@ -68,30 +69,38 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 The byte-data rules (`\\x` strings, byte lists) are heuristics: they catch the obvious ways of
 smuggling code or data bytes into source, not every way. The Reviewer remains responsible for
 rejecting source whose content is raw bytes in any spelling (docs/verification.md). The one exception is a
-recorded lookup table of an MIT library (LIBRARY_TABLES).
+recorded lookup table of a recorded library (LIBRARY_TABLES).
 
     python3 tools/lint_reconstruction.py [files...]   # default: every file under reconstruction/
     python3 tools/lint_reconstruction.py --skeleton-ok [files...]   # a fresh skeleton: all else must pass
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
 import bisect
+from concurrent.futures import ProcessPoolExecutor
 import functools
 import hashlib
+from itertools import repeat
 import json
+import multiprocessing
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
+from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
 COMPARED_LINE = re.compile(r'^//[ \t]*0x[0-9a-fA-F]+(?:[ \t]|$)', re.M)
+# VS 2005 is admitted for one range of the image; every RVA a unit on its recipes claims must lie in it.
+CI_HASH_RVA = re.compile(r'//[ \t]*CI hash:[ \t]*(0x[0-9a-fA-F]+)')
 # `// CI hash: 0x<rva> <symbol>` binds a compared function to its decorated symbol, the same
 # mechanical content as a compared line; the form is exactly the one the CI hash job reads.
 # A drafter's record of the cookbook rules that fixed a function; counted by tools/cookbook_rank.py.
@@ -131,14 +140,29 @@ DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
 # A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
 # comment or a string around it: nothing on such a line is code.
 COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
+# A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
+# a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
+# starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
+# A string that holds nothing but the word is not exempt: only MESSAGE_STRING, which no compiler extension takes for a name.
+STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
+MESSAGE_STRING = re.compile(r'"(?=[^"]*\ballocate\b)(?=[^"]*\b(?!allocate\b)[A-Za-z]{2,}\b)[^"]* [^"]*"')
 ASM = r'__asm__|__asm|_asm|asm'
+# Macros of the pinned toolchains' standard headers that paste two tokens, and those that hand their arguments to one:
+# `##` under another name. Collected from the headers that contrib_screen.STANDARD_HEADERS reaches.
+PASTE_MACRO = re.compile(r'(?<![A-Za-z0-9_])(?:_CRT_CONCATENATE_?|_CONCATX?|_{2,3}MKID|__GENSYM|CSALCAT[12]|_Csalcat[12]_'
+                         r'|_Internal_create_CSAL_identifier_|_Create_lock_level_|__declare_lock_level'
+                         r'|_Lock_level_order_|__lock_level_order|_IMPLEMENT_INVOKE|_INTRIN_(?:RELAXED|ACQUIRE|RELEASE)'
+                         r'|_ATOMIC_(?:LOAD|STORE|EXCHANGE|COMPARE_EXCHANGE|FETCH|LOCK_FREE_PRIM|LOCKING_PRIM)[A-Z_]*)'
+                         r'(?![A-Za-z0-9_])')
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
 BANNED = (
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{ASM})(?![A-Za-z0-9_])'), 'inline assembly'),
     (re.compile(r'(?<![A-Za-z0-9_])__emit(?![A-Za-z0-9_])'), '__emit'),
     (re.compile(r'(?<![A-Za-z0-9_])(?:__pragma|_Pragma)(?![A-Za-z0-9_])'), 'pragma operator'),
+    (re.compile(r'(?<![A-Za-z0-9_])__identifier(?![A-Za-z0-9_])'), '__identifier'),
     (re.compile(r'##'), 'token pasting (##)'),
+    (PASTE_MACRO, 'token pasting (a macro of the standard headers)'),
     # Refused as bare words, not only inside a parsed `__declspec(...)`: the keyword can reach its
     # argument list through an identity macro or with a comment before the parenthesis.
     (CODEGEN_WORD,
@@ -148,7 +172,8 @@ BANNED = (
     (re.compile(r"(?<![A-Za-z0-9_.])\.?\d[0-9A-Za-z_.]*'[0-9A-Za-z]"), "digit separator (')"),
     # A universal character name can spell any character of an identifier or literal in a way the
     # other rules do not read; nothing in a reconstruction needs one.
-    (re.compile(r'\\[uU]'), 'universal character name (\\u or \\U escape)'),
+    # An even run of backslashes before the `u` is escaped backslashes and a plain letter, as in "\\u".
+    (re.compile(r'(?<!\\)(?:\\\\)*\\[uU]'), 'universal character name (\\u or \\U escape)'),
 )
 # Allowed only with a justification comment on the same or the previous line, because they steer
 # code generation without changing what the code means; the Reviewer judges the justification.
@@ -181,7 +206,9 @@ FREEFORM_LABEL_FILES = frozenset((
 def label_grammar_applies(name, text):
     """Whether the v2 label grammar applies to this file."""
     return name not in FREEFORM_LABEL_FILES or bool(LABELS_VERSION.search(text[:4000]))
-LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
+# A COMMUNITY revision is a commit hash. gameswf alone lives in Subversion and is cited as `r<number>`.
+REVISION = r'(?:[0-9a-f]{7,40}|(?<=tu-testbed/gameswf@)r[0-9]+)'
+LABEL = (rf'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@{REVISION}, [A-Za-z0-9.+-]+\)'
          r'|SIBLING\((?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+|fo4-private)@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
          r'|CRASHLOGGER_PDB\(59818@[0-9A-Za-z][0-9A-Za-z.+-]*\)'
          r'|SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)'
@@ -320,11 +347,19 @@ def literal_value(item):
 
 
 def mask_allocator_members(text):
-    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
-    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member or stands in
+    a string with other words (STRING_LINE, MESSAGE_STRING), such as the text of an upstream error message.
+    Every other use is left for the caller to refuse: a call, prose after code. The caller must
     also refuse what `reserved_define` finds, which is what makes this safe."""
+    def blank(m):
+        return re.sub(r'\ballocate\b', '_' * 8, m.group())
+
+    def message(m):
+        return blank(m) if MESSAGE_STRING.fullmatch(m.group()) else m.group()
+
     masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
-    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', message, m.group()), masked)
+    return COMMENT_LINE.sub(blank, masked)
 
 
 def reserved_define(text):
@@ -357,21 +392,160 @@ def recipe_macro_problems(name, blob):
             for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
 
 
-# Lookup tables of an MIT library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
-# lookup tables"): SHA-256 of the initializer (`table_digest`) -> (repository, where its published source has it).
-# Computed from that source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
-LIBRARY_TABLES = {
-    '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights3'),
-    'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights4'),
-    '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aPartitionTable'),
-    '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC6H::ms_aInfo'),
-    '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo'),
+# Lookup tables of a recorded library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
+# lookup tables"): (repository, revision) -> file -> table -> SHA-256 of its initializer (`table_digest`). PROVENANCE.md
+# says which parts of each library are covered. Computed from the published
+# source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
+LIBRARY_TABLE_SOURCES = {
+    ('nothings/stb', '21866938'): {
+        'stb_image.h': {
+            'stbi__jpeg_dezigzag': 'ad7cc9914ffd0c6d8ed300f4e44b5b14e17e5ad4c40e1200e7d2f1a748bebeb4',
+            'stbi__zlength_extra': 'e98a8c641f0f1ec91fac13f052287d178eb2d37d816af580744101b8f82ef30f',
+            'stbi__zdist_extra': '65c9672ab40b26d9bf7aa9bf1dc44396471b2003e459762069e9fb1322d6e2b2',
+            'length_dezigzag': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+            'stbi__zdefault_length': 'dc6a6d2cba65a5f3789ab7dc6d168814039706323bbf7738b5a2687eddbdc5d2',
+            'stbi__zdefault_distance': 'd993f7d79aaad9daec925f71e7d07e4ed5f933824dee06865adcb81965f0ffe5',
+            'png_sig': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+            'stbi__depth_scale_table': '8a219a2f1ec3c18aa64ac919c58fe48062afe6c3ad685949309c3f42db0f60bb',
+            'mul_table': '15a8108c3948418e7c72dd9fda6fc44755d30c1416b9286dce94b5ea83632e82',
+            'shift_table': 'fbf569d509e421b90a597aa65e34eca743e35db7dd8c43710d9548559c1b988e',
+        },
+    },
+    ('madler/zlib', '30a1c706'): {
+        'crc32.c': {
+            'p': '3c8db63ed194640bcafd0d891df409c8d4c69b52b57780183082b39bfca8c87f',
+        },
+        'infback.c': {
+            'order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'inflate.c': {
+            'order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'inftrees.c': {
+            'lext': '26d2e2d3689b6fa6881644ab8182dae823f0a278d72ac48aefdaaf089ee5db20',
+            'dext': '2e3de2045627701b1de52c4aa5dd7049be9c9a8891cd2183afe95bb70cfeaced',
+        },
+        'trees.c': {
+            'extra_lbits': 'e742b32ef1f9a77d245410fad3335c7c48a32b00c7331c661c4fb89159fc8356',
+            'extra_dbits': '65c9672ab40b26d9bf7aa9bf1dc44396471b2003e459762069e9fb1322d6e2b2',
+            'extra_blbits': 'bd6327c4ff03c329b186dd0befde75aa6b48698e7215f7714ba356aa2e249cc3',
+            'bl_order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'trees.h': {
+            '_dist_code': 'aefd45862595185f1058dd6b69b2949320f9a68aebe34bf1822c23405ce9a255',
+            '_length_code': '9bd2136316c911be4e60a17529dc054498b7635c5910df9ae7c096c1caf80aea',
+            'base_length': '0db60ddee86a4538df752ddd2d3230b5f5bfa87379c6d85f3b41bc7f5f9d5760',
+        },
+    },
+    ('lz4/lz4', 'd86dc916'): {
+        'lib/lz4.c': {
+            'DeBruijnBytePos[64]': '848a4d4edca86fa82d228f76fbf8e445034ac493a0d96b643775766691ea40b5',
+            'DeBruijnBytePos[32]': '3af03340d3ffde784fb4e5f1c28bc27256334ee68b2f8242883659dc9dd7cdc2',
+            'dec32table': '97e08b9e19097179507b4137cd4cf19105a4351c04242c224427108603112fe1',
+        },
+    },
+    ('pnggroup/libpng', '413ed282'): {
+        'png.c': {
+            'png_sig': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+            'png_signature': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+        },
+        'pngerror.c': {
+            'png_digit': '8aff32e9959f2e02230924af845c673294c2524d66ac9924749a470df356d95e',
+        },
+        'pngtrans.c': {
+            'onebppswaptable': 'c032e838a57d6c58235788a2359eee8a8208b4e529311cd9218c44ad7f411d2f',
+            'twobppswaptable': 'a73e6592a718dc993ac36f8966dc01448c86c8878aa72be0aacc9185833560ef',
+            'fourbppswaptable': '630f488e53b969aaf387485bff04500a8cb1fa656b5f78d863c2939809ffa8f1',
+        },
+        'pngwutil.c': {
+            'png_signature': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+        },
+    },
+    ('libtom/libtomcrypt', 'bbc52b9e'): {
+        'src/ciphers/aes/aes_tab.c': {
+            'Te4_0': 'b1b04cf5fde06a8a722667e7c3c6e0bb8b73bf73ac67a4bd45c41a17dfa11151',
+        },
+        'src/ciphers/des.c': {
+            'bytebit': 'a5458287f01ec12021a33cd1b7d89e1b909c2e7628cd6ce8ae1ec255a6e8716a',
+            'pc1': '24fc967a230d1ab76469ce45362910e10d2ed86ef600195c507d3cfe0fdd52a9',
+            'totrot': '5dcf7427b69598742cba37869c20f21d6541ba9922e642adac1cbbb6301c3e86',
+            'pc2': '02d89a3396016f06e00c649b838924b404c31281164bc3daed9e7960ff26ac7f',
+        },
+        'src/ciphers/kasumi.c': {
+            'S7': 'b05cef372dd4ca9821aceb7a87d759fe2b19ea0d5d35dd788fadc7796b8640a1',
+        },
+        'src/ciphers/noekeon.c': {
+            'RC': 'e7eac1fcbabf70e8fd7282540117a66f84a60c5d2a0d047d791d1e3019aef146',
+        },
+        'src/ciphers/rc2.c': {
+            'permute': '377aab84d5914fab061e51d9545df2e199e5fd8db5877dd15131d26da604afaa',
+        },
+        'src/ciphers/safer/safer_tab.c': {
+            'safer_ebox': '860d781f5252b7ae0df4f0b7b05ebef9d6421fa397b5b526b046c5f2a5d1975b',
+            'safer_lbox': '88e09d64cb7819e39f2b63d6d62df6d5c22cec16b684139ebbecaf6aa3e99959',
+        },
+        'src/ciphers/safer/saferp.c': {
+            'safer_bias': 'ffdc38800a82a305a83efe796d1bfcb11a4ce87240d05cfd40a58a6904374f47',
+        },
+        'src/ciphers/skipjack.c': {
+            'sbox': '588ba751c004e456fbaba5222ef37b56de3f2c6e7ebc03e5f90d4bb3d6057274',
+            'keystep': '5d463a92546e17a5fad4c89e3f3fac8636d4eb255f3ab1ac3a41158e217dae25',
+            'ikeystep': '4d55d6548cb1f0501fb09f2f55257aaec001b00dfc62a94612b31e8c8bb9e450',
+        },
+        'src/ciphers/twofish/twofish.c': {
+            'RS': '87ced37f1231457b2cef8c0d46c466f8801b4c91fbd8e9327bbdee4d09df25d5',
+            'qbox': 'cd7c10c9047e342ff9a367f25015a55134fcd318e87e8f1ceb747e12282542bc',
+        },
+        'src/ciphers/twofish/twofish_tab.c': {
+            'SBOX': 'bdbc6de223733875b7d2a0a59a37354c97d446f77150027f04d2d5791d469b3c',
+        },
+        'src/encauth/gcm/gcm_gf_mult.c': {
+            'gcm_shift_table': 'bc0a68bc513b583978b4286f468ddd894da988a84d41dc4ca884f4401747dda3',
+            'mask': '7de8180713e9c3fc98b0f4214705b292aa415a5775261fcda3261987da26cd1d',
+        },
+        'src/encauth/ocb/ocb_init.c': {
+            'polys': '8fb148c92dab461ecebbb63b5171abcc419bf57a6346d0fa5d19ef868d7dda98',
+        },
+        'src/hashes/md2.c': {
+            'PI_SUBST': 'f9eda460627a6333fedf206a72ca4ccf2b23444ca9ed058032592bce8518ae65',
+        },
+        'src/hashes/md5.c': {
+            'Worder': '86f7ef4332ea3ab26bc871eff4460dd9ff2047cabf7d168e9fcb54127c26f4f5',
+            'Rorder': '6dd477ff14cc67730efd9006d14528ead1d3055e4a8e869ea2805304bf93f811',
+        },
+        'src/mac/pmac/pmac_init.c': {
+            'polys': '8fb148c92dab461ecebbb63b5171abcc419bf57a6346d0fa5d19ef868d7dda98',
+        },
+        'src/misc/base64/base64_decode.c': {
+            'map': '31373b0c394b4149138d42df8555a620664105ed12adcf282ee4ff91d2a47183',
+        },
+    },
+    ('microsoft/DirectXMath', 'd9639569'): {
+        'XDSP/XDSP.h': {
+            'cSwizzleTable': 'a73e6592a718dc993ac36f8966dc01448c86c8878aa72be0aacc9185833560ef',
+        },
+    },
+    ('microsoft/DirectXTex', '8fe9c87d'): {
+        'DirectXTex/BC.cpp': {
+            'pSteps8': '4a49dadfff8d63baff611bc0fb5dc05e85b2461e5b746aafa43281a517998d12',
+        },
+        'DirectXTex/BC6HBC7.cpp': {
+            'g_aWeights3': '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db',
+            'g_aWeights4': 'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760',
+            'g_aPartitionTable': '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0',
+            'D3DX_BC6H::ms_aInfo': '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281',
+            'D3DX_BC6H::ms_aModeToInfo': 'd4d2669ad6a5c9c59dad3363a68fcb2e27ddec7a36c1cc3a02103a83f68e4580',
+            'D3DX_BC7::ms_aInfo': '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6',
+        },
+    },
 }
+LIBRARY_TABLES = {}  # digest -> {repository: where it is}; two libraries can have the same values
+for (_repository, _revision), _files in LIBRARY_TABLE_SOURCES.items():
+    for _file, _tables in _files.items():
+        for _name, _digest in _tables.items():
+            _places = LIBRARY_TABLES.setdefault(_digest, {})
+            _place = f'{_file} at {_revision}, {_name}'
+            _places[_repository] = f'{_places[_repository]}; {_place}' if _repository in _places else _place
 C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
 TABLE_START = re.compile(r'=\s*\{')
 OPEN_BRACE = re.compile(r'\{')
@@ -387,7 +561,8 @@ def library_table_braces(text):
 
     Untrusted files of any size come here, so each part of the text is read a fixed number of times.
     """
-    tables = {digest for digest, (repository, _) in LIBRARY_TABLES.items() if f'COMMUNITY({repository}@' in text}
+    tables = {digest for digest, places in LIBRARY_TABLES.items()
+              if any(f'COMMUNITY({repository}@' in text for repository in places)}
     if not tables:
         return set()
     code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
@@ -600,7 +775,8 @@ def sibling_header_problems(name, header, strict_pins=False):
                 problems.append(f'{name}: fo4-private citation is outside the allowed game-code folders')
         if outside_cc0(m.group(1), m.group(3)):
             problems.append(f'{name}: {m.group(3)} is third-party library code that {m.group(1)} does not license as '
-                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes)')
+                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes) and name a '
+                            'resemblance to this copy as docs/drafter-card.md, "Declare adapted bodies", says')
         problems += sibling_problems(name, m.group(1), m.group(2), strict_pins=strict_pins)
     return problems
 
@@ -650,8 +826,10 @@ COMMUNITY_LICENCES = {
     'lz4/lz4': 'BSD-2-Clause',
     'libtom/libtomcrypt': 'public-domain',
     'open-source-parsers/jsoncpp': 'MIT',
+    'singularinversions/FaceGenBaseLibrary': 'MIT',
+    'tu-testbed/gameswf': 'public-domain',
 }
-COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
+COMMUNITY_LABEL = re.compile(rf'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@({REVISION}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
 COMMUNITY_OPEN = re.compile(r'community\(', re.I)
 
@@ -739,6 +917,8 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
         ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
+        ('singularinversions/FaceGenBaseLibrary', 'FaceGenBaseLibrary', 'licenses/FaceGenBaseLibrary.txt',
+         'Copyright (c) 2015 Singular Inversions Inc.'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -754,6 +934,7 @@ OTHER_LIBRARIES = {
             'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
            ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
            ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+           ('tu-testbed/gameswf', 'LicenseRef-public-domain', 'gameswf', 'licenses/gameswf-r1714.txt', 'Thatcher Ulrich'),
        )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
@@ -762,6 +943,7 @@ OTHER_TEXT_SHA256 = {
     'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
     'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
     'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+    'licenses/gameswf-r1714.txt': 'c13265a3fae441d6edcf5fe6fa8c9a6433f56d831c15ffe4fa3bcccee3c71d52',
 }
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
@@ -856,12 +1038,12 @@ def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COP
 
 def numbered_header_lines(header):
     """[(file line number, line)] of the header lines that count against HEADER_LIMIT: everything but
-    labels, sibling citations, compared-function, CI hash binding and `Cookbook:` rule lines and the SPDX line. `header` is a
+    labels, sibling citations, compared-function, CI hash binding, `Cookbook:` rule and `Update 1:` lines and the SPDX line. `header` is a
     `leading_comment`, which starts at line 1 of the file and keeps blank lines."""
     return [(n, ln) for n, ln in enumerate(header.split('\n'), 1) if ln.strip() and ln.strip() != '//'
             and not LABEL_WORD.search(ln) and 'Sibling source:' not in ln and not COMPARED_LINE.match(ln.strip())
             and not CI_HASH_BINDING.fullmatch(ln.strip()) and not COOKBOOK_HIT.fullmatch(ln.strip())
-            and 'SPDX-License-Identifier' not in ln]
+            and not UPDATE1_HAVOK_LINE.match(ln) and 'SPDX-License-Identifier' not in ln]
 
 
 def counted_header_lines(header):
@@ -922,7 +1104,7 @@ def licence_problems(name, text, header):
         m = COMMUNITY_LABEL.match(text, opening.start())
         if not m:
             problems.append(f'{where}: a COMMUNITY( label is not "COMMUNITY(<owner>/<repo>@<rev>, <licence>)" '
-                            '(upper case, lower-case hex revision, one licence word)')
+                            '(upper case, a lower-case hex revision or r<number> for tu-testbed/gameswf, one licence word)')
             continue
         repo, _, licence = m.groups()
         listed = known.get(repo.casefold())
@@ -1038,6 +1220,53 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
+def vs2005_range_problems(root, name, area, cls, cpp_text=None):
+    """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
+    Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
+    header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
+    # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
+    files = [root / f'reconstruction/{area}/{cls}.{ext}' for ext in ('cpp', 'h')]
+    def read(f):
+        return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
+    cpp = read(files[0]) if cpp_text is None else cpp_text
+    if '/msvc-14.00.50727-' not in recipe_built_with(cpp):
+        return []
+    pair = [cpp, read(files[1])]
+    rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
+    if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
+        return []
+    return [f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
+            f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md']
+
+
+def recipe_built_with(cpp):
+    """The recipe a .cpp is compiled with, or ''. The compile takes the first recipe path anywhere in the unit
+    (ci_target_hash_check.unit_recipe). In lower case: Windows opens the file under any spelling of its name."""
+    hit = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', cpp)
+    return hit[0].lower() if hit else ''
+
+
+# The line a Havok unit built with VS 2015 Update 1 carries: why it is Havok code, and how Update 2 differed.
+UPDATE1_HAVOK_LINE = re.compile(r'^// Update 1: (?!.*<what )Havok code, \S.*; 19\.00\.23918 tried, \S', re.M)
+
+
+def update1_problems(name, header, cpp):
+    """The finding when a .cpp uses VS 2015 Update 1 without what its recipe asks for (docs/authorizations.md):
+    the -o2-gs recipes are for recorded libraries, all others for Havok code that Update 2 does not match."""
+    recipe = recipe_built_with(cpp)
+    if '/msvc-19.00.23506-' not in recipe:
+        return []
+    if '/msvc-19.00.23506-o2-gs' in recipe:
+        if any(f'COMMUNITY({repository}@' in cpp for repository in LIBRARY_NOTICES):
+            return []
+        return [f'{name}: the msvc-19.00.23506-o2-gs recipes are for units of recorded libraries only; '
+                'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"']
+    if UPDATE1_HAVOK_LINE.search(header):
+        return []
+    return [f'{name}: this msvc-19.00.23506 recipe is for Havok code that 19.00.23918 does not match; add the line '
+            '"// Update 1: Havok code, <what shows it>; 19.00.23918 tried, <what differed>"']
+
+
 def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_files=None):
     """Findings for one file; `skeleton_ok` skips only the skeleton-placeholder rule, `compact` adds
     the header budget that new and changed units must meet."""
@@ -1118,6 +1347,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
+    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '
@@ -1131,6 +1361,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
+        problems += update1_problems(name, header, text)
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():
@@ -1187,19 +1418,50 @@ def declared_by_include(root, name, targets, classes):
     return False
 
 
-def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
+LINT_CHUNK = 1000
+
+
+def _lint_names(root, names, build_id, skeleton_ok, compact):
+    """(findings, the licences its files name) for one run of names."""
+    problems, spdx_files = [], set()
+    for name in names:
+        problems += lint_file(root, name, build_id, name in skeleton_ok, name in compact, spdx_files)
+    return problems, spdx_files
+
+
+def _end_with_parent():
+    """End this pool worker when the process that started it is gone.
+
+    On Windows stopping that process leaves its workers running, and they hold its output pipe open for whoever
+    reads it. tools/check.py stops the lint this way when the validation beside it fails.
+    """
+    def watch(parent):
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
+
+
+def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
-    may still hold skeleton placeholders."""
+    may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
+    the findings and their order are the same."""
     root = Path(root)
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
         base = root / 'reconstruction'
         names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
-    problems, spdx_files = [], set()
-    for name in names:
-        problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    for licence_text, copyright_line in sorted(spdx_files):
+    build_id = target.get('build_id')
+    if jobs > 1:
+        chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_end_with_parent) as pool:
+            parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
+                                  [skeleton_ok.intersection(chunk) for chunk in chunks],
+                                  [compact.intersection(chunk) for chunk in chunks]))
+    else:
+        parts = [_lint_names(root, names, build_id, skeleton_ok, compact)]
+    problems = [problem for found, _ in parts for problem in found]
+    for licence_text, copyright_line in sorted(set().union(*(licences for _, licences in parts))):
         problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 

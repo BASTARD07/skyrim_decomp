@@ -9,21 +9,47 @@
 // 0x63a4c0 SaveStorageWrapper::GetFileSize
 #include "SaveStorageWrapper.h"
 
+// GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+std::uint32_t SaveStorageWrapper::GetFileSize() const
+{
+    return 0xffffffff;
+}
+
+// 0x63a700 SaveStorageWrapper::dtor_deleting (scalar deleting destructor)
+// CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
+// dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 SaveStorageWrapper::~SaveStorageWrapper()
 {
-    if (buffer != nullptr) {
-        if (buffer->head - buffer->start != 0) {
+    WriteBuffer*& buf = buffer;
+    if (buf != nullptr) {
+        if ((buf->head - buf->start) != 0) {
             bWriteToBuffer = false;
-            BSStorage* storage = this;
-            storage->Write(static_cast<int>(buffer->head - buffer->start), buffer->start);
+            const std::ptrdiff_t count = buf->head - buf->start;
+            this->Write(static_cast<int>(count), buf->start);
             bWriteToBuffer = true;
             buffer->head = buffer->start;
         }
     }
 }
 
-// GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-std::uint32_t SaveStorageWrapper::GetFileSize() const
+SaveStorageWrapper::SaveStorageWrapper() {}  // emission helper, not compared
+
+// 0x2fec00 SaveStorageWrapper::Function2fec00
+// CI hash: 0x2fec00 ?Function2fec00@SaveStorageWrapper@@QEAAI_K@Z
+
+std::uint32_t SaveStorageWrapper::Function2fec00(std::uint64_t a_size)
 {
-    return 0xffffffff;
+    WriteBuffer*& buf = buffer;
+    std::uint32_t result = 0;
+    std::uintptr_t cursor = (std::uintptr_t)buf->head;
+    std::uintptr_t capacityEnd = (std::uintptr_t)buf->unk00;
+    std::uintptr_t bufferStart = (std::uintptr_t)buf->start;
+    if (capacityEnd - cursor + bufferStart < a_size) {
+        result = FlushBuffer(cursor, bufferStart);
+        if (result == 0) {
+            if ((std::uint64_t)((std::uintptr_t)buffer->start - (std::uintptr_t)buffer->head + (std::uintptr_t)buffer->unk00) < a_size)
+                result = 1;
+        }
+    }
+    return result;
 }

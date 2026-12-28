@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x747350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the owner lookup and story-event flow of the Fallout 4 sibling body with Skyrim handles and event layout",
+        "Held one owning resolved reference plus a raw event-owner local",
+        "Inlined the singleton access, which helped most; named lookup options and a named location result made it worse"
+      ],
+      "still_differs": "Saved registers differ, there is one extra instruction, and some loads are ordered differently",
+      "suspected_cause": "The lifetime of the resolved owner reference around the event construction",
+      "best_similarity": 83.5,
+      "model": "gpt-6.1-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      },
+      "similarity_basis": "aligned matching bytes of the best compare"
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "NiPointer reset vs empty-known adopt",
+        "RefCountBase IncRef and DecRef helpers",
+        "Caching resolvedOwner",
+        "By-value NiPointer return with move assignment",
+        "BGSStoryEventManager local pointer"
+      ],
+      "still_differs": "314/309 bytes; owner and resolvedOwner swap preserved registers, and the final smart-pointer cleanup reloads from stack instead of reusing the register.",
+      "suspected_cause": "Handle lookup parameter aliasing or lifetime of the resolved reference around event dispatch.",
+      "best_similarity": 84.47,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

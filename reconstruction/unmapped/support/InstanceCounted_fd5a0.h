@@ -1,12 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Counted3351400, Counted33513f8, Counted33513f0: GUESS(low); a counted class family, named after its counter
+// Counted3351400, Counted33513f8, Counted33513f0: GUESS(low); a counted class, named after its counter
 #pragma once
 
 #include "InstanceCounted.h"
 
-// The counted class families this translation unit uses.
-struct Counted3351400;
-struct Counted33513f8;
-struct Counted33513f0;
+// The counted classes whose counters this source file defines. A counter does not depend on what its class holds,
+// so the names are enough. The address is the base destructor that takes an object out of the same counter.
+struct Counted3351400;  // 0x1346490
+struct Counted33513f8;  // 0x1303dd0
+struct Counted33513f0;  // 0x1303df0

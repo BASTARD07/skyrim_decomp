@@ -25,7 +25,7 @@ def row(kind='ordinary', size=40, verdict='supported'):
 
 
 class OnDemandSelectionTests(unittest.TestCase):
-    TABLE = {0x2000: row(), 0x2100: row(kind='thunk'), 0x2200: row(size=0), 0x2300: row(verdict='unsupported'),
+    TABLE = {0x2000: row(), 0x2100: row(kind='eh-funclet'), 0x2200: row(size=0), 0x2300: row(verdict='unsupported'),
              0x2400: row(verdict='caution')}
 
     def test_only_real_ordinary_supported_function_starts_are_accepted(self):
@@ -36,15 +36,24 @@ class OnDemandSelectionTests(unittest.TestCase):
                                    0x2200: 'not-an-ordinary-function', 0x2300: 'locally-unsupported',
                                    0x2500: 'already-recorded', 0x10: 'not-a-function-start'})
 
-    def test_supported_static_initializers_and_teardowns_are_accepted(self):
+    def test_supported_static_initializers_teardowns_and_thunks_are_accepted(self):
         table = {0x2000: row(kind='static-initializer'), 0x2100: row(kind='teardown', verdict='caution'),
                  0x2200: row(kind='eh-funclet'), 0x2300: row(kind='internal'),
-                 0x2400: row(kind='teardown', verdict='unsupported')}
-        expected = [0x2000, 0x2100]
+                 0x2400: row(kind='teardown', verdict='unsupported'),
+                 0x2500: {'rva': 0x2500, 'size': 5, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['thunk']}},
+                 0x2600: {'rva': 0x2600, 'size': 16, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['thunk', 'split-body']}},
+                 0x2700: {'rva': 0x2700, 'size': 5, 'kind': 'thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': []}},
+                 0x2800: {'rva': 0x2800, 'size': 6, 'kind': 'import-thunk',
+                          'v2': {'verdict': 'unsupported', 'reasons': ['import-thunk', 'thunk']}}}
+        expected = [0x2000, 0x2100, 0x2500, 0x2800]
         got, refused = offers.select_on_demand(table, set(), table)
         self.assertEqual(got, expected)
         self.assertEqual(refused, {0x2200: 'not-an-ordinary-function', 0x2300: 'not-an-ordinary-function',
-                                   0x2400: 'locally-unsupported'})
+                                   0x2400: 'locally-unsupported', 0x2600: 'locally-unsupported',
+                                   0x2700: 'locally-unsupported'})
         self.assertEqual(offers.select_on_demand(table, set(), [], retained=table), (expected, {}))
 
     def test_a_claim_beyond_the_cap_publishes_the_rest_on_the_next_run(self):

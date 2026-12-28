@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6b80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft",
+        "not-found test written as less-than; search ternary reversed",
+        "search written as a while loop",
+        "search moved into an inline index-of helper",
+        "candidate index stored first, then cleared on mismatch"
+      ],
+      "still_differs": "the draft is 14 bytes longer; its search loop keeps an extra running offset",
+      "suspected_cause": "the engine array's own search helper",
+      "best_similarity": 72.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3e6b80/1"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached the count, widened the index, hoisted the entries and tried a while loop. Moved the count reset inside the storage check."
+      ],
+      "still_differs": "The search keeps a second offset instead of using the index directly. Cleanup agrees after alignment.",
+      "suspected_cause": "Different loop strength reduction. Look for a shared array search definition.",
+      "best_similarity": 75.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "16 hand-written forms in local probes, compared by their normalised lines"
+      ],
+      "still_differs": "The search loop is laid out in another way.",
+      "suspected_cause": "the original loop has another form",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 33.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

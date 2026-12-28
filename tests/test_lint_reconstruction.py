@@ -62,6 +62,15 @@ class LintTests(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(needle in p for p in found), f'{needle!r} not in {found}')
 
+    def test_several_processes_give_the_same_findings_in_the_same_order(self):
+        for number in range(5):
+            (self.root / f'reconstruction/misc/Bad{number}.cpp').write_text(f'int bad{number};\n')
+        self.write(header=HEADER.replace('// Widget', '// SPDX-License-Identifier: GPL-3.0-only\n// Widget'))
+        alone = lint.lint_tree(self.root)
+        self.assertGreater(len(alone), 4)
+        with mock.patch.object(lint, 'LINT_CHUNK', 2):
+            self.assertEqual(lint.lint_tree(self.root, jobs=2), alone)
+
     def test_good_unit_passes(self):
         self.assertEqual(self.problems(), [])
 
@@ -182,6 +191,16 @@ class LintTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (False, False))
 
+    def test_the_word_in_a_string_is_accepted_by_both_tools(self):
+        for text in (
+            'void F() { Report(state, "No room to allocate it."); }\n',
+            'Report(state,\n       "Can\'t allocate it");\n',
+            'Report("a", "nothing to allocate");\n',
+            '/* a note\nReport("nothing to allocate");\n*/\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
     def test_every_other_use_of_the_word_stays_refused_by_both_tools(self):
         for text in (
             '__declspec(allocate("seg")) int a;\n',
@@ -220,6 +239,18 @@ class LintTests(unittest.TestCase):
             'const char* s = "#/*";\n#define /*/\n*/ size_t "seg"\n',
             '/**/#/*\n*/ define size_t "seg"\n',
             '/*\n// */ #define size_t "seg"\n',
+            # Quotes that do not pair up as they stand, or that a comment before the line turns around.
+            '/*\n" */ ID(DECL)(allocate(SEGMENT)) int a; /* "\n*/\n',
+            '/*\n*/ "" ID(DECL)(allocate SEGMENT) int a; ""\n',
+            'char q = \'"\'; ID(DECL)(allocate SEGMENT) int a; char r = \'"\';\n',
+            'F("a\\" , "); ID(DECL)(allocate SEGMENT) int a; G("");\n',
+            'F("a\\\n"); ID(DECL)(allocate SEGMENT) int a; G("\\\nb");\n',
+            'F("a"); ID(DECL)(allocate SEGMENT) int a; G("b");\n',
+            'F("no room to allocate");  // allocate\n',
+            # Nothing but the word, which a compiler extension could take for a name.
+            'F("allocate");\n', 'F(u8"allocate");\n', 'F(" allocate ");\n', 'F("no room", "allocate");\n', 'F("no room to " "allocate");\n',
+            'F("allocate allocate");\n', 'F("room:allocate");\n',
+            '#define TEXT "allocate"\n',
             'int allocate(std::size_t n);\n',
             'T* allocate(SEGMENT);\n',
             'T* allocate("seg");\n',
@@ -228,6 +259,34 @@ class LintTests(unittest.TestCase):
         ):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (True, True))
+
+    def test_a_name_made_from_a_string_is_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for text in ('int __identifier(value);\n', '_declspec(__identifier("allocate")("seg")) int a;\n',
+                     '_declspec(__identifier("allo" "cate")("seg")) int a;\n',
+                     '#define ID(x) x\nID(__declspec)(__identi\\\nfier("allocate")("seg")) int a;\n'):
+            with self.subTest(text):
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('__identifier' in p for p in found))
+                self.assertIn('assembly-or-pragma-operator', screen(text.encode(), 'reconstruction/misc/A.h'))
+        self.assertEqual(self.refusals('int my__identifier;\n'), (False, False))
+
+    def test_the_pasting_macros_of_the_standard_headers_are_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for word in ('CSALCAT1 CSALCAT2 _ATOMIC_COMPARE_EXCHANGE_STRONG _ATOMIC_COMPARE_EXCHANGE_WEAK '
+                    '_ATOMIC_EXCHANGE _ATOMIC_FETCH_ADD _ATOMIC_FETCH_AND _ATOMIC_FETCH_OR _ATOMIC_FETCH_SUB '
+                    '_ATOMIC_FETCH_XOR _ATOMIC_LOAD _ATOMIC_LOCKING_PRIMITIVE_NAME '
+                    '_ATOMIC_LOCK_FREE_PRIMITIVE_NAME _ATOMIC_STORE _CONCAT _CONCATX _CRT_CONCATENATE '
+                    '_CRT_CONCATENATE_ _Create_lock_level_ _Csalcat1_ _Csalcat2_ _IMPLEMENT_INVOKE '
+                    '_INTRIN_ACQUIRE _INTRIN_RELAXED _INTRIN_RELEASE _Internal_create_CSAL_identifier_ '
+                    '_Lock_level_order_ __GENSYM __MKID ___MKID __declare_lock_level __lock_level_order ').split():
+            with self.subTest(word):
+                text = f'int {word}(a, b);\n'
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('token pasting' in p for p in found))
+                self.assertIn('token-pasting', screen(text.encode(), 'reconstruction/misc/A.h'))
+        for text in ('int _ATOMIC_COUNT;\n', 'int MY_CONCAT;\n', 'std::atomic<int> a;\n'):
+            self.assertFalse(any('token pasting' in p for p in lint.construct_problems('a.h', text)), text)
 
     def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
         from contrib_screen import screen
@@ -297,6 +356,61 @@ class LintTests(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assert_problem('evidence', source=SOURCE.replace('#include', '// Evidence: findings/none.md\n#include'))
         self.assert_problem('Recipe:', source=SOURCE.replace('#include', '// Recipe: reconstruction/recipes/none.json\n#include'))
+        # The -o2-gs recipes of the Update 1 compiler are admitted for library code only.
+        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
+        update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
+        self.assert_problem('recorded libraries only', source=update1)
+        self.assert_problem('recorded libraries only',
+                            source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
+        self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
+        self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
+        # Its other recipes are for Havok code, and the unit says why and that Update 2 was tried.
+        good = '// Update 1: Havok code, called by a Havok quaternion reader; 19.00.23918 tried, its static guards differ\n'
+        for shape in ('o2', 'o2-noeh', 'o2-fpfast', 'o2-fpfast-noeh-reconstruction'):
+            (self.root / f'reconstruction/recipes/msvc-19.00.23506-{shape}.json').write_text('{}\n')
+            havok = update1.replace('-o2-gs.json', f'-{shape}.json')
+            self.assert_problem('for Havok code that 19.00.23918', source=havok)
+            self.write(source=havok.replace('#include', good + '#include', 1))
+            self.assertEqual(self.problems(), [])
+        for bad in (good.replace('Havok', 'game'), good.replace('reader; ', 'reader '), good.replace(', called by a Havok quaternion reader', ''), good.replace('19.00.23918 tried', 'nothing tried'),
+                    good.replace(' tried, its static guards differ', ''), good.replace('its static guards differ', ''),
+                    good.replace('// Update 1:', '// Update 1'), good.replace('called by', '<what shows it>'),
+'// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n'):
+            self.assert_problem('for Havok code that 19.00.23918', source=havok.replace('#include', bad + '#include', 1))
+        # The line belongs to the header comment, and it does not open the library recipes.
+        self.assert_problem('for Havok code that 19.00.23918', source=havok + good)
+        self.assert_problem('recorded libraries only', source=update1.replace('#include', good + '#include', 1))
+        # It does not count against the header budget.
+        self.assertEqual(lint.counted_header_lines(good.strip()), [])
+        # Windows opens the recipe under any spelling of its name.
+        self.assert_problem('for Havok code that 19.00.23918', source=havok.replace('msvc-19', 'MSVC-19'))
+        self.assert_problem('recorded libraries only', source=update1.replace('msvc-19', 'MSVC-19'))
+        # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
+        (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
+        vs2005 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json\n#include', 1)
+        self.write(source=vs2005)
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        for outside in ('0xfff', '0x7870', '0x140001000'):
+            self.assert_problem('XAPOBase range', source=vs2005.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
+        self.assert_problem('XAPOBase range', source=vs2005 + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        self.assert_problem('XAPOBase range', source=vs2005.replace('msvc-14', 'MSVC-14').replace('0x1000', '0x9000'))
+        # Every spelling the CI hash job reads as a claim is held to the range too.
+        for claim in ('// compared at RVA 0x1000, 0x9000', '// Compared at RVAs 0x9000',
+                      '// RVA  0x9000, 40 bytes', '  // 0x9000 Widget::Other'):
+            changed = vs2005.replace('#include', claim + '\n#include', 1)
+            self.assert_problem('XAPOBase range', source=changed)
+        self.assert_problem('XAPOBase range', source='\ufeff// 0x9000 Widget::Other\n' + vs2005)
+        # Prose about an address outside the range is no claim.
+        self.write(source=vs2005 + '// calls the function at RVA 0x9000\n')
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        header = self.root / 'reconstruction/skyrim_shared/combat/Widget.h'
+        for path in self.root.glob('reconstruction/**/Widget.h'):
+            header = path
+        header.write_text(header.read_text() + '// compared at RVA 0x9000\n')
+        self.assertTrue(any('XAPOBase range' in p for p in self.problems()))
+        # A change to the header alone is held too: the lint of that one file reads the pair.
+        found = lint.lint_tree(self.root, [header.relative_to(self.root).as_posix()])
+        self.assertTrue(any('XAPOBase range' in p for p in found))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.
@@ -502,7 +616,8 @@ class LibraryTableTests(unittest.TestCase):
     LABEL = '// g_toy: COMMUNITY(someone/toylib@0123abcd, MIT)\n'
 
     def setUp(self):
-        known = {lint.table_digest('{ %s }' % self.ROWS): ('someone/toylib', 'toy.cpp at 0123abcd, g_toy')}
+        known = {lint.table_digest('{ %s }' % self.ROWS): {'someone/toylib': 'toy.cpp at 0123abcd, g_toy',
+                                                             'someone/twin': 'twin.c at 4567cdef, g_twin'}}
         patch = mock.patch.object(lint, 'LIBRARY_TABLES', known)
         patch.start()
         self.addCleanup(patch.stop)
@@ -514,6 +629,9 @@ class LibraryTableTests(unittest.TestCase):
     def test_the_recorded_table_is_accepted_in_any_layout(self):
         self.assertEqual(self.hits(self.ROWS), 0)
         self.assertEqual(self.hits(self.ROWS.replace(' ', '').rstrip(',') + ' // the last row'), 0)
+
+    def test_the_same_values_in_a_second_library_are_accepted_under_its_label(self):
+        self.assertEqual(self.hits(self.ROWS, '// g_twin: COMMUNITY(someone/twin@4567cdef, Zlib)\n'), 0)
 
     def test_the_library_label_is_required(self):
         for label in ('', '// g_toy: COMMUNITY(someone/other@0123abcd, MIT)\n'):
@@ -550,10 +668,18 @@ class LibraryTableTests(unittest.TestCase):
 
 class LibraryTableRecordTests(unittest.TestCase):
     def test_every_recorded_table_names_a_known_library_and_its_revision(self):
-        for digest, (repository, place) in lint.LIBRARY_TABLES.items():
+        for digest, places in lint.LIBRARY_TABLES.items():
             self.assertRegex(digest, r'\A[0-9a-f]{64}\Z')
-            self.assertIn(repository, lint.MIT_LIBRARIES)
-            self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+            self.assertTrue(places)
+            for repository, place in places.items():
+                self.assertIn(repository, lint.LIBRARY_NOTICES)
+                self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+
+    def test_every_listed_table_can_be_looked_up_by_its_digest(self):
+        for (repository, revision), files in lint.LIBRARY_TABLE_SOURCES.items():
+            for file, tables in files.items():
+                for name, digest in tables.items():
+                    self.assertIn(f'{file} at {revision}, {name}', lint.LIBRARY_TABLES[digest][repository].split('; '))
 
 
 class LineNumberTests(unittest.TestCase):
@@ -904,6 +1030,18 @@ class CompactHeaderTests(LintTests):
             self.assertEqual(self.compact(header), [], repo)
             self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
             self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
+
+    def test_a_subversion_revision_is_a_label_for_gameswf_only(self):
+        label = 'COMMUNITY(tu-testbed/gameswf@r1714, public-domain)'
+        self.assertEqual(lint.COMMUNITY_LABEL.match(label).group(2), 'r1714')
+        line = lint.OTHER_LIBRARIES['tu-testbed/gameswf'][0]
+        self.copy_licence('licenses/gameswf-r1714.txt')
+        header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+        self.assertEqual(self.compact(header), [])
+        for bad in (label.replace('tu-testbed/gameswf', 'madler/zlib'), label.replace('r1714', 'r'),
+                    label.replace('r1714', 'r17a')):
+            self.assertIsNone(lint.COMMUNITY_LABEL.match(bad), bad)
+            self.assertTrue(self.compact(header.replace(label, bad)), bad)
 
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']

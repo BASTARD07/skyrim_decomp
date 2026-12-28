@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdaefc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The spellings tried for the reading function of the point (0xdaf2a0), about 14",
+        "The reading of the members in a helper and written out"
+      ],
+      "still_differs": "One variable of the inlined reading of the members is kept in another place.",
+      "suspected_cause": "Guess: another form of the helper for reading the members.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared point lookup and converted the second coordinate before the first.",
+        "Filled a local coordinate pair before copying the result. This made the score worse."
+      ],
+      "still_differs": "The object interface used for both coordinate lookups is kept in a different register.",
+      "suspected_cause": "The lifetime of the interface reference may affect how the compiler reuses storage during cleanup.",
+      "best_similarity": 85.97,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/daefc0.cpp"
+      }
+    }
+  ]
+}

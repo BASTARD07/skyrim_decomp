@@ -128,9 +128,9 @@ def entry(build_id, rva, size, cls=None):
             'owner': 'claim-time', 'evidence': EVIDENCE}
 
 
-# Kinds a PR may claim without an inventory entry. The on-demand publisher and the record validator must agree
-# on this, or a function is published and compared but its record is then refused.
-ON_DEMAND_KINDS = ('ordinary', 'static-initializer', 'teardown')
+# Kinds a PR may claim without an inventory entry: what the on-demand publisher and a claim accept from a table.
+# The record step asks for the published bounds alone, since operators' tables differ (#4926).
+ON_DEMAND_KINDS = ('ordinary', 'static-initializer', 'teardown', 'thunk', 'import-thunk')
 
 
 def resolve(root, build_id, rva, inventory_rvas, table=None):
