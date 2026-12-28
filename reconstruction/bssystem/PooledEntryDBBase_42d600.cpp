@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h, bssystem/EntryDBBase_20bed0.h and bssystem/EntryDBBase_fd4ce0.h, community headers and CrashLogger PDB names, none taken).
-// Code origin: LoadArgsPool::Free is adapted, see Adapted bodies; the rest is an original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h, bssystem/EntryDBBase_20bed0.h and bssystem/EntryDBBase_fd4ce0.h, labelled there, also community headers, names of the 2013 linker map and CrashLogger PDB names).
+// Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x42d600 BSResource::PooledEntryDBBase<Traits42ded0>::ProcessStatus
@@ -14,7 +14,7 @@
 // CI hash: 0x514060 ?ProcessStatus@?$PooledEntryDBBase@UTraits5144f0@@@BSResource@@QEAAXPEAV?$Entry@UTraits5144f0@@@2@@Z
 // Traits42ded0, Traits508cc0, Traits5144f0: from bssystem/EntryDBBase_152e60.h, labelled there
 // Traits509070: from bssystem/EntryDBBase_fd4ce0.h, labelled there
-// Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
+// Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0); TryExchange follows BSResource::TryExchange of bssystem/EntryDBBase_20bd20.h, with a plain pointer for the new object; LoadEntry follows EntryDBBase::LoadEntry of bssystem/EntryDBBase_20bed0.h, with the request by pointer, the share of the stream counted by hand and a second kind of loading.
 #include "PooledEntryDBBase_42d600.h"
 #include "EntryDBBase_20bed0.h"
 #include "EntryDBBase_fd4ce0.h"

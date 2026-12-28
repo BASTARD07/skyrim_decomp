@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through the pool headers FreeFunction_*.h and BSTSingletonSDM.h, community headers and a sibling body).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSTSingletonSDM::~BSTSingletonSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body in bscore/BSTSingletonSDM.h resembles it, nothing is adapted
 // BSResource, EntryDB, EntryDBBase, EntryDBTraits, CArgs, DBTraits, Entry, Directory, FileID, IEntryDB: EXE_RTTI; the database classes with their bases and scopes as the type descriptors name them
 // LipSynchAnimDB, BSFaceGenDB, FG, TRI, BGSBtoDB, BGSBttDB, BGSBtrDB, BGSTerrainVisibilityDataDB, BShkbHkxDB, BSModelDB, BSTextureDB, ScaleformFile: EXE_RTTI
 // LipSynchAnim, CoordData, TriData, BGSDistantObjectBlock, BGSDistantTreeBlock, BGSTerrainChunk, BGSTerrainVisibilityData, DBData, FileData, NiNode, NiTexture, NiPointer, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI; the resource types in the same descriptors
@@ -55,7 +54,7 @@ namespace BSResource
     template <class DBTraits>
     struct OpaqueLoadArgs
     {
-        ~OpaqueLoadArgs();  // callee at 0x42b220 for the head parts
+        ~OpaqueLoadArgs();  // callee at 0x42b220 in the database of BSFaceGenDB::FG
 
         std::uint64_t unk00;  // 00
         std::uint64_t unk08;  // 08
@@ -457,7 +456,9 @@ namespace BSResource
         ~DirectoryTable();  // callee at 0x42a470
     };
 
-    // The directory of the head parts.
+    static_assert(sizeof(OwnerMaps4297f0) == 0x28, "OwnerMaps4297f0 size");  // unk30 below stands behind it
+
+    // guess: the directory of the head parts.
     template <>
     struct Directory<std::uint32_t, Directory<FileID, EntryDBTraits<BSFaceGenDB::FG::DBTraits, EntryDB<BSFaceGenDB::FG::DBTraits>>::QueuedEntry>>
     {
@@ -493,7 +494,7 @@ namespace BSResource
             }
         }
 
-        // The same for the entries of the second queue.
+        // The same for the entries in the kReleaseQueues buckets of the release queue.
         void FailReleases()
         {
             for (std::uint32_t i = 0; i < Traits::ResourceTraits::kReleaseQueues; ++i) {

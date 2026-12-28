@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through EntryDB_246130.h, community headers and a sibling body).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSTSingletonSDM::~BSTSingletonSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body in bscore/BSTSingletonSDM.h resembles it, nothing is adapted
 // Traits: GUESS(low)
 // BSResource, EntryDBBase, FailQueuedLoads, FailReleases, BGSTerrainVisibilityDataDB, BSFaceGenDB, BSTextureDB, DBTraits, EntryDB, EntryDBTraits, FG: from bssystem/EntryDB_246130.h
 #pragma once
