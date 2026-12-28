@@ -33,8 +33,8 @@ template void std::vector<StdElement12f47a0>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement12f4850>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement12f4900>::_Reallocate_exactly(std::size_t);
 
-// The library's _Umove_if_noexcept1 for StdElement12f47a0 has no line of its own: the instantiations for that
-// vector here bring it in. The element's move constructor may throw, so the old elements are copied, not moved.
+// The library's _Umove_if_noexcept1 for StdElement12f47a0 (0x12f4b20) is instantiated by the members of that
+// vector here. The element's move constructor may throw, so the old elements are copied, not moved.
 
 // Moves the elements to a larger array and adds one more at the given position; returns the new element.
 template StdElement1289ce0* std::vector<StdElement1289ce0>::_Emplace_reallocate<StdElement1289ce0>(StdElement1289ce0* const, StdElement1289ce0&&);
