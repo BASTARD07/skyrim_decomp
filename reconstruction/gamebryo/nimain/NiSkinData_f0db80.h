@@ -6,6 +6,7 @@
 // BoneData::skinToBone, ::bound, ::boneVertData, ::verts, BoneVertData::vert, ::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition, NiTransform, NiMatrix3, NiPoint3, NiBound, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiSkinData::operator new, a_size: GUESS(low)
 // Functionf0e090, Functionf0e350, Functionf0e540, Functionf0e720, CompareBoneVertData: GUESS(low)
 #pragma once
 
@@ -54,8 +55,9 @@ public:
     };
     static_assert(sizeof(BoneData) == 0x58, "BoneData size");
 
-    // Objects come from the engine heap.
-    // noexcept: the allocation may give null, and the caller then builds nothing.
+    // The engine heap; the factory tests the allocation before constructing.
+    // throw(): the compared factory has one EH state per scope and none for the inlined allocator, which a noexcept
+    // one would add (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

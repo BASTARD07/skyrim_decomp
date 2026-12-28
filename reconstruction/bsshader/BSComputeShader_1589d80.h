@@ -8,7 +8,8 @@
 // ShaderFile1589d80::unk00: GUESS(low)
 // BSComputeShader: STANDIN EXE_RTTI; partial views with their full base lists
 // BSComputeShader::name: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ComputeShader::shader, ID3D11ComputeShader, ID3D11Buffer: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ComputeShader::shader, ID3D11Buffer: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ID3D11ComputeShader: GUESS(low) STANDIN; spelled as the platform headers spell them
 // ComputeShader::constantBuffers, ComputeConstantGroup::buffer, ComputeConstantGroup::data: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the names of the vertex and pixel shaders there, whose compute shader has unk00 to unk58 in this place
 // ComputeConstantGroup, ComputeConstantGroup::unk00, ComputeConstantGroup::size: GUESS(low)
 // ComputeShader::byteCodeSize, ComputeShader::constantTable: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the table is unsigned here, as in the merged bsshader/BSImagespaceShaderWaterFlow_15866b0.h, whose function reads single entries
