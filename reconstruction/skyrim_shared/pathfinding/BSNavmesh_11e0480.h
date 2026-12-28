@@ -156,11 +156,11 @@ static_assert(sizeof(BSNavmeshClosedDoorInfo) == 0x10, "BSNavmeshClosedDoorInfo 
 
 // The members of the two arrays below that are functions of their own.
 template <>
-bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // callee at 0x4c0e10, declared only
+bool BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::SetSize(std::uint32_t a_size);  // noinline: out-of-line callee at 0x4c0e10 in the pinned image, declared only
 template <>
-void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::ConstructItems(std::uint32_t a_start, std::uint32_t a_count);  // callee at 0x11e9b70, declared only
+void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::ConstructItems(std::uint32_t a_start, std::uint32_t a_count);  // noinline: out-of-line callee at 0x11e9b70 in the pinned image, declared only
 template <>
-void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::DestructItems(std::uint32_t a_start, std::uint32_t a_count);  // callee at 0x11e9bb0, declared only
+void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::DestructItems(std::uint32_t a_start, std::uint32_t a_count);  // noinline: out-of-line callee at 0x11e9bb0 in the pinned image, declared only
 
 // Gives every door back; the storage stays.
 template <>

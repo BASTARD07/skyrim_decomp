@@ -29,7 +29,11 @@
 // Unit, GetVertex, NavmeshEdgeVertices_11e45d0, first, second, kEdgeCount, kNoTriangle, kMinLength, length, ends: GUESS(low)
 // a_other, a_scale, a_edge, a_corner, a_triangle, a_location, a_filter, a_distance, a_point, a_lineStart, a_lineEnd: GUESS(low)
 // a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshTriangle_11e45d0, BSNavmeshVertex_11e45d0, BSNavmesh_11e45d0, _refCount, location, triangleFlags, triangles, vertices, FindTriangleForLocation, GetNormal, IsEdgeLink, MoveAwayFromEdge, defaultFilter, maxDeltaDown, maxDeltaUp, GetEdgeVertices: GUESS(low)
+// BSNavmeshTriangle_11e45d0, BSNavmeshVertex_11e45d0, BSNavmesh_11e45d0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// location, triangleFlags, triangles, vertices: CRASHLOGGER_PDB(59818@2026.10.24)
+// IsEdgeLink, MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetEdgeVertices: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// _refCount, FindTriangleForLocation, GetNormal, defaultFilter, maxDeltaDown, maxDeltaUp: GUESS(low)
 #pragma once
 
 #include <cstddef>

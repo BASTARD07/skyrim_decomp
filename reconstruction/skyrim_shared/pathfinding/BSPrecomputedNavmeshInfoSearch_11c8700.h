@@ -16,7 +16,8 @@
 // BSNavmeshInfo, BSPathingCell, BSPathingDoor, BSTSmartPointer, BSScrapArray, NiPoint3: declared in BSPathingLocation.h, labelled there
 // BSTHashMap, HashKeyce25f0: declared in bscore/BSTHashMap_3dad50.h, labelled there
 // BSWin32TaskletManager_11c8e70, GetCurrentThreadId, Sleep: declared in PathSearch_11c8e70.h, labelled there
-// Pathfind, a_doorLocks, a_goal, a_goalMesh, a_lockData, a_path, a_reverse, a_start, a_startMesh, doors, navmeshInfos, InfoSearchNode, InfoSearchOpenQueue, AddNode, Buckets, NUM_BUCKETS, NodeData, ParentLink, fCost, fHeuristic, fMaxFitness, iKey, pNextNode, pParentAStarNode, ppPrevNode: GUESS(low)
+// Pathfind, a_doorLocks, a_goal, a_goalMesh, a_lockData, a_path, a_reverse, a_start, a_startMesh, doors, navmeshInfos, InfoSearchNode, InfoSearchOpenQueue, AddNode: GUESS(low)
+// Buckets, NUM_BUCKETS, NodeData, ParentLink, fCost, fHeuristic, fMaxFitness, iKey, pNextNode, pParentAStarNode, ppPrevNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cmath>

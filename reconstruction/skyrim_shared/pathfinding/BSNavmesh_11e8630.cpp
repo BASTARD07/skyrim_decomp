@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Recipe reason: the comparisons have no unordered-result check and the sums are reordered, which matches only under the fast floating-point recipe.
+// Recipe reason: matches only under the fast floating-point recipe.
 // Names as labelled in the header; Include, its parameters, kEdges, kSides, kFloatMax and the local variables: GUESS(low)
 // 0x11e8630 BSNavmesh::FindTrianglesInObstacle
 // CI hash: 0x11e8630 ?FindTrianglesInObstacle@BSNavmesh@@QEBAXAEBV?$NiPointer@VBSNavmeshObstacleData@@@@AEBUNiPoint3@@AEAV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z

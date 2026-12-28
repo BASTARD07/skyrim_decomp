@@ -26,7 +26,9 @@
 // CFilter, hkpCdBody, hkpCollidable, hkpShapeRayCastCollectorOutput: from skyrim_shared/inventory/SpecificItemCollector_4042f0.h, labelled there
 // NiAVObject, NiNode, NiPoint3: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
 // BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h, labelled there
-// Get3D2, formFlags, formID, formType, inGameFormFlags, sourceFiles, SceneGraph74b910::camera, AddRayHit, earlyOutHitFraction, rayHit: GUESS(low)
+// Get3D2, formFlags, formID, formType, inGameFormFlags, sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AddRayHit, earlyOutHitFraction, rayHit: CRASHLOGGER_PDB(59818@2026.10.24)
+// SceneGraph74b910::camera: GUESS(low)
 #pragma once
 
 #include <cstddef>
