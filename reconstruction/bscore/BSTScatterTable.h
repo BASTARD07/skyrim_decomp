@@ -399,8 +399,7 @@ template <class F>
 typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt(std::uint32_t auiHash, const KeyType& arKey, const ValueType& arValue, F& arMayReplace)
 {
     if (EntryType* const pEntries = kStorage.pTable) {
-        const std::uint32_t uiMask = this->uiSize - 1;
-        EntryType* pEntry = &pEntries[auiHash & uiMask];
+        EntryType* pEntry = &pEntries[auiHash & (this->uiSize - 1)];
         if (!pEntry->pNext) {
             Construct(pEntry, pSentinel, arKey, arValue);
             --this->uiFree;
@@ -420,7 +419,7 @@ typename BSTScatterTable<Traits>::InsertResult BSTScatterTable<Traits>::TrySetAt
         if (EntryType* const pFree = this->GetNewEntry(pEntries)) {
             std::uint32_t uiIdeal;
             Traits::HashPolicy::Generate(uiIdeal, pEntry->GetKey());
-            EntryType* pIdeal = &pEntries[uiIdeal & uiMask];
+            EntryType* pIdeal = &pEntries[uiIdeal & (this->uiSize - 1)];
             if (pEntry == pIdeal) {
                 Construct(pFree, pEntry->pNext, arKey, arValue);
                 pEntry->pNext = pFree;
