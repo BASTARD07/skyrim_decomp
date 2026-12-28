@@ -8,7 +8,7 @@
 // GCNode, GASRefCountCollector: from GASRefCountCollector.h, labelled there
 // GASEnvironment, GASStringContext: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // GASObjectInterface::Set__proto__, a_stringContext, a_object, a_environment: GUESS(low); the first is named as in the merged GASValue.h
-// MemberTable, MemberTable::entries, a_entries: GUESS(low)
+// MemberTable, MemberTable::entries: GUESS(low)
 #pragma once
 
 #include "GASRefCountCollector.h"
@@ -98,16 +98,17 @@ struct ScriptFunctionReference
 };
 static_assert(sizeof(ScriptFunctionReference) == 0x18, "ScriptFunctionReference size");
 
-// The base of the script objects. The shared GASObject.h declares these classes without constructors, so they are
-// declared again here with the constructors this unit compares.
 // Guess: the members that scripts have given the object, a hash table behind one pointer.
 struct MemberTable
 {
-    explicit MemberTable(void* a_entries) : entries(a_entries) {}
+    // Starts without a table.
+    MemberTable() : entries(nullptr) {}
 
     void* entries;  // 00
 };
 
+// The base of the script objects. The shared GASObject.h declares these classes without constructors, so they are
+// declared again here with the constructors this unit compares.
 class GASObject : public GRefCountBaseGC, public GASObjectInterface
 {
 public:

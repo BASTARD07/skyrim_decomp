@@ -7,7 +7,7 @@
 // TESObjectLAND, TESObjectLAND::data, TESLandTexture, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, LoadedLandData::heights, LoadedLandData::percents, LoadedLandData::defQuadTextures, LoadedLandData::quadTextures, TESForm, TESChildCell, TESObjectCELL, QueuedFile, NiNode, NiPoint3, OBJ_LAND, OBJ_LAND::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::GetLandCoords: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger files GetLandCoords under TESObjectCELL, the image calls it with the land as the first argument
 // TESObjectLAND::Function2aaa70, TESObjectLAND::GetTexturePercent, TESObjectLAND::GetQuadTexture, TESObjectLAND::GetDefaultQuadTexture, LandCoords, LandCoords::quadrant, LandCoords::offsetX, LandCoords::offsetY, LandCoords::vertex, LandCoords::vertices, LandCoords::upperTriangle, LandCoords::mirrored, LandCoords::unk00, LandCoords::unk24, LandCoords::unk30, LandCoords::unk38, LandCoords::unk39, LandCoords::unk3A, LandCoords::unk3B, LandCoords::unk4E, LoadedLandData::unk2D48, OBJ_LAND::unk01, TESForm::vtable, TESForm::unk08, TESChildCell::vtable, kTextureLayers, kBlendLayers, kVerticesPerQuadrant, kPercentScale, kFullShare, position, mode, texture, coords, total, best, bestLayer, layer, share, quadrant, vertex: GUESS(low)
-// TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject: EXE_RTTI
 // TESObjectLAND::GetGeometryAt, normal, faceNormal: GUESS(low)
 #pragma once
