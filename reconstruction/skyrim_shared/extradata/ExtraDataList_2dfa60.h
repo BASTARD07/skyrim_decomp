@@ -12,7 +12,7 @@
 // GetActivateChildrenTimer, SetActivateChildrenTimer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); the merged ExtraDataList_164c80.h writes the place of the returned handle as a parameter
 // DropTextDisplayFrom, message, quest, Function172a00: GUESS(low); the names of the merged units that compare these callees
-// a_alias, a_timer: GUESS(low)
+// a_alias, a_timer, a_reference, SetStartingPlace: GUESS(low)
 // BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
@@ -71,6 +71,7 @@ public:
     void                              SetActivateChildrenTimer(float a_timer);                      // callee at 0x1690d0
     void                              DropTextDisplayFrom(BGSMessage* message, TESQuest* quest);    // callee at 0x163110
     void                              Function172a00(BGSRefAlias* a_alias);                         // callee at 0x172a00
+    void                              SetStartingPlace(TESObjectREFR* a_reference);                 // callee at 0x170840
 
     BaseExtraList _extraData;  // 00
     std::uint64_t _lock;       // 18

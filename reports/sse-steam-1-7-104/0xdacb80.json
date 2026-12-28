@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ae3ba828f93b25b08878ebd79856f305eafe77f326ee88171d69ca0efed9d073",
+        "object_sha256": "7b508cd8e8046bdc37797644245026ffa666426ebc8780d6403796221a5d263e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f95f7b21547a73f596b3ecb2135715175e234a38",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "90d927f316d656468c0338dbb2dc06d184d4158d",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52122490908,
+    "run_id": 52321995204,
     "rva": "0xdacb80",
     "schema": 2,
-    "source_sha256": "738822512b23fdf6b513a06614c99fbef59aae30a1c5a231e096c51f4cdcedfb",
+    "source_sha256": "9ac817a4837dbb4ac4a15c11bc0cc88b4ee689ddcd88dc99013d64fa69b50b32",
     "status": "pass",
     "symbols": [
       "?Register@?$PackageClassSetup@VGASBitmapDataCtorFunction@@V?$BuiltinPrototype@VBitmapDataObject@@$1?g_functions1a32240@@3QBUNameFunction@@B@@$0FEA@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "d77a433ec91ce563da34e71243f0f8106a4a3365114f9ea92753174f8464db7c",
           "code_sections": 1,
-          "object_sha256": "ae3ba828f93b25b08878ebd79856f305eafe77f326ee88171d69ca0efed9d073"
+          "object_sha256": "7b508cd8e8046bdc37797644245026ffa666426ebc8780d6403796221a5d263e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.cpp",
-          "source_revision": "738822512b23fdf6b513a06614c99fbef59aae30a1c5a231e096c51f4cdcedfb"
+          "source_revision": "9ac817a4837dbb4ac4a15c11bc0cc88b4ee689ddcd88dc99013d64fa69b50b32"
         },
         "symbol_map_sha256": "2b8f4a78c868090c12a54be93f5f66c3ea289c2b760cec6343dde9fb8f397af8",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.cpp",
-    "digest": "738822512b23fdf6b513a06614c99fbef59aae30a1c5a231e096c51f4cdcedfb",
+    "digest": "9ac817a4837dbb4ac4a15c11bc0cc88b4ee689ddcd88dc99013d64fa69b50b32",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASBitmapDataCtorFunction_dacb80.cpp",
