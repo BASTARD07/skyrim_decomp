@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct loop, search helpers returning an index, a flag, a pointer or a struct, functor and iterator loops, about 9000 private compiles",
+        "two exact forms rejected as unnatural: two counters behind a repeated count test, and a found flag tested in the loop condition next to a break"
+      ],
+      "still_differs": "with plain source the original does not test the found index again, or the count sits in another register",
+      "suspected_cause": "an inline check in the loop condition that becomes constant only after inlining",
+      "best_similarity": 88.6,
+      "similarity_basis": "101 of 114 aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/abdb20-late-constant-loop-condition.md"
+      }
     }
   ]
 }
