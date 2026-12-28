@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5ee9fae172bb5a9519e04ef4d353f2b6069cec686055ecd4a0a3a7fa49a71e22",
+        "object_sha256": "1df26a1fab5e16ad12ed556448e744682a43497a1af7a3147e60f42055fca9ec",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4fb5eb87040b36b8e2a95898d4643b17b0e667b4",
+    "base_sha": "08d0bb7b04d9a4829a99edbcee4f8d98506daba2",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "ddb08992053b97b2bb1262d0fff59b6703ee981d",
+    "head_sha": "76229efdc5ad5e5bcec272bcc5e934d99988f481",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52093539849,
+    "run_id": 52309748811,
     "rva": "0x639c70",
     "schema": 2,
-    "source_sha256": "455413580ae8edc1ecd06380fac63b86dc9d0d07caf3d2a32468f1877be31966",
+    "source_sha256": "6b585deaa07368c9a73821c1b564614cd9cfc63c88b4b85854b73affefb70d90",
     "status": "pass",
     "symbols": [
       "?BeginBlock@BGSSaveGameBuffer@@QEAAIXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "daa599d76e63706d589a404ed1100daab39f2d39847c65fd25bf9c317ccaa13b",
           "code_sections": 1,
-          "object_sha256": "5ee9fae172bb5a9519e04ef4d353f2b6069cec686055ecd4a0a3a7fa49a71e22"
+          "object_sha256": "1df26a1fab5e16ad12ed556448e744682a43497a1af7a3147e60f42055fca9ec"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_639c70.cpp",
-          "source_revision": "455413580ae8edc1ecd06380fac63b86dc9d0d07caf3d2a32468f1877be31966"
+          "source_revision": "6b585deaa07368c9a73821c1b564614cd9cfc63c88b4b85854b73affefb70d90"
         },
         "symbol_map_sha256": "90685b6d5c208ef5086a680ee789881c1741612c84f178259339d3695679403f",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_639c70.cpp",
-    "digest": "455413580ae8edc1ecd06380fac63b86dc9d0d07caf3d2a32468f1877be31966",
+    "digest": "6b585deaa07368c9a73821c1b564614cd9cfc63c88b4b85854b73affefb70d90",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h",
