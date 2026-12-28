@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NamedCall12de700, Submit, SubmitQuiet, createResponse, result, name, Text, missing, HasText, NameOf, kLogLevel, Argument13627d0, Argument13629a0, Argument13635b0, Argument1364560, Argument1352c20, Argument1357780, Argument135b3f0, Argument1362350, Argument1362ed0, Argument1366b00, Argument1365fc0, Argument136bbb0, Argument136dc50, Argument136d690, Argument13633d0, Argument1364350, Argument13540a0, Argument1356220, Argument1366650, Operation12d7540, Operation12d7580, Operation12d75c0, Operation12d70c0, Operation12d7200, Operation12d72c0, Operation12d74c0, Operation12d7500, Operation12d7700, Operation12d7740, Operation12d78c0, Operation12d7a00, Operation12d79c0, Operation12d7100, Operation12d7180, Operation12d76c0, Operation12d6fc0, Operation12d7000, Operation12d7240, Operation12d7600, Operation12d7640, Operation12d7900, Operation12d7940, Text1ae3b40, Text1ae3b68, Text1ae3c10, Text1ae3c38: GUESS(low) STANDIN; original names are unknown
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cb0000_1_o2.cpp:767 resembles HasText (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../bssystem/Owner128c340.h"

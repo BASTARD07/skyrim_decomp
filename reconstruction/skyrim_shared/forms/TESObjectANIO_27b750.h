@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through skyrim_shared/forms/TESObjectANIO_27b620.h, BGSMenuIcon_3230f0.h, TESFile_262b20.h, bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x25c640 (skyrim_shared/forms/BGSApparatus_25c640.cpp)
 // TESObjectANIO, Load, LoadSubrecord, LoadTextureSwaps, unloadEventName, TESModel, TESModelTextureSwap, TESForm, PrepareLoad, LoadScriptData, LoadObjectBound, SetFormEditorID, FormType, AnimatedObject: from skyrim_shared/forms/TESObjectANIO_27b620.h and skyrim_shared/forms/BGSMenuIcon_3230f0.h, labelled there
 // TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetChunkSize, formVersion, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there

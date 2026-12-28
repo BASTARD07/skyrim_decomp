@@ -1,5 +1,5 @@
 // Source exposure: mixed (this project's units for 0x12caf20 and 0x12ca820; the executable's run-time type information; the pinned image listing; unmapped/support/FreeFunction_12caf20.h and unmapped/support/CallableBase_12caa60.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: partly adapted from the handler of 0x12caf20 (unmapped/support/FreeFunction_12caf20.h), checked against the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x12ca950 ResultCallable_12ca950::Invoke
