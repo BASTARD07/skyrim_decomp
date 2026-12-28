@@ -11,7 +11,7 @@ class BSAudioManagerThread : public BSThread { public: BSAudioManagerThread(); ~
 static_assert(sizeof(BSAudioManagerThread)==0x68,"audio thread size");
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void*,std::uint32_t);
-extern "C" __declspec(dllimport) void __stdcall Sleep(std::uint32_t);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*,std::int32_t,std::int32_t*);
 extern std::uint32_t AudioHeapState; extern std::uint64_t AudioHeapManager; extern const char AudioHeapName[]; extern void* AudioManager;
 void InitializeAudioHeap(void*,std::uint32_t*); void SetAudioHeapName(void*,const char*); void AudioWorkA(void*); void AudioWorkB(void*);
