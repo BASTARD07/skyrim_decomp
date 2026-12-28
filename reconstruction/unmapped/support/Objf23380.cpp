@@ -6,6 +6,7 @@
 // so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0xf23380 Objf23380::Functionf23380
+// CI hash: 0xf23380 ?Functionf23380@Objf23380@@QEAAXPEAUDataAf23380@@PEAX@Z
 // Adapted bodies: none.
 #include "Objf23380.h"
 

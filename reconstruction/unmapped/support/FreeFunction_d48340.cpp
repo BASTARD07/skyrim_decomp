@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xd48340 Functiond48340
+// CI hash: 0xd48340 ?Functiond48340@@YAGPEBUObjd48340@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_d48340.h"
 

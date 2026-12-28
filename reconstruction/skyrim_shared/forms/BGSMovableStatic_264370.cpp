@@ -3,6 +3,7 @@
 // Code origin: written from the pinned image listing for 0x264370.
 // Adapted bodies: none
 // 0x264370 BGSMovableStatic::InitItemImpl
+// CI hash: 0x264370 ?InitItemImpl@BGSMovableStatic@@UEAAXXZ
 #include "BGSMovableStatic_264370.h"
 
 TESFile* GetFormFile(TESForm* a_form, std::int32_t a_idx);

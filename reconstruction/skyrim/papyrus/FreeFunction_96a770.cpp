@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x96a770 ShowRaceMenu_1409797C0_0
+// CI hash: 0x96a770 ?ShowRaceMenu_1409797C0_0@@YAXXZ
 // Adapted bodies: none
 #include "FreeFunction_96a770.h"
 

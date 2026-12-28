@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1348ec0 Function1348ec0
+// CI hash: 0x1348ec0 ?Function1348ec0@@YAXPEAUHolder_1348ec0@@_K@Z
 // Adapted bodies: none.
 #include "FreeFunction_1348ec0.h"
 

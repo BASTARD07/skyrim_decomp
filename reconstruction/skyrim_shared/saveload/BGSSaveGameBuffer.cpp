@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x639f80 BGSSaveGameBuffer::SaveBlock16
 // CI hash: 0x639f80 ?SaveBlock16@BGSSaveGameBuffer@@QEAAXXZ
 // 0x63a250 BGSSaveGameBuffer::dtor_deleting

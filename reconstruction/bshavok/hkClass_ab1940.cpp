@@ -3,6 +3,7 @@
 // Adapted bodies: none
 // hkClass: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
 // Functionab1940: GUESS(low); provisional member name
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xab1940 hkClass::Functionab1940
 // CI hash: 0xab1cc0 ?Functionab1cc0@hkClass@@QEAAXI@Z
 // CI hash: 0xab1940 ?Functionab1940@hkClass@@QEAAPEAUMemberab1940@@PEBD@Z

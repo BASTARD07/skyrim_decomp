@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x81f4b0 Obj81f4b0::Function81f4b0
+// CI hash: 0x81f4b0 ?Function81f4b0@Obj81f4b0@@QEAAXPEAX@Z
 // Adapted bodies: none.
 #include "Obj81f4b0.h"
 

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xe15b70 GetFileNameFromPath
+// CI hash: 0xe15b70 ?GetFileNameFromPath@@YAPEBDPEBD@Z
 // Adapted bodies: none
 #include "FreeFunction_e15b70.h"
 #include <cstring>

@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xe92990 Functione92990
+// CI hash: 0xe92990 ?Functione92990@@YAXPEAUOwnere92990@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_e92990.h"
 

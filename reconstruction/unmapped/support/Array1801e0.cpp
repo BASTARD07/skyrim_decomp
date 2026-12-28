@@ -2,8 +2,10 @@
 // Code origin: written from the pinned image listing; the resize shape follows the merged 0x9d5630 (bsscript/SkyrimVM_9d5630).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1801e0 Array1801e0<Item1801e0>::Resize
+// CI hash: 0x1801e0 __std_terminate
 // 0x82c980 Array1801e0<Item82c980>::Resize
 // 0x575fe0 Array1801e0<Item575fe0>::Resize
+// CI hash: 0x575fe0 __std_terminate
 // Adapted bodies: Array1801e0::Resize, from ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp).
 #include "Array1801e0.h"
 

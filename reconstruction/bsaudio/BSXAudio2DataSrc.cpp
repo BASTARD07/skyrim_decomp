@@ -2,6 +2,7 @@
 // Code origin: existing unit plus original reconstruction of format and rate helpers.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xcdc8e0 BSXAudio2DataSrc::~BSXAudio2DataSrc
 // 0xcdc210 BSXAudio2DataSrc::Functioncdc210
 // 0xcdc240 BSXAudio2DataSrc::Functioncdc240
