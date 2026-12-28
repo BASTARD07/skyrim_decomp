@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers ContentCallback_573950.h and skyrim/interface/LoginMenu_57d2a0.h with what they include, labelled there).
 // Code origin: adapted from the accepted unit of 0x573950 (unmapped/support/ContentCallback_573950.cpp).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x57c1b0 Function57c1b0
 // CI hash: 0x57c1b0 ?Function57c1b0@@YAXI@Z

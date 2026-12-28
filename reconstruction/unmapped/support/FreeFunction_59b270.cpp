@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers FreeFunction_597590.h and FreeFunction_610d20.h with what they include, labelled there).
 // Code origin: the assignment is an original reconstruction; the text's Set is adapted from the accepted header FreeFunction_610d20.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x59b270 Record_597590::Assign
 // CI hash: 0x59b270 ?Assign@Record_597590@@QEAAXUKey_597590@@_J@Z
 // Adapted bodies: String_597590::Set from String_610d20::Set in the accepted unmapped/support/FreeFunction_610d20.h.

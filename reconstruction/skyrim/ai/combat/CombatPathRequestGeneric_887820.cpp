@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; the accepted headers CombatPathT_8eda70.h and gamebryo/nimain/NiTransform_73c5c0.h, labelled there).
 // Code origin: adapted from the accepted unit of 0x8c1190 (unmapped/support/FreeFunction_8c1190.cpp); the policies follow CombatPathingGoalPolicyRetreat_8ec590.h and CombatPathT_8e8d90.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x887820 CreateGenericPath<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>
 // CI hash: 0x887820 ??$CreateGenericPath@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@YAPEAVCombatPath@@PEAVActor@@AEBVCombatPathingGoalPolicyRetreat@@AEBVCombatPathingSearchPolicyStandard@@AEBVCombatPathDestinationNone@@I@Z
