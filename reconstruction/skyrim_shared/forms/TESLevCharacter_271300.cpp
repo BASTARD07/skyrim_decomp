@@ -5,17 +5,14 @@
 // 0x271300 TESLevCharacter::Load
 // CI hash: 0x271300 ?Load@TESLevCharacter@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: TESLevCharacter::Load: the loop, the form cases and the leveled list cases, from skyrim_shared/forms/TESLevSpell_272510.cpp (TESLevSpell::Load); the model cases, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
-// kCOED, kEDID, kLLCT, kLVLD, kLVLF, kLVLG, kLVLO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kLevCharacterForm, buffer, context, editorID, formID, chance, data, entryCount, extra, form, record, size: GUESS(low)
+// kEDID, kLVLD, kLVLF, kLVLG, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kLevCharacterForm, buffer, context, editorID, formID, chance, data, size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #include "TESLevCharacter_271300.h"
 
-constexpr std::int32_t kCOED = 0x44454F43;  // four letters, first one lowest
 constexpr std::int32_t kEDID = 0x44494445;  // four letters, first one lowest
-constexpr std::int32_t kLLCT = 0x54434C4C;  // four letters, first one lowest
 constexpr std::int32_t kLVLD = 0x444C564C;  // four letters, first one lowest
 constexpr std::int32_t kLVLF = 0x464C564C;  // four letters, first one lowest
 constexpr std::int32_t kLVLG = 0x474C564C;  // four letters, first one lowest
-constexpr std::int32_t kLVLO = 0x4F4C564C;  // four letters, first one lowest
 constexpr std::int32_t kMODD = 0x44444F4D;  // four letters, first one lowest
 constexpr std::int32_t kMODL = 0x4C444F4D;  // four letters, first one lowest
 constexpr std::int32_t kMODS = 0x53444F4D;  // four letters, first one lowest
@@ -76,42 +73,7 @@ bool TESLevCharacter::Load(TESFile* a_mod)
         case kLLCT:
         case kLVLO:
         case kCOED:
-            // NOTE: original asks for the record type a second time here.
-            // guess: the leveled list has a reader of its own, which is handed these three records and looks itself which one it
-            // has: the number of entries, one entry, or the owner data of the entry read last. The merged TESLevSpell::Load
-            // has the same code.
-            switch (a_mod->GetCurrentSubRecordType()) {
-            case kLLCT:
-            {
-                std::uint8_t entryCount = 0;
-                a_mod->ReadData(&entryCount, sizeof(entryCount));
-                ReserveEntries(entryCount);
-                break;
-            }
-            case kLVLO:
-            {
-                LeveledObjectRecord record = {};
-                a_mod->ReadData(&record, sizeof(record));
-                if (a_mod->isBigEndian) {
-                    ByteOrder::Swap(record.level);
-                    ByteOrder::Swap(record.formID);
-                    ByteOrder::Swap(record.count);
-                }
-                TESForm* form;
-                FormIDStorage::Store(form, record.formID);
-                g_lastLeveledObject31a5480 = AddEntry(record.level, record.count, form, nullptr);
-                break;
-            }
-            case kCOED:
-                if (g_lastLeveledObject31a5480) {
-                    AutoMemContext context(kFormTextContext);
-                    ContainerItemExtra* extra = new ContainerItemExtra;
-                    extra->Load(a_mod);
-                    g_lastLeveledObject31a5480->itemExtra = extra;
-                    g_lastLeveledObject31a5480 = nullptr;
-                }
-                break;
-            }
+            LoadLeveledListChunk(a_mod);
             break;
         case kMODL:
         case kMODT:
