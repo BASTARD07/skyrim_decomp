@@ -15,6 +15,7 @@
 // FormChangesMap::unk00: GUESS(low); placeholders, purpose unknown
 // BGSChangeFlags::GetUnrevertibleChanges, BGSChangeFlags::IsSet, BGSSaveLoadChangesMap::GetChangeBuffer, BGSSaveLoadChangesMap::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSUnloadedFormBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only named in declarations
+// BGSSaveLoadChangesMap::GetChanges, arChanges: GUESS(low); names chosen here; the merged FreeFunction_6132c0.h has this function as Function6132c0 on a stand-in of the class
 // BGSSaveLoadChangesMap: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadChangesMap::changes, BGSSaveLoadChangesMap::lock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
 // TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -257,6 +258,9 @@ public:
 
     BGSChangeFlags GetChangeFlags(std::uint32_t auiFormID);  // callee at 0x613330
     BGSUnloadedFormBuffer GetChangeBuffer(std::uint32_t auiFormID) const;  // callee at 0x6134a0
+
+    // Copies what is known of the form to arChanges; false when the form has no changes.
+    bool GetChanges(std::uint32_t auiFormID, BGSFormChanges& arChanges);  // callee at 0x6132c0
 
     FormChangesMap changes;  // 00
     BSReadWriteLock lock;    // 30
