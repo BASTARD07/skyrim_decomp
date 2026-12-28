@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the 2013 linker map and the FO4 PDB for one name; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: CreateSubIndexTriShape_1018210.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
