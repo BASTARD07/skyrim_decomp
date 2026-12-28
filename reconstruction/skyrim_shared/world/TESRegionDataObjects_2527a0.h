@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling names through the merged headers; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; names from the Fallout 4 symbol file; sibling names through the merged headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRegionDataObjects_2527a0: EXE_RTTI STANDIN
