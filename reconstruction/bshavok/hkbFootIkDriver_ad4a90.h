@@ -9,7 +9,6 @@
 // Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h, labelled there
 #pragma once
 
-// The class is declared with the merged accessor of its leg data.
 #include "hkbFootIkDriver_ad6c00.h"
 #include "../unmapped/support/FreeFunction_aa46d0.h"
 #include "hkbContext_ad4a90.h"

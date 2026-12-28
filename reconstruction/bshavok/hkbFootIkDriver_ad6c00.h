@@ -32,6 +32,7 @@ struct hkbFootIkGains_ad4a90
     float unk00[8];             // 00
     float groundRotationShare;  // 20
 };
+static_assert(offsetof(hkbFootIkGains_ad4a90, groundRotationShare) == 0x20, "hkbFootIkGains_ad4a90::groundRotationShare offset");
 
 class hkbFootIkDriver : public hkReferencedObject
 {

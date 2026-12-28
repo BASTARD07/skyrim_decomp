@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; sibling decompilation names; through hkQuaternion_ad7100.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacterSetup, hkbCharacter, hkbCharacterData, hkbFootIkDriverInfo: EXE_RTTI STANDIN; only what these functions need is declared, on the vector class with lanes
 // hkbContext, character, setup, data, modelUpMS, footIkDriverInfo, hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // TrackHeader, Tracks, capacity, numData, dataOffset, elementSizeBytes, numBytes, numTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
-// TrackIndex, kWorldFromModel, kPose, tracks, headers, unk08, T, a_index, GetTrackData, GetTrackSize, fitsAllLegs, unk00, unk40, g_vector19ba670: GUESS(low); offsets and sizes are from the listing
+// TrackIndex, kWorldFromModel, kPose, tracks, headers, unk08, T, a_index, GetTrackData, fitsAllLegs, unk00, unk40, g_vector19ba670: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -28,7 +28,7 @@ class hkbFootIkDriverInfo
 {
 public:
     std::uint8_t unk00[0x42];  // 00
-    bool         fitsAllLegs;  // 42; the ground's normal comes from all legs together
+    bool         fitsAllLegs;  // 42; guess: the ground's normal comes from all legs together
 };
 static_assert(offsetof(hkbFootIkDriverInfo, fitsAllLegs) == 0x42, "hkbFootIkDriverInfo::fitsAllLegs offset");
 
@@ -96,11 +96,6 @@ public:
     T* GetTrackData(TrackIndex a_index) const
     {
         return reinterpret_cast<T*>(reinterpret_cast<char*>(tracks) + tracks->headers[a_index].dataOffset);
-    }
-    // The number of elements in one track; none when there is no such track.
-    std::int32_t GetTrackSize(TrackIndex a_index) const
-    {
-        return tracks->numTracks > a_index ? tracks->headers[a_index].numData : 0;
     }
 
     Tracks* tracks;  // 00

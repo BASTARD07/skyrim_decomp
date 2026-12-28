@@ -12,6 +12,7 @@ void hkbFootIkDriver::AlignToGround(const hkbContext& a_context, hkbRaycastInter
 {
     if (a_gains.groundRotationShare > 0.0f) {
         // First the normal of the ground, later the axis of the turn.
+        // NOTE: original starts it at zero, although FindGroundNormal always writes it.
         hkVector4 direction = g_vector19ba670;
         const hkQsTransform& worldFromModel = *a_output.GetTrackData<hkQsTransform>(hkbGeneratorOutput::kWorldFromModel);
         FindGroundNormal(a_context, worldFromModel, a_raycast, direction);
