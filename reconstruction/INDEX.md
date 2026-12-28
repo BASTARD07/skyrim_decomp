@@ -73662,7 +73662,9 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_db9fd0` | `Functiondb9fd0` (GUESS) | `sse-steam-1-7-104` / `0xdb9fd0` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdb9fd0.json` | matched | full | - |
 | `unmapped/support/GASDateProto_dba050` | `Functiondba050` (GUESS) | `sse-steam-1-7-104` / `0xdba050` / 135 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba050.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dba0e0` | `Functiondba0e0` (GUESS) | `sse-steam-1-7-104` / `0xdba0e0` / 149 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba0e0.json` | matched | full | - |
+| `unmapped/support/GASDateProto_dba180` | `Functiondba180` (GUESS) | `sse-steam-1-7-104` / `0xdba180` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba180.json` | matched | full | - |
 | `thirdparty/scaleform/GASDateProto_db9d40` | `Functiondba230` (GUESS) | `sse-steam-1-7-104` / `0xdba230` / 323 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdba230.json` | matched | full | - |
+| `unmapped/support/GASDateProto_dba380` | `Functiondba380` (GUESS) | `sse-steam-1-7-104` / `0xdba380` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba380.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dba430` | `Functiondba430` (GUESS) | `sse-steam-1-7-104` / `0xdba430` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba430.json` | matched | full | - |
 | `unmapped/support/GASDateProto_dba4b0` | `Functiondba4b0` (GUESS) | `sse-steam-1-7-104` / `0xdba4b0` / 135 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba4b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dba540` | `Functiondba540` (GUESS) | `sse-steam-1-7-104` / `0xdba540` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdba540.json` | matched | full | - |
@@ -73680,7 +73682,9 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_dbb170` | `Functiondbb170` (GUESS) | `sse-steam-1-7-104` / `0xdbb170` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbb170.json` | matched | full | - |
 | `unmapped/support/GASDateProto_dbb1f0` | `Functiondbb1f0` (GUESS) | `sse-steam-1-7-104` / `0xdbb1f0` / 135 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbb1f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dbb280` | `Functiondbb280` (GUESS) | `sse-steam-1-7-104` / `0xdbb280` / 149 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbb280.json` | matched | full | - |
+| `unmapped/support/GASDateProto_dbb320` | `Functiondbb320` (GUESS) | `sse-steam-1-7-104` / `0xdbb320` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbb320.json` | matched | full | - |
 | `thirdparty/scaleform/GASDateProto_db9d40` | `Functiondbb3d0` (GUESS) | `sse-steam-1-7-104` / `0xdbb3d0` / 323 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdbb3d0.json` | matched | full | - |
+| `unmapped/support/GASDateProto_dbb520` | `Functiondbb520` (GUESS) | `sse-steam-1-7-104` / `0xdbb520` / 166 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdbb520.json` | matched | full | - |
 | `thirdparty/scaleform/DateYearCalls_dba740` | `Functiondbb5d0` (GUESS) | `sse-steam-1-7-104` / `0xdbb5d0` / 125 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0xdbb5d0.json` | matched | full | - |
 | `thirdparty/scaleform/GASDateProto_db9d40` | `Functiondbb650` (GUESS) | `sse-steam-1-7-104` / `0xdbb650` / 351 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdbb650.json` | matched | full | - |
 | `thirdparty/scaleform/DateYearCalls_dba740` | `Functiondbb7b0` (GUESS) | `sse-steam-1-7-104` / `0xdbb7b0` / 288 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0xdbb7b0.json` | matched | full | - |
