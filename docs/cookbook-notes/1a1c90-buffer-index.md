@@ -11,7 +11,7 @@
 
 ## What differed
 
-Three scans start at zero or one. The exterior scan starts after a square grid of occupied slots. Using the same signed counter for every scan produced a separate advancing pointer for this last case.
+Three scans start at zero or one. The fourth scan starts at an index equal to the square of the grid side length. It does not inspect earlier slots. Using the same signed counter for every scan produced a separate advancing pointer for this last case.
 
 ## Spellings tried that did not help
 
