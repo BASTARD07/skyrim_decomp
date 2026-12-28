@@ -17550,6 +17550,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj152ac0` | `Function152ac0` (GUESS) | `sse-steam-1-7-104` / `0x152ac0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x152ac0.json` | matched | full | - |
 | `bssystem/BSQueuedResourceCollection_152ad0` | `Function152ad0` (GUESS) | `sse-steam-1-7-104` / `0x152ad0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x152ad0.json` | matched | full | - |
 | `unmapped/support/Obj152b30` | `Function152b30` (GUESS) | `sse-steam-1-7-104` / `0x152b30` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x152b30.json` | matched | full | - |
+| `bssystem/PooledEntryDBBase_152b50` | `Function152b50` (GUESS) | `sse-steam-1-7-104` / `0x152b50` / 755 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x152b50.json` | matched | full | - |
 | `unmapped/leaves/Leaf152e50` | `Leaf152e50::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x152e50` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x152e50.json` | matched | family | open |
 | `bssystem/EntryDBBase_152e60` | `Function152e60` (GUESS) | `sse-steam-1-7-104` / `0x152e60` / 940 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x152e60.json` | matched | full | - |
 | `skyrim_shared/forms/FindEqualsFunctor` | `FindEqualsFunctor::MatchCondition` (GUESS) | `sse-steam-1-7-104` / `0x153210` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x153210.json` | matched | full | open |
@@ -36523,6 +36524,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj546d20` | `Function546d20` (GUESS) | `sse-steam-1-7-104` / `0x546d20` / 312 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x546d20.json` | matched | full | - |
 | `bssystem/BSQueuedResourceCollection_152ad0` | `Function546e60` (GUESS) | `sse-steam-1-7-104` / `0x546e60` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x546e60.json` | matched | full | - |
 | `unmapped/support/Obj546ec0` | `Function546ec0` (GUESS) | `sse-steam-1-7-104` / `0x546ec0` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x546ec0.json` | matched | full | - |
+| `bssystem/PooledEntryDBBase_152b50` | `Function546ee0` (GUESS) | `sse-steam-1-7-104` / `0x546ee0` / 755 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x546ee0.json` | matched | full | - |
 | `bssystem/EntryDBBase_152e60` | `Function5471e0` (GUESS) | `sse-steam-1-7-104` / `0x5471e0` / 940 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x5471e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_5476b0` | `Function5476b0` (GUESS) | `sse-steam-1-7-104` / `0x5476b0` / 20 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5476b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_5476d0` | `Function5476d0` (GUESS) | `sse-steam-1-7-104` / `0x5476d0` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5476d0.json` | matched | full | - |
