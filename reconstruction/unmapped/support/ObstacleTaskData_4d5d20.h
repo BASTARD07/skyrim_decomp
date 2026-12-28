@@ -3,7 +3,6 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
 // ObstacleTaskData_4d5d20, Process: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
 // SortOperations, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, NavMeshCut_4d5d20, BSPathingDoor_4d5d20, BSNavmeshObstacleData_4d5d20, ObstacleRef_4d5d20, SharedUses_4d5d20, SharedUses_4d5d20::Acquire, SharedUses_4d5d20::Release, SharedPointer_4d5d20, SortItems, apObject, uiSize, apArray, arItems, aiFirst, aiLast, aLeft, aRight, apCompare, kContext, pSrcMesh, spmesh, i, spdoor, g_pointer1_4d5d20, g_pointer2_4d5d20, GetNavMesh, MakeCopyForObstacle, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, MakePathingDoor, AddProcessedTask: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, QSize: from bscore/BSTArray_ce0a20.h, labelled there
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // BSTSmartPointer, get: from bscore/BSTSmartPointer_73cb60.h, labelled there
