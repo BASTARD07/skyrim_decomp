@@ -82,6 +82,7 @@ public:
         animEventName = nullptr;
     }
     ~TESIdleForm() override;  // declared only: its body is not part of this unit
+    bool Load(TESFile* a_file) override;  // compared: 0x3b6f40
 
     TESCondition  conditions;     // 20
     IDLE_DATA     data;           // 28
