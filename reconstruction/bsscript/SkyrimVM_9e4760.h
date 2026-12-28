@@ -1,9 +1,11 @@
-// Source exposure: mixed (pinned image listing; the sibling sources cited below; CrashLogger PDB and community declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; FO3 and FO4 sibling resemblances named below; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h);
-//   The origin check also reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+//   The origin check also reports AutoMemContext::AutoMemContext and its destructor as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of those bodies is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; CC0-1.0)
 // BSSpinLock, Lock, Unlock, BSSpinLockGuard, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard::lock: GUESS(low)
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,8 +14,12 @@
 // WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, BSScript::IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
-// SkyrimVM::Function9e3fb0 and the functions named by their address, unk*: GUESS(low)
-// From the included headers, labelled there: BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_3c39c0.h); MemoryManager (bscore/MemoryManager.h); BSFixedString (bscore/BSFixedString.h); KeyTable, Key14fa20, Key29c8f0 (bscore/KeyTable_14fa20.h); BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr (BSTCommonLLMessageQueue_9ec440.h)
+// SkyrimVM::Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, VMHandle, unk*, Slot02, Slot03, Slot04, Slot05, Slot06, entry: GUESS(low)
+// BSTArray, Clear, _size: from bscore/BSTArray_3c39c0.h, labelled there
+// MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// KeyTable, KillTable, Key14fa20, Key29c8f0: from bscore/KeyTable_14fa20.h, labelled there
+// BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr: from bsscript/BSTCommonLLMessageQueue_9ec440.h, labelled there
 // SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its other members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
 #pragma once
 
@@ -356,26 +362,10 @@ struct InventoryFilterMap : public ScriptMap<VMHandle, BSTSmartPointer<Inventory
 };
 static_assert(sizeof(InventoryFilterMap) == 0x28, "InventoryFilterMap size");
 
-// The merged SaveGame reads the number of checks as count, so this is not a BSTArray.
-struct LOSCheckArray : public BSTArrayHeapAllocator
+// The checks of sight that wait.
+struct LOSCheckArray : public BSTArray<BSTSmartPointer<LOSDataEvent>>
 {
     void SaveEntries(SaveHandleState& a_state);
-
-    // Destroys the checks and frees the block.
-    void Clear()
-    {
-        if (_data) {
-            auto* const         checks = static_cast<BSTSmartPointer<LOSDataEvent>*>(_data);
-            const std::uint32_t number = count;
-            for (std::uint32_t i = 0; i < number; ++i) {
-                checks[i].~BSTSmartPointer();
-            }
-            Deallocate();
-            count = 0;
-        }
-    }
-
-    std::uint32_t count;     // 10
 };
 static_assert(sizeof(LOSCheckArray) == 0x18, "LOSCheckArray size");
 

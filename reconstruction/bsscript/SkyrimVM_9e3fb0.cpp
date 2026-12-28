@@ -27,7 +27,7 @@ void SkyrimVM::Function9e3fb0()
     }
     {
         BSSpinLockGuard guard(queuedLOSEventCheckLock);
-        queuedLOSEventChecks.Clear();
+        queuedLOSEventChecks.Clear(true);
     }
     {
         BSSpinLockGuard guard(registeredSleepEventsLock);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations through the included skyrim/interface/IMenu_945050.h; the merged skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
 // Code origin: drafted from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

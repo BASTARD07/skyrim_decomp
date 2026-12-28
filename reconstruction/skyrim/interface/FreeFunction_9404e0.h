@@ -1,8 +1,9 @@
-// Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations through the included skyrim/interface/IMenu_945050.h; the merged skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
 // Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
-// From the included headers, labelled there: GFxValue, FxResponseArgsList (skyrim/interface/IMenu_945050.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
+// GFxValue, FxResponseArgsList, FxResponseArgsList::AddValue: from skyrim/interface/IMenu_945050.h, labelled there
+// Setting, data, s: from skyrim_shared/forms/Setting_692eb0.h, labelled there
 // g_sAllItems, g_sWeapons, g_sApparel, g_sPotions, g_sScrolls, g_sFood, g_sIngredients, g_sBooks, g_sKeys, g_sMisc: OBSERVED; the setting names in the image behind a prefix
 // Function9404e0, a_args, a_allText, a_otherSide, ItemCategory, kWeapons, kApparel, kPotions, kScrolls, kFood, kIngredients, kBooks, kKeys, kMisc, kAllCategories, kOtherSideShift, GetFilterBits, a_category: GUESS(low)
 #pragma once

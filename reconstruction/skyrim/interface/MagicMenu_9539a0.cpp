@@ -1,8 +1,9 @@
-// Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations (CommonLibSSE-NG); the merged skyrim/interface/IMenu_945050.h, skyrim/interface/FreeFunction_9404e0.h and skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
 // Code origin: drafted from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9539a0 MagicMenu::Function9539a0
+// CI hash: 0x9539a0 ?Function9539a0@MagicMenu@@QEAAXXZ
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
 #include "MagicMenu_9539a0.h"
 

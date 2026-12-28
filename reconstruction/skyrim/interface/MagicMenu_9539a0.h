@@ -1,9 +1,11 @@
-// Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations (CommonLibSSE-NG); the merged skyrim/interface/IMenu_945050.h, skyrim/interface/FreeFunction_9404e0.h and skyrim_shared/forms/Setting_692eb0.h, labelled there; sibling sources, looked at for similar bodies only, nothing was taken from them).
 // Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
-// From the included headers, labelled there: IMenu, GFxValue, FxResponseArgsList, FxDelegate (skyrim/interface/IMenu_945050.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
-// g_sFavorites, g_sAllItems, g_sAlteration, g_sIllusion, g_sDestruction, g_sConjuration, g_sRestoration, g_sShouts, g_sPowers, g_sActiveEffects: OBSERVED; the setting names in the image behind a prefix
+// IMenu, IMenu::uiMovie, GFxValue, FxResponseArgsList, FxResponseArgsList::Add, FxDelegate, FxDelegate::Invoke, GFxValue::SetMember, get: from skyrim/interface/IMenu_945050.h, labelled there
+// Setting, data, s: from skyrim_shared/forms/Setting_692eb0.h, labelled there
+// g_sAllItems: from skyrim/interface/FreeFunction_9404e0.h, labelled there
+// g_sFavorites, g_sAlteration, g_sIllusion, g_sDestruction, g_sConjuration, g_sRestoration, g_sShouts, g_sPowers, g_sActiveEffects: OBSERVED; the setting names in the image behind a prefix
 // MagicMenu, ItemList, ItemCard, BottomBar, itemList, itemCard, bottomBar, root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the offsets are those of the merged skyrim/interface/MagicMenu_951fe0.h
 // MagicMenu::Function9539a0, MagicCategory, kFavorites, kAlteration, kIllusion, kDestruction, kConjuration, kRestoration, kShouts, kPowers, kActiveEffects, kAllMagic, g_methodName196f5b8, g_memberName197a8b0, args, hideButtonFlag: GUESS(low)
 #pragma once
@@ -11,12 +13,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "skyrim/interface/FreeFunction_9404e0.h"
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/forms/Setting_692eb0.h"
 
 // The texts of the magic categories.
 extern Setting g_sFavorites;      // data at 0x20ad758
-extern Setting g_sAllItems;       // data at 0x20ad680
 extern Setting g_sAlteration;     // data at 0x20ad770
 extern Setting g_sIllusion;       // data at 0x20ad788
 extern Setting g_sDestruction;    // data at 0x20ad7a0
