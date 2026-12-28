@@ -60,7 +60,7 @@ public:
     void ClearHurtfulHits();  // compared: 0x10667c0
 
     std::uint8_t         unk000[0x2D0];  // 000
-    std::uint64_t        unk2D0;         // 2D0
+    std::uint64_t        unk2D0;         // 2D0, the first word of the map that the community headers call damageImpacts
     ScatterTable_10667c0 damageImpacts;  // 2D8
 };
 static_assert(offsetof(bhkCharacterController_10667c0, damageImpacts) == 0x2D8, "bhkCharacterController_10667c0 damageImpacts offset");

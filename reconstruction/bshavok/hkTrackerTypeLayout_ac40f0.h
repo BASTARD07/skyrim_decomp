@@ -1,12 +1,11 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through the included header).
-// Code origin: written from the pinned image listing; the empty destructor over a base member follows the merged bshavok/HavokObj_c480e0.h; the array release is the one of the included bshavok/hkReferencedObject_af3a50.h.
+// Code origin: written from the pinned image listing; the destructor is left to the compiler, as in docs/cookbook-notes/7b1690-compiler-generated-derived-destructor.md; the array release is the one of the included bshavok/hkReferencedObject_af3a50.h.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: hkTrackerTypeLayout::~hkTrackerTypeLayout follows HavokObj_c480e0::~HavokObj_c480e0 of the merged bshavok/HavokObj_c480e0.cpp (CC0-1.0).
+// Adapted bodies: none.
 // hkTrackerTypeLayout: EXE_RTTI STANDIN; partial view. Declared again because the merged bshavok/hkTrackerTypeLayout.h has arrays that do not free their storage, and types the second one as pointers, while the image frees one byte per element.
 // hkTrackerMember: GUESS(low) STANDIN; declared again because the hkArray of the merged bshavok/hkTrackerTypeLayout.h cannot stand beside the one included here; same layout
 // type, offset, size, name, flags, members, unk28, alignment, unk3C, fullScan: GUESS(low); as the merged header names them, apart from unk28, which it calls parents
 // hkTrackerTypeTreeNode: CRASHLOGGER_PDB(59818@2026.10.24); only named here
-// base: GUESS(low); hkReferencedObject is the base class, written here as the first member, as in the merged bshavok/HavokObj_c480e0.h, because the compared destructor sets only the table of hkBaseObject and never the class's own
 // hkReferencedObject, hkArray: from the included header, labelled there
 #pragma once
 
@@ -29,13 +28,15 @@ struct hkTrackerMember
 static_assert(sizeof(hkTrackerMember) == 0x20, "hkTrackerMember size");
 
 // What the memory tracker knows about the layout of one type. Partial view.
-class hkTrackerTypeLayout
+class hkTrackerTypeLayout : public hkReferencedObject
 {
 public:
-    // Destroys the members and the base part; the deleting destructor at 0xac4560 calls it.
-    ~hkTrackerTypeLayout();  // compared: 0xac40f0
+    // Defined in the .cpp only so that the compiler emits the table and the destructor.
+    hkTrackerTypeLayout();
 
-    hkReferencedObject           base;       // 00
+    // Destroys the members and the base part; the deleting destructor at 0xac4560 calls it.
+    ~hkTrackerTypeLayout() override = default;  // compared: 0xac40f0
+
     const hkTrackerTypeTreeNode* type;       // 10
     hkArray<hkTrackerMember>     members;    // 18
     hkArray<std::uint8_t>        unk28;      // 28

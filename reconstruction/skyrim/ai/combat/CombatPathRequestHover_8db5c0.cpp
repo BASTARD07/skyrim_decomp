@@ -5,6 +5,7 @@
 // 0x8db5c0 CombatPathRequestHover::LoadGame
 // CI hash: 0x8db5c0 ?LoadGame@CombatPathRequestHover@@QEAAXPEAVBGSLoadGameBuffer@@@Z
 // Adapted bodies: none in this file; BSTArray::SetSize, from bscore/BSTArray_ce0a20.h, on main, is used through the include
+// stream, goalCount, goal: GUESS(low)
 #include "CombatPathRequestHover_8db5c0.h"
 
 // Loads the pathing request, then the number of goals and each goal.

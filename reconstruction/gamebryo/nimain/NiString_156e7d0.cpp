@@ -6,6 +6,7 @@
 // 0x156e9b0 NiString_156e7d0::CopyOnWriteAndResize
 // CI hash: 0x156e9b0 ?CopyOnWriteAndResize@NiString_156e7d0@@QEAAXI_N@Z
 // Adapted bodies: Resize, CopyOnWriteAndResize and the inline helpers it uses, from src/f4staging/f4blk_142970000_5_o2.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// oldHandle, header: GUESS(low)
 #include "NiString_156e7d0.h"
 
 // Makes room for a_delta more characters. Returns true when the text had to move to a new, larger buffer.

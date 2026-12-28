@@ -18,11 +18,10 @@ bool Function5fe9c0(Text_5fe9c0& a_out, const std::uint8_t*& a_cursor, std::uint
     const std::uint64_t       startRemaining = a_remaining;
     const std::uint8_t* const startCursor = a_cursor;
     std::uint16_t             length;
+    bool                      complete = false;
     if (ReadBytes_5fe9c0(&length, sizeof(length), a_cursor, a_remaining) && length != 0) {
         AutoScrapBuffer buffer(length + 1, kScratchAlignment);
-        // The pattern for collecting the results of several reads, as in the merged FreeFunction_a448a0.cpp; here only one follows.
-        bool            complete = true;
-        complete &= ReadBytes_5fe9c0(buffer.QPtr(), length, a_cursor, a_remaining);
+        complete = ReadBytes_5fe9c0(buffer.QPtr(), length, a_cursor, a_remaining);
         if (complete) {
             char* const characters = static_cast<char*>(buffer.QPtr());
             characters[length] = 0;
@@ -31,7 +30,6 @@ bool Function5fe9c0(Text_5fe9c0& a_out, const std::uint8_t*& a_cursor, std::uint
             a_remaining = startRemaining;
             a_cursor = startCursor;
         }
-        return complete;
     }
-    return false;
+    return complete;
 }
