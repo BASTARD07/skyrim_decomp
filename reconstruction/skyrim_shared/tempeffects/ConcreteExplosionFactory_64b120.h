@@ -7,7 +7,7 @@
 // ExplosionCause, ExplosionCauseSlots, asProjectile, ChainExplosionList, kNoSource, Unk_01 to Unk_14: GUESS(low)
 // ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::origin, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
 // ChainExplosion::Function64c130, SetSource, position, list, targetHandle, projectileHandle, projectile, ChainExplosion::origin, ChainExplosion::castingSource, index, scale, strength, active, a_data, a_actor, a_castingSource, a_strength, a_projectile: GUESS(low)
-// slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData: GUESS(low)
+// slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData, g_ChainExplosionScaleStep: GUESS(low)
 // Adapted bodies: ChainExplosion::ChainExplosion, from unmapped/support/ChainExplosion_64b370.cpp
 #pragma once
 
@@ -146,3 +146,6 @@ public:
 static_assert(offsetof(ChainExplosion, position) == 0x150, "ChainExplosion::position offset");
 static_assert(offsetof(ChainExplosion, list) == 0x160, "ChainExplosion::list offset");
 static_assert(sizeof(ChainExplosion) == 0x1A8, "the allocation size the factory requests");
+
+// How much of its scale a chain explosion loses with each target. data at 0x20aaf28
+extern const float g_ChainExplosionScaleStep;
