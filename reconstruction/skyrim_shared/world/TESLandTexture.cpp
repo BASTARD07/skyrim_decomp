@@ -13,7 +13,7 @@ void TESLandTexture::InitializeData() {
     friction = 30;
     restitution = 30;
     specularExponent = 30;
-    textureSet = NiPointer<BGSTextureSet>();
+    textureSet._ptr = nullptr;
     materialType = nullptr;
     shaderTextureIndex = 0;
 }
