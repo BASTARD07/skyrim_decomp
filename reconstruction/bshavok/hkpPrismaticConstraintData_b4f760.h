@@ -4,6 +4,7 @@
 // hkpPrismaticConstraintData: EXE_RTTI
 // Atoms, atoms, transforms, motor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
 // RuntimeOffset, kMotorInitialized, kPreviousTarget, friction, ang, lin0, lin1, linLimit: GUESS(low)
+// SetInBodySpace: GUESS(low), after hkpBallAndSocketConstraintData, whose function of this kind has that name; a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,6 +36,10 @@ public:
 
     hkpPrismaticConstraintData();
     ~hkpPrismaticConstraintData() override;
+
+    // Sets the pivot and the axes of each body, given in the space of that body.
+    void SetInBodySpace(const hkVector4& a_pivotA, const hkVector4& a_pivotB, const hkVector4& a_axisA, const hkVector4& a_axisB,
+        const hkVector4& a_secondAxisA, const hkVector4& a_secondAxisB);  // compared: 0xb4fba0
 
     Atoms atoms;  // 20
 };
