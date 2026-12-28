@@ -21,7 +21,7 @@ struct UsedContentEvent1329fa0
     const char*                         product;       // 00
     bool                                isMidSession;  // 08
     std::vector<const char*>            contentIds;    // 10
-    std::vector<InlineText<char, 0x64>> nonBnetMods;   // 28, guess: room for 99 characters each, as in the merged InlineText1271380
+    std::vector<InlineText<char, 0x64>> nonBnetMods;   // 28, guess: room for 99 characters and the terminator each
 };
 static_assert(offsetof(UsedContentEvent1329fa0, contentIds) == 0x10, "UsedContentEvent1329fa0::contentIds offset");
 static_assert(offsetof(UsedContentEvent1329fa0, nonBnetMods) == 0x28, "UsedContentEvent1329fa0::nonBnetMods offset");
