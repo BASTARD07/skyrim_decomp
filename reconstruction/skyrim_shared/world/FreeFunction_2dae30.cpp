@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the project's earlier draft of 0x2dae30; the included header and, through it, skyrim_shared/world/ReferenceEntries_2dba60.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the project's earlier draft of 0x2dae30; a class name from the sibling decompilation momusdigital/f4_decomp@ac7151ed, through the included header; the included header and, through it, skyrim_shared/world/ReferenceEntries_2dba60.h, labelled there).
 // Code origin: adapted from the merged ReferenceEntries::Walk2dba60 (skyrim_shared/world/ReferenceEntries_2dba60.cpp) and from the project's earlier draft of 0x2dae30 (drafts/sse-steam-1-7-104); what differs is read from the pinned image listing; names as labelled.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
