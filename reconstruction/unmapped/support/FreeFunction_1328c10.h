@@ -1,11 +1,16 @@
-// Source exposure: mixed (the pinned image listing and its strings; type names in the pinned image and CrashLogger PDB names, only in included headers).
+// Source exposure: mixed (the pinned image listing and its strings; type names in the pinned image and CrashLogger PDB names, only through the included headers unmapped/support/FreeFunction_13051c0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/FreeFunction_1328900.h, unmapped/support/FreeFunction_13d2940.h, unmapped/support/Owner13d2850_13d2850.h and unmapped/support/ServiceRequest_134aa20.h, labelled there).
 // Code origin: written from the pinned image listing; the order of the steps that start a request follows Function12e8e80 in unmapped/support/FreeFunction_12de4c0.cpp.
+// Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
 // ContentEvent132a3d0, DownloadEvent1328c10, StatsParams13d7540, UpdateStatsRequest13d7540, DeleteRequest_1327d30, FailRequest_12db5d0: GUESS(low) STANDIN
 // product, contentId, contentType, contentVersionId, authorBuid, binaryType, hardwarePlatform, eventName, text: GUESS(low); after the names that the values get in the JSON text
 // Session, GetPersistentId1305620: GUESS(low) STANDIN
 // Function1328c10, Function13290e0, Function132a3d0, callback, session, info, params, a_service, a_event, a_callback, a_session, a_params, a_request: GUESS(low)
 // g_name1aed5f8, g_name1aed608, g_name1aed618, g_name1aed630, g_name1aed698, g_name1aed6a8, g_event1aed018, g_event1aed038, g_event1aed048: GUESS(low); texts of the image, named by address
+// bnet::AsyncOperationProxy, bnet::UniquePtr, GetContext_12fc5f0, Submit_13485b0, Function1305bc0, Format_1328900, IsEmpty_1328900, Function1328900, Function13d2940, Owner13d2850, Function13d2850: from the included headers, labelled there
+// client: from unmapped/support/FreeFunction_1320610.h, labelled there
+// Unk_03, Unk_04: GUESS(low) STANDIN; slots that the base class has under these names
+// JsonWriter1300540, BeginObject, EndObject, AddText, GetText: from the included header JsonWriter1300540.h, labelled there
 // VoidCallback, Service_12e8b90, CloneForService, FindSession_13050d0, MakeUnique, ServiceRequest, Response134aa20, PropertyMap_1328900, RequestInfo_1328900, Function13051c0, Owner13051c0: from the included headers, labelled there
 #pragma once
 
@@ -26,7 +31,7 @@
 class Session : public Owner13051c0
 {
 public:
-    // Returns the text that an event names persistent_uuid. The merged FreeFunction_1305620.h has it as a free function over a layout of its own.
+    // Returns the text that an event names persistent_uuid.
     const char* GetPersistentId1305620();  // callee at 0x1305620, declared only
 };
 
@@ -72,13 +77,13 @@ public:
 };
 static_assert(sizeof(UpdateStatsRequest13d7540) == 0x23040, "UpdateStatsRequest13d7540 size");
 
-// Fails a request whose session is not known. FreeFunction_1320610.h has the same steps as the inline FailWithoutSession; here they are a function of their own.
+// Fails a request whose session is not known: a_callback gets the error, and the proxy that is returned stands for no request.
 bnet::AsyncOperationProxy FailRequest_12db5d0(bnet::UniquePtr<VoidCallback>&& a_callback);  // callee at 0x12db5d0, declared only
 
-// Destroys the request, if there is one, and frees it. The merged ConditionalVirtualCall.h declares it for an unnamed stand-in class.
+// Destroys the request, if there is one, and frees it.
 void DeleteRequest_1327d30(UpdateStatsRequest13d7540* a_request);  // callee at 0x1327d30, declared only
 
-// The names of the values and of the events.
+// The names of the values and of the events; data of the image, declared only.
 extern const char g_name1aed5f8[];
 extern const char g_name1aed608[];
 extern const char g_name1aed618[];

@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB function boundaries through the included ServiceRequest.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// JsonWriter1300540, Add, BeginObject, EndObject, Separate, AddName, Append, AddText, GetText, Read, heapSize, a_name, a_value, JsonLevels1300540, JsonLevel1300540, Last, block, count, room, kind, hasItems, text, levels, a_text, g_text183ebf0: GUESS(low) STANDIN
+// JsonWriter1300540, Add, BeginObject, EndObject, Separate, AddName, Append, AddText, GetText, Read, Room, heapSize, a_name, a_value, JsonLevels1300540, JsonLevel1300540, Last, block, count, room, kind, hasItems, text, levels, a_text, g_text183ebf0: GUESS(low) STANDIN
 // TextBuffer1407990, bnet::impl::StdAllocator: declared and labelled in the included headers
 #pragma once
 

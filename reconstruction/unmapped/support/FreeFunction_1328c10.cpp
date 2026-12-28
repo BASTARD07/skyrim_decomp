@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its strings; type names in the pinned image and CrashLogger PDB names, only in included headers).
+// Source exposure: mixed (the pinned image listing and its strings; type names in the pinned image and CrashLogger PDB names, only through the included headers unmapped/support/FreeFunction_13051c0.h, unmapped/support/FreeFunction_1305bc0.h, unmapped/support/FreeFunction_1320610.h, unmapped/support/FreeFunction_1328900.h, unmapped/support/FreeFunction_13d2940.h, unmapped/support/Owner13d2850_13d2850.h and unmapped/support/ServiceRequest_134aa20.h, labelled there).
 // Code origin: written from the pinned image listing; the order of the steps that start a request follows Function12e8e80 in unmapped/support/FreeFunction_12de4c0.cpp.
 // Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
