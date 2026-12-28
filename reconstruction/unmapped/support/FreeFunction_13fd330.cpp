@@ -216,12 +216,12 @@ void ConvertCollectionBase_13fde80(void* a_json, Collection_13fddc0* a_value, Js
             SetText_13fbe90(&value->customData, text.data());
         }
     }
-    Text13fd330<0x10> language;
+    Text13fd330<0x10> languageName;
     {
         JsonText json;
         if (FindText_13e71d0(a_json, Text_1a398c0, &json) == 0) {
-            JsonDecode_13efa30(json.Get(), &language);
-            value->language = ParseLanguage_1301ba0(language.data());
+            JsonDecode_13efa30(json.Get(), &languageName);
+            value->language = ParseLanguage_1301ba0(languageName.data());
         }
     }
     if (!ReadBool_1447b10(&bools, Text_1b0f740, &value->deleted, false, false)) {
