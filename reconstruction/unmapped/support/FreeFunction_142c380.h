@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function142c380, Records142c380, AssignText142c380, a_reader, a_key, a_out, a_quietMissing, a_quietType, a_text, a_characters, a_length: GUESS(low)
 // Items142c380: GUESS(low) STANDIN; why is said at the class
-// heap, size, storage, local, begin, end: GUESS(low)
+// heap, size, storage, local, begin, end, items, item, result: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,9 +1,12 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters1.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h, GuardedLogEmitters1.h; names from unmapped/buffers/InlineText13fc410.h and CheckedCopy1296c70.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x13fc410 (unmapped/buffers/InlineText13fc410); what differs is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: AppendText, Append and the warning macro, from unmapped/buffers/InlineText13fc410.cpp (this project, CC0-1.0)
 // InlineText1293ef0, operator=, Data, Size, Clear, a_other, a_text, a_count, a_message, INLINETEXT_WARN: GUESS(low)
-// Append, AppendText: GUESS(low), as in InlineText13fc410.h
+// Append, AppendText: GUESS(low); as in InlineText13fc410.h
+// heapSize, oldLength, newLength, used, capacity, free, room: GUESS(low)
+// InlineText13fc410: from unmapped/buffers/InlineText13fc410.h, labelled there
+// CheckedCopy1296c70, Copy: from unmapped/buffers/CheckedCopy1296c70.h, labelled there
 #pragma once
 
 #include "InlineText13fc410.h"

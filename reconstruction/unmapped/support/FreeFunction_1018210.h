@@ -7,7 +7,10 @@
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_count, a_points, a_size, a_shape, a_desc, auiNumSegments, unk00, unk120, g_renderer3331f40: GUESS(low)
-// MemoryManager, GetThreadScrapHeap, ScrapHeap, PackVertexData, CreateTriShape, TriShape, NiPoint3, NiPoint2, NiColorA: from the included headers, labelled there
+// MemoryManager, GetThreadScrapHeap, ScrapHeap, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
+// BSGraphics, Renderer, TriShape, CreateTriShape: from bsshader/Renderer_100b530.h, labelled there
+// BSGraphics, Utility, PackVertexData, NiPoint3, NiPoint2, NiColorA: from unmapped/support/FreeFunction_1015ca0.h, labelled there
+// heap, size, buffer, desc, shape, result: GUESS(low)
 #pragma once
 
 #include <cstddef>

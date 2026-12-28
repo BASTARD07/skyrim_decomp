@@ -21,6 +21,7 @@
         }                                                                                   \
     } while (0)
 
+// Appends a_count characters of a_text; an empty run changes nothing.
 inline void InlineText1293ef0::AppendText(const char* a_text, unsigned __int64 a_count)
 {
     if (a_count == 0) {
@@ -51,6 +52,7 @@ inline void InlineText1293ef0::AppendText(const char* a_text, unsigned __int64 a
     length = newLength;
 }
 
+// Appends a_count characters; a count without a text is reported.
 inline void InlineText1293ef0::Append(const char* a_text, unsigned __int64 a_count)
 {
     if (a_text) {
