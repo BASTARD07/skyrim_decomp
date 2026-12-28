@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through unmapped/support/FreeFunction_95da80.h and unmapped/support/FreeFunction_5b5470.h, community declarations of bscore/MemoryManager.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through unmapped/support/FreeFunction_95da80.h and unmapped/support/FreeFunction_5b5470.h, community declarations, labelled there).
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the included headers, which carry their own labels and licence lines.
 // SPDX-License-Identifier: CC0-1.0
 // DLCPurchased, OpenVisitCreationClubCallback, BNetUnavailable, OpenMarketplaceCallback: EXE_RTTI

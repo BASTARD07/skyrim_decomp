@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x7df7d0 Function7df7d0
+// CI hash: 0x7df7d0 ?Function7df7d0@@YAXPEAVOwner_7de820@@PEBUhkpCollidable_7de820@@@Z
 // Adapted bodies: Function7df7d0 follows Function7de820 of unmapped/support/FreeFunction_7de820.cpp (CC0-1.0).
 #include "FreeFunction_7df7d0.h"
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function136b570, RequestData_136b570, fileName, slotName, platforms, noteId, contentLength, partCount, type, a_owner, a_contentId, a_data: GUESS(low)
 // WriterOwner_1351950, result, WebRequestResult, ValueText, FixedString, Get, GetPlatformName, BeginObject, EndObject, BeginArray, EndArray, Separate, Append, Add, AddValue, RangeList, begin, end, Function13d2940: from the included FreeFunction_1351950.h and FreeFunction_13d2940.h and the headers they include, labelled there
+// it, name: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -16,7 +16,8 @@ void ShowPurchasedContent_95d040()
         g_messageBox3258210 = new MessageBoxData_5b5470();
         // literal: OBSERVED; length folded. A key of the interface's translation files.
         g_messageBox3258210->bodyText = "$Thanks for buying Skyrim Anniversary Edition! Download and activate?";
-        g_messageBox3258210->buttons.Add("$DOWNLOAD");  // literal: OBSERVED; a key of the translation files
+        // literal: OBSERVED; the image holds this text
+        g_messageBox3258210->buttons.Add("$DOWNLOAD");
         g_messageBox3258210->unk38 = 0x19;
         g_messageBox3258210->callback = new DLCPurchased::PurchasedDLCDialogCallback();
         g_messageBox3258210->unk48 = 0x0A;

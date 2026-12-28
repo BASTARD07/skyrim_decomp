@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function58cfe0, a_out: GUESS(low)
 // ReaderVec_58ce10: from unmapped/support/FreeFunction_58ce10.h, labelled there
+// cur, found, it: GUESS(low)
+// CStr, Equals, PushBack, Reader_58ce10, Ready_15bd060, contentId80, first00, flagD4, flagD5, g_sources_58ce10, last08, name20, Function58ce10: from unmapped/support/FreeFunction_58ce10.h, labelled there
 #pragma once
 
 #include "FreeFunction_58ce10.h"

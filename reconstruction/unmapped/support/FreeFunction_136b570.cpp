@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing and its strings; the included merged headers, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the loop over the platforms follows the merged Function1351950.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x136b570 Function136b570

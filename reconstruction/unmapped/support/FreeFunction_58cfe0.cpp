@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x58cfe0 Function58cfe0
+// CI hash: 0x58cfe0 ?Function58cfe0@@YAXAEAUReaderVec_58ce10@@@Z
 // Adapted bodies: Function58cfe0 follows Function58ce10 of unmapped/support/FreeFunction_58ce10.cpp (CC0-1.0).
 #include "FreeFunction_58cfe0.h"
 

@@ -15,7 +15,8 @@ void ShowVisitCreationClub_95d310()
     g_messageBox3258210 = new MessageBoxData_5b5470();
     // literal: OBSERVED; length folded. A key of the interface's translation files.
     g_messageBox3258210->bodyText = "$To download and activate Creations later, visit the Creation Club Menu.";
-    g_messageBox3258210->buttons.Add("$OK");  // literal: OBSERVED; a key of the translation files
+    // literal: OBSERVED; the image holds this text
+    g_messageBox3258210->buttons.Add("$OK");
     g_messageBox3258210->unk38 = 0x19;
     g_messageBox3258210->callback = new DLCPurchased::OpenVisitCreationClubCallback();
     g_messageBox3258210->unk48 = 0x0A;
