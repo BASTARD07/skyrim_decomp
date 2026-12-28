@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; unmapped/support/PadMotionFilter_e7bba0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// OpenPad_e7b450: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// OpenPad_e7b450: GUESS(low); name chosen here, the body is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // kPadBadArgument_e7b450, kPadAlreadyOpen_e7b450, kDeviceAlreadyOpen_e7b450, OpenDevicea41f0, a_userId, a_handle: GUESS(low); names chosen here
 // handle, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // userId, type, index, param: GUESS(low); names chosen here

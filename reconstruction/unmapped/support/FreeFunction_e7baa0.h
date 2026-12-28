@@ -11,5 +11,5 @@
 
 std::int32_t ResetLightBarea32d0(std::int32_t a_handle);  // callee at 0xea32d0
 
-// Gives the light bar of an open pad back to its normal colour.
+// guess: gives the light bar of an open pad back to its normal colour.
 std::int32_t scePadResetLightBar(std::int32_t handle);  // compared: 0xe7baa0

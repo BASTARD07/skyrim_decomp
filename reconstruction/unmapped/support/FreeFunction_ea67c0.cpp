@@ -9,6 +9,9 @@
 // bytes, memory, node, head: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "FreeFunction_ea67c0.h"
 
+#include <cstdlib>
+#include <cstring>
+
 #include "FreeFunction_ea5b60.h"
 #include "FreeFunction_ea9b00.h"
 

@@ -9,6 +9,8 @@
 // context, param, deviceId, pad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "FreeFunction_ea3a10.h"
 
+#include <cstring>
+
 #include "PadMotionFilter_e7bba0.h"
 
 // Runs when a report has been sent: clears it, moves the waiting report up and sends that one.
