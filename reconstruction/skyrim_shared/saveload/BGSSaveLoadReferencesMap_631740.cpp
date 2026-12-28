@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_o2.cpp:481
 // Adapted bodies: the steps of the inlined BGSCellFormIDArrayMap::RemoveReference, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_c_o2.cpp:481 (CC0-1.0)
 #include "BGSSaveLoadReferencesMap_631740.h"
+#include "TESWorldSpace_30e860.h"
 
 // The storage of the tables stays.
 inline void BGSSaveLoadReferencesMap::Clear()

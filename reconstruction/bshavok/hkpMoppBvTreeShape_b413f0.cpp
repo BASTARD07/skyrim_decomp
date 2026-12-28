@@ -13,8 +13,8 @@ hkBool hkpMoppBvTreeShape::CastRay(const hkpShapeRayCastInput& a_input, hkpShape
 {
     hkMonitorStream::GetInstance().AddTimerEvent(g_timerMopp);
     a_output.ChangeLevel(1);
-    std::uint8_t buffer[sizeof(hkpMoppCode) + 0x10];
-    const hkpMoppCode* code = BuildCode(buffer, *this);
+    std::uint8_t buffer[sizeof(MoppCodeData) + 0x10];
+    const MoppCodeData* code = BuildCode(buffer, *this);
     hkpMoppRayMachine machine;
     const hkBool hit = machine.QueryRay(container.child, code, a_input, a_output);
     a_output.ChangeLevel(-1);
