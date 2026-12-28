@@ -19,4 +19,7 @@ public:
     Critical10e08b0 lock;
 
      ~hkSolverAllocator() override;
+
+    // The deleting destructor at 0x10e0d90 frees nothing by itself.
+    static void operator delete(void*) {}
 };
