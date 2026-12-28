@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // TryExchange, T, a_target, a_value, a_previous, held, stored, PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT, NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, name, value, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex, ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low) STANDIN
 // BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, ReleaseQueueCount, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked, BSFixedString: from bssystem/EntryDBBase_20bd20.h, labelled there
-// CreateResource: from bssystem/EntryDBBase_20bed0.h, labelled there
+// CreateResource, Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: from bssystem/EntryDBBase_20bed0.h, labelled there
 // TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h, labelled there
-// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: from bssystem/EntryDBBase_152e60.h, labelled there
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0); TryExchange follows BSResource::TryExchange of bssystem/EntryDBBase_20bd20.h, with a plain pointer for the new object; LoadEntry follows EntryDBBase::LoadEntry of bssystem/EntryDBBase_20bed0.h, with the request by pointer, the share of the stream counted by hand and a second kind of loading.
 #pragma once
 
