@@ -4,7 +4,7 @@
 // Adapted bodies: none written here; the included header names its own.
 // TESObjectREFR, BSHandleRefObject, DecRefCount: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
-// HeldReference174c4b0, object: GUESS(low); a counted reference, named after the first function of the unit
+// HeldReference174c4b0, object, held: GUESS(low); a counted reference, named after the first function of the unit
 #pragma once
 
 #include "bscore/BSPointerHandleManagerInterface.h"
