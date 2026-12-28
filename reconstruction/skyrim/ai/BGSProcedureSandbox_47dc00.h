@@ -6,12 +6,13 @@
 // Adapted bodies: BGSProcedureSandbox::Func12_14041BFE0 from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:491 (CC0-1.0). BGSPackageDataBool::GetValue is a resemblance the origin check reports; that upstream file was not opened while drafting and nothing was adapted from it.
 // BGSProcedureSandbox, BGSProcedureSandbox::Func12_14041BFE0, BGSProcedureSandboxExecState, BGSProcedureSandboxExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcessParams, BGSProcessParams::pPackage, PackageFlagsHolder, PackageFlagsHolder::usFlags, IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcessParams::pDataList, BGSProcessParams::GetDataList, pLocation, a_context, BGSPackageDataBool, BGSPackageDataBool::GetValue, BGSPackageDataBool::flags08, IPackageData, ProcedureArrayData, GetPackageData, BGSPackageDataList, unk09, unk00, unk08, unk28, unk34, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low)
-// InitExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSProcessParams::pDataList, BGSProcessParams::GetDataList, pLocation, a_context, BGSPackageDataBool, BGSPackageDataBool::GetValue, BGSPackageDataBool::flags08, IPackageData, BGSPackageDataList, unk09, unk00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "BGSProcedureBase.h"
 
 class BGSPackageDataList;
 class BGSProcessContext;
@@ -30,14 +31,6 @@ public:
     std::uint64_t flags08;  // 08
 };
 static_assert(offsetof(BGSPackageDataBool, flags08) == 0x08, "BGSPackageDataBool::flags08 offset");
-
-class ProcedureArrayData
-{
-public:
-    IPackageData* GetPackageData(std::uint32_t a_index, BGSPackageDataList* a_list);
-
-    std::uint8_t unk00[0x20];  // 00
-};
 
 class PackageFlagsHolder
 {
@@ -101,30 +94,10 @@ public:
     BGSProcedureSandboxExecState& rExecState;  // 08
 };
 
-class BGSProcedureSandbox
+class BGSProcedureSandbox : public BGSProcedureBase
 {
 public:
-    virtual ~BGSProcedureSandbox();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void InitExecState(BGSProcessContext& a_context);
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Process(BGSProcessContext& a_context);
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual std::uint32_t Slot17() const;
-
     void Func12_14041BFE0(BGSProcessContext& a_context);  // compared: 0x47dc00
-
-    ProcedureArrayData unk08;  // 08
 };
 static_assert(offsetof(BGSProcedureSandbox, unk08) == 0x08, "BGSProcedureSandbox::unk08 offset");
+static_assert(sizeof(BGSProcedureSandbox) == 0x38, "allocation size from the listing");
