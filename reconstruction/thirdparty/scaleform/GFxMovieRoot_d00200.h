@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot_d00200: STANDIN GUESS(low); the class GFxMovieRoot, partial view. The merged GFxMovieRoot_d51eb0.h has another one, with a script value that cannot be created or turned into a string
-// Invoke, FindRegisteredMethod, CallMethodFormatted, timeline, returnValues, registeredMethods, unk000, unk060, unk24B0: GUESS(low); CallMethodFormatted and timeline as in GFxMovieRoot_d51eb0.h
+// Invoke, FindRegisteredMethod, CallMethodFormatted, returnValues, registeredMethods, unk000, unk060, unk24B0: GUESS(low); CallMethodFormatted as in GFxMovieRoot_d51eb0.h
+// GFxMovieRoot_d00200::timeline: CRASHLOGGER_PDB(59818@2026.10.24)
 // RegisteredMethodd00200, Sprited00200, GetEnvironment, CallInSprite: GUESS(low) STANDIN; CallInSprite as in GFxSprite_d62fb0.h
 // ReturnValuesd00200, StringArrayd00200, ResetReturnValues, TakeReturnValue, Resize, data, size, capacity, defaultValue, strings, count, unk00: GUESS(low) STANDIN
 // a_method, a_format, a_name, a_target, a_result, a_arguments, a_sprite, a_newSize, index, Max, a_first, a_second: GUESS(low)

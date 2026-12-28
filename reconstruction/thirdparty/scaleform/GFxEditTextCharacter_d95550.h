@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter_d95550: STANDIN GUESS(low); the class GFxEditTextCharacter, partial view
 // NotifyChanged: GUESS(low); the name the merged GFxEditTextCharacter_d90240.h gives the function
-// CharacterBased95550, Characterd0bc90, GetEnvironment, controllerIndex, kNoController, g_text1a302f8, unk008, unk0D8: GUESS(low)
+// CharacterBased95550, Characterd0bc90, GetEnvironment, controllerIndex, kNoController, g_text1a302f8, unk008, unkB0: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B: GUESS(low)
 // Environmentd85f20, IntegerValued85c70, Stringd85f20, GASValuecf69d0, GASObjectInterface: from MovieClipLoaderd85f20.h and the headers it includes, labelled there
 // Adapted bodies: none
