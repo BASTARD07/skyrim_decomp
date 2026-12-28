@@ -7,9 +7,8 @@
 // ReleaseSemaphore: OBSERVED; the kernel32 import
 // bytes, memory, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // PadCommand_ea3440, command: from unmapped/support/FreeFunction_ea3440.h, labelled there
-// gCustomFreeFn: from unmapped/support/FreeFunction_ea5b60.h, labelled there
+// gCustomFreeFn, g_malloc3280d98: from unmapped/support/FreeFunction_ea5b60.h and unmapped/support/FreeFunction_ea9b00.h in that order, labelled there
 // malloc, free: from the standard header <cstdlib>
-// g_malloc3280d98: from unmapped/support/FreeFunction_ea9b00.h, labelled there
 #pragma once
 
 #include <cstddef>
