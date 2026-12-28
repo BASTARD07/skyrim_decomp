@@ -19,15 +19,8 @@ bool TrackActivity::HasActiveTrack(const hkbGeneratorOutput* a_output, std::int3
 
         const TrackHeader& header = buffer->tracks[6];
         const TrackEntry*  entries = GetEntries(*buffer, 6);
-        const std::int8_t* indices = GetIndices(entries, header);
-        // NOTE: original quirk, neither can be null here, as the track exists and the indices follow the entries.
-        if (entries && indices) {
-            for (std::int32_t i = 0; i < a_count && !isActive; i++) {
-                const std::int8_t index = indices[i];
-                const TrackEntry* entry = index != -1 ? entries + index : nullptr;
-                isActive = entry && entry->weight != 0.0f;
-            }
-        }
+        // Neither pointer can be null here, as the track exists and the indices follow the entries.
+        FindWeight(entries, GetIndices(entries, header), a_count, isActive);
     }
     return isActive;
 }

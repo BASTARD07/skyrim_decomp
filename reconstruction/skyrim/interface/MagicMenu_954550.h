@@ -5,6 +5,7 @@
 // CreateMessage, a_message, a_callback, a_arg3, a_arg4, a_arg5, a_buttonText, a_secondaryButtonText, IMessageBoxCallback, s: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShowNotification, ItemList::Update_Impl: CRASHLOGGER_PDB(59818@2026.10.24); as MagicItemList::Update_Impl there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// MagicMenu::Function953800: GUESS(low)
 // MagicMenu::Function954550, ItemList::Item::Function956d10, ActorEquipManager::Function6dd410, ActorEquipManager::Function6dd510, ItemList::Item::IsEnabled, form, kUiContext, kBlockedBit: GUESS(low)
 // MagicMenu::itemList, a_form, a_text, a_sound, a_queueOnce, g_equipManager31a42f8, g_enabledMember1842800: GUESS(low)
 // g_shoutBlockedText20af000, g_shoutRecoveringText20af018, g_okText20abc70, unk*: GUESS(low)
@@ -69,6 +70,8 @@ class MagicMenu : public IMenu
 {
 public:
     void Function954550(const BGSEquipSlot* a_slot);  // compared: 0x954550
+    // Spends a dragon soul on the first known word of the selected shout that is still locked.
+    void Function953800();  // compared: 0x953800
 
     ItemList* itemList;  // 30
 };
