@@ -2,13 +2,13 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_f_f2_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:14
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_e_o2.cpp:462 (similar to GetQuadrant here, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_e_o2.cpp:462 resembles AngleSinCos::GetQuadrant (CC0-1.0); nothing was adapted from it
 // Adapted bodies: AngleSinCos::operator- and AngleSinCosArc::GetAngleLength follow the cited sibling.
 // AngleSinCos, fCos, fSin, ANGLE_DIRECTION, Counterclockwise, Clockwise: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AngleSinCosArc, GetAngleLength, GetLength, Start, End, Dir: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_twoPi17ed6a0, a_other, a_radius: GUESS(low) STANDIN
 // WithinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name only; its body, operator<= and GetQuadrant follow the pinned image listing)
-// GetQuadrant, a_angle, quadrant, otherQuadrant, start, end: GUESS(low)
+// AngleSinCos::operator<=, GetQuadrant, a_angle, quadrant, otherQuadrant, start, end: GUESS(low)
 #pragma once
 
 #include <math.h>
@@ -27,7 +27,7 @@ struct AngleSinCos
         return difference;
     }
 
-    // The quarter of the circle in which the angle lies, counted from 0 in its direction.
+    // The quarter of the circle in which the angle lies, counted from 0 the way the angle grows.
     int GetQuadrant() const
     {
         int quadrant = 0;
