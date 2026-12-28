@@ -4,8 +4,7 @@
 // Request1435330, DeleteRequest_13b1960, DestroyHandler_13b2110, a_request, a_handler, a_session, a_response, a_params, a_language: GUESS(low)
 // Login13b1b40, Login1431f40, Params1321280, AuthCallback, CallbackQueues, ClientBase08, bnet, HandleReply_1434090: from unmapped/support/FreeFunction_1321020.h, labelled there
 // Optional1301920, Function1305850: GUESS(low); from unmapped/support/Optional1301920.h and unmapped/support/FreeFunction_1305850.h, labelled there
-// JsonServiceRequest, ResponseHolder: from unmapped/support/RefreshSessionRequest1413ff0.h, labelled there
-// LoginReplyCallback: from unmapped/support/SourcedOperation13af5d0.h, labelled there
+// JsonServiceRequest, ResponseHolder, LoginReplyCallback: from unmapped/support/RefreshSessionRequest1413ff0.h and unmapped/support/SourcedOperation13af5d0.h, labelled there
 // Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
 // Adapted bodies: none.
 #pragma once
