@@ -57,6 +57,9 @@ public:
     // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
     // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     std::uint32_t GetFileSize() const override;
+    std::uint32_t FlushBuffer(std::uintptr_t a_tail, std::uintptr_t a_head);
+    // CI hash: 0x2fec00 ?Function2fec00@SaveStorageWrapper@@QEAAI_K@Z
+    std::uint32_t Function2fec00(std::uint64_t a_size);
 
 };
 static_assert(sizeof(SaveStorageWrapper) == 0x30, "SaveStorageWrapper size");

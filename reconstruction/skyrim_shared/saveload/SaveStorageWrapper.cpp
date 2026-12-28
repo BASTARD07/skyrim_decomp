@@ -33,3 +33,37 @@ SaveStorageWrapper::~SaveStorageWrapper()
 }
 
 SaveStorageWrapper::SaveStorageWrapper() {}  // emission helper, not compared
+
+// 0x2fec00 SaveStorageWrapper::Function2fec00
+// CI hash: 0x2fec00 ?Function2fec00@SaveStorageWrapper@@QEAAI_K@Z
+std::uint32_t SaveStorageWrapper::FlushBuffer(std::uintptr_t a_tail, std::uintptr_t a_head)
+{
+    std::uint32_t result = 0;
+    WriteBuffer*& buf = buffer;
+    if (a_tail != a_head) {
+        bWriteToBuffer = false;
+        std::ptrdiff_t len64 = buf->head - buf->start;
+        unsigned char* ptr = buf->start;
+        result = (std::uint32_t)Write((int)len64, ptr);
+        bWriteToBuffer = true;
+        buf->head = buf->start;
+    }
+    return result;
+}
+
+std::uint32_t SaveStorageWrapper::Function2fec00(std::uint64_t a_size)
+{
+    WriteBuffer*& buf = buffer;
+    std::uint32_t result = 0;
+    std::uintptr_t cursor = (std::uintptr_t)buf->head;
+    std::uintptr_t capacityEnd = (std::uintptr_t)buf->unk00;
+    std::uintptr_t bufferStart = (std::uintptr_t)buf->start;
+    if (capacityEnd - cursor + bufferStart < a_size) {
+        result = FlushBuffer(cursor, bufferStart);
+        if (result == 0) {
+            if ((std::uint64_t)((std::uintptr_t)buffer->start - (std::uintptr_t)buffer->head + (std::uintptr_t)buffer->unk00) < a_size)
+                result = 1;
+        }
+    }
+    return result;
+}
