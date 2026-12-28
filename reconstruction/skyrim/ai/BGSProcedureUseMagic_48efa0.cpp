@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the Fallout 4 sibling (f4_decomp) bodies named below; linker map and FO4 symbol-file names and Fallout 4 sibling names through the included headers; labelled declarations through skyrim/ai/BGSProcedureUseMagic.h, skyrim/ai/BGSProcedureBase.h, skyrim/ai/IProcedure.h, skyrim/ai/BGSProcedureUseMagicExecState.h and skyrim/ai/BGSProcessContext.h).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling (f4_decomp) bodies named below; through the included headers, community declarations and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: the low-level branch follows the opened Fallout 4 sibling body; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_c_o2.cpp:134 BGSProcedureUseMagic::ProcessLow (CC0-1.0)
 // 0x48efa0 BGSProcedureUseMagic::Process
 // CI hash: 0x48efa0 ?Process@BGSProcedureUseMagic@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: ProcessLow of the sibling, which the image has inside Process
+// actor, state, location: GUESS(low)
 #include "BGSProcedureUseMagic_48efa0.h"
 #include "BGSProcedureUseMagicExecState.h"
 #include "BGSProcessContext.h"
 
 // Walks the actor to where it is to act.
-// The walk, MoveTo in BGSProcessContext.h, makes and tests the travel state as the accepted 0x4696e0 does.
 inline void BGSProcedureUseMagic::ProcessLow(BGSProcessContext& a_context)
 {
     Actor* const actor = a_context.GetActor();

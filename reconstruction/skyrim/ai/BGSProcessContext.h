@@ -6,7 +6,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14070f300.cpp:913 BGSProcedureTreeExecStateFactory::Create (Create has the same steps; CC0-1.0)
 // BGSProcessContext, BGSProcessParams, BGSProcedureTreeExecStateFactory, Create, SetNodeFailed, SetNodeSucceeded, rParams, rExecState, pActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation, MovementControllerNPC: EXE_RTTI STANDIN; partial views
-// BGSPackageDataList: GUESS(low) STANDIN; only pointers to it are handled
 // BGSProcedureTravelExecState: from BGSProcedureTravelExecState.h, labelled there
 // IsInSameSpaceAs, IsValid, GetProcessLevel, currentProcess, parentCell, IsFurniture, PutActorInChairBedQuick, SetSprinting, GetMount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetNodeFailed and SetNodeSucceeded are the merged Unlock496600::Function496600 and Unlock4965e0::Function4965e0, GetProcessLevel the merged Character::Function6af250, IsFurniture the merged TESObjectREFR::Function2ffa40
@@ -15,11 +14,6 @@
 // ProcessLevel, kHigh, kMiddleHigh, kMiddleLow, kLow, MovementControllerPointer, GetMovementController, a_other, held, ptr, refCount, IExecStateCreator, GetSingleton, Find, GetActor, GetPackageData, MoveTo, ExecState, Function687080, Function2bf630, pPackageData, g_travelStateName, unk*, Slot*: GUESS(low)
 // a_context, a_location, a_state, a_actor, a_ref, a_name, a_enabled, a_markerID, a_mount, a_unk, creator, state: GUESS(low)
 // Slot01 to Slot17, unk08, unk30, unk68: GUESS(low); placeholders for what is not used here
-// BSHandleRefObject, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// BGSProcedureTravelExecState::Init, BGSProcedureTravelExecState::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from BGSProcedureTravelExecState.h, labelled there
-// IProcedureTreeExecState: EXE_RTTI STANDIN; from skyrim/ai/IProcedureTreeExecState.h, labelled there
-// pTravelExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member of every execution state that walks
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only handled by reference
 // Adapted bodies: BGSProcedureTreeExecStateFactory::Create, MoveTo
 #pragma once
 
@@ -220,12 +214,10 @@ template <class ExecState>
 inline void MoveTo(BGSProcessContext& a_context, ExecState& a_state, IAIWorldLocation* const& a_location)
 {
     if (!a_state.pTravelExecState) {
-        BGSProcedureTravelExecState* const travel =
-            static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(g_travelStateName));
-        a_state.pTravelExecState = travel;
-        // NOTE: original calls on the new state before it is tested
-        travel->Init(a_location);
+        a_state.pTravelExecState = static_cast<BGSProcedureTravelExecState*>(BGSProcedureTreeExecStateFactory::Create(g_travelStateName));
+        a_state.pTravelExecState->Init(a_location);
     }
+    // NOTE: original second test; it only fails when no travel state could be made, and then Init has already used it
     if (a_state.pTravelExecState) {
         a_state.pTravelExecState->Process(a_context, false);
     }

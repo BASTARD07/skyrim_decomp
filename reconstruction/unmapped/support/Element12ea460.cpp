@@ -12,7 +12,7 @@
 #include "Element12ea460.h"
 #include "../../std/StdVector12dba20.h"
 
-// The item is StdVector12dba20, the element of the merged vector unit: it has the same size, and the same functions move and
+// The item is StdVector12dba20, the element of the merged vector unit: both sizes are asserted as 0x2040, and the same functions move and
 // destroy it.
 
 // Functions of the library that the image has as functions of their own. They are declared here so that they are called, and are

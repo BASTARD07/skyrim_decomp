@@ -10,10 +10,10 @@
 // modelSpaceNormals (a third argument the material declaration of the community headers lacks, passed on to the base), SlotNN placeholders, LoadTexture, TextureLockGuard, textureLock, g_defaultTexture3336448, refCountWord, loadContext, sourceSet: GUESS(low)
 // unk08, unk0C, unk50, unk80, unk9C, a_object, a_slot, a_out, a_word, count, held, old, milliseconds, current, diffuse, modelSpaceNormals, guard, IncRefCount, DecRefCount: GUESS(low); unknown members, parameters and locals
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp resembles NiPointer::operator= (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp resembles NiPointer::~NiPointer (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp resembles NiRefObject::DecRefCount (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp resembles NiRefObject::IncRefCount (found by the project's origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp resembles NiPointer::operator= (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp resembles NiPointer::~NiPointer (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp resembles NiRefObject::DecRefCount (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp resembles NiRefObject::IncRefCount (found by the project's origin check; not opened; nothing was adapted from it; CC0-1.0)
 // _ptr: GUESS(low)
 #pragma once
 

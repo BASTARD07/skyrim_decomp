@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; linker map and FO4 symbol-file names and Fallout 4 sibling names through the included headers; labelled declarations through skyrim/ai/BGSProcedureShout.h, skyrim/ai/BGSProcedureBase.h, skyrim/ai/IProcedure.h, skyrim/ai/BGSProcedureShoutExecState.h and skyrim/ai/BGSProcessContext.h).
+// Source exposure: mixed (the pinned image listing; through the included headers, names from the Fallout 4 sibling (f4_decomp), community declarations and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x483950 BGSProcedureShout::Process
 // CI hash: 0x483950 ?Process@BGSProcedureShout@@UEAAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: none; the walk is the shared MoveTo of BGSProcessContext.h
+// kShoutFromAnywhere, GetBoolParameter, BoolPackageData, GetValue, value, a_parameters, a_index, a_list, actor, state, data: GUESS(low); BoolPackageData is a view of BGSPackageDataBool that reads the value as a half word
 #include "BGSProcedureShout_483950.h"
 #include "BGSProcedureShoutExecState.h"
 #include "BGSProcessContext.h"
@@ -31,7 +32,6 @@ inline bool GetBoolParameter(ProcedureArrayData& a_parameters, std::uint32_t a_i
 constexpr std::uint32_t kShoutFromAnywhere = 4;
 
 // Walks the actor to where it is to act.
-// The walk, MoveTo in BGSProcessContext.h, makes and tests the travel state as the accepted 0x4696e0 does.
 inline void BGSProcedureShout::ProcessLow(BGSProcessContext& a_context)
 {
     Actor* const actor = a_context.GetActor();
