@@ -2,6 +2,7 @@
 // Code origin: adapted from the two bodies named under Adapted bodies; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: in this unit's header and in the header it includes.
+// GFxMovieRoot::IsFocused (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the loop
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_3_o2.cpp:643
 // Adapted bodies: GFxMovieRoot::IsFocused, the loop from src/f4staging/f4blk_142100000_3_o2.cpp:643 of momusdigital/f4_decomp@ac7151ed (CC0-1.0), the comparison from GFxMovieRoot::ResetFocusForCharacter in the merged GFxMovieRoot_d50680.cpp (MIT).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

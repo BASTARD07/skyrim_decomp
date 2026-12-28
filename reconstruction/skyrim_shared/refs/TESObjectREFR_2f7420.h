@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through ShaderReferenceEffect_5e05e0.h, TESObjectREFR_36d190.h and TESObjectREFR_785fe0.h, labelled there: the public Fallout 4 sibling decompilation, sibling sources, community headers, the executable's RTTI and CrashLogger PDB names).
-// Code origin: original; only brings in the declarations of the unit.
+// Code origin: original (this header only, which brings in the declarations of the unit; the bodies are adapted, as the .cpp says).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_target, a_shader, a_facingTarget, a_attachRoot, a_inheritRotation, effect: GUESS(low)
 // TESObjectREFR::ApplyEffectShader, a_effectShader, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

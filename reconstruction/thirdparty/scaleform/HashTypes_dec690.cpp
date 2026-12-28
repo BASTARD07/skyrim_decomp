@@ -8,8 +8,7 @@
 #include "HashTypes_dec690.h"
 
 // Builds a table with room for a_newSize entries, rounded up to a power of two and at least eight, and moves every value
-// over: the shared body with one difference. Here the hash of a value is taken before it is handed to Add; the shared
-// body leaves that to Add and does not reproduce the function of this table.
+// over: the shared body with one difference: the hash of a value is taken here, before the value is handed to Add.
 template <>
 void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAddr, UPInt a_newSize)
 {
@@ -56,5 +55,6 @@ void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAdd
     newHash.table = nullptr;
 }
 
-// The function above, asked for by name because nothing else in this file uses it.
+// The shared member is written inside its class, so it is inline, and this compiler treats the specialisation above the
+// same way. Nothing here calls it, so this line asks for its body; without the line the file holds no such function.
 template void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAddr, UPInt a_newSize);

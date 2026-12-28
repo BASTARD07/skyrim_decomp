@@ -5,7 +5,7 @@
 // GFxMovieRoot::IsFocused: GUESS(low)
 // GFxFocusGroupDescr, lastFocused: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the names only, that database leaves the type of lastFocused open; its type here, WeakPtrd50680, is our own and labelled below
 // GetControllerCount, a_focusGroupIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Characterd50680, Characterd50680::AddRef: STANDIN GUESS(low); the CrashLogger name of the compared function only says character, and its layout has an untyped pointer
+// Characterd50680, Characterd50680::AddRef: STANDIN GUESS(low); the CrashLogger name of the compared function only says character, and its layout leaves the type of lastFocused open
 // OwnedRefd50680, OwnedRefd50680::OwnedRefd50680, OwnedRefd50680::~OwnedRefd50680, WeakProxyd50680, WeakProxyd50680::Release, WeakPtrd50680, WeakPtrd50680::Lock, WeakPtrd50680::Reset, held, proxy, refCount, unk04, object, result, target, owner: STANDIN GUESS(low); the pattern of a weak reference, named here
 // Slot01 to Slot3A, unk0008, unk00, unk30, kMaxControllers, a_character, a_controllerIndex, a_object, mask, bit, controllerMask, controllers, group, controller, character, i: GUESS(low)
 // GMemoryHeap, g_globalHeap: from bsscaleform/GMemoryHeap.h; GRefCountNTSImpl, GRefCountImplCore, _refCount: from GRefCountNTSImpl.h; labelled there
