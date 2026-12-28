@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, ReferencePositionInSpace, position: from skyrim_shared/refs/TESObjectREFR_2f0b70.h, labelled there
-// FormBase_81bac0, Actor_81bac0, ActorHandle_81bac0, ActorPtr_81bac0, MemberEntry_81bac0, CombatGroup_81bac0, g_player_81bac0, CalcDistSq_81bac0, Function81bac0: GUESS(low)
+// FormBase_81bac0, Actor_81bac0, ActorHandle_81bac0, ActorPtr_81bac0, MemberEntry_81bac0, CombatGroup_81bac0, g_player_81bac0, CalcDistSq_2a0ef0, Function81bac0: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // unk00, unk04, unk08, unk28, entries: GUESS(low)
 // a_ignore, a_lhs, a_maxDist, a_out, a_pos, a_rhs, a_self, actor, best, bestDistSq, count, distSq, handle, i, place: GUESS(low) STANDIN; placeholder names
@@ -49,7 +49,7 @@ static_assert(offsetof(CombatGroup_81bac0, count) == 0x30, "count offset");
 
 extern Actor_81bac0* g_player_81bac0;
 
-float CalcDistSq_81bac0(const NiPoint3* a_lhs, const NiPoint3* a_rhs);  // callee at 0x2a0ef0
+float CalcDistSq_2a0ef0(const NiPoint3* a_lhs, const NiPoint3* a_rhs);  // callee at 0x2a0ef0
 
 // Finds the closest combat-engaged member within a_maxDist of a_pos, excluding a_ignore and the player.
 Actor_81bac0* Function81bac0(const CombatGroup_81bac0* a_self, const NiPoint3* a_pos, const Actor_81bac0* a_ignore, float a_maxDist);  // compared: 0x81bac0

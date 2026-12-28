@@ -28,7 +28,7 @@ Actor_81bac0* Function81bac0(const CombatGroup_81bac0* a_self, const NiPoint3* a
         }
         ReferencePositionInSpace place;
         actor->GetPos(place);
-        const float distSq = CalcDistSq_81bac0(a_pos, &place.position);
+        const float distSq = CalcDistSq_2a0ef0(a_pos, &place.position);
         if (distSq < bestDistSq) {
             bestDistSq = distSq;
             best = actor;

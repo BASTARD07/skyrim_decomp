@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI (EXE_RTTI) and the message text it prints; sibling sources through bshavok/hkVector4.h and bshavok/hkgpConvexHull_10f36d0.h).
+// Source exposure: mixed (CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI and the message text it prints; sibling sources through bshavok/hkVector4.h and bshavok/hkgpConvexHull_10f36d0.h).
 // Code origin: original reconstruction from the pinned image listing; the message stream and the error reporter come from bshavok/hkgpConvexHull_10f36d0.h, this author's own unit for 0x10f36d0 (same change), whose CheckIndices reports its error in the same way.
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing; a name and a resemblance from the Fallout 4 sibling; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling for a name and a resemblance; through skyrim/ai/BGSProcedureBase.h, skyrim/ai/BGSProcedureSandboxExecState.h and skyrim/interface/UI_62cd70.h, what their exposure lines name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureSandbox, BGSVisitProceduresInitActorLocation, BGSProcessContext, BGSProcessParams, Actor, TESObjectREFR, TESForm, IAIWorldLocation: GUESS(low)
 // BGSProcedureSandbox::InitActorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f4.cpp:880 resembles BGSProcedureSandbox::InitActorLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSProcedureBase, IProcedure, HandleManager17ebe0, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim/ai/BGSProcedureBase.h, labelled there
+// BGSProcedureBase, IProcedure, HandleManager17ebe0, BSPointerHandleSmartPointer, BSHandleRefObject: from the included headers, labelled there
 // BGSProcedureSandboxExecState, PickProcedure, bShouldPickNewProcedure, hCurrentTargetObject, pLocation: from skyrim/ai/BGSProcedureSandboxExecState.h, labelled there
 // UI, g_ui219e5c0, numPausesGame: from skyrim/interface/UI_62cd70.h, labelled there
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, unk1B, unk1C, unk30, baseObject, unk48, actorState1, unkCC, currentProcess, pActor, unk08, pPackageData, RefrPointer17ebe0: GUESS(low)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, unk1B, unk1C, unk30, baseObject, unk48, actorState1, unkCC, currentProcess, pActor, unk08, pPackageData, RefrPointer17ebe0, rParams, rExecState, field08, unk10, unk18, unk1D, unk1E, field20: GUESS(low)
 // a_context, a_handle, a_location, a_visitor, handle, state: GUESS(low) STANDIN; placeholder names
 #pragma once
 
