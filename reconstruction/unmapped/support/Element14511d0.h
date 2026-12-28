@@ -29,8 +29,7 @@ struct Block14511d0
 struct Element14511d0
 {
     Element14511d0() = default;
-    // noexcept: the exception data of 0x1452cc0 has a terminate state covering its call of this move.
-    Element14511d0(Element14511d0&& a_other) noexcept;  // callee at 0x144fe00
+    Element14511d0(Element14511d0&& a_other);  // callee at 0x144fe00
     ~Element14511d0();  // declared only
 
     std::uint64_t             unk00;    // 00

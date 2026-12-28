@@ -52,6 +52,7 @@ public:
     class IListener
     {
     public:
+        // Lets a listener be destroyed through a pointer to this class.
         virtual ~IListener() = default;
 
         virtual void OnKeyDown(GASStringContext* a_sc, int a_code, std::uint8_t a_ascii, std::uint32_t a_charCode, std::uint8_t a_keyboardIndex) = 0;
