@@ -206,7 +206,7 @@ public:
 
     std::uint32_t GetValues(GFxValue** a_params) override;  // 01
 
-    // Appends a value. The units that expand it in place include skyrim/interface/FxResponseArgsAdd_945050.h.
+    // Appends a value. The units that expand it in place include skyrim/interface/FxResponseArgsList_945050.h.
     // noinline: own body at 0x942700; 0x9404e0 calls it out of line
     void Add(const GFxValue& a_value);  // callee at 0x942700
 

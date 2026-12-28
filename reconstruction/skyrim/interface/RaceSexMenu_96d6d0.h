@@ -40,7 +40,7 @@
 #include "bscore/BSTArray_973210.h"
 #include "bscore/OwningArray5b6ed0.h"
 #include "bsmain/Setting_86b5d0.h"
-#include "skyrim/interface/FxResponseArgsAdd_945050.h"
+#include "skyrim/interface/FxResponseArgsList_945050.h"
 #include "skyrim/interface/IMenu_945050.h"
 
 class BGSHeadPart;
