@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/95b44f37ec1d50e0acb98090954e1272eb54caa916795775eab4384adb95ea1e.json",
+  "versions": [
+    {
+      "sha256": "95b44f37ec1d50e0acb98090954e1272eb54caa916795775eab4384adb95ea1e",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__xmm@3f800000000000000000000000000000",
+        "__imp_GetCurrentThreadId",
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "?ProcessEvent@Actor@@UEAA?AW4BSEventNotifyControl@@PEBUBSTransformDeltaEvent@@PEAV?$BSTEventSource@UBSTransformDeltaEvent@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z",
+        "?GetCharController@ActorProcess@@QEBAPEAVbhkCharacterController@@XZ",
+        "?ComputeRotationFromEulerAngles@MovementUtils@@YAXMMMAEAUNiMatrix3@@@Z",
+        "__libm_sse2_sincosf_",
+        "?SetAnimationDelta@ActorProcess@@QEAAXAEBUNiPoint3@@@Z",
+        "?SetAnimationAngleMod@ActorProcess@@QEAAXAEBUNiPoint3@@@Z",
+        "?SetAnimationAngleModZ@ActorProcess@@QEAAXM@Z",
+        "?SetAnimationAngleModX@ActorProcess@@QEAAXM@Z",
+        "?VisitGraphs6b7c40@@YAXAEBVIAnimationGraphManagerHolder@@AEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
+        "?IsInRagdollState@Actor@@QEBA_NXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?GetRagdollTransform@BShkbAnimationGraph@@QEBA_NAEAUNiTransform@@@Z",
+        "?g_identityTransform20cefc0@@3UNiTransform@@B",
+        "?SetRotationZ@TESObjectREFR@@QEAAXM@Z",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "??1?$BSTSmartPointer@VBShkbAnimationGraph@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

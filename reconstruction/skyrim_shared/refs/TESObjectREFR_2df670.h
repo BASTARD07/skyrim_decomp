@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// PDB agreement: CrashLogger records 0x2df670 as BSScript::NativeFunction1_BSScript::StaticFunctionTag_int_float_::Func2 with a void(QueuedPromoteReferencesTask*) thiscall prototype; that name and prototype do not fit the body (RCX is the reference, RDX a FORM*, R8 and R9 are bool flags, AL is returned), so they are treated as mis-attributed and not used.
+// Vtable slots: only the slots the body reaches are named; the others are numbered by their index.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESObjectCELL, FORM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::FormIDMatchesWithoutIndex, TESObjectREFR vtable slot names: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::BelongsInGroup, g_tes4RecordType, a_form, a_allowParentGroups, a_currentOnly, kCellChildrenGroup, kCellPersistentChildrenGroup, kCellTemporaryChildrenGroup: GUESS(low)
+// TESForm, TESObjectREFR, TESObjectREFR::BelongsInGroup, TESObjectCELL, FORM, a_form, a_allowParentGroups, a_currentOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::FormIDMatchesWithoutIndex, TESObjectREFR::GetSaveParentCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_tes4RecordType, kCellChildrenGroup, kCellPersistentChildrenGroup, kCellTemporaryChildrenGroup: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -125,98 +127,98 @@ class TESObjectREFR : public TESForm
 public:
     virtual ~TESObjectREFR() override;  // 00
     bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly) override;  // 30
-    virtual void Predestroy();  // 3B
-    virtual void GetEditorLocation();  // 3C
-    virtual void GetEditorLocation2();  // 3D
-    virtual void ForceEditorLocation();  // 3E
-    virtual void Update3DPosition();  // 3F
-    virtual void UpdateSoundCallBack();  // 40
-    virtual void SetDialogueWithPlayer();  // 41
-    virtual void Func66();  // 42
-    virtual void GetFullLODRef();  // 43
-    virtual void SetFullLODRef();  // 44
-    virtual void GetSequencer();  // 45
-    virtual void QCanUpdateSync();  // 46
-    virtual void GetAllowPromoteToPersistent();  // 47
-    virtual void HasKeyword();  // 48
-    virtual void CheckForCurrentAliasPackage();  // 49
-    virtual void GetCurrentScene();  // 4A
-    virtual void SetCurrentScene();  // 4B
-    virtual void UpdateInDialogue();  // 4C
-    virtual void GetExclusiveBranch();  // 4D
-    virtual void SetExclusiveBranch();  // 4E
-    virtual void PauseCurrentDialogue();  // 4F
-    virtual void SetActorCause();  // 50
-    virtual void GetActorCause();  // 51
-    virtual void GetStartingAngle();  // 52
-    virtual void GetStartingLocation();  // 53
-    virtual void SetStartingPosition();  // 54
-    virtual void UpdateRefLight();  // 55
-    virtual void RemoveItem();  // 56
-    virtual void AddWornItem();  // 57
-    virtual void DoTrap1();  // 58
-    virtual void DoTrap2();  // 59
-    virtual void AddObjectToContainer();  // 5A
-    virtual void GetLookingAtLocation();  // 5B
-    virtual void GetMagicCaster();  // 5C
-    virtual void GetMagicTarget();  // 5D
-    virtual void IsChild();  // 5E
-    virtual void GetTemplateActorBase();  // 5F
-    virtual void SetTemplateActorBase();  // 60
-    virtual void GetFaceNodeSkinned();  // 61
-    virtual void GetFaceNode();  // 62
-    virtual void GetFaceAnimationData();  // 63
-    virtual void ClampToGround();  // 64
-    virtual void DetachHavok();  // 65
-    virtual void InitHavok();  // 66
-    virtual void Func103();  // 67
-    virtual void Func104();  // 68
-    virtual void Func105();  // 69
-    virtual void Load3D();  // 6A
-    virtual void Release3DRelatedData();  // 6B
-    virtual void Set3D();  // 6C
-    virtual void ShouldBackgroundClone();  // 6D
-    virtual void Func110();  // 6E
-    virtual void GetRootSkeletonNode();  // 6F
+    virtual void Slot3B();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D
+    virtual void Slot3E();  // 3E
+    virtual void Slot3F();  // 3F
+    virtual void Slot40();  // 40
+    virtual void Slot41();  // 41
+    virtual void Slot42();  // 42
+    virtual void Slot43();  // 43
+    virtual void Slot44();  // 44
+    virtual void Slot45();  // 45
+    virtual void Slot46();  // 46
+    virtual void Slot47();  // 47
+    virtual void Slot48();  // 48
+    virtual void Slot49();  // 49
+    virtual void Slot4A();  // 4A
+    virtual void Slot4B();  // 4B
+    virtual void Slot4C();  // 4C
+    virtual void Slot4D();  // 4D
+    virtual void Slot4E();  // 4E
+    virtual void Slot4F();  // 4F
+    virtual void Slot50();  // 50
+    virtual void Slot51();  // 51
+    virtual void Slot52();  // 52
+    virtual void Slot53();  // 53
+    virtual void Slot54();  // 54
+    virtual void Slot55();  // 55
+    virtual void Slot56();  // 56
+    virtual void Slot57();  // 57
+    virtual void Slot58();  // 58
+    virtual void Slot59();  // 59
+    virtual void Slot5A();  // 5A
+    virtual void Slot5B();  // 5B
+    virtual void Slot5C();  // 5C
+    virtual void Slot5D();  // 5D
+    virtual void Slot5E();  // 5E
+    virtual void Slot5F();  // 5F
+    virtual void Slot60();  // 60
+    virtual void Slot61();  // 61
+    virtual void Slot62();  // 62
+    virtual void Slot63();  // 63
+    virtual void Slot64();  // 64
+    virtual void Slot65();  // 65
+    virtual void Slot66();  // 66
+    virtual void Slot67();  // 67
+    virtual void Slot68();  // 68
+    virtual void Slot69();  // 69
+    virtual void Slot6A();  // 6A
+    virtual void Slot6B();  // 6B
+    virtual void Slot6C();  // 6C
+    virtual void Slot6D();  // 6D
+    virtual void Slot6E();  // 6E
+    virtual void Slot6F();  // 6F
     virtual void Slot70();  // 70
-    virtual void IsThirdPersonMode();  // 71
-    virtual void PopulateGraphProjectsToLoad();  // 72
-    virtual void GetBoundMin();  // 73
-    virtual void GetBoundMax();  // 74
-    virtual void Func117();  // 75
-    virtual void InitNonNPCAnimation();  // 76
-    virtual void CheckAndFixSkinAndBoneOrder();  // 77
-    virtual void Func120();  // 78
-    virtual void ModifyAnimationUpdateData();  // 79
-    virtual void ShouldSaveAnimationOnUnloading();  // 7A
-    virtual void ShouldSaveAnimationOnSaving();  // 7B
-    virtual void ShouldPerformRevert();  // 7C
-    virtual void UpdateAnimation();  // 7D
-    virtual void GetBiped1();  // 7E
-    virtual void GetBiped2();  // 7F
-    virtual void GetCurrentBiped();  // 80
-    virtual void SetBiped();  // 81
-    virtual void Func130();  // 82
-    virtual void Func131();  // 83
-    virtual void SetObjectReference();  // 84
-    virtual void MoveHavok();  // 85
-    virtual void GetLinearVelocity();  // 86
-    virtual void SetActionComplete();  // 87
-    virtual void SetMovementComplete();  // 88
-    virtual void Disable();  // 89
-    virtual void ResetInventory();  // 8A
-    virtual void Func139();  // 8B
-    virtual void Func140();  // 8C
-    virtual void GetCurrent3D();  // 8D
-    virtual void AsExplosion();  // 8E
-    virtual void AsProjectile();  // 8F
-    virtual void OnAddCellPerformQueueReference();  // 90
-    virtual void DoMoveToHigh();  // 91
-    virtual void TryMoveToMiddleLow();  // 92
-    virtual void TryChangeSkyCellActorsProcessLevel();  // 93
-    virtual void Func148();  // 94
-    virtual void Func149();  // 95
-    virtual void Func150();  // 96
+    virtual void Slot71();  // 71
+    virtual void Slot72();  // 72
+    virtual void Slot73();  // 73
+    virtual void Slot74();  // 74
+    virtual void Slot75();  // 75
+    virtual void Slot76();  // 76
+    virtual void Slot77();  // 77
+    virtual void Slot78();  // 78
+    virtual void Slot79();  // 79
+    virtual void Slot7A();  // 7A
+    virtual void Slot7B();  // 7B
+    virtual void Slot7C();  // 7C
+    virtual void Slot7D();  // 7D
+    virtual void Slot7E();  // 7E
+    virtual void Slot7F();  // 7F
+    virtual void Slot80();  // 80
+    virtual void Slot81();  // 81
+    virtual void Slot82();  // 82
+    virtual void Slot83();  // 83
+    virtual void Slot84();  // 84
+    virtual void Slot85();  // 85
+    virtual void Slot86();  // 86
+    virtual void Slot87();  // 87
+    virtual void Slot88();  // 88
+    virtual void Slot89();  // 89
+    virtual void Slot8A();  // 8A
+    virtual void Slot8B();  // 8B
+    virtual void Slot8C();  // 8C
+    virtual void Slot8D();  // 8D
+    virtual void Slot8E();  // 8E
+    virtual void Slot8F();  // 8F
+    virtual void Slot90();  // 90
+    virtual void Slot91();  // 91
+    virtual void Slot92();  // 92
+    virtual void Slot93();  // 93
+    virtual void Slot94();  // 94
+    virtual void Slot95();  // 95
+    virtual void Slot96();  // 96
     virtual TESObjectCELL* GetSaveParentCell();  // 97
 
     std::uint8_t unk20[0x78];  // 20
