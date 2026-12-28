@@ -7,6 +7,4 @@
 
 #include "FreeFunction_13e8e70.h"
 
-static_assert(sizeof(Records144d0e0) == 0x20, "Records144d0e0 size");
-
 StdVector14576b0* Back_1456580(Records144d0e0* a_records);

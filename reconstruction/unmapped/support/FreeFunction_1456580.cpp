@@ -11,5 +11,5 @@ StdVector14576b0* Back_1456580(Records144d0e0* a_records)
     {
         return a_records->heap.data() + (a_records->size - 1);
     }
-    return reinterpret_cast<StdVector14576b0*>(a_records + 1) + (a_records->size - 1);
+    return a_records->local + (a_records->size - 1);
 }
