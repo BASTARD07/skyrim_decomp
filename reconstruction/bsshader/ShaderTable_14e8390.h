@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers and merged units through the included files; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; GetAt follows a merged unit, see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CountTable14e8390::GetAt, from the merged bsshader/BSLightingShader_154ad10.cpp; it leaves at the first hit here.
+// Adapted bodies: CountTable14e8390::GetAt, from bsshader/BSLightingShader_154ad10.cpp (added in this PR); it leaves at the first hit here.
 // ShaderTable, RegisterVariant_14e8390: GUESS(low); after ShaderTable_151d0d0, the declaration of this class for callers in unmapped/support/FreeFunction_151d0d0.h
 // Function_293160, Entry293160, HashKey: from the included headers, labelled there
 // CountTable14e8390, GetAt, SetAt, SetAtImpl, unk00, counts, a_key, a_value, a_replaced, a_technique: GUESS(low)

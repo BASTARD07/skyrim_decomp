@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the merged units the labels name; the pinned image listing; the FNV, Fallout 3 and Fallout 4 sibling members listed below, seen through the origin check after drafting).
-// Code origin: declarations after the CrashLogger types, the community headers and the merged unit gamebryo/nimain/BSCompoundFrustum_ff8130.h
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations and adapted inline helper bodies; sibling resemblances noted below).
+// Code origin: reconstructed from the pinned image listing with adapted helper bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::operator+, NiPoint3::operator-, NiPoint3::Length (src/RE/N/NiPoint3.cpp)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (reported by the origin check after drafting; the member here follows CommonLibSSE-NG or is a plain member-wise helper; CC0-1.0)

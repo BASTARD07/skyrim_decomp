@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations and adapted inline helper bodies in the included header).
+// Code origin: reconstructed from the pinned image listing; adapted inline helper bodies live in the companion header as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1581a80 BSShadowDirectionalLight::BuildCascadeCameraCullingPlanes
 // CI hash: 0x1581a80 ?BuildCascadeCameraCullingPlanes@BSShadowDirectionalLight@@QEAAXAEAUNiFrustumPlanes@@PEBUNiPoint3@@PEBIIAEBU3@3I@Z
-// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::operator+, NiPoint3::operator-, NiPoint3::Length (src/RE/N/NiPoint3.cpp)
+// Adapted bodies: none in this .cpp; the companion header defines the adapted helpers listed there.
 #include "BSShadowDirectionalLight_1581a80.h"
 
 // Builds the volume that an outline sweeps along the light direction: one plane for each outline edge and one facing the light.
