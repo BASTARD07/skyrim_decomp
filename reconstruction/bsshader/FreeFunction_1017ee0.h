@@ -13,7 +13,7 @@
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/NiTransform_f09600.h
 // NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsshader/FreeFunction_10187b0.h
 // ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); from gamebryo/nimain/NiTransform_f09600.h
-// a_size, a_vertexDesc, a_vertexCount, a_triangleCount, a_dynamicDataSize, a_indices, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_boneWeights, a_boneIndices, a_landData1, a_landData2, a_eyeData, scrapHeap, bufferSize, dynamicStride, buffer, shape: GUESS(low); parameters, locals and members of this unit
+// a_size, a_vertexDesc, a_vertexCount, a_triangleCount, a_dynamicDataSize, a_indices, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_boneWeights, a_boneIndices, a_landData1, a_landData2, a_eyeData, scrapHeap, bufferSize, dynamicStride, buffer, dynamicData, shape: GUESS(low); parameters, locals and members of this unit
 #pragma once
 
 #include <cstddef>
