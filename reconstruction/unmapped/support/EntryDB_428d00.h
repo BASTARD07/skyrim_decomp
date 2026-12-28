@@ -4,7 +4,8 @@
 // Adapted bodies: the pools follow that of unmapped/support/EntryDB_5106b0.
 // DBTraits428d00A, DBTraits428d00B, RegisterDatabases_428d00, LoadArgs428d00A, LoadArgs428d00B, unk00, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
 // a_extension, a_location, a_storage, i, kReleaseQueues, RegisterOne_428d00, Traits: GUESS(low)
-// EntryPool, kCapacity, items, freeItems, freeCount: from unmapped/support/EntryDB_5106b0.h, labelled there
+// EntryPool, kCapacity, items, freeItems, freeCount: GUESS(low); named as in unmapped/support/EntryDB_5106b0.h
+// EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton: from bssystem/EntryDB_242720.h, labelled there
 #pragma once
 
 #include "bssystem/EntryDB_242720.h"
