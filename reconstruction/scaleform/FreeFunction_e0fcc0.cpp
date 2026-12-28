@@ -7,7 +7,7 @@
 // CI hash: 0xe0fcc0 ??$ResizeImageRow@UPixelFilterRGB24@Render@Scaleform@@@Render@Scaleform@@YAXPEAEIHPEBEIPEBHAEBUPixelFilterRGB24@01@AEBVImageFilterLut@01@@Z
 // 0xe101b0 Scaleform::Render::ResizeImageRow<PixelFilterRGB24toRGBA32>
 // CI hash: 0xe101b0 ??$ResizeImageRow@UPixelFilterRGB24toRGBA32@Render@Scaleform@@@Render@Scaleform@@YAXPEAEIHPEBEIPEBHAEBUPixelFilterRGB24toRGBA32@01@AEBVImageFilterLut@01@@Z
-// Adapted bodies: <ResizeImageRow>, from src/f4staging/f4blk_142420000_c_gs.cpp (0x14242c7e0 and 0x14242ccc0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: ResizeImageRow, from src/f4staging/f4blk_142420000_c_gs.cpp (0x14242c7e0 and 0x14242ccc0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_e0fcc0.h"
 
 namespace Scaleform

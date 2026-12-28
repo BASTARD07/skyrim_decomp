@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
-// Code origin: original reconstruction from the pinned image listing; String_5b5470::Set follows the merged String_610d20::Set in FreeFunction_610d20.h.
+// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h); everything else is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
 // BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback, doDownloads, waitingCallback: EXE_RTTI
@@ -37,8 +37,9 @@ inline std::uint32_t AllocateText_95da80(std::uint32_t a_size, char*& a_out)
     return a_out ? a_size : 0;
 }
 
-// Copies a text, or its first a_maxLen characters when that is not zero, and takes a larger block when the old one is
-// too small. Returns whether the string holds any character.
+// Copies a text and takes a larger block when the old one is too small for a_maxLen characters, or for the whole text when
+// a_maxLen is zero. Only when such a block is taken is the copy cut to what it was taken for. Returns whether any character is copied.
+// NOTE: original behaviour: with a block that is large enough already, a_maxLen does not shorten the copy.
 inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)  // 0x10d710
 {
     std::uint32_t count = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
@@ -87,7 +88,7 @@ namespace BNetUnavailable
 class ModsNotMountedCallback : public MessageCallback_5b5470
 {
 public:
-    ModsNotMountedCallback() {}
+    ModsNotMountedCallback() {}  // Holds nothing of its own to set.
     ~ModsNotMountedCallback() override;  // 0x95e640
 };
 
@@ -95,7 +96,7 @@ public:
 class OpenConnectingToNetworkCallback : public MessageCallback_5b5470
 {
 public:
-    OpenConnectingToNetworkCallback() {}
+    OpenConnectingToNetworkCallback() {}  // Holds nothing of its own to set.
     ~OpenConnectingToNetworkCallback() override;  // 0x95e6a0
 };
 }  // namespace BNetUnavailable
@@ -106,7 +107,7 @@ namespace doDownloads
 class waitingCallback : public MessageCallback_5b5470
 {
 public:
-    waitingCallback() {}
+    waitingCallback() {}  // Holds nothing of its own to set.
     ~waitingCallback() override;  // 0x6072f0
 };
 }  // namespace doDownloads
