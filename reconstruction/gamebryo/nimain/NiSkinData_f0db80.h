@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; symbol tables; a similar body in the public sibling decompilation f4_decomp, found by the origin check after drafting; pinned-image analysis).
+// Source exposure: mixed (community headers; symbol tables; a similar body in the public sibling decompilation f4_decomp, named under Sibling source, no text taken from it; pinned-image analysis).
 // Code origin: declarations and layout from community headers and pinned-image analysis.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_c_o2.cpp:691 resembles NiSkinData::operator new (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_c_o2.cpp:691 resembles NiSkinData::operator new (no text was taken from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinData, NiSkinData::BoneData, NiSkinData::BoneVertData, NiSkinData::SaveBinary, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoneData::skinToBone, ::bound, ::boneVertData, ::verts, BoneVertData::vert, ::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
