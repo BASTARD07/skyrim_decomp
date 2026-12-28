@@ -95,8 +95,9 @@ public:
     // GetFeature: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     Feature GetFeature() const override;
 	BSLightingShaderMaterialMultiLayerParallax();
-	// Memory comes from the game's memory manager; the second form is for construction in place.
+	// Materials are allocated by the game's memory manager.
 	static void* operator new(std::size_t a_size) throw();
+	// Builds in the given place.
 	static void* operator new(std::size_t, void* a_place) throw() { return a_place; }
 	BSShaderMaterial* Create() override;
 	// slot 0 is the deleting destructor; the plain destructor is external
