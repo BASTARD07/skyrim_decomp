@@ -4,8 +4,8 @@
 // Function86d1b0, Function86bbd0, LineFilter86d1b0, a_start, a_end, a_out, a_filter: GUESS(low) STANDIN
 // NavmeshPoint86ba70, NavmeshLine86ba70, LineOptions86ba70: from the included header, labelled there
 // a_line, a_options, line, options, result, start, end: GUESS(low)
-// Function11b70b0, Function11b7080, Function11deea0, Function11e3a50, location, navMesh, navMeshInfo, point, triangle: from the included header, labelled there
-// NiPoint386ba70, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through unmapped/support/FreeFunction_86ba70.h
+// Function11b70b0, Function11b7080, Function11deea0, Function11e3a50, navMesh, navMeshInfo, point, triangle: from the included header, labelled there
+// NiPoint386ba70, BSPathingLocation86ba70, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through unmapped/support/FreeFunction_86ba70.h
 #pragma once
 
 #include "FreeFunction_86ba70.h"
