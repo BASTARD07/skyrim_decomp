@@ -1,29 +1,19 @@
-// Source exposure: mixed (the pinned image listing; through CheckedOptional.h, the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; through the included headers: the public Fallout 4 sibling decompilation, another sibling name, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Settings12f2510, Text12f2510, TimerOptions12f2510, Timer12f2510, List12f2510: GUESS(low) STANDIN; the classes are not identified
-// characters, length, interval, count, first, last, end, kNone, kKinds, counts, a_options, unk00, unk04, unk08, unk10, unk18, unk38, unk58, unk78, unk88, unkA8, unkB0, unkC0, unkD0, unkE0, records, unk110, unk128, unk130: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Settings12f2510, TimerOptions12f2510, Timer12f2510, List12f2510: GUESS(low) STANDIN; the classes are not identified
+// interval, count, first, last, end, kNone, kKinds, counts, a_options, unk00, unk04, unk08, unk10, unk18, unk38, unk58, unk78, unk88, unkA8, unkB0, unkC0, unkD0, unkE0, records, unk110, unk128, unk130: GUESS(low)
 // records, counts: as in the merged FreeFunction_12f2640.h, which adds a record and counts its kind; the merged FreeFunction_12f2410.h reads the counts
-// CheckedOptional: from CheckedOptional.h, labelled there
+// The merged std/StdElement1289ce0.h has the same record as Part1288d20, seen from its copy constructor and its destructor. It has no default constructor there, and that header brings another BSString.
+// CheckedOptional: from CheckedOptional.h; BSString: from bscore/BSString_10d710.h; both labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
 
+#include "../../bscore/BSString_10d710.h"
 #include "CheckedOptional.h"
-
-// A text with memory of its own, empty at first.
-class Text12f2510
-{
-public:
-    Text12f2510() : characters(nullptr), length(0) {}
-    ~Text12f2510();  // callee at 0x10d6a0, merged as the destructor of BSString; that class keeps its length in 16 bits
-
-    char*         characters;  // 00
-    std::uint32_t length;      // 08
-};
-static_assert(sizeof(Text12f2510) == 0x10, "Text12f2510 size");
 
 // What a timer can be made with. Nothing is set at first.
 struct TimerOptions12f2510
@@ -52,12 +42,13 @@ public:
 };
 static_assert(sizeof(Timer12f2510) == 0x18, "Timer12f2510 size");
 
-// Three pointers of a list, empty at first. guess: a vector.
+// Three pointers of a list, empty at first. Presumably a std::vector, as in Part1288d20; the elements are not declared here,
+// so the destructor is not either.
 class List12f2510
 {
 public:
     List12f2510() : first(nullptr), last(nullptr), end(nullptr) {}
-    ~List12f2510();
+    ~List12f2510();  // declared only; for each of the three members it frees another kind of element
 
     void* first;  // 00
     void* last;   // 08
@@ -76,16 +67,16 @@ public:
     ~Settings12f2510();
 
     void*         unk00;   // 000
-    Text12f2510   unk08;   // 008
+    BSString      unk08;   // 008
     std::string   unk18;   // 018
     std::string   unk38;   // 038
     std::string   unk58;   // 058
-    Text12f2510   unk78;   // 078
+    BSString      unk78;   // 078
     std::string   unk88;   // 088
     std::int32_t  unkA8;   // 0A8
-    Text12f2510   unkB0;   // 0B0
-    Text12f2510   unkC0;   // 0C0
-    Text12f2510   unkD0;   // 0D0
+    BSString      unkB0;   // 0B0
+    BSString      unkC0;   // 0C0
+    BSString      unkD0;   // 0D0
     Timer12f2510  unkE0;   // 0E0
     List12f2510   records;  // 0F8, its elements are the StdElement12f4850 of the merged FreeFunction_12f2640.h
     List12f2510   unk110;  // 110

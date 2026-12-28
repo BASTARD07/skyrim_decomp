@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through CheckedOptional.h, the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; through the included headers: the public Fallout 4 sibling decompilation, another sibling name, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12f2510 Settings12f2510::Settings12f2510
 // CI hash: 0x12f2510 ??0Settings12f2510@@QEAA@XZ
 // Adapted bodies: none
