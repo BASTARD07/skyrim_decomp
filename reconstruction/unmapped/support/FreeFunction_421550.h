@@ -1,19 +1,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community headers; the pinned image listing and data).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Setting, Setting::GetSInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Setting::GetSInt, i, f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iXPBase, iXPBumpBase: OBSERVED
 // Function421550, HasLevelUps, SettingValue, settingValue, settingName, a_level: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-// A game setting: a tagged value and its name, behind a virtual table.
+// A game setting: a scalar value union and its name, behind a virtual table.
 class Setting
 {
 public:
     virtual ~Setting();
 
+    // Returns the signed integer view of the stored setting value.
     std::int32_t GetSInt() const { return settingValue.i; }
 
     union SettingValue

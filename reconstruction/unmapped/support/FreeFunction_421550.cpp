@@ -5,6 +5,7 @@
 // 0x421550 Function421550
 // CI hash: 0x421550 ?Function421550@@YAHH@Z
 // Adapted bodies: none
+// total, bump, amount, i: GUESS(low)
 #include "FreeFunction_421550.h"
 
 // Sums the amounts of all level ups before the given level; each one is the setting

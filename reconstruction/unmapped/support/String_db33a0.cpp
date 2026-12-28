@@ -7,15 +7,13 @@
 // Adapted bodies: none
 #include "String_db33a0.h"
 
-#include <cstring>
-
+// Constructs a string from [a_start, a_end), or from the null-terminated string a_start when a_end is null.
 String_db33a0::String_db33a0(StringCtx_db33a0* a_context, const char* a_start, const char* a_end)
 {
-    const int raw = !a_end ? static_cast<int>(std::strlen(a_start)) : static_cast<int>(a_end - a_start);
-    const int length = raw >= 0 ? raw : 0;
+    const int length = MeasureRange(a_start, a_end);
     if (length > 0) {
         Attach(a_context->Manager()->CreateNode(a_start, length));
     } else {
-        Attach(a_context->globalContext->builtins[GlobalContext_db33a0::kEmpty]);
+        Attach(a_context->globalContext->emptyNode);
     }
 }

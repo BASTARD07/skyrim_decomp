@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FuncObject_d0ea60, FuncRefFlags_d0ea60, FuncRef_d0ea60, Value_d0ea60, AddRef, Clear, IsWeak, SetLocalFrame, Functiond0ea60, unk00, unk08, refCount, value, function, localFrame, flags, type, a_frame, a_isLocal, kFunctionType, kWeakFlag, kLocalFlag, kAddRefMask: GUESS(low) STANDIN
+// FuncObject_d0ea60, FuncRefFlags_d0ea60, FuncRef_d0ea60, Value_d0ea60, AddRef, Clear, IsWeak, Assign, SetLocalFrame, Functiond0ea60, unk00, unk08, refCount, value, function, localFrame, flags, type, a_function, a_frame, a_isLocal, kFunctionType, kWeakFlag, kLocalFlag, kAddRefMask: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@ struct FuncObject_d0ea60
 {
     static constexpr std::uint32_t kAddRefMask = 0x8FFFFFFFu;
 
-    // Increments the collector-masked reference count.
+    // Increments the masked reference count.
     void AddRef()
     {
         refCount = (refCount + 1u) & kAddRefMask;
@@ -53,6 +53,15 @@ static_assert(sizeof(FuncRefFlags_d0ea60) == 0x01, "FuncRefFlags_d0ea60 size");
 struct FuncRef_d0ea60
 {
     void SetLocalFrame(void* a_frame, bool a_isLocal);  // callee at 0xd17890
+
+    // Stores a_function and retains a reference unless this handle is marked weak.
+    void Assign(FuncObject_d0ea60* a_function)
+    {
+        function = a_function;
+        if (!flags.IsWeak() && function) {
+            function->AddRef();
+        }
+    }
 
     FuncObject_d0ea60*  function;    // 00
     void*               localFrame;  // 08

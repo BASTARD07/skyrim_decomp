@@ -15,10 +15,7 @@ FuncRef_d0ea60 Value_d0ea60::Functiond0ea60() const
     const std::uint8_t valueType = type;
     FuncRef_d0ea60     result;
     if (valueType == kFunctionType) {
-        result.function = function;
-        if (!result.flags.IsWeak() && result.function) {
-            result.function->AddRef();
-        }
+        result.Assign(function);
         result.localFrame = nullptr;
         if (localFrame) {
             result.SetLocalFrame(localFrame, (flags & FuncRefFlags_d0ea60::kLocalFlag) != 0u);

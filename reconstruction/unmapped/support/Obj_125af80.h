@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj_125af80, Text_125af80, SetText_125af80, Configure_125af80, g_delim_125af80, g_empty_125af80, Function125af80, data, length, unk0A, kind, status, text, storage, a_str, a_len, a_status, a_text, a_storage, a_kind, a_path, GetText: GUESS(low) STANDIN
+// Obj_125af80, Text_125af80, Set, Configure, g_delim_125af80, g_empty_125af80, Function125af80, data, length, unk0A, kind, status, text, storage, a_str, a_len, a_status, a_text, a_storage, a_kind, a_path, GetText: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

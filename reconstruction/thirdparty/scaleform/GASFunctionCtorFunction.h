@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GASGlobalContext_d16170, GASStringContext_d16170, GASRefBase_d16170, GASObjectInterface_d16170, GASObject_d16170, GASFunctionObject_d16170, GASCFunctionObject_d16170, FunctionCallback_d16170, FindProto, SetProto, globalContext, unk08, unk10, unk18, unk30, callback, a_context, a_proto, a_callback, a_index: GUESS(low) STANDIN
+// GASGlobalContext_d16170, GASStringContext_d16170, GASRefBase_d16170, GASObjectInterface_d16170, GASObject_d16170, GASFunctionObject_d16170, GASCFunctionObject_d16170, FunctionCallback_d16170, FunctionCtorCallback_d16170, FindProto, SetProto, globalContext, unk08, unk10, unk18, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, callback, a_context, a_proto, a_callback, a_index: GUESS(low) STANDIN
 // GASFunctionCtorFunction, GASFunctionCtorFunction::GASFunctionCtorFunction: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -58,6 +58,7 @@ static_assert(sizeof(GASObject_d16170) == 0x68, "GASObject_d16170 size");
 class GASFunctionObject_d16170 : public GASObject_d16170
 {
 public:
+    // Initializes the function object base with the given script context.
     explicit GASFunctionObject_d16170(GASStringContext_d16170* a_context) :
         GASObject_d16170(a_context)
     {}
