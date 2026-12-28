@@ -5,8 +5,7 @@
 // Adapted bodies: Function260630 in reconstruction/skyrim_shared/forms/FreeFunction_260630.cpp
 // 0x14bc00 EffectSetting::EffectSettingData::Load
 // CI hash: 0x14bc00 ?Load@EffectSettingData@EffectSetting@@QEAAXPEAVTESFile@@@Z
-#include "EffectSetting_14a050.h"
-#include "FormChunkReader29ec80.h"
+#include "EffectSetting_14bc00.h"
 
 // 0x14bc00
 // Reads the data record of an effect, leaving what the chunk is too short for.
