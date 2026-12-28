@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RaceSexMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // RaceSexMenu::Function96cfe0, g_limitedMenuPath197f078, g_methodName196f5b8, g_emptyText1b58020, g_textSetting20ae1f0, g_textSetting20ae208, g_textSetting20ae220, g_textSetting20ae238, g_textSetting20ae250, g_textSetting20ae268, g_textSetting20ae280, g_textSetting20ae298: GUESS(low)
-// g_flag3258470: from skyrim/interface/RaceSexMenu_96d6d0.h, labelled there
+// g_flag3258470: GUESS(low); skyrim/interface/RaceSexMenu_96d6d0.h names it so
 // IMenu, IMenu::uiMovie, GFxValue, GFxMovie, GFxMovie::SetVarType, GFxMovie::SetVariable, kNormal, GPtr, get, FxResponseArgsList, FxResponseArgsList::Add, FxDelegate, FxDelegate::Invoke: from skyrim/interface/IMenu_945050.h, labelled there
 // Setting, data, s: from skyrim_shared/forms/Setting_692eb0.h, labelled there
 #pragma once

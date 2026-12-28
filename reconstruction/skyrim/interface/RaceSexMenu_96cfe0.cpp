@@ -5,6 +5,7 @@
 // 0x96cfe0 RaceSexMenu::Function96cfe0
 // CI hash: 0x96cfe0 ?Function96cfe0@RaceSexMenu@@QEAAXXZ
 // Adapted bodies: none.
+// RaceSexMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in RaceSexMenu_96cfe0.h
 // limited, args: GUESS(low)
 #include "RaceSexMenu_96cfe0.h"
 
