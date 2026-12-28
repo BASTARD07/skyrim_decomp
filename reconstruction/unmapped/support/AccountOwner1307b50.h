@@ -40,6 +40,7 @@ inline bnet::UniquePtr<DownloadSession> MakeDownloadSession1307b50(void* a_owner
 // A lock that is ready for use once it is made.
 struct OwnedLock1307b50 : public Lock13821d0
 {
+    // Sets the lock up.
     OwnedLock1307b50() { Function13821d0(this); }
 };
 static_assert(sizeof(OwnedLock1307b50) == 0x8, "OwnedLock1307b50 size");

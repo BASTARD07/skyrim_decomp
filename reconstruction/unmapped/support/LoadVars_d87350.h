@@ -5,6 +5,8 @@
 // LoadVars_d87350, LoadVarsConstructor_d87900, CreateObject, a_env, a_text, a_context, a_object, a_listener, StringValue_d87350, bytesLoaded, bytesTotal, InitializeBroadcaster_d87350, AddListener_d87350, g_firstKey_d87350, g_secondKey_d87350, g_initialValue_d87350, kLoadVarsPrototype: STANDIN GUESS(low)
 #pragma once
 
+#include <cstddef>
+
 #include "../../thirdparty/scaleform/GASFnCall_d0c840.h"
 
 extern const char g_initialValue_d87350[];
