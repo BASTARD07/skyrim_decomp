@@ -8,7 +8,7 @@
 // push_back: from unmapped/support/FixedVector_1404890.h, labelled there
 // GrowthAllocator: from unmapped/support/GrowthAllocator.h, labelled there
 // StdVector12dba20: from std/StdVector12dba20.h, labelled there
-// _Emplace_reallocate, _Reallocate_exactly, _Xlength: GUESS(high); members of the compiler's standard header vector
+// _Emplace_reallocate, _Reallocate_exactly, _Xlength: GUESS(high); members of the vector of the C++ standard library
 #pragma once
 
 #include <cstddef>
