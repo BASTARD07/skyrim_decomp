@@ -21,6 +21,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "user-provided inline base constructor for the callback",
+        "smart pointer built from the new-expression",
+        "matching class operator delete",
+        "actor list as an array view"
+      ],
+      "still_differs": "the target has two more empty unwind states between the actor loop and the callback holder",
+      "suspected_cause": "the callback construction was seen as possibly throwing by the compiler",
+      "best_similarity": 94.6,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "opus",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
