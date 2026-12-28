@@ -14,8 +14,7 @@
 constexpr std::uint64_t kUnknownError = 0x1000000000000;
 
 // Writes one error line that shows the two status numbers, like LogError.
-// __forceinline: guess; a logging macro in the original, since every function that logs repeats these calls.
-__forceinline void LogReplyError(const char* a_format, const ServiceReply& a_reply)
+inline void LogReplyError(const char* a_format, const ServiceReply& a_reply)
 {
     if (!LogFilter_128c360(gLogChannel_20d5040, kErrorLevel)) {
         if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= kErrorLevel) {

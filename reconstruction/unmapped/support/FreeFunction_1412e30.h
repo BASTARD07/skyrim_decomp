@@ -4,6 +4,8 @@
 // ConvertDownloadData_1412e30: OBSERVED; the messages that the function writes carry its name
 // AddressText_1412e30, heap, length, local, LogNullText, kWarning, DownloadSource_1412e30, DownloadData_1412e30, DownloadSource_1412e30::unk000, DownloadSource_1412e30::unk020, DownloadSource_1412e30::unk028, DownloadSource_1412e30::unk030, DownloadSource_1412e30::unk038, DownloadSource_1412e30::url, DownloadData_1412e30::checksum, DownloadData_1412e30::createTime, DownloadData_1412e30::lastUpdated, DownloadData_1412e30::updateTime, DownloadData_1412e30::size, ReadDouble_1447ce0, Text_1b10e58, Text_1b10e70, Text_1b10e80, Text_1b0f708, Text_1b0f710, Text_1842b6c: GUESS(low) STANDIN; the members are named after the keys of their fields
 // Adapted bodies: AddressText_1412e30::LogNullText, after InlineText1334ca0::LogNullText (reconstruction/unmapped/buffers/InlineText1334ca0.h).
+// Function128c1a0, Function128c340, Function128c360, Function128c380, Function12586a0, Function12586e0, Obj12586a0, Obj12586e0, Owner128c340: from the included headers of unmapped/support and bssystem, labelled there
+// Text_1acd328, Text_1acd380, gLogChannel_20d5024: GUESS(low); declared in unmapped/wrappers/NullCheckedLogForwarders.h
 #pragma once
 
 #include <cstddef>

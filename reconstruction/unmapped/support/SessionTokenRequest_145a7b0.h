@@ -6,6 +6,8 @@
 // Adapted bodies: none.
 // ConvertInternalAuthResult_142fb20, InternalAuthResult_142fb20: from unmapped/support/FreeFunction_142fb20.h, labelled there
 // AsHttpResponse, FinishedResponse, Function13401a0, Get, IsError, JsonMessage, LogError, MakeOwned, ObjectOwner, ReplyRequest, ServiceReply, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
+// FindJson_13e6bd0, kMissingError: from unmapped/support/JsonText.h, labelled there
+// JsonFieldExtractors1JsonErrorState: GUESS(low); declared in unmapped/wrappers/JsonFieldExtractors1.h
 #pragma once
 
 #include <cstdint>
