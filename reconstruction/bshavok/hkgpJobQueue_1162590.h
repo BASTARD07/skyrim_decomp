@@ -5,16 +5,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419e0000_d_o2.cpp:276
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141870000_8_f4.cpp:355 resembles hkCriticalSection::~hkCriticalSection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414b0000_a_f4_mhkdisablemathconstructors.cpp:207 resembles hkCriticalSection::~hkCriticalSection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419e0000_d_o2.cpp:224 (setting the size of an in-place array)
 // hkgpJobQueue, waitForCompletion, hkCriticalSection, hkSemaphore, hkThread, m_threads, m_jobsLock, m_newJobEvent, m_endJobEvent, m_endThreadEvent, m_jobs, IJob: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_numPendings, threadStart: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // section, m_semaphore, m_thread: from the merged headers named at the classes, labelled there
 // Start, threadId, a_startAddress, a_argument, a_name, a_stackSize: GUESS(low); as in the merged bshavok/hkThread_ab3680.h
 // hkResult: from generated/crashlogger_pdb/types/hkResult.h, labelled there
-// hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/hkpSimulationIsland_b7ba70.h, but the base ContainerArray, the destructor, Fill and SetSize are this project's
+// hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/hkpSimulationIsland_b7ba70.h, but with the base ContainerArray, a destructor, SetSize and Fill
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there
 // EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// acquire, kEndThreadJob, kMaxSemaphoreCount, StartRoutine, SetSize, Fill, a_count, a_block, a_section, a_size, a_spinCount, a_initialCount, a_maxCount, a_numThreads, a_queue, a_to, a_value: GUESS(low)
-// release, T, N, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// acquire, kEndThreadJob, kMaxSemaphoreCount, StartRoutine, a_count, a_block, a_section, a_size, a_spinCount, a_initialCount, a_maxCount, a_numThreads, a_queue, a_to, a_value: GUESS(low)
+// SetSize, Fill, release, T, N, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetSize and Fill have the steps of hkInplaceArray::setSize in the sibling source named above
 #pragma once
 
 #include <cstddef>
