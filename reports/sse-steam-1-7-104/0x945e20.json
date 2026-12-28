@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "55b31bf13772ec0ed5dd90f61b05959fab893777ce4879bdb504d31351b908b7",
+        "object_sha256": "21d76d232ccc69d8430b22f374fda731872da1b90fa2529d16877a2a8594d72a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_3ac6e0.h",
           "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
           "reconstruction/bsscaleform/GMemoryHeap.h",
+          "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
           "reconstruction/skyrim/interface/IMenu_945050.h",
           "reconstruction/skyrim/interface/InventoryMenu_945050.h",
           "reconstruction/skyrim/interface/InventoryMenu_945e20.cpp",
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "de36e8368080e0274c0c08e4e4d24ec1f8a888ed",
+    "base_sha": "e0ffefecdf122b2a51adc4c64b20b35a33f5a310",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "05c47f2406cdc3c40feaa0577877d1d89c54d6c5",
+    "head_sha": "a10d010b25f4e8edad1d8160746d8b53267b188e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52285422482,
+    "run_id": 52304883120,
     "rva": "0x945e20",
     "schema": 2,
-    "source_sha256": "051d8a8221b714940136f861057d335d03f06f64f5d6058574729e0aab81596a",
+    "source_sha256": "93be418f38fbdca21d4c6bfe7b9d725f77dfca2710724a73b069b23683b416f2",
     "status": "pass",
     "symbols": [
       "?RestoreIndices@InventoryMenu@@QEAAXXZ"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "393caecb13262cf2bbc13df5aa7b118179bde0e5d40b08fb0aa19cb53dca7e2b",
           "code_sections": 7,
-          "object_sha256": "55b31bf13772ec0ed5dd90f61b05959fab893777ce4879bdb504d31351b908b7"
+          "object_sha256": "21d76d232ccc69d8430b22f374fda731872da1b90fa2529d16877a2a8594d72a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -216,7 +217,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/InventoryMenu_945e20.cpp",
-          "source_revision": "051d8a8221b714940136f861057d335d03f06f64f5d6058574729e0aab81596a"
+          "source_revision": "93be418f38fbdca21d4c6bfe7b9d725f77dfca2710724a73b069b23683b416f2"
         },
         "symbol_map_sha256": "1f03f604a633ef05c593bfff1d78bbf439b1f09bbcaa7397ff9735ae7e237c40",
         "target": {
@@ -229,12 +230,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/InventoryMenu_945e20.cpp",
-    "digest": "051d8a8221b714940136f861057d335d03f06f64f5d6058574729e0aab81596a",
+    "digest": "93be418f38fbdca21d4c6bfe7b9d725f77dfca2710724a73b069b23683b416f2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_3ac6e0.h",
       "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
       "reconstruction/bsscaleform/GMemoryHeap.h",
+      "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
       "reconstruction/skyrim/interface/IMenu_945050.h",
       "reconstruction/skyrim/interface/InventoryMenu_945050.h",
       "reconstruction/skyrim/interface/InventoryMenu_945e20.cpp",
