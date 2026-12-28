@@ -9,16 +9,8 @@
 // ProcessMPCD, IsDataLoaded, SetDataLoaded, SetLoading: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Refresh, Function2b6f70, Function2aaf70, LookupFormByID, TESObjectLANDLoadReplace_tls_0x5d9, TESObjectLANDLoadReplaced_tls_0x5da: GUESS(low); as in the merged TESObjectLAND_2ac140.h, TESLandTexture_2b6f70.h, Obj2aaf70.h, TESObjectWEAP_28b110.h and TESObjectLAND_2b2a80.h
 // kHasHeights, kHasColors, kLoading, kDataLoaded, kMoppLoaded, kLandForm, kQuadrants, kQuadrantSide, kQuadrantPoints, kLandSide, kLandPoints, kLastLayer, unk2C, LandHeightRecord, offset, deltas, LandColor, r, g, b, LandTextureRecord, LandOpacityRecord, Swap, formID, quadrant, unk5, layer, position, unk2, opacity, a_file, a_formID, a_priority, a_data, a_size, a_code, a_quad, a_vertex, a_layer, a_alpha, a_set, kATXT, kBTXT, kDATA, kMPCD, kVCLR, kVHGT, kVNML, kVTXT, context, moppContext, i, j, k, lastLayer, lastQuadrant, replace, loadData, error, wasLoaded, size, buffer, record, last, heights, base, column, row, index, height, normals, colors, texture, records, count: GUESS(low); the flags are named after what the loader does with them, the records after what the subrecords hold
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// ByteOrder: from bscore/ByteOrder.h, labelled there
-// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
-// QueuedFile: from bssystem/BSQueuedResourceCollectionBase_fc8310.h, labelled there
-// MemoryManager, Instance, GetThreadScrapHeap, Allocate, Deallocate: from unmapped/support/ScrapBuffer_637750.h, labelled there
-// TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, GetChunkSize, ReadData, IsActive, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// TESForm, PrepareLoad, SetInitialized: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// LoadedLandData, LandNormal, NiPoint2, x, y, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext: from skyrim_shared/world/LoadedLandData_2b4ad0.h, labelled there
-// TESObjectCELL, GetLoadingTempData: from skyrim_shared/world/TESObjectCELL_2c5ec0.h, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, NiPointer, QueuedFile, MemoryManager, Instance, GetThreadScrapHeap, Allocate, Deallocate: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, gamebryo/nimain/NiPointer.h, bssystem/BSQueuedResourceCollectionBase_fc8310.h and unmapped/support/ScrapBuffer_637750.h, labelled there
+// TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, GetChunkSize, ReadData, IsActive, isBigEndian, TESForm, PrepareLoad, SetInitialized, LoadedLandData, LandNormal, NiPoint2, x, y, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext, TESObjectCELL, GetLoadingTempData: from skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/world/LoadedLandData_2b4ad0.h and skyrim_shared/world/TESObjectCELL_2c5ec0.h, labelled there
 // TESObjectLAND is declared again: the merged headers of the class stand on form bases with fewer virtual functions or keep only the members they read, and none has the loader.
 #pragma once
 
