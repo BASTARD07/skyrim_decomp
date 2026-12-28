@@ -22,7 +22,7 @@
 // BGSSaveLoadChangesMap::AddChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadChangesMap::SetChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // BGSSaveLoadChangesMap::RemoveChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
-// Adapted bodies: the steps of AddChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595; the steps of SetChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248; the steps of RemoveChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868; BGSChangeFlags::IsSet, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27 (CC0-1.0)
+// Adapted bodies: the steps of AddChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595; the steps of SetChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248; the steps of RemoveChangeFlags, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868 (CC0-1.0)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -75,7 +75,7 @@ struct BGSChangeFlags
     static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aOldFlags, BGSChangeFlags aNewFlags, std::uint32_t auiFormType, bool abReference);  // callee at 0x612e20
 
     // Whether a flag is set, by its number.
-    bool IsSet(std::uint32_t auiBit) const { return ((bits >> auiBit) & 1) != 0; }
+    bool IsSet(std::uint32_t auiBit) const;
 
     std::uint32_t bits;
 };

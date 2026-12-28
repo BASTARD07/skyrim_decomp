@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the sibling decompilation momusdigital/f4_decomp; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x7870 (unmapped/support/Element7870), with this array's own element and address.
+// Code origin: original reconstruction from the pinned image listing, except the members text, argumentCount, lineCount and isCommand, which are adapted from the sibling decompilation momusdigital/f4_decomp@ac7151ed (CC0-1.0); the unit has the form of its twin 0x7870 (unmapped/support/Element7870), with this array's own element and address.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Elementb46d0, Elementb46d0::~Elementb46d0, Elementb46d0::name: GUESS(low)
 // Elementb46d0::text, Elementb46d0::argumentCount, Elementb46d0::lineCount, Elementb46d0::isCommand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type

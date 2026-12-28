@@ -135,7 +135,7 @@ public:
     void RemoveReference(std::uint32_t a_worldspaceID, std::uint32_t a_referenceID, const NiPoint3& a_position);  // compared: 0x631b90
 
     // Notes a reference for its cell, for its place in a worldspace, or as moved out of its cell.
-    void AddReference(std::uint32_t a_cell, std::uint32_t a_referenceID) { interiors.AddReference(a_cell, a_referenceID); }
+    void AddReference(std::uint32_t a_cell, std::uint32_t a_referenceID);
     void AddReference(std::uint32_t a_worldspaceID, std::uint32_t a_referenceID, const NiPoint3& a_position);  // callee at 0x631970
     void AddMovedReference(std::uint32_t a_referenceID);
 

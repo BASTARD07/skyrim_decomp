@@ -24,10 +24,12 @@
 // uiResult, pForm, eDataType, refData, pRef, bHasLocation, bPersistent, pNewForm, unloadedFormBuffer, apFile, apLoadFormData, apOldFormIDMap, apRef, apCell, abIncludeBuffer, arpCell, arpWorld, auiFormID, auiFormType, aChangeFlags, aeType, arBuffer, apData, apForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiFormType, uiFormID, newChanges, oldChanges, pCell, pWorld, pSpace, editorLocation, editorAngle, unrevertible, auiCompressedSize: GUESS(low)
-// AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, IsSet, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, AddMovedReference, a_referenceID, unk08, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// BGSConstructFormsInAllFilesMap::AddReference, BGSSaveLoadFormIDMap, BGSSaveLoadGame, ClearForm, DeleteForm, constructedForms, references, saveLoadChanges, formIDMap, LogLoadGameError, Swap, BGSChangeFlags, bits, GetUnrevertibleChanges, GetChangeBuffer, Insert, BGSSaveLoadReferencesMap, a_referenceID, unk08, NiPoint3: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h, skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h, labelled there
+// BGSChangeFlags::IsSet, BGSSaveLoadReferencesMap::AddReference, BGSSaveLoadReferencesMap::AddMovedReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included headers, defined here
 // TESWorldSpace, GetCellByPosition, AsReference2, IsTemporaryFormID, TESDataHandler, TESForm, formType, formFlags, formID, singleton: from skyrim_shared/saveload/TESWorldSpace_30e860.h, skyrim_shared/forms/TESForm.h, labelled there
 // BSHandleRefObject, Function632d80: from skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/FreeFunction_632d80.h, labelled there
-// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270 (CC0-1.0)
+// BGSSaveLoadGame::CheckInitialData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
+// Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270; BGSChangeFlags::IsSet, from line 27 of the same file (CC0-1.0)
 #pragma once
 
 #include "BGSSaveLoadGame_618000.h"
@@ -162,7 +164,21 @@ extern const char g_format19085a0[];       // data at 0x19085a0
 extern const char g_textCreated1908588[];  // data at 0x1908588
 extern const char g_textMoved1908590[];    // data at 0x1908590
 
-// Defined here and not beside the class: of the units that share that header only this one notes moved references.
+// These three are defined here and not beside their classes: of the units that share those headers only this one uses them.
+
+// Whether a flag is set, by its number.
+inline bool BGSChangeFlags::IsSet(std::uint32_t auiBit) const
+{
+    return ((bits >> auiBit) & 1) != 0;
+}
+
+// Notes a reference for its cell.
+inline void BGSSaveLoadReferencesMap::AddReference(std::uint32_t a_cell, std::uint32_t a_referenceID)
+{
+    interiors.AddReference(a_cell, a_referenceID);
+}
+
+// Notes a reference that has left its cell.
 inline void BGSSaveLoadReferencesMap::AddMovedReference(std::uint32_t a_referenceID)
 {
     unk08.Insert(a_referenceID, a_referenceID);
