@@ -17,6 +17,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed a single vector factor to both pivot conversions by const reference.",
+        "A named external scale vector shortened the result but matched fewer bytes. Reversing the product in a frame helper tied the original."
+      ],
+      "still_differs": "Both origins use the correct factor. The candidate reads the factor twice rather than keeping it for the second multiplication.",
+      "suspected_cause": "The original conversion may share a scale across the frames through a different vector operation.",
+      "best_similarity": 89.9,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/109fc00.cpp"
+      }
     }
   ]
 }
