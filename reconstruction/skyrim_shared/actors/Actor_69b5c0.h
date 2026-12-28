@@ -37,6 +37,7 @@
 // GetActorBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::RemoveExtraDataByType, SetShouldAnimGraphUpdate, DoesntAffectStealthMeter, actorValueOwner, GetKeyword, kTotal, kKeyword9B, kKeyword160, kHandToHandMelee, kInitialBoolBits, kUnk1, kUnk11, kUnk98, kUnk27B0, kUnk27B2, a_rhs, objectReference, actorBaseFlags: GUESS(low)
 // Slot*, unk*: GUESS(low); not used here, named by slot or offset
+// Actor::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -801,6 +802,12 @@ public:
     void           Function676030();                                                               // callee at 0x676030
     void           UpdateCachedValueData_1405ED420();                                              // callee at 0x692580
     void           ResetScene();                                                                   // callee at 0x6936b0
+    // Returns the actor's character controller when a process is attached.
+    bhkCharacterController* GetCharController() const
+    {
+        return currentProcess ? currentProcess->GetCharacterController_14067BDF0() : nullptr;
+    }
+
     void           Function698880();                                                               // callee at 0x698880
     void           UpdateFactionsB();                                                              // callee at 0x6acc90
     void           Function6b5240();                                                               // callee at 0x6b5240

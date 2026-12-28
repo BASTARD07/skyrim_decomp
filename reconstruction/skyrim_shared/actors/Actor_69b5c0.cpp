@@ -49,7 +49,7 @@ void Actor::Revert(BGSLoadFormBuffer* a_buf)
 
     if (currentProcess) {
         currentProcess->Revert(a_buf);
-        bhkCharacterController* const controller = currentProcess ? currentProcess->GetCharacterController_14067BDF0() : nullptr;
+        bhkCharacterController* const controller = GetCharController();
         if (controller) {
             controller->flags &= ~bhkCharacterController::kUnk11;
         }
