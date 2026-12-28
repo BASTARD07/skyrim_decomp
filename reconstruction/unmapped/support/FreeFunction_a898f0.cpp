@@ -6,6 +6,7 @@
 // CI hash: 0xa898f0 ?Functiona898f0@@YAXPEAUQueue_a898f0@@PEBUEntry_a898f0@@@Z
 #include "FreeFunction_a898f0.h"
 
+// Maps a logical ring position to its slot in the power-of-two queue storage.
 static inline std::size_t SlotIndex_a898f0(Queue_a898f0* queue, std::size_t position)
 {
     return position & (queue->Capacity_a898f0() - 1);

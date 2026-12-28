@@ -2,7 +2,7 @@
 // Adapted bodies: Functiona898f0 from matched repository exemplar 0xa89830 (reconstruction/unmapped/support/FreeFunction_a89830.cpp).
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: adapted from matched repository exemplar 0xa89830 (reconstruction/unmapped/support/FreeFunction_a89830.cpp); names replaced by placeholders.
-// Functiona898f0, Queue_a898f0, Entry_a898f0, Prefix_a898f0, Payload_a898f0, unknown, field00, field08, field10, text, prefix, payload, tag, slots, capacity, first, count, Grow_a898f0, Allocate_a898f0, Copy_a898f0, Start_a898f0, Size_a898f0, Capacity_a898f0: GUESS(low)
+// Functiona898f0, SlotIndex_a898f0, Queue_a898f0, Entry_a898f0, Prefix_a898f0, Payload_a898f0, unknown, field00, field08, field10, text, prefix, payload, tag, slots, capacity, first, count, Grow_a898f0, Allocate_a898f0, Copy_a898f0, Start_a898f0, Size_a898f0, Capacity_a898f0: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>

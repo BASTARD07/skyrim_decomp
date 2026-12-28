@@ -55,6 +55,7 @@ static_assert(offsetof(ScatterTable_cd4250, entries20) == 0x20, "entries20 offse
 
 static_assert(sizeof(ScatterTable_cd4250) == 0x28, "ScatterTable_cd4250 size");
 
+// Returns the first occupied entry at or after a_entry, stopping at a_end.
 inline Entry_cd4250* FirstUsedEntry_cd4250(Entry_cd4250* a_entry, Entry_cd4250* a_end)
 {
     bool found = false;
