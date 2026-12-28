@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiColorData, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24); offsets from the PDB layout
 // NiObject: STANDIN GUESS(low); the start of the class, as far as the compared functions need it
-// NiColorData::IsEqual: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); named after the sibling body it is adapted from
+// NiColorData::IsEqual: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the method of NiFloatData in nifloatdata.cpp, from which it is adapted
 // SetKeys, NiObject::IsEqual, NiColorKey, KeyCompareFunction, KeyAt, g_colorKeyCompare, g_colorKeySize, refCount, a_other, a_keys, a_numKeys, a_type, a_index: GUESS(low)
 #pragma once
 

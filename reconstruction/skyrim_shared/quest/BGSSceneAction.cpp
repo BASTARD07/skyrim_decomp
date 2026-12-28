@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
+// Source exposure: mixed (names and declarations from community headers; sibling symbol map; the listing of the pinned
 // image).
 // Code origin: original reconstruction from the pinned image listing; type and member declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
