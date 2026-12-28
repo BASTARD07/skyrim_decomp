@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four forms of the interior flag test, each with a ternary and with an if in the world accessor"
+      ],
+      "still_differs": "the original selects on the flag again after branching on it",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 33.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

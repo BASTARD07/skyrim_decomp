@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1535e70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early return",
+        "nested skip test",
+        "fully nested ifs"
+      ],
+      "still_differs": "the depth counter and the skip callback swap saved registers; control flow identical",
+      "suspected_cause": "register allocation priority between the callback and the counter",
+      "best_similarity": 81.44,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
