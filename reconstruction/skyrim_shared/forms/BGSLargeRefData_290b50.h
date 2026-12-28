@@ -5,11 +5,14 @@
 // LargeRefTraits, LargeRefTraits::KeyType, LargeRefTraits::ValueType, LargeRefTraits::EntryType, LargeRefTraits::HashPolicy, LargeRefTraits::StorageType, LargeRefMap, LargeRefMap::table, BGSLargeRefData::Clear, kContextLargeRefs, CellEntry, FormEntry, DestroyFormIDEntry: GUESS(low)
 // LargeRefMap::unk00: GUESS(low); placeholders, purpose unknown
 // BGSLargeRefData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// a_entry, a_value: GUESS(low)
+// a_entry, a_value, a_cell, Function291560: GUESS(low)
+// TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 // Adapted bodies: none
 #pragma once
 
 #include "../saveload/BGSSaveLoadChangesMap_613570.h"
+
+class TESObjectCELL;
 
 struct CellID
 {
@@ -40,6 +43,7 @@ class BGSLargeRefData
 {
 public:
     void Clear();  // compared: 0x290b50
+    void Function291560(TESObjectCELL* a_cell);  // external: 0x291560
 
     LargeRefMap<CellID, std::uint32_t*> cellFormIDMap;          // 00
     LargeRefMap<std::uint32_t, std::uint32_t> formIDCellMap;    // 30; the two numbers of the cell as one

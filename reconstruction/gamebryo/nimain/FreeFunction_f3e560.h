@@ -74,6 +74,8 @@ public:
         const NiPoint3& a_axisZ = g_unitZ20ced68);  // callee at 0xf2db60
     static NiBoundingVolume* CreateFromStream(NiStream& a_stream);  // compared: 0xf2d940
 
+    NiBoundingVolume* Create() const override;  // 06, compared: 0xf383a0
+
     void SetBox(const NiBox& a_box) { box = a_box; }
 
 private:
