@@ -18,10 +18,10 @@ public:
     ~hkbSequence() override;
     void Func4_140A3E0A0();
 
-    hkArray<void*>               unk50;  // 50
-    hkArray<void*>               unk60;  // 60
-    hkArray<void*>               unk70;  // 70
-    hkArray<void*>               unk80;  // 80
+    hkArray<hkReferencedObject*> unk50;  // 50
+    hkArray<hkReferencedObject*> unk60;  // 60
+    hkArray<hkReferencedObject*> unk70;  // 70
+    hkArray<hkReferencedObject*> unk80;  // 80
     std::int32_t                 unk90;  // 90
     std::int32_t                 unk94;  // 94
     hkRefPtr<hkReferencedObject> unk98;  // 98
