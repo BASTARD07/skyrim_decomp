@@ -7,8 +7,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d002c0.cpp:479 (the class, its members and BuildStatsMap)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d00920.cpp:871 (OutputStats)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_e_f4.cpp:259 resembles BSFile::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none in this file
+// Adapted bodies: BGSSaveLoadStatsMap::CloseFile, from this project's unit of 0x633600 (reconstruction/skyrim_shared/saveload/BGSSaveLoadStatsMap_633600.cpp)
 // BGSSaveLoadStatsMap: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
+// CloseFile: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BGSSaveLoadStatsMap_633600.h
 // OutputSaveLoadStats, apSaveFileName, auiOutputStats, BuildStatsMap, OutputStats, MiscSaveStats, pFile, uiOutputStats, SavedFormData, MiscSaveStat, ENUM_FORM_ID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFile: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, fileName, result, ioSize, trueFilePos, fileSize, virtualAlloc: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -37,12 +38,13 @@ extern "C" __declspec(dllimport) void* __stdcall ShellExecuteA(
 extern const char g_txtExtension17f709c[];  // external: 0x17f709c
 extern const char g_openVerb1906c64[];      // external: 0x1906c64
 
-// A file of the game. Partial view: its other virtual functions are left out.
+// A file of the game. Partial view: its other virtual functions are left out. The merged header
+// unmapped/support/HavokStreambufFactory_3ff190.h declares the constructor with the mode as a plain number.
 class BSFile : public NiFile
 {
 public:
-    BSFile(const char* a_name, std::uint32_t a_mode, std::uint32_t a_bufferSize, bool a_flag);  // external: 0xebe730
-    ~BSFile() override;                                                                         // 00
+    BSFile(const char* a_name, OpenMode a_mode, std::uint32_t a_bufferSize, bool a_flag);  // external: 0xebe730
+    ~BSFile() override;                                                                    // 00
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
@@ -78,6 +80,13 @@ public:
     std::uint32_t               uiOutputStats;  // 38, which forms to list
 
 protected:
+    // Closes the text file, if one is open, by deleting its object; also a function of its own at 0x633600.
+    void CloseFile()
+    {
+        delete pFile;
+        pFile = nullptr;
+    }
+
     void BuildStatsMap();  // external: 0x633c40
     void OutputStats();    // external: 0x634210
 };

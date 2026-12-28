@@ -6,7 +6,8 @@
 // CombatBlackboard, stack_offsets, stack, flags, CombatBehaviorStack, buffer, bufferSize, size: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBlackboardKeyBase, GetObjectSize, CreateObject, DestroyObject, GetName, SaveObject, LoadObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer, BGSLoadGameBuffer: SYMBOLS(tesv-2013-map); as in the merged CombatBlackboardKey_84c6c0.h
-// Clear, DeallocateMemory, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of BlackboardBuffer and a free function there
+// Clear, apMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); Clear is a member of BlackboardBuffer there
+// DeallocateMemory: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a free function there; the exception data shows a boundary here, that it is this function is a guess
 // a_object, a_buffer, unk44: GUESS(low)
 // BSTHashMap, BSTScatterTable, begin, end, GetAt: from bscore/BSTHashMap_3dad50.h, labelled there
 // MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
@@ -36,7 +37,8 @@ public:
 };
 
 // Empties the table of stack offsets and frees it. The merged bsscript/Key810de0.cpp has this function as KillTable of
-// a table with placeholder types; the shared table template used here has the same steps in its destructor.
+// a table with placeholder types; the shared table template used here has the same steps in its destructor. The compared
+// destructor calls that function, so this one type of table is declared without a body.
 template <>
 BSTScatterTable<const CombatBlackboardKeyBase*, std::uint32_t>::~BSTScatterTable();  // external: 0x810de0
 

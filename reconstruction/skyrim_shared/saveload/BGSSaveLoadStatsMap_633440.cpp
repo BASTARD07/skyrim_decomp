@@ -33,8 +33,7 @@ void BGSSaveLoadStatsMap::OutputSaveLoadStats(const char* apSaveFileName, std::u
     map.pFile = new BSFile(path, NiFile::kWriteOnly, kFileBufferSize, false);
     map.BuildStatsMap();
     map.OutputStats();
-    delete map.pFile;
-    map.pFile = nullptr;
+    map.CloseFile();
 
     ShellExecuteA(nullptr, g_openVerb1906c64, path, nullptr, nullptr, kShowWindow);
 }
