@@ -1,23 +1,29 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (pinned image, community names, CrashLogger names and sibling symbol map via TESForm_262b20.h).
 // Code origin: original reconstruction from the pinned image listing
 // unk28, unknown30, LoadScreenObj3414c0, Callee4a6940, Callee1e5ae0, Callee1e6d00, Callee1e5860, Callee15a97da, Callee1ea9e0, Callee1e60b0, g_unk3414c0_a, g_unk3414c0_b: GUESS(low) STANDIN; offsets, declared-only callees and globals from the listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
+// Base form: shared header skyrim_shared/forms/TESForm_262b20.h for TESForm.
 // TESLoadScreen, TESLoadScreen::InitItemImpl, TESLoadScreen::~TESLoadScreen, TESLoadScreen::InitializeData, TESLoadScreen::ClearData, TESLoadScreen::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESLoadScreen::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
-// unknown20: GUESS(low)
+// unknown20, id, object, resource28, resource20, unknown30, LoadScreenObj3414c0: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
 
 class TESLoadScreen;
 
 struct LoadScreenObj3414c0
 {
-    void* unk00;  // 00
-    std::uint8_t unknown08[0x48];
+    // The file-local ID becomes a pointer after resolution.
+    union {
+        std::uint32_t id;
+        void* object;
+    };
+    std::uint8_t unknown08[0x20];
+    void* resource28;
+    std::uint8_t unknown30[0x20];
 };
 
 extern std::uint8_t g_unk3414c0_a[1];
@@ -40,9 +46,7 @@ public:
     virtual bool Load(TESFile* a_mod) ;  // 06
     virtual void InitItemImpl();  // compared: 0x3414c0  // slot 13
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown20[0x8];        // 20
+    void* resource20;        // 20
     LoadScreenObj3414c0* unk28;         // 28
     std::uint8_t unknown30[0x8];        // 30
 };
