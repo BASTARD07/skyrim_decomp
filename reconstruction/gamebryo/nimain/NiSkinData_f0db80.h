@@ -53,9 +53,8 @@ public:
     };
     static_assert(sizeof(BoneData) == 0x58, "BoneData size");
 
-    // The engine heap; the factory tests the allocation before constructing.
-    // throw(): as in NiUVData_f89950.h; the compared factory has no EH state for the inlined allocator, which a noexcept
-    // one would add (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
+    // The engine heap. throw(): the factory tests the allocation before constructing, which new does only for an
+    // allocator that says it does not throw; as in NiUVData_f89950.h.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

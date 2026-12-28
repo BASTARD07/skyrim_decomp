@@ -11,7 +11,7 @@ bool Function3adcc0(Trigger_3ade60* a_trigger, TargetForm_3ade60* a_target, std:
 {
     bool result = false;
     if (!a_trigger->active10) {
-        CondParams_3ade60 params(g_player_3ade60, nullptr, a_target ? a_target->extra98 : nullptr);
+        CondParams_3ade60 params(g_player_3ade60, nullptr, a_target);
         if (a_trigger->cond00.Eval_4a6e70(&params) && !a_trigger->queued11) {
             a_trigger->ready12 = false;
             const PayloadPtr_3ade60 payload(new Payload_3ade60(a_target->formId14, a_value));

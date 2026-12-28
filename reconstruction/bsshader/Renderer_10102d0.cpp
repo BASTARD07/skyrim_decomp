@@ -37,7 +37,7 @@ BSGraphics::ComputeShader* BSGraphics::Renderer::Function10102d0(ShaderFile1589d
             SetGroupSize10102d0(computeShader->unk28, computeShader->unk30, computeShader->unk38, registers[1]);
             SetGroupSize10102d0(computeShader->unk48, computeShader->unk50, computeShader->unk58, registers[2]);
 
-            // NOTE: original the result is dropped; a shader that the device refuses is still handed out.
+            // NOTE: original does not look at the result; a shader that the device refuses is still handed out.
             g_device->CreateComputeShader(GetByteCode10102d0(computeShader), size, nullptr, &computeShader->shader);
         }
     }

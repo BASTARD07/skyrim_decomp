@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // EnchantmentItem, EnchantmentItem::Data, EnchantmentItem::Data::InitFromChunk, TESFile, FormChunkReader29ec80, ReadReference, ReadWord: from the included headers, labelled there
 // ReadNumber, a_reader, a_number, a_file, stream, cost, options: GUESS(low)
+// baseEnchantment, castingType, chargeOverride, chargeTime, costOverride, delivery, flags, spellType, wornRestrictions: GUESS(low); members the merged skyrim_shared/magic/EnchantmentItem_14e040.h declares without a label
 #pragma once
 
 #include <cstddef>

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // kComputeShaderMark, GetByteCode10102d0, SetGroupSize10102d0, kBytesPerRegister, a_shader, a_buffer, a_data, a_size, a_registers: GUESS(low)
 // BSGraphics::g_device, g_spareConstants33353f0: GUESS(low); the accepted renderer view of 0x100fc10 declares the first as well, but cannot stand beside the renderer used here
-// BSGraphics::ComputeShader, BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, BSComputeShader, ShaderFile1589d80, ID3D11Device, CreateComputeShader, MemoryManager, Allocate, Instance, Read, bValid, a_file, byteCodeSize, constantTable, id, shader, traits, unk08, unk10, unk18, unk28, unk30, unk38, unk48, unk50, unk58, a_owner, size: from the included headers, labelled there
-// computeShader, mark, registers: GUESS(low)
+// BSGraphics::ComputeShader, BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, BSComputeShader, ShaderFile1589d80, ID3D11Device, CreateComputeShader, MemoryManager, Allocate, Instance, Read, bValid, a_file, byteCodeSize, constantTable, id, shader, traits, unk08, unk10, unk18, unk28, unk30, unk38, unk48, unk50, unk58, a_owner: from the included headers, labelled there
+// computeShader, mark, registers, size: GUESS(low)
 #pragma once
 
 #include <cstddef>

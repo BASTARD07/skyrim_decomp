@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers ContentCallback_573950.h and skyrim/interface/LoginMenu_57d2a0.h with what they include, labelled there).
 // Code origin: adapted from the accepted unit of 0x573950 (unmapped/support/ContentCallback_573950.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// Function57c1b0, a_code: GUESS(low)
+// Function57c1b0, a_code, argument, text: GUESS(low)
 // g_value3204d38, g_string18eed98, g_string18eee4c, g_string18eee58: GUESS(low); named after their addresses
-// GFxValue, g_value3204d20, IsSet, kResult61, ResultText_573950, ResultName, FilterResult, IsHandled, FinishUpdate, Append, argument, c_str, text, Invoke: from the included headers, labelled there
+// GFxValue, g_value3204d20, IsSet, kResult61, ResultText_573950, ResultName, FilterResult, IsHandled, FinishUpdate, Append, c_str, Invoke: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>
