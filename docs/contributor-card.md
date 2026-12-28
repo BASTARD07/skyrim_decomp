@@ -248,6 +248,10 @@ A lesson about a new cause can still go in `docs/cookbook-notes/`.
 The next person who runs `./sr next`, `claim`, `start` or `facts` for that function sees the records first and does not repeat your tries; `python3 tools/giveup.py show 0x<rva>` prints them.
 A record is a lead, never evidence.
 
+Before giving up on a compiler-codegen diff not in the local cookbook, you can also check `./sr odl <symptom>`
+(abstract compiler symptoms only — never game bytes, disassembly, RVAs or private paths) for verified
+`x64/msvc-19.16` and cross-checked MSVC x64 rules in the Open Decompilation Library (`https://odl.hashemlabs.com`).
+
 If `compare` fails on a function whose image has no exception frame, it also retries the unit without `/EHsc` and prints `MATCH (under <flags>)` with the `Recipe:` line to add;
 the verdict stays a failure until the unit names that recipe (`docs/verification.md`, "Alternative flag sets"). `--no-retry` skips it.
 
