@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4f8bcad4da178aee419f3daadbd917577af3170508b3a236f83722e6c9477a4b",
+        "object_sha256": "575778e8c4ac92e605c56dc7708ce805b5ce9220c6ec6c85147a504852326af8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,24 +46,25 @@
           "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
           "reconstruction/skyrim_shared/quest/TESQuest_189950.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h",
-          "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h"
+          "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "d2cc5aaf97bec3057cc626539d6186792c657ca3",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "76968ae040e0d1a531c404a808a3378292ffc2d5",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52317854014,
+    "run_id": 52321995204,
     "rva": "0x189aa0",
     "schema": 2,
-    "source_sha256": "3e9cae096108ec546f3f28387aa7a5bcd19056becb2180ae0a9fb1eb2e6d9ba7",
+    "source_sha256": "9c91bb7915fc7ad1939b3600ea895a9fc78b64ec02f8b543541affa89a4b97c0",
     "status": "pass",
     "symbols": [
       "?SaveGame@ExtraTextDisplayData@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -108,14 +109,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "35ba570d92187e074ef16f7b381f573829b19757681d183cddf7c45238c19fba",
           "code_sections": 1,
-          "object_sha256": "4f8bcad4da178aee419f3daadbd917577af3170508b3a236f83722e6c9477a4b"
+          "object_sha256": "575778e8c4ac92e605c56dc7708ce805b5ce9220c6ec6c85147a504852326af8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/extradata/ExtraTextDisplayData_189aa0.cpp",
-          "source_revision": "3e9cae096108ec546f3f28387aa7a5bcd19056becb2180ae0a9fb1eb2e6d9ba7"
+          "source_revision": "9c91bb7915fc7ad1939b3600ea895a9fc78b64ec02f8b543541affa89a4b97c0"
         },
         "symbol_map_sha256": "eaf2ae0814d057a114e06b800595dcad0c9fbebc81db0daa8213cba3c9425b60",
         "target": {
@@ -192,7 +193,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/extradata/ExtraTextDisplayData_189aa0.cpp",
-    "digest": "3e9cae096108ec546f3f28387aa7a5bcd19056becb2180ae0a9fb1eb2e6d9ba7",
+    "digest": "9c91bb7915fc7ad1939b3600ea895a9fc78b64ec02f8b543541affa89a4b97c0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -211,7 +212,8 @@
       "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
       "reconstruction/skyrim_shared/quest/TESQuest_189950.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_2e7400.h",
-      "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h"
+      "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_189950.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
     ]
   },
   "submitter": "david581",

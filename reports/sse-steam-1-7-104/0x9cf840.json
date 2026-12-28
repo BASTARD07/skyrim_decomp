@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3781abddc9f3218db8213313918c7fba7bed1215dd624893bfd23d57c015bfd8",
+        "object_sha256": "0b909ccb6dd0bb3b2a761bdd93c8947eb423a5ce96d515335567e018b96591bf",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "05c98693051e0d345505e65dda2ba9a146341172",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8d78137af294e21bbaacb890226f619fb012b480",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52234984321,
+    "run_id": 52321995204,
     "rva": "0x9cf840",
     "schema": 2,
-    "source_sha256": "82ca37816110bf5fa8aba9550feda5a001381b1e8d22a95e6670e5d23a74b1c6",
+    "source_sha256": "ede95b8555838663bfed318e845bfbce9dd203db3d8fc5ead51bc283460b4fc7",
     "status": "pass",
     "symbols": [
       "?WritePapyrusLog2@@YAXPEAVBGSBaseAlias@@PEBDPEAVIVirtualMachine@BSScript@@II@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "ee8e0213c020b4f14959761a6ef92b03e506e9b7087cf24dc6da460770dff848",
           "code_sections": 4,
-          "object_sha256": "3781abddc9f3218db8213313918c7fba7bed1215dd624893bfd23d57c015bfd8"
+          "object_sha256": "0b909ccb6dd0bb3b2a761bdd93c8947eb423a5ce96d515335567e018b96591bf"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/FreeFunction_9cf840.cpp",
-          "source_revision": "82ca37816110bf5fa8aba9550feda5a001381b1e8d22a95e6670e5d23a74b1c6"
+          "source_revision": "ede95b8555838663bfed318e845bfbce9dd203db3d8fc5ead51bc283460b4fc7"
         },
         "symbol_map_sha256": "2c7e20737ec3cdca9c6bdfd46cbf8e130bf8f247e9b3dc075b50b95cfb6b4cb6",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/FreeFunction_9cf840.cpp",
-    "digest": "82ca37816110bf5fa8aba9550feda5a001381b1e8d22a95e6670e5d23a74b1c6",
+    "digest": "ede95b8555838663bfed318e845bfbce9dd203db3d8fc5ead51bc283460b4fc7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
