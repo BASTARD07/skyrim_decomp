@@ -8,7 +8,7 @@
 // CI hash: 0x51e3a0 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSTerrainVisibilityDataDB@@V?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
 // 0xfd72c0 BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>>::~EntryDBBase
 // CI hash: 0xfd72c0 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
-// Adapted bodies: none// 0x42adb0 BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>>::~EntryDBBase
+// 0x42adb0 BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>>::~EntryDBBase
 // CI hash: 0x42adb0 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@TRI@BSFaceGenDB@@V?$EntryDB@UDBTraits@TRI@BSFaceGenDB@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
 // 0x2451b0 BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::~EntryDBBase
 // CI hash: 0x2451b0 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
@@ -24,6 +24,7 @@
 // CI hash: 0xfca770 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
 // 0x1175130 BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits>>>::~EntryDBBase
 // CI hash: 0x1175130 ??1?$EntryDBBase@U?$EntryDBTraits@UDBTraits@ScaleformFile@@V?$EntryDB@UDBTraits@ScaleformFile@@@BSResource@@@BSResource@@@BSResource@@QEAA@XZ
+// Adapted bodies: none
 
 #include "EntryDBBase_42ab00.h"
 
