@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkQuaternion_ad7100.h and hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkQuaternion, vec, SetPartOfTurn, SetOppositeTurn, a_part, a_from, a_to: from bshavok/hkQuaternion_ad7100.h, labelled there
+// hkQuaternion::vec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetPartOfTurn, SetOppositeTurn, a_part, a_from, a_to: from bshavok/hkQuaternion_ad7100.h, labelled there
 // g_vector19ba510: GUESS(low)
 #pragma once
 

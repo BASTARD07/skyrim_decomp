@@ -15,8 +15,11 @@
 // Four floats in one register. The merged views of hkVector4 hand the vector back from an assignment; here an assignment gives nothing back.
 struct hkVector4
 {
+    // Leaves the lanes unset.
     hkVector4() {}
+    // Takes over the four lanes.
     hkVector4(const hkVector4& a_other) : quad(a_other.quad) {}
+    // Takes over the four lanes and gives nothing back.
     void operator=(const hkVector4& a_other) { quad = a_other.quad; }
 
     __m128 quad;  // 00
