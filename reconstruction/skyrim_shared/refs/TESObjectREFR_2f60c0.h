@@ -35,6 +35,9 @@
 // Function687080, Function6e9970, Function721f50, Function6f41d0, Function6bdda0, Function692800, Function756bf0, Function756b80, Function749e90, Function749eb0, Function3c2ec0, Function3c14a0, Function3bfd30, Function3c3b70, Function3e7d10, Function3e6390: GUESS(low)
 // HasFaceGenHead, kFaceGenHeadShift, kSelectedSpellCount, handle1F0, parameters not named above, unk* fields: GUESS(low)
 // NiPointer, ActiveEffect, ActorMagicCaster, ActorMover, BGSMovementType, BSFaceGenNiNode, BSPathingRequest, CombatController, EnchantmentItem, InventoryChanges, MagicItem, MovementControllerNPC, NiNode, NiSourceTexture, SpellItem, TESObjectWEAP, TESPackage, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
+// PlayerCharacter::SetLightTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter::lightTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::GetLightTarget, PlayerCharacter::unk92C, a_target: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -484,12 +487,16 @@ public:
     bool  Function756b80() const;                           // callee at 0x756b80
     void  Function749e90(float a_value);                    // callee at 0x749e90
     float Function749eb0() const;                           // callee at 0x749eb0
+    void  SetLightTarget(Actor* a_target);                  // callee at 0x758e40
 
     // Whether the player is a child for now.
     bool IsPCYoung() const { return playerFlags.unk2_6; }
 
     // The actor the player's auto-aim is on.
     ActorHandle GetAutoAimActorSimple() const { return autoAimActor; }
+
+    // The actor a light spell of the player is on.
+    ActorHandle GetLightTarget() const { return lightTarget; }
 
     // Stops the player from aiming at an actor.
     void ClearAutoAim()
@@ -500,12 +507,15 @@ public:
 
     std::uint8_t unk2B8[0x1DC];  // 2B8
     NiPoint3     bulletAutoAim;  // 494
-    std::uint8_t unk4A0[0x528];  // 4A0
+    std::uint8_t unk4A0[0x488];  // 4A0
+    ActorHandle  lightTarget;    // 928
+    std::uint8_t unk92C[0x9C];   // 92C
     ActorHandle  autoAimActor;   // 9C8
     std::uint8_t unk9CC[0x21C];  // 9CC
     PlayerFlags  playerFlags;    // BE8
 };
 static_assert(offsetof(PlayerCharacter, bulletAutoAim) == 0x494, "PlayerCharacter::bulletAutoAim offset");
+static_assert(offsetof(PlayerCharacter, lightTarget) == 0x928, "PlayerCharacter::lightTarget offset");
 static_assert(offsetof(PlayerCharacter, autoAimActor) == 0x9C8, "PlayerCharacter::autoAimActor offset");
 static_assert(offsetof(PlayerCharacter, playerFlags) == 0xBE8, "PlayerCharacter::playerFlags offset");
 
@@ -611,7 +621,7 @@ class TES
 {
 public:
     void CreateTextureImage(const char* a_path, NiPointer<NiSourceTexture>& a_outTexture, bool a_arg3, bool a_noCache);  // callee at 0x1a44d0
-    // Takes a copy of the position, as the sibling body cited in ../tempeffects/BSTerrainEffect_4b76f0.h declares it; CommonLibSSE-NG declares a reference.
+    // Takes a copy of the position, as the sibling body cited in skyrim_shared/tempeffects/BSTerrainEffect_4b76f0.h declares it; CommonLibSSE-NG declares a reference.
     TESObjectCELL* GetCell(NiPoint3 a_position) const;  // callee at 0x1a3c60
 };
 extern TES* g_tes32303b8;  // data at 0x32303b8
