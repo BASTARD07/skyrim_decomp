@@ -5,7 +5,11 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESLandTexture.cpp:27
 // TESLandTexture and members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted declarations.
 // Function2b71c0, FillTextureSet, BSTextureSet: GUESS(low) STANDIN; shapes follow CommonLibSSE-NG declarations
-// NiPointer, NiPointer::~NiPointer, NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount bodies: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted bodies
+// NiPointer::~NiPointer body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT)
+// NiPointer::operator= body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h (MIT)
+// NiRefObject::IncRefCount body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRefObject.h (MIT)
+// NiRefObject::DecRefCount body adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiRefObject.h (MIT)
+// NiPointer, NiRefObject, TESBoundObject, BSTextureSet, BGSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "../forms/TESForm_2b68d0.h"
