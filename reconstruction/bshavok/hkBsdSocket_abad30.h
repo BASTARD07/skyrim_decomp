@@ -3,8 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkBsdSocket: EXE_RTTI STANDIN; only what these functions need is declared
 // SocketSet, count, sockets, SocketTimeout, seconds, microseconds, CanRead, unk10, socket: GUESS(low); offsets and sizes are from the listing
-// hkBsdSocket::hkBsdSocket, a_socket: GUESS(low); the function at 0xabaa80 gets a new object and the socket it is for
-// hkBsdSocket::Func11_1409DEFE0: CRASHLOGGER_PDB(59818@2026.10.24)
 // Bases left out: hkBsdSocket (hkSocket)
 #pragma once
 
@@ -31,8 +29,6 @@ extern "C" int __stdcall select(int a_numSockets, SocketSet* a_read, SocketSet* 
 class hkBsdSocket : public hkReferencedObject
 {
 public:
-    explicit hkBsdSocket(std::uint64_t a_socket);  // callee at 0xabaa80
-    hkBsdSocket* Func11_1409DEFE0();               // compared: 0xabaf80
     virtual bool CanRead() const;
 
     std::uint8_t  unk10[0x30];  // 10
