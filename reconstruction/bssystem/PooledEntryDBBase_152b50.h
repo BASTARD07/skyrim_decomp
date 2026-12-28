@@ -9,6 +9,8 @@
 // BSFixedString: from bscore/BSFixedString.h
 #pragma once
 
+#include <cstddef>
+
 #include "PooledEntryDBBase_42d600.h"
 
 namespace BSResource
