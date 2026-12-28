@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RemoveCallbackVisitor, RemoveCallbackVisitor::Process: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because Process has no parameters in the merged thirdparty/scaleform/FxDelegate_117a990.h, and the table has no entries there
-// CallbackProcessor, Process, Callback, MethodName, descriptor, a_methodName: from skyrim/interface/CallbackProcessor.h, labelled there
+// CallbackProcessor, Process, Callback, MethodName, MethodName::kHeapTypeBits, SharedCount, descriptor, a_methodName: from skyrim/interface/CallbackProcessor.h, labelled there
 // CallbackSet117ae60, CallbackTable117ae60, CallbackSlot117ae60, CallbackNode117ae60, GetSlot, Clear, kEmpty, kEndOfChain, next, hash, node, name, table, entryCount, sizeMask: from unmapped/support/CallbackSet117ae60_117ae60.h, labelled there
 // GString117b440, BernsteinHashFunction: from unmapped/support/AddCallbackVisitor.h, labelled there
 // RemoveCallbackVisitor::hash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetText117b510, RemoveCallback117b510, kTextFlagMask, kTextOffset, a_handle, a_set, a_name, text, nameHash, start, index, previous, slot, following: GUESS(low)
+// SharedText117b510: GUESS(low) STANDIN; the data of a GString; its own type because the included MethodName::DataDesc ends before the text
+// capacity, refCount, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in GString::DataDesc there
+// GetText117b510, RemoveCallback117b510, a_handle, a_set, a_name, text, nameHash, start, index, previous, slot, following: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,12 +20,19 @@
 #include "AddCallbackVisitor.h"
 #include "CallbackSet117ae60_117ae60.h"
 
-// Returns the text of a shared string. The two low bits of the handle are flags, the text follows a header.
+// What the handle of a shared string points to: the members of MethodName::DataDesc and the text after them.
+struct SharedText117b510
+{
+    std::size_t capacity;  // 00
+    SharedCount refCount;  // 08
+    char        data[4];   // 0C
+};
+static_assert(offsetof(SharedText117b510, data) == 0x0C, "SharedText117b510::data offset");
+
+// Returns the text of a shared string. The two low bits of the handle are flags.
 inline const char* GetText117b510(std::uintptr_t a_handle)
 {
-    constexpr std::uintptr_t kTextFlagMask = 3;
-    constexpr std::uintptr_t kTextOffset = 0xC;
-    return reinterpret_cast<const char*>((a_handle & ~kTextFlagMask) + kTextOffset);
+    return reinterpret_cast<const SharedText117b510*>(a_handle & ~MethodName::kHeapTypeBits)->data;
 }
 
 // Takes the callback of that name out of the set, if there is one.
