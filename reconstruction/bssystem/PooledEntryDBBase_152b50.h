@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h, community headers and CrashLogger PDB names, none taken).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ModelLoadArgs, unk00, unk08, name: GUESS(low) STANDIN; for a model the first 0xC bytes are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h
+// ModelLoadArgs, unk00, unk08, name: GUESS(low) STANDIN; for a model unk00 and the first half of unk08 are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h
 // Traits152e60, Traits5471e0: GUESS(low) STANDIN; one tag per instance, named by the address of its OpenStream
 // PooledEntryDBBase, ProcessStatus, argsPool, LoadArgs, LoadArgsPool, LoadKind, LoadsWithFlags, Load, a_args, a_stream, a_path, a_data: from bssystem/PooledEntryDBBase_42d600.h
 // a_flags: GUESS(low); the parameter aruiFlags of BSModelDB::DBTraits::Create, which is the Load of Traits152e60
