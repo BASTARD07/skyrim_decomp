@@ -20,6 +20,7 @@
 // TESReactionForm::Function1efca0, TESReactionForm::Function1efe90, TESReactionForm::Function1f0130, a_form, a_reaction, a_change, unk19: GUESS(low)
 // source, target, copy, entry, following, context, kReactionContext: GUESS(low)
 // BaseFormComponent, MemoryManager: from declarations/BaseFormComponent.h and bscore/MemoryManager.h, labelled there
+// TESReactionForm::RemoveReaction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -136,7 +137,8 @@ public:
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03, compared: 0x1ef9e0
 
-    void Function1efca0();                                              // callee at 0x1efca0, presumably empties the list
+    void Function1efca0();                                          // compared: 0x1efca0
+    void RemoveReaction(GROUP_REACTION* a_reaction);                // compared: 0x1f0780
     void Function1efe90(TESForm* a_form, std::int32_t a_reaction);  // compared: 0x1efe90
     void Function1f0130(TESForm* a_form, std::int32_t a_change);    // compared: 0x1f0130
 
