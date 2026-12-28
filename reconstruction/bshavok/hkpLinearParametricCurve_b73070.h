@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation through the merged header that names the members; through bshavok/hkpPointToPathConstraintData_b73660.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation through the merged header that names the members; through bshavok/hkpPointToPathConstraintData_b73660.h and bshavok/hkpConstraintData_b4f760.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpLinearParametricCurve: EXE_RTTI STANDIN; only what this function needs is declared
@@ -6,11 +6,13 @@
 // a_t, a_normalOut, tangent, g_identityTransform: GUESS(low)
 // PathCurve_b73750, Tangent, Normal: from bshavok/hkpPointToPathConstraintData_b73660.h, labelled there; it stands for hkpParametricCurve
 // VectorDirection, DotValue3, Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection.h, labelled there
+// hkTransform, rotation, col1: from bshavok/hkpConstraintData_b4f760.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bshavok/hkpConstraintData_b4f760.h"
 #include "bshavok/hkpPointToPathConstraintData_b73660.h"
 
 extern const hkTransform g_identityTransform;  // rva: 0x325a850
