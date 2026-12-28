@@ -8,8 +8,7 @@
 // Function901360, Function9014b0, Function901a30: GUESS(low) STANDIN; names of the merged units of these addresses, which declare them over other parameters or not in a header; each is registered as a callback, so it is declared to take the FxDelegateArgs the processor hands over
 // BarterMenu::Function9013c0, BarterMenu::OnQuantitySliderOpen: GUESS(low) STANDIN; names of the merged units of these addresses, declared here as the callbacks the processor takes
 // MessageBoxMenu, MessageBoxMenu::PlayMenuSound: from skyrim/interface/MessageBoxMenu_991e00.h, labelled there
-// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there
-// IMenu: from skyrim/interface/IMenu.h, labelled there
+// CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs, a_params: from skyrim/interface/CallbackProcessor.h, labelled there; IMenu: from skyrim/interface/IMenu.h, labelled there
 // BarterMenu::Accept, a_processor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: the registering function follows ContainerMenu::Accept.
 #pragma once
