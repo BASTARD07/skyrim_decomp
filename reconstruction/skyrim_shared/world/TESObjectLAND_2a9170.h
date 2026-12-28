@@ -1,9 +1,11 @@
-// Source exposure: mixed (sibling source; community declarations; CrashLogger PDB names; class names from the image's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, gamebryo/nimain/NiPointer.h, bssystem/BSQueuedResourceCollectionBase_fc8310.h, unmapped/support/ScrapBuffer_637750.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/world/LoadedLandData_2b4ad0.h, skyrim_shared/world/TESObjectCELL_2c5ec0.h; the pinned image listing).
+// Source exposure: mixed (sibling source; names from sibling symbol maps, through the included headers; community declarations; CrashLogger PDB names; class names from the image's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, gamebryo/nimain/NiPointer.h, bssystem/BSQueuedResourceCollectionBase_fc8310.h, unmapped/support/ScrapBuffer_637750.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/world/LoadedLandData_2b4ad0.h, skyrim_shared/world/TESObjectCELL_2c5ec0.h; the pinned image listing).
 // Code origin: the loader follows the cited sibling source and the pinned image listing; the declarations follow the community headers and the merged units named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectLAND::Load, from fallout_shared/tesland_od_variant_decl_variant.cpp:2301 (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant_decl_variant.cpp:2301
 // TESObjectLAND, TESChildCell, TESLandTexture: EXE_RTTI
+// TESObjectLAND::LoadLand, ReadLandDataFromFile, BuildLand3D: CRASHLOGGER_PDB(59818@2026.10.24)
+// HasFlagBit, kDataLoadedBit, a_bit, HasDataToLoad, kHasLayers, a_build3D, a_arg1: GUESS(low)
 // TESObjectLAND::Load, AllocateLoadedData: CRASHLOGGER_PDB(59818@2026.10.24)
 // OBJ_LAND, flags, data, parentCell, queuedTextures, loadedData, GetSaveParentCell, AddCompileIndex, a_mod, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessMPCD, IsDataLoaded, SetDataLoaded, SetLoading: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -127,6 +129,7 @@ public:
     {
         kHasHeights = 1u << 0,
         kHasColors = 1u << 1,
+        kHasLayers = 1u << 2,
         kLoading = 1u << 3,
         kDataLoaded = 1u << 10,
         kMoppLoaded = 1u << 11,
@@ -140,6 +143,19 @@ public:
     bool ProcessMPCD(const void* a_data, std::uint32_t a_size, hkpMoppCode* a_code);                                   // callee at 0x2aa210
     void Function2aaf70(std::uint8_t a_quad, std::uint16_t a_vertex, std::uint16_t a_layer, float a_alpha);            // callee at 0x2aaf70
     void Refresh();                                                                                                    // callee at 0x2aafe0
+
+    bool LoadLand(bool a_build3D, bool a_arg2);  // compared: 0x2ad4b0
+    bool ReadLandDataFromFile();                 // callee at 0x2ad5c0
+    void BuildLand3D(bool a_arg1);               // callee at 0x2ae650
+
+    // The bit number of kDataLoaded.
+    static constexpr std::uint32_t kDataLoadedBit = 10;
+
+    // Whether the flag with this bit number is set.
+    bool HasFlagBit(std::uint32_t a_bit) const { return (data.flags >> a_bit) & 1; }
+
+    // Whether there is anything to read: the land was loaded before, or it has records in some file.
+    bool HasDataToLoad() const { return HasFlagBit(kDataLoadedBit) || ((data.flags & (kHasHeights | kHasColors | kHasLayers)) && GetFile(-1)); }
 
     // Whether the land is marked as loaded.
     bool IsDataLoaded() const { return (data.flags & kDataLoaded) != 0; }
