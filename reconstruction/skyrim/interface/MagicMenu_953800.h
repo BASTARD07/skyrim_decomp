@@ -6,7 +6,8 @@
 // TESShout::Variation, word, spell, recoveryTime, variations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESShout::GetShoutLevel: CRASHLOGGER_PDB(59818@2026.10.24); as GetShoutLevel_140329A70 there
 // FxResponseArgsBase, FxResponseArgs, FxResponseArgs::FxResponseArgs, _values, _index, FxDelegate, FxDelegate::Invoke, a_movieView, a_methodName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESShout::Function387e20, TESWordOfPower::Function1e6190, TESWordOfPower::IsUnlocked, PlaySound, Function73e720, Function73e690, kUnlockedBit, a_set, a_name, a_first, unk*, g_learnAllSound197a878, g_learnOneSound197a888, g_soulSpentName197a8a0: GUESS(low)
+// PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESShout::Function387e20, TESWordOfPower::Function1e6190, TESWordOfPower::IsUnlocked, Function73e720, Function73e690, kUnlockedBit, a_set, a_name, a_first, unk*, g_learnAllSound197a878, g_learnOneSound197a888, g_soulSpentName197a8a0: GUESS(low)
 // item, shout, level, i, wordOfPower, args: GUESS(low)
 #pragma once
 

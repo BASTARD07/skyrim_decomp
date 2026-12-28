@@ -10,7 +10,7 @@
 std::int32_t InventoryChanges::GetGoldAmount()
 {
     std::int32_t  gold = 0;
-    TESContainer* container = owner ? GetContainer_2e8660(owner) : nullptr;
+    TESContainer* container = GetContainer();
     if (container) {
         TESContainer*       objects = GetContainer();
         const std::uint32_t numObjects = objects->numContainerObjects;

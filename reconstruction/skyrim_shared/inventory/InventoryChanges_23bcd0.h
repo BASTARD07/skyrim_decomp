@@ -4,9 +4,9 @@
 // 0x23bcd0 InventoryChanges::AddCountToExistingEntry
 // InventoryChanges::AddCountToExistingEntry: GUESS(low); adds the supplied count to the first matching entry
 // InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, TESObjectREFR, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::GetGoldAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// InventoryChanges::GetGoldAmount, IsGold: CRASHLOGGER_PDB(59818@2026.10.24); IsGold is a member of TESContainer there
 // TESContainer: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
-// InventoryChanges::GetContainer, GetContainer_2e8660, IsGold, a_object, a_reference: GUESS(low); spelled as in the merged InventoryChanges_239cd0.h
+// InventoryChanges::GetContainer, GetContainer_2e8660, a_object, a_reference: GUESS(low); spelled as in the merged InventoryChanges_239cd0.h
 // InventoryChanges::FindObjectOfType, Function49dca0, a_type, a_count: GUESS(low); the type is one of the kinds of object that the merged unmapped/support/FreeFunction_49dca0.h lists
 // InventoryChanges::FindEntry, a_unused, a_refFormID, searching, node, extraNode, extra, ref: GUESS(low); the image also has this lookup out of line at 0x234120
 // SimpleListNode_234120, Ref_234120, ExtraDataList_234120, GetRefHandle: from unmapped/support/FreeFunction_234120.h, labelled there

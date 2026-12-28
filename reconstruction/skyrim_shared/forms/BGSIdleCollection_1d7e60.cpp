@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; merged units of this project).
+// Source exposure: mixed (community declarations; the pinned image listing; the public Fallout 4 sibling decompilation, opened only after drafting; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,10 +8,16 @@
 
 #include <cstring>
 
+namespace
+{
+// The memory context of the idle list.
+constexpr std::uint32_t kIdleListContext = 0x65;
+}
+
 // Puts an idle into the list at a place, or at its end when the place is behind it. The list moves to a new block with room for one more.
 void BGSIdleCollection::InsertIdleAtIndex(TESIdleForm* a_idle, std::uint32_t a_index)
 {
-    AutoMemContext context(0x65);
+    AutoMemContext context(kIdleListContext);
     if (a_idle) {
         if (idleCount == 0) {
             idleCount = 1;
