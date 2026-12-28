@@ -23,8 +23,8 @@
 namespace BSResource
 {
     // TryExchange for a new object the caller counts by hand. a_value is a reference because it is read again after the exchange.
-    // noinline: the image calls it out of line at 0x151e20.
     template <class T>
+    // noinline: the image calls it out of line at 0x151e20.
     __declspec(noinline) bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
     {
         T* const held = a_target.ptr;
