@@ -6,7 +6,7 @@
 // WebRequest: from bssystem/WebRequest_1353b50.h, labelled there
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
 // IsEmpty, LogError, gText_1ae3b40: from unmapped/support/ModsRequest.h, labelled there
-// Create, data, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, kMissingArgument, kNoSession, MakeOperation, PostRequest13485b0, Response12da290, Response12da3f0, Response12da4a0, Response12da550, Response12da600, Response12da810, Response12da970, Response12db310, Response12db3c0, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession, sessionId: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// Create, data, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, kMissingArgument, kNoSession, kNotReady, MakeOperation, PostRequest13485b0, queue, Response12da290, Response12da3f0, Response12da4a0, Response12da550, Response12da600, Response12da810, Response12da970, Response12db310, Response12db3c0, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession, sessionId: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
 #include "../../bssystem/WebRequest_1353b50.h"
