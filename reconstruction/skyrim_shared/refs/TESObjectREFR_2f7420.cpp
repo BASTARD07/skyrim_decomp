@@ -5,8 +5,27 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2f7420 TESObjectREFR::ApplyEffectShader
 // CI hash: 0x2f7420 ?ApplyEffectShader@TESObjectREFR@@QEAAXPEAVTESEffectShader@@MPEAV1@_N2PEAVNiAVObject@@2@Z
-// Adapted bodies: TESObjectREFR::ApplyEffectShader follows TESObjectREFR::ApplyArtObject (0x36d190), which follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: the three constructors follow the constructor of OwnedController in TESObjectREFR_36d190.h, which names its sibling body; TESObjectREFR::ApplyEffectShader follows TESObjectREFR::ApplyArtObject (0x36d190), which follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "TESObjectREFR_2f7420.h"
+
+// Belongs to no reference and faces none.
+inline OwnedController::OwnedController() :
+    hTarget(0), pShader(nullptr), pArt(nullptr), hFacingTarget(g_invalidHandle219e55c)
+{
+}
+
+// NOTE: original: both handles start with a value although the setters give them another, as in the constructor for an art object.
+inline OwnedController::OwnedController(TESObjectREFR* a_target, TESEffectShader* a_shader, TESObjectREFR* a_facingTarget, NiAVObject* a_attachRoot) :
+    hTarget(0), pShader(a_shader), pArt(nullptr), hFacingTarget(g_invalidHandle219e55c), spAttachRootOverride(a_attachRoot)
+{
+    SetFacingTarget(a_facingTarget);
+    SetTarget(a_target);
+}
+
+// Does not turn with the camera.
+inline OwnedCameraEffectController::OwnedCameraEffectController() : bInheritRotation(false)
+{
+}
 
 // Makes the controller for the wanted kind of attachment and hands it to a new shader effect.
 // BUG: with a_attachToCamera the controller is made without the shader: a_effectShader is used only in the other case.
