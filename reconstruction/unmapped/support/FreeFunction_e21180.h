@@ -3,7 +3,9 @@
 // Code origin: the declaration is written from the pinned image listing; the body in the .cpp is adapted from the merged FreeFunction_e21390.
 // Adapted bodies: none in this file
 // FreeFunction_e21180: GUESS(low) STANDIN; the same test as FreeFunction_e21390, for a shape that keeps its paths in a list
-// HitShapeBase, HitCharacter, HitTransform, HitBounds, TransformRef: from FreeFunction_e21390.h, labelled there
+// precise, character, point, shape, box, hit, ref, reader: GUESS(low); as in FreeFunction_e21390
+// GPointF: from GRectF.h, labelled there
+// HitShapeBase, HitCharacter, HitTransform, HitBounds, TransformRef, Contains, GetBounds, GetTransform, Matches, Remember, Transform, Update, bounds, flags: from FreeFunction_e21390.h, labelled there
 // ShapeDatae21f10, PathReadere21f10, TestPaths: from FreeFunction_e21f10.h, labelled there
 #pragma once
 

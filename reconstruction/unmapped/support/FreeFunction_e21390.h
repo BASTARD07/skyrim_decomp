@@ -4,6 +4,7 @@
 // FreeFunction_e21390, TransformRef, HitShapeBase, HitShape, HitPath, HitTransform, HitCharacter, HitBounds: GUESS(medium) STANDIN; cached test against a point and path iterator
 // Set, GetBounds, Contains, TestPaths, GetTransform, Matches, Remember, Update, Transform, Release, left, right, top, bottom, bounds, flags, shape, kValidBounds, kTransform, kCachedResult: GUESS(low); checks and argument roles
 // data, limit, position, bit, state, scale, value: GUESS(low); path constructor reads packed coordinates and handles a missing buffer
+// Slot00 to Slot04, unk*, box, character, hit, other, owner, precise, ref, result, transform: GUESS(low)
 // GPointF, x, y: from GRectF.h, labelled there
 #pragma once
 
