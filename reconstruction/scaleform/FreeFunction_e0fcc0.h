@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing, the cited public sibling bodies, also through scaleform/FreeFunction_e106a0.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174 and :371 (the two filters, CC0-1.0)
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174 and :371 (two blocks of that file, each with its pixel filter and the row resampler, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:501 resembles PixelFilterRGB24toRGBA32::CopySrcPixel (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:371
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_e_o2.cpp:206 resembles PixelFilterRGB24toRGBA32::Filter (CC0-1.0); nothing was adapted from it
 // Scaleform, Render, ImageFilterLut, ImageFilterConstants, GetDiameter, GetStart, GetWeightArray, ImgFilterScale, ImgFilterShift, ImgMaxFilterRadius, ImgSubpixelMask, ImgSubpixelScale, ImgSubpixelShift, PixelFilter, column, dstInc, dstWidth, filter, first, lut, pDst, pSrc, position, sourceColumn, srcCoordX, srcWidth, tap, taps, tmpSrc, windowStart: from FreeFunction_e106a0.h, labelled there
 // ResizeImageRow, PixelFilterRGB24, PixelFilterRGB24toRGBA32, CopySrcPixel, Filter, SourceBytes, TargetBytes, output, input, table, phase, tapCount, total, factor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Adapted bodies: PixelFilterRGB24::CopySrcPixel, PixelFilterRGB24::Filter, PixelFilterRGB24toRGBA32::CopySrcPixel and PixelFilterRGB24toRGBA32::Filter, from src/f4staging/f4blk_142420000_c_gs.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: PixelFilterRGB24::CopySrcPixel (:244), PixelFilterRGB24::Filter (:253), PixelFilterRGB24toRGBA32::CopySrcPixel (:500) and PixelFilterRGB24toRGBA32::Filter (:507), each from that line of src/f4staging/f4blk_142420000_c_gs.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #pragma once
 
 #include "FreeFunction_e106a0.h"

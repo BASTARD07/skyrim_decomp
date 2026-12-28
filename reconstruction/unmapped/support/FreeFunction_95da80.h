@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; FO4 PDB name Instance through bscore/MemoryManager.h, labelled there; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
-// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h); everything else is an original reconstruction from the pinned image listing.
+// Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h, a file under the MIT line below, so this file is under it too); everything else is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
 // BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback: EXE_RTTI
@@ -40,7 +40,7 @@ inline std::uint32_t AllocateText_95da80(std::uint32_t a_size, char*& a_out)
 // Copies a text and takes a larger block when the old one is too small for a_maxLen characters, or for the whole text when
 // a_maxLen is zero. Only when such a block is taken is the copy cut to what it was taken for. Returns whether any character is copied.
 // NOTE: original behaviour: with a block that is large enough already, a_maxLen does not shorten the copy.
-inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)  // 0x10d710
+inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)
 {
     std::uint32_t count = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
     const std::uint32_t limit = a_maxLen ? a_maxLen : count;
@@ -84,7 +84,7 @@ inline bool String_5b5470::Set(const char* a_text, std::uint32_t a_maxLen)  // 0
 
 namespace BNetUnavailable
 {
-// Hears of the button in the box that says the mods are not mounted. Table: 0x197b778.
+// Hears of the button in the box that says the mods are not mounted.
 class ModsNotMountedCallback : public MessageCallback_5b5470
 {
 public:
@@ -92,7 +92,7 @@ public:
     ~ModsNotMountedCallback() override;  // callee at 0x95e640
 };
 
-// Hears of the button in the box that is up while the network loads. Table: 0x197b750.
+// Hears of the button in the box that is up while the network loads.
 class OpenConnectingToNetworkCallback : public MessageCallback_5b5470
 {
 public:
