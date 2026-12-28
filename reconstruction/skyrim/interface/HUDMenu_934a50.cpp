@@ -7,13 +7,13 @@
 #include "HUDMenu_934a50.h"
 
 // The whole-number value of one of the default globals, 0 when it is missing.
-inline std::int32_t GetGlobalInt(int a_index)
+inline std::int32_t GetGlobalInt(std::uint32_t a_index)
 {
-    const TESGlobal* const global = static_cast<TESGlobal*>(GetDefaultObject(a_index));
+    const TESGlobal* const global = static_cast<TESGlobal*>(BGSDefaultObjectManager::GetDefaultObject(a_index));
     return global ? static_cast<std::int32_t>(global->value) : 0;
 }
 
-// Runs one step of the HUD movie and sends the HUD an update when the watched values changed.
+// Runs one step of the HUD movie and sends the HUD a survival update when the watched values changed.
 void HUDMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
 {
     AutoMemContext context(0x48);
@@ -24,7 +24,7 @@ void HUDMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
         uiMovie->Advance(Min(a_interval, g_maxAdvance1976e9c), 2);
     }
 
-    if (!g_menuState219e5c0->GameIsPaused()) {
+    if (!g_ui219e5c0->GameIsPaused()) {
         const std::int32_t a = GetGlobalInt(0x148);
         const std::int32_t b = GetGlobalInt(0x14B);
         const std::int32_t c = GetGlobalInt(0x14C);
@@ -42,7 +42,7 @@ void HUDMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
             g_lastValueD20bac48 = d;
             g_lastValueE20bac4c = e;
             if (HUDData* const data = static_cast<HUDData*>(g_uiMessageQueue21a05c0->CreateUIMessageData(g_interfaceStrings21a05c8->hudData))) {
-                data->type = 0x23;
+                data->type = HUD_MESSAGE_TYPE::kSurvival;
                 data->flag = flag;
                 g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->hudMenu, UI_MESSAGE_TYPE::kUpdate, data);
             }

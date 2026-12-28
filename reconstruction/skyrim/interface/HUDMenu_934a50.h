@@ -4,12 +4,12 @@
 // GFxValue: declared and labelled in the included bsscaleform/GFxValue.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // BSFixedString: declared and labelled in the included bscore/BSFixedString.h
-// GetDefaultObject: GUESS(low); as the merged units of skyrim/ai name it
-// HUDMenu, HUDMenu::AdvanceMovie, UI, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESForm, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
-// UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSDefaultObjectManager::GetDefaultObject: GUESS(low); as the merged units of skyrim/ai name it
+// BGSDefaultObjectManager, HUDMenu, HUDMenu::AdvanceMovie, IMenu, IMenu::Accept, IMenu::PostCreate, IMenu::Unk_03, IMenu::ProcessMessage, CallbackProcessor, UIMessage, UI_MESSAGE_RESULTS, a_processor, a_message, UI, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESForm, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
+// HUD_MESSAGE_TYPE, HUD_MESSAGE_TYPE::kSurvival, UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // HUDData, HUDData::flag, GetGlobalInt, GPtr::ptr, Min, a_lhs, a_rhs, SlotNN, unkNN, a_index: GUESS(low)
 // HUDData::type, a_pathToVar, a_value, a_setType, a_deltaT, a_frameCatchUpCount, a_name, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_menuState219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_currentTime1976be0, g_maxAdvance1976e9c, g_lastValueA20bac3c, g_lastValueB20bac40, g_lastValueC20bac44, g_lastValueD20bac48, g_lastValueE20bac4c: GUESS(low); the data at the addresses in their names
+// g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_currentTime1976be0, g_maxAdvance1976e9c, g_lastValueA20bac3c, g_lastValueB20bac40, g_lastValueC20bac44, g_lastValueD20bac48, g_lastValueE20bac4c: GUESS(low); the data at the addresses in their names
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -90,7 +90,11 @@ public:
 static_assert(offsetof(TESGlobal, value) == 0x34, "TESGlobal::value offset");
 
 // guess: gives one of the default objects by its number, or null when there is none.
-TESForm* GetDefaultObject(int a_index);  // callee at 0x154440
+class BGSDefaultObjectManager
+{
+public:
+    static TESForm* GetDefaultObject(std::uint32_t a_index);  // callee at 0x154440
+};
 
 class IUIMessageData
 {
@@ -101,10 +105,15 @@ public:
 };
 static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData size");
 
+enum class HUD_MESSAGE_TYPE : std::int32_t
+{
+    kSurvival = 35
+};
+
 class HUDData : public IUIMessageData
 {
 public:
-    std::int32_t type;          // 10
+    HUD_MESSAGE_TYPE type;      // 10
     std::uint8_t unk14[0x2C];   // 14
     bool         flag;          // 40
 };
@@ -132,7 +141,6 @@ public:
     void AddMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, IUIMessageData* a_data);  // callee at 0x1b47f0
 };
 
-// The part of the menu manager that says whether a menu pauses the game.
 // The menu manager, as far as this unit asks it whether a menu pauses the game.
 class UI
 {
@@ -144,7 +152,7 @@ public:
 };
 static_assert(offsetof(UI, numPausesGame) == 0x160, "UI::numPausesGame offset");
 
-extern UI*              g_menuState219e5c0;
+extern UI*              g_ui219e5c0;
 extern UIMessageQueue*         g_uiMessageQueue21a05c0;
 extern const InterfaceStrings* g_interfaceStrings21a05c8;
 extern const char              g_currentTime1976be0[];
@@ -161,15 +169,29 @@ inline float Min(float a_lhs, float a_rhs)
     return a_lhs < a_rhs ? a_lhs : a_rhs;
 }
 
-class HUDMenu
+class CallbackProcessor;
+class UIMessage;
+enum class UI_MESSAGE_RESULTS : std::int32_t;
+
+// The base of the menus, up to the slot this unit overrides.
+class IMenu
 {
 public:
-    virtual ~HUDMenu();  // 00
+    virtual ~IMenu();                                                           // 00
+    virtual void               Accept(CallbackProcessor* a_processor);          // 01
+    virtual void               PostCreate();                                    // 02
+    virtual void               Unk_03();                                        // 03
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message);            // 04
+    virtual void               AdvanceMovie(float a_interval, std::uint32_t a_currentTime);  // 05
 
-    // Advances the movie, then tells the HUD when the values it shows have changed.
-    void AdvanceMovie(float a_interval, std::uint32_t a_currentTime);
-
-    std::uint8_t  unk08[0x8];  // 08
-    GPtr<GFxMovieView> uiMovie;  // 10
+    std::uint8_t       unk08[0x8];  // 08
+    GPtr<GFxMovieView> uiMovie;     // 10
 };
-static_assert(offsetof(HUDMenu, uiMovie) == 0x10, "HUDMenu::uiMovie offset");
+static_assert(offsetof(IMenu, uiMovie) == 0x10, "IMenu::uiMovie offset");
+
+class HUDMenu : public IMenu
+{
+public:
+    // Advances the movie, then tells the HUD when the values it shows have changed.
+    void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override;  // 05
+};
