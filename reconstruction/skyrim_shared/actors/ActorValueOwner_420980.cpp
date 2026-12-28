@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CI hash: 0x420980 ?Function420980@ActorValueOwner@@QEAAMMPEAX_N@Z
 // 0x420980 ActorValueOwner::Function420980
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
