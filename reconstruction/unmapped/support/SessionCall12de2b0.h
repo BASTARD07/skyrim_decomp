@@ -5,7 +5,7 @@
 // Destroy, a_argument, a_factory, a_operation, a_response, a_session, a_sessionId, response, session: GUESS(low)
 // WebRequest: from bssystem/WebRequest_1353b50.h, labelled there
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
-// CreateForSession13115a0, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, PostRequest13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// Create, CreateForSession13115a0, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, kNoSession, kNotReady, MakeOperation, PostRequest13485b0, Response12da290, Response12da550, Response12da600, Response12daa20, Response12dac30, Response12dace0, Response12dae40, Response12db520, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once
 
 #include "../../bssystem/WebRequest_1353b50.h"
