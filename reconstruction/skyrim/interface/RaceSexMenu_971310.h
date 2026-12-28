@@ -6,8 +6,8 @@
 // The merged RaceSexMenu_9718d0.h has the lists as unk040 and brings an array without iterators, so the class is declared again.
 // GetHeadPartIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a function of the menu that takes the type only, so the name is a guess here
 // BGSHeadPart: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// BGSHeadPart::HeadPartType, BGSHeadPart::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeadPartList971310, kTotal, unk020, unk068, unk00, parts, unk030, a_type, a_worn: GUESS(low)
+// BGSHeadPart::HeadPartType, BGSHeadPart::HeadPartType::kTotal, BGSHeadPart::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HeadPartList971310, unk020, unk068, unk00, parts, unk030, a_type, a_worn: GUESS(low)
 // IMenu: from skyrim/interface/IMenu_945050.h; TESForm: from declarations/TESForm.h; BSTArray: from bscore/BSTArray_3ac6e0.h; labelled there
 #pragma once
 

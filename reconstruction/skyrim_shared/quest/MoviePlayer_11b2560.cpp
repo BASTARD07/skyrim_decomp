@@ -8,29 +8,10 @@
 // Adapted bodies: SetSequenceThreadPriority repeats the merged reconstruction/unmapped/support/FreeFunction_11b2690.cpp
 #include "MoviePlayer_11b2560.h"
 
-// Starts a thread that plays the films named in apString and waits until the first one is open.
-void MoviePlayer::StartSequence(const char* apString, bool abLetterBoxed, std::int32_t aiSequencePriority)
-{
-    const AutoMemContext memoryContext(kSequenceContext);
-    std::uint32_t        threadID;
-    sequenceThreadHandle = CreateThread(nullptr, 0, PlaySequenceThread, const_cast<char*>(apString), kCreateSuspended, &threadID);
-    Functioneaed40(threadID, "MoviePlayer");
-    letterBoxedSequence = abLetterBoxed;
-    if (aiSequencePriority == kDefaultPriority) {
-        SetSequenceThreadPriority(g_defaultSequencePriority20d3ca0);
-    } else {
-        SetSequenceThreadPriority(aiSequencePriority);
-    }
-    ResumeThread(sequenceThreadHandle);
-    // NOTE: the original clears the number here, although nothing reads it any more.
-    threadID = 0;
-    WaitForSingleObject(openBinkSemaphore.handle, kWaitForever);
-}
-
-// Remembers the priority and gives the thread the matching system priority. Not compared here: the merged
-// unmapped/support/FreeFunction_11b2690.cpp has the function under its address. The body stands here because the exception data
-// of StartSequence shows that the compiler knew that this function cannot throw.
-void MoviePlayer::SetSequenceThreadPriority(std::int32_t aiPriority)
+// Remembers the priority and gives the thread the matching system priority. The merged unmapped/support/FreeFunction_11b2690.cpp
+// has the out-of-line function. The body stands here because the exception data of StartSequence shows that the compiler knew that
+// this function cannot throw.
+inline void MoviePlayer::SetSequenceThreadPriority(std::int32_t aiPriority)
 {
     std::int32_t systemPriority;
     switch (aiPriority) {
@@ -58,4 +39,23 @@ void MoviePlayer::SetSequenceThreadPriority(std::int32_t aiPriority)
     }
     currentSequenceThreadPriority = aiPriority;
     SetThreadPriority(sequenceThreadHandle, systemPriority);
+}
+
+// Starts a thread that plays the films named in apString and waits until the first one is open.
+void MoviePlayer::StartSequence(const char* apString, bool abLetterBoxed, std::int32_t aiSequencePriority)
+{
+    const AutoMemContext memoryContext(kSequenceContext);
+    std::uint32_t        threadID;
+    sequenceThreadHandle = CreateThread(nullptr, 0, PlaySequenceThread, const_cast<char*>(apString), kCreateSuspended, &threadID);
+    Functioneaed40(threadID, g_sequenceThreadName);
+    letterBoxedSequence = abLetterBoxed;
+    if (aiSequencePriority == kDefaultPriority) {
+        SetSequenceThreadPriority(g_defaultSequencePriority20d3ca0);
+    } else {
+        SetSequenceThreadPriority(aiSequencePriority);
+    }
+    ResumeThread(sequenceThreadHandle);
+    // NOTE: the original clears the number here, although nothing reads it any more.
+    threadID = 0;
+    WaitForSingleObject(openBinkSemaphore.handle, kWaitForever);
 }

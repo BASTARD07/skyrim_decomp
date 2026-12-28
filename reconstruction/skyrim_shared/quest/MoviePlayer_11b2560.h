@@ -6,7 +6,7 @@
 // BSSemaphore, Movie, movieLoadingThreadHandle, sequenceThreadHandle, currentMovie, pausedMovie, threadLoadedMovie, useThreadLoadedMovie, threadLoadCallback, waitingForSequenceToEnd, stopSequence, letterBoxedSequence, loop, currentSequenceThreadPriority, openBinkSemaphore, binkOpenSignaled, streamingInstallComplete: CRASHLOGGER_PDB(59818@2026.10.24)
 // StartSequence, apString, abLetterBoxed, aiSequencePriority, SetSequenceThreadPriority, aiPriority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlaySequenceThread: CRASHLOGGER_PDB(59818@2026.10.24)
-// handle, kDefaultPriority, kSequenceContext, kCreateSuspended, kWaitForever, g_defaultSequencePriority20d3ca0, unk52, unk54, a_sequence, WaitForSingleObject, a_object, a_milliseconds: GUESS(low); WaitForSingleObject is the Windows API function
+// handle, g_sequenceThreadName, kDefaultPriority, kSequenceContext, kCreateSuspended, kWaitForever, g_defaultSequencePriority20d3ca0, unk52, unk54, a_sequence, WaitForSingleObject, a_object, a_milliseconds: GUESS(low); WaitForSingleObject is the Windows API function
 // AutoMemContext: from bscore/AutoMemContext.h; CreateThread, ResumeThread: from bscore/BSThread_ce40a0.h; Functioneaed40: from bssystem/FreeFunction_eaed40.h; labelled there
 // The merged MoviePlayer_11b2490.h has only two of the members.
 #pragma once
@@ -65,6 +65,7 @@ static_assert(offsetof(MoviePlayer, letterBoxedSequence) == 0x42, "MoviePlayer::
 static_assert(offsetof(MoviePlayer, openBinkSemaphore) == 0x48, "MoviePlayer::openBinkSemaphore offset");
 static_assert(sizeof(MoviePlayer) == 0x58, "MoviePlayer size");
 
+extern const char g_sequenceThreadName[];              // the name that the thread gets
 extern std::int32_t g_defaultSequencePriority20d3ca0;  // data at 0x20d3ca0, the value of a setting
 
 constexpr std::uint32_t kSequenceContext = 0x49;

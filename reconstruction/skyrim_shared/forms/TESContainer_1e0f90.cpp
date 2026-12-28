@@ -11,8 +11,8 @@
 void TESContainer::AddObjectsTo(BSTArray<ContainerObject*, BSScrapArrayAllocator>& a_objects)
 {
     for (std::uint32_t i = 0; i < numContainerObjects; ++i) {
-        // NOTE: original bug. This search for an entry with the same object tests i instead of j, so only a match ends it once
-        // the list is longer than i, and the entry is added in any case.
+        // NOTE: original bug. This search for an entry with the same object tests i instead of j, so once entered it never ends
+        // normally, not even at a match. For a list that starts empty it is never entered, and every entry is added.
         for (std::uint32_t j = 0; i < a_objects.QSize(); ++j) {
             if (containerObjects[i]->obj == a_objects[j]->obj) {
                 j = a_objects.QSize();
