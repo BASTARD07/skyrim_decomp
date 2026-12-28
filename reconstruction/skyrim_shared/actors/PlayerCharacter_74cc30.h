@@ -1,10 +1,12 @@
-// Source exposure: mixed (the pinned image listing; community headers; through the included headers, sibling sources named there).
+// Source exposure: mixed (the pinned image listing; community headers; through bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandle_2e7400.h, sibling sources named there).
 // Code origin: original reconstruction written from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, TESForm, TESWorldSpace, TESObjectREFR, PlayerCharacter, TESForm::formType, TESObjectREFR::location, TESObjectREFR::parentCell, TESObjectREFR::SetObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // TESForm::SetTemporary, TESObjectREFR::operator new, TESObjectREFR::operator delete: GUESS(low)
 // PlayerCharacter::SetMarker74cc30, PlayerCharacter::PlaceMarker74b720, TESWorldSpace::GetPersistentCell, GetReferenceHandle, CreateRefHandle17e640, g_markerBase31df270, markerHandle, unk938, kCellFormType, kWorldSpaceFormType, a_position, a_location, a_marker, a_data, a_flags, a_ref, a_out, unk000, unk08, unk1B, unk30, unk68: GUESS(low)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5E, Slot5F, Slot60, Slot61, Slot62, Slot63, Slot64, Slot65, Slot66, Slot67, Slot68, Slot69, Slot6A, Slot6B, Slot6C, Slot6D, Slot6E, Slot6F, Slot70, Slot71, Slot72, Slot73, Slot74, Slot75, Slot76, Slot77, Slot78, Slot79, Slot7A, Slot7B, Slot7C, Slot7D, Slot7E, Slot7F, Slot80, Slot81, Slot82, Slot83: GUESS(low); slot placeholders
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, get: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
 // cell, handle, marker, a_memory, a_object, a_rhs, a_size: GUESS(low)
 #pragma once
 

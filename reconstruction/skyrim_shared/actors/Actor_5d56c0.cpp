@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community headers; through the included headers, sibling sources named there).
 // Code origin: original reconstruction written from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x5d56c0 Actor::SendSwitchRaceComplete5d56c0
 // CI hash: 0x5d56c0 ?SendSwitchRaceComplete5d56c0@Actor@@QEAAXXZ
 // Adapted bodies: none

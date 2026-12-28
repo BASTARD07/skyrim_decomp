@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community headers; through the included headers, sibling sources named there).
+// Source exposure: mixed (the pinned image listing; community headers; through skyrim/magic/ActorMagicCaster_5bfdd0.h, sibling sources named there).
 // Code origin: original reconstruction written from the pinned image listing; SendSwitchRaceComplete follows SendSpellCast of the merged skyrim/magic/ActorMagicCaster_5bfdd0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESSwitchRaceCompleteEvent, TESSwitchRaceCompleteEvent::subject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, Actor::SendSwitchRaceComplete5d56c0, SendSwitchRaceComplete, switchRaceEventPending, unkC0, unk27BHigh, a_object: GUESS(low)
+// Actor: from skyrim/magic/ActorMagicCaster_5bfdd0.h, labelled there
+// BSTEventSource, GetScriptEventSourceHolder, ScriptEventSourceHolder, SendEvent: from skyrim/magic/ActorMagicCaster_5bfdd0.h, labelled there
+// Actor::SendSwitchRaceComplete5d56c0, SendSwitchRaceComplete, switchRaceEventPending, unkC0, unk27BHigh, a_object: GUESS(low)
 // TESObjectREFR_Events, holder, event, reference: GUESS(low)
 #pragma once
 
