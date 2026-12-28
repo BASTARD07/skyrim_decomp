@@ -65608,6 +65608,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objbb9f00` | `Functionbb9f00` (GUESS) | `sse-steam-1-7-104` / `0xbb9f00` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbb9f00.json` | matched | full | - |
 | `bshavok/BSLookAtModifier_bba060` | `Functionbba060` (GUESS) | `sse-steam-1-7-104` / `0xbba060` / 67 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbba060.json` | matched | full | - |
 | `unmapped/support/Objbba0b0` | `Functionbba0b0` (GUESS) | `sse-steam-1-7-104` / `0xbba0b0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbba0b0.json` | matched | full | - |
+| `bshavok/BSLookAtModifier_bba2e0` | `Functionbba2e0` (GUESS) | `sse-steam-1-7-104` / `0xbba2e0` / 2370 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xbba2e0.json` | matched | full | - |
 | `unmapped/wrappers/RouterCleanupDeallocators6` | `Functionbbace0` (GUESS) | `sse-steam-1-7-104` / `0xbbace0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xbbace0.json` | matched | full | - |
 | `bshavok/BSModifyOnceModifier_bbad60` | `Functionbbad60` (GUESS) | `sse-steam-1-7-104` / `0xbbad60` / 119 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xbbad60.json` | matched | full | - |
 | `bshavok/BSModifyOnceModifier_bbade0` | `Functionbbade0` (GUESS) | `sse-steam-1-7-104` / `0xbbade0` / 78 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xbbade0.json` | matched | full | - |
