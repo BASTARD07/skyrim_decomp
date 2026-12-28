@@ -4,6 +4,7 @@
 // Explosion, Explosion::Release3DRelatedData, Explosion::light, TESObjectREFR, TESObjectREFR::Release3DRelatedData, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESForm, NiAVObject, NiAVObject::AsNode, NiNode, NiPointLight, BSSoundHandle, ShadowSceneNode, TESObjectCELL, BSPortalGraph, bhkSimpleShapePhantom: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members the compared code uses
 // BSFadeNode::HasAddonMarkerFlag, NiNode::UpdateAddonNodeVisibility, BSSoundHandle::Stop, ShadowSceneNode::RemoveLight, TESObjectCELL::GetPortalGraph, TESObjectCELL::GetbhkWorld, BSPortalGraph::StageAlwaysRenderChildRemove, NiAVObject::MarkCollisionObjectsSyncOnUpdateRecursive: CRASHLOGGER_PDB(59818@2026.10.24); the names the merged units give these callees
 // Explosion::phantom, Explosion::soundHandleD8, Explosion::soundHandleE4, g_shadowSceneNode20d68b0, bhkWorld, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10 to Slot6A, Slot6C, Slot6D, Slot6E, Slot6F, Slot2A, unk04, unk08, unk20, unk68, unk98, unkC8, unkF8: GUESS(low)
+// Slot01, a_node, a_object, a_arg2, a_arg3, a_light, a_child, BSSoundHandle::soundID, BSSoundHandle::unk04, BSSoundHandle::state: GUESS(low)
 // AutoMemContext, NiRefObject, NiPointer: declared and labelled in the included bscore/AutoMemContext.h and gamebryo/nimain/NiPointer.h
 #pragma once
 
