@@ -11,8 +11,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_millisecon
 
 struct Entry42c840
 {
-    ~Entry42c840();  // callee at 0x42b220
-
     std::uint64_t unk00;  // 00
     void*         unk08;  // 08, the part the release call receives
 };
@@ -34,7 +32,4 @@ static_assert(offsetof(Pool42c840, freeIndex) == 0x3000, "freeIndex offset");
 
 void Functioneb1100(void* a_str);
 
-// nothrow: nothing in the accepted body, FreeFunction_42c840.cpp, can throw. It releases a string, which the accepted unit
-// Objeb1100.cpp has as a destructor, and puts the entry into the list of the free ones with atomic operations and Sleep.
-// The spelling is a guess: the original can be noexcept, throw() or __declspec(nothrow).
-__declspec(nothrow) void Function42c840(Pool42c840* a_this, Entry42c840* a_entry);
+void Function42c840(Pool42c840* a_this, Entry42c840* a_entry);

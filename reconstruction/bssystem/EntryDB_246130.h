@@ -10,8 +10,9 @@
 // EntryQueueLock, Acquire, state, EntryQueueList, EntryQueueBucket, EntryLink, EntryLink::next, QueuedEntry, TakeAll, Append, PopFront, a_first, a_end, a_entry, taken, first, end, lock, head, tail: GUESS(low)
 // EntryQueue, Merge, Advance, a_oldCount, a_newCount, left, index, target, buckets, current: GUESS(low)
 // EntryDBBase::ReleaseNextBucket: GUESS(low); the name follows EntryStore19ca40 and EntryBucketQueue_51f400
-// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, FailReleases, bucket, entry, table, queue, releaseQueue, argsPool, unk38, unkBeforePool, unkAfterPool: GUESS(low)
-// EntryTable, slots, FreeTable, a_table, DirectoryTable, destroyer, unk30: GUESS(low)
+// ResourceTraits, Database, EntryDirectory, Key, Traits, DB, FailQueuedLoads, FailReleases, bucket, entry, queue, releaseQueue, argsPool, unk38, unkBeforePool, unkAfterPool: GUESS(low)
+// EntryTable, slots, FreeTable, a_table, DirectoryTable, table, destroyer, unk30: GUESS(low)
+// OwnerMaps4297f0, MapDestroyer4297f0, ClearEach: from unmapped/support/OwnerMaps4297f0.h, labelled there
 // a_milliseconds, Slot01, Slot02, Slot03, MergeQueues, Flush, a_all: GUESS(low); CrashLogger puts 0x42d0c0 and 0x42d210 under BarrierProjectile, but both are in vtables of the databases
 #pragma once
 
@@ -22,7 +23,6 @@
 #include "../bscore/BSTSingletonSDM.h"
 #include "../unmapped/support/FreeFunction_20b8d0.h"
 #include "../unmapped/support/FreeFunction_245d60.h"
-#include "../unmapped/support/FreeFunction_42c840.h"
 #include "../unmapped/support/FreeFunction_50e210.h"
 #include "../unmapped/support/FreeFunction_51eea0.h"
 #include "../unmapped/support/FreeFunction_bc7860.h"
@@ -55,6 +55,8 @@ namespace BSResource
     template <class DBTraits>
     struct OpaqueLoadArgs
     {
+        ~OpaqueLoadArgs();  // callee at 0x42b220 for the head parts
+
         std::uint64_t unk00;  // 00
         std::uint64_t unk08;  // 08
     };
@@ -88,7 +90,7 @@ namespace LipSynchAnimDB
     };
 }
 
-// No compared function depends on the pool sizes and offsets of these two: they are read from the listing only.
+// Where the pools of these two lie is seen in the destructors 0x42ab00 and 0x42b680.
 namespace BSFaceGenDB
 {
     namespace FG
@@ -98,12 +100,12 @@ namespace BSFaceGenDB
         struct DBTraits
         {
             using Value = BSTSmartPointer<CoordData, BSTSmartPointerIntrusiveRefCount>;
-            using LoadArgs = Entry42c840;
-            using LoadArgsPool = Pool42c840;
+            using LoadArgs = BSResource::OpaqueLoadArgs<DBTraits>;
+            using LoadArgsPool = BSResource::OpaqueLoadArgsPool<DBTraits, 0x200>;
             static_assert(sizeof(LoadArgsPool) == 0x3008, "LoadArgsPool size");
             static constexpr std::uint32_t kReleaseQueues = 2;
 
-            static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { Function42c840(&a_pool, a_args); }
+            static void Release(LoadArgsPool& a_pool, LoadArgs* a_args) { a_pool.Release(a_args); }
         };
     }
 
@@ -420,7 +422,7 @@ namespace BSResource
 
     private:
         QueuedEntry** slots;     // 00
-        std::uint64_t unk08[3];  // 08, the counters and the lock word
+        std::uint64_t unk08[3];  // 08, guess: the counters and the lock word
     };
 
     struct FileID;

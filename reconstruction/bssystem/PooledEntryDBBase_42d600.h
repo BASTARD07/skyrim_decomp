@@ -6,7 +6,7 @@
 // Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: GUESS(low) STANDIN; one tag per instance, named by the address of its OpenStream
 // ctrl, done, old, state, locked, unlocked, args, result, current, expected, stream, name, slot, backoff, a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
 // OpenStream: from bssystem/EntryDBBase_152e60.h
-// BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, Entry, EntryDBBase, CASCtrl, userData, data, rootLocation, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked, ptr: from bssystem/EntryDBBase_20bd20.h
+// BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, data, rootLocation, kNone, kNotExist, kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked, ptr: from bssystem/EntryDBBase_20bd20.h
 // BSFixedString, value, TextureEntryHolder_fd6990: from bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
 #pragma once
@@ -135,6 +135,8 @@ namespace BSResource
                 ctrl = a_entry->CASCtrl(ctrl & ~EntryT::kUpdating, ctrl);
                 done = ctrl == old;
             } else {
+                // NOTE: original has no case for the other states, kStateNew and kStateChanging among them: with one of these the
+                // loop would not end. guess: an entry comes here only after BeginLoad has changed its state.
                 switch (state) {
                 case EntryT::kStateOpening:
                 case EntryT::kStateLoading:
@@ -149,7 +151,7 @@ namespace BSResource
                             argsPool.Free(args);
 
                             if (result != ErrorCode::kNone) {
-                                // An entry that could not be loaded counts as released; the next request starts anew.
+                                // An entry that could not be loaded counts as released; BeginLoad starts such an entry again.
                                 std::uint32_t current = a_entry->ctrl;
                                 std::uint32_t expected;
                                 do {
@@ -180,7 +182,7 @@ namespace BSResource
     }
 }
 
-// guess: the database of BSFaceGenDB::FG
+// guess: the database of the head parts
 struct Traits42ded0
 {
     using LoadArgs = BSResource::NamedLoadArgs;
@@ -188,7 +190,7 @@ struct Traits42ded0
     using LoadKind = BSResource::LoadsApart;
 };
 
-// guess: the database of BSFaceGenDB::TRI
+// guess: the database of the morphs of the head parts
 struct Traits42e280
 {
     using LoadArgs = BSResource::NamedLoadArgs;
@@ -198,7 +200,7 @@ struct Traits42e280
     static void Load(BSResource::StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, void*& a_data);  // callee at 0x427a20
 };
 
-// guess: the database of BGSDistantObjectBlock
+// guess: the database of the distant object blocks
 struct Traits508cc0
 {
     using LoadArgs = BSResource::BlockLoadArgs;
@@ -206,7 +208,7 @@ struct Traits508cc0
     using LoadKind = BSResource::LoadsApart;
 };
 
-// guess: BSTextureDB
+// guess: the texture database
 struct Traits509070
 {
     using LoadArgs = BSResource::NamedLoadArgs;
@@ -216,7 +218,7 @@ struct Traits509070
     static void Load(BSResource::StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, void*& a_data);  // callee at 0xfd5c30
 };
 
-// guess: the database of BGSTerrainChunk
+// guess: the database of the terrain chunks
 struct Traits5144f0
 {
     using LoadArgs = BSResource::BlockLoadArgs;
