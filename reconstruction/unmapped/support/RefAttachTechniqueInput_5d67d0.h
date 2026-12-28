@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
-// Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names; community declarations; compared function from the pinned image).
+// Code origin: original, from the pinned image listing; class name from the CrashLogger PDB; the bases and the attach input at 0x68 follow CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ModelReferenceEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReferenceEffect, SimpleAnimationGraphManagerHolder, AnimationGraphEventSink, AttachTechniqueInput, RefAttachTechniqueInput, Slot00, unk08, field08, field10, field18, unk1C, node, field88, field90, field98, fieldA0, unkA4, fieldA8, fieldB0, fieldB8, fieldC0, fieldC8, fieldD0, unkD4: GUESS(low)
+// ReferenceEffect, SimpleAnimationGraphManagerHolder, AttachTechniqueInput, RefAttachTechniqueInput: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AnimationGraphEventSink, Slot00, unk08, field08, field10, field18, unk1C, node, field88, field90, field98, fieldA0, unkA4, fieldA8, fieldB0, fieldB8, fieldC0, fieldC8, fieldD0, unkD4: GUESS(low)
 #pragma once
 
 #include <cstddef>
