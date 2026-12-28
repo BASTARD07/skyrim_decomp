@@ -27,7 +27,7 @@ bool GameFunctions::ModCrimeGold(const SCRIPT_PARAMETER* a_paramInfo, ScriptData
                         return true;
                     }
                 }
-                // Set by a test rather than from the comparison directly; only this form gives the original code.
+                // Any violent argument above zero makes this violent crime.
                 bool isViolent = false;
                 if (violent > 0) {
                     isViolent = true;

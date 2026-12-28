@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functionea4480, Slotea4480, unknown, kind, gap, mode, payload, red, green, blue, reserved, g_slotsea4480, Updateea4480: GUESS(low)
+// Functionea4480, Slotea4480, unknown, kind, gap, mode, payload, red, green, blue, reserved, g_slotsea4480, Updateea4480, ApplyPreset: GUESS(low)
 #pragma once
 
 struct Slotea4480 {

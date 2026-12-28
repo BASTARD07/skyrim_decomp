@@ -17,7 +17,7 @@ class Ownerb4f5a0
 public:
     void Functionb4f5a0(float a_value, void* a_out);  // compared: 0xb4f5a0
 
-    std::uint8_t pad00[0x60];
+    std::uint8_t unk00[0x60];
     Memberb4f5a0 member60;  // 60
 };
 

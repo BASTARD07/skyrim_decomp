@@ -9,15 +9,15 @@
 namespace
 {
     // Finds the binding for an input code; other codes have the default one.
-    inline const void* BindingFor762730(unsigned a_code)
+    inline const Binding762730* BindingFor762730(unsigned a_code)
     {
         switch (a_code) {
         case 0x105:
-            return g_bindings762730->first;
+            return &g_bindings762730->first;
         case 0x106:
-            return g_bindings762730->second;
+            return &g_bindings762730->second;
         case 0x107:
-            return g_bindings762730->third;
+            return &g_bindings762730->third;
         default:
             return Default762730();
         }

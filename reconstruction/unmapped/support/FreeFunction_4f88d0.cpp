@@ -14,7 +14,9 @@ bool ResizeArray_4f88d0(Array_4f88d0* a_array, std::uint32_t a_newSize)
     bool ok = true;
     if (a_newSize != 0) {
         if (a_newSize == a_array->size) {
-            ok = true;  // nothing to construct
+            // Nothing to construct. The flag is set again as in the merged ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp),
+            // the same function for items that are also destroyed; the compiled code there shows both assignments.
+            ok = true;
         } else if (a_newSize > a_array->capacity) {
             if (a_array->capacity == 0) {
                 ok = ArrayAlloc_ce0cd0(storage, a_newSize, sizeof(Element4f8890));

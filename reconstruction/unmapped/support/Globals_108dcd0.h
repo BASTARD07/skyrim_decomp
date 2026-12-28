@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkAvoidBox: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkAvoidBox::Func15_140DE6C30: CRASHLOGGER_PDB(59818@2026.10.24)
-// vslot_0_, vslot_1_, vslot_2_, vslot_3_, vslot_4_, vslot_5_, vslot_6_, vslot_7_, vslot_8_, vslot_9_, vslot_10_, vslot_11_, vslot_12_, vslot_13_, vslot_14_, vslot_15_, padding_8_: GUESS(low); placeholder name
+// vslot_0_, vslot_1_, vslot_2_, vslot_3_, vslot_4_, vslot_5_, vslot_6_, vslot_7_, vslot_8_, vslot_9_, vslot_10_, vslot_11_, vslot_12_, vslot_13_, vslot_14_, vslot_15_, unk008: GUESS(low); placeholder name
 // Globals: GUESS(low); placeholder name
 // s38, m_count, a_index: GUESS(low)
 #pragma once
@@ -34,7 +34,7 @@ public:
     // Calls the slot for every index.
     void Func15_140DE6C30();  // compared: 0x108dcd0
 
-    char padding_8_[304];  // 008
+    unsigned char unk008[0x130];  // 008
     int  m_count;          // 138
 };
 

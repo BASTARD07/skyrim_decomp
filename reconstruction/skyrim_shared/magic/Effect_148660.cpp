@@ -9,18 +9,13 @@ namespace {
 inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit) {
     return ((a_flags >> a_bit) & 1u) != 0;
 }
-
-// Calls a subobject that may be missing.
-inline void CallSubobject(EffectSubobject* a_subobject, EffectArg* a_arg) {
-    if (a_subobject) {
-        a_subobject->Callee(a_arg);
-    }
-}
 }  // namespace
 
 // Forwards to the subobject at offset 0x20 when bit 3 of the argument flags is clear.
 void Effect::Function148660(EffectArg* a_arg) {
     if (!HasFlagBit(a_arg->flags, 3)) {
-        CallSubobject(&subobject, a_arg);
+        if (auto* sub = &subobject) {
+            sub->Callee(a_arg);
+        }
     }
 }

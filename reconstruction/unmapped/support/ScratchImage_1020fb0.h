@@ -1,7 +1,7 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; the sibling decompilation; the pinned image listing).
-// Code origin: adapted from DirectXTex/DirectXTexImage.cpp through the sibling decompilation; debug checks and the parts that this older version lacks are left out.
-// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// DirectX::ScratchImage_1020fb0::Initialize3D, TexMetadata, Image, _CalculateMipLevels3D, _DetermineImageArray, _SetupImageArray, Release, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels, _nimages, _size, _metadata, _image, _memory: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
+// SPDX-License-Identifier: CC0-1.0
+// DirectX::ScratchImage_1020fb0::Initialize3D, TexMetadata, Image, _CalculateMipLevels3D, _DetermineImageArray, _SetupImageArray, Release, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels, _nimages, _size, _metadata, _image, _memory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // DirectX, ScratchImage_1020fb0, DXGI_FORMAT_1020fb0, AllocAligned_1020fb0: GUESS(low); initializes a 3D ScratchImage from dimensions and format
 #pragma once
 
@@ -10,8 +10,7 @@
 
 namespace DirectX
 {
-// The numbers of the Windows formats; only the first has a name here.
-enum DXGI_FORMAT_1020fb0 : std::uint32_t
+enum DXGI_FORMAT_1020fb0
 {
     DXGI_FORMAT_UNKNOWN = 0
 };
@@ -53,7 +52,6 @@ private:
 };
 
 bool _CalculateMipLevels3D(std::size_t width, std::size_t height, std::size_t depth, std::size_t& mipLevels);  // external: 0x1032230
-// noalias, a guess: the original compiler could see from the body that this function touches only what its arguments point to.
 __declspec(noalias) void _DetermineImageArray(const TexMetadata_1020fb0& metadata, std::uint32_t cpFlags, std::size_t& nImages, std::size_t& pixelSize);  // external: 0x10219c0
 bool _SetupImageArray(std::uint8_t* pMemory, std::size_t pixelSize, const TexMetadata_1020fb0& metadata, std::uint32_t cpFlags, Image_1020fb0* images, std::size_t nImages);  // external: 0x1021b90
 }

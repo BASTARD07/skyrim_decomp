@@ -53,19 +53,19 @@ void BGSSaveGameBuffer::SaveBlock16()
     SaveBytes(&block, sizeof(block));
 }
 
-// GetActor: the target returns a null pointer.
+// GetActor: a plain save buffer belongs to no actor.
 Actor* BGSSaveGameBuffer::GetActor()
 {
     return nullptr;
 }
 
-// GetForm: the target returns a null pointer.
+// GetForm: a plain save buffer belongs to no form.
 TESForm* BGSSaveGameBuffer::GetForm()
 {
     return nullptr;
 }
 
-// GetReference: the target returns a null pointer.
+// GetReference: a plain save buffer belongs to no reference.
 TESObjectREFR* BGSSaveGameBuffer::GetReference()
 {
     return nullptr;
@@ -95,7 +95,7 @@ void BGSSaveGameBuffer::sub_1405A06B0(SaveList* a_list)
     if (a_list->map)
     {
         SaveData3(a_list->map, 0);
-        SaveDataEndian(a_list->field8, 4, 4, 0);
+        SaveValue(a_list->field8);
 
         std::uint32_t count = a_list->map->count;
         SaveVariable(count);

@@ -132,7 +132,7 @@ struct SaveMap
 struct SaveList
 {
     SaveMap* map;         // 00
-    std::uint8_t field8[4];  // 08
+    std::uint32_t field8;  // 08
 };
 
 // Value holder reached through SaveSource::field48.

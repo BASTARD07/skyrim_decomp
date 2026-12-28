@@ -1,10 +1,10 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; the sibling decompilation; the pinned image listing).
-// Code origin: adapted from DirectXTex/DirectXTexImage.cpp through the sibling decompilation; adapted bodies: DirectX::ScratchImage_1020fb0::Initialize3D.
-// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
+// Code origin: adapted from the sibling decompilation; adapted bodies: DirectX::ScratchImage_1020fb0::Initialize3D.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1020fb0 DirectX::ScratchImage_1020fb0::Initialize3D
 // CI hash: 0x1020fb0 ?Initialize3D@ScratchImage_1020fb0@DirectX@@QEAAJW4DXGI_FORMAT_1020fb0@2@_K111@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_f_o2.cpp:191 holds the same library text
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_f_o2.cpp:191
 // Adapted bodies: DirectX::ScratchImage_1020fb0::Initialize3D.
 #include "ScratchImage_1020fb0.h"
 

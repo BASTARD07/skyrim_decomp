@@ -12,7 +12,8 @@ bool Resize_4c0f60(Array4c0f60* a_array, std::uint32_t a_newSize)
     bool ok = true;
     if (a_newSize != 0) {
         if (a_newSize == a_array->size) {
-            ok = true;  // nothing to construct
+            // Set again: the same function for an array of reference pointers, 0x4c1030, shows both assignments.
+            ok = true;
         } else if (a_newSize > a_array->capacity) {
             if (a_array->capacity == 0) {
                 ok = ArrayAllocate_ce0cd0(a_array, a_newSize, sizeof(Entry4c0f60));

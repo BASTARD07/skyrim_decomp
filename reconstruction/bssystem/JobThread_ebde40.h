@@ -2,7 +2,7 @@
 // Code origin: original; declarations and layouts written from the pinned image listing, names also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // BSJobs, BSJobs::JobThread, BSJobs::JobThread::FindStealableJob, BSJobs::JobThread::ThreadProc: CRASHLOGGER_PDB(59818@2026.10.24)
-// JobRecord, JobSlot, priorityLimit, jobType, priority, record, slots, kSlotCount, unk00, unk08, unk14, unk18, unk1C, unk68, unk000, unkA60, a_record: GUESS(low)
+// JobRecord, JobSlot, priorityLimit, jobType, priority, record, slots, kSlotCount, unk00, unk08, unk14, unk18, unk1C, unk68, unk000, unkA60, a_record, GetSlot, a_index: GUESS(low)
 // JobEvent, handle, waitEvent, stopping, ProcessJobs, a_stage: GUESS(low)
 #pragma once
 
@@ -46,6 +46,9 @@ namespace BSJobs
     {
     public:
         JobSlot* FindStealableJob(const JobRecord* a_record);  // compared: 0xebde40
+
+        // Returns the job slot of the given number.
+        JobSlot* GetSlot(std::uint8_t a_index) const { return &slots[a_index]; }
 
         std::uint32_t ThreadProc();              // compared: 0xebab10
         void ProcessJobs(std::int32_t a_stage);  // callee at 0xebc4b0, declared only

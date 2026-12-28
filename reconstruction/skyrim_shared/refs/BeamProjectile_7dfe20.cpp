@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7dfe20 BeamProjectile::BeamProjectile
-// CI hash: 0x7dfe20 ??0BeamProjectile@@QEAA@PEBVBGSProjectile@@@Z
 // Adapted bodies: none
 #include "BeamProjectile_7dfe20.h"
 

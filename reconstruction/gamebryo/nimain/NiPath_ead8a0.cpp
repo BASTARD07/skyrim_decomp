@@ -7,8 +7,6 @@
 
 extern "C" __declspec(dllimport) char* __cdecl _getcwd(char* a_buffer, int a_size);
 
-// ImportPointerStandIn: GUESS(low) STANDIN; a no-argument import returning a pointer.
-
 // Writes the current directory into the buffer; tells whether that worked.
 bool NiPath::GetCurrentWorkingDirectory(char* a_path, std::size_t a_size)
 {

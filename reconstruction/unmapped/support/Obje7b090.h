@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obje7b090, Obje7b090::Functione7b090, Callee15a97f8, Member0_e7b090, Calleeea4bd0, Member1_e7b090, Calleeea4bb0, Member2_e7b090, Calleeea4bc0, Obje7b090::unk00, Obje7b090::unk04, Obje7b090::unk08, Obje7b090::unk0C, Obje7b090::unk0D, Obje7b090::unk0E, Obje7b090::unk10, Obje7b090::unk18, Obje7b090::unk1C, Obje7b090::unk1D, Obje7b090::unk1E, Obje7b090::unk20, Obje7b090::unk28, Obje7b090::unk29, Obje7b090::unk2A, Obje7b090::unk2C, Obje7b090::unk30, Obje7b090::unk38, Obje7b090::unk40, Obje7b090::unk48, Obje7b090::unk4C: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
-// unk4D: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -53,5 +52,4 @@ public:
     std::uint64_t unk40;  // 40
     std::uint32_t unk48;  // 48
     std::uint8_t unk4C;  // 4C
-    std::uint8_t unk4D[0x78 - 0x4D];  // 4D
 };

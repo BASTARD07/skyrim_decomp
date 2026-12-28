@@ -6,39 +6,44 @@
 // Adapted bodies: none.
 #include "FreeFunction_ea4480.h"
 
-// Select mode nine and apply the color preset for each slot before updating it.
+// Selects mode nine and the color preset for the kind of the slot, then updates the slot.
+static void ApplyPreset(Slotea4480* a_slot)
+{
+    if (a_slot) {
+        a_slot->mode = 9;
+        switch (a_slot->kind) {
+        case 0:
+            Updateea4480(a_slot);
+            return;
+        case 1:
+            a_slot->red = 0;
+            a_slot->green = 0;
+            a_slot->blue = 64;
+            break;
+        case 2:
+            a_slot->red = 64;
+            a_slot->green = 0;
+            a_slot->blue = 0;
+            break;
+        case 3:
+            a_slot->red = 0;
+            a_slot->green = 64;
+            a_slot->blue = 0;
+            break;
+        case 4:
+            a_slot->red = 32;
+            a_slot->green = 0;
+            a_slot->blue = 32;
+            break;
+        }
+        Updateea4480(a_slot);
+    }
+}
+
+// Applies the color presets to the four slots.
 void Functionea4480()
 {
     for (int i = 0; i < 4; ++i) {
-        Slotea4480* current = &g_slotsea4480[i];
-        if (current) {
-            current->mode = 9;
-            switch (current->kind) {
-            case 0:
-                Updateea4480(current);
-                continue;
-            case 1:
-                current->red = 0;
-                current->green = 0;
-                current->blue = 64;
-                break;
-            case 2:
-                current->red = 64;
-                current->green = 0;
-                current->blue = 0;
-                break;
-            case 3:
-                current->red = 0;
-                current->green = 64;
-                current->blue = 0;
-                break;
-            case 4:
-                current->red = 32;
-                current->green = 0;
-                current->blue = 32;
-                break;
-            }
-            Updateea4480(current);
-        }
+        ApplyPreset(&g_slotsea4480[i]);
     }
 }
