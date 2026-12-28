@@ -10,7 +10,6 @@
 
 #include "TESObjectCELL_2db380.h"
 
-// Keeps the loaded references in groups by the kind of their base form.
 // Declared with the one member called here.
 class BGSLoadedReferenceCollection
 {

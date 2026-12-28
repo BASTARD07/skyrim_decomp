@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter_7597d0: EXE_RTTI STANDIN; PlayerCharacter with only the table of stolen values
 // TESFaction, StolenItemValueStruct, unwitnessed, witnessed, stolenItemValueMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_crc, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
+// StolenItemValueMap, unk00, table, StolenItemValueTraits, StolenItemValueTable, Find, SetAt, AddUnwitnessedStolenValue, AddWitnessedStolenValue, a_owner, a_amount, a_crc, a_key, a_value, hash, entry, noPrevious, unk000: GUESS(low)
 // GetUnwitnessedStolenValue, GetWitnessedStolenValue, SetUnwitnessedStolenValue, SetWitnessedStolenValue, stolen: GUESS(low)
-// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, Key, Value, pNext, pTable, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
+// BSTScatterTable, ScatterTableEntry, ScatterTableHeapStorage, ScatterTableCRCHash, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, Key, Value, pNext, pTable, pSentinel, kStorage, uiSize, HashOf, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -70,6 +70,14 @@ public:
 };
 static_assert(sizeof(StolenItemValueTable) == 0x28, "StolenItemValueTable size");
 
+// The map of stolen values: eight bytes of unknown use, then the table.
+struct StolenItemValueMap
+{
+    std::uint64_t        unk00;  // 00
+    StolenItemValueTable table;  // 08
+};
+static_assert(sizeof(StolenItemValueMap) == 0x30, "StolenItemValueMap size");
+
 class PlayerCharacter_7597d0
 {
 public:
@@ -82,7 +90,7 @@ public:
         if (a_owner) {
             StolenItemValueStruct stolen;
             stolen.unwitnessed = 0;
-            stolenItemValueMap.Find(a_owner, stolen);
+            stolenItemValueMap.table.Find(a_owner, stolen);
             return stolen.unwitnessed;
         }
         return 0;
@@ -94,7 +102,7 @@ public:
         if (a_owner) {
             StolenItemValueStruct stolen;
             stolen.witnessed = 0;
-            stolenItemValueMap.Find(a_owner, stolen);
+            stolenItemValueMap.table.Find(a_owner, stolen);
             return stolen.witnessed;
         }
         return 0;
@@ -106,9 +114,9 @@ public:
         if (a_owner) {
             StolenItemValueStruct stolen;
             stolen.witnessed = 0;
-            stolenItemValueMap.Find(a_owner, stolen);
+            stolenItemValueMap.table.Find(a_owner, stolen);
             stolen.unwitnessed = a_value;
-            stolenItemValueMap.SetAt(a_owner, stolen);
+            stolenItemValueMap.table.SetAt(a_owner, stolen);
         }
     }
 
@@ -118,14 +126,13 @@ public:
         if (a_owner) {
             StolenItemValueStruct stolen;
             stolen.unwitnessed = 0;
-            stolenItemValueMap.Find(a_owner, stolen);
+            stolenItemValueMap.table.Find(a_owner, stolen);
             stolen.witnessed = a_value;
-            stolenItemValueMap.SetAt(a_owner, stolen);
+            stolenItemValueMap.table.SetAt(a_owner, stolen);
         }
     }
 
-    // The map begins at 420, as in the merged header of 0x759680; the table class used here leaves out its first eight bytes.
-    std::uint8_t         unk000[0x428];       // 000
-    StolenItemValueTable stolenItemValueMap;  // 428
+    std::uint8_t       unk000[0x420];       // 000
+    StolenItemValueMap stolenItemValueMap;  // 420
 };
-static_assert(offsetof(PlayerCharacter_7597d0, stolenItemValueMap) == 0x428, "PlayerCharacter_7597d0::stolenItemValueMap offset");
+static_assert(offsetof(PlayerCharacter_7597d0, stolenItemValueMap) == 0x420, "PlayerCharacter_7597d0::stolenItemValueMap offset");
