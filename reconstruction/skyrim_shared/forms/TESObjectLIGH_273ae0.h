@@ -11,6 +11,15 @@
 // OBJ_LIGH::Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk10C, unk124: GUESS(low); the community header treats them as padding
 // kDATA, kDEST, kDSTD, kEDID, kFNAM, kFULL, kICON, kLNAM, kMICO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kSNAM, kVMAD, kLightForm, kDefaultFOV, chunkID, soundID, lensFlareID, size, swapData, buffer, context, editorID: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
+// TESBoundAnimObject: from skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// BGSDestructibleObjectForm, LoadDestructibleChunk, LoadFullNameChunk, ReadTextureData, TESFullName, TESTexture: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// BGSMessageIcon, LoadMessageIconChunk, LoadSubrecord, LoadTextureSwaps, TESIcon, TESModel, TESModelTextureSwap, TESValueForm, TESWeightForm: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
+
 #pragma once
 
 #include <cstddef>

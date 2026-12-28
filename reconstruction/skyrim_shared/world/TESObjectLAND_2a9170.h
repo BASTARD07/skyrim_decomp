@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image's run-time type information; sibling source; merged units; the pinned image listing).
+// Source exposure: mixed (sibling source; community declarations; CrashLogger PDB names; class names from the image's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, gamebryo/nimain/NiPointer.h, bssystem/BSQueuedResourceCollectionBase_fc8310.h, unmapped/support/ScrapBuffer_637750.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/world/LoadedLandData_2b4ad0.h, skyrim_shared/world/TESObjectCELL_2c5ec0.h; the pinned image listing).
 // Code origin: the loader follows the cited sibling source and the pinned image listing; the declarations follow the community headers and the merged units named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectLAND::Load, from fallout_shared/tesland_od_variant_decl_variant.cpp:2301 (CC0-1.0)
@@ -7,16 +7,8 @@
 // TESObjectLAND::Load, AllocateLoadedData: CRASHLOGGER_PDB(59818@2026.10.24)
 // OBJ_LAND, flags, data, parentCell, queuedTextures, loadedData, GetSaveParentCell, AddCompileIndex, a_mod, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessMPCD, IsDataLoaded, SetDataLoaded, SetLoading: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Refresh: GUESS(low); as in the merged TESObjectLAND_2ac140.h
-// Function2b6f70, Function2aaf70: GUESS(low); as in the merged TESLandTexture_2b6f70.h and unmapped/support/Obj2aaf70.h
-// LookupFormByID: GUESS(low); as in the merged skyrim_shared/forms/TESObjectWEAP_28b110.h, which declares it and AddCompileIndex as free functions too
-// TESObjectLANDLoadReplace_tls_0x5d9, TESObjectLANDLoadReplaced_tls_0x5da: GUESS(low); as in the merged unmapped/support/TESObjectLAND_2b2a80.h
-// kHasHeights, kHasColors, kLoading, kDataLoaded, kMoppLoaded: GUESS(low); bits 0, 1, 3, 10 and 11, named after what the loader does with them
-// kLandForm, kQuadrants, kQuadrantSide, kQuadrantPoints, kLandSide, kLandPoints, kLastLayer, unk2C: GUESS(low)
-// LandHeightRecord, offset, deltas, LandColor, r, g, b, LandTextureRecord, LandOpacityRecord, Swap, formID, quadrant, unk5, layer, position, unk2, opacity: GUESS(low); what the subrecords hold
-// a_file, a_formID, a_priority, a_data, a_size, a_code, a_quad, a_vertex, a_layer, a_alpha, a_set: GUESS(low)
-// kATXT, kBTXT, kDATA, kMPCD, kVCLR, kVHGT, kVNML, kVTXT: GUESS(low); named after the four letters they hold
-// context, moppContext, i, j, k, lastLayer, lastQuadrant, replace, loadData, error, wasLoaded, size, buffer, record, last, heights, base, column, row, index, height, normals, colors, texture, records, count: GUESS(low); locals
+// Refresh, Function2b6f70, Function2aaf70, LookupFormByID, TESObjectLANDLoadReplace_tls_0x5d9, TESObjectLANDLoadReplaced_tls_0x5da: GUESS(low); as in the merged TESObjectLAND_2ac140.h, TESLandTexture_2b6f70.h, Obj2aaf70.h, TESObjectWEAP_28b110.h and TESObjectLAND_2b2a80.h
+// kHasHeights, kHasColors, kLoading, kDataLoaded, kMoppLoaded, kLandForm, kQuadrants, kQuadrantSide, kQuadrantPoints, kLandSide, kLandPoints, kLastLayer, unk2C, LandHeightRecord, offset, deltas, LandColor, r, g, b, LandTextureRecord, LandOpacityRecord, Swap, formID, quadrant, unk5, layer, position, unk2, opacity, a_file, a_formID, a_priority, a_data, a_size, a_code, a_quad, a_vertex, a_layer, a_alpha, a_set, kATXT, kBTXT, kDATA, kMPCD, kVCLR, kVHGT, kVNML, kVTXT, context, moppContext, i, j, k, lastLayer, lastQuadrant, replace, loadData, error, wasLoaded, size, buffer, record, last, heights, base, column, row, index, height, normals, colors, texture, records, count: GUESS(low); the flags are named after what the loader does with them, the records after what the subrecords hold
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
 // ByteOrder: from bscore/ByteOrder.h, labelled there
@@ -27,7 +19,6 @@
 // TESForm, PrepareLoad, SetInitialized: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // LoadedLandData, LandNormal, NiPoint2, x, y, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext: from skyrim_shared/world/LoadedLandData_2b4ad0.h, labelled there
 // TESObjectCELL, GetLoadingTempData: from skyrim_shared/world/TESObjectCELL_2c5ec0.h, labelled there
-// Every other name comes from an included header and is labelled there.
 // TESObjectLAND is declared again: the merged headers of the class stand on form bases with fewer virtual functions or keep only the members they read, and none has the loader.
 #pragma once
 
@@ -94,6 +85,7 @@ static_assert(sizeof(LandColor) == 0x3, "LandColor size");
 // The texture of a quadrant or of one of its layers.
 struct LandTextureRecord
 {
+    // Turns the bytes of the form ID and of the layer around, for a file in big-endian order.
     void Swap()
     {
         ByteOrder::Swap(formID);
@@ -110,6 +102,7 @@ static_assert(sizeof(LandTextureRecord) == 0x8, "LandTextureRecord size");
 // How strong a layer shows at one point.
 struct LandOpacityRecord
 {
+    // Turns the bytes of the position and of the opacity around, for a file in big-endian order.
     void Swap()
     {
         ByteOrder::Swap(position);
@@ -155,9 +148,12 @@ public:
     void Function2aaf70(std::uint8_t a_quad, std::uint16_t a_vertex, std::uint16_t a_layer, float a_alpha);            // callee at 0x2aaf70
     void Refresh();                                                                                                    // callee at 0x2aafe0
 
+    // Whether the land is marked as loaded.
     bool IsDataLoaded() const { return (data.flags & kDataLoaded) != 0; }
 
+    // Marks the land as loaded, or takes the mark away.
     void SetDataLoaded(bool a_set) { a_set ? data.flags |= kDataLoaded : data.flags &= ~kDataLoaded; }
+    // Marks the land as being loaded, or takes the mark away.
     void SetLoading(bool a_set) { a_set ? data.flags |= kLoading : data.flags &= ~kLoading; }
 
     OBJ_LAND              data;            // 28

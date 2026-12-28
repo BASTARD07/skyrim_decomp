@@ -1,6 +1,6 @@
 // Source exposure: mixed (sibling source; community declarations; the executable's run-time type information; merged units of this project: the included headers; the pinned image listing; the headers named in TESObjectLIGH_273ae0.h, labelled there).
 // Code origin: the subrecords, their order and the work after the light data adapted from the cited sibling function; classes, offsets and the subrecords this game adds are written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x273ae0 TESObjectLIGH::Load
 // CI hash: 0x273ae0 ?Load@TESObjectLIGH@@UEAA_NPEAVTESFile@@@Z
