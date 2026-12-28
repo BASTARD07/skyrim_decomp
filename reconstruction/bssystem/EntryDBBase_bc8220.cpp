@@ -6,6 +6,6 @@
 // 0xbc8220 BSResource::EntryDBBase<Traits5471e0>::LoadEntry
 // CI hash: 0xbc8220 ?LoadEntry@?$EntryDBBase@UTraits5471e0@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits5471e0@@@2@PEBDAEBU?$LoadArgs@UTraits5471e0@@@2@J@Z
 // Adapted bodies: none in this file; see EntryDBBase_20bd20.h.
-#include "EntryDBBase_20bed0.h"
+#include "EntryDBBase_bc8220.h"
 
 template BSResource::ErrorCode BSResource::EntryDBBase<Traits5471e0>::LoadEntry(BSResource::Entry<Traits5471e0>*, const char*, const BSResource::LoadArgs<Traits5471e0>&, long);
