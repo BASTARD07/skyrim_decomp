@@ -1,10 +1,10 @@
-// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h and ScatterTableTraits_63def0.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names, community headers and locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the table is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyTable_63c320::TryInsert from BSTScatterTable<Traits>::TrySetAt in bscore/BSTScatterTable.h
-// Key_63def0, ScatterTableTraits_63def0, KeyType, ValueType, NoOpPreviousValueFunctor: from the included headers, labelled there
-// KeyTable_63c320, SetAt, TryInsert, FirstPair: GUESS(low)
-// KeysEqual, arKey, arValue, arPreviousValue, auiHash, arLeft, arRight: named after the template in BSTScatterTable.h, labelled there
+// Key_63def0, ScatterTableTraits_63def0, KeyType, ValueType, EntryType, HashPolicy, unk00, unk04, unk08: from unmapped/support/ScatterTableTraits_63def0.h, labelled there
+// BSTScatterTable, NoOpPreviousValueFunctor, KeysEqual, Construct, GetNewEntry, HashOf, Generate, GetKey, Rehash, kStorage, pTable, pNext, pSentinel, uiSize, uiFree: from bscore/BSTScatterTable.h, labelled there
+// KeyTable_63c320, SetAt, TryInsert, FirstPair, arKey, arValue, arPreviousValue, auiHash, arLeft, arRight, pEntries, pEntry, pFree, pIdeal, pIter, uiHash, uiIdeal: GUESS(low)
 #pragma once
 
 #include "ScatterTableTraits_63def0.h"
