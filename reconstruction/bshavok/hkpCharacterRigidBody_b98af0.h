@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB layouts and names; through bshavok/hkArrayResize.h and bshavok/hkBool.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB layouts and names; through bshavok/hkArrayResize.h and bshavok/hkBool.h, the sources named there; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCharacterRigidBody_b98af0, hkpAgentNnEntry_b98af0, hkpCollidable_b98af0, hkpRigidBody_b98af0, hkpSimpleContactConstraintAtom_b98af0, hkpSimpleContactConstraintData_b98af0, hkpSimpleConstraintContactMgr_b98af0, hkpConstraintInstance_b98af0, hkpModifierConstraintAtom_b98af0, hkpContactMgr_b98af0, hkLifoAllocator_b98af0, hkStepInfo_b98af0, hkContactPoint_b98af0, hkVector4_b98af0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views with only the members the function uses
