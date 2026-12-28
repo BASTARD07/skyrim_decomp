@@ -1,17 +1,18 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_152e60.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers and CrashLogger PDB names, none taken).
-// Code origin: LoadArgsPool::Free is adapted, see Adapted bodies; the rest is an original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bssystem/EntryDBBase_fd4ce0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers, names of the 2013 linker map and CrashLogger PDB names, none taken here).
+// Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsWithFlags, LoadsApart, LoadKind, argsPool, EntryT: GUESS(low) STANDIN
-// NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, LoadArgs, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
-// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: GUESS(low) STANDIN; one tag per instance, named by the address of its OpenStream
-// ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, name, slot, backoff, a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
-// OpenStream: from bssystem/EntryDBBase_152e60.h
-// BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, Entry, EntryDBBase, CASCtrl, userData, flags, data, rootLocation: from bssystem/EntryDBBase_20bd20.h
-// BSFixedString, value: from bscore/BSFixedString.h; TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
-// Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
+// TryExchange, T, a_target, a_value, a_previous, held, stored: GUESS(low) STANDIN
+// PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT: GUESS(low) STANDIN
+// NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
+// ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low)
+// BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, ReleaseQueueCount, value, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked: from bssystem/EntryDBBase_20bd20.h, labelled there
+// BSFixedString, name: from bscore/BSFixedString.h and EntryDBBase_20bd20.h; TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
+// Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: from bssystem/EntryDBBase_152e60.h, labelled there
+// Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0); TryExchange follows BSResource::TryExchange of bssystem/EntryDBBase_20bd20.h, with a plain pointer for the new object; LoadEntry follows EntryDBBase::LoadEntry of bssystem/EntryDBBase_20bed0.h, with the request by pointer, the share of the stream counted by hand and a second kind of loading.
 #pragma once
 
-#include "EntryDBBase_152e60.h"
+#include "EntryDBBase_20bed0.h"
+#include "EntryDBBase_fd4ce0.h"
 #include "../bscore/BSFixedString.h"
 #include "../bsshader/TextureQueue_fd6990.h"
 
@@ -21,6 +22,29 @@
 
 namespace BSResource
 {
+    // TryExchange for a new object the caller counts by hand. a_value is a reference because it is read again after the exchange.
+    // noinline: the image calls it out of line at 0x151e20.
+    template <class T>
+    __declspec(noinline) bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
+    {
+        T* const held = a_target.ptr;
+        // volatile: operand of _InterlockedCompareExchangePointer, the pointer is shared between threads.
+        a_previous = static_cast<T*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&a_target.ptr), a_value, held));
+        if (a_previous.ptr == held) {
+            T* const stored = a_value;
+            if (held != stored) {
+                if (stored) {
+                    stored->IncRef();
+                }
+                if (held && held->DecRef() == 0) {
+                    delete held;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
     // A request to load a file.
     struct NamedLoadArgs
     {
@@ -41,14 +65,14 @@ namespace BSResource
     static_assert(sizeof(BlockLoadArgs) == 0x28, "BlockLoadArgs size");
 
     // The load requests of a database and the list of the free ones.
-    template <class LoadArgs, std::uint32_t Count>
+    template <class Args, std::uint32_t Count>
     struct LoadArgsPool
     {
         // Gives a request back; one from elsewhere is left alone.
-        void Free(LoadArgs* a_args)
+        void Free(Args* a_args)
         {
             if (a_args >= entries && a_args < &entries[Count]) {
-                a_args->~LoadArgs();
+                a_args->~Args();
 
                 SpinBackoff backoff;
                 // atomic index increment into the free list
@@ -62,35 +86,47 @@ namespace BSResource
             }
         }
 
-        LoadArgs entries[Count];
+        Args entries[Count];
         // volatile: operand of _InterlockedCompareExchangePointer, raced by other threads
         void* volatile freeList[Count];
         // volatile: operand of _InterlockedExchangeAdd, raced by other threads
         volatile long freeIndex;
     };
 
-    // How a database loads a resource: straight into the entry, into the entry together with its flags, or by itself first and then into the entry.
+    // How many load requests a database has at hand: 0x200, unless its tag says otherwise.
+    template <class Traits>
+    struct LoadArgsCount
+    {
+        static constexpr std::uint32_t value = 0x200;
+    };
+
+    // How a database loads a resource: straight into the entry, or by itself first and then into the entry.
     struct LoadsIntoEntry { };
-    struct LoadsWithFlags { };
     struct LoadsApart { };
+
+    // The way a database loads: straight into the entry, unless its tag says otherwise.
+    template <class Traits>
+    struct LoadKind
+    {
+        using type = LoadsIntoEntry;
+    };
 
     // A database together with its load requests.
     template <class Traits>
     struct PooledEntryDBBase : public EntryDBBase<Traits>
     {
         using EntryT = Entry<Traits>;
-        using LoadArgs = typename Traits::LoadArgs;
 
         // Carries out the step the entry's control word asks for.
         void ProcessStatus(EntryT* a_entry);
 
-        // Loads an entry, from the file a_path or from the stream that is open already.
-        ErrorCode LoadEntry(EntryT* a_entry, const char* a_path, LoadArgs* a_args, std::uint32_t a_state)
+        // Loads an entry, from the file a_name or from the stream that is open already.
+        ErrorCode LoadEntry(EntryT* a_entry, const char* a_name, LoadArgs<Traits>* a_args, std::uint32_t a_state)
         {
             ErrorCode result = ErrorCode::kNotExist;
             StreamPtr stream;
             if (a_state == EntryT::kStateOpening) {
-                result = this->OpenStream(a_entry, a_path, this->rootLocation, stream);
+                result = this->OpenStream(a_entry, a_name, this->rootLocation, stream);
             } else {
                 Stream* const current = a_entry->stream.ptr;
                 if (current) {
@@ -101,31 +137,27 @@ namespace BSResource
                     delete current;
                 }
             }
-
             if (stream) {
-                BSFixedString name;
-                if (!a_path && stream.ptr->DoGetName(name)) {
-                    a_path = name.value;
+                BSFixedString streamName;
+                if (!a_name && stream->DoGetName(streamName)) {
+                    a_name = streamName.value;
                 }
-                Load(stream, a_path, a_args, a_entry, typename Traits::LoadKind());
+                Load(stream, a_name, a_args, a_entry, typename LoadKind<Traits>::type());
                 result = ErrorCode::kNone;
             }
             return result;
         }
 
-        void Load(StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, EntryT* a_entry, LoadsIntoEntry)
+        // Makes the resource of the entry, with the function of the database.
+        void Load(StreamPtr& a_stream, const char* a_name, LoadArgs<Traits>* a_args, EntryT* a_entry, LoadsIntoEntry)
         {
-            Traits::Load(a_stream, a_path, a_args, a_entry->data);
+            Traits::CreateResource(a_stream, a_name, *a_args, *a_entry);
         }
 
-        void Load(StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, EntryT* a_entry, LoadsWithFlags)
-        {
-            Traits::Load(a_stream, a_path, a_args, a_entry->data, a_entry->flags);
-        }
+        // Loads the resource by itself and puts it into the entry.
+        void Load(StreamPtr& a_stream, const char* a_name, LoadArgs<Traits>* a_args, EntryT* a_entry, LoadsApart);  // callees at 0x42c0e0, 0x507880 and 0x513320
 
-        void Load(StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, EntryT* a_entry, LoadsApart);  // callees at 0x42c0e0, 0x507880 and 0x513320
-
-        typename Traits::LoadArgsPool argsPool;
+        LoadArgsPool<LoadArgs<Traits>, LoadArgsCount<Traits>::value> argsPool;
     };
 
     template <class Traits>
@@ -140,6 +172,8 @@ namespace BSResource
                 ctrl = a_entry->CASCtrl(ctrl & ~EntryT::kUpdating, ctrl);
                 done = ctrl == old;
             } else {
+                // NOTE: original has no case for the other states, kStateNew and kStateChanging among them: with one of these the
+                // loop would not end. guess: an entry comes here only after BeginLoad has changed its state.
                 switch (state) {
                 case EntryT::kStateOpening:
                 case EntryT::kStateLoading:
@@ -148,13 +182,13 @@ namespace BSResource
                         const std::uint32_t unlocked = ctrl & ~EntryT::kLocked;
                         ctrl = a_entry->CASCtrl(locked, unlocked);
                         if (ctrl == unlocked) {
-                            LoadArgs* const args = static_cast<LoadArgs*>(a_entry->userData);
+                            LoadArgs<Traits>* const args = static_cast<LoadArgs<Traits>*>(a_entry->userData);
                             a_entry->userData = nullptr;
                             const ErrorCode result = LoadEntry(a_entry, args->name.value, args, state);
                             argsPool.Free(args);
 
                             if (result != ErrorCode::kNone) {
-                                // An entry that could not be loaded counts as released; the next request starts anew.
+                                // An entry that could not be loaded counts as released; BeginLoad starts such an entry again.
                                 std::uint32_t current = a_entry->ctrl;
                                 std::uint32_t expected;
                                 do {
@@ -186,48 +220,48 @@ namespace BSResource
     }
 }
 
-// guess: the database of BSFaceGenDB::FG
-struct Traits42ded0
+// guess: the database of the head parts
+template <>
+struct BSResource::LoadArgs<Traits42ded0> : BSResource::NamedLoadArgs { };
+
+template <>
+struct BSResource::LoadKind<Traits42ded0>
 {
-    using LoadArgs = BSResource::NamedLoadArgs;
-    using LoadArgsPool = BSResource::LoadArgsPool<LoadArgs, 0x200>;
-    using LoadKind = BSResource::LoadsApart;
+    using type = BSResource::LoadsApart;
 };
 
-// guess: the database of BSFaceGenDB::TRI
-struct Traits42e280
-{
-    using LoadArgs = BSResource::NamedLoadArgs;
-    using LoadArgsPool = BSResource::LoadArgsPool<LoadArgs, 0x200>;
-    using LoadKind = BSResource::LoadsIntoEntry;
+// guess: the database of the morphs of the head parts
+template <>
+struct BSResource::LoadArgs<Traits42e280> : BSResource::NamedLoadArgs { };
 
-    static void Load(BSResource::StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, void*& a_data);  // callee at 0x427a20
+// guess: the database of the distant object blocks
+template <>
+struct BSResource::LoadArgs<Traits508cc0> : BSResource::BlockLoadArgs { };
+
+template <>
+struct BSResource::LoadKind<Traits508cc0>
+{
+    using type = BSResource::LoadsApart;
 };
 
-// guess: the database of BGSDistantObjectBlock
-struct Traits508cc0
+// guess: the texture database
+template <>
+struct BSResource::LoadArgs<Traits509070> : BSResource::NamedLoadArgs { };
+
+template <>
+struct BSResource::LoadArgsCount<Traits509070>
 {
-    using LoadArgs = BSResource::BlockLoadArgs;
-    using LoadArgsPool = BSResource::LoadArgsPool<LoadArgs, 0x200>;
-    using LoadKind = BSResource::LoadsApart;
+    static constexpr std::uint32_t value = 0x400;
 };
 
-// guess: BSTextureDB
-struct Traits509070
-{
-    using LoadArgs = BSResource::NamedLoadArgs;
-    using LoadArgsPool = BSResource::LoadArgsPool<LoadArgs, 0x400>;
-    using LoadKind = BSResource::LoadsIntoEntry;
+// guess: the database of the terrain chunks
+template <>
+struct BSResource::LoadArgs<Traits5144f0> : BSResource::BlockLoadArgs { };
 
-    static void Load(BSResource::StreamPtr& a_stream, const char* a_path, LoadArgs* a_args, void*& a_data);  // callee at 0xfd5c30
-};
-
-// guess: the database of BGSTerrainChunk
-struct Traits5144f0
+template <>
+struct BSResource::LoadKind<Traits5144f0>
 {
-    using LoadArgs = BSResource::BlockLoadArgs;
-    using LoadArgsPool = BSResource::LoadArgsPool<LoadArgs, 0x200>;
-    using LoadKind = BSResource::LoadsApart;
+    using type = BSResource::LoadsApart;
 };
 
 static_assert(offsetof(BSResource::PooledEntryDBBase<Traits42ded0>, argsPool) == 0x168, "argsPool offset");
