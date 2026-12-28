@@ -15,7 +15,7 @@ BGSBaseAlias* TESQuest::GetAlias(std::uint32_t a_aliasID) const
     while (i < n) {
         BGSBaseAlias* a = aliases._data[i];
         if (a == nullptr) { ++i; continue; }
-        if ([&]{ return a->aliasID == a_aliasID; }()) return a;
+        if (aliases._data[i]->aliasID == a_aliasID) return a;
         ++i;
     }
     return nullptr;
