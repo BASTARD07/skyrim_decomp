@@ -10,6 +10,9 @@
 // GEvent::GEvent is the function at 0xd74770, recovered as GRefCountImplCore::GRefCountImplCore in unmapped/support/GRefCountImplCore_d74770.h; its table and its use here say event.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:66 resembles GPtr::operator= (not opened while drafting; nothing was adapted from it; the sibling marks its class as taken from the vendor SDK, which stays excluded)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_7_f4.cpp:117 resembles GFxResourceKey::operator= (not opened while drafting; nothing was adapted from it; the sibling marks its class as taken from the vendor SDK, which stays excluded)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423f0000_6_f4.cpp:509 resembles Locker::Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; its header marks the text there as library text, so no licence is claimed for it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; its header marks the text there as library text, so no licence is claimed for it)
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:14, for Locker::~Locker (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; MIT)
 #pragma once
 
 #include <cstddef>
