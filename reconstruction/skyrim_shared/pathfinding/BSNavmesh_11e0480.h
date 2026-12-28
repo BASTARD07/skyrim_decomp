@@ -16,7 +16,6 @@
 // BSNavmeshTriangleDoorPortal::BSNavmeshTriangleDoorPortal, BSNavmeshTriangleDoorPortal::Read, kNoTriangle: GUESS(low)
 // BSNavmeshGrid, gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshGrid::Read, BSNavmeshGrid::unk24: GUESS(low)
-// BSPathingStreamRead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/pathfinding/BSPathingLocation_11b81e0.h
 // ReadPathingCell11b8ac0, a_cell: GUESS(low) STANDIN
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::Clear for BSNavmeshTriangleDoorPortal: written here from the pinned image listing; the other array members are in the included header
