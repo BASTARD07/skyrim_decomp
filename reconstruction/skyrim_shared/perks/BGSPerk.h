@@ -64,7 +64,7 @@ public:
     void ClearDataComponent() override;  // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    void GetDescription(BSString& a_out, TESForm* a_owner, std::uint32_t a_field);  // compared: 0x1e1380
+    void GetDescription(BSString& a_out, TESForm* a_owner, std::uint32_t a_field = 0x43534544);  // compared: 0x1e1380; the default is the one of the community header RE/T/TESDescription.h
 
     std::uint32_t fileOffset;  // 08
     std::uint32_t descriptionText;  // 0C, NG: BGSLocalizedStringDL (one 32-bit id)

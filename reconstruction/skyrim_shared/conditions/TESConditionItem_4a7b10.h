@@ -28,7 +28,7 @@
 // NiPointer::NiPointer, NiPointer::~NiPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); similar bodies, named in the lines above
 // GetRef_5329f0, BGSPackageDataRef, Unk_00, Unk_01, Unk_02, Unk_03, ConditionFlag, kUsesAliases, kGlobal, kUsePackData, kSwapTarget, GetFlag, GetOperation, bits, ParameterToNumber, NumberToParameter, a_parameter, a_number, kNoMember: GUESS(low)
 // a_params, instance, answer, ptr, handle, ref, id, unused, number, flag, unk00, unk08, unk30, a_rhs, a_handle, a_out, a_ref, a_flag, a_keyword, a_aliasID, a_index, a_event, a_member, a_uid, a_context, a_quest: GUESS(low)
-// result, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, comparison: GUESS(low)
+// result, subject, target, reference, isTrue, actor, packageRef, packageData, packageTarget, contextRef, context, eventIndex, member, oldSubject, param0, param1, uid0, uid1, list, typeName, aliasRef, condition, global, comparison: GUESS(low)
 // g_typeNameInt31e91a8, g_typeNameFloat31e9198, g_typeNameBool31e91a0: GUESS(low); the type names of package data, with their addresses
 // Adapted bodies: TESConditionItem::IsTrue, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11 (CC0-1.0)
 #pragma once

@@ -6,7 +6,7 @@
 // GFxMovieView::CreateString, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kCardArguments, a_string, a_node, node, entry: GUESS(low)
 // g_flag3258650, g_text20aebb8, kText_1980580, kText_1980680, kText_1817260, kText_1980598, kText_19783a0, kText_19805e0, kText_1980630: GUESS(low)
-// kDefaultSkill, kBeastSkill, kSkillCap, kDescriptionField, kTextSize, kTitleSize, kCardSkill, kCardPerk, kCardEmpty: GUESS(low)
+// kDefaultSkill, kBeastSkill, kSkillCap, kTextSize, kTitleSize, kCardSkill, kCardPerk, kCardEmpty: GUESS(low)
 // name, description, arguments, level, xp, threshold, tree, skill, list, legendary, hint, value, total, current, previous, owned, done, rank, requirements, text, next, FormatSkillTitle, a_text, a_requirements, a_title, a_owner, a_skill, hasRequirements: GUESS(low)
 // Adapted bodies: none
 #pragma once
