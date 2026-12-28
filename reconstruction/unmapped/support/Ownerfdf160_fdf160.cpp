@@ -5,7 +5,6 @@
 // 0xfdf160 Ownerfdf160::Functionfdf160
 // CI hash: 0xfdf160 ?Functionfdf160@Ownerfdf160@@SAXAEBVNiTransform@@IPEBVNiPoint3@@PEAV3@12@Z
 // Adapted bodies: none
-// i, rotate, normal: GUESS(low)
 #include "Ownerfdf160_fdf160.h"
 
 void Ownerfdf160::Functionfdf160(const NiTransform& a_transform, std::uint32_t a_count, const NiPoint3* a_points,

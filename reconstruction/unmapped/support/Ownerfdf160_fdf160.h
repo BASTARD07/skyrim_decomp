@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiTransform, NiMatrix3, NiPoint3: declared and labelled in gamebryo/nimain/NiTransform_f09600.h
 // Ownerfdf160, Functionfdf160, a_transform, a_count, a_points, a_outPoints, a_normals, a_outNormals: GUESS(low) STANDIN
-// RotatedAxis, a_rotate, a_axis, a_vector: GUESS(low)
+// RotatedAxis, a_rotate, a_axis, a_vector, i, rotate, normal: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

@@ -6,7 +6,6 @@
 // 0x11ecc00 BSCompressedNavmeshBounds::FromBSNavmeshBounds
 // CI hash: 0x11ecc00 ?FromBSNavmeshBounds@BSCompressedNavmeshBounds@@QEAAXAEBUBSNavmeshBounds@@@Z
 // Adapted bodies: BSCompressedNavmeshBounds::FromBSNavmeshBounds, from the sibling source above
-// i, kSize, fScaleX, fScaleY, fScaleZ, kVertex, kPacked: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "BSCompressedNavmeshBounds_11ecc00.h"
 
 // Fills this object with a byte-sized copy of full-size bounds.

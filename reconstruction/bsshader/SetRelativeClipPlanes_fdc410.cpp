@@ -5,7 +5,6 @@
 // 0xfdc410 SetRelativeClipPlanes
 // CI hash: 0xfdc410 ?SetRelativeClipPlanes@@YAXAEBUNiFrustumPlanes@@AEBVNiPoint3@@@Z
 // Adapted bodies: none
-// i: GUESS(low)
 #include "SetRelativeClipPlanes_fdc410.h"
 
 void SetRelativeClipPlanes(const NiFrustumPlanes& a_planes, const NiPoint3& a_origin)
