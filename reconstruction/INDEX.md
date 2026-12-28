@@ -30976,6 +30976,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj420820` | `Function420820` (GUESS) | `sse-steam-1-7-104` / `0x420820` / 112 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420820.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_4208a0` | `Actor::GetMovementWeightEffect` (COMMUNITY) | `sse-steam-1-7-104` / `0x4208a0` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4208a0.json` | matched | full | - |
 | `unmapped/support/Obj420900` | `Function420900` (GUESS) | `sse-steam-1-7-104` / `0x420900` / 120 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420900.json` | matched | full | - |
+| `skyrim_shared/actors/ActorValueOwner_420980` | `ActorValueOwner::Function420980` (GUESS) | `sse-steam-1-7-104` / `0x420980` / 150 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420980.json` | matched | full | - |
 | `unmapped/support/Obj420a20` | `Function420a20` (GUESS) | `sse-steam-1-7-104` / `0x420a20` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420a20.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_420a50` | `PlayerCharacter::Function420a50` (GUESS) | `sse-steam-1-7-104` / `0x420a50` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420a50.json` | matched | full | open |
 | `skyrim_shared/actors/PlayerCharacter_420a50` | `PlayerCharacter::Function420a80` (GUESS) | `sse-steam-1-7-104` / `0x420a80` / 29 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x420a80.json` | matched | full | open |
