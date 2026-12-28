@@ -1,0 +1,34 @@
+// Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_1321020.h, unmapped/support/LoginRequest1437000.h and unmapped/support/RequestJob1446840.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing; names as labelled.
+// Request1437ab0, DeleteRequest_13c8ca0, DestroyHandler_13c94a0, a_request, a_handler, a_session, a_response: GUESS(low)
+// Login13c8ea0, Login1431f40, Params1321750, AuthCallback, CallbackQueues, ClientBase08, bnet: from unmapped/support/FreeFunction_1321020.h, labelled there
+// Optional1301920: from unmapped/support/Optional1301920.h, labelled there
+// GetSessionValue1305380: from unmapped/support/LoginRequest1437000.h, labelled there
+// SessionPointer1437000: from unmapped/support/LoginRequest1437000.h, labelled there
+// Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
+// Adapted bodies: none.
+#pragma once
+
+#include "FreeFunction_1321020.h"
+#include "LoginRequest1437000.h"
+#include "RequestJob1446840.h"
+
+#include <cstdint>
+
+#include "Optional1301920.h"
+
+// The request that this login sends.
+class Request1437ab0 : public JsonServiceRequest
+{
+public:
+    Request1437ab0(const Params1321750& a_params, std::uint64_t a_option, const Optional1301920<std::int32_t>& a_language, std::uint64_t a_value, ResponseHolder& a_response);  // callee at 0x1437ab0
+    ~Request1437ab0() override;  // 00
+};
+static_assert(sizeof(Request1437ab0) == 0x23048, "Request1437ab0 size");
+
+// Destroys a request and frees it.
+void DeleteRequest_13c8ca0(Request1437ab0* a_request);  // callee at 0x13c8ca0
+
+// Destroys the handler of this login in the callback that keeps it.
+void DestroyHandler_13c94a0(LoginReplyHandler* a_handler);  // callee at 0x13c94a0
