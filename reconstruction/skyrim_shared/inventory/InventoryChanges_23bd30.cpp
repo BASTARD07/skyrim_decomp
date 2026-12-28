@@ -23,7 +23,8 @@ float InventoryChanges::GetEquippedWeight(Actor* a_perkOwner)
         weight = entry->object->Function1f37b0();
         std::uint32_t count = 1;
         if (entry->object->formType == FormType::Weapon) {
-            // A weapon counts once for each hand it is in.
+            // A weapon counts once for each hand it is in. Each block is the search that the merged InventoryEntryData_228e10 has
+            // as GetWornExtraDataList, first for the left hand and then for the right one.
             count = 0;
             {
                 BSSimpleList<ExtraDataList*>* extraNode = entry->extraLists;

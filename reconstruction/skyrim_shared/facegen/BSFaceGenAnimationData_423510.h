@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenAnimationData, BSFaceGenKeyframe, BSFaceGenKeyframeMultiple, DialogueHandle: from BSFaceGenAnimationData_423010.h, labelled there
-// BSFaceGenAnimationData::Function423510, a_timer, a_expressions, a_modifiers, a_custom, a_blink, kExpressionCount, kBlinkState, values: GUESS(low)
+// kBlinkDownAndWait2: CRASHLOGGER_PDB(59818@2026.10.24); a value of EyesBlinkingStage there
+// BSFaceGenAnimationData::Function423510, a_timer, a_expressions, a_modifiers, a_custom, a_blink, kExpressionCount, values: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -11,5 +12,5 @@
 
 // guess: the number of values that an expression has
 constexpr std::uint32_t kExpressionCount = 17;
-// guess: the state in which the eyes wait for blinkDelay to pass
-constexpr std::uint32_t kBlinkState = 5;
+// The stage of blinking that this function starts.
+constexpr std::uint32_t kBlinkDownAndWait2 = 5;

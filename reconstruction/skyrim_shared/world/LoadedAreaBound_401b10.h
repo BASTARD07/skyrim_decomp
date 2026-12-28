@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (sibling symbol map, through a merged header; community declarations, read through declaration lines only; CrashLogger PDB names and layouts; the merged bshavok/bhkRigidBody.h, bshavok/bhkWorld_104fca0.h and bshavok/bhkCharProxyController_1098e90.h, read for the world lock, the world owner and the character flags; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; WorldLock follows the merged bshavok/bhkRigidBody.h
+// neighborCells, cachedCell, boundsMin, boundsMax, marginX, marginY, marginZ, marginW: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRefObject: from gamebryo/nimain/NiObject_150ed00.h, labelled there; TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadedAreaBound, bhkSerializable, bhkWorld, bhkCharacterController: EXE_RTTI
 // Actor, TESObjectREFR, TESForm, FormType, OBJ_REFR, NiPoint3, Function675310: from the included skyrim_shared/actors/Actor_73c5c0.h, labelled there
 // hkpWorld::broadPhase, hkpBroadPhase, hkpBroadPhase::GetAabb, a_object, a_aabb, hkAabb, min, max, hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,7 +14,7 @@
 // ahkpWorld, bhkCharacterController::flags, CHARACTER_FLAGS, kStuckQuad: CRASHLOGGER_PDB(59818@2026.10.24)
 // WorldLock, WorldLockMode, kRead, kWrite, kReleased, world, mode, owner, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // LoadedAreaBound::ReturnCharacters, LoadedAreaBound::PlaceInside, ahkpWorld::GetOwner, hkAabb::Contains, hkAabb::Overlaps, kCharController, GetLayer, a_bound, a_entities, a_actor, a_position, a_out, a_other: GUESS(low)
-// Slot*, LoadedAreaBound::unk00, bhkCharacterController::unk00, hkpCollidable::unk20, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
+// Slot*, LoadedAreaBound::unk48, kNeighborCount, bhkCharacterController::unk00, hkpCollidable::unk20, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +22,8 @@
 #include <intrin.h>
 
 #include "../actors/Actor_73c5c0.h"
+
+class TESObjectCELL;
 
 struct hkVector4
 {
@@ -265,16 +269,29 @@ namespace TESHavokUtilities
     TESObjectREFR* FindCollidableRef(const hkpCollidable& a_linkedCollidable);  // callee at 0x404740
 }
 
-// The space around the loaded cells. Partial view.
-class LoadedAreaBound
+// The space around the loaded cells.
+class LoadedAreaBound : public NiRefObject
 {
 public:
+    static constexpr std::uint32_t kNeighborCount = 6;
+
+    ~LoadedAreaBound() override;  // 00
+
     // Moves each character whose box has left the bound back inside it.
     void ReturnCharacters(const hkAabb& a_bound, const hkArray<hkpWorldObject*>& a_entities, ahkpWorld* a_world);  // compared: 0x401b10
 
     // Finds the place inside the bound for an actor standing at a position.
     void PlaceInside(Actor* a_actor, const NiPoint3& a_position, NiPoint3& a_out);  // callee at 0x4025e0
 
-    std::uint64_t unk00[0x14];  // 00
+    TESObjectCELL* neighborCells[kNeighborCount];  // 10, each cell is held by a counted pointer
+    TESObjectCELL* cachedCell;                     // 40
+    std::uint8_t   unk48[0x30];                    // 48, a table
+    NiPoint3       boundsMin;                      // 78
+    NiPoint3       boundsMax;                      // 84
+    float          marginX;                        // 90
+    float          marginY;                        // 94
+    float          marginZ;                        // 98
+    float          marginW;                        // 9C
 };
+static_assert(offsetof(LoadedAreaBound, boundsMin) == 0x78, "LoadedAreaBound::boundsMin at 0x78");
 static_assert(sizeof(LoadedAreaBound) == 0xA0, "the CrashLogger size of the bound");

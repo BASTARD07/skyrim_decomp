@@ -14,7 +14,7 @@ void BSFaceGenAnimationData::Function423510(float a_timer, bool a_expressions, b
         Function4249c0();
         expressionKeyFrame.SetTimer(0.0f);
         if (a_timer > 0.0f) {
-            // NOTE: original: only the first fifteen values are written out; the rest are zero because the list is shorter than the array.
+            // Inferred: the list is shorter than the array, whose last two values are zero without being written out.
             float values[kExpressionCount] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
             if (!exprOverride) {
                 Function4246c0(values);
@@ -28,7 +28,7 @@ void BSFaceGenAnimationData::Function423510(float a_timer, bool a_expressions, b
         if (a_timer > 0.0f) {
             if (a_blink) {
                 blinkDelay = a_timer;
-                unk200 = kBlinkState;
+                eyesBlinkingStage = kBlinkDownAndWait2;
             }
         } else {
             modifier1.Restart(true);

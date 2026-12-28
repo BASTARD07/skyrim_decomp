@@ -8,7 +8,8 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFaceGenKeyframeMultiple.h:33 resembles BSFaceGenKeyframeMultiple::SetValue (found by the origin check; nothing was adapted from it; MIT)
 // BSFaceGenAnimationData::Function423510, BSFaceGenAnimationData::Function4246c0, BSFaceGenAnimationData::Function4249c0, a_expressions, a_modifiers, a_custom, a_blink, a_values: GUESS(low)
 // BSFaceGenKeyframeMultiple::SetValue, a_index, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFaceGenAnimationData::blinkDelay, BSFaceGenAnimationData::exprOverride, BSFaceGenAnimationData::unk200: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFaceGenAnimationData::blinkDelay, BSFaceGenAnimationData::exprOverride: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFaceGenAnimationData::eyesBlinkingStage: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialogueHandle, DialogueHandle::entry, a_entry, a_other, old, Function246fe0, unk208, unk21F: GUESS(low)
 // Function423010, Function4230e0, Function243790, Function243af0, IsDialogueReady, GetDialogueAnim: GUESS(low)
 // Entry423010, Entry423010::IsReady, Entry423010::flags, Entry423010::data, kStateMask, kStateLoaded, kStateReleasing: GUESS(low) STANDIN; the resource entry as the merged BSFaceGenModel_4350b0.h and LipSynchAnimDB_246c20.h describe it
@@ -162,14 +163,14 @@ public:
     BSFaceGenKeyframeMultiple custom1;                   // 160
     BSFaceGenKeyframeMultiple custom3;                   // 180
     std::uint8_t              unk1A0[0x60];              // 1A0
-    std::uint32_t             unk200;                    // 200
+    std::uint32_t             eyesBlinkingStage;         // 200
     float                     blinkDelay;                // 204
     std::uint8_t              unk208[0x16];              // 208
     bool                      exprOverride;              // 21E
     std::uint8_t              unk21F[0x9];               // 21F
     DialogueHandle            dialogueData;              // 228
 };
-static_assert(offsetof(BSFaceGenAnimationData, unk200) == 0x200, "BSFaceGenAnimationData::unk200 offset");
+static_assert(offsetof(BSFaceGenAnimationData, eyesBlinkingStage) == 0x200, "BSFaceGenAnimationData::eyesBlinkingStage offset");
 static_assert(offsetof(BSFaceGenAnimationData, exprOverride) == 0x21E, "BSFaceGenAnimationData::exprOverride offset");
 static_assert(offsetof(BSFaceGenAnimationData, dialogueData) == 0x228, "BSFaceGenAnimationData::dialogueData offset");
 static_assert(sizeof(BSFaceGenAnimationData) == 0x230, "BSFaceGenAnimationData size");

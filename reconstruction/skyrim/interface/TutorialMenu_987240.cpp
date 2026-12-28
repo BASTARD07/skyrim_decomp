@@ -10,7 +10,8 @@
 // off or the default object is not a message.
 void TutorialMenu::Function987240(std::int32_t a_tutorial)
 {
-    // Used as the place among the default objects, too.
+    // The number is also the place of the message among the default objects, so it is widened once for the array;
+    // the list of shown tutorials and the global keep it as the 32-bit number that came in.
     const std::size_t tutorial = a_tutorial;
     if (g_shownTutorials3258a98.Find(tutorial) == ShownTutorials::kNotFound && g_tutorialsOn20bba48) {
         TESForm* form = BGSDefaultObjectManager::GetSingleton()->GetObject(tutorial);

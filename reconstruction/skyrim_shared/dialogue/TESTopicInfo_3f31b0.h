@@ -17,8 +17,7 @@ bool BSSimpleList<TESTopicInfo*>::IsEmpty() const;  // callee at 0x3f4790
 // Takes the list of an info out of the map; false when there is none.
 bool EraseInfoList(InfoListMap& a_map, const TESTopicInfo* const& a_info);  // callee at 0x3f5740
 
-// Whether there is still something in the list.
-// NOTE: original has a helper with a return for each answer; plainer spellings of the test were tried and do not match.
+// Whether there is still something in the list. Inferred: that the test is a helper with a return for each answer.
 inline bool HasEntries(const InfoList* a_list)
 {
     if (a_list->IsEmpty()) {
