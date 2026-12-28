@@ -7,14 +7,6 @@
 // Adapted bodies: GHashSetBase::SetRawCapacity from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), GHashSetBase.h:582, by way of the shared GHashSetBase.h here.
 #include "HashTypes_dec690.h"
 
-// callee at 0xde82d0, compared in a unit of its own on main
-template <>
-void HashTypes_dec690::Table::Container::BaseType::CheckExpand(void* a_memAddr);
-
-// callee at 0xde7450, declared only
-template <>
-HashTypes_dec690::Table::Container::BaseType::~GHashSetBase();
-
 // Builds a table with room for a_newSize entries, rounded up to a power of two and at least eight, and moves every value
 // over: the shared body with one difference. Here the hash of a value is taken before it is handed to Add; the shared
 // body leaves that to Add and does not reproduce the function of this table.

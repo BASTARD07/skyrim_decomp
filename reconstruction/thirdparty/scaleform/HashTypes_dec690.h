@@ -2,9 +2,9 @@
 // Code origin: adapted from the shared templates in GHashSetBase.h and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyHash from GFixedSizeHash in GHashSetBase.h, which adapts it from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
-// HashTypes_dec690, KeyHash, Node, Table, a_key, data, size, hash: GUESS(low); the original names are not known
+// HashTypes_dec690, KeyHash, Node, Table, a_key, data, size, hash, i: GUESS(low); the original names are not known
 // HashF, GHashSetBase, GHash, GHashNode, NodeHashF, NodeRef, GHashsetCachedEntry, AutoHashAllocator, GFixedSizeHash, SetRawCapacity, Allocator, Entry, Container, BaseType, ValueType, TableType, UPInt, SPInt: from thirdparty/scaleform/GHashSetBase.h, labelled there
-// Add, Alloc, Clear, Free, GetEntry, IsEmpty, glog2f, kMinSize, kUnusedEntry, table, entryCount, sizeMask, nextInChain, value, a_memAddr, a_newSize, bits, newHash, lastIndex, entry: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// Add, Alloc, CheckExpand, Clear, Free, GetEntry, IsEmpty, glog2f, kMinSize, kUnusedEntry, table, entryCount, sizeMask, nextInChain, value, a_memAddr, a_newSize, bits, newHash, lastIndex, entry: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // HeapString: from thirdparty/scaleform/HeapString.h, labelled there
 #pragma once
 
@@ -13,7 +13,7 @@
 #include "GHashSetBase.h"
 #include "HeapString.h"
 
-// A map from a number of eight bytes to a string. The table in HashTypes_e573a0.h has the same key and value.
+// A map from a number of eight bytes to a string.
 struct HashTypes_dec690
 {
     // Hashes the bytes of the key as GFixedSizeHash does, but with the loop in the operator itself.
@@ -38,6 +38,12 @@ struct HashTypes_dec690
     using Entry = GHashsetCachedEntry<Node, Node::NodeHashF>;
     using Table = GHash<std::uint64_t, HeapString, KeyHash, Allocator>;
 };
+
+// The two functions that the growth of this table calls.
+template <>
+void HashTypes_dec690::Table::Container::BaseType::CheckExpand(void* a_memAddr);  // callee at 0xde82d0, compared in a unit of its own on main
+template <>
+HashTypes_dec690::Table::Container::BaseType::~GHashSetBase();  // callee at 0xde7450, declared only
 
 // The grow function of this table has a body of its own.
 template <>
