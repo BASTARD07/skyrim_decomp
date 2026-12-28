@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and the body from the sibling decompilation momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing; the included headers, labelled there).
+// Source exposure: mixed (names and the body from the sibling decompilation momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing; unmapped/support/BSBlendTreadTransfInterpolator_f6d4c0.h and the headers it includes, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendTransformInterpolator::BlendValues.
 // NiBlendTransformInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -7,8 +7,9 @@
 // a_point, a_other, a_scale, a_left, a_right, a_rotation, a_transform, a_valid, a_input, a_out, negated: GUESS(low)
 // niQuatDefault: GUESS(low); the name skyrim/camera/TESCameraState.h gives the global at 0x331d790
 // Functionef8b10: GUESS(low); the name it has in gamebryo/nimain/Unlockef8b10.h
-// NiPoint3, NiQuaternion, NiQuatTransform, g_zeroPoint331c458, g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380: from gamebryo/nimain/NiQuatTransform.h, labelled there
-// NiBlendInterpolator_f6d4c0, NiObjectNET_f6d4c0: from unmapped/support/BSBlendTreadTransfInterpolator_f6d4c0.h, labelled there
+// NiPoint3, NiQuaternion, NiQuatTransform, translate, rotate, scale, w, x, y, z, g_zeroPoint331c458, g_unsetTranslate20cf250, g_identityRotation331dde8, g_unsetScale1a53380: from gamebryo/nimain/NiQuatTransform.h, labelled there
+// NiBlendInterpolator_f6d4c0, NiObjectNET_f6d4c0, InterpArrayItem, Update, GetManagerControlled, m_spInterpolator, m_fNormalizedWeight, m_fUpdateTime, m_ucArraySize, m_pkInterpArray: from unmapped/support/BSBlendTreadTransfInterpolator_f6d4c0.h, labelled there
+// g_blendInvalidTime: from unmapped/support/NiBlendAccumTransformInterpolator_f6b080.h, labelled there
 #pragma once
 
 #include "BSBlendTreadTransfInterpolator_f6d4c0.h"
@@ -18,7 +19,7 @@
 
 extern "C" NiQuaternion niQuatDefault;
 
-NiQuaternion* Functionef8b10(const NiQuaternion* a_input, NiQuaternion* a_out);  // callee at 0xef8b10; its accepted unit gamebryo/nimain/Unlockef8b10.h declares it over a stand-in quaternion
+NiQuaternion* Functionef8b10(const NiQuaternion* a_input, NiQuaternion* a_out);  // callee at 0xef8b10, declared only; its own unit has a stand-in quaternion
 
 // Scales a point.
 inline NiPoint3 operator*(const NiPoint3& a_point, float a_scale)

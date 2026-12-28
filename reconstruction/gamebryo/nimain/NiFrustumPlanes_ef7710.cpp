@@ -7,6 +7,7 @@
 // eye, direction, up, right, point: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // inverse, normal: GUESS(low)
 // 0xef7710 NiFrustumPlanes::Set
+// CI hash: 0xef7710 ?Set@NiFrustumPlanes@@QEAAXAEBUNiFrustum@@AEBVNiTransform@@@Z
 #include "NiFrustumPlanes_ef7710.h"
 
 #include <math.h>
