@@ -12,7 +12,7 @@
 // Labels: in the header of this unit.
 #include "SaveEntriesFunctor_9c9710.h"
 
-// guess: which of the two classes with the same members belongs to which of the first two functions, which are alike.
+// guess: the pairing of Owner9c86d0 and Owner9c92e0 with 0x9c9710 and 0x9c9dc0 that the address lines above give; the two functions are alike.
 template BSContainer::ForEachResult SavedTable<std::uint32_t, Owner9c86d0*>::ForEach(SaveEntriesFunctor<Owner9c86d0>&) const;
 template BSContainer::ForEachResult SavedTable<std::uint32_t, Owner9c92e0*>::ForEach(SaveEntriesFunctor<Owner9c92e0>&) const;
 template BSContainer::ForEachResult SavedTable<std::uint32_t, Owner9c9b90*>::ForEach(SaveEntriesFunctor<Owner9c9b90>&) const;

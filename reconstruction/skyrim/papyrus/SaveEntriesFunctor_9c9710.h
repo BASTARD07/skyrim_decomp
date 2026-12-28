@@ -21,7 +21,7 @@
 
 namespace GameScript
 {
-    // Writes a form number so that it still means the same form when the load order has changed.
+    // guess: writes a form number so that it still means the same form when the load order has changed.
     bool WriteFormIDToSave(BSStorage& a_storage, std::uint32_t a_formID);  // callee at 0x9cf9b0
 }
 
@@ -148,7 +148,7 @@ public:
 };
 static_assert(offsetof(Owner9c9b90, entries) == 0x10, "Owner9c9b90::entries sits at 0x10");
 
-// Writes the number of an object's entries and then the entries; tells whether all of it worked.
+// Writes a value of the object and then its entries; tells whether all of it worked. guess: the value is the number of entries.
 template <class Owner>
 inline bool SaveObject(BSStorage& a_storage, Owner& a_object)
 {

@@ -7,13 +7,14 @@
 // Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap, Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr: from GFxDrawTextImpl_1181c50.h, labelled there
 // StringData, StringData::size, StringData::refCount, StringData::text: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDesc there
 // String::Pointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDescUnion there
-// StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
-// kBlack, FontHandle, FontHandle::Release, HtmlImageArray, TextParams, TextSize, DrawTextState, the members of these and of TextFormat: GUESS(low) STANDIN
+// StringData::Release, String::GetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted bodies
+// StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
+// kBlack, FontHandle, FontHandle::Release, HtmlImageArray, HtmlImageArray::size, TextParams, TextSize, DrawTextState, TextFormat::refCount: GUESS(low) STANDIN
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
 // a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, image, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b34ca0.cpp:87 resembles String::~String (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14221d100.cpp:8 resembles PixelsToTwips (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b34ca0.cpp:87 resembles String::~String (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14221d100.cpp:8 resembles PixelsToTwips (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -31,6 +32,7 @@ struct StringData
     class Users
     {
     public:
+        // Keeps the number from before one string was taken away.
         explicit Users(long a_number)
             : number(a_number)
         {
@@ -152,6 +154,7 @@ static_assert(sizeof(TextFormat) == 0x48, "TextFormat has size 0x48");
 class HtmlImageArray
 {
 public:
+    // An empty list on this heap.
     explicit HtmlImageArray(MemoryHeap* a_heap) : images(nullptr), size(0), capacity(0), heap(a_heap) {}
     ~HtmlImageArray();  // callee at 0xd8de50
 
@@ -206,7 +209,7 @@ struct DrawTextState
 static_assert(offsetof(DrawTextState, defaultParams) == 0x330, "DrawTextState::defaultParams sits at 0x330");
 
 constexpr float kTwipsPerPixel = 20.0f;
-constexpr float kGutter = 4.0f;  // two pixels on each side of a text
+constexpr float kGutter = 4.0f;  // guess: two pixels on each side of a text
 
 // Pixels as twips, the unit of the layout.
 inline float PixelsToTwips(float a_pixels) { return a_pixels * kTwipsPerPixel; }
@@ -254,7 +257,7 @@ public:
         DocView* a_view, const TextParams& a_params, const TextFormat* a_textFormat,
         const ParagraphFormat* a_paragraphFormat);  // callee at 0x1184870
 
-    std::uint64_t  unk00[3];  // 00; starts with the class table
+    std::uint64_t  unk00[3];  // 00
     DrawTextState* state;     // 18
     MemoryHeap*    heap;      // 20
 };
