@@ -9,7 +9,8 @@
 
 namespace
 {
-    // Empties the queue of every group. The callback, when given, sees each group first.
+    // Empties the queue of every group.
+    // guess: a caller may give a callback that sees each group first, as with ValueTable::Clear in the merged bssystem/OwningMap_244f90.h.
     inline void ClearGroups(AlphaGroupArray& a_groups, void (*a_visit)(AlphaGroup&) = nullptr)
     {
         if (a_groups.size != 0) {

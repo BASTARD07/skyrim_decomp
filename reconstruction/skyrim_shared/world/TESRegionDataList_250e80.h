@@ -5,6 +5,7 @@
 // TESRegionDataList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged TESRegionDataList_250e60.h has the list as two plain pointers
 // TESRegionData, regionDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ownsData, HasData, data: GUESS(low)
+// TESRegionDataList::~TESRegionDataList: GUESS(low); the image has no name for it; it empties the list of the class whose constructor is at 0x250e60
 // BSSimpleList: from the included header, labelled there
 #pragma once
 

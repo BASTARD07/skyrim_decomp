@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// ScatterTable_9ba710, ScatterTableEntry_9ba710, ScatterTableIterator_9ba710, Clear, DestroyEntries, Discard, Teardown, Position, key, value, next, current, a_current, a_entries, a_discard, entry, left, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low) STANDIN; the engine's chained hash table, as in the merged bscore/BSTScatterTable.h, which has no way to empty a table and keep its block
+// ScatterTable_9ba710, ScatterTableEntry_9ba710, ScatterTableIterator_9ba710, Clear, DestroyEntries, Discard, Teardown, key, value, next, current, a_current, a_entries, a_discard, entry, left, unk00, capacity, freeCount, lastFree, sentinel, unk18, entries: GUESS(low) STANDIN; the engine's chained hash table; the merged bsscript/BSTScatterTable_7c8140.h and bsscript/SkyrimVM_9e3fb0.h can also empty a table and keep its block, but walk it with a plain pointer
 #pragma once
 
 #include <cstddef>
@@ -38,8 +38,7 @@ private:
 };
 
 // A hash table whose entries lie in one block. Teardown::Discard gets the key and the value of an entry before it goes away.
-// guess: Position is what the clean-up walks the block with; most tables use the iterator, some a plain pointer.
-template <class K, class V, class Teardown, class Position = ScatterTableIterator_9ba710<ScatterTableEntry_9ba710<K, V>>>
+template <class K, class V, class Teardown>
 class ScatterTable_9ba710
 {
 public:
@@ -48,7 +47,8 @@ public:
 
     ~ScatterTable_9ba710();
 
-    // Empties the table and keeps its block. The callback, when given, stands in for the teardown.
+    // Empties the table and keeps its block.
+    // guess: a caller may give a callback in place of the teardown, as with ValueTable::Clear in the merged bssystem/OwningMap_244f90.h.
     void Clear(DiscardFunction a_discard = nullptr)
     {
         if (entries) {
@@ -64,8 +64,8 @@ private:
     // Ends the keys and the values of all used entries and marks the entries as free.
     void DestroyEntries(Entry* a_entries, DiscardFunction a_discard)
     {
-        Position      entry(a_entries);
-        std::uint32_t left = capacity;
+        ScatterTableIterator_9ba710<Entry> entry(a_entries);
+        std::uint32_t                      left = capacity;
         while (left--) {
             if (entry->next) {
                 if (a_discard) {

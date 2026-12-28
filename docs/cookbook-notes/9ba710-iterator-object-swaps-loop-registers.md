@@ -12,7 +12,7 @@
 ## What differed
 
 The function empties two hash tables. The length was right, but in both loops the entry pointer and the counter had each other's
-register, and the test of the optional callback moved with them.
+register.
 
 ## Spellings tried that did not help
 
@@ -35,7 +35,8 @@ while (left--) {
 }
 ```
 
-It is not a rule for every table: 0x9c3260 has the same loop three times and needs the raw pointer. In 0xff5ad0 only the running
+It is not a rule for every table: 0x9c3260 empties three tables of other classes, and there the raw pointer of the merged
+`bssystem/OwningMap_244f90.h` is right. In 0xff5ad0 only the running
 position is an iterator; the end stays a raw pointer that is wrapped in the comparison. So when a loop differs in nothing but the
 registers of its position and its counter, try both forms before any reordering. A plain local struct with the pointer as its member has the same
 effect as the class.

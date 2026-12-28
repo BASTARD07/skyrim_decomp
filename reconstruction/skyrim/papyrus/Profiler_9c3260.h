@@ -5,8 +5,8 @@
 // SkyrimScript::Profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged skyrim/papyrus/Profiler_9c55a0.h, declared again because its three tables have no way to be emptied
 // BSFixedString, BSLog_ff9de0: from the included headers, labelled there
 // BSScript::IProfilePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bsscript/Profiler_9c37c0.h, only the destructor is declared
-// Function9c3260, lock, stacks, objects, scripts, guard, DeleteValue9c3260, ProfileTable9c3260, Discard, a_value: GUESS(low); the names of the tables as in the merged header
-// ScatterTable_9ba710: from the included header, labelled there
+// Function9c3260, lock, stacks, objects, scripts, guard, ObjectLogEntry9c3260, ObjectLogTable9c3260, Clear, key, value, next, entry, left, a_delete, capacity, freeCount, lastFree, sentinel, entries: GUESS(low); the names of the tables as in the merged header
+// ValueTable: from the included header, labelled there
 // BSSpinLock, BSSpinLockGuard: from the included headers, labelled there
 // unk10, unk40, unk70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -16,22 +16,55 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
-#include "bscore/ScatterTable_9ba710.h"
+#include "bssystem/OwningMap_244f90.h"
 #include "unmapped/support/BSLog_ff9de0.h"
 
-// The tables own the logs.
-struct DeleteValue9c3260
+// A place of the table below. It is free while next is null.
+struct ObjectLogEntry9c3260
 {
-    template <class K>
-    static void Discard(K*, BSLog_ff9de0** a_value)
-    {
-        delete *a_value;
-    }
+    BSFixedString         key;    // 00
+    BSLog_ff9de0*         value;  // 08
+    ObjectLogEntry9c3260* next;   // 10
 };
 
-// A table from a key to logs; its clean-up walks the entries with a plain pointer.
-template <class K>
-using ProfileTable9c3260 = ScatterTable_9ba710<K, BSLog_ff9de0*, DeleteValue9c3260, ScatterTableEntry_9ba710<K, BSLog_ff9de0*>*>;
+// Like ValueTable, but with names as keys, which end with their entry. It owns the logs.
+class ObjectLogTable9c3260
+{
+public:
+    ~ObjectLogTable9c3260();  // declared only
+
+    // Gives every log to the callback, or deletes it when there is none, and marks every entry free.
+    // guess: the callback, as with ValueTable::Clear
+    void Clear(void (*a_delete)(BSLog_ff9de0*) = nullptr)
+    {
+        if (entries) {
+            ObjectLogEntry9c3260* entry = entries;
+            for (std::uint32_t left = capacity; left--; ++entry) {
+                if (entry->next) {
+                    if (a_delete) {
+                        a_delete(entry->value);
+                    } else {
+                        delete entry->value;
+                    }
+                    entry->next = nullptr;
+                    entry->key.~BSFixedString();
+                }
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+
+    std::uint32_t         unk00;      // 00
+    std::uint32_t         capacity;   // 04
+    std::uint32_t         freeCount;  // 08
+    std::uint32_t         lastFree;   // 0C
+    ObjectLogEntry9c3260* sentinel;   // 10
+    std::uint64_t         unk18;      // 18
+    ObjectLogEntry9c3260* entries;    // 20
+};
 
 namespace BSScript
 {
@@ -52,13 +85,13 @@ namespace SkyrimScript
         // Deletes all logs.
         void Function9c3260();  // compared: 0x9c3260
 
-        BSSpinLock                        lock;     // 08
-        std::uint64_t                     unk10;    // 10
-        ProfileTable9c3260<std::uint64_t> stacks;   // 18
-        std::uint64_t                     unk40;    // 40
-        ProfileTable9c3260<BSFixedString> objects;  // 48
-        std::uint64_t                     unk70;    // 70
-        ProfileTable9c3260<std::uint64_t> scripts;  // 78
+        BSSpinLock               lock;     // 08
+        std::uint64_t            unk10;    // 10
+        ValueTable<BSLog_ff9de0> stacks;   // 18
+        std::uint64_t            unk40;    // 40
+        ObjectLogTable9c3260     objects;  // 48
+        std::uint64_t            unk70;    // 70
+        ValueTable<BSLog_ff9de0> scripts;  // 78
     };
     static_assert(offsetof(Profiler, stacks) == 0x18, "Profiler::stacks offset");
     static_assert(offsetof(Profiler, objects) == 0x48, "Profiler::objects offset");

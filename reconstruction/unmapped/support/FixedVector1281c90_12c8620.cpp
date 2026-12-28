@@ -7,8 +7,6 @@
 // Adapted bodies: none.
 #include "FixedVector1281c90_12c8620.h"
 
-// The merged unit Element12c8790.cpp defines this destructor.
-template <>
-HookVector12c8790::~vector();
+extern template HookVector12c8790::~vector();  // noinline: target calls the vector's destructor
 
 template FixedVector1281c90<Element12c8790, 1>::~FixedVector1281c90();
