@@ -33,7 +33,7 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
     char* pcPtr;
     if (Functionead840(pcPath)) {
         pcPtr = pcPath;
-        while (pcPtr && (*pcPtr == '.' || *pcPtr == '\\')) {
+        while (pcPtr && (*pcPtr == '.' || *pcPtr == kSeparator)) {
             pcPtr++;
         }
     } else {
@@ -50,7 +50,7 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
     char* pcNextDir = strstr(pcPtr, acSlashDotDot);
     while (pcNextDir) {
         *pcNextDir = 0;
-        char* pcLastDir = strrchr(pcPtr, '\\');
+        char* pcLastDir = strrchr(pcPtr, kSeparator);
         if (pcLastDir) {
             pcNextDir += 3;
         } else {

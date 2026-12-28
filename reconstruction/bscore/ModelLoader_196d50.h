@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ModelLoader: SYMBOLS(tesv-2013-map)
 // BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function196d50, g_tls_0x5d1, map68, lockA0, unk00, unk98, a_key: GUESS(low) STANDIN
+// Function196d50, HashKey, a_hash, g_tls_0x5d1, map68, lockA0, unk00, unk98, a_key: GUESS(low) STANDIN
 // NiPointer, BSTask: from SynchronizedMap_fc41e0.h; BSTHashMap4b6800: from BSTHashMap4b6800.h; labelled there
 #pragma once
 
@@ -17,6 +17,8 @@
 
 // Non-zero on the threads that take the removal path below.
 extern __declspec(thread) bool g_tls_0x5d1;
+
+void HashKey(std::uint32_t* a_hash, std::uint32_t a_key);  // 0xce2570
 
 class ModelLoader
 {
