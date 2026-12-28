@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through hkMotionState_b4f6a0.h; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through hkMotionState_b4f6a0.h; through hkpCdBody_b3fce0.h and VectorLength.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xc02200 SampleTransformRough_c02200
+// CI hash: 0xc02200 ?SampleTransformRough_c02200@@YAXAEBUhkSweptTransform@@MAEAUhkTransform@@@Z
 // 0xc023c0 SampleTransform_c023c0
+// CI hash: 0xc023c0 ?SampleTransform_c023c0@@YAXAEBUhkSweptTransform@@MAEAUhkTransform@@@Z
 // 0xc02580 SampleTransform_c02580
+// CI hash: 0xc02580 ?SampleTransform_c02580@@YAXAEBUhkSweptTransform@@MMAEAUhkTransform@@@Z
 // Adapted bodies: none
 #include "FreeFunction_c02200.h"
 
