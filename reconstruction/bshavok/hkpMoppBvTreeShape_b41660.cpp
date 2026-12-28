@@ -12,8 +12,8 @@ hkVector4Comparison hkpMoppBvTreeShape::CastRayBundle(const hkpShapeRayBundleCas
 {
     hkMonitorStream::GetInstance().AddTimerEvent(g_timerBundleMopp);
     a_output.ChangeLevel(1);
-    std::uint8_t buffer[sizeof(hkpMoppCode) + 0x10];
-    const hkpMoppCode* code = BuildCode(buffer, *this);
+    std::uint8_t buffer[sizeof(MoppCodeData) + 0x10];
+    const MoppCodeData* code = BuildCode(buffer, *this);
     hkpMoppRayBundleMachine machine;
     const hkVector4Comparison hits = machine.QueryBundle(container.child, code, a_input, a_output, a_mask);
     for (std::int32_t i = 0; i < 4; i++) {
