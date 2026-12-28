@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/hkpRagdollLimitsData_b776f0.h, bshavok/RotationMath.h and bshavok/VectorDirection.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkpRagdollLimitsData_b776f0.h, bshavok/RotationMath.h and bshavok/VectorDirection.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -7,7 +7,7 @@
 // 0xb778e0 hkpRagdollLimitsData::SetInBodySpace
 // CI hash: 0xb778e0 ?SetInBodySpace@hkpRagdollLimitsData@@QEAAXAEBUhkVector4@@000@Z
 // Adapted bodies: none
-// SetInverseMul, a_out, a_left, a_right, row0, row1, row2, column, x, y, z, frame, rotationA, rotationB: GUESS(low)
+// SetInverseMul, a_out, a_left, a_right, row0, row1, row2, column, x, y, z, frame, rotationA, rotationB, i: GUESS(low)
 #include "hkpRagdollLimitsData_b776f0.h"
 
 #include "bshavok/RotationMath.h"
