@@ -8,6 +8,7 @@
 // BGSPerkEntry::Header, BGSPerkEntry::header, rank, priority, unk2, unk4, EntryData, entryData, entryPoint, function, numArgs, unk3, functionData, perk, conditions: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData, AIPerkData, MiddleHighProcessData::perkData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AIPerkData::perkEntryArrays: CRASHLOGGER_PDB(59818@2026.10.24)
+// PerkEntryArray::GetSortedIndex, PerkEntryArray::InsertSorted: GUESS(low); the names the merged bscore/BSTArray_3ac6e0.h uses
 // BGSPerkEntry::CompareOrder, ActorProcess::AddPerkEntry, ActorProcess::middleLow, ActorProcess::middleHigh, MiddleHighProcessData::unk000, AIPerkData::operator new, PerkEntryArray, kEntryPointCount, a_entry: GUESS(low)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_9_f4.cpp:63 (similar body: AIPerkData::operator new, found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
@@ -90,6 +91,43 @@ class PerkEntryArray : public BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>
 public:
     PerkEntryArray();   // callee at 0x734cc0
     ~PerkEntryArray();  // callee at 0x734db0
+
+    // Where the entry belongs: the index of one of equal order, else the place that keeps the order.
+    std::uint32_t GetSortedIndex(BGSPerkEntry* a_entry)
+    {
+        std::uint32_t index = kNoIndex;
+        if (QSize() == 0) {
+            index = 0;
+        } else {
+            int low = 0;
+            int high = static_cast<int>(QSize()) - 1;
+            while (low <= high && index == kNoIndex) {
+                const int middle = low + ((high - low) >> 1);
+                const int order = a_entry->CompareOrder(*(*this)[middle]);
+                if (order > 0) {
+                    low = middle + 1;
+                } else if (order < 0) {
+                    high = middle - 1;
+                } else {
+                    index = middle;
+                }
+            }
+            if (index == kNoIndex) {
+                index = low;
+            }
+        }
+        return index;
+    }
+
+    // Puts the entry in its place in the order.
+    void InsertSorted(BGSPerkEntry* a_entry)
+    {
+        const std::uint32_t index = GetSortedIndex(a_entry);
+        // NOTE: original: GetSortedIndex always gives a place, as in the merged bscore/BSTArray_3ac6e0.h.
+        if (index != kNoIndex) {
+            InsertAt(index, a_entry);
+        }
+    }
 };
 
 // The perk entries an actor has, sorted, one array for each entry point.

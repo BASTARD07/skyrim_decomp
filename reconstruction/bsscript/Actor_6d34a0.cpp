@@ -10,7 +10,7 @@
 constexpr std::uint32_t kInteractionContext = 0x68;
 
 // A forced mount goes on with the interaction the rider already has. A mount that fails, or that is already
-// ridden, clears the mounting state of both actors.
+// ridden, clears a flag of both actors and stops their deferred kill.
 bool Actor::MountActor(Actor* a_mount, bool a_force)
 {
     bool result = false;
@@ -38,7 +38,7 @@ bool Actor::MountActor(Actor* a_mount, bool a_force)
         }
     }
     Function686420(false);
-    // NOTE: original: this call is made with a null mount too when there is none.
+    // NOTE: original: the call is made without a mount too, on a null pointer.
     a_mount->Function686420(false);
     return result;
 }
