@@ -76,7 +76,8 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
                 }
             } else if (!pRef || (!bPersistent && pRef != g_player3230778)) {
                 if (pCell && (pCell->IsInteriorCell() || pCell->IsEmpty())) {
-                    references.AddReference(refData.locationID, uiFormID);
+                    // Listed with the references of its cell.
+                    references.interiors.AddReference(refData.locationID, uiFormID);
                     if (eDataType == BGSSaveLoadInitialData::kRefCellChangedData) {
                         references.AddMovedReference(uiFormID);
                     }
