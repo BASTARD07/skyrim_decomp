@@ -106,14 +106,14 @@ public:
     static FixedStrings* GetSingleton();  // callee at 0x1544f0
 
     std::uint64_t unk000[21];   // 000
-    BSFixedString prn;          // 0A8, "Prn": the extra data that names the parent node
-    BSFixedString weapon;       // 0B0, "Weapon"
+    BSFixedString prn;          // 0A8, pooled name for parent-node extra data
+    BSFixedString weapon;       // 0B0, pooled name for the weapon node
     std::uint64_t unk0B8[4];    // 0B8
-    BSFixedString shield;       // 0D8, "Shield"
+    BSFixedString shield;       // 0D8, pooled name for the shield node
     std::uint64_t unk0E0[36];   // 0E0
-    BSFixedString backpack;     // 200, "Backpack"
+    BSFixedString backpack;     // 200, pooled name for the backpack node
     std::uint64_t unk208[8];    // 208
-    BSFixedString scb;          // 248, "Scb": the scabbard node
+    BSFixedString scb;          // 248, pooled name for the scabbard node
 };
 static_assert(offsetof(FixedStrings, prn) == 0xA8, "FixedStrings::prn offset");
 static_assert(offsetof(FixedStrings, weapon) == 0xB0, "FixedStrings::weapon offset");

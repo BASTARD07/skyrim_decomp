@@ -13,7 +13,7 @@
 namespace
 {
     // Asks for the editor ID of the object whose model names no parent node.
-    void ReportMissingParentNode(const BIPOBJECT* a_object)
+    inline void ReportMissingParentNode(const BIPOBJECT* a_object)
     {
         if (a_object && a_object->HasModel()) {
             // NOTE: original quirk: the editor ID is asked for and not used.
@@ -27,7 +27,7 @@ namespace
     }
 
     // Whether the slot is the one in which the actor carries the shield.
-    bool IsShieldSlot(TESObjectREFR* a_actor, std::int32_t a_slot)
+    inline bool IsShieldSlot(TESObjectREFR* a_actor, std::int32_t a_slot)
     {
         if (a_actor) {
             const std::int32_t shieldSlot = static_cast<Actor*>(a_actor)->GetShieldObjectSlot();
@@ -40,7 +40,7 @@ namespace
 
     // The collision group of the mount the actor rides, or else of the actor.
     // The mount is handed back so that it stays alive for the caller.
-    std::uint32_t GetCollisionGroup(Actor* a_actor, NiPointer<Actor>& a_mount)
+    inline std::uint32_t GetCollisionGroup(Actor* a_actor, NiPointer<Actor>& a_mount)
     {
         return a_actor->GetMount(a_mount) ? a_mount->GetCollisionFilterInfo().GetGroup() : a_actor->GetCollisionFilterInfo().GetGroup();
     }
