@@ -84,6 +84,8 @@ struct Platform_5f4380 : BaseA_5f4380, BaseB_5f4380
 {
     // Reports a piece of content.
     std::int64_t Report1255450(RequestData_5f4380 a_data, std::uint32_t a_number, const char* a_text, AuthCallback_5f4380 a_callback);  // callee at 0x1255450, declared only
+    std::int64_t Report1256730(RequestData_5f4380 a_data, AuthCallback_5f4380 a_callback);  // callee at 0x1256730, declared only
+    std::int64_t Report1254ab0(RequestData_5f4380 a_data, AuthCallback_5f4380 a_callback);  // callee at 0x1254ab0, declared only
 };
 
 using PlatformMethod_5f4380 = std::int64_t (Platform_5f4380::*)(RequestData_5f4380, AuthCallback_5f4380);
