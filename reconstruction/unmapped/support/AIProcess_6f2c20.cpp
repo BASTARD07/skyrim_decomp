@@ -5,7 +5,7 @@
 // 0x6f2c20 AIProcess::Function6f2c20
 // CI hash: 0x6f2c20 ?Function6f2c20@AIProcess@@QEAA_NPEAVActor@@_N@Z
 // Adapted bodies: none
-// AIProcess::Function6f2c20, arg2, leftType, rightType, guard, loaded, load, set: GUESS(low)
+// AIProcess::Function6f2c20, actor, arg2, leftType, rightType, guard, loaded, load, set: GUESS(low)
 // Every other name comes from the included header and is labelled there.
 #include "AIProcess_6f2c20.h"
 
