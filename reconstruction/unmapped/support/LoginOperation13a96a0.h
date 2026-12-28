@@ -9,7 +9,7 @@
 // ConnectJob1425410, MakeConnectJob, memory, source, unk068, queues, callback, request, isFinished, DeleteJob_138be50, DeleteAccountCallback_13a6b50, DeleteAccountRequest_13a6e10: GUESS(low) STANDIN
 // a_reply, a_handler, a_callable, a_deleter, a_callback, a_source, a_unk68, a_queues, a_job, a_request: GUESS(low)
 // Slot02, Slot03, Slot06, AsyncSlot00, AsyncSlot01: from the included headers, labelled there
-// Holder1305a60, SourcedOperation13af5d0, gGlobalAllocFn, PrimaryBase130a390, SecondaryBase130a390, Node130a390, AccountCallback, AccountRequest13addd0, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, FixedString, bnet, impl, Function12fc5f0, State1305b10, flagB958, flagB959, inner1A70, state: from the included headers, labelled there
+// Holder1305a60, GetShared_1305a30, GetSession_13056d0, SourcedOperation13af5d0, Slot00, gGlobalAllocFn, PrimaryBase130a390, SecondaryBase130a390, Node130a390, AccountCallback, AccountRequest13addd0, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, FixedString, bnet, impl, Function12fc5f0, State1305b10, flagB958, flagB959, inner1A70, state: from the included headers, labelled there
 // Adapted bodies: MakeConnectJob follows MakeLoginRequest of unmapped/support/RequestJob1446840.h (this project, CC0-1.0).
 #pragma once
 
