@@ -324,7 +324,7 @@ struct bhkRigidBodyCinfo : bhkEntityCinfo
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     static void operator delete(void*, void*) {}  // out-of-line copy at 0x105c8a0
     // The placement form hides the global operator, so the record has the usual form as well.
-    static void operator delete(void* a_ptr);  // defined in bhkRigidBody_1058180.h
+    static void operator delete(void* a_ptr);  // defined in bhkRigidBody_1058180.h, used by 0x1058180
 
     HavokBodySettings rigidBody;  // 30
 };

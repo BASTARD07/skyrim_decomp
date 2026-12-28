@@ -16,7 +16,8 @@
 // The allocation context the wrapper objects switch to.
 const std::uint32_t kWrapperMemoryContext = 0x33;
 
-// Gives a record that was made with plain new back to the game's heap.
+// Gives a record that was made with plain new back to the engine heap. Used by the compared 0x1058180: it ends the stored record
+// with an explicit destructor call, and that call goes through the record's deleting destructor, which takes this operator in.
 inline void bhkRigidBodyCinfo::operator delete(void* a_ptr)
 {
     MemoryManager::Instance().Deallocate(a_ptr, false);

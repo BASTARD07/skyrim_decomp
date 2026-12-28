@@ -103,12 +103,15 @@ public:
             }
         }
 
-        // Replaces a link unless another thread was faster.
+        // Replaces a link unless another thread was faster. The same step as TryChangeState of the merged queue header named above,
+        // which is made for a state of 32 bits.
         static bool CompareAndSwap(MapLink* a_link, std::int64_t a_new, std::int64_t a_old)
         {
-            // Other threads change the links of the chain at the same time.
+            // Other threads walk along the chain and change its links at the same time.
             const bool replaced = _InterlockedCompareExchange64(&a_link->bits, a_new, a_old) == a_old;
-            _mm_mfence();  // full fence after the exchange
+            // The new link must be visible before the hazards are read: a node that was taken out is freed as soon as no thread
+            // announces it.
+            _mm_mfence();
             return replaced;
         }
 
