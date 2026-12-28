@@ -10,7 +10,7 @@
 // TESFile::recordFlags, TESFile::masters, TESFile::masterCount, TESFile::masterPtrs, kChecked, kActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::GetEntry: GUESS(low); the name of the merged unit unmapped/support/Obj1cbc90.h, which has the same body at 0x1cbc90; the sibling calls it GetIndexFile
 // TESFile::unk000, TESFile::unk43C, TESFile::unk464, a_parent, a_index: GUESS(low)
-// Adapted bodies: TESFile::GetEntry, from GetIndexFile of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_0_o2.cpp:201 (CC0-1.0)
+// Adapted bodies: TESFile::GetEntry, from GetIndexFile of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_0_o2.cpp:187 (CC0-1.0)
 // TESDataHandler::unk00, a_files, a_flag, node: GUESS(low); the parameter types of ResolveMasters are read from the call, its result is not used
 #pragma once
 

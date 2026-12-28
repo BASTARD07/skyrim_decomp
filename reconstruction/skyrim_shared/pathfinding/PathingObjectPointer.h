@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:401 MovementPathManagerArbiter::ClearGoal (the names IsValid and Reset; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 MovementPathManagerArbiter::SetGoal (IsValid, IsStaticPath and actorFlags of the request; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:530 MovementPathManagerArbiter::SetRequestRestrictions (the restricted bit; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:536 MovementPathManagerArbiter::SetRequestRestrictions (the restricted bit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142734970.cpp:68 resembles BSTSmartPointerIntrusiveRefCount::Acquire (reported by the origin check after the draft; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_e_f4_mbsfixedstring-nipoint3copy.cpp:161 resembles BSTSmartPointerIntrusiveRefCount::Release (reported by the origin check after the draft; CC0-1.0)
 // BSPathingRequest, IMovementPlayIdleResult: EXE_RTTI STANDIN; partial views

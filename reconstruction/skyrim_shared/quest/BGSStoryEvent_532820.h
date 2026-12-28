@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_8_o2.cpp:1140 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // StoryEventMember532820: GUESS(low); the number is an address
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:474 BGSStoryEvent::SaveGame (the names SaveGame and GetEventData; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:515 BGSStoryEvent::LoadGame (the enumeration of the member types; CC0-1.0)
-// STORY_EVENT_MEMBER_TYPE, SEM_REF, SEM_FORM, SEM_LOCATION, SEM_VALUE, SEM_KEYWORD, SaveGame, BGSStoryEventManager::GetEventData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:655 BGSStoryEvent::LoadGame (the enumeration of the member types; CC0-1.0)
+// STORY_EVENT_MEMBER_TYPE, SEM_REF, SEM_FORM, SEM_LOCATION, SEM_VALUE, SEM_KEYWORD, SEM_NONE, SaveGame, BGSStoryEventManager::GetEventData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSRegisteredStoryEvent, uniqueID, BGSRegisteredStoryEvent::members: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_buffer: GUESS(low)
 // StoryEventMember532820::type, BSTArray::elements, GetSize: GUESS(low)
@@ -34,7 +34,8 @@ enum STORY_EVENT_MEMBER_TYPE : std::int32_t
     SEM_FORM = 1,
     SEM_LOCATION = 2,
     SEM_VALUE = 3,     // a number
-    SEM_KEYWORD = 4
+    SEM_KEYWORD = 4,
+    SEM_NONE = 5       // no kind; what LoadGame starts from before it reads one
 };
 
 // One value an event carries.

@@ -8,7 +8,7 @@
 // MovePlayer, Start, kCell, kReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the first is named in a comment of the cited block, the second is a member of BSPrecisionTimer there
 // VirtualMachine_a228a0::Severity, kError, TraceStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/papyrus/DelayFunctor_a48340.h
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSFixedString.h
-// g_millisecondsPerTick20ccad8: GUESS(low); as in the merged skyrim/papyrus/LatentPlayerMover_a227b0.h
+// g_tickScale20ccad4: GUESS(low); as in the merged unmapped/support/FreeFunction_43f1a0.h
 // Unlockce43d0, Functionce43d0: from bscore/Unlockce43d0.h, labelled there
 // MoveType, targetTicks, Slot01, SetVirtualMachine, old, a_milliseconds, a_text, a_stackID, a_severity, a_destination, a_moveType, a_vm: GUESS(low)
 // GetTeleportHelper: GUESS(low); the name that the merged callers at 0xa1ef60 and 0xa1f000 use
@@ -30,8 +30,8 @@ template <class T>
 class BSTSingletonImplicit
 {};
 
-// Scales the performance counter to milliseconds.
-extern float g_millisecondsPerTick20ccad8;  // data at 0x20ccad8
+// How many ticks the performance counter makes in a millisecond.
+extern float g_tickScale20ccad4;  // data at 0x20ccad4
 
 // Measures time with the performance counter.
 struct Timer_a228a0
@@ -39,12 +39,12 @@ struct Timer_a228a0
     // Stores the frequency of the performance counter for all timers.
     static void InitializeFrequency();  // callee at 0xce4380
 
-    // Starts now, with a target that many milliseconds away.
-    // NOTE: original multiplies, going by the sibling; the one known call passes zero, so the image does not show the factor.
+    // Starts now, with a target that many milliseconds away. The factor follows the sibling, whose Start multiplies by its
+    // ticks per millisecond; the one known call passes zero, so the image does not show it.
     void Start(float a_milliseconds)
     {
         startTicks = Unlockce43d0::Functionce43d0();
-        targetTicks = static_cast<std::int64_t>(g_millisecondsPerTick20ccad8 * a_milliseconds);
+        targetTicks = static_cast<std::int64_t>(g_tickScale20ccad4 * a_milliseconds);
     }
 
     std::int64_t startTicks = 0;   // 00

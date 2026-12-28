@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 MovementPathManagerArbiter::SetGoal (the class's members, BSPathManager and the data tracker; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:401 MovementPathManagerArbiter::ClearGoal (the class's members and ClearPath; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:826 MovementPathManagerArbiter::PATH_MANAGER_STATE (the names of the states 2 and 3; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:530 MovementPathManagerArbiter::SetRequestRestrictions (that the array holds agents and which slot is called; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_f4_mbstarrayheap-bstarray-nipoint3copy.cpp:274 IMovementPathManagerAgent::AddRestrictionsForRepath (the name of the slot; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:536 MovementPathManagerArbiter::SetRequestRestrictions (that the array holds agents and which slot is called; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_4_f4_mbstarrayheap-bstarray-nipoint3copy.cpp:275 IMovementPathManagerAgent::AddRestrictionsForRepath (the name of the slot; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operator new (operatornew in the origin check, which reported it after the draft; CC0-1.0)
 // agents, registerInterface, request, path, messageQueue, id, dataTracker, ClearPath, SetGoal, SetCurrentRequest, ClearGoal, kState_None, kState_Building, SetStaticPathState, AddRestrictionsForRepath, IMovementPathManagerAgent, BSActorPathingMessageQueue, IMovementPathManagerDataTracker, ProcessAgentUpdate, SetRequest, BSPathManager, BuildPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member names without the sibling's prefixes
 // LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); from the included header
