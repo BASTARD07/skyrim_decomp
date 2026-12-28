@@ -10,8 +10,7 @@
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
 // step, generator, pick, edge, stride, i, offset, cost, id, node, reached, toTriangle, multiplier, x, y, z, distance, heuristic: GUESS(low)
 // ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, Add, FromNodeCenter, GetNeighborTriangle_11dfcc0, GetOffset, GetOrCreateAStarNode, Location, NodeData, ParentLink, ToNodeCenter, fCost, fHeuristic, hFromTriAndEdge, hToTri, iEdge, pFromTriangle, pNavMesh, pToTriangle, usTriangle: from skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h, labelled there
-// GetTriangleCenter, GetRandomNumber, GetSingleton, QNavmeshID, triangles, triangleFlags: from skyrim_shared/pathfinding/Pathing_4d7ac0.h and the headers it includes, labelled there
-// flag138: from skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h, labelled there
+// GetTriangleCenter, GetRandomNumber, GetSingleton, QNavmeshID, triangles, triangleFlags, flag138: from skyrim_shared/pathfinding/Pathing_4d7ac0.h and skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4e8010 NavMeshSearchClosePoint::GetNodeConnections
 // CI hash: 0x4e8010 ?GetNodeConnections@NavMeshSearchClosePoint@@UEAA_NPEBUAStarNode@@AEAVNodeConnections@@@Z
