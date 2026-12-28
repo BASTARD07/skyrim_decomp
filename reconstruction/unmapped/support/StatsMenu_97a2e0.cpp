@@ -16,7 +16,7 @@ namespace
     constexpr std::uint32_t kDefaultSkill = 11;
     constexpr std::uint32_t kBeastSkill = 0x9E;  // kWerewolfPerks in the community list of actor values; kVampirePerks is the next one
     constexpr float         kSkillCap = 100.0f;
-    constexpr std::uint32_t kDescriptionField = 0x43534544;  // 'DESC'
+    constexpr std::uint32_t kDescriptionField = 0x43534544;  // four letters, first one lowest
     constexpr std::uint32_t kTextSize = 0x200;
     constexpr std::uint32_t kTitleSize = 0x104;
     constexpr std::uint32_t kCardSkill = 0;
@@ -130,7 +130,9 @@ void StatsMenu::Function97a2e0()
                         sprintf_s(rank, kTextSize, kText_1817260, g_text20aebb8, description.c_str());
                         GFxValue value;
                         uiMovie->CreateString(&value, rank);
-                        arguments.Take(value);
+                        arguments.Add(value);
+                        // NOTE: original: the value is emptied here although its destructor does the same
+                        value.SetNull();
                     } else if (previous && total > 1 && owned < total) {
                         previous->GetDescription(description, nullptr, kDescriptionField);
                         arguments.Add(description.c_str());
