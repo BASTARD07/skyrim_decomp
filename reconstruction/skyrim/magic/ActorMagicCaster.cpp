@@ -15,11 +15,15 @@
 // 0x5c15e0 ActorMagicCaster::Function5c15e0
 // 0x5c12a0 ActorMagicCaster::Function5c12a0
 // CI hash: 0x5c12a0 ?Function5c12a0@ActorMagicCaster@@QEAAPEAVSoundName5c15e0@@XZ
+// 0x5c1fe0 ActorMagicCaster::Function5c1fe0
 // 0x5ca5e0 ActorMagicCaster::sub_14054C6B0
 // CI hash: 0x5ca5e0 ?sub_14054C6B0@ActorMagicCaster@@QEAAXPEAVMagicItem@@PEAX_N@Z
 #include "ActorMagicCaster.h"
 
+#include "../../bscore/FixedStrings_1544f0.h"
+
 // SoundName5c15e0, SoundNameSource5c15e0, QClassType, Singleton1544f0, Function1544f0, entry, slot0, slot1, slot2: STANDIN GUESS(low); names invented
+// Entry5c1fe0, SoundHandle5c1fe0, AudioManager5c1fe0, CasterNode5c1fe0, FixedStringsTail5c1fe0, Global1f4ff0, Apply2a3af0, Apply2a3f20, GetAudioManagercca610: STANDIN GUESS(low); names invented
 class SoundName5c15e0
 {
 public:
@@ -154,4 +158,189 @@ void ActorMagicCaster::sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_ar
 std::uint32_t ActorMagicCaster::GetCastingSource() const
 {
     return static_cast<std::uint32_t>(slotIndex);
+}
+
+
+struct Entry5c1fe0
+{
+    void* key;
+    std::uint64_t unknown08;
+    BSFixedString name;
+};
+static_assert(offsetof(Entry5c1fe0, name) == 0x10, "Entry5c1fe0 name offset");
+
+struct SoundHandle5c1fe0
+{
+    std::uint32_t soundID = 0xFFFFFFFFu;
+    bool assumeSuccess = false;
+    std::uint32_t state = 0;
+    void SetObjectToFollow(void* a_node);
+    bool Play();
+};
+static_assert(offsetof(SoundHandle5c1fe0, soundID) == 0, "SoundHandle5c1fe0 soundID offset");
+static_assert(offsetof(SoundHandle5c1fe0, state) == 8, "SoundHandle5c1fe0 state offset");
+
+class AudioManager5c1fe0;
+
+extern "C" void** Global1f4ff0();
+extern "C" void Apply2a3af0(BSFixedString* a_name);
+extern "C" void Apply2a3f20(BSFixedString* a_name);
+extern "C" AudioManager5c1fe0* GetAudioManagercca610();
+
+class AudioManager5c1fe0
+{
+public:
+    void GetSoundHandleByName(SoundHandle5c1fe0* a_handle, const char* a_name, std::uint32_t a_flags);
+};
+
+class CasterNode5c1fe0
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70();
+    virtual void v71();
+    virtual void v72();
+    virtual void v73();
+    virtual void v74();
+    virtual void v75();
+    virtual void v76();
+    virtual void v77();
+    virtual void v78();
+    virtual void v79();
+    virtual void v80();
+    virtual void v81();
+    virtual void v82();
+    virtual void v83();
+    virtual void v84();
+    virtual void v85();
+    virtual void v86();
+    virtual void v87();
+    virtual void v88();
+    virtual void v89();
+    virtual void v90();
+    virtual void v91();
+    virtual void v92();
+    virtual void v93();
+    virtual void v94();
+    virtual void v95();
+    virtual void v96();
+    virtual void v97();
+    virtual void v98();
+    virtual void v99();
+    virtual void v100();
+    virtual void v101();
+    virtual void v102();
+    virtual void v103();
+    virtual void v104();
+    virtual void v105();
+    virtual void v106();
+    virtual void v107();
+    virtual void v108();
+    virtual void v109();
+    virtual void v110();
+    virtual void v111();
+    virtual void* GetNode();
+};
+
+struct FixedStringsTail5c1fe0
+{
+    std::uint8_t unknown[0x4C0];
+    void* first;
+    void* second;
+};
+
+// RVA 0x5c1fe0, 267 bytes, ActorMagicCaster::Function5c1fe0.
+int ActorMagicCaster::Function5c1fe0(void* a_entry)
+{
+    Entry5c1fe0* entry = static_cast<Entry5c1fe0*>(a_entry);
+    void** global = Global1f4ff0();
+    if (*global == entry->key && entry->name.length() != 0) {
+        const char* name = entry->name._data;
+        SoundHandle5c1fe0 handle;
+        GetAudioManagercca610()->GetSoundHandleByName(&handle, name, 0x10);
+        void* node = reinterpret_cast<CasterNode5c1fe0*>(unknown58)->GetNode();
+        handle.SetObjectToFollow(node);
+        handle.Play();
+        return 0;
+    }
+    FixedStrings* strings = FixedStrings::GetSingleton();
+    if (reinterpret_cast<FixedStringsTail5c1fe0*>(strings)->first == entry->key && entry->name.length() != 0) {
+        Apply2a3af0(&entry->name);
+        return 0;
+    }
+    strings = FixedStrings::GetSingleton();
+    if (reinterpret_cast<FixedStringsTail5c1fe0*>(strings)->second == entry->key && entry->name.length() != 0) {
+        Apply2a3f20(&entry->name);
+        return 0;
+    }
+    return 0;
 }

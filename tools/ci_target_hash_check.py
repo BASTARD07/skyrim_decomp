@@ -32,6 +32,7 @@ from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
 import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -52,8 +53,9 @@ NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,6
 # pr_bot.LAYOUT_DIFFERS repeats it (a test keeps them equal; the bot does not import this module).
 LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
-             'tools/verifier/vs2015', 'tools/verifier/pinned/',
-             'tools/target_hashes.py', 'tools/contrib.py', 'tools/contributor_standing.py',
+             'tools/verifier/vs2015', 'tools/verifier/vs2005',
+             'tools/verifier/pinned/',
+             'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')
 
@@ -61,6 +63,8 @@ CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/veri
 # Files an owner PR carries beside its units (match records, inventory, generated images and index). The hash job
 # reads none of them as source: it neither compiles nor trusts them, and the scope job judges their presence.
 CARRIED_RECORD = re.compile(r'reports/[^/]+/0x(?P<rva>[0-9a-f]+)\.json')
+# The unit a match record names, as text: enough to skip parsing a record of a unit nobody asked for.
+COMPILED = re.compile(r'"compiled":\s*"([^"\\]*)"')
 CARRIED = re.compile(r'reports/[^/]+/0x[0-9a-f]+(?:\.review)?\.json|data/progress\.json|docs/progress(?:-map)?\.svg'
                      r'|reconstruction/INDEX\.md')
 
@@ -243,7 +247,7 @@ def prepare(root, base, head, work):
             raise DeletionRefused('unit deletion would orphan an accepted function: ' + '; '.join(found))
     if not rows:
         return trusted, []
-    comment_only -= units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
+    comment_only -= units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only, deleted)
     changed = [name for name, _ in rows if name not in comment_only]
     tree = overlay_source(root, base, rows, work, bool(changed))
     target = json.loads((trusted / 'builds/target.json').read_text())['build_id']
@@ -270,13 +274,14 @@ def published_target_rvas(trusted):
     return found
 
 
-def units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only):
-    """The comment-only units that claim a function with a published target that is not yet matched at base.
+def units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only, deleted=()):
+    """The comment-only files whose unit claims a function with a published target that is not yet matched at base.
 
     A comment-only unit asks for no compile because its code cannot differ, which is right for a function that
     is already accepted (its record binds the digest). A function that was never accepted has nothing to carry:
     without a compile it has no CI row, the bot reads that as a missing host result, and the function can never
-    be recorded by an edit that only explains it.
+    be recorded by an edit that only explains it. The claims are read from both files of the unit, whichever one
+    changed: most units name their functions in the .cpp, so a changed header alone shows none.
     """
     if not comment_only:
         return set()
@@ -290,10 +295,11 @@ def units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
     out = set()
     for name in sorted(comment_only):
         pair = [texts[name]]
-        header = str(Path(name).with_suffix('.h'))
-        other = texts.get(header)
-        if other is None:
-            shown = base_text(root, merge_base, header)
+        stem, suffix = posixpath.splitext(name)
+        beside = stem + ('.h' if suffix == '.cpp' else '.cpp')
+        other = texts.get(beside)
+        if other is None and beside not in deleted:
+            shown = base_text(root, merge_base, beside)
             other = shown.encode() if shown is not None else None
         if other is not None:
             pair.append(other)
@@ -330,15 +336,26 @@ def without_rebound(known, rebound):
     return {unit: [e for e in entries if rebound.get(e['rva'], unit) == unit] for unit, entries in known.items()}
 
 
-def bindings(root):
-    """Only public main records provide existing symbol/recipe bindings."""
-    inventory = progress_io.load(root / 'data/progress.json')
+def bindings(root, units=None):
+    """{unit: entries}: only public main records provide existing symbol/recipe bindings. `units` limits it to those.
+
+    A record names its unit only inside, so every record is still looked at. They are read in bulk: one at a time in
+    inventory order unpacked the same packs over and over, minutes per run.
+    """
+    functions = [fn for fn in progress_io.load(root / 'data/progress.json')['functions'] if fn.get('report')]
+    texts = {}
+    for path, text in record_store.read_many(root, {fn['report']: None for fn in functions}):
+        compiled = COMPILED.findall(text) if units is not None else ()
+        if not compiled or not units.isdisjoint(compiled):
+            texts[path] = text
     result = {}
-    for fn in inventory['functions']:
-        if not fn.get('report') or not record_store.is_file(root / fn['report']):
+    for fn in functions:
+        if fn['report'] not in texts:
             continue
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(texts[fn['report']])
         if not record.get('source', {}).get('compiled') or not record.get('runs'):
+            continue
+        if units is not None and record['source']['compiled'] not in units:
             continue
         report = record['runs'][0]['report']
         # Contract v3 internal selectors require more than a bare symbol; report no-target.
@@ -419,6 +436,7 @@ def include_candidates(tree, changed, graph=None):
 
 
 def requests(tree, changed, known, work=None):
+    """The functions to compile for the changed files. `known` is {unit: bindings}, or a function giving it for a set of units."""
     from check_source_digest import include_closure as cached_closure, source_digest_cache
     import revision_cache
     tree = Path(tree)
@@ -440,6 +458,8 @@ def requests(tree, changed, known, work=None):
             units = sorted(unit for unit in candidates if changed.intersection(cached_closure(tree, unit)))
         if key and revision_cache.snapshot(tree, roots=None) == snapshot:
             revision_cache.save(tree, 'affected-units', key, units)
+    if callable(known):
+        known = known(set(units))
     result = []
     for unit in sorted(units):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
@@ -465,10 +485,6 @@ def requests(tree, changed, known, work=None):
         else:
             result += [dict(unit=unit, **r) for r in entries.values()]
     return result
-
-
-# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
 
 
 def static_helper(obj, symbol):
@@ -503,7 +519,7 @@ def candidate(blob, symbol, target):
     sym, section = found
     if len(section.data) != target['size']:
         return 'mismatch'
-    got = hashes.section_hash(hashes.resolve_self_branches(obj, sym, section))
+    got = hashes.section_hash(hashes.resolve_self_references(obj, sym, section, target.get('rva', 0)))
     if got['layout_sha256'] != target['layout_sha256']:
         return 'no-target'
     return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'
@@ -536,6 +552,24 @@ def matching_symbols(blob, target, claim=None):
         except (ValueError, Reject):
             continue
     return found
+
+
+def claimed_definitions(blob, claim):
+    """The object's definitions, matching or not, that carry the name `claim` declares."""
+    names = sorted(s.name for s in CoffObject(blob).symbols.values() if s.section > 0)
+    demangler = bind.Names(bind.find_undname())
+    demangler.load(names)
+    return [name for name in names if bind.matches_claim(name, claim, demangler)]
+
+
+def plain_destructor_of(name, symbol):
+    """Whether `name` is the plain destructor (`??1`) of the class whose deleting destructor is `symbol`.
+
+    A header writes both as `X::~X`, which demangles from the plain one only.
+    """
+    plain = re.fullmatch(r'\?\?1(.+@)[A-Z]EAA@XZ', name)
+    deleting = re.fullmatch(r'\?\?_[GE](.+@)[A-Z]EAAPEAXI@Z', symbol)
+    return bool(plain and deleting and plain[1] == deleting[1])
 
 
 def defines(blob, name):
@@ -637,7 +671,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
         toolset = toolsets.toolset_of_recipe(root, ref['recipe'])
         if toolset not in bindirs:
             # A missing compiler is an infrastructure fault, not a verdict on the source.
-            raise ValueError('compiler toolchain unavailable')
+            raise toolsets.ToolsetMissing(toolset)
         tool = dict(status='ok', flavour='native', bin=str(bindirs[toolset]), root=str(bindirs[toolset].parents[6]))
         if key not in built:
             out_dir = work / str(len(built))
@@ -652,6 +686,8 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 built[key] = None
                 tail = (diagnostic_tail(out_dir / 'compile.log', tree)
                         if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
+                if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
+                    tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
                 failed[key] = '\n'.join(['compile-failed', *tail])
         if built[key] is None:
             row['result'], row['reason'] = 'mismatch', failed[key]
@@ -664,6 +700,13 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 # its own definition when other definitions have the same hash.
                 claim = ref.get('claim')
                 symbol = ref['symbol']
+                # A header line may write a name without the suffixes that the unit's stand-in classes carry,
+                # or `X::~X` for a deleting destructor. Such a claim names nothing here, or the plain destructor
+                # only, and selects nothing: the record's symbol is compared (#5265).
+                if claim and symbol and claim != symbol and not claim.startswith('?') \
+                        and defines(built[key], symbol) \
+                        and all(plain_destructor_of(n, symbol) for n in claimed_definitions(built[key], claim)):
+                    claim = None
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
                         row['result'] = candidate(built[key], claim, target)
@@ -779,8 +822,8 @@ def main(argv=None):
         trusted = base_view(ROOT, a.base, a.work)
         report.update(trusted_inputs(trusted))
         if a.command == 'prepare':
-            refs = requests(tree, changed, without_rebound(bindings(trusted), rebound_units(ROOT, a.base, a.head)),
-                            work=a.work)
+            refs = requests(tree, changed, lambda units: without_rebound(
+                bindings(trusted, units), rebound_units(ROOT, a.base, a.head)), work=a.work)
             request_file.write_text(json.dumps(dict(base=a.base, head=a.head, refs=refs)))
             report['intake'] = 'pass'
             report['requested_functions'] = len(refs)
@@ -821,7 +864,7 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         report['error'] = type(exc).__name__
-        if isinstance(exc, (PrepareRevisionError, DeletionRefused)):
+        if isinstance(exc, (PrepareRevisionError, DeletionRefused, toolsets.ToolsetMissing)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
             report['findings'] = exc.findings

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15191c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "colour times scale by a member operator, a free function, by component and with the scale first",
+        "the scale and the colour read through accessors, locals and references"
+      ],
+      "still_differs": "which register holds the scale in the last test of the emissive colour",
+      "suspected_cause": "another operator of the colour class, or another order of its products",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 16.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

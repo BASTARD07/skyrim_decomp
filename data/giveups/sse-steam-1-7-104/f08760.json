@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf08760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct ternary, Get helper and if-style fallback",
+        "element-size multiplication for the allocation",
+        "reordered declarations and loop forms",
+        "two bounded permuter runs, about 800 candidates"
+      ],
+      "still_differs": "one fallback assignment of the 0xFFFF sentinel still zero-extends a 16-bit value where the target copies a 32-bit constant; the rest of the function is byte-identical",
+      "suspected_cause": "the source spelling that makes MSVC pick the plain 32-bit copy for this nested assignment is unknown",
+      "best_similarity": 92.81,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

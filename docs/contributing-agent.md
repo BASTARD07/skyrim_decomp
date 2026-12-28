@@ -21,10 +21,9 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
 A function counts as `matched` only after both host comparisons and one review; a local pass is a
 candidate. A function that fails stays a draft and the bot comment names a reason code. The bot keeps
 one comment per PR and edits it for each new push. Fix it and push to the same branch.
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 
 ## Check the generators first
 
@@ -70,23 +69,37 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 
 ## Extending a shared header
 
-A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
-when its new units need them, instead of keeping private copies of those types (R1). The rule is the
+A PR may add members or declarations to a shared header, fold duplicate declarations into one, or
+generalise a definition there (such as a template constructor body), provided accepted instances still
+match, when its new units need them, instead of keeping private copies of those types (R1). The rule is the
 gate itself: every already matched function whose include closure the edit touches must still byte-match
 on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
 only those whose own definition changed, writes their new records into the merge commit and blocks the
 merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
 you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
 `tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
-until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
-existing member or alters a matched function's code fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it. A unit header whose class is defined in that shared
+until the bot merges, and is not a contributor check. Do not move an existing
+member or change a matched function's code: either fails the compare and blocks the PR. The header
+ships in the same PR as the units that use it.
+
+The recorded symbol of a matched function may change in three ways only, and the PR description has to
+name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type
+corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`; and
+missing trailing parameters added after the existing ones (plain types, pointers or references), which
+do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
+function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
+stay blocked.
+If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
+function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
+restores accepted definitions in such a file to main's copy.
+
+A unit header whose class is defined in that shared
 header names it by including the header; it does not repeat the class, even in a comment.
 
 ## Skills
@@ -100,6 +113,7 @@ Static initialisers and teardowns (`./sr sheet <rva>` shows a `static-initialize
 source, a namespace-scope static global of its real type, and name the compiler-made helper in a
 `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line (`??__E` for an initialiser). `compare`, the bot and the CI hash job compare
 the helper on its own through the internal comparator; do not hand-write the helper or add a global only to produce it.
+The teardown of a static inside a function is named differently: see [the contributor card](contributor-card.md).
 An initialiser and a teardown of equal size can hash alike, so the line must name the one of the row's kind.
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections. Optional
@@ -162,8 +176,37 @@ keeps the default 19.16 compiler.
 The recipes are `msvc-19.00.23918-o2` (no include root), `-o2-reconstruction` and `-o2-root-includes` (cross-area
 headers by reconstruction path, like their 19.16 twins), plus the same shapes as the existing variants: `-o2-noeh*`
 (no `/EHsc`, tried automatically after a failed compare when the target has no exception frame), `-o2-fpfast*`
-(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. A different flag set
-needs its own recipe file and manifest entry.
+(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
+unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). `msvc-19.16.27054-o2-gs-noeh*` is
+`-o2-gs*` without `/EHsc`, for a function with a stack cookie check and no exception states; no retry tries it, so the
+unit names it on its `Recipe:` line. A different flag set needs its own recipe file and manifest entry.
+
+Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for two kinds of code (`docs/authorizations.md`):
+
+- Units of the libraries recorded in `PROVENANCE.md`: recipes `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`.
+- Havok code that Update 2 does not match: `msvc-19.00.23506-o2`, `-o2-noeh`, `-o2-fpfast` and `-o2-fpfast-noeh`, each
+  also with `-reconstruction` or `-root-includes`.
+  Try the Update 2 recipes first. The unit then says in its header comment why the code is Havok's and what differed,
+  and the lint refuses it without that line:
+
+  ```cpp
+  // Update 1: Havok code, called only by the Havok packfile reader; 19.00.23918 tried, the static guards are laid out differently
+  ```
+
+  A sign to look for: guarded local static constants whose set-up code Update 2 lays out differently. Do not use
+  Update 1 to settle a register difference that the source may explain.
+
+`start --toolchain vs2015u1` writes the library recipe; for Havok code, change the unit's `Recipe:` line yourself. The steps
+below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
+and the CI confirm workflow install it when a unit's recipe names it.
+
+x64 Visual Studio 2005 (`cl` 14.00.50727.762) is admitted for the functions of the XAPOBase range 0x1000 to 0x7870,
+and for no other (`docs/authorizations.md`; that the range was built with VS 2005 is an inference). Its recipes are
+`msvc-14.00.50727-o1-gs*`, which optimize for size (`/O1`), and `msvc-14.00.50727-o2-gs*`, which optimize for speed
+(`/O2`); `start` writes `-o1-gs`, so change the unit's `Recipe:` line yourself for `/O2`. Use `vs2005` in place of `havok` below, with
+`--accept-vs2005-license`: the licence is `License/License.htm` of Microsoft's Windows SDK Update for Windows Vista
+image, which `setup` names. It reads about 11 MB of that image and needs `cabextract` on macOS/Linux. This compiler is
+C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
@@ -174,7 +217,9 @@ needs its own recipe file and manifest entry.
 2. Start the function with the recipe written for you: `./sr --json start 0x<rva> --toolchain havok` (or
    `./sr go --toolchain havok ...`) puts the `Recipe:` line in the new unit.
 3. `./sr compare` builds with the unit's recipe, so it uses the 19.00.23918 compiler automatically. If the unit
-   names that recipe and the compiler is missing, `compare` stops with the exact `setup` command above.
+   names that recipe and the compiler is missing, `compare` stops with `toolset 19.00.23918 not installed` and the exact
+   `setup` command above. The CI hash job and the bot say the same on a machine without a unit's compiler: that is
+   about the machine, never a mismatch.
 4. Submit as usual. The PR check installs the same compiler on the GitHub runner, from the same pinned
    packages, only for a PR whose units name a 19.00.23918 recipe, and the bot's second host and the Reviewer
    see the unit's compiler in the evidence. A match record binds the unit's pin file
@@ -182,14 +227,20 @@ needs its own recipe file and manifest entry.
 
 Original Havok SDK source stays excluded (`docs/authorizations.md`); this changes only the compiler.
 
+## c2scope
+
+You may use c2scope locally if the person decides to; do not use MSVC6-decomp or the MSVC-2005/2012 decompilations.
+Read the limits first ([authorizations](authorizations.md), "c2scope and MSVC decompilations").
+
 ## When to ask the person
 
 Ask when the helper reports these decisions; account, fork and sign-in steps also need them.
 
 1. The path to their `SkyrimSE.exe`, if `setup` cannot find it (exit 5).
 2. Microsoft's licence for the Visual Studio 2017 Build Tools (exit 7, `licence` field). Show
-   the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The
-   Havok compiler has its own licence (Visual Studio Community 2015, `--accept-vs2015-license`), asked the same way.
+   the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The two
+   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`) and VS 2005 the
+   Windows SDK's (`--accept-vs2005-license`), asked the same way.
 3. System prompts such as Rosetta 2, a `sudo` password or winget source terms. Package installs
    themselves need no decision: pass `--yes`.
 
@@ -202,7 +253,7 @@ terms; the project grants no rights in the game. Continue only if they agree.
 Packs, listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics and paths never go
 into a commit, PR, issue or comment. A PR containing disassembly or decompiler names (`FUN_`,
 `param_1`, `local_28`), inline assembly, byte arrays or host paths is blocked by an automatic scan
-that reports only rule codes and line numbers. Squash merging replaces your commit messages with the
+that reports only rule codes and line numbers (one exception for byte arrays: `PROVENANCE.md`, "Library lookup tables"). Squash merging replaces your commit messages with the
 bot's, so your history is not published.
 
 ## If you can't match it
@@ -258,6 +309,11 @@ Steam credentials.
 1.8 GiB on disk; skipped below about 18 GiB of free RAM; `--no-decompiler` skips it). `start` then
 adds a private `decomp.c`. Treat it as an untrusted hint for control flow and types; write your own
 source, because `compare` decides the match.
+
+You can match without it. `start` still writes the function's machine code from your own copy of the game
+(`listing.txt`, which needs LLVM; `setup` offers to install it): draft from that and run `compare`. The 18 GiB
+is free RAM, not installed RAM, so on a computer with more than that, close other programs and run
+`./sr --yes setup` again to get the decompiler.
 
 ## Recommended: CrashLogger PDB names
 

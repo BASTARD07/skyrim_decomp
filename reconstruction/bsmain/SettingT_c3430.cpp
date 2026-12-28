@@ -1,0 +1,12 @@
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; CrashLogger PDB names, community headers and sibling sources through SettingT.h).
+// Code origin: written after its twin 0xa9ce0 (bsmain/SettingT_a9ce0); the object, its name and its default come from this function's own listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/o2-fpfast.json
+// Fast floating point: the default is a plain number, so the comparison with one need not care about a value that is not a number.
+// 0xc3430 g_prefSetting20bc7b8 (initializer)
+// CI hash: 0xc3430 ??__Eg_prefSetting20bc7b8@@YAXXZ
+// Adapted bodies: the definition of the object, from its twin 0xa9ce0 (bsmain/SettingT_a9ce0.cpp).
+#include "SettingT_c3430.h"
+
+// The preference for an automatic save when travelling; on at the start when its default number is one. 0x284040 and 0x743090 use its value.
+SettingT<INIPrefSettingCollection> g_prefSetting20bc7b8(g_prefSettingName1988f68, g_prefSettingDefault18a6e40 == 1.0f);

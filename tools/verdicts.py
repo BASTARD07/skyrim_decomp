@@ -4,7 +4,7 @@
 The bot's internal verdict codes (`matched`, `debt`, `fail:host1`, `fail:host2`, `fail:review`, `fail:precheck`,
 `fail:missing`, `fail:record`, `blocked`) say which stage stopped a function. This module names the
 outcome for the contributor and keeps one table of what it means: the sticky comment shows a row per
-function that was not accepted, and docs/contributor-card.md ("Verdicts") shows the same table
+verdict of the functions that were not accepted, and docs/contributor-card.md ("Verdicts") shows the same table
 (tests/test_verdicts.py keeps the two equal).
 
 A strike is recorded only by a maintainer, from a trusted CI hash report, for an explicit claim the
@@ -42,7 +42,8 @@ KINDS = {
         'Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats.'),
     'refused_rules': (
         'The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment '
-        'contents) and was refused before any compare.',
+        'contents, R41 a loop that null-tests its own iterator, R42 renamed-decompiler placeholder locals) and was '
+        'refused before any compare.',
         'counts only if the rule was in docs/code-rules.md at the PR\'s base; none for a newer rule',
         'Fix the line the finding names and push.'),
     'review_rejected': (
@@ -50,25 +51,31 @@ KINDS = {
         'none',
         'Read the notes under the function, fix the ground they name and push.'),
     'debt': (
-        'The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment.',
+        'The function already failed to match before this PR; it does not block, is not recorded and is not named in '
+        'the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, '
+        'named by the PR or not, and the comment lists it.',
         'none',
-        'Nothing is asked of this PR.'),
+        'Nothing is asked of this PR, unless the comment lists the function as holding it.'),
     'held': (
         'The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged.',
         'none',
         'Read the message above the table, fix what it names and push.'),
 }
-RULE_REFUSAL = re.compile(r'\b(R3[89]|R40)\b')
+# Intentionally limited to R38-R42 (not R1/R2/R4/R13/R17/R18) so legacy advisory rows in docs/code-rules.md
+# cannot assign strikes to in-flight PRs when newly enforced at intake.
+RULE_REFUSAL = re.compile(r'\b(R3[89]|R4[012])\b')
 RULE_ROW = re.compile(r'^\|\s*(R\d+)\s*\|', re.M)
 # Categories (pr_bot.host_category and the Mac host's own) that mean no byte comparison happened.
 NOTHING_COMPARED = frozenset({'unbound', 'include', 'compile'})
-SHOWN = 20
 MARKERS = ('<!-- verdicts:start -->', '<!-- verdicts:end -->')
 
 
 def rules_in(lines):
-    """The R38-R40 codes a list of finding lines names, sorted."""
-    return sorted({m.group(1) for line in lines for m in RULE_REFUSAL.finditer(line)})
+    """The R38-R42 codes a list of finding lines names, sorted.
+    Excludes `R39 decompiler-name` (newly promoted from advisory) so in-flight PRs whose base
+    already had an R39 row are not assigned strikes for it."""
+    return sorted({m.group(1) for line in lines if 'R39 decompiler-name' not in line
+                   for m in RULE_REFUSAL.finditer(line)})
 
 
 def rules_in_force(text):
@@ -111,11 +118,12 @@ def classify(decision, rva):
         category = host_category(decision, rva, code)
         if category in NOTHING_COMPARED:
             return 'compile_error'
-        if category in ('missing', 'layout'):
+        if category in ('missing', 'layout', 'host-include'):
+            # `host-include`: the host's own include check refused a toolchain header.
             # `layout`: the CI hash job could not compare the relocation shape and host 2 matched; ours (#2778).
             return 'needs_review'
-        if category == 'layout-or-source' and not host_category(decision, rva, 'host2'):
-            # Nothing was compared on host 1 and host 2 did not fail: no byte difference is shown yet.
+        if category in ('layout-or-source', 'not-in-run') and host_category(decision, rva, 'host2') in (None, 'host-include'):
+            # Neither host compared it and found a difference: no byte difference is shown yet.
             return 'needs_review'
         return 'mismatch'
     return 'needs_review'
@@ -131,32 +139,30 @@ def strike_text(kind, decision, rva):
     return 'none: ' + ', '.join(rules) + ' is newer than the PR\'s base, or its base could not be read'
 
 
-def table_lines(decision, shown=SHOWN):
-    """The verdict table for the functions that were not accepted; [] when every function was.
+def table_lines(decision):
+    """The verdict table for the functions that were not accepted, one row per verdict; [] when every function was.
 
     A matched function has nothing to say and a debt function is never named in the comment."""
-    rows = []
+    rows = {}
     for rva in sorted(decision.get('verdicts') or {}):
         kind = classify(decision, rva)
         if kind not in ('matched', 'debt'):
-            rows.append((rva, kind))
+            rows.setdefault((kind, strike_text(kind, decision, rva)), []).append(rva)
     if not rows:
         return []
     lines = ['Verdicts (what each one means and costs: docs/contributor-card.md, "Verdicts"):',
-             '', '| Function | Verdict | Strike | Next step |', '| --- | --- | --- | --- |']
-    for rva, kind in rows[:shown]:
-        lines.append(f'| 0x{rva:x} | `{kind}` | {strike_text(kind, decision, rva)} | {KINDS[kind][2]} |')
-    if len(rows) > shown:
-        counts = {}
-        for _rva, kind in rows[shown:]:
-            counts[kind] = counts.get(kind, 0) + 1
-        lines.append('| and ' + str(len(rows) - shown) + ' more | ' + ', '.join(f'`{k}` {n}' for k, n in sorted(counts.items()))
-                     + ' | see the kinds above | |')
+             '', '| Verdict | Functions | Strike | Next step |', '| --- | --- | --- | --- |']
+    for (kind, strike), rvas in rows.items():
+        # With one verdict for all of them the lines above the table already list the functions, except in a record
+        # hold, which names only the accepted ones.
+        listed = len(rows) == 1 and len(rvas) > 1 and decision.get('blocked') != 'record'
+        which = f'all {len(rvas)}' if listed else ', '.join(f'0x{r:x}' for r in rvas)
+        lines.append(f'| `{kind}` | {which} | {strike} | {KINDS[kind][2]} |')
     return lines
 
 
 def lint_verdict_lines(rules, base_rules):
-    """The sentence a PR held for an R38-R40 refusal ends with; [] when no rule refused it."""
+    """The sentence a PR held for an R38-R42 refusal ends with; [] when no rule refused it."""
     if not rules:
         return []
     counts = refusal_counts(rules, base_rules)

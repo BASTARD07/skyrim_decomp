@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ded60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft",
+        "int result, size cached after found, array by reference",
+        "search in an inline helper",
+        "value passed to the search by reference",
+        "test the found flag inside the counted loop"
+      ],
+      "still_differs": "the draft's search loop is laid out differently",
+      "suspected_cause": "the original inline search helper",
+      "best_similarity": 61.11,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Initialized the missing index before reading size and searched by reference with a temporary allocator for growth.",
+        "Passed the base explicitly to the growth helper.",
+        "Named the allocator and extended its lifetime."
+      ],
+      "still_differs": "The missing-index register differs across the search. Growth prepares the base in a different order.",
+      "suspected_cause": "The lifetime of the missing index across the inlined lookup may affect register reuse. A slot-returning growth helper remains untested here.",
+      "best_similarity": 85.8,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/4ded60.cpp"
+      }
+    }
+  ]
+}

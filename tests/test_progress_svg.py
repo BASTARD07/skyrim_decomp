@@ -7,9 +7,11 @@ import re
 import sys
 import unittest
 from unittest import mock
+from xml.dom import minidom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import build_progress_svg as gen
+from scoped_memo import memo_scope  # noqa: E402
 import record_store
 
 ROOT = gen.ROOT
@@ -31,6 +33,25 @@ class ProgressSvgTests(unittest.TestCase):
             cls.svg = gen.render(ROOT)
             cls.map = gen.render_map(ROOT)
 
+    def test_pictures_with_a_scope_map_match_full_stats_without_opening_records(self):
+        with mock.patch.object(gen, 'load', return_value=(self.progress, self.scope)) as load, \
+                mock.patch.object(gen, 'units_of', side_effect=AssertionError('unexpected record read')):
+            self.assertEqual(gen.render_both(ROOT), (self.svg, self.map))
+        load.assert_called_once_with(ROOT)
+
+    def test_a_new_pair_reads_the_new_inventory_and_a_missing_map_uses_unit_names(self):
+        fn = dict(rva=0x1000, size=4, status='matched')
+        before = dict(target_build_id='test', functions=[])
+        after = dict(before, functions=[fn])
+        scope = dict(self.scope, map=None)
+        with mock.patch.object(gen, 'load', side_effect=[(before, self.scope), (after, self.scope), (after, scope)]), \
+                mock.patch.object(gen, 'units_of', return_value=[('forms', 'TESNPC')]) as units, memo_scope():
+            self.assertNotIn('of the 1 accepted functions', gen.render_both(ROOT)[1])
+            self.assertIn('of the 1 accepted functions', gen.render_both(ROOT)[1])
+            units.assert_not_called()
+            gen.render_both(ROOT)
+        units.assert_called_once_with([fn], ROOT)
+
     def test_the_tracked_map_and_the_scope_file_describe_one_table(self):
         smap = self.scope['map']
         self.assertIsNotNone(smap, 'data/scope-map.json is missing')
@@ -48,10 +69,14 @@ class ProgressSvgTests(unittest.TestCase):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
         inside = sum(n for b, n in per_area.items() if b not in gen.OUTSIDE_DENOMINATOR)
         self.assertEqual(inside, den['functions'])
-        # Every inventory function falls in a run. A function the table lacks would take the previous run's
-        # bucket; the inventory is built from the same table, so that is not checked here.
-        find = gen.bucket_of(smap)
-        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
+
+    def test_a_function_below_the_first_run_is_drawn_as_unattributed(self):
+        # The inventory can hold a function that the private function table lacks (0x100c, #5474). Above the
+        # first run it takes the previous run's bucket; below it there is none, and it counts as unattributed.
+        fn = dict(rva=0x10, size=13, status='matched', name='Function10')
+        with mock.patch.object(gen, 'units_of', return_value=[('unknown', None)]):
+            st = gen.stats(dict(functions=[fn]), ROOT, dict(buckets=['thunk'], runs=[[0x20, 0]]))
+        self.assertEqual((st['matched_in'], dict(st['by_bucket'])), (1, {'unattributed': 1}))
 
     def test_bucket_of_reads_the_runs(self):
         find = gen.bucket_of(dict(buckets=['a', 'static-initializer', 'forms/TESNPC'], runs=[[16, 0], [16, 1], [8, 2]]))
@@ -75,14 +100,13 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual({k: (g['accepted'], g['accepted_bytes']) for k, g in groups.items()},
                          {'game': (2, 60), 'unknown': (0, 0), 'middleware': (1, 40), 'generated': (1, 20), 'rest': (0, 0)})
         self.assertEqual((groups['game']['mapped'], groups['game']['mapped_bytes']), (1, 7))
-        self.assertEqual(gen.outside_note(st), '; outside it: 1 accepted thunk')
 
     @staticmethod
     def small_scope():
-        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100, bytes=1000),
-                  dict(id='other', label='Other', treatment='in_scope', functions=50, bytes=500),
-                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=300, bytes=3000),
-                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=40, bytes=400)]
+        blocks = [dict(id='forms', label='Forms', treatment='game', functions=100, bytes=1000),
+                  dict(id='other', label='Other', treatment='game', functions=50, bytes=500),
+                  dict(id='unattributed', label='No class known', treatment='game', functions=300, bytes=3000),
+                  dict(id='havok', label='Havok', treatment='library', functions=40, bytes=400)]
         return dict(areas=dict(blocks=blocks),
                     denominators=dict(functions_excluding_funclets_and_thunks=dict(functions=520, bytes=5205)),
                     categories=[dict(id='init', label='Static initializers', functions=20, bytes=200, basis='measured'),
@@ -100,18 +124,108 @@ class ProgressSvgTests(unittest.TestCase):
                                 ('teardown', 'generated'), ('import-thunk', 'rest'), ('a-new-kind', 'rest'),
                                 ('thunk', None), ('eh-funclet', None), ('outside-text', None)):
             self.assertEqual(gen.segment_of(bucket, scope), segment, bucket)
-        st = dict(outside=Counter({'thunk': 2, 'eh-funclet': 1}))
-        self.assertEqual(gen.outside_note(st), '; outside it: 1 accepted EH funclet, 2 accepted thunks')
-        self.assertEqual(gen.outside_note(dict(outside=Counter())), '')
 
     def test_a_fill_never_passes_its_track_even_at_the_minimum_width(self):
-        for whole, parts in ((1000, ((1, gen.GREEN), (1, gen.AMBER))), (10, ((9, gen.GREEN), (5, gen.AMBER))),
-                             (3, ((3, gen.GREEN), (1, gen.AMBER)))):
-            svg = gen.progress_bar(10, 0, 3, 8, whole, parts)
-            rects = [(float(x), float(w)) for x, w in re.findall(r'<rect x="([\d.]+)" y="0" width="([\d.]+)"', svg)]
-            track = rects[0]
-            for x, w in rects[1:]:
-                self.assertLessEqual(x + w, track[0] + track[1] + 1e-9, (whole, parts))
+        import picture_style as look
+        for part, whole in ((1, 100000), (9, 10), (10, 10), (12, 10)):
+            fill = re.search(r'class="fill" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', look.bar(10, 0, 200, 24, part, whole))
+            self.assertGreaterEqual(float(fill[2]), look.MIN_FILL)
+            self.assertLessEqual(float(fill[1]) + float(fill[2]), 210 - 20.5)
+        self.assertNotIn('class="fill"', look.bar(10, 0, 200, 24, 0, 10))
+
+    def test_the_level_bar_is_the_sites(self):
+        import picture_style as look
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        self.assertIn(','.join(f'{colour} {at * 100:g}%' for at, colour in look.LEVEL), css)
+        # High contrast: the level bar's own frame picture must go too, or the plain outline is not drawn.
+        self.assertRegex(css, r'@media\(forced-colors:active\)\{[^@]*\.bar\{border:1px solid CanvasText\}\.bar\.level\{border-image:none\}')
+
+    def test_the_sites_frames_are_what_frame_art_draws(self):
+        import frame_art
+        from site_checkout import require_site
+        require_site(ROOT)
+        for name, text in frame_art.pictures().items():
+            self.assertEqual((ROOT / 'site/ui' / name).read_text(encoding='utf-8'), text,
+                             f'{name}: run python3 tools/frame_art.py')
+
+    def test_strands_pass_over_and_under_in_turn(self):
+        import frame_art
+        square = [(-5, -5), (5, -5), (5, 5), (-5, 5)]
+        # A line through a square goes under one side and over the other: one opening each.
+        self.assertEqual(frame_art.weave([([(-9, 0), (9, 0)], False), (square, True)], 1).count('M'), 3)
+        # Two circles side by side cross twice, once each way.
+        self.assertEqual(len(frame_art.crossings([(square, True), ([(x + 4, y + 4) for x, y in square], True)])), 2)
+
+    def test_the_compass_knots_keep_their_shape_at_every_width(self):
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        # compass.svg is 48 high and its ends are 59 wide: each height the bar takes needs the matching image width.
+        rules = re.findall(r'\.compass>div\{[^}]*?height:(\d+)px[^}]*?(?:fill / 0 |border-image-width:0 )(\d+)px', css)
+        self.assertEqual(len(rules), 3)
+        for height, width in rules:
+            self.assertAlmostEqual(int(width), 59 * int(height) / 48, delta=.6)
+
+    def test_the_picture_letters_are_the_sites(self):
+        from site_checkout import require_site
+        import picture_style as look
+        require_site(ROOT)
+        self.assertIn(f'font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{look.FACE})',
+                      (ROOT / 'site/fonts.css').read_text(encoding='utf-8'))
+
+    def test_summary_counts_one_set_of_functions(self):
+        import datetime
+        import build_summary_svg as summary
+        bucket = {1: 'forms', 2: 'forms', 3: 'thunk', 4: 'forms'}.get
+        fns = [dict(build_id='b', rva=r, size=s, status=st) for r, s, st in
+               ((1, 1000, 'matched'), (2, 500, 'matched'), (3, 9, 'matched'), (4, 7, 'mapped'))]
+        now = summary.counted(dict(target_build_id='b', functions=fns), bucket)
+        self.assertEqual(now, {1: 1000, 2: 500})
+        day = datetime.date(2026, 12, 3)
+        words = re.findall(r'<text[^>]*>([^<]*)</text>', summary.render(now, {1: 1000}, dict(functions=8, bytes=6000), day))
+        for expected in ('2', 'of 8', '1.5 KB', 'of 6.0 KB', '6', 'functions · 4.5 KB', '+1', '0.5 KB · Dec 3 UTC', '25.0%'):
+            self.assertIn(expected, words)
+        unknown = re.findall(r'<text[^>]*>([^<]*)</text>', summary.render(now, None, dict(functions=8, bytes=6000), day))
+        self.assertIn('–', unknown)
+
+    def test_matched_today_starts_from_the_last_commit_before_the_utc_day(self):
+        import datetime
+        import os
+        import subprocess
+        import tempfile
+        import build_summary_svg as summary
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+
+            def git(*args, when='2026-12-01T00:00:00+00:00'):
+                env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false',
+                                '-c', 'core.hooksPath=', *args], cwd=root, env=env, check=True, capture_output=True)
+
+            def commit(size, when):
+                (root / summary.DATA).write_text(json.dumps(dict(functions=[dict(rva=1, size=size)])))
+                git('add', '-A')
+                git('commit', '-m', str(size), when=when)
+
+            git('init', '-q', '-b', 'main')
+            commit(1, '2026-12-01T12:00:00+00:00')
+            commit(2, '2026-12-02T23:59:00+00:00')
+            # Still the 2nd in New York, already the 3rd in UTC.
+            commit(3, '2026-12-02T19:30:00-05:00')
+            commit(4, '2026-12-03T09:00:00+00:00')
+            # A branch commit dated the 2nd reaches main on the 3rd, so it is part of the 3rd.
+            git('checkout', '-q', '-b', 'side')
+            commit(5, '2026-12-02T10:00:00+00:00')
+            git('checkout', '-q', 'main')
+            git('merge', '--no-ff', '-m', 'merge', 'side', when='2026-12-03T10:00:00+00:00')
+
+            def start(day):
+                found = summary.before(datetime.date(2026, 12, day), root)
+                return found and found['functions'][0]['size']
+            self.assertEqual([start(day) for day in (1, 2, 3, 4)], [None, 1, 2, 5])
 
     def test_shares_never_round_a_small_part_to_zero(self):
         self.assertEqual([gen.share(0, 10), gen.share(1, 1000), gen.share(3, 4), gen.share(1, 0)],
@@ -125,7 +239,7 @@ class ProgressSvgTests(unittest.TestCase):
         for label, accepted, mapped, functions, _ in rows:
             # label, then its own share, then its own counts, in that order with nothing between.
             i = texts.index(escape(label))
-            self.assertEqual(texts[i + 1:i + 3], [gen.share(accepted, functions), f'{accepted:,} / {functions:,}'],
+            self.assertEqual(texts[i + 1:i + 3], [escape(gen.share(accepted, functions)), f'{accepted:,} / {functions:,}'],
                              label)
             self.assertLessEqual(accepted + mapped, functions, label)
         # Area rows carry their own mapped functions; together they are the game segment's.
@@ -141,7 +255,7 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual(dict(gen.SEGMENTS)['rest'], 'Import thunks')
 
     def test_without_a_map_the_class_map_falls_back_to_unit_names(self):
-        scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='in_scope', functions=10,
+        scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='game', functions=10,
                                              classes=[dict(name='TESNPC', functions=4)],
                                              other_classes=dict(classes=2, functions=6))]))
         st = dict(classes=Counter({'TESNPC': 9}), by_bucket={'forms': 5}, mapped_scope=False)
@@ -152,11 +266,11 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual((area['classes'][0]['done'], area['other']['done']), (3, 6))
 
     def test_area_rows_are_the_whole_measured_area(self):
-        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100),
-                  dict(id='magic', label='Magic', treatment='in_scope', functions=300),
-                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=1000),
-                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=50),
-                  dict(id='std', label='CRT', treatment='out_of_scope', functions=50)]
+        blocks = [dict(id='forms', label='Forms', treatment='game', functions=100),
+                  dict(id='magic', label='Magic', treatment='game', functions=300),
+                  dict(id='unattributed', label='No class known', treatment='game', functions=1000),
+                  dict(id='havok', label='Havok', treatment='library', functions=50),
+                  dict(id='std', label='CRT', treatment='library', functions=50)]
         st = dict(by_area=dict(forms=40, magic=999, unattributed=10, havok=5, std=1))
         self.assertEqual(gen.area_rows(dict(areas=dict(blocks=blocks)), st),
                          [('Magic', 300, 300), ('Forms', 40, 100), ('No class known', 10, 1000),
@@ -183,7 +297,7 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual(rows[-1], (groups['middleware']['title'], groups['middleware']['accepted'],
                                     groups['middleware']['functions']))
         self.assertIn(f'{groups["game"]["accepted"]:,} / {groups["game"]["functions"]:,}', self.svg)
-        self.assertIn('Accepted, by kind of code', self.svg)
+        self.assertIn('MATCHED BY KIND OF CODE', self.svg)
         self.assertNotIn('Remaining by area', self.svg)
         self.assertNotIn('Compiler-generated code', self.svg)
 
@@ -266,15 +380,8 @@ class ProgressSvgTests(unittest.TestCase):
 
     def test_counts_match_data(self):
         matched = [f for f in self.progress['functions'] if f['status'] == 'matched']
-        den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
-        self.assertIn(f'{len(matched):,} accepted byte-matches', self.svg)
-        self.assertIn(f'(of {den["functions"]:,} measured)', self.svg)
-        # Over the denominator only what is inside it is counted; thunks are named apart.
-        self.assertIn(f'{self.stats["matched_in"]:,} of {den["functions"]:,} functions', self.svg)
-        self.assertIn(f'{self.stats["matched_in_bytes"]:,} of {den["bytes"]:,} bytes', self.svg)
         outside = sum(self.stats['outside'].values())
         self.assertEqual(self.stats['matched_in'] + outside, len(matched))
-        self.assertIn(escape(gen.outside_note(self.stats)), self.svg)
 
     def test_scope_categories_sum_to_denominator(self):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
@@ -285,6 +392,11 @@ class ProgressSvgTests(unittest.TestCase):
             self.assertIn(c['basis'], ('measured', 'estimated'))
             self.assertTrue(c['method'])
 
+    def test_both_pictures_are_well_formed_xml(self):
+        # A share under 1% is written '<1%': unescaped, the whole picture does not open.
+        for svg in (self.svg, self.map):
+            minidom.parseString(svg)
+
     def test_percentages_name_a_measured_denominator(self):
         texts = re.findall(r'<text[^>]*>([^<]*)</text>', self.svg)
         with_pct = [t for t in texts if '%' in t]
@@ -293,11 +405,10 @@ class ProgressSvgTests(unittest.TestCase):
         # each is drawn right before that row's own "accepted / functions" (checked by the row test below).
         self.assertIn(escape(gen.ROW_SHARE_NOTE), texts)
         rows = len(gen.work_rows(self.scope, self.stats))
-        bare = [t for t in with_pct if re.fullmatch(r'(<1|\d+)%', t)]
+        bare = [t for t in with_pct if re.fullmatch(r'(&lt;1|\d+)%', t)]
         self.assertEqual(len(bare), rows)
         for t in with_pct:
-            if t not in bare and t != escape(gen.ROW_SHARE_NOTE):
-                self.assertIn('(measured', t)
+            self.assertTrue(t in bare or t == escape(gen.ROW_SHARE_NOTE), t)
         self.assertIsNone(self.progress['scope']['functions'])
 
     def test_every_scope_category_is_named_and_every_estimate_labelled(self):
@@ -386,6 +497,29 @@ class UnitReadOrderTests(unittest.TestCase):
         units, reads = self.count_decompressions(lambda: gen.units_of(self.fns, self.root))
         self.assertEqual(reads, 3)
         self.assertEqual(units, [('Alpha' if i % 2 else 'Beta', f'Class{i % 4}') for i in range(12)])
+
+    def test_two_pictures_in_one_scope_read_the_records_once(self):
+        def twice():
+            with memo_scope():
+                return gen.units_of(self.fns, self.root), gen.units_of(self.fns, self.root)
+        (first, second), reads = self.count_decompressions(twice)
+        self.assertEqual((first, reads), (second, 3))
+
+    def test_a_later_run_reads_only_the_shard_that_changed(self):
+        units = lambda: gen.units_of(self.fns, self.root)  # noqa: E731
+        before, reads = self.count_decompressions(units)
+        self.assertEqual((reads, self.count_decompressions(units)), (3, (before, 0)))
+        moved = Path(self.fns[0]['report'])
+        pack = self.root / 'reports/b1/packs' / f'{"-".join(record_store.shard_of(moved.name))}.xz'
+        entries = record_store.expand_payload(f'reports/b1/packs/{pack.name}', pack.read_bytes())
+        pack.write_bytes(record_store.encode({Path(name).name: text for name, text in entries} | {
+            moved.name: '{"source": {"compiled": "reconstruction/Gamma/New.cpp"}}'}))
+        self.assertEqual(self.count_decompressions(units), ([('Gamma', 'New')] + before[1:], 1))
+
+    def test_a_function_without_a_usable_record_has_no_known_unit(self):
+        (self.root / 'reports/b1/0x900000.json').write_text('[]')
+        fns = [dict(report=r) for r in (None, 'reports/b1/0x800000.json', 'reports/b1/0x900000.json')] + [{}]
+        self.assertEqual(gen.units_of(fns, self.root), [('unknown', None)] * 4)
 
     def test_stats_match_the_per_function_reading(self):
         stats, _ = self.count_decompressions(lambda: gen.stats(dict(functions=self.fns), self.root))

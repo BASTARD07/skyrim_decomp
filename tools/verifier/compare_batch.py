@@ -35,13 +35,17 @@ import toolsets  # noqa: E402
 PREFETCH = 'prefetch.json'
 CONFIRM_MARK = '.confirm-done.json'
 UNIT_DIR = 'prefetch-unit'
+CONFIRM_MAX_AGE = 2 * 86400  # seconds after which a kept confirm run, and with it its toolchain check, no longer counts
 # Batches in flight on the host: one transfers while another compiles (BatchHost holds slots only then).
 IN_FLIGHT = 2
 
 
-def spec_key(task, files, host_id):
+def spec_key(task, files, host_id, *, expected_files=None):
     """Digest of everything the host would be given for this unit, including the sources' hashes."""
     spec = pipeline.unit_spec(task, files, host_id)
+    # Check the very hashes used for the mark. A sibling copy can outlast the group's last input check.
+    if expected_files is not None and spec['files'] != expected_files:
+        raise pipeline.PipelineError('confirmation inputs changed while copying the result')
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
 
@@ -126,7 +130,8 @@ def confirm_done(task_dir, task, files, host_id=None):
     Lets a record build that restarted skip the functions it already confirmed; the run's own facts
     (fresh toolchain check included) are in the kept result, which is still there to be read.
     With `host_id` only a run on that host counts: the record's first host is the registered confirm
-    host, so a result another host kept is not a confirmation for it.
+    host, so a result another host kept is not a confirmation for it. The age is that of the run: a
+    copy keeps the file times.
     """
     try:
         mark = json.loads((Path(task_dir) / CONFIRM_MARK).read_text())
@@ -134,21 +139,22 @@ def confirm_done(task_dir, task, files, host_id=None):
             return None
         done = Path(task_dir) / 'confirm' / mark['host']
         if (mark['key'] == spec_key(task, files, mark['host']) and mark['exit'] in (0, 1)
-                and (done / 'result.json').is_file()):
+                and time.time() - (done / 'result.json').stat().st_mtime <= CONFIRM_MAX_AGE):
             return mark['exit']
     except (OSError, ValueError, KeyError, TypeError):
         pass
     return None
 
 
-def mark_confirm(task_dir, task, files, host_id, code):
+def mark_confirm(task_dir, task, files, host_id, code, *, expected_files=None):
     """Record that the confirm run of `task_dir` finished with `code` on `host_id`; only a verdict counts."""
     mark = Path(task_dir) / CONFIRM_MARK
     if code not in (0, 1):
         mark.unlink(missing_ok=True)
         return
     tmp = mark.with_name(f'{CONFIRM_MARK}.{uuid.uuid4().hex[:6]}.tmp')
-    tmp.write_text(json.dumps({'key': spec_key(task, files, host_id), 'host': host_id, 'exit': code}))
+    key = spec_key(task, files, host_id, expected_files=expected_files)
+    tmp.write_text(json.dumps({'key': key, 'host': host_id, 'exit': code}))
     tmp.replace(mark)
 
 

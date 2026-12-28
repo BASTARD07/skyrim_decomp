@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layout; sibling-build symbol names; the pinned image listing and its RTTI; sibling sources through the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layout; sibling-build symbol names; a sibling body named below, found by the origin check after drafting; the pinned image listing and its RTTI; sibling sources through the included shared headers).
 // Code origin: original, from the pinned image listing and its virtual tables; declarations cut down from the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 (similar body: CFilter::GetLayer, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // bhkRigidBody, bhkRigidBody::SetLinearVelocity, bhkRigidBody::SetAngularVelocity, bhkRigidBody::SetLinearImpulse, bhkRigidBody::SetAngularImpulse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, hkpMotion, hkpRigidBody: EXE_RTTI
 // bhkRigidBody::GetPosition, bhkRigidBody::GetRotation, bhkRigidBody::SetPosition, bhkRigidBody::SetRotation, bhkRigidBody::SetPositionAndRotation, bhkRigidBody::GetCenterOfMassLocal, bhkRigidBody::GetCenterOfMassWorld, bhkRigidBody::GetTransform, bhkRigidBody::GetAabbWorldspace, bhkRigidBody::Unk_30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,14 +20,19 @@
 // bhkRigidBody::LoadBinary, bhkRigidBody::LinkObject, bhkRigidBody::SaveBinary, bhkRigidBody::CreateClone, bhkRigidBody::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody::AddActCon, bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorldObject::CopyMembers, bhkWorldObject::CopyCinfo: SYMBOLS(tesv-2013-map)
 // bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, CFilter::IsBit13Set, CFilter::SetBit13, bhkRigidBodyCinfo::ApplyScale, bhkRigidBodyCinfo::SwapEndian: GUESS(low)
-// hkpMotion::GetMass: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
+// hkpMotion::GetMass, hkpEntity::RemoveContactListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpRigidBody::sub_140A6EB10, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, hkpBreakableBody, solverData, storageIndex, constraintsMaster, hkConstraintInternal, constraintsSlave, hkpConstraintInstance, constraintRuntime, simulationIsland, hkpSimulationIsland, uid, spuCollisionCallback, SpuCollisionCallback, util, hkSpuCollisionCallbackUtil, capacity, eventFilter, userFilter, actions, hkpAction, extendedListeners, ExtendedListeners, npData, hkpEntity::contactPointCallbackDelay, hkpEntity::autoRemoveLevel, hkpEntity::responseModifierFlags, hkpEntity::numShapeKeysInContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpMaxSizeMotion: EXE_RTTI; the image's type records put hkpKeyframedRigidMotion between it and hkpMotion, which is left out here
+// hkHalf, UpperHalfToFloat: declared and labelled in the included hkHalf.h
+// hkpMaterial::hkpMaterial, hkpMotion::unk134, hkpEntity::unkEC, hkpEntity::unk13B, hkpEntity::unk2C4, hkpEntity::unk2C8, a_shape: GUESS(low)
+// hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
 // ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
-// contactPointCallbackDelay, autoRemoveLevel, responseModifierFlags, numShapeKeysInContactPointProperties: GUESS(low); the settings that end up in the hkpEntity members CommonLibSSE-NG (MIT) names so
+// HavokBodySettings::contactPointCallbackDelay, HavokBodySettings::autoRemoveLevel, HavokBodySettings::responseModifierFlags, HavokBodySettings::numShapeKeysInContactPointProperties: GUESS(low); the settings that end up in the hkpEntity members CommonLibSSE-NG (MIT) names so
 // collisionFilterInfo, allowedPenetrationDepth, forceCollideOntoPpu, enableDeactivation: GUESS(low); as hkpCollidable, its broad phase handle and hkpWorldCinfo are named in CommonLibSSE-NG (MIT)
 // inertiaLocal, position, rotation, centerOfMass, mass, shape, solverSetting, SolverSetting, kSolverSettingDefault, collisionQuality, CollisionQuality, kQualityUnset, kQualityStatic, kQualityCheap, kQualityContinuous: GUESS(low)
 // responseType, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, linearVelocity, angularVelocity, gravityFactor, friction, restitution, rollingFrictionMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,12 +41,17 @@
 // deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal: CRASHLOGGER_PDB(59818@2026.10.24); hkSweptTransform
 // deltaAngle, objectRadius, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::Seek, a_bytes: GUESS(low); name from bhkCompressedMeshShape_10aa0a0.h, signature from CommonLibSSE-NG seek
+// NiBinaryStream::good, NiBinaryStream::tell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::WriteFn, NiStream, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // absoluteCurrentPos, readFn, writeFn, hkpMotion::ApplyForceAtPoint: GUESS(low)
 // NiBinaryStream::Read, bsVersion, fileName, hkpRigidBody::GetStoredMotion: GUESS(low)
 // hkpRigidBody::removeReference: SYMBOLS(tesv-2013-map)
 // CFilter, CFilter::GetLayer: SYMBOLS(tesv-2013-map)
 // GetCollisionFilter, GetFilterLayer, IsKeptOutOfWorld, IsInWorld, IsMoving, IsMovingMotionType, GetCollidableRW, AddConstraintsToWorld: GUESS(low)
+// bhkWorld::Slot32, bhkWorld::Slot33, bhkWorld::Slot34, bhkWorld::AddSceneObject, a_object, a_arg2, a_arg3, a_filter, a_arg5: GUESS(low)
+// bhkRigidBody::setActivated: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetMotion_10586b0, a_type, a_activate: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -52,18 +63,24 @@
 #include "../gamebryo/nimain/NiObject.h"
 #include "../leaves/VectorTransforms.h"
 #include "../unmapped/support/NiPointer.h"
+#include "hkAabb.h"
 #include "hkContainerHeapAllocator.h"
+#include "hkHalf.h"
 #include "hkArray.h"
+#include "hkSmallArray.h"
 #include "hkVector4.h"
 #include "hkpWorldObject_b5dc00.h"
 
 class bhkWorld;
+class NiAVObject;
+class ahkpWorld;
 class hkMatrix3;
 struct bhkWorldObjectCinfo;
 class hkpShape;
 
 // The settings record a serializable object is built from; each class has its own, so this is only its base.
 struct bhkCinfo;
+struct hkConstraintCinfo;
 
 // Copies all four lanes in one move.
 inline void CopyVector(hkVector4& a_out, const hkVector4& a_in)
@@ -82,13 +99,6 @@ struct hkTransform : TransformData::Frame
 {
 };
 static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
-
-struct hkAabb
-{
-    __m128 min;  // 00
-    __m128 max;  // 10
-};
-static_assert(sizeof(hkAabb) == 0x20, "hkAabb size");
 
 class hkpShape : public hkReferencedObject
 {
@@ -254,7 +264,7 @@ struct bhkCinfoProperty
     std::uint64_t unk00;  // 00
 };
 
-// The common base of the settings records; it holds nothing itself.
+// The common base of the settings records; it is empty.
 struct bhkCinfo
 {
 };
@@ -373,6 +383,7 @@ public:
     virtual void ApplyTorque(float a_deltaTime, const hkVector4& a_torque);                             // 18
     virtual void GetMotionStateAndVelocitiesAndDeactivationType(hkpMotion* a_motionOut);                // 19
 
+    hkpMotion();      // callee at 0xb4f2f0
     float GetMass();  // callee at 0xb4f4b0
 
     std::uint8_t  type;                           // 010
@@ -386,34 +397,95 @@ public:
     std::uint32_t deactivationRefOrientation[2];  // 120
     hkpMotion*    savedMotion;                    // 128
     std::uint16_t savedQualityTypeIndex;          // 130
-    std::uint16_t unk132;                         // 132
-    std::int16_t  gravityFactor;                  // 134, the upper half of a float
+    std::int16_t  gravityFactor;                  // 132, the upper half of a float
+    std::uint16_t unk134;                         // 134
 };
 static_assert(offsetof(hkpMotion, motionState) == 0x20, "hkpMotion motionState offset");
 static_assert(offsetof(hkpMotion, savedMotion) == 0x128, "hkpMotion savedMotion offset");
-static_assert(offsetof(hkpMotion, gravityFactor) == 0x134, "hkpMotion gravityFactor offset");
+static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "hkpMotion gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
+
+// The largest motion type; an entity keeps its motion in one of these.
+class hkpMaxSizeMotion : public hkpMotion
+{
+public:
+    hkpMaxSizeMotion() { savedMotion = nullptr; }
+};
+static_assert(sizeof(hkpMaxSizeMotion) == 0x140, "hkpMaxSizeMotion size");
 
 class hkpMaterial
 {
 public:
+    hkpMaterial() : rollingFrictionMultiplier(0.0f), friction(0.5f), restitution(0.4f) {}
+
     std::uint8_t responseType;              // 00
-    std::int16_t rollingFrictionMultiplier;  // 02, the upper half of a float
+    hkHalf       rollingFrictionMultiplier;  // 02
     float        friction;                  // 04
     float        restitution;               // 08
 };
 static_assert(sizeof(hkpMaterial) == 0xC, "hkpMaterial size");
 
+class hkpContactListener;
+class hkpSimulationIsland;
+struct hkConstraintInternal;
+class hkpConstraintInstance;
+class hkpAction;
+struct hkpBreakableBody;
+struct ExtendedListeners;
+struct hkSpuCollisionCallbackUtil;
+
+struct SpuCollisionCallback
+{
+    SpuCollisionCallback() : util(nullptr), capacity(0), eventFilter(3), userFilter(1) {}
+
+    hkSpuCollisionCallbackUtil* util;         // 00
+    std::uint16_t               capacity;     // 08
+    std::uint8_t                eventFilter;  // 0A
+    std::uint8_t                userFilter;   // 0B
+};
+static_assert(sizeof(SpuCollisionCallback) == 0x10, "SpuCollisionCallback size");
+
+class hkpEntityListener;
+
+// hkpEntity; its virtual functions beyond those of hkpWorldObject are not declared yet.
 class hkpEntity : public hkpWorldObject
 {
 public:
-    hkpMaterial  material;      // 0D0
-    std::uint8_t unkDC[0x74];   // 0DC
-    hkpMotion    motion;        // 150
-    std::uint8_t unk290[0x20];  // 290
-    void*        localFrame;    // 2B0
-    std::uint8_t unk2B8[0x18];  // 2B8
+    hkSmallArray<hkpEntityListener*>& GetEntityListeners();      // callee at 0x4041b0
+    void RemoveEntityListener(hkpEntityListener* a_listener);    // callee at 0xb4aca0
+    void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
+
+    explicit hkpEntity(const hkpShape* a_shape);  // compared: 0xb4b7c0
+
+    hkpMaterial                         material;                              // 0D0
+    std::uint32_t                       unkDC;                                 // 0DC
+    void*                               limitContactImpulseUtilAndFlag;        // 0E0
+    float                               damageMultiplier;                      // 0E8
+    std::uint32_t                       unkEC;                                 // 0EC
+    hkpBreakableBody*                   breakableBody;                         // 0F0
+    std::uint32_t                       solverData;                            // 0F8
+    std::uint16_t                       storageIndex;                          // 0FC
+    std::uint16_t                       contactPointCallbackDelay;             // 0FE
+    hkSmallArray<hkConstraintInternal>  constraintsMaster;                     // 100
+    hkArray<hkpConstraintInstance*>     constraintsSlave;                      // 110
+    hkArray<std::uint8_t>               constraintRuntime;                     // 120
+    hkpSimulationIsland*                simulationIsland;                      // 130
+    std::uint8_t                        autoRemoveLevel;                       // 138
+    std::uint8_t                        numShapeKeysInContactPointProperties;  // 139
+    std::uint8_t                        responseModifierFlags;                 // 13A
+    std::uint8_t                        unk13B;                                // 13B
+    std::uint32_t                       uid;                                   // 13C
+    SpuCollisionCallback                spuCollisionCallback;                  // 140
+    hkpMaxSizeMotion                    motion;                                // 150
+    hkSmallArray<hkpContactListener*>   contactListeners;                      // 290
+    hkSmallArray<hkpAction*>            actions;                               // 2A0
+    void*                               localFrame;                            // 2B0
+    ExtendedListeners*                  extendedListeners;                     // 2B8
+    std::uint32_t                       npData;                                // 2C0
+    std::uint32_t                       unk2C4;                                // 2C4
+    std::uint64_t                       unk2C8;                                // 2C8
 };
+static_assert(offsetof(hkpEntity, contactListeners) == 0x290, "hkpEntity contactListeners offset");
 static_assert(offsetof(hkpEntity, localFrame) == 0x2B0, "hkpEntity localFrame offset");
 static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 
@@ -425,6 +497,7 @@ public:
     void GetCinfo(HavokBodySettings& a_cinfoOut);                                                      // callee at 0xb4cbd0
     hkpMotion* GetStoredMotion();                                                                      // callee at 0xb4d460, the stored dynamic motion or null
     void removeReference();                                                                            // callee at 0xaa2770
+    bool sub_140A6EB10();                                                                              // callee at 0xb4d3d0, guess: whether the body may deactivate
 
     void activate();                                                                                   // callee at 0xb4aff0
     void setPosition(const hkVector4& a_position);                                                     // callee at 0xb4ce90
@@ -473,16 +546,152 @@ public:
 
 extern hkError* g_hkError;  // rva: 0x325a898
 
-// The engine's world, reached through ahkpWorld::userData; only its lock is used here.
-class bhkWorld
+class NiBinaryStream
+{
+public:
+    using ReadFn = std::uint32_t (*)(NiBinaryStream* a_this, void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
+    using WriteFn = std::uint32_t (*)(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
+
+    virtual ~NiBinaryStream();                       // 00
+    virtual bool good() const = 0;                    // 01
+    virtual void Seek(std::int32_t a_bytes) = 0;      // 02
+    virtual std::uint32_t tell() const;               // 03
+
+    // Reads raw bytes; without component sizes nothing is swapped.
+    void Read(void* a_buffer, std::uint32_t a_bytes)
+    {
+        absoluteCurrentPos += readFn(this, a_buffer, a_bytes, nullptr, 0);
+    }
+
+    // Reads one value, swapped as a whole when the stream's byte order differs.
+    template <class T>
+    void ReadValue(T& a_value)
+    {
+        std::uint32_t componentSize = sizeof(T);
+        absoluteCurrentPos += readFn(this, &a_value, sizeof(T), &componentSize, 1);
+    }
+
+    // Writes one value, swapped as a whole when the stream's byte order differs.
+    template <class T>
+    void WriteValue(const T& a_value)
+    {
+        std::uint32_t componentSize = sizeof(T);
+        absoluteCurrentPos += writeFn(this, &a_value, sizeof(T), &componentSize, 1);
+    }
+
+    std::uint32_t absoluteCurrentPos;  // 08
+    std::uint32_t unk0C;               // 0C
+    ReadFn        readFn;              // 10
+    WriteFn       writeFn;             // 18
+};
+static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
+
+// A partial view of NiStream: only the members the bodies use are named.
+class NiStream
+{
+public:
+    virtual ~NiStream();                                // 000
+    virtual void Unk_01();                              // 01
+    virtual void Unk_02();                              // 02
+    virtual void Unk_03();                              // 03
+    virtual void Unk_04();                              // 04
+    virtual void Unk_05();                              // 05
+    virtual void Unk_06();                              // 06
+    virtual void Unk_07();                              // 07
+    virtual void Unk_08();                              // 08
+    virtual void Unk_09();                              // 09
+    virtual void Unk_0A();                              // 0A
+    virtual void Unk_0B();                              // 0B
+    virtual void SaveLinkID(const NiObject* a_object);  // 0C
+
+    std::uint32_t GetNumberOfLinkIDs();   // callee at 0xee53f0
+    NiObject*     GetObjectFromLinkID();  // callee at 0xee5390
+    void          Functionee51a0();       // callee at 0xee51a0, reads a block of link ids
+
+    std::uint32_t   bsVersion;       // 008
+    std::uint8_t    unk00C[0xFC];    // 00C
+    char            fileName[0x104];  // 108
+    bool            saveLittleEndian;      // 20C
+    bool            sourceIsLittleEndian;  // 20D
+    std::uint8_t    unk20E[0x8A];    // 20E
+    NiBinaryStream* iStr;            // 298
+    NiBinaryStream* oStr;            // 2A0
+};
+static_assert(offsetof(NiStream, fileName) == 0x108, "NiStream fileName offset");
+static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream iStr offset");
+
+class bhkRefObject : public NiObject
+{
+public:
+    bhkRefObject();  // callee at 0x1082510
+
+    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
+    virtual void AdjustRefCount(bool a_increment);                   // 26
+
+    void IncRefCount()
+    {
+        // Reference counts are shared between engine threads.
+        _InterlockedIncrement(reinterpret_cast<long*>(&_refCount));
+    }
+
+    void DecRefCount()
+    {
+        // Reference counts are shared between engine threads.
+        const long count = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    hkReferencedObject* referencedObject;  // 10
+};
+static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject referencedObject offset");
+
+// The slot signatures below are read from the overrides in the image; Unk_ names are open.
+class bhkSerializable : public bhkRefObject
+{
+public:
+    bhkSerializable() : cinfo(nullptr) {}
+
+    // Storage of a failed construction goes back through the global sized delete.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    virtual hkpWorld* GetWorld1();                     // 27
+    virtual ahkpWorld* GetWorld2() const;              // 28
+    virtual bool MoveToWorld(bhkWorld* a_world);       // 29
+    virtual void RemoveFromCurrentWorld();             // 2A
+    virtual void Unk_2B(bool a_free);                  // 2B, frees cinfo
+    virtual std::uint32_t Unk_2C();                    // 2C, returns the byte size of the class's cinfo
+    virtual std::uint32_t Unk_2D(NiStream& a_stream);  // 2D, reads cinfo from the stream
+    virtual void Unk_2E(bhkCinfo* a_cinfo) = 0;         // 2E, builds the Havok object from a cinfo
+    virtual bhkCinfo* Unk_2F(bool& a_created) = 0;      // 2F, returns cinfo and creates it when it is missing
+    virtual void Unk_30();                             // 30
+    virtual void Unk_31(bhkCinfo* a_cinfo);             // 31
+
+    static void CloneCritLock();    // callee at 0x1082bf0
+    static void CloneCritUnlock();  // callee at 0x1082ca0
+
+    bhkCinfo* cinfo;  // 18
+};
+static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
+
+// A partial view of bhkWorld, the engine's world reached through ahkpWorld::userData.
+class bhkWorld : public bhkSerializable
 {
 public:
     void LockForRead();     // callee at 0x104fca0
     void UnlockForRead();   // callee at 0x104fcc0
     void LockForWrite();    // callee at 0x104fce0
     void UnlockForWrite();  // callee at 0x104fd00
+
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+    // Takes a scene object's collision into this world; the flags and the filter are passed on unread here.
+    virtual void AddSceneObject(NiAVObject* a_object, bool a_arg2, bool a_arg3, std::uint32_t a_filter, bool a_arg5);  // 35, callee at 0x104c2f0
 };
 
+// A partial view of ahkpWorld: only the pointer back to the engine's world is named.
 class ahkpWorld
 {
 public:
@@ -544,109 +753,6 @@ private:
 };
 static_assert(sizeof(WorldLock) == 0x10, "WorldLock size");
 
-class NiBinaryStream
-{
-public:
-    using ReadFn = std::uint32_t (*)(NiBinaryStream* a_this, void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-    using WriteFn = std::uint32_t (*)(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
-
-    virtual ~NiBinaryStream();  // 00
-
-    // Reads raw bytes; without component sizes nothing is swapped.
-    void Read(void* a_buffer, std::uint32_t a_bytes)
-    {
-        absoluteCurrentPos += readFn(this, a_buffer, a_bytes, nullptr, 0);
-    }
-
-    // Reads one value, swapped as a whole when the stream's byte order differs.
-    template <class T>
-    void ReadValue(T& a_value)
-    {
-        std::uint32_t componentSize = sizeof(T);
-        absoluteCurrentPos += readFn(this, &a_value, sizeof(T), &componentSize, 1);
-    }
-
-    // Writes one value, swapped as a whole when the stream's byte order differs.
-    template <class T>
-    void WriteValue(const T& a_value)
-    {
-        std::uint32_t componentSize = sizeof(T);
-        absoluteCurrentPos += writeFn(this, &a_value, sizeof(T), &componentSize, 1);
-    }
-
-    std::uint32_t absoluteCurrentPos;  // 08
-    std::uint32_t unk0C;               // 0C
-    ReadFn        readFn;              // 10
-    WriteFn       writeFn;             // 18
-};
-static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
-
-class NiStream
-{
-public:
-    virtual ~NiStream();                                // 000
-    virtual void Unk_01();                              // 01
-    virtual void Unk_02();                              // 02
-    virtual void Unk_03();                              // 03
-    virtual void Unk_04();                              // 04
-    virtual void Unk_05();                              // 05
-    virtual void Unk_06();                              // 06
-    virtual void Unk_07();                              // 07
-    virtual void Unk_08();                              // 08
-    virtual void Unk_09();                              // 09
-    virtual void Unk_0A();                              // 0A
-    virtual void Unk_0B();                              // 0B
-    virtual void SaveLinkID(const NiObject* a_object);  // 0C
-
-    std::uint32_t GetNumberOfLinkIDs();   // callee at 0xee53f0
-    NiObject*     GetObjectFromLinkID();  // callee at 0xee5390
-    void          Functionee51a0();       // callee at 0xee51a0, reads a block of link ids
-
-    std::uint32_t   bsVersion;       // 008
-    std::uint8_t    unk00C[0xFC];    // 00C
-    char            fileName[0x104];  // 108
-    bool            saveLittleEndian;      // 20C
-    bool            sourceIsLittleEndian;  // 20D
-    std::uint8_t    unk20E[0x8A];    // 20E
-    NiBinaryStream* iStr;            // 298
-    NiBinaryStream* oStr;            // 2A0
-};
-static_assert(offsetof(NiStream, fileName) == 0x108, "NiStream fileName offset");
-static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream iStr offset");
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject referencedObject offset");
-
-// The slot signatures below are read from the overrides in the image; Unk_ names are open.
-class bhkSerializable : public bhkRefObject
-{
-public:
-    virtual hkpWorld* GetWorld1();                     // 27
-    virtual ahkpWorld* GetWorld2() const;              // 28
-    virtual bool MoveToWorld(bhkWorld* a_world);       // 29
-    virtual void RemoveFromCurrentWorld();             // 2A
-    virtual void Unk_2B(bool a_free);                  // 2B, frees cinfo
-    virtual std::uint32_t Unk_2C();                    // 2C, returns the byte size of the class's cinfo
-    virtual std::uint32_t Unk_2D(NiStream& a_stream);  // 2D, reads cinfo from the stream
-    virtual void Unk_2E(bhkCinfo* a_cinfo) = 0;         // 2E, builds the Havok object from a cinfo
-    virtual bhkCinfo* Unk_2F(bool& a_created) = 0;      // 2F, returns cinfo and creates it when it is missing
-    virtual void Unk_30();                             // 30
-    virtual void Unk_31(bhkCinfo* a_cinfo);             // 31
-
-    static void CloneCritLock();    // callee at 0x1082bf0
-    static void CloneCritUnlock();  // callee at 0x1082ca0
-
-    bhkCinfo* cinfo;  // 18
-};
-static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
-
 class bhkWorldObject : public bhkSerializable
 {
 public:
@@ -690,20 +796,12 @@ public:
 class bhkConstraint : public bhkSerializable
 {
 public:
-    void IncRefCount()
-    {
-        // Reference counts are shared between engine threads.
-        _InterlockedIncrement(reinterpret_cast<long*>(&_refCount));
-    }
+    bhkConstraint() { ++objectCount; }
 
-    void DecRefCount()
-    {
-        // Reference counts are shared between engine threads.
-        const long count = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
+    void CopyMembers(bhkConstraint* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1091ca0
+    void CopyConstraintCinfo(hkConstraintCinfo* a_info);                    // callee at 0x1092320
+
+    static std::uint32_t objectCount;
 };
 
 // The counted constraints attached to a body.
@@ -735,9 +833,6 @@ class bhkRigidBody : public bhkEntity
 public:
     bhkRigidBody();  // callee at 0x105c530
 
-    // Storage of a failed construction goes back through the global sized delete.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17, compared: 0x1056e80
     void LoadBinary(NiStream& a_stream) override;                 // 18, compared: 0x10568d0
     void LinkObject(NiStream& a_stream) override;                 // 19, compared: 0x1056a60
@@ -761,6 +856,9 @@ public:
     void SetAngularVelocity(const hkVector4& a_newVel);  // compared: 0x1058e40
     void SetLinearImpulse(const hkVector4& a_impulse);   // compared: 0x1058f10
     void SetAngularImpulse(const hkVector4& a_impulse);  // compared: 0x1058fb0
+
+    bool SetMotion_10586b0(BodyMotionType a_type);  // callee at 0x10586b0
+    void setActivated(bool a_activate);             // callee at 0x1058cd0
 
     void AddActCon(NiObject* a_constraint);    // callee at 0x1059220
     float Function105ca70();                   // callee at 0x105ca70, guess: the body's linear speed limit
