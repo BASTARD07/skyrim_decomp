@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (pinned image and CrashLogger names through OperationProxy_12ed8d0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1484160 Obj1484160::Slot03
@@ -12,7 +12,7 @@ void Obj1484160::Slot03()
 {
     Base1484160::Slot03();
     if (stopped) {
-        if (Slot08()->Slot05() + unk38 == 0 && !IsReady_12ed8d0(check218) && callback240.data != nullptr) {
+        if (Slot08()->Slot05() + unk38 == 0 && !check218.IsRunning() && callback240.data != nullptr) {
             unk140 = error08;
             Add_12dd9e0(&queue250, std::move(callback240));
         }
