@@ -8,12 +8,15 @@
 // GetOtherEntity, unk10, constraint, unk08, slaveIndex, unk3C, ConstraintOrder, entity, QuickSort, SortConstraintsSlavesDeterministically, unk010, numConstraintsMaster, numConstraintsSlave, unk11C, motionType: GUESS(low); offsets and sizes are from the listing
 // ConstraintInternal: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpEntity (hkpWorldObject)
+// state: GUESS(low); the motion state passed to the step adjustment
+// MotionState: declared and labelled in MotionState_c03070.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+#include "MotionState_c03070.h"
 
 class hkpEntity;
 
@@ -65,4 +68,6 @@ public:
     std::uint32_t           uid;                   // 13C
     std::uint8_t            unk140[0x20];          // 140
     std::uint8_t            motionType;            // 160
+    MotionState             state;                 // 170
 };
+static_assert(offsetof(hkpEntity, state) == 0x170, "entity motion state");

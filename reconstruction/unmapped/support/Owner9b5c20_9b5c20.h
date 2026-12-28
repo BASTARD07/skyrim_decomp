@@ -7,8 +7,9 @@
 // The merged Table9b7790.h, Table9b7860.h and Table19cb50.h have the lookups of the three tables. Their value types leave out what a new object starts with, so this unit has its own: the count and the inner tables have constructors here.
 // Entry9b5c20, lockA0, tableA8, lockD8, Value9b9000, unk10, unk18, a_first, a_second, GetOrAdd9b5ed0, GetStrings9b40a0, GetStrings9b41f0, GetStrings9b4dd0, GetStrings9b4f30, GetStrings9b5090: GUESS(low)
 // SetStrings9b3640, SetStrings9b37f0, SetStrings9b48c0, SetStrings9b4a70, SetStrings9b4c20: GUESS(low)
+// GetStrings9b4500, GetStrings9b46e0, Value9b8f50, a_subKey: GUESS(low)
 // Labelled in the header each comes from: MemoryManager: from bscore/MemoryManager.h; MemoryContextScope: from bscore/MemoryContextScope.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h.
-// Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString.
+// Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString. Value9b8f50 is such a view beside SharedPairs9b8f50 (FreeFunction_9b8f50.h).
 #pragma once
 
 #include <cstddef>
@@ -164,6 +165,20 @@ struct Value9b9000 : RefCounted9b5c20
 };
 static_assert(sizeof(Value9b9000) == 0x20, "Value9b9000 size");
 
+// Two shared entries.
+struct Value9b8f50 : RefCounted9b5c20
+{
+    SharedPtr9b5c20<Entry9b5c20> unk08;  // 08
+    SharedPtr9b5c20<Entry9b5c20> unk10;  // 10
+};
+static_assert(sizeof(Value9b8f50) == 0x18, "Value9b8f50 size");
+
+// noinline: the original calls 0x9b8f50 for this type.
+// noexcept: as the member of the template that this one stands for.
+// main compares 0x9b8f50 as Release9b8f50, which views the value as a SharedPairs9b8f50.
+template <>
+void SharedPtr9b5c20<Value9b8f50>::Release(Value9b8f50* a_ptr) noexcept;  // callee at 0x9b8f50
+
 // noinline: the original calls 0x9b9000 for this type.
 template <>
 void SharedPtr9b5c20<Value9b9000>::Release(Value9b9000* a_ptr) noexcept;  // callee at 0x9b9000
@@ -226,6 +241,10 @@ public:
     void SetStrings9b4a70(std::uint32_t a_key, const BSFixedString& a_first, const BSFixedString& a_second);    // compared: 0x9b4a70
     void SetStrings9b4c20(std::uint32_t a_key, const BSFixedString& a_first, const BSFixedString& a_second);    // compared: 0x9b4c20
     void GetOrAdd9b5ed0(std::uint32_t a_key, SharedPtr9b5c20<Value9b9000>& a_value);                            // callee at 0x9b5ed0, declared only
+
+    // Each reads one of the two entries stored under a second key of a key's object.
+    bool GetStrings9b4500(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second);              // compared: 0x9b4500
+    bool GetStrings9b46e0(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second);              // compared: 0x9b46e0
 
     SharedTable9b5c20<Value9b7860> table00;      // 00; lookup at 0x9b7860, insert at 0x9b6a90
     std::uint8_t                   unk30[0x40];  // 30

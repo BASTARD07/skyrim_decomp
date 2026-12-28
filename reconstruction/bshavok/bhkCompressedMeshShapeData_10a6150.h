@@ -168,6 +168,7 @@ struct ConvexPiece
     unsigned char unk44[12];
 
     ConvexPiece(const ConvexPiece& other);
+    ConvexPiece& operator=(const ConvexPiece& other);  // callee at 0x10abb30
     ConvexPiece() : vertices(nullptr), faceVertices(nullptr), faceOffsets(nullptr), reference(0xffff), transform(0xffff)
     {
         offset = _mm_setzero_ps();  // All four offset components start at zero.

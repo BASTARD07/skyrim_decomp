@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x760600",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reorder zero-initialized locals",
+        "Adjust branch layout",
+        "Test temporary placement"
+      ],
+      "still_differs": "Candidate is three bytes shorter with register allocation and zero-hoisting differences.",
+      "suspected_cause": "Register allocation and zero-constant hoisting.",
+      "best_similarity": 59.79,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "gemini-helium-high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
-// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: CombatInventory::FindCurrentMaximumRangeItem and the templates and helpers of the header.
+// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: CombatInventory::FindCurrentMaximumRangeItem and the templates and helpers of the header; 0x829da0 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x824bb0 CombatInventory::FindCurrentMaximumRangeItem
+// 0x829da0 CombatInventoryResourceManager::CombatInventoryResourceManager
+// CI hash: 0x829da0 ??0CombatInventoryResourceManager@@QEAA@PEAVActor@@PEBVCombatInventory@@MM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_f_f4_mbsscraparray-bstarray.cpp:468
-// Adapted bodies: CombatInventory::FindCurrentMaximumRangeItem, CombatInventoryResourceManager::CheckResource, CombatHandlePtr, FindFirstGreaterEqualSorted, SortedInsert, FirstObjectSortingFunctor, BSTTuple and BSTArray, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// Adapted bodies: CombatInventory::FindCurrentMaximumRangeItem, CombatInventoryResourceManager::CheckResource, CombatHandlePtr, FindFirstGreaterEqualSorted, SortedInsert, FirstObjectSortingFunctor, BSTTuple and BSTArray, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0. 0x829da0 is the inline constructor of the resource manager that the function of 0x824bb0 works for, the body in the merged skyrim/ai/combat/CombatInventory_824bb0.h, unchanged.
 // pResult, sortedItemArray, uiIndex, pItem, fRange, spattacker, resourceManager, iIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kSortedItems: GUESS(low)
 #include "CombatInventory_824bb0.h"
