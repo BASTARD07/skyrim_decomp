@@ -7,7 +7,7 @@
 // BaseType, C, HashF, Allocator, Entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); first, it: GUESS(low)
 // CountedSet_e5aca0, StringSet_e5aca0: STANDIN GUESS(low); the game's own names for these types are not known
 // GHashSetBase, GHashsetCachedEntry, SetRawCapacity, Add, Clear, table, entryCount, sizeMask, SPInt: from GHashSetBase.h, labelled there
-// HashTypes_dec410, HashTypes_e573a0: from the headers of these names, labelled there
+// HashTypes_dec410, HashTypes_e573a0, Table, Container, ValueType, NodeHashF, AutoHashAllocator, value, UPInt: from the included headers, labelled there
 // Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT): :22 to :80 (const_iterator), :209 (Assign), :235 (IsEmpty), :370 (GetSize), :389 (SetCapacity), :398 to :424 (begin, end)
 #pragma once
 

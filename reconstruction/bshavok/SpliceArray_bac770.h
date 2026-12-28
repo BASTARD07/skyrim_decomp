@@ -5,7 +5,8 @@
 // Element_bac770, unk00, unk10: GUESS(low) STANDIN; two vectors that are copied together, what they hold is not known
 // hkVector4: from bshavok/hkVector4.h, labelled there
 // newSize, behind, gap, i: GUESS(low)
-// SpliceArray_ac1ed0, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// SpliceArray_ac1ed0, Capacity, Reserve, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// hkMemoryAllocator, _data, _size: from the headers it includes, labelled there
 #pragma once
 
 #include <cstdint>

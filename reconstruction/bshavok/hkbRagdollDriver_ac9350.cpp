@@ -16,7 +16,7 @@ namespace
     constexpr std::int32_t kMapMode = 2;
 }
 
-// Both poses go through the space of the model, where the mapper works; the bones it leaves out keep the reference pose of the ragdoll.
+// Both poses go through the space of the model, where the mapper works. The ragdoll pose starts as the reference pose of its skeleton.
 void hkbRagdollDriver::AnimationPoseToRagdollPose(const hkQsTransform* a_animationPose, hkQsTransform* a_ragdollPose) const
 {
     const hkaSkeletonMapper* const mapper = static_cast<const hkaSkeletonMapper*>(character->setup->animationToRagdollSkeletonMapper);

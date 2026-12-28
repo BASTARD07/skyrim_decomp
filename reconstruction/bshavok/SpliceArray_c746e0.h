@@ -4,7 +4,8 @@
 // SpliceArray_c746e0, Functionc746e0, a_allocator, a_index, a_removed, a_items, a_added: GUESS(low)
 // Element_c746e0, unk00, unk08: GUESS(low) STANDIN; sixteen bytes that are copied together, what they hold is not known
 // newSize, behind, gap, i: GUESS(low)
-// SpliceArray_ac1ed0, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// SpliceArray_ac1ed0, Capacity, Reserve, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// hkMemoryAllocator, _data, _size: from the headers it includes, labelled there
 #pragma once
 
 #include <cstdint>

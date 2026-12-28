@@ -4,7 +4,8 @@
 // SpliceArray_c3c220, Functionc3c220, a_allocator, a_index, a_removed, a_items, a_added: GUESS(low)
 // hkVector4_11234f0: from bshavok/FreeFunction_11234f0.h, labelled there; that the elements are vectors is a GUESS(low), only their size and alignment are known
 // newSize, behind, gap, i: GUESS(low)
-// SpliceArray_ac1ed0, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// SpliceArray_ac1ed0, Capacity, Reserve, MoveMemory_ac1ed0: from bshavok/SpliceArray_ac1ed0.h, labelled there
+// hkMemoryAllocator, _data, _size: from the headers it includes, labelled there
 #pragma once
 
 #include <cstdint>

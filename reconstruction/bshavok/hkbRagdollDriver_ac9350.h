@@ -5,9 +5,9 @@
 // character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkaSkeletonMapperData, mapping: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkbAuxiliaryNodeInfo_b9ca20.h
 // skeletonA, skeletonB: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkaDefaultAnimationControl_bf6460.h
-// AnimationPoseToRagdollPose, AnimationPoseToRagdollPoseWorld, MapPose, PoseLocalToModel, PoseModelToLocal, PoseModelToWorld, unk10, unk20: GUESS(low); the game's own names are not known
+// AnimationPoseToRagdollPose, AnimationPoseToRagdollPoseWorld, MapPose, PoseLocalToModel, PoseModelToLocal, PoseModelToWorld, unk10: GUESS(low); the game's own names are not known
 // a_animationPose, a_ragdollPose, a_worldFromModel, a_poseA, a_referencePoseB, a_poseB, a_mode, a_numBones, a_parentIndices, a_poseLocal, a_poseModel, a_poseWorld: GUESS(low)
-// hkbCharacter, hkbCharacterSetup, hkaSkeleton_bf2d40, hkQsTransform, hkLocalBuffer, TakeStackArray: from the included headers, labelled there
+// hkReferencedObject, hkbCharacter, setup, hkbCharacterSetup, animationToRagdollSkeletonMapper, hkaSkeleton_bf2d40, parentIndices, bones, referencePose, hkQsTransform, hkLocalBuffer, data, TakeStackArray, _data, _size: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
