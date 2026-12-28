@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Used the shared ProcessLists and Crime declarations with indexed traversal and list removal. Confirmed the same obstruction as the related cleanup"
+      ],
+      "still_differs": "Promoting the next item into the head should call the node deleting destructor. The compiler expands it and shares cleanup with ordinary unlinking.",
+      "suspected_cause": "The original list implementation or its inlining context may have distinguished the two deletion paths.",
+      "best_similarity": 83.53,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/782900.cpp"
+      }
     }
   ]
 }

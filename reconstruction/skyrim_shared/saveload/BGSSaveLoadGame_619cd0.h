@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after drafting; CC0-1.0)
 // TESObjectCELL, TESObjectREFR, PlayerCharacter, TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the merged headers with these members declare another TESForm or serve one unit alone
 // TESObjectCELL::cellFlags, kIsInteriorCell, TESObjectCELL::IsInteriorCell, TESObjectREFR::GetEditorLocation2, TESObjectREFR::parentCell, BGSLoadFormData::Flags, kSkipForm, kFormPending, kConstructedForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged BGSLoadFormData_637490.h brings another TESForm with it

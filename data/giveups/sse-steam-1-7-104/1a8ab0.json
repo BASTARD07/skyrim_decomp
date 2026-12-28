@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a8ab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "used an iterator struct for the body part array",
+        "used stand in bases so the preload part lands at the right offset",
+        "passed the queued handle as a task pointer",
+        "tried an unnatural end spelling that reached the size but was not kept"
+      ],
+      "still_differs": "A saved register goes to home slot 3 where the target uses slot 4, and a scratch register differs inside end. The candidate is 488 bytes and the target is 485.",
+      "suspected_cause": "Home slot choice and register allocation in the iterator end.",
+      "best_similarity": 97.32,
+      "similarity_basis": "similar bytes of the best align 472/485",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1a8ab0.cpp"
+      }
+    }
+  ]
+}

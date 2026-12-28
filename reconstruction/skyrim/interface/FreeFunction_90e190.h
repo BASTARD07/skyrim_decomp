@@ -2,6 +2,10 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_o2_mbstarrayheap.cpp:10
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:256 resembles IsEmpty (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_e_f4.cpp:214 resembles GetNextWord (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_5_o2.cpp:495 resembles Find (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_d_o2_mbstarrayheap.cpp:66 resembles FindMacro (found by the origin check after drafting; CC0-1.0)
 // ProcessMacros, GetNextWord, Find, FindMacro, IsEmpty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_input, a_output, a_outputSize, a_delimiters, a_end, a_skipWhitespace, a_findCommands, a_array, a_value, a_functor, a_string: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type
 // count, previous, objectStart, statementStart, macro, line, end, argument, delimiter, length, index, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type
