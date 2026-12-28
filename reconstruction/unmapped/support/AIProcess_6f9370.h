@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/OwningArray5b6ed0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
+// Source exposure: mixed (sibling decompilation; community declarations; CrashLogger PDB names; run-time type names; the pinned image listing; the merged headers bscore/BSSimpleList.h, bscore/BSSpinLockGuard_199fa0.h, bscore/BSSpinLock.h, bscore/OwningArray5b6ed0.h, bscore/BSTArray_ce0a20.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryContextScope.h, bscore/MemoryManager.h, bscore/Unlockce0f40.h, skyrim/ai/ActionInput_6a4840.h, skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h, skyrim_shared/refs/BSPointerHandleLookup.h, skyrim_shared/refs/BSHandleRefObject.h, unmapped/support/Owner72bae0_72bae0.h, unmapped/support/FreeFunction_246fe0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: AIProcess::LoadGame.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
@@ -46,7 +46,9 @@
 
 #include "bscore/BSSimpleList.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSSpinLock.h"
 #include "bscore/OwningArray5b6ed0.h"
+#include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryContextScope.h"
 #include "bscore/MemoryManager.h"
@@ -54,6 +56,7 @@
 #include "skyrim/ai/ActionInput_6a4840.h"
 #include "skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "skyrim_shared/refs/BSHandleRefObject.h"
 #include "unmapped/support/FreeFunction_246fe0.h"
 #include "unmapped/support/Owner72bae0_72bae0.h"
 
