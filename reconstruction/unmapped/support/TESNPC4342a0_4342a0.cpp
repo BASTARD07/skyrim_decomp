@@ -2,11 +2,11 @@
 // Code origin: adapted from unmapped/support/HeadPartList_4340f0.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x4342a0 TESNPC434a0::ApplyHeadParts
-// CI hash: 0x4342a0 ?ApplyHeadParts@TESNPC434a0@@QEBAXAEBUMorphRequest4340f0@@@Z
+// 0x4342a0 TESNPC4342a0::ApplyHeadParts
+// CI hash: 0x4342a0 ?ApplyHeadParts@TESNPC4342a0@@QEBAXAEBUMorphRequest4340f0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_9_o2.cpp:98 (CC0-1.0), via BSFaceGenManager_432a20.cpp
-// Adapted bodies: ApplyToPart and TESNPC434a0::ApplyHeadParts from unmapped/support/HeadPartList_4340f0.cpp
-#include "ActorBaseHeadParts_4342a0.h"
+// Adapted bodies: ApplyToPart and TESNPC4342a0::ApplyHeadParts from unmapped/support/HeadPartList_4340f0.cpp
+#include "TESNPC4342a0_4342a0.h"
 
 namespace
 {
@@ -37,7 +37,7 @@ namespace
 }
 
 // Applies the morph request to each head part of the actor base, or to each of its overlay parts when it has them.
-void TESNPC434a0::ApplyHeadParts(const MorphRequest4340f0& a_request) const
+void TESNPC4342a0::ApplyHeadParts(const MorphRequest4340f0& a_request) const
 {
     BGSHeadPart** parts = headParts;
     std::uint32_t count = numHeadParts;
