@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; sibling sources through the project's own accepted unit; CrashLogger PDB names; the pinned image listing; the executable's RTTI).
 // Code origin: adapted: the declarations and the inline members follow the project's own accepted skyrim_shared/magic/Effect_148150.h, with the adapted bodies named below
-// Adapted bodies: GetMagnitude, GetArea and GetDuration from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/Effect.cpp:23 (MIT), as in the merged Effect_148150.h; SetMagnitude, SetArea, SetDuration, SetBaseEffect and SetConditions from the solved units Effect_1488c0, 148920, 148980, 148b30 and 148ad0
+// Adapted bodies: GetMagnitude, GetArea and GetDuration from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/Effect.cpp:22 (MIT), as in the merged Effect_148150.h; SetMagnitude, SetArea, SetDuration, SetBaseEffect and SetConditions from the solved units Effect_1488c0, 148920, 148980, 148b30 and 148ad0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:148 resembles Effect::SetMagnitude (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:209 resembles Effect::SetArea (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_d_o2.cpp:270 resembles Effect::SetDuration (not opened while drafting; nothing was adapted from it; CC0-1.0)

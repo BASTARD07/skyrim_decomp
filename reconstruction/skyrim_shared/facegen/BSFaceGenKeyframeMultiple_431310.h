@@ -6,7 +6,7 @@
 // MemoryManager, MemoryManager::Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this destructor uses
 // MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low); the same globals as in skyrim_shared/extradata/ExtraDataList_1693e0.h
-// FreeToGameHeap, isZero, Clear, kFaceGenContext, a_ptr, a_state, memContext: GUESS(low)
+// FreeToGameHeap, isZero, a_ptr, a_state, memContext: GUESS(low)
 // BSFaceGenKeyframeMultiple::values, BSFaceGenKeyframeMultiple::count, a_alignmentRequired: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once

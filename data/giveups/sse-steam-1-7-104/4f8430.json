@@ -9,7 +9,7 @@
         "void and bool returns",
         "body mirroring the matched Write unit"
       ],
-      "still_differs": "the last call is a call and return instead of a jump, and unwind coverage is missing",
+      "still_differs": "the last call does not become a tail call, and unwind coverage is missing",
       "suspected_cause": "an address-taken local passed earlier blocks the tail call, cookbook rule 46",
       "best_similarity": 10.42,
       "similarity_basis": "aligned matching bytes of the last compare",

@@ -10,7 +10,7 @@
         "declaration order",
         "min forms of the limit update"
       ],
-      "still_differs": "one loop variable lands in another saved register and one conditional move runs the other way; everything else is present",
+      "still_differs": "one loop variable takes another register and the limit update is selected the other way; everything else is present",
       "suspected_cause": "register assignment only; the Fallout 4 sibling body UpdateDecalNodeA fits the logic",
       "best_similarity": 85.93,
       "similarity_basis": "aligned matching bytes of the last compare",

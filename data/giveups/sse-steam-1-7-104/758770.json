@@ -11,7 +11,7 @@
         "operand orders of the multiplies",
         "named scale local"
       ],
-      "still_differs": "the draft merges the two final multiply and convert tails that the target keeps apart",
+      "still_differs": "the draft merges the two final float tails that the target keeps apart",
       "suspected_cause": "float operand scheduling and tail merging",
       "best_similarity": 78.25,
       "similarity_basis": "aligned matching bytes of the last compare",

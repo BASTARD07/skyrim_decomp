@@ -11,7 +11,7 @@
         "hand-written allocation",
         "split constructors"
       ],
-      "still_differs": "only the prologue and epilogue: the target pushes two registers and uses one home slot, the draft saves three in home slots",
+      "still_differs": "only the prologue and epilogue shape differs; body, constants and store order match",
       "suspected_cause": "push against home-slot save selection, cookbook rule 13 family",
       "best_similarity": 73.99,
       "similarity_basis": "aligned matching bytes of the last compare",
