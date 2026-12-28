@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // GMatrix2D, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMatrix2D::EncloseTransform: CRASHLOGGER_PDB(59818@2026.10.24)
-// GMatrix2D::Transform, GRectF::SetRect, GRectF::ExpandToPoint: GUESS(low)
+// GRectF::SetRect, GRectF::ExpandToPoint: GUESS(low)
 #pragma once
 
 struct GPointF
