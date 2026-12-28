@@ -1,0 +1,64 @@
+// Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
+// Code origin: adapted from this project's reconstruction of 0x13e8b80 (unmapped/support/FreeFunction_13e8b80.cpp).
+// Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8b80.cpp (this project, CC0-1.0)
+// SPDX-License-Identifier: CC0-1.0
+// Function13e7fa0, Records13e7fa0, AssignText13e7fa0, a_reader, a_key, a_out, a_quietMissing, a_quietType, a_text, a_characters, a_length: GUESS(low)
+// Items13e7fa0: GUESS(low) STANDIN; why is said at the class
+// heap, size, storage, local, begin, end: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <type_traits>
+#include <vector>
+
+#include "ServiceRequest.h"
+#include "FreeFunction_13f2020.h"
+#include "Element1404af0.h"
+#include "../wrappers/JsonFieldExtractors1.h"
+
+// The strings of a JSON array: up to six in place, more in the heap block.
+// The object is the one that Function13f2020 fills and declares as TextList13f2020. That type releases its block through the
+// standard allocator, while this function releases it through the two global hooks, as HeapBlock does.
+struct Items13e7fa0
+{
+    // Forgets the items; the heap block gives its memory back afterwards.
+    inline ~Items13e7fa0()
+    {
+        if (heap.begin != heap.end) {
+            heap.Clear();
+        }
+        size = 0;
+    }
+
+    // Gives the items held in place.
+    inline ConfigText* local() { return reinterpret_cast<ConfigText*>(storage); }
+
+    // Gives the first item.
+    inline ConfigText* begin() { return heap.begin != heap.end ? heap.begin : local(); }
+
+    // Gives the place behind the last item.
+    inline ConfigText* end() { return heap.begin != heap.end ? heap.begin + size : local() + size; }
+
+    HeapBlock<ConfigText> heap;      // 00
+    std::size_t           size = 0;  // 18
+    std::aligned_storage_t<sizeof(ConfigText), alignof(ConfigText)> storage[6];  // 20
+};
+static_assert(offsetof(Items13e7fa0, size) == 0x18, "Items13e7fa0 size");
+static_assert(offsetof(Items13e7fa0, storage) == 0x20, "Items13e7fa0 storage");
+
+// The converted records: up to six in place, more in the vector.
+using Records13e7fa0 = bnet::impl::FixedVector<Element1404af0, 6, 1, 1, GrowthAllocator<Element1404af0>>;
+
+template <>
+void std::vector<Element1404af0, GrowthAllocator<Element1404af0>>::reserve(const std::size_t);  // callee at 0x1405e20
+
+// Replaces the text of a record.
+inline void AssignText13e7fa0(GrowingText<64, 2>& a_text, const char* a_characters, std::size_t a_length)
+{
+    a_text.clear();
+    a_text.append(a_characters, a_length);
+}
+
+// Reads a named array of strings into new text records.
+bool Function13e7fa0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key, Records13e7fa0* a_out, bool a_quietMissing, bool a_quietType);  // compared: 0x13e7fa0
