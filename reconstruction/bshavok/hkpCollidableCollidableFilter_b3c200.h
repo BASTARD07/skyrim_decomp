@@ -1,0 +1,57 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none.
+// hkpCollidableCollidableFilter, hkpRayCollidableFilter: EXE_RTTI
+// hkBool: from the included header, labelled there
+// isCollisionEnabled, FilteredObject, FilteredRay, ReferencedPart, ShapeFilterPart, filterInfo, unk00, unk08, a_first, a_second, a_ray, a_object: GUESS(low)
+// the bases between the two named ones are reduced to their size
+#pragma once
+
+#include <cstdint>
+
+#include "bshavok/hkBool.h"
+
+// The part of an object in the world that a filter looks at.
+struct FilteredObject
+{
+    std::uint8_t  unk00[0x2C];  // 00
+    std::uint32_t filterInfo;   // 2C
+};
+
+// A ray that is cast through the world.
+struct FilteredRay
+{
+    std::uint8_t  unk00[0x24];  // 00
+    std::uint32_t filterInfo;   // 24
+};
+
+class ReferencedPart
+{
+public:
+    virtual ~ReferencedPart();  // 00
+
+    std::uint64_t unk08;  // 08
+};
+
+class hkpCollidableCollidableFilter
+{
+public:
+    virtual ~hkpCollidableCollidableFilter();                                                               // 00
+    virtual hkBool isCollisionEnabled(const FilteredObject& a_first, const FilteredObject& a_second) const = 0;  // 01
+};
+
+class ShapeFilterPart
+{
+public:
+    virtual ~ShapeFilterPart();  // 00
+
+    std::uint64_t unk08;  // 08
+};
+
+class hkpRayCollidableFilter
+{
+public:
+    virtual ~hkpRayCollidableFilter();                                                               // 00
+    virtual hkBool isCollisionEnabled(const FilteredRay& a_ray, const FilteredObject& a_object) const = 0;  // 01
+};
