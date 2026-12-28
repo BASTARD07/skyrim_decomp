@@ -91,6 +91,9 @@ static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 class TESModel : public BaseFormComponent
 {
 public:
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;       // 02
+
     virtual const char*          GetModel() const;               // 04
     virtual void                 SetModel(const char* a_model);  // 05
     virtual TESModelTextureSwap* GetAsModelTextureSwap();        // 06
