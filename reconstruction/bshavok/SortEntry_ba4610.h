@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-// An element of 24 bytes; only its size is known.
+// An element whose members are not known.
 struct SortEntry_ba4610
 {
     std::uint64_t value00;  // 00

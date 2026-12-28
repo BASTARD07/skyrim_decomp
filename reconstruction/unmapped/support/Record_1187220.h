@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Record_1187220, Pair_1187220, v, value00, value08, value0C, value10, value14, value18, value1C, pairs, valueA0, valueA8, valueAC, valueB0, valueB4, valueB8, valueBC, valueC0, valueC4, valueC8, valueCC, valueD0, valueD4, valueD8, valueDC, valueE0, valueE8, a_other: GUESS(low); offsets and sizes are from the listing
+// Record_1187220, Pair_1187220, v, value00, value08, value0C, value10, value14, value18, value1C, pairs, valueA0, valueA8, valueAC, valueB0, valueB4, valueB8, valueBC, valueC0, valueC4, valueC8, valueCC, valueD0, valueD4, valueD8, valueDC, valueE0, valueE8, a_other: GUESS(low); offsets and sizes are from the image
 #pragma once
 
 #include <cstddef>

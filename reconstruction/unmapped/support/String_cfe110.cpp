@@ -6,7 +6,7 @@
 // CI hash: 0xcfe110 ?AssignString@String_cfe110@Scaleform@@QEAAXPEBD_K@Z
 // 0xcfe010 Scaleform::String_cfe110::AssignString
 // CI hash: 0xcfe010 ?AssignString@String_cfe110@Scaleform@@QEAAXAEBVInitStruct@12@_K@Z
-// The second form (0xcfe010) takes its bytes from an initialiser: the body of the first, the call of the initialiser from the pinned image listing.
+// The second form (0xcfe010) takes its bytes from an initialiser.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_4_o2.cpp:499
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)

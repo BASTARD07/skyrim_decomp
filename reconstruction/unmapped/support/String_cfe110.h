@@ -2,8 +2,9 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::String_cfe110::AssignString, DataDesc, AddRef, Release, GetHeapType, GetData, SetData, GetHeap, AllocData, HeapType, HT_Global, HT_Local, HT_Dynamic, HT_Mask, Size, RefCount, Data, pData, HeapTypeBits, pHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Scaleform, String_cfe110, MemoryHeap_cfe110, g_globalHeap_cfe110, g_emptyStringData_cfe110: GUESS(low); replaces a Scaleform string buffer with a copy of a UTF-8 byte range
+// Scaleform, String_cfe110, MemoryHeap_cfe110, g_globalHeap_cfe110, g_emptyStringData_cfe110: GUESS(low); replaces a Scaleform string buffer with a copy of a UTF-8 text range
 // InitStruct, InitString, pbuffer, size, src: GUESS(low); the caller-supplied filler of a new buffer
+// flags, thisPtr, pdesc, putf8str, pheap, lengthIsSize, dst, poldData, pnewData: GUESS(low)
 #pragma once
 
 #include <cstddef>
