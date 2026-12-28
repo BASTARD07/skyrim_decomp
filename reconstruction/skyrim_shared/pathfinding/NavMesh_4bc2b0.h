@@ -18,7 +18,7 @@
 // QNavmeshID, extraEdgeInfo, doorPortals, closedDoors, coverArray, meshGrid, obstacles, triangleToObstacleMap, BSNavmesh::unk0F0, parentCell, BSNavmesh::unk110, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, IncRefCount, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/NiRefObject.h has no count, and gamebryo/nimain/NiPointer.h does not go together with bsscript/Actor_6c5220.h
 // GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table: GUESS(low)
+// HeapArray, BSNavmeshGrid::CopyTo, BSTHashMap::Traits, BSTHashMap::SetAt, table, NavMesh::operator new: GUESS(low)
 // BSTHashMap::begin, BSTHashMap::end, BSTHashMap::GetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTHashMap::unk00, BSNavmeshObstacleData::unk10 to unkB8, flag98, flag99, rigidBody, BSNavmeshObstacleUndoData::unk10 to unkA8, a_copy, a_other, a_to, a_position, a_key, a_value: GUESS(low)
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
