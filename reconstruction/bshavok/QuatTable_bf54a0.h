@@ -1,11 +1,29 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0, ComputeQuat, FindClosest, Normalize, bones, a_pose, a_outQuat, a_outError, Functionaa4730, a_rotation, a_basis: GUESS(low)
+// hkVector4, quad, hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TransformData, TransformData::Basis: from leaves/VectorTransforms.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+
+#include "../leaves/VectorTransforms.h"
+
+// Four floats in one register, copied as one plain value. The merged views of hkVector4 copy with functions of their own or hold four single floats.
+struct hkVector4
+{
+    __m128 quad; // 00
+};
+
+// The place, the rotation and the scale of a bone.
+struct hkQsTransform
+{
+    hkVector4 translation; // 00
+    hkVector4 rotation;    // 10
+    hkVector4 scale;       // 20
+};
 
 struct alignas(16) QuatEntry_bf54a0
 {
@@ -18,16 +36,21 @@ struct SubNorm_bf54a0
     void Normalize(__m128* a_quat);
 
     std::uint64_t unk00; // 00
+    std::uint64_t unk08; // 08
 };
 
 class QuatTable_bf54a0
 {
 public:
-    void         ComputeQuat(const void* a_input, __m128* a_outQuat);
-    std::int32_t FindClosest(const void* a_input, float* a_outError);
+    void         ComputeQuat(const hkQsTransform* a_pose, __m128* a_outQuat);
+    std::int32_t FindClosest(const hkQsTransform* a_pose, float* a_outError);
 
     QuatEntry_bf54a0* data;  // 00
     std::int32_t      count; // 08
     std::uint32_t     unk0C; // 0C
     SubNorm_bf54a0    sub;   // 10
+    std::int16_t      bones[3]; // 20
 };
+
+// Presumably turns three axes into a quaternion.
+void Functionaa4730(hkVector4* a_rotation, const TransformData::Basis* a_basis);  // callee at 0xaa4730
