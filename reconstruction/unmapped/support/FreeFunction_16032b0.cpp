@@ -14,7 +14,7 @@ Entries_16032b0 Source_16032b0::Function16032b0() const
         auto item = nodes[i]->item;
         if (result.limit != result.last) {
             copy_16032b0(result.last, item);
-            result.last += 368;  // Only the record stride is known.
+            ++result.last;
         } else {
             grow_16032b0(&result, result.last, item);
         }

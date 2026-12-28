@@ -22,8 +22,8 @@ static inline bool Matches_576d30(Entry_576d30* entry, const char* name)
 Entry_576d30* Function576d30(Table_576d30* table, const char* name)
 {
     for (unsigned i = 0; i < table->count_576d30; ++i) {
-        if (Matches_576d30(table->EntryAt(i), name)) {
-            return table->EntryAt(i);
+        if (Matches_576d30(&table->entries_576d30[i], name)) {
+            return &table->entries_576d30[i];
         }
     }
     return nullptr;

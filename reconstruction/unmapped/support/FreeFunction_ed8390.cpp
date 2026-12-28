@@ -5,11 +5,11 @@
 // Adapted bodies: none
 #include "FreeFunction_ed8390.h"
 
-// Only the record stride is known. Return its position in the buffer.
-std::uint8_t* Functioned8390(const Obj_ed8390* a_obj, std::uint32_t a_index)
+// Returns &items20[a_index] when a_index < count28, or null otherwise.
+Entry_ed8390* Functioned8390(const Obj_ed8390* a_obj, std::uint32_t a_index)
 {
     if (a_index < a_obj->count28) {
-        return a_obj->items20 + static_cast<std::size_t>(a_index) * 0x20;
+        return &a_obj->items20[a_index];
     }
     return nullptr;
 }

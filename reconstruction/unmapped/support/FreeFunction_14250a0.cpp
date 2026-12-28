@@ -5,8 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_14250a0.h"
 
-// Only the record stride is known. Return its position in the buffer.
-std::uint8_t* Function14250a0(std::uint8_t* a_base, std::int32_t a_index)
+// Returns &a_base[a_index] with element stride 0x438.
+Elem_14250a0* Function14250a0(Elem_14250a0* a_base, std::int32_t a_index)
 {
-    return a_base + static_cast<std::ptrdiff_t>(a_index) * 0x438;
+    return a_base + a_index;
 }
