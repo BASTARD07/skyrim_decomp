@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; community declarations; sibling symbol map; merged units; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; community declarations; sibling symbol map; FNV, F3 and F4 sibling sources noted below; merged units; the sources of the included headers).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; declarations after the community headers, reduced to what this function needs.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

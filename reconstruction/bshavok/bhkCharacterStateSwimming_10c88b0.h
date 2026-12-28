@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations and its hkVector4 source; sibling symbol map; merged units of this project).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations and its hkVector4 source; sibling symbol map; F3 and F4 sibling resemblances noted below; merged units of this project).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the copy constructor of hkVector4 follows CommonLibSSE-NG@b93280e include/RE/H/hkVector4.h (MIT), and its operator=, operator+ and operator* follow src/RE/H/hkVector4.cpp of the same revision (MIT), operator* with a number in place of the second vector; GetReal, GetX, GetY and GetZ are the same as in bshavok/bhkCharacterStateOnGround_10c82d0.h.
