@@ -14,7 +14,7 @@ Login13afaa0::Login13afaa0(std::shared_ptr<Session> a_session, const Params13238
 {
     Slot00(MakeRequestJob_13e55a0(
         MakeLoginRequest<Request1434be0>(&DeleteRequest_13af8f0,
-            MakeLoginReply([this](LoginReplyCallback::Base::Params&& a_reply) { HandleReply_1434090(std::move(a_reply)); }, &DestroyHandler_13b0010),
+            MakeLoginReply([this](LoginReplyCallback::Base::Params&& a_reply) { this->HandleReply_1434090(std::move(a_reply)); }, &DestroyHandler_13b0010),
             a_session, a_params),
         CallbackQueues(nullptr)));
 }

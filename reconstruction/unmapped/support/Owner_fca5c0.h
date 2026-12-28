@@ -73,19 +73,20 @@ static_assert(sizeof(Entry_fca5c0) == 0x10, "Entry_fca5c0 size");
 // What differs between the two tables.
 struct Traits_fca5c0
 {
-    // Is shown each item of a table that is destroyed, and does nothing with it.
+    // guess: is shown each item of a table that is destroyed, and does nothing with it.
     static void NoOpFunctor(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfcb460
     static void Free(void* a_memory);                                        // callee at 0xfcae50
 };
 
 struct Traits_fd7110
 {
-    // Is shown each item of a table that is destroyed, and does nothing with it.
+    // guess: is shown each item of a table that is destroyed, and does nothing with it.
     static void NoOpFunctor(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfd8650
     static void Free(void* a_memory);                                        // callee at 0xfd7d40
 };
 
-// A table of item pointers, laid out as a BSTScatterTable. The items belong to whoever holds the table.
+// A table of item pointers: a capacity, a count and an index of free entries, and one block of entries. The items
+// belong to whoever holds the table.
 template <class Traits>
 struct ItemTable_fca5c0
 {

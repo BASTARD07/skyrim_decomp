@@ -38,7 +38,7 @@ void RegisterDatabases_428d00();
 
 namespace BSResource
 {
-    // The arguments of one load of the TRI database.
+    // guess: the arguments of one load of the TRI database.
     struct LoadArgsTRI428d00
     {
         LoadArgsTRI428d00();   // callee at 0x42a1d0
@@ -50,7 +50,7 @@ namespace BSResource
     static_assert(sizeof(LoadArgsTRI428d00) == 0x10, "LoadArgsTRI428d00 size");
     static_assert(offsetof(LoadArgsTRI428d00, unk08) == 0x08, "LoadArgsTRI428d00::unk08 offset");
 
-    // The arguments of one load of the FG database.
+    // guess: the arguments of one load of the FG database.
     struct LoadArgsFG428d00
     {
         LoadArgsFG428d00();   // callee at 0x42a1b0
