@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through unmapped/support/FreeFunction_95da80.h and unmapped/support/FreeFunction_5b5470.h, community declarations of bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the included headers, which carry their own labels and licence lines.
 // SPDX-License-Identifier: CC0-1.0
 // DLCPurchased, OpenVisitCreationClubCallback, BNetUnavailable, OpenMarketplaceCallback: EXE_RTTI
-// ShowCannotChangeLoadOrder_95d7f0, ShowVisitCreationClub_95d310, g_messageBox3258210, g_messageBox3258218, g_button20abc90, g_button20abca8: GUESS(low)
+// ShowCannotChangeLoadOrder_95d7f0, ShowVisitCreationClub_95d310, g_messageBox3258210, g_button20abc90, g_button20abca8: GUESS(low)
+// g_messageBox3258218: from unmapped/support/FreeFunction_95da80.h, labelled there
 // MessageBoxData_5b5470, MessageCallback_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
 #pragma once
 
@@ -13,7 +14,8 @@ namespace BNetUnavailable
 // Hears of the buttons in the box that offers the marketplace.
 struct OpenMarketplaceCallback : public MessageCallback_5b5470
 {
-    OpenMarketplaceCallback() {}  // Holds nothing of its own to set.
+    // Holds nothing of its own to set.
+    OpenMarketplaceCallback() {}
     ~OpenMarketplaceCallback() override;  // callee at 0x95e6d0
 };
 }  // namespace BNetUnavailable
@@ -23,7 +25,8 @@ namespace DLCPurchased
 // Hears of the button in the box that tells where creations are downloaded.
 struct OpenVisitCreationClubCallback : public MessageCallback_5b5470
 {
-    OpenVisitCreationClubCallback() {}  // Holds nothing of its own to set.
+    // Holds nothing of its own to set.
+    OpenVisitCreationClubCallback() {}
     ~OpenVisitCreationClubCallback() override;  // callee at 0x95e700
 };
 }  // namespace DLCPurchased

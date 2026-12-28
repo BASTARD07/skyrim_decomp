@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x136b570 Function136b570
+// CI hash: 0x136b570 ?Function136b570@@YAXPEAUWriterOwner_1351950@@PEBDAEBURequestData_136b570@@@Z
 // Adapted bodies: the platform list follows Function1351950 of unmapped/support/FreeFunction_1351950.cpp (CC0-1.0).
 #include "FreeFunction_136b570.h"
 
