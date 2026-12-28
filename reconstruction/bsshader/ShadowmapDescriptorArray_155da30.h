@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling source; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp. The descriptor and rectangle constructors are original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // lightTransform, camera, shaderAccumulator, cullingMode, renderTarget, shadowmapIndex, clipPlanes, unitsPerTexel, port, cullingProcess, clearRenderTarget, isEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
 // ShadowmapDescriptor_155da30: CRASHLOGGER_PDB(59818@2026.10.24); the PDB type ShadowmapDescriptor, suffixed because other units declare that name with another body
 // ShadowmapPort_155da30, left, right, top, bottom: CRASHLOGGER_PDB(59818@2026.10.24); the PDB type NiRect<int>, suffixed for the same reason

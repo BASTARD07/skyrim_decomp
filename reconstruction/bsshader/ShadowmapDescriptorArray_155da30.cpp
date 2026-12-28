@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling source; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies: ShadowmapDescriptorArray_155da30::ConstructDefaultItems.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x155da30 ShadowmapDescriptorArray_155da30::ConstructDefaultItems
 // CI hash: 0x155da30 ?ConstructDefaultItems@ShadowmapDescriptorArray_155da30@@QEAAXII@Z
