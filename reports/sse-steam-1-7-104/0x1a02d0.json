@@ -27,20 +27,27 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e18a93351bbf7ca01da7961d4f2a8984d7e79171cf22d73b06f5be21dfec98a4",
+        "object_sha256": "95d213bcdd12a39475d859c07fbfeee459ca5f142d92673ea6223d3f5965d83c",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsmain/TES_1a02d0.cpp",
           "reconstruction/bsmain/TES_1a02d0.h",
           "reconstruction/declarations/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/TESForm_3f2180.h"
+          "reconstruction/skyrim_shared/forms/BGSLargeRefData_290b50.h",
+          "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "08d0bb7b04d9a4829a99edbcee4f8d98506daba2",
+    "base_sha": "a70e48523ceb73930670f2387e5bac03eb257e85",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "76229efdc5ad5e5bcec272bcc5e934d99988f481",
+    "head_sha": "7e855ff9b6a3d26a9b92146ad40eff2a8362c5dd",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52309748811,
+    "run_id": 52329140444,
     "rva": "0x1a02d0",
     "schema": 2,
-    "source_sha256": "231b750ba8fdd84ab33022baac8e2735bf96df30df52e4e08c5047915f4be18a",
+    "source_sha256": "5a2affc2857c1f0bc6fe4ae125dc3b1192389ca94379bbc09728fd1b54902c91",
     "status": "pass",
     "symbols": [
       "?LoadCell@TES@@QEAA_NHHPEAVTESWorldSpace@@I@Z"
@@ -103,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "f554b10829d445d48a584428f7ac61ddc34ee3d9e3faf31af13a467e91349e44",
           "code_sections": 1,
-          "object_sha256": "e18a93351bbf7ca01da7961d4f2a8984d7e79171cf22d73b06f5be21dfec98a4"
+          "object_sha256": "95d213bcdd12a39475d859c07fbfeee459ca5f142d92673ea6223d3f5965d83c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsmain/TES_1a02d0.cpp",
-          "source_revision": "231b750ba8fdd84ab33022baac8e2735bf96df30df52e4e08c5047915f4be18a"
+          "source_revision": "5a2affc2857c1f0bc6fe4ae125dc3b1192389ca94379bbc09728fd1b54902c91"
         },
         "symbol_map_sha256": "10deabeb33f250f7f393a558995852aa776e938a682964aa40986bd2f8747852",
         "target": {
@@ -180,14 +187,21 @@
   ],
   "source": {
     "compiled": "reconstruction/bsmain/TES_1a02d0.cpp",
-    "digest": "231b750ba8fdd84ab33022baac8e2735bf96df30df52e4e08c5047915f4be18a",
+    "digest": "5a2affc2857c1f0bc6fe4ae125dc3b1192389ca94379bbc09728fd1b54902c91",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsmain/TES_1a02d0.cpp",
       "reconstruction/bsmain/TES_1a02d0.h",
       "reconstruction/declarations/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/TESForm_3f2180.h"
+      "reconstruction/skyrim_shared/forms/BGSLargeRefData_290b50.h",
+      "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h"
     ]
   },
   "submitter": "redwatchwanderer",
