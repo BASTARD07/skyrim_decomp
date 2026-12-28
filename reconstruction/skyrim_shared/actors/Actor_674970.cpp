@@ -11,7 +11,7 @@
 // TestBit, a_flags, a_bit: GUESS(low)
 // 0x674970 Actor::Function674970
 // CI hash: 0x674970 ?Function674970@Actor@@QEAA_NH@Z
-#include "Actor_674ff0.h"
+#include "Actor_674970.h"
 
 namespace
 {

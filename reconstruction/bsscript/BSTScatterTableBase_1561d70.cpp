@@ -1,7 +1,6 @@
 // Source exposure: mixed (local observations, community declarations and 2013 linker map names; declarations of reconstruction/bsscript/BSTScatterTableBase_9bb380.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTScatterTableBase, ClearEachImpl, KillTable, ReleaseEntries, entries, g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: from bsscript/BSTScatterTableBase_9bb380.h, labelled there
-// PassTable1561d70, DestroyPassEntry1561d70, a_key, a_value: GUESS(low)
 // Code origin: adapted from this project's reconstruction of 0x9bb380 (reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp).
 // 0x1561d70 BSTScatterTableBase<std::uint32_t, std::uint32_t>::KillTable
 // Adapted bodies: PassTable1561d70::ReleaseEntries and KillTable, from reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp.

@@ -13,6 +13,7 @@
 // Holds one reference to a counted object.
 struct RefHolder116dac0
 {
+    // Gives up the reference.
     ~RefHolder116dac0()
     {
         if (object) {

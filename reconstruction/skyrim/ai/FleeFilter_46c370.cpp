@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Labels: FleeFilter_46c370.h.
 // 0x46c370 IsGuardOrFriend46c370
-// CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter46c370@@@Z
+// CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter_46c370@@@Z
 // Adapted bodies: IsGuardOrFriend46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
 #include "FleeFilter_46c370.h"
 
@@ -18,7 +18,7 @@ inline bool IsGuard46c370(const Actor* a_actor)
 }  // namespace
 
 // Accepts a reference that the actor on the run can turn to for help and remembers it.
-bool IsGuardOrFriend46c370(TESObjectREFR* a_ref, const FleeFilter46c370* a_filter)
+bool IsGuardOrFriend46c370(TESObjectREFR* a_ref, const FleeFilter_46c370* a_filter)
 {
     if (!a_ref || !a_filter || (a_filter->skipDead && a_ref->IsDead(false)) || a_ref->IsDeleted() || a_ref->IsIgnored() ||
         a_ref->IsDisabled()) {

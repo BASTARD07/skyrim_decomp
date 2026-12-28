@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through HkpObj_10e6330.h, the sources named there; also bshavok/HkpObj_10e6440.cpp, unmapped/support/FreeFunction_aa7bb0.h, bshavok/hkReferencedObject_af3a50.h, unmapped/support/FreeFunction_10c7640.h).
+// Source exposure: mixed (the pinned image listing; through HkpObj_10e6330.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; the shape follows bshavok/HkpObj_10e6440.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
