@@ -358,8 +358,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5155,
-      "matched_bytes": 1741258
+      "verified_matches": 5160,
+      "matched_bytes": 1743936
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -448,8 +448,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 234,
-      "matched_bytes": 207839
+      "verified_matches": 245,
+      "matched_bytes": 217736
     },
     "unwit1": {
       "handle": "unwit1",
