@@ -32,8 +32,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    // The body is in the unit BSSubIndexTriShape_ff6550, which declares the five values as 32-bit numbers: it only hands the first
-    // four on to the constructor of the base class.
+    // Defined in the merged unit BSSubIndexTriShape_ff6550. Takes the renderer's shape, the layout of its vertices, and how many vertices, triangles and segments it has.
     BSSubIndexTriShape(BSGraphics::TriShape* a_rendererData, std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount,
                        std::uint32_t a_triangleCount, std::uint32_t a_numSegments);  // callee: 0xff6550
 

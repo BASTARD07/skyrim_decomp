@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included wrapper header took function boundaries from CrashLogger's PDB; momusdigital/f4_decomp@ac7151ed as named by the origin check, not opened).
-// Code origin: adapted from this project's own reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which was not merged when this was written; it reads the same kind of list with a smaller element. The constructor, the destructor, begin and end of FixedVector follow bnet::impl::FixedVector in unmapped/support/FixedVector_1404890.h.
+// Code origin: adapted from this project's own reconstruction of 0x139e5c0 (unmapped/support/FixedVector_139e5c0.h); it reads the same kind of list with a smaller element. The constructor, the destructor, begin and end of FixedVector follow bnet::impl::FixedVector in unmapped/support/FixedVector_1404890.h, clear follows unmapped/support/FixedVector1281c90.h.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_o2.cpp:833 resembles ~FixedVector (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142580000_a_o2.cpp:975 resembles clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -42,12 +42,20 @@ public:
     {
     }
 
-    // Forgets the elements; the vector then gives its memory back.
+    // Destroys the elements, also those held in place; the vector then gives its memory back.
     ~FixedVector() { clear(); }
 
+    // Destroys the elements where they are: in place, or in the vector once they have moved there.
     void clear()
     {
-        if (!Heap::empty())
+        if (Heap::empty())
+        {
+            for (std::size_t i = 0; i < count; ++i)
+            {
+                local()[i].~T();
+            }
+        }
+        else
         {
             Heap::clear();
         }
