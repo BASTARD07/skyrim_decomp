@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names through the shared headers; sibling sources; merged units; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names through the shared headers; sibling sources; merged units; run-time type information and names of the 2013 map through the included headers; the pinned image listing).
 // Code origin: declarations follow the community headers; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_0_f4.cpp:499
@@ -9,6 +9,9 @@
 // a_str, a_flags: GUESS(low); as in the merged unmapped/support/ExtraTextDisplayData_189740.h
 // kMaxNameLength, CanHaveCustomName, kNoTemperFactor, buffer, formID: GUESS(low)
 // Adapted bodies: ExtraTextDisplayData::SetName is the inner step of the cited sibling body, named after the community method, whose body CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/E/ExtraTextDisplayData.cpp:66 (MIT) sets the same members. The sibling step has the same test for a message and a quest; the community method tests the message only.
+// ExtraTextDisplayData::SaveGame, apSaveGameBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ExtraTextDisplayData::TruncateName: GUESS(low); the name of the merged ExtraTextDisplayData_189df0.h
+// BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -28,6 +31,8 @@ class BGSMessage : public TESForm, public TESFullName
 // Makes the string hold the text. guess: a_flags chooses how the string is pooled.
 void SetFixedString(BSFixedString* a_string, const char* a_str, std::uint32_t a_flags);  // callee at 0xeb1430
 
+class BGSSaveGameBuffer;
+
 // The name shown for an object that has one of its own.
 class ExtraTextDisplayData : public BSExtraData
 {
@@ -37,6 +42,8 @@ public:
     static constexpr std::size_t  kMaxNameLength = 1000;
 
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);  // compared: 0x189950
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);  // compared: 0x189aa0
+    void TruncateName();  // callee at 0x189df0
 
     // Tells whether the object may have a name of its own: neither a message nor a quest supplies one.
     bool CanHaveCustomName() const { return !displayNameText && !ownerQuest; }
