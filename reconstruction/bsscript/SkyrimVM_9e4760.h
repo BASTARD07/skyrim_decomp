@@ -14,8 +14,8 @@
 // WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, BSScript::IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
-// SkyrimVM::Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, VMHandle, unk*, Slot02, Slot03, Slot04, Slot05, Slot06, entry: GUESS(low)
-// BSTArray, Clear, _size: from bscore/BSTArray_3c39c0.h, labelled there
+// SkyrimVM::Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, VMHandle, unk*, Slot02, Slot03, Slot04, Slot05, Slot06, entry, checks, number: GUESS(low)
+// BSTArray, BSTArrayHeapAllocator, Clear, _data: from bscore/BSTArray_3c39c0.h, labelled there
 // MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // KeyTable, KillTable, Key14fa20, Key29c8f0: from bscore/KeyTable_14fa20.h, labelled there
@@ -362,10 +362,27 @@ struct InventoryFilterMap : public ScriptMap<VMHandle, BSTSmartPointer<Inventory
 };
 static_assert(sizeof(InventoryFilterMap) == 0x28, "InventoryFilterMap size");
 
-// The checks of sight that wait.
-struct LOSCheckArray : public BSTArray<BSTSmartPointer<LOSDataEvent>>
+// The checks of sight that wait. main's BSTArray names their number _size, but the merged SaveGame, whose text stays as it is,
+// reads it as count; so this is not a BSTArray and clears itself.
+struct LOSCheckArray : public BSTArrayHeapAllocator
 {
     void SaveEntries(SaveHandleState& a_state);
+
+    // Destroys the checks and frees the block.
+    void Clear()
+    {
+        if (_data) {
+            auto* const         checks = static_cast<BSTSmartPointer<LOSDataEvent>*>(_data);
+            const std::uint32_t number = count;
+            for (std::uint32_t i = 0; i < number; ++i) {
+                checks[i].~BSTSmartPointer();
+            }
+            Deallocate();
+            count = 0;
+        }
+    }
+
+    std::uint32_t count;  // 10
 };
 static_assert(sizeof(LOSCheckArray) == 0x18, "LOSCheckArray size");
 

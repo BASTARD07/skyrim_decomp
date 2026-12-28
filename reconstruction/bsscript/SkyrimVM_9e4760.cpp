@@ -63,7 +63,7 @@ bool SkyrimVM::SaveGame(BSStorage* a_storage, bool a_measureOnly)
 
     {
         BSSpinLockGuard guard(queuedLOSEventCheckLock);
-        std::uint32_t count = queuedLOSEventChecks._size;
+        std::uint32_t count = queuedLOSEventChecks.count;
         int error;
         a_storage->WriteCount(count, error);
         saved = error == 0;
