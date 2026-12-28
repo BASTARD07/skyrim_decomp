@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the accepted headers bsshader/BSComputeShader_1589d80.h, bsshader/Renderer_1564e30.h, unmapped/support/ID3D11Device.h and bscore/MemoryManager.h, labelled there).
 // Code origin: adapted from the accepted unit of 0x100fc10 (bsshader/Renderer_100fc10.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// kComputeShaderMark, GetByteCode10102d0, SetGroupSize10102d0, kBytesPerRegister, a_shader, a_buffer, a_data, a_size, a_registers: GUESS(low)
+// kComputeShaderMark, GetByteCode10102d0, SetGroupSize10102d0, kBytesPerRegister, a_shader, a_group, a_registers: GUESS(low)
 // BSGraphics::g_device, g_spareConstants33353f0: GUESS(low); the accepted renderer view of 0x100fc10 declares the first as well, but cannot stand beside the renderer used here
-// BSGraphics::ComputeShader, BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, BSComputeShader, ShaderFile1589d80, ID3D11Device, CreateComputeShader, MemoryManager, Allocate, Instance, Read, bValid, a_file, byteCodeSize, constantTable, id, shader, traits, unk08, unk10, unk18, unk28, unk30, unk38, unk48, unk50, unk58, a_owner: from the included headers, labelled there
+// BSGraphics::Renderer, BSGraphics::Renderer::Function10102d0, a_owner: from bsshader/Renderer_1564e30.h, labelled there
+// BSGraphics::ComputeShader, BSGraphics::ComputeConstantGroup, BSComputeShader, ShaderFile1589d80, ID3D11Device, CreateComputeShader, MemoryManager, Allocate, Instance, Read, bValid, a_file, byteCodeSize, constantTable, id, shader, traits, constantBuffers, ComputeConstantGroup::buffer, ComputeConstantGroup::data, ComputeConstantGroup::size: from the included headers, labelled there
 // computeShader, mark, registers, size: GUESS(low)
 #pragma once
 
@@ -33,13 +34,13 @@ inline std::uint8_t* GetByteCode10102d0(BSGraphics::ComputeShader* a_shader)
 constexpr std::uint32_t kBytesPerRegister = 16;
 
 // Notes how many bytes a group of constants takes. A group without any has no buffer and writes to spare memory.
-inline void SetGroupSize10102d0(std::uint64_t& a_buffer, std::uint64_t& a_data, std::uint32_t& a_size, std::uint8_t a_registers)
+inline void SetGroupSize10102d0(BSGraphics::ComputeConstantGroup& a_group, std::uint8_t a_registers)
 {
     if (a_registers != 0) {
-        a_size = a_registers * kBytesPerRegister;
+        a_group.size = a_registers * kBytesPerRegister;
     } else {
-        a_buffer = 0;
-        a_data = reinterpret_cast<std::uint64_t>(g_spareConstants33353f0);
-        a_size = 0;
+        a_group.buffer = nullptr;
+        a_group.data = g_spareConstants33353f0;
+        a_group.size = 0;
     }
 }

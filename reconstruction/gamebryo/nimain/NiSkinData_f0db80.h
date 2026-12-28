@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Source exposure: mixed (community headers; symbol tables; the public Fallout 4 sibling, named by the origin check only; pinned-image analysis).
 // Code origin: declarations and layout from community headers and pinned-image analysis.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinData, NiSkinData::BoneData, NiSkinData::BoneVertData, NiSkinData::SaveBinary, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoneData::skinToBone, ::bound, ::boneVertData, ::verts, BoneVertData::vert, ::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition, NiTransform, NiMatrix3, NiPoint3, NiBound, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CreateObject: GUESS(low)
+// CreateObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Functionf0e090, Functionf0e350, Functionf0e540, Functionf0e720, CompareBoneVertData: GUESS(low)
 #pragma once
 
@@ -53,8 +53,8 @@ public:
     };
     static_assert(sizeof(BoneData) == 0x58, "BoneData size");
 
-    // The engine heap. throw(): the factory tests the allocation before constructing, which new does only for an
-    // allocator that says it does not throw; as in NiUVData_f89950.h.
+    // Objects come from the engine heap.
+    // noexcept: the allocation may give null, and the caller then builds nothing.
     static void* operator new(std::size_t a_size) throw()
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

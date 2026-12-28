@@ -34,7 +34,7 @@ public:
     CombatPathRequestGeneric(const GoalPolicy& a_goalPolicy, const SearchPolicy& a_searchPolicy) : goalPolicy(a_goalPolicy), searchPolicy(a_searchPolicy) {}
 
     GoalPolicy   goalPolicy;    // 08
-    SearchPolicy searchPolicy;  // 18 or 20, behind the goal policy
+    SearchPolicy searchPolicy;  // 18 behind CombatPathingGoalPolicyRetreat, 20 behind CombatPathingGoalPolicyFlee; their sizes are checked below
 };
 
 // Getting away: a point and the distance to put between it and the actor.
@@ -76,7 +76,7 @@ class CombatPathDestinationNone : public CombatPathDestination
 {
 };
 
-// Makes a path for the actor that follows the given rules, starts it and hands it the parameters.
+// Makes a path for the actor that follows the given rules and hands it the parameters. Guess: the call before that starts the path.
 template <class GoalPolicy, class SearchPolicy>
 CombatPath* CreateGenericPath(Actor* a_actor, const GoalPolicy& a_goalPolicy, const SearchPolicy& a_searchPolicy, const CombatPathDestinationNone& a_destination,
                               std::uint32_t a_parameters)

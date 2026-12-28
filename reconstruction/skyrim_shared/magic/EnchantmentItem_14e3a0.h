@@ -15,7 +15,7 @@
 static_assert(offsetof(EnchantmentItem::Data, baseEnchantment) == 0x20, "EnchantmentItem::Data::baseEnchantment offset");
 static_assert(offsetof(EnchantmentItem::Data, wornRestrictions) == 0x28, "EnchantmentItem::Data::wornRestrictions offset");
 
-// Reads a signed number; the reader itself knows words and fractions only.
+// Reads a signed number as the same four bytes; the reader itself knows unsigned words and fractions only.
 inline void ReadNumber(FormChunkReader29ec80& a_reader, int& a_number)
 {
     a_reader.ReadWord(reinterpret_cast<std::uint32_t&>(a_number));

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Section126c2a0, unk00, unk18, unk30, unk70, unkB8, unkC0, a_other: GUESS(low)
 // Sections126c2a0: GUESS(low)
+// _Xlength: GUESS(low); the name of the standard template's own member
 // TextRecords126c430, HookAllocator126c5e0, RecordText1263460, InlineText126ba90, InlineText126bc50, HookedText: from the included headers, labelled there
 // Adapted bodies: none; the copy constructor is the compiler's standard vector template.
 #pragma once
@@ -39,6 +40,6 @@ static_assert(sizeof(Section126c2a0) == 0x108, "Section126c2a0 size");
 
 using Sections126c2a0 = std::vector<Section126c2a0, HookAllocator126c5e0<Section126c2a0>>;
 
-// noinline: the target calls this instance out of line
+// The game has this member of the standard library out of line, and the copy constructor calls it there.
 template <>
 void Sections126c2a0::_Xlength();  // callee at 0x1274200, declared only

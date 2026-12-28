@@ -9,7 +9,7 @@
 
 namespace
 {
-    // The number that stands before each compute shader in the stream.
+    // The number that stands before each compute shader in the stream; the merged reader of the vertex shaders expects the same one.
     constexpr std::uint32_t kComputeShaderMark = 0x11223344;
 }
 
@@ -26,6 +26,7 @@ BSGraphics::ComputeShader* BSGraphics::Renderer::Function10102d0(ShaderFile1589d
             computeShader = static_cast<ComputeShader*>(MemoryManager::Instance().Allocate(sizeof(ComputeShader) + size, 0, false));
             computeShader->byteCodeSize = size;
             a_file->traits.Read(&computeShader->id, sizeof(computeShader->id));
+            // The places of all constants in their groups; the stream has the table in the same form.
             a_file->traits.Read(computeShader->constantTable, sizeof(computeShader->constantTable));
 
             // The number of registers of each group. The stream has a fourth byte that is not used.
@@ -33,9 +34,9 @@ BSGraphics::ComputeShader* BSGraphics::Renderer::Function10102d0(ShaderFile1589d
             a_file->traits.Read(registers, sizeof(registers));
             a_file->traits.Read(GetByteCode10102d0(computeShader), size);
 
-            SetGroupSize10102d0(computeShader->unk08, computeShader->unk10, computeShader->unk18, registers[0]);
-            SetGroupSize10102d0(computeShader->unk28, computeShader->unk30, computeShader->unk38, registers[1]);
-            SetGroupSize10102d0(computeShader->unk48, computeShader->unk50, computeShader->unk58, registers[2]);
+            SetGroupSize10102d0(computeShader->constantBuffers[0], registers[0]);
+            SetGroupSize10102d0(computeShader->constantBuffers[1], registers[1]);
+            SetGroupSize10102d0(computeShader->constantBuffers[2], registers[2]);
 
             // NOTE: original does not look at the result; a shader that the device refuses is still handed out.
             g_device->CreateComputeShader(GetByteCode10102d0(computeShader), size, nullptr, &computeShader->shader);
