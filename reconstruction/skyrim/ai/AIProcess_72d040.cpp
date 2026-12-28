@@ -6,7 +6,7 @@
 // 0x72d040 AIProcess::ProcessFollow_MiddleHigh
 // CI hash: 0x72d040 ?ProcessFollow_MiddleHigh@AIProcess@@AEAAXPEAVActor@@_NH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_e_o2.cpp:104 (ProcessFollow_MiddleHigh)
-// AIProcess, ProcessFollow_MiddleHigh, sptarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// sptarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // apActor, aiMoveMode, abInterateIndex: GUESS(low); names chosen here
 // pPackage, fDistanceSq, fRadius, delta, iMaxFollowers, pCell, pWorldSpace, kNoExtraRadius, kFirstOtherLocType: GUESS(low); as in AIProcess_709000.cpp
 #include "AIProcess_72d040.h"

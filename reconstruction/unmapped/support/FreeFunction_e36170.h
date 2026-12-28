@@ -49,5 +49,5 @@ struct StyledParagraphse36170
 };
 
 // Handles a style value for the alignment: each of the four words sets it for every paragraph; other values change nothing.
-// The first parameter is not used, as in Functione35bf0.
+// The first parameter is not used; the accepted handler of the bold flag does not use its first one either.
 void Functione36170(void*, StyledParagraphse36170* a_paragraphs, const StyleTokense35bf0* a_tokens);  // compared: 0xe36170

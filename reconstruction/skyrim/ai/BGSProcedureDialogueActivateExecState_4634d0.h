@@ -8,7 +8,7 @@
 // BGSProcedureDialogueActivateExecState: EXE_RTTI STANDIN; the compared function is slot 7 of the vftable; declared again because the merged headers of the class have no load function
 // BGSProcedureDialogueActivateExecState::LoadGame, loc08, loc10, pathRequest, unk20, unk24, unk28, proc38, unk40, unk41, unk42, hasFirstLocation, hasSecondLocation, hasProcedure, stream, request, typeName, a_buffer, a_context: GUESS(low)
 // IProcedureTreeExecState, IAIWorldLocation: EXE_RTTI STANDIN; declared again because no merged header of the two classes has both the save and the load function
-// IProcedureTreeExecState::SaveGame, IProcedureTreeExecState::LoadGame, IAIWorldLocation::GetTypeName, IAIWorldLocation::SaveGame, IAIWorldLocation::LoadGame: GUESS(low); slots 6 and 7 of the first, 0x13 to 0x15 of the second
+// IProcedureTreeExecState::SaveGame, IProcedureTreeExecState::LoadGame, IAIWorldLocation::GetTypeName, IAIWorldLocation::SaveGame, IAIWorldLocation::LoadGame: GUESS(low); slots 6 and 7 of the first, 0x13 to 0x15 of the second, and slot 5 of the first, which gives the name a state is saved under
 // IProcedureTreeExecState::Slot01 to IProcedureTreeExecState::Slot05, IAIWorldLocation::Slot01 to IAIWorldLocation::Slot12: GUESS(low); virtual slots whose names are unknown
 // LocationFactory, LocationFactory::Create, LocationFactories, LocationFactories::Get449860, LocationFactories::Find, LocationFactories::Entry, LocationFactories::Entry::key, LocationFactories::Entry::value, LocationFactories::Entry::next, LocationFactories::unk00, LocationFactories::capacity, LocationFactories::unk10, LocationFactories::sentinel, LocationFactories::unk20, LocationFactories::entries, HashKeyce25f0, hashOut, key, a_key, result, hash, entry, found: GUESS(low) STANDIN; the table of the merged unit unmapped/support/BGSProcedureFindExecState_4692a0.h
 // ExecStateFactory, ExecStateFactory::Create, ExecStateFactories, ExecStateFactories::Get45adc0, ExecStateFactories::Find45d070, a_name: GUESS(low) STANDIN; after the merged unit BGSProcedureSitSleepExecState_486bb0.h, declared again because its lookup takes a plain pointer and its factory makes a state class of its own; the names passed here are BSFixedString globals
@@ -200,7 +200,47 @@ class ExecStateFactories
 public:
     static ExecStateFactories* Get45adc0();                      // compared callee: 0x45adc0
     ExecStateFactory* Find45d070(const BSFixedString& a_name);  // compared callee: 0x45d070
+
+    // The same search as LocationFactories::Find, in the table of this class, built into its caller.
+    ExecStateFactory* Find(const BSFixedString& a_key)
+    {
+        ExecStateFactory* result = nullptr;
+        std::uint32_t     hash;
+        HashKeyce25f0(&hash, a_key.value);
+        if (entries) {
+            Entry* entry = &entries[hash & (capacity - 1)];
+            if (entry->next) {
+                bool found = false;
+                do {
+                    if (entry->key == a_key.value) {
+                        result = entry->value;
+                        found = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!found && entry != sentinel);
+            }
+        }
+        return result;
+    }
+
+    struct Entry
+    {
+        const char*       key;    // 00
+        ExecStateFactory* value;  // 08
+        Entry*            next;   // 10
+    };
+
+    std::uint8_t  unk00[0xC];     // 0000
+    std::uint32_t capacity;       // 000C
+    std::uint8_t  unk10[0x8];     // 0010
+    Entry*        sentinel;       // 0018
+    std::uint8_t  unk20[0x1800];  // 0020
+    Entry*        entries;        // 1820
 };
+static_assert(offsetof(ExecStateFactories, capacity) == 0xC, "ExecStateFactories::capacity offset");
+static_assert(offsetof(ExecStateFactories, sentinel) == 0x18, "ExecStateFactories::sentinel offset");
+static_assert(offsetof(ExecStateFactories, entries) == 0x1820, "ExecStateFactories::entries offset");
 
 // Makes a location of the given name, or null when there is no factory for it.
 inline IAIWorldLocation* CreateLocation(const BSFixedString& a_typeName)

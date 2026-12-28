@@ -5,8 +5,7 @@
 // 0x3b6f40 TESIdleForm::Load
 // CI hash: 0x3b6f40 ?Load@TESIdleForm@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/TESObjectBOOK_27f870.cpp (TESObjectBOOK::Load).
-// TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// TESIdleForm: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
 // AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, FormIDStorage: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h and skyrim_shared/forms/FormIDStorage.h, labelled there
 #include "TESIdleForm_3b6f40.h"
 
