@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6670",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "buffer accessor spelling of the index search",
+        "index search with swapped conditions, as a while loop or conditional assignment",
+        "type search as a for loop and as a while loop with an if"
+      ],
+      "still_differs": "The index search is turned into a running byte offset with an equality exit, while the target indexes with the counter and tests below.",
+      "suspected_cause": "Loop strength reduction applied by our build but not in the original, which shifts the registers of both loops.",
+      "best_similarity": 83.43,
+      "similarity_basis": "similar bytes of the best align 297/356",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e6670.cpp"
+      }
+    }
+  ]
+}

@@ -30,6 +30,11 @@
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
 // Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
+// Function2e7310, Function290e50: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// formFlags: from skyrim_shared/forms/TESForm_180a90.h, labelled there
 // GetCurrentScene, BGSScene, IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetMarkerReserved, aiMarkerIndex, apActor, abVal, abAllowOverwriting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit skyrim_shared/refs/TESObjectREFR_6b2000.h
 #pragma once
@@ -44,6 +49,7 @@
 #include "../forms/TESForm_180a90.h"
 
 class Actor;
+class BGSLocation;
 class BGSRefAlias;
 class BGSScene;
 class InventoryChanges;
@@ -221,6 +227,11 @@ public:
     // Whether the reference carries its own radius.
     bool HasRadiusOverride() const { return (formFlags >> kRadiusOverrideBit) & 1; }
 
+    static constexpr std::uint32_t kTemporaryBit = 14;
+
+    // Whether the temporary flag of the record is set.
+    bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
+
     // The handle of the reference; the empty one while nothing holds the reference.
     ObjectRefHandle GetHandle()
     {
@@ -245,14 +256,17 @@ public:
     float GetDistanceBetweenSquared(const TESObjectREFR* a_from, bool a_skipDisabled, bool a_anyWorldspace) const;  // callee at 0x2f41e0
 
     bool              CanBeMoved();                                      // callee at 0x2e73a0
+    bool              Function290e50() const;                            // callee at 0x290e50
     const char*       Function2eeb70() const;                            // callee at 0x2eeb70; guess: the path of the base form's model
     void              Function2e6870(BGSRefAlias* a_alias);              // the function at 0x2e6870
+    BGSLocation*      GetCurrentLocation() const;                        // callee at 0x2f3b70
     InventoryChanges* GetInventoryChanges();                             // callee at 0x22b2c0
     float             GetRadius() const;                                 // the function at 0x2ffd70
     float             GetScale() const;                                  // callee at 0x2e6f30
     bool              GetVisibleDistant() const;                         // callee at 0x2e49c0
     void              InitFromLeveledItemBase();                         // the function at 0x301750
     void              InitScripts();                                     // the function at 0x2e7400
+    void              Function2e7310();                     // callee at 0x2e7310
     void              SetPositionBase(const NiPoint3& a_newPosition);    // callee at 0x2f0ef0
     // Takes a place at a piece of furniture for an actor, or gives it back.
     bool              SetMarkerReserved(std::uint32_t aiMarkerIndex, Actor* apActor, bool abVal, bool abAllowOverwriting);  // callee at 0x2ff520

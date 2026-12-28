@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e8f745debe303c873d9e867ccf31fe65a443c8378fa556defee2c108dc7874bf",
+        "object_sha256": "0f551b5ea394a4b9c4123e6fe74c27245cf9176c81582bf95369ab4042a00e8f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -55,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1598e84245c89e47a8ae9480f119c02f351ca494",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a50d35a7a975263d332897a777e127e91fbbebf0",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52189085735,
+    "run_id": 52321995204,
     "rva": "0x282480",
     "schema": 2,
-    "source_sha256": "de71c8bd6cd69095ee646001e202d6e7fb3ad6f316bfe05fe6dc053019167f6e",
+    "source_sha256": "c1ccf2ceac86c5a84f70f113cdf42b3ee9759d8ac4a22497b4d9dfabacc0145b",
     "status": "pass",
     "symbols": [
       "?ContainerFunction282480@@YAXPEAVBGSSoundDescriptorForm@@PEAVTESObjectREFR@@PEAVTESObjectCONT@@@Z"
@@ -118,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "8296334ba5a37d6ed733339001df52e24a9a97918a5e7fe6a1cc4f370fc06d03",
           "code_sections": 1,
-          "object_sha256": "e8f745debe303c873d9e867ccf31fe65a443c8378fa556defee2c108dc7874bf"
+          "object_sha256": "0f551b5ea394a4b9c4123e6fe74c27245cf9176c81582bf95369ab4042a00e8f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/audio/BGSSoundDescriptorForm_282480.cpp",
-          "source_revision": "de71c8bd6cd69095ee646001e202d6e7fb3ad6f316bfe05fe6dc053019167f6e"
+          "source_revision": "c1ccf2ceac86c5a84f70f113cdf42b3ee9759d8ac4a22497b4d9dfabacc0145b"
         },
         "symbol_map_sha256": "bd08589809ab46b292ec9e328eae2f047c4c18a61b5b6b5ca2ac1195794cb905",
         "target": {
@@ -195,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/audio/BGSSoundDescriptorForm_282480.cpp",
-    "digest": "de71c8bd6cd69095ee646001e202d6e7fb3ad6f316bfe05fe6dc053019167f6e",
+    "digest": "c1ccf2ceac86c5a84f70f113cdf42b3ee9759d8ac4a22497b4d9dfabacc0145b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

@@ -17,6 +17,8 @@
 #include "../../../gamebryo/nimain/NiPointer_4cb130.h"
 
 class TESRace;
+class TESFile;
+class TESForm;
 class SpellItem;
 class BGSKeyword;
 
@@ -127,6 +129,7 @@ class BGSAttackDataMap : public NiRefObject
 {
 public:
     void Clear();                         // callee at 0x44a110
+    void Load(TESForm* a_owner, TESFile* a_file);  // compared: 0x44a1c0
     void Copy(const BGSAttackDataMap* a_other);  // compared: 0x44a880
 
 private:

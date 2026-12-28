@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // StyleTexte35bf0, EqualsIgnoringCase, StyleTokene35bf0, IsPlainOrQuotedText, StyleTokense35bf0, StyledItemse35bf0, CompareIgnoringCasee35bf0, FoldCasecfc3e0, kind, text, length, data, count, kPlainText, kQuotedText, kSkippedLeadingToken, a_token, a_word, a_wordLength, a_text, a_length, a_character, Size: GUESS(low) STANDIN
 // RecordUpdateData::PairedFlags: GUESS(low); declared in leaves/RecordUpdates.h
+// textCharacter, wordCharacter: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -47,6 +48,7 @@ int FoldCasecfc3e0(std::uint16_t a_character);  // callee at 0xcfc3e0
 // Compares the first a_length characters of a text with a whole word, without regard to case; zero means equal.
 inline int CompareIgnoringCasee35bf0(const wchar_t* a_text, const char* a_word, std::size_t a_wordLength, std::size_t a_length)
 {
+    a_length = a_length < a_wordLength ? a_length : a_wordLength;
     if (a_length == 0) {
         return -static_cast<int>(a_wordLength);
     }
@@ -55,8 +57,10 @@ inline int CompareIgnoringCasee35bf0(const wchar_t* a_text, const char* a_word, 
     int textCharacter;
     int wordCharacter;
     do {
-        textCharacter = FoldCasecfc3e0(*a_text++);
-        wordCharacter = FoldCasecfc3e0(*a_word++);
+        textCharacter = FoldCasecfc3e0(*a_text);
+        ++a_text;
+        wordCharacter = FoldCasecfc3e0(*a_word);
+        ++a_word;
     } while (--a_length && textCharacter && textCharacter == wordCharacter && *a_word);
 
     if (textCharacter == wordCharacter && (a_length != 0 || *a_word)) {
@@ -82,7 +86,7 @@ struct StyleTexte35bf0
     // Compares the text with a word, without regard to case. NOTE: original quirk: text after the word is ignored.
     bool EqualsIgnoringCase(const char* a_word, std::size_t a_wordLength) const
     {
-        return CompareIgnoringCasee35bf0(text, a_word, a_wordLength, length < a_wordLength ? length : a_wordLength) == 0;
+        return CompareIgnoringCasee35bf0(text, a_word, a_wordLength, length) == 0;
     }
 
     // The same for a word that is stored with its terminator.

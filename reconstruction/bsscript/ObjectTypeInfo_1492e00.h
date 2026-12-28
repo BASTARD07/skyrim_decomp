@@ -32,6 +32,10 @@
 // a_object, a_value, a_storage, a_saveLoad, a_unk, a_out, a_index, a_requireLinkedValid, a_stateName, a_policy, a_propertiesToInit, a_header, a_variableCount, a_memory, a_count, a_elementType, a_size, a_array, a_str, a_severity, a_buffer, a_attached: GUESS(low); parameters
 // ObjectTypeInfo::InitialValueInfo, ObjectTypeInfo::PropertyInfo, ObjectTypeInfo::GlobalFuncInfo, ObjectTypeInfo::MemberFuncInfo, ObjectTypeInfo::NamedStateInfo, InitialValueInfo::variableIndex, InitialValueInfo::initialValue, PropertyInfo::name, PropertyInfo::info, GlobalFuncInfo::func, MemberFuncInfo::func, NamedStateInfo::name, ObjectTypeInfo::GetInitialValueIter, ObjectTypeInfo::GetPropertyIter, ObjectTypeInfo::GetGlobalFuncIter, ObjectTypeInfo::GetMemberFuncIter, ObjectTypeInfo::GetNamedStateIter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NamedStateInfo::data, ObjectTypeInfo::FindNamedState: GUESS(low)
+// ObjectTypeInfo::FindUnlinkedFunction, next, func, a_static, a_state: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the file named in bsscript/ObjectTypeInfo_1495210.cpp; its third parameter a_name is labelled above, with the other parameters
+// UnlinkedFunctionNode: GUESS(low); the sibling calls it FuncNode
+// Object::operator new, Object::operator delete: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there by its heap macro
+// Array::operator delete: GUESS(low); written like that of Object
 #pragma once
 
 #include "bsscript/ErrorLogger_149a140.h"
@@ -334,6 +338,16 @@ namespace BSScript
         static_assert(sizeof(NamedStateInfo) == 0x10, "NamedStateInfo size");
 
         ~ObjectTypeInfo();  // callee at 0x1491e00
+
+        // A function of a class that is not linked yet. Guess: data points to a list of these until the class is linked.
+        struct UnlinkedFunctionNode
+        {
+            UnlinkedFunctionNode* next;  // 00
+            IFunction* func;             // 08
+        };
+
+        // The first function of that name in the list: a static one when that is asked for, otherwise one of the given state; null when there is none.
+        IFunction* FindUnlinkedFunction(bool a_static, const BSFixedString& a_state, const BSFixedString& a_name) const;  // compared: 0x1495210
 
         bool GetVariableName(BSFixedString& a_out, std::uint32_t a_index) const;  // compared: 0x1492e00
 
