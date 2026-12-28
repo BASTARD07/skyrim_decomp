@@ -7998,7 +7998,7 @@
 {"id":"sse-steam-1-7-104-0x3ce9b0","build_id":"sse-steam-1-7-104","rva":3991984,"size":3,"status":"matched","named":false,"name":"Leaf3ce9b0::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3ce9b0.json"},
 {"id":"sse-steam-1-7-104-0x3ce9c0","build_id":"sse-steam-1-7-104","rva":3992000,"size":3,"status":"matched","named":false,"name":"Leaf3ce9c0::Invoke","name_origin":"GUESS","name_source":"@30671197","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3ce9c0.json"},
 {"id":"sse-steam-1-7-104-0x3d2870","build_id":"sse-steam-1-7-104","rva":4008048,"size":42,"status":"matched","named":false,"name":"TESQuest::FinishLoadGame","name_origin":"COMMUNITY","name_source":"@60343f3a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x3d2870.json","report":"reports/sse-steam-1-7-104/0x3d2870.json"},
-{"id":"sse-steam-1-7-104-0x3d31f0","build_id":"sse-steam-1-7-104","rva":4010480,"size":41,"status":"mapped","name":"TESQuest::GetAlias","name_origin":"COMMUNITY","name_source":"@cb2cfda4","owner":"awarebayes","evidence":"findings/fifth-batch-selection.md"},
+{"id":"sse-steam-1-7-104-0x3d31f0","build_id":"sse-steam-1-7-104","rva":4010480,"size":41,"status":"matched","name":"TESQuest::GetAlias","name_origin":"COMMUNITY","name_source":"@cb2cfda4","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x3d31f0.json","report":"reports/sse-steam-1-7-104/0x3d31f0.json"},
 {"id":"sse-steam-1-7-104-0x3dedb0","build_id":"sse-steam-1-7-104","rva":4058544,"size":52,"status":"matched","named":false,"name":"TESQuest::~TESQuest","name_origin":"COMMUNITY","name_source":"@61249f2b","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x3dedb0.json","report":"reports/sse-steam-1-7-104/0x3dedb0.json"},
 {"id":"sse-steam-1-7-104-0x3df1c0","build_id":"sse-steam-1-7-104","rva":4059584,"size":63,"status":"matched","named":true,"name":"StorageInit3df1c0::initialize","name_origin":"GUESS","name_source":"@81562926","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3df1c0.json"},
 {"id":"sse-steam-1-7-104-0x3df200","build_id":"sse-steam-1-7-104","rva":4059648,"size":63,"status":"matched","named":false,"name":"StorageInit3df200::initialize","name_origin":"GUESS","name_source":"@81562926","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3df200.json"},
@@ -120129,7 +120129,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T06:18:17Z",
+  "updated_at": "2026-12-28T06:19:37Z",
   "work_items": [
     {
       "id": "pin-target",
