@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI and the message text it prints; sibling sources through bshavok/hkVector4.h and bshavok/hkgpConvexHull_10f36d0.h).
+// Source exposure: mixed (community headers; CrashLogger PDB names; names from the 2013 linker map; the pinned image listing, its RTTI and the message text it prints; sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the message stream and the error reporter come from bshavok/hkgpConvexHull_10f36d0.h, this author's own unit for 0x10f36d0 (same change), whose CheckIndices reports its error in the same way.
 // Adapted bodies: the error report, from hkgpConvexHullImpl::CheckIndices in 0x10f36d0 (bshavok/hkgpConvexHull_10f36d0.h)
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
@@ -9,7 +9,6 @@
 #include "hkGskShape_1152ef0.h"
 
 // Reports that this shape cannot be used with a cache; it stops in a debugger when the reporter asks for it.
-// The ids and the vertices it is given are not read.
 void hkGskShape::convertVertexIdsToVertices(std::uint8_t*, std::int32_t, hkVector4*) const
 {
     char        text[0x200];
