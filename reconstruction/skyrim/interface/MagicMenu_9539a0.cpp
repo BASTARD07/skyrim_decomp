@@ -1,0 +1,58 @@
+// Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
+// Code origin: drafted from the pinned image listing; names are labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x9539a0 MagicMenu::Function9539a0
+// Adapted bodies: none
+#include "MagicMenu_9539a0.h"
+
+// Hands the magic categories to the menu's movie: for each its text, its filter bit and whether it is the one shown first.
+// Then tells the movie at which category the buttons are hidden.
+void MagicMenu::Function9539a0()
+{
+    FxResponseArgsList args;
+
+    args.Add(g_sFavorites.data.s);
+    args.Add(static_cast<double>(kFavorites));
+    args.Add(false);
+
+    args.Add(g_sAllItems.data.s);
+    args.Add(static_cast<double>(kAllMagic));
+    args.Add(true);
+
+    args.Add(g_sAlteration.data.s);
+    args.Add(static_cast<double>(kAlteration));
+    args.Add(false);
+
+    args.Add(g_sIllusion.data.s);
+    args.Add(static_cast<double>(kIllusion));
+    args.Add(false);
+
+    args.Add(g_sDestruction.data.s);
+    args.Add(static_cast<double>(kDestruction));
+    args.Add(false);
+
+    args.Add(g_sConjuration.data.s);
+    args.Add(static_cast<double>(kConjuration));
+    args.Add(false);
+
+    args.Add(g_sRestoration.data.s);
+    args.Add(static_cast<double>(kRestoration));
+    args.Add(false);
+
+    args.Add(g_sShouts.data.s);
+    args.Add(static_cast<double>(kShouts));
+    args.Add(false);
+
+    args.Add(g_sPowers.data.s);
+    args.Add(static_cast<double>(kPowers));
+    args.Add(false);
+
+    args.Add(g_sActiveEffects.data.s);
+    args.Add(static_cast<double>(kActiveEffects));
+    args.Add(false);
+
+    FxDelegate::Invoke(uiMovie.get(), g_methodName196f5b8, args);
+    GFxValue hideButtonFlag(static_cast<double>(kActiveEffects));
+    root.SetMember(g_memberName197a8b0, hideButtonFlag);
+}
