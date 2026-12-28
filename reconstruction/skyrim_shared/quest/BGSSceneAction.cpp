@@ -1,14 +1,18 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Code origin: original reconstruction from the pinned image listing; type and member declarations from CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x3ab090 BGSSceneAction::Unk_0B
 // 0x3ab120 BGSSceneAction::Unk_10
 // 0x3aaf60 BGSSceneAction::ClearFlags
 // 0x3ab130 BGSSceneAction::Unk_11
 // 0x3aaf20 BGSSceneAction::Unk_02
-// CI hash: 0x3aaf20 ?Unk_02@BGSSceneAction@@UEAAXPEAV1@@Z
+// CI hash: 0x3aaf20 ?Unk_02@BGSSceneAction@@UEAAXPEAVBGSScene@@@Z
 #include "BGSSceneAction.h"
+
+#include "BGSScene.h"
+#include "TESQuest_3d31f0.h"
 
 // Clears the two lowest flags.
 void BGSSceneAction::Unk_0B()
@@ -37,17 +41,17 @@ void BGSSceneAction::Unk_11()
     }
 }
 
-// The number of an action that has none.
-constexpr std::uint32_t kNoNumber = 0xffffffff;
+// The actor ID of an action without an actor.
+constexpr std::uint32_t kNoActor = 0xffffffff;
 
-// Keeps the number only when the other action's table has an entry for it.
-void BGSSceneAction::Unk_02(BGSSceneAction* a_other)
+// Forgets the actor when the quest of the scene has no alias with its ID.
+void BGSSceneAction::Unk_02(BGSScene* a_scene)
 {
-    // NOTE: original stores the number in both cases, also when it stays the same.
-    const std::uint32_t number = unknown08;
-    if (FindSceneActionEntry(a_other->unknown98, number)) {
-        unknown08 = number;
+    // NOTE: original stores the ID in both cases, also when it stays the same.
+    const std::uint32_t aliasID = actorID;
+    if (a_scene->parentQuest->GetAlias(aliasID)) {
+        actorID = aliasID;
     } else {
-        unknown08 = kNoNumber;
+        actorID = kNoActor;
     }
 }
