@@ -26,6 +26,9 @@
 // a_callback, a_str, a_stackID, a_severity, a_message, a_budget, a_set, a_typeID, a_className, a_outTypeInfoPtr, a_typeInfoPtr, a_jobList, a_property, a_objPtr, a_result, a_typeInfo, a_size, a_arrayPtr, a_fn, a_stateName, a_fnName, a_callable, a_handle, a_functor, a_from, a_to, a_fromObjPtr, a_toTypeInfoPtr, a_toObjPtr, a_obj, a_propertyName, a_setVal, a_getVal, a_index, a_out, a_variableIndex, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_conditional, a_numProperties, a_arg3, a_objectPtr, a_wrapper, a_storage, a_rhs, a_stack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_results, a_unk, a_array, a_outFunction, a_type, a_exactClass, a_tasklet, a_elementType: GUESS(low); parameters
+// VirtualMachine::SaveFunctionMessages: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in VirtualMachine_14c1780.cpp
+// BSStorage: from bscore/BSStorage.h, labelled there
+// AttachedScript::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "bsscript/LinkerProcessor_14de860.h"
@@ -257,6 +260,8 @@ namespace BSScript
             void AddFrozenStack(Stack* a_stack);  // compared: 0x14b9dc0
             bool AreAllStacksFrozen() const;  // compared: 0x14bd7d0
             bool PopFunctionMessage(FunctionMessage* a_message);  // compared: 0x14bd970
+            // Writes the number of waiting function messages and the two message queues to the storage.
+            bool SaveFunctionMessages(BSStorage& a_storage);  // compared: 0x14c1780
 
             // The slots of the binding interface.
             bool TypeCanBeBound(const BSFixedString& a_className, VMHandle a_handle) override;                                          // 02, compared: 0x14b4e00
