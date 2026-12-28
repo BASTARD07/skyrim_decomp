@@ -26,6 +26,14 @@ public:
 static_assert(offsetof(LoadVars_d87350, bytesLoaded) == 0x68, "loaded count");
 static_assert(offsetof(LoadVars_d87350, bytesTotal) == 0x70, "total count");
 
+// The script function that makes LoadVars objects. Its base and its other virtual functions are not declared here.
+class LoadVarsConstructor_d87900
+{
+public:
+    // Makes a LoadVars object on the heap of the environment's global context; null when the heap has no room.
+    GASObject* CreateObject(GASEnvironment* a_env);  // compared: 0xd87900
+};
+
 struct StringValue_d87350 : GASValue
 {
     // Keep a reference to the string until the value is destroyed.
