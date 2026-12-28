@@ -7,7 +7,7 @@
 // CI hash: 0xbf54a0 ?FindClosest@QuatTable_bf54a0@@QEAAHPEBXPEAM@Z
 // CI hash: 0xbf57d0 ?ComputeQuat@QuatTable_bf54a0@@QEAAXPEBUhkQsTransform@@PEAT__m128@@@Z
 // Adapted bodies: none
-// first, second, third, along, across, normal, axes, rotation, query, bestIndex, i, prod, shuf1, sum1, shuf2, dotVec, dot, err: GUESS(low)
+// first, second, third, along, across, normal, axes, frameRotation, query, bestIndex, i, prod, shuf1, sum1, shuf2, dotVec, dot, err: GUESS(low)
 // VectorLanes, Normalized3, CrossProduct: from bshavok/VectorLanes_aa2540.h, labelled there
 #include "QuatTable_bf54a0.h"
 #include "VectorLanes_aa2540.h"
@@ -62,7 +62,7 @@ void QuatTable_bf54a0::ComputeQuat(const hkQsTransform* a_pose, __m128* a_outQua
     axes.y = VectorLanes::CrossProduct(along, axes.x);
     axes.z = along;
 
-    hkVector4 rotation;
-    Functionaa4730(&rotation, &axes);
-    *a_outQuat = rotation.quad;
+    hkVector4 frameRotation;
+    Functionaa4730(&frameRotation, &axes);
+    *a_outQuat = frameRotation.quad;
 }
