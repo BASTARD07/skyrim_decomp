@@ -5,7 +5,10 @@
 // LEVELED_OBJECT, TESLeveledList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // LEVELED_OBJECT::operator new[], LEVELED_OBJECT::operator delete[], IndexArray1e9610::kNotFound, IndexArray1e9610::size, IndexArray1e9610::Items, IndexArray1e9610::Find, IndexArray1e9610::allocator, IndexArray1e9610::data, IndexArray1e9610::capacity, IndexArray1e9610::count, TESLeveledList::flags: GUESS(low)
 // LEVELED_OBJECT::form, LEVELED_OBJECT::count, LEVELED_OBJECT::level, LEVELED_OBJECT::itemExtra, TESLeveledList::entries, TESLeveledList::chanceNone, TESLeveledList::numEntries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LEVELED_OBJECT::unk0C, IndexArray1e9610::unk14: GUESS(low); placeholders, purpose unknown
+// TESLeveledList::FreeLeveledList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ScriptAddedEntry::operator new[], ScriptAddedEntry::operator delete[], ScriptAddedEntry::object, AddScriptAddedEntry, numScriptAdded, scriptAddedEntries, a_object: GUESS(low)
+// TESLeveledList::ScriptAddedEntry: GUESS(low)
+// LEVELED_OBJECT::unk0C, IndexArray1e9610::unk14, TESLeveledList::unk14: GUESS(low); placeholders, purpose unknown
 // IndexArray1e9610: GUESS(low); the number is an address
 // TESLeveledList::RemoveArrayIndices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_size, a_memory, a_value, a_indices: GUESS(low)
@@ -73,11 +76,26 @@ class TESLeveledList
 public:
     virtual ~TESLeveledList();  // 00
 
-    void RemoveArrayIndices(const IndexArray1e9610& a_indices);
+    // One entry that a script has added.
+    struct ScriptAddedEntry
+    {
+        // The entries come from the engine's heap.
+        static void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+        static void  operator delete[](void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 
-    LEVELED_OBJECT* entries;     // 08
-    std::int8_t     chanceNone;  // 10
-    std::uint8_t    flags;       // 11
-    std::uint8_t    numEntries;  // 12
+        LEVELED_OBJECT* object;  // 00
+    };
+
+    void RemoveArrayIndices(const IndexArray1e9610& a_indices);
+    void FreeLeveledList();                               // compared: 0x1e8970
+    void AddScriptAddedEntry(LEVELED_OBJECT* a_object);  // compared: 0x1e97f0
+
+    LEVELED_OBJECT*   entries;             // 08
+    std::int8_t       chanceNone;          // 10
+    std::uint8_t      flags;               // 11
+    std::uint8_t      numEntries;          // 12
+    std::uint8_t      numScriptAdded;      // 13
+    std::uint32_t     unk14;               // 14
+    ScriptAddedEntry* scriptAddedEntries;  // 18
 };
 static_assert(offsetof(TESLeveledList, numEntries) == 0x12, "numEntries offset");
