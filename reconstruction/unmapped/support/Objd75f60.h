@@ -1,11 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// Objd75f60, Functiond75f60, a_object: GUESS(low) STANDIN; the owner is unknown
+// Objd75f60, Functiond75f60, a_object: GUESS(low) STANDIN; paired tables suggest Ownerd75ad0
 #pragma once
+
+#include "../../thirdparty/scaleform/Ownerd75ad0_d75ad0.h"
 
 class Objd75f60
 {
 public:
-    static void* Functiond75f60(unsigned char* a_object);
+    static GAcquireInterface* Functiond75f60(Ownerd75ad0* a_object);
 };

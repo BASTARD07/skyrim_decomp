@@ -3,11 +3,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // 0xd75f50 Objd75f50::Functiond75f50
-// CI hash: 0xd75f50 ?Functiond75f50@Objd75f50@@SAPEAXPEAE@Z
+// CI hash: 0xd75f50 ?Functiond75f50@Objd75f50@@SAPEAVOwnerd75ac0Base18@@PEAVOwnerd75ac0@@@Z
 #include "Objd75f50.h"
 
-// Only the address of the subobject is needed. Its type is unknown.
-void* Objd75f50::Functiond75f50(unsigned char* a_object)
+// Return the secondary interface, preserving a null owner.
+Ownerd75ac0Base18* Objd75f50::Functiond75f50(Ownerd75ac0* a_object)
 {
-    return a_object ? a_object + 0x18 : nullptr;
+    return a_object;
 }
