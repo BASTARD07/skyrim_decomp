@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through hkpPrismaticConstraintData_b4f760.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through hkpPrismaticConstraintData_b4f760.h and bshavok/RotationMath.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bshavok/hkpPrismaticConstraintData_b4f760.h
-// hkpPrismaticConstraintData, SetFromWorldAxis: declared and labelled in bshavok/hkpPrismaticConstraintData_b4f760.h
+// hkpPrismaticConstraintData, SetFromWorldAxis: from bshavok/hkpPrismaticConstraintData_b4f760.h, labelled there
 // SetTransformedInversePosition: GUESS(low) STANDIN; the name the merged header bshavok/FreeFunction_aa7200.h uses
 // a_transform, a_point: GUESS(low)
-// RotationMath, Transpose: declared and labelled in bshavok/RotationMath.h
+// RotationMath, Transpose: from bshavok/RotationMath.h, labelled there
 // a_bodyA, a_bodyB, a_pivot, a_axis: GUESS(low)
 // SetRelativeRotation, a_out, a_body, a_frame, first, second, third, axis, frame, i, x, y, z: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

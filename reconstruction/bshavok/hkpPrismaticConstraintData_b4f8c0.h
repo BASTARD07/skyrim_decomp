@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpPrismaticConstraintData: EXE_RTTI; declared in bshavok/hkpPrismaticConstraintData_b4f760.h
-// PackedVector, Normalize3, Perpendicular, Cross: declared and labelled in bshavok/PackedVector_b4fba0.h
+// PackedVector, Normalize3, Perpendicular, Cross: from bshavok/PackedVector_b4fba0.h, labelled there
 #pragma once
 
 #include "PackedVector_b4fba0.h"
