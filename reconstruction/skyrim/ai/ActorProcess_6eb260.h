@@ -6,7 +6,7 @@
 // RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the name there is BSTArray::RemoveElements
 // object, slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EquippedObject, equippedForms, equippedObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header declares these names at these offsets in AIProcess, the community name of this class
-// ActorProcess::RemoveEquippedObject6eb260, BGSEquipSlot::SharesSlot38f910, EquippedObjectStorage6eb260, EquippedObjectCount6eb260, EquippedObjectArray6eb260, kNotFound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess::RemoveEquippedObject6eb260, BGSEquipSlot::SharesSlot38f910, EquippedObjectStorage6eb260, EquippedObjectCount6eb260, EquippedObjectArray6eb260, kNotFound: GUESS(low)
 // Find, RemoveAt, items, capacity, size, gap00, gapB8, data, to, from, count, itemSize, matches, start, found, index, remaining, moved, other, i: GUESS(low)
 #pragma once
 
