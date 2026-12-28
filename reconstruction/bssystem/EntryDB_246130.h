@@ -60,7 +60,7 @@ namespace BSResource
         std::uint64_t unk08;  // 08
     };
 
-    // The same for the distant object blocks and the terrain chunks, whose requests take 40 bytes.
+    // The longer request that the databases of the distant object blocks and of the terrain chunks keep in their pools.
     template <class DBTraits>
     struct OpaqueWideLoadArgs
     {

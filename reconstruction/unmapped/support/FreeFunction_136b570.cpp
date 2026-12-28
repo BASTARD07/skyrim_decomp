@@ -7,7 +7,7 @@
 // Adapted bodies: the platform list follows Function1351950 of unmapped/support/FreeFunction_1351950.cpp (CC0-1.0).
 #include "FreeFunction_136b570.h"
 
-// Writes the file, platform and note fields of an upload into the request's JSON result.
+// Writes what is known of an upload into the request's JSON result: content, file, platforms, parts, type, note and slot.
 void Function136b570(WriterOwner_1351950* a_owner, const char* a_contentId, const RequestData_136b570& a_data)
 {
     WebRequestResult& result = a_owner->result;
