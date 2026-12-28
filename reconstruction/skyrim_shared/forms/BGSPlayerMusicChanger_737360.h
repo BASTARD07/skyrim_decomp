@@ -17,7 +17,8 @@
 // a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// sinks, pendingRegisters, pendingUnregisters, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
 // ArrayStorage, unk0C, unk14, unk48, unk4C, unk51, unk52, unk54: GUESS(low); a BSTArray in NG and the lock of the source
 #pragma once
 

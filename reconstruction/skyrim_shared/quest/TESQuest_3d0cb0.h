@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_7_o2.cpp:112
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryEventManager, BGSStoryEventManager::AddEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuest_3d0cb0::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest_3d0cb0::EnsureQuestStarted, TESQuest_3d0cb0::flags, TESQuest_3d0cb0::alreadyRun: GUESS(low); the counterparts of TESQuest::EnsureQuestStarted, QUEST_DATA::flags and TESQuest::alreadyRun in CommonLibSSE-NG
 // QuestStarter::BeginStartUpQuest: GUESS(low); BGSStoryTeller::BeginStartUpQuest in momusdigital/f4_decomp
 // TESQuest_3d0cb0::CanStart, TESQuest_3d0cb0::IsStopping, TESQuest_3d0cb0::IsStartingOrStopping, TESQuest_3d0cb0::FillAliases: GUESS(low); the counterparts of the TESQuest functions of these names in momusdigital/f4_decomp

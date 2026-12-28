@@ -6,7 +6,7 @@
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
 // ConsoleFunctions::PrintHDRParam: CRASHLOGGER_PDB(59818@2026.10.24)
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
+// Script::a_paramInfo, Script::a_scriptData, Script::a_thisObj, Script::a_containingObj, Script::a_scriptObj, Script::a_locals, Script::a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
@@ -14,7 +14,9 @@
 // ImageSpaceManager, ImageSpaceManager::currentBaseData, ImageSpaceManager::overrideBaseData, ImageSpaceBaseData, ImageSpaceBaseData::HDR, ImageSpaceBaseData::Cinematic, ImageSpaceBaseData::Tint, hdr, cinematic, tint, eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale, receiveBloomThreshold, white, sunlightScale, skyScale, eyeAdaptStrength, saturation, brightness, contrast, amount, red, green, blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout of RE/I/ImageSpaceData.h, the manager reduced to its two base-data pointers
 // ImageSpaceManager::GetBaseData, g_33d40a0, data: GUESS(low)
 // ImageSpaceTexture, texture, renderTarget, filterMode, clampMode, isAcquired, effects, initEffects, refractionTint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceTexture and ImageSpaceManager
-// EffectArray, capacity, freeIdx, size, growBy, unk00, unk08, unk0C, unk10, unk14, unk18, unk19, unk1A, unk1C, unk3C, unk40, unk48, unk50, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78: GUESS(low)
+// EffectArray, EffectArray::unk00, capacity, freeIdx, size, growBy, unk19, unk1A, unk1C: GUESS(low)
+// ImageSpaceManager::unk00, ImageSpaceManager::unk08, ImageSpaceManager::unk10, ImageSpaceManager::unk14, ImageSpaceManager::unk18, ImageSpaceManager::unk3C, ImageSpaceManager::unk40, ImageSpaceManager::unk48, ImageSpaceManager::unk50, ImageSpaceManager::unk58, ImageSpaceManager::unk5C, ImageSpaceManager::unk60, ImageSpaceManager::unk64, ImageSpaceManager::unk68, ImageSpaceManager::unk6C, ImageSpaceManager::unk70, ImageSpaceManager::unk74, ImageSpaceManager::unk78: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there; the pointers and the render target are plain here
+// ImageSpaceTexture::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_setting20d7d08, g_setting20d7cf0, g_setting20d7630, g_setting20d7cd8, g_setting20d7d80, g_setting20d7d98: GUESS(low); the values of the global boost and scale settings, named by their addresses
 // g_format1841850, g_format1841888, g_format18418c8, g_format18418e8, g_format1841918, g_format1841958, g_format1841988, g_format18419b0, g_format1841a00: GUESS(low); message formats, named by their addresses
 #pragma once

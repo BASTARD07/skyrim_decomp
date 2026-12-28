@@ -5,19 +5,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DialoguePackage: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // TESPackage, TESPackage::SetProcedureType, TESPackage::procedure: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; SetProcedureType is named in the merged header unmapped/support/TESPackage_498880.h
-// DialoguePackage::DialoguePackage, PauseCurrentDialogue, CheckForClosestConversation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the source declares PauseCurrentDialogue in the actor class
+// DialoguePackage::DialoguePackage, TESObjectREFR::PauseCurrentDialogue, CheckForClosestConversation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the source declares PauseCurrentDialogue in the actor class
 // actor, targetActor, genericSecondLocation, headTrackActor, createdPackage, eventWaitTimer, listenTimer, sceneGenerated, a_actor, a_target, a_created: GUESS(low); the Fallout source has hActor, hTargetActor, hGenericSecondLoc, bActorHeadTrack, bCreatedPack, fEventWaitTimer, fListenTimer, bSceneGenerated, ahAct, ahTarg and abCreated
 // TESForm, TESObjectREFR, Actor, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // HandleManager18ff80, genericLocation, g_player3230778, packageFlags, unk24, unk30, unk40, Slot01..Slot86: GUESS(low)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
-// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// unk70, unk78, unk80, unk90, unk9C: GUESS(low)
+// TESObjectREFR::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageEventAction, idle, topic, data, packLoc, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
-// PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
+// topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
+// PackageEventAction::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"

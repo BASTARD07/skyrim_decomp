@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_7_o2.cpp:339
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConeProjectile, Projectile, TESForm, TESObjectREFR, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiPoint3, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// formType, objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
+// formType, OBJ_REFR::objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
 // refCount: GUESS(low); NG has the count as _refCount
 // ConeProjectile::ConeProjectile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConeCollision, kConeProjectileForm, ShapePointer, ptr, unk08, unk1B, unk48, unkA0, unk1D8: GUESS(low)

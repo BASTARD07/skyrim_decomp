@@ -9,7 +9,8 @@
 // Slot01, Slot04, Slot05, Slot06, unk128, g_bsLightingShaderPropertyRTTI, a_node: GUESS(low)
 // NiPoint3, NiTransform, NiBound, x, y, z, rotate, translate, scale, center, radius, modelBound, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET and NiAVObject, here as plain pointers and all in NiAVObject
 // refCount: GUESS(low); _refCount there
-// unk0C, unk2C, unk3C, unk108, unk109, unk10A, unk10C: GUESS(low)
+// unk0C, unk2C, unk3C, unk109, unk10C: GUESS(low)
+// NiAVObject::unk108, NiAVObject::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 // Partial declarations of the engine classes for this unit: only what the search reads.
 #pragma once
 

@@ -12,7 +12,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // player, actor, kDeathMusicObject, kPlaysOneSound, GetDefaultObjectManager: GUESS(low); the default object number 10 and the first music flag
 // a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// sinks, pendingRegisters, pendingUnregisters, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sinks, pendingRegisters, pendingUnregisters, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
 // ArrayStorage, unk0C, unk14, unk48, unk4C, unk51, unk52, unk54: GUESS(low); a BSTArray in NG and the lock of the source
 #pragma once
 

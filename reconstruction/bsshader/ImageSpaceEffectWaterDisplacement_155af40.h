@@ -9,7 +9,8 @@
 // TextureArray, RippleSettings, unk00, unk04, unk08, unk0C, g_waterDisplacementEffect, g_rippleTimer, g_rainRipples, g_wadeRipples: GUESS(low)
 // SetSize: GUESS(low); the call that sizes the member textures in Fallout 4, where its type is an engine array
 // active, effects, effectParams, effectInputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceEffect
-// data, capacity, freeIdx, size, PrimitiveArray, growBy, unk09, unk0A, unk0C, unk70, unk88, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
+// data, capacity, freeIdx, size, PrimitiveArray, growBy, unk0A, unk0C, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
+// ImageSpaceEffect::unk09, ImageSpaceEffect::unk70, ImageSpaceEffect::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include <cstddef>

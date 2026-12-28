@@ -18,7 +18,8 @@
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESPackage, sourceFiles is a struct of one pointer there
 // PackageEventAction, idle, topic, data, packLoc, packTarg, procedureType, refCount, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
-// packageFlags, PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C: GUESS(low)
+// packageFlags, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C: GUESS(low)
+// PackageEventAction::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk1B, unk1C: GUESS(low)
 #pragma once
 

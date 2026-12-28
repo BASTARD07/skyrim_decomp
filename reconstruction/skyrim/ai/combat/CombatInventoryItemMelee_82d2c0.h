@@ -6,13 +6,13 @@
 // CombatInventoryItemMelee: CRASHLOGGER_PDB(59818@2026.10.24)
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
-// CombatInventoryItem::CalculateScore, TESCombatStyle, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CalculateScore is declared here because the shared header CombatInventoryItem.h stops at slot 0B
+// CombatInventoryItem::CalculateScore, TESCombatStyle, CombatInventoryItem::a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CalculateScore is declared here because the shared header CombatInventoryItem.h stops at slot 0B
 // fCombatInventoryDualWieldScorePenalty: OBSERVED; the setting's own name in the image
 // BGSDefaultObjectManager, GetLeftHandEquip: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); partial view, only the static member the merged header skyrim_shared/world/BGSDefaultObjectManager.h declares
 // CombatFormulas, CombatFormulas::CalcCombatWeaponDPS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names are a guess for the callee at 0x41edd0, which takes the same four values
 // a_attacker, a_weapon, a_ammo, a_combatStyle: GUESS(low)
 // CombatController_82d2c0: GUESS(low); the merged CombatController in CombatActorRef.h keeps the combat style at +0x38 inside a gap
-// combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, unk34, startedCombat, unk36, unk37, combatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
+// CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::unk34, CombatController::startedCombat, CombatController::unk36, CombatController::unk37, CombatController::combatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
 // CombatActorRef, CombatActorLock, CombatController, Actor: from the shared header CombatActorRef.h, labelled there
 #pragma once
 

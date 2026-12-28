@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_0_f4.cpp:417
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_8_f2.cpp:85 resembles CombatTarget::IsLost (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatGroup, CombatTarget, CombatMember, TESForm, TESObjectREFR, Actor, formFlags, IsDead, lifeState, ACTOR_LIFE_STATE, targetHandle, attackerCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; IsDead is slot 99, declared there in TESObjectREFR
+// CombatGroup, CombatTarget, CombatMember, TESForm, TESObjectREFR, Actor, formFlags, TESObjectREFR::IsDead, lifeState, ACTOR_LIFE_STATE, targetHandle, attackerCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; IsDead is slot 99, declared there in TESObjectREFR
 // kUnconcious: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled so there
 // CombatGroup::CheckRemoveCombatTarget, FindMemberNearLocation, IsLost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // searchCount, fleeingMemberCount, nonFleeingMemberCount, lastSeenTime, lastDetectedTime, GetTimeSinceSeen, GetTimeSinceDetected, a_combatTarget, a_radius: GUESS(low); the Fallout source has uiSearchCount, uiFleeingMemberCount, uiNonFleeingMemberCount, fLastKnownTimeStamp, fLastDetectedEventTimeStamp, apCombatTarget and afRadius
@@ -17,9 +17,10 @@
 // members: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
-// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// unk70, unk78, unk80, unk90, unk9C: GUESS(low)
+// TESObjectREFR::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

@@ -7,7 +7,7 @@
 // AIProcess::SetupSpecialIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::formType, FormType::ActorCharacter, Projectile::desiredTarget, Projectile::livingTime, Projectile::flags, Actor::currentProcess, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::ProcessGreet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Projectile::UpdateInInventory, AIProcess::SetPlantedExplosive, ThreatList::AddThreat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the source declares AddThreat in a class of another name
+// Projectile::UpdateInInventory, AIProcess::SetPlantedExplosive, CombatThreatMap::AddThreat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the source declares AddThreat in a class of another name
 // Projectile::GetDesiredTarget: GUESS(low); for the member that the Fallout source reads as hDesiredTarget
 // ThreatList, ThreatManager, ThreatManager::threats, g_threatManager, kInInventory, kTargetAlerted, a_arg2..a_arg10: GUESS(low); the object behind the global at 0x3254a78 and the callee at 0x864600
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
@@ -17,9 +17,10 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// objectReference, angle, location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
-// unk70, unk78, unk80, unk88, unk90, unk9C: GUESS(low)
+// unk70, unk78, unk80, unk90, unk9C: GUESS(low)
+// TESObjectREFR::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThreatManager::unk00..ThreatManager::unk20: GUESS(low)
 #pragma once

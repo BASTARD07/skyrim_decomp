@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the public Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing).
 // Code origin: adapted from the Fallout 4 decompilation, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428b0000_d_f4.cpp:414
@@ -11,10 +11,14 @@
 // red, green, blue, alpha, a_red, a_green, a_blue, a_alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScopedMemoryContext, previous, g_memoryContext_tls_0x768, a_shape, a_copy, a_context: GUESS(low)
 // a_cloning: GUESS(low); a parameter of CopyMembers, CommonLibSSE-NG has the name on CreateClone
-// NiTransform, NiBound, rotate, translate, scale, center, radius, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, modelBound, alphaProperty, shaderProperty, skinInstance, rendererData, vertexDesc, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject, BSGeometry and BSTriShape, here as plain pointers and all in BSGeometry
+// NiTransform, NiBound, rotate, translate, scale, center, radius, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, modelBound, skinInstance, rendererData, vertexDesc, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject, BSGeometry and BSTriShape, here as plain pointers and all in BSGeometry
+// BSGeometry::alphaProperty, BSGeometry::shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG has the array properties at this place
 // altPrimCount, materialProjection, materialScale, normalDampener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSMultiIndexTriShape
 // refCount: GUESS(low); _refCount there
-// unk0C, unk2C, unk3C, unk108, unk109, unk10A, unk10C, unk140, unk151, unk152, unk154, unk15C, unk1AC, unk1D4: GUESS(low)
+// unk0C, unk2C, unk3C, unk109, unk10C, unk151, unk152, unk154, unk15C, unk1AC: GUESS(low)
+// BSMultiIndexTriShape::unk1D4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry::unk140: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::unk108, NiAVObject::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include <cstddef>

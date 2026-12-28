@@ -13,7 +13,8 @@
 // unk120, unk130, unk138, unk150, unk168, unk180, unk1A0: GUESS(low); placeholders at the offsets of the CommonLibSSE-NG ones, but of other types
 // a_value: GUESS(low); a parameter of Add, which CommonLibSSE-NG does not have
 // active, effects, effectParams, effectTextures, effectInputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceEffect
-// freeIdx, PrimitiveArray, growBy, unk09, unk0A, unk0C, unk70, unk88, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
+// freeIdx, PrimitiveArray, growBy, unk0A, unk0C, unk89, unk8A, unk8C: GUESS(low); PrimitiveArray is an NiTPrimitiveArray there
+// ImageSpaceEffect::unk09, ImageSpaceEffect::unk70, ImageSpaceEffect::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include <cstddef>

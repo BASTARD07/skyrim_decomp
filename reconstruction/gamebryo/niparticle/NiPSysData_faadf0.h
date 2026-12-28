@@ -2,7 +2,7 @@
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_3_f4.cpp:312
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysData, NiParticlesData, NiParticleInfo, NiQuaternion, NiPoint3, LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysData, NiParticlesData, RE::NiParticleInfo, NiQuaternion, NiPoint3, LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hasRotations, maxNumVertices, bound, rotations, rotationAngles, rotationAxes, particleInfo, rotationSpeeds, addedParticleCount, addedParticlesBase, velocity, age, lastUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lifeSpan, generation, code: GUESS(low); lifespan and two unnamed members in CommonLibSSE-NG
 // SetRotations, ToAngleAxis: GUESS(low); unnamed functions in the Fallout 4 decompilation

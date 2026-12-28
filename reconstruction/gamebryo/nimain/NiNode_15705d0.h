@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428b0000_e_f2.cpp:334
 // BSOrderedNode::BSOrderedNode: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNiNode: EXE_RTTI
-// BSOrderedNode, NiNode, NiBound, NiPoint3, orderedBound, useStaticBound, center, radius, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSOrderedNode, NiNode, RE::NiBound, NiPoint3, orderedBound, useStaticBound, center, radius, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Set, SetDefault, SetFixedBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of the NiAVObject base there
 // g_niPointZero, kFixedBoundFlag, unk08, unkF8, a_childCapacity, a_bound, a_keepGrowing, a_center, a_radius, a_fixed: GUESS(low)

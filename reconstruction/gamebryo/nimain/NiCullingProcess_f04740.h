@@ -2,14 +2,15 @@
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_4_o2.cpp:941
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCullingProcess, NiPlane, NiFrustum, NiFrustumPlanes, NiVisibleArray, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCullingProcess, RE::NiPlane, RE::NiFrustum, RE::NiFrustumPlanes, NiVisibleArray, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useVirtualAppend, visibleSet, camera, frustum, planes, customCullPlanes, cameraRelatedUpdates, updateAccumulateFlag, ignorePreprocess, doCustomCullPlanes, normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, unk121: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kAllPlanes: GUESS(low)
 // enablePlaneOptimization: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiCullingProcess::GetRTTI, NiCullingProcess::GetAsNiNode, NiCullingProcess::GetAsNiSwitchNode, NiCullingProcess::GetAsBSFadeNode, NiCullingProcess::GetAsBSMultiBoundNode, NiCullingProcess::GetAsBSGeometry, NiCullingProcess::GetAsNiTriStrips, NiCullingProcess::GetAsBSTriShape, NiCullingProcess::GetAsBSSegmentedTriShape, NiCullingProcess::GetAsBSSubIndexTriShape, NiCullingProcess::GetAsBSDynamicTriShape, NiCullingProcess::GetAsNiGeometry, NiCullingProcess::GetAsNiTriBasedGeom, NiCullingProcess::GetAsNiTriShape, NiCullingProcess::GetAsNiParticles, NiCullingProcess::GetAsBSLines, NiCullingProcess::GetAsBhkNiCollisionObject, NiCullingProcess::GetAsBhkBlendCollisionObject, NiCullingProcess::GetAsBhkAttachmentCollisionObject, NiCullingProcess::GetAsBhkRigidBody, NiCullingProcess::GetAsBhkLimitedHingeConstraint, NiCullingProcess::Process1, NiCullingProcess::Process2, NiCullingProcess::AppendVirtual: CRASHLOGGER_PDB(59818@2026.10.24); the slot order of the recorded table, declared as in gamebryo/nimain/BSCullingProcess_152b740.h
 // BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiGeometry, NiNode, NiParticles, NiRTTI, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody: CRASHLOGGER_PDB(59818@2026.10.24); only named here
-// a_object, a_alphaGroupIndex, a_camera, a_scene, a_geometry: GUESS(low)
+// a_alphaGroupIndex, a_geometry: GUESS(low)
+// NiCullingProcess::a_object, NiCullingProcess::a_camera, NiCullingProcess::a_scene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters of Process1 and Process2 there
 // NiCullingProcess::NiCullingProcess: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

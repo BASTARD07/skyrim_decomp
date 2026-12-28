@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_b_o2.cpp:1081
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverLocation, CombatObject, BSPathingStreamWrite, PathingStreamSaveGame: EXE_RTTI STANDIN; the pathing stream is declared as in the merged unit CombatPathRequest_8f0e30.h
-// BGSSaveGameBuffer::SaveDataEndian, BSPointerHandle, NiPoint3, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveGameBuffer::SaveDataEndian, BSPointerHandle, RE::NiPoint3, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function uses
 // CombatCoverLocation::SaveGame, CombatObject::SaveGame, CombatCoverEdge, CombatCoverEdge::SaveGame, actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of the three offsets at 90, 94 and 98 are a guess
 // coverEdge, coverLocation, attackLocation, threatLocation, coverOffset, attackOffset, a_saveGameBuffer: GUESS(low); the Fallout source has CoverEdge, CoverLocation, AttackLocation, ThreatLocation, fCoverOffset, fAttackOffset and apSaveGameBuffer

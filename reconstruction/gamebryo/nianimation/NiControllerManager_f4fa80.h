@@ -3,7 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:764
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_c_f4.cpp:741 (similar body: BSAnimNoteListener::operator new, operatornew in the origin check)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiControllerManager, NiTimeController, BSAnimNoteListener, objectPalette, cumulative, stringMap, tempBlendSeqs, activeSequences, listener, NiTimeController::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerManager, NiTimeController, RE::BSAnimNoteListener, objectPalette, cumulative, stringMap, tempBlendSeqs, activeSequences, listener, NiTimeController::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the members used here
 // NiTimeController::Start, ::Stop, ::Update, ::SetTarget, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SequenceArrayBase, SequenceArray, SequenceStorage, SequenceSet, BlendSequenceSet, kManagerCapacity, SequenceEntry, SequenceMap, Allocate, Reserve, sequences, sequence, name, data, capacity, firstFree, count, growBy, freeCount, lastFree, sentinel, entries, g_sequenceSentinel20cf20c, unk00, unk08, unk20, SequenceEntry::next: GUESS(low)

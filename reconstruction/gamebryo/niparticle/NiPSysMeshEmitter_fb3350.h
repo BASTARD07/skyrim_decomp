@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:122 (similar body: NiTArray::Add)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:84 (similar body: NiTArray::SetAtGrow; found by the origin check after drafting; not opened while drafting; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:76 (similar body: NiTArray::Add; found by the origin check after drafting; not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_3_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:169 (declaration of NiPSysEmitter)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysMeshEmitter, NiPSysEmitter: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTArray, NiTObjectArray, BSTriShape, NiGeometry, NiColorA, NiPoint3, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

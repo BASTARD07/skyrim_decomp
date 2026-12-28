@@ -1,19 +1,20 @@
-// Source exposure: mixed (community declarations; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
 // Code origin: adapted from the Fallout 4 decompilation cited below; layouts, offsets, slots and constants from the pinned image listing
 // Adapted bodies: MissileProjectile::ProcessImpacts from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc4110.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc4110.cpp:712
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_9_o2.cpp:1782 resembles Projectile::IsFlagSet (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// MissileProjectile, Projectile, VATS, impactResult, ImpactResult, kDestroy, kBounce, kImpale, kStick, range, distanceMoved, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ImpactResult is not nested in a class there
+// MissileProjectile, Projectile, VATS, impactResult, RE::ImpactResult, kDestroy, kBounce, kImpale, kStick, range, distanceMoved, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ImpactResult is not nested in a class there
 // Projectile::Kill, alpha: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); NG calls alpha transparency
 // MissileProjectile::ProcessImpacts, Projectile::ProcessImpacts, ProcessBounce, ProcessImpale, ProcessStick, SetFirstProjectile, SetLastProjectile, ImpactData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // firstProjectile, lastProjectile: GUESS(low); the Fallout source has spFirstProjectile and spLastProjectile
 // impacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG gives 098 and 0A0 for it, here it is at 0A0
 // Function7fbfa0, BSSimpleList, IsEmpty, IsFlagSet, kHitScan, kPassedThrough, kFrameTime, g_vats31a5720, unk00, unk0B0, unk19C, unk1A8, unk1CC, unk1D8, a_flag, a_projectile: GUESS(low); kHitScan, unk00 and unk1A8 are not the members of those names in NG
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
-// commandList, mode, cameraShotQueue, cameraShot, safetyTime, cameraTime, castingAfterKillDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of VATS
-// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
+// commandList, cameraShot, safetyTime, cameraTime, castingAfterKillDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of VATS
+// VATS::mode, VATS::cameraShotQueue: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG has VATSMode and unk28 at these places
+// ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
 // ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
 #pragma once
 

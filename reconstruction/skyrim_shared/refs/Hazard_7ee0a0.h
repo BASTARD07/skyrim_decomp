@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none; the paired function of the Fallout 4 decompilation is another one
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Hazard, BGSHazard, BGSHazardData, TESForm, TESObjectREFR, TESObjectCELL, Actor, NiLight, TESObjectLIGH, ProcessLists, SetDelete, Release3DRelatedData, formFlags, kDeleted, parentCell, cellState, kAttached, age, lifetime, targetTimer, radius, ownerActor, light, hazard, flags, targetInterval: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; SetDelete is slot 23 and Release3DRelatedData slot 6B, NG declares it in TESObjectREFR
+// Hazard, BGSHazard, BGSHazardData, TESForm, TESObjectREFR, TESObjectCELL, Actor, NiLight, TESObjectLIGH, ProcessLists, SetDelete, TESObjectREFR::Release3DRelatedData, formFlags, kDeleted, parentCell, cellState, kAttached, age, lifetime, targetTimer, radius, ownerActor, light, hazard, flags, targetInterval: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; SetDelete is slot 23 and Release3DRelatedData slot 6B, NG declares it in TESObjectREFR
 // CELL_STATE, kAffectsPlayerOnly: GUESS(low); NG calls them CellState and kPCOnly
 // FindTargetsHighProcessVisitor: CRASHLOGGER_PDB(59818@2026.10.24)
 // fBSUnitsPerFoot: OBSERVED; the setting's own name in the image
@@ -14,7 +14,8 @@
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, also in TESObjectCELL and BGSHazard here, sourceFiles is a struct of one pointer there
 // NiTransform, NiBound, NiNode, rotate, translate, scale, center, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, ambient, diffuse, NiLight::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject and NiLight, here as plain values and pointers and all in NiLight
 // fullName, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESObjectCELL
-// unk0C, unk1B, unk1C, unk20, unk28, unk2C, unk38, unk3C, unk40, unk48, unk50, unk58, unk60, unk70, unk78, unk108, unk109, unk10A, unk10C, NiLight::refCount: GUESS(low)
+// unk0C, unk1B, unk1C, unk20, unk28, unk2C, unk38, unk3C, unk40, unk48, unk50, unk58, unk60, unk70, unk78, unk109, unk10C, NiLight::refCount: GUESS(low)
+// NiAVObject::unk108, NiAVObject::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include "BSPointerHandleLookup.h"

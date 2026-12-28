@@ -13,7 +13,7 @@
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // Script_tls_0x600: GUESS(low); the per-thread flag that asks commands to report on the console, named by its offset as in the merged console units
 // TESForm, TESForm::formID, TESForm::formType, TESForm::GetFormEditorID, FormType, FormType::Reference, FormType::PlacedHazard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormEditorID is slot 32 of the TESForm vtable there
-// ObjectRefHandle, TESObjectREFR, TESObjectREFR::CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::ObjectRefHandle, TESObjectREFR, TESObjectREFR::CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle::nativeHandle, TESForm::Slot00..Slot31, TESForm::unk08, TESForm::unk18, TESForm::unk1B, IsReference, g_219e55c, SetPickedRef_90a680, a_handle, a_type, name, reference: GUESS(low)
 // formID: GUESS(low); a local variable
 // g_format1840d80, g_string1840d70: GUESS(low); a message format and the name printed for no reference, named by their addresses

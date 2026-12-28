@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConeProjectile, Projectile, TESForm, TESObjectREFR, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiPoint3, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// formType, objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
+// formType, OBJ_REFR::objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
 // refCount: GUESS(low); NG has the count as _refCount
 // ConeProjectile::ConeProjectile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_launchData: GUESS(low); the Fallout source has arLaunchData

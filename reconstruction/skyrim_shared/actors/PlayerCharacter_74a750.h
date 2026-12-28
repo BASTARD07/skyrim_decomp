@@ -17,9 +17,10 @@
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
 // AutoMemContext: from the shared header bscore/AutoMemContext.h, labelled there
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESQuest, sourceFiles is a struct of one pointer there
-// fullName, instanceData, currentInstanceID, aliases, refAliasMap, questDelayTime, capacity, free, good, sentinel, entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESQuest, of its data and of its tables
+// fullName, instanceData, currentInstanceID, aliases, refAliasMap, QUEST_DATA::questDelayTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESQuest, of its data and of its tables
+// TableStorage::capacity, TableStorage::free, TableStorage::good, TableStorage::sentinel, TableStorage::entries: GUESS(low); after _capacity, _free, _good, _sentinel and _entries of the scatter table in CommonLibSSE-NG
 // TESQuest::unk1B, TESQuest::unk1C, TESQuest::unk20, TESQuest::unk28, TESQuest::unk54, TESQuest::unkA0, TESQuest::unkD0, TESQuest::unkD4, TableStorage, TableStorage::unk00, TableStorage::unk08, TableStorage::unk20: GUESS(low)
-// data, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
+// ArrayStorage::data, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG; also the capacity here
 // ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
 #pragma once
 

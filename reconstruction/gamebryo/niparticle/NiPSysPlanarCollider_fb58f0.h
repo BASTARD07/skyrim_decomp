@@ -8,7 +8,7 @@
 // NiPSysPlanarCollider, NiPSysCollider, NiPSysColliderManager, NiPSysSpawnModifier, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers, colliderObject, width, height, xAxis, yAxis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // collisionPoint, collisionTime, manager, next, g_unitXPoint20ced48, g_unitY20ced58: GUESS(low)
-// CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiObject there
+// NiObject::CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiObject there
 // bounce, spawnOnCollide, dieOnCollide, spawnModifier: GUESS(low); named after the constructor parameters in the Fallout 4 decompilation
 #pragma once
 

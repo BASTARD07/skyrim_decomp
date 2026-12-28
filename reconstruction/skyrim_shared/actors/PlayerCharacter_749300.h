@@ -3,7 +3,7 @@
 // Adapted bodies: PlayerCharacter::PoisonWeapon from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea0fd0.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea0fd0.cpp:573
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, TESForm, TESBoundObject, TESObjectWEAP, AlchemyItem, InventoryEntryData, ObjectRefHandle, PlayerCharacter::pendingPoison, currentProcess, WEAPON_TYPE, WEAPON_TYPE::kStaff, ITEM_REMOVE_REASON, ExtraDataList, TESObjectREFR, NiPoint3, RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; RemoveItem is slot 56, ObjectRefHandle is an alias in BSPointerHandle.h there
+// PlayerCharacter, TESForm, TESBoundObject, TESObjectWEAP, AlchemyItem, InventoryEntryData, RE::ObjectRefHandle, PlayerCharacter::pendingPoison, currentProcess, WEAPON_TYPE, WEAPON_TYPE::kStaff, ITEM_REMOVE_REASON, ExtraDataList, TESObjectREFR, NiPoint3, RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; RemoveItem is slot 56, ObjectRefHandle is an alias in BSPointerHandle.h there
 // weaponType: GUESS(low); NG calls the member animationType
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only what this function uses
 // AIProcess::GetCurrentlyEquippedWeapon, InventoryEntryData::PoisonObject, SendInventoryUpdateMessage, PlaySound, TESForm::IsCreated: CRASHLOGGER_PDB(59818@2026.10.24)

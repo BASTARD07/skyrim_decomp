@@ -1,11 +1,12 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing; the Fallout 4 sibling decompilation; the New Vegas sibling decompilation).
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_3_o2.cpp:578
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_5_f2.cpp:154 (declarations of NiOBBox, NiOBBNode and NiOBBLeaf)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiOBBRoot, NiOBBNode, NiOBBLeaf: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiOBBTree, tree, deltaTime, velocity, transform, transformChanged, changeStamp: GUESS(low)
-// NiOBBox, m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBox_f4e330.h, which has an NiPoint3 of its own
-// m_box, m_pLeft, m_pRight, m_uiChangeStamp: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBNode_f3f2d0.h
+// NiOBBox, m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBox_f4e330.h, which has an NiPoint3 of its own
+// NiOBBNode::m_box, NiOBBNode::m_pLeft, NiOBBNode::m_pRight, NiOBBNode::m_uiChangeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the layout of the merged unit gamebryo/nimain/NiOBBNode_f3f2d0.h, here in the base NiOBBTree
 // m_pWorldVertex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

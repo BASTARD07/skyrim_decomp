@@ -17,8 +17,10 @@
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
 // fCombatAimMeleeUpdateTime, fCombatAimMeleeHighPriorityUpdateTime: OBSERVED; the settings' own names in the image
 // PRIORITY::kHighest, kNullHandle, g_playerHandle, CombatMeleeAimController::GetTargetHandle: GUESS(low); the empty handle at 0x219e55c and the handle of the player at 0x3230774
-// CombatEquipment, combatGroup, state, parentController, inventoryItems, raceEquipSlots, equippedItems, equippedTimer, items, slot, maxRange, optimalRange, minRange, score, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ArrayStorage, unk0C, unk14, unk2C, unk0B0, unk0C8, unk0E8, unk0F0, unk0F4, unk0F8, unk0FC, unk100, unk108, unk110, unk118, unk148, unk190, unk19C, unk1A0, unk1A4: GUESS(low)
+// CombatEquipment, CombatController::combatGroup, CombatController::state, parentController, inventoryItems, raceEquipSlots, equippedItems, equippedTimer, items, slot, maxRange, optimalRange, minRange, score: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
+// ArrayStorage, unk0C, unk14, unk2C: GUESS(low)
+// CombatInventory::unk0B0, CombatInventory::unk0C8, CombatInventory::unk0E8, CombatInventory::unk0F0, CombatInventory::unk0F4, CombatInventory::unk0F8, CombatInventory::unk0FC, CombatInventory::unk100, CombatInventory::unk108, CombatInventory::unk110, CombatInventory::unk118, CombatInventory::unk148, CombatInventory::unk190, CombatInventory::unk19C, CombatInventory::unk1A0, CombatInventory::unk1A4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include "CombatActorRef.h"

@@ -17,7 +17,8 @@
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
 // MemoryManager: from the shared header bscore/MemoryManager.h, labelled there
 // PackageEventAction, idle, topic, data, packLoc, idleCollection, packConditions, combatStyle, ownerQuest, onBegin, onEnd, onChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESPackage, the pointers there to a type of their own are plain here
-// PackageEventAction::type, topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
+// topicType, unk0C, unk14, unk24, unk28, unk2C, unk50, unk54, unk58, unk5C, unkDC: GUESS(low)
+// PackageEventAction::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESPackage, sourceFiles is a struct of one pointer there
 // locType, rad, targType, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of PackageLocation and PackageTarget, data and target are unions of 8 bytes there
 // unk01, unk02, unk04, unk09, unk0A, unk1B, unk1C: GUESS(low)

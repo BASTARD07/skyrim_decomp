@@ -9,9 +9,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // ConeProjectile, Projectile, TESForm, TESObjectREFR, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiPoint3, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// formType, objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
+// formType, OBJ_REFR::objectReference, flags, coneAngleTangent, initialCollisionSphereRadius, environmentTimer, impactResult, origin, collisionShape, collisions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
 // refCount: GUESS(low); NG has the count as _refCount
-// BGSProjectile, BGSProjectile::gravity, coneSpread, collisionRadius, VATS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three values are declared there in BGSProjectileData
+// BGSProjectile, BGSProjectileData::gravity, BGSProjectileData::coneSpread, BGSProjectileData::collisionRadius, VATS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three values are declared there in BGSProjectileData
 // VATS::mode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ConeProjectile::Handle3DLoaded, Projectile::GetProjectileBase, Projectile::SetFlag, BGSProjectile::GetGravity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConeCollision, g_vats31a5720, kPlaybackMode, kHitScan, kFullGravityBit, kUsesGravity, kDegToRad, BGSProjectile::IsHitScan, BSTArrayHeapAllocator::Free, unk20, unk88, a_flag, a_set, unk00, unk08, unk1B, unk48, unkA0, unk1D8: GUESS(low)

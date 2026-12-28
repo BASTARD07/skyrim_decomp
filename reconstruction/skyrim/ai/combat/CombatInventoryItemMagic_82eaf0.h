@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_0_o2.cpp:415 resembles CombatInventoryItemMagic::CalculateScore (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventoryItemMagic, CombatMagicItemData, CombatMagicItemData::CombatMagicItemData: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicItem, TESCombatStyle, CombatInventoryItem::TYPE, kMagic, kShout, kStaff, magicScoreMult, shoutScoreMult, staffScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three multipliers are declared there in the general data of the combat style
+// MagicItem, TESCombatStyle, CombatInventoryItem::TYPE, kMagic, kShout, kStaff, CombatStyleGeneralData::magicScoreMult, CombatStyleGeneralData::shoutScoreMult, CombatStyleGeneralData::staffScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three multipliers are declared there in the general data of the combat style
 // CombatInventoryItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function uses
 // CombatInventoryItemMagic::CalculateScore: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is the Fallout ranged item function, which ends with the same range rule
 // a_combatController, a_maxRange, score: GUESS(low); the Fallout source has apCombatController, afMaxRange and fScore
@@ -16,8 +16,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
-// offensiveMult, defensiveMult, groupOffensiveMult, meleeScoreMult, rangedScoreMult, unarmedScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the general data of the combat style there
-// combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, startedCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
+// CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::unarmedScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the general data of the combat style there
+// CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::startedCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
 // unk08, unk10, unk18, unk30, unk34, unk36, unk37, unk38, unk40: GUESS(low)
 #pragma once
 

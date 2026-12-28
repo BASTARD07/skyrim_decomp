@@ -5,8 +5,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_lastCycleType_tls_0x9cc, g_lastHiKeyTime_tls_0x9d0, g_lastLoKeyTime_tls_0x9d4, g_lastTime_tls_0x9d8, g_lastScaledTime_tls_0x9dc: GUESS(low)
 // NiTimeController_ef86d0: GUESS(low); the merged NiTimeController with the function that computes the time
-// ComputeScaledTime, CycleType, kLoop, kReverse, kClamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of NiTimeController there
-// GetCycleType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of NiTimeController there
+// NiTimeController::ComputeScaledTime, NiTimeController::CycleType, kLoop, kReverse, kClamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of NiTimeController there
+// NiTimeController::GetCycleType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a member of NiTimeController there
 #pragma once
 
 #include <cstddef>

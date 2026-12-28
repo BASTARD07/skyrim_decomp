@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the public Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; community declarations; the pinned image listing).
 // Code origin: adapted from the Fallout 4 decompilation, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142850000_b_o2.cpp:461
@@ -9,8 +9,11 @@
 // CreateFenceShape, g_fenceShape, kFenceName, text, a_text, a_name: GUESS(low)
 // SetName: GUESS(low); the setter of the member name
 // a_size: GUESS(low); a parameter of the operator new written here
-// NiPoint3, NiTransform, NiBound, NiNode, x, y, z, rotate, translate, scale, center, radius, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, modelBound, alphaProperty, shaderProperty, skinInstance, rendererData, vertexDesc, type, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject, BSGeometry and BSTriShape, here as plain pointers and from parent on in BSTriShape
-// unk2C, unk3C, unk108, unk109, unk10A, unk10C, unk140, unk151, unk152, unk154, unk15C: GUESS(low)
+// NiPoint3, NiTransform, NiBound, NiNode, x, y, z, rotate, translate, scale, center, radius, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, modelBound, skinInstance, rendererData, vertexDesc, type, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject, BSGeometry and BSTriShape, here as plain pointers and from parent on in BSTriShape
+// BSGeometry::alphaProperty, BSGeometry::shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG has the array properties at this place
+// unk2C, unk3C, unk109, unk10C, unk151, unk152, unk154, unk15C: GUESS(low)
+// BSGeometry::unk140: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::unk108, NiAVObject::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
 #pragma once
 
 #include <cstddef>

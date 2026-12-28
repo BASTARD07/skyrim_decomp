@@ -7,7 +7,7 @@
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPosKey, KeyType, GetKeyAt, GetAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kLinear, kStep, keyType, time, position, lastIndex: GUESS(low)
-// Collapse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiInterpolator there
+// NiInterpolator::Collapse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiInterpolator there
 // numKeys, keys, keySize: GUESS(low); m_uiNumKeys, m_pkKeys and m_ucKeySize in the Fallout 4 decompilation
 // pointValue, pointData: GUESS(low); m_kPoint3Value and m_spPoint3Data in the Fallout 4 decompilation
 // NiPointer_f84f70: GUESS(low); the merged NiPointer with another assignment
