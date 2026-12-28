@@ -5,7 +5,7 @@
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24)
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
+// recalculateAabbExtents, SetWeldingType, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
 // hkTransform: declared and labelled in hkTransform_aa42b0.h
 // a_shapes, a_count, a_type, a_transform: GUESS(low)
 #pragma once
@@ -91,6 +91,9 @@ public:
     ~hkpExtendedMeshShape() override;
 
     void recalculateAabbExtents();  // callee at 0xc58460
+
+    // Makes room for one welding entry per triangle, or for none when a_type is 6.
+    void SetWeldingType(std::int32_t a_type);  // compared: 0xc57980
 
     TrianglesSubpart          embeddedTrianglesSubpart;    // 30
     hkVector4                 aabbHalfExtents;             // D0

@@ -39,10 +39,16 @@ public:
     std::uint8_t unk20[0x10];  // 20
 };
 
+// SIT_SLEEP_STATE::kWaitingForSitAnim, SIT_SLEEP_STATE::kIsSitting, SIT_SLEEP_STATE::kWantToSleep, SIT_SLEEP_STATE::kWaitingForSleepAnim, SIT_SLEEP_STATE::kIsSleeping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 enum class SIT_SLEEP_STATE : std::uint32_t
 {
     kNormal = 0,
+    kWaitingForSitAnim = 2,
+    kIsSitting = 3,
     kWantToStand = 4,
+    kWantToSleep = 5,
+    kWaitingForSleepAnim = 6,
+    kIsSleeping = 7,
     kWantToWake = 8
 };
 
