@@ -15,8 +15,9 @@
 #include "bshavok/hkReferencedObject_af3a50.h"
 
 // How one bone takes part in looking at a target.
-struct BSLookAtModifierBoneData
+class BSLookAtModifierBoneData
 {
+public:
     std::int16_t unk00;  // 00
     hkVector4    unk10;  // 10
     float        unk20;  // 20
@@ -27,7 +28,8 @@ struct BSLookAtModifierBoneData
 };
 static_assert(sizeof(BSLookAtModifierBoneData) == 0x40, "BSLookAtModifierBoneData size");
 
-// Copies one list of bones over another. Unlike hkArray::assign it asks whether bones are left over before it destroys them.
+// Copies one list of bones over another. Unlike hkArray::assign it asks whether bones are left over before it destroys them,
+// as the loop over them tests at its end.
 // hot path: Havok inlines array copies into the copy constructors of its objects
 __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hkArray<BSLookAtModifierBoneData>& a_from)
 {
@@ -46,9 +48,10 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     const int surplus = oldSize - newSize;
     if (surplus > 0) {
         BSLookAtModifierBoneData* const rest = a_to._data + newSize;
-        for (int i = surplus - 1; i >= 0; --i) {
+        int i = surplus - 1;
+        do {
             rest[i].~BSLookAtModifierBoneData();
-        }
+        } while (--i >= 0);
     }
     for (int i = 0; i < lacking; ++i) {
         new (&added[i]) BSLookAtModifierBoneData(from[i]);
@@ -56,6 +59,7 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     a_to._size = newSize;
 }
 
+// A second declaration of this class: the merged BSLookAtModifier_bba060.h has the two arrays as arrays of nothing and other member types.
 class BSLookAtModifier : public hkbModifier
 {
 public:
