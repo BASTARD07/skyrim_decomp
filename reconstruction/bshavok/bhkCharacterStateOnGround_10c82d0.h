@@ -22,7 +22,7 @@
 // GetWorldImpl: SYMBOLS(tesv-2013-map); as in bshavok/bhkCharacterController.h
 // kOrderYZX, kOrderZXY, GetReal, real, GetX, GetY, GetZ, Dot3, InverseLength, Cross3, Dot, SetCross, SetScaled, Scale, GetLength: GUESS(low)
 // MovementInput_10c82d0, forward, surfaceNormal, velocity, desiredVelocity, gain, maxVelocityDelta, CalculateMovement_11033f0: GUESS(low); what the ground movement routine reads
-// g_useUnsupportedCast20d2570, g_unsupportedGravMult20d2588, g_unsupportCastLength20d25a0: GUESS(low); after the names of the settings that hold them
+// g_enableSupportProbe20d2570, g_nearGroundGravityScale20d2588, g_supportProbeLength20d25a0: GUESS(low); named here from how the values are used
 // g_upAxis3337700, g_zeroVector19ba670, g_havokToGame17f423c: GUESS(low); named here from how the values are used
 // GetState, GetGravity, ApplyWantedState, ApplyInitialVelocity, HasSupport, CanJump, IsChasingBip, HasHit, stopFallOnLeave: GUESS(low); named here from what they do
 // kSupportBit, kCanJumpBit, kChaseBipBit: CRASHLOGGER_PDB(59818@2026.10.24); the bit numbers of flags of CHARACTER_FLAGS
@@ -126,9 +126,9 @@ static_assert(sizeof(Vector_10c82d0) == 0x10, "vector size");
 extern const float          g_havokToGame17f423c;           // data at 0x17f423c, game units in one unit of the physics world
 extern const Vector_10c82d0 g_zeroVector19ba670;            // data at 0x19ba670, four zeros
 extern Vector_10c82d0       g_upAxis3337700;                // data at 0x3337700, the up direction of the physics world
-extern bool                 g_useUnsupportedCast20d2570;    // data at 0x20d2570, value of the setting bUseUnsupportedCast:HAVOK
-extern float                g_unsupportedGravMult20d2588;   // data at 0x20d2588, value of the setting fUnsupportedGravMult:HAVOK
-extern float                g_unsupportCastLength20d25a0;   // data at 0x20d25a0, value of the setting fUnsupportCastLength:HAVOK
+extern bool                 g_enableSupportProbe20d2570;    // data at 0x20d2570, enables the downward ray probe when support is lost
+extern float                g_nearGroundGravityScale20d2588;   // data at 0x20d2588, gravity multiplier applied when the downward probe hits nearby ground
+extern float                g_supportProbeLength20d25a0;   // data at 0x20d25a0, length of the downward ray probe
 
 enum class CharacterStateType_10c82d0 : std::int32_t
 {

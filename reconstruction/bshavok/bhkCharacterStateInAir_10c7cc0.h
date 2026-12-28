@@ -15,7 +15,7 @@
 // CountedObject_10c7cc0: STANDIN GUESS(low); the first base of the controller
 // hkpMovementUtilInput, forward, velocity, desiredVelocity, gain, maxVelocityDelta, CalculateMovement: GUESS(low); named here from how the values are used
 // g_upAxis3337700, g_zeroVector19ba4b0, g_airControlScale20d197c, g_airControlBase33376cc: GUESS(low); named here from how the values are used
-// g_fallingGravityMult20d2558: GUESS(low); after the name of the setting that holds it
+// g_downwardGravityScale20d2558: GUESS(low); named here from how the value is used
 // Dot3, HasSupport, GetFallDistance, ApplyWantedState, GetGravity, kSupportBit: GUESS(low); named here from what they do
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, refCount: GUESS(low)
 // unk00C, unk010, unk120, unk1E0, unk24C, unk250, unk31C, unk31D, unk31E, unk31F, unk320, unk04, unk08, unk38: GUESS(low)
@@ -99,7 +99,7 @@ extern const __m128 g_zeroVector19ba4b0;  // data at 0x19ba4b0, four zeros
 extern hkVector4    g_upAxis3337700;      // data at 0x3337700, the up direction of the physics world
 extern float        g_airControlScale20d197c;  // data at 0x20d197c
 extern float        g_airControlBase33376cc;   // data at 0x33376cc
-extern float        g_fallingGravityMult20d2558;  // data at 0x20d2558, value of the setting fInAirFallingCharGravityMult:Havok
+extern float        g_downwardGravityScale20d2558;  // data at 0x20d2558, gravity multiplier applied while descending
 
 struct hkStepInfo
 {

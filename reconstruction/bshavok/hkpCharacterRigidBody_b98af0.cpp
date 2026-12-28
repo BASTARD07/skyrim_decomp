@@ -17,7 +17,7 @@ namespace
     constexpr float kMinSupportCosine = 0.08f;
 
     // True when the part of a motion across the up direction is smaller than its length times a_maxSlopeCosine.
-    bool IsSteep(float a_lengthSquared, float a_maxSlopeCosine, float a_upSpeed)
+    inline bool IsSteep(float a_lengthSquared, float a_maxSlopeCosine, float a_upSpeed)
     {
         return a_lengthSquared - a_upSpeed * a_upSpeed < a_lengthSquared * a_maxSlopeCosine * a_maxSlopeCosine;
     }

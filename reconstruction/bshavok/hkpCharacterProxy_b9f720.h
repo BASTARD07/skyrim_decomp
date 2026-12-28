@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpCharacterProxy, hkpEntityListener, hkpPhantomListener, hkpEntity, hkpRigidBody, hkpPhantom, hkLifoAllocator, hkpAllCdPointCollector: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpAllCdPointCollector::hits: CRASHLOGGER_PDB(59818@2026.10.24)
-// UpdateManifold: GUESS(low); the inventory name of the function
 // slabSize, current, end, firstNonLifoEnd: GUESS(low); members of the allocator, after the CrashLogger PDB members SlabSize, Cur, End and FirstNonLifoEnd
 // RemoveEntityListener, RemovePhantomListener, AddListeners, ContactPointAdded, ContactPointRemoved, FindClosestContact, GetContactDifference, AllocateFromNewSlab, BlockFree: GUESS(low); callees named after what they do
 // FastAlloc, FastFree, unk00, unk14, GetStackAllocator, GetBlockSize, localCapacity, WasReallocated, hkArrayBase, DestroyElements, ConstructElements, CopyElements, CopyWords, GetDistance, GetPointVelocity, Sum3: GUESS(low)
 // kDontFree, kCapacityMask, kNoDistance, kMaxMatchDifference, kMaxDuplicateDifference, kVelocityWeight, kAngleWeight: GUESS(low); constants whose values are from the listing
 // a_startPoints, a_castPoints, a_manifold, a_bodies, a_phantoms, a_multithreaded, a_proxy, a_collidable, a_listener, a_point, a_pointA, a_pointB, a_block, a_numBytes, a_capacity, a_size, a_element, a_index, a_first, a_from, a_to, a_count, a_position, a_velocity, a_value: GUESS(low); parameters
-// hkLocalArray: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the names and what each does, the bodies are fitted to this build
+// UpdateManifold: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted alongside the f3_decomp version
+// hkLocalArray, Clear, RemoveAt, PushBack, SetSize: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the names and what each does, the bodies are fitted to this build
 // Adapted bodies: UpdateManifold takes the same steps as the two older versions below; the hkLocalArray constructor and destructor, Clear, RemoveAt, PushBack, SetSize, CopyWords and ConstructCopies follow their helpers.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:1771 (UpdateManifold of an earlier game, read while drafting; its array helpers start at line 1631; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (UpdateManifold of an earlier game, read while drafting, with its array helpers from line 13799; CC0-1.0)
@@ -17,7 +17,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkArrayBase.h:33 resembles hkArrayBase::operator[] (reported by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:7050 resembles hkArrayBase::operator[] (reported by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1415e6240.cpp:9 resembles hkArrayBase::operator[] (reported by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ConstructCopies, Clear, PushBack, RemoveAt, SetSize, localMemory: GUESS(low)
+// ConstructCopies, localMemory: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -336,7 +336,7 @@ public:
     std::int32_t FindClosestContact(const hkpRootCdPoint_b9f720& a_point, const hkArray_b9f720<hkpRootCdPoint_b9f720>& a_manifold) const;  // callee at 0xba06a0
     void         ContactPointAdded(const hkpRootCdPoint_b9f720& a_point);  // callee at 0xba08d0
     void         ContactPointRemoved(const hkpRootCdPoint_b9f720& a_point);  // callee at 0xba0930
-    float        GetContactDifference(const hkpRootCdPoint_b9f720& a_pointA, const hkpRootCdPoint_b9f720& a_pointB) const;  // callee at 0xba18f0
+    float        GetContactDifference(const hkpRootCdPoint_b9f720& a_pointA, const hkpRootCdPoint_b9f720& a_pointB) const;  // inline helper used by UpdateManifold
 
     static void AddListeners(hkpCharacterProxy* a_proxy, const hkpCollidable& a_collidable, hkArray_b9f720<hkpRigidBody*>& a_bodies, hkArray_b9f720<hkpPhantom*>& a_phantoms);  // callee at 0xba1640
 

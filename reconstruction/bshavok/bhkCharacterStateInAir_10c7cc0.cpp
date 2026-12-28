@@ -68,7 +68,7 @@ void bhkCharacterStateInAir_10c7cc0::Unk_08(bhkCharacterController_10c7cc0* a_co
     if (height > a_controller->fallStartHeight) {
         a_controller->fallStartHeight = height;
     } else {
-        gravityMult = g_fallingGravityMult20d2558;
+        gravityMult = g_downwardGravityScale20d2558;
     }
 
     if (a_controller->GetHavokWorld() != nullptr) {

@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xb9f720 hkpCharacterProxy::UpdateManifold
 // CI hash: 0xb9f720 ?UpdateManifold@hkpCharacterProxy@@QEAAXAEBVhkpAllCdPointCollector@@0AEAV?$hkArray_b9f720@UhkpRootCdPoint_b9f720@@@@AEAV?$hkArray_b9f720@PEAVhkpRigidBody@@@@AEAV?$hkArray_b9f720@PEAVhkpPhantom@@@@UhkBool@@@Z
+// UpdateManifold: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted alongside the f3_decomp version
 // hkLocalArray, Clear, RemoveAt, PushBack, SetSize: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the names and what each does, the bodies are fitted to this build
 // Adapted bodies: UpdateManifold takes the same steps as the two older versions below; the hkLocalArray constructor and destructor, Clear, RemoveAt, PushBack, SetSize, CopyWords and ConstructCopies follow their helpers.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:1771 (UpdateManifold of an earlier game, read while drafting; its array helpers start at line 1631; CC0-1.0)
@@ -116,9 +117,8 @@ void hkpCharacterProxy::UpdateManifold(const hkpAllCdPointCollector& a_startPoin
     }
 }
 
-// Not compared in this unit.
 // How different two contacts are: the angle between their normals, the speeds of the two bodies there, and the distances.
-float hkpCharacterProxy::GetContactDifference(const hkpRootCdPoint_b9f720& a_pointA, const hkpRootCdPoint_b9f720& a_pointB) const
+inline float hkpCharacterProxy::GetContactDifference(const hkpRootCdPoint_b9f720& a_pointA, const hkpRootCdPoint_b9f720& a_pointB) const
 {
     const float cosAngle = Sum3(_mm_mul_ps(a_pointA.contact.separatingNormal.quad, a_pointB.contact.separatingNormal.quad));  // the dot product of the normals
     const float angleDifference = (1.0f - cosAngle) * (contactAngleSensitivity * contactAngleSensitivity);

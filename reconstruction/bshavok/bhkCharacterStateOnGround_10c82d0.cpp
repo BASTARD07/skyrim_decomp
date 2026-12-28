@@ -29,7 +29,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController_10c82d0* a_control
             Vector_10c82d0 position;
             a_controller->GetPositionImpl(position, true);
             Vector_10c82d0 castEnd = position;
-            castEnd.quad.m128_f32[2] -= g_unsupportCastLength20d25a0;
+            castEnd.quad.m128_f32[2] -= g_supportProbeLength20d25a0;
             std::uint32_t filterInfo;
             a_controller->GetCollisionFilterInfo(filterInfo);
 
@@ -37,7 +37,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController_10c82d0* a_control
             pick.rayInput.filterInfo = filterInfo;
             pick.rayInput.from = position;
             pick.rayInput.to = castEnd;
-            if (g_useUnsupportedCast20d2570) {
+            if (g_enableSupportProbe20d2570) {
                 a_controller->GetWorldImpl()->PickObject(pick);
             }
             if (!pick.rayOutput.HasHit()) {
@@ -53,7 +53,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController_10c82d0* a_control
             }
 
             // The ground is close: the character is pulled down to it with another gravity.
-            gravity.Scale(g_unsupportedGravMult20d2588);
+            gravity.Scale(g_nearGroundGravityScale20d2588);
             if (pick.rayOutput.normal.quad.m128_f32[2] < a_controller->zNormal) {
                 a_controller->flags |= kAllowJumpNoContact;
             }
