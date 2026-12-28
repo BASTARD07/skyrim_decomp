@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SynchronizedQueue, InterfacedClass: EXE_RTTI
 // ThreadSpecificInterfaceManager, ThreadSpecificInterface, LockFreeQueueInterface, LockFreeQueueNode, AllocateInterface, IncrementCount, DecrementCount, GetCount, GetMaxThreads, ScanForDeletedNodes, GetNextDelete, SetNextDelete: SYMBOLS(tesv-2013-map); the map calls the queue LockFreeQueue
-// threadID, threadInterface, maxThreads, tlsIndex, interfaces, usedInterfaces, kHazardsPerThread, next, value, nextDelete, queue, headHazard, nextHazard, deletedCount, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38: GUESS(low)
+// threadID, threadInterface, maxThreads, tlsIndex, interfaces, usedInterfaces, kHazardsPerThread, next, value, queue, headHazard, nextHazard, deletedCount, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"

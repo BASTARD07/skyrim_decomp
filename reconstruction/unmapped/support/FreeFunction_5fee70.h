@@ -2,7 +2,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Entry5fee70, key, Registry5fee70, entries, storage, count, RegistryData5fee70, Destroy5fee70, Shift5fee70, Function5fee70: GUESS(low)
-// DestroyIfPresent5fee70, RemoveAt5fee70, a_entry, a_registry, a_index: GUESS(low)
 #pragma once
 
 struct Entry5fee70 {

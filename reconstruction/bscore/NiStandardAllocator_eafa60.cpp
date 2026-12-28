@@ -9,18 +9,17 @@
 
 #include <cstring>
 
-// Allocates a zeroed block that the tracking knows of.
-// BUG: original asks for a block twice unless the type is 13; the first one, without tracking, is lost.
+// Allocates a zeroed block with the alignment asked for.
+// BUG: original asks for a block twice unless the type is 13; the first one, which has no alignment, is lost.
 void* NiStandardAllocator::TrackAllocate_140C26F60(std::size_t* a_size, std::uint8_t* a_alignment, std::uint32_t a_type)
 {
-    void* result = nullptr;
     if (a_type != 13) {
         const std::size_t size = *a_size;
-        result = MemoryManager::Instance().Allocate(size, 0, false);
+        MemoryManager::Instance().Allocate(size, 0, false);
     }
     const std::size_t size = *a_size;
     const std::int32_t alignment = *a_alignment;
-    result = MemoryManager::Instance().Allocate(size, alignment, true);
+    void* const result = MemoryManager::Instance().Allocate(size, alignment, true);
     std::memset(result, 0, *a_size);
     return result;
 }

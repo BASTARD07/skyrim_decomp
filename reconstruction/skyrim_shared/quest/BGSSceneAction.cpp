@@ -37,13 +37,17 @@ void BGSSceneAction::Unk_11()
     }
 }
 
+// The number of an action that has none.
+constexpr std::uint32_t kNoNumber = 0xffffffff;
+
 // Keeps the number only when the other action's table has an entry for it.
 void BGSSceneAction::Unk_02(BGSSceneAction* a_other)
 {
+    // NOTE: original stores the number in both cases, also when it stays the same.
     const std::uint32_t number = unknown08;
     if (FindSceneActionEntry(a_other->unknown98, number)) {
         unknown08 = number;
     } else {
-        unknown08 = 0xffffffff;
+        unknown08 = kNoNumber;
     }
 }

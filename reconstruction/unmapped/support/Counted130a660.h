@@ -11,7 +11,7 @@ class Counted130a660
 {
 public:
     Counted130a660();
-    // NOTE: original quirk, the count is read here but not used; nothing checks that it is zero.
+    // NOTE: original quirk, the count is read here but not used. guess: a check that it is zero was left out of the release build.
     virtual ~Counted130a660() { references.load(); }
 
     std::atomic<std::int32_t> references;  // 08

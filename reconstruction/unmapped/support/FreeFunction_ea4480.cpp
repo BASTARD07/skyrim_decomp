@@ -7,12 +7,13 @@
 #include "FreeFunction_ea4480.h"
 
 // Selects mode nine and the color preset for the kind of the slot, then updates the slot.
-static void ApplyPreset(Slotea4480* a_slot)
+inline void ApplyPreset(Slotea4480* a_slot)
 {
     if (a_slot) {
         a_slot->mode = 9;
         switch (a_slot->kind) {
         case 0:
+            // This kind keeps the colors that it has.
             Updateea4480(a_slot);
             return;
         case 1:

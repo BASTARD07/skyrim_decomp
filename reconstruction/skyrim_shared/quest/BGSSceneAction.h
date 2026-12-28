@@ -1,8 +1,9 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers; base classes and sizes from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSceneAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSSceneAction::Unk_0B, BGSSceneAction::Unk_10, BGSSceneAction::ClearFlags, BGSSceneAction::Unk_11, BGSSceneAction::Unk_02: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk_05, FindSceneActionEntry, FindNumber, kNoNumber, a_table, a_number: GUESS(low)
 // Unk_01, Unk_03, Unk_04, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0C, Unk_0D, Unk_0E: GUESS(low); virtual slots that the compared functions do not use
 // unknown08: GUESS(low)
 #pragma once

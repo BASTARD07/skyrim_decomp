@@ -8,7 +8,7 @@
 
 namespace
 {
-    // Destroys an element that may be missing.
+    // Destroys one element; it accepts null as delete does.
     inline void DestroyIfPresent_1348ec0(Element_1348ec0* a_element)
     {
         if (a_element != nullptr) {
