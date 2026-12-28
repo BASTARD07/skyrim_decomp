@@ -3,6 +3,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Source exposure: mixed (community declarations; the pinned image listing; the image's run-time type information; CrashLogger PDB names; the sibling symbol map tesv-2013-map and names from fo4-private, by way of solved units; solved units of this repository, named below; other sibling decompilations, two of them read for comparison, else only as the places cited below).
 // Code origin: original reconstruction from the pinned image listing; the siblings read for comparison and all names are listed in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RelinkMeshEdges: GUESS(low); all other names as labelled in the header
 #include "NavMeshObstacleManager_4cbce0.h"
 
