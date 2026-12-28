@@ -6,6 +6,7 @@
 // NiTimeController::CopyMembers: GUESS(low); direct base call observed at 0xEF7CF0
 // lookAtFlags, lookAt, Functionf7f300: GUESS(low)
 // GetFlip, GetAxis, SetFlip, SetAxis, a_flip, a_axis, kFlip, kAxisMask: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_d_f2.cpp:193 resembles GetFlip (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
