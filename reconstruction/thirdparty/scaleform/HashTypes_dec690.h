@@ -39,7 +39,7 @@ struct HashTypes_dec690
     using Table = GHash<std::uint64_t, HeapString, KeyHash, Allocator>;
 };
 
-// The two functions that the growth of this table calls.
+// Two functions of the base set that the growth of this table calls.
 template <>
 void HashTypes_dec690::Table::Container::BaseType::CheckExpand(void* a_memAddr);  // callee at 0xde82d0, compared in a unit of its own on main
 template <>
