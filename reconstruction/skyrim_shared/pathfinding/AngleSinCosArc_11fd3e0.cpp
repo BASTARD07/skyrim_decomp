@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing, on the angle types of this repository.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name WithinRange only)

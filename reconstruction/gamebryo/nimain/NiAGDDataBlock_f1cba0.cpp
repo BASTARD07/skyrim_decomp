@@ -5,7 +5,8 @@
 // 0xf1cba0 NiAGDDataBlock::LoadBinary
 // CI hash: 0xf1cba0 ?LoadBinary@NiAGDDataBlock@@QEAAXAEAVNiStream@@PEAUNiAGDDataStream@@IG@Z
 // Adapted bodies: none.
-// NiAGDDataBlock, NiAGDDataBlock::LoadBinary, dataBlockSize, data, unknown10: GUESS(low); names of the merged unit for 0xf1b910
+// NiAGDDataBlock: from gamebryo/nimain/NiAdditionalGeometryData_f1b910.h, labelled there
+// NiAGDDataBlock::LoadBinary, dataBlockSize, data, unknown10, a_stream: GUESS(low); names of the merged unit for 0xf1b910
 // numRows, offsets, numElements, componentSizes, count, row, stream, rowSize, i, j, a_streams, a_numStreams, a_numVertices: GUESS(low)
 #include "NiAGDDataBlock_f1cba0.h"
 
