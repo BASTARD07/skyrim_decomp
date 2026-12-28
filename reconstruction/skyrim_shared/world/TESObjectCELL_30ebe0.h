@@ -7,6 +7,7 @@
 // Names labelled meh321/AddressLibraryDatabase are used with the author's permission as reported by the maintainer.
 // TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectCELL::SetExteriorWorldSpace, TESObjectCELL::kInterior, TESObjectCELL::unk20: GUESS(low)
+// TESObjectCELL::RemoveReference, a_reference: GUESS(low)
 // TESForm: from skyrim_shared/forms/TESForm_333dd0.h, labelled there
 #pragma once
 
@@ -28,6 +29,7 @@ public:
     void      SetExteriorWorldSpace(TESWorldSpace* a_world);               // callee at 0x2c39b0
     bhkWorld* GetbhkWorld() const;                                         // callee at 0x2be9b0
     TESForm*  GetOwner();                                                  // callee at 0x2be530
+    void      RemoveReference(TESObjectREFR* a_reference);                 // callee at 0x2bfe20
 
     std::uint8_t  unk20[0x20];  // 20
     std::uint16_t cellFlags;    // 40
