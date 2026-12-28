@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "class-specific operator delete",
+        "including the standard new header"
+      ],
+      "still_differs": "the draft leaves the terminate state before the final delete; the target stays in it to the end",
+      "suspected_cause": "the original deallocates inside the noexcept region",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "opus",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
