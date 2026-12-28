@@ -4,7 +4,7 @@
 // Adapted bodies: none in this header
 // FindMatchingEdgeFunctorUseSmartPointers, navmeshes, held, found, otherEdge, CrossingCallback11c2030, CanCross, StraightWayFilter11c2030, Agrees, callback, a_from, a_to, StraightWayRaycast11c2030, start, end, from, to: GUESS(low)
 // Cast, matchEdge, canTraverse, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/pathfinding/BSNavmeshRaycast.h
-// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmesh, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, CheckPathingLineOfSightFilter, CombatNavmeshUtilities, ComputeTriangleZForLocation, data, edge, extraEdgeInfo, fEpsilonSC, FindExitEdge, flags, Function11df7f0, Function11dfcf0, Function11fb290, info, location, matchingEdge, navmesh, NavmeshArray, NiPoint3, Set, size, triangle, triangles, vertices, x, y: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
+// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmesh, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, CheckPathingLineOfSightFilter, CombatNavmeshUtilities, ComputeTriangleZForLocation, data, edge, extraEdgeInfo, fEpsilonSC, FindExitEdge, flags, Function11df7f0, Function11dfcf0, Function11fb290, info, location, matchingEdge, navmesh, NavmeshArray, NiPoint3, Set, triangle, triangles, vertices, x, y: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 // Add, BSScrapArray, size: from bscore/BSTArray_301750.h, labelled there
 // BSTSmartPointer, get: from bscore/BSTSmartPointer_73cb60.h, labelled there
 #pragma once
