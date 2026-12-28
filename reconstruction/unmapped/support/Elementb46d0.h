@@ -13,7 +13,7 @@
 
 #include <cstdint>
 
-// A macro of the console. guess: the teardown releases the two strings at 0 and 10 through 0x10d6a0. The teardown at 0x17a4dc0 destroys the elements.
+// A macro of the console: a name, the text it stands for and how it is to be called.
 struct Elementb46d0
 {
     ~Elementb46d0();  // declared only

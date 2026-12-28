@@ -99,7 +99,7 @@ std::uint32_t BGSSaveLoadGame::CheckInitialData(Win32FileType* apFile, BGSLoadFo
             }
         } else if (BGSSaveLoadInitialData::GetInitialDataType(uiFormID, uiFormType, oldChanges) == BGSSaveLoadInitialData::kRefCellChangedData) {
             if (!pForm) {
-                const BGSUnloadedFormBuffer unloadedFormBuffer = saveLoadChanges->GetChangeBuffer(uiFormID);
+                const BGSUnloadedFormBuffer& unloadedFormBuffer = saveLoadChanges->GetChangeBuffer(uiFormID);
                 if (unloadedFormBuffer.buffer) {
                     // The kept bytes have the old form numbers, so the old map is put in place while they are read.
                     apOldFormIDMap->Swap(formIDMap);
