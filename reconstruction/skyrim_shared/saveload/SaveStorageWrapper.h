@@ -26,7 +26,8 @@ public:
     virtual std::uint32_t GetPosition() const;
     virtual int Seek();
     virtual int Read();
-    virtual int Write(int a_numBytes, void* a_bytes);
+    // imported: the observed call goes through the import slot for this method
+    __declspec(dllimport) virtual int Write(int a_numBytes, void* a_bytes);
 
     std::uint32_t refCount;        // 08
     bool          swapBytes;       // 0C
@@ -56,8 +57,6 @@ public:
     // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
     // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     std::uint32_t GetFileSize() const override;
-    // imported: the observed call goes through the import slot for this override
-    __declspec(dllimport) int Write(int a_numBytes, void* a_bytes) override;
 
 };
 static_assert(sizeof(SaveStorageWrapper) == 0x30, "SaveStorageWrapper size");
