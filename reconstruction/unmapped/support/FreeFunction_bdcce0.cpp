@@ -2,7 +2,6 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: in this unit's header.
-// CopyTrimmedText_bdcce0 (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1416e0000_6_o2.cpp:554
 // Adapted bodies: CopyTrimmedText_bdcce0, from src/f4staging/f4blk_1416e0000_6_o2.cpp:554 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
