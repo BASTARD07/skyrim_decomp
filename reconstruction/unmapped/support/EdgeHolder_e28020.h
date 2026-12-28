@@ -44,7 +44,9 @@ struct EdgeState_e28020
     {
     }
 
-    std::uint64_t unknown00;
+    // The snapshot starts at vecA. The leading region is not copied,
+    // and the caller does not read it as part of the saved state.
+    std::uint8_t unknown00[8];
     Vec4f_e28020 vecA;
     Vec4f_e28020 vecB;
     std::uint32_t field28;
