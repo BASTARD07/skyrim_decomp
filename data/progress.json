@@ -7960,8 +7960,8 @@
 {"id":"sse-steam-1-7-104-0x3c6150","build_id":"sse-steam-1-7-104","rva":3957072,"size":8,"status":"matched","named":false,"name":"TESNPC::GetCombatStyle","name_origin":"COMMUNITY","name_source":"@6f8336ea","owner":"awarebayes","evidence":"findings/p92-unit-supply-selection.md","report":"reports/sse-steam-1-7-104/0x3c6150.json"},
 {"id":"sse-steam-1-7-104-0x3c65c0","build_id":"sse-steam-1-7-104","rva":3958208,"size":95,"status":"matched","named":false,"name":"TESNPC::GetScale","name_origin":"COMMUNITY","name_source":"@a38e16e8","owner":"awarebayes","evidence":"findings/fourth-batch-selection.md","report":"reports/sse-steam-1-7-104/0x3c65c0.json"},
 {"id":"sse-steam-1-7-104-0x3c8c00","build_id":"sse-steam-1-7-104","rva":3968000,"size":238,"status":"matched","named":false,"name":"TESNPC::HasOverlays","name_origin":"COMMUNITY","name_source":"@9d6adf7a","owner":"awarebayes","evidence":"findings/fourth-batch-selection.md","report":"reports/sse-steam-1-7-104/0x3c8c00.json"},
-{"id":"sse-steam-1-7-104-0x3c8d00","build_id":"sse-steam-1-7-104","rva":3968256,"size":126,"status":"mapped","name":"TESNPC::GetBaseOverlays","name_origin":"COMMUNITY","name_source":"@b9c6aef4","owner":"awarebayes","evidence":"findings/fourth-batch-selection.md"},
-{"id":"sse-steam-1-7-104-0x3c8d90","build_id":"sse-steam-1-7-104","rva":3968400,"size":120,"status":"mapped","name":"TESNPC::GetNumBaseOverlays","name_origin":"COMMUNITY","name_source":"@eb1325f4","owner":"awarebayes","evidence":"findings/fourth-batch-selection.md"},
+{"id":"sse-steam-1-7-104-0x3c8d00","build_id":"sse-steam-1-7-104","rva":3968256,"size":126,"status":"matched","name":"TESNPC::GetBaseOverlays","name_origin":"COMMUNITY","name_source":"@b9c6aef4","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x3c8d00.json","report":"reports/sse-steam-1-7-104/0x3c8d00.json"},
+{"id":"sse-steam-1-7-104-0x3c8d90","build_id":"sse-steam-1-7-104","rva":3968400,"size":120,"status":"matched","name":"TESNPC::GetNumBaseOverlays","name_origin":"COMMUNITY","name_source":"@eb1325f4","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x3c8d90.json","report":"reports/sse-steam-1-7-104/0x3c8d90.json"},
 {"id":"sse-steam-1-7-104-0x3c9100","build_id":"sse-steam-1-7-104","rva":3969280,"size":8,"status":"matched","named":false,"name":"TESNPC::SetCombatStyle","name_origin":"COMMUNITY","name_source":"@202c465f","owner":"awarebayes","evidence":"findings/p92-unit-supply-selection.md","report":"reports/sse-steam-1-7-104/0x3c9100.json"},
 {"id":"sse-steam-1-7-104-0x3cb390","build_id":"sse-steam-1-7-104","rva":3978128,"size":11,"status":"matched","named":false,"name":"TableStoreLeaf3cb390::~TableStoreLeaf3cb390","name_origin":"GUESS","name_source":"@56e0cc35","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3cb390.json"},
 {"id":"sse-steam-1-7-104-0x3cb640","build_id":"sse-steam-1-7-104","rva":3978816,"size":11,"status":"matched","named":false,"name":"TableStoreLeaf3cb640::~TableStoreLeaf3cb640","name_origin":"GUESS","name_source":"@56e0cc35","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0x3cb640.json"},
@@ -119896,7 +119896,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T02:55:49Z",
+  "updated_at": "2026-12-28T03:01:20Z",
   "work_items": [
     {
       "id": "pin-target",
