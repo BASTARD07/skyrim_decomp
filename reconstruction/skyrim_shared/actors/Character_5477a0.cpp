@@ -20,7 +20,3 @@ bool Character::Function5477a0(const BSFixedString& a_name, void* a_context)
     }
     return result;
 }
-
-
-
-

@@ -15,6 +15,7 @@ bool PlayerCharacter::Function6d6930(void* a_arg)
         bool          free = true;
         std::uint8_t  taken = 0;
         std::uint32_t i = 0;
+        // Scans the four equip slots and stops once one of them is taken.
         do {
             if (!free) {
                 break;

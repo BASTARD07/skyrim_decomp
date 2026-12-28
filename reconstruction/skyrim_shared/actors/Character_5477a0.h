@@ -49,5 +49,3 @@ public:
     IAnimationGraphManagerHolder animationGraphHolder;  // 38
 };
 static_assert(offsetof(Character, animationGraphHolder) == 0x38, "Character::animationGraphHolder offset");
-
-
