@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, the cited public sibling bodies).
+// Source exposure: mixed (the pinned image listing, the cited public sibling bodies, also through scaleform/FreeFunction_e106a0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_c_gs.cpp:174 and :371 (the row resampler, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json

@@ -7,8 +7,7 @@
 // MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
 // Function10c1d0: from unmapped/support/FreeFunction_10c1d0.h, labelled there
 // Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
-// g_messageBox3258218, g_messageBox32207b0, g_button20abcc0: GUESS(low); named after the addresses
-// FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0: GUESS(low)
+// g_messageBox3258218, g_messageBox32207b0, g_button20abcc0, FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0: GUESS(low); numbers are addresses
 // a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); parameters and locals
 #pragma once
 
