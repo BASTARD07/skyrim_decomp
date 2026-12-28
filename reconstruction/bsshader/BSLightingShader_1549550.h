@@ -466,7 +466,8 @@ public:
         }
     }
 
-    // Returns null when the pass has no scene lights (guess: callers index slot 0 only when numLights > 0).
+    // Returns the pass light array when numLights > 0, or null when the pass has no lights.
+    // NOTE: original SetupGeometry indexes slot 0 without checking the returned pointer for null.
     BSLight** GetSceneLights() const { return numLights > 0 ? sceneLights : nullptr; }
 
     void*                     shader;            // 00
@@ -795,7 +796,7 @@ public:
         kPSWorldMapOverlayParametersPS = 17
     };
 
-    void SetupGeometry(BSRenderPass* a_pass, std::uint32_t a_renderFlags) override;  // compared: 0x1549550
+    void SetupGeometry(BSRenderPass* a_pass, std::uint32_t a_renderFlags) override;  // compared: 0x1549550 (virtual name labelled in bsshader/BSShader_1578980.h)
 
     static void Function154b6a0(ConstantGroup* a_group, const NiTransform& a_world, std::uint32_t a_index);  // callee at 0x154b6a0
     static void GeometrySetupConstantPointLights(ConstantGroup* a_group, const BSRenderPass* a_pass, const D3DXMATRIX& a_inverseWorld,

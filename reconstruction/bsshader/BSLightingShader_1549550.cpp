@@ -81,7 +81,7 @@ namespace
         return (1.5f - half * y * y) * y * a_value;
     }
 
-// Writes the terrain texture origin (xy) and the interpolated grid centre relative to the geometry (zw).
+    // Writes the terrain texture origin (xy) and the interpolated grid centre relative to the geometry (zw).
     inline void SetupLandBlendParams(ConstantGroup* a_group, const NiPoint3& a_translate, float a_offsetX, float a_offsetY)
     {
         float* const constant = GetVertexConstant(a_group, BSLightingShader::kVSLandBlendParams);
@@ -390,7 +390,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass* a_pass, std::uint32_t a_rende
             g_shadowState.SetTextureFilterMode(kProjectedNormalDetailSlot, kBilinear);
         }
 
-        // NOTE: original source tests AsMultiIndexTriShape() for non-null and casts geometry instead of reusing the returned pointer.
+        // NOTE: original tests AsMultiIndexTriShape() for non-null and casts geometry rather than reusing the returned pointer.
         if (geometry->AsMultiIndexTriShape()) {
             const auto* const shape = static_cast<const BSMultiIndexTriShape*>(geometry);
             SetupTextureProj(vertexGroup, shape->materialProjection);
@@ -435,7 +435,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass* a_pass, std::uint32_t a_rende
         }
     }
 
-    // NOTE: original source checks this constant pointer for null even though earlier constants in the same group are written unconditionally.
+    // NOTE: original checks this constant pointer for null even though earlier constants in the same group are written unconditionally.
     if (float* const ssrParams = pixelGroup->GetConstant(pixelShader->constantTable, kPSSSRParams)) {
         ssrParams[0] = g_specMaskBegin.GetFloat();
         ssrParams[1] = g_specMaskSpan.GetFloat() + g_specMaskBegin.GetFloat();
