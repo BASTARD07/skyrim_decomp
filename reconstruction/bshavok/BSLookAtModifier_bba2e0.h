@@ -4,7 +4,9 @@
 // BSLookAtModifier: EXE_RTTI
 // BSLookAtModifierBoneData: OBSERVED STANDIN; as in bshavok/BSLookAtModifierBoneData_baffd0.h, from the type table of the image; guess: both arrays hold this type
 // unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); members are named by their offset
-// _data, _size, hkArray, hkVector4, hkbEventProperty, hkbModifier, reserve, userData: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkArray, _data, _size, hkVector4, reserve: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkbEventProperty, userData: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkbModifier: EXE_RTTI; from bshavok/hkReferencedObject_af3a50.h, labelled there
 // hkBool: from bshavok/hkBool.h, which the included header brings in, labelled there
 // a_other, AssignBones, a_to, a_from, oldSize, newSize, assigned, source, data, from, added, lacking, surplus, rest, i: GUESS(low)
 // Adapted bodies: AssignBones, from hkArray::assign (reconstruction/bshavok/hkReferencedObject_af3a50.h, merged).
@@ -29,8 +31,8 @@ public:
 };
 static_assert(sizeof(BSLookAtModifierBoneData) == 0x40, "BSLookAtModifierBoneData size");
 
-// Copies one list of bones over another. Unlike hkArray::assign it asks whether bones are left over before it destroys them,
-// as the loop over them tests at its end.
+// Makes one list of bones equal to another: assigns over the bones that are there, destroys those that are left over, from the last one
+// down, and constructs those that are missing. hkArray::assign does the same, but destroys before it assigns.
 // hot path: Havok inlines array copies into the copy constructors of its objects
 __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hkArray<BSLookAtModifierBoneData>& a_from)
 {
@@ -60,7 +62,8 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     a_to._size = newSize;
 }
 
-// A second declaration of this class: the merged header for BSLookAtModifier::Clone has the two arrays as arrays of nothing and other member types.
+// BSLookAtModifier_bba060.h declares this class for Clone, with both arrays as hkArray<void>, which has no elements to copy. It cannot be
+// included beside hkReferencedObject_af3a50.h, from which the array copy here comes: both bring an hkArray and an hkbModifier of their own.
 class BSLookAtModifier : public hkbModifier
 {
 public:

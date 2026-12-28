@@ -27,7 +27,7 @@ BSLookAtModifier::BSLookAtModifier(const BSLookAtModifier& a_other) :
     unkC8(a_other.unkC8),
     unkD0(nullptr)
 {
-    userData = 0;
+    userData = 0;  // a copy starts without user data
     AssignBones(unk58, a_other.unk58);
     AssignBones(unk68, a_other.unk68);
 }
