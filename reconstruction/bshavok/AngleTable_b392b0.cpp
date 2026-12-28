@@ -7,7 +7,6 @@
 // 0xb392b0 AngleTable::GetAngle
 // CI hash: 0xb392b0 ?GetAngle@AngleTable@@QEBAMAEAM0@Z
 // Adapted bodies: none
-// fromFirst, fromSecond, normal, firstNormal, secondNormal, edge: GUESS(low)
 #include "bshavok/AngleTable_b392b0.h"
 #include "bshavok/FreeFunction_aabb90.h"
 #include "bshavok/VectorDirection_b38940.h"

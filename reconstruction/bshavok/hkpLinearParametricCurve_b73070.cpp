@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/VectorDirection_b38940.h and the included hkpLinearParametricCurve_b73070.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

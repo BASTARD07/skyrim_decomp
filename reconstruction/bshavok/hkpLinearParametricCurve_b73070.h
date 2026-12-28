@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation through the merged header that names the members; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkpPointToPathConstraintData_b73660.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpLinearParametricCurve: EXE_RTTI STANDIN; only what this function needs is declared
 // m_smoothingFactor, m_closedLoop, m_dirNotParallelToTangentAlongWholePath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged hkpLinearParametricCurve_b73210.h
 // a_t, a_normalOut, tangent, g_identityTransform: GUESS(low)
 // PathCurve_b73750, Tangent, Normal: from bshavok/hkpPointToPathConstraintData_b73660.h, labelled there; it stands for hkpParametricCurve
-// Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection_b38940.h, labelled there
+// VectorDirection, DotValue3, Cross, Normalize3, SetPerpendicular: from bshavok/VectorDirection_b38940.h, labelled there
 #pragma once
 
 #include <cstddef>
