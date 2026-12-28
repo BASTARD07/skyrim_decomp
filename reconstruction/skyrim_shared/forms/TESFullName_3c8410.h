@@ -11,6 +11,7 @@
 // TESDescription::fileOffset, TESDescription::chunkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription::LoadDescriptionChunk, BGSDestructibleObjectForm::LoadDestructibleChunk, BGSKeywordForm::LoadKeywords, a_description: GUESS(low)
 // TESContainer::ContainerCanHoldForm, TESContainer::ContainerCanHoldType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESContainer::AddObject, CONTAINER_OBJECT_FILE, a_fileEntry: as the merged unit skyrim_shared/forms/TESContainer_1e0610.cpp declares them, labelled there
 // IO_TASK_PRIORITY, TESTexture::ReadTextureData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDestructibleObjectForm, BGSKeywordForm, TESContainer, TESDescription, TESFullName, TESTexture: STANDIN EXE_RTTI
 // textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,6 +24,7 @@
 
 class BGSKeyword;
 class QueuedFile;
+struct CONTAINER_OBJECT_FILE;
 struct ContainerObject;
 struct DestructibleObjectData;
 
@@ -122,6 +124,8 @@ public:
     static bool ContainerCanHoldType(FormType a_type);
     // Whether a container can hold a form, or the object a reference places.
     static bool ContainerCanHoldForm(TESForm* a_form);  // compared: 0x1e0c50
+
+    ContainerObject* AddObject(CONTAINER_OBJECT_FILE* a_fileEntry);  // callee at 0x1e0610
 
     ContainerObject** containerObjects;     // 08
     std::uint32_t     numContainerObjects;  // 10
