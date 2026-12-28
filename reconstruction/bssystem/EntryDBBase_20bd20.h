@@ -18,9 +18,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c90580.cpp:105 resembles Entry::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
-// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask: GUESS(low) STANDIN; the meaning of each state is inferred from its use
+// kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask, kUpdating, kLocked: GUESS(low) STANDIN; the meaning of each state is inferred from its use
+// CASCtrl: SYMBOLS(tesv-2013-map); the map has it in BSResource::EntryDBBase, that it is a member of Entry here is a guess
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
-// T, Traits, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
+// T, Traits, a_new, a_old, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
 // Traits20b450, Traits245760, Traits42b810, Traits42bbb0, Traits5074e0, Traits50db50, Traits512f80, Traits51e8a0, Traitsbc70d0, Traitsfd4430, Traits11758a0: GUESS(low) STANDIN; one tag per instance, named by the address of its FindOrCreate
 // DoOpen, DoClose, DoGetKey, DoGetInfo, Info, DoClone, DoRead, DoWrite, DoSeek, DoSetEndOfStream, DoGetName, SeekMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -279,7 +280,9 @@ namespace BSResource
             kStateReleased = 0x50000000,
             kStateChanging = 0x70000000,
             kStateMask = 0x70000000,
-            kUseCountMask = 0x07FFFFFF
+            kUseCountMask = 0x07FFFFFF,
+            kUpdating = 0x08000000,  // a change of the entry is still to be finished
+            kLocked = static_cast<long>(0x80000000)
         };
 
         explicit Entry(const ID& a_name) :
@@ -302,6 +305,13 @@ namespace BSResource
         {
             StreamPtr current(stream.ptr);
             ExchangeStream(current, a_stream);
+        }
+
+        // Stores a_new when the control word still equals a_old; returns the value found there.
+        std::uint32_t CASCtrl(std::uint32_t a_new, std::uint32_t a_old)
+        {
+            // atomic compare-exchange: other threads change the reference count
+            return _InterlockedCompareExchange(&ctrl, a_new, a_old);
         }
 
         // Entries live on the game heap.
