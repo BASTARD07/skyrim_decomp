@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Store the material and swap it on both sides of the base save for files of the other byte order.",
+        "Copying through the material enum and writing through a value object both tied the direct assignment."
+      ],
+      "still_differs": "The candidate reuses the material across the first byte swap. Copying it through an enum did not resolve the difference.",
+      "suspected_cause": "The original material accessor may give the compiler different information about which writes can affect the settings.",
+      "best_similarity": 55.74,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1082d70.cpp"
+      }
     }
   ]
 }

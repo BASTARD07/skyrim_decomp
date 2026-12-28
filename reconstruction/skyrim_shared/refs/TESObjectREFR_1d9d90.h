@@ -38,8 +38,12 @@
 // LightHolder2e7860, LightHolder2e7860::light, LightPair2e7860, LightPair2e7860::first, LightPair2e7860::second, LightPair2e7860::IsEmpty, HandleRecord, HandleRecord::Create, BaseExtraList::GetByType, BaseExtraList::Add: GUESS(low)
 // ExtraDataList::GetLightPair16cfd0, ExtraDataList::HasLightPair, ExtraDataList::HasEmptyLightPair, ExtraDataList::HasLightPairInUse, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, ExtraDataList::CreateHandleRecord, DoorTeleportData::GetLinkedDoor, BGSLocation::GetHorseLocMarker, ExtraDataList::GetLinkedHandles, ExtraDataList::GetLinkedRef165bb0, Actor::Function677370: GUESS(low)
 // ExtraDataList::Function165e20: GUESS(low)
+// ExtraDataList::GetCharge: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::Function161750, TESObjectREFR::GetCellWorldSpace, TESObjectREFR::Function2f6180, TESObjectREFR::Function2e64f0, TESObjectREFR::Function2e7b60, Actor::Function6a6330, Actor::Function6a6490, worldSpace, a_flag2, a_arg6: GUESS(low)
+// TESObjectREFR::ApplyEffectShader, a_effectShader, a_duration, a_facingRef, a_faceTarget, a_attachToCamera, a_attachNode, a_interfaceEffect, TESObjectREFR::MakeInventoryChanges, Actor::GetMount, a_outMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges, TESEffectShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Function301540, Function191c00: GUESS(low)
-// TESObjectREFR::IsAnOwner, TESObjectREFR::GetLock, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::IsInteriorCell, TESObjectREFR::IsAnOwner, TESObjectREFR::GetLock, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataType::kNonActorMagicCaster, BaseExtraList::GetExtraDataUnsafe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CountedObject2f65b0, CountedObject2f65b0::DeleteThis, CountedObject2f65b0::DecRefCount, CountedObject2f65b0::refCount, Member2f65b0, LOADED_REF_DATA::Function2dd640, LOADED_REF_DATA::unk2C, Member2f65b0::unk00, DoorTeleportData::unk04, BGSLocation::unk20, TESObjectREFR::unk30, TESObjectREFR::unk90: GUESS(low)
 // a_actor, a_affectRequesterOnly, a_angleX, a_angleZ, a_arg, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_backgroundLoading, a_biped, a_bit, a_branch, a_cause, a_cell, a_collidable, a_count, a_data, a_delta, a_deltaTime, a_door, a_dropLoc, a_endSceneAction, a_event, a_extra, a_extraList, a_fallback, a_fireNode, a_firstPerson, a_flag, a_flags, a_forceDynamic, a_forceEquip, a_forceGreet, a_forceRec, a_form, a_fromRefr, a_handle, a_item, a_keyword, a_leveledOnly, a_location, a_magicLight, a_moveToRef, a_name, a_node, a_nodeForAnim, a_nodeToTest, a_notEssential, a_obj3D, a_object, a_objectHealth, a_out, a_outPos, a_outRot, a_outWorldOrCell, a_pos, a_position, a_queue3DTasks, a_reason, a_record, a_ref, a_response, a_root, a_rotate, a_scene, a_set, a_size, a_source, a_target, a_template, a_topic, a_trap, a_type, a_unk, a_unk2, a_unused, a_useLightRadius, a_velocity, a_velocityTime, a_warp, a_waterHeight, a_worldSpace, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, T, base, cell, context, count, door, doorEvent, equipIndex, found, linked, loaded, lock, locker, marker, moved, node, old, owner, record, ref, refr, root, target, teleport, world, zone: GUESS(low) STANDIN; placeholder names
@@ -93,6 +97,8 @@ class TrapData;
 class TrapEntry;
 class hkVector4;
 class hkpCollidable;
+class InventoryChanges;
+class TESEffectShader;
 struct BGSDecalGroup;
 struct BSAnimationUpdateData;
 enum class BIPED_OBJECT : int;
@@ -332,6 +338,8 @@ public:
 class ExtraDataList
 {
 public:
+    float                           GetCharge();                                          // callee at 0x164950
+    void                            Function161750(const ObjectRefHandle& a_handle);      // callee at 0x161750
     // GetByType, Add: OBSERVED; the calls on _extraData go to the same two addresses
     BSExtraData*                    GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
     BSExtraData*                    Add(BSExtraData* a_extra);              // callee at 0x17e0e0
@@ -583,6 +591,12 @@ public:
     bool                 Function6ac8e0(Actor* a_actor);                                             // compared: 0x6ac8e0
     void                 Function3037b0();                                                           // compared: 0x3037b0
 
+    void                 Function2f6180(NiAVObject* a_node, TESBoundObject* a_object, ExtraDataList* a_extraList);    // compared: 0x2f6180
+    const BSFixedString& Function2e64f0();                                                                            // compared: 0x2e64f0
+    void                 Function2e7b60(TESObjectREFR* a_target, std::int32_t a_count, bool a_flag, bool a_flag2);    // compared: 0x2e7b60
+    void                 ApplyEffectShader(TESEffectShader* a_effectShader, float a_duration, TESObjectREFR* a_facingRef, bool a_faceTarget, bool a_attachToCamera, NiAVObject* a_attachNode, bool a_interfaceEffect);  // callee at 0x2f7420
+    InventoryChanges*    MakeInventoryChanges();                                                                      // callee at 0x22b2e0
+
     BGSEncounterZone* GetEncounterZone() const;            // callee at 0x300ab0
     BGSLocation*      GetCurrentLocation() const;          // callee at 0x2f3b70
     DoorTeleportData* GetTeleportData() const;             // callee at 0x301090
@@ -592,6 +606,17 @@ public:
     bool              IsAnOwner(const Actor* a_actor, bool a_useFaction, bool a_requiresOwner) const;  // callee at 0x300cf0
     REFR_LOCK*        GetLock() const;                     // callee at 0x301360
     void              Function301540();                    // callee at 0x301540
+
+    // The world space of the cell the reference is in or was saved with; null in an interior.
+    TESWorldSpace* GetCellWorldSpace() const
+    {
+        TESWorldSpace* worldSpace = nullptr;
+        TESObjectCELL* cell = parentCell ? parentCell : GetSaveParentCell();
+        if (cell && !cell->IsInteriorCell()) {
+            worldSpace = cell->worldSpace;
+        }
+        return worldSpace;
+    }
 
     // This reference as the asked kind of form, or null when it is another kind.
     template <class T>
@@ -620,6 +645,9 @@ public:
 
     void Function677370(const NiPoint3& a_position, float a_angleZ, float a_unk, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_unk2);  // callee at 0x677370
     void InitiateDoNothingPackage();  // callee at 0x67fc60
+    bool GetMount(NiPointer<Actor>& a_outMount);  // callee at 0x6d3890
+    void Function6a6330(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_arg5, void* a_arg6);  // callee at 0x6a6330
+    void Function6a6490(void* a_arg1, void* a_arg2, TESForm* a_location, float a_arg4, void* a_arg5);  // compared: 0x6a6490
 };
 
 class PlayerCharacter : public Actor

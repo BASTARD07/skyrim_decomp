@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcc2c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one result variable with if and else if instead of early returns",
+        "several spellings of the lod select",
+        "several spellings of the step loop"
+      ],
+      "still_differs": "The object pointer is kept in a different register, so the saved registers differ, and the lod select in the step loop is scheduled differently.",
+      "suspected_cause": "Register allocation and scheduling.",
+      "best_similarity": 81.93,
+      "similarity_basis": "similar bytes of the best align 399/487",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/bcc2c0.cpp"
+      }
+    }
+  ]
+}

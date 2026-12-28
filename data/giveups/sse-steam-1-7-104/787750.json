@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Walked three effect arrays under successive guards and cleared each one before locking the next. Reversing the iterator comparison gained nine matching bytes.",
+        "Walking the elements with pointers gained four more. Sharing the detach and clear loop in a helper made the compiler outline it."
+      ],
+      "still_differs": "The pointer walk gives 949 bytes for a 935-byte function. The candidate tests the count before fetching storage and keeps a storage pointer through cleanup.",
+      "suspected_cause": "The original array accessors may fetch storage and count together and reload storage after detach.",
+      "best_similarity": 58.18,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/787750.cpp"
+      }
     }
   ]
 }

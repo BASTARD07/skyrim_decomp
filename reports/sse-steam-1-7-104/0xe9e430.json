@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4714d850a63607e950f1875ca08c27461089ff353a59be97e2a0dc91d2cfac03",
+        "object_sha256": "3113aaddd9aa53528660acbb8d208949f20dfef1f45d4cba68775aef41d19fa5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "636972d2814ae6cb82ec6fb19041bd76796a552e",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "48718bf0f5b3c137ca35b8a46d882e8d1d5cf853",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52190180191,
+    "run_id": 52321995204,
     "rva": "0xe9e430",
     "schema": 2,
-    "source_sha256": "25e8a402aae66870b202890d7880e8555e74421f9a3a48ed81adae165b816313",
+    "source_sha256": "98472ea22d50ccb3eb6471ecd4b69b7b376af44198605c079a36b298b858dc57",
     "status": "pass",
     "symbols": [
       "?Allocate@GlyphCache_e9e430@@QEAAPEAUNode@1@AEBUKey@HashTypes_ea2540@@II@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "be94873562d4994c6d27eab034961b1e76612ff2a6c41f8db4c6b88422f89920",
           "code_sections": 1,
-          "object_sha256": "4714d850a63607e950f1875ca08c27461089ff353a59be97e2a0dc91d2cfac03"
+          "object_sha256": "3113aaddd9aa53528660acbb8d208949f20dfef1f45d4cba68775aef41d19fa5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/GlyphCache_e9e430.cpp",
-          "source_revision": "25e8a402aae66870b202890d7880e8555e74421f9a3a48ed81adae165b816313"
+          "source_revision": "98472ea22d50ccb3eb6471ecd4b69b7b376af44198605c079a36b298b858dc57"
         },
         "symbol_map_sha256": "c520018c5a5bd4b5e50e1c99a0c318d3245ea29c414ccacbc94764786c4724ca",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/GlyphCache_e9e430.cpp",
-    "digest": "25e8a402aae66870b202890d7880e8555e74421f9a3a48ed81adae165b816313",
+    "digest": "98472ea22d50ccb3eb6471ecd4b69b7b376af44198605c079a36b298b858dc57",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",

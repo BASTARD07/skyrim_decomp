@@ -11,6 +11,7 @@
 // EvaluateProgressionFlag, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSceneAction, BGSScenePhase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Function3a8540: GUESS(low)
 // Function3a9f60, kNoAlias: GUESS(low); as in the merged unit BGSScene_3a9f60.h
 // a_ref, a_action, a_actionDone, kNoProgression, kPause, kEnd, kBitsPerAction, kCombat, kDialogue, kObserveCombat: GUESS(low); guess: the meanings follow the bit order of BGSScene::BehaviourFlag in CharmedBaryon/CommonLibSSE-NG@b93280e
 // TESForm, TESCondition, BSTArray, Find: declared and labelled in the included headers
@@ -53,6 +54,7 @@ public:
     std::uint32_t Function3a9f60(const TESObjectREFR* a_ref) const;  // callee at 0x3a9f60
     void          RestartAllCurrentPhaseActions();                   // callee at 0x3a9420
     void          SetSceneActive(bool a_flag);                       // callee at 0x3a8060
+    void          Function3a8540();                                  // compared: 0x3a8540
 
     // The value Function3a9f60 returns when no actor alias of the scene holds the reference.
     static constexpr std::uint32_t kNoAlias = 0xFFFFFFFF;

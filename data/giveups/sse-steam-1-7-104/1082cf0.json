@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read the material after converting the settings to native byte order, handle the empty value and clear the stored word.",
+        "Copying through the material enum and then trying a value object with an explicit default gave the same result."
+      ],
+      "still_differs": "The candidate carries the material through the byte swap. Direct assignment gave the same score as the redundant empty-material test and is used in the draft.",
+      "suspected_cause": "The way the serialized word is accessed may determine whether the converted value has to be read again.",
+      "best_similarity": 74.36,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1082cf0.cpp"
+      }
     }
   ]
 }
