@@ -6,12 +6,8 @@
 // Labels: v2
 // 0x1266310 std::_Med3_unchecked
 // CI hash: 0x1266310 ??$_Med3_unchecked@PEAV?$shared_ptr@UItem1266310@@@std@@UPred1266310@@@std@@YAXPEAV?$shared_ptr@UItem1266310@@@0@00UPred1266310@@@Z
-// 0x126fdb0 Pred1266310::operator()
-// CI hash: 0x126fdb0 ??RPred1266310@@QEBA_NV?$shared_ptr@UItem1266310@@@std@@0@Z
 #include "Std_med3_1266310.h"
 
 // guess: the standard library step this program instantiates for the element type above.
 template void std::_Med3_unchecked<std::shared_ptr<Item1266310>*, Pred1266310>(
     std::shared_ptr<Item1266310>*, std::shared_ptr<Item1266310>*, std::shared_ptr<Item1266310>*, Pred1266310);
-
-// 0x126fdb0: the comparison of the two keys that the step above calls; it releases both pointers it was given.
