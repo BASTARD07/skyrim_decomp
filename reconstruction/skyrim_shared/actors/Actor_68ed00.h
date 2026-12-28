@@ -4,21 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Actor, ActorState, PackageLocation: from skyrim_shared/actors/Actor_180a90.h, labelled there
-// ActorMover: from skyrim_shared/actors/ActorMover_78fc60.h, labelled there
-// TESPackage, PackageTarget: from skyrim/ai/TESPackage_680db0.h, labelled there
-// ActorKnowledge: from skyrim_shared/actors/Actor_180a90.h, labelled there
-// Target7c3eb0: from unmapped/support/ActorKnowledge_7c3eb0.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// SettingT, f, i: from bsmain/Setting_86b5d0.h, labelled there
-// package: from skyrim_shared/actors/Actor_180a90.h, labelled there
+// Actor, ActorState, PackageLocation, ActorMover, TESPackage, PackageTarget, ActorKnowledge, Target7c3eb0, AutoMemContext, SettingT, f, i, package, ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from skyrim_shared/actors/Actor_180a90.h, skyrim_shared/refs/TESObjectREFR_180a90.h, skyrim_shared/refs/BSPointerHandle_2e7400.h, skyrim/ai/PackageLocation_496dd0.h, skyrim_shared/actors/ActorMover_78fc60.h, skyrim/ai/TESPackage_680db0.h, unmapped/support/ActorKnowledge_7c3eb0.h, bscore/AutoMemContext.h, bscore/MemoryManager.h and bsmain/Setting_86b5d0.h, labelled there
 // DialoguePackage, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_listener, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
 // g_aiSocialDistanceToTriggerEvent, g_aiMaxSocialDistanceToTriggerEvent, g_sandBoxExtraDialogueRange: GUESS(low); after the names the settings have in the game
 // ActorHandleOf, a_actor: GUESS(low)
 // CompareState, a_state, a_other: GUESS(low); as in the merged unit skyrim_shared/actors/Character_6a1120.h
 // operator new, a_size: GUESS(low); the function at 0x10b9f0 has this body
-// ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from the included headers, labelled there
 // sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started: GUESS(low)
