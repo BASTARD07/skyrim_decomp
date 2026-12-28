@@ -32316,7 +32316,7 @@
 {"id":"sse-steam-1-7-104-0x8fd590","build_id":"sse-steam-1-7-104","rva":9426320,"size":727,"status":"matched","name":"ThirdPersonState::Update","name_origin":"COMMUNITY","name_source":"@e22078e5","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fd590.json","report":"reports/sse-steam-1-7-104/0x8fd590.json"},
 {"id":"sse-steam-1-7-104-0x8fd970","build_id":"sse-steam-1-7-104","rva":9427312,"size":79,"status":"matched","name":"ThirdPersonState::ProcessWeaponDrawnChange","name_origin":"COMMUNITY","name_source":"@34cdbbfc","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fd970.json","report":"reports/sse-steam-1-7-104/0x8fd970.json"},
 {"id":"sse-steam-1-7-104-0x8fdb50","build_id":"sse-steam-1-7-104","rva":9427792,"size":330,"status":"matched","name":"ThirdPersonState::SetFreeRotationMode","name_origin":"COMMUNITY","name_source":"@da17be1e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fdb50.json","report":"reports/sse-steam-1-7-104/0x8fdb50.json"},
-{"id":"sse-steam-1-7-104-0x8fdd20","build_id":"sse-steam-1-7-104","rva":9428256,"size":691,"status":"mapped","name":"PlayerInputHandler::ProcessButton","name_origin":"COMMUNITY","name_source":"@035d975d","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x8fdd20","build_id":"sse-steam-1-7-104","rva":9428256,"size":691,"status":"matched","name":"PlayerInputHandler::ProcessButton","name_origin":"COMMUNITY","name_source":"@035d975d","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fdd20.json","report":"reports/sse-steam-1-7-104/0x8fdd20.json"},
 {"id":"sse-steam-1-7-104-0x8fe0c0","build_id":"sse-steam-1-7-104","rva":9429184,"size":188,"status":"matched","name":"ThirdPersonState::SaveGame","name_origin":"COMMUNITY","name_source":"@e40fc6a2","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fe0c0.json","report":"reports/sse-steam-1-7-104/0x8fe0c0.json"},
 {"id":"sse-steam-1-7-104-0x8fe190","build_id":"sse-steam-1-7-104","rva":9429392,"size":191,"status":"matched","name":"ThirdPersonState::LoadGame","name_origin":"COMMUNITY","name_source":"@cc91f0d1","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fe190.json","report":"reports/sse-steam-1-7-104/0x8fe190.json"},
 {"id":"sse-steam-1-7-104-0x8fe260","build_id":"sse-steam-1-7-104","rva":9429600,"size":345,"status":"matched","name":"ThirdPersonState::Revert","name_origin":"COMMUNITY","name_source":"@bf9e8683","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x8fe260.json","report":"reports/sse-steam-1-7-104/0x8fe260.json"},
@@ -122134,7 +122134,11 @@
 {"id":"sse-steam-1-7-104-0x11d3920","build_id":"sse-steam-1-7-104","rva":18692384,"size":423,"status":"matched","name":"Function11d3920","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x11d3920.json","report":"reports/sse-steam-1-7-104/0x11d3920.json"},
 {"id":"sse-steam-1-7-104-0x1208400","build_id":"sse-steam-1-7-104","rva":18908160,"size":700,"status":"matched","name":"BSPathBuilder::Function1208400","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1208400.json","report":"reports/sse-steam-1-7-104/0x1208400.json"},
 {"id":"sse-steam-1-7-104-0x447bb0","build_id":"sse-steam-1-7-104","rva":4488112,"size":209,"status":"matched","name":"BGSLoadGameBuffer::Function447bb0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x447bb0.json","report":"reports/sse-steam-1-7-104/0x447bb0.json"},
-{"id":"sse-steam-1-7-104-0x108f3e0","build_id":"sse-steam-1-7-104","rva":17363936,"size":506,"status":"matched","name":"hkLimitedHingeConstraintCinfo::Function108f3e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x108f3e0.json","report":"reports/sse-steam-1-7-104/0x108f3e0.json"}
+{"id":"sse-steam-1-7-104-0x108f3e0","build_id":"sse-steam-1-7-104","rva":17363936,"size":506,"status":"matched","name":"hkLimitedHingeConstraintCinfo::Function108f3e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x108f3e0.json","report":"reports/sse-steam-1-7-104/0x108f3e0.json"},
+{"id":"sse-steam-1-7-104-0x642140","build_id":"sse-steam-1-7-104","rva":6562112,"size":723,"status":"matched","name":"BGSImpactManager::Function642140","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x642140.json","report":"reports/sse-steam-1-7-104/0x642140.json"},
+{"id":"sse-steam-1-7-104-0x928890","build_id":"sse-steam-1-7-104","rva":9603216,"size":720,"status":"matched","name":"EnchantConstructMenu::Function928890","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x928890.json","report":"reports/sse-steam-1-7-104/0x928890.json"},
+{"id":"sse-steam-1-7-104-0x964980","build_id":"sse-steam-1-7-104","rva":9849216,"size":711,"status":"matched","name":"MistMenu::Function964980","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x964980.json","report":"reports/sse-steam-1-7-104/0x964980.json"},
+{"id":"sse-steam-1-7-104-0xff53a0","build_id":"sse-steam-1-7-104","rva":16733088,"size":700,"status":"matched","name":"BSPSysMultiTargetEmitterCtlr::Functionff53a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xff53a0.json","report":"reports/sse-steam-1-7-104/0xff53a0.json"}
   ],
   "milestones": [
     {
@@ -122176,7 +122180,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T23:43:26Z",
+  "updated_at": "2026-12-28T23:47:57Z",
   "work_items": [
     {
       "id": "pin-target",
