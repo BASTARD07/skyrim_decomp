@@ -7,7 +7,7 @@
 // ActorMover::UpdateRotateActor, GetRequestResult, REQUEST_RESULT, REQUEST_PENDING, REQUEST_FINISHED, REQUEST_UNKNOWN: GUESS(low); the values are those the matched 0x11d4080 returns
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE and its values, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IMovementInterface, MovementControllerNPC, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementInterface, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Slot<number>, unk<offset>, fAngleTolerance, g_pathing31df208: GUESS(low); names chosen here
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (as recorded in ActorMover_790c30.h; CC0-1.0)
