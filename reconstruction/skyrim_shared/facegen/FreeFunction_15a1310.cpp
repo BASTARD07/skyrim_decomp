@@ -7,7 +7,7 @@
 // Adapted bodies: Function15a1310 follows Function15a19e0 in FaceGenCoordinateFile_15a1240.cpp of this repository.
 #include "FreeFunction_15a1310.h"
 
-// noinline: the function calls the library's function at 0x10d1b0 for the eight characters of the mark
+// noinline: the library's own instance at 0x10d1b0; declared as in the merged skyrim_shared/facegen/FaceGenCoordinateFile_15a1240.cpp
 extern template std::string& std::string::assign(const char*, std::size_t);
 
 // Reads the coefficient file at the path.
