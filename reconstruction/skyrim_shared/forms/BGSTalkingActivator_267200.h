@@ -23,7 +23,7 @@ class BGSVoiceType;
 class TESWaterForm;
 class BSString;
 
-constexpr std::uint32_t kVNAM = 0x4D414E56;  // four letters, first one lowest
+constexpr std::uint32_t kVNAM = 0x4D414E56;  // the record tag "VNAM": four letters, first one lowest
 
 class TESFile
 {

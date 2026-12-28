@@ -12,7 +12,7 @@
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, OBJ_REFR::unk08, Actor::unk50, a_thisObj, a_param1, a_param2, a_result: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // actor: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 resembles TESObjectREFR::AsActor (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 resembles TESObjectREFR::AsActor (found by the author's similarity scan; the body was not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
