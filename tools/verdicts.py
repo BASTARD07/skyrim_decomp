@@ -42,7 +42,8 @@ KINDS = {
         'Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats.'),
     'refused_rules': (
         'The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment '
-        'contents, R41 a loop that null-tests its own iterator) and was refused before any compare.',
+        'contents, R41 a loop that null-tests its own iterator, R42 renamed-decompiler placeholder locals) and was '
+        'refused before any compare.',
         'counts only if the rule was in docs/code-rules.md at the PR\'s base; none for a newer rule',
         'Fix the line the finding names and push.'),
     'review_rejected': (
@@ -60,7 +61,9 @@ KINDS = {
         'none',
         'Read the message above the table, fix what it names and push.'),
 }
-RULE_REFUSAL = re.compile(r'\b(R3[89]|R4[01])\b')
+# Intentionally limited to R38-R42 (not R1/R2/R4/R13/R17/R18) so legacy advisory rows in docs/code-rules.md
+# cannot assign strikes to in-flight PRs when newly enforced at intake.
+RULE_REFUSAL = re.compile(r'\b(R3[89]|R4[012])\b')
 RULE_ROW = re.compile(r'^\|\s*(R\d+)\s*\|', re.M)
 # Categories (pr_bot.host_category and the Mac host's own) that mean no byte comparison happened.
 NOTHING_COMPARED = frozenset({'unbound', 'include', 'compile'})
@@ -68,8 +71,11 @@ MARKERS = ('<!-- verdicts:start -->', '<!-- verdicts:end -->')
 
 
 def rules_in(lines):
-    """The R38-R41 codes a list of finding lines names, sorted."""
-    return sorted({m.group(1) for line in lines for m in RULE_REFUSAL.finditer(line)})
+    """The R38-R42 codes a list of finding lines names, sorted.
+    Excludes `R39 decompiler-name` (newly promoted from advisory) so in-flight PRs whose base
+    already had an R39 row are not assigned strikes for it."""
+    return sorted({m.group(1) for line in lines if 'R39 decompiler-name' not in line
+                   for m in RULE_REFUSAL.finditer(line)})
 
 
 def rules_in_force(text):
@@ -156,7 +162,7 @@ def table_lines(decision):
 
 
 def lint_verdict_lines(rules, base_rules):
-    """The sentence a PR held for an R38-R41 refusal ends with; [] when no rule refused it."""
+    """The sentence a PR held for an R38-R42 refusal ends with; [] when no rule refused it."""
     if not rules:
         return []
     counts = refusal_counts(rules, base_rules)
