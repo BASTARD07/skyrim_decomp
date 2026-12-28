@@ -7,7 +7,7 @@
 // QueryPath1353f50, AddPart, a_part: GUESS(low) STANDIN; a view of the same object as QueryUrl1424430
 // MakeQueryPath1353f50, a_start, path, Function128eed0, a_text: GUESS(low); the merged Obj128eed0 knows 0x128eed0 only with a type of its own
 // g_path1af3d78, g_path1af4988, g_name1aed590, g_string1836cb8, g_string1836cb0: GUESS(low); texts of the image, declared only
-// QueryUrl1424430, text, Get, GetPath, AddParameter, UrlPath1353f50, g_name1af40f8, PrepareRequest13d4000, kMethod10, kPriority0, WebRequest, RequestCallback, Reply1353b50, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
+// QueryUrl1424430, GetPath, AddParameter, UrlPath1353f50, g_name1af40f8, PrepareRequest13d4000, kMethod10, kPriority0, WebRequest, RequestCallback, Reply1353b50, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
