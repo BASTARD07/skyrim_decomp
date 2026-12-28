@@ -13,11 +13,13 @@
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
 // ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, Add, FromNodeCenter, GetNeighborTriangle_11dfcc0, GetOffset, GetOrCreateAStarNode, Location, NodeData, ParentLink, ToNodeCenter, fCost, fHeuristic, hFromTriAndEdge, hToTri, iEdge, pFromTriangle, pNavMesh, pToTriangle, usTriangle: from skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h, labelled there
 // GetTriangleCenter, GetRandomNumber, GetSingleton, QNavmeshID, triangles, triangleFlags, flag138: from skyrim_shared/pathfinding/Pathing_4d7ac0.h and skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h, labelled there
-// NavmeshSearchTraversalData, SetFromNode, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
+// NavmeshSearchTraversalData, SetFromNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
 // step, generator, pick, edge, stride, i, offset, cost, id, node, reached, toTriangle, multiplier, x, y, z, distance, heuristic: GUESS(low)
 #pragma once
 
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 
 #include "BSNavmeshSearch_11ffbc0.h"
 #include "PathingRequestClosePoint_4f22c0.h"
