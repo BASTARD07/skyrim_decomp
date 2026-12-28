@@ -34,7 +34,7 @@ void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAdd
     newHash.table->entryCount = 0;
     newHash.table->sizeMask = a_newSize - 1;
 
-    // The index is signed and tested for inequality; an unsigned index or an ordered test gives another loop than the image.
+    // Every slot starts out unused.
     for (SPInt i = 0; i != static_cast<SPInt>(a_newSize); ++i) {
         newHash.GetEntry(i).nextInChain = kUnusedEntry;
     }
@@ -55,10 +55,10 @@ void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAdd
     table = newHash.table;
     newHash.table = nullptr;
 }
-// Emission helper, not compared: the insertion, with which the table grows by itself.
+// Emission helper, not compared: the insertion, which makes the table grow when it is full.
 template void HashTypes_dec690::Table::Container::BaseType::Add(
     void*, const HashTypes_dec690::Table::Container::ValueType::NodeRef&, UPInt);
 
-// Emission helper, not compared: a second caller of the base set's destructor, which the compared function calls as a
-// function of its own. In the image that is 0xde7450 (not compared here).
+// Emission helper, not compared: the destructor of the table, a second user of the destructor of the base set, which
+// therefore stays a function of its own.
 template HashTypes_dec690::Table::~GHash();

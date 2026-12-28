@@ -13,7 +13,7 @@
 bool GFxMovieRoot::IsFocused(GFxASCharacter* character)
 {
     for (std::uint32_t i = 0; i < focusGroupCount; ++i) {
-        if (focusGroups[i].lastFocused.GetPlain() == character) {
+        if (PlainCharacter_d4b5c0(focusGroups[i].lastFocused) == character) {
             return true;
         }
     }

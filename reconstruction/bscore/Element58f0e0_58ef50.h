@@ -2,7 +2,7 @@
 // Code origin: original; only brings in the element, which BSTArray_58f0e0.h declares.
 // SPDX-License-Identifier: CC0-1.0
 // Element58f0e0::operator=, a_other: GUESS(low); declared in bscore/BSTArray_58f0e0.h
-// Element58f0e0: from bscore/BSTArray_58f0e0.h, labelled there
+// Element58f0e0, unk00, unk04, unk08, unk18: from bscore/BSTArray_58f0e0.h, labelled there
 #pragma once
 
 #include "BSTArray_58f0e0.h"

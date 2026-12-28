@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyHash from GFixedSizeHash in GHashSetBase.h, which adapts it from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // HashTypes_dec690, KeyHash, Node, Table, a_key, data, size, hash: GUESS(low); the original names are not known
-// GHashSetBase, GHash, GHashNode, NodeHashF, NodeRef, GHashsetCachedEntry, AutoHashAllocator, GFixedSizeHash, SetRawCapacity, Allocator, Entry, Container, BaseType, ValueType, TableType, UPInt, SPInt: from thirdparty/scaleform/GHashSetBase.h, labelled there
+// HashF, GHashSetBase, GHash, GHashNode, NodeHashF, NodeRef, GHashsetCachedEntry, AutoHashAllocator, GFixedSizeHash, SetRawCapacity, Allocator, Entry, Container, BaseType, ValueType, TableType, UPInt, SPInt: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // Add, Alloc, Clear, Free, GetEntry, IsEmpty, glog2f, kMinSize, kUnusedEntry, table, entryCount, sizeMask, nextInChain, value, a_memAddr, a_newSize, bits, newHash, lastIndex, entry: from thirdparty/scaleform/GHashSetBase.h, labelled there
 // HeapString: from thirdparty/scaleform/HeapString.h, labelled there
 #pragma once
@@ -19,6 +19,7 @@ struct HashTypes_dec690
     // Hashes the bytes of the key as GFixedSizeHash does, but with the loop in the operator itself.
     struct KeyHash
     {
+        // Takes the bytes of the key from the last to the first.
         UPInt operator()(const std::uint64_t& a_key) const
         {
             const std::uint8_t* data = reinterpret_cast<const std::uint8_t*>(&a_key);

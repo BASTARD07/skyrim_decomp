@@ -5,7 +5,7 @@
 // 0x58ef50 Element58f0e0::operator=
 // CI hash: 0x58ef50 ??4Element58f0e0@@QEAAAEAU0@AEBU0@@Z
 // Labels: in this unit's header and in the header it includes.
-// Adapted bodies: none in this file; BSString::operator= is expanded from BSString_10d710.h, named there.
+// Adapted bodies: none in this file
 #include "Element58f0e0_58ef50.h"
 
 // Copies both numbers and both texts.

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community and sibling declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x59ad50 TextPair_59ad50::TextPair_59ad50
 // CI hash: 0x59ad50 ??0TextPair_59ad50@@QEAA@XZ

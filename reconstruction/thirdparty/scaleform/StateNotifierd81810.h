@@ -16,7 +16,7 @@
 #include "../../bscore/BSCriticalSection_5eec80.h"
 #include "LoadStateOwnerd82720.h"
 
-// The object whose waiting threads are woken; a partial view.
+// The object whose waiting threads are woken.
 struct SyncOwnerd81810
 {
     std::uint64_t    unk00[29];  // 00
@@ -31,7 +31,7 @@ struct SyncOwnerHolderd81810
 };
 static_assert(offsetof(SyncOwnerHolderd81810, target) == 0x40, "target offset");
 
-// Two values, each with a lock of its own, and a state; a partial view.
+// Two values, each with a lock of its own, and a state.
 class StateNotifierd81810
 {
 public:

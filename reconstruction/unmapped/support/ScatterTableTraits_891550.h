@@ -1,6 +1,6 @@
 // Source exposure: mixed (compared functions from the pinned image; through ScatterTableTraits_892ea0.h, BSTScatterTable.h and NiPoint3_7ab700.h, labelled there: sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // ScatterTableTraits_891550, Value_891550, Place_891550, unk00, unk08, place, position, a_other: GUESS(low); stand-ins, the original types are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType, ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 // Value_892ea0: from unmapped/support/ScatterTableTraits_892ea0.h, labelled there
@@ -12,9 +12,10 @@
 
 #include <cstdint>
 
-// The first part of the stored value: two numbers that the function copies one by one.
+// The first part of the stored value: two numbers, which are copied one at a time.
 struct Place_891550
 {
+    // Copies the numbers and leaves the unused bytes behind them alone.
     Place_891550(const Place_891550& a_other) : unk00(a_other.unk00), unk08(a_other.unk08) {}
 
     Place_891550& operator=(const Place_891550& a_other)

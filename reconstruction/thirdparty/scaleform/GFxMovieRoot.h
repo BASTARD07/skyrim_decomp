@@ -9,7 +9,7 @@
 // Construct, GetContext, SetDirty, OnPause, gGlobalHeap, gLogGotoLabeledFrameFmt, GetTimerTicks, TestBit, CreateArrayObject, CreateStringNode, CreateStringNodeW, ReleaseNode, InitObject, ToObject, GetWeakProxy, Get, proxy, topmostIsNull, previousTopmostIsNull, ClearValue, Release, CreateHandle, OnHideFocusRect, GetObjectType, GetLabeledFrame, GetLog, LogMessage, inner, ProcessFocusKey, FinalizeFocusKey, FindVariable, FindInvokeTarget, InvokeInternal, InvokeHelper, ConvertValue, unk00, unk04, unk08, unk10, unk14, unk18, unk20, unk26, unk28, unk29, unk30, unk38, unk40, unk50, unk68, unkA6C, unk24D8, unk25E4Gap, unk2628, unk2B5C, unkC0, unk110, unk4D, GFxMovieLevelArray::data, GFxMovieLevelArray::size, GFxMovieDef::data, entry, x, y, buttons, next, m, type, strNode, refCount, stringManager, gc, arrayProto, global, keyCodeVal, unk27, shift, handle, character, parent, iface, arraySize, playlist, logBase, pHeap, pLevels, pContext, viewportWidth, viewportHeight, viewportX, viewportY, pPerspective3D, pView3D, mouseStates, mouseStateCount, pModal, prePassChars, pausedTime, pauseStartTime, pPauseList, GetStringManager, GetArrayProto, AddRef, ReleaseInternal, node, object, TwipsToPixels, GetLastPosition, GetButtonsState, lastPosition: GUESS(low)
 // GMemoryHeap, GArrayDefaultPolicy, GConstructorMov, GArrayDataBase, GArrayBase, GPointF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Alloc, Realloc, Free, AllocAutoHeap, GetMinCapacity, GetGranularity, NeverShrinking, GetCapacity, SetCapacity, capacity, CopyArrayForward, IsMovable, Reserve, ResizeNoConstruct, GetSize, Clear, RemoveAt, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, policy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxMovieRoot::focusGroupCount, GFxWeakCharPtr::GetPlain, held: GUESS(low); the body follows GFxWeakCharPtr::Get in this header
+// GFxMovieRoot::focusGroupCount: GUESS(low)
 // GFxMovieRoot::IsFocused: labelled in GFxMovieRoot_d4b5c0.h
 // Adapted bodies: Reserve, ResizeNoConstruct, Clear, RemoveAt, CopyArrayForward and the policy accessors are adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 94, GArrayBase.h:281 to 304 and 410 to 424, GConstructorMov.h:62 to 75 and GArrayDefaultPolicy.h:16 to 21 (MIT), with the template arguments reduced to the element type.
 // Adapted body: GArrayBase::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:337 (MIT).
@@ -503,21 +503,6 @@ struct GFxWeakCharPtr {
             }
         }
         return result;
-    }
-
-    // Gives the character as a plain pointer, or null; drops the proxy of one that is gone.
-    GFxASCharacter* GetPlain()
-    {
-        GFxASCharacterPtr held;
-        if (proxy) {
-            if (proxy->character) {
-                held = GFxASCharacterPtr(proxy->character);
-            } else {
-                proxy->Release();
-                proxy = nullptr;
-            }
-        }
-        return held.object;
     }
 
     GFxWeakCharPtr& operator=(const GFxWeakCharPtr& other)

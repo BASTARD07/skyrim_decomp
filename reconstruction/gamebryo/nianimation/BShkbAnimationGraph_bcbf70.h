@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_o2.cpp:171
 // NonTransControllerUpdater, pOutput, a_output: GUESS(low)
 // apController, finder, skeleton: GUESS(low)
+// BSContainer, ForEach, ForEachResult, kContinue: from bscore/BSTArray_3ac6e0.h, labelled there
 // animationSkeleton, hkaSkeleton, hkRefPtr, BShkNonTransformController, Unk_02, NonTransControllerTargetFinder: from gamebryo/nianimation/BShkbAnimationGraph_bcc140.h, labelled there
 // BShkbAnimationGraph, UpdateControllerTargetsbcc140, UpdateControllersbcbf70, characterInstance, setup, fadeControllers, rootNode, targetsDirty, hkbGeneratorOutput: from gamebryo/nianimation/BShkbAnimationGraph_7dd8c0.h, labelled there
 #pragma once
@@ -19,6 +20,7 @@ class NonTransControllerUpdater
 public:
     explicit NonTransControllerUpdater(hkbGeneratorOutput* a_output) : pOutput(a_output) {}
 
+    // Hands the output to one controller and goes on to the next.
     BSContainer::ForEachResult operator()(BShkNonTransformController* apController) const
     {
         if (apController) {
@@ -31,7 +33,7 @@ public:
 };
 
 // Finds the scene objects of all float controllers again.
-// NOTE: this is 0xbcc140. The merged unit that compares it keeps the body in its .cpp file, so it is repeated here.
+// NOTE: this is 0xbcc140, which gamebryo/nianimation/BShkbAnimationGraph_bcc140.cpp compares; it is repeated here because that unit keeps the body in its .cpp.
 inline void BShkbAnimationGraph::UpdateControllerTargetsbcc140()
 {
     const hkRefPtr<hkaSkeleton> skeleton(characterInstance.setup->animationSkeleton);

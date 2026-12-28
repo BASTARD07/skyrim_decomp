@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community declarations, CrashLogger PDB names and sibling source).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xffeee0 BSInvMarker::SaveBinary
 // CI hash: 0xffeee0 ?SaveBinary@BSInvMarker@@UEAAXAEAVNiStream@@@Z
