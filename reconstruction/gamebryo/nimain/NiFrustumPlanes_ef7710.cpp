@@ -1,4 +1,4 @@
-// Source exposure: mixed (the body and names from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiFrustumPlanes_ef7710.h, labelled there).
+// Source exposure: mixed (the body and names from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; through gamebryo/nimain/NiFrustumPlanes_ef7710.h, labelled there, also community declarations and CrashLogger PDB names).
 // Code origin: adapted from the cited sibling body; the arithmetic and the copies of the points are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
