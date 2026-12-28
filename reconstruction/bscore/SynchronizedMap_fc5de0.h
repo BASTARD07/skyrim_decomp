@@ -117,6 +117,7 @@ public:
 
         static constexpr std::int64_t kMark = 1;
 
+        // volatile: 0xfc5c60 loads a link again at every use, even the two links that only live on its own stack
         volatile std::int64_t bits;  // 00
     };
 
