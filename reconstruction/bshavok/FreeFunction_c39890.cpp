@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a sibling decompilation; through FreeFunction_c38e60.h, community declarations, CrashLogger names and sibling declarations).
+// Source exposure: mixed (the pinned image listing; the sibling source named below; through FreeFunction_c39890.h, community declarations, CrashLogger names and sibling declarations).
 // Code origin: adapted from the sibling decompilation; the types and the names are those of FreeFunction_c38e60.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp:233
 // SPDX-License-Identifier: CC0-1.0

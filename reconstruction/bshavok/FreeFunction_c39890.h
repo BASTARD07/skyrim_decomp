@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through FreeFunction_c38e60.h, community declarations, CrashLogger names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// FreeFunction_c38e60, volume, firstMoments, secondMoments, productMoments: from bshavok/FreeFunction_c38e60.h, labelled there
 // ComputeTensor_c39890, a_totals, a_mass, a_density, a_center, a_inertia: GUESS(low); the declaration of FreeFunction_c38e60.h, whose caller needs it
 // Adapted bodies: none
 #pragma once
