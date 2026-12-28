@@ -231,7 +231,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk44E);
         buffer->Load(high->unk44E);
         buffer->Load(high->unk3D0);
-        // The value stays within 0 to 11; a higher one in the save wraps around.
+        // The value is kept within 0 to 11.
         high->unk3D0 %= 12;
         buffer->Load(high->takeBackTimer);
         buffer->Load(high->unk450);
@@ -365,7 +365,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
                     middleHigh->unk230 = new EventSetCallback(&actor, event);
                 }
             }
-            for (std::uint32_t i = 3; i < middleHigh->animationSets.QSize(); ++i) {
+            for (std::uint32_t i = kActionSet; i < middleHigh->animationSets.QSize(); ++i) {
                 IAnimationSetCallbackFunctor* const callback = GetSetCallback(i);
                 if (callback) {
                     buffer->LoadScriptObject(i, callback, &middleHigh->animationSetLock, &middleHigh->animationSets[i].object, false);
