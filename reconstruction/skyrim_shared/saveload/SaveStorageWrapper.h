@@ -6,9 +6,15 @@
 // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // WriteBuffer, BSStorage, BSMemStorage, buffer, bWriteToBuffer, start, end: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
+// WriteValue, a_context: GUESS(low)
+// sub_141233B70, Function148e6d0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include <cstring>
+#include "../../bscore/ByteOrder.h"
+
+namespace BSScript { class IVMSaveLoadInterface; }
 
 struct WriteBuffer
 {
@@ -59,6 +65,27 @@ public:
     std::uint32_t GetFileSize() const override;
     // CI hash: 0x2fec00 ?Function2fec00@SaveStorageWrapper@@QEAAI_K@Z
     std::uint32_t Function2fec00(std::uint64_t a_size);
+    bool Function148e6d0(const BSScript::IVMSaveLoadInterface& a_context);
+
+    template <class T>
+    __forceinline std::uint32_t WriteValue(T a_value)
+    {
+        if (swapBytes) {
+            ByteOrder::Swap(a_value);
+        }
+        std::uint32_t status;
+        if (bWriteToBuffer && buffer) {
+            status = Function2fec00(sizeof(a_value));
+            if (status == 0) {
+                WriteBuffer* const to = buffer;
+                std::memcpy(to->head, &a_value, sizeof(a_value));
+                to->head += sizeof(a_value);
+            }
+        } else {
+            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(a_value)), &a_value));
+        }
+        return status;
+    }
 
 private:
     // FlushBuffer: GUESS(low); name invented for the flush step the caller performs inline
