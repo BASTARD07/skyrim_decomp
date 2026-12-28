@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; symbol tables; FO4 sibling resemblances named below; pinned-image analysis).
+// Source exposure: mixed (community headers; symbol tables; a similar body in the public sibling decompilation f4_decomp, found by the origin check after drafting; pinned-image analysis).
 // Code origin: declarations and layout from community headers and pinned-image analysis.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_c_o2.cpp:691 resembles NiSkinData::operator new (found by the origin check after drafting; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

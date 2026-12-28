@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; FO4 sibling resemblances named below; the accepted headers gamebryo/nimain/NiSkinData_f0db80.h and bscore/AutoMemContext.h with what they include, labelled there).
+// Source exposure: mixed (the pinned image listing; a similar body in the public sibling decompilation f4_decomp, found by the origin check after drafting; the accepted headers gamebryo/nimain/NiSkinData_f0db80.h and bscore/AutoMemContext.h with what they include, labelled there).
 // Code origin: adapted from the accepted unit of 0xf89f80 (gamebryo/nimain/NiUVData_f89950.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
