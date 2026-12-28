@@ -57,7 +57,9 @@ struct EdgeState_e28120
     // Snapshots this state onto the stack, steps while status == 3, and invokes FinishEdge_e26980.
     void Functione28120();  // compared: 0xe28120
 
-    std::uint64_t unknown00;
+    // The snapshot starts at vecA. The leading region is not copied,
+    // and the caller does not read it as part of the saved state.
+    std::uint8_t unknown00[8];
     Vec4f_e28120 vecA;
     Vec4f_e28120 vecB;
     std::uint32_t field28;
