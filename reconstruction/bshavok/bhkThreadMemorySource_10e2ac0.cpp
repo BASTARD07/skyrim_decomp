@@ -6,7 +6,7 @@
 // CI hash: 0x10e2ac0 ?ConstructTables@bhkThreadMemorySource@@QEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e20000_2_o2.cpp:626
 // bhkThreadMemorySource::ConstructTables: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in bhkThreadMemorySource_10e28a0.h
-// Adapted bodies: bhkThreadMemorySource::ConstructTables, from src/f4staging/f4blk_141e20000_2_o2.cpp (0x141e22bf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: bhkThreadMemorySource::ConstructTables with its helpers SmallBlockSize, LargeBlockSize and AddRow, from src/f4staging/f4blk_141e20000_2_o2.cpp (0x141e22bf0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "bhkThreadMemorySource_10e2ac0.h"
 
 #include <cstring>
