@@ -21,7 +21,7 @@ struct FreeFunction_c38e60
 };
 
 void Accumulate_c3a380(FreeFunction_c38e60&, const VertexCloud&, const hkVector4&);
-void ComputeTensor_c39890(const FreeFunction_c38e60& a_totals, float a_mass, float a_density, hkVector4& a_center, hkVector4* a_inertia);  // compared: 0xc39890
+void ComputeTensor_c39890(const FreeFunction_c38e60& a_totals, float a_mass, float a_density, hkVector4& a_center, hkVector4* a_inertia);
 int ComputeInertia_c38e60(const VertexCloud& a_cloud, float a_mass, hkpMassProperties& a_out);
 
 // Construct the bounding box and return its center.

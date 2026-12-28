@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; a sibling decompilation; CrashLogger PDB names; community declarations through the included headers).
 // Code origin: the classes follow the sibling decompilation.
 // SPDX-License-Identifier: CC0-1.0
-// BSNavmeshBounds, BSNavmeshBounds::NavMeshBoundsTriangle, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the PDB has the names, the members are from the listing
-// BSCompressedNavmeshBounds::NavMeshBoundsTriangle, NavMeshBoundsVertex, FromBSNavmeshBounds, arBounds, fMaxCoordSC, BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, uiNumVertices, Vertices, Coords: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshBounds, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the PDB has the names, the members are from the listing
+// NavMeshBoundsTriangle, NavMeshBoundsVertex, FromBSNavmeshBounds, arBounds, fMaxCoordSC, BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, uiNumVertices, Vertices, Coords: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // i, kSize, fScaleX, fScaleY, fScaleZ, kVertex, kPacked: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_size: GUESS(low)
 // MemoryManager, NiPoint3: declared and labelled in the included headers

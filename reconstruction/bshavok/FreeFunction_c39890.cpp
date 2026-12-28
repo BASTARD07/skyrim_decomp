@@ -6,7 +6,7 @@
 // 0xc39890 ComputeTensor_c39890
 // CI hash: 0xc39890 ?ComputeTensor_c39890@@YAXAEBUFreeFunction_c38e60@@MMAEAUhkVector4@@PEAU2@@Z
 // Adapted bodies: ComputeTensor_c39890, from the sibling source above
-#include "bshavok/FreeFunction_c38e60.h"
+#include "FreeFunction_c39890.h"
 
 // Turns the integrals over a body into its center of mass and its inertia tensor about that center.
 void ComputeTensor_c39890(const FreeFunction_c38e60& a_totals, float a_mass, float a_density, hkVector4& a_center, hkVector4* a_inertia)

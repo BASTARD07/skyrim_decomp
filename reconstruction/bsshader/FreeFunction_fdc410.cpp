@@ -5,8 +5,9 @@
 // 0xfdc410 SetRelativeClipPlanes
 // CI hash: 0xfdc410 ?SetRelativeClipPlanes@@YAXAEBUNiFrustumPlanes@@AEBVNiPoint3@@@Z
 // Adapted bodies: none
-#include "SetRelativeClipPlanes_fdc410.h"
+#include "FreeFunction_fdc410.h"
 
+// Copies the planes, then measures the active ones of the first two from a_origin and puts the other four through it.
 void SetRelativeClipPlanes(const NiFrustumPlanes& a_planes, const NiPoint3& a_origin)
 {
     g_points332de60 = a_planes;

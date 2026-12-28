@@ -1,0 +1,11 @@
+// Source exposure: mixed (the pinned image listing; through FreeFunction_c38e60.h, community declarations, CrashLogger names and sibling declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// ComputeTensor_c39890, a_totals, a_mass, a_density, a_center, a_inertia: GUESS(low); the declaration of FreeFunction_c38e60.h, whose caller needs it
+// Adapted bodies: none
+#pragma once
+
+#include "bshavok/FreeFunction_c38e60.h"
+
+// Turns the integrals over a body into its center of mass and its inertia tensor about that center.
+void ComputeTensor_c39890(const FreeFunction_c38e60& a_totals, float a_mass, float a_density, hkVector4& a_center, hkVector4* a_inertia);  // compared: 0xc39890
