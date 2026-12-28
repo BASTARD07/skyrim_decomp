@@ -25,8 +25,10 @@ public:
 };
 static_assert(sizeof(hkpStiffSpringConstraintData) == 0x60, "the allocation size the wrapper requests");
 
-// The class also overrides slots 02, 03 and 04; they are left out here.
+// The class also overrides slot 04; it is left out here.
 struct hkStiffSpringConstraintCinfo : hkConstraintCinfo
 {
     void CloneConstraintData(hkpConstraintData* a_data, NiCloningProcess& a_cloning) override;  // 01
+    void LoadBinary(NiStream& a_stream) override;  // 02, compared: 0x10baa30
+    void SaveBinary(NiStream& a_stream) override;  // 03, compared: 0x10bab00
 };
