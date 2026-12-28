@@ -7,7 +7,8 @@
 // CollectableReference, node, a_node, held, ScriptFunctionReference, scriptFunction, localFrame, functionFlags, resolver: GUESS(low) STANDIN; what the fields hold is a guess from the order in which they are cleared
 // GCNode, GASRefCountCollector: from GASRefCountCollector.h, labelled there
 // GASEnvironment, GASStringContext: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// GASObjectInterface::Set__proto__, a_stringContext, a_object, a_environment: GUESS(low); the first is named as in the merged GASValue.h
+// GASObjectInterface::Set__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GASValue.h, which declares it virtual in slot 0D
+// a_stringContext, a_object, a_environment: GUESS(low)
 // MemberTable, MemberTable::entries: GUESS(low)
 #pragma once
 

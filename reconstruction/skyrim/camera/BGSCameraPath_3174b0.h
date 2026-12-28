@@ -8,7 +8,7 @@
 // NiFormArray and its members: from gamebryo/nimain/NiFormArray.h, labelled there
 // GetChildIndex, InsertChild, index, a_after, a_child: GUESS(low)
 // BGSCameraPath::unk20: GUESS(low); the conditions, shots and path data, which this function does not touch
-// BGSCameraPath::CreateChildArray: GUESS(low); the name that the merged BGSCameraPath_316990.h uses
+// BGSCameraPath::CreateChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSCameraPath_316990.h
 #pragma once
 
 #include <cstddef>
