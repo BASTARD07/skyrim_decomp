@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing; bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing, except operator new, adapted as named below; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0.
 // Adapted bodies: operator new, from unmapped/support/BNETRequester_5f8e60.h.
@@ -10,7 +10,7 @@
 // unk00, unk08, unk10, unk18, unk1C, unk20, unk21, unk28, unk38, unk68, unk70, part, text, first, second, items, name: GUESS(low)
 // a_other, a_size: GUESS(low)
 // std::vector<>::_Reallocate_exactly, std::vector<>::_Umove_if_noexcept1: the C++ standard library
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
