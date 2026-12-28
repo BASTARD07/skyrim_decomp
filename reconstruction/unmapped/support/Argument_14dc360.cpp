@@ -27,22 +27,14 @@ BSScript::ByteCode::Argument::Argument(const Argument& a_rhs)
         ::new (&value.pooled) BSFixedString(a_rhs.value.pooled);
         break;
     case None:
-        value.integer = a_rhs.value.integer;
-        break;
     case Integer:
+    case Boolean:
+    case Local:
+    case Member:
         value.integer = a_rhs.value.integer;
         break;
     case Float:
         value.bits = a_rhs.value.bits;
-        break;
-    case Boolean:
-        value.integer = a_rhs.value.integer;
-        break;
-    case Local:
-        value.integer = a_rhs.value.integer;
-        break;
-    case Member:
-        value.integer = a_rhs.value.integer;
         break;
     }
 }

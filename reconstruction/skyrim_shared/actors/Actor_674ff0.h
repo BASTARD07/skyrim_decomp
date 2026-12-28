@@ -4,11 +4,6 @@
 // ActorProcess, Actor::SetIntimidatedbyPlayer: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSFixedString, BSAnimationGraphEvent, TESRace, NiAVObject, Actor, Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kBribedByPlayer, Actor::BOOL_FLAGS::kAttackOnSight, Actor::CalcArmorRating, Actor::currentProcess, Actor::intimidateBribeDayStamp, Actor::race, Actor::boolFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::dataPtr, Slot01 to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, value, intimidated: GUESS(low)
-// ActorPackage, packageLock, package, data, target, currentProcedureIndex, packageStartTime, modifiedPackageFlag, modifiedInterruptFlag, actorPackageFlags, preferredSpeed, TESPackage: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess::middleLow, ActorProcess::middleHigh, ActorProcess::high, ActorProcess::currentPackage, kScenePackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::GetCurrentPackage: from skyrim/ai/Actor.h, labelled there
-// ActorProcess::IsInCommandState: from skyrim/ai/ActorProcess_6f5120.h, labelled there
-// Actor::Function674970, a_flagIndex: GUESS(low)
 // g_day3244178, g_year324417c, g_dayOffset20a0fb8, g_month20b6ec8: GUESS(low)
 #pragma once
 
@@ -238,37 +233,10 @@ public:
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
-class TESPackage;
-
-// A package that an actor runs, with the settings that hold at the moment.
-struct ActorPackage
-{
-    std::uint64_t packageLock;            // 00
-    TESPackage*   package;                // 08
-    void*         data;                   // 10
-    std::uint32_t target;                 // 18
-    std::int32_t  currentProcedureIndex;  // 1C
-    float         packageStartTime;       // 20
-    std::uint32_t modifiedPackageFlag;    // 24
-    std::uint16_t modifiedInterruptFlag;  // 28
-    std::uint8_t  actorPackageFlags;      // 2A
-    std::uint8_t  preferredSpeed;         // 2B
-};
-static_assert(offsetof(ActorPackage, modifiedInterruptFlag) == 0x28, "ActorPackage::modifiedInterruptFlag offset");
-static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage size");
-
 class ActorProcess
 {
 public:
-    bool          IsInCommandState() const;  // callee at 0x6f5120, declared only
-    ActorPackage* GetCurrentPackage();       // callee at 0x7220d0, declared only
-
-    void*        middleLow;       // 00
-    void*        middleHigh;      // 08
-    void*        high;            // 10
-    ActorPackage currentPackage;  // 18
 };
-static_assert(offsetof(ActorProcess, currentPackage) == 0x18, "ActorProcess::currentPackage offset");
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState
 {
@@ -278,9 +246,6 @@ public:
         kBribedByPlayer = 1u << 10,
         kAttackOnSight = 1u << 15
     };
-
-    // The number of the bit of boolFlags that is set while a scene gives the actor its package.
-    static constexpr std::uint32_t kScenePackage = 16;
 
     virtual void Slot70();
     virtual void Slot71();
@@ -403,8 +368,6 @@ public:
     virtual float CalcArmorRating();  // E6
 
     void                        SetIntimidatedbyPlayer(bool intimidated);
-    // Tells whether the actor's package leaves the interrupt flag of that number clear.
-    bool                        Function674970(std::int32_t a_flagIndex);  // compared: 0x674970
 
 
     std::uint8_t  gapD0[0x28];              // 0D0

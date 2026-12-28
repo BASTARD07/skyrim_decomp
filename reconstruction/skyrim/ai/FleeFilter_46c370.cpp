@@ -6,7 +6,7 @@
 // 0x46c370 IsGuardOrFriend46c370
 // CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter_46c370@@@Z
 // Adapted bodies: IsGuardOrFriend46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
-// actor, hostile, height: GUESS(low)
+// IsUnderWater, a_height, actor, hostile, height: GUESS(low)
 #include "FleeFilter_46c370.h"
 
 namespace
@@ -15,6 +15,12 @@ namespace
 inline bool IsGuard46c370(const Actor* a_actor)
 {
     return (a_actor->boolBits >> 30) & 1;
+}
+
+// Whether a place at that height lies under the water of the actor's cell.
+inline bool IsUnderWater(const Actor* a_actor, float a_height)
+{
+    return a_actor->GetWaterHeight() >= a_height;
 }
 }  // namespace
 
@@ -51,7 +57,7 @@ bool IsGuardOrFriend46c370(TESObjectREFR* a_ref, const FleeFilter_46c370* a_filt
     // One that only swims needs the place under water, one that cannot swim needs it above.
     float height = actor->location[2];
     if (fleeing->Function673b00() && fleeing->Function674540()) {
-        if (fleeing->SwimsOnly() && actor->parentCell && !(actor->GetWaterHeight() >= height)) {
+        if (fleeing->SwimsOnly() && actor->parentCell && !IsUnderWater(actor, height)) {
             return false;
         }
     } else if (actor->parentCell && actor->GetWaterHeight() > height) {
