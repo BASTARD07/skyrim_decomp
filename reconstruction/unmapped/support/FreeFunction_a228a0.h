@@ -54,6 +54,8 @@ public:
         Timer_a228a0::InitializeFrequency();
     }
 
+    ~LatentPlayerMover() override {}
+
     BSEventNotifyControl ProcessEvent(const BGSActorCellEvent* a_event, BSTEventSource<BGSActorCellEvent>* a_source) override;  // 0xa227b0
 
     Timer_a228a0                                  timer;    // 08

@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "66e3870c2957b9285f46b0907cdb5c746dedb8ea27be51017f4c0b1e78cc22e0",
+        "object_sha256": "9b7aff7d33911c8dbe8f1113e1200eb844454751fa4b1ed545b63b08fb2d641f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -48,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b41e49f0f0578e0176d6d0cc45d24e0d5a39580",
+    "base_sha": "be3dbd5c9c93ccfe6e9d48d03e0d1be144a83090",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +59,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "aa34954e035e4067382b55b40f5b07e025c1568c",
+    "head_sha": "023c5fb4745f3dfb4006af0c2994cdb83a4a9192",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52142457201,
+    "run_id": 52206852723,
     "rva": "0x12afd10",
     "schema": 2,
-    "source_sha256": "2115f2d732d8efaa2094afb5fd8884601dafbbfd798a1e93e58f7cb6d5c4d40d",
+    "source_sha256": "811ec9f35262ee1aa9d628145900370634e9e6245c81cc432e1fe2f1ad70a1f0",
     "status": "pass",
     "symbols": [
       "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@UAnswer_12afd10@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@UAnswerHandler_12afd10@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@UAnswer_12afd10@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@UAnswer_12afd10@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z"
@@ -91,7 +91,7 @@
     "unit": "reconstruction/unmapped/support/AnswerHandler_12afd10.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "drafter_model": "claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x12afd10",
   "match_record_schema": 2,
   "matchers": [
@@ -119,7 +119,7 @@
         "candidate": {
           "code_section_sha256": "91e80bc5ec2aa898facf69246a875385a275a5569d3e7cc17467777bb3a6f910",
           "code_sections": 2,
-          "object_sha256": "66e3870c2957b9285f46b0907cdb5c746dedb8ea27be51017f4c0b1e78cc22e0"
+          "object_sha256": "9b7aff7d33911c8dbe8f1113e1200eb844454751fa4b1ed545b63b08fb2d641f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/AnswerHandler_12afd10.cpp",
-          "source_revision": "2115f2d732d8efaa2094afb5fd8884601dafbbfd798a1e93e58f7cb6d5c4d40d"
+          "source_revision": "811ec9f35262ee1aa9d628145900370634e9e6245c81cc432e1fe2f1ad70a1f0"
         },
         "symbol_map_sha256": "faddad0d5ce063f7903b0a10ddaf1ff46b2669d91c5f54216e08fffdfea6b548",
         "target": {
@@ -220,7 +220,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/AnswerHandler_12afd10.cpp",
-    "digest": "2115f2d732d8efaa2094afb5fd8884601dafbbfd798a1e93e58f7cb6d5c4d40d",
+    "digest": "811ec9f35262ee1aa9d628145900370634e9e6245c81cc432e1fe2f1ad70a1f0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
