@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// TESRegionDataList, TESRegionData, BSSimpleList: from the included header, labelled there
+// TESRegionDataList: CRASHLOGGER_PDB(59818@2026.10.24); from the included header, like TESRegionData and BSSimpleList, which are labelled there
 #pragma once
 
 #include "TESRegionDataList_251000.h"

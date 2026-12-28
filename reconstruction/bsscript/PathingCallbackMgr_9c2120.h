@@ -6,6 +6,7 @@
 // entry, left: GUESS(low)
 #pragma once
 
+#include "PathingCallbackMgr_9c1c40.h"
 #include "PathingCallbackMgr_9c2260.h"
 #include "bscore/ScatterTableIterator_9ba710.h"
 

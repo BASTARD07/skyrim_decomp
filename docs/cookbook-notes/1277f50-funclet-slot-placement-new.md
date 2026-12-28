@@ -1,8 +1,8 @@
-# 0x1277f50 OptionalPairAllocator_127abb0::Construct
+# 0x1277f50 OptionalPairAllocator_1277f50::Construct
 
 <!-- tags: abi/exception, construct/constructor -->
 
-- Function: 0x1277f50 OptionalPairAllocator_127abb0::Construct
+- Function: 0x1277f50 OptionalPairAllocator_1277f50::Construct
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: other
