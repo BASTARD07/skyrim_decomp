@@ -7,6 +7,7 @@
 // ReferenceEffect::GetTargetHandle, ReferenceEffect::unk42, ReferenceEffect::unk44, ShaderReferenceEffect::unk048, ShaderReferenceEffect::unk118, ShaderReferenceEffect::unk134, ShaderReferenceEffect::kPendingBit, ShaderReferenceEffect::IsPending, ShaderReferenceEffect::ClearPending, Function26c600, a_shader, a_root, a_shaderData, a_arg4, targetRef, TargetPointer: GUESS(low)
 // RecordFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Every other name comes from an included header and is labelled there.
+// SetPending: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -67,8 +68,10 @@ public:
     // Reads and clears the pending bit of the flag word.
     bool IsPending() const { return (flags >> kPendingBit) & 1; }
     void ClearPending() { flags &= ~(1u << kPendingBit); }
+    void SetPending() { flags |= 1u << kPendingBit; }
 
-    void Resume() override;  // 38, compared: 0x5df7a0
+    void Suspend() override;  // 37, compared: 0x5df6c0
+    void Resume() override;   // 38, compared: 0x5df7a0
 
     std::uint8_t        unk048[0xB8];      // 048
     TESBoundObject*     wornObject;        // 100
