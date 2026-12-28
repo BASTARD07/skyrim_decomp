@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // JsonWriter1300540, Add, BeginObject, EndObject, Separate, AddName, Append, AddText, GetText, Read, Room, heapSize, a_name, a_value, JsonLevels1300540, JsonLevel1300540, Last, block, count, room, kind, hasItems, text, levels, a_text, g_text183ebf0: GUESS(low) STANDIN
-// TextBuffer1407990, bnet::impl::StdAllocator: declared and labelled in the included headers
+// TextBuffer1407990, InlineText, heap, Size, begin, inlineText, bnet::_impl::_detail::ToValue, bnet::impl::StdAllocator: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
