@@ -9,7 +9,8 @@
 // 0x1096750 bhkCachingShapePhantom::Unk_2B
 // CI hash: 0x1096750 ?Unk_2B@bhkCachingShapePhantom@@UEAAX_N@Z
 // a_free, info, context: GUESS(low)
-// kPhantomMemoryContext, GetThreadScrapHeap: GUESS(low)
+// kPhantomMemoryContext: from bshavok/CinfoTransform.h, labelled there
+// GetThreadScrapHeap: from bshavok/bhkRigidBody_10568d0.h, labelled there
 // MemoryManager, Instance, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "bhkAabbPhantom_10837a0.h"
