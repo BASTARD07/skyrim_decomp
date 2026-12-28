@@ -1,22 +1,20 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h and hkQuaternion_ad7100.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkQuaternion_ad7100.h and hkbContext_ad4a90.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkDriver: EXE_RTTI STANDIN; only what these functions need is declared
 // LegData, position, normal, unk20, unk28, unk2C, GetBlendedValue, legs, groundRotation: GUESS(low); offsets and sizes are from the listing
-// AlignToGround, FindGroundNormal, hkbFootIkGains_ad4a90, groundRotationShare, unk00, hkbRaycastInterface, a_context, a_raycast, a_output, a_gains, a_worldFromModel, a_normal, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low)
-// hkbContext, hkbGeneratorOutput, hkQsTransform: labelled in bshavok/PoseContext_ad4a90.h, declared here by name only
+// AlignToGround, FindGroundNormal, hkbFootIkGains_ad4a90, groundRotationShare, unk00, hkbRaycastInterface, a_context, a_raycast, a_output, a_gains, a_worldFromModel, a_normal: GUESS(low)
+// hkbContext, hkbGeneratorOutput, hkQsTransform: from bshavok/hkbContext_ad4a90.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkQuaternion_ad7100.h"
+#include "hkbContext_ad4a90.h"
 #include "hkpCdBody_b3fce0.h"
 
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbRaycastInterface;
-struct hkQsTransform;
 
 // What the driver keeps for one leg.
 struct LegData

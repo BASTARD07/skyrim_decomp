@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkDriver: EXE_RTTI STANDIN; only what these functions need is declared
+// a_context, a_raycast, a_output, a_gains, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low)
 #pragma once
 
 // The class is declared with the merged accessor of its leg data.
