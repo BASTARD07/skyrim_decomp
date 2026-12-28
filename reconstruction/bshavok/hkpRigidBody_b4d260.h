@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; names from the 2013 linker map; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
 // Code origin: original declarations from the pinned image listing; names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody_b4d260: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkpRigidBody there, the address suffix is added here

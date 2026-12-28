@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; names from the 2013 linker map; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
 // Code origin: original reconstruction from the pinned image listing; the same shape as hkpRigidBody_b4cff0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
