@@ -21,8 +21,8 @@
 #include "Obj12586a0.h"
 #include "Obj12586e0.h"
 
-// The address of a file: a text with room for 0x7FF characters in place. The merged InlineText12716a0 has the same
-// layout without a constructor, and its pointers are not a vector.
+// The address of a file: a text with room for 0x7FF characters in place. A merged text of unmapped/buffers (its Append is
+// at 0x12716a0) has the same layout without a constructor, and its pointers are not a vector.
 class AddressText_1412e30
 {
 public:
