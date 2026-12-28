@@ -621,7 +621,7 @@ class TES
 {
 public:
     void CreateTextureImage(const char* a_path, NiPointer<NiSourceTexture>& a_outTexture, bool a_arg3, bool a_noCache);  // callee at 0x1a44d0
-    // Takes a copy of the position, as the sibling body cited in ../tempeffects/BSTerrainEffect_4b76f0.h declares it; CommonLibSSE-NG declares a reference.
+    // Takes a copy of the position, as the sibling body cited in skyrim_shared/tempeffects/BSTerrainEffect_4b76f0.h declares it; CommonLibSSE-NG declares a reference.
     TESObjectCELL* GetCell(NiPoint3 a_position) const;  // callee at 0x1a3c60
 };
 extern TES* g_tes32303b8;  // data at 0x32303b8
