@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through merged units; merged units of this project; names from sibling symbol maps, through the included headers; the pinned image listing; the executable's run-time type information).
 // CrashLogger calls the callee at 0x6add10 Character::GetHeading and the one at 0xedbe70 NiPoint3AngleFromXAxis; the names here are those of their merged units
 // Code origin: CheckAim was drafted from the pinned image listing before the cited sibling body was read, then given its names; CombatController, CombatActorRef and CombatActorLock follow the merged unit skyrim/ai/combat/CombatActorRef.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -10,7 +10,11 @@
 // mcaster, P, field_24, combat_control, target, priority1, priority2: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController, attackerHandle, targetHandle, handleCount, cachedAttacker, cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatController::GetAttackerRef: GUESS(low); the names of CombatActorRef.h
-// Slot05, Slot06, Slot09, Slot0A, aimFlags, aimTimer, a_handle, a_actor, a_maxAngle: GUESS(low)
+// CombatController::GetTargetRef, CombatAimController::GetTarget: GUESS(low); after the two functions for the attacker
+// The overloads of CombatAimController::CheckAim for a location: GUESS(low); the class table has them in slots 05 and 06, and the cited sibling has the one of slot 05 in CombatMeleeAimController
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_1_o2.cpp:472
+// a_location, a_targetLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); arLocation and arTargetLocation there
+// Slot09, Slot0A, aimFlags, aimTimer, a_handle, a_actor, a_maxAngle: GUESS(low)
 // Character: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6add10: GUESS(low); the name of the merged unit skyrim_shared/actors/Character_6add10.h
 // g_clock324430c: GUESS(low); the name most merged units use for this global
@@ -76,6 +80,11 @@ public:
         return handleCount ? CombatActorRef(0, cachedAttacker) : CombatActorRef(attackerHandle.handle, nullptr);
     }
 
+    CombatActorRef GetTargetRef() const
+    {
+        return handleCount ? CombatActorRef(0, cachedTarget) : CombatActorRef(targetHandle.handle, nullptr);
+    }
+
     std::uint8_t  unk00[0x28];     // 00
     ActorHandle   attackerHandle;  // 28
     ActorHandle   targetHandle;    // 2C
@@ -94,9 +103,10 @@ class CombatAimControllerBase : public CombatObject
 class CombatAimController : public CombatAimControllerBase
 {
 public:
-    virtual void Slot05();                    // 05
-    virtual void Slot06();                    // 06
-    virtual bool CheckAim(float a_maxAngle);  // 07, compared: 0x80a0b0
+    // The compiler numbers overloads from the last one declared to the first.
+    virtual bool CheckAim(float a_maxAngle);                                             // 07, compared: 0x80a0b0
+    virtual bool CheckAim(const NiPoint3& a_location);                                   // 06
+    virtual bool CheckAim(const NiPoint3& a_location, const NiPoint3& a_targetLocation);  // 05
     virtual void Update();                    // 08
     virtual void Slot09();                    // 09
     virtual void Slot0A();                    // 0A
@@ -105,6 +115,12 @@ public:
     CombatActorRef GetAttacker() const
     {
         return combat_control ? combat_control->GetAttackerRef() : CombatActorRef(0, nullptr);
+    }
+
+    // The actor aimed at: the controller's own target, or else that of the combat controller.
+    CombatActorRef GetTarget() const
+    {
+        return target.handle ? CombatActorRef(target.handle, nullptr) : combat_control ? combat_control->GetTargetRef() : CombatActorRef(0, nullptr);
     }
 
     MagicCaster*      mcaster;         // 10
