@@ -4,7 +4,7 @@
 // Adapted bodies: OpenTerrain follows unmapped/support/TerrainLoad_510440.
 // 0x513320 TerrainLoader513320::OpenTerrain
 // CI hash: 0x513320 ?OpenTerrain@TerrainLoader513320@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUTerrainResult513320@@@Z
-// kTerrainContext, context, input, stream, chunk, target, resultChunk: GUESS(low)
+// kTerrainContext, context, input, stream, target, resultChunk: GUESS(low)
 #include "TerrainLoader513320_513320.h"
 
 // Open a terrain resource and hand the chunk back in a result record.

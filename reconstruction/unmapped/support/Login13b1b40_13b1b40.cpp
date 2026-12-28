@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_1321020.h, and unmapped/support/RequestJob1446840.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_1321020.h, unmapped/support/Optional1301920.h and unmapped/support/RequestJob1446840.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from Login13b7260's constructor in unmapped/support/Login13b7260_13b7260.cpp; what differs in this login is read from the pinned image listing; names as labelled.
 // 0x13b1b40 Login13b1b40::Login13b1b40

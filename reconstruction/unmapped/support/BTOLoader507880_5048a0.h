@@ -1,8 +1,7 @@
-// Source exposure: mixed (pinned image listing, CrashLogger names; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
+// Source exposure: mixed (pinned image listing; community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
-// LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // BTOChunk5048a0, BTOResult507880, BTOLoader507880, target, loaded, chunk, unk00, unk08, a_input, a_path, a_args, a_result: GUESS(low)
 // BSShaderResourceManager, ProcessModel, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, NiAVObject, g_pShaderResourceManager: GUESS(low); spelled as in bsmain/BSModelDB_fc86e0.h
 // a_object, a_faceGenModel, a_size, a_target, a_stream: GUESS(low)

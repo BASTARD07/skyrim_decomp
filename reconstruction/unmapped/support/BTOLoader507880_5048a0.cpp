@@ -7,7 +7,7 @@
 // 0x507880 BTOLoader507880::LoadBTOMesh
 // CI hash: 0x507880 ?LoadBTOMesh@BTOLoader507880@@QEAAXAEBQEAVStream@BSResource@@PEBDAEAUTerrainLoad_510440@@AEAUBTOResult507880@@@Z
 // LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
-// kMeshContext, context, input, stream, chunk, resultChunk: GUESS(low)
+// kMeshContext, context, input, stream, resultChunk: GUESS(low)
 #include "BTOLoader507880_5048a0.h"
 
 // Open a block mesh resource directly.
