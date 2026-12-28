@@ -12,6 +12,8 @@
 
 #include <utility>
 
+// Sends the requests that follow a login: the one for the account, those for the notifications as far as they are wanted,
+// and one whose result is reported.
 template <class Handlers>
 void LoginOperation13a96a0<Handlers>::SendFollowUpRequests()
 {
