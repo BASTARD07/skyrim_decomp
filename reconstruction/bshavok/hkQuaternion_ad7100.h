@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkQuaternion::vec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// Arccosine, GetAngle: GUESS(low); offsets and sizes are from the listing
+// Arccosine, GetAngle, SetPartOfTurn, Interpolate, SetOppositeTurn, a_value, a_part, a_from, a_to, a_start, a_end, a_direction: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -23,5 +23,9 @@ inline float Arccosine(float a_value)
 struct hkQuaternion
 {
     float GetAngle() const;
+    void  SetPartOfTurn(float a_part, const hkVector4& a_from, const hkVector4& a_to);
+    void  Interpolate(const hkQuaternion& a_start, const hkQuaternion& a_end, float a_part);
+    void  SetOppositeTurn(const hkVector4& a_direction);  // callee at 0xaa5150
+
     hkVector4 vec;  // 00
 };
