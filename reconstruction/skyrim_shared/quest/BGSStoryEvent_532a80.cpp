@@ -5,11 +5,20 @@
 // 0x532a80 BGSStoryEvent::SaveGame
 // CI hash: 0x532a80 ?SaveGame@BGSStoryEvent@@QEBAXPEAVBGSSaveGameBuffer@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:474
-// Adapted bodies: BGSStoryEvent::SaveGame from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:474 (CC0-1.0)
+// Adapted bodies: BGSStoryEvent::SaveGame from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:474 (CC0-1.0); SaveReference, from the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.cpp
+// SaveReference: GUESS(low); as in the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h
 // SaveGame, event, i, handle, ref: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_buffer, memberCount, type, uniqueID: GUESS(low)
+// a_buffer, a_handle, a_flags, memberCount, type, uniqueID: GUESS(low)
 #include "BGSStoryEvent_532a80.h"
+
+// Writes the form of the reference that a handle names, as the merged BGSSaveGameBuffer::SaveReference (0x17ad80) does,
+// which has its body in another file.
+static inline void SaveReference(BGSSaveGameBuffer* a_buffer, const ObjectRefHandle& a_handle, std::uint32_t a_flags)
+{
+    const RefrPointer17ebe0 ref(a_handle);
+    a_buffer->SaveForm(ref.get(), a_flags);
+}
 
 // Writes the event and its members to a save game, in the order in which LoadGame reads them. A reference is written as
 // its form, because a handle has no meaning in the next session.
@@ -26,15 +35,12 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* a_buffer) const
         STORY_EVENT_MEMBER_TYPE type = (*event->members)[i].type;
         a_buffer->SaveValue(type);
         switch (type) {
-        case SEM_REF:
-            // The steps of BGSSaveGameBuffer::SaveReference (0x17ad80), which has its body in another file.
-            {
-                ObjectRefHandle handle;
-                handle.handle = static_cast<std::uint32_t>(members[i]);
-                const RefrPointer17ebe0 ref(handle);
-                a_buffer->SaveForm(ref.get(), 0);
-            }
+        case SEM_REF: {
+            ObjectRefHandle handle;
+            handle.handle = static_cast<std::uint32_t>(members[i]);
+            SaveReference(a_buffer, handle, 0);
             break;
+        }
         case SEM_FORM:
             a_buffer->SaveForm(reinterpret_cast<TESForm*>(members[i]), 0);
             break;

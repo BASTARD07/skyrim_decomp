@@ -10,7 +10,9 @@
 
 #include "MovementPathManagerArbiter_11d4470.h"
 
-// The message queue as SetGoal makes it: the allocation and the constructor are calls. The queue in the shared header has both inline.
+// The message queue as SetGoal makes it. It is no class of the game: the allocation and the constructor have bodies of their
+// own, which SetGoal calls, while the merged ClearGoal, LoadGame and SetSolution of the arbiter have both inline. The shared
+// queue serves those, and one class cannot declare the two members both ways.
 class BSActorPathingMessageQueue_11d3920 : public BSActorPathingMessageQueue
 {
 public:

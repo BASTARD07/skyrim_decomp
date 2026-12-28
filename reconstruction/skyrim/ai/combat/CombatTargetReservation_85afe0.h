@@ -2,10 +2,11 @@
 // Code origin: adapted from the cited sibling; layout, names and calls corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_4_f2.cpp:108
-// Adapted bodies: CombatTargetLocationAngle::AngularDistance, from the cited block (CC0-1.0), without its second result; operator==, from the merged skyrim/ai/combat/CombatGroup_821930.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_2_f5_mbsscraparray-bstarray-nipoint2-nipoint3copy-nipoint3ops-nipoint3.cpp:201 resembles CombatTargetLocationAngle::AngularDistance (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: CombatTargetLocationAngle::AngularDistance, from the cited block (CC0-1.0), which leaves the absolute value to the caller; operator==, from the merged skyrim/ai/combat/CombatGroup_821930.h
 // CombatTargetReservation, CanReserveTarget, uiTargetID, ArcArray, CombatTargetLocationAngle, AngularDistance, fAngle, fWidth, fStart, fEnd, CombatArcReservation, angle, actor, CombatTargetArc, reservation, CombatArcArray, difference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CopyTo: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
-// ReleaseArc, kPi, kTwoPi, a_actor, a_angle, a_arcs, a_index, a_to, a_lhs, a_rhs: GUESS(low)
+// ReleaseArc, kPi, kTwoPi, a_actor, a_angle, a_direction, a_arcs, a_index, a_to, a_lhs, a_rhs: GUESS(low)
 // BSTArray, BSScrapArray: from bscore/BSScrapArray.h, labelled there
 // BSPointerHandle, _handle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 #pragma once
@@ -33,16 +34,22 @@ inline bool operator==(const BSPointerHandle<T>& a_lhs, const BSPointerHandle<T>
 class CombatTargetLocationAngle
 {
 public:
-    // How far a direction lies from the middle of the span, the short way round.
-    float AngularDistance(float a_angle) const
+    // How far a direction lies from the middle of the span, the short way round. a_direction tells the side: 1 or -1, or 0
+    // for the middle itself.
+    float AngularDistance(float a_angle, float& a_direction) const
     {
         float difference = a_angle - fAngle;
+        a_direction = 0.0f;
         if (difference != 0.0f) {
+            a_direction = 1.0f;
             if (difference < 0.0f) {
-                if (difference <= -kPi) {
+                if (difference > -kPi) {
+                    a_direction = -1.0f;
+                } else {
                     difference += kTwoPi;
                 }
             } else if (difference > kPi) {
+                a_direction = -1.0f;
                 difference = kTwoPi - difference;
             }
         }

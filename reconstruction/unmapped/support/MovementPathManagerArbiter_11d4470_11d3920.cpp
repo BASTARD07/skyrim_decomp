@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 MovementPathManagerArbiter::SetGoal (the body; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:530 MovementPathManagerArbiter::SetRequestRestrictions (the loop over the agents; CC0-1.0)
-// Adapted bodies: MovementPathManagerArbiter::SetGoal from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 and the agent loop of MovementPathManagerArbiter::SetRequestRestrictions from src/f4staging/f4blk_1424f0000_f_o2.cpp:530 (CC0-1.0); BSWriteLockGuard follows CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), through the included header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_o2.cpp:536 MovementPathManagerArbiter::SetRequestRestrictions (the loop over the agents; CC0-1.0)
+// Adapted bodies: MovementPathManagerArbiter::SetGoal from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:117 and the agent loop of MovementPathManagerArbiter::SetRequestRestrictions from src/f4staging/f4blk_1424f0000_f_o2.cpp:536 (CC0-1.0); BSWriteLockGuard follows CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), through the included header
 // SetGoal, success, guard, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_request: GUESS(low)
 // 0x11d3920 MovementPathManagerArbiter_11d4470::SetGoal

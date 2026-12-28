@@ -18,6 +18,7 @@ bool TESFile::ResolveMastersRecursive()
 {
     bool result = true;
     ReadHeader(nullptr);
+    // The flag is always true here; the sibling passes the same variable.
     ResolveMasters(&g_dataHandler219ded8->files, result);
 
     if (!IsHigherVersionThanSupported()) {
