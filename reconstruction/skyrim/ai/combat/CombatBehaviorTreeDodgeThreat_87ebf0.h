@@ -1,6 +1,7 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h and CombatBehaviorSavedData.h, labelled there).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; declarations of CombatBehaviorTree_8c4bd0.h, CombatBehaviorTreeNode_8752f0.h and CombatBehaviorSavedData.h, labelled there; a sibling body).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_e_f4.cpp:657 resembles CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3 (named by the origin check; nothing was adapted from it; CC0-1.0)
 // CombatBehaviorTreeDodgeThreat: EXE_RTTI STANDIN; the class of CombatBehaviorTreeRanged_912d0.h, which declares only its constructor there and not BuildTree
 // CombatBehaviorTreeNodeObject3: EXE_RTTI STANDIN; the node template of CombatBehaviorTreeAcquireWeapon_877a00.h, which cannot be included here: it declares a node creator out of line that this tree expands
 // arg0, arg1, arg2, a_arg0, a_arg1, a_arg2, kResourceFlag1, kText_1837610, kText_1959430, kText_1959440, kText_1959458, kText_1959478, kText_1b58020, Function87db70: GUESS(low)
