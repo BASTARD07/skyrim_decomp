@@ -4,12 +4,12 @@
 // hkpCharacterRigidBody: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpSurfaceInfo, supportedState, surfaceNormal, surfaceVelocity, surfaceDistanceExcess, surfaceIsDynamic: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpMotion_b994e0, hkpRigidBody_b994e0: EXE_RTTI STANDIN; partial views of hkpMotion and hkpRigidBody
-// MotionType: GUESS(low); after hkpMotion::MotionType in CommonLibSSE-NG (MIT)
+// MotionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SupportInfo, contact, body, centerOfMass, GetType, GetPointVelocity, GetDistance, GetBody, Unk_01, Unk_02, Unk_03, Unk_04, g_timerGetGround: GUESS(low); offsets and sizes are from the listing
 // Add, Scale, Cross, InverseLength3, Normalize3: GUESS(low)
 // a_out, a_other, a_factor, a_left, a_right, a_vector, a_point, a_supports, a_useDynamicVelocity, a_ground, unk00, unk11, unk80, unk000, unk10: GUESS(low)
 // Bases left out: hkpCharacterRigidBody (hkpEntityListener, hkpWorldPostSimulationListener); hkpRigidBody_b994e0 (hkpEntity, hkpWorldObject)
-// Adapted bodies: Cross and GetPointVelocity from bshavok/hkpMouseSpringAction_b99e20.h; InverseLength3 from InverseLength_109bb50 and Dot3_109bb50 in bshavok/bhkCharRigidBodyController_109bb50.h
+// Adapted bodies: Cross and GetPointVelocity from bshavok/hkpMouseSpringAction_b99e20.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/dynamics/collide/deprecated/hkpreportcontactmgr.cpp:624 (similar body: getPointVelocity, CC0-1.0; read after the first draft)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:2892 (similar body: hkpRigidBody_getPointVelocity, CC0-1.0; read after the first draft)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp:2164 resembles Cross (found by the origin check, not opened; nothing was adapted from it; CC0-1.0)

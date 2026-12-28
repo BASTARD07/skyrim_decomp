@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Recipe reason: Havok was built with the older compiler and without exception handling; the function matches only that way.
-// 0xb98af0 hkpCharacterRigidBody::GetSupportInfo
+// 0xb98af0 hkpCharacterRigidBody_b98af0::GetSupportInfo
 // CI hash: 0xb98af0 ?GetSupportInfo@hkpCharacterRigidBody_b98af0@@QEAA?AW4SupportedState@1@AEBUhkStepInfo_b98af0@@AEAU?$hkArray@USupportInfo@hkpCharacterRigidBody_b98af0@@@@@Z
 // Adapted bodies: none.
 #include "hkpCharacterRigidBody_b98af0.h"
