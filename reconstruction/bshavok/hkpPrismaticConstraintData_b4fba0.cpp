@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; through hkpPrismaticConstraintData_b4f760.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpPrismaticConstraintData_b4f760.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bshavok/hkpPrismaticConstraintData_b4f760.h
-// hkpPrismaticConstraintData, SetInBodySpace: from bshavok/hkpPrismaticConstraintData_b4f760.h, labelled there
+// SetInBodySpace: from bshavok/hkpPrismaticConstraintData_b4f760.h, labelled there
 // a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB, frameA, frameB: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb4fba0 hkpPrismaticConstraintData::SetInBodySpace

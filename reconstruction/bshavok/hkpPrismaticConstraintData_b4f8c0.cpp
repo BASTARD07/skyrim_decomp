@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; through hkpPrismaticConstraintData_b4f760.h and bshavok/RotationMath.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpPrismaticConstraintData_b4f760.h and bshavok/RotationMath.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bshavok/hkpPrismaticConstraintData_b4f760.h
-// hkpPrismaticConstraintData, SetFromWorldAxis: from bshavok/hkpPrismaticConstraintData_b4f760.h, labelled there
+// SetFromWorldAxis: from bshavok/hkpPrismaticConstraintData_b4f760.h, labelled there
 // SetTransformedInversePosition: GUESS(low) STANDIN; the name the merged header bshavok/FreeFunction_aa7200.h uses
 // a_transform, a_point: GUESS(low)
 // RotationMath, Transpose: from bshavok/RotationMath.h, labelled there
@@ -15,9 +15,6 @@
 #include "hkpPrismaticConstraintData_b4f8c0.h"
 
 #include "RotationMath.h"
-
-// Puts a point into the space a transform starts from.
-void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transform, const hkVector4& a_point);  // callee at 0xaa7200
 
 namespace
 {
