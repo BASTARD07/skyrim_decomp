@@ -1,4 +1,4 @@
-// Source exposure: mixed (project reconstructions with community and FNV/Fallout 3 sibling ancestry, pinned listing and CrashLogger names).
+// Source exposure: mixed (project reconstructions with community and FNV/Fallout 3 sibling ancestry, Fallout 4 sibling resemblances reported by the origin check and not opened, pinned listing and CrashLogger names).
 // Code origin: original queue and object walks from the listing with adapted lock, array and counted-pointer helpers credited below.
 // Adapted bodies: UnlinkLight from ShadowSceneNode_R5A4, array and pointer helpers from ShadowSceneNode_R5D (skyrim_decomp@2ad7c883, MIT declarations).
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock via BSShaderAccumulator_15215b0 (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
@@ -9,6 +9,18 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33 (NiPointer::NiPointer constructor).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:375 (NiPointer::NiPointer constructor).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 (NiPointer::~NiPointer destructor).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:134 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_5_f4_mbstarrayheap-bstarray.cpp:83 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_5_f4_mbstarrayheap-bstarray.cpp:90 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14041ab50.cpp:38 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:1149 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_9_o2.cpp:299 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ShadowSceneNode, RemoveLightAssociations, UnlinkLight, UnlinkChildLights, BSLight, BSShadowLight, BSShaderPropertyLightData, RemoveGeometryFromLights, BSPortalGraph, BSCullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLight, BSLensFlareSpriteRenderData, BSTArray, BSTArrayBase, BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiRefObject, NiAVObject, NiNode, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiRTTI, AsNode, AsGeometry, GetRTTI, FlushAlwaysRenderChildAdds, RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)

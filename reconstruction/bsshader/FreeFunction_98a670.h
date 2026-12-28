@@ -7,6 +7,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (resemblance only; NiPoint3::operator* written independently, not opened)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:71 (resemblance only; NiPoint3::Length written independently, not opened)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:15186 (resemblance only; NiPoint3::Length written independently, not opened)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:105 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // BSShadowLight, maskIndex, projectedBoundingBox, NiPoint3, NiBound, NiRect, NiLight, NiCamera, ShadowSceneNode, Renderer: CRASHLOGGER_PDB(59818@2026.10.24)
