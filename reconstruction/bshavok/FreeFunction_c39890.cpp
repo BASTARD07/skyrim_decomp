@@ -3,6 +3,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp:233
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
+// ComputeTensor_c39890: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the body
 // 0xc39890 ComputeTensor_c39890
 // CI hash: 0xc39890 ?ComputeTensor_c39890@@YAXAEBUFreeFunction_c38e60@@MMAEAUhkVector4@@PEAU2@@Z
 // Adapted bodies: ComputeTensor_c39890: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

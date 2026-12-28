@@ -3,6 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142510f30.cpp:1
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// BSCompressedNavmeshBounds::FromBSNavmeshBounds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
 // 0x11ecc00 BSCompressedNavmeshBounds::FromBSNavmeshBounds
 // CI hash: 0x11ecc00 ?FromBSNavmeshBounds@BSCompressedNavmeshBounds@@QEAAXAEBUBSNavmeshBounds@@@Z
 // Adapted bodies: BSCompressedNavmeshBounds::FromBSNavmeshBounds, from the sibling source above
