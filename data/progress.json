@@ -120023,7 +120023,8 @@
 {"id":"sse-steam-1-7-104-0x1215420","build_id":"sse-steam-1-7-104","rva":18961440,"size":200,"status":"matched","name":"MovementControllerNPC::Function1215420","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1215420.json","report":"reports/sse-steam-1-7-104/0x1215420.json"},
 {"id":"sse-steam-1-7-104-0x12154f0","build_id":"sse-steam-1-7-104","rva":18961648,"size":200,"status":"matched","name":"MovementControllerNPC::Function12154f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12154f0.json","report":"reports/sse-steam-1-7-104/0x12154f0.json"},
 {"id":"sse-steam-1-7-104-0x12155c0","build_id":"sse-steam-1-7-104","rva":18961856,"size":200,"status":"matched","name":"MovementControllerNPC::Function12155c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12155c0.json","report":"reports/sse-steam-1-7-104/0x12155c0.json"},
-{"id":"sse-steam-1-7-104-0x12f2510","build_id":"sse-steam-1-7-104","rva":19866896,"size":295,"status":"matched","name":"Function12f2510","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12f2510.json","report":"reports/sse-steam-1-7-104/0x12f2510.json"}
+{"id":"sse-steam-1-7-104-0x12f2510","build_id":"sse-steam-1-7-104","rva":19866896,"size":295,"status":"matched","name":"Function12f2510","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x12f2510.json","report":"reports/sse-steam-1-7-104/0x12f2510.json"},
+{"id":"sse-steam-1-7-104-0x143c6e0","build_id":"sse-steam-1-7-104","rva":21219040,"size":110,"status":"matched","name":"Function143c6e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x143c6e0.json","report":"reports/sse-steam-1-7-104/0x143c6e0.json"}
   ],
   "milestones": [
     {
@@ -120065,7 +120066,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T03:48:19Z",
+  "updated_at": "2026-12-28T03:53:57Z",
   "work_items": [
     {
       "id": "pin-target",
