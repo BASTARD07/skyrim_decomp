@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; AssignBones follows hkArray::assign of bshavok/hkReferencedObject_af3a50.h.
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSLookAtModifier: EXE_RTTI
-// BSLookAtModifierBoneData: OBSERVED STANDIN; the type table of the image names a type of this size so; that the arrays hold it is a guess
-// unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0, a_other, AssignBones, a_to, a_from: GUESS(low); members are named by their offset, which with the size is from the listing
+// BSLookAtModifierBoneData: OBSERVED STANDIN; as in bshavok/BSLookAtModifierBoneData_baffd0.h, from the type table of the image; guess: both arrays hold this type
+// unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); members are named by their offset, which with the size is from the listing
+// a_other, AssignBones, a_to, a_from, oldSize, newSize, assigned, source, data, from, added, lacking, surplus, rest, i: GUESS(low)
+// Adapted bodies: AssignBones, from hkArray::assign (reconstruction/bshavok/hkReferencedObject_af3a50.h, merged).
 #pragma once
 
 #include <cstddef>
