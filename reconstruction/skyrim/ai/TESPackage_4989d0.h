@@ -81,9 +81,8 @@ inline void ReadRecord(TESFile* a_file, Record& a_record)
     }
 }
 
-// Does the same for the record of a package target: a file of the other byte order may hold less data than the record,
-// and the default values of the rest have to come through the swap unchanged, so they are swapped before the read as well.
-// NOTE: original quirk: the defaults here are all zero, so the first swap changes nothing.
+// Does the same for the record of a package target. A subrecord that is too short leaves part of the record as it was;
+// turning it around first lets the second time undo it.
 template <class Record>
 inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
 {
@@ -216,8 +215,7 @@ struct PACK_DIALOGUE_DATA
 };
 static_assert(sizeof(PACK_DIALOGUE_DATA) == 0x18, "PACK_DIALOGUE_DATA size");
 
-// The data of each kind of package. Partial views: main's headers of these classes bring a base class of their own
-// and cannot stand beside the shared package header.
+// The data of each kind of package, with the constructor that the loader calls.
 class TESEscortPackageData : public TESPackageData
 {
 public:
