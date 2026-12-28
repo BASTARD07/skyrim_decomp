@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, Capsule, Cone: SYMBOLS(fo4-pdb)
 // Add, Dot, GetLast, UNIT_X: from skyrim/ai/SweptShape_56b580.h, labelled there
-// NiPoint3, BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim/ai/SweptShape_56b580.h, labelled there
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim/ai/SweptShape_56b580.h, labelled there
 // Shape, CalculateSupport, UpdateSimplex: from skyrim/ai/Sphere_56ba40.h and skyrim/ai/SweptShape_56b580.h, labelled there
 // a_shape1, a_shape2: GUESS(low)
 // Adapted bodies: none in this header.
