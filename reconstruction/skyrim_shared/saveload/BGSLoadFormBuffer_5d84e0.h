@@ -7,6 +7,7 @@
 // BGSLoadGameBuffer::buffer, unk10, unk18, unk1C, unk20, bufferPosition, GetVersion, LoadDataEndian, SaveDataEndian, a_data, a_size, formID, BGSLoadFormData::size, uncompressedSize, form, changeFlags, oldChangeFlags, version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged unit uses
 // SaveVariableSizedValue, aiVariableValue, SaveData, apData, auiSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SaveVariable in the merged skyrim_shared/saveload/BGSSaveGameBuffer.h
+// BGSLoadFormData::GetForm, BGSLoadFormData::GetReference: GUESS(low); the names of the merged unit skyrim_shared/saveload/BGSLoadFormData_637490.h
 // a_elemSize, a_flags: GUESS(low); the names of the merged unit skyrim_shared/saveload/BGSSaveGameBuffer_639f00.h
 // LoadValue, Function637e10, a_value, a_formID, a_swapSize, unkFlags, unk22: GUESS(low)
 #pragma once
@@ -15,6 +16,7 @@
 #include <cstdint>
 
 class TESForm;
+class TESObjectREFR;
 
 // A piece of a save file that is being read.
 class BGSLoadGameBuffer
@@ -48,6 +50,9 @@ class BGSLoadFormData
 {
 public:
     BGSLoadFormData();  // callee at 0x637370
+
+    TESForm*       GetForm();       // callee at 0x637490
+    TESObjectREFR* GetReference();  // callee at 0x6374d0
 
     std::uint32_t formID;            // 00
     std::uint32_t size;              // 04
