@@ -4,7 +4,13 @@
 // BSFaceGenNiNode, BSFaceGenAnimationData: EXE_RTTI
 // animationData, expressionKeyFrame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the animation data sits at 0x150 and its keyframe at 0x180 in this image
 // Function43a110, Function437370, KeyframeView43a110, Target43a110, values, count, unkPrefix, unk00, unk20, a_target, a_mode, a_unused, a_source, a_value: GUESS(low)
+// Group numbers refer to the first argument of Function438370.
+// frame0C0, frame140, unk0E0, unk160, a_index: GUESS(low)
+// Function439df0, ApplyGroup1Weight, kGroup1Count: GUESS(low)
+// Function43a060, ApplyGroup0Weight, kGroup0Count: GUESS(low)
 #pragma once
+
+#include "DynLike.h"
 
 #include <cstdint>
 
@@ -20,16 +26,20 @@ struct KeyframeView43a110
 class BSFaceGenAnimationData
 {
 public:
-    std::uint8_t       unkPrefix[0x180];     // 000
+    std::uint8_t       unkPrefix[0xC0];      // 000
+    KeyframeView43a110 frame0C0;             // 0C0
+    std::uint8_t       unk0E0[0x60];         // 0E0
+    KeyframeView43a110 frame140;             // 140
+    std::uint8_t       unk160[0x20];         // 160
     KeyframeView43a110 expressionKeyFrame;   // 180
 };
 
 // What the caller hands in: a source value and a target at 0x20.
 struct Target43a110
 {
-    void*         unk00;                // 00
+    TriShapeLike* unk00;                // 00
     std::uint8_t  unkPrefix[0x18];      // 08
-    void*         unk20;                // 20
+    DynLike*      unk20;                // 20
 };
 
 void Function437370(void* a_target, std::uint32_t a_mode, std::uint32_t a_unused, void* a_source, float a_value);
@@ -37,6 +47,14 @@ void Function437370(void* a_target, std::uint32_t a_mode, std::uint32_t a_unused
 class BSFaceGenNiNode
 {
 public:
+    static constexpr std::int32_t kGroup1Count = 17;
+    static constexpr std::int32_t kGroup0Count = 16;
+
+    void ApplyGroup1Weight(Target43a110* a_target, std::int32_t a_index);
+    void ApplyGroup0Weight(Target43a110* a_target, std::int32_t a_index);
+    void Function439df0(Target43a110* a_target);
+    void Function43a060(Target43a110* a_target);
+
     // Forwards the first keyframe weight to the next function when it lies in (0, 1].
     void Function43a110(Target43a110* a_target);
 
