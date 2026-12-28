@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
-// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2A4, TESFile::GetChunkSize, TESFile::ReadValue, SwapEndian, a_value, bits: GUESS(low)
+// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2A4, TESFile::GetChunkSize, TESFile::ReadValue, TESFile::ReadChunk, TESFile::ReadWords, a_words, a_count, SwapEndian, a_value, bits: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +33,8 @@ public:
     std::int32_t  GetCurrentSubRecordType();                    // callee at 0x1cdc10
     bool          SeekNextSubrecord();                          // callee at 0x1cdc60
     bool          ReadData(void* a_buf, std::uint32_t a_size);  // callee at 0x1cdd10
+    void          ReadChunk(void* a_buf);                       // callee at 0x1cdf30; reads the whole current subrecord
+    bool          ReadWords(std::uint32_t* a_words, std::uint32_t a_count);  // callee at 0x1d8e30; reads numbers and puts their bytes in the machine's order
 
     // Gives the number of bytes of the current subrecord.
     std::uint32_t GetChunkSize() const { return actualChunkSize; }
