@@ -7,8 +7,7 @@
 // ctrl, done, old, state, locked, unlocked, args, result, current, expected, stream, name, slot, backoff, a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
 // OpenStream: from bssystem/EntryDBBase_152e60.h
 // BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, Entry, EntryDBBase, CASCtrl, userData, data, rootLocation: from bssystem/EntryDBBase_20bd20.h
-// BSFixedString, value: from bscore/BSFixedString.h
-// TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
+// BSFixedString, value: from bscore/BSFixedString.h; TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
 #pragma once
 
