@@ -18,6 +18,7 @@
 // Function559a10, Function1ed110, Function1db770, ResolveEquipSlot1d7240, Function1d2270, Function1d89d0: GUESS(low); spelled as merged units of this project declare them
 // gWeaponFlagSetting, a_component, a_owner, a_form, a_index, a_file, a_set: GUESS(low)
 // a_slot, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of that source, signatures as read here
+// TESObjectWEAP::Function28b920: GUESS(low)
 // StoredFormID, ImpactEffectData, impactEffectData, effectShader, CopyFromTemplateWeapon, CopyTemplateComponents, LinkTemplate, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
 // BaseFormComponent: from reconstruction/declarations/BaseFormComponent.h, labelled there
 // TESForm, TESBoundObject, TESModel, TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/TESForm.h has no component bases, which this unit needs in order
@@ -356,6 +357,7 @@ public:
 
     void InitItemImpl() override;  // 13
 
+    void Function28b920();                                   // compared: 0x28b920
     void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // callee at 0x28b6c0
     void AttachImpactShader(TESEffectShader* a_shader);   // callee at 0x28c040
 

@@ -7,7 +7,7 @@
 // ReferenceEffectController, ReferenceEffectController::HandleEvent, ReferenceEffectController::GetElapsedTime, ReferenceEffectController::GetScale, ReferenceEffectController::SwitchAttachedRoot, ReferenceEffectController::GetSourcePosition, ReferenceEffectController::GetUseSourcePosition, ReferenceEffectController::GetNoInitialFlare, ReferenceEffectController::GetEffectPersists, ReferenceEffectController::GetGoryVisuals, ReferenceEffectController::RemoveHitEffect, ReferenceEffectController::GetTargetReference, ReferenceEffectController::GetHitEffectArt, ReferenceEffectController::GetHitEffectShader, ReferenceEffectController::GetManagerHandlesSaveLoad, ReferenceEffectController::GetAttachRoot, ReferenceEffectController::GetParticleAttachExtent, ReferenceEffectController::GetUseParticleAttachExtent, ReferenceEffectController::GetDoParticles, ReferenceEffectController::GetParticlesUseLocalSpace, ReferenceEffectController::GetUseRootWorldRotate, ReferenceEffectController::GetIsRootActor, ReferenceEffectController::GetClearWhenCellIsUnloaded, ReferenceEffectController::EffectShouldFaceTarget, ReferenceEffectController::GetFacingTarget, ReferenceEffectController::GetShaderUseParentCell, ReferenceEffectController::EffectAttachesToCamera, ReferenceEffectController::EffectRotatesWithCamera, ReferenceEffectController::GetAllowTargetRoot, ReferenceEffectController::IsReadyForAttach, ReferenceEffectController::SetWindPoint, ReferenceEffectController::GetWindPoint, ReferenceEffectController::GetAllowNo3D, ReferenceEffectController::SaveGame, ReferenceEffectController::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // OwnedController, OwnedController::OwnedController, OwnedCameraEffectController, OwnedCameraEffectController::OwnedCameraEffectController, pShader, pArt, spAttachRootOverride, hTarget, hFacingTarget, bInheritRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // controller, ModelReferenceEffect, SimpleAnimationGraphManagerHolder, animationGraphManager, loadingTask, hitEffectArtData, loadGameSubBuffer, artObject, cloneTask, artObject3D, ModelReferenceEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, some members as plain words
-// OwnedController::SetTarget, OwnedController::SetFacingTarget, a_target, a_inheritRotation, a_controller, a_size, a_facingTarget, unkD4, a_artObject, OwnedController::a_attachRoot: GUESS(low)
+// OwnedController::SetTarget, OwnedController::SetFacingTarget, a_target, a_inheritRotation, a_controller, a_size, a_facingTarget, unkD4, a_artObject, a_shader, OwnedController::a_attachRoot: GUESS(low)
 // Adapted bodies: the constructor of OwnedController follows the cited sibling's member order, checked against the pinned image listing; OwnedController::SetFacingTarget has the shape of the merged unit leaves/BSPointerHandleCtor_01 (0x5dc360)
 // MemoryManager: declared in the included header
 // ModelReferenceEffect::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -73,8 +73,12 @@ static_assert(sizeof(ReferenceEffectController) == 0x08, "ReferenceEffectControl
 class OwnedController : public ReferenceEffectController
 {
 public:
+    // Belongs to no reference and faces none.
+    OwnedController();
     // Keeps the art, where to attach it and the handles of the two references.
     OwnedController(TESObjectREFR* a_target, BGSArtObject* a_artObject, TESObjectREFR* a_facingTarget, NiAVObject* a_attachRoot);
+    // The same for a shader in place of the art.
+    OwnedController(TESObjectREFR* a_target, TESEffectShader* a_shader, TESObjectREFR* a_facingTarget, NiAVObject* a_attachRoot);
 
     TESObjectREFR* GetTargetReference() override;  // 0B
     BGSArtObject* GetHitEffectArt() override;  // 0C
@@ -101,6 +105,8 @@ static_assert(sizeof(OwnedController) == 0x30, "OwnedController size");
 class OwnedCameraEffectController : public OwnedController
 {
 public:
+    // Does not turn with the camera.
+    OwnedCameraEffectController();
     OwnedCameraEffectController(BGSArtObject* a_artObject, bool a_inheritRotation);  // callee at 0x5dc3b0
 
     bool bInheritRotation;  // 30
