@@ -6,7 +6,7 @@
 // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // WriteBuffer, BSStorage, BSMemStorage, buffer, bWriteToBuffer, start, end: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
-// WriteValue, a_context: GUESS(low)
+// a_context: GUESS(low)
 // sub_141233B70, Function148e6d0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 #include <cstdint>

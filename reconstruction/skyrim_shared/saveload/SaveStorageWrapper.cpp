@@ -92,90 +92,39 @@ std::uint32_t SaveStorageWrapper::Function2fec00(std::uint64_t a_size)
 
 bool SaveStorageWrapper::Function148e6d0(const BSScript::IVMSaveLoadInterface& a_context)
 {
-    {
-        std::uint8_t value = 0;
-        if (swapBytes) {
-            ByteOrder::Swap(value);
+    auto WriteValue = [&](auto a_value) -> std::uint32_t {
+        if (sizeof(a_value) > 1 && swapBytes) {
+            ByteOrder::Swap(a_value);
         }
         std::uint32_t status;
         if (bWriteToBuffer && buffer) {
-            status = Function2fec00(sizeof(value));
+            status = Function2fec00(sizeof(a_value));
             if (status == 0) {
                 WriteBuffer* const to = buffer;
-                std::memcpy(to->head, &value, sizeof(value));
-                to->head += sizeof(value);
+                std::memcpy(to->head, &a_value, sizeof(a_value));
+                to->head += sizeof(a_value);
             }
         } else {
-            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(value)), &value));
+            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(a_value)), &a_value));
         }
-        if (status != 0) {
-            return false;
-        }
+        return status;
+    };
+    if (WriteValue(static_cast<std::uint8_t>(0)) != 0) {
+        return false;
     }
     const BSFixedString& type = ClassTypeLeaf545380::QClassType();
     const BSScript::WritableStringTable& table = a_context.GetWritableStringTable();
     if (!table.WriteString(*this, type)) {
         return false;
     }
-    {
-        std::uint32_t value = 0;
-        if (swapBytes) {
-            ByteOrder::Swap(value);
-        }
-        std::uint32_t status;
-        if (bWriteToBuffer && buffer) {
-            status = Function2fec00(sizeof(value));
-            if (status == 0) {
-                WriteBuffer* const to = buffer;
-                std::memcpy(to->head, &value, sizeof(value));
-                to->head += sizeof(value);
-            }
-        } else {
-            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(value)), &value));
-        }
-        if (status != 0) {
-            return false;
-        }
+    if (WriteValue(static_cast<std::uint32_t>(0)) != 0) {
+        return false;
     }
-    {
-        std::uint32_t value = 0;
-        if (swapBytes) {
-            ByteOrder::Swap(value);
-        }
-        std::uint32_t status;
-        if (bWriteToBuffer && buffer) {
-            status = Function2fec00(sizeof(value));
-            if (status == 0) {
-                WriteBuffer* const to = buffer;
-                std::memcpy(to->head, &value, sizeof(value));
-                to->head += sizeof(value);
-            }
-        } else {
-            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(value)), &value));
-        }
-        if (status != 0) {
-            return false;
-        }
+    if (WriteValue(static_cast<std::uint32_t>(0)) != 0) {
+        return false;
     }
-    {
-        std::uint32_t value = 0;
-        if (swapBytes) {
-            ByteOrder::Swap(value);
-        }
-        std::uint32_t status;
-        if (bWriteToBuffer && buffer) {
-            status = Function2fec00(sizeof(value));
-            if (status == 0) {
-                WriteBuffer* const to = buffer;
-                std::memcpy(to->head, &value, sizeof(value));
-                to->head += sizeof(value);
-            }
-        } else {
-            status = static_cast<std::uint32_t>(Write(static_cast<int>(sizeof(value)), &value));
-        }
-        if (status != 0) {
-            return false;
-        }
+    if (WriteValue(static_cast<std::uint32_t>(0)) != 0) {
+        return false;
     }
     return true;
 }
