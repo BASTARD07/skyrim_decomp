@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSphereTriIntersector: EXE_RTTI
 // NiPoint3, NiTrigon, NiSphereBV, NiSqrDistance, Compute: from the included headers, labelled there
-// NiIntersector, Test, Find, Pseudodistance, ComputeContactInformation, maxTime, derivativeTimeStep, invDerivativeTimeStep, pseudodistanceThreshold, maxIterations, intersectionType, contactTime, contactPoint, contactNormal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiIntersector, IntersectionType, kInvalid, kEmpty, kContact, kOverlap, Test, Find, Pseudodistance, ComputeContactInformation, maxTime, derivativeTimeStep, invDerivativeTimeStep, pseudodistanceThreshold, maxIterations, intersectionType, contactTime, contactPoint, contactNormal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // sphere, triangle, invRadiusSqr, parameter0, parameter1: GUESS(low)
 #pragma once
 

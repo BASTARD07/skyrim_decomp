@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPerk, BGSPerk::InitializeData, BGSPerk::ClearData, BGSPerk::Load, BGSPerk::InitItemImpl, BGSPerk::data, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk, BGSPerk::ClearData, TESFullName, TESDescription, TESIcon, TESTexture, TESCondition, BSTArray, PerkData, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,16 +8,12 @@
 // BGSPerkEntry::Header::header: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, ::unk0C, BSTArrayBase, BSTArrayBase::size, ::unk04, BSTArray::clear: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Deallocate: GUESS(low); the helper at 0xce0ed0 frees the element block and zeroes data and capacity
-// Adapted bodies: none known. The origin check reports BSTArray::operator[] as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); that file was not opened while drafting and nothing was adapted from it.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_4_o2.cpp:563 resembles BSTArray::Elements (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14256bf20.cpp:19 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14013a5e0.cpp:372 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a26f60.cpp:122 resembles BSTArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "bscore/BSTArray_3ac6e0.h"
 
 class Actor;
 class BGSPerk;
@@ -129,50 +125,6 @@ public:
     Header header;  // 08
 };
 static_assert(sizeof(BGSPerkEntry) == 0x10, "BGSPerkEntry size");
-
-class BSTArrayHeapAllocator
-{
-public:
-    // Frees the element block and zeroes data and capacity.
-    void Deallocate();  // callee at 0xce0ed0
-
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
-
-class BSTArrayBase
-{
-public:
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-static_assert(sizeof(BSTArrayBase) == 0x8, "BSTArrayBase size");
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T* Elements() const { return static_cast<T*>(data); }
-
-    T*       begin() { return Elements(); }
-    T*       end() { return Elements() + size; }
-    const T* begin() const { return Elements(); }
-    const T* end() const { return Elements() + size; }
-
-    T& operator[](std::uint32_t a_index) { return Elements()[a_index]; }
-
-    // Frees the element block and empties the array; an array with no block is left alone.
-    void clear()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-static_assert(sizeof(BSTArray<BGSPerkEntry*>) == 0x18, "BSTArray size");
 
 class BGSPerk : public TESForm, public TESFullName, public TESDescription, public TESIcon
 {

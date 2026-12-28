@@ -1,10 +1,12 @@
 // Source exposure: mixed (community declarations through the included NiObject header; CrashLogger PDB names; the pinned image listing; the public New Vegas sibling decompilation).
-// Code origin: original reconstruction from the pinned image listing; the order of the steps follows the cited New Vegas sibling body.
+// Code origin: original reconstruction from the pinned image listing; the skeleton follows the cited New Vegas sibling body, with the call order taken from the pinned listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
-// NiControllerSequence, NiControllerSequence::Deactivate, NiControllerSequence::~NiControllerSequence, NiControllerSequence::GetRTTI, NiControllerSequence::CreateClone, NiControllerSequence::LoadBinary, NiControllerSequence::LinkObject, NiControllerSequence::RegisterStreamables, NiControllerSequence::SaveBinary, NiControllerSequence::IsEqual, NiControllerSequence::ProcessClone, NiControllerSequence::PostLinkObject, AnimState, kInactive, kAnimating, kEaseIn, kEaseOut, kTransSource, kTransDest, kMorphSource, InterpArrayItem, interpolator, interpCtlr, blendInterp, blendIdx, arraySize, interpArray, frequency, lastTime, weightedLastTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerSequence, NiControllerSequence::~NiControllerSequence, NiControllerSequence::GetRTTI, NiControllerSequence::CreateClone, NiControllerSequence::LoadBinary, NiControllerSequence::LinkObject, NiControllerSequence::RegisterStreamables, NiControllerSequence::SaveBinary, NiControllerSequence::IsEqual, NiControllerSequence::ProcessClone, NiControllerSequence::PostLinkObject, AnimState, kInactive, kAnimating, kEaseIn, kEaseOut, kTransSource, kTransDest, kMorphSource, InterpArrayItem, interpolator, interpCtlr, blendInterp, blendIdx, arraySize, interpArray, lastTime, weightedLastTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence::Deactivate: CRASHLOGGER_PDB(59818@2026.10.24)
 // StopTransSourceSequence, SetState, RemoveInterpInfo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiInterpolator, NiBlendInterpolator: EXE_RTTI
+// AddInterpInfo, kNoTime: GUESS(low); local names for the blend virtual and the no-time sentinel
 // frequency, beginKeyTime, endKeyTime, arrayGrowBy, unk10, unk19, unk28, unk58, unk7C, unk88: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

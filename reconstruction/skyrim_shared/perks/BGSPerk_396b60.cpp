@@ -11,7 +11,7 @@ void BGSPerk::ClearData()
 {
     auto& entries = perkEntries;
     if (entries.size) {
-        BGSPerkEntry** it = entries.Elements();
+        BGSPerkEntry** it = static_cast<BGSPerkEntry**>(entries.data);
         BGSPerkEntry** const end = it + entries.size;
         while (it != end) {
             BGSPerkEntry*& entry = *it;
@@ -22,7 +22,7 @@ void BGSPerk::ClearData()
         }
     }
     if (entries.data) {
-        entries.clear();
+        entries.Clear(true);
     }
     perkConditions.Clear();
 }

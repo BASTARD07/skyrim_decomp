@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:213
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:4009
 // 0xf57ed0 NiControllerSequence::Deactivate
-// Adapted bodies: NiControllerSequence::Deactivate is treated as adapted from the New Vegas sibling at the line above; the ordering of the calls is from the pinned listing.
+// Adapted bodies: NiControllerSequence::Deactivate follows the skeleton of the New Vegas sibling at the line above; the ordering of the calls is taken from the pinned listing.
 #include "NiControllerSequence_f57ed0.h"
 
 // A time that is not set yet.
