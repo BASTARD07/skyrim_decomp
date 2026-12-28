@@ -1,7 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, by way of the merged unit skyrim/ai/AIProcess_6ed650.h; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the request classes and the calls on them are declared as in the merged unit skyrim/ai/AIProcess_6ed650.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // MovementParameters: EXE_RTTI; its slots were read from its virtual table in the image
 // Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); after papyrus::Actor::PathToReference, the script function that is its only direct caller
 // Actor, SetPathfindingGoal, BuildRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

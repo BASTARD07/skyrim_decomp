@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, by way of the merged unit skyrim/ai/AIProcess_6ed650.h; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x6a9950 Actor::PathToReference
 // CI hash: 0x6a9950 ?PathToReference@Actor@@QEAAIPEAVTESObjectREFR@@M@Z

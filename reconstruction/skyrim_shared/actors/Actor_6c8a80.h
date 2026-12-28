@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; merged units, one of which has sibling exposure for TestBit).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: TestBit (header), momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, CC0-1.0
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit, a one-line bit test, as in the merged unit unmapped/support/Actor_6c8cc0.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor, PlayerCharacter, TESObjectWEAP, TESBoundObject, ActorProcess, CombatController: EXE_RTTI STANDIN; partial views, only what the code uses is declared
