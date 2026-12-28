@@ -4,8 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x58cfe0 Function58cfe0
 // Adapted bodies: Function58cfe0 follows Function58ce10 of unmapped/support/FreeFunction_58ce10.cpp (CC0-1.0).
-// Function58cfe0: GUESS(low)
-#include "FreeFunction_58ce10.h"
+#include "FreeFunction_58cfe0.h"
 
 // Collects the ready readers of g_sources_58ce10 that have either flag set, without repeating a content id, into a_out.
 void Function58cfe0(ReaderVec_58ce10& a_out)

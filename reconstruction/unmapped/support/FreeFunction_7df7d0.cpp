@@ -4,8 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x7df7d0 Function7df7d0
 // Adapted bodies: Function7df7d0 follows Function7de820 of unmapped/support/FreeFunction_7de820.cpp (CC0-1.0).
-// Function7df7d0, a_owner, a_collidable: GUESS(low)
-#include "FreeFunction_7de820.h"
+#include "FreeFunction_7df7d0.h"
 
 // Records a contact between a_owner and the reference of a_collidable, creating and processing an impact entry on first contact.
 void Function7df7d0(Owner_7de820* a_owner, const hkpCollidable_7de820* a_collidable)
