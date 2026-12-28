@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/PooledEntryDBBase_42d600.h and bssystem/EntryDBBase_bc8220.h, labelled there, also community headers, names of the 2013 linker map and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the included bssystem/PooledEntryDBBase_42d600.h and bssystem/EntryDBBase_bc8220.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ModelLoadArgs, unk00, unk08, name, value: GUESS(low) STANDIN; for a model unk00 and the first half of unk08 are the ArgsType of BSModelDB::DBTraits in bsmain/BSModelDB_fc86e0.h

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, labelled there, also community headers, names of the 2013 linker map and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the included bssystem/EntryDBBase_20bed0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TryExchange, T, a_target, a_value, a_previous, held, stored, PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT, NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, name, value, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex, ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low) STANDIN
@@ -18,7 +18,8 @@
 
 namespace BSResource
 {
-    // TryExchange for a new object the caller counts by hand. a_value is a reference because it is read again after the exchange.
+    // TryExchange for a new object that the caller holds as a plain pointer; the target takes a reference of its own.
+    // a_value is a reference like the one in bssystem/EntryDBBase_20bd20.h: both forms share the body at 0x151e20.
     template <class T>
     // noinline: own body at 0x151e20, compared by a merged unit; the image calls it out of line.
     __declspec(noinline) bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
@@ -157,7 +158,7 @@ namespace BSResource
     };
 
     template <class Traits>
-    void PooledEntryDBBase<Traits>::ProcessStatus(EntryT* a_entry)  // compared: 0x42d600, 0x42d8f0, 0x508550, 0x508860 and 0x514060
+    void PooledEntryDBBase<Traits>::ProcessStatus(EntryT* a_entry)  // compared through its instances, each named in the unit that instantiates it
     {
         std::uint32_t ctrl = a_entry->ctrl;
         bool          done = false;
