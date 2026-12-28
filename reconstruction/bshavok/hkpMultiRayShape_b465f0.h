@@ -25,7 +25,7 @@ struct Ray
 // An array of rays that starts empty.
 struct RayArray : hkArray<Ray>
 {
-    // The capacity of an array that has no storage of its own yet.
+    // Set in the same member as the capacity while the array has no storage of its own.
     static constexpr std::int32_t kNotOwned = static_cast<std::int32_t>(0x80000000);
 
     RayArray()

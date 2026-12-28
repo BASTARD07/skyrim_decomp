@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// VectorLanes, FirstLane, SumOfThree, SumOfFour, Dot3, Dot3InAllLanes, Dot4InAllLanes, InverseRoot, Normalized3, Normalized4, Length3, CrossProduct, a_value, a_left, a_right, a_number, a_vector, first, product, sum, pairs, isZero, guess, three, half, better, result, root: GUESS(low)
+// VectorLanes, FirstLane, SumOfThree, SumOfFour, Dot3, Dot3InAllLanes, Dot4InAllLanes, InverseRoot, SquareRoot, Normalized3, Normalized4, Length3, CrossProduct, a_value, a_left, a_right, a_number, a_vector, first, product, sum, pairs, isZero, guess, three, half, better, result, root: GUESS(low)
 #pragma once
 
 #include <intrin.h>
@@ -79,11 +79,17 @@ struct VectorLanes
         return _mm_mul_ps(a_vector, InverseRoot(Dot4InAllLanes(a_vector, a_vector)));  // multiplies all lanes at once
     }
 
+    // The square root of a number, in every lane.
+    static __m128 SquareRoot(const __m128& a_number)
+    {
+        const __m128 root = _mm_sqrt_ss(a_number);  // only the first lane is computed
+        return _mm_shuffle_ps(root, root, 0);  // the first lane everywhere
+    }
+
     // The length of a vector, by its first three lanes.
     static float Length3(const __m128& a_vector)
     {
-        const __m128 root = _mm_sqrt_ss(Dot3InAllLanes(a_vector, a_vector));  // only the first lane is computed
-        return FirstLane(_mm_shuffle_ps(root, root, 0));  // a number is kept in all four lanes
+        return FirstLane(SquareRoot(Dot3InAllLanes(a_vector, a_vector)));
     }
 
     // The cross product of the first three lanes.

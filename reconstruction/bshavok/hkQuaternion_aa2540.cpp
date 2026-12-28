@@ -12,7 +12,8 @@
 
 #include <cmath>
 
-// The turn that takes one direction a part of the way to another one. Both have length one.
+// A turn from one direction towards another one: the whole way for a part of one, none for a part of zero. In between it is not exactly that part of the angle,
+// because the turn is worked out from the mixture of the two directions as if the mixture had length one. Both directions have length one.
 void hkQuaternion::SetPartOfTurn(float a_part, const hkVector4& a_from, const hkVector4& a_to)
 {
     const float cosine = VectorLanes::Dot3(a_to.quad, a_from.quad);
