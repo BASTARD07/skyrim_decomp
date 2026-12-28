@@ -45,7 +45,7 @@ struct Items13e7cb0
 static_assert(offsetof(Items13e7cb0, size) == 0x18, "Items13e7cb0 size");
 static_assert(offsetof(Items13e7cb0, local) == 0x20, "Items13e7cb0 local");
 
-// noinline: the target calls this instance out of line
+// noinline: own body at 0x1405dc0, for records of 0x48 bytes; the image calls it out of line
 template <>
 void std::vector<Text13e7cb0>::reserve(std::size_t);  // callee at 0x1405dc0, declared only
 

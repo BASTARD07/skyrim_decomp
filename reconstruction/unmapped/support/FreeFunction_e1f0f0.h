@@ -38,6 +38,7 @@ struct ResourceHandle_e1f0f0
 };
 static_assert(sizeof(ResourceHandle_e1f0f0) == 0x10, "ResourceHandle_e1f0f0 size");
 
+// The table books its memory under the statistics id 2.
 using ResourceMap_e1f0f0 = GHash<std::uint32_t, ResourceHandle_e1f0f0, GFixedSizeHash<std::uint32_t>, GlobalHashAllocator<2>>;
 static_assert(sizeof(ResourceMap_e1f0f0) == 0x8, "ResourceMap_e1f0f0 size");
 

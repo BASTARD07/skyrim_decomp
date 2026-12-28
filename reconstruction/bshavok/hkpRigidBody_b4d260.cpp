@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; all also through bshavok/VelocityOperation_b5c280.h).
-// Code origin: original reconstruction from the pinned image listing; the same shape as hkpRigidBody_b4cff0.cpp.
+// Code origin: the body follows setLinearVelocityAsCriticalOperation of bshavok/hkpRigidBody_b4cff0.cpp; the rest from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xb4d260 hkpRigidBody_b4d260::applyAngularImpulseAsCriticalOperation
