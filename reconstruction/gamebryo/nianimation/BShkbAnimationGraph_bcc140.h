@@ -11,7 +11,7 @@
 // hkaSkeleton, hkaSkeleton::name, parentIndices, floatSlots: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BShkNonTransformController, pSkeleton, pRoot, uiFloatSlots, ConstructionInfo, pName, arName, Params, ParseName, Init, apParams, apRoot, uiSource, spTarget, apController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NonTransControllerTargetFinder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the constructor is not there and comes from the listing
-// a_skeleton, a_root: GUESS(low)
+// a_skeleton, a_root, a_output: GUESS(low)
 // cinfo, Unk_01, Unk_02: GUESS(low)
 // BSIntrusiveRefCounted, ForEachResult, hkRefPtr: from the included headers, labelled there
 #pragma once
@@ -83,7 +83,7 @@ public:
 
     virtual ~BShkNonTransformController();                                // 00
     virtual void Unk_01();                                         // 01
-    virtual void Unk_02();                                         // 02
+    virtual void Unk_02(hkbGeneratorOutput* a_output);             // 02; the parameter from the call in 0xbcbf70
     virtual void Init(const char* apParams, BSFadeNode* apRoot);  // 03
 
     std::uint32_t uiSource;  // 08; the index of the float slot
