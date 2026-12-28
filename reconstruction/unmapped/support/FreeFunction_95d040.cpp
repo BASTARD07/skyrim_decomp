@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through FreeFunction_95d040.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through FreeFunction_95d040.h, community declarations and, through the included bsmain/Main_65b380.h, a sibling body named there).
 // Code origin: original reconstruction from the pinned image listing; the box is filled like in unmapped/support/FreeFunction_95da80.cpp (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -10,7 +10,7 @@
 // Writes the preference settings and thanks for the purchase, unless a box is up.
 void ShowPurchasedContent_95d040()
 {
-    g_saveDownloads20bb288 = true;
+    g_unk20bb288 = true;
     WritePrefSettingsTo_95d040(CreateINIPrefSettingCollection(), CreateINIPrefSettingCollection()->GetFileName());
     if (!g_messageBox3258210) {
         g_messageBox3258210 = new MessageBoxData_5b5470();

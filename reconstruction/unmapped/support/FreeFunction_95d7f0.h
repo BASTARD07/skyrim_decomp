@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // DLCPurchased, OpenVisitCreationClubCallback, BNetUnavailable, OpenMarketplaceCallback: EXE_RTTI
 // ShowCannotChangeLoadOrder_95d7f0, ShowVisitCreationClub_95d310, g_messageBox3258210, g_messageBox3258218, g_button20abc90, g_button20abca8: GUESS(low)
+// MessageBoxData_5b5470, MessageCallback_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
 #pragma once
 
 #include "FreeFunction_95da80.h"

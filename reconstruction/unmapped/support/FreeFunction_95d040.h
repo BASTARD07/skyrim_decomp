@@ -1,8 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included headers, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and, through bsmain/Main_65b380.h, the public Fallout 4 sibling decompilation; all labelled in the included headers).
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the included headers, which carry their own labels and licence lines.
 // SPDX-License-Identifier: CC0-1.0
 // DLCPurchased, PurchasedDLCDialogCallback: EXE_RTTI
-// ShowPurchasedContent_95d040, WritePrefSettingsTo_95d040, g_messageBox3258210, g_saveDownloads20bb288, a_collection, a_path: GUESS(low)
+// ShowPurchasedContent_95d040, WritePrefSettingsTo_95d040, g_messageBox3258210, g_unk20bb288, a_collection, a_path: GUESS(low)
+// MessageBoxData_5b5470, MessageCallback_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
+// INIPrefSettingCollection, OpenHandle, WriteAllSettings, CloseHandle, subKey, GetFileName, CreateINIPrefSettingCollection: from bsmain/INIPrefSettingCollection_cede70.h and bsmain/Main_65b380.h, labelled there
+// strcpy_s: the runtime library function the image imports
 #pragma once
 
 #include <cstring>
@@ -22,7 +25,7 @@ struct PurchasedDLCDialogCallback : public MessageCallback_5b5470
 }  // namespace DLCPurchased
 
 // Set before the preference file is written.
-extern bool g_saveDownloads20bb288;  // 0x20bb288
+extern bool g_unk20bb288;  // 0x20bb288
 
 // Names the file of a collection, unless the caller passes the collection's own name, and writes the settings to it.
 inline void WritePrefSettingsTo_95d040(INIPrefSettingCollection* a_collection, const char* a_path)

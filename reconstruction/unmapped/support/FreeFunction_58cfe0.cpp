@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included unmapped/support/FreeFunction_58ce10.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x58cfe0 Function58cfe0
 // Adapted bodies: Function58cfe0 follows Function58ce10 of unmapped/support/FreeFunction_58ce10.cpp (CC0-1.0).
 // Function58cfe0: GUESS(low)
