@@ -47,6 +47,7 @@
 // TESForm::IsWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::AsReference1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::AsReference2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESForm::GetRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetTextForParsedSubTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::Copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -142,6 +143,8 @@ public:
     virtual void SetFormID(FormID a_id, bool a_updateFile);  // 38
     virtual const char* GetObjectTypeName() const;  // 39
     virtual bool QAvailableInGame() const;  // 3A
+
+    bool IsPersistent() const;  // callee at 0x2e4ac0
 
     // Members from the pinned public TESForm declaration; types are represented locally.
     void* sourceFiles;
