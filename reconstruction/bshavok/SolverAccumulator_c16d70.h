@@ -8,6 +8,7 @@
 // SolverAccumulator, RotationAxes, StepSums: STANDIN GUESS(low); the record VelocityExport_10d9270.h knows by its rotation, here with what the solver keeps in the same place
 // linearVelocity, angularVelocity, weight, axes, sums, linear, angular, rotation, unk70, columnX, columnY, columnZ, GetColumn, storage: GUESS(low)
 // AccumulatorType, kMoving, kKeyframed, kWeightless, kEnd, StoredAccumulatorType: GUESS(low)
+// g_zero19ba670: GUESS(low) STANDIN; a constant in the image, named by address
 // SolverReal, SolverVector, SolverMask, MakeVector, AndNot, Select, a_lanes, a_value, a_left, a_right, a_scale, a_vector, a_from, a_mask: GUESS(low)
 #pragma once
 
@@ -30,7 +31,7 @@ struct SolverReal
     SolverReal(const SolverReal& a_from) : quad(a_from.quad) {}
     explicit SolverReal(float a_value) : quad(_mm_set1_ps(a_value)) {}  // the number in all lanes
 
-    // Repeats the first lane.
+    // Repeats the first lane, whatever the others hold.
     explicit SolverReal(const __m128& a_lanes) : quad(_mm_shuffle_ps(a_lanes, a_lanes, _MM_SHUFFLE(0, 0, 0, 0))) {}  // lane 0 in all lanes
 
     void Load(const float* a_value) { quad = _mm_set1_ps(*a_value); }  // the number in all lanes
@@ -56,10 +57,11 @@ struct SolverVector
     }
 
     SolverReal GetX() const { return SolverReal(quad); }
-    SolverReal GetY() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(1, 1, 1, 1))); }  // moves lane 1 first
-    SolverReal GetZ() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(2, 2, 2, 2))); }  // moves lane 2 first
-    SolverReal GetW() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(3, 3, 3, 3))); }  // moves lane 3 first
+    SolverReal GetY() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(1, 1, 1, 1))); }  // y in every lane
+    SolverReal GetZ() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(2, 2, 2, 2))); }  // z in every lane
+    SolverReal GetW() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(3, 3, 3, 3))); }  // w in every lane
 
+    void Store(SolverVector* a_to) const { a_to->quad = quad; }
     void SetZero() { quad = _mm_setzero_ps(); }  // all four lanes
     void Add(const SolverVector& a_right) { quad = _mm_add_ps(quad, a_right.quad); }  // four lanes at once
     void Sub(const SolverVector& a_right) { quad = _mm_sub_ps(quad, a_right.quad); }  // four lanes at once
@@ -68,6 +70,9 @@ struct SolverVector
 
     __m128 quad;  // 00
 };
+
+// data at 0x19ba670, four zeros; g_zeroVector of CinfoTransform.h with the type used here
+extern const SolverVector g_zero19ba670;
 
 inline SolverVector MakeVector(const __m128& a_lanes)
 {
