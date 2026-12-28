@@ -4,8 +4,9 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESPackage, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::SaveGame, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESPackage::Function498630: GUESS(low)
-// packageType, unknown25, packageData, unknown38, TESDialoguePackageData, TESDialoguePackageData::unknown00, TESDialoguePackageData::field08, TESDialoguePackageData::unknown0C, MemoryManager, MemoryManager::unknown00, MemoryManager::state, g_memoryManager, EnsureInit, Allocate: GUESS(low)
+// TESPackage::Function498630, TESPackage::Function498450: GUESS(low)
+// TESDialoguePackageData, TESDialoguePackageData::unknown00, TESDialoguePackageData::field08, TESDialoguePackageData::unknown0C: GUESS(low)
+// packageType, unknown25, packageData, unknown38, unknown20, unknown50, idleCollection, MemoryManager, MemoryManager::unknown00, MemoryManager::state, g_memoryManager, EnsureInit, Allocate: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -13,6 +14,8 @@
 #include "declarations/TESForm.h"
 
 class Actor;
+class TESDialoguePackageData;
+class BGSIdleCollection;
 
 struct MemoryManager
 {
@@ -27,6 +30,7 @@ void* Allocate(MemoryManager* a_manager, std::uint32_t a_size, std::uint32_t a_a
 class TESDialoguePackageData
 {
 public:
+    // Allocates the dialogue package data through the game memory manager.
     static void* operator new(std::size_t a_size)
     {
         if (g_memoryManager.state != 2) {
@@ -62,11 +66,14 @@ public:
     virtual bool IsTargetAtLocation(Actor* a_actor, std::int32_t a_arg2);  // 3E
     virtual bool IsPackageOwner(Actor* a_actor);  // 3F
     void Function498630(float a_value);  // compared: 0x498630
+    void Function498450(BaseFormComponent* a_rhs);  // compared: 0x498450
 
-        std::uint8_t unknown20[0x04];  // 20
-    std::uint8_t packageType;        // 24
-    std::uint8_t unknown25[0x0B];    // 25
+    std::uint8_t unknown20[0x04];  // 20
+    std::uint8_t packageType;      // 24
+    std::uint8_t unknown25[0x0B];  // 25
     TESDialoguePackageData* packageData;  // 30
-    std::uint8_t unknown38[0xA8];    // 38
+    std::uint8_t unknown38[0x10];  // 38
+    BGSIdleCollection* idleCollection;  // 48
+    std::uint8_t unknown50[0x90];  // 50
 };
 static_assert(sizeof(TESPackage) == 0xE0, "TESPackage size");
