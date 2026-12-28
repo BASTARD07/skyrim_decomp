@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140 (NotifyAnimationGraph and the project data; names only)
 // BShkbAnimationGraph, characterInstance, boneNodes, fadeControllers, rootNode, BSFadeNode, hkbCharacter, setup, hkbCharacterSetup, hkRefPtr, _ptr, Actor, hkbGeneratorOutput, hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BShkNonTransformController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// UpdateControllerTargetsbcc140, a_other, targetsDirty, nearbyCharactersSize, nearbyCharactersCapacity, unk24, unk9E, kMemoryContext3A, GetVariableNamesbcfa30, variableIndices, a_names, GetSharedNamebd2ff0: GUESS(low)
+// UpdateControllerTargetsbcc140, UpdateControllersbcbf70, a_output, a_other, targetsDirty, nearbyCharactersSize, nearbyCharactersCapacity, unk24, unk9E, kMemoryContext3A, GetVariableNamesbcfa30, variableIndices, a_names, GetSharedNamebd2ff0: GUESS(low)
 // hkbCharacter::nearbyCharacters, hkbCharacter::currentLOD, hkbCharacter::numTracksInLOD, hkbCharacter::name, hkbCharacter::ragdollDriver, hkbCharacter::characterControllerDriver, hkbCharacter::footIkDriver, hkbCharacter::handIkDriver, hkbCharacter::setup, hkbCharacter::behaviorGraph, hkbCharacter::projectData, hkbCharacter::animationBindingSet, hkbCharacter::raycastInterface, hkbCharacter::world, hkbCharacter::eventQueue, hkbCharacter::worldFromModel, hkbCharacter::poseLocal, hkbCharacter::numPoseLocal, hkbCharacter::deleteWorldFromModel, hkbCharacter::deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); pointers to types not used here are kept bare
 // BSIRagdollDriver, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
 // projectDBData, holder, generatorOutputs, interpolationAmounts, physicsWorld, BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -131,6 +131,7 @@ public:
     static constexpr std::uint32_t kMemoryContext3A = 0x3A;
 
     void UpdateControllerTargetsbcc140();                                     // compared: 0xbcc140
+    void UpdateControllersbcbf70(hkbGeneratorOutput* a_output);               // compared: 0xbcbf70
     bool NotifyAnimationGraph(const BSFixedString& arRequest);                // compared: 0xbcf690
     void GetVariableNamesbcfa30(BSScrapArray<BSFixedString>& a_names) const;  // compared: 0xbcfa30
     // guess: a name every graph shares; the callee returns the address of a global.
