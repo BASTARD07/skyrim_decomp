@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESPackage::CopyAllFlags.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// a_source: GUESS(low)
 // 0x496fb0 TESPackage::CopyAllFlags
 // CI hash: 0x496fb0 ?CopyAllFlags@TESPackage@@QEAAXAEBV1@@Z
 // TESPackage::CopyAllFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged skyrim/ai/TESPackage_680db0.h, body adapted from the file named below

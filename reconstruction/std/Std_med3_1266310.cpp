@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis
-// Template from the compiler's standard headers; the source is our own instantiation.
+// Template from the C++ standard headers; the source is our own instantiation.
 // Code origin: original; explicit instantiation of standard templates, compared members listed below
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
