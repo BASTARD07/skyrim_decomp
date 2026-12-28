@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_9_f4.cpp:325 resembles TESPackage::Load (read after drafting, to compare which cases clear the data pointer; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0)
 #include "TESPackage_4989d0.h"
 
@@ -87,6 +88,8 @@ bool TESPackage::Load(TESFile* a_file)
         case kPKW3: {
             PACK_USE_WEAPON_DATA_PKW3 record = {};
             ReadRecord(a_file, record);
+            // NOTE: original clears the pointer between the two steps for the other kinds of data, but not here and not for a
+            // patrol. The loader of Fallout 4 makes the same difference (the f4_decomp source named above).
             delete data;
             data = new TESUseWeaponPackageData(record);
             break;

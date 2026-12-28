@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_9_f4.cpp:325 resembles TESPackage::Load (read after drafting, to compare which cases clear the data pointer; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: TESPackage::Load, its list of subrecords with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6999 (CC0-1.0); SetPackageSchedule, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:195 (CC0-1.0). The name TESPackage::Load is the one that TESPackage_680db0.h labels
 // TESDialoguePackageData, TESEscortPackageData, TESFollowPackageData, TESPatrolPackageData, TESUseWeaponPackageData, pTargetLocation, useWeaponData, Endian: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESCustomPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -81,8 +82,9 @@ inline void ReadRecord(TESFile* a_file, Record& a_record)
     }
 }
 
-// Does the same for the record of a package target. A subrecord that is too short leaves part of the record as it was;
-// turning it around first lets the second time undo it.
+// Does the same for the record of a package target.
+// NOTE: original turns the record around once more, before the read, when the subrecord is too short to fill it. The part
+// that the read leaves as it was then keeps its byte order.
 template <class Record>
 inline void ReadTargetRecord(TESFile* a_file, Record& a_record)
 {
