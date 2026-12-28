@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; bshavok/VectorLanes_aa2540.h, labelled there; through hkQuaternion_ad7100.h and hkpCdBody_b3fce0.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xaa4ee0 hkQuaternion::Interpolate
@@ -9,6 +9,8 @@
 // VectorLanes, FirstLane, Dot4InAllLanes, Normalized4: from bshavok/VectorLanes_aa2540.h, labelled there
 #include "hkQuaternion_aa4ee0.h"
 #include "VectorLanes_aa2540.h"
+
+#include <cmath>
 
 // Goes from one rotation to another along the shorter way, with a steady speed.
 void hkQuaternion::Interpolate(const hkQuaternion& a_start, const hkQuaternion& a_end, float a_part)

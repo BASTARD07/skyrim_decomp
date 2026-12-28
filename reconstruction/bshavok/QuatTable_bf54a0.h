@@ -1,21 +1,17 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through leaves/VectorTransforms.h, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through leaves/VectorTransforms.h and bshavok/hkVector4_1081450.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0, ComputeQuat, FindClosest, Normalize, bones, a_pose, a_outQuat, a_outError, Functionaa4730, a_rotation, a_basis, a_quat, quat, unk10, unk00, unk08, unk0C, data, count, sub: GUESS(low)
-// hkVector4, quad, hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QuatEntry_bf54a0, SubNorm_bf54a0, QuatTable_bf54a0, ComputeQuat, FindClosest, Normalize, bones, a_pose, a_input, a_outQuat, a_outError, Functionaa4730, a_rotation, a_basis, a_quat, quat, unk10, unk00, unk08, unk0C, data, count, sub: GUESS(low)
+// hkQsTransform, translation, rotation, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TransformData, TransformData::Basis, x, y, z: from leaves/VectorTransforms.h, labelled there
+// hkVector4, quad: from bshavok/hkVector4_1081450.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
 
 #include "../leaves/VectorTransforms.h"
-
-// Four floats in one register, copied as one plain value. The merged views of hkVector4 copy with functions of their own or hold four single floats.
-struct hkVector4
-{
-    __m128 quad; // 00
-};
+#include "hkVector4_1081450.h"
 
 // The place, the rotation and the scale of a bone.
 struct hkQsTransform
@@ -43,7 +39,7 @@ class QuatTable_bf54a0
 {
 public:
     void         ComputeQuat(const hkQsTransform* a_pose, __m128* a_outQuat);
-    std::int32_t FindClosest(const hkQsTransform* a_pose, float* a_outError);
+    std::int32_t FindClosest(const void* a_input, float* a_outError);
 
     QuatEntry_bf54a0* data;  // 00
     std::int32_t      count; // 08

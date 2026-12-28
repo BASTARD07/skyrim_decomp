@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the order of the steps in InverseRoot was found by testing several wordings.
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // VectorLanes, FirstLane, SumOfThree, SumOfFour, Dot3, Dot3InAllLanes, Dot4InAllLanes, InverseRoot, Normalized3, Normalized4, Length3, CrossProduct, a_value, a_left, a_right, a_number, a_vector, first, product, sum, pairs, isZero, guess, three, half, better, result, root: GUESS(low)
 #pragma once

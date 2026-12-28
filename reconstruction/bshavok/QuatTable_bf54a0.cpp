@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; bshavok/VectorLanes_aa2540.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
 // 0xbf54a0 QuatTable_bf54a0::FindClosest
 // 0xbf57d0 QuatTable_bf54a0::ComputeQuat
-// CI hash: 0xbf54a0 ?FindClosest@QuatTable_bf54a0@@QEAAHPEBUhkQsTransform@@PEAM@Z
+// CI hash: 0xbf54a0 ?FindClosest@QuatTable_bf54a0@@QEAAHPEBXPEAM@Z
 // CI hash: 0xbf57d0 ?ComputeQuat@QuatTable_bf54a0@@QEAAXPEBUhkQsTransform@@PEAT__m128@@@Z
 // Adapted bodies: none
 // first, second, third, along, across, normal, axes, query, bestIndex, i, prod, shuf1, sum1, shuf2, dotVec, dot, err: GUESS(low)
@@ -15,10 +15,10 @@
 #include <cmath>
 
 // Finds the table entry with the largest absolute quaternion dot product and returns its index.
-std::int32_t QuatTable_bf54a0::FindClosest(const hkQsTransform* a_pose, float* a_outError)
+std::int32_t QuatTable_bf54a0::FindClosest(const void* a_input, float* a_outError)
 {
     __m128 query;
-    ComputeQuat(a_pose, &query);
+    ComputeQuat(static_cast<const hkQsTransform*>(a_input), &query);
     sub.Normalize(&query);
 
     std::int32_t bestIndex = -1;
