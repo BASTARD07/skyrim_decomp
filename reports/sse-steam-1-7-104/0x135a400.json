@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,23 +26,32 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6025efb94ae63522ba4141eeaa266c3881921e042bc8f380d437a7ed2213a5f6",
+        "object_sha256": "59da234658a03e7ad9b96a097aa5fd43e49ca349fbc5f255c8237efa9e282244",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/leaves/GuardedDestroyCallbacks.h",
           "reconstruction/leaves/RecordUpdates.h",
           "reconstruction/unmapped/support/Callback.h",
+          "reconstruction/unmapped/support/CatalogEntryHead.h",
           "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+          "reconstruction/unmapped/support/FixedString_1349f30.h",
           "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
+          "reconstruction/unmapped/support/FreeFunction_13ff370.h",
+          "reconstruction/unmapped/support/FreeFunction_13ff420.h",
           "reconstruction/unmapped/support/FreeFunction_13ff560.h",
           "reconstruction/unmapped/support/FreeFunction_13ff6b0.h",
           "reconstruction/unmapped/support/FreeFunction_13ff800.h",
           "reconstruction/unmapped/support/FreeFunction_13ffb50.h",
+          "reconstruction/unmapped/support/FreeFunction_1400a60.h",
+          "reconstruction/unmapped/support/FreeFunction_1401fe0.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+          "reconstruction/unmapped/support/FreeFunction_144b3e0.h",
           "reconstruction/unmapped/support/GetCuratedListRequest_135a400.cpp",
           "reconstruction/unmapped/support/GetCuratedListRequest_135a400.h",
           "reconstruction/unmapped/support/JsonText.h",
           "reconstruction/unmapped/support/Obj13e0e90.h",
+          "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+          "reconstruction/unmapped/support/RecordText1364860.h",
           "reconstruction/unmapped/support/ReplyRequest.h",
           "reconstruction/unmapped/support/ServiceRequest.h",
           "reconstruction/unmapped/support/StdAllocator.h",
@@ -54,18 +63,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c44fdc00be55325ae90aa716dce37f93e51a3ba8",
+    "base_sha": "ec216bcc9f5253487629ef70741625299f202837",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "528a5275246aa175d830e1e386b9aa23f78f8d51",
+    "head_sha": "70197e04d7713774b65787e7718013acb5ccd599",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +87,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52117162499,
+    "run_id": 52248862165,
     "rva": "0x135a400",
     "schema": 2,
-    "source_sha256": "b0d27fac3c92f609085527f4d46776049485a7c251cf9a6f3ed7ab0635d8c0f1",
+    "source_sha256": "6d78cb71d585c9859d6fbec863bc8b5bf45765bc7f4204f798293efed8c9155e",
     "status": "pass",
     "symbols": [
       "?Read@GetCuratedListRequest_135a400@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z"
@@ -110,14 +119,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ee1577b23013637a21471194a4c1afdb654e1f1d1e01a08bb050203bb6653848",
           "code_sections": 2,
-          "object_sha256": "6025efb94ae63522ba4141eeaa266c3881921e042bc8f380d437a7ed2213a5f6"
+          "object_sha256": "59da234658a03e7ad9b96a097aa5fd43e49ca349fbc5f255c8237efa9e282244"
         },
         "comparator": {
           "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
@@ -205,7 +214,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/GetCuratedListRequest_135a400.cpp",
-          "source_revision": "b0d27fac3c92f609085527f4d46776049485a7c251cf9a6f3ed7ab0635d8c0f1"
+          "source_revision": "6d78cb71d585c9859d6fbec863bc8b5bf45765bc7f4204f798293efed8c9155e"
         },
         "symbol_map_sha256": "28fb8a2fb26258f0120cfba2045aec1f68c9156d699dc77a73628104be156173",
         "target": {
@@ -218,23 +227,32 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/GetCuratedListRequest_135a400.cpp",
-    "digest": "b0d27fac3c92f609085527f4d46776049485a7c251cf9a6f3ed7ab0635d8c0f1",
+    "digest": "6d78cb71d585c9859d6fbec863bc8b5bf45765bc7f4204f798293efed8c9155e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/leaves/GuardedDestroyCallbacks.h",
       "reconstruction/leaves/RecordUpdates.h",
       "reconstruction/unmapped/support/Callback.h",
+      "reconstruction/unmapped/support/CatalogEntryHead.h",
       "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+      "reconstruction/unmapped/support/FixedString_1349f30.h",
       "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
+      "reconstruction/unmapped/support/FreeFunction_13ff370.h",
+      "reconstruction/unmapped/support/FreeFunction_13ff420.h",
       "reconstruction/unmapped/support/FreeFunction_13ff560.h",
       "reconstruction/unmapped/support/FreeFunction_13ff6b0.h",
       "reconstruction/unmapped/support/FreeFunction_13ff800.h",
       "reconstruction/unmapped/support/FreeFunction_13ffb50.h",
+      "reconstruction/unmapped/support/FreeFunction_1400a60.h",
+      "reconstruction/unmapped/support/FreeFunction_1401fe0.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+      "reconstruction/unmapped/support/FreeFunction_144b3e0.h",
       "reconstruction/unmapped/support/GetCuratedListRequest_135a400.cpp",
       "reconstruction/unmapped/support/GetCuratedListRequest_135a400.h",
       "reconstruction/unmapped/support/JsonText.h",
       "reconstruction/unmapped/support/Obj13e0e90.h",
+      "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+      "reconstruction/unmapped/support/RecordText1364860.h",
       "reconstruction/unmapped/support/ReplyRequest.h",
       "reconstruction/unmapped/support/ServiceRequest.h",
       "reconstruction/unmapped/support/StdAllocator.h",
