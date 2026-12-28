@@ -81,8 +81,10 @@ bool TESObjectCONT::Load(TESFile* a_mod)
         case kCNTO:
         case kCOED:
         {
-            // The reader of the container, written out here as in the merged BGSConstructibleObject::Load: it takes these three
-            // records and looks itself which one it has: the number of items, one item, or the owner data of the item read last.
+            // NOTE: original asks for the record type a second time here.
+            // guess: the container has a reader of its own, which is handed these three records and looks itself which one it has:
+            // the number of items, one item, or the owner data of the item read last. The merged BGSConstructibleObject::Load
+            // has the same code.
             AutoMemContext containerContext(kContainerMemoryContext);
             switch (a_mod->GetCurrentSubRecordType()) {
             case kCOCT:

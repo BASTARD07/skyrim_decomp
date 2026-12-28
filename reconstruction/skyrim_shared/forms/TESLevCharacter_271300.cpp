@@ -76,8 +76,10 @@ bool TESLevCharacter::Load(TESFile* a_mod)
         case kLLCT:
         case kLVLO:
         case kCOED:
-            // The reader of the leveled list, written out here as in the merged TESLevSpell::Load: it takes these three records
-            // and looks itself which one it has: the number of entries, one entry, or the owner data of the entry read last.
+            // NOTE: original asks for the record type a second time here.
+            // guess: the leveled list has a reader of its own, which is handed these three records and looks itself which one it
+            // has: the number of entries, one entry, or the owner data of the entry read last. The merged TESLevSpell::Load
+            // has the same code.
             switch (a_mod->GetCurrentSubRecordType()) {
             case kLLCT:
             {
