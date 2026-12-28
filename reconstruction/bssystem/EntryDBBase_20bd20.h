@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and one community source file; names of the 2013 linker map; CrashLogger PDB names, none taken; the pinned image listing).
+// Source exposure: mixed (community headers and one community source file; names of the 2013 linker map; CrashLogger PDB names, none taken; run-time type information; the pinned image listing; Fallout 4 sibling bodies seen only as scan results).
 // Code origin: original reconstruction from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need; two bodies are adapted, see Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,6 +8,13 @@
 // name, ctrl, userData, next, stream, data: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // REntryCache, table, tableSize, tombstoneCount, active, misses, cache, rootLocation: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the two templates take a tag instead of the engine's traits
 // Adapted bodies: StreamBase::IncRef and StreamBase::DecRef, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/StreamBase.cpp:37 to 55 (MIT). Changes: the interlocked intrinsic in place of the atomic reference, and IncRef returns nothing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141349f00.cpp:43 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142743640.cpp:41 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:47 resembles StreamBase::IncRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c90580.cpp:105 resembles Entry::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
 // kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask: GUESS(low) STANDIN; the meaning of each state is inferred from its use
@@ -19,7 +26,8 @@
 // LoadEntry: SYMBOLS(tesv-2013-map); the name that the merged unmapped/support/FreeFunction_42eb70.h gives this function
 // LoadArgs, ReleaseQueueCount, value, ExchangeStream, GetStream, a_args: GUESS(low) STANDIN
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// LocationCursor::unk00, EntryDBBase::unk60: GUESS(low)
+// EntryDBBase::unk60: GUESS(low)
+// LocationStep, node, seen, steps, indices, depth, LocationCursor::location, tree: GUESS(low) STANDIN; the members as the callees 0xec8700, 0xec9bc0 and 0xecb020 use them
 // entry, locations, location, state: GUESS(low) STANDIN; the locals of Acquire
 // The queue side of Entry, EntryDBBase and StreamBase is in EntryDB_246390.h, which also declares BSTSmartPointer with two parameters, as the run-time type information spells it; both are partial views that no unit uses together.
 #pragma once
@@ -413,6 +421,13 @@ namespace BSResource
         static std::uint32_t tombstone;
     };
 
+    // One level of the way down the tree of locations.
+    struct LocationStep
+    {
+        void* node;  // 00
+        void* seen;  // 08, the node as it was when the cursor came by; another one there now means that the tree changed
+    };
+
     // Looks a file up in the locations of the whole game.
     class LocationCursor
     {
@@ -423,8 +438,13 @@ namespace BSResource
         // Opens the file that was found.
         void OpenStream(Location* a_location, StreamPtr& a_stream, std::uint32_t& a_state);  // callee at 0xec87d0
 
-        std::uint64_t unk00[0x17];  // 00
+        LocationStep  steps[8];    // 00
+        std::uint32_t indices[8];  // 80
+        std::uint32_t depth;       // A0
+        Location*     location;    // A8, the one the cursor stands on
     };
+    static_assert(offsetof(LocationCursor, depth) == 0xA0, "LocationCursor::depth offset");
+    static_assert(sizeof(LocationCursor) == 0xB0, "LocationCursor size");
 
     // Keeps the game's locations locked while they are searched.
     class LockedLocationCursor
@@ -435,6 +455,7 @@ namespace BSResource
 
         void*          lock;    // 00
         LocationCursor cursor;  // 08
+        void*          tree;    // B8, where the cursor searches
     };
     static_assert(sizeof(LockedLocationCursor) == 0xC0, "LockedLocationCursor size");
 
