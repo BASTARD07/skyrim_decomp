@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; momusdigital/f4_decomp@ac7151ed; FaceGenCoordinateFile_15a1240.h, FaceGenDetail_15a36f0.h, FreeFunction_15a1470.h and unmapped/support/Obj43e230.cpp, labelled there).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code, momusdigital/f4_decomp@ac7151ed; FaceGenCoordinateFile_15a1240.h, FaceGenDetail_15a36f0.h, FreeFunction_15a1470.h and unmapped/support/Obj43e230.cpp, labelled there).
 // Code origin: the bodies named under Adapted bodies follow the sibling decompilation and the merged unit Obj43e230; offsets, callees and the order of the reads are checked against the listing.
 // SPDX-License-Identifier: CC0-1.0
 // symmetricShape, asymmetricShape, symmetricTexture, asymmetricTexture, index, sum, row, column, value, out, element, i, a_file, hasImage, detailCount, buffer, detail, count, size, cursor, end, length, mark, target, ReadFromBuffer, ResizeMatrix, Element, DetailMatrix, DetailElement, FromThousandths, BufferMessage, a_matrix, a_detail, a_index, a_value, a_rows, a_columns, a_row, a_column, a_elements, a_size, a_count, a_cursor, a_end: GUESS(low)
 // FutBinaryFileC, FutBinaryFileC::ReadElements, Function159f770, kReadError, kFormatError: from FutBinaryFileC_15a0260.h, labelled there
 // Function15a42f0: from FreeFunction_15a1470.h, labelled there
-// SumOfSquares: from unmapped/support/Obj43e230.h, labelled there
+// SumOfSquares: from unmapped/support/Obj43e230.h, labelled there; written again here because that unit has it on a stand-in class
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292f560.cpp and src/f4global/f4g_14292fa90.cpp hold the same two functions (CC0-1.0)
 // Adapted bodies: Function15a15c0, fanReadFgFromBuffer, ReadFromBuffer, ResizeMatrix, Element from these two files; SumOfSquares from Obj43e230::SumOfSquares in unmapped/support/Obj43e230.cpp, labelled there (CC0-1.0)
 // 0x15a15c0 Function15a15c0
@@ -23,7 +23,7 @@ extern template void std::vector<unsigned char>::resize(std::size_t);
 extern template void std::vector<char>::resize(std::size_t);
 
 // The sum of the squares of all elements of a matrix.
-// noinline: own body at 0x43e230 (merged unit Obj43e230), which both functions call
+// noinline: own body at 0x43e230, which has a unit of its own; both compared functions call it there
 __declspec(noinline) inline float SumOfSquares(const FR2MatrixVTC<float>& a_matrix)  // callee at 0x43e230
 {
     float sum = 0.0f;
