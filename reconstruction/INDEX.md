@@ -42513,6 +42513,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj6c2ac0` | `Function6c2ac0` (GUESS) | `sse-steam-1-7-104` / `0x6c2ac0` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2ac0.json` | matched | full | - |
 | `unmapped/leaves/Leaf6c2ad0` | `Leaf6c2ad0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x6c2ad0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2ad0.json` | matched | full | checked |
 | `unmapped/leaves/Leaf6c2ae0` | `Leaf6c2ae0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x6c2ae0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2ae0.json` | matched | family | open |
+| `bsscript/ScriptEventSourceHolder_6c2af0` | `ScriptEventSourceHolder::Function6c2af0` (GUESS) | `sse-steam-1-7-104` / `0x6c2af0` / 126 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2af0.json` | matched | full | - |
 | `unmapped/leaves/Leaf6c2b70` | `Leaf6c2b70::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x6c2b70` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2b70.json` | matched | family | open |
 | `unmapped/leaves/Leaf6c2b80` | `Leaf6c2b80::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x6c2b80` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2b80.json` | matched | family | open |
 | `skyrim_shared/actors/Actor_674b70` | `Actor::Function6c2b90` (GUESS) | `sse-steam-1-7-104` / `0x6c2b90` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6c2b90.json` | matched | full | - |
