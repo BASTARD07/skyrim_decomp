@@ -1,9 +1,9 @@
-// Source exposure: mixed (pinned image listing and type information, community declarations, sibling, symbol and CrashLogger names via bssystem/EntryDB_242720.h).
+// Source exposure: mixed (pinned image listing and type information, EXE_RTTI, community declarations, sibling, symbol and CrashLogger names via bssystem/EntryDB_242720.h).
 // Code origin: adapted from unmapped/support/EntryDB_5106b0 and written from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through bssystem/EntryDB_242720.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: the pools follow that of unmapped/support/EntryDB_5106b0.
 // BSFaceGenDB, TRI, FG, DBTraits: EXE_RTTI
-// RegisterDatabases_428d00, LoadArgsTRI428d00, LoadArgsFG428d00, kReleaseQueues, unk00, unk08, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
+// RegisterDatabases_428d00, LoadArgsTRI428d00, LoadArgsFG428d00, unk00, unk08, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
 // a_extension, a_location, a_storage, i, kReleaseQueues, RegisterOne_428d00, Traits: GUESS(low)
 // EntryPool, kCapacity, items, freeItems, freeCount: GUESS(low); named as in unmapped/support/EntryDB_5106b0.h
 // EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton, GetLocation_ece4c0: from bssystem/EntryDB_242720.h, labelled there
