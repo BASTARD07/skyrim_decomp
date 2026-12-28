@@ -4,6 +4,7 @@
 // GFxMovieRoot, GFxASCharacter: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, other headers declare their own
 // GFxMovieRoot::AdvanceCharacters, AdvanceFrame, CheckAdvanceStatus, AddToOptimizedPlayList, IsLoaded, IsOptimized, IsOptimizedListDirty, kUnloadedBit, characterFlags, playNext, optimizedPlayNext, optimized, rebuildMark, optimizedListDirty, playListHead, optimizedListHead, a_nextFrame, a_framePos, a_playingNow, a_root, unk08, unk97, unkB8, unkC8, unkE8Low, unkE8High, unk0000, unk25E0Low, unk25E0High, unk25E4: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48: GUESS(low); slot placeholders
+// character, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
