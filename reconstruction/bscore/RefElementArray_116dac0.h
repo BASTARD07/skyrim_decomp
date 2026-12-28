@@ -4,6 +4,7 @@
 // GRefCountImpl, Release: from thirdparty/scaleform/GRefCountImpl.h, labelled there
 // BSTArrayBase, RemoveElements, _size: from bscore/BSTArrayBase_86e2a0.h, labelled there
 // RefHolder116dac0, RefHolder116dac0::object, RefElementArray, RefElementArray::RemoveRange, RefElementArray::Clear, RefElementArray::items, RefElementArray::capacity, RefElementArray::unk0C, RefElementArray::count, RefObject116dac0, a_first, a_removed: GUESS(low)
+// i, item, size: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include "../thirdparty/scaleform/GRefCountImpl.h"
