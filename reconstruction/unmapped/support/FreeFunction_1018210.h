@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the 2013 linker map and the FO4 PDB for one name; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the 2013 linker map and the FO4 PDB for one name; the pinned image listing; names from bscore/ThreadScrapBlock_3280e0.h, bscore/MemoryManager.h, bsshader/Renderer_100b530.h and unmapped/support/FreeFunction_1015ca0.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: CreateSubIndexTriShape_1018210.
 // CreateSubIndexTriShape_1018210, auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, kBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
@@ -7,9 +7,10 @@
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_count, a_points, a_size, a_shape, a_desc, auiNumSegments, unk00, unk120, g_renderer3331f40: GUESS(low)
-// MemoryManager, GetThreadScrapHeap, ScrapHeap, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
+// GetThreadScrapHeap: from bscore/ThreadScrapBlock_3280e0.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // BSGraphics, Renderer, TriShape, CreateTriShape: from bsshader/Renderer_100b530.h, labelled there
-// BSGraphics, Utility, PackVertexData, NiPoint3, NiPoint2, NiColorA: from unmapped/support/FreeFunction_1015ca0.h, labelled there
+// Utility, PackVertexData, NiPoint3, NiPoint2, NiColorA: from unmapped/support/FreeFunction_1015ca0.h, labelled there
 // heap, size, buffer, desc, shape, result: GUESS(low)
 #pragma once
 
