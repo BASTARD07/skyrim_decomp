@@ -376,7 +376,7 @@ public:
         LoadDataEndian(&value, sizeof(T), sizeof(T));
     }
 
-    // Passes over a value that the save still holds and the game no longer uses.
+    // Reads a value of the save and drops it.
     template <class T>
     void Skip()
     {
@@ -402,7 +402,7 @@ public:
     template <class T>
     bool LoadHandle(BSPointerHandle<T>& handle);
 
-    // Passes over the handle of a reference that the save still holds and the game no longer uses.
+    // Reads the handle of a reference in the save and drops it.
     void SkipHandle()
     {
         ObjectRefHandle handle;
@@ -1110,8 +1110,8 @@ public:
     // Whether the actor has a lip animation that still waits.
     bool IsLipSynching() const { return high && high->lipSynchAnim && IsWaiting(high->lipSynchAnim); }
     // Ends the lip animation. For an actor whose race has no face of its own, the lip targets of the race are set back to
-    // zero first.
-    // own body at 0x6f6130; its other callers pass the actor
+    // zero first. The actor may be null: then only the animation is ended.
+    // own body at 0x6f6130
     void ClearLipAnim(Actor* actor)
     {
         if (high) {
@@ -1132,7 +1132,8 @@ public:
             }
         }
     }
-    // The callback that waits for the animations of a set, for any set of the process; null when nobody waits for it.
+    // The callback that waits for the animations of a set. The sets of the weapon, the action and the event can have one;
+    // for every other set, and when nobody waits, the answer is null.
     IAnimationSetCallbackFunctor* GetSetCallback(std::uint32_t set) const
     {
         if (set == kWeaponSet) {
@@ -1146,7 +1147,7 @@ public:
         }
         return nullptr;
     }
-    // The handle of the idle's target, or the empty handle without a high process.
+    // The handle of the idle's target, or the null handle without a high process.
     ObjectRefHandle GetIdleTarget() const
     {
         return high ? high->idleTarget : g_nullHandle219e55c;

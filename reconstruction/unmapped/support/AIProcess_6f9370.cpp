@@ -344,6 +344,8 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
             bool hasCallback = false;  // whether the save holds the callback that comes next; read once for each of the two
             buffer->Load(hasCallback);
             if (hasCallback) {
+                // BUG: the callback belongs to the weapon's set, kWeaponSet, as GetSetCallback has it, but it is given the
+                // entry of the set before that one.
                 middleHigh->weaponSetCallback = new WeaponAnimationLoadedCallback(this, &actor, &middleHigh->animationSets[1]);
             }
             buffer->Load(high->unk455);
@@ -396,7 +398,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->allowRotation);
         buffer->Load(high->dyingTimer);
         buffer->Load(high->doorActivated);
-        high->unk2AC = 0.0f;  // not part of the save
+        high->unk2AC = 0.0f;  // starts at zero; this function reads no value for it
         buffer->Load(high->inCommandState);
         buffer->Load(high->unk2B4);
         high->reanimateData.LoadGame(buffer);
