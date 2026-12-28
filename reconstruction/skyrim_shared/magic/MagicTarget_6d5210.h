@@ -2,8 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget, MagicTarget::CheckResistance, MagicTarget::CheckAbsorb, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValueOwner::ModActorValue, Effect, Effect::GetCost, Actor, BGSDefaultObjectManager, BGSDefaultObjectManager::GetDefaultObject, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicTarget::AddTarget, MagicTarget::GetTargetStatsObject, MagicTarget::MagicTargetIsActor, MagicTarget::IsInvulnerable, MagicTarget::InvalidateCommandedActorEffect, MagicTarget::CanAddActiveEffect, MagicTarget::GetActiveEffectList, MagicTarget::EffectAdded, MagicTarget::EffectRemoved, TESForm::formType, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem, TESForm, AIProcess::GetAbsorbTimer, AIProcess::SetAbsorbTimer, Actor::Function6af250, Function1ea850, Function36d190, g_absorbDuration: GUESS(low)
+// MagicTarget::AddTarget, MagicTarget::GetTargetStatsObject, MagicTarget::MagicTargetIsActor, MagicTarget::IsInvulnerable, MagicTarget::InvalidateCommandedActorEffect, MagicTarget::CanAddActiveEffect, MagicTarget::GetActiveEffectList, MagicTarget::EffectAdded, MagicTarget::EffectRemoved, TESForm::formType, Actor::currentProcess, TESObjectREFR, Actor and its base classes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem, TESForm, AIProcess::GetAbsorbTimer, AIProcess::SetAbsorbTimer, Actor::Function6af250, Function1ea850, Function36d190, g_absorbDuration, pad08, padC0, pad00: GUESS(low)
+// ACTOR_VALUE_MODIFIER, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess, a_av, a_value, a_delta, a_modifier, a_caster, a_targetData, a_effect, a_magicItem, a_object, a_actor, a_item, a_index, a_rng, a_max, a_target, a_form, a_flag1, a_flag2, a_arg, a_flag3: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,10 +74,9 @@ public:
     virtual float CheckResistance(MagicItem* a_magicItem, Effect* a_effect, void* a_object);  // 0A
     virtual bool CheckAbsorb(Actor* a_actor, MagicItem* a_item, const Effect* a_effect);  // 0B (0x58)
 
-    std::uint8_t    pad08[0x10];  // 08
-    ActorValueOwner values;       // 18
+    std::uint8_t pad08[0x10];  // 08
 };
-static_assert(offsetof(MagicTarget, values) == 0x18, "MagicTarget values offset");
+static_assert(sizeof(MagicTarget) == 0x18, "the next base of Actor follows");
 
 class TESForm
 {
@@ -90,12 +91,24 @@ public:
     static TESForm* GetDefaultObject(std::uint32_t a_index);  // callee at 0x154440
 };
 
-class Actor
+// Partial view of the reference class that Actor derives from first.
+class TESObjectREFR
 {
 public:
+    virtual ~TESObjectREFR();  // 00
+
+    std::uint8_t pad08[0x98];  // 08
+};
+
+// Actor is a reference, a magic target and an owner of actor values; only what CheckAbsorb uses is declared.
+class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
+{
+public:
+    bool CheckAbsorb(Actor* a_actor, MagicItem* a_item, const Effect* a_effect) override;
+
     std::int32_t Function6af250();  // callee at 0x6af250
 
-    std::uint8_t pad00[0xF8];   // 00
+    std::uint8_t padC0[0x38];     // C0
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
