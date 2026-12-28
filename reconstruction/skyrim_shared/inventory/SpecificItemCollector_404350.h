@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SpecificItemCollector: EXE_RTTI
 // CFilter, filter: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetFilter404350, CollisionFilterTable404350, SetMask, g_collisionFilterTable, minHitFraction, unk00, masks, unk78: GUESS(low)
+// CFilter404350, SetFilter404350, CollisionFilterTable404350, SetMask, g_collisionFilterTable, minHitFraction, unk00, masks, unk78: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -44,4 +44,4 @@ public:
     // 78
     std::uint64_t unk78;
 };
-static_assert(0x80 == sizeof(SpecificItemCollector), "collector size matches sibling unit");
+static_assert(0x80 == sizeof(SpecificItemCollector), "SpecificItemCollector layout size");

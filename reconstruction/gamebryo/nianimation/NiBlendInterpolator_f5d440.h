@@ -2,9 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI
-// NiBlendInterpolator size: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BlendSlotF5d440, source, slotWeight, slotNormalized, slotPriority, slotEase, slotTime, slotPad, unk0C, unk10: GUESS(low)
+// NiRefObjectF5d440, NiObjectF5d440, NiInterpolatorF5d440, NiPointerF5d440, BlendSlot, source, slotWeight, slotNormalized, slotPriority, slotEase, slotTime, unk0C, unk10, unk1C: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -97,7 +96,7 @@ public:
         // 14
         float slotEase;
         float slotTime;
-        std::uint32_t slotPad;
+        std::uint32_t unk1C;
     };
 };
-static_assert(0x20 == sizeof(NiBlendInterpolator::BlendSlot), "blend slot size matches sibling unit");
+static_assert(0x20 == sizeof(NiBlendInterpolator::BlendSlot), "NiBlendInterpolator::BlendSlot layout size");
