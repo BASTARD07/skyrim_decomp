@@ -39,6 +39,12 @@
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// Actor::InitiateDialogue, a_target, a_loc1, a_loc2, GetHeading, a_ignoreRaceSettings, SetPosition, a_pos, a_updateCharController, PROCESS_TYPE::kHigh, PackageLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::IsSittingOrSleeping, a_ignoreMount: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_679460.cpp
+// ClearRunOncePackage, ComputeLastTimeProcessed, GetActorMover, IsLimbGone, ActorMover: CRASHLOGGER_PDB(59818@2026.10.24)
+// IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
+// AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
+// AIProcess::GetTarget, Function6ff550, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, ActorKnowledge, a_limb, a_value, dialogueItemTarget, unk104: GUESS(low); the first and ActorKnowledge as in the merged units skyrim/ai/Actor.h and unmapped/support/ActorKnowledge_7c3eb0.h
 #pragma once
 
 #include <cstddef>
@@ -49,6 +55,8 @@
 
 class AIProcess;
 class ActiveEffect;
+class ActorKnowledge;
+class ActorMover;
 class Actor;
 class BGSInstancedQuestObjective;
 class CombatController;
@@ -56,6 +64,7 @@ class EnchantmentItem;
 class InventoryEntryData;
 class MagicItem;
 class MovementControllerNPC;
+class PackageLocation;
 class PlayerSkills;
 class TESCombatStyle;
 class TESFaction;
@@ -189,6 +198,7 @@ static_assert(offsetof(ActorPackage, target) == 0x18, "ActorPackage::target offs
 enum class PROCESS_TYPE
 {
     kNone = -1,
+    kHigh = 0,
     kMiddleHigh = 1
 };
 
@@ -203,13 +213,22 @@ struct HandChange728500
 class AIProcess
 {
 public:
+    void                AdvanceProcedureIndex(std::uint32_t delta);                 // callee at 0x6e9a10
+    void                ClearRunOncePackage(Actor* a_actor);                        // callee at 0x722000
+    void                ComputeLastTimeProcessed();                                 // callee at 0x6e8370
     InventoryEntryData* GetCurrentlyEquippedWeapon(bool a_leftHand);                // callee at 0x720660
     TESForm*            GetEquippedLeftHand();                                      // callee at 0x6eb4a0
     TESForm*            GetEquippedRightHand();                                     // callee at 0x6eb4b0
+    ActorKnowledge*     Function6ff550(Actor* a_actor, Actor* a_target);            // callee at 0x6ff550
+    ObjectRefHandle     GetTarget();                                                // callee at 0x6e9700
     ObjectRefHandle     GetHeadtrackTarget() const;                                 // callee at 0x6ff050
     TESPackage*         GetPackageThatIsRunning();                                  // callee at 0x6e9a80
     bool                HasRunOncePackage() const;                                  // callee at 0x7231e0
     bool                IsDoingFavor() const;                                       // callee at 0x6f5120
+    void                Function6eab20(Actor* a_actor);                             // callee at 0x6eab20
+    void                Function6f2730();                                           // callee at 0x6f2730
+    void                Function6f2750();                                           // callee at 0x6f2750
+    void                Function6f72a0(std::uint8_t a_value);                       // callee at 0x6f72a0
     void                Function726fa0(TESObjectWEAP* a_weapon);                    // callee at 0x726fa0
     void                Function728500(const HandChange728500& a_change);          // callee at 0x728500
     void                Function728520(BSTEventSink<ActorInventoryEvent>* a_sink);  // callee at 0x728520
@@ -236,12 +255,12 @@ class Actor :
 public:
     virtual void UnkA2();  // A2
     virtual void UnkA3();  // A3
-    virtual void UnkA4();  // A4
+    virtual float GetHeading(bool a_ignoreRaceSettings) const;  // A4
     virtual void UnkA5();  // A5
     virtual void DrawWeaponMagicHands(bool a_draw);  // A6
     virtual void UnkA7();  // A7
     virtual void UnkA8();  // A8
-    virtual void UnkA9();  // A9
+    virtual void SetPosition(const NiPoint3& a_pos, bool a_updateCharController);  // A9
     virtual void UnkAA();  // AA
     virtual void UnkAB();  // AB
     virtual void UnkAC();  // AC
@@ -288,7 +307,7 @@ public:
     virtual void UnkD5();  // D5
     virtual void UnkD6();  // D6
     virtual void UnkD7();  // D7
-    virtual void UnkD8();  // D8
+    virtual bool InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLocation* a_loc2);  // D8
     virtual void UnkD9();  // D9
     virtual void UnkDA();  // DA
     virtual void UnkDB();  // DB
@@ -323,6 +342,11 @@ public:
 
     // The weapon in one hand, if that hand holds one; defined in WeaponHandlerHelper_66fca0.h.
     TESObjectWEAP* GetHandWeapon(bool a_leftHand) const;
+
+    ActorMover* GetActorMover();                       // callee at 0x6a5540
+    bool        IsLimbGone(std::uint32_t a_limb);      // callee at 0x2ef760
+    bool        IsSittingOrSleeping(bool a_ignoreMount) const;  // the function at 0x679460
+    bool        IsTryingToEnterFurniture() const;      // callee at 0x6a1120
 
     // The process that runs the actor, if any.
     AIProcess* GetCurrentProcess() const { return currentProcess; }
@@ -387,7 +411,8 @@ public:
 
     std::uint64_t     unk0E8[2];          // 0E8
     AIProcess*        currentProcess;     // 0F8
-    std::uint8_t      unk100[0x60];       // 100
+    ActorHandle       dialogueItemTarget;  // 100
+    std::uint8_t      unk104[0x5C];       // 104
     CombatController* combatController;   // 160
     TESFaction*       vendorFaction;      // 168
     std::uint8_t      unk170[0x58];       // 170
