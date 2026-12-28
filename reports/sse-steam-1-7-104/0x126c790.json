@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "eb5619bd5cdd46807f34c8a89f225859ab40f3daf0526273b02a7775991c2ed0",
+        "object_sha256": "59eb1acb69ce3d0bfa69a881a37d95080dd7ec8a4ae31ba703a9c044e6cbc785",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/buffers/CheckedCopy1274d70.h",
@@ -55,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4fb5eb87040b36b8e2a95898d4643b17b0e667b4",
+    "base_sha": "a0574ff4d688421a8201d4033b2ab9cf01a8c0f5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "32ae02209071ab9821885a86e685fff6d4236e87",
+    "head_sha": "a2d780fad0e3ae92b7997733a08d621311841acd",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52093950005,
+    "run_id": 52211337202,
     "rva": "0x126c790",
     "schema": 2,
-    "source_sha256": "9f4f0ef688834b62a9f6824f715c14a9d0f58e337b80ac6f52fed44928343369",
+    "source_sha256": "4e35c78e17b9a3203af39609b8b288fe63ea293b1c2083ea8ed1f2c02ee871ff",
     "status": "pass",
     "symbols": [
       "??0?$vector@UTextRecord126d710@@V?$GrowthAllocator@UTextRecord126d710@@@@@std@@QEAA@AEBV01@@Z"
@@ -118,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "df17c314607e8bfd5336ff3eafaa0d668e7e529c3e020b67e6136c21447182c1",
           "code_sections": 2,
-          "object_sha256": "eb5619bd5cdd46807f34c8a89f225859ab40f3daf0526273b02a7775991c2ed0"
+          "object_sha256": "59eb1acb69ce3d0bfa69a881a37d95080dd7ec8a4ae31ba703a9c044e6cbc785"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Element144a1d0_126c1e0.cpp",
-          "source_revision": "9f4f0ef688834b62a9f6824f715c14a9d0f58e337b80ac6f52fed44928343369"
+          "source_revision": "4e35c78e17b9a3203af39609b8b288fe63ea293b1c2083ea8ed1f2c02ee871ff"
         },
         "symbol_map_sha256": "c6db55c762186884cfde19867c644f16be0c745b4a1891f17ae82316e5e80e88",
         "target": {
@@ -210,7 +210,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Element144a1d0_126c1e0.cpp",
-    "digest": "9f4f0ef688834b62a9f6824f715c14a9d0f58e337b80ac6f52fed44928343369",
+    "digest": "4e35c78e17b9a3203af39609b8b288fe63ea293b1c2083ea8ed1f2c02ee871ff",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/buffers/CheckedCopy1274d70.h",
