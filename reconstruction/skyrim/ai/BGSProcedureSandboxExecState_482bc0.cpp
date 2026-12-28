@@ -7,8 +7,8 @@
 // Adapted bodies: none.
 #include "BGSProcedureSandboxExecState_482bc0.h"
 
-// Hands the state's children back before its members are destroyed.
-BGSProcedureSandboxExecState::~BGSProcedureSandboxExecState()
+// emission helper, not compared
+// Constructing the class makes the compiler emit its virtual table and the compared deleting destructor.
+BGSProcedureSandboxExecState::BGSProcedureSandboxExecState()
 {
-    Recycle();
 }

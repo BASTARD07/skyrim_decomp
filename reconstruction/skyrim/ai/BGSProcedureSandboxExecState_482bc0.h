@@ -6,3 +6,9 @@
 #pragma once
 
 #include "unmapped/support/BGSProcedureSandboxExecState_47e0d0.h"
+
+// Hands the state's children back before its members are destroyed.
+inline BGSProcedureSandboxExecState::~BGSProcedureSandboxExecState()
+{
+    Recycle();
+}

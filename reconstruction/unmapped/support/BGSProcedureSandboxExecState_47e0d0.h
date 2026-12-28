@@ -19,6 +19,7 @@
 class BGSProcedureSandboxExecState : public IProcedureTreeExecState
 {
 public:
+    BGSProcedureSandboxExecState();
     virtual ~BGSProcedureSandboxExecState();  // 00
     virtual void Slot01();                    // 01
     virtual void RecycleChildren();           // 02, compared: 0x47e0d0

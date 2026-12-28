@@ -20,7 +20,7 @@ public:
     virtual ~RegionObject259000();  // 00
 };
 
-// This list is instantiated elsewhere: its node destructor is a function of its own, at 0x258f80.
+// noinline: the pinned image calls the node destructor of this list as a function of its own, at 0x258f80
 extern template class BSSimpleList<RegionObject259000*>;
 
 // Takes the first element out: the next node's contents move into the head, or the head becomes empty. The node that

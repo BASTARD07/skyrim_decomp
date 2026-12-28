@@ -8,12 +8,12 @@
 #include "NiAVObject_10808b0.h"
 
 // NOTE: original does not use the world it is given, and it walks only the objects next to the first chain link, although its name says that it is recursive.
-// Brings the hanging chain of a weapon to life: every link next to "Chain01" gets its body placed and then moves freely.
+// Brings the hanging chain of a weapon to life: every link next to the first one gets its body placed and then moves freely.
 void NiAVObject::ActivateChainNodeCollisionRecursive(bhkWorld*)
 {
     NiNode* node = AsNode();
     if (node) {
-        NiAVObject* firstLink = node->GetObjectByName(BSFixedString("Chain01"));
+        NiAVObject* firstLink = node->GetObjectByName(BSFixedString(g_firstLinkName10808b0));
         if (firstLink) {
             NiUpdateData data{ 0.0f, 0 };
             Update(data);

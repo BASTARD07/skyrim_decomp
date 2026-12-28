@@ -9,7 +9,7 @@
 // NiCollisionObject, NiCollisionObject::sceneObject, NiCollisionObject::Unk_25 to NiCollisionObject::Unk_29, bhkNiCollisionObject, bhkNiCollisionObject::Unk_2A to bhkNiCollisionObject::Unk_2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MotionType::kDynamic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); value 1 of hkpMotion::MotionType there
 // bhkWorld, a_world: SYMBOLS(tesv-2013-map); there WeaponObject::UpdateChain, the function in the place of this one, takes an object and a world
-// unk38, unk48, NiTObjectArray::unk14, a_includeChildren, a_force, a_activate, T: GUESS(low)
+// unk38, unk48, NiTObjectArray::unk14, g_firstLinkName10808b0, a_includeChildren, a_force, a_activate, T: GUESS(low)
 // a_object, a_motionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -18,6 +18,9 @@
 
 #include "bscore/BSFixedString.h"
 #include "declarations/NiObjectNET.h"
+
+// The name of the first link of a hanging chain.
+extern const char g_firstLinkName10808b0[];
 
 class NiAlphaProperty;
 class bhkWorld;
