@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 4 sibling sources; the image's run-time type information; the pinned image listing; the sources the included headers name).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header and below
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6b0340 Actor::InitializeGraphVariables
 // CI hash: 0x6b0340 ?InitializeGraphVariables@Actor@@UEAA_NAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_b_f2.cpp:149 resembles Actor::InitializeGraphVariables (the later game's version of the same function; read for comparison only, nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none in this file; the inline Actor::GetAnimationSex in the header is, see there
+// Adapted bodies: Actor::GetAnimationSex, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:1918 (CC0-1.0), with the tests written as early returns
 // beastRaceKeyword, isBeastRaceName, leftHandType, rightHandType: GUESS(low)
 #include "Actor_6b0340.h"
 

@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the image's run-time type information; merged units).
-// Code origin: original reconstruction from the pinned image listing; names are labelled in the header
+// Source exposure: mixed (the pinned image listing; community headers; the Fallout 4 sibling, by way of a merged unit; CrashLogger PDB names; the image's run-time type information; merged units).
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names, offsets and slots as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x69b5c0 Actor::Revert
 // CI hash: 0x69b5c0 ?Revert@Actor@@UEAAXPEAVBGSLoadFormBuffer@@@Z
-// Adapted bodies: none
+// Adapted bodies: BSWriteLockGuard follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), with a pointer member and a null test; BGSDefaultObjectManager::GetKeyword, after GetObject in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT), as in the merged bsscript/Actor_6b6cb0.h; Actor::GetActorBase from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 (CC0-1.0), by way of the merged bsscript/Actor_6c5220.h.
 // revertSpells, right, left, weapon, controller, face, world: GUESS(low)
 #include "Actor_69b5c0.h"
 
