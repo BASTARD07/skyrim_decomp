@@ -7,10 +7,11 @@
 // 0xb392b0 AngleTable::GetAngle
 // CI hash: 0xb392b0 ?GetAngle@AngleTable@@QEBAMAEAM0@Z
 // Adapted bodies: none
-// fromFirst, fromSecond, normal, firstNormal, secondNormal, edge: GUESS(low)
+// a_first, a_second, a_third, a_normalOut, a_unk1, a_unk2, fromFirst, fromSecond, normal, firstNormal, secondNormal, edge: GUESS(low)
 #include "AngleTable_b392b0.h"
 
-// noinline: the image has this function at 0xb38940, and GetAngle calls it there twice.
+// 0xb38940 AngleTable::SetTriangleNormal
+// noinline: own body at 0xb38940; the image calls it out of line, twice from GetAngle.
 __declspec(noinline) void AngleTable::SetTriangleNormal(
     const hkVector4& a_first, const hkVector4& a_second, const hkVector4& a_third, hkVector4& a_normalOut)
 {

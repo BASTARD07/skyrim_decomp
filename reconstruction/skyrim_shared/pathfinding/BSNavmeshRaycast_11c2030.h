@@ -27,7 +27,7 @@
 // NavmeshArray: GUESS(low) STANDIN
 // Function11df7f0, Function11fb290: GUESS(low) STANDIN; the names of the units that define them
 // Add, BSIntrusiveRefCounted, BSScrapArray, BSTSmartPointer, get: from bscore/BSScrapArray.h, labelled there
-// QBuffer, QItems: the names of bscore/BSTArray_ce0a20.h, labelled there
+// QBuffer, QItems: the names the merged array header of bscore for scrap memory uses
 // Agrees, CanCross, CrossingCallback11c2fa0, StraightWayFilter11c2fa0, a_from, a_to, callback: GUESS(low); the names of skyrim_shared/pathfinding/BSNavmeshRaycast_11c2fa0.h
 // FindMatchingEdgeFunctorUseSmartPointers, Function11dfcf0, MatchEdgeFunctor, TraversalFunctor, a_otherNavmesh, a_otherTriangle, a_x, a_y, a_z, found, held, navmeshes, otherEdge, side: GUESS(low)
 #pragma once
@@ -97,7 +97,7 @@ struct NiPoint3
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // An engine array with typed elements, as BSTArray<T> of the community headers has them. A stand-in, as in BSNavmeshRaycast.h:
-// bscore/BSTArray_ce0a20.h cannot be included together with bscore/BSScrapArray.h.
+// the merged array header of bscore for these cannot be included together with bscore/BSScrapArray.h.
 template <class T>
 class NavmeshArray
 {
