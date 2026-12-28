@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1efe959b88b5332181021eb6fc7ebea2349f681c30f1470167d877b257456504",
+        "object_sha256": "b49cef3911757024c38a111a93b27a8885650274d075cfed41329155d8103bea",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f95f7b21547a73f596b3ecb2135715175e234a38",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "90d927f316d656468c0338dbb2dc06d184d4158d",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52122490908,
+    "run_id": 52321995204,
     "rva": "0xdc6e90",
     "schema": 2,
-    "source_sha256": "57fb6abb2556265c8215492015247f764efd2ffbc2ac564e3213a149e65c6a66",
+    "source_sha256": "4632a3d93897d81d96e2a14d9780d587a5485d96b52cf5b7e8cbc04e5a63f86d",
     "status": "pass",
     "symbols": [
       "?Register@?$ScriptClassSetup@VGASAmpMarkerCtorFunction@@VAmpMarkerPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "50edef4098be111de75088dd103192f8f29305d8bca515120c035b2eb0e3bab4",
           "code_sections": 1,
-          "object_sha256": "1efe959b88b5332181021eb6fc7ebea2349f681c30f1470167d877b257456504"
+          "object_sha256": "b49cef3911757024c38a111a93b27a8885650274d075cfed41329155d8103bea"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.cpp",
-          "source_revision": "57fb6abb2556265c8215492015247f764efd2ffbc2ac564e3213a149e65c6a66"
+          "source_revision": "4632a3d93897d81d96e2a14d9780d587a5485d96b52cf5b7e8cbc04e5a63f86d"
         },
         "symbol_map_sha256": "ddf90d762c82809c1500e4e26fb9daf957fce4bdd34ed88d8bf45f997d30714a",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.cpp",
-    "digest": "57fb6abb2556265c8215492015247f764efd2ffbc2ac564e3213a149e65c6a66",
+    "digest": "4632a3d93897d81d96e2a14d9780d587a5485d96b52cf5b7e8cbc04e5a63f86d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASAmpMarkerCtorFunction_dc6e90.cpp",

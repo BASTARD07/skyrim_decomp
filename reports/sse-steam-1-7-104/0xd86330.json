@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ea54c591f2be537d14a17dd61462a72594548a684aea9c2e15c89baaaa211a86",
+        "object_sha256": "e46b08bf6794b2b8b03710dd026148081de7ac782879a084f93b5416d0662391",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f95f7b21547a73f596b3ecb2135715175e234a38",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "90d927f316d656468c0338dbb2dc06d184d4158d",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52122490908,
+    "run_id": 52321995204,
     "rva": "0xd86330",
     "schema": 2,
-    "source_sha256": "5e7ed25e4f967709f455b2711cc0702a44040706fb3ec8e21bc7e72678a27ea7",
+    "source_sha256": "1fd21549f4aa88199a8c645d355452919ac3ef0f6e9fdf50b1ef3a109a6fbc58",
     "status": "pass",
     "symbols": [
       "?Register@?$ScriptClassSetup@VGASMovieClipLoaderCtorFunction@@V?$BuiltinPrototype@VMovieClipLoaderObject@@$1?g_functions1a2e300@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "2da97a0404826fa5f32435afb1d5e461df2395d9cb57c0f4b6cb579d3c40152b",
           "code_sections": 1,
-          "object_sha256": "ea54c591f2be537d14a17dd61462a72594548a684aea9c2e15c89baaaa211a86"
+          "object_sha256": "e46b08bf6794b2b8b03710dd026148081de7ac782879a084f93b5416d0662391"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.cpp",
-          "source_revision": "5e7ed25e4f967709f455b2711cc0702a44040706fb3ec8e21bc7e72678a27ea7"
+          "source_revision": "1fd21549f4aa88199a8c645d355452919ac3ef0f6e9fdf50b1ef3a109a6fbc58"
         },
         "symbol_map_sha256": "76d31488aecee65818e3c2f72cb73c4f768d417935d9410b12f02994534dbe77",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.cpp",
-    "digest": "5e7ed25e4f967709f455b2711cc0702a44040706fb3ec8e21bc7e72678a27ea7",
+    "digest": "1fd21549f4aa88199a8c645d355452919ac3ef0f6e9fdf50b1ef3a109a6fbc58",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASMovieClipLoaderCtorFunction_d86330.cpp",

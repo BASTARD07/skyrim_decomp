@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x71f720",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scrap array of two script variables, given room for two by its constructor (14 lines) and by a reserve call (27 lines)"
+      ],
+      "still_differs": "which register holds the number that is chosen from the flag, and where two registers are saved",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 14.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

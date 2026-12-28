@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7e018e22a2839eedd46fb7f73297d863926abe47ec1bc846efd8d60d8c29420a",
+        "object_sha256": "ad557d5465c4405c31ab9ce03b7dda138b63539c01edd31adabeb0ff02eca465",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/buffers/CheckedCopy1274d70.h",
@@ -45,8 +45,8 @@
           "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
           "reconstruction/unmapped/support/FreeFunction_13ecab0.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+          "reconstruction/unmapped/support/HookAllocator126c5e0.h",
           "reconstruction/unmapped/support/HookAllocator1382db0.h",
-          "reconstruction/unmapped/support/Item126c5e0.h",
           "reconstruction/unmapped/support/RecordText1263460.h",
           "reconstruction/unmapped/support/TextRecord1263460.h",
           "reconstruction/unmapped/support/TextRecord1263460_126c430.cpp",
@@ -60,7 +60,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f95f7b21547a73f596b3ecb2135715175e234a38",
+    "base_sha": "70bc4f9b251b0fd7d5a4dbae9a57b9c2e27430c8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -71,7 +71,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "90d927f316d656468c0338dbb2dc06d184d4158d",
+    "head_sha": "b8525555b995b999cbb53a62ef2f577d4f981b59",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -84,10 +84,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52122490908,
+    "run_id": 52318416654,
     "rva": "0x126c430",
     "schema": 2,
-    "source_sha256": "6b46ffa001e6f98b15e4f9f972986a7e0606d50a59a6312fb9e6a56dab5c99b8",
+    "source_sha256": "a8b66b793027592539ea545533893e5fb5fb8d0c95bf3119fad749d0c32e4b62",
     "status": "pass",
     "symbols": [
       "??0?$vector@UTextRecord1263460@@V?$HookAllocator126c5e0@UTextRecord1263460@@@@@std@@QEAA@AEBV01@@Z"
@@ -106,6 +106,14 @@
   "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x126c430",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "awarebayes"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -123,7 +131,7 @@
         "candidate": {
           "code_section_sha256": "5b1e6bf50dbf244a6d9568d11e6998261c72b7a635193a3cf37f96397e6a1406",
           "code_sections": 7,
-          "object_sha256": "7e018e22a2839eedd46fb7f73297d863926abe47ec1bc846efd8d60d8c29420a"
+          "object_sha256": "ad557d5465c4405c31ab9ce03b7dda138b63539c01edd31adabeb0ff02eca465"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -233,7 +241,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/TextRecord1263460_126c430.cpp",
-          "source_revision": "6b46ffa001e6f98b15e4f9f972986a7e0606d50a59a6312fb9e6a56dab5c99b8"
+          "source_revision": "a8b66b793027592539ea545533893e5fb5fb8d0c95bf3119fad749d0c32e4b62"
         },
         "symbol_map_sha256": "16c5f14d7a37de874f2c71acaad0bd59dd5617e5152b7ac0cb05776345ab8721",
         "target": {
@@ -246,7 +254,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/TextRecord1263460_126c430.cpp",
-    "digest": "6b46ffa001e6f98b15e4f9f972986a7e0606d50a59a6312fb9e6a56dab5c99b8",
+    "digest": "a8b66b793027592539ea545533893e5fb5fb8d0c95bf3119fad749d0c32e4b62",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/buffers/CheckedCopy1274d70.h",
@@ -265,8 +273,8 @@
       "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
       "reconstruction/unmapped/support/FreeFunction_13ecab0.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+      "reconstruction/unmapped/support/HookAllocator126c5e0.h",
       "reconstruction/unmapped/support/HookAllocator1382db0.h",
-      "reconstruction/unmapped/support/Item126c5e0.h",
       "reconstruction/unmapped/support/RecordText1263460.h",
       "reconstruction/unmapped/support/TextRecord1263460.h",
       "reconstruction/unmapped/support/TextRecord1263460_126c430.cpp",
@@ -277,7 +285,7 @@
       "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
     ]
   },
-  "submitter": "awarebayes",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/16c5f14d7a37de874f2c71acaad0bd59dd5617e5152b7ac0cb05776345ab8721.json",
     "sha256": "16c5f14d7a37de874f2c71acaad0bd59dd5617e5152b7ac0cb05776345ab8721"
