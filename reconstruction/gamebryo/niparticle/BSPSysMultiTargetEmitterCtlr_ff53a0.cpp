@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the float comparisons take no branch for unordered values.
 // 0xff53a0 BSPSysMultiTargetEmitterCtlr::Update
-// Adapted bodies: BSPSysMultiTargetEmitterCtlr::Update from the F4 sibling body.
+// Adapted bodies: BSPSysMultiTargetEmitterCtlr::Update from the F4 sibling body; the helpers in the header from another one, named there.
 // deltaTime, targetTime, span, looped, birthRate, interpolator, hiKeyTime: GUESS(low)
 #include "BSPSysMultiTargetEmitterCtlr_ff53a0.h"
 
@@ -58,7 +58,7 @@ void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& a_data)
     }
 
     NiFloatInterpolator* const interpolator = GetBirthRateInterpolator();
-    const float targetTime = pTarget->fLastTime;
+    const float targetTime = static_cast<NiParticleSystem*>(pTarget)->fLastTime;
     float span;
     bool looped = false;
     if (fScaledTime > fLastScaledTime) {

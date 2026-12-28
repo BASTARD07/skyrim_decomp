@@ -9,7 +9,7 @@
 // ExtraDataList, ExtraDataList::GetExtraTextDisplayData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // CraftingSubMenu::Function9174d0, CraftingSubMenu::Function917610, EnchantConstructMenu::Function9280e0, a_item: GUESS(low)
 // g_setting20abe68, g_setting20aff78, g_setting20afa50, g_setting20affa8, g_string19739a8: GUESS(low)
-// CategoryListEntry::unk12, CategoryListEntry::Slot00, unk000, unk050, unk0F8, unk100, unk130, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, unk200, unk20C, unk210: GUESS(low)
+// CategoryListEntry::unk12, unk000, unk050, unk0F8, unk100, unk130, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, unk200, unk20C, unk210: GUESS(low)
 // a_menu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -124,7 +124,7 @@ namespace CraftingSubMenus
         class CategoryListEntry : public BSIntrusiveRefCounted
         {
         public:
-            virtual void Slot00();                                      // 00
+            virtual ~CategoryListEntry();                               // 00
             virtual void ShowInItemCard(EnchantConstructMenu* a_menu);  // 01
 
             std::uint32_t filterFlag;  // 0C

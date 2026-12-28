@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_9_f4_mbsintrusiverefcounted-nipoint3copy-nipoint3.cpp:225
 // 0x642140 BGSImpactManager::ProcessEvent
 // Adapted bodies: BGSImpactManager::ProcessEvent from the F4 sibling body.
-// ActorPointer, aggressor, target, hit, material, impactSet, byPlayer, impact, playSecond, attackWeapon, position, data, debugData, shield, weapon: GUESS(low)
+// ActorPointer, aggressor, target, material, impactSet, byPlayer, impact, playSecond, attackWeapon, position, data, debugData, shield, weapon: GUESS(low)
 #include "BGSImpactManager_642140.h"
 
 namespace
@@ -23,9 +23,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent* 
         BGSImpactDataSet* impactSet = nullptr;
         BGSMaterialType* material = nullptr;
         bool byPlayer = false;
-        const HitData* const hit = a_event->hitData;
-        if (hit->HasFlag(HitData::kBlocked)) {
-            if (hit->HasFlag(HitData::kBlockWithWeapon)) {
+        if (a_event->hitData->HasFlag(HitData::kBlocked)) {
+            if (a_event->hitData->HasFlag(HitData::kBlockWithWeapon)) {
                 const TESObjectWEAP* const weapon = target->GetEquippedWeapon(false);
                 if (weapon) {
                     material = weapon->altBlockMaterialType;
@@ -53,7 +52,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent* 
             } else if (aggressor->race) {
                 impactSet = aggressor->race->impactDataSet;
             }
-        } else if (hit->HasFlag(HitData::kBash)) {
+        } else if (a_event->hitData->HasFlag(HitData::kBash)) {
             const TESObjectWEAP* const weapon = target->GetEquippedWeapon(false);
             if (a_event->hitData->HasFlag(HitData::kTimedBash) && weapon) {
                 material = weapon->altBlockMaterialType;
@@ -72,7 +71,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent* 
         } else {
             byPlayer = aggressor.get() == g_actor31df300;
             material = target->race->bloodImpactMaterial;
-            const TESObjectWEAP* const weapon = hit->weapon;
+            const TESObjectWEAP* const weapon = a_event->hitData->weapon;
             if (weapon && weapon != g_weapon31df2c0) {
                 impactSet = weapon->impactDataSet;
             } else if (aggressor->race) {

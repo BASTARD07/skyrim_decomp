@@ -1,16 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public FNV and F4 sibling decompilations).
-// Code origin: written from the pinned image listing after reading the sibling bodies of the same method named below.
+// Code origin: adapted from the sibling bodies named below, checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: NiDynamicCast, NiBlendInterpolator::GetInterpolator and NiPSysEmitterCtlr::GetBirthRateInterpolator follow the sibling bodies.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_e_o2.cpp:737
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_5_f2.cpp:235
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:14335
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_e_o2.cpp:731 resembles NiDynamicCast (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_e_o2.cpp:680 resembles NiBlendInterpolator::GetInterpolator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPSysMultiTargetEmitterCtlr: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // Update, EmitParticles, GetBirthRateInterpolator, pMasterParticleSystem, fLastScaledTime, pModifier, spInterpolator, fFrequency, fPhase, fLoKeyTime, fHiKeyTime, fStartTime, fLastTime, fWeightedLastTime, fScaledTime, pTarget, usFlags, fTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // usNumEmitters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiRefObject, NiObject, NiTimeController, NiInterpolator, NiFloatInterpolator, NiBlendInterpolator, NiBlendFloatInterpolator, BSMasterParticleSystem, NiParticleSystem, NiUpdateData, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiRefObject, NiObject, NiObjectNET, NiPSysEmitterCtlr, NiTimeController, NiInterpolator, NiFloatInterpolator, NiBlendInterpolator, NiBlendFloatInterpolator, BSMasterParticleSystem, NiParticleSystem, NiUpdateData, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetHighestWeightedIndex: SIBLING(fo4-private@1b765c70, author-permission)
 // DeleteThis, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInterpolator, InterpArrayItem, m_pkInterpArray, m_pkSingleInterpolator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -99,7 +99,11 @@ inline T* NiDynamicCast(NiObject* a_object)
     return IsKindOf(&T::ms_RTTI, a_object) ? static_cast<T*>(a_object) : nullptr;
 }
 
-class NiParticleSystem : public NiObject
+class NiObjectNET : public NiObject
+{
+};
+
+class NiParticleSystem : public NiObjectNET
 {
 public:
     std::uint8_t unk010[0x17C];  // 010
@@ -186,7 +190,7 @@ public:
     float             fWeightedLastTime;  // 2C
     float             fScaledTime;        // 30
     std::uint32_t     unk34;              // 34
-    NiParticleSystem* pTarget;            // 38
+    NiObjectNET*      pTarget;            // 38
     std::uint8_t      unk40[0x8];         // 40
 };
 static_assert(offsetof(NiTimeController, pTarget) == 0x38, "NiTimeController::pTarget offset");
@@ -200,11 +204,10 @@ public:
 };
 static_assert(offsetof(BSMasterParticleSystem, usNumEmitters) == 0x160, "usNumEmitters offset");
 
-class BSPSysMultiTargetEmitterCtlr : public NiTimeController
+// The bases between this one and the time controller are left out.
+class NiPSysEmitterCtlr : public NiTimeController
 {
 public:
-    void Update(NiUpdateData& a_data) override;  // compared: 0xff53a0
-
     // The interpolator that gives the birth rate: the one the controller has, or the strongest one of a blend.
     NiFloatInterpolator* GetBirthRateInterpolator() const
     {
@@ -220,17 +223,25 @@ public:
         return nullptr;
     }
 
+    NiInterpolator* spInterpolator;  // 48
+    std::uint8_t    unk50[0x8];      // 50
+    NiObject*       pModifier;       // 58
+    std::uint8_t    unk60[0x10];     // 60
+    float           fLastScaledTime;  // 70
+    std::uint8_t    unk74[0x1C];     // 74
+};
+static_assert(sizeof(NiPSysEmitterCtlr) == 0x90, "NiPSysEmitterCtlr size");
+static_assert(offsetof(NiPSysEmitterCtlr, spInterpolator) == 0x48, "spInterpolator offset");
+static_assert(offsetof(NiPSysEmitterCtlr, pModifier) == 0x58, "pModifier offset");
+
+class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
+{
+public:
+    void Update(NiUpdateData& a_data) override;  // compared: 0xff53a0
+
     void EmitParticles(float a_curTime, float a_stopTime, float a_startTime, float a_emitStart, float a_emitStop, float a_birthRate);  // callee at 0xff56b0
 
-    NiInterpolator*         spInterpolator;         // 48
-    std::uint8_t            unk50[0x8];             // 50
-    NiObject*               pModifier;              // 58
-    std::uint8_t            unk60[0x10];            // 60
-    float                   fLastScaledTime;        // 70
-    std::uint8_t            unk74[0x1C];            // 74
     BSMasterParticleSystem* pMasterParticleSystem;  // 90
 };
-static_assert(offsetof(BSPSysMultiTargetEmitterCtlr, spInterpolator) == 0x48, "spInterpolator offset");
-static_assert(offsetof(BSPSysMultiTargetEmitterCtlr, pModifier) == 0x58, "pModifier offset");
-static_assert(offsetof(BSPSysMultiTargetEmitterCtlr, fLastScaledTime) == 0x70, "fLastScaledTime offset");
+static_assert(offsetof(NiPSysEmitterCtlr, fLastScaledTime) == 0x70, "fLastScaledTime offset");
 static_assert(offsetof(BSPSysMultiTargetEmitterCtlr, pMasterParticleSystem) == 0x90, "pMasterParticleSystem offset");

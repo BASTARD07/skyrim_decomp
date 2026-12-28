@@ -9,7 +9,7 @@
 // Actor::GetEquippedWeapon: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Actor::GetEquippedShield: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name carries an address suffix, left out here
 // lowPriority, pool: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// BGSImpactManager, BGSCollisionSoundEvent, BGSCombatImpactEvent, HitData, Actor, TESRace, TESObjectWEAP, TESObjectARMO, BGSImpactDataSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BGSImpactManager, BGSFootstepEvent, BGSCollisionSoundEvent, BGSCombatImpactEvent, HitData, Actor, TESRace, TESObjectWEAP, TESObjectARMO, BGSImpactDataSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // BGSImpactManager::PlayImpactDataSounds, BGSImpactManager::ImpactSoundData: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/forms/BGSImpactManager_642610.h has no sinks and no second parameter
 // impactData, position, objectToFollow, playSound1, playSound2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // soundHandle1, soundHandle2, ImpactSoundDebugData: GUESS(low)
@@ -116,6 +116,7 @@ struct BGSCombatImpactEvent
     HitData* hitData;  // 00
 };
 
+struct BGSFootstepEvent;
 struct BGSCollisionSoundEvent;
 
 // Filled by the sound playing for debugging; empty here.
@@ -123,12 +124,16 @@ struct ImpactSoundDebugData
 {
 };
 
-class BGSImpactManager : public BSTEventSink<BGSCollisionSoundEvent>, public BSTEventSink<BGSCombatImpactEvent>
+class BGSImpactManager :
+    public BSTEventSink<BGSFootstepEvent>,       // 00
+    public BSTEventSink<BGSCombatImpactEvent>,   // 08
+    public BSTEventSink<BGSCollisionSoundEvent>  // 10
 {
 public:
     class SoundHandlePool;
     struct ImpactSoundData;
 
+    BSEventNotifyControl ProcessEvent(const BGSFootstepEvent* a_event, BSTEventSource<BGSFootstepEvent>* a_source) override;
     BSEventNotifyControl ProcessEvent(const BGSCollisionSoundEvent* a_event, BSTEventSource<BGSCollisionSoundEvent>* a_source) override;
     BSEventNotifyControl ProcessEvent(const BGSCombatImpactEvent* a_event, BSTEventSource<BGSCombatImpactEvent>* a_source) override;  // compared: 0x642140
 

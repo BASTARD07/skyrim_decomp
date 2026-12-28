@@ -49,12 +49,13 @@ static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimatio
 class MenuEventHandler : public BSIntrusiveRefCounted
 {
 public:
+    // Nothing to release.
     virtual ~MenuEventHandler() {}
     virtual bool CanProcess(InputEvent* a_event) = 0;
 
     std::uint32_t unk0C;  // 0C
 };
-static_assert(sizeof(MenuEventHandler) == 0x18 - 0x8, "MenuEventHandler size");
+static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
 
 class NiControllerSequence : public NiObject
 {
