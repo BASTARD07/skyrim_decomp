@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function3ade60, TargetForm_3ade60, CondParams_3ade60, ConditionHead_3ade60, PayloadBase_3ade60, Payload_3ade60, PayloadPtr_3ade60, Event_3ade60, EventSource_3ade60, EventHolder_3ade60, Trigger_3ade60, GetEventHolder_1da8f0, g_player_3ade60: GUESS(low)
+// a_form, cond00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +22,8 @@ static_assert(offsetof(TargetForm_3ade60, extra98) == 0x98, "TargetForm_3ade60::
 struct CondParams_3ade60
 {
     CondParams_3ade60(void* a_subject, void* a_target, void* a_extra);  // callee at 0x4a6660
+    // Defined beside its one user, in unmapped/support/FreeFunction_3adcc0.h.
+    CondParams_3ade60(void* a_subject, void* a_target, const TargetForm_3ade60* a_form);
 
     void* subject00;  // 00
     void* target08;   // 08
@@ -148,7 +151,7 @@ extern void* g_player_3ade60;  // global at 0x3230778
 
 struct Trigger_3ade60
 {
-    std::uint64_t        unk00;     // 00
+    ConditionHead_3ade60 cond00;    // 00
     ConditionHead_3ade60 cond08;    // 08
     bool                 active10;  // 10
     bool                 queued11;  // 11
@@ -158,5 +161,6 @@ static_assert(offsetof(Trigger_3ade60, cond08) == 0x08, "Trigger_3ade60::cond08 
 static_assert(offsetof(Trigger_3ade60, active10) == 0x10, "Trigger_3ade60::active10 offset");
 static_assert(offsetof(Trigger_3ade60, queued11) == 0x11, "Trigger_3ade60::queued11 offset");
 static_assert(offsetof(Trigger_3ade60, ready12) == 0x12, "Trigger_3ade60::ready12 offset");
+static_assert(sizeof(Trigger_3ade60) == 0x18, "Trigger_3ade60 size");
 
 bool Function3ade60(Trigger_3ade60* a_trigger, TargetForm_3ade60* a_target, std::uint32_t a_value, bool a_allowQueue);  // compared: 0x3ade60

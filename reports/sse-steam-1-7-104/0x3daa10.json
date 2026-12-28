@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bd125ba7dd00b29715e35aec6d55de63979a9476ee391c83c97ef9a4c739ae4c",
+        "object_sha256": "175b20a95286ceaf4ec32987ca9b4ec960736dc59e901b4f12f0288725198d43",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -43,13 +43,14 @@
           "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
           "reconstruction/skyrim_shared/quest/TESQuest_189950.h",
           "reconstruction/skyrim_shared/quest/TESQuest_3daa10.cpp",
-          "reconstruction/skyrim_shared/quest/TESQuest_3daa10.h"
+          "reconstruction/skyrim_shared/quest/TESQuest_3daa10.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "05c98693051e0d345505e65dda2ba9a146341172",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8d78137af294e21bbaacb890226f619fb012b480",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52234984321,
+    "run_id": 52321995204,
     "rva": "0x3daa10",
     "schema": 2,
-    "source_sha256": "ecef82b9483d5a65b056f2ad08e372c49746a3a849ef51305c7572036ef21ee3",
+    "source_sha256": "3daaa106fb70e3ffc991b44413302d0d0f00426ca226a02a9fc1f8c36892596f",
     "status": "pass",
     "symbols": [
       "?AddTopic@TESQuest@@QEAAXPEAVTESTopic@@@Z"
@@ -112,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "01bb1688aa313ca75d4a86ad4768dafa08792539a0322642887ad651512795f3",
           "code_sections": 4,
-          "object_sha256": "bd125ba7dd00b29715e35aec6d55de63979a9476ee391c83c97ef9a4c739ae4c"
+          "object_sha256": "175b20a95286ceaf4ec32987ca9b4ec960736dc59e901b4f12f0288725198d43"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/TESQuest_3daa10.cpp",
-          "source_revision": "ecef82b9483d5a65b056f2ad08e372c49746a3a849ef51305c7572036ef21ee3"
+          "source_revision": "3daaa106fb70e3ffc991b44413302d0d0f00426ca226a02a9fc1f8c36892596f"
         },
         "symbol_map_sha256": "279fbbff368b3bcc8e938e09c5767a7c90f3861d5ab366f6628cf20c31db711c",
         "target": {
@@ -213,7 +214,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/TESQuest_3daa10.cpp",
-    "digest": "ecef82b9483d5a65b056f2ad08e372c49746a3a849ef51305c7572036ef21ee3",
+    "digest": "3daaa106fb70e3ffc991b44413302d0d0f00426ca226a02a9fc1f8c36892596f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -229,7 +230,8 @@
       "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
       "reconstruction/skyrim_shared/quest/TESQuest_189950.h",
       "reconstruction/skyrim_shared/quest/TESQuest_3daa10.cpp",
-      "reconstruction/skyrim_shared/quest/TESQuest_3daa10.h"
+      "reconstruction/skyrim_shared/quest/TESQuest_3daa10.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
     ]
   },
   "submitter": "bastard07",

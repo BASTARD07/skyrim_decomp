@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a63d9f0742e48582b06146f4adc5ecf620d61b0897f4fa4158399199c4f5562e",
+        "object_sha256": "f34a1d2a192e145207f587336660445b1b5a402a716c6795b9d5f5527ca8c5ae",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_301750.h",
@@ -35,13 +35,14 @@
           "reconstruction/skyrim_shared/forms/TESBoundObject_2ffd70.h",
           "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
           "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.cpp",
-          "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.h"
+          "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "05c98693051e0d345505e65dda2ba9a146341172",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8d78137af294e21bbaacb890226f619fb012b480",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52234984321,
+    "run_id": 52321995204,
     "rva": "0x1e98e0",
     "schema": 2,
-    "source_sha256": "a7a1f4fc80815fd77b31fc78a6e96937f87789f5751eb2c32ff1f30e9644301b",
+    "source_sha256": "0ef1992ae3d8a7f0cf8ad4015847ec11dbe6fba569f92ddafd728c8e1458b67c",
     "status": "pass",
     "symbols": [
       "?AddCalcedObject@TESLeveledList@@SAXAEAV?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@PEAVTESBoundObject@@HPEBUContainerItemExtra@@@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "cd1cd599a099d9b1672db7ded877483d15a2d6eff3e7a1379f2075a0258548ec",
           "code_sections": 2,
-          "object_sha256": "a63d9f0742e48582b06146f4adc5ecf620d61b0897f4fa4158399199c4f5562e"
+          "object_sha256": "f34a1d2a192e145207f587336660445b1b5a402a716c6795b9d5f5527ca8c5ae"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.cpp",
-          "source_revision": "a7a1f4fc80815fd77b31fc78a6e96937f87789f5751eb2c32ff1f30e9644301b"
+          "source_revision": "0ef1992ae3d8a7f0cf8ad4015847ec11dbe6fba569f92ddafd728c8e1458b67c"
         },
         "symbol_map_sha256": "25627173640632ada7d42025e3ebc3b4788f19134b823a3462ab0bf521024346",
         "target": {
@@ -194,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.cpp",
-    "digest": "a7a1f4fc80815fd77b31fc78a6e96937f87789f5751eb2c32ff1f30e9644301b",
+    "digest": "0ef1992ae3d8a7f0cf8ad4015847ec11dbe6fba569f92ddafd728c8e1458b67c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_301750.h",
@@ -202,7 +203,8 @@
       "reconstruction/skyrim_shared/forms/TESBoundObject_2ffd70.h",
       "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
       "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.cpp",
-      "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.h"
+      "reconstruction/skyrim_shared/forms/TESLeveledList_1e98e0.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
     ]
   },
   "submitter": "bastard07",
