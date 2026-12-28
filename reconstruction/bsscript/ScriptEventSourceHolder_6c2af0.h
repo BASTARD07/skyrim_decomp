@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptEventSourceHolder, TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, BSTEventSource, TESEquipEvent: EXE_RTTI
 // TESEquipEvent::actor, TESEquipEvent::baseObject, TESEquipEvent::originalRefr, TESEquipEvent::equipped, NiPointer, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptEventSourceHolder::Function6c2af0, ScriptEventSourceHolder::gap00, ScriptEventSourceHolder::equipEvents, BSTEventSource::Dispatch, BSTEventSource::gap00, TESEquipEvent::slotID, TESForm::gap08, BSHandleRefObject::useCount, BSHandleRefObject::unknown0C, NiPointer::held, item, equippedNow, wornSlot, sourceRef, baseForm, originalRef: GUESS(low)
-// Adapted bodies: none known. The origin check reports BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer::NiPointer, NiPointer::operator= and NiPointer::~NiPointer as similar to momusdigital/f4_decomp@ac7151ed files named below; those files were not opened while drafting and nothing was adapted from them.
+// ScriptEventSourceHolder::Function6c2af0, ScriptEventSourceHolder::gap00, ScriptEventSourceHolder::equipEvents, BSTEventSource::Dispatch, BSTEventSource::gap00, TESEquipEvent::slotID, TESForm::gap08, BSHandleRefObject::useCount, BSHandleRefObject::unknown0C, NiPointer::held, Retain, item, equippedNow, wornSlot, sourceRef, baseForm, originalRef: GUESS(low)
+// Adapted bodies: none known. The origin check reports BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, Retain, NiPointer::NiPointer, NiPointer::operator= and NiPointer::~NiPointer as similar to momusdigital/f4_decomp@ac7151ed files named below; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:34027
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_d_f4.cpp:516 resembles Retain (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:844 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -52,17 +53,22 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 template <class T>
+T* Retain(T* pointer)
+{
+    if (pointer) {
+        pointer->IncRefCount();
+    }
+    return pointer;
+}
+
+template <class T>
 class NiPointer
 {
 public:
     NiPointer(const NiPointer& source) :
         held(source.held)
     {
-        T* const next = source.held;
-        if (next) {
-            next->IncRefCount();
-        }
-        held = next;
+        held = Retain(held);
     }
 
     NiPointer& operator=(const NiPointer& source)
