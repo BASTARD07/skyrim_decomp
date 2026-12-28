@@ -9,6 +9,8 @@
 // Session, GetPersistentId1305620, StatsParams13d7540, UpdateStatsRequest13d7540, DeleteRequest_1327d30, FailRequest_12db5d0, g_name1aed5f8, g_name1aed630, bnet::AsyncOperationProxy, bnet::UniquePtr, GetContext_12fc5f0, Submit_13485b0, client, Function1305bc0, Format_1328900, Function1328900, VoidCallback, Service_12e8b90, CloneForService, FindSession_13050d0, MakeUnique, PropertyMap_1328900, RequestInfo_1328900, Function13051c0, BeginObject, EndObject, AddText, GetText, callback, session, info, params, text: from unmapped/support/FreeFunction_1328c10.h and the headers it includes, labelled there
 #pragma once
 
+#include <cstddef>
+
 #include "FreeFunction_1328c10.h"
 
 // What an event tells about a bundle of content.

@@ -3,7 +3,7 @@
 // Adapted bodies: the order of work follows BGSReferenceEffect_29ec80::Data::ReadFromStream29ec80 (skyrim_shared/forms/BGSReferenceEffect_29ec80.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Function146c70, Data146c70: GUESS(low) STANDIN
-// unk00, unk08, unk10, unk18, unk20, unk28, a_data, a_file, stream: GUESS(low); offsets and sizes are from the listing
+// unk00, unk08, unk10, unk18, unk20, unk28, a_data, a_file, stream: GUESS(low); offsets and sizes are measured in the image
 // FormChunkReader29ec80, ReadReference, ReadWord, ReadByte, TESFile, TESForm: from skyrim_shared/forms/FormChunkReader29ec80.h, labelled there
 #pragma once
 
