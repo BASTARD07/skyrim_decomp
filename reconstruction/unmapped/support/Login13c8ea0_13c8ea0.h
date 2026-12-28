@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing; names as labelled.
 // Request1437ab0, DeleteRequest_13c8ca0, DestroyHandler_13c94a0, a_request, a_handler, a_session, a_response, a_params, a_option, a_language, a_value: GUESS(low)
-// Login13c8ea0, Login1431f40, Params1321750, AuthCallback, CallbackQueues, ClientBase08, bnet, Session: from unmapped/support/FreeFunction_1321020.h, labelled there
+// Login13c8ea0, Login1431f40, Params1321750, AuthCallback, CallbackQueues, ClientBase08, bnet: from unmapped/support/FreeFunction_1321020.h, labelled there
 // Optional1301920, GetSessionValue1305380: GUESS(low); from unmapped/support/Optional1301920.h and unmapped/support/LoginRequest1437000.h, labelled there
 // Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
 // Adapted bodies: none.
