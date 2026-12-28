@@ -9,14 +9,6 @@
 #include <cstddef>
 #include <new>
 
-void* operator new(std::size_t a_size)
-{
-    if (g_memoryManager.state != 2) {
-        EnsureInit(&g_memoryManager, &g_memoryManager.state);
-    }
-    return Allocate(&g_memoryManager, static_cast<std::uint32_t>(a_size), 0, 0);
-}
-
 // Creates the dialogue package data for the dialogue package kinds and stores a value in it.
 void TESPackage::Function498630(float a_value)
 {
@@ -24,7 +16,7 @@ void TESPackage::Function498630(float a_value)
         return;
     }
 
-    TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(packageData);
+    TESDialoguePackageData* data = packageData;
     if (data == nullptr) {
         data = new TESDialoguePackageData();
         packageData = data;

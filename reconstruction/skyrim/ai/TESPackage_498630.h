@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
-// TESPackage, TESPackage::Function498630, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::SaveGame, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESPackage, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::SaveGame, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESPackage::Function498630: GUESS(low)
 // packageType, unknown25, packageData, unknown38, TESDialoguePackageData, TESDialoguePackageData::unknown00, TESDialoguePackageData::field08, TESDialoguePackageData::unknown0C, MemoryManager, MemoryManager::unknown00, MemoryManager::state, g_memoryManager, EnsureInit, Allocate: GUESS(low)
 #pragma once
 
@@ -12,17 +13,6 @@
 #include "declarations/TESForm.h"
 
 class Actor;
-
-class TESDialoguePackageData
-{
-public:
-    TESDialoguePackageData();
-
-    std::uint8_t unknown00[0x08];
-    float field08;
-    std::uint8_t unknown0C[0x24];
-};
-static_assert(sizeof(TESDialoguePackageData) == 0x30, "TESDialoguePackageData size");
 
 struct MemoryManager
 {
@@ -33,6 +23,25 @@ extern MemoryManager g_memoryManager;
 
 void EnsureInit(MemoryManager* a_manager, std::uint32_t* a_state);
 void* Allocate(MemoryManager* a_manager, std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
+
+class TESDialoguePackageData
+{
+public:
+    static void* operator new(std::size_t a_size)
+    {
+        if (g_memoryManager.state != 2) {
+            EnsureInit(&g_memoryManager, &g_memoryManager.state);
+        }
+        return Allocate(&g_memoryManager, static_cast<std::uint32_t>(a_size), 0, 0);
+    }
+
+    TESDialoguePackageData();
+
+    std::uint8_t unknown00[0x08];
+    float field08;
+    std::uint8_t unknown0C[0x24];
+};
+static_assert(sizeof(TESDialoguePackageData) == 0x30, "TESDialoguePackageData size");
 
 class TESPackage : public TESForm
 {
