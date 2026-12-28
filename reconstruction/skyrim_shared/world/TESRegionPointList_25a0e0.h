@@ -13,7 +13,7 @@
 // GetDistanceSquared: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsInsideRegion: SYMBOLS(tesv-2013-map); as in the merged TESRegionPointList_25ad80.h
 // Copy, GetScaleBasedOnLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsNearPoint: from unmapped/support/FreeFunction_2592a0.h, labelled there
+// IsNearPoint: from unmapped/support/FreeFunction_2592a0.h, labelled there; it takes ThresholdPoint_2592a0 there, two coordinates that stand in for this point
 // DistanceTo, a_other, a_copy, a_left, a_right, a_test, a_distInsideAtMax: GUESS(low); the first as in the merged unmapped/support/Obj259560.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_8_f2.cpp:203 (the names Copy and GetScaleBasedOnLocation)
 #pragma once
@@ -46,7 +46,8 @@ public:
 };
 static_assert(sizeof(TESRegionPoint) == 0x8, "TESRegionPoint size");
 
-// Tells whether both coordinates of the points differ by less than a small limit.
+// Tells whether both coordinates of the points differ by less than a small limit. The merged unit declares it on a point
+// struct of its own, ThresholdPoint_2592a0, with the same two coordinates.
 bool IsNearPoint(const TESRegionPoint* a_left, const TESRegionPoint* a_right);  // callee at 0x2592a0
 
 // The outline of a region.

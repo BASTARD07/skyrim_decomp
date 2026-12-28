@@ -1,8 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; sibling names, through a merged unit; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; sibling names, through the merged unit Owner14d85d0_14d85d0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, UnlinkedTypes, InstructionStream, InstructionFunctor, CollectStringsFunctor: EXE_RTTI
-// InstructionStream: EXE_RTTI STANDIN; only the scope of the functor class
+// InstructionStream: EXE_RTTI STANDIN; the scope of the functor class and the function that shows the instructions to it; its data members are not declared
 // Visit, Argument, Argument::kind, Argument::unk08, Kind, kName, kText, CollectedText, Function14a2140, Function14a2180, StringCollector, Function14ab270, Function14ab2b0, collector, a_argument, a_out, a_text: GUESS(low)
 // InternString: CRASHLOGGER_PDB(59818@2026.10.24); a function of WritableStringTable there, which is the class that StringCollector stands for
 // VisitInstruction, ForEachInstruction, a_opcode, a_argCount: from unmapped/support/Owner14d85d0_14d85d0.h, labelled there; its Owner14d85d0 and InstructionVisitor14d85d0 are InstructionStream and InstructionFunctor here

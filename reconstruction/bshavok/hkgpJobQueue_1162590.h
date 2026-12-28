@@ -15,7 +15,8 @@
 // hkOwningArray: from bshavok/hkOwningArray.h, labelled there
 // EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // acquire, kEndThreadJob, kMaxSemaphoreCount, StartRoutine, a_count, a_block, a_section, a_size, a_spinCount, a_initialCount, a_maxCount, a_numThreads, a_queue, a_to, a_value: GUESS(low)
-// SetSize, Fill, release, T, N, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetSize and Fill have the steps of hkInplaceArray::setSize in the sibling source named above
+// SetSize, release, T, N, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetSize has the steps of setSize in the sibling source named above (line 224), a member of the array struct Object_1419edfb0 there
+// Fill: GUESS(low); chosen here for the loop of that setSize, whose value parameter is called fill
 #pragma once
 
 #include <cstddef>
