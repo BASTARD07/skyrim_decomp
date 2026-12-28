@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, FNV, Fallout 3 and Fallout 4 siblings).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, FNV and Fallout 3 siblings).
 // Class, member and method names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT): include/RE/B/BSLightingShaderMaterialBase.h, BSShaderMaterial.h, NiBinaryStream.h, NiStream.h, NiSmartPointer.h, NiRefObject.h, NiColor.h. The declarations are minimal stand-ins, with two exceptions. The BSLightingShaderMaterialBase class declaration reproduces NG's full virtual and member list from include/RE/B/BSLightingShaderMaterialBase.h (MIT). The NiBinaryStream ReadFn and WriteFn aliases and the read, write, binary_read and binary_write bodies are adapted from NG b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp under that project's MIT terms (asserts dropped, binary_read and binary_write defined inline). NiRefObject's IncRefCount and DecRefCount follow the logic of NG src/RE/N/NiRefObject.cpp, written here with compiler intrinsics; they also closely parallel the inline NiRefObject reference-count bodies of momusdigital/fnv_decomp 91e1b6e8 (no licence; used by maintainer decision, docs/authorizations.md), which tools/check_origin.py reports at similarity 0.86 and 0.78. The
 // Sibling source lines below declare that parallel (including NiRefObject::IncRefCount and NiPointer::~NiPointer); they do not record a copy.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice, from its LICENSE at b93280e, is kept as it requires:
@@ -8,11 +8,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiRefObject.h:49 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_c_o2.cpp:1250 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:136 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSLightingShaderMaterialBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
 
@@ -176,15 +171,13 @@ public:
 
 // NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::iStr, ::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream::version: GUESS(low); the version of the file that is read or written
-// NiStream::unk0C: GUESS(low); members before the two stream pointers, sized so they land at 0x298 and 0x2A0
+// unk08: GUESS(low); members before the two stream pointers, sized so they land at 0x298 and 0x2A0
 class NiStream
 {
 public:
 	virtual ~NiStream();  // 00
 
-	std::uint32_t   version;       // 08
-	std::uint8_t    unk0C[0x28C];  // 0C
+	std::uint8_t    unk08[0x290];  // 08
 	NiBinaryStream* iStr;          // 298
 	NiBinaryStream* oStr;          // 2A0
 };

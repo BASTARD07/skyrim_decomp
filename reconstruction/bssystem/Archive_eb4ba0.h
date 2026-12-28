@@ -25,7 +25,7 @@
 // FileFinder::Functioneb3a20, Archive::FindFile(std::uint64_t, const BSHash&, std::uint64_t*, const char*, bool): GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
 // ArchiveExtension, GetArchiveTypeFromPath, WildCardMatch: GUESS(low)
-// IsFileEntryValid, GetFileEntry, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
+// IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
 // ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::RemoveArchive(Archive*), ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName: GUESS(low)
 // gArchiveExtensions, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C: GUESS(low)
@@ -243,9 +243,6 @@ public:
     bool FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path);
     bool FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag);
     bool UnkEB91E0(BSFileEntry* a_file, const char* a_fileName);
-
-    // The entry at a place in the directory.
-    BSFileEntry* GetFileEntry(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex) const { return &directories[a_dirIndex].files[a_fileIndex]; }
 
     // Whether a file entry is in use and agrees with the archive's compression flag.
     bool IsFileEntryValid(BSFileEntry* a_file, bool a_ignore) const

@@ -1,31 +1,26 @@
-// Source exposure: mixed (community headers; the pinned image listing; the image's run-time type information).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: bodies written from the local listings; names and declarations follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1528330 BSLightingShaderMaterialMultiLayerParallax::Create
-// CI hash: 0x1528330 ?Create@BSLightingShaderMaterialMultiLayerParallax@@UEAAPEAVBSShaderMaterial@@XZ
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Adapted bodies: none
 // 0x1529070 BSLightingShaderMaterialMultiLayerParallax::~BSLightingShaderMaterialMultiLayerParallax
-// CI hash: 0x1529070 ??_GBSLightingShaderMaterialMultiLayerParallax@@UEAAPEAXI@Z
 // 0x1528820 BSLightingShaderMaterialMultiLayerParallax::GetTextures
-// CI hash: 0x1528820 ?GetTextures@BSLightingShaderMaterialMultiLayerParallax@@UEAAIPEAPEAVNiSourceTexture@@@Z
 // 0x1528770 BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial
-// CI hash: 0x1528770 ?ReceiveValuesFromRootMaterial@BSLightingShaderMaterialMultiLayerParallax@@UEAAX_N0000PEAX1@Z
 // 0x15284c0 BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32
-// CI hash: 0x15284c0 ?ComputeCRC32@BSLightingShaderMaterialMultiLayerParallax@@UEAAII@Z
 // 0x15288d0 BSLightingShaderMaterialMultiLayerParallax::SaveBinary
-// CI hash: 0x15288d0 ?SaveBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // 0x1528a00 BSLightingShaderMaterialMultiLayerParallax::LoadBinary
 // CI hash: 0x1528a00 ?LoadBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
 #include <cstring>
-#include <new>
 
 #include "BSLightingShaderMaterialMultiLayerParallax.h"
 
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared.
+#include <new>
 
-// emission helper, not compared: with it the vftable and, beside it, the compared deleting destructor exist.
 BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax() :
 	m_texA0(nullptr),
 	m_texA8(nullptr),
@@ -38,13 +33,11 @@ BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerPa
 {
 }
 
-// Constructs the material in the given place and returns it.
 BSLightingShaderMaterialMultiLayerParallax* BSLightingShaderMaterialMultiLayerParallax::Ctor()
 {
 	return ::new (this) BSLightingShaderMaterialMultiLayerParallax;
 }
 
-// Materials are allocated by the game's memory manager.
 void* BSLightingShaderMaterialMultiLayerParallax::operator new(std::size_t a_size) throw()
 {
 	if (g_memoryManagerGuard != 2) {
@@ -53,7 +46,6 @@ void* BSLightingShaderMaterialMultiLayerParallax::operator new(std::size_t a_siz
 	return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, false);
 }
 
-// Makes a new material of this class.
 BSShaderMaterial* BSLightingShaderMaterialMultiLayerParallax::Create()
 {
 	return new BSLightingShaderMaterialMultiLayerParallax;
@@ -61,7 +53,7 @@ BSShaderMaterial* BSLightingShaderMaterialMultiLayerParallax::Create()
 
 
 
-// Takes the base values of the root material and fills missing textures with the default ones.
+// RVA 0x1528770, 163 bytes.
 void BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN, void* a_extra7, void* a_extra8)
 {
 	BaseReceiveValues(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a_extra7, a_extra8);
@@ -91,14 +83,13 @@ void BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(b
 
 
 
-// The feature number of this material.
+// Retained generated leaf; its byte-match evidence is renewed with this unit.
 // GetFeature: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 BSShaderMaterial::Feature BSLightingShaderMaterialMultiLayerParallax::GetFeature() const
 {
     return static_cast<Feature>(0xb);
 }
 
-// Writes the textures that are set into the array and returns their number.
 std::uint32_t BSLightingShaderMaterialMultiLayerParallax::GetTextures(NiSourceTexture** a_textures)
 {
 	std::uint32_t count = 0;
@@ -139,7 +130,6 @@ struct MultiLayerParallaxCrcRecord
 };
 static_assert(sizeof(MultiLayerParallaxCrcRecord) == 0x24, "MultiLayerParallaxCrcRecord size");
 
-// Hashes a record of the texture set terms, the layer values and the hash of the base class.
 std::uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(std::uint32_t a_seed)
 {
 	MultiLayerParallaxCrcRecord record;
@@ -164,7 +154,6 @@ std::uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(std::uint
 	return out[0];
 }
 
-// Writes the base data and the values of the inner layer.
 void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream& a_stream)
 {
 	BSLightingShaderMaterialBase::SaveBinary(a_stream);
@@ -175,7 +164,12 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream& a_stream)
 	a_stream.oStr->write(&m_fC8, 1);
 }
 
-// Reads the base data and the values of the inner layer; files up to version 0x4A do not hold the last value.
+// StreamVersion: GUESS(low); the stream word at +0x08 that LoadBinary compares with 0x4A
+static std::uint32_t StreamVersion(const NiStream& a_stream)
+{
+	return *reinterpret_cast<const std::uint32_t*>(a_stream.unk08);
+}
+
 void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 {
 	BSLightingShaderMaterialBase::LoadBinary(a_stream);
@@ -183,7 +177,7 @@ void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream& a_stream)
 	a_stream.iStr->read(&m_fBC, 1);
 	a_stream.iStr->read(&m_fC0, 1);
 	a_stream.iStr->read(&m_fC4, 1);
-	if (a_stream.version > 0x4A) {
+	if (StreamVersion(a_stream) > 0x4A) {
 		a_stream.iStr->read(&m_fC8, 1);
 	}
 	else {

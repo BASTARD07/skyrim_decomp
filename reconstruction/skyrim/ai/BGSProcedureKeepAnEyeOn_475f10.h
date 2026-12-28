@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b19c80.cpp:163 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSProcedureKeepAnEyeOn, ObjectListItem: EXE_RTTI STANDIN; class names and bases from the image
 // kProcedureKeepAnEyeOnParamTypes: EXE_RTTI
-// BGSProcedureKeepAnEyeOn::ProcessHigh, ConsiderPursuingActor: SYMBOLS(fo4-pdb); that the functions here are these two is a guess
+// BGSProcedureKeepAnEyeOn::ProcessHigh, BGSProcedureKeepAnEyeOn::ConsiderPursuingActor: SYMBOLS(fo4-pdb); that the functions here are these two is a guess
 // hRef, pObject, iAmount, uiAcquireType, fSortDist, fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/ObjectListItem_450e00.h has them
 // Iterator, ConstIterator, pItem, a_rhs, a_other, ObjectListIterInterface::unk00: GUESS(low)
 // IPackageData, IPackageDataAIWorldLocationHandle, IAITarget, IProcedure, BGSProcedureBase, BGSProcedureTyped, BGSProcedureParamInfo: EXE_RTTI STANDIN; class names and bases from the image
@@ -126,8 +126,9 @@ public:
             ++pItem;
             return *this;
         }
-        // Gives access to the entry and tells two places apart.
+        // Gives access to the entry.
         const ObjectListItem* operator->() const { return pItem; }
+        // Whether the two places differ.
         bool                  operator!=(const ConstIterator& a_rhs) const { return pItem != a_rhs.pItem; }
 
         const ObjectListItem* pItem;  // 00

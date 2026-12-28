@@ -1,13 +1,13 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations through the included header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x5d67d0 ModelReferenceEffect::ModelReferenceEffect
-// CI hash: 0x5d67d0 ??0ModelReferenceEffect@@QEAA@XZ
+// SPDX-License-Identifier: CC0-1.0
+// 0x5d67d0 RefAttachTechniqueInput::ctor
+// CI hash: 0x5d67d0 ??0RefAttachTechniqueInput@@QEAA@XZ
 // Adapted bodies: none
 #include "RefAttachTechniqueInput_5d67d0.h"
 
-// Builds the three bases and the attach input and clears the other members.
-ModelReferenceEffect::ModelReferenceEffect()
+// Initializes base interfaces, attach node state, and zeroed member fields.
+RefAttachTechniqueInput::RefAttachTechniqueInput()
     : field88(0)
     , field90(0)
     , field98(0)

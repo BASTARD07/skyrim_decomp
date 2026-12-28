@@ -8,7 +8,7 @@
 // FunctionReferenced11220, FunctionReferenced11220::Release, kFrameNotCounted, kFunctionNotCounted, scriptFunction, localFrame, flags, ObjectListd11220, GASGlobalContext::Acquire: STANDIN GUESS(low)
 // a_context, a_constructor, a_prototype, a_functions, a_flags, a_bits, a_node, a_stringContext, a_object, first, second: GUESS(low)
 // Array_d11540, Functiond11540: from unmapped/support/FreeFunction_d11540.h, labelled there
-// GRefCountBaseGC, refCount: from thirdparty/scaleform/GASObject_d10ed0.h, labelled there
+// GRefCountBaseGC, refCount, GASObject, unk58, unk60, unk61, __proto__: from thirdparty/scaleform/GASObject_d10ed0.h, labelled there
 // GCNode, GASRefCountCollector, Releasecf6c80, kCountMask: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
 // GMemory, pGlobalHeap, Free: from thirdparty/scaleform/GHashSetBase_de8370.h, labelled there
 #pragma once

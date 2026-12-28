@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:142
 // 0x475f10 BGSProcedureKeepAnEyeOn::ProcessHigh
+// BGSProcedureKeepAnEyeOn::ProcessHigh, BGSProcedureKeepAnEyeOn::ConsiderPursuingActor: SYMBOLS(fo4-pdb); that the functions here are these two is a guess
 // CI hash: 0x475f10 ?ProcessHigh@BGSProcedureKeepAnEyeOn@@QEBAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: BGSProcedureKeepAnEyeOn::ProcessHigh follows the unnamed function at the cited line of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "BGSProcedureKeepAnEyeOn_475f10.h"
@@ -27,7 +28,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext& a_context) const
                 ObjectListIterInterface::ConstIterator       item = items->Begin();
                 const ObjectListIterInterface::ConstIterator end = items->End();
                 while (item != end) {
-                    // BUG: original steps on before it reads where it surely meant to do so afterwards, so the first entry is passed over
+                    // BUG: original steps on before it reads where the other order was probably meant (a guess), so the first entry is passed over
                     // and the last round reads the place behind the last entry. The merged BGSProcedureEscort_466c20.cpp walks the same
                     // kind of list the right way.
                     const RefrPointer ref((++item)->GetRefOrContainer(targetContext));

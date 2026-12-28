@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::cachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PROCESS_TYPE, PROCESS_TYPE::kMiddleHigh, PROCESS_TYPE::kMiddleLow, MiddleHighProcessData, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AIProcess::SetProcessLevelMiddleHigh, AIProcess::SetProcessLevelMiddleLow, AIProcess::processLevel, CachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::SetProcessLevelMiddleHigh, AIProcess::SetProcessLevelMiddleLow, AIProcess::processLevel, CachedValues, CachedValues::CachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated, MiddleHighProcessData::MiddleHighProcessData, MiddleHighProcessData::~MiddleHighProcessData: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::Instance369a810, g_memoryManager369a810, g_memoryManagerState369ac98, state, byteCount, alignment: GUESS(low)

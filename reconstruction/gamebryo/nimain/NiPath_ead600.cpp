@@ -10,18 +10,12 @@
 
 #include <cstring>
 
-namespace
-{
-    // The backslash, which stands between the steps of a path.
-    constexpr char kSeparator = 0x5C;
-}
-
 // Resolves the steps to the same and to the parent directory inside a path, in place.
 void NiPath_ead600::RemoveDotDots(char* pcPath)
 {
     // Steps to the same directory first.
     // literal: OBSERVED; copied inline
-    const char acSlashDotSlash[] = { kSeparator, '.', kSeparator, 0 };
+    const char acSlashDotSlash[] = "\\.\\";
     char* pcNext = strstr(pcPath, acSlashDotSlash);
     while (pcNext) {
         std::size_t uiLen = strlen(pcNext);
@@ -33,7 +27,7 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
     char* pcPtr;
     if (Functionead840(pcPath)) {
         pcPtr = pcPath;
-        while (pcPtr && (*pcPtr == '.' || *pcPtr == kSeparator)) {
+        while (pcPtr && (*pcPtr == '.' || *pcPtr == '\\')) {
             pcPtr++;
         }
     } else {
@@ -46,17 +40,21 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
     std::size_t stLen = strlen(pcPtr);
     char* pcEndPlusOne = pcPtr + (stLen + 1);
     // literal: OBSERVED; copied inline
-    const char acSlashDotDot[] = { kSeparator, '.', '.', 0 };
+    const char acSlashDotDot[] = "\\..";
     char* pcNextDir = strstr(pcPtr, acSlashDotDot);
     while (pcNextDir) {
         *pcNextDir = 0;
-        char* pcLastDir = strrchr(pcPtr, kSeparator);
+        char* pcLastDir = strrchr(pcPtr, '\\');
         if (pcLastDir) {
             pcNextDir += 3;
         } else {
+            // BUG: the original tests a pointer plus a constant, which is always true, so the other arm never runs.
+            if (pcNextDir + 3) {
+                pcNextDir += 4;
+            } else {
+                pcNextDir += 3;
+            }
             pcLastDir = pcPtr;
-            // BUG: original asks for the address behind the two dots, not for the character there, so it always steps over four.
-            pcNextDir += (pcNextDir + 3) ? 4 : 3;
         }
         for (int i = 0; i < pcEndPlusOne - pcNextDir; i++) {
             pcLastDir[i] = pcNextDir[i];

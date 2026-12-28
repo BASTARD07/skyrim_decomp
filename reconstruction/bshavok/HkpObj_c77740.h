@@ -56,6 +56,8 @@ struct CrossThreadList_c77740
     std::uint64_t unk00;
 };
 
+static_assert(sizeof(RTL_CRITICAL_SECTION) == 0x28, "RTL_CRITICAL_SECTION size");
+
 struct HkpObj_c77740
 {
     virtual void Slot00();

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing; the image's run-time type information).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing).
 // Code origin: adapted from the cited sibling; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -24,12 +24,12 @@ namespace
     constexpr std::uint32_t kOffsetMask = 0x7FFFFFFF;
 }
 
-// Opens the file at a place in the directory; null when its entry is unused or does not fit the archive. The steps are those of the
-// merged OpenArchiveFile (unmapped/support/FreeFunction_eb8890.cpp), which is given the entry by its caller.
+// Opens the file at a place in the directory; null when its entry is unused or does not fit the archive.
 ArchiveFile* Archive::GetFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName)
 {
     ArchiveFile* file = nullptr;
-    BSFileEntry* entry = GetFileEntry(a_dirIndex, a_fileIndex);
+    BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
+    // NOTE: original also tests the address of the entry
     if (entry && IsFileEntryValid(entry, false)) {
         const std::uint32_t offset = entry->offset & kOffsetMask;
         if (TestBit(flags, kCompressedFlagBit) == TestBit(entry->size, kCompressionToggleBit)) {
