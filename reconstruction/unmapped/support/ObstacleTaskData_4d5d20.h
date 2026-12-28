@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/bscore/MemoryManager.h, reconstruction/bscore/AutoMemContext.h, reconstruction/bscore/BSTArray_ce0a20.h, reconstruction/bscore/BSTSmartPointer_73cb60.h and reconstruction/gamebryo/nimain/NiPointer.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
-// ObstacleTaskData_4d5d20, Process, SortOperations, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, NavMeshCut_4d5d20, BSPathingDoor_4d5d20, BSNavmeshObstacleData_4d5d20, ObstacleRef_4d5d20: GUESS(low)
+// ObstacleTaskData_4d5d20, Process: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
+// SortOperations, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, NavMeshCut_4d5d20, BSPathingDoor_4d5d20, BSNavmeshObstacleData_4d5d20, ObstacleRef_4d5d20: GUESS(low)
 // SharedUses_4d5d20, SharedUses_4d5d20::Acquire, SharedUses_4d5d20::Release, SharedPointer_4d5d20, SortItems, apObject, uiSize, apArray, arItems, aiFirst, aiLast, aLeft, aRight, apCompare, kContext, pSrcMesh, spmesh, i, spdoor, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
-// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
-// BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h, labelled there
+// BSTArray, BSTArrayHeapAllocator, QSize: from bscore/BSTArray_ce0a20.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// BSTSmartPointer, get: from bscore/BSTSmartPointer_73cb60.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // BSNavmesh_4d5d20, NavMeshBase_4d5d20, NavMesh_4d5d20, BSNavmeshInfo_4d5d20, Pathing_4d5d20, NavMeshObstacleManager_4d5d20, Task_4d5d20: STANDIN GUESS(low); partial views of the classes of those names
 // GetNavMesh, MakeCopyForObstacle, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, MakePathingDoor, AddProcessedTask: GUESS(low)
