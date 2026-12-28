@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the Fallout 3 sibling; the FO4 sibling; CrashLogger PDB names; merged units; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSFixedString::empty, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:127 (MIT); NiRefObject::IncRefCount, NiRefObject::DecRefCount, IsKindOf and TESObjectREFR::AsActor, treated as adapted from the sibling bodies cited below (CC0-1.0). The origin check reports the resemblance; the sibling files were not opened for this change.
 // Community source: powerof3/CommonLibSSE@654e55f include/RE/B/BSFixedString.h:127 (GPL-3.0) carries the same BSFixedString::empty body; nothing was taken from the fork.

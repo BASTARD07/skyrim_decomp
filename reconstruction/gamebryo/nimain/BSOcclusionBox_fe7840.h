@@ -1,5 +1,5 @@
 // Source exposure: mixed (local pinned-image analysis; community-generated names and layouts; FNV and Fallout 3 sibling files for the NiPoint3 operators).
-// Code origin: original reconstruction from local observations.
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // Adapted bodies: NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::Dot (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp, MIT; notice in the SPDX line below); NiPoint3::operator= (sibling similarity noted below).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (NiPoint3::operator-).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (NiPoint3::operator-).

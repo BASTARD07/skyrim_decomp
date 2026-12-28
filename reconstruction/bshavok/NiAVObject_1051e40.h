@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing and its run-time type information; symbol names of sibling builds through the merged header named below).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode, NiCollisionObject, bhkCollisionObject, bhkRigidBody, hkpRigidBody: EXE_RTTI; partial views, only what this function uses
 // NiPointer, NiTObjectArray, hkpCollidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

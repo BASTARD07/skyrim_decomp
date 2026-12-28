@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; declarations of gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h and gamebryo/nimain/NiNode_ee1330.h, labelled there; through them, CrashLogger PDB names, FO4 symbol-file names and sibling sources; the branch layout of gamebryo/nimain/BSMultiBoundAABB_fcecc0.cpp and the plane form of gamebryo/nimain/BSMultiBoundOBB_fd0510.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names are labelled in the header.
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfcfd90 BSMultiBoundOBB::CheckBound
 // CI hash: 0xfcfd90 ?CheckBound@BSMultiBoundOBB@@UEBAIAEBVBSMultiBound@@@Z
