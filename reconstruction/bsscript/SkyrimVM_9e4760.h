@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; CC0-1.0)
 // BSSpinLock, Lock, Unlock, BSSpinLockGuard, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard::lock: GUESS(low)
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, renderSafeQueueLock, postRenderQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, handlePolicy, objectBindPolicy, profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
