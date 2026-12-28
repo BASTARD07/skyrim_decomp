@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, community headers, names of the 2013 linker map and CrashLogger PDB names, none taken here).
+// Source exposure: mixed (the pinned image listing; through bssystem/EntryDBBase_20bed0.h, bscore/BSFixedString.h and bsshader/TextureQueue_fd6990.h, labelled there, also community headers, names of the 2013 linker map and CrashLogger PDB names).
 // Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TryExchange, T, a_target, a_value, a_previous, held, stored, PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, type, LoadArgsCount, argsPool, EntryT, NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, name, value, Args, LoadArgsPool, Count, Free, entries, freeList, freeIndex, ctrl, done, old, state, locked, unlocked, args, result, current, expected, released, stream, streamName, slot, backoff, a_entry, a_name, a_args, a_state, a_stream: GUESS(low) STANDIN
-// BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, ReleaseQueueCount, kNone, kNotExist, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked, BSFixedString: from bssystem/EntryDBBase_20bd20.h, labelled there
+// BSResource, ErrorCode, Stream, StreamPtr, IncRef, DecRef, DoGetName, SpinBackoff, Pause, BeginLoad, Entry, EntryDBBase, CASCtrl, userData, rootLocation, OpenStream, LoadArgs, kNone, kNotExist, kStateNew, kStateChanging, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateMask, kUseCountMask, kUpdating, kLocked, BSTSmartPointer: from bssystem/EntryDBBase_20bd20.h, labelled there
 // CreateResource, Traits42e280: from bssystem/EntryDBBase_20bed0.h, labelled there
-// TextureEntryHolder_fd6990: from bsshader/TextureQueue_fd6990.h, labelled there
+// TextureEntryHolder_fd6990, BSFixedString: from bsshader/TextureQueue_fd6990.h and bscore/BSFixedString.h in that order, labelled there
 // Adapted bodies: LoadArgsPool::Free from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0); TryExchange follows BSResource::TryExchange of bssystem/EntryDBBase_20bd20.h, with a plain pointer for the new object; LoadEntry follows EntryDBBase::LoadEntry of bssystem/EntryDBBase_20bed0.h, with the request by pointer, the share of the stream counted by hand and a second kind of loading.
 #pragma once
 
@@ -49,7 +49,7 @@ namespace BSResource
     };
     static_assert(sizeof(NamedLoadArgs) == 0x10, "NamedLoadArgs size");
 
-    // A request to load a block of the distant landscape, with two textures.
+    // guess: a request to load a block of the distant landscape, with two textures.
     struct BlockLoadArgs
     {
         std::uint64_t             unk00;      // 00
