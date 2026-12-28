@@ -95,7 +95,7 @@ public:
     // noexcept: the exception data of 0x9c2120 has no entry for the call
     static void Discard(std::uint32_t* a_key, LatentPathingCallback* a_callback) noexcept;  // callee at 0x9c2bf0
 
-    // Empties the table, and gives its block back when that is asked for; 0x9c2720 is a separate copy. The body is in PathingCallbackMgr_9c2120.cpp.
+    // Empties the table, and gives its block back when that is asked for; 0x9c2720 is a separate copy. The body is in PathingCallbackMgr_9c2120.h.
     void Clear(DiscardFunction a_discard, bool a_freeStorage);
 
     std::uint64_t                      unk00;      // 00

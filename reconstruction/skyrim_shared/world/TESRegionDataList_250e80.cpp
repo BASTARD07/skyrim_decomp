@@ -5,9 +5,7 @@
 // 0x250e80 TESRegionDataList::~TESRegionDataList
 // CI hash: 0x250e80 ??1TESRegionDataList@@QEAA@XZ
 // Adapted bodies: none.
-#include "TESRegionDataList_251000.h"
-
-extern template BSSimpleList<TESRegionData*>::~BSSimpleList();  // noinline: target calls the list's destructor
+#include "TESRegionDataList_250e80.h"
 
 // Empties the list, and deletes the entries when they belong to it.
 TESRegionDataList::~TESRegionDataList()
