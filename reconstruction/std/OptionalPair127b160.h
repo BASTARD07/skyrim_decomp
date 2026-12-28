@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // OptionalValue127b160: GUESS(low) STANDIN; a guess about the design: a value class on top of a storage class
-// OptionalPair127b160, unk00, unk10, unk20, unk28: GUESS(low) STANDIN; the merged OptionalPair_1277fb0.h has the same layout with a move only
+// OptionalPair127b160, unk00, unk10, unk20, unk28: GUESS(low) STANDIN; the merged OptionalPair_1277fb0.h has the same layout and a move constructor of its own
 // HookAllocator12655f0, Optional1277fb0: GUESS(low) STANDIN; declared in the included headers
 #pragma once
 
