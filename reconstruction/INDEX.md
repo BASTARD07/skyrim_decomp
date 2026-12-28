@@ -40707,6 +40707,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/LeafAddress64b0c0` | `LeafAddress64b0c0::Address` (GUESS) | `sse-steam-1-7-104` / `0x64b0c0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64b0c0.json` | matched | family | open |
 | `unmapped/leaves/LeafAddress64b0d0` | `LeafAddress64b0d0::Address` (GUESS) | `sse-steam-1-7-104` / `0x64b0d0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64b0d0.json` | matched | family | open |
 | `unmapped/leaves/DeletingWrapper64b0e0` | `DeletingWrapper64b0e0::~DeletingWrapper64b0e0` (GUESS) | `sse-steam-1-7-104` / `0x64b0e0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64b0e0.json` | matched | full | checked |
+| `skyrim_shared/tempeffects/ConcreteExplosionFactory_64b120` | `Function64b120` (GUESS) | `sse-steam-1-7-104` / `0x64b120` / 483 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x64b120.json` | matched | full | - |
 | `unmapped/support/ConcreteExplosionFactory_ChainExplosion_1__64b310` | `Function64b310` (GUESS) | `sse-steam-1-7-104` / `0x64b310` / 85 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x64b310.json` | matched | full | - |
 | `unmapped/support/ChainExplosion_64b370` | `Function64b370` (GUESS) | `sse-steam-1-7-104` / `0x64b370` / 399 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x64b370.json` | matched | full | - |
 | `skyrim/magic/ChainExplosion` | `ChainExplosion::Initialize` (COMMUNITY) | `sse-steam-1-7-104` / `0x64b630` / 15 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x64b630.json` | matched | full | - |
@@ -50447,6 +50448,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_850f80` | `Function850f80` (GUESS) | `sse-steam-1-7-104` / `0x850f80` / 634 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x850f80.json` | matched | full | - |
 | `skyrim/ai/combat/CombatManager_851200` | `Function851200` (GUESS) | `sse-steam-1-7-104` / `0x851200` / 123 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x851200.json` | matched | full | - |
 | `unmapped/support/CombatManager_851910` | `Function851910` (GUESS) | `sse-steam-1-7-104` / `0x851910` / 225 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x851910.json` | matched | full | - |
+| `skyrim/ai/CombatManager_8521a0` | `Function8521a0` (GUESS) | `sse-steam-1-7-104` / `0x8521a0` / 242 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x8521a0.json` | matched | full | - |
 | `skyrim/ai/combat/CombatManager_8522a0` | `Function8522a0` (GUESS) | `sse-steam-1-7-104` / `0x8522a0` / 79 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8522a0.json` | matched | full | - |
 | `gamebryo/nimain/NiTPrimitiveArray_CombatGroup___852450` | `Function852450` (GUESS) | `sse-steam-1-7-104` / `0x852450` / 111 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x852450.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8524d0` | `Function8524d0` (GUESS) | `sse-steam-1-7-104` / `0x8524d0` / 126 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8524d0.json` | matched | full | - |
@@ -54983,6 +54985,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_940270` | `Function940270` (GUESS) | `sse-steam-1-7-104` / `0x940270` / 60 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x940270.json` | matched | full | - |
 | `unmapped/support/Selection9402c0_9402c0` | `Function9402c0` (GUESS) | `sse-steam-1-7-104` / `0x9402c0` / 433 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9402c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_940480` | `Function940480` (GUESS) | `sse-steam-1-7-104` / `0x940480` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x940480.json` | matched | full | - |
+| `skyrim/interface/FreeFunction_9404e0` | `Function9404e0` (GUESS) | `sse-steam-1-7-104` / `0x9404e0` / 2069 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9404e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_940e50` | `Function940e50` (GUESS) | `sse-steam-1-7-104` / `0x940e50` / 223 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x940e50.json` | matched | full | - |
 | `unmapped/support/Obj940f40` | `Function940f40` (GUESS) | `sse-steam-1-7-104` / `0x940f40` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x940f40.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_941130` | `PlayerCharacter::Function941130` (GUESS) | `sse-steam-1-7-104` / `0x941130` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x941130.json` | matched | full | - |
@@ -55161,6 +55164,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/interface/MagicMenu_953450` | `MagicMenu::Function953450` (GUESS) | `sse-steam-1-7-104` / `0x953450` / 125 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x953450.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_953660` | `MagicMenu::Function953660` (GUESS) | `sse-steam-1-7-104` / `0x953660` / 125 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x953660.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_953800` | `MagicMenu::Function953800` (GUESS) | `sse-steam-1-7-104` / `0x953800` / 407 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x953800.json` | matched | full | - |
+| `skyrim/interface/MagicMenu_9539a0` | `MagicMenu::Function9539a0` (GUESS) | `sse-steam-1-7-104` / `0x9539a0` / 2156 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9539a0.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_954220` | `MagicMenu::Function954220` (GUESS) | `sse-steam-1-7-104` / `0x954220` / 189 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x954220.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_954550` | `MagicMenu::Function954550` (GUESS) | `sse-steam-1-7-104` / `0x954550` / 441 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x954550.json` | matched | full | - |
 | `skyrim/interface/MagicMenu_954710` | `MagicMenu::Function954710` (GUESS) | `sse-steam-1-7-104` / `0x954710` / 140 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x954710.json` | matched | full | - |
@@ -56885,6 +56889,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsscript/SkyrimVM_9e3870` | `SkyrimVM::Function9e3870` (GUESS) | `sse-steam-1-7-104` / `0x9e3870` / 952 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e3870.json` | matched | full | - |
 | `bsscript/SkyrimVM_9e3c30` | `SkyrimVM::Function9e3c30` (GUESS) | `sse-steam-1-7-104` / `0x9e3c30` / 299 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e3c30.json` | matched | full | - |
 | `bsscript/SkyrimVM_9e3d70` | `SkyrimVM::Function9e3d70` (GUESS) | `sse-steam-1-7-104` / `0x9e3d70` / 566 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e3d70.json` | matched | full | - |
+| `bsscript/SkyrimVM_9e3fb0` | `SkyrimVM::Function9e3fb0` (GUESS) | `sse-steam-1-7-104` / `0x9e3fb0` / 1962 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9e3fb0.json` | matched | full | - |
 | `bsscript/SkyrimVM_9e5110` | `SkyrimVM::Function9e5110` (GUESS) | `sse-steam-1-7-104` / `0x9e5110` / 309 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e5110.json` | matched | full | - |
 | `bsscript/SkyrimVM_9e64c0` | `SkyrimVM::Function9e64c0` (GUESS) | `sse-steam-1-7-104` / `0x9e64c0` / 325 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e64c0.json` | matched | full | - |
 | `bsscript/SkyrimVM_9e6f10` | `SkyrimVM::Function9e6f10` (GUESS) | `sse-steam-1-7-104` / `0x9e6f10` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9e6f10.json` | matched | full | - |
