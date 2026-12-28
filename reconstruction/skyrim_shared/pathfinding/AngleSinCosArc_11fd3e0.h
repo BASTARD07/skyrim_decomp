@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name WithinRange only)
 // Adapted bodies: none.
-// WithinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, the body follows the pinned image listing
+// WithinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only
 // AngleSinCosArc, Start, End, Dir, AngleSinCos, Counterclockwise, a_angle, start, end: from skyrim_shared/pathfinding/AngleSinCosArc_123f8c0.h, labelled there
 #pragma once
 
