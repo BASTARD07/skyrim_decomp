@@ -22,17 +22,18 @@ void ObstacleTaskData_4d5d20::Process()
             BSTSmartPointer<NavMesh> spmesh(static_cast<NavMesh*>(spNewNavMesh.get()));
             static_cast<NavMesh*>(pSrcMesh)->CopyNavMeshDataTo(spmesh);
             SortOperations();
-            for (std::uint32_t i = 0; i < Cuts70.QSize(); ++i) {
-                Cuts70[i].pInfo = 0;
+            // The mesh compares the entries of both lists with its own edges, which carry no info.
+            for (std::uint32_t i = 0; i < Cuts.Cuts18.QSize(); ++i) {
+                Cuts.Cuts18[i].pInfo = 0;
             }
-            for (std::uint32_t i = 0; i < Cuts58.QSize(); ++i) {
-                Cuts58[i].pInfo = 0;
+            for (std::uint32_t i = 0; i < Cuts.Cuts00.QSize(); ++i) {
+                Cuts.Cuts00[i].pInfo = 0;
             }
             for (std::uint32_t i = 0; i < Operations.QSize(); ++i) {
                 switch (Operations[i].eType) {
                 case 0x10:
                 case 0x11:
-                    if (spNewNavMesh->AddObstacle(Operations[i].spObstacle, Cuts58)) {
+                    if (spNewNavMesh->AddObstacle(Operations[i].spObstacle, Cuts)) {
                         Operations[i].eResult = 0;
                     } else {
                         Operations[i].eResult = 1;
@@ -40,7 +41,7 @@ void ObstacleTaskData_4d5d20::Process()
                     break;
                 case 0x20:
                 case 0x21:
-                    if (spNewNavMesh->RemoveObstacle(Operations[i].spObstacle, Cuts58)) {
+                    if (spNewNavMesh->RemoveObstacle(Operations[i].spObstacle, Cuts)) {
                         Operations[i].eResult = 0;
                     } else {
                         Operations[i].eResult = 1;
@@ -63,11 +64,12 @@ void ObstacleTaskData_4d5d20::Process()
                 } break;
                 }
             }
-            for (std::uint32_t i = 0; i < Cuts70.QSize(); ++i) {
-                Cuts70[i].pInfo = pInfo;
+            // Outside the mesh an entry has to name it.
+            for (std::uint32_t i = 0; i < Cuts.Cuts18.QSize(); ++i) {
+                Cuts.Cuts18[i].pInfo = pInfo;
             }
-            for (std::uint32_t i = 0; i < Cuts58.QSize(); ++i) {
-                Cuts58[i].pInfo = pInfo;
+            for (std::uint32_t i = 0; i < Cuts.Cuts00.QSize(); ++i) {
+                Cuts.Cuts00[i].pInfo = pInfo;
             }
         }
     } else {

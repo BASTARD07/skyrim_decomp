@@ -3,8 +3,7 @@
 // Code origin: adapted from the sibling decompilation and written from the pinned image listing.
 // TESObjectLAND, TESObjectCELL, GetLand, LoadLand, loadedData, NeedsLoad, StoreNeighborLand, GetCellCoordinates, GetWorldSpace, kIsInteriorCell, worldSpace, a_lands, a_forceLoad, a_loaded, a_cellX, a_cellY, Index: from skyrim/controls/TESDataHandler_1bbc80.h, labelled there
 // TESDataHandler, dataHandler, CreateCellAt: from skyrim/controls/TESDataHandler.h, labelled there
-// cell, cellX, cellY: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, body adapted from the file named in the .cpp
-// LandOffset_2aa440, LandOffset_2aa440::x, LandOffset_2aa440::y, kNeighborOffsets_2aa440, offset: GUESS(low)
+// LandOffset_2aa440, LandOffset_2aa440::x, LandOffset_2aa440::y, kNeighborOffsets_2aa440, offset, cell, cellX, cellY: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -27,13 +26,16 @@ constexpr LandOffset_2aa440 kNeighborOffsets_2aa440[8] = {
 };
 
 // Stores the land of one neighbour. It is null when the cell is not there, or when its land has no data and the caller does not
-// force the loading or keeps no list of the lands that were loaded.
+// force the loading or keeps no list of the lands that were loaded. The step is written out for each neighbour, as the cited sibling
+// body has it.
 template <std::uint32_t Index>
 inline void TESObjectLAND::StoreNeighborLand(const std::int32_t& a_cellX, const std::int32_t& a_cellY, TESObjectLAND** a_lands, bool a_forceLoad, bool* a_loaded) const
 {
     constexpr LandOffset_2aa440 offset = kNeighborOffsets_2aa440[Index];
     TESObjectCELL* cell = dataHandler->CreateCellAt(static_cast<std::int16_t>(a_cellX + offset.x), static_cast<std::int16_t>(a_cellY + offset.y), GetWorldSpace(), false);
     if (cell) {
+        // A task of the cell loader can load the same land while this runs. The cell is asked for its land anew at each step, and a
+        // land that has got its data since the first look is not loaded a second time.
         if (cell->GetLand()->loadedData) {
             a_lands[Index] = cell->GetLand();
         } else if (cell->GetLand()->NeedsLoad(a_forceLoad) && a_loaded) {

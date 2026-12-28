@@ -27,7 +27,7 @@
 // FindRandomPointWithinRadius, MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindTriangleForLocationFilter: EXE_RTTI STANDIN
 // BSNavmesh::kNoTriangle, Function11e2ed0, a_center, a_radius, a_result, a_point, a_filter, a_distance: GUESS(low); the second as in the merged unit BSNavmesh_11e2ed0
-// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCut_4d5d20, ObstacleOwner_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
+// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCuts_4d5d20, ObstacleOwner_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
 // BSTArray, BSTScatterTable and its parts, MemoryManager: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
 // Other units that need a navigation mesh include this header.
 // unk00C, unk0A, unk0C, unk24, unk7: GUESS(low); unknown members, named by their offsets
@@ -73,7 +73,7 @@ public:
 
 class bhkRigidBody;
 struct FindTriangleForLocationFilter;
-struct NavMeshCut_4d5d20;
+struct NavMeshCuts_4d5d20;
 struct ObstacleOwner_4d5d20;
 
 // What an obstacle on the navigation meshes is made from.
@@ -288,9 +288,10 @@ public:
     std::uint16_t Function11e2ed0(const NiPoint3& a_point, const FindTriangleForLocationFilter& a_filter);  // callee at 0x11e2ed0
     NiPoint3      MoveAwayFromEdge(const NiPoint3& a_point, float a_distance);                              // callee at 0x11e45d0
 
-    // Put an obstacle or a closed door into the mesh or take it out again; each says whether that was done.
-    bool AddObstacle(const ObstacleDataPointer& a_obstacle, HeapArray<NavMeshCut_4d5d20>& a_cuts);               // callee at 0x11e5ef0
-    bool RemoveObstacle(const ObstacleDataPointer& a_obstacle, HeapArray<NavMeshCut_4d5d20>& a_cuts);            // callee at 0x11e5fa0
+    // Put an obstacle or a closed door into the mesh or take it out again; each says whether that was done. The two for obstacles
+    // look the edges they change up in both lists of a_cuts and add those that are missing.
+    bool AddObstacle(const ObstacleDataPointer& a_obstacle, NavMeshCuts_4d5d20& a_cuts);                      // callee at 0x11e5ef0
+    bool RemoveObstacle(const ObstacleDataPointer& a_obstacle, NavMeshCuts_4d5d20& a_cuts);                   // callee at 0x11e5fa0
     bool AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& a_door, const ObstacleDataPointer& a_obstacle);  // callee at 0x11e68e0
     bool RemoveClosedDoor(std::uint32_t a_doorID);                                                            // callee at 0x11e6bc0
 

@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; main headers reconstruction/skyrim_shared/pathfinding/NavMesh_4bc2b0.h, reconstruction/skyrim_shared/pathfinding/PathingDoor_4e1950.h, reconstruction/bsscript/Actor_6c5220.h, reconstruction/bscore/BSTArray_ce0a20.h and reconstruction/bscore/AutoMemContext.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ObstacleTaskData_4d5d20::Process.
-// ObstacleTaskData_4d5d20, Process: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
-// SortOperations, SortItems, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, spSrcMesh, spNewNavMesh, Operations, Cuts58, Cuts70, spObstacle, eType, eResult, uiFormID, uiUnknown08, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
+// ObstacleTaskData_4d5d20::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, adapted from the file named in the .cpp
+// ObstacleTaskData_4d5d20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the number in the name is the address
+// SortOperations, SortItems, Function4d5a30, Function4d65d0, CompareOperations_4d5d20, ObstacleTaskNavMeshOperation_4d5d20, spSrcMesh, spNewNavMesh, Operations, NavMeshCut_4d5d20, Cuts, Cuts00, Cuts18, spObstacle, eType, eResult, uiFormID, uiUnknown08, g_pointer1_4d5d20, g_pointer2_4d5d20: GUESS(low)
 // pInfo, unk00, unk08, uiUnknown10: GUESS(low)
 // GetNavMesh, MakePathingDoor, AddProcessedTask, a_mesh, auiDoorID, apTask, aLeft, aRight, apCompare, apArray, arItems, aiFirst, aiLast, uiSize, kContext, pSrcMesh, spmesh, i, spdoor: GUESS(low)
 // BSNavmeshInfo_4d5d20, Pathing_4d5d20, NavMeshObstacleManager_4d5d20: STANDIN GUESS(low); partial views of the classes of those names
-// NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCut_4d5d20, ObstacleOwner_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
+// NavMesh, BSNavmesh, CopyNavMeshDataTo, AddObstacle, RemoveObstacle, AddClosedDoor, RemoveClosedDoor, NavMeshCuts_4d5d20, ObstacleOwner_4d5d20, BSNavmeshObstacleData, ObstacleDataPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
 // BSPathingDoor: from skyrim_shared/pathfinding/PathingDoor_4e1950.h, labelled there
 // BSTSmartPointer: from bsscript/Actor_6c5220.h, labelled there
 // QSize: from bscore/BSTArray_ce0a20.h, labelled there
@@ -37,11 +38,19 @@ public:
 // One entry of the two lists of changes that a task collects.
 struct NavMeshCut_4d5d20
 {
-    BSNavmeshInfo_4d5d20* pInfo;        // 00
+    BSNavmeshInfo_4d5d20* pInfo;        // 00; none while the entry belongs to the mesh that is worked on
     std::uint64_t         uiUnknown08;  // 08
     std::uint64_t         uiUnknown10;  // 10
 };
 static_assert(sizeof(NavMeshCut_4d5d20) == 0x18, "NavMeshCut_4d5d20 size");
+
+// The two lists of changes. A mesh gets both when an obstacle is put into it or taken out.
+struct NavMeshCuts_4d5d20
+{
+    HeapArray<NavMeshCut_4d5d20> Cuts00;  // 00
+    HeapArray<NavMeshCut_4d5d20> Cuts18;  // 18
+};
+static_assert(sizeof(NavMeshCuts_4d5d20) == 0x30, "NavMeshCuts_4d5d20 size");
 
 // One change that was asked for.
 struct ObstacleTaskNavMeshOperation_4d5d20
@@ -103,8 +112,7 @@ public:
     BSTSmartPointer<BSNavmesh>                     spSrcMesh;     // 30
     BSTSmartPointer<BSNavmesh>                     spNewNavMesh;  // 38
     HeapArray<ObstacleTaskNavMeshOperation_4d5d20> Operations;    // 40
-    HeapArray<NavMeshCut_4d5d20>                   Cuts58;        // 58
-    HeapArray<NavMeshCut_4d5d20>                   Cuts70;        // 70
+    NavMeshCuts_4d5d20                             Cuts;          // 58
 };
 static_assert(offsetof(ObstacleTaskData_4d5d20, Operations) == 0x40, "ObstacleTaskData_4d5d20::Operations offset");
 static_assert(sizeof(ObstacleTaskData_4d5d20) == 0x88, "ObstacleTaskData_4d5d20 size");
