@@ -130,7 +130,7 @@ void StatsMenu::Function97a2e0()
                         GFxValue value;
                         uiMovie->CreateString(&value, rank);
                         arguments.Add(value);
-                        // NOTE: original: the value is emptied by hand once it is handed over, as MainMenu_957fd0.cpp does with its values; the destructor would do
+                        // NOTE: original: the value is emptied by hand once it is handed over, as the game's menu code does elsewhere; the destructor would do
                         value.SetNull();
                     } else if (previous && total > 1 && owned < total) {
                         previous->GetDescription(description, nullptr);

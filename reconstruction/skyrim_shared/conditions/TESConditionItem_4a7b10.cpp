@@ -162,7 +162,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& a_params) const
     const std::uint16_t functionIndex = functionData.function.functionIndex;
     ConditionFunction* const condition = g_scriptFunctions[functionIndex].condition;
     if (condition && (!g_scriptFunctions[functionIndex].needsReference || subject) && condition(subject, param0, param1, result)) {
-        // A condition can name a global that is missing: the pointer is null then, and the number stands. TESConditionItem_4a7a30.cpp allows for it as well.
+        // A condition can name a global that is missing: the pointer is null then, and the number stands. The getter of the same number, 0x4a7a30, allows for it as well.
         const TESGlobal* const global = data.comparisonValue.g;
         const float comparison = global && data.GetFlag(kGlobal) ? global->value : data.comparisonValue.f;
         const float answer = static_cast<float>(result);
