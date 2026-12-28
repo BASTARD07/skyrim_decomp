@@ -14,8 +14,8 @@
 #include <cstdint>
 #include <cstring>
 
-// The table of 0x63dc90: from a 32-bit number to a 64-bit number, like the one of 0x158a210. The two functions stand
-// side by side in the game, so the tables are two types there; what tells them apart is not known.
+// The table of 0x63dc90: from a 32-bit number to a 64-bit number, like the one of 0x158a210. guess: the two are
+// two types, as the functions stand side by side in the game; what tells them apart is not known.
 struct ScatterTableTraits_63dc90
 {
     typedef std::uint32_t KeyType;
@@ -26,9 +26,9 @@ struct ScatterTableTraits_63dc90
 };
 
 // Grows the table and puts its entries into the new block: the work of BSTScatterTable<Traits>::Rehash, written again for
-// the two tables that hash a 32-bit number as the number itself. One thing differs: the loop that clears the new block
-// counts the new size itself down, where Rehash counts down a copy of it. A programmer had a reason to do so: the table
-// already holds the size in uiSize, so the local is not needed after the loop. The shared template is left as it is.
+// the two tables that hash a 32-bit number as the number itself. One thing differs from Rehash: the loop that clears
+// the new block counts down the local new size itself, not a copy, because uiSize already holds the size and the local
+// is not needed after the loop. The shared template is left as it is.
 template <class Traits>
 void GrowScatterTable(BSTScatterTable<Traits>& arTable)
 {

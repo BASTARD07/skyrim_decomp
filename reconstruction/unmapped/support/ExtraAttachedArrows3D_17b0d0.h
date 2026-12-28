@@ -6,7 +6,7 @@
 // ExtraAttachedArrows3D::ExtraAttachedArrows3D, DataItem, data, nextStorage, oldestStorage, arrow3D, timeStamp, source: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator, NiPointer, NiRefObject: from the included headers, labelled there
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only its counted base matters here
-// a_count: GUESS(low)
+// a_count, ExtraAttachedArrows3D::operator new: GUESS(low)
 // ExtraAttachedArrows3D::Function18a010: CRASHLOGGER_PDB(59818@2026.10.24); size only, the name and prototype of skyrim_shared/extradata/ExtraAttachedArrows3D_18a010.h, whose own view of the class cannot be included beside this one
 // ArrowModel, ArrowProjectile, a_model, a_projectile, size: GUESS(low) STANDIN; declared only
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there

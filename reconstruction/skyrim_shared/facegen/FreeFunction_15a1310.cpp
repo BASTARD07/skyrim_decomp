@@ -7,7 +7,7 @@
 // Adapted bodies: Function15a1310 follows Function15a19e0 in FaceGenCoordinateFile_15a1240.cpp of this repository.
 #include "FreeFunction_15a1310.h"
 
-// noinline: own body at 0x10d1b0, the library's; the merged unit of 0x15a19e0 declares it in the same way for the same mark
+// noinline: 0x15a1310 calls the library's assign at 0x10d1b0 for the mark; the std::string built from it below assigns there
 extern template std::string& std::string::assign(const char*, std::size_t);
 
 // Reads the coefficient file at the path.
