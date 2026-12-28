@@ -12,10 +12,10 @@
 class hkpMoppRayBundleMachine
 {
 public:
-    hkVector4Comparison QueryBundle(const hkpShapeContainer* a_container, const hkpMoppCode* a_code, const hkpShapeRayBundleCastInput& a_input, hkpShapeRayBundleCastOutput& a_output, const hkVector4Comparison& a_mask);  // callee at 0xb92ca0
+    hkVector4Comparison QueryBundle(const hkpShapeContainer* a_container, const MoppCodeData* a_code, const hkpShapeRayBundleCastInput& a_input, hkpShapeRayBundleCastOutput& a_output, const hkVector4Comparison& a_mask);  // callee at 0xb92ca0
 
     std::uint8_t                      unk00[0x18];   // 00
-    const hkpMoppCode*                code;          // 18
+    const MoppCodeData*                code;          // 18
     hkVector4                         inverseScale;  // 20
     const hkpShapeRayBundleCastInput* input;         // 30
     hkVector4                         to[3];         // 40
