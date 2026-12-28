@@ -1,10 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included thirdparty/scaleform/GASKeyCtorFunction_dbe490.h, thirdparty/scaleform/GASPointProto_daeb20.h, thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h, thirdparty/scaleform/GASStageCtorFunction_daff60.h and thirdparty/scaleform/GFxMovieRoot_d52040.h).
 // Code origin: written from the pinned image listing after the merged thirdparty/scaleform/GASStageCtorFunction_daff60.cpp (CC0-1.0); no Scaleform SDK source was used.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdbe490 GASKeyCtorFunction::GASKeyCtorFunction
 // CI hash: 0xdbe490 ??0GASKeyCtorFunction@@QEAA@PEAVGASStringContext@@PEAVGFxMovieRoot@@@Z
-// AddListenerMembersdb95c0: from thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h; SetPlainMemberdaff60: from thirdparty/scaleform/GASStageCtorFunction_daff60.h; IntegerValuedaeb20: from thirdparty/scaleform/GASPointProto_daeb20.h; GFxMovieRoot, GFxMovieRoot::Functiond52040: from thirdparty/scaleform/GFxMovieRoot_d52040.h; labelled there
+// GFxKey, GFxKeyboardState, GFxKeyboardState::IListener: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in thirdparty/scaleform/GASKeyCtorFunction_dbe490.h
+// AddListenerMembersdb95c0: from thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h, labelled there
+// SetPlainMemberdaff60: from thirdparty/scaleform/GASStageCtorFunction_daff60.h, labelled there
+// IntegerValuedaeb20, value: from thirdparty/scaleform/GASPointProto_daeb20.h, labelled there
+// GFxMovieRoot, GFxMovieRoot::Functiond52040: from thirdparty/scaleform/GFxMovieRoot_d52040.h, labelled there
 // Adapted bodies: GASKeyCtorFunction::GASKeyCtorFunction follows GASStageCtorFunction::GASStageCtorFunction of the merged thirdparty/scaleform/GASStageCtorFunction_daff60.cpp (CC0-1.0)
 #include "GASKeyCtorFunction_dbe490.h"
 
