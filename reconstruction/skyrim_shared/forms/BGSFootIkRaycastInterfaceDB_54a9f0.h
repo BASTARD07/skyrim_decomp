@@ -1,5 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; the pinned image listing). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: adapted; the body and the stand-ins follow skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a560 and _54a2a0 of open pull request 4108 (commit 37670cbba4, same contributor, MIT); names as labelled below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24); the class of the functions next to this one, which use the same lock and the same two members
 // TESObjectREFR: EXE_RTTI

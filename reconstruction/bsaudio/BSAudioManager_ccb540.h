@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; community declarations; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; community declarations; sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAudioManager, BSAudioManager::KillAll, BSAudioManager::SetListenerPosition, BSAudioManager::SetListenerOrientation, BSAudioManager::ComposeMessage, frontQueue, messageQueues, activeSounds, flags, BSSoundMessage, message, id, iData, pData, spData, next, prev, SoundMessageList, SoundMessageList::AddTail: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,6 +16,8 @@
 // NewMessage, kFlagRunning, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 // SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
+// BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
+// BSAudioManager::ownerThread, BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -62,6 +64,7 @@ enum class SOUND_MSG
     Unk30 = 30,
     StopMovingSoundOnTarget = 31,
     Unk32 = 32,
+    Unk39 = 39,
     SetListenerPosition = 40,
     SetListenerFrontOrientation = 41,
     SetListenerTopOrientation = 42,
@@ -160,6 +163,8 @@ extern GameSoundFactory* g_soundFactory3273938;
 extern std::uint32_t g_soundStateLock3273950;
 
 void RegisterSoundStatecd4400(std::uint32_t a_soundID, std::uint32_t a_flags, std::uint32_t* a_lock, void* a_stateMap);  // callee at 0xcd4400
+
+class BSAudioManagerThread;
 
 class BSAudioManager
 {
@@ -263,6 +268,8 @@ public:
         }
     }
 
+    void StopAudioThread();  // compared: 0xccafe0
+
     BSSoundMessage* NewMessage(const BSSoundMessage* a_source);  // callee at 0xccfe00
 
     static constexpr std::uint32_t kFlagRunning = 1;
@@ -276,7 +283,9 @@ public:
     std::uint8_t unk018[0x10];           // 018
     ActiveSoundTable activeSounds;       // 028
     std::uint8_t stateMap[0x30];         // 058
-    std::uint8_t unk088[0xE4];           // 088
+    std::uint8_t unk088[0x70];           // 088
+    BSAudioManagerThread* ownerThread;   // 0F8
+    std::uint8_t unk100[0x6C];           // 100
     std::uint32_t flags;                 // 16C
     std::uint8_t unk170[0x20];           // 170
 };

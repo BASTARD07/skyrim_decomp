@@ -34,12 +34,20 @@ public:
     virtual void Slot00(bnet::UniquePtr<PrimaryBase1421990> a_child);  // 00
 };
 
+// Pair1421990, first, second: GUESS(low) STANDIN
+// The child constructor reads both halves of this argument separately.
+struct Pair1421990
+{
+    std::uint64_t first;
+    std::uint64_t second;
+};
+
 struct Obj1421990
 {
     std::uint8_t unk00[0x18];           // 00
     SecondaryBase1421990 secondary;     // 18
     std::uint8_t unk20[0x180];          // 20
-    std::uint8_t unk1A0[0x10];          // 1A0
+    Pair1421990 unk1A0;          // 1A0
     void* unk1B0;                       // 1B0
 };
 static_assert(offsetof(Obj1421990, secondary) == 0x18, "Obj1421990::secondary offset");
@@ -48,7 +56,7 @@ static_assert(offsetof(Obj1421990, unk1B0) == 0x1B0, "Obj1421990::unk1B0 offset"
 
 extern void* (*g_alloc1421990)(std::size_t);  // 0x3356368
 
-Child1421990* ConstructChild1421990(void* a_mem, void* a_unk1A0, void* a_unk1B0, Arg1421990 a_arg);  // 0x146f3a0
+Child1421990* ConstructChild1421990(void* a_mem, const Pair1421990* a_unk1A0, void* a_unk1B0, Arg1421990 a_arg);  // 0x146f3a0
 void DeleteChild1421990(Child1421990* a_child);                                                     // 0x14211d0
 
 void Function1421990(Obj1421990* a_self, const Arg1421990* a_arg);  // compared: 0x1421990
