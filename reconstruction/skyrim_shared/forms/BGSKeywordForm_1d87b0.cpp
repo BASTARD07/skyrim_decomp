@@ -11,7 +11,7 @@
 #include "../../bscore/ThreadScrapBlock_3280e0.h"
 #include "TESFile_262b20.h"
 
-// The game's global array new and delete.
+// The game's global array new; the matching delete below it is not used in this file.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);

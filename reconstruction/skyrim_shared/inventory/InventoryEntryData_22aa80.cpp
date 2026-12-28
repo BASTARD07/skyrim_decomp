@@ -7,6 +7,7 @@
 #include "InventoryEntryData_22aa80.h"
 
 // Copies a text into the string's own block, as BSStringT::Set of the merged header does; here the old block is noted first.
+// The function below passes no text; the steps for a text and the remarks on them come from the merged header.
 // BUG: original does not handle a failed allocation: the old block is not given back, and count wraps around.
 inline bool IconPathText::Set(const char* a_text, std::uint32_t a_maxLength)
 {

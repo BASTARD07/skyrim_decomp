@@ -20,7 +20,7 @@ void TESObjectWEAP::CopyFromTemplateWeapon(TESObjectWEAP* a_template)
             impactEffectData = new ImpactEffectData;
         }
         impactEffectData->model.CopyComponent(&a_template->impactEffectData->model);
-        AttachImpactShader(a_template->impactEffectData ? a_template->impactEffectData->effectShader : nullptr);
+        AttachImpactShader(a_template->GetImpactShader());
     }
     impactDataSet = a_template->impactDataSet;
     firstPersonModelObject = a_template->firstPersonModelObject;

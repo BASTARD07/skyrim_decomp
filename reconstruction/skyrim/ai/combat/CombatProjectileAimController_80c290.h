@@ -1,12 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layout; the image's run-time type information; the merged CombatAreaStandard_80f1f0.h with the Fallout 3 and Fallout 4 siblings, named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatProjectileAimController, CombatAimController, CombatObject: STANDIN EXE_RTTI; NiRefObject, NiPoint3, AITimer: from CombatAreaStandard_80f1f0.h, labelled there
+// CombatProjectileAimController, CombatAimController: STANDIN EXE_RTTI; NiRefObject, NiPoint3, AITimer: from CombatAreaStandard_80f1f0.h, labelled there
 // CombatObject: from CombatAreaStandard_80f1f0.h
-// mcaster, P, field_24, combat_control, target, priority1, priority2, flags, timer: CRASHLOGGER_PDB(59818@2026.10.24); as in CombatAimController
+// mcaster, P, combat_control, target, priority1, priority2, flags, timer: CRASHLOGGER_PDB(59818@2026.10.24); as in CombatAimController
 // NiPointer, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AITimeStamp: CRASHLOGGER_PDB(59818@2026.10.24); the type of that name has the same size, its use for unkB0 and unkC0 is a guess
+// AITimeStamp::timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController::RegisterController: GUESS(low); as in the merged CombatController_562800.h
-// CombatProjectileAimController::Clone, AtomicFloat, Get, Set, value, Attach, object, data, clone, point, targetPoint, firePoint, delta, extraRadius, Slot05 to Slot08, a_controller, a_rhs, a_value, a_object, a_size, a_block, unk*: GUESS(low)
+// CombatProjectileAimController::Clone, Attach, object, data, clone, point, targetPoint, firePoint, delta, extraRadius, Slot05 to Slot08, a_controller, a_rhs, a_value, a_object, a_size, a_block, unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141150000_e_f4.cpp:538 resembles CombatProjectileAimController::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -65,17 +67,12 @@ public:
     T* object;  // 00
 };
 
-// guess: a number that threads share; it is copied by a read and a write, not with the members around it.
-struct AtomicFloat
+// guess: a point in game time. The two members of this type may be another structure that holds one number.
+struct AITimeStamp
 {
-    AtomicFloat(const AtomicFloat& a_rhs) { Set(a_rhs.Get()); }
-
-    float Get() const { return value; }
-    void  Set(float a_value) { value = a_value; }
-
-    // volatile: the image copies it through a floating-point register, and the plain numbers around it through a whole-number one
-    volatile float value;  // 00
+    float timeStamp;  // 0
 };
+static_assert(sizeof(AITimeStamp) == 0x4, "AITimeStamp size");
 
 class CombatAimController : public CombatObject
 {
@@ -127,11 +124,11 @@ public:
     float                  extraRadius;     // 9C
     std::uint32_t          unkA0;           // A0
     NiPointer<NiRefObject> unkA8;           // A8
-    AtomicFloat            unkB0;           // B0
+    AITimeStamp            unkB0;           // B0
     std::uint32_t          unkB4;           // B4
     std::uint32_t          unkB8;           // B8
     std::uint32_t          unkBC;           // BC
-    AtomicFloat            unkC0;           // C0
+    AITimeStamp            unkC0;           // C0
     BSFixedString          unkC8;           // C8
 };
 static_assert(offsetof(CombatProjectileAimController, extraRadius) == 0x9C, "CombatProjectileAimController::extraRadius offset");

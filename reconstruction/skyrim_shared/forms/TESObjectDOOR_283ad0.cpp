@@ -37,11 +37,7 @@ void TESObjectDOOR::HandlePlayerTeleport(ObjectRefHandle ahActivatedDoor)
                 target.pWorld = world;
             }
             g_player3230778->RequestPositionPlayer(target);
-            if (g_player3230778->parentCell && g_player3230778->parentCell->IsInteriorCell()) {
-                g_playerInInterior31a5620 = true;
-            } else {
-                g_playerInInterior31a5620 = false;
-            }
+            g_playerInInterior31a5620 = g_player3230778->parentCell && g_player3230778->parentCell->IsInteriorCell();
         }
         g_player3230778->bTransporting = false;
     }

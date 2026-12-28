@@ -27,6 +27,7 @@ void BGSAttackDataMap::Load(TESForm*, TESFile* a_file)
         const NiPointer<BGSAttackData> attackPointer(attack);
         Function449bb0(attack->data, a_file);
         a_file->SeekNextSubrecord();
+        // NOTE: original asks for the type of the event name part and does not use the answer.
         a_file->GetCurrentSubRecordType();
         BSTArray<char, BSScrapArrayAllocator> name(a_file->actualChunkSize);
         a_file->ReadChunk(name.QBuffer());
