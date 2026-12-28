@@ -21,7 +21,7 @@
 // An item of 0x108 bytes, with the members of the merged Item108.
 struct Item126c2a0
 {
-    Item126c2a0(const Item126c2a0& a_other);  // part of the vector copy at 0x126c2a0, declared only
+    Item126c2a0(const Item126c2a0& a_other);  // part of the vector copy at 0x126c2a0, defined in Item126c2a0.h
     ~Item126c2a0();                           // callee at 0x126e8c0, declared only
 
     TextRecords126c430 unk00;  // 00
