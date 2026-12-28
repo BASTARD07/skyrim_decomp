@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names; 2013 map symbol names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names; linker map symbol names; through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSTArray_3c39c0.h, bscore/KeyTable_14fa20.h and bsscript/BSTCommonLLMessageQueue_9ec440.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
 // Adapted bodies: ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h)
@@ -8,7 +8,7 @@
 // SaveLoadInterface, DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReleaseEntries, ClearEachImpl: SYMBOLS(tesv-2013-map); as in the merged bsscript/BSTScatterTable_7c8140.h, whose bodies ours follow
 // ScriptMap, Entry, key, value, next, sentinel, entries, lastFree, capacity, freeCount, storage, left, a_visit, a_release, FormIDSet, table: GUESS(low); the table is written as in the merged BSTScatterTable_7c8140.h
-// Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, SavedHandleSection, SavedSectionB, SavedSectionC, SavedSectionD, VMHandle, DeferredQueue, unk*, Save, Slot02, Slot03, Slot04, Slot05, Slot06, a_storage, a_handles, a_measureOnly: GUESS(low)
+// Function9e3fb0, Function9afba0, Function9c2120, Function9c7bc0, Function9cd910, Function9bc510, Function9c3260, Function9ba710, g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, SavedHandleSection, SavedSectionB, SavedSectionC, SavedSectionD, VMHandle, DeferredQueue, Save, Slot02, Slot03, Slot04, Slot05, Slot06, a_storage, a_handles, a_measureOnly, unk00, unk18, unk000, unk220, unk340, unk3B0, unk5A8, unk720, unk760, unk770, unk7A8, unk7D8, unk8910, unk8940, unk8958: GUESS(low)
 // BSSpinLock, BSSpinLockGuard, AutoMemContext: from bscore/BSSpinLockGuard_14b8dd0.h and bscore/AutoMemContext.h, labelled there
 // BSTArray, Clear, BSFixedString, KeyTable, KillTable, MemoryManager, Instance, Deallocate, Key14fa20, DestroyKey14fa20, Key29c8f0, BSTSmartPointer, BSTMessageQueue, Pop, DelayFunctorPtr: from bscore/BSTArray_3c39c0.h and bscore/MemoryManager.h and bscore/BSFixedString.h and bscore/KeyTable_14fa20.h and bsscript/BSTCommonLLMessageQueue_9ec440.h, labelled there
 // DeleteUserLog, a_log, DestroyInventoryFilter, Functiona329a0, kScriptMemoryContext, context, guard, functor: GUESS(low)
@@ -145,7 +145,7 @@ struct InventoryEventFilterLists
 static_assert(sizeof(InventoryEventFilterLists) == 0x68, "InventoryEventFilterLists size");
 
 // The table behind the maps of the script machine. An entry is in use while its next is set.
-// It is the table of the merged BSTScatterTable_7c8140.h, which cannot stand beside bscore/KeyTable_14fa20.h: each of them brings its own MemoryManager.
+// The bodies are those of the merged scatter table, whose header cannot stand beside the key table's: each brings its own MemoryManager.
 template <class Key, class Value>
 struct ScriptMap
 {

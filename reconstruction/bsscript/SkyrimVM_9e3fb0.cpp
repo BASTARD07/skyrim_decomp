@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names; 2013 map symbol names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names; linker map symbol names; through bscore/AutoMemContext.h, bscore/BSFixedString.h, bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSTArray_3c39c0.h, bscore/KeyTable_14fa20.h and bsscript/BSTCommonLLMessageQueue_9ec440.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
