@@ -12,11 +12,11 @@ void Function136b570(WriterOwner_1351950* a_owner, const char* a_contentId, cons
 {
     WebRequestResult& result = a_owner->result;
     result.BeginObject();
-    result.Add("content_id", a_contentId);
-    result.Add("content_length", a_data.contentLength);
-    result.Add("filename", a_data.fileName.Get());
+    result.Add(g_keyContentId_136b570, a_contentId);
+    result.Add(g_keyContentLength_136b570, a_data.contentLength);
+    result.Add(g_keyFileName_136b570, a_data.fileName.Get());
 
-    result.BeginArray("hardware_platforms");
+    result.BeginArray(g_arrayKey_1351950);
     for (const std::uint64_t* it = a_data.platforms.begin(); it != a_data.platforms.end(); ++it) {
         const char* const name = GetPlatformName(*it);
         result.Separate();
@@ -24,9 +24,9 @@ void Function136b570(WriterOwner_1351950* a_owner, const char* a_contentId, cons
     }
     result.EndArray();
 
-    result.AddValue("parts_number", a_data.partCount);
-    result.Add("type", Function13d2940(a_data.type));
-    result.Add("note_id", a_data.noteId);
-    result.Add("slot_name", a_data.slotName.Get());
+    result.AddValue(g_keyPartCount_136b570, a_data.partCount);
+    result.Add(g_keyType_136b570, Function13d2940(a_data.type));
+    result.Add(g_keyNoteId_136b570, a_data.noteId);
+    result.Add(g_keySlotName_136b570, a_data.slotName.Get());
     result.EndObject();
 }

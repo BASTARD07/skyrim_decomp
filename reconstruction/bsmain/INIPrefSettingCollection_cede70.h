@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // INIPrefSettingCollection, INISettingCollection, SettingCollectionList, SettingCollection, Setting: EXE_RTTI
-// GetFileName: GUESS(low)
 // INIPrefSettingCollection::ReadAllSettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, WriteAllSettings, subKey, handle, settings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SettingListNode, SettingListNode::item, SettingListNode::next, FinishRead, kSettingsMemoryContext: GUESS(low)
@@ -69,8 +68,6 @@ public:
 class INISettingCollection : public SettingCollectionList<Setting>
 {
 public:
-    // The file the settings are read from and written to.
-    const char* GetFileName() const { return this->subKey; }
 };
 
 class INIPrefSettingCollection : public INISettingCollection
