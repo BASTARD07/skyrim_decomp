@@ -35,6 +35,7 @@ public:
     explicit ExtraHealth(float a_health) : health(a_health) {}
     ~ExtraHealth() override;
 
+    // Takes the block from the game's memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     float health;  // 10

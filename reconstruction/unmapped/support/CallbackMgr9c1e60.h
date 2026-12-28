@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the included headers).
+// Source exposure: mixed (the pinned image listing; bscore/BSSpinLockGuard_9c2260.h, bscore/BSStorage.h).
 // Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.h (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
-// CallbackMgr9c1e60, Table9c1e60, SaveVisitor9c1e60, KindA, KindB, Save, Visit, GetSize, saved, storage, capacity, freeCount, unk00, lock, table, a_visitor, a_storage: GUESS(low) STANDIN
+// CallbackMgr9c1e60, Table9c1e60, SaveVisitor9c1e60, Save, Visit, GetSize, saved, storage, capacity, freeCount, unk00, lock, table, a_visitor, a_storage: GUESS(low) STANDIN
 // BSSpinLock, BSSpinLockGuard, BSStorage: from the included headers, labelled there
 // KindA9c1e60, KindB9c1e60, Kind, guard, status, unk14, visitor: GUESS(low) STANDIN
 // BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSStorage.h, labelled there

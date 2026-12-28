@@ -1,9 +1,9 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing; the included headers).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; unmapped/support/GrowthAllocator.h, unmapped/buffers/FixedText125a110.h).
 // Code origin: adapted from unmapped/support/TextList126f200.h (CC0-1.0); the vector is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // TextPair1337080, first, second, CopyText, TextPairList1337080, heap, count, storage, clear, local: GUESS(low) STANDIN
 // FixedText125a110, GrowthAllocator: from the included headers, labelled there
-// a_from, a_to, a_other: GUESS(low)
+// a_from, a_to, a_other, i: GUESS(low)
 // Append, length, text: from buffers/FixedText125a110.h, labelled there; empty, _Buy, _Ucopy: names of the compiler's standard library
 #pragma once
 
@@ -18,6 +18,7 @@
 // Two texts that are copied into place character by character.
 struct TextPair1337080
 {
+    // Copies both texts.
     TextPair1337080(const TextPair1337080& a_other)
     {
         CopyText(first, a_other.first);
@@ -64,7 +65,9 @@ struct TextPairList1337080
         count = 0;
     }
 
+    // The items kept inside the list.
     TextPair1337080* local() { return reinterpret_cast<TextPair1337080*>(storage); }
+    // The same, for reading.
     const TextPair1337080* local() const { return reinterpret_cast<const TextPair1337080*>(storage); }
 
     std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>> heap;  // 00

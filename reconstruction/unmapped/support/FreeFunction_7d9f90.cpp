@@ -4,6 +4,7 @@
 // 0x7d9f90 RequestAnimationWithResult7d9f90
 // CI hash: 0x7d9f90 ?RequestAnimationWithResult7d9f90@@YAPEAXPEAUAnimationActor7d9dc0@@PEBHPEAUAnimationGraph7d9dc0@@IIPEAX33_N@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// Adapted bodies: RequestAnimationWithResult7d9f90
 #include "FreeFunction_7d9f90.h"
 
 // Request the graph's files if an event resolves or the graph has entries of its own; the manager reports to a_result.
