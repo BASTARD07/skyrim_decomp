@@ -142,8 +142,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 80,
-      "matched_bytes": 29276
+      "verified_matches": 101,
+      "matched_bytes": 32973
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5373,
-      "matched_bytes": 1852499
+      "verified_matches": 5385,
+      "matched_bytes": 1859175
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
