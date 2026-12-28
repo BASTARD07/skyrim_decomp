@@ -66,7 +66,7 @@ static_assert(sizeof(ReportCallback12f7310) == 0x6D8, "ReportCallback12f7310 siz
 class NotificationClient13951a0
 {
 public:
-    // The merged Account13951a0.h declares it as Account13951a0::MakeNamesRequest, for a view of the session it is sent for.
+    // The merged unit of 0x13951a0 declares it as Account13951a0::MakeNamesRequest, for a view of the session it is sent for.
     bnet::UniquePtr<ServiceRequestBase> MakeSystemsRequest_13951a0(const SystemsCallback& a_callback) const;  // callee at 0x13951a0
 };
 
@@ -82,7 +82,7 @@ struct Element1305a30
 constexpr std::uint32_t kKind3 = 3;
 constexpr std::uint32_t kKindB = 11;
 
-// The state of the online service with the settings of the game. The merged FreeFunction_12fc810.h has the function that returns it, for a view without these two.
+// The state of the online service with the settings of the game. The merged unit of 0x12fc810 has the function that returns it, for a view without these two.
 class OnlineState12fc810
 {
 public:
@@ -92,7 +92,7 @@ public:
 
 OnlineState12fc810* GetOnlineState_12fc810();  // callee at 0x12fc810
 
-// The job that connects to the notifications, as a composite takes it on. The merged RequestJob_1425410.h has its constructor, 0x1425410, for a class with bases of its own.
+// The job that connects to the notifications, as a composite takes it on. The merged unit of 0x1425410 has its constructor, for a class with bases of its own.
 class ConnectJob1425410 : public PrimaryBase130a390, public Node130a390
 {
 public:
@@ -124,7 +124,7 @@ void DeleteJob_138be50(PrimaryBase130a390* a_job);  // callee at 0x138be50
 void DeleteAccountCallback_13a6b50(AccountCallback* a_callback);      // callee at 0x13a6b50
 void DeleteAccountRequest_13a6e10(AccountRequest13addd0* a_request);  // callee at 0x13a6e10
 
-// Starts the request of kind 2 for the player and returns the proxy for it. The merged FreeFunction_12f7310.h has it for views of the player and the callback.
+// Starts the request of kind 2 for the player and returns the proxy for it. The merged unit of 0x12f7310 has it for views of the player and the callback.
 bnet::AsyncOperationProxy StartKind2Request_12f7310(const Holder1305a60& a_source, const ReportCallback12f7310& a_callback);  // callee at 0x12f7310
 
 // What the callbacks keep of the functions that they call.
@@ -172,9 +172,9 @@ public:
 private:
     // Takes the reply to the request for the account.
     void HandleAccountReply(AccountCallback::Base::Params a_reply);  // callee of the handler: 0x13a5df0 in the first login, 0x1430b80 in the second
-    // Record the outcome of a step. The merged FreeFunction_13abc50.h and LoginFlow1433f70.h have them for views of the two logins.
+    // Record the outcome of a step. The merged units of 0x13abc50 and 0x1433f70 have them for views of the two logins.
     void OnSystemsReply(const SystemsCallback::Base::Params& a_reply);  // 0x13abce0 and 0x1434000, declared only
     void OnConnectReply(const ConnectCallback::Base::Params& a_reply);  // 0x13abc50 and 0x1433f70, declared only
-    // Logs a result that is an error. The merged CallableBase_13aab60.h has it as ReportResult13aab60.
+    // Logs a result that is an error. The merged unit of 0x13aab60 has it under a name of its own.
     static void ReportResult(const ReportCallback12f7310::Params& a_reply);  // declared only; no copy of its own is known
 };
