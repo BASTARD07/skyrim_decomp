@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through BSLookAtModifier_bba2e0.h, CommonLibSSE-NG declarations and CrashLogger PDB names, labelled there).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_af3a50.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
 // Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLookAtModifier: EXE_RTTI
 // BSLookAtModifierBoneData: OBSERVED STANDIN; as in bshavok/BSLookAtModifierBoneData_baffd0.h, from the type table of the image; guess: both arrays hold this type
 // unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); members are named by their offset
@@ -62,8 +62,8 @@ __forceinline void AssignBones(hkArray<BSLookAtModifierBoneData>& a_to, const hk
     a_to._size = newSize;
 }
 
-// BSLookAtModifier_bba060.h declares this class for Clone, with both arrays as hkArray<void>, which has no elements to copy. It cannot be
-// included beside hkReferencedObject_af3a50.h, from which the array copy here comes: both bring an hkArray and an hkbModifier of their own.
+// The merged declaration of this class has both arrays as hkArray<void>, which has no elements to copy, and it stands on an hkArray and an
+// hkbModifier of its own. So it cannot be included beside hkReferencedObject_af3a50.h, from which the array copy here comes.
 class BSLookAtModifier : public hkbModifier
 {
 public:
