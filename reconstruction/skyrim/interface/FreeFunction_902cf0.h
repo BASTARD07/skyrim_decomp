@@ -3,12 +3,10 @@
 // Code origin: written from the pinned image listing, after the merged InventoryMenu::Function9457b0 (skyrim/interface/InventoryMenu_9457b0.cpp).
 // Adapted bodies: the walk over the entries follows InventoryMenu::Function9457b0 (skyrim/interface/InventoryMenu_9457b0.cpp).
 // Function902cf0, Filter904840, Filter904840::Function904840: GUESS(low) STANDIN
-// a_list, a_changes, a_filter: GUESS(low)
-// a_entry, entry, index, actor, owner, ownerHandle, changes, item: GUESS(low)
+// a_list, a_changes, a_filter, a_entry, entry, index, actor, owner, ownerHandle, item: GUESS(low)
 // ItemList, ItemList::Function904df0, Function940e50, Item, obj: from skyrim/interface/InventoryMenu_9457b0.h, labelled there
 // InventoryChanges, InventoryEntryData, GetInventoryItemAt: from skyrim_shared/inventory/InventoryEntryData_9457b0.h, labelled there
-// ObjectRefHandle, ReferencePtr, Actor, PlayerCharacter, Function941130, CreateRefHandle, AsActor: from skyrim_shared/refs/TESObjectREFR_69ff80.h, labelled there
-// hNull: from skyrim_shared/refs/BSPointerHandle_5e4540.h, labelled there
+// ObjectRefHandle, ReferencePtr, Actor, PlayerCharacter, Function941130, CreateRefHandle, AsActor: from skyrim_shared/refs/TESObjectREFR_69ff80.h, labelled there; hNull: from skyrim_shared/refs/BSPointerHandle_5e4540.h, labelled there
 #pragma once
 
 #include "InventoryMenu_9457b0.h"
