@@ -32,7 +32,7 @@ inline void Transpose(SolverVector& a_first, SolverVector& a_second, SolverVecto
     _MM_TRANSPOSE4_PS(a_first.quad, a_second.quad, a_third.quad, a_fourth.quad);
 }
 
-// Replaces x, y and z of a vector with three numbers, keeping its w component.
+// Replaces a_vector with (a_x, a_y, a_z) in x, y and z, taking w from the first component of a_vector.
 inline void SetXYZ(SolverVector& a_vector, const SolverReal a_x, const SolverReal a_y, const SolverReal a_z)
 {
     SolverVector x = MakeVector(a_x.quad);
