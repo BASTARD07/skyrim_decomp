@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the FNV sibling; the Fallout 3 sibling; the FO4 sibling; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; taken from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/HandleManager18ff80.h; names as labelled below
+// Code origin: adapted from the merged headers skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/HandleManager18ff80.h, which are reconstructions of this project; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::reset, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPointer, NiPointer::get, BSPointerHandle, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of skyrim_shared/refs/BSPointerHandleLookup.h, declared again because the counted base that header brings writes its release in another way
@@ -9,6 +9,7 @@
 // HandleManager17ebe0: STANDIN GUESS(low); the image looks some handles up through 0x17ebe0, a second copy of the lookup; the merged units skyrim_shared/pathfinding/Pathing_4d7130.h and skyrim/ai/HandleOwner71fc90_71fc90.h use the same name
 // HandleManager17ebe0::GetSmartPointer: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same name
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type: STANDIN GUESS(low); from skyrim_shared/refs/HandleManager18ff80.h, which comes with the other counted base
+// Adapted bodies: the members of NiPointer, BSPointerHandleLookup::Lookup, HandleManager17ebe0::GetSmartPointer and the constructor of BSPointerHandleSmartPointer, from skyrim_shared/refs/BSPointerHandleLookup.h; HandleManager18ff80::GetSmartPointer, from skyrim_shared/refs/HandleManager18ff80.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (named by the origin check; nothing was adapted from it; CC0-1.0)
@@ -25,6 +26,7 @@
 #include <cstdint>
 
 #include "../../unmapped/support/BSHandleRefObject_194050.h"
+#include "../forms/TESForm_6b3a20.h"
 
 // This handle header stands beside the shared one because the shared counted base writes its release in another way
 // than the community source, which BSHandleRefObject_194050.h follows.
@@ -187,15 +189,8 @@ public:
     }
 };
 
-// TESForm, TESObjectREFR, Actor, ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
+// TESForm: from skyrim_shared/forms/TESForm_6b3a20.h, labelled there
+// TESObjectREFR, Actor, ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared, because the merged headers of the two classes stand on the other counted base, the one of BSHandleRefObject.h
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
