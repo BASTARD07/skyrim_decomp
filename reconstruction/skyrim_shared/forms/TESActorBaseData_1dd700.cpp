@@ -6,7 +6,7 @@
 // 0x1dd700 TESActorBaseData::AddFaction
 // CI hash: 0x1dd700 ?AddFaction@TESActorBaseData@@QEAAXPEAVTESFaction@@C@Z
 // Adapted bodies: AppendFaction adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the included header.
-// kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, base (local names): GUESS(low)
+// kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, actor (local names): GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 #include "TESActorBaseData_1dd700.h"
 
@@ -31,23 +31,18 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
             found = it.pointer->faction == a_faction;
             if (found) {
                 if (a_rank == kFactionRemoved) {
-                    it = factions.RemoveAt(it);
-                } else {
-                    it.pointer->rank = a_rank;
-                    // NOTE: the loop ends here, so nothing reads the advanced position.
-                    ++it.pointer;
+                    it = factions.RemoveAt(it);  // the entry after the removed one
+                    continue;
                 }
-            } else {
-                ++it.pointer;
+                it.pointer->rank = a_rank;
             }
+            ++it.pointer;
         }
         if (!found) {
             AppendFaction(factions, FACTION_RANK(a_faction, a_rank));
         }
-        // NOTE: the owner is tested although it cannot be null here; the match needs the test.
-        TESActorBase* base = static_cast<TESActorBase*>(this);
-        if (base) {
-            base->AddChange(kChangeFactions);
+        if (auto* actor = static_cast<TESActorBase*>(this)) {
+            actor->AddChange(kChangeFactions);
         }
     }
 }
