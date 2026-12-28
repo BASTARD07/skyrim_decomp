@@ -154,7 +154,7 @@ namespace BSResource
         // Loads the resource by itself and puts it into the entry.
         void Load(StreamPtr& a_stream, const char* a_name, LoadArgs<Traits>* a_args, EntryT* a_entry, LoadsApart);  // callees at 0x42c0e0, 0x507880 and 0x513320
 
-        LoadArgsPool<LoadArgs<Traits>, LoadArgsCount<Traits>::value> argsPool;
+        LoadArgsPool<LoadArgs<Traits>, LoadArgsCount<Traits>::value> argsPool;  // 168, directly behind the base, which has no such member; 438 for the textures, whose base is larger
     };
 
     template <class Traits>
