@@ -8,17 +8,6 @@
 // Adapted bodies: the sort follows BGSMusicSingleTrack::Function326aa0 and its swap (skyrim_shared/forms/BGSMusicSingleTrack_326aa0.cpp).
 #include "FreeFunction_55bca0.h"
 
-// Swaps two entries, each moved as one number of eight bytes, as the swap of BGSMusicSingleTrack::Function326aa0 moves
-// its elements as numbers of four.
-static void SwapEntries55bca0(BSTArray<SortedEntry55bca0>& a_array, std::uint32_t a_lhs, std::uint32_t a_rhs)
-{
-    std::uint64_t&      lhs = reinterpret_cast<std::uint64_t&>(a_array[a_lhs]);
-    std::uint64_t&      rhs = reinterpret_cast<std::uint64_t&>(a_array[a_rhs]);
-    const std::uint64_t temp = lhs;
-    lhs = rhs;
-    rhs = temp;
-}
-
 // Sorts the entries from a_low to a_high, the largest value first. It calls itself for the part before the pivot and loops
 // for the part after it.
 void Function55bca0(BSTArray<SortedEntry55bca0>& a_array, const GreaterValue55bca0& a_compare, std::uint32_t a_low, std::uint32_t a_high)
