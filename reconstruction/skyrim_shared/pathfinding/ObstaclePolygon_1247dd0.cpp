@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// 0x1247dd0 ObstaclePolygon1247dd0::Function1247dd0
-// CI hash: 0x1247dd0 ?Function1247dd0@ObstaclePolygon1247dd0@@QEAA_NAEBVNiPoint3@@0AEAM1@Z
+// 0x1247dd0 ObstaclePolygon_1247dd0::Function1247dd0
+// CI hash: 0x1247dd0 ?Function1247dd0@ObstaclePolygon_1247dd0@@QEAA_NAEBVNiPoint3@@0AEAM1@Z
 // Adapted bodies: none
-// ObstaclePolygon1247dd0::Function1247dd0, kStandingStillSpeed, outside, result, crossings: GUESS(low)
+// ObstaclePolygon_1247dd0::Function1247dd0, kStandingStillSpeed, outside, result, crossings: GUESS(low)
 // Every other name comes from the included header and is labelled there.
 #include "ObstaclePolygon_1247dd0.h"
 
@@ -16,7 +16,7 @@ namespace
 
 // Finds the part of the way that runs inside the polygon for something that moves from the origin with the velocity:
 // a_enter and a_exit get its start and its end as multiples of the velocity. Returns true when it stays outside.
-bool ObstaclePolygon1247dd0::Function1247dd0(const NiPoint3& a_origin, const NiPoint3& a_velocity, float& a_enter, float& a_exit)
+bool ObstaclePolygon_1247dd0::Function1247dd0(const NiPoint3& a_origin, const NiPoint3& a_velocity, float& a_enter, float& a_exit)
 {
     bool outside = true;
     a_enter = FLT_MAX;

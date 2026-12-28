@@ -1,10 +1,13 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: skyrim_shared/forms/TESBoundObject_3c8410.h, skyrim_shared/forms/TESLevSpell_272510.h, skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there; the pinned image listing).
 // Code origin: declarations only; the base classes and their places are those of the run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESLevCharacter, GetCanContainFormsOfType, a_mod, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged TESLevCharacter_271210.h keeps the leveled list and the model as byte arrays, and the loader reads their members
 // TESLevCharacter::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_lastLeveledObject31a5480: GUESS(low)
+// TESBoundAnimObject: from skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
+// ContainerItemExtra, LEVELED_OBJECT, LeveledObjectRecord, TESLeveledList, count, itemExtra, level: from skyrim_shared/forms/TESLevSpell_272510.h, labelled there
+// LoadSubrecord, LoadTextureSwaps, TESModel, TESModelTextureSwap: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

@@ -1,10 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names; merged units of this project: the included header, labelled there, and skyrim/ai/ActorProcess_6f1190.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; merged units of this project: unmapped/support/AIProcess_6f9370.h, labelled there, and skyrim/ai/ActorProcess_6f1190.h; the pinned image listing).
 // Code origin: declarations; addresses come from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // AnimationFileManagerSingleton: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again with the one callee used here, as in the merged skyrim/ai/ActorProcess_6f1190.h
 // Functionbe7920, g_unk31e0b30, a_request: GUESS(low); as in the merged skyrim/ai/ActorProcess_6f1190.h
 // Function71f500, a_actor, a_arg2, a_leftType, a_rightType, a_set, a_callback, a_data: GUESS(low)
+// Actor, Clear, GetEquippedItemTypeId, IAnimationSetCallbackFunctor, MiddleHighProcessData, TESForm, WeaponAnimationLoadedCallback, animationSetLock, animationSets, kWeaponSet, leftWeaponType, object: from unmapped/support/AIProcess_6f9370.h, labelled there
 // Every other name comes from the included header and is labelled there.
 #pragma once
 

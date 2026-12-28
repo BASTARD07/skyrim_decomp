@@ -11,7 +11,7 @@
 // AIProcess::LoadGame (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::LoadGame (name only): CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetEquippedLeftHand, AIProcess::GetEquippedRightHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units skyrim/ai/ActorProcess.cpp and skyrim/ai/ActorProcess_6e9330.cpp
-// TESForm::GetEquippedItemTypeId, item: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm::GetEquippedItemTypeId: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::Function6f2c20, arg2, AnimationSetEntry::objects, leftWeaponType, rightWeaponType, unk1FC: GUESS(low)
 // ObjectArray734e10: GUESS(low); declared in the included bscore/Pair734e10.h
 // PathingStreamLoadGame: EXE_RTTI

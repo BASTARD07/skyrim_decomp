@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; merged units of this project: bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, bscore/MemoryManager.h, skyrim_shared/forms/ContainerItemExtra_25dec0.h, skyrim_shared/forms/ContainerObject_1e0610.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESBoundObject_3c8410.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h, skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there; the pinned image listing).
 // Code origin: declarations only, and the game's global array new as other merged headers have it (skyrim_shared/forms/BGSIdleCollection_1d8000.h); the base classes and their places are those of the run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: operator new[], from the merged skyrim_shared/forms/BGSIdleCollection_1d8000.h
@@ -7,6 +7,17 @@
 // CONT_DATA, flags, TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm, HandleOpen, HandleClose, a_target, a_activator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/TESObjectCONT_281450.h
 // BGSSoundDescriptorForm, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // Slot03, unkBA, unkBC, a_size, g_lastContainerObject31a5608: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// ContainerItemExtra: from skyrim_shared/forms/ContainerItemExtra_25dec0.h, labelled there
+// CONTAINER_OBJECT_FILE, ContainerItemExtra, ContainerObject, kContainerMemoryContext, objectID: from skyrim_shared/forms/ContainerObject_1e0610.h, labelled there
+// FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
+// TESBoundAnimObject: from skyrim_shared/forms/TESBoundObject_3c8410.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, formVersion, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// BGSDestructibleObjectForm, CONTAINER_OBJECT_FILE, ContainerObject, LoadDestructibleChunk, LoadFullNameChunk, TESContainer, TESFullName: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// LoadSubrecord, LoadTextureSwaps, TESModel, TESModelTextureSwap, TESWeightForm: from skyrim_shared/forms/TESObjectBOOK_280760.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 

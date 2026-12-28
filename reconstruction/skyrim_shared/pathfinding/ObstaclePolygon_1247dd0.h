@@ -1,10 +1,12 @@
-// Source exposure: mixed (merged units of this project: the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (names from the sibling momusdigital/f4_decomp@ac7151ed; merged units of this project: skyrim_shared/pathfinding/FreeFunction_12471c0.h, unmapped/support/Polygon_1247310.h, labelled there; the pinned image listing).
 // Code origin: declarations and one small original inline member; offsets come from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// ObstaclePolygon1247dd0, ObstaclePolygon1247dd0::Function1247dd0, StartsInside, PolygonKind, kOutline, kBorder, kind: GUESS(low)
-// ObstaclePolygon1247dd0::CheckRay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of the merged Polygon_1247310::CheckRay, declared again because that one has a point type of its own
+// ObstaclePolygon_1247dd0, ObstaclePolygon_1247dd0::Function1247dd0, StartsInside, PolygonKind, kOutline, kBorder, kind: GUESS(low)
+// ObstaclePolygon_1247dd0::CheckRay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of the merged Polygon_1247310::CheckRay, declared again because that one has a point type of its own
 // a_point, a_origin, a_velocity, a_enter, a_exit, a_start, a_end, a_positiveOnly, a_result, result, inside: GUESS(low)
+// IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0: from skyrim_shared/pathfinding/FreeFunction_12471c0.h, labelled there
+// CheckRayResult, Polygon_1247310, bRetFirstIntersectionSign, bRetLastIntersectionSign, fRetFirstIntersection, fRetLastIntersection, x, y: from unmapped/support/Polygon_1247310.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -23,7 +25,7 @@ enum PolygonKind : std::uint32_t
 };
 
 // A polygon that a moving actor has to stay out of.
-struct ObstaclePolygon1247dd0 : public NavmeshPolygon12471c0
+struct ObstaclePolygon_1247dd0 : public NavmeshPolygon12471c0
 {
     bool Function1247dd0(const NiPoint3& a_origin, const NiPoint3& a_velocity, float& a_enter, float& a_exit);  // compared: 0x1247dd0
 
@@ -47,4 +49,4 @@ struct ObstaclePolygon1247dd0 : public NavmeshPolygon12471c0
     PolygonKind kind;  // A0
 };
 static_assert(offsetof(NavmeshPolygon12471c0, count) == 0x98, "NavmeshPolygon12471c0::count offset");
-static_assert(offsetof(ObstaclePolygon1247dd0, kind) == 0xA0, "ObstaclePolygon1247dd0::kind offset");
+static_assert(offsetof(ObstaclePolygon_1247dd0, kind) == 0xA0, "ObstaclePolygon_1247dd0::kind offset");
