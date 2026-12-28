@@ -879,12 +879,6 @@
     "size": 311
    }
   },
-  "0x13a790": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 326
-   }
-  },
   "0x13a9b0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -2901,12 +2895,6 @@
     "size": 242
    }
   },
-  "0x198480": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 219
-   }
-  },
   "0x1987a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3361,12 +3349,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 192
-   }
-  },
-  "0x1ab530": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 294
    }
   },
   "0x1ab750": {
@@ -4181,12 +4163,6 @@
     "name": "BGSDestructibleObjectForm::CopyComponent",
     "prototype": "void (ArrowProjectile*, BaseFormComponent*)",
     "size": 702
-   }
-  },
-  "0x1d2dc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 506
    }
   },
   "0x1d2fc0": {
@@ -7540,16 +7516,6 @@
     "size": 44
    }
   },
-  "0x266260": {
-   "crashlogger": {
-    "class": "BGSProjectile",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BGSProjectile::Activate",
-    "prototype": "bool (TESIdleForm*, TESObjectREFR_b225f218*, TESObjectREFR_b225f218*, unsigned char, TESBoundObject_fc790793*, int)",
-    "size": 451
-   }
-  },
   "0x266630": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -7828,12 +7794,6 @@
     "size": 756
    }
   },
-  "0x273280": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 134
-   }
-  },
   "0x273390": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -7932,16 +7892,6 @@
     "size": 111
    }
   },
-  "0x279780": {
-   "crashlogger": {
-    "class": "BGSTalkingActivator",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BGSTalkingActivator::ClearData",
-    "prototype": "void (BGSMusicType*)",
-    "size": 261
-   }
-  },
   "0x279900": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -8013,12 +7963,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 484
-   }
-  },
-  "0x27d900": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 464
    }
   },
   "0x27db00": {
@@ -8429,16 +8373,6 @@
     "name": "?_ConcreteObjectFormFactory::vfunc_1",
     "prototype": "IMemoryHeap*(void)",
     "size": 233
-   }
-  },
-  "0x295900": {
-   "crashlogger": {
-    "class": "TESObjectCELL",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESObjectCELL::GetDataClipDist",
-    "prototype": "void (TESObjectCELL*)",
-    "size": 158719
    }
   },
   "0x296110": {
@@ -8871,12 +8805,6 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
    }
   },
-  "0x2aaa70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 341
-   }
-  },
   "0x2aabd0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9258,12 +9186,6 @@
     "size": 415
    }
   },
-  "0x2bb860": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 314
-   }
-  },
   "0x2bb9a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9282,11 +9204,81 @@
     "size": 348
    }
   },
+  "0x2beb40": {
+   "crashlogger": {
+    "class": "TESObjectCELL",
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "TESObjectCELL::RayCastForHitNode",
+    "prototype": "void (TESObjectCELL*)",
+    "size": 187
+   }
+  },
+  "0x2bf1e0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 237
+   }
+  },
+  "0x2bf910": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 501
+   }
+  },
+  "0x2bfe20": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 935
+   }
+  },
+  "0x2c06a0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 371
+   }
+  },
   "0x2c08": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "XAPOBaseWaveHlpNameSpace::AllocateWaveFormatInitialize",
     "size": 232
+   }
+  },
+  "0x2c0820": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 371
+   }
+  },
+  "0x2c1100": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 253
+   }
+  },
+  "0x2c1210": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 11
+   }
+  },
+  "0x2c1230": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 237
+   }
+  },
+  "0x2c1400": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 792
+   }
+  },
+  "0x2c1be0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 744
    }
   },
   "0x2cf0": {

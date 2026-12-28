@@ -3,14 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:201
 // Adapted bodies: GetScriptEventSourceHolder from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp; SendSpellCast follows SendQuestStartStop of the merged skyrim_shared/quest/TESQuest_3d3b20.h
-// ActorMagicCaster, MagicItem, SpellItem, EffectSetting, TESImageSpaceModifier, TESShout, ActorValueOwner, MagicTarget, Actor, ScriptEventSourceHolder, TESSpellCastEvent, BSTEventSource: EXE_RTTI STANDIN; partial views with what the function uses
+// ActorMagicCaster, MagicItem, SpellItem, EffectSetting, TESImageSpaceModifier, TESShout, ActorValueOwner, MagicTarget, Actor, ScriptEventSourceHolder, TESSpellCastEvent: EXE_RTTI STANDIN; partial views with what the function uses
 // ActorMagicCaster::SpellCast, a_doCast, a_spell, ActorMagicCaster::actor, castingSource, currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellType, kPower, kLesserPower, kEnchantment, kVoicePower, kScroll, Delivery, kTouch, ACTOR_VALUE_MODIFIER, kDamage, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
 // EffectArchetypes, ArchetypeID, kNone, kInvisibility, kEtherealize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
+// BSTEventSource, SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTEventSource_9718d0.h
+// BSTArray, BSSpinLock, BSTEventSink: from the included headers, labelled there
+// BGSEventProcessedEvent, TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCellReadyToApplyDecalsEvent, TESCombatEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESQuestStageItemDoneEvent, TESQuestStartStopEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneEvent, TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESPlayerBowShotEvent, TESTopicInfoEvent, TESTrackedStatsEvent, TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESWaitStartEvent, TESWaitStopEvent, TESSwitchRaceCompleteEvent, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/quest/TESQuest_3d3b20.h, the order of the bases as in RE/S/ScriptEventSourceHolder.h
+// ScriptEvent1290, ScriptEvent12E8: GUESS(low)
 // EffectSetting::imageSpaceMod, TESWordOfPower, Variation, word, Variation::spell, recoveryTime, variations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetSpellType, GetDelivery, IsFood, RestoreActorValue, a_modifier, a_akValue, a_value, GetCurrentShout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the cited sibling file calls IsFood IgnoresResourceCost
 // TESSpellCastEvent::object, TESSpellCastEvent::spell, SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CalculateCost, GetCostActorValue, HasEffect, AddCastPower, DispelAlteredStates, RemoveCastScroll, ApplyFromMagic, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); HasEffect and AddCastPower without the address suffix they have there
+// CalculateCost, GetCostActorValue, HasEffect, AddCastPower, DispelAlteredStates, RemoveCastScroll, ApplyFromMagic, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); HasEffect, AddCastPower and RemoveCastScroll without the address suffix they have there
 // GetAVEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim/magic/ActiveEffect_5c3d60.h
 // a_strength, a_target, a_exception, a_power, a_archetype, a_source, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_targetCount, a_imod, a_item, a_cost, a_object, a_formID: GUESS(low); the first is auiTargetCount in the cited sibling file
@@ -18,12 +22,14 @@
 // CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name merged units such as skyrim/ai/Actor.h give this callee
 // Function6d9340, g_actor31df300: GUESS(low); the names of merged units
 // TESObjectREFR_Events: GUESS(low); as in the merged skyrim_shared/quest/TESQuest_3d3b20.h
-// SendSpellCast, spellCastSource, holder, event, unk*, Unk*: GUESS(low)
+// SendSpellCast, holder, event, unk*, Unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSSpinLock.h"
+#include "declarations/BSTEventSink.h"
 #include "skyrim/magic/MagicCaster_5c08e0.h"
 #include "skyrim_shared/forms/TESBoundObject_2ffd70.h"
 
@@ -190,29 +196,146 @@ struct TESSpellCastEvent
     FormID                   spell;   // 08
 };
 
-// Sends one kind of event to everyone who registered for it. The members are left out.
+// Sends events of one kind to those who asked for them.
+// RULE-EXCEPTION: R1, partial view: bscore/BSTEventSource_9718d0.h declares the class over another BSTArray header than the one
+// MagicCaster_5c08e0.h brings in, so the two cannot be included together; the members are the same.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);  // callee at 0x5c2d10 for TESSpellCastEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
-static_assert(sizeof(BSTEventSource<TESSpellCastEvent>) == 0x58, "BSTEventSource size");
+static_assert(sizeof(BSTEventSource<void*>) == 0x58, "BSTEventSource size");
 
-// The events scripts can listen to. Partial view: the event sources are base classes and only one is named, as a member.
-// The merged bsscript/ScriptEventSourceHolder_1b2da0.h lists all of them, this one at the same offset, but with
-// stand-in event types and no constructor, so it cannot make the holder or send the event here.
-class ScriptEventSourceHolder
+// The other kinds of event scripts can listen to; only their places in the holder matter here.
+struct BGSEventProcessedEvent;
+struct TESActivateEvent;
+struct TESActiveEffectApplyRemoveEvent;
+struct TESActorLocationChangeEvent;
+struct TESBookReadEvent;
+struct TESCellAttachDetachEvent;
+struct TESCellFullyLoadedEvent;
+struct TESCellReadyToApplyDecalsEvent;
+struct TESCombatEvent;
+struct TESContainerChangedEvent;
+struct TESDeathEvent;
+struct TESDestructionStageChangedEvent;
+struct TESEnterBleedoutEvent;
+struct TESEquipEvent;
+struct TESFormDeleteEvent;
+struct TESFurnitureEvent;
+struct TESGrabReleaseEvent;
+struct TESHitEvent;
+struct TESInitScriptEvent;
+struct TESLoadGameEvent;
+struct TESLockChangedEvent;
+struct TESMagicEffectApplyEvent;
+struct TESMagicWardHitEvent;
+struct TESMoveAttachDetachEvent;
+struct TESObjectLoadedEvent;
+struct TESObjectREFRTranslationEvent;
+struct TESOpenCloseEvent;
+struct TESPackageEvent;
+struct TESPerkEntryRunEvent;
+struct TESQuestInitEvent;
+struct TESQuestStageEvent;
+struct TESQuestStageItemDoneEvent;
+struct TESQuestStartStopEvent;
+struct TESResetEvent;
+struct TESResolveNPCTemplatesEvent;
+struct TESSceneEvent;
+struct TESSceneActionEvent;
+struct TESScenePhaseEvent;
+struct TESSellEvent;
+struct TESSleepStartEvent;
+struct TESSleepStopEvent;
+struct TESPlayerBowShotEvent;
+struct TESTopicInfoEvent;
+struct TESTrackedStatsEvent;
+struct TESTrapHitEvent;
+struct TESTriggerEvent;
+struct TESTriggerEnterEvent;
+struct TESTriggerLeaveEvent;
+struct TESUniqueIDChangeEvent;
+struct TESWaitStartEvent;
+struct TESWaitStopEvent;
+struct TESSwitchRaceCompleteEvent;
+struct TESFastTravelEndEvent;
+// The last two, which CommonLibSSE-NG does not list; named here by their offsets.
+struct ScriptEvent1290;
+struct ScriptEvent12E8;
+
+// RULE-EXCEPTION: R1, the merged declarations of the holder do not serve here, as said below.
+// The events scripts can listen to, one base for each kind, in the order and at the offsets that the merged
+// bsscript/ScriptEventSourceHolder_1b2da0.h has them. That header uses stand-in event types and has no constructor, and
+// skyrim_shared/quest/TESQuest_3d3b20.h ends the class two sources earlier, so neither can be used here.
+class ScriptEventSourceHolder :
+    public BSTEventSource<BGSEventProcessedEvent>,
+    public BSTEventSource<TESActivateEvent>,
+    public BSTEventSource<TESActiveEffectApplyRemoveEvent>,
+    public BSTEventSource<TESActorLocationChangeEvent>,
+    public BSTEventSource<TESBookReadEvent>,
+    public BSTEventSource<TESCellAttachDetachEvent>,
+    public BSTEventSource<TESCellFullyLoadedEvent>,
+    public BSTEventSource<TESCellReadyToApplyDecalsEvent>,
+    public BSTEventSource<TESCombatEvent>,
+    public BSTEventSource<TESContainerChangedEvent>,
+    public BSTEventSource<TESDeathEvent>,
+    public BSTEventSource<TESDestructionStageChangedEvent>,
+    public BSTEventSource<TESEnterBleedoutEvent>,
+    public BSTEventSource<TESEquipEvent>,
+    public BSTEventSource<TESFormDeleteEvent>,
+    public BSTEventSource<TESFurnitureEvent>,
+    public BSTEventSource<TESGrabReleaseEvent>,
+    public BSTEventSource<TESHitEvent>,
+    public BSTEventSource<TESInitScriptEvent>,
+    public BSTEventSource<TESLoadGameEvent>,
+    public BSTEventSource<TESLockChangedEvent>,
+    public BSTEventSource<TESMagicEffectApplyEvent>,
+    public BSTEventSource<TESMagicWardHitEvent>,
+    public BSTEventSource<TESMoveAttachDetachEvent>,
+    public BSTEventSource<TESObjectLoadedEvent>,
+    public BSTEventSource<TESObjectREFRTranslationEvent>,
+    public BSTEventSource<TESOpenCloseEvent>,
+    public BSTEventSource<TESPackageEvent>,
+    public BSTEventSource<TESPerkEntryRunEvent>,
+    public BSTEventSource<TESQuestInitEvent>,
+    public BSTEventSource<TESQuestStageEvent>,
+    public BSTEventSource<TESQuestStageItemDoneEvent>,
+    public BSTEventSource<TESQuestStartStopEvent>,
+    public BSTEventSource<TESResetEvent>,
+    public BSTEventSource<TESResolveNPCTemplatesEvent>,
+    public BSTEventSource<TESSceneEvent>,
+    public BSTEventSource<TESSceneActionEvent>,
+    public BSTEventSource<TESScenePhaseEvent>,
+    public BSTEventSource<TESSellEvent>,
+    public BSTEventSource<TESSleepStartEvent>,
+    public BSTEventSource<TESSleepStopEvent>,
+    public BSTEventSource<TESSpellCastEvent>,
+    public BSTEventSource<TESPlayerBowShotEvent>,
+    public BSTEventSource<TESTopicInfoEvent>,
+    public BSTEventSource<TESTrackedStatsEvent>,
+    public BSTEventSource<TESTrapHitEvent>,
+    public BSTEventSource<TESTriggerEvent>,
+    public BSTEventSource<TESTriggerEnterEvent>,
+    public BSTEventSource<TESTriggerLeaveEvent>,
+    public BSTEventSource<TESUniqueIDChangeEvent>,
+    public BSTEventSource<TESWaitStartEvent>,
+    public BSTEventSource<TESWaitStopEvent>,
+    public BSTEventSource<TESSwitchRaceCompleteEvent>,
+    public BSTEventSource<TESFastTravelEndEvent>,
+    public BSTEventSource<ScriptEvent1290>,
+    public BSTEventSource<ScriptEvent12E8>
 {
 public:
     ScriptEventSourceHolder();   // callee at 0x1acfc0
     ~ScriptEventSourceHolder();  // run at exit through 0x173f650
-
-    std::uint8_t                      unk0000[0xE18];   // 0000
-    BSTEventSource<TESSpellCastEvent> spellCastSource;  // 0E18
-    std::uint8_t                      unk0E70[0x4D0];   // 0E70
 };
 static_assert(sizeof(ScriptEventSourceHolder) == 0x1340, "ScriptEventSourceHolder size");
 
@@ -230,7 +353,7 @@ namespace TESObjectREFR_Events
     {
         ScriptEventSourceHolder* const holder = GetScriptEventSourceHolder();
         const TESSpellCastEvent        event{ a_object, a_formID };
-        holder->spellCastSource.SendEvent(&event);
+        holder->BSTEventSource<TESSpellCastEvent>::SendEvent(&event);
     }
 }
 

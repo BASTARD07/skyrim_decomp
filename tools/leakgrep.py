@@ -54,6 +54,7 @@ MAX_FINDING_DIGESTS = 16
 # finding exemption: a recipe file only, a JSON member whose key says it is a digest, one exact 64-digit
 # value, a few per file.
 RECIPE_FILE = re.compile(r'reconstruction/recipes/[A-Za-z0-9._-]+\.json\Z')
+IMPORT_STUB_FILE = re.compile(r'data/import-stubs-[A-Za-z0-9._-]+\.json\Z')
 RECIPE_DIGEST_LINE = re.compile(r'\s*"[A-Za-z0-9_]*(?:sha256|digest|hash)[A-Za-z0-9_]*"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*\Z', re.I)
 MAX_RECIPE_DIGESTS = 4
 # MSVC names a lambda by 32 hex digits, and a template instantiated over one has that name in its symbol. It is
@@ -174,6 +175,10 @@ def scan_diff(diff, private=()):
         digests_ok = False
         if RECIPE_FILE.fullmatch(name) and RECIPE_DIGEST_LINE.fullmatch(text):
             if used.get(name, 0) < MAX_RECIPE_DIGESTS:
+                used[name] = used.get(name, 0) + 1
+                digests_ok = True
+        elif IMPORT_STUB_FILE.fullmatch(name) and RECIPE_DIGEST_LINE.fullmatch(text):
+            if used.get(name, 0) < 1:
                 used[name] = used.get(name, 0) + 1
                 digests_ok = True
         elif FINDING_FILE.fullmatch(name) and DIGEST_CONTEXT.search(text):
