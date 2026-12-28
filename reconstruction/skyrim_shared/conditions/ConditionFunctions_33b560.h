@@ -4,7 +4,7 @@
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetCurrentShoutVariation: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it GameFunc::native::GetCurrentShoutVariation
 // FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::GetBaseObject, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, data at 0x40 with objectReference at 0x00 (RE/T/TESObjectREFR.h), currentProcess at 0xF8 (RE/A/Actor.h)
-// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a form-type checked cast to Actor
+// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESForm, TESBoundObject, TESObjectREFR, Actor, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::GetFullName: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::Function700080: GUESS(low); the merged unit skyrim/ai/ActorProcess_700020.h uses the same name
@@ -12,7 +12,7 @@
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, OBJ_REFR::unk08, Actor::unk50, a_thisObj, a_param1, a_param2, a_result: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // actor: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 resembles TESObjectREFR::AsActor (found by the author's similarity scan; the body was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 resembles TESObjectREFR::AsActor (CC0-1.0); nothing was adapted from it
 // Adapted bodies: none
 #pragma once
 
@@ -56,7 +56,7 @@ class TESObjectREFR : public TESForm
 {
 public:
     TESBoundObject* GetBaseObject() const { return data.objectReference; }
-    Actor*          AsActor() { return formType == FormType::ActorCharacter ? reinterpret_cast<Actor*>(this) : nullptr; }
+    Actor*          AsActor() { return formType == FormType::ActorCharacter ? reinterpret_cast<Actor*>(this) : nullptr; }  // null for a reference that is not an actor
 
     std::uint8_t unk20[0x20];  // 20
     OBJ_REFR     data;         // 40
