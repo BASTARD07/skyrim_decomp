@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; sibling sources; merged units; the pinned image listing).
 // Code origin: declarations; the byte swap of a read value is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESFile::IsActive: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
 // kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2A4, TESFile::GetChunkSize, TESFile::ReadValue, TESFile::ReadChunk, TESFile::ReadWords, a_words, a_count, SwapEndian, a_value, bits: GUESS(low)
@@ -38,6 +39,7 @@ public:
 
     // Gives the number of bytes of the current subrecord.
     std::uint32_t GetChunkSize() const { return actualChunkSize; }
+    bool          IsActive() const;                             // callee at 0x1ce5b0
 
     // Reads one value of the current subrecord and puts its bytes in the machine's order.
     template <class T>

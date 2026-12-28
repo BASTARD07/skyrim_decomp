@@ -1,15 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FO3 and FO4 sibling resemblances named below; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // GFxDrawTextImpl: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDrawTextImpl::dtor, GFxDrawTextImpl::GetAlignment, GFxDrawTextImpl::SetAlignment, GFxDrawTextImpl::SetRendererFloat, GFxDrawTextImpl::SetRendererString: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, GRefCountImplCore::~GRefCountImplCore, GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::ParagraphFormat::FreeTabStops: CRASHLOGGER_PDB(59818@2026.10.24)
+// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::ParagraphFormat::FreeTabStops, Scaleform::Render::Text::TextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::SetParagraphFormat: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::Render::Text::StyledText, MemoryHeap, g_globalHeap, GFxDrawTextBase, RefPtr, RendererParams, RendererParamsPtr: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0B, Alloc, Free, SetPtr, GetTextAndParagraphFormat, SetDefaultParagraphFormat, UpdateDefaultParagraphFormat, Merge, refCount, tabStops, blockIndent, indent, leading, leftMargin, rightMargin, presentMask, defaultParagraphFormat, styledText, unk00, unk08, unk20, unk40, unk70, manager, docView, cachedData, heap, userData, ptr: GUESS(low)
+// DocView::GetTextWidth, DocView::GetTextHeight, DocView::SetText, DocView::SetHtml, HtmlImageArray, html, condenseWhite, images, styleSheet, textFormat, paraFormat, text, size: GUESS(low)
 // Adapted bodies: none
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:1015 resembles RefPtr::~RefPtr (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -141,6 +143,9 @@ public:
 };
 static_assert(offsetof(StyledText, defaultParagraphFormat) == 0x30, "defaultParagraphFormat sits at 0x30");
 
+class HtmlImageArray;
+class TextFormat;
+
 class DocView : public GRefCountNTSImpl
 {
 public:
@@ -151,6 +156,21 @@ public:
         const ParagraphFormat* defFmt = styledText->defaultParagraphFormat;
         styledText->SetDefaultParagraphFormat(defFmt->Merge(format));
     }
+
+    float GetTextWidth();   // callee at 0xe4dea0, in twips
+    float GetTextHeight();  // callee at 0xe4de60, in twips
+
+    // Replace the text; with the default size it ends at its zero.
+    void SetText(const char* text, std::size_t size = static_cast<std::size_t>(-1));     // callee at 0xe4ffd0
+    void SetText(const wchar_t* text, std::size_t size = static_cast<std::size_t>(-1));  // callee at 0xe50000
+
+    // Replace the text by the one an HTML text describes and list the images that it names.
+    void SetHtml(
+        const char* html, std::size_t size, bool condenseWhite, HtmlImageArray* images, const void* styleSheet = nullptr,
+        const TextFormat* textFormat = nullptr, const ParagraphFormat* paraFormat = nullptr);  // callee at 0xe4f680
+    void SetHtml(
+        const wchar_t* html, std::size_t size, bool condenseWhite, HtmlImageArray* images, const void* styleSheet = nullptr,
+        const TextFormat* textFormat = nullptr, const ParagraphFormat* paraFormat = nullptr);  // callee at 0xe4f730
 
     std::uint8_t unk00[0x10];
     StyledText*  styledText;

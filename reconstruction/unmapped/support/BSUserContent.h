@@ -4,6 +4,9 @@
 // Adapted bodies: none
 // BSPlatform::BNetResult, BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection: EXE_RTTI
 // BSStringT_5f8e60 and its members: from BSStringT_5f8e60.h, labelled there
+// BSTArray: from bscore/BSTArray.h, labelled there
+// BSPlatform::BSUserContent::Function125e550: GUESS(low)
+// BSPlatform::ContentObject228: GUESS(low)
 // BSPlatform::NumberedText, BSPlatform::TextPair, number, text, first, second, unk00, unk04, unk0C, a_text, a_other, a_length: GUESS(low)
 // BSUserContent members: GUESS(low) STANDIN; types and offsets come from its copy constructor and destructor, the meanings are unknown
 // BSUserContentCollection::Entry and the other members: GUESS(low) STANDIN; types and offsets come from its copy constructor and destructor, the meanings are unknown
@@ -26,6 +29,7 @@ struct NumberedText
 {
     std::uint32_t number;   // 00
     BSStringT_5f8e60 text;  // 08
+    ~NumberedText();  // callee at 0xce7b10
 };
 static_assert(sizeof(NumberedText) == 0x18, "NumberedText size");
 
@@ -36,8 +40,11 @@ struct TextPair
     std::uint32_t unk04;      // 04
     BSStringT_5f8e60 first;   // 08
     BSStringT_5f8e60 second;  // 18
+    ~TextPair();  // callee at 0x125ad10
 };
 static_assert(sizeof(TextPair) == 0x28, "TextPair size");
+
+class ContentObject228;
 
 // One piece of user content, such as a mod.
 class BSUserContent
@@ -45,6 +52,7 @@ class BSUserContent
 public:
     BSUserContent(const BSUserContent& a_other);  // callee at 0x584ba0, declared only
     virtual ~BSUserContent();
+    void Function125e550();  // callee at 0x125e550
 
     BSStringT_5f8e60 unk08;                  // 008
     BSStringT_5f8e60 unk18;                  // 018
@@ -103,7 +111,7 @@ public:
     BSTArray<BSStringT_5f8e60> unk1E0;       // 1E0
     BSTArray<TextPair> unk1F8;               // 1F8
     BSTArray<std::uint32_t> unk210;          // 210
-    BSTArray<std::shared_ptr<void>> unk228;  // 228
+    BSTArray<std::shared_ptr<ContentObject228>> unk228;  // 228
     BSTArray<TextPair> unk240;               // 240
     bool unk258;                             // 258
     bool unk259;                             // 259
