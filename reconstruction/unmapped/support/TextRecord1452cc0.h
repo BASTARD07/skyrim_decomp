@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included unmapped/support/Element14511d0.h, unmapped/support/Element1451890.h, unmapped/support/GrowingText.h, unmapped/support/GrowthAllocator.h, unmapped/support/TextRecord13fb1e0.h and unmapped/support/TextRecord1452890.h, which carry their own credits).
-// Code origin: original reconstruction written from the pinned image listing; the first list is that of TextRecord1452890.h, the texts are those of GrowingText.h.
+// Source exposure: mixed (the pinned image listing; the declarations of the included unmapped/support/Element14511d0.h, unmapped/support/Element1451890.h, unmapped/support/GrowingText.h, unmapped/support/GrowthAllocator.h, unmapped/support/TextRecord13fb1e0.h and unmapped/support/TextRecord1452890.h, which carry their own credits; the merged units named under Adapted bodies).
+// Code origin: the bodies named under Adapted bodies are adapted from merged units; the rest is read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TextRecord1452cc0, MovableList1452cc0, Item1452cc0, OptionalNumber1452cc0, hasValue, value: GUESS(low) STANDIN; the original names are unknown
 // clear, destroyLocal, moveLocal, local, heap, count, storage: GUESS(low); as the members of these names in the two merged lists below
@@ -7,7 +7,7 @@
 // Entry1452890: from unmapped/support/TextRecord1452890.h, labelled there
 // MovableVector1390360, RecordText1364860: from unmapped/support/TextRecord13fb1e0.h, labelled there
 // Element1451890, Element14511d0, GrowingText, GrowthAllocator: from the headers of these names in unmapped/support, labelled there
-// Adapted bodies: the move of MovableList1452cc0, from MovableVector1390360 (reconstruction/unmapped/support/TextRecord13fb1e0.h); its clear and destroyLocal, from bnet::impl::FixedVector (reconstruction/unmapped/support/FixedVector_1404890.h).
+// Adapted bodies: the move of MovableList1452cc0, from MovableVector1390360 (reconstruction/unmapped/support/TextRecord13fb1e0.h); its clear and destroyLocal, from bnet::impl::FixedVector (reconstruction/unmapped/support/FixedVector_1404890.h); the move of OptionalNumber1452cc0, from OptionalValue143d140 (reconstruction/unmapped/support/TextRecord143d140.h); the defaulted move of TextRecord1452cc0, from TextRecord1452890 (reconstruction/unmapped/support/TextRecord1452890.cpp).
 #pragma once
 
 #include <cstddef>
@@ -22,10 +22,6 @@
 #include "GrowthAllocator.h"
 #include "TextRecord13fb1e0.h"
 #include "TextRecord1452890.h"
-
-// noexcept: the terminate state in the exception data of 0x14524f0; the class template says the same.
-template <>
-GrowingText<400>::GrowingText(GrowingText<400>&& other) noexcept;  // callee at 0x14524f0
 
 // Keeps up to N items in place, and more than that in a heap block. The merged FixedVector has no move, and the merged
 // MovableVector1390360 forgets the items it keeps in place without destroying them; the items here have texts and lists.
@@ -63,8 +59,8 @@ public:
         return *this;
     }
 
-    // Destroys all items, wherever they are. The image has this step of the third list as a function of its own, at 0x14566a0.
-    void clear()
+    // Destroys all items, wherever they are.
+    void clear()  // callee at 0x14566a0 (itemsF60)
     {
         if (heap.empty())
         {
@@ -78,7 +74,7 @@ public:
     }
 
     // Destroys the items held in place.
-    void destroyLocal()
+    void destroyLocal()  // callees at 0x1453de0 (itemsB28) and 0x1453e60 (itemsC90)
     {
         for (std::size_t i = 0; i < count; ++i)
         {
@@ -114,29 +110,18 @@ struct Item1452cc0
 };
 static_assert(sizeof(Item1452cc0) == 0x1F8, "Item1452cc0 size");
 
-// Functions that the image has as functions of their own. They are declared here so that they are called, and are not
-// written in this unit.
-template <>
-void std::vector<Element1451890, GrowthAllocator<Element1451890>>::_Tidy();  // callee at 0x1456320
+static_assert(sizeof(MovableList1452cc0<Element1451890, 1>) == 0x80, "MovableList1452cc0<Element1451890, 1> size");
+static_assert(sizeof(MovableList1452cc0<Element14511d0, 1>) == 0x2B8, "MovableList1452cc0<Element14511d0, 1> size");
+static_assert(sizeof(MovableList1452cc0<Item1452cc0, 3>) == 0x608, "MovableList1452cc0<Item1452cc0, 3> size");
 
-template <>
-void std::vector<Element14511d0, GrowthAllocator<Element14511d0>>::_Tidy();  // callee at 0x14563f0
-
-template <>
-void std::vector<Item1452cc0, GrowthAllocator<Item1452cc0>>::_Tidy();  // callee at 0x1456370
-
-template <>
-void MovableList1452cc0<Element1451890, 1>::destroyLocal();  // callee at 0x1453de0
-
-template <>
-void MovableList1452cc0<Element14511d0, 1>::destroyLocal();  // callee at 0x1453e60
-
-// A number that may be missing.
+// A number that may be missing. The merged OptionalValue143d140 is the same class, but its header cannot stand beside
+// TextRecord13fb1e0.h: both declare RecordText1364860 and MovableVector1390360.
 template <class T>
 class OptionalNumber1452cc0
 {
 public:
     // Takes the number of a_other, if there is one, and leaves it without.
+    // noexcept: the terminate state in the exception data of 0x1452cc0; that move is defaulted, so the moves of its members cannot throw either.
     OptionalNumber1452cc0(OptionalNumber1452cc0&& a_other) noexcept :
         hasValue(a_other.hasValue)
     {
@@ -150,7 +135,7 @@ public:
     bool hasValue;  // the byte after the number
 };
 
-// Texts, numbers and lists. guess: what the service answers about something that can be bought.
+// Texts, numbers and lists.
 class TextRecord1452cc0
 {
 public:
@@ -186,5 +171,6 @@ static_assert(offsetof(TextRecord1452cc0, text8C8) == 0x8C8, "TextRecord1452cc0:
 static_assert(offsetof(TextRecord1452cc0, itemsB28) == 0xB28, "TextRecord1452cc0::itemsB28 offset");
 static_assert(offsetof(TextRecord1452cc0, itemsC90) == 0xC90, "TextRecord1452cc0::itemsC90 offset");
 static_assert(offsetof(TextRecord1452cc0, listF48) == 0xF48, "TextRecord1452cc0::listF48 offset");
+static_assert(offsetof(TextRecord1452cc0, itemsF60) == 0xF60, "TextRecord1452cc0::itemsF60 offset");
 static_assert(offsetof(TextRecord1452cc0, unk1568) == 0x1568, "TextRecord1452cc0::unk1568 offset");
 static_assert(offsetof(TextRecord1452cc0, unk1591) == 0x1591, "TextRecord1452cc0::unk1591 offset");

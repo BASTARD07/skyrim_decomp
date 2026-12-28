@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included thirdparty/scaleform/GASKeyCtorFunction_dbe490.h, thirdparty/scaleform/GASPointProto_daeb20.h, thirdparty/scaleform/GASSelectionCtorFunction_dc5de0.h, thirdparty/scaleform/GASStageCtorFunction_daff60.h and thirdparty/scaleform/GFxMovieRoot_d52040.h).
-// Code origin: written from the pinned image listing after the merged thirdparty/scaleform/GASStageCtorFunction_daff60.cpp (CC0-1.0); no Scaleform SDK source was used.
+// Code origin: adapted from the merged GASStageCtorFunction_daff60.cpp in thirdparty/scaleform; what differs is read from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdbe490 GASKeyCtorFunction::GASKeyCtorFunction

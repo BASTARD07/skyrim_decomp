@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below; CrashLogger PDB names and CommonLibSSE-NG declarations through the included thirdparty/scaleform/GASPrototypeBase.h, labelled there).
-// Code origin: written from the pinned image listing after the merged thirdparty/scaleform/GASStageCtorFunction_daff60.h; no Scaleform SDK source was used.
+// Code origin: adapted from the merged GASStageCtorFunction_daff60.cpp in thirdparty/scaleform; what differs is read from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASKeyCtorFunction, GASKeyCtorFunction::GASKeyCtorFunction: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxKey, GFxKey::Code, kBackspace, kTab, kReturn, kShift, kControl, kCapsLock, kEscape, kSpace, kPageUp, kPageDown, kEnd, kHome, kLeft, kUp, kRight, kDown, kInsert, kDelete: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
