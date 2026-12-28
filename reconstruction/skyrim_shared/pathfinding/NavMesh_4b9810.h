@@ -23,7 +23,9 @@
 // unkNN: GUESS(low); members nothing here uses, named by their offsets
 // BSTArray: from bscore/BSTArray_ce0a20.h; BSHandleRefObject and the handle classes: from refs/BSPointerHandleLookup.h; labelled there
 // a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveFast, BSNavmeshTriangle, NavMeshPortalData, navMeshID, triIndex: GUESS(low)
+// RemoveFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshTriangle, navMeshID: CRASHLOGGER_PDB(59818@2026.10.24)
+// NavMeshPortalData, triIndex: GUESS(low)
 #pragma once
 
 #include <cstddef>

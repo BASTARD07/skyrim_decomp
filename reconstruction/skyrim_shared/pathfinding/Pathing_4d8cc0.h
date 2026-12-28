@@ -55,7 +55,9 @@
 // a_target, a_object, a_functor, a_room, a_data, a_capacity, a_wanted, a_index, a_storage, a_item: GUESS(low)
 // a_from, a_to, a_point, a_p0, a_p1, a_q0, a_q1, a_value, a_useFloor, a_roundNearest, a_triangle, a_corner, a_location, a_navMeshInfo, a_cover, a_stand, a_crouch, a_left, a_right, a_edge, a_radius, a_navMeshesOut, a_request, a_coverPoints: GUESS(low)
 // T, a_backCopyCount, a_elemSize, a_frontCopyCount, a_minNewSizeInItems, a_num, a_pos, a_shiftCount, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArray, BSTArrayAllocatorFunctor, flags, triangle, canSneak, coverHeightTolerance, maxCoverPoints, searchRadius, sneakingHeight, threatPosition, GetCoverLevel, GetNavMeshInfo: GUESS(low)
+// BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayAllocatorFunctor: EXE_RTTI
+// flags, triangle, canSneak, coverHeightTolerance, maxCoverPoints, searchRadius, sneakingHeight, threatPosition, GetCoverLevel, GetNavMeshInfo: GUESS(low)
 #pragma once
 
 #include <cmath>

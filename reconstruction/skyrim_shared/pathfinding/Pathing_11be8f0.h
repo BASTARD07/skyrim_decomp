@@ -8,13 +8,15 @@
 // BSPathingLocation, BSPathingLocation::GetNavMeshAndTriangle, BSPathingCell, BSNavmeshInfo, BSPathingNode, MovementMessage, BSPathingSolution, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, actionAtNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh, PathingRequest, BSPathingActorAttributes, actorAttributes, radius, height: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; BSTArray, BSTSmallArray, BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSScrapArray.h; labelled there
-// PathRequestSettings, preferredCostFactor, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the merged unit Pathing_11becf0.h
+// preferredCostFactor: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// PathRequestSettings, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the merged unit Pathing_11becf0.h
 // AddNode, AddNodes: GUESS(low); after the merged unit Pathing_11be0f0.h
 // niPointZero: GUESS(low); as in the merged unit BSPathingStart.h
 // SmoothedPathBuilder1241500, TriangleTest11c5760, EdgeTest11c5760, WideRayCast120b260: GUESS(low); named after a function that uses them
 // Function11be8f0, CastRay, Cast, kNoTriangle, kNoEdge, navMesh, edge, tangent, unk00, unk0C, unk2C, unk44, crossings, from, to, direction, scaledHeight, output, triangleTest, edgeTest, builder, sightFilter, settings, rayCast: GUESS(low)
 // fromNavMesh, fromTriangle, toNavMesh, toTriangle, fromPoint, toPoint, nodes, wideRayCast, end, fraction, found, a_from, a_to, a_request, a_sightFilter, a_solution, a_navMesh, a_triangle, a_edge, a_location, a_source, a_navMeshOut, a_triangleOut, a_tangent, a_nodes, a_output, a_direction, a_radius, a_height, a_settings, a_exceedsThreshold, a_rayCast, a_end, a_fraction, a_rhs, a_arg4, a_arg5, a_arg6, a_arg7: GUESS(low)
-// BSFastNavmeshEdgeHandle, BSFastNavmeshTriHandle, BSNavmeshEdgeLocation: GUESS(low)
+// BSFastNavmeshEdgeHandle, BSFastNavmeshTriHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSNavmeshEdgeLocation: GUESS(low)
 #pragma once
 
 #include <cstddef>

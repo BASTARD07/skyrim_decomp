@@ -16,7 +16,8 @@
 // BSNavmeshMath, Get2DBaryCentricCoord, NiPoint3: from skyrim_shared/pathfinding/BSNavmeshMath_11f89b0.h, labelled there
 // Open R1 work: other units declare NavMeshSearchHide, BSNavmeshSearch, BSNavmesh, BSNavmeshTriangle, PathingRequestHide and BSPathingAvoidNodeArray too, with other bodies.
 // NavMeshSearchHide_4ede20.h and NavMeshSearchHide_4ee790.h keep the members read here untyped; this declaration has the same size and the same places, so those two can move onto it.
-// GetNodeConnections, refCount, NavmeshArray, capacity, data, size: GUESS(low)
+// GetNodeConnections: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// refCount, NavmeshArray, capacity, data, size: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -8,7 +8,8 @@
 // TESObjectCELL::GetWorldSpaceOfExteriorCell: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/world/TESObjectCELL.h
 // TESWorldSpace::Function1b4b50, g_suppressCellCreation_tls_0x5d8: GUESS(low); as in the merged skyrim_shared/world/TESWorldSpace_1b4b50.h
 // BSNavmeshObstacleData: EXE_RTTI; partial view
-// Pathing, Pathing::BoxesOverlap, g_pathing31df208, g_tes32303b8, g_cellLength18215d4: GUESS(low); as in merged units
+// Pathing: EXE_RTTI
+// Pathing::BoxesOverlap, g_pathing31df208, g_tes32303b8, g_cellLength18215d4: GUESS(low); as in merged units
 // position, boundsMin, boundsMax, WorldToCell, kCellShift, currentCell, centerX, centerY, whole, cell, cellMin, cellMax, key, guard, x, y, a_x, a_y, a_value, a_minA, a_maxA, a_minB, a_maxB: GUESS(low)
 // unk00, unk10, unk14, unk2C, unk42: GUESS(low); placeholders, purpose unknown
 // BSReadWriteLock, LockForRead, UnlockForRead, _writerThread, _lock, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSReadWriteLock.h, with the evidence for the volatile word

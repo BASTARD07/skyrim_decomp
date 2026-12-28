@@ -26,7 +26,8 @@
 // State, Link, LinkCount, NodeCount, Node, NodeMap, Connections: GUESS(low)
 // GetCentroid, GetTriangleKey, GetCost, Set, IsInSearchRadius, operator==, checkPlayerSight, unk0C, unk174: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSTSmallArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; BSTHashMap, NoOpPreviousValueFunctor: from bscore/BSTHashMap_1200650.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_739a40.h; NiPoint3: from gamebryo/nimain/NiPoint3_8fcd50.h; labelled there
-// Reserve, IsGoalNode: GUESS(low)
+// IsGoalNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Reserve: GUESS(low)
 #pragma once
 
 #include <cstddef>

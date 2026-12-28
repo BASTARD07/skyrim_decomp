@@ -51,7 +51,9 @@
 // SetUpOnce, g_memoryManager, g_memoryManagerState, CurrentScrapHeap, a_state, a_unk, a_place, incoming, sender: GUESS(low)
 // _InterlockedIncrement, _InterlockedDecrement, a_addend: the compiler's own functions, declared here without their system header
 // a_size, a_alignment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// clear, BSScrapArray, CalculateSize, a_point, BSNavmeshEdgeExtraInfo, BSNavmeshEdgeExtraInfo::triangle, otherMeshID: GUESS(low)
+// BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshEdgeExtraInfo, otherMeshID: CRASHLOGGER_PDB(59818@2026.10.24)
+// clear, CalculateSize, a_point, BSNavmeshEdgeExtraInfo::triangle: GUESS(low)
 #pragma once
 
 // Builds an object in a place that is already there, as the standard header has it.

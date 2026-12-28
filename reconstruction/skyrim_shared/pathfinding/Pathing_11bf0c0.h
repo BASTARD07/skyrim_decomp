@@ -42,7 +42,7 @@
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged smart pointer headers read the two pointers in the other order when one is assigned to another
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // NiPoint3, x, y, z, a_x, a_y, a_z, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIntrusiveRefCounted: STANDIN EXE_RTTI
+// BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTScatterTable.h
 // ScatterTableEntry, pSentinel, pTable, unk00, unk08, unk20, a_addend, a_place: GUESS(low); the first three as in the merged bscore/BSTScatterTable.h
@@ -58,7 +58,10 @@
 // navMesh, triangle, edge, location, action, start, goal, triangles, edges, request, rayCast, validator, generator, segmentEdges, scratchData, firstPage, lastLink, lastPage, freePages, writePos, readPos, count, maxFitness, buckets, unk04, unk0C, unk2C, unk44, unk2E0, unk2E8, unk2F0: GUESS(low)
 // segments, current, split, found, nodes, search, first, last, node, index, item, reserveSize, held, old, value, it, a_other, a_owner, a_item, a_functor, a_itemSize, a_allocSize, a_newSize, a_reserveSize, a_initialSize, a_freeMemory, a_index, a_current, a_action, a_nodes, a_edge, a_next, a_split, a_segment, a_validator, a_generator, a_goal, a_request, a_solution, a_rayCast, a_splitter, a_from, a_to, a_segmentEdges, a_triangles, a_edges, Node, State, Link, LinkCount, NodeCount: GUESS(low)
 // a_capacity, a_count, a_newCapacity, a_ptr, a_rhs, a_start, i, result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArray, BSFastNavmeshTriHandle, GetMessageType, GetRayValidatorAndNodeGeneratorForSegment, ShouldSplit, TrianglePathSegment, TrianglePathSplitData, AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue, ConnectedNodes, NodeHeap, SearchQueue, bIsRunningInTasklet, pBestNodeSoFar, pLastSearchedNode, pStartAStarNode: GUESS(low)
+// BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFastNavmeshTriHandle, AStarNodeMap, ConnectedNodes, NodeHeap, SearchQueue, bIsRunningInTasklet, pBestNodeSoFar, pLastSearchedNode, pStartAStarNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AStarNode, AStarNodeHeap, AStarQueue: SYMBOLS(tesv-2013-map)
+// GetMessageType, GetRayValidatorAndNodeGeneratorForSegment, ShouldSplit, TrianglePathSegment, TrianglePathSplitData: GUESS(low)
 #pragma once
 
 extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: adds one across threads

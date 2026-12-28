@@ -11,7 +11,8 @@
 // DoorObstacleMapTraits4cd200, DoorObstacleMap4cd200, DoorObstacleMap4cd200::ConditionalGetAt, DoorObstacleMap4cd200::GetAt, DoorObstacleMap4cd200::SetAt, DoorObstacleMap4cd200::RemoveAt, KeyType, ValueType, EntryType, HashPolicy, StorageType, table, ObstaclePointer, ObstacleArrayPointer, FindEntry, RemoveKey, DestructEntry, a_table, a_key, a_value, a_entry, a_info, a_obstacle, a_change, a_functor, extract, found, hash, entry, previous, next: GUESS(low)
 // BSNavmeshReferenceObstacleArray::unk10, BSNavmeshObstacleData::unk10, BSNavmeshObstacleData::unkB8, NavMeshObstacleManager::unk008, NavMeshObstacleManager::unk118, DoorObstacleMap4cd200::unk00: GUESS(low); placeholders, purpose unknown
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; BSTScatterTable, its policies, AlwaysMatchExtractValueFunctor and NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h; BSTEventSink: from bscore/BSTEventSink.h; NiPointer, NiRefObject: from gamebryo/nimain/NiPointer_4cb130.h; labelled there
-// ClosedDoorMap, ObstacleA, OpenDoorMap, QueuedOpenDoorA: GUESS(low)
+// ObstacleA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ClosedDoorMap, OpenDoorMap, QueuedOpenDoorA: GUESS(low)
 #pragma once
 
 #include <cstddef>

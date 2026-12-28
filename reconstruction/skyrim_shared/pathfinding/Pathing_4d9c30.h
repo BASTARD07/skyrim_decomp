@@ -8,14 +8,15 @@
 // DoorTeleportData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of the same unit
 // Function191880: GUESS(low); as in the solved unit skyrim/ai/AIProcess_6f13b0.h
 // PathingDoor: STANDIN EXE_RTTI; partial view
-// QDoor: GUESS(low); as in the solved unit PathingDoor_4e1950.h
+// QDoor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingCell_4d9c30: STANDIN EXE_RTTI; PathingCell, with the two lookups that BSPathingLocation.h leaves out
 // GetWorldSpace, GetInteriorCell: CRASHLOGGER_PDB(59818@2026.10.24); as in the solved unit PathingCell.h
 // BSScrapNavmeshInfoPath: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathing_11c0530.h, whose file cannot be included beside Pathing.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_3_f4_mbstarray.cpp:9 (these names, by way of that unit; the file itself was not opened)
 // navmeshInfos, doors: GUESS(low); as in BSPathing_11c0530.h
 // Pathing_4d9c30, BuildLowPath, SpaceOf, AddDoor, a_info, a_links, a_door, a_arrival, a_searchDoors, goalMesh: GUESS(low)
-// BuildNavmeshInfoPathUsingPrecomputedPaths, a_doorLocks, a_goal, a_goalMesh, a_start, a_startMesh: GUESS(low)
+// BuildNavmeshInfoPathUsingPrecomputedPaths: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_doorLocks, a_goal, a_goalMesh, a_start, a_startMesh: GUESS(low)
 #pragma once
 
 #include "Pathing_4d98d0.h"

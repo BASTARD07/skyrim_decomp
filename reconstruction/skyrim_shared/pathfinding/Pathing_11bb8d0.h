@@ -18,7 +18,10 @@
 // kEdgeCount, kNoNeighbour, kSkippedShift, kTypeBlocking, kOneThird, kNoEdge, kMostSeen, kMostUnseen: GUESS(low)
 // a_x, a_y, a_triangle, a_edge, a_ignoredEdge, a_start, a_end, a_intersectionOut, a_otherMesh, a_otherTriangle, a_otherEdge, a_navMeshID, a_index, a_value, a_room, a_item, a_navMesh, a_object, a_first, a_second, a_third, a_firstStart, a_firstEnd, a_secondStart, a_secondEnd, a_result: GUESS(low)
 // corners, third, center, count, functor, info, held, i: GUESS(low)
-// FindInterectingEdge, NiPoint2_11bb8d0, x, y, Acquire, NavMeshHolder_11bb8d0::_ptr, get, a_deallocate, a_pos, clear, data, item: GUESS(low)
+// FindInterectingEdge: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Acquire: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NavMeshHolder_11bb8d0::_ptr, get, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2_11bb8d0, x, y, a_deallocate, a_pos, clear, item: GUESS(low)
 #pragma once
 
 #include <intrin.h>

@@ -9,7 +9,7 @@
 // DoorTeleportData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of the same unit
 // Function3010a0, Function191880: GUESS(low); as in the solved units skyrim/ai/AIProcess_6f13b0.h and skyrim/ai/Actor.h
 // PathingDoor: STANDIN EXE_RTTI; partial view
-// QDoor: GUESS(low); as in the solved unit PathingDoor_4e1950.h
+// QDoor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapNavmeshInfoPath: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathing_11c0530.h, whose file cannot be included beside Pathing.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_3_f4_mbstarray.cpp:9 (these names, by way of that unit; the file itself was not opened)
 // BSNavmeshInfoSearch_4d9fd0: STANDIN EXE_RTTI; BSNavmeshInfoSearch, laid out as in the solved unit BSNavmeshInfoSearch_11c7d90.h, whose base is used here
@@ -17,7 +17,8 @@
 // Pathing_4d9fd0, Function4d9fd0, Function11b9f00, LocationOf, a_doorOut, a_lengthOut, a_ref, goalMesh, arrival: GUESS(low)
 // kNullHandle: GUESS(low); as in the solved unit PathingDoor_4e1d00.h
 // unk1F8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk234: GUESS(low)
-// BuildNavmeshInfoPathUsingPrecomputedPaths, Pathfind, a_doorLocks, a_goal, a_goalMesh, a_reverse, a_start, a_startMesh: GUESS(low)
+// BuildNavmeshInfoPathUsingPrecomputedPaths, Pathfind: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_doorLocks, a_goal, a_goalMesh, a_reverse, a_start, a_startMesh: GUESS(low)
 #pragma once
 
 #include "Pathing_4d98d0.h"
