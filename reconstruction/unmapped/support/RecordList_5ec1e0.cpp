@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and community, sibling and symbol declarations through project headers, among them FO4 PDB names).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: written from the pinned image listing; the list end test IsEnd is adapted from the merged unit named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5ec1e0 RecordList::Load
 // CI hash: 0x5ec1e0 ?Load@RecordList@@QEAAXPEAUInput@1@@Z
