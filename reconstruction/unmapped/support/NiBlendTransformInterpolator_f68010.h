@@ -12,6 +12,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespacemanager.cpp:2398 resembles Dot (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_7_f2.cpp:23 resembles Dot (found by the origin check after drafting; CC0-1.0)
 // NiBlendTransformInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
+// operator*, operator*=, operator+=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the bodies, at the places named above
 // BlendValues, Dot, Normalize, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, SetTranslateValid, SetRotateValid, SetScaleValid, GetScale, SetScale, MakeInvalid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); all but BlendValues are members there and free functions here
 // fTime, pkInterpTarget, kValue, kTransform, kRotValue, translateWeight, scaleWeight, finalTranslate, finalRotate, finalScale, translateChanged, rotateChanged, scaleChanged, firstRotation, index, item, updateTime, product, inverse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_point, a_other, a_scale, a_left, a_right, a_rotation, a_transform, a_valid, a_input, a_out, negated: GUESS(low)

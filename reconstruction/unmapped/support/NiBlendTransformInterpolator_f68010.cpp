@@ -43,7 +43,8 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET_f6d4c0* 
                 }
                 if (IsRotateValid(kTransform)) {
                     NiQuaternion kRotValue = kTransform.rotate;
-                    // A rotation on the far side of the sum is negated, so that the parts add up the shorter way round.
+                    // guess: the called function gives back the negated rotation, so that the parts add up the shorter way
+                    // round; the f4_decomp body has a minus sign here.
                     if (!firstRotation) {
                         if (Dot(finalRotate, kRotValue) < 0.0f) {
                             NiQuaternion negated;
@@ -74,6 +75,7 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET_f6d4c0* 
         if (fabsf(translateWeight) <= 0.0001f) {
             translateChanged = false;
         }
+        // NOTE: original tests the weight of the scale with its sign, unlike that of the translation; f4_decomp has the same line.
         if (scaleWeight < 0.0001) {
             scaleChanged = false;
         }

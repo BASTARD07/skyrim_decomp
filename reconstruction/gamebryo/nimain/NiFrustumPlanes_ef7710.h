@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:20 resembles operator- (found by the origin check after drafting; CC0-1.0)
 // NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, activePlanes, basePlaneStates, NiPlane: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiFrustumPlanes::Set: GUESS(low); as declared in the accepted gamebryo/nimain/NiFrustumPlanes_ef76f0.h, whose camera overload calls it
+// NiFrustumPlanes::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
 // NiPlane::NiPlane, normal, constant: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNear, kFar, kLeft, kRight, kTop, kBottom, kPlaneCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // operator- (NiPoint3): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the unary minus of src/RE/N/NiPoint3.cpp:52
