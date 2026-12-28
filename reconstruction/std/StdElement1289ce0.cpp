@@ -26,12 +26,15 @@
 // CI hash: 0x12f4b20 ?_Umove_if_noexcept1@?$vector@UStdElement12f47a0@@V?$allocator@UStdElement12f47a0@@@std@@@std@@AEAAXPEAUStdElement12f47a0@@00U?$integral_constant@_N$0A@@2@@Z
 #include "StdElement1289ce0.h"
 
-// Moves the elements to a new array with room for exactly the given number of them.
+// Carries the elements over to a new array with room for exactly the given number of them.
 template void std::vector<StdElement1289ce0>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement1289e40>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement12f47a0>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement12f4850>::_Reallocate_exactly(std::size_t);
 template void std::vector<StdElement12f4900>::_Reallocate_exactly(std::size_t);
+
+// The library's _Umove_if_noexcept1 for StdElement12f47a0 (0x12f4b20) is instantiated by the members of that
+// vector here. The element's move constructor may throw, so the old elements are copied, not moved.
 
 // Moves the elements to a larger array and adds one more at the given position; returns the new element.
 template StdElement1289ce0* std::vector<StdElement1289ce0>::_Emplace_reallocate<StdElement1289ce0>(StdElement1289ce0* const, StdElement1289ce0&&);
