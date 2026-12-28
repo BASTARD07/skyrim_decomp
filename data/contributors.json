@@ -376,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 312,
-      "matched_bytes": 6703
+      "verified_matches": 316,
+      "matched_bytes": 7367
     },
     "sirenbrink": {
       "handle": "sirenbrink",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5515,
-      "matched_bytes": 709245
+      "verified_matches": 5625,
+      "matched_bytes": 743361
     },
     "v-macrev": {
       "handle": "v-macrev",
