@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// CubicSplineBasis_f77110::ComputeBasisWeights: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_5_o2.cpp:1068
 // 0xf77880 CubicSplineBasis_f77110::ComputeBasisWeights
 // CI hash: 0xf77880 ?ComputeBasisWeights@CubicSplineBasis_f77110@@QEAAXMAEAH0@Z
