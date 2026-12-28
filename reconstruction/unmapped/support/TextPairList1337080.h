@@ -1,0 +1,73 @@
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; the included headers).
+// Code origin: adapted from unmapped/support/TextList126f200.h (CC0-1.0); the vector is the compiler's standard header template.
+// SPDX-License-Identifier: CC0-1.0
+// TextPair1337080, first, second, CopyText, TextPairList1337080, heap, count, storage, clear, local: GUESS(low) STANDIN
+// FixedText125a110, GrowthAllocator: from the included headers, labelled there
+#pragma once
+
+#include <cstddef>
+#include <new>
+#include <type_traits>
+#include <vector>
+
+#include "GrowthAllocator.h"
+#include "../buffers/FixedText125a110.h"
+
+// Two texts that are copied into place character by character.
+struct TextPair1337080
+{
+    TextPair1337080(const TextPair1337080& a_other)
+    {
+        CopyText(first, a_other.first);
+        CopyText(second, a_other.second);
+    }
+
+    // Starts the text empty and appends the other one.
+    static void CopyText(FixedText125a110& a_to, const FixedText125a110& a_from)
+    {
+        a_to.length = 0;
+        a_to.text[0] = 0;
+        a_to.Append(a_from.text, a_from.length);
+    }
+
+    FixedText125a110 first;   // 00
+    FixedText125a110 second;  // D8
+};
+static_assert(sizeof(TextPair1337080) == 0x1B0, "TextPair1337080 size");
+
+// noinline: the game has this member of the standard library out of line at 0x133b9e0.
+template <>
+bool std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>>::_Buy(const std::size_t);
+
+// noinline: the game has this member of the standard library out of line at 0x13348a0.
+template <>
+template <>
+TextPair1337080* std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>>::_Ucopy<TextPair1337080*>(TextPair1337080*, TextPair1337080*, TextPair1337080*);
+
+// noinline: the game has this function of the standard library out of line at 0x1334390.
+template <>
+TextPair1337080* std::_Copy_unchecked<TextPair1337080*, TextPair1337080*>(TextPair1337080*, TextPair1337080*, TextPair1337080*);
+
+// A list that keeps a few items inside itself and moves to a vector when there are more.
+struct TextPairList1337080
+{
+    TextPairList1337080& operator=(const TextPairList1337080& a_other);
+
+    // Empties the storage in use.
+    void clear()
+    {
+        if (!heap.empty()) {
+            heap.clear();
+        }
+        count = 0;
+    }
+
+    TextPair1337080* local() { return reinterpret_cast<TextPair1337080*>(storage); }
+    const TextPair1337080* local() const { return reinterpret_cast<const TextPair1337080*>(storage); }
+
+    std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>> heap;  // 00
+    std::size_t count;                                                    // 18
+    // Only the start of the inline storage is known.
+    std::aligned_storage_t<sizeof(TextPair1337080), alignof(TextPair1337080)> storage[];
+};
+static_assert(offsetof(TextPairList1337080, storage) == 0x20, "inline text offset");
