@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
-// TESPackage, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::SaveGame, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESPackage, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::SaveGame, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner, TESPackage::packData, TESPackage::data, TESPackage::idleCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSIdleCollection, BGSIdleCollection::~BGSIdleCollection, BGSIdleCollection::idleFlags, BGSIdleCollection::idleCount, BGSIdleCollection::idles, BGSIdleCollection::timerCheckForIdle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESPackage::Function498630, TESPackage::Function498450: GUESS(low)
-// TESDialoguePackageData, TESDialoguePackageData::unknown00, TESDialoguePackageData::field08, TESDialoguePackageData::unknown0C: GUESS(low)
-// packageType, unknown25, packageData, unknown38, unknown20, unknown50, idleCollection, MemoryManager, MemoryManager::unknown00, MemoryManager::state, g_memoryManager, EnsureInit, Allocate: GUESS(low)
+// TESPackageData, TESDialoguePackageData: EXE_RTTI
+// TESDialoguePackageData, TESDialoguePackageData::TESDialoguePackageData: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESPackage::Function498630, TESPackage::Function498450, TESPackage::packageData, TESPackage::packageType, TESPackage::unknown38, TESPackage::unknown50, TESDialoguePackageData::fFov, BGSIdleCollection::BGSIdleCollection, g_memoryGuard, g_memoryManager: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,30 +21,36 @@ class BGSIdleCollection;
 
 struct MemoryManager
 {
-    std::uint8_t unknown00[0x488];
-    std::uint32_t state;  // 488
+    std::uint8_t unknown00[0x480];
+
+    void EnsureInit(std::uint32_t* a_state);
+    void* Allocate(std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
 };
 extern MemoryManager g_memoryManager;
+extern std::uint32_t g_memoryGuard;
 
-void EnsureInit(MemoryManager* a_manager, std::uint32_t* a_state);
-void* Allocate(MemoryManager* a_manager, std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
+class TESPackageData
+{
+public:
+    virtual ~TESPackageData();
+};
 
-class TESDialoguePackageData
+class TESDialoguePackageData : public TESPackageData
 {
 public:
     // Allocates the dialogue package data through the game memory manager.
     static void* operator new(std::size_t a_size)
     {
-        if (g_memoryManager.state != 2) {
-            EnsureInit(&g_memoryManager, &g_memoryManager.state);
+        if (g_memoryGuard != 2) {
+            g_memoryManager.EnsureInit(&g_memoryGuard);
         }
-        return Allocate(&g_memoryManager, static_cast<std::uint32_t>(a_size), 0, 0);
+        return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, 0);
     }
 
     TESDialoguePackageData();
+    virtual ~TESDialoguePackageData();
 
-    std::uint8_t unknown00[0x08];
-    float field08;
+    float fFov;  // 08
     std::uint8_t unknown0C[0x24];
 };
 static_assert(sizeof(TESDialoguePackageData) == 0x30, "TESDialoguePackageData size");
@@ -71,7 +79,7 @@ public:
     std::uint8_t unknown20[0x04];  // 20
     std::uint8_t packageType;      // 24
     std::uint8_t unknown25[0x0B];  // 25
-    TESDialoguePackageData* packageData;  // 30
+    TESPackageData* packageData;  // 30
     std::uint8_t unknown38[0x10];  // 38
     BGSIdleCollection* idleCollection;  // 48
     std::uint8_t unknown50[0x90];  // 50

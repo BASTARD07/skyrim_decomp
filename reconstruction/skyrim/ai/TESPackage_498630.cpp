@@ -16,10 +16,10 @@ void TESPackage::Function498630(float a_value)
         return;
     }
 
-    TESDialoguePackageData* data = packageData;
+    TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(packageData);
     if (data == nullptr) {
         data = new TESDialoguePackageData();
         packageData = data;
     }
-    data->field08 = a_value;
+    data->fFov = a_value;
 }
