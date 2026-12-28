@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
-// Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT);
+// Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h);
 //   The origin check also reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // BSSpinLock, Lock, Unlock, BSSpinLockGuard, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,12 +9,12 @@
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, renderSafeQueueLock, postRenderQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, handlePolicy, objectBindPolicy, profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, BSScript::IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table, DeleteUserLog, DestroyInventoryFilter, DestroyLOSCheck: GUESS(low); the table follows the merged BSTScatterTableBase_9bb380.h
+// ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table, DeleteUserLog, DestroyInventoryFilter: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
 // SkyrimVM::Function9e3fb0 and the functions named by their address, unk*: GUESS(low)
 // From the included headers, labelled there: BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_3c39c0.h); MemoryManager (bscore/MemoryManager.h); BSFixedString (bscore/BSFixedString.h); KeyTable, Key14fa20, Key29c8f0 (bscore/KeyTable_14fa20.h); BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr (BSTCommonLLMessageQueue_9ec440.h)
-// SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
+// SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its other members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
 #pragma once
 
 #include <cstddef>

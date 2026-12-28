@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9e3fb0 SkyrimVM::Function9e3fb0
-// Adapted bodies: none
-// kScriptMemoryContext: GUESS(low); as in the merged SkyrimVM_9e4760.cpp
+// Adapted bodies: none in this file; SkyrimVM_9e4760.h names those of its lock and its tables
 #include "SkyrimVM_9e4760.h"
 
 // Forgets everything the scripts have queued and registered, each list under its lock,

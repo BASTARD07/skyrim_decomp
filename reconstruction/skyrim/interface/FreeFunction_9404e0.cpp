@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9404e0 Function9404e0
-// Adapted bodies: none
+// Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
 #include "FreeFunction_9404e0.h"
 
 // Adds three values for each item category: its text, its filter bits and whether it is the one shown first.
