@@ -10,9 +10,9 @@
 // ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkWorld::LockForRead, bhkWorld::UnlockForRead: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
 // ahkpWorld, bhkCharacterController::flags, CHARACTER_FLAGS, kStuckQuad: CRASHLOGGER_PDB(59818@2026.10.24)
-// WorldLock, WorldLockMode, kRead, kReleased, world, mode, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// WorldLock, WorldLockMode, kRead, kWrite, kReleased, world, mode, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // LoadedAreaBound::ReturnCharacters, LoadedAreaBound::PlaceInside, ahkpWorld::GetOwner, hkAabb::Contains, hkAabb::Overlaps, kCharController, GetLayer, a_bound, a_entities, a_actor, a_position, a_out, a_other: GUESS(low)
-// Slot*, LoadedAreaBound::unk00, bhkCharacterController::unk00, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
+// Slot*, LoadedAreaBound::unk00, bhkCharacterController::unk00, hkpCollidable::unk20, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
 #pragma once
 
 #include <cstddef>

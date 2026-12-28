@@ -10,11 +10,11 @@
 // off or the default object is not a message.
 void TutorialMenu::Function987240(std::int32_t a_tutorial)
 {
-    const std::int64_t tutorial = a_tutorial;
-    if (g_shownTutorials3258a98.Find(static_cast<std::int32_t>(tutorial)) == ShownTutorials::kNotFound && g_tutorialsOn20bba48) {
+    const std::int32_t tutorial = a_tutorial;
+    if (g_shownTutorials3258a98.Find(tutorial) == ShownTutorials::kNotFound && g_tutorialsOn20bba48) {
         TESForm* form = BGSDefaultObjectManager::GetSingleton()->GetObject(tutorial);
         if (form && form->formType == kMessageForm) {
-            g_tutorial20bba28 = static_cast<std::int32_t>(tutorial);
+            g_tutorial20bba28 = tutorial;
             SendUIMessage::SendForm(g_interfaceStrings21a05c8->tutorialMenu, UI_MESSAGE_TYPE::kShow, form);
             g_shownTutorials3258a98.Insert(a_tutorial);
         }

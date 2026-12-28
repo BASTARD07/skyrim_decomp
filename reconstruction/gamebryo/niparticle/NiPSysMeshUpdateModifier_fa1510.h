@@ -1,17 +1,21 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names and sizes; sibling sources through the merged gamebryo/nimain/NiTArrayfa3e90.h).
-// Code origin: original reconstruction from the pinned image listing; the array follows the merged gamebryo/nimain/NiTArrayfa3e90.h.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names and sizes; sibling sources, also through the merged gamebryo/nimain/NiTArrayfa3e90.h).
+// Code origin: original reconstruction from the pinned image listing; the array follows the merged gamebryo/nimain/NiTArrayfa3e90.h, SetMeshAt the cited sibling.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:302 (SetAt, through the merged gamebryo/nimain/NiTArrayfa3e90.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_5_f4.cpp:115 resembles NiPSysMeshUpdateModifier::CopyMembers (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_1_f4.cpp:114 (NiPSysMeshUpdateModifier::SetMeshAt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_8_f4.cpp:339 resembles NiTArray::SetAt (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 resembles NiTArray::SetAtGrow (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:84 resembles NiTArray::SetAtGrow (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_3_f4.cpp:190 resembles NiTArray::SetAtGrow (found by the origin check; nothing was adapted from it; CC0-1.0)
 // NiPSysMeshUpdateModifier, NiPSysModifier, NiTArray, NiTNewInterface, NiAVObject: EXE_RTTI
+// NiPSysMeshUpdateModifier::CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPSysModifier::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // name, order, target, active, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiObjectNET::maxExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTArray::SetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/NiTArrayfa3e90_ee3840.cpp
-// NiPSysMeshUpdateModifier::CopyMembers, NiTArray::SetSize, NiTArray::SetAtGrow, NiTArray::ReplaceAt, base, maxSize, size, filledSize, growBy, meshes, empty, previous, mesh, clone: GUESS(low)
+// NiTArray::SetAt, NiTArray::SetAtGrow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiTArrayfa3e90.h
+// NiPSysMeshUpdateModifier::SetMeshAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiTArray::SetSize, base, maxSize, size, filledSize, growBy, meshes, empty, previous, old, mesh, clone, a_mesh, a_previous: GUESS(low)
 // BSFixedString::data, MeshArray, NiObjectNET::unk2C, NiAVObject::unk30, NiPSysModifier::unk1C, NiPSysModifier::unk29, a_dest, a_cloning, a_index, a_element, a_size, i: GUESS(low)
 // NiObject, NiRefObject, NiCloningProcess, NiPointer: from the included headers, labelled there
 #pragma once
@@ -125,6 +129,19 @@ class NiPSysMeshUpdateModifier : public NiPSysModifier
 {
 public:
     void CopyMembers(NiPSysMeshUpdateModifier* a_dest, NiCloningProcess& a_cloning);  // compared: 0xfa1510
+
+    // Puts a mesh at a place in the array and hands out the one that was there before.
+    void SetMeshAt(std::uint32_t a_index, NiAVObject* a_mesh, NiPointer<NiAVObject>& a_previous)
+    {
+        if (a_index < meshes.size) {
+            NiPointer<NiAVObject> old(meshes.base[a_index]);
+            meshes.SetAt(a_index, NiPointer<NiAVObject>(a_mesh));
+            a_previous = old;
+        } else {
+            meshes.SetAtGrow(a_index, NiPointer<NiAVObject>(a_mesh));
+            a_previous = nullptr;
+        }
+    }
 
     MeshArray meshes;  // 30
 };

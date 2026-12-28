@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (RemoveFast, through the merged bscore/BSTArray_4c9920.h)
 // RemoveLightRoom, BSLight, BSPortalGraphEntry, BSMultiBoundRoom, BSPortal, BSPortalSharedNode, BSTArray, NiTPointerList, NiTListItem: from ShadowSceneNode_1512540.h, labelled there
 // RemoveFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bscore/BSTArray_4c9920.h
-// FindIndex, kNotFound, a_array, a_index, a_count, a_value, count, tail, moved, found, i, current, index, node, portal: GUESS(low)
+// FindArrayIndex: from ShadowSceneNode_1512540.h, labelled there
+// kNotFound, a_array, a_index, a_count, tail, moved, i, index, node, portal: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -13,21 +14,6 @@
 
 // Stands for no place in an array.
 constexpr std::uint32_t kNotFound = 0xFFFFFFFF;
-
-// The place of the first element that equals a_value.
-template <class T>
-inline std::uint32_t FindIndex(BSTArray<T>& a_array, const T& a_value)
-{
-    std::uint32_t       found = kNotFound;
-    const std::uint32_t count = a_array.iSize;
-    for (std::uint32_t i = 0; i < count && found == kNotFound;) {
-        const std::uint32_t current = i++;
-        if (a_array[current] == a_value) {
-            found = current;
-        }
-    }
-    return found;
-}
 
 // Takes elements out and fills the gap from the end of the array, which does not keep the order.
 template <class T>

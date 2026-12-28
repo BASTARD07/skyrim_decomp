@@ -6,7 +6,6 @@
 // Adapted bodies: WorldLock from bshavok/bhkRigidBody.h, with only the read path (MIT).
 #include "LoadedAreaBound_401b10.h"
 
-// Moves every character of the list whose box is not fully inside the bound back to a place inside it.
 // Looks at every entity of a list. A character whose box is not fully inside the bound is moved to a place inside it, and
 // its controller no longer counts as stuck.
 void LoadedAreaBound::ReturnCharacters(const hkAabb& a_bound, const hkArray<hkpWorldObject*>& a_entities, ahkpWorld* a_world)
@@ -20,6 +19,7 @@ void LoadedAreaBound::ReturnCharacters(const hkAabb& a_bound, const hkArray<hkpW
                 WorldLock lock(a_world->GetOwner(), WorldLockMode::kRead);
                 a_world->broadPhase->GetAabb(&collidable->broadPhaseHandle, aabb);
             }
+            // NOTE: original also tests the overlap, which only an inverted box can fail once it is contained.
             if (!a_bound.Contains(aabb) || !aabb.Overlaps(a_bound)) {
                 if (collidable->broadPhaseHandle.GetLayer() == kCharController) {
                     TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(*collidable);

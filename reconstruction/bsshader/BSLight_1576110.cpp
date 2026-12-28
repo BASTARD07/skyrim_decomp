@@ -12,13 +12,13 @@
 void RemoveLightRoom(BSLight* a_light, BSPortalGraphEntry* a_entry, BSMultiBoundRoom* a_room)
 {
     {
-        const std::uint32_t index = FindIndex(a_room->lights, a_light);
+        const std::uint32_t index = FindArrayIndex(a_room->lights, a_light);
         if (index != kNotFound) {
             RemoveFast(a_room->lights, index, 1);
         }
     }
     {
-        const std::uint32_t index = FindIndex(a_light->rooms, a_room);
+        const std::uint32_t index = FindArrayIndex(a_light->rooms, a_room);
         if (index != kNotFound) {
             RemoveFast(a_light->rooms, index, 1);
         }
@@ -28,13 +28,13 @@ void RemoveLightRoom(BSLight* a_light, BSPortalGraphEntry* a_entry, BSMultiBound
         BSPortal* portal = a_room->portals.GetNext(node);
         if (portal && !a_entry->FindVisibility(portal->portalSharedNode)) {
             {
-                const std::uint32_t index = FindIndex(portal->portalSharedNode->lights, a_light);
+                const std::uint32_t index = FindArrayIndex(portal->portalSharedNode->lights, a_light);
                 if (index != kNotFound) {
                     RemoveFast(portal->portalSharedNode->lights, index, 1);
                 }
             }
             {
-                const std::uint32_t index = FindIndex(a_light->portals, portal);
+                const std::uint32_t index = FindArrayIndex(a_light->portals, portal);
                 if (index != kNotFound) {
                     RemoveFast(a_light->portals, index, 1);
                 }

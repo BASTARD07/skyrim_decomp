@@ -10,6 +10,7 @@
 #include "TESTopicInfo_3f2f20.h"
 #include "TESTopicInfo_3f4a40.h"
 
+// noinline: own body at 0x3f4790; the image calls it out of line from this function
 template <>
 bool BSSimpleList<TESTopicInfo*>::IsEmpty() const;  // callee at 0x3f4790
 
@@ -17,6 +18,7 @@ bool BSSimpleList<TESTopicInfo*>::IsEmpty() const;  // callee at 0x3f4790
 bool EraseInfoList(InfoListMap& a_map, const TESTopicInfo* const& a_info);  // callee at 0x3f5740
 
 // Whether there is still something in the list.
+// NOTE: original likely had a helper with two returns here; the plain negation gives another loop.
 inline bool HasEntries(const InfoList* a_list)
 {
     if (a_list->IsEmpty()) {
