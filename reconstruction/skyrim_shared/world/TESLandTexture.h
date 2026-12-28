@@ -15,8 +15,10 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
+    // atomic increment of the shared reference count word below
     void IncRefCount() { _InterlockedIncrement(&refCountWord); }
     void DecRefCount() {
+        // atomic decrement of the shared reference count word below
         const long count = _InterlockedDecrement(&refCountWord);
         if (count == 0) {
             DeleteThis();
@@ -55,9 +57,21 @@ public:
     T* get() const noexcept { return _ptr; }
     T* _ptr; // 00
 };
-class BSTextureSet : public NiRefObject
+class TESBoundObject : public NiRefObject
 {
 public:
+    std::uint64_t unk10;
+    std::uint64_t unk18;
+    std::uint64_t unk20;
+    std::uint64_t unk28;
+};
+static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
+class BGSTextureSet;
+class BSTextureSet
+{
+public:
+    virtual ~BSTextureSet();
+    virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
@@ -94,15 +108,11 @@ public:
     virtual void Slot23();
     virtual void Slot24();
     virtual void Slot25();
-    virtual void FillTextureSet(int zero, BSTextureSet** out) = 0;
+    virtual void FillTextureSet(int zero, BGSTextureSet** out) = 0;
 };
-class BGSTextureSet : public BSTextureSet
+class BGSTextureSet : public TESBoundObject, public BSTextureSet
 {
 };
-inline BSTextureSet* TextureSetHost(BGSTextureSet* set)
-{
-    return reinterpret_cast<BSTextureSet*>(reinterpret_cast<char*>(set) + 0x30);
-}
 class BGSMaterialType;
 class TESLandTexture : public TESForm {
 public:

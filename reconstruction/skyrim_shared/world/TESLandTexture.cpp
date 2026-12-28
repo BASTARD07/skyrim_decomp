@@ -22,7 +22,7 @@ void TESLandTexture::Function2b71c0(NiPointer<BGSTextureSet>& out)
 {
     NiPointer<BGSTextureSet> local;
     if (textureSet.get()) {
-        TextureSetHost(textureSet.get())->FillTextureSet(0, reinterpret_cast<BSTextureSet**>(&local._ptr));
+        static_cast<BSTextureSet*>(textureSet.get())->FillTextureSet(0, &local._ptr);
     }
     out = local;
 }
