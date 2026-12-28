@@ -7,7 +7,10 @@
 #include <cstddef>
 #include <cstdint>
 
-struct PropertyMap_1328900 {
+#include "JsonWriter1300540.h"
+
+// The JSON text that the entries are written to.
+struct PropertyMap_1328900 : JsonWriter1300540 {
     void Add(const char* a_key, const char* a_value);    // callee at 0x128ab20
     void Add(const char* a_key, std::uint32_t a_value);  // callee at 0x1327ae0
 };

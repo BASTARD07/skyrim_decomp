@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger PDB function boundaries through the included ServiceRequest.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// JsonWriter1300540, Add, JsonLevels1300540, JsonLevel1300540, Last, block, count, room, kind, hasItems, text, levels, a_text, g_text183ebf0: GUESS(low) STANDIN
+// JsonWriter1300540, Add, BeginObject, EndObject, Separate, AddName, Append, AddText, GetText, Read, heapSize, a_name, a_value, JsonLevels1300540, JsonLevel1300540, Last, block, count, room, kind, hasItems, text, levels, a_text, g_text183ebf0: GUESS(low) STANDIN
 // TextBuffer1407990, bnet::impl::StdAllocator: declared and labelled in the included headers
 #pragma once
 
@@ -38,8 +38,36 @@ static_assert(sizeof(JsonLevels1300540) == 0x50, "JsonLevels1300540 size");
 class JsonWriter1300540
 {
 public:
+    JsonWriter1300540();   // callee at 0x12ffec0, declared only
+    ~JsonWriter1300540();  // callee at 0x128b600, declared only
+
     // Adds a_text, behind a separator if the open level has items already.
     void Add(const char* a_text);  // compared: 0x1300540
+
+    void BeginObject();                // callee at 0x1301070, declared only
+    void EndObject();                  // callee at 0x13010b0, declared only
+    void Separate();                   // callee at 0x13006c0, declared only. Writes the separator that the next item needs.
+    void AddName(const char* a_name);  // callee at 0x13005b0, declared only
+    void Append(const char* a_text);   // callee at 0x128b8d0, declared only
+
+    // Adds one named text to the open object.
+    void AddText(const char* a_name, const char* a_value)
+    {
+        Separate();
+        AddName(a_name);
+        Append(Read(bnet::_impl::_detail::ToValue(a_value)));
+    }
+
+    // Returns everything that was written.
+    const char* GetText() const { return Read(text); }
+
+    // Returns a text from its heap block when it has one, from inside the object otherwise.
+    template <std::size_t Room>
+    static const char* Read(const InlineText<char, Room>& a_text)
+    {
+        const std::size_t heapSize = a_text.heap.Size();
+        return heapSize > 0 ? a_text.heap.begin : a_text.inlineText;
+    }
 
     TextBuffer1407990 text;    // 0000
     JsonLevels1300540 levels;  // 1020
