@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsscript/CodeTasklet_14cfd70.h, bsscript/Argument_14a29f0.h, bsscript/Argument_14a29f0.h, labelled there; a sibling body named there and others below).
+// Source exposure: mixed (the pinned image listing; the run-time type information; CrashLogger PDB names; community declarations; the public f4_decomp sibling; through the included bsscript/CodeTasklet_14cfd70.h and bsscript/Argument_14a29f0.h, labelled there; a sibling body named there and others below).
 // Code origin: adapted from the accepted bsscript/CodeTasklet_14cfd70.cpp, itself adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:500
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14d1120 BSScript::Internal::CodeTasklet::HandleFDivide
