@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the included unmapped/support/FixedString_1349f30.h, unmapped/support/CallableBase_130e760.h, unmapped/support/FreeFunction_1305b10.h, unmapped/support/FreeFunction_1322c70.h and unmapped/support/RequestJob1446840.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included unmapped/support/FixedString_1349f30.h, unmapped/support/CallableBase_130e760.h, unmapped/support/FreeFunction_1305b10.h, unmapped/support/FreeFunction_1322c70.h, unmapped/support/RequestJob1446840.h, unmapped/support/SourcedOperation13af5d0.h and unmapped/support/Holder1305a60.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: written from the pinned image listing; the way the callbacks and the request jobs are made is that of the merged Login13b7260_13b7260.cpp; names as labelled.
-// LoginOperation13a96a0, LoginHandlers13a96a0, LoginHandlers1432830, SendFollowUpRequests, HandleAccountReply, OnSystemsReply, OnConnectReply, ReportResult: GUESS(low) STANDIN
+// LoginOperation13a96a0, LoginHandlers13a96a0, LoginHandlers1432830, SendFollowUpRequests, HandleAccountReply, OnSystemsReply, OnConnectReply, ReportResult, Element1305a30: GUESS(low) STANDIN
 // DestroyAccountHandler, DestroySystemsHandler, DestroyConnectHandler, DestroyReportHandler, AccountHandler, SystemsHandler, ConnectHandler, ReportHandler: GUESS(low)
 // SystemsReply13951a0, SystemsCallback, ConnectCallback, ReportCallback12f7310, ReportCallbackBase12f7310, Handler: GUESS(low) STANDIN
 // NotificationClient13951a0, MakeSystemsRequest_13951a0, GetKind_1308b50, GetNotifications_1308a40, HasUnk18_1308e30, kKind3, kKindB: GUESS(low) STANDIN
@@ -9,7 +9,7 @@
 // ConnectJob1425410, MakeConnectJob, memory, source, unk068, queues, callback, request, isFinished, DeleteJob_138be50, DeleteAccountCallback_13a6b50, DeleteAccountRequest_13a6e10: GUESS(low) STANDIN
 // a_reply, a_handler, a_callable, a_deleter, a_callback, a_source, a_unk68, a_queues, a_job, a_request: GUESS(low)
 // Slot02, Slot03, Slot06, AsyncSlot00, AsyncSlot01: from the included headers, labelled there
-// Element1305a30, Holder1305a60, SourcedOperation13af5d0, PrimaryBase130a390, SecondaryBase130a390, Node130a390, AccountCallback, AccountRequest13addd0, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, FixedString, bnet, impl, Function12fc5f0, State1305b10, flagB958, flagB959, inner1A70, state: from the included headers, labelled there
+// Holder1305a60, SourcedOperation13af5d0, gGlobalAllocFn, PrimaryBase130a390, SecondaryBase130a390, Node130a390, AccountCallback, AccountRequest13addd0, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, FixedString, bnet, impl, Function12fc5f0, State1305b10, flagB958, flagB959, inner1A70, state: from the included headers, labelled there
 // Adapted bodies: MakeConnectJob follows MakeLoginRequest of unmapped/support/RequestJob1446840.h (this project, CC0-1.0).
 #pragma once
 
@@ -22,6 +22,8 @@
 #include "FreeFunction_1305b10.h"
 #include "FreeFunction_1322c70.h"
 #include "RequestJob1446840.h"
+#include "SourcedOperation13af5d0.h"
+#include "Holder1305a60.h"
 
 // What the request for the notification systems returns.
 struct SystemsReply13951a0;
@@ -167,7 +169,7 @@ template <class Handlers>
 class LoginOperation13a96a0 : public SourcedOperation13af5d0
 {
 public:
-    // Asks for the account (not for elements of kind 3), asks for the notification systems and connects to the notifications when the settings want them, and starts one more request.
+    // Asks for the account, for the notification systems and for a connection to the notifications, the last two only when the settings want them: nothing of this for kind 3, only the account for kind 0xB. Then starts one more request.
     void SendFollowUpRequests();  // compared: 0x13a96a0 with LoginHandlers13a96a0, 0x1432830 with LoginHandlers1432830
 
 private:
@@ -176,6 +178,6 @@ private:
     // Record the outcome of a step. The merged units of 0x13abc50 and 0x1433f70 have them for views of the two logins.
     void OnSystemsReply(const SystemsCallback::Base::Params& a_reply);  // 0x13abce0 and 0x1434000, declared only
     void OnConnectReply(const ConnectCallback::Base::Params& a_reply);  // 0x13abc50 and 0x1433f70, declared only
-    // Logs a result that is an error. The merged unit of 0x13aab60 has it under a name of its own.
+    // guess: logs a result that is an error. The merged unit of 0x13aab60 has it under a name of its own.
     static void ReportResult(const ReportCallback12f7310::Params& a_reply);  // declared only; no copy of its own is known
 };
