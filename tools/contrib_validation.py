@@ -182,9 +182,9 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
                 problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'))]
             except (UnicodeError, ValueError) as exc:
                 problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
-    # R38-R41 of docs/code-rules.md apply to the files this change touches, not to the include closure:
-    # headers a unit merely includes may carry older debt that is not this contributor's to fix. The same
-    # holds for a comment a changed file already had at the base.
+    # Per-file [match] rules (R1 redefined included types, R2, R4, R13, R17, R18, R38-R42) apply to the
+    # files this change touches, not to the include closure: headers a unit merely includes may carry older
+    # debt that is not this contributor's to fix. Pre-existing debt already in base_text is excused.
     for name in sorted(set(names)):
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():

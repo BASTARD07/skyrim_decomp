@@ -2871,7 +2871,7 @@ def header_rejection(problems, shown=10):
 def lint_rejection(problems, shown=10, base_rules=None):
     """The sticky comment for a PR whose units fail the source lint: file, line and the lint's own message.
 
-    A finding that names R38-R41 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
+    A finding that names R38-R42 (docs/code-rules.md) is a `refused_rules` verdict, and the comment says whether
     it counts as a strike: only a rule that was already in force at the PR's base does.
     """
     lines = ['This PR was held before any compile because a unit it adds or changes fails the source lint, which '
@@ -6012,9 +6012,9 @@ class Bot:
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
                        and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
-        # The hash job's contributor intake also refuses R38-R41 and wrong vtable slots in the files the PR changes; saying it here
-        # puts the rule in the comment instead of leaving a host that produced no result.
-        # A comment the file already had at the PR's base is not the PR's to fix (#3404).
+        # The hash job's contributor intake also refuses per-file [match] rules (R1 redefined included types, R2,
+        # R4, R13, R17, R18, R38-R42) in the files the PR changes; saying it here puts the rule in the comment
+        # instead of leaving a host that produced no result. Pre-existing debt at the PR's base is excused (#3404).
         import check_code_rules
         before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
         for name in names:
@@ -7011,7 +7011,10 @@ class Bot:
                 tried = pool.map(attempt, (retry for *_, retry in retries))
                 for (task, info, fn, rva, report_path, retry), done in zip(retries, tried):
                     if done.returncode not in COMPARE_EXITS:
-                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})',
+                        lines = tool_error_lines(done.stderr, done.stdout)
+                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name}): '
+                                          f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
+                                          public=f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
                     if done.returncode:
                         shutil.rmtree(retry)
@@ -7041,7 +7044,10 @@ class Bot:
                 tried = pool.map(attempt, (retry for *_, retry in helpers))
                 for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
                     if done.returncode not in COMPARE_EXITS:
-                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
+                        lines = tool_error_lines(done.stderr, done.stdout)
+                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name}): '
+                                          f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
+                                          public=f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
                                           error=self.publishable_error(done.stderr, done.stdout))
                     try:
                         report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
