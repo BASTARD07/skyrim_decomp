@@ -4,6 +4,7 @@
 // Adapted bodies: TraverseScenegraphObjects, after gamebryo/nimain/NiAVObject_766a90.h and NiAVObject_1517860.cpp; IsKindOf and CastToRigidBody, after NiAVObject_1061220.h. IsKindOf and NiNode::ChildAt resemble the sibling bodies cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:4166 (similar body: NiNode::GetAt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:13697 (similar body: IsKindOf)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f80000_e_o2.cpp:409 resembles IsKindOf (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI, BSFixedString, NiPointer, NiTArray, NiObjectNET, NiCollisionObject, NiAVObject, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here because the shared declarations/NiAVObject.h keeps the name and the collision object as opaque storage
 // bhkNiCollisionObject, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, hkpWorldObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
