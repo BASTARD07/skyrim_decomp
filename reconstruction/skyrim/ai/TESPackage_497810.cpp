@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source; sibling symbol map of FO4; the pinned image listing; the headers named in TESPackage_497810.h, labelled there).
-// Code origin: the cases and their order follow the cited sibling function; the bodies are written from the pinned image listing; names as labelled in this unit's header
+// Code origin: the cases and their order follow the cited sibling function; operator new is adapted from a merged unit and the other bodies are written from the pinned image listing; names as labelled in this unit's header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x497810 TESPackage::SetPackageType
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_8_f4.cpp:88 resembles TESPackage::SetPackageTarget (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0)
+// Adapted bodies: TESPackage::SetPackageType, its cases with their order, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569 (CC0-1.0); operator new, from the merged skyrim_shared/refs/ConeProjectile_7e1e60.h
 #include "TESPackage_497810.h"
 
 // Changes the kind of the package: throws away the data of the old kind and gives the package the data, the place and the
@@ -82,6 +82,7 @@ void TESPackage::SetPackageType(std::int32_t a_type)
             case kFind:
             case kAccompany:
             case kGuard:
+            // NOTE: original lists this kind here too, although it was turned into kFind at the top.
             case kFind2:
                 if (!packTarg) {
                     packTarg = new PackageTarget();
