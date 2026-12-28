@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image, included community declarations and CrashLogger PDB names).
 // Code origin: adapted from unmapped/support/FreeFunction_7d9dc0.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSScrapArrayAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), under AnimationFileList7da400
 // 0x7d9f90 RequestAnimationWithResult7d9f90
 // CI hash: 0x7d9f90 ?RequestAnimationWithResult7d9f90@@YAPEAXPEAUAnimationActor7d9dc0@@PEBHPEAUAnimationGraph7d9dc0@@IIPEAX33_N@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

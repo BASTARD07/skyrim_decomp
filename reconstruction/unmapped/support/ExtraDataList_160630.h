@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; included community declarations; bscore/AutoMemContext.h, bscore/BSReadWriteLock.h, bscore/MemoryManager.h).
 // Code origin: adapted from unmapped/support/ExtraDataList_160c70.h (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSExtraData, ExtraDataType, ExtraHealth, ExtraHealth::health, ExtraDataList, ExtraDataType::kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// BSExtraData, ExtraDataType, ExtraHealth, ExtraDataList, ExtraDataType::kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ExtraDataList::SetHealth, GetByType, Remove, Add, next, lock, operator new: GUESS(low)
 // AutoMemContext, BSReadWriteLock, BSWriteLockGuard, MemoryManager: from the included headers, labelled there
 // a_extra, a_free, a_health, a_size, a_type, context, locker, extra, unk00: GUESS(low)

@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the included header).
 // Code origin: adapted from unmapped/support/FreeFunction_86ba70.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPoint386ba70: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), through the included header
 // 0x86d1b0 Function86d1b0
 // CI hash: 0x86d1b0 ?Function86d1b0@@YA_NAEBVBSPathingLocation86ba70@@AEBUNiPoint386ba70@@AEAV1@AEBULineFilter86d1b0@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
