@@ -10,8 +10,7 @@
 - Attempts: 4 counted comparisons, plus private scratch compiles
 
 ## What differed
-The function looks up a block by address in an array of 24-byte records and removes it by moving the last record into its place. The original tests the
-count in one register and copies it to another for the loop, and does not test the found index again.
+The function looks up a block by address in an array of 24-byte records and removes it by moving the last record into its place. Plain loop spellings give a different loop-entry register allocation for the element count, while factoring out a search helper adds an extra check on the returned index.
 
 ## Spellings tried that did not help
 - A direct loop that removes and returns: the count goes straight into the loop register, 15 bytes off.
