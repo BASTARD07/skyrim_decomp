@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSLookAtModifier: EXE_RTTI
 // BSLookAtModifierBoneData: OBSERVED STANDIN; as in bshavok/BSLookAtModifierBoneData_baffd0.h, from the type table of the image; guess: both arrays hold this type
-// unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); members are named by their offset, which with the size is from the listing
+// unk00, unk10, unk20, unk24, unk28, unk2C, unk30, unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); members are named by their offset
+// _data, _size, hkArray, hkVector4, hkbEventProperty, hkbModifier, reserve, userData: from bshavok/hkReferencedObject_af3a50.h, labelled there
 // a_other, AssignBones, a_to, a_from, oldSize, newSize, assigned, source, data, from, added, lacking, surplus, rest, i: GUESS(low)
 // Adapted bodies: AssignBones, from hkArray::assign (reconstruction/bshavok/hkReferencedObject_af3a50.h, merged).
 #pragma once
