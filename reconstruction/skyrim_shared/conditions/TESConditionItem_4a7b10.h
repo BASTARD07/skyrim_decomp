@@ -9,7 +9,7 @@
 // ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, unk28, packageDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConditionCheckParams::scopeActor, IAITarget, IAITarget::GetRef, AITargetContext, BGSPackageDataList::GetByUID, BGSPackageDataInt, BGSPackageDataFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the names with a prefix for the type
 // TESObjectREFR, TESObjectREFR::GetLinkedRef, Actor, Actor::currentCombatTarget, BGSKeyword, TESQuest, TESQuest::CreateRefHandleByAliasID, BGSStoryEvent, BGSStoryEvent::index, BGSStoryEventManager, registeredEventIDs, events, eventArrayLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetSingleton, registeredEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the object is local to GetSingleton is read from the pinned image listing, as in the merged bsmain/Main_65b1f0.h
+// GetSingleton, registeredEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object is local to GetSingleton, as in the merged bsmain/Main_65b1f0.h
 // StoryEventArray, StoryEventIdTable, StoryEventLock, values, capacity, unk0C, size, unk14, freeCount, freeIndex, sentinel, unk20, entries, owningThread, lockCount: GUESS(low); the layout is the one of the merged header skyrim_shared/quest/BGSStoryEventManager_36dc90.h
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, BGSPackageDataList, BGSPackageDataBool, IPackageData, InitPackage, LoadPackage, Assign, IsNotEqual, LoadBuffer, GetDataAsString, GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_05, Unk_06, Unk_07, Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -181,7 +181,7 @@ public:
     BGSStoryEventManager();   // callee at 0x532f90
     ~BGSStoryEventManager();  // declared only
 
-    // The one manager, built at the first call; the same accessor as in the merged bsmain/Main_65b1f0.h.
+    // The one manager, built at the first call.
     static BGSStoryEventManager* GetSingleton()
     {
         static BGSStoryEventManager instance;
