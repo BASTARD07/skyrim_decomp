@@ -10,7 +10,10 @@
 // RandomGenerator, RandomGenerator::GetSingleton, g_pathing31ec8d8: GUESS(low); the names the unit BSNavmesh_11e43d0 uses
 // FindRandomPoint, IsLocationInTriangle, GetCorner, kCornerCount, kAllNumbers, generator, number: GUESS(low)
 // a_min, a_max, a_limit, a_result, a_triangle, a_corner, a_location, a_filter, a_deltaZ, a_point, a_distance: GUESS(low)
-// BSNavmeshTriangle_11e3f00, BSNavmeshVertex_11e3f00, BSNavmesh_11e3f00, _refCount, location, traversalFlags, triangleFlags, triangles, vertices, BSRandom::Float, MoveAwayFromEdge, defaultFilter, maxDeltaDown, maxDeltaUp: GUESS(low)
+// BSNavmeshTriangle_11e3f00, BSNavmeshVertex_11e3f00, BSNavmesh_11e3f00: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// location, traversalFlags, triangleFlags, triangles, vertices: CRASHLOGGER_PDB(59818@2026.10.24)
+// MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// _refCount, BSRandom::Float, defaultFilter, maxDeltaDown, maxDeltaUp: GUESS(low)
 #pragma once
 
 #include <cstddef>

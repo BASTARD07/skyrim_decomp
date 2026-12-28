@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f5_mbstarray.cpp:86 (BSNavmesh::GetGridIndicesForTriangle)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f5_mbstarray.cpp:78 (ClampGridCoordinate)
-// Adapted bodies: BSNavmesh::GetGridIndicesForTriangle, BSNavmeshGrid::FindCell and BSNavmeshGrid::ClampIndex from the two bodies of momusdigital/f4_decomp@ac7151ed cited above (CC0-1.0); FindCell and ClampIndex also follow the merged skyrim_shared/pathfinding/BSNavmesh_11e8630.h.
+// Adapted bodies: BSNavmesh::GetGridIndicesForTriangle, BSNavmeshGrid::FindCell and BSNavmeshGrid::ClampIndex from the two bodies of momusdigital/f4_decomp@ac7151ed cited above (CC0-1.0); FindCell and ClampIndex also follow the peer skyrim_shared/pathfinding/BSNavmesh_11e8630.h (added in this PR).
 // BSNavmesh::GetGridIndicesForTriangle, IsTriangleInGridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, BSNavmeshTriangle::triangleFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh, BSNavmesh::vertices, BSNavmesh::triangles, BSNavmesh::meshGrid: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
