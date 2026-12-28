@@ -4,8 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name WithinRange only)
 // Adapted bodies: none.
-// AngleSinCosArc, WithinRange, Start, End, Dir, AngleSinCos, Counterclockwise: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_angle, start, end: GUESS(low)
+// AngleSinCosArc, WithinRange, Start, End, Dir, AngleSinCos, Counterclockwise, a_angle, start, end: from skyrim_shared/pathfinding/AngleSinCosArc_123f8c0.h, labelled there
 // 0x11fd3e0 AngleSinCosArc::WithinRange
 // CI hash: 0x11fd3e0 ?WithinRange@AngleSinCosArc@@QEBA_NAEBUAngleSinCos@@@Z
 #include "AngleSinCosArc_11fd3e0.h"
