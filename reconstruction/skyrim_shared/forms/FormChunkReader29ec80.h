@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and the New Vegas sibling reference through bscore/ByteOrder.h).
 // Code origin: adapted from the chunk readers in drafts/sse-steam-1-7-104/include/29ec80 and 388220 in this repository.
 // SPDX-License-Identifier: CC0-1.0
-// FormChunkReader29ec80, ReadReference, ReadWord, begin, cursor, length, unk18, swapped, a_file, a_slot, a_word, a_number: GUESS(low); inferred chunk layout, reading one word at a time
+// FormChunkReader29ec80, ReadReference, ReadWord, ReadByte, a_byte, begin, cursor, length, unk18, swapped, a_file, a_slot, a_word, a_number: GUESS(low); inferred chunk layout, reading one word at a time
 // TESFile: GUESS(low) STANDIN; file passed through to the reader constructor
 #pragma once
 
@@ -73,6 +73,16 @@ public:
                 ByteOrder::Swap(a_number);
             }
             cursor += sizeof(a_number);
+        }
+    }
+
+    // Reads one byte and steps past it; leaves the target alone when the chunk is too short.
+    void ReadByte(std::uint8_t& a_byte)
+    {
+        const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(a_byte);
+        if (next <= reinterpret_cast<std::uintptr_t>(begin) + length) {
+            a_byte = *cursor;
+            cursor += sizeof(a_byte);
         }
     }
 
