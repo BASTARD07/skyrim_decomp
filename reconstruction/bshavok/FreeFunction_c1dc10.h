@@ -10,8 +10,7 @@
 #include "bshavok/SolverAccumulator_c16d70.h"
 #include "bshavok/hkpSolverInfo_10d9d10.h"
 
-// The number of the step and a flag for the first pass over it: what the caller, the function at 0xc12e20, hands to its
-// solvers. A chain does not read it.
+// Passed on by the caller, the function at 0xc12e20; a guess: how far the solver has got. A chain does not read it.
 struct StepProgress;
 
 // One link of the chain holds two bodies together along one direction.
@@ -46,10 +45,10 @@ struct ChainSolverData
             GetData() + linkCount * (sizeof(ChainLink) + sizeof(ChainMatrixRow) + sizeof(float)) + sizeof(float));
     }
 
-    std::uint8_t  type;       // 00, picks the solver in the caller
+    std::uint8_t  type;       // 00, not read here; a guess: which solver the data is for
     std::uint8_t  unk01;      // 01
     std::uint16_t linkCount;  // 02
-    std::int32_t  size;       // 04, in bytes; the caller skips to the next constraint with it
+    std::int32_t  size;       // 04, not read here; a guess: of this data, in bytes
     float         tau;        // 08
     float         damping;    // 0C
 };

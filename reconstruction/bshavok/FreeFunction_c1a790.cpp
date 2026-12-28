@@ -36,7 +36,8 @@ inline SolverVector Abs(const SolverVector& a_vector)
     return MakeVector(_mm_and_ps(a_vector.quad, g_absolute17f3db0));  // clears the sign bits
 }
 
-// Resets a body whose velocity is no longer a sensible number, and slows down or stops one that hardly moves.
+// Resets a body whose velocity is no longer a sensible number, and slows down or stops one that hardly moves. All of this
+// is done to the stored velocities, which still include the sums over the earlier steps.
 // forced inline: hot path: runs for every body in every solver step
 __forceinline void SettleAccumulator(SolverAccumulator& a_accumulator, const hkpSolverInfo& a_info)
 {
@@ -47,8 +48,8 @@ __forceinline void SettleAccumulator(SolverAccumulator& a_accumulator, const hkp
     const SolverVector angular = Abs(a_accumulator.angularVelocity);
     const SolverVector speed = SolverReal(record.linearSpeedWeight) * linear + SolverReal(record.angularSpeedWeight) * angular;
 
-    // A velocity that is not a number differs from itself. Quirk of the original: such a body is not stopped, it gets
-    // a velocity of one along x.
+    // A velocity that is not a number differs from itself. Quirk of the original: the stored velocities of such
+    // a body are not cleared, both become one along x.
     const SolverMask valid = (linear < g_speedLimit1a10060) & (angular < g_speedLimit1a10060) &
                              (a_accumulator.linearVelocity == a_accumulator.linearVelocity) &
                              (a_accumulator.angularVelocity == a_accumulator.angularVelocity);
@@ -142,7 +143,7 @@ int IntegrateAccumulators(const hkpSolverInfo& a_info, int a_step, SolverAccumul
             // fall through
 
         case kKeyframed:
-            IntegrateAccumulator(*a_accumulator, a_info, g_zero19ba670, isLastStep, sumScale);
+            IntegrateAccumulator(*a_accumulator, a_info, MakeVector(g_zero19ba670), isLastStep, sumScale);
             a_accumulator++;
             break;
 

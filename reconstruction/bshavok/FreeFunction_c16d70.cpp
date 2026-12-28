@@ -33,7 +33,8 @@ inline void Transpose(SolverVector& a_first, SolverVector& a_second, SolverVecto
 }
 
 // Builds a vector from four numbers: they become the rows of a matrix, and its first column is the result.
-// The first three are fresh values and come in registers, the last is a constant the caller keeps.
+// The first three are temporaries, taken by value; the last is a constant that the caller keeps for both of its calls,
+// taken by reference.
 inline SolverVector SetComponents(const SolverReal a_x, const SolverReal a_y, const SolverReal a_z, const SolverReal& a_w)
 {
     SolverVector x = MakeVector(a_x.quad);
@@ -98,7 +99,7 @@ __forceinline void SetFromAxes(SolverVector& a_quaternion, const RotationAxes& a
     const SolverVector& columnZ = a_axes.GetColumn(2);
 
     SolverReal zero;
-    zero.quad = g_zero19ba670.quad;
+    zero.quad = g_zero19ba670;
     SolverReal one;
     one.quad = g_ones19ba680;
     const SolverReal x = columnX.GetX();
@@ -161,7 +162,8 @@ __forceinline void BeginSums(SolverAccumulator& a_accumulator)
 // Prepares the accumulators for the first step; those with gravity also get their first share of it.
 void InitAccumulators(const hkpSolverInfo& a_info, SolverAccumulator* a_accumulator, SolverAccumulator* a_end)
 {
-    const SolverVector gravity = MakeVector(a_info.globalAccelerationPerSubStep);
+    SolverVector gravity;
+    gravity.quad = a_info.globalAccelerationPerSubStep;
 
     // Without an end only the closing entry stops the loop.
     if (!a_end)
@@ -185,9 +187,7 @@ void InitAccumulators(const hkpSolverInfo& a_info, SolverAccumulator* a_accumula
                 BeginSums(*a_accumulator);
                 SolverReal factor;
                 factor.Load(&a_accumulator->gravityFactor);
-                SolverVector change;
-                change.quad = _mm_mul_ps(factor.quad, gravity.quad);  // a number times a vector
-                a_accumulator->linearVelocity.Add(change);
+                a_accumulator->linearVelocity.Add(factor * gravity);
                 a_accumulator++;
             } while (a_accumulator->type == kMoving && a_accumulator < a_end);
             break;

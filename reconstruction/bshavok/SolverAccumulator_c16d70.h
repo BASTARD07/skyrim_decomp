@@ -5,10 +5,12 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4451 resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports the short operator+ as similar to the two sibling files named here; they were not opened while drafting.
 // type, context, deactivationClass, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24)
-// SolverAccumulator, RotationAxes, StepSums: STANDIN GUESS(low); the record VelocityExport_10d9270.h knows by its rotation, here with what the solver keeps in the same place
+// SolverAccumulator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); hkpVelocityAccumulator there, which ends at 0x10. VelocityExport_10d9270.h has the whole record too, but only with the axes at 0x40
+// RotationAxes, StepSums: GUESS(low); the two uses of the space at 0x40
 // linearVelocity, angularVelocity, weight, axes, sums, linear, angular, rotation, unk70, columnX, columnY, columnZ, GetColumn, storage: GUESS(low)
 // AccumulatorType, kMoving, kKeyframed, kWeightless, kEnd, StoredAccumulatorType: GUESS(low)
-// g_zero19ba670: GUESS(low) STANDIN; a constant in the image, named by address
+// g_zero19ba670: GUESS(low); a constant in the image, named by address as in HullBuilder_11401a0.h
+// Load, Store, GetFloat, GetX, GetY, GetZ, GetW, SetZero, Add, Sub, Mul, quad: GUESS(low)
 // SolverReal, SolverVector, SolverMask, MakeVector, AndNot, Select, a_lanes, a_value, a_left, a_right, a_scale, a_vector, a_from, a_mask: GUESS(low)
 #pragma once
 
@@ -47,6 +49,7 @@ struct SolverReal
     __m128 quad;  // 00
 };
 
+// Four numbers. Assignment is written out and copying is left to the compiler, as the original class seems to do.
 struct SolverVector
 {
     SolverVector() {}
@@ -61,6 +64,7 @@ struct SolverVector
     SolverReal GetZ() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(2, 2, 2, 2))); }  // z in every lane
     SolverReal GetW() const { return SolverReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(3, 3, 3, 3))); }  // w in every lane
 
+    // Writes the vector to a member of a record; the effect is that of an assignment.
     void Store(SolverVector* a_to) const { a_to->quad = quad; }
     void SetZero() { quad = _mm_setzero_ps(); }  // all four lanes
     void Add(const SolverVector& a_right) { quad = _mm_add_ps(quad, a_right.quad); }  // four lanes at once
@@ -71,8 +75,7 @@ struct SolverVector
     __m128 quad;  // 00
 };
 
-// data at 0x19ba670, four zeros; g_zeroVector of CinfoTransform.h with the type used here
-extern const SolverVector g_zero19ba670;
+extern const __m128 g_zero19ba670;  // data at 0x19ba670, four zeros
 
 inline SolverVector MakeVector(const __m128& a_lanes)
 {
@@ -183,10 +186,10 @@ struct SolverAccumulator
     float                 gravityFactor;      // 08
     SolverVector          linearVelocity;     // 10
     SolverVector          angularVelocity;    // 20
-    SolverVector          weight;             // 30
+    SolverVector          weight;             // 30, turns an impulse into a change of velocity: angular in x, y and z, linear in w
     union
     {
-        RotationAxes axes;  // 40, until the first step
+        RotationAxes axes;  // 40, until InitAccumulators turns them into a quaternion
         StepSums     sums;  // 40, from then on
     };
     SolverVector unk70;  // 70

@@ -87,7 +87,7 @@ void SolveChain(const hkpSolverInfo& a_info, StepProgress& a_progress, SolverAcc
     // The number before the first link's is zero, so that the first link needs no special case.
     float* scratch = a_chain.GetScratch() + 1;
     scratch[-1] = 0.0f;
-    for (std::int64_t i = 0; i < count; i++)
+    for (std::ptrdiff_t i = 0; i < count; i++)
     {
         const SolverAccumulator& bodyA = GetAccumulator(a_accumulators, offsets[i]);
         const SolverAccumulator& bodyB = GetAccumulator(a_accumulators, offsets[i + 1]);
@@ -96,7 +96,7 @@ void SolveChain(const hkpSolverInfo& a_info, StepProgress& a_progress, SolverAcc
     }
 
     float impulse = 0.0f;
-    for (std::int64_t i = count - 1; i >= 0; i--)
+    for (std::ptrdiff_t i = count - 1; i >= 0; i--)
     {
         impulse = scratch[i] - matrix[i].aboveDiagonal * impulse;
         SolverAccumulator& bodyA = GetAccumulator(a_accumulators, offsets[i]);
