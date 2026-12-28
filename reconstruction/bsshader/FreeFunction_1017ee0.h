@@ -8,7 +8,8 @@
 // BSGeometry_10187b0: EXE_RTTI STANDIN; from bsshader/FreeFunction_10187b0.h
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; from bscore/MemoryManager.h
 // Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h
-// ScrapHeap, Allocate, Deallocate, GetThreadScrapHeap, NiPoint2, NiColorA: from bsshader/FreeFunction_10187b0.h, labelled there
+// ScrapHeap, Allocate, Deallocate, GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24); from bsshader/FreeFunction_10187b0.h
+// NiPoint2, NiColorA: from bsshader/FreeFunction_10187b0.h, labelled there
 // a_dynamicAttributes, dynamicTangentX, kDynamicPosition, g_renderer: GUESS(low); from bsshader/FreeFunction_10187b0.h
 // NiPoint3: from gamebryo/nimain/NiTransform_f09600.h, labelled there
 // vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsshader/FreeFunction_10187b0.h
