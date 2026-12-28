@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant_decl_variant.cpp:2301
 // TESObjectLAND, TESChildCell, TESLandTexture: EXE_RTTI
 // TESObjectLAND::Load, AllocateLoadedData: CRASHLOGGER_PDB(59818@2026.10.24)
-// OBJ_LAND, flags, data, parentCell, queuedTextures, loadedData, GetSaveParentCell, AddCompileIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_LAND, flags, data, parentCell, queuedTextures, loadedData, GetSaveParentCell, AddCompileIndex, a_mod, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessMPCD, IsDataLoaded, SetDataLoaded, SetLoading: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Refresh: GUESS(low); as in the merged TESObjectLAND_2ac140.h
 // Function2b6f70, Function2aaf70: GUESS(low); as in the merged TESLandTexture_2b6f70.h and unmapped/support/Obj2aaf70.h
@@ -17,13 +17,15 @@
 // a_file, a_formID, a_priority, a_data, a_size, a_code, a_quad, a_vertex, a_layer, a_alpha, a_set: GUESS(low)
 // kATXT, kBTXT, kDATA, kMPCD, kVCLR, kVHGT, kVNML, kVTXT: GUESS(low); named after the four letters they hold
 // context, moppContext, i, j, k, lastLayer, lastQuadrant, replace, loadData, error, wasLoaded, size, buffer, record, last, heights, base, column, row, index, height, normals, colors, texture, records, count: GUESS(low); locals
-// a_mod, a_rhs: as in the headers of TESForm and NiPointer, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // QueuedFile: from bssystem/BSQueuedResourceCollectionBase_fc8310.h, labelled there
 // MemoryManager, Instance, GetThreadScrapHeap, Allocate, Deallocate: from unmapped/support/ScrapBuffer_637750.h, labelled there
 // TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, GetChunkSize, ReadData, IsActive, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // TESForm, PrepareLoad, SetInitialized: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// LoadedLandData, LandNormal, NiPoint2, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext: from skyrim_shared/world/LoadedLandData_2b4ad0.h, labelled there
+// LoadedLandData, LandNormal, NiPoint2, x, y, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext: from skyrim_shared/world/LoadedLandData_2b4ad0.h, labelled there
 // TESObjectCELL, GetLoadingTempData: from skyrim_shared/world/TESObjectCELL_2c5ec0.h, labelled there
 // Every other name comes from an included header and is labelled there.
 // TESObjectLAND is declared again: the merged headers of the class stand on form bases with fewer virtual functions or keep only the members they read, and none has the loader.
