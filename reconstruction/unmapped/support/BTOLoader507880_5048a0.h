@@ -4,10 +4,11 @@
 // Adapted bodies: none.
 // LoadBTOMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // BTOChunk5048a0, BTOResult507880, BTOLoader507880, target, loaded, chunk, unk00, unk08, a_input, a_path, a_args, a_result, a_flag: GUESS(low)
-// BSShaderResourceManager, ProcessModel, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, NiAVObject, g_pShaderResourceManager: GUESS(low); spelled as in bsmain/BSModelDB_fc86e0.h
+// BSShaderResourceManager, ProcessModel, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, g_pShaderResourceManager: GUESS(low); spelled as in bsmain/BSModelDB_fc86e0.h
+// NiAVObject: GUESS(low) STANDIN
 // a_object, a_faceGenModel, a_size, a_target, a_stream: GUESS(low)
 // TerrainLoad_510440, TerrainTarget510440, TerrainStream510440, TerrainInput510440, Load, Set, first, second: from unmapped/support/TerrainLoad_510440.h, labelled there
-// NiObject, MemoryManager, BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
+// NiObject, MemoryManager, Instance, Allocate, AutoMemContext, topObjects, _data, BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
 #pragma once
 
 #include <cstddef>

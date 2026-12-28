@@ -9,16 +9,14 @@
 // CI hash: 0xfd7110 ??1Owner_fd7110@@QEAA@XZ
 #include "Owner_fca5c0.h"
 
-// Deletes the items; the table is then destroyed as a member.
-// NOTE: original walks the emptied table a second time in that destructor, although no item is left to show to
-// IgnoreItem; the function at 0x42a910 does the same.
+// The items are the owner's and the table deletes none of them, so the owner deletes them; the table is then
+// destroyed as a member.
 Owner_fca5c0::~Owner_fca5c0()
 {
     items.ClearItems();
 }
 
-// Deletes the items; the table is then destroyed as a member.
-// NOTE: original walks the emptied table a second time, as in ~Owner_fca5c0.
+// Deletes the items, which are the owner's; the table is then destroyed as a member.
 Owner_fd7110::~Owner_fd7110()
 {
     items.ClearItems();

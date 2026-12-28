@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled.
 // Request1434a00, DeleteRequest_13aee00, DestroyHandler_13af5c0, a_request, a_handler, a_session, a_response: GUESS(low)
 // Login13aefa0, Login1431f40, AuthCallback, CallbackQueues, ClientBase08, bnet, HandleReply_1434090: from unmapped/support/FreeFunction_1320610.h, labelled there
-// Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
+// JsonServiceRequest, ResponseHolder, LoginReplyCallback, Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
 // Adapted bodies: none.
 #pragma once
 

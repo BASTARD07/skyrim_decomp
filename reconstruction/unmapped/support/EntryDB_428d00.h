@@ -6,7 +6,7 @@
 // RegisterDatabases_428d00, LoadArgsTRI428d00, LoadArgsFG428d00, unk00, unk08, g_storage31e43e0, g_storage31e1190, g_extension31e115c, g_extension31e116c: GUESS(low)
 // a_extension, a_location, a_storage, i, kReleaseQueues, RegisterOne_428d00, Traits: GUESS(low)
 // EntryPool, kCapacity, items, freeItems, freeCount: GUESS(low); named as in unmapped/support/EntryDB_5106b0.h
-// EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton, GetLocation_ece4c0: from bssystem/EntryDB_242720.h, labelled there
+// EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton, Location, GetLocation_ece4c0: from bssystem/EntryDB_242720.h, labelled there
 #pragma once
 
 #include <cstddef>

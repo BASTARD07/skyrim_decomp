@@ -6,7 +6,7 @@
 // RegisterObjects, LoadArgs504ad0, args, unk20, g_storage31eeb90, g_extension31eeab4: GUESS(low)
 // i, kReleaseQueues: GUESS(low)
 // EntryPool, kCapacity, items, freeItems, freeCount: GUESS(low); named as in unmapped/support/EntryDB_5106b0.h
-// EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton, GetLocation_ece4c0: from bssystem/EntryDB_242720.h, labelled there
+// EntryDB, GetSingleton, RegisterDatabase, rootLocation, singleton, Location, GetLocation_ece4c0: from bssystem/EntryDB_242720.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Record510340: from unmapped/support/FreeFunction_510340.h, labelled there
 #pragma once

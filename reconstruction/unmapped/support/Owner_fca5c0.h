@@ -3,7 +3,7 @@
 // Adapted bodies: RefObj, Item, Entry, the table, ClearEach and ClearItems follow unmapped/support/FreeFunction_42a910; NiRefObject::DecRefCount through the included header.
 // SPDX-License-Identifier: CC0-1.0
 // RefObj_fca5c0, Item_fca5c0, Entry_fca5c0, Traits_fca5c0, Traits_fd7110, ItemTable_fca5c0, Owner_fca5c0, Owner_fd7110: GUESS(low)
-// IgnoreItem, Free, unk00, unk08, unk18, bits10, ref20, held28, item, next, capacity, freeCount, freeIdx, entries, items: GUESS(low)
+// NoOpFunctor, Free, unk00, unk08, unk18, bits10, ref20, held28, item, next, capacity, freeCount, freeIdx, entries, items: GUESS(low)
 // a_item, a_key, a_memory, Release, observed, expected, desired, ClearEach, a_functor, a_freeMemory, entry, count, ClearItems: GUESS(low)
 // DecRefCount, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
@@ -74,25 +74,25 @@ static_assert(sizeof(Entry_fca5c0) == 0x10, "Entry_fca5c0 size");
 struct Traits_fca5c0
 {
     // Is shown each item of a table that is destroyed, and does nothing with it.
-    static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfcb460
+    static void NoOpFunctor(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfcb460
     static void Free(void* a_memory);                                        // callee at 0xfcae50
 };
 
 struct Traits_fd7110
 {
     // Is shown each item of a table that is destroyed, and does nothing with it.
-    static void IgnoreItem(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfd8650
+    static void NoOpFunctor(Item_fca5c0* a_item, Item_fca5c0* const& a_key);  // callee at 0xfd8650
     static void Free(void* a_memory);                                        // callee at 0xfd7d40
 };
 
-// A hash set of item pointers. The items belong to whoever holds the table.
+// A table of item pointers, laid out as a BSTScatterTable. The items belong to whoever holds the table.
 template <class Traits>
 struct ItemTable_fca5c0
 {
-    // Empties the table and frees its entries. It also serves a table that still holds items.
+    // Empties the table and gives its storage back. It deletes no item.
     ~ItemTable_fca5c0()
     {
-        ClearEach([](Item_fca5c0* a_item) { Traits::IgnoreItem(a_item, a_item); }, true);
+        ClearEach([](Item_fca5c0* a_item) { Traits::NoOpFunctor(a_item, a_item); }, true);
     }
 
     // Deletes every item and leaves the table empty.
