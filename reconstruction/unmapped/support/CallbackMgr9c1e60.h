@@ -13,7 +13,7 @@
 #include "../../bscore/BSSpinLockGuard_9c2260.h"
 #include "../../bscore/BSStorage.h"
 
-// Writes one registration after another; saved turns false when one fails.
+// guess: writes one registration after another; saved turns false when one fails.
 struct SaveVisitor9c1e60
 {
     bool       saved;    // 00

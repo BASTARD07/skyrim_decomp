@@ -8,7 +8,7 @@
 // Adapted bodies: Function86d1b0
 #include "FreeFunction_86d1b0.h"
 
-// Moves along a straight line over the navmesh; returns whether the end is reached and puts the reached place into a_out.
+// guess: moves along a straight line over the navmesh; returns whether the end is reached and puts the reached place into a_out.
 bool Function86d1b0(const BSPathingLocation86ba70& a_start, const NiPoint386ba70& a_end, BSPathingLocation86ba70& a_out,
     const LineFilter86d1b0& a_filter)
 {
