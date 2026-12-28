@@ -23,9 +23,8 @@
 // BSTArray, BSTArrayHeapAllocator: EXE_RTTI; declared in the included bscore/BSTArray_ce0a20.h
 // FreeStorage: from bscore/OwningArray5b6ed0.h, labelled there; QItems, QSize, SetSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
 // BSSimpleList, AddHead: from bscore/BSSimpleList.h, labelled there
-// Instance, Allocate: from bscore/MemoryManager.h, labelled there
+// Instance, Allocate: from bscore/MemoryManager.h, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // ACTIONPRIORITY, kTry: from skyrim/ai/ActionInput_6a4840.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Unlockce0f40, Functionce0f40: GUESS(low) STANDIN; declared in the included bscore/Unlockce0f40.h
 // Owner72bae0, Owner72bae0::Function72bae0: GUESS(low); declared in the included unmapped/support/Owner72bae0_72bae0.h
 // point1, point2: GUESS(low); declared in the included skyrim_shared/pathfinding/BSPathingAvoidNode_11fe7f0.h

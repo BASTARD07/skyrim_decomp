@@ -11,6 +11,7 @@
 #include "AIProcess_6f9370.h"
 
 // Reads the state of the process back from a saved game.
+// The CrashLogger PDB knows only the name of it; its entry has no parameters.
 void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
 {
     {
