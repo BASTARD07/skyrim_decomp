@@ -6,18 +6,7 @@
 // Touch, time, guard: GUESS(low); as in the merged LockedTime_13092b0.h, a partial view of the same class
 // flagB0: GUESS(low); as in the merged FreeFunction_1308e90.h, a partial view of the same class
 // Adapted bodies: Touch, from LockedTime_13092b0::Touch in unmapped/support/LockedTime_13092b0.cpp (this project, CC0-1.0)
-// SessionRecord1308620, UserRecord1308620: from unmapped/support/AccountOwner1308620.h, labelled there
-// DownloadSession: from unmapped/support/DownloadSession_1390650.h, labelled there
-// EmptyText13f22f0: from unmapped/support/EmptyText13f22f0.h, labelled there
-// gGlobalAllocFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
-// InstanceCounted: from unmapped/support/InstanceCounted.h, labelled there
-// Counted33514b0: from unmapped/support/Counted33514b0.h, labelled there
-// _Xtime_get_ticks: from unmapped/support/LockedTime_13092b0.h, labelled there
-// LockGuard_12f9b10: from unmapped/support/FreeFunction_12fb5d0.h, labelled there
-// Function13821d0, Lock13821d0: from unmapped/support/FreeFunction_13821d0.h, labelled there
-// Obj1386700: from unmapped/support/Obj1386700.h, labelled there
-// bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
-// bnet::UniquePtr: from unmapped/support/UniquePtr.h, labelled there
+// SessionRecord1308620, UserRecord1308620: from unmapped/support/AccountOwner1308620.h, labelled there; DownloadSession: from unmapped/support/DownloadSession_1390650.h, labelled there; EmptyText13f22f0: from unmapped/support/EmptyText13f22f0.h, labelled there; gGlobalAllocFn: from unmapped/support/FreeFunction_14261c0.h, labelled there; InstanceCounted: from unmapped/support/InstanceCounted.h, labelled there; Counted33514b0: from unmapped/support/Counted33514b0.h, labelled there; _Xtime_get_ticks: from unmapped/support/LockedTime_13092b0.h, labelled there; LockGuard_12f9b10: from unmapped/support/FreeFunction_12fb5d0.h, labelled there; Function13821d0, Lock13821d0: from unmapped/support/FreeFunction_13821d0.h, labelled there; Obj1386700: from unmapped/support/Obj1386700.h, labelled there; bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there; bnet::UniquePtr: from unmapped/support/UniquePtr.h, labelled there
 #pragma once
 
 #include <cstddef>
