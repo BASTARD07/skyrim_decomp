@@ -5,7 +5,8 @@
 // Adapted bodies: BShkbAnimationGraph::UpdateControllerTargetsbcc140 from an unnamed function, f4_decomp f4blk_141610000_d_o2.cpp:171 (CC0-1.0), as in the merged unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_d_o2.cpp:171
 // NonTransControllerUpdater, pOutput, a_output: GUESS(low)
-// apController: as in BShkbAnimationGraph_bcc140.h, labelled there
+// apController, BShkNonTransformController, NonTransControllerTargetFinder: as in BShkbAnimationGraph_bcc140.h, labelled there
+// BShkbAnimationGraph, UpdateControllerTargetsbcc140, UpdateControllersbcbf70: from BShkbAnimationGraph_7dd8c0.h, labelled there
 #pragma once
 
 #include "BShkbAnimationGraph_7dd8c0.h"
