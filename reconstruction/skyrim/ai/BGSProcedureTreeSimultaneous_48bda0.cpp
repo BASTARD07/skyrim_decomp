@@ -14,7 +14,7 @@ namespace
     // guess: the memory context that the data of packages is booked under
     constexpr std::uint32_t kPackageMemoryContext = 0x73;
 
-    // The chunk types, as the four characters in file order.
+    // The chunk types, the four characters as one number; the file holds them the other way round.
     constexpr std::uint32_t kFlagOverridesChunk = '2OFP';
     constexpr std::uint32_t kOldFlagOverridesChunk = 'ROFP';
 }

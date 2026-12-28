@@ -9,7 +9,7 @@
 
 namespace
 {
-    // The chunk type, as the four characters in file order.
+    // The chunk type, the four characters as one number; the file holds them the other way round.
     constexpr std::uint32_t kProcedureNameChunk = 'MANP';
 }
 

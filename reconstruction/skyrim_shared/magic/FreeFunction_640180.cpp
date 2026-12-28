@@ -29,7 +29,7 @@ AlchemyItem* MagicItemCreationHelpers::CreateNewPotion(const BSTArray<Effect>& a
     if (Effect* effect = item->GetEffect(0)) {
         char name[260];
         const char* prefix = a_isPoison ? sCreatedPoisonNamePrefix.text : sCreatedPotionNamePrefix.text;
-        FormatText(name, sizeof(name), "%s%s", prefix, effect->baseEffect->GetFullName());
+        FormatText(name, sizeof(name), g_createdNameFormat, prefix, effect->baseEffect->GetFullName());
         AutoMemContext context(0x65);
         item->fullName.SetString(name);
     }

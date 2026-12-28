@@ -5,7 +5,7 @@
 // MagicItemCreationHelpers::CreateNewPotion, MagicItem::GetEffect, SetEffectItemData, sCreatedPotionNamePrefix, sCreatedPoisonNamePrefix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AlchemyItem, TESFullName, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicItem, MagicItem::SetCastingType, MagicItem::SetDelivery, Effect, Effect::baseEffect, GetFullName, TESDataHandler, AddFormToDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FormatText, GetDefaultObject, SetString, kDefaultPotion, EffectArray, CopyObjectBounds, unk00 to unk160, a_effects, a_isPoison: GUESS(low)
+// FormatText, GetDefaultObject, SetString, kDefaultPotion, g_createdNameFormat, EffectArray, CopyObjectBounds, unk00 to unk160, a_effects, a_isPoison: GUESS(low)
 // EffectSetting: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, only what this function reads
 // Setting: STANDIN GUESS(low); partial view, only what this function reads
 // Adapted bodies: MagicItem::GetEffect (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_5_o2.cpp:239, CC0-1.0)
@@ -167,6 +167,7 @@ struct Setting
     const char* text;   // 08
 };
 
+extern const char g_createdNameFormat[];  // the prefix, then the name of the effect
 extern Setting sCreatedPotionNamePrefix;
 extern Setting sCreatedPoisonNamePrefix;
 

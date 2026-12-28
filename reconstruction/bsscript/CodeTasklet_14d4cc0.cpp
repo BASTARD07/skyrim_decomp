@@ -12,14 +12,7 @@ bool BSScript::Internal::CodeTasklet::CastAndSetVariable(const ByteCode::Argumen
     Variable* variable = nullptr;
     bool isState;
     bool found;
-    bool selfNamed;
-    {
-        bool isSelf = false;
-        isState = false;
-        found = GetVarForArgument(a_argument, isSelf, isState, variable);
-        selfNamed = isSelf;
-    }
-    if (selfNamed) {
+    if (FindTarget(a_argument, isState, found, variable)) {
         char text[kErrorTextSize];
         FormatError(pStack, g_selfReadOnlyError, ErrorLogger::kError, text, kErrorTextSize);
         rkErrorLogger.PostError(text, ErrorLogger::kError);

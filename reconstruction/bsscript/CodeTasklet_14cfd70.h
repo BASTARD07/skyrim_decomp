@@ -281,7 +281,16 @@ namespace BSScript
 
             bool CastAndSetVariable(const ByteCode::Argument& a_argument, const Variable& a_value);  // compared: 0x14d4cc0
             bool GetVarForArgument(const ByteCode::Argument& a_argument, bool& a_isSelf, bool& a_isState, Variable*& a_variable) const;  // compared: 0x14d58f0
-            bool GetArrayElement(const Variable& a_array, std::int32_t a_index, Variable*& a_element) const;  // compared: 0x14d5b60
+
+            // Finds the place an operand names, and tells whether that is the own object, which cannot be given a value.
+            bool FindTarget(const ByteCode::Argument& a_argument, bool& a_isState, bool& a_found, Variable*& a_variable)
+            {
+                bool isSelf = false;
+                a_isState = false;
+                a_found = GetVarForArgument(a_argument, isSelf, a_isState, a_variable);
+                return isSelf;
+            }
+            bool GetArrayElement(const Variable& a_array, std::int32_t a_index, Variable*& a_element) const;  // callee at 0x14d5b60
 
             bool ConvertArgument(const ByteCode::Argument& a_argument, Variable& a_value) const;  // callee at 0x14d54c0
             Variable CastVariable(const TypeInfo& a_type, const Variable& a_value) const;         // callee at 0x14d4e70

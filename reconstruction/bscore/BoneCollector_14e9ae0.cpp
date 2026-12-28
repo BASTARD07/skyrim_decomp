@@ -6,12 +6,12 @@
 // Adapted bodies: BoneCollector::Visit, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427d0000_4_o2.cpp (CC0-1.0); the walk through the children is original.
 #include "BoneCollector_14e9ae0.h"
 
-// Shows an object to the collector, then goes through its children until the collector stops the walk.
+// Shows an object to the collector, then goes through its children until a visit ends the walk; this collector never ends it.
 BSVisit::BSVisitControl BSVisit::TraverseScenegraph(NiNode* a_object, BoneCollector& a_visitor)
 {
     BSVisitControl result = kContinue;
     if (a_object) {
-        a_visitor.Visit(a_object);
+        result = a_visitor.Visit(a_object);
         if (NiNode* node = a_object->AsNode()) {
             const std::uint32_t count = node->childCount;
             for (std::uint32_t i = 0; i < count; i++) {

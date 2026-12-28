@@ -106,6 +106,16 @@ public:
 };
 static_assert(offsetof(NiNode, childCount) == 0x122, "NiNode::childCount offset");
 
+namespace BSVisit
+{
+    // What a visitor answers: go on with the walk, or end it.
+    enum BSVisitControl : std::int32_t
+    {
+        kContinue = 0,
+        kStop = 1
+    };
+}
+
 // Sorts the bones of a tree by the names they have.
 class BoneCollector
 {
@@ -115,8 +125,8 @@ public:
         branchBones(a_branch)
     {}
 
-    // Keeps an object when its name marks a trunk or branch bone.
-    void Visit(NiNode* a_object)
+    // Keeps an object when its name marks a trunk or branch bone, and always goes on with the walk.
+    BSVisit::BSVisitControl Visit(NiNode* a_object)
     {
         NiNode* object = a_object;
         if (a_object && a_object->AsNode()) {
@@ -130,6 +140,7 @@ public:
                 branchBones->PushBack(object);
             }
         }
+        return BSVisit::kContinue;
     }
 
     BSTArray<NiNode*>* trunkBones;   // 00
@@ -138,12 +149,6 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl : std::int32_t
-    {
-        kContinue = 0,
-        kStop = 1
-    };
-
     // Shows an object and everything below it to a visitor.
     BSVisitControl TraverseScenegraph(NiNode* a_object, BoneCollector& a_visitor);  // compared: 0x14e9ae0
 }

@@ -9,6 +9,7 @@
 
 #include <math.h>
 
+// NOTE: original tests the angle for zero before it folds it, although the folding leaves a zero angle as it is.
 // Tells whether the head points close enough at the target to start a scene's dialogue.
 bool Actor::CalculateIsFacingActor(TESObjectREFR* a_target) const
 {
