@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // EmptySessionCall12e4980, Submit, Service, noSession, Argument1372c80, Argument137f980, Argument13a0860, Argument13a1620, Argument143f5e0, Argument14404c0, Operation12d7680, Operation12f1640, Operation130f940, Operation130f900, Operation13d7e70, Operation13d7e30, Service3356390, Service33565d0, Service3358030, Service3359f80: GUESS(low) STANDIN; original names are unknown
-// Destroy, a_argument, a_factory, a_operation, a_response, a_session, a_sessionId, response, session: GUESS(low)
+// Argument, Destroy, Operation, Response, a_argument, a_factory, a_operation, a_response, a_session, a_sessionId, response, session: GUESS(low)
+// 0x23040: OBSERVED; the size of a request, as the calls allocate it
 // WebRequest: from bssystem/WebRequest_1353b50.h, labelled there
 // Create, CreateForSession13115a0, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, kNoSession, kNotReady, MakeOperation, PostRequest13485b0, queue, Response12daef0, Response12f1770, Response13108f0, Response13d84a0, Response13d8550, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
 #pragma once

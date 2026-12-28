@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SessionCall12de2b0, Submit, Argument134a090, Argument134c460, Argument134dc00, Argument134f820, Argument135c2e0, Argument135d370, Argument135e3f0, Argument135f330, Argument1361ca0, Argument13671e0, Argument13684e0, Argument1368f70, Argument1371210, Operation12d6e00, Operation12d6e80, Operation12d6f00, Operation12d6f40, Operation12d7300, Operation12d7340, Operation12d7380, Operation12d73c0, Operation12d7480, Operation12d7780, Operation12d77c0, Operation12d7800, Operation12d7c00: GUESS(low) STANDIN; original names are unknown
-// Destroy, a_argument, a_factory, a_operation, a_response, a_session, a_sessionId, response, session: GUESS(low)
+// Argument, Destroy, Operation, Response, a_argument, a_factory, a_operation, a_response, a_session, a_sessionId, response, session: GUESS(low)
+// 0x23040: OBSERVED; the size of a request, as the calls allocate it
 // WebRequest: from bssystem/WebRequest_1353b50.h, labelled there
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
 // Create, CreateForSession13115a0, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, kNoSession, kNotReady, MakeOperation, PostRequest13485b0, queue, Response12da290, Response12da550, Response12da600, Response12daa20, Response12dac30, Response12dace0, Response12dae40, Response12db520, ResponseFactory, ServiceError, ServiceHolder, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
