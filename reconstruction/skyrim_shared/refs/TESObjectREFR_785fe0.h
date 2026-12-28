@@ -10,10 +10,12 @@
 // BipedAnim, DoorTeleportData, REFR_LOCK, BSTSmartPointer, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::GetAnimationGraphManager, TESObjectREFR::kLockExtra, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::ApplyArtObject, TESObjectREFR::ApplyEffectShader, TESObjectREFR::GetScale, TESObjectREFR::GetWaterHeight, TESObjectREFR::CreateRefHandle, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, a_eventName, a_out, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential, a_artObject, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, a_transform, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL, IAnimationGraphManagerHolder, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSAnimationGraphEvent, LOADED_REF_DATA, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, TESObjectREFR::SlotA*, TESObjectREFR::SetPositionBase, TESObjectREFR::HasSyncSprint, TESObjectREFR::AsActor, TESObjectREFR::unk*, a_inheritRotation, a_matrix, a_newCell, a_newSpace: GUESS(low)
-// TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, TESObjectREFR::SlotA*, TESObjectREFR::SetPositionBase, TESObjectREFR::HasSyncSprint, TESObjectREFR::unk*, a_inheritRotation, a_matrix, a_newCell, a_newSpace: GUESS(low)
+// TESObjectREFR::AsActor, TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::DetachAllChildRef3D: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
@@ -27,6 +29,7 @@
 #include "BSPointerHandle_4792c0.h"
 
 class BGSArtObject;
+class BGSScene;
 class BSAnimationGraphManager;
 class BipedAnim;
 class MagicCaster;
@@ -117,7 +120,7 @@ public:
     virtual void Slot47();  // 47
     virtual void Slot48();  // 48
     virtual void Slot49();  // 49
-    virtual void Slot4A();  // 4A
+    virtual BGSScene* GetCurrentScene() const;  // 4A
     virtual void Slot4B();  // 4B
     virtual void Slot4C();  // 4C
     virtual void Slot4D();  // 4D
