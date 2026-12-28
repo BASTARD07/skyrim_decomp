@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; CrashLogger PDB names; sibling symbol map; community headers).
+// Source exposure: mixed (the pinned image listing; run-time type information; sibling sources; CrashLogger PDB names; sibling symbol map; community headers; the included headers bsscript/Actor_6c5220.h and skyrim/ai/TESPackage_49c240.h, labelled there).
 // Code origin: declarations follow the cited sibling files and community headers; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:142 (the compared function)
@@ -23,6 +23,9 @@
 // ParameterArray::unk08, unk10, BGSProcessParams::unk18 to unk30, IProcedure::Unk01 to Unk0B, a_index, a_list, a_visitor, a_user, a_quest: GUESS(low)
 // a_context, a_ref: GUESS(low)
 // IAIWorldLocationHandle with AllocateLocation, GetAsPackageLocation and IsRefAtLocation: from TESPackage_49c240.h; Actor, TESObjectREFR, FormType: from bsscript/Actor_6c5220.h; labelled there
+// Actor, ActorCharacter, FormType, formType, IsDisabled, TESBoundObject, TESObjectREFR: from bsscript/Actor_6c5220.h, labelled there
+// AIWorldLocationContext, IAIWorldLocation, IAIWorldLocationHandle, PackageLocation, RefrPointer: from skyrim/ai/TESPackage_49c240.h, labelled there
+// a_actor, kTargetParam, item, end: GUESS(low)
 #pragma once
 
 #include <cstddef>

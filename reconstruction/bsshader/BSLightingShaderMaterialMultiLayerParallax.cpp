@@ -2,14 +2,20 @@
 // Code origin: bodies written from the local listings; names and declarations follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1528330 BSLightingShaderMaterialMultiLayerParallax::Create
+// CI hash: 0x1528330 ?Create@BSLightingShaderMaterialMultiLayerParallax@@UEAAPEAVBSShaderMaterial@@XZ
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Adapted bodies: none
 // 0x1529070 BSLightingShaderMaterialMultiLayerParallax::~BSLightingShaderMaterialMultiLayerParallax
+// CI hash: 0x1529070 ??_GBSLightingShaderMaterialMultiLayerParallax@@UEAAPEAXI@Z
 // 0x1528820 BSLightingShaderMaterialMultiLayerParallax::GetTextures
+// CI hash: 0x1528820 ?GetTextures@BSLightingShaderMaterialMultiLayerParallax@@UEAAIPEAPEAVNiSourceTexture@@@Z
 // 0x1528770 BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial
+// CI hash: 0x1528770 ?ReceiveValuesFromRootMaterial@BSLightingShaderMaterialMultiLayerParallax@@UEAAX_N0000PEAX1@Z
 // 0x15284c0 BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32
+// CI hash: 0x15284c0 ?ComputeCRC32@BSLightingShaderMaterialMultiLayerParallax@@UEAAII@Z
 // 0x15288d0 BSLightingShaderMaterialMultiLayerParallax::SaveBinary
+// CI hash: 0x15288d0 ?SaveBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // 0x1528a00 BSLightingShaderMaterialMultiLayerParallax::LoadBinary
 // CI hash: 0x1528a00 ?LoadBinary@BSLightingShaderMaterialMultiLayerParallax@@UEAAXAEAVNiStream@@@Z
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
@@ -19,6 +25,7 @@
 #include "BSLightingShaderMaterialMultiLayerParallax.h"
 
 
+// emission helper, not compared: with it the vftable and, beside it, the compared deleting destructor exist.
 BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax() :
 	m_texA0(nullptr),
 	m_texA8(nullptr),
@@ -81,7 +88,7 @@ void BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(b
 
 
 
-// Retained generated leaf; its byte-match evidence is renewed with this unit.
+// The feature number of this material.
 // GetFeature: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 BSShaderMaterial::Feature BSLightingShaderMaterialMultiLayerParallax::GetFeature() const
 {

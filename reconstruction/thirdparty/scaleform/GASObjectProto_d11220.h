@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations; the included headers unmapped/support/FreeFunction_d11540.h, thirdparty/scaleform/GASObject_d10ed0.h, thirdparty/scaleform/GASRefCountCollector.h and thirdparty/scaleform/GHashSetBase_de8370.h, labelled there).
 // Code origin: adapted from the merged units unmapped/support/MatrixPrototypeda2650 (the split into an object and its prototype part), thirdparty/scaleform/GASObject_d10ed0 (the script object and its bases; its constructor from a string context is written after the body there) and unmapped/support/FreeFunction_d11940 (the release of a function reference), with the member names of the function reference from thirdparty/scaleform/Ownerd114d0_d114d0 of the open pull request 4096 (commit 7d97c9fb04, same contributor, CC0-1.0), checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASObjectProto, GASObjectProto::GASObjectProto, GASObjectProto::~GASObjectProto, GASPrototypeBase, GASPrototypeBase::~GASPrototypeBase, GASStringContext: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -7,7 +7,10 @@
 // GASPrototypeBase::Connect_d13210, GASPrototypeBase::AddFunctions_d13360, MemberFlagsd11220, bits, GASNameFunction, ScriptPrototyped11220, g_functions_1a27d50: STANDIN GUESS(low); the merged MatrixPrototypeda2650.h declares both callees on its own view of this base, whose object type has no constructor body
 // FunctionReferenced11220, FunctionReferenced11220::Release, kFrameNotCounted, kFunctionNotCounted, scriptFunction, localFrame, flags, ObjectListd11220, GASGlobalContext::Acquire: STANDIN GUESS(low)
 // a_context, a_constructor, a_prototype, a_functions, a_flags, a_bits, a_node, a_unk08, a_stringContext, a_object, first, second: GUESS(low)
-// GCNode: from GASRefCountCollector.h; GMemory: from GHashSetBase_de8370.h; Array_d11540, Functiond11540: from unmapped/support/FreeFunction_d11540.h; labelled there
+// Array_d11540, Functiond11540: from unmapped/support/FreeFunction_d11540.h, labelled there
+// GRefCountBaseGC, refCount: from thirdparty/scaleform/GASObject_d10ed0.h, labelled there
+// GCNode, GASRefCountCollector, Releasecf6c80, kCountMask: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
+// GMemory, pGlobalHeap, Free: from thirdparty/scaleform/GHashSetBase_de8370.h, labelled there
 #pragma once
 
 #include "../../unmapped/support/FreeFunction_d11540.h"

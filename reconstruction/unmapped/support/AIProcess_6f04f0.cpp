@@ -2,6 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x6f04f0 AIProcess::SetProcessLevelMiddleHigh
+// CI hash: 0x6f04f0 ?SetProcessLevelMiddleHigh@AIProcess@@QEAAXXZ
 // Adapted bodies: none.
 #include "AIProcess_6f04f0.h"
 

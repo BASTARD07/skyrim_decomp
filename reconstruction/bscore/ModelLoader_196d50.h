@@ -1,11 +1,13 @@
-// Source exposure: mixed (community headers; the pinned image listing; public symbol names; through the included headers, sibling decompilation code).
+// Source exposure: mixed (community headers; the pinned image listing; public symbol names; through the included headers, sibling decompilation code; the included headers bscore/BSReadWriteLock.h, bscore/BSTHashMap4b6800.h and bscore/SynchronizedMap_fc41e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ModelLoader: SYMBOLS(tesv-2013-map)
-// BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function196d50, HashKey, a_hash, g_tls_0x5d1, map68, lockA0, unk00, unk98, a_key: GUESS(low) STANDIN
-// NiPointer, BSTask: from SynchronizedMap_fc41e0.h; BSTHashMap4b6800: from BSTHashMap4b6800.h; labelled there
+// NiPointer, BSTask: from SynchronizedMap_fc41e0.h, labelled there
+// BSTHashMap4b6800, RemoveAt: from bscore/BSTHashMap4b6800.h, labelled there
+// BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
+// BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 #pragma once
 
 #include <cstddef>

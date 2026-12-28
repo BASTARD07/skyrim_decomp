@@ -1,9 +1,12 @@
-// Source exposure: mixed (class and member names from community headers; sizes, offsets and the
-// compared functions from the pinned image).
+// Source exposure: mixed (class and member names from community headers; sizes, offsets and the compared functions from the pinned image; bsshader/BSLightingShaderMaterialBase.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLightingShaderMaterialMultiLayerParallax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSLightingShaderMaterialMultiLayerParallax::~BSLightingShaderMaterialMultiLayerParallax, BSLightingShaderMaterialMultiLayerParallax::Ctor, BSLightingShaderMaterialMultiLayerParallax::GetTextures, BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial, BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32, BSLightingShaderMaterialMultiLayerParallax::SaveBinary, BSLightingShaderMaterialMultiLayerParallax::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Code origin: declarations follow CommonLibSSE-NG names; offsets, sizes and the compared bodies are read from the local listings.
+// BSLightingShaderMaterialBase, BSShaderMaterial, Feature, IncRefCount, NiPointer, NiSourceTexture, NiStream, _ptr, g_defaultTexture, iStr, oStr, version: from bsshader/BSLightingShaderMaterialBase.h, labelled there
+// a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_flag, a_size, a_alignment, a_alignmentRequired, a_place, a_textures, a_extra7, a_extra8, a_seed, a_self, a_out, a_value, a_flags, a_data, a_manager, a_guard: GUESS(low)
+// ids, fB8, fBC, fC0, fC4, fC8, flagHash, defaultTexture, defaultMulti, count, record: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -58,7 +61,7 @@ public:
 };
 
 // Helpers the compared code calls directly; the image addresses are in bind-hints.json.
-// BSLightingShaderMaterial_Ctor: GUESS(low); enclosing BSLightingShaderMaterial::Ctor in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// BSLightingShaderMaterial_Ctor: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enclosing BSLightingShaderMaterial::Ctor in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 void BSLightingShaderMaterial_Ctor(BSLightingShaderMaterialBase* a_self);
 // BaseReceiveValues: GUESS(low); called with this, the five bool arguments and two pointer-sized arguments
 void BaseReceiveValues(BSLightingShaderMaterialBase* a_self, bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN, void* a_extra7, void* a_extra8);
@@ -95,7 +98,7 @@ public:
 	static void* operator new(std::size_t a_size) throw();
 	static void* operator new(std::size_t, void* a_place) throw() { return a_place; }
 	BSShaderMaterial* Create() override;
-	// the deleting destructor (slot 0) is emitted with the constructor; the plain one is external
+	// slot 0 is the deleting destructor; the plain destructor is external
 	virtual ~BSLightingShaderMaterialMultiLayerParallax();  // compared: 0x1529070 (scalar deleting destructor)
 	// Ctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); returns this after the base constructor
 	BSLightingShaderMaterialMultiLayerParallax* Ctor();  // compared: 0x15281a0

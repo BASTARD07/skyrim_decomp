@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations through the included headers; CrashLogger PDB names, sibling-build symbol names through the included headers; the pinned image listing; the included headers bssystem/Archive_eb4ba0.h and bscore/MemoryManager.h, labelled there).
 // Code origin: declarations after the cited sibling; sizes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5dad0.cpp:366 (the declarations of ArchiveFile and CompressedArchiveFile)
@@ -6,6 +6,9 @@
 // a_fileName, a_archive, a_offset, a_size, a_bufferSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // archive, unk188, unk190: GUESS(low)
 // ArchiveFile::operator new: GUESS(low); the allocation form of the creators in this project
+// Archive, BSFile, BSFileEntry, TestBit, size, a_dirIndex, a_fileIndex: from bssystem/Archive_eb4ba0.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// file, entry, offset: GUESS(low)
 #pragma once
 
 #include <cstddef>

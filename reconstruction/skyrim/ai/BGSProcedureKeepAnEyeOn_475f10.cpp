@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:142
 // 0x475f10 BGSProcedureKeepAnEyeOn::ProcessHigh
+// CI hash: 0x475f10 ?ProcessHigh@BGSProcedureKeepAnEyeOn@@QEBAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: BGSProcedureKeepAnEyeOn::ProcessHigh follows the unnamed function at the cited line of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "BGSProcedureKeepAnEyeOn_475f10.h"
 

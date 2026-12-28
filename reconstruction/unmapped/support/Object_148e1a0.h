@@ -1,8 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
+// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image; the public Fallout 4 sibling decompilation, named in the Sibling source line).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426ec8a0.cpp:199 resembles Object::Variables (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Object, Object::~Object, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, unk00, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, type, value, Variables: GUESS(low)
+// numVars, ref: GUESS(low)
 #pragma once
 
 #include <cstddef>

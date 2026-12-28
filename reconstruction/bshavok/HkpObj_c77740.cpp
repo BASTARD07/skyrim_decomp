@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc77740 HkpObj_c77740::BufRealloc
+// CI hash: 0xc77740 ?BufRealloc@HkpObj_c77740@@UEAAPEAXPEAXHAEAH@Z
 // Adapted bodies: none
 #include "HkpObj_c77740.h"
 
-// Locks the allocator, delegates buffer reallocation, updates tracking map, and flags cross-thread use.
+// Reallocates a tracked buffer under the critical section and records a reallocation by another thread than the one noted for the buffer.
 void* HkpObj_c77740::BufRealloc(void* ptr, std::int32_t oldSize, std::int32_t& reqSize)
 {
     EnterCriticalSection(&criticalSection);

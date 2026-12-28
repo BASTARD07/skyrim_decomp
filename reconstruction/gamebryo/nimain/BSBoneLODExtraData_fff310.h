@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing and its run-time type information; the included headers bscore/BSFixedString.h, bscore/BSTArray_3ac6e0.h and gamebryo/nimain/NiObject_150ed00.h, labelled there).
 // Code origin: drafted from the pinned image listing, except the body named under Adapted bodies; the sorted insertion is in bscore/BSTArray_3ac6e0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSBoneLODExtraData::AddBoneLODData from the merged BSBoneLODExtraData_fff970.cpp, where it is AddBoneLOD; the cited sibling has the same two steps (CC0-1.0)
@@ -10,6 +10,7 @@
 // BSBoneLODExtraData::CopyMembers, a_dest: GUESS(low); named after the base routine it calls first
 // BoneLODEntry, key, lodName, lods: GUESS(low)
 // BSFixedString, BSTArray, NiObject: from the included headers, labelled there
+// InsertSorted, size: from bscore/BSTArray_3ac6e0.h, labelled there
 #pragma once
 
 #include <cstddef>

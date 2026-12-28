@@ -1,8 +1,9 @@
-// Source exposure: mixed (community declarations and CrashLogger PDB names through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names through the included headers; the pinned image listing; bscore/BSFixedStringCS_14dd760.h and unmapped/leaves/ClassTypeLeaf17eed0.cpp, labelled there).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x38dec0 BGSEntryPointPerkEntry_38dec0::SetGraphVariableFunction
+// CI hash: 0x38dec0 ?SetGraphVariableFunction@BGSEntryPointPerkEntry_38dec0@@SAXPEAXIEPEAPEAVBShkbAnimationGraph@@PEAVGraphVariableData_38dec0@@@Z
 // Adapted bodies: BSFixedStringCS::QClassType from the merged unmapped/leaves/ClassTypeLeaf17eed0.cpp
 #include "BGSEntryPointPerkEntry_38dec0.h"
 

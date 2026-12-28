@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfff310 BSBoneLODExtraData::CopyMembers
+// CI hash: 0xfff310 ?CopyMembers@BSBoneLODExtraData@@QEAAXPEAV1@@Z
 // Adapted bodies: none in this file; the header and bscore/BSTArray_3ac6e0.h name those of the sorted insertion
 #include "BSBoneLODExtraData_fff310.h"
 
