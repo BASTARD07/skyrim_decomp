@@ -44,7 +44,7 @@ namespace BSResource
         StreamPtr opened;
         StreamPtr current(a_entry->stream);
         for (;;) {
-            if (TryExchange(a_entry->stream, current, previous) && current) {
+            if (a_entry->ExchangeStream(current, previous) && current) {
                 a_stream = current;
                 result = ErrorCode::kNone;
                 break;
@@ -84,3 +84,10 @@ struct Traits509070;
 struct Traits50e830;
 struct Traits5144f0;
 struct Traits5471e0;
+
+// The database of textures.
+template <>
+struct BSResource::ReleaseQueueCount<Traits509070>
+{
+    static constexpr std::uint32_t value = 32;
+};

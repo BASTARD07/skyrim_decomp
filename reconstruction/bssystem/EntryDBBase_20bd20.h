@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and one community source file; CrashLogger PDB names, none taken; the pinned image listing).
+// Source exposure: mixed (community headers and one community source file; names of the 2013 linker map; CrashLogger PDB names, none taken; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class names and members after the community headers, reduced to what the compared functions need; two bodies are adapted, see Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -14,6 +14,10 @@
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
 // T, Traits, a_other, a_object, a_target, a_value, a_previous, a_name, a_size, a_table, a_tableSize, a_tombstone, a_entry, a_location, a_stream, a_state, a_begun, a_path, a_create: GUESS(low) STANDIN
 // Traits20b450, Traits245760, Traits42b810, Traits42bbb0, Traits5074e0, Traits50db50, Traits512f80, Traits51e8a0, Traitsbc70d0, Traitsfd4430, Traits11758a0: GUESS(low) STANDIN; one tag per instance, named by the address of its FindOrCreate
+// DoOpen, DoClose, DoGetKey, DoGetInfo, Info, DoClone, DoRead, DoWrite, DoSeek, DoSetEndOfStream, DoGetName, SeekMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadEntry: SYMBOLS(tesv-2013-map); the name that the merged unmapped/support/FreeFunction_42eb70.h gives this function
+// LoadArgs, ReleaseQueueCount, value, ExchangeStream, GetStream, a_args: GUESS(low) STANDIN
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // LocationCursor::unk00, EntryDBBase::unk60: GUESS(low)
 // entry, locations, location, state: GUESS(low) STANDIN; the locals of Acquire
@@ -24,6 +28,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../bscore/BSFixedString.h"
 #include "../bscore/MemoryManager.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(std::uint32_t dwMilliseconds);
@@ -36,6 +41,15 @@ public:
     BSTSmartPointer() :
         ptr(nullptr)
     {
+    }
+
+    // Takes a share of a_object.
+    explicit BSTSmartPointer(T* a_object) :
+        ptr(a_object)
+    {
+        if (ptr) {
+            ptr->IncRef();
+        }
     }
 
     BSTSmartPointer(const BSTSmartPointer& a_other) :
@@ -88,6 +102,8 @@ public:
 
     explicit operator bool() const { return ptr != nullptr; }
 
+    T* operator->() const { return ptr; }
+
     T* ptr;  // 00
 };
 
@@ -104,6 +120,8 @@ namespace BSResource
         kBusy = 6
     };
 
+    struct Info;
+
     // Root of the resource streams; the reference count lives in the upper bits of flags.
     class StreamBase
     {
@@ -111,7 +129,11 @@ namespace BSResource
         static constexpr long kRefCountBeg = 0x1000;
         static constexpr long kRefCountMask = ~0xFFF;
 
-        virtual ~StreamBase();  // 00
+        virtual ~StreamBase();                      // 00
+        virtual ErrorCode DoOpen() = 0;             // 01
+        virtual void DoClose() = 0;                 // 02
+        virtual std::uint64_t DoGetKey() const;     // 03
+        virtual ErrorCode DoGetInfo(Info& a_info);  // 04
 
         // Adds one reference.
         void IncRef()
@@ -145,8 +167,17 @@ namespace BSResource
         long flags;               // 10
     };
 
+    enum class SeekMode;
+
     class Stream : public StreamBase
     {
+    public:
+        virtual void DoClone(BSTSmartPointer<Stream>& a_out) const = 0;                                                // 05
+        virtual ErrorCode DoRead(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const = 0;             // 06
+        virtual ErrorCode DoWrite(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const = 0;  // 07
+        virtual ErrorCode DoSeek(std::uint64_t a_toSeek, SeekMode a_mode, std::uint64_t& a_sought) const = 0;          // 08
+        virtual ErrorCode DoSetEndOfStream();                                                                          // 09
+        virtual bool DoGetName(BSFixedString& a_dst) const;                                                            // 0A
     };
 
     using StreamPtr = BSTSmartPointer<Stream>;
@@ -248,6 +279,19 @@ namespace BSResource
             next(nullptr),
             data(nullptr)
         {
+        }
+
+        // Puts a_value in place of the entry's stream and the stream it held in a_previous; false when another thread changed it meanwhile.
+        bool ExchangeStream(const StreamPtr& a_value, StreamPtr& a_previous)
+        {
+            return TryExchange(stream, a_value, a_previous);
+        }
+
+        // Gives a share of the entry's stream. The stream is exchanged for itself, so that a thread that changes it meanwhile does no harm.
+        void GetStream(StreamPtr& a_stream)
+        {
+            StreamPtr current(stream.ptr);
+            ExchangeStream(current, a_stream);
         }
 
         // Entries live on the game heap.
@@ -394,6 +438,17 @@ namespace BSResource
     };
     static_assert(sizeof(LockedLocationCursor) == 0xC0, "LockedLocationCursor size");
 
+    // What a load needs besides the file; each database has its own.
+    template <class Traits>
+    struct LoadArgs;
+
+    // How many lists of released entries a database has: two, unless its tag says otherwise.
+    template <class Traits>
+    struct ReleaseQueueCount
+    {
+        static constexpr std::uint32_t value = 2;
+    };
+
     // What every resource database shares: its entries and where it loads them from.
     template <class Traits>
     struct EntryDBBase
@@ -407,10 +462,13 @@ namespace BSResource
         // Gives the entry of a file; false when there is no such file.
         bool Acquire(const ID& a_name, Entry<Traits>*& a_entry, bool a_create);
 
+        // Loads an entry's resource from its file; a_state is the state the entry had when the load began.
+        ErrorCode LoadEntry(Entry<Traits>* a_entry, const char* a_name, const LoadArgs<Traits>& a_args, long a_state);
+
         std::uint8_t        unk00[0x40];   // 00
         REntryCache<Traits> cache;         // 40
-        std::uint8_t        unk60[0x100];  // 60
-        Location*           rootLocation;  // 160
+        std::uint8_t        unk60[0xD0 + ReleaseQueueCount<Traits>::value * 0x18];  // 60; the lists of entries, see EntryDB_246390.h
+        Location*           rootLocation;  // 160 with two lists of released entries
     };
 
     // Gives the entry of a file, made when it is new and the file exists; a_create makes it without looking for the file.
