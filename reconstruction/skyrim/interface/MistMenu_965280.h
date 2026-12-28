@@ -7,7 +7,7 @@
 // MistMenu::ZoomCamera, a_change, a_angle, fieldOfView: GUESS(low); the method as in the merged unit skyrim/interface/MistMenu_966890.h
 // IMenu, SimpleAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first two bases of RE/M/MistMenu.h, reduced to their sizes
 // NiColor, NiColor::red, NiColor::green, NiColor::blue, MistMenu::ambientColors, MistMenu::PostDisplay, IMenu::Accept, IMenu::PostCreate, IMenu::ProcessMessage, IMenu::AdvanceMovie, IMenu::PostDisplay, IMenu::PreDisplay, IMenu::RefreshPlatform, CallbackProcessor, UIMessage, a_processor, a_message, a_interval, a_currentTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MistMenu::cameraFOV, MistMenu::leftButtonHeldDown, MistMenu::rightButtonHeldDown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MistMenu::cameraFOV, MistMenu::unk137, MistMenu::unk138, MistMenu::leftButtonHeldDown, MistMenu::rightButtonHeldDown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThumbstickEvent, ThumbstickEvent::InputType, kLeftThumbstick, kRightThumbstick, ThumbstickEvent::IsLeft, ThumbstickEvent::IsRight, ThumbstickEvent::xValue, ThumbstickEvent::yValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/ThumbstickEvent.h
 // MouseMoveEvent, MouseMoveEvent::mouseInputX, MouseMoveEvent::mouseInputY: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MouseMoveEvent.h
 // Setting, INISettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,7 +17,7 @@
 // g_uiSceneManager3230a00, g_mistFovLowSetting20bb7a0, g_mistFovHighSetting20bb7b8: GUESS(low); the globals as the merged unit skyrim/interface/MistMenu_966890.h names them
 // g_mistStickRotateSetting20bb548, g_mistStickZoomSetting20bb5c0, g_mistMouseRotateSetting20bb518, g_mistMouseZoomSetting20bb5a8: GUESS(low); INI settings that scale the input
 // g_menuFrameSeconds325842c: GUESS(low); the factor that scales every input step, presumably the frame time
-// IMenu::~IMenu, SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder, IMenu::unk08, SimpleAnimationGraphManagerHolder::unk08, MistMenu::unkA0, MistMenu::unk104, MistMenu::unk137, MistMenu::unk138, IMenu::Slot03, UI3DSceneManager::Function9899c0, a_arg1, a_arg2, a_arg3, Setting::SettingValue::i, MistMenu::unk13C: GUESS(low)
+// IMenu::~IMenu, SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder, IMenu::unk08, SimpleAnimationGraphManagerHolder::unk08, MistMenu::unkA0, MistMenu::unk104, IMenu::Slot03, UI3DSceneManager::Function9899c0, a_arg1, a_arg2, a_arg3, Setting::SettingValue::i, MistMenu::unk13C: GUESS(low)
 // rotateStep, zoomStep: GUESS(low)
 // InputEvent, IDEvent, IDEvent::idCode, ButtonEvent, MenuEventHandler: from the header of the controls unit QuickSaveLoadHandler_961dd0, labelled there
 #pragma once

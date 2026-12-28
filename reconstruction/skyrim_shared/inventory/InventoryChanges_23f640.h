@@ -5,9 +5,9 @@
 // InventoryChanges::SendContainerChangedEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryChanges::owner, InventoryChanges::entryList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESObjectREFR, formID, ScriptEventSourceHolder, BSTEventSource, SendEvent, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESContainerChangedEvent, oldContainer, newContainer, baseObj, itemCount, reference, uniqueID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainerChangedEvent, oldContainer, newContainer, baseObj, itemCount, reference, uniqueID, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/ScriptEventSourceHolder_1da8f0.h
-// a_extraList, a_oldContainer, a_baseObj, a_count, unk000, containerChangedSource, unk00: GUESS(low)
+// a_extraList, a_oldContainer, a_baseObj, unk000, containerChangedSource, unk00: GUESS(low)
 // ExtraDataList: from skyrim_shared/extradata/ExtraDataList_6b3a20.h; ObjectRefHandlePtr, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_4792c0.h; labelled there
 #pragma once
 

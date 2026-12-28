@@ -2,14 +2,15 @@
 // Code origin: written from the pinned image listing with the cited sibling body at hand; the steps agree.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesidleform.cpp:187
-// TESIdleForm, TESIdleManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESIdleForm::InitParents, TESIdleForm::FixNextIdles, a_array: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// TESIdleManager: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
+// TESIdleForm::InitParents, TESIdleForm::FixNextIdles: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESIdleManager::AddRootIdleArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESIdleManager_AddRootIdleArray there
 // TESIdleForm::CreateChildArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESIdleForm_3b7e00.h
 // TESIdleManager::GetLooseIdleArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm::parentIdle, TESIdleForm::previousIdle, TESIdleForm::childIdles: CRASHLOGGER_PDB(59818@2026.10.24)
-// IDLE_DATA, loopMin, loopMax, flags, replayDelay, kParent, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDeleted, kIdleMemoryContext, g_idleManager21a05f0, a_idle, IndexBehind, a_form, unk03: GUESS(low)
+// IDLE_DATA, loopMin, loopMax, flags, replayDelay, kParent, conditions, kDeleted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kIdleMemoryContext, g_idleManager21a05f0, a_array, a_idle, IndexBehind, a_form, unk03: GUESS(low)
 // NiFormArray, TESForm, AutoMemContext: from gamebryo/nimain/NiFormArray.h, TESForm_262b20.h and bscore/AutoMemContext.h, labelled there
 #pragma once
 
