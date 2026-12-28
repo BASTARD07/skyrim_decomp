@@ -6,13 +6,13 @@
 // CI hash: 0xaa4ee0 ?Interpolate@hkQuaternion@@QEAAXAEBU1@0M@Z
 // Adapted bodies: none
 // cosine, sign, mixed, angle, inverseSine, partOfAngle, startWeight, endWeight: GUESS(low)
-#include "hkQuaternion_ad7100.h"
+#include "hkQuaternion_aa4ee0.h"
 #include "VectorLanes_aa2540.h"
 
 // Goes from one rotation to another along the shorter way, with a steady speed.
 void hkQuaternion::Interpolate(const hkQuaternion& a_start, const hkQuaternion& a_end, float a_part)
 {
-    float cosine = FirstLane(Dot4InAllLanes(a_end.vec.quad, a_start.vec.quad));
+    float cosine = VectorLanes::FirstLane(VectorLanes::Dot4InAllLanes(a_end.vec.quad, a_start.vec.quad));
     float sign = 1.0f;
     if (cosine < 0.0f) {
         cosine = -cosine;
@@ -32,6 +32,6 @@ void hkQuaternion::Interpolate(const hkQuaternion& a_start, const hkQuaternion& 
         mixed.quad = _mm_mul_ps(_mm_set1_ps(1.0f - a_part), a_start.vec.quad);  // multiplies all lanes at once
         mixed.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(sign * a_part), a_end.vec.quad), mixed.quad);  // multiplies and adds all lanes at once
     }
-    mixed.quad = Normalized4(mixed.quad);
+    mixed.quad = VectorLanes::Normalized4(mixed.quad);
     vec = mixed;
 }

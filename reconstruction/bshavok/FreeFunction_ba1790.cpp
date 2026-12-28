@@ -12,13 +12,13 @@
 // Adds a wall for a slope that is too steep: a copy of the surface, turned upright. Walls and slopes within the limit add nothing.
 bool AddUprightSurface(float a_limit, const hkVector4& a_up, std::int32_t a_index, hkArray<hkpSurfaceConstraintInfo>& a_surfaces)
 {
-    const float cosine = Dot3(a_surfaces._data[a_index].plane.quad, a_up.quad);
+    const float cosine = VectorLanes::Dot3(a_surfaces._data[a_index].plane.quad, a_up.quad);
     if (cosine > 0.01f && cosine < a_limit) {
         hkArrayOps::ReserveOne(a_surfaces);
         hkpSurfaceConstraintInfo& added = a_surfaces._data[a_surfaces._size++];
         added = a_surfaces._data[a_index];
         added.plane.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(-cosine), a_up.quad), added.plane.quad);  // takes out the part along the up direction, all lanes at once
-        added.plane.quad = Normalized3(added.plane.quad);
+        added.plane.quad = VectorLanes::Normalized3(added.plane.quad);
         return true;
     }
     return false;

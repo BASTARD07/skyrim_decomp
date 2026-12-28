@@ -6,7 +6,7 @@
 // CI hash: 0xaa2540 ?SetPartOfTurn@hkQuaternion@@QEAAXMAEBUhkVector4@@0@Z
 // Adapted bodies: none
 // cosine, squared, w, scale, turn: GUESS(low)
-#include "hkQuaternion_ad7100.h"
+#include "hkQuaternion_aa2540.h"
 #include "VectorLanes_aa2540.h"
 
 extern const hkVector4 g_vector19ba510;  // no turn: zero in the first three lanes, one in the last
@@ -14,7 +14,7 @@ extern const hkVector4 g_vector19ba510;  // no turn: zero in the first three lan
 // The turn that takes one direction a part of the way to another one. Both have length one.
 void hkQuaternion::SetPartOfTurn(float a_part, const hkVector4& a_from, const hkVector4& a_to)
 {
-    const float cosine = Dot3(a_to.quad, a_from.quad);
+    const float cosine = VectorLanes::Dot3(a_to.quad, a_from.quad);
     const float squared = (cosine * a_part + (1.0f - a_part) + 1.0f) * 0.5f;
     if (squared > 0.0f && cosine >= -0.999999f) {
         if (cosine > 0.999999f) {
@@ -23,9 +23,9 @@ void hkQuaternion::SetPartOfTurn(float a_part, const hkVector4& a_from, const hk
             const float w = std::sqrt(squared);
             const float scale = a_part * 0.5f / w;
             hkVector4   turn;
-            turn.quad = _mm_mul_ps(CrossProduct(a_from.quad, a_to.quad), _mm_set1_ps(scale));  // multiplies all lanes at once
+            turn.quad = _mm_mul_ps(VectorLanes::CrossProduct(a_from.quad, a_to.quad), _mm_set1_ps(scale));  // multiplies all lanes at once
             turn(3) = w;
-            turn.quad = Normalized4(turn.quad);
+            turn.quad = VectorLanes::Normalized4(turn.quad);
             vec = turn;
         }
     } else {
