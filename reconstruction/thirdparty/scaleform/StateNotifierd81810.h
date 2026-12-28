@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSCriticalSection_5eec80.h and LoadStateOwnerd82720.h, sibling sources, a sibling symbol map and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSCriticalSection_5eec80.h and LoadStateOwnerd82720.h, labelled there: sibling sources, a sibling symbol map and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // StateNotifierd81810, StateNotifierd81810::CancelAndNotify, StateNotifierd81810::unk00, StateNotifierd81810::owner, StateNotifierd81810::pendingB: GUESS(low) STANDIN

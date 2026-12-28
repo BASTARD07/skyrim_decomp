@@ -13,6 +13,7 @@
 bool GFxMovieRoot::IsFocused(Characterd50680* a_character)
 {
     for (std::uint32_t i = 0; i < focusGroupCount; ++i) {
+        // A group refers to its character weakly: Lock takes a reference, and the temporary owner gives it back after the test.
         if (OwnedRefd50680(focusGroups[i].lastFocused.Lock()).held == a_character) {
             return true;
         }

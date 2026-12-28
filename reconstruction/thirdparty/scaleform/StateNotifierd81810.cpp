@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSCriticalSection_5eec80.h and LoadStateOwnerd82720.h, sibling sources, a sibling symbol map and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSCriticalSection_5eec80.h and LoadStateOwnerd82720.h, labelled there: sibling sources, a sibling symbol map and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in StateNotifierd81810.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
