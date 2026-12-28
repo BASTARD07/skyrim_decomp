@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; declarations of gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h and gamebryo/nimain/NiNode_ee1330.h, labelled there; through them, CrashLogger PDB names, FO4 symbol-file names and sibling sources; the branch layout of gamebryo/nimain/BSMultiBoundAABB_fcecc0.cpp and the plane form of gamebryo/nimain/BSMultiBoundOBB_fd0510.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the branch layout by shape type follows gamebryo/nimain/BSMultiBoundAABB_fcecc0.cpp, which adapted it from the sibling file below, and the planes through the center follow gamebryo/nimain/BSMultiBoundOBB_fd0510.cpp.
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
+// Adapted bodies: box-shape predicate helper follows the sibling-derived unit cited in the companion .cpp.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_7_f2.cpp:87 (through gamebryo/nimain/BSMultiBoundAABB_fcecc0.cpp)
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundOBB::rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

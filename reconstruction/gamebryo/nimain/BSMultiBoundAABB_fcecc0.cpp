@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community headers; declarations of gamebryo/nimain/BSMultiBoundOBB_fd02b0.h, gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h and gamebryo/nimain/NiNode_ee1330.h, labelled there; through them, CrashLogger PDB names, FO4 symbol-file names and sibling sources; the shape-type test of unmapped/support/BSMultiBoundSphere_fe5570.cpp, itself adapted from momusdigital/f4_decomp@ac7151ed).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the branch layout by shape type follows unmapped/support/BSMultiBoundSphere_fe5570.cpp.
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfcecc0 BSMultiBoundAABB::CheckBound
 // CI hash: 0xfcecc0 ?CheckBound@BSMultiBoundAABB@@UEBAIAEBVBSMultiBound@@@Z

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; FO4 symbol-file names; the image's run-time type information; the pinned image listing; the matched unit gamebryo/nimain/BSMultiBoundAABB_fcea20.cpp; gamebryo/nimain/BSMultiBoundAABB_fce760.h, gamebryo/nimain/BSMultiBound_fcdb70.h, gamebryo/nimain/NiNode_ee1330.h, labelled there; through them, CrashLogger PDB names and sibling sources).
-// Code origin: original reconstruction from the pinned image listing; the three-step test follows the matched one of the unturned box, 0xfceba0 in gamebryo/nimain/BSMultiBoundAABB_fcea20.cpp of this repository; names are labelled in the header.
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xfcfb20 BSMultiBoundOBB::CheckBound
