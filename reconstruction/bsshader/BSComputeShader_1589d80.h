@@ -8,7 +8,11 @@
 // ShaderFile1589d80::unk00: GUESS(low)
 // BSComputeShader: STANDIN EXE_RTTI; partial views with their full base lists
 // BSComputeShader::name: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ComputeShader::unk00, ComputeShader::unk08, ComputeShader::unk10, ComputeShader::unk18, ::unk20, ::unk28, ::unk30, ::unk38, ::unk40, ::unk48, ::unk50, ::unk58, ::shader, ID3D11ComputeShader: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ComputeShader::shader, ID3D11Buffer: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ID3D11ComputeShader: GUESS(low) STANDIN; spelled as the platform headers spell them
+// ComputeShader::constantBuffers, ComputeConstantGroup::buffer, ComputeConstantGroup::data: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the names of the vertex and pixel shaders there, whose compute shader has unk00 to unk58 in this place
+// ComputeConstantGroup, ComputeConstantGroup::unk00, ComputeConstantGroup::size: GUESS(low)
+// ComputeShader::byteCodeSize, ComputeShader::constantTable: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the table is unsigned here, as in the merged bsshader/BSImagespaceShaderWaterFlow_15866b0.h, whose function reads single entries
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -20,6 +24,7 @@
 #include "bssystem/BSIOStreamTraits.h"
 #include "gamebryo/nimain/NiRefObject_786350.h"
 
+struct ID3D11Buffer;
 struct ID3D11ComputeShader;
 
 // An open shader file; partial view.
@@ -32,26 +37,31 @@ public:
 
 namespace BSGraphics
 {
+    // A group of constants: the buffer on the device, the memory that the values are written to, and their size in bytes.
+    struct ComputeConstantGroup
+    {
+        std::uint64_t unk00;   // 00
+        ID3D11Buffer* buffer;  // 08
+        void*         data;    // 10
+        std::uint32_t size;    // 18
+    };
+    static_assert(sizeof(ComputeConstantGroup) == 0x20, "ComputeConstantGroup size");
+
     // A compiled compute shader; partial view.
     class ComputeShader
     {
     public:
-        std::uint64_t        unk00;   // 00
-        std::uint64_t        unk08;   // 08
-        std::uint64_t        unk10;   // 10
-        std::uint32_t        unk18;   // 18
-        std::uint64_t        unk20;   // 20
-        std::uint64_t        unk28;   // 28
-        std::uint64_t        unk30;   // 30
-        std::uint32_t        unk38;   // 38
-        std::uint64_t        unk40;   // 40
-        std::uint64_t        unk48;   // 48
-        std::uint64_t        unk50;   // 50
-        std::uint32_t        unk58;   // 58
-        ID3D11ComputeShader* shader;  // 60
-        std::uint32_t        id;      // 68
+        ComputeConstantGroup constantBuffers[3];  // 00
+        ID3D11ComputeShader* shader;              // 60
+        std::uint32_t        id;                  // 68
+        std::uint32_t        byteCodeSize;        // 6C
+        // Filled at run time from the shader's file.
+        std::uint8_t         constantTable[32];   // 70, for each constant its place in its group, counted in floats
     };
+    static_assert(offsetof(ComputeShader, shader) == 0x60, "ComputeShader::shader offset");
     static_assert(offsetof(ComputeShader, id) == 0x68, "ComputeShader::id offset");
+    static_assert(offsetof(ComputeShader, constantTable) == 0x70, "ComputeShader::constantTable offset");
+    static_assert(sizeof(ComputeShader) == 0x90, "ComputeShader size");
 }
 
 class BSComputeShader : public NiRefObject, public BSReloadShaderI
