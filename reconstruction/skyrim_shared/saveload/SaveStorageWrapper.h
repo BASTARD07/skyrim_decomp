@@ -18,7 +18,8 @@ struct WriteBuffer
 };
 static_assert(sizeof(WriteBuffer) == 0x18, "WriteBuffer size");
 
-class BSStorage
+// imported class: the observed base vtable entries are import slots
+class __declspec(dllimport) BSStorage
 {
 public:
     virtual ~BSStorage();
@@ -51,11 +52,11 @@ static_assert(sizeof(BSMemStorage) == 0x30, "BSMemStorage size");
 class SaveStorageWrapper : public BSMemStorage
 {
 public:
-    ~SaveStorageWrapper() override;
+    SaveStorageWrapper();
+    ~SaveStorageWrapper() override;  // compared: 0x63a700 (scalar deleting destructor)
+    // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
     // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     std::uint32_t GetFileSize() const override;
-    int Write(int a_numBytes, void* a_bytes) override;
 
-    std::uint64_t unk30;  // 30
 };
-static_assert(sizeof(SaveStorageWrapper) == 0x38, "SaveStorageWrapper size");
+static_assert(sizeof(SaveStorageWrapper) == 0x30, "SaveStorageWrapper size");
