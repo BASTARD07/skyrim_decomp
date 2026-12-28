@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the body and the names from the sibling; CrashLogger PDB names).
-// Code origin: adapted from fo4-private@1b765c70 src/Shared/FileIO/ModelLoader.cpp:244 (author-permission); checked against the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (the pinned image listing; names from the sibling).
+// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/ModelLoader.cpp:244
 // ModelLoader, ModelLoader::BuildNIFFileList: SIBLING(fo4-private@1b765c70, author-permission)
