@@ -17,6 +17,14 @@
 // a_file, a_formID, a_priority, a_data, a_size, a_code, a_quad, a_vertex, a_layer, a_alpha, a_set: GUESS(low)
 // kATXT, kBTXT, kDATA, kMPCD, kVCLR, kVHGT, kVNML, kVTXT: GUESS(low); named after the four letters they hold
 // context, moppContext, i, j, k, lastLayer, lastQuadrant, replace, loadData, error, wasLoaded, size, buffer, record, last, heights, base, column, row, index, height, normals, colors, texture, records, count: GUESS(low); locals
+// a_mod, a_rhs: as in the headers of TESForm and NiPointer, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// QueuedFile: from bssystem/BSQueuedResourceCollectionBase_fc8310.h, labelled there
+// MemoryManager, Instance, GetThreadScrapHeap, Allocate, Deallocate: from unmapped/support/ScrapBuffer_637750.h, labelled there
+// TESFile, GetFormType, GetCurrentSubRecordType, SeekNextSubrecord, GetChunkSize, ReadData, IsActive, isBigEndian: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// TESForm, PrepareLoad, SetInitialized: from skyrim_shared/forms/TESForm_262b20.h, labelled there
+// LoadedLandData, LandNormal, NiPoint2, hkpMoppCode, moppCode, heightExtents, heightOffset, defQuadTextures, quadTextures, g_defaultLandTexture31def00, kLandMemoryContext, kMoppMemoryContext: from skyrim_shared/world/LoadedLandData_2b4ad0.h, labelled there
+// TESObjectCELL, GetLoadingTempData: from skyrim_shared/world/TESObjectCELL_2c5ec0.h, labelled there
 // Every other name comes from an included header and is labelled there.
 // TESObjectLAND is declared again: the merged headers of the class stand on form bases with fewer virtual functions or keep only the members they read, and none has the loader.
 #pragma once
@@ -48,7 +56,7 @@ constexpr std::int32_t kLandPoints = kLandSide * kLandSide;
 // The highest texture layer of a quadrant.
 constexpr std::uint16_t kLastLayer = 5;
 
-// noinline: own body at 0x2b60c0, compared in the merged unit skyrim_shared/tempeffects/Owner2b60c0.cpp; the image calls it out of line from the loader
+// noinline: own body at 0x2b60c0, compared on main; the image calls it out of line from the loader
 extern template NiPointer<QueuedFile>& NiPointer<QueuedFile>::operator=(QueuedFile* a_rhs);  // callee at 0x2b60c0
 
 // Whether a land that is already loaded is replaced, and whether that has happened.

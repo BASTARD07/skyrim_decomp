@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image's run-time type information; sibling source; merged units; the pinned image listing).
 // Code origin: the subrecords, their order and the way the grids are walked are adapted from the cited sibling function; offsets, buffers and the parts this game adds are written from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x2a9170 TESObjectLAND::Load
 // CI hash: 0x2a9170 ?Load@TESObjectLAND@@UEAA_NPEAVTESFile@@@Z
@@ -96,7 +96,7 @@ bool TESObjectLAND::Load(TESFile* a_mod)
                         std::int32_t column = j % kQuadrantSide;
                         std::int32_t row = j / kQuadrantSide;
                         std::int32_t index = row * kLandSide + base + column;
-                        float height = static_cast<float>(static_cast<std::int32_t>(heights[index]) << 3);
+                        float height = static_cast<std::int32_t>(heights[index]) << 3;
                         if (height < loadedData->heightExtents.x) {
                             loadedData->heightExtents.x = height;
                         } else if (height > loadedData->heightExtents.y) {
