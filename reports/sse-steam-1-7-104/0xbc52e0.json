@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c250197966d5955d68e7ddd82ee0806f81c13e6fbcb491b3adaa9968453f2fbf",
+        "object_sha256": "5805f3f226efe37dc671871a0efc9fe703a83198a8d8b165284eb06d442dcf86",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bshavok/FreeFunction_bc52e0.cpp",
           "reconstruction/bshavok/FreeFunction_bc52e0.h",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "23abf6bcfdc629127bbcc3a33ad7d9d3ed7bc11c",
+    "base_sha": "ec216bcc9f5253487629ef70741625299f202837",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "defdce67fa374777ba261f2ee66e065e1382b537",
+    "head_sha": "c4302ae00adea079a5287aa0d36f84d627854922",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52201881699,
+    "run_id": 52248244185,
     "rva": "0xbc52e0",
     "schema": 2,
-    "source_sha256": "20c21f7f0543f1ac397e29ec13f00251574473b3273a67f5a533a11f4a2d974b",
+    "source_sha256": "4df655d9bac936ad4bccaf2a785bcfc49ec608cf4511eac646737afd8a25950e",
     "status": "pass",
     "symbols": [
       "?LoadEntry_bc52e0@@YA?AW4RequestResult@@PEBDAEAVEntryHandle_bc8c30@@_NAEBVRequestArguments_bc8c30@@@Z"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "665d6affb75e8c055e654e67513f3e9a560a7500a708c0d0bb7dd046eed918ac",
           "code_sections": 1,
-          "object_sha256": "c250197966d5955d68e7ddd82ee0806f81c13e6fbcb491b3adaa9968453f2fbf"
+          "object_sha256": "5805f3f226efe37dc671871a0efc9fe703a83198a8d8b165284eb06d442dcf86"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_bc52e0.cpp",
-          "source_revision": "20c21f7f0543f1ac397e29ec13f00251574473b3273a67f5a533a11f4a2d974b"
+          "source_revision": "4df655d9bac936ad4bccaf2a785bcfc49ec608cf4511eac646737afd8a25950e"
         },
         "symbol_map_sha256": "99b2e488fc1c6b0a632539cbece6cd5920aed729bfc5d28cfe6f0f367508488b",
         "target": {
@@ -186,9 +187,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_bc52e0.cpp",
-    "digest": "20c21f7f0543f1ac397e29ec13f00251574473b3273a67f5a533a11f4a2d974b",
+    "digest": "4df655d9bac936ad4bccaf2a785bcfc49ec608cf4511eac646737afd8a25950e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bshavok/FreeFunction_bc52e0.cpp",
       "reconstruction/bshavok/FreeFunction_bc52e0.h",
