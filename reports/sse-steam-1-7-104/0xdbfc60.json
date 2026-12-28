@@ -27,7 +27,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7015743f6de8ef039bb0c83586feb9e9a64140ef18a23541e59e1d9895b5d481",
+        "object_sha256": "bc970ec9aab8ad03411eb18505edde7d6b7b451bbb2081df316e765bf343c5ed",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cd3bebea8b1082b08fc23ee48bbbf5f134807702",
+    "base_sha": "0004b34079b64593f7b19a6c25d88af0645f4347",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "db8cc539e38b12a082745043c1b252b03bc16e6c",
+    "head_sha": "205bdbbc3fc4f2511678b1e1b25639d62c3cbb72",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "f4a76a2103a9753e9b2418aae04e838429c287ed34f2359ec7c69a3d8e1843ea",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52130498491,
+    "run_id": 52321995204,
     "rva": "0xdbfc60",
     "schema": 2,
-    "source_sha256": "01dcd0da80225638fd0354472bc3d63666ae63e1ed5623bcc0b3915536d1fc9b",
+    "source_sha256": "16a7389ae4423989fc37b85652237681b7993b67a6f090bd20a41fec3e36cc3c",
     "status": "pass",
     "symbols": [
       "??0MouseConstructorDbfc60@@QEAA@PEAVGASStringContext@@PEAUMouseRootDbfc60@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "68151ccb7775ebc329a0232b27e27c8b6bfa31a2bfbd078854c308010a8eb3e3",
           "code_sections": 1,
-          "object_sha256": "7015743f6de8ef039bb0c83586feb9e9a64140ef18a23541e59e1d9895b5d481"
+          "object_sha256": "bc970ec9aab8ad03411eb18505edde7d6b7b451bbb2081df316e765bf343c5ed"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/MouseConstructorDbfc60.cpp",
-          "source_revision": "01dcd0da80225638fd0354472bc3d63666ae63e1ed5623bcc0b3915536d1fc9b"
+          "source_revision": "16a7389ae4423989fc37b85652237681b7993b67a6f090bd20a41fec3e36cc3c"
         },
         "symbol_map_sha256": "8228d5286e46848c63d4e7b04fb43c2b3da400487446cb2cbb33ad5e3fd5f814",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/MouseConstructorDbfc60.cpp",
-    "digest": "01dcd0da80225638fd0354472bc3d63666ae63e1ed5623bcc0b3915536d1fc9b",
+    "digest": "16a7389ae4423989fc37b85652237681b7993b67a6f090bd20a41fec3e36cc3c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",

@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Giving the stack adapter an explicit empty inline destructor cleared the exception-state diagnostic without changing the length.",
+        "Declaring the destructor out of line added ten bytes. Limiting the controller copy to the condition did not help."
+      ],
+      "still_differs": "The inline destructor version has the expected 262 bytes. The actor and controller still exchange register assignments as in the direct visitor at 0x7881b0.",
+      "suspected_cause": "The shared visitor loop may acquire the actor and controller through a different ownership helper.",
+      "best_similarity": 71.76,
+      "similarity_basis": "aligned matching bytes over the best saved compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/7880a0.cpp"
+      }
     }
   ]
 }

@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MemoryHeap_d30720, g_globalHeap_d30720, RefObj_d30720, SubObjF8_d30720, SubObjF8Ptr_d30720, MemberE0_d30720, GASStringNode_d30720, GASString_d30720, SharedD0_d30720, SharedD0Ptr_d30720, GFxResource_d30720, ResourcePtr_d30720, ReleaseResource_d30720, Base1_d30720, Base2_d30720, Base3_d30720, Derived_d30720: GUESS(low)
+// refCount, buf00, unk08, refObj20, unk28, buf40, unk00, node, unk04, str10, str18, str20, resourceC8, memberE0, subObjF8, unk100, a_ptr, a_res, obj: GUESS(low)
+// Release, ReleaseNode, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -177,12 +179,15 @@ static_assert(sizeof(Base3_d30720) == 0x30, "Base3_d30720 size");
 struct Derived_d30720 : public Base1_d30720, public Base2_d30720, public Base3_d30720 {
     // Destroys the derived character object, freeing its owned buffers, shared handle, and base subobjects.
     ~Derived_d30720() override;  // compared: 0xd30720
+    // Its own deallocation goes to the engine heap.
+    static void operator delete(void* a_ptr) { g_globalHeap_d30720->Free(a_ptr); }
 
     ResourcePtr_d30720 resourceC8;  // 0xC8
     SharedD0Ptr_d30720 sharedD0;    // 0xD0
     void* bufD8;                    // 0xD8
     MemberE0_d30720 memberE0;       // 0xE0
     SubObjF8Ptr_d30720 subObjF8;    // 0xF8
+    std::uint8_t unk100[0x10];      // 0x100
 };
 static_assert(offsetof(Derived_d30720, resourceC8) == 0xC8, "resourceC8 offset");
 static_assert(offsetof(Derived_d30720, sharedD0) == 0xD0, "sharedD0 offset");
