@@ -6,8 +6,7 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
-// CreateRefHandle: from skyrim/magic/ActorMagicCaster_5bfdd0.h, labelled there
-// TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_180a90.h, labelled there
+// CreateRefHandle, TESObjectREFR: from skyrim/magic/ActorMagicCaster_5bfdd0.h and skyrim_shared/refs/TESObjectREFR_180a90.h in that order, labelled there
 #include "Actor_5d56c0.h"
 
 // Sends the event for a finished race switch once: only while it is still due.
