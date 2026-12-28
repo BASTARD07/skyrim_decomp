@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040e690.cpp:136 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (found by the origin check after drafting; CC0-1.0)
 // TESConditionItem: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESConditionItem::IsTrue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body; the CrashLogger PDB has the same name
+// TESConditionItem::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name from the first, the body from the second
 // BSPointerHandleSmartPointer::BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body resembles the one named above
 // CONDITIONITEMOBJECT, kSelf, kTarget, kRef, kCombatTarget, kLinkedRef, kQuestAlias, kPackData, kEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESConditionItem::next, TESConditionItem::data, CONDITION_ITEM_DATA, GlobalOrFloat, GlobalOrFloat::g, GlobalOrFloat::f, comparisonValue, runOnRef, dataID, functionData, flags, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
