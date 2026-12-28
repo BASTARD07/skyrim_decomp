@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (FNV sibling; the pinned image listing, community-headers; sibling source named on the resemblance lines below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names and slot order follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT): include/RE/T/TESNPC.h and the vftables of the pinned image; the powerof3 fork (GPL-3.0) declares the same names.
 // BaseFormComponent, TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESActorBase: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT);
