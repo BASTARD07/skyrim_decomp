@@ -84,8 +84,7 @@ class hkpAllRayHitCollector : public hkpRayHitCollector
 {
 public:
     void AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hit) override;  // 00
-    // noexcept: the exception data of 0x7e2c80 opens no state region at its call of this constructor
-    hkpAllRayHitCollector() noexcept;                                                              // compared: 0x6b9ee0
+    hkpAllRayHitCollector();                                                                       // compared: 0x6b9ee0
     ~hkpAllRayHitCollector() override;                                                             // 01, compared: 0x1061760
 
     // Forgets every hit and sets the early-out fraction back to one.

@@ -8,9 +8,9 @@
 // TESHavokUtilities::FindCollidableRef, a_linkedCollidable, hkVector4, quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::GetWorld2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
-// bhkWorld::LockForRead, bhkWorld::UnlockForRead: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
+// bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
 // ahkpWorld, bhkCharacterController::flags, CHARACTER_FLAGS, kStuckQuad: CRASHLOGGER_PDB(59818@2026.10.24)
-// WorldLock, WorldLockMode, kRead, kWrite, kReleased, world, mode, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// WorldLock, WorldLockMode, kRead, kWrite, kReleased, world, mode, owner, a_world, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // LoadedAreaBound::ReturnCharacters, LoadedAreaBound::PlaceInside, ahkpWorld::GetOwner, hkAabb::Contains, hkAabb::Overlaps, kCharController, GetLayer, a_bound, a_entities, a_actor, a_position, a_out, a_other: GUESS(low)
 // Slot*, LoadedAreaBound::unk00, bhkCharacterController::unk00, hkpCollidable::unk20, hkpCollidable::unk30, hkpWorldObject::unk00, hkpWorldObject::unkA0, hkpTypedBroadPhaseHandle::unk00, ahkpWorld::unk000, ahkpWorld::unk090: GUESS(low)
 #pragma once
@@ -127,6 +127,8 @@ class bhkWorld
 public:
     void LockForRead();    // callee at 0x104fca0
     void UnlockForRead();  // callee at 0x104fcc0
+    void LockForWrite();   // callee at 0x104fce0
+    void UnlockForWrite();  // callee at 0x104fd00
 };
 
 class bhkSerializable;
@@ -200,23 +202,39 @@ enum class WorldLockMode : std::uint32_t
     kReleased = 2
 };
 
-// Holds the read lock of a physics world for the length of a scope; a missing world is not locked.
+// Holds the lock of a physics world for the length of a scope; a missing world is not locked.
 class WorldLock
 {
 public:
     WorldLock(bhkSerializable* a_world, WorldLockMode a_mode) : mode(a_mode)
     {
         world = a_world ? a_world->GetWorld2() : nullptr;
-        if (world && world->userData) {
-            world->userData->LockForRead();
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->LockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->LockForWrite();
+                }
+            }
         }
     }
 
     ~WorldLock()
     {
         if (world) {
-            if (world->userData) {
-                world->userData->UnlockForRead();
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->UnlockForWrite();
+                }
             }
             world = nullptr;
             mode = WorldLockMode::kReleased;

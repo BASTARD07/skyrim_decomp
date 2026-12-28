@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x401b10 LoadedAreaBound::ReturnCharacters
-// Adapted bodies: WorldLock from bshavok/bhkRigidBody.h, with only the read path (MIT).
+// Adapted bodies: WorldLock from bshavok/bhkRigidBody.h (MIT), taking the world from its owner.
 #include "LoadedAreaBound_401b10.h"
 
 // Looks at every entity of a list. A character whose box is not fully inside the bound is moved to a place inside it, and

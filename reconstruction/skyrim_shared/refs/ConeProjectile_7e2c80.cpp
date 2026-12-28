@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7e2c80 ConeProjectile::Function7e2c80
-// Adapted bodies: the destructor of hkpAllRayHitCollector from unmapped/support/hkpAllRayHitCollector_1061760.cpp
+// Adapted bodies: none; the storage of the hits comes with unmapped/support/hkpAllRayHitCollector_1061760.h
 #include "ConeProjectile_7e2c80.h"
 
 // Casts a ray and counts the references it hits, leaving out the shooter and a_ignored. True when there are none.
 bool ConeProjectile::Function7e2c80(TESObjectREFR* a_ignored, bhkWorld* a_world, bhkPickData& a_pick)
 {
-    hkpAllRayHitCollector collector;
+    hkpAllRayHitTempCollector collector;
     a_pick.SetCollector(&collector);
     a_world->PickObject(a_pick);
 

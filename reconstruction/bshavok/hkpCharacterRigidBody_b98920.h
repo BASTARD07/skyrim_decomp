@@ -30,7 +30,8 @@ struct hkpSurfaceInfo
 static_assert(sizeof(hkpSurfaceInfo) == 0x40, "hkpSurfaceInfo size");
 
 // Contacts in a block of the thread's stack memory. The arrays of bshavok/hkpCharacterRigidBody_b98af0.h do the same for any
-// element type; there the step that gives heap storage back also empties the array, which the function compared here does not do.
+// element type; there the step that gives heap storage back also resets the data pointer
+// and the capacity, which the function compared here does not do.
 class SupportArray : public hkArray<hkpCharacterRigidBody_b98af0::SupportInfo>
 {
 public:

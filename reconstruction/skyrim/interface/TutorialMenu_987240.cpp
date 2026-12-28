@@ -10,7 +10,8 @@
 // off or the default object is not a message.
 void TutorialMenu::Function987240(std::int32_t a_tutorial)
 {
-    const std::int32_t tutorial = a_tutorial;
+    // Used as the place among the default objects, too.
+    const std::size_t tutorial = a_tutorial;
     if (g_shownTutorials3258a98.Find(tutorial) == ShownTutorials::kNotFound && g_tutorialsOn20bba48) {
         TESForm* form = BGSDefaultObjectManager::GetSingleton()->GetObject(tutorial);
         if (form && form->formType == kMessageForm) {
