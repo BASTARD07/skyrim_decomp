@@ -10,7 +10,7 @@
 // BSTArray::SetSize, BSTArray::ConstructItems, BSTArray::DestructItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
+// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::InsertCopy, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
@@ -333,6 +333,16 @@ public:
         const bool ok = this->InsertUninitialized(Functor(this), QItems(), this->QAllocSize(), a_index, sizeof(T));
         if (ok) {
             new (&QItems()[a_index]) T(a_item);
+        }
+        return ok;
+    }
+
+    // The same, with the copy built by ConstructItems.
+    bool InsertCopy(std::uint32_t a_index, const T& a_item)
+    {
+        const bool ok = this->InsertUninitialized(Functor(this), QItems(), this->QAllocSize(), a_index, sizeof(T));
+        if (ok) {
+            ConstructItems(a_index, 1, a_item);
         }
         return ok;
     }

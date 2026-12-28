@@ -9,6 +9,7 @@
 // TESModel::unk24, TESModelTextureSwap::unk34, TESValueForm::unk08, TESWeightForm::unk08, OBJ_BOOK::unk02, OBJ_BOOK::unk04: GUESS(low)
 // TESModel::LoadSubrecord, a_model, a_file: GUESS(low); as the merged unit unmapped/support/TESModel_1eade0.cpp declares it
 // TESModelTextureSwap::LoadTextureSwaps, BGSMessageIcon::LoadMessageIconChunk, a_icon, a_data, a_size, a_version, a_mod: GUESS(low)
+// TESObjectBOOK::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -138,7 +139,8 @@ class TESObjectBOOK :
     public BGSKeywordForm              // F8
 {
 public:
-    virtual ~TESObjectBOOK();  // compared: 0x280760, the deleting form
+    virtual ~TESObjectBOOK();            // compared: 0x280760, the deleting form
+    bool Load(TESFile* a_mod) override;  // 06, compared: 0x27f870
 
     OBJ_BOOK data;                       // 110
     TESObjectSTAT* inventoryModel;       // 120
