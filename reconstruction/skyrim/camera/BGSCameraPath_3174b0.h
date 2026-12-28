@@ -8,6 +8,7 @@
 // NiFormArray and its members: from gamebryo/nimain/NiFormArray.h, labelled there
 // GetChildIndex, InsertChild, index, a_after, a_child: GUESS(low)
 // BGSCameraPath::unk20: GUESS(low); the conditions, shots and path data, which this function does not touch
+// BGSCameraPath::CreateChildArray: GUESS(low); the name that the merged BGSCameraPath_316990.h uses
 #pragma once
 
 #include <cstddef>
@@ -28,6 +29,8 @@ public:
         }
         return child;
     }
+
+    NiFormArray* CreateChildArray();  // compared: 0x316ed0
 
     void RemoveChildAtIndex(std::uint32_t a_index);  // compared: 0x3174b0
 
