@@ -9,8 +9,8 @@
 // The second form (0xcfe010) takes its bytes from an initialiser.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_4_o2.cpp:499
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142081630.cpp:446 (the declaration of InitStruct; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1049 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1044 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Scaleform::String_cfe110::AssignString.
 // CrashLogger names 0xcfe110 under a different class name; this unit uses an address-suffixed stand-in class name to avoid collisions.
 #include "String_cfe110.h"
