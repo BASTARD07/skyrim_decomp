@@ -10,9 +10,9 @@
 void PathingRequestFlyOrbit_4f75f0::Read(BSPathingStreamRead& a_stream)
 {
     PathingRequestFly::Read(a_stream);
-    a_stream.ReadFloat(OrbitRadius);
-    a_stream.ReadUInt(OrbitDirection);
+    a_stream.ReadFloat(orbitRadius);
+    a_stream.ReadUInt(orbitDirection);
     if (a_stream.GetStreamVersion() >= kVersionWithCenter) {
-        a_stream.ReadPoint3(OrbitCenter);
+        a_stream.ReadPoint3(orbitCenter);
     }
 }

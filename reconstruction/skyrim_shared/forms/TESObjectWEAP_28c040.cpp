@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "TESObjectWEAP_28c040.h"
 
-// Stores the effect shader beside the extra model of the critical data; a shader makes that record when there is none.
+// Stores the effect shader in the extra record of the weapon; a shader makes that record when there is none.
 void TESObjectWEAP::SetEffectShader(TESEffectShader* a_shader)
 {
     if (!unk1B8 && a_shader) {

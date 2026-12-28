@@ -5,6 +5,9 @@
 // a_delete, a_data: GUESS(low)
 // The members of that class and ExtraFollowerSwimBreadcrumb: from ExtraFollowerSwimBreadcrumbs_1872d0.h, labelled there
 // BSSimpleList: from bscore/BSSimpleList_1872d0.h, labelled there
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:49
+// Adapted bodies: BSSimpleList::RemoveAll, after the merged bscore/BSSimpleList_18e9d0.h, which cites the source above
 #pragma once
 
 #include "ExtraFollowerSwimBreadcrumbs_1872d0.h"

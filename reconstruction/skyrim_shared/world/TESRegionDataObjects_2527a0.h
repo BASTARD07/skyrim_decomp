@@ -4,8 +4,8 @@
 // TESRegionDataObjects_2527a0: EXE_RTTI STANDIN
 // TESRegionObjectList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ConstructSelf, GetType, Unk_05, CopyFrom, IsLoaded, a_other, a_copy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegionObjectList::Copy, a_copyInto: GUESS(low); as in the merged TESRegionObjectList_258d90.h
-// pObjects, bGeneratedObjects: GUESS(low); as in the merged TESRegionDataObjects_252b10.h
+// TESRegionObjectList::Copy, a_copyInto: SIBLING(fo4-private@1b765c70, author-permission); as in the merged TESRegionObjectList_258d90.h
+// pObjects, bGeneratedObjects: SYMBOLS(fo4-pdb); as in the merged TESRegionDataObjects_252b10.h
 // operator new, a_size, a_source: GUESS(low)
 // TESRegionData_251d00: from TESRegionDataMap_251d00.h, labelled there
 #pragma once

@@ -7,6 +7,7 @@
 // arQueued, aePriority, apParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kMuzzleFlashLODMult: GUESS(low)
 // BGSDestructibleObjectForm, BGSPreloadable, BSAutoQueuedResourceCollection, QueuedFile, TES, TESBoundObject, TESEnchantableForm, TESForm, TESFullName, TESModel, TESQueuedHandles: from the included headers, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_o2.cpp:747 (BGSExplosion::QueueModelsImpl there; through the merged BGSHazard_262530.cpp)
 #pragma once
 
 #include <cstddef>

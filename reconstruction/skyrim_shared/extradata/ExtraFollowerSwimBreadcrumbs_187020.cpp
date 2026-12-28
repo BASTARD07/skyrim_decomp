@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x187020 ExtraFollowerSwimBreadcrumbs::~ExtraFollowerSwimBreadcrumbs
 // Adapted bodies: BSSimpleList::RemoveAll, after the merged bscore/BSSimpleList_18e9d0.h, which has the same steps
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:49
 #include "ExtraFollowerSwimBreadcrumbs_187020.h"
 
 // Deletes the breadcrumbs; the list releases its nodes itself.

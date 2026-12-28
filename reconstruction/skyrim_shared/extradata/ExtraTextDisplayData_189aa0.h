@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_1_o2_mbstarrayheap.cpp:211
 // BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged headers of the class bring a TESForm of their own
-// SaveForm, SaveString, SaveDataEndian, a_form, a_text, a_data, a_size, a_swapSize, a_flags: GUESS(low); as in the merged BGSSaveGameBuffer_17ad80.h
+// SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BGSSaveGameBuffer_17ad80.h
+// SaveString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSSaveGameBuffer_17ad80.h
+// a_form, a_text, a_data, a_size, a_swapSize, a_flags: GUESS(low)
 // ExtraTextDisplayData, TESForm: from ExtraTextDisplayData_189950.h and the headers it includes, labelled there
 #pragma once
 
