@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image; one F4 sibling body and one community body named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Code origin: original reconstruction from the pinned image listing; the unit carries CommonLibSSE-NG's MIT line because BSTArray::operator[] in the header has the shape of that library's; it was not opened for this note.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14013a5e0.cpp:372 resembles BSTArray::operator[] (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Community source: BSTArray::operator[] resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; MIT)
 // BGSStoryManagerQuestNode, TESQuest, BSTArray, quests, childrenLastRun: CRASHLOGGER_PDB(59818@2026.10.24)
