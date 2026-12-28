@@ -1020,6 +1020,7 @@ class CombatBehaviorContextDodgeThreat
 {
 public:
     void LoadGame(BGSLoadGameBuffer* a_buffer);
+    bool Function87db70();  // at 0x87db70
     void Exit() {}
     void SaveGame(BGSSaveGameBuffer* a_buffer);
 
