@@ -6,7 +6,8 @@
 // CI hash: 0x6f9370 ?LoadGame@AIProcess@@QEAAXAEAVActor@@PEAVBGSLoadFormBuffer@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_f_o2.cpp:10
 // Adapted bodies: AIProcess::LoadGame, from src/f4staging/f4blk_140e30000_f_o2.cpp (0x140e3f8b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// AIProcess::LoadGame (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only its name comes from the CrashLogger PDB, as the header labels it
+// AIProcess::LoadGame (body): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AIProcess::LoadGame (name only): CRASHLOGGER_PDB(59818@2026.10.24)
 #include "AIProcess_6f9370.h"
 
 // Reads the state of the process back from a saved game.
