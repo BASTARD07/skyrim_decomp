@@ -157,7 +157,11 @@ choose family -> claim all candidates (one issue) -> hand-match one per shape
 **Search the cookbook before spending attempts on a residue.** Once a draft is close, describe the
 remaining difference in a few words (a register swap, a store order, an extra null test) and search
 the cookbook and `docs/cookbook-notes/` for it. One batch spent attempts on a residue whose fix the
-cookbook already held; with it applied, all 134 members passed.
+cookbook already held; with it applied, all 134 members passed. If it is not in the local cookbook,
+run `./sr odl <symptom>` (e.g. `./sr odl register-swap`, `./sr odl --passes`) to query the Open
+Decompilation Library's verified MSVC x64 rules and `c2.dll` passes (abstract symptom words only,
+never bytes, disassembly or RVAs; agents that support remote MCP can also add
+`https://odl.hashemlabs.com/mcp` in personal config).
 
 **Diagnose before tweaking.** When three compares have not moved the score, classify the difference
 with the `wall-identifier` skill (inline or call set, control flow, register and schedule, or a

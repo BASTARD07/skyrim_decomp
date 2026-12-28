@@ -29,6 +29,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_8_f2.cpp:20 resembles NiPoint3::Unitize (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports NiPoint3::operator- as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (CC0-1.0), NiPoint3::operator* as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:43 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (CC0-1.0), NiPoint3::operator*= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:90 (MIT) and momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:44 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:23 (CC0-1.0), NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:129 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenelight.cpp:477 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 (CC0-1.0), NiPoint3::Unitize as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16762 (CC0-1.0), hkVector4::hkVector4 as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22258 (CC0-1.0), and TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing.
+// a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::UpdateMovementDirection, ActorState::Function11d5f80, a_direction, a_flag, FixedStrings::unk4A0: GUESS(low)
+// FixedStrings::movementDirection, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body was written from the listing
+// IAnimationGraphManagerHolder::SetGraphVariable: GUESS(medium); an overload named after its neighbours in the CrashLogger PDB
 #pragma once
 
 #include <cstddef>
@@ -43,6 +48,9 @@ class NiPoint3
 {
 public:
     explicit NiPoint3(const hkVector4& vector);
+    NiPoint3() :
+        x(0.0f), y(0.0f), z(0.0f)
+    {}
     NiPoint3(float px, float py, float pz) :
         x(px), y(py), z(pz)
     {}
@@ -184,7 +192,11 @@ public:
     static FixedStrings* GetSingleton();
 
     // 000
-    std::uint8_t unk000[0x590];
+    std::uint8_t unk000[0x498];
+    // 498
+    BSFixedString movementDirection;
+    // 4A0
+    std::uint8_t unk4A0[0xF0];
     // 590
     BSFixedString iGetUpType;
 };
@@ -322,6 +334,7 @@ public:
     void Function6b7d50(bool& result);
     void Function734b90(bool& result);
     bool SetGraphVariableInt(const BSFixedString& name, std::int32_t value);
+    bool SetGraphVariable(const BSFixedString& name, const NiPoint3& value);  // callee at 0x5535c0
 };
 
 class NiAVObject;
@@ -400,6 +413,12 @@ enum class SIT_SLEEP_STATE : std::uint32_t
     kNormal = 0
 };
 
+enum class FLY_STATE : std::uint32_t
+{
+    kNone = 0,
+    kPerching = 5
+};
+
 enum class KNOCK_STATE_ENUM : std::uint32_t
 {
     kExplodeLeadIn = 2
@@ -409,7 +428,7 @@ struct ActorState1
 {
     std::uint32_t    unk00 : 14;
     SIT_SLEEP_STATE  sitSleepState : 4;
-    std::uint32_t    flyState : 3;
+    FLY_STATE        flyState : 3;
     std::uint32_t    lifeState : 4;
     KNOCK_STATE_ENUM knockState : 3;
     std::uint32_t    meleeAttackState : 4;
@@ -471,6 +490,12 @@ public:
     void SetKnockState(KNOCK_STATE_ENUM state) { actorState1.knockState = state; }
 
     SIT_SLEEP_STATE GetSitSleepState() const { return actorState1.sitSleepState; }
+
+    // Whether the actor is in the air. A perching one is not.
+    bool IsFlying() const { return actorState1.flyState != FLY_STATE::kNone && actorState1.flyState != FLY_STATE::kPerching; }
+
+    // Presumably works out the direction in which the actor moves.
+    void Function11d5f80(NiPoint3& a_direction, bool a_flag);  // callee at 0x11d5f80
 
     // 08
     ActorState1 actorState1;
@@ -624,6 +649,7 @@ class AIProcess
 {
 public:
     void KnockExplosion(Actor* actor, const NiPoint3& location, float magnitude);  // compared: 0x7237c0
+    void UpdateMovementDirection(Actor* a_actor);  // compared: 0x700e00
     void ClearMuzzleFlashes();
     void UpdateTimeBits();
     std::int32_t Function6f6470();

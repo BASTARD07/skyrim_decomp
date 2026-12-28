@@ -1,7 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; class names from the image RTTI; 2013 map symbol names; sibling sources, through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the function name is that of the merged skyrim_shared/world/TESObjectLAND_2ae5d0.h, which calls it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LoadedLandData, mesh, heights, percents, colors, normals, geom, border, heightExtents, defQuadTextures, quadTextures, moppCode, unk49B0, unk49B8, unk49C0, unk49C8: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has whole numbers in the four unknown members, here two of them are pointers, as the code uses them
+// LoadedLandData, mesh, heights, percents, colors, normals, geom, border, heightExtents, defQuadTextures, quadTextures, moppCode, unk49B0, unk49B8, unk49C8: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header has whole numbers in the four unknown members, here two of them are pointers, as the code uses them
+// heightOffset: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the middle of the height range, which the loader takes off every height
+// LandNormal, LandNormal::x, LandNormal::y, LandNormal::z, unk49C4: GUESS(low); the loader copies a normal as one object of three bytes
 // LoadedLandData::FreeData, LoadedLandData::~LoadedLandData: GUESS(low); the deleting destructor at 0x2b6120 shows what the destructor does
 // NiPoint2, x, y, NiNode, TESLandTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpMoppCode: STANDIN EXE_RTTI
@@ -51,6 +53,15 @@ public:
 };
 static_assert(sizeof(hkpMoppCode) == 0x40, "hkpMoppCode size");
 
+// The direction of the ground at one point, in steps of 1/127.
+struct LandNormal
+{
+    std::int8_t x;  // 0
+    std::int8_t y;  // 1
+    std::int8_t z;  // 2
+};
+static_assert(sizeof(LandNormal) == 0x3, "LandNormal size");
+
 // What a land keeps in memory while it is loaded. Declared again: the merged headers of TESObjectLAND declare only the members they read,
 // and none has the counted ones that the destructor releases.
 struct LoadedLandData
@@ -76,7 +87,7 @@ struct LoadedLandData
     float                  heights[4][289];      // 0020
     std::int8_t            percents[4][289][6];  // 1230
     std::int8_t            colors[4][289][3];    // 2D48
-    std::int8_t            normals[4][289][3];   // 3AD4
+    LandNormal             normals[4][289];      // 3AD4
     NiPointer<BSTriShape>  geom[4];              // 4860
     NiPointer<BSTriShape>  border;               // 4880
     NiPoint2               heightExtents;        // 4888
@@ -85,7 +96,8 @@ struct LoadedLandData
     hkpMoppCode            moppCode;             // 4970
     NiPointer<NiRefObject> unk49B0;              // 49B0
     std::uint64_t          unk49B8;              // 49B8
-    std::uint64_t          unk49C0;              // 49C0
+    float                  heightOffset;         // 49C0
+    std::uint32_t          unk49C4;              // 49C4
     LoadedLandData*        unk49C8;              // 49C8, the next kept record
 };
 static_assert(offsetof(LoadedLandData, geom) == 0x4860, "LoadedLandData::geom offset");
