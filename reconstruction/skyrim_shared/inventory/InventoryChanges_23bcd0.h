@@ -3,15 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x23bcd0 InventoryChanges::AddCountToExistingEntry
 // InventoryChanges::AddCountToExistingEntry: GUESS(low); adds the supplied count to the first matching entry
-// InventoryChanges, InventoryChanges::entryList, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, TESObjectREFR, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::GetGoldAmount: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryChanges::owner, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESContainer: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
 // InventoryChanges::GetContainer, GetContainer_2e8660, IsGold, a_object, a_reference: GUESS(low); spelled as in the merged InventoryChanges_239cd0.h
 // InventoryChanges::FindObjectOfType, Function49dca0, a_type, a_count: GUESS(low); the type is one of the kinds of object that the merged unmapped/support/FreeFunction_49dca0.h lists
-// SimpleListNode_234120: from unmapped/support/FreeFunction_234120.h, labelled there
 // InventoryChanges::FindEntry, a_unused, a_refFormID, searching, node, extraNode, extra, ref: GUESS(low); the image also has this lookup out of line at 0x234120
-// Ref_234120, ExtraDataList_234120, GetRefHandle: from unmapped/support/FreeFunction_234120.h, labelled there
+// SimpleListNode_234120, Ref_234120, ExtraDataList_234120, GetRefHandle: from unmapped/support/FreeFunction_234120.h, labelled there
 // BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Adapted bodies: InventoryChanges::FindEntry, from this project's own unmapped/support/FreeFunction_234120.cpp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:18499 has the same lookup; read while drafting to confirm that the search is a separate function (CC0-1.0)
