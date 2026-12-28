@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_5_o2.cpp:489 (MoviePlayer::StartSequence)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_5_o2.cpp resembles MoviePlayer::SetSequenceThreadPriority (the body under 0x1424856b0; nothing was adapted from it; CC0-1.0)
 // 0x11b2560 MoviePlayer::StartSequence
 // CI hash: 0x11b2560 ?StartSequence@MoviePlayer@@QEAAXPEBD_NH@Z
 // Adapted bodies: SetSequenceThreadPriority repeats the merged reconstruction/unmapped/support/FreeFunction_11b2690.cpp
@@ -50,12 +51,12 @@ void MoviePlayer::StartSequence(const char* apString, bool abLetterBoxed, std::i
     Functioneaed40(threadID, g_sequenceThreadName);
     letterBoxedSequence = abLetterBoxed;
     if (aiSequencePriority == kDefaultPriority) {
-        SetSequenceThreadPriority(g_defaultSequencePriority20d3ca0);
+        SetSequenceThreadPriority(g_defaultSequencePriority20d3c98.data.i);
     } else {
         SetSequenceThreadPriority(aiSequencePriority);
     }
     ResumeThread(sequenceThreadHandle);
-    // NOTE: the original clears the number here, although nothing reads it any more.
+    // NOTE: the original clears the number here, although nothing reads it any more; the sibling has the same statement.
     threadID = 0;
     WaitForSingleObject(openBinkSemaphore.handle, kWaitForever);
 }

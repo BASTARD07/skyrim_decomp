@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraScriptedAnimDependence, DependentManager, BSExtraData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged ExtraScriptedAnimDependence_18d170.h
 // AddScriptedDependentManager, arHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a declaration in src/f4staging/f4blk_140080000_5_o2.cpp
-// BSTTuple, first, second, a_first, a_second, a_other, dependentManagers, next, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FindFirst, a_pairs, a_key: GUESS(low)
+// BSTTuple, first, second, a_first, a_second, dependentManagers, next, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FindFirst, a_pairs, a_key, a_other: GUESS(low)
 // BSPointerHandle, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_532c50.h; BSTArray, BSTArrayBase, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; labelled there
-// The merged BSTTuple headers declare a plain pair; the constructors here follow the community class.
+// The merged BSTTuple headers declare a plain pair; the constructor from two values follows the community class.
 #pragma once
 
 #include <cstddef>
