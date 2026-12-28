@@ -9,7 +9,7 @@
 // AddCompileIndexTo, a_formID, a_file: GUESS(low); as merged units declare it
 // InfoText, text, InfoText::InfoText, InfoText::~InfoText, InfoText::LoadLocalizedString, InfoTextMap, SetAt, a_info, a_text, a_previous, g_infoTexts209deb0: STANDIN GUESS(low); a text of its own for a topic info
 // OldInfoData, unk00, resetDays, SwapBytes, ReadNumbers, a_file, a_numbers, isRead: GUESS(low); the layout older files use, and how both layouts are read
-// IsDeleted, kDeletedBit, GetLinkedInfos, AddLinkedInfo, SetSpeaker, SetSoundOutput, SetWalkAwayTopic, a_speaker, a_output, a_topic, list, stored, previous: GUESS(low)
+// IsDeleted, kDeletedBit, GetLinkedInfos, AddLinkedInfo, SetSpeaker, SetSoundOutput, SetWalkAwayTopic, a_speaker, a_output, a_topic, list, previous: GUESS(low)
 // TESTopic::AddInfo, a_previousID, g_loadingTopic: GUESS(low); the function lies among those of TESTopic
 // a_mod: GUESS(low)
 // Every other name comes from an included header and is labelled there.
@@ -18,16 +18,16 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/AutoScrapBuffer_117f070.h"
-#include "bscore/BSFixedString.h"
-#include "bscore/BSSimpleList.h"
-#include "bscore/BSTHashMap_3dad50.h"
-#include "bscore/ByteOrder.h"
-#include "skyrim_shared/forms/BGSMessage_3237c0.h"
-#include "skyrim_shared/forms/FormIDStorage.h"
-#include "skyrim_shared/forms/TESFile_262b20.h"
-#include "skyrim_shared/forms/TESForm_262b20.h"
+#include "../../../../reconstruction/bscore/AutoMemContext.h"
+#include "../../../../reconstruction/bscore/AutoScrapBuffer_117f070.h"
+#include "../../../../reconstruction/bscore/BSFixedString.h"
+#include "../../../../reconstruction/bscore/BSSimpleList.h"
+#include "../../../../reconstruction/bscore/BSTHashMap_3dad50.h"
+#include "../../../../reconstruction/bscore/ByteOrder.h"
+#include "../../../../reconstruction/skyrim_shared/forms/BGSMessage_3237c0.h"
+#include "../../../../reconstruction/skyrim_shared/forms/FormIDStorage.h"
+#include "../../../../reconstruction/skyrim_shared/forms/TESFile_262b20.h"
+#include "../../../../reconstruction/skyrim_shared/forms/TESForm_262b20.h"
 
 class BGSSoundOutput;
 class TESNPC;
@@ -103,7 +103,6 @@ struct OldInfoData
 };
 static_assert(sizeof(OldInfoData) == 0x8, "OldInfoData size");
 
-// One answer of a dialogue topic.
 // Reads numbers from the current subrecord and puts their bytes in the machine's order. A subrecord that is too short
 // leaves the last numbers as they were: they are turned around before as well, so that the second time undoes the first.
 // Returns whether the numbers were read.
@@ -120,6 +119,7 @@ inline bool ReadNumbers(TESFile& a_file, T& a_numbers)
     return isRead;
 }
 
+// One answer of a dialogue topic.
 class TESTopicInfo : public TESForm
 {
 public:
@@ -149,14 +149,11 @@ public:
         if (!a_info) {
             return;
         }
-        // The map takes the address of the list, so the one it gets is kept apart from the one that goes on being used.
-        InfoList* stored = GetLinkedInfos();
-        InfoList* list = stored;
+        InfoList* list = GetLinkedInfos();
         if (!list) {
             list = new InfoList;
-            stored = list;
             NoOpPreviousValueFunctor previous;
-            g_infoLists209df38.SetAtImpl(this, stored, previous);
+            g_infoLists209df38.SetAtImpl(this, list, previous);
         }
         list->AddTail(a_info);
     }
