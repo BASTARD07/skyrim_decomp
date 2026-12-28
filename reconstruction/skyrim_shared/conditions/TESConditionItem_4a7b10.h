@@ -9,7 +9,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040e690.cpp:136 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (found by the origin check after drafting; CC0-1.0)
-// TESConditionItem, TESConditionItem::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESConditionItem: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESConditionItem::IsTrue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body; the CrashLogger PDB has the same name
+// BSPointerHandleSmartPointer::BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body resembles the one named above
 // CONDITIONITEMOBJECT, kSelf, kTarget, kRef, kCombatTarget, kLinkedRef, kQuestAlias, kPackData, kEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESConditionItem::next, TESConditionItem::data, CONDITION_ITEM_DATA, GlobalOrFloat, GlobalOrFloat::g, GlobalOrFloat::f, comparisonValue, runOnRef, dataID, functionData, flags, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FUNCTION_DATA, FUNCTION_DATA::function, FUNCTION_DATA::params, TESGlobal, TESGlobal::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,7 +22,7 @@
 // StoryEventArray, StoryEventIdTable, StoryEventLock, values, capacity, unk0C, size, unk14, freeCount, freeIndex, sentinel, unk20, entries, owningThread, lockCount: GUESS(low); the layout is the one of the merged header skyrim_shared/quest/BGSStoryEventManager_36dc90.h
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, BGSPackageDataList, BGSPackageDataBool, IPackageData, InitPackage, LoadPackage, Assign, IsNotEqual, LoadBuffer, GetDataAsString, GetTypeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_05, Unk_06, Unk_07, Unk_09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in skyrim_shared/refs/BSPointerHandleLookup.h
 // FindMember_533280: GUESS(low) STANDIN; the name that bsscript/StoryEventArguments.h gives to the same function
 // AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPointer::NiPointer, NiPointer::~NiPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); similar bodies, named in the lines above

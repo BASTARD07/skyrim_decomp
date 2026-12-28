@@ -130,8 +130,7 @@ void StatsMenu::Function97a2e0()
                         sprintf_s(rank, kTextSize, kText_1817260, g_text20aebb8, description.c_str());
                         GFxValue value;
                         uiMovie->CreateString(&value, rank);
-                        arguments.Add(value);
-                        value.SetNull();  // the card holds a reference of its own now, so the movie gets this one back at once
+                        arguments.Take(value);
                     } else if (previous && total > 1 && owned < total) {
                         previous->GetDescription(description, nullptr, kDescriptionField);
                         arguments.Add(description.c_str());

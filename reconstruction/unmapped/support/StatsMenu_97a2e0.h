@@ -13,8 +13,8 @@
 
 // StatsMenu::Function97a2e0, StatsMenu::Function9794f0, StatsMenu::Function97e710, cardType, selected, selectedTree, skillTrees, uiMovie, SkillTreeNodePtr, SkillTreeLookup, GetSkills, g_player3230778: from unmapped/support/StatsMenu.h, labelled there
 // GFxMovieView: from unmapped/support/FxResponseArgs_97da30.h, labelled there; declared there, defined here
-// FxDelegate, FxDelegate::Invoke, FxResponseArgs, FxResponseArgs::Add, FxResponseArgs::AddText, _size: from unmapped/support/FxResponseArgs_97da30.h, labelled there
-// GFxValue, GFxValue::SetNull: from bsscaleform/GFxValue.h, labelled there
+// FxDelegate, FxDelegate::Invoke, FxResponseArgs, FxResponseArgs::Add, FxResponseArgs::AddText, FxResponseArgs::Take, _size: from unmapped/support/FxResponseArgs_97da30.h, labelled there
+// GFxValue: from bsscaleform/GFxValue.h, labelled there
 // GetSkillData: from unmapped/support/PlayerSkills_78dc10.h, labelled there
 // ActorValueOwner, GetActorValue, GetBaseActorValue, Function69f920: from skyrim_shared/actors/Actor_3308c0.h, labelled there
 // BGSPerk, Function397900, nextPerk, GetDescription, TESFullName, GetFullName, _data: from skyrim_shared/perks/BGSPerk.h, labelled there
