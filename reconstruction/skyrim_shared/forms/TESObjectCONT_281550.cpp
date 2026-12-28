@@ -5,7 +5,6 @@
 // 0x281550 TESObjectCONT::Load
 // CI hash: 0x281550 ?Load@TESObjectCONT@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: TESObjectCONT::Load: the loop, the form cases and the item cases, from skyrim_shared/forms/BGSConstructibleObject_25dec0.cpp (BGSConstructibleObject::Load); the name, model, sound and destruction cases, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
-// TESObjectCONT::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kCNTO, kCOCT, kCOED, kDATA, kDEST, kDSTD, kEDID, kFULL, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kQNAM, kSNAM, kVMAD, kContainerForm, chunkID, buffer, containerContext, context, count, editorID, entries, entry, extra, size, soundID, textureData: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #include "TESObjectCONT_281550.h"
@@ -82,7 +81,8 @@ bool TESObjectCONT::Load(TESFile* a_mod)
         case kCNTO:
         case kCOED:
         {
-            // the number of items, one item, or the owner data of the item read last
+            // The reader of the container, written out here as in the merged BGSConstructibleObject::Load: it takes these three
+            // records and looks itself which one it has: the number of items, one item, or the owner data of the item read last.
             AutoMemContext containerContext(kContainerMemoryContext);
             switch (a_mod->GetCurrentSubRecordType()) {
             case kCOCT:

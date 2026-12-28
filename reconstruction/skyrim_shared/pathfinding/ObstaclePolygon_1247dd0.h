@@ -1,10 +1,10 @@
-// Source exposure: mixed (merged units of this project: skyrim_shared/pathfinding/FreeFunction_12471c0.h, unmapped/support/Polygon_1247310.h, labelled there; the pinned image listing).
-// Code origin: declarations and one small original inline member; offsets come from the pinned image listing
+// Source exposure: mixed (merged units of this project: skyrim_shared/pathfinding/FreeFunction_12471c0.h, unmapped/support/Polygon_1247310.h, labelled there, and unmapped/support/FreeFunction_12482a0.cpp; the pinned image listing).
+// Code origin: declarations and two small inline members; IsInside adapted from the merged unmapped/support/FreeFunction_12482a0.cpp, the rest original; offsets come from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
-// ObstaclePolygon_1247dd0, ObstaclePolygon_1247dd0::Function1247dd0, StartsInside, PolygonKind, kOutline, kBorder, kind: GUESS(low)
+// Adapted bodies: ObstaclePolygon_1247dd0::IsInside, from unmapped/support/FreeFunction_12482a0.cpp (Function12482a0)
+// ObstaclePolygon_1247dd0, ObstaclePolygon_1247dd0::Function1247dd0, IsInside, SetInsideThroughout, PolygonKind, kOutline, kBorder, kind: GUESS(low)
 // ObstaclePolygon_1247dd0::CheckRay: from unmapped/support/Polygon_1247310.h, labelled there; declared again because that one has a point type of its own
-// a_point, a_origin, a_velocity, a_enter, a_exit, a_start, a_end, a_positiveOnly, a_result, result, inside: GUESS(low)
+// a_point, a_origin, a_velocity, a_enter, a_exit, a_start, a_end, a_positiveOnly, a_result, result: GUESS(low)
 // IsLeftOfClosestEdge12471c0, NavmeshPolygon12471c0, CheckRayResult, Polygon_1247310, bRetFirstIntersectionSign, bRetLastIntersectionSign, fRetFirstIntersection, fRetLastIntersection, x, y: from skyrim_shared/pathfinding/FreeFunction_12471c0.h and unmapped/support/Polygon_1247310.h, labelled there
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -32,17 +32,21 @@ struct ObstaclePolygon_1247dd0 : public NavmeshPolygon12471c0
     std::uint32_t CheckRay(const NiPoint3& a_start, const NiPoint3& a_end, bool a_positiveOnly, Polygon_1247310::CheckRayResult& a_result) const;  // callee at 0x1247310
 
     // Tells whether the point lies inside the outline: a ray from it to a point outside the bounds then crosses the edges
-    // an odd number of times. The part inside starts at once and has no end in that case.
-    // NOTE: original sets the end, although the only caller has set it to the same value before.
-    bool StartsInside(const NiPoint3& a_point, float& a_enter, float& a_exit) const
+    // an odd number of times. An open line encloses nothing. The merged unit named above has this test as a function of its own.
+    bool IsInside(const NiPoint3& a_point) const
     {
-        Polygon_1247310::CheckRayResult result;
-        const bool inside = (CheckRay(a_point, boundsMax * 2.0f - boundsMin, true, result) & 1) != 0;
-        if (inside) {
-            a_enter = 0.0f;
-            a_exit = FLT_MAX;
+        if (kind == kOutline) {
+            Polygon_1247310::CheckRayResult result;
+            return (CheckRay(a_point, boundsMax * 2.0f - boundsMin, true, result) & 1) != 0;
         }
-        return inside;
+        return false;
+    }
+
+    // Sets the part inside to the whole way: it begins at once and has no end.
+    static void SetInsideThroughout(float& a_enter, float& a_exit)
+    {
+        a_enter = 0.0f;
+        a_exit = FLT_MAX;
     }
 
     PolygonKind kind;  // A0

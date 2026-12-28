@@ -5,7 +5,6 @@
 // 0x271300 TESLevCharacter::Load
 // CI hash: 0x271300 ?Load@TESLevCharacter@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: TESLevCharacter::Load: the loop, the form cases and the leveled list cases, from skyrim_shared/forms/TESLevSpell_272510.cpp (TESLevSpell::Load); the model cases, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
-// TESLevCharacter::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kCOED, kEDID, kLLCT, kLVLD, kLVLF, kLVLG, kLVLO, kMODD, kMODL, kMODS, kMODT, kMOSD, kOBND, kVMAD, kLevCharacterForm, buffer, context, editorID, formID, chance, data, entryCount, extra, form, record, size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #include "TESLevCharacter_271300.h"
@@ -77,7 +76,8 @@ bool TESLevCharacter::Load(TESFile* a_mod)
         case kLLCT:
         case kLVLO:
         case kCOED:
-            // guess: these belong to the leveled list, whose reader asks for the subrecord again.
+            // The reader of the leveled list, written out here as in the merged TESLevSpell::Load: it takes these three records
+            // and looks itself which one it has: the number of entries, one entry, or the owner data of the entry read last.
             switch (a_mod->GetCurrentSubRecordType()) {
             case kLLCT:
             {

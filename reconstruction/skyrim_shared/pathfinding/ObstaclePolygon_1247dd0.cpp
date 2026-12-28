@@ -5,7 +5,7 @@
 // 0x1247dd0 ObstaclePolygon_1247dd0::Function1247dd0
 // CI hash: 0x1247dd0 ?Function1247dd0@ObstaclePolygon_1247dd0@@QEAA_NAEBVNiPoint3@@0AEAM1@Z
 // Adapted bodies: none
-// ObstaclePolygon_1247dd0::Function1247dd0, kStandingStillSpeed, outside, result, crossings: GUESS(low)
+// kStandingStillSpeed, outside, crossings: GUESS(low)
 // Every other name comes from the included header and is labelled there.
 #include "ObstaclePolygon_1247dd0.h"
 
@@ -24,21 +24,21 @@ bool ObstaclePolygon_1247dd0::Function1247dd0(const NiPoint3& a_origin, const Ni
     if (a_velocity.x * a_velocity.x + a_velocity.y * a_velocity.y < kStandingStillSpeed * kStandingStillSpeed) {
         switch (kind) {
         case kOutline:
-            if (StartsInside(a_origin, a_enter, a_exit)) {
+            if (IsInside(a_origin)) {
+                SetInsideThroughout(a_enter, a_exit);
                 outside = false;
             }
             break;
         case kBorder:
             if (!IsLeftOfClosestEdge12471c0(this, a_origin)) {
-                a_enter = 0.0f;
-                a_exit = FLT_MAX;  // NOTE: original sets the end again, although it still has this value.
+                SetInsideThroughout(a_enter, a_exit);
                 outside = false;
             }
             break;
         }
     } else {
         Polygon_1247310::CheckRayResult result;
-        // NOTE: original sets both signs here, although CheckRay sets them itself.
+        // NOTE: original: gives both signs a start value, that of a way from outside: in at the first crossing, out at the last.
         result.bRetFirstIntersectionSign = true;
         result.bRetLastIntersectionSign = false;
         const std::uint32_t crossings = CheckRay(a_origin, a_origin + a_velocity, true, result);
@@ -58,15 +58,16 @@ bool ObstaclePolygon_1247dd0::Function1247dd0(const NiPoint3& a_origin, const Ni
         case kBorder:
             if (crossings != 0) {
                 if (result.bRetFirstIntersectionSign) {
+                    // It goes in at the first crossing and has no end inside.
                     a_exit = FLT_MAX;
                 } else {
+                    // It comes out at the first crossing, so the origin is inside already.
                     a_exit = a_enter;
                     a_enter = 0.0f;
                 }
                 outside = false;
             } else if (!IsLeftOfClosestEdge12471c0(this, a_origin)) {
-                a_enter = 0.0f;
-                a_exit = FLT_MAX;
+                SetInsideThroughout(a_enter, a_exit);
                 outside = false;
             }
             break;

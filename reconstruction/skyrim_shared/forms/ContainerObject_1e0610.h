@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and Fallout 4 PDB names through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing. The records were moved here from skyrim_shared/forms/TESContainer_1e0610.h, so that skyrim_shared/forms/TESObjectCONT_281550.h can use them too; their text is unchanged.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014eba0.cpp:30
