@@ -6,11 +6,11 @@
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
 // 0x5c4ed0 ScopedEffectFactory::Op5c4ed0
-// CI hash: 0x5c4ed0 ?Op5c4ed0@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
+// CI hash: 0x5c4ed0 ?Op5c4ed0@ScopedEffectFactory@@SAPEAUDerived_5c4ed0@@PEAX00@Z
 // 0x5c5620 ScopedEffectFactory::Op5c5620
 // CI hash: 0x5c5620 ?Op5c5620@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // 0x5c5b90 ScopedEffectFactory::Op5c5b90
-// CI hash: 0x5c5b90 ?Op5c5b90@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
+// CI hash: 0x5c5b90 ?Op5c5b90@ScopedEffectFactory@@SAPEAUDerived_5c5b90@@PEAX00@Z
 // 0x5c6520 ScopedEffectFactory::Op5c6520
 // CI hash: 0x5c6520 ?Op5c6520@ScopedEffectFactory@@SAPEAVActiveEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // 0x5c6d10 ScopedEffectFactory::Op5c6d10
@@ -29,10 +29,10 @@
 #include "ScopedEffectFactory.h"
 
 // Allocate 0x90-byte derived object under TLS memory context 0x5f.
-ActiveEffect* ScopedEffectFactory::Op5c4ed0(MagicTarget* a_target, MagicItem* a_spell, Effect* a_effect)
+Derived_5c4ed0* ScopedEffectFactory::Op5c4ed0(void* a, void* b, void* c)
 {
     ScopedCtx_147420 ctx(0x5fu);
-    return new CommandSummonedEffect(a_target, a_spell, a_effect);
+    return new Derived_5c4ed0(a, b, c);
 }
 
 // Allocate 0x98-byte derived object under TLS memory context 0x5f.
@@ -43,10 +43,10 @@ ActiveEffect* ScopedEffectFactory::Op5c5620(MagicTarget* a_target, MagicItem* a_
 }
 
 // Allocate 0x90-byte derived object under TLS memory context 0x5f.
-ActiveEffect* ScopedEffectFactory::Op5c5b90(MagicTarget* a_target, MagicItem* a_spell, Effect* a_effect)
+Derived_5c5b90* ScopedEffectFactory::Op5c5b90(void* a, void* b, void* c)
 {
     ScopedCtx_147420 ctx(0x5fu);
-    return new DisarmEffect(a_target, a_spell, a_effect);
+    return new Derived_5c5b90(a, b, c);
 }
 
 // Allocate 0x90-byte derived object under TLS memory context 0x5f.
