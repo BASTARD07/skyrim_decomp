@@ -1,13 +1,17 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: binary-analysis (pinned image listing; the class of the writer comes from the included unmapped/support/JsonWriter1300540.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PropertyMap_1328900, MgrA_1328900, MgrB_1328900, CtxInner_1328900, CtxOuter_1328900, RequestInfo_1328900, g_key0_1328900, g_key1_1328900, g_key2_1328900, g_key3_1328900, g_key4_1328900, g_key5_1328900, g_key6_1328900, g_key7_1328900, g_key8_1328900, GetVal0_1328900, GetMgrA_1328900, Format_1328900, IsEmpty_1328900, ToString_1328900, GetMgrB_1328900, GetInt_1328900, GetCtx_1328900, Function1328900: GUESS(low)
+// Add, GetId, GetSessionId, GetVal1, GetVal2, a_id, a_info, a_key, a_out, a_str, a_value, bufD9F0, id, mgrB, ptrD9D0, ptrD9E0, unk00, unk08, unk10, unk18, unk1A70, unk20, unkD9D8, unkD9E8: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct PropertyMap_1328900 {
+#include "JsonWriter1300540.h"
+
+// The JSON text that the entries are written to.
+struct PropertyMap_1328900 : JsonWriter1300540 {
     void Add(const char* a_key, const char* a_value);    // callee at 0x128ab20
     void Add(const char* a_key, std::uint32_t a_value);  // callee at 0x1327ae0
 };
