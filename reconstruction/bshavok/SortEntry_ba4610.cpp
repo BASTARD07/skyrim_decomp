@@ -7,7 +7,7 @@
 // hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through hkDefaultMemoryTracker_abde70.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_b_o2.cpp:1012 hkAlgorithm::quickSortRecursive (CC0-1.0)
 // Adapted bodies: hkAlgorithm::quickSortRecursive through hkDefaultMemoryTracker_abde70.h.
-#include "FreeFunction_ba4610.h"
+#include "SortEntry_ba4610.h"
 
 // Sorts the entries with the order the caller gives.
 template void hkAlgorithm::quickSortRecursive(SortEntry_ba4610*, std::int32_t, std::int32_t, EntryLess_ba4610);

@@ -5,7 +5,7 @@
 // 0x1187220 Record_1187220::operator=
 // CI hash: 0x1187220 ??4Record_1187220@@QEAAAEAU0@AEBU0@@Z
 // Adapted bodies: none.
-#include "FreeFunction_1187220.h"
+#include "Record_1187220.h"
 
 // Takes over every value of a_other.
 // NOTE: original copies valueD8 before valueC0.

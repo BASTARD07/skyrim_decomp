@@ -13,8 +13,8 @@ bnet::Url MakeCollectionListUrl1368a50(const CollectionListParams1368a50& a_para
     AddCollectionIds(url, a_params.collectionIds);
     AppendOptionalText(url, g_name1af8240, a_params.authorName);
     AppendOptionalText(url, g_name1aed630, a_params.authorId);
-    // The category names, written as AppendCategories writes them.
     if (a_params.categories.count) {
+        // The category names, written as AppendCategories writes them.
         AppendArray(url, g_name1ae0c78, a_params.categories, [](QueryArray1406210& a_array, const Category135f330& a_category) {
             a_array.AddText(a_category.name, g_separator1b0fde6);
         });

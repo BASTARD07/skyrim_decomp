@@ -32,6 +32,7 @@ static_assert(offsetof(CollectionListParams1368a50, categories) == 0x450, "Colle
 // Adds the ids of the collections to the query.
 inline void AddCollectionIds(bnet::Url& a_url, const RangeList<const char*, 4>& a_ids)
 {
+    // The ids go in as one array when there are any.
     AppendList(a_url, g_name1af83e8, a_ids, [](QueryArray1406210& a_array, const char* a_id) {
         a_array.AddString(a_id);
     });

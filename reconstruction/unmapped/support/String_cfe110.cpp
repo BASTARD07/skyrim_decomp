@@ -4,6 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xcfe110 Scaleform::String_cfe110::AssignString
 // CI hash: 0xcfe110 ?AssignString@String_cfe110@Scaleform@@QEAAXPEBD_K@Z
+// 0xcfe010 Scaleform::String_cfe110::AssignString
+// CI hash: 0xcfe010 ?AssignString@String_cfe110@Scaleform@@QEAAXAEBVInitStruct@12@_K@Z
+// The second form (0xcfe010) takes its bytes from an initialiser: the body of the first, the call of the initialiser from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_4_o2.cpp:499
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -13,12 +16,38 @@
 
 namespace Scaleform
 {
+// Allocates a new string DataDesc of size bytes (or retains the shared empty string descriptor).
+inline String_cfe110::DataDesc* String_cfe110::AllocData(MemoryHeap_cfe110* pheap, UPInt size, UPInt lengthIsSize)
+{
+    DataDesc* pdesc;
+    if (size == 0)
+    {
+        g_emptyStringData_cfe110.AddRef();
+        return &g_emptyStringData_cfe110;
+    }
+    pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+    pdesc->GetChars()[size] = 0;
+    pdesc->RefCount = 1;
+    pdesc->Size = size | lengthIsSize;
+    return pdesc;
+}
+
 // Replaces this string's buffer with a newly allocated copy of putf8str[0..size).
 void String_cfe110::AssignString(const char* putf8str, UPInt size)
 {
     DataDesc* poldData = GetData();
     DataDesc* pnewData = AllocData(GetHeap(), size, 0);
     memcpy(pnewData->GetChars(), putf8str, size);
+    SetData(pnewData);
+    poldData->Release();
+}
+
+// Replaces this string's buffer with a new one of size bytes that src fills.
+void String_cfe110::AssignString(const InitStruct& src, UPInt size)
+{
+    DataDesc* poldData = GetData();
+    DataDesc* pnewData = AllocData(GetHeap(), size, 0);
+    src.InitString(pnewData->GetChars(), size);
     SetData(pnewData);
     poldData->Release();
 }

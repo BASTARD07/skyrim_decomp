@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; declarations through FreeFunction_138d3c0.h).
 // Code origin: original reconstruction from the pinned image listing; a form of the job in FreeFunction_138d3c0.h with one more value.
 // SPDX-License-Identifier: CC0-1.0
 // OptionalNumber_138d550, value00, active08, a_value, Job_138d550, Function138d550, a_number: GUESS(low)
@@ -10,6 +10,7 @@
 
 #include "FreeFunction_138d3c0.h"
 
+#include <cstddef>
 #include <utility>
 
 // A number that may be absent.
