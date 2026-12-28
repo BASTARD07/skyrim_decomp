@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none written here; the included header names its own.
 // TESObjectREFR, BSHandleRefObject, DecRefCount: from bscore/BSPointerHandleManagerInterface.h, labelled there
-// NiPointer, DecRefCount: from gamebryo/nimain/NiPointer.h, labelled there
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // HeldReference174b300, object: GUESS(low); a counted reference, named after the first function that releases one
 // g_reference31e0778, g_player3230778, g_reference3255c68: GUESS(low); named after their addresses
 // g_reference3244c88: GUESS(low); the name under which another unit of unmapped/static declares this data
