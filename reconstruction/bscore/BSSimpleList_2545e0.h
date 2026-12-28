@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the merged bscore/BSSimpleList_254e90.h).
+// Source exposure: mixed (the pinned image listing; the merged bscore/BSSimpleList_254e90.h; F4 sibling, found by a similarity scan only).
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 resembles BSSimpleList::RemoveHead (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
