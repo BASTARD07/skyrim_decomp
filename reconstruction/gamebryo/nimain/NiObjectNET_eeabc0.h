@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObjectNET, NiObjectNET::~NiObjectNET, NiObject, NiRefObject, NiPointer, BSFixedString, NiTimeController, NiExtraData, extraDataSize, maxSize, extra, controllers, name, DeleteExtraData, BSFixedString::~BSFixedString, LockForWrite, UnlockForWrite, ms_totalObjects, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, BSWriteLockGuard, g_lock331c618, FreeExtraDataArray: GUESS(low) STANDIN; unit-local views of the lock and extra-data release helper
-// unk00, unk04, _refCount, pad0C: GUESS(low); storage between the base members and the vtable slots
+// NiObjectNET, NiObjectNET::~NiObjectNET, NiObject, NiRefObject, NiPointer, BSFixedString, NiTimeController, NiExtraData, extraDataSize, maxSize, extra, controllers, name, DeleteExtraData, BSFixedString::~BSFixedString, BSWriteLockGuard, LockForWrite, UnlockForWrite, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock, g_lock331c618, FreeExtraDataArray: GUESS(low) STANDIN; unit-local views of the lock and extra-data release helper
+// ms_totalObjects, unk0C: GUESS(low); storage between the base members and the vtable slots
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nismartpointer.h:7 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nismartpointer.h:11 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -15,7 +15,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-// BSReadWriteLock, BSWriteLockGuard, g_lock331c618: GUESS(low) STANDIN; the lock and its guard as the shared bscore header shapes them
+// BSReadWriteLock, g_lock331c618: GUESS(low) STANDIN; the lock and its guard as the shared bscore header shapes them
 class BSReadWriteLock
 {
 public:

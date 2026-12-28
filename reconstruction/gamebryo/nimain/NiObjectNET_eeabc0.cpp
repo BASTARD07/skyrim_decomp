@@ -13,7 +13,6 @@ inline NiRefObject::~NiRefObject()
 }
 
 inline NiObject::~NiObject() = default;
-inline NiTimeController::~NiTimeController() = default;
 
 // Drops the extra data entries under the write lock, then releases the pointer array.
 NiObjectNET::~NiObjectNET()
