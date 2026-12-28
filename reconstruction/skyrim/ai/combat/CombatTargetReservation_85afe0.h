@@ -2,12 +2,15 @@
 // Code origin: adapted from the cited sibling; layout, names and calls corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_4_f2.cpp:108
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_4_f2.cpp:270 (the members of CombatTargetLocation and CombatTargetArc; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_2_f5_mbsscraparray-bstarray-nipoint2-nipoint3copy-nipoint3ops-nipoint3.cpp:201 resembles CombatTargetLocationAngle::AngularDistance (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: CombatTargetLocationAngle::AngularDistance, from the cited block (CC0-1.0), which leaves the absolute value to the caller; operator==, from the merged skyrim/ai/combat/CombatGroup_821930.h
-// CombatTargetReservation, CanReserveTarget, uiTargetID, ArcArray, CombatTargetLocationAngle, AngularDistance, fAngle, fWidth, fStart, fEnd, CombatArcReservation, angle, actor, CombatTargetArc, reservation, CombatArcArray, difference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatTargetReservation, CanReserveTarget, uiTargetID, ArcArray, CombatTargetLocationAngle, AngularDistance, fAngle, fWidth, fStart, fEnd, hOwner, Angle, LocationOffset, CombatTargetArc, pTargetLocation, CombatArcArray, difference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatTargetLocation, CombatObject: EXE_RTTI; as in the merged skyrim/ai/combat/CombatCoverSearchResult_816570.h, CombatObject a partial view without the slots past the destructor
 // CopyTo: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // ReleaseArc, kPi, kTwoPi, a_actor, a_angle, a_direction, a_arcs, a_index, a_to, a_lhs, a_rhs: GUESS(low)
 // BSTArray, BSScrapArray: from bscore/BSScrapArray.h, labelled there
+// NiRefObject, NiPoint3: from gamebryo/nimain/NiObject.h and generated/crashlogger_pdb/types/NiPoint3.h, labelled there
 // BSPointerHandle, _handle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 #pragma once
 
@@ -16,6 +19,8 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
+#include "gamebryo/nimain/NiObject.h"
+#include "generated/crashlogger_pdb/types/NiPoint3.h"
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
 class Actor;
@@ -63,19 +68,30 @@ public:
 };
 static_assert(sizeof(CombatTargetLocationAngle) == 0x10, "CombatTargetLocationAngle size");
 
-// The span that one attacker has taken.
-struct CombatArcReservation
+// The base of the combat objects; its slots past the destructor are not declared here.
+class CombatObject : public NiRefObject
 {
-    CombatTargetLocationAngle angle;  // 00
-    BSPointerHandle<Actor>    actor;  // 10
 };
-static_assert(offsetof(CombatArcReservation, actor) == 0x10, "CombatArcReservation::actor offset");
+static_assert(sizeof(CombatObject) == 0x10, "CombatObject size");
 
-// One piece of the circle around the target: taken when it has a reservation, else free.
+// The place around a target that one attacker has taken.
+class CombatTargetLocation : public CombatObject
+{
+public:
+    BSPointerHandle<Actor>    hOwner;          // 10; the attacker
+    std::uint32_t             uiTargetID;      // 14
+    CombatTargetLocationAngle Angle;           // 18
+    NiPoint3                  LocationOffset;  // 28
+};
+static_assert(offsetof(CombatTargetLocation, hOwner) == 0x10, "CombatTargetLocation::hOwner offset");
+static_assert(offsetof(CombatTargetLocation, Angle) == 0x18, "CombatTargetLocation::Angle offset");
+static_assert(sizeof(CombatTargetLocation) == 0x38, "CombatTargetLocation size");
+
+// One piece of the circle around the target: taken when it has a location, else free.
 class CombatTargetArc : public CombatTargetLocationAngle
 {
 public:
-    CombatArcReservation* reservation;  // 10
+    CombatTargetLocation* pTargetLocation;  // 10
 };
 static_assert(sizeof(CombatTargetArc) == 0x18, "CombatTargetArc size");
 

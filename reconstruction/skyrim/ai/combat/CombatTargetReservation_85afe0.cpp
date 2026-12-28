@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141090000_4_f2.cpp:108
 // 0x85afe0 CombatTargetReservation::CanReserveTarget
 // Adapted bodies: CombatTargetReservation::CanReserveTarget, with ReleaseActor split off, from the cited block (CC0-1.0)
-// CanReserveTarget, canReserve, reservation, arc, i, direction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CanReserveTarget, canReserve, location, arc, i, direction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReleaseActor, a_actor, a_angle, a_arcs, arcs: GUESS(low)
 #include "CombatTargetReservation_85afe0.h"
 
@@ -13,8 +13,8 @@
 static inline void ReleaseActor(BSScrapArray<CombatTargetArc>& a_arcs, BSPointerHandle<Actor> a_actor)
 {
     for (std::uint32_t i = 0; i < a_arcs.size(); ++i) {
-        const CombatArcReservation* const reservation = a_arcs[i].reservation;
-        if (reservation && reservation->actor == a_actor) {
+        const CombatTargetLocation* const location = a_arcs[i].pTargetLocation;
+        if (location && location->hOwner == a_actor) {
             ReleaseArc(a_arcs, i);
             break;
         }
@@ -35,7 +35,7 @@ bool CombatTargetReservation::CanReserveTarget(BSPointerHandle<Actor> a_actor, c
         for (std::uint32_t i = 0; i < arcs.size(); ++i) {
             const CombatTargetArc& arc = arcs[i];
             float                  direction;  // the room is the same on both sides, so only the distance counts
-            if (!arc.reservation && arc.fWidth - 2.0f * arc.AngularDistance(a_angle.fAngle, direction) > a_angle.fWidth) {
+            if (!arc.pTargetLocation && arc.fWidth - 2.0f * arc.AngularDistance(a_angle.fAngle, direction) > a_angle.fWidth) {
                 canReserve = true;
                 break;
             }
