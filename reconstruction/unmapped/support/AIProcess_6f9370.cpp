@@ -224,14 +224,14 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk2C4);
         buffer->Load(high->unk2C8);
         buffer->Load(high->unk44F);
-        // NOTE: original reads unk44E three times; the last value stays.
+        // The save holds this flag in three places. Each one has to be taken out of the buffer; the last one counts.
         buffer->Load(high->unk44E);
         buffer->Load(high->unk2CC);
         buffer->Load(high->voiceTimer);
         buffer->Load(high->unk44E);
         buffer->Load(high->unk44E);
         buffer->Load(high->unk3D0);
-        // NOTE: original keeps only the remainder of the saved value.
+        // The value stays within 0 to 11; a higher one in the save wraps around.
         high->unk3D0 %= 12;
         buffer->Load(high->takeBackTimer);
         buffer->Load(high->unk450);
@@ -248,17 +248,14 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         buffer->Load(high->unk466);
         buffer->Load(high->unk465);
         buffer->Load(high->clearTalkToListTimer);
-        // NOTE: original reads this value of the save and does not use it; the same holds for unusedHandle and unused2.
-        bool unused;
-        buffer->Load(unused);
+        buffer->Skip<bool>();
         bool hadLipSynch = false;
         buffer->Load(hadLipSynch);
         if (IsLipSynching() || hadLipSynch) {
             ClearLipAnim(nullptr);
         }
         buffer->LoadHandle(high->greetActor);
-        ObjectRefHandle unusedHandle;
-        buffer->LoadHandle(unusedHandle);
+        buffer->SkipHandle();
         LoadForm(buffer, high->fadeTrigger);
         buffer->LoadHandle(high->lastTarget);
         buffer->LoadHandle(high->unk36C);
@@ -293,8 +290,7 @@ void AIProcess::LoadGame(Actor& actor, BGSLoadFormBuffer* buffer)
         }
         gBGSSaveLoadGame->Function617dd0(1, buffer, false);
         buffer->Load(high->isDualCasting);
-        bool unused2;
-        buffer->Load(unused2);
+        buffer->Skip<bool>();
         std::uint32_t greetingCount = buffer->LoadVariableSizedValue();
         high->queueofGreetings.SetSize(greetingCount);
         for (std::uint32_t i = 0; i < greetingCount; ++i) {
