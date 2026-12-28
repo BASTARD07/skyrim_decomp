@@ -5,8 +5,8 @@
 // Invoke, FindRegisteredMethod, CallMethodFormatted, returnValues, registeredMethods, unk000, unk060, unk24B0: GUESS(low); CallMethodFormatted as in GFxMovieRoot_d51eb0.h
 // GFxMovieRoot_d00200::timeline: CRASHLOGGER_PDB(59818@2026.10.24)
 // RegisteredMethodd00200, Sprited00200, GetEnvironment, CallInSprite: GUESS(low) STANDIN; CallInSprite as in GFxSprite_d62fb0.h
-// ReturnValuesd00200, StringArrayd00200, ResetReturnValues, TakeReturnValue, Resize, data, size, capacity, defaultValue, strings, count, unk00: GUESS(low) STANDIN
-// a_method, a_format, a_name, a_target, a_result, a_arguments, a_sprite, a_newSize, index, Max, a_first, a_second: GUESS(low)
+// ReturnValuesd00200, StringArrayd00200, ResetReturnValues, TakeReturnValue, Resize, ResizeForCount, data, size, capacity, defaultValue, strings, count, unk00: GUESS(low) STANDIN
+// a_method, a_format, a_name, a_target, a_result, a_arguments, a_sprite, a_newSize, a_count, index, Max, a_first, a_second: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B: GUESS(low)
 // Environmentd85f20, Stringd85f20, GASValuecf69d0: from Environmentd85f20.h and the header it includes, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/speedtree/treeengine_ob1_variant.cpp:1728 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -72,6 +72,9 @@ struct StringArrayd00200
 {
     void Resize(std::size_t a_newSize);  // callee at 0xd007c0, compared as Functiond007c0
 
+    // Makes the array as long as a_count asks for, and at least one place long.
+    void ResizeForCount(std::uint32_t a_count) { Resize(Max<std::uint32_t>(a_count, 1)); }
+
     Stringd85f20* data;          // 00
     std::size_t   size;          // 08
     std::size_t   capacity;      // 10
@@ -106,8 +109,7 @@ public:
     {
         const std::uint32_t index = returnValues->count++;
         if (returnValues->strings.size < returnValues->count) {
-            // NOTE: the original keeps a lower bound of one, although the count is never zero here.
-            returnValues->strings.Resize(Max<std::uint32_t>(returnValues->count, 1));
+            returnValues->strings.ResizeForCount(returnValues->count);
         }
         return index;
     }

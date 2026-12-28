@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TES_1a2050: STANDIN GUESS(low); the class TES of the included header with one more function
 // IsInLoadedArea, IsInLoadedRange, RoundDown, GetCellCoordinate, kCellShift, a_position, a_cell, a_first, a_value, whole: GUESS(low)
-// g_one1b5be28: GUESS(low); a shared constant that merged units call by other names
+// unknownLocationConstant1b5be28: GUESS(low); the name already used in bsscript/ConsoleFunctions_3709c0.h
 // TES, g_gridsToLoad2079eb0: from bsmain/TES_1a2520.h, labelled there; NiPoint3: from gamebryo/nimain/NiPoint3_675110.h, labelled there
 // Adapted bodies: none
 #pragma once
@@ -13,14 +13,14 @@
 #include "bsmain/TES_1a2520.h"
 #include "gamebryo/nimain/NiPoint3_675110.h"
 
-extern const float g_one1b5be28;  // rva: 0x1b5be28, the number one
+extern const float unknownLocationConstant1b5be28;  // rva: 0x1b5be28, the number one
 
 // The next whole number that is not above the value.
 inline float RoundDown(float a_value)
 {
     float whole = static_cast<float>(static_cast<std::int32_t>(a_value));
     if (a_value - whole < 0.0f) {
-        whole -= g_one1b5be28;
+        whole -= unknownLocationConstant1b5be28;
     }
     return whole;
 }
