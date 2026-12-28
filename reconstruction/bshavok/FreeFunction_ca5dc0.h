@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SimdVec4ca5dc0, SimdQuatca5dc0, MulQuatsInvBatchca5dc0, g_signMask1864da0: GUESS(low) STANDIN
-// m_quad, m_vec, SetAdd, SetSub, SetMul, SetXor, SetAddMul, SetSubMul: GUESS(low) STANDIN
+// m_quad, m_vec, SetMul, SetXor, SetAddMul, SetSubMul: GUESS(low) STANDIN
 // a_dst, a_a, a_b, a_count, a_left, a_right, a_value, a_mask, a_base, a_factorA, a_factorB: GUESS(low)
 #pragma once
 
@@ -14,20 +14,6 @@ struct SimdVec4ca5dc0
 {
     __m128 m_quad;
 
-    // Hot packed float addition inlined into four-wide inverse quaternion multiplication.
-    __forceinline void SetAdd(const SimdVec4ca5dc0& a_left, const SimdVec4ca5dc0& a_right)
-    {
-        // four-wide packed float addition
-        m_quad = _mm_add_ps(a_left.m_quad, a_right.m_quad);
-    }
-
-    // Hot packed float subtraction inlined into four-wide inverse quaternion multiplication.
-    __forceinline void SetSub(const SimdVec4ca5dc0& a_left, const SimdVec4ca5dc0& a_right)
-    {
-        // four-wide packed float subtraction
-        m_quad = _mm_sub_ps(a_left.m_quad, a_right.m_quad);
-    }
-
     // Hot packed float multiplication inlined into four-wide inverse quaternion multiplication.
     __forceinline void SetMul(const SimdVec4ca5dc0& a_left, const SimdVec4ca5dc0& a_right)
     {
@@ -36,7 +22,7 @@ struct SimdVec4ca5dc0
     }
 
     // Hot packed float bitwise XOR inlined for sign negation.
-    __forceinline void SetXor(const SimdVec4ca5dc0& a_value, __m128 a_mask)
+    __forceinline void SetXor(const SimdVec4ca5dc0& a_value, const __m128& a_mask)
     {
         // four-wide packed float bitwise XOR
         m_quad = _mm_xor_ps(a_value.m_quad, a_mask);

@@ -55,7 +55,7 @@ namespace
     };
 
     // Hot four-quaternion multiplication helper inlined into the batch loop.
-    inline void MulFourQuats(
+    __forceinline void MulFourQuats(
         SimdQuatca5770& a_o0,
         SimdQuatca5770& a_o1,
         SimdQuatca5770& a_o2,

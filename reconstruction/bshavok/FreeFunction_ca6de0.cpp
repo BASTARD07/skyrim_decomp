@@ -5,7 +5,7 @@
 // 0xca6de0 InvTransformPointsBatchca6de0
 // CI hash: 0xca6de0 ?InvTransformPointsBatchca6de0@@YAXPEAUSimdVec4ca6de0@@PEBUQsTransformca6de0@@PEBU1@H@Z
 // Adapted bodies: none.
-// FourTransposedVecs, InvRotateFourVectors, InvTransformFourPoints, kNegQuarter: GUESS(low)
+// FourTransposedVecs, SetRotatedDir, InvTransformFourPoints, kNegQuarter: GUESS(low)
 #include "FreeFunction_ca6de0.h"
 
 static const __m128 kNegQuarter = { -0.25f, -0.25f, -0.25f, -0.25f };
@@ -54,90 +54,68 @@ namespace
             a_v2.m_quad = r2;
             a_v3.m_quad = r3;
         }
+        // Hot four-wide quaternion vector rotation helper inlined into inverse point transformation.
+        __forceinline void SetRotatedDir(const FourTransposedVecs& a_q, const FourTransposedVecs& a_v)
+        {
+            SimdVec4ca6de0 negQ;
+            negQ.m_quad = kNegQuarter;
+
+            SimdVec4ca6de0 qx2;
+            SimdVec4ca6de0 qy2;
+            SimdVec4ca6de0 qz2;
+            qx2.SetAddMul(negQ, a_q.m_lanes[0], a_q.m_lanes[0]);
+            qy2.SetAddMul(negQ, a_q.m_lanes[1], a_q.m_lanes[1]);
+            qz2.SetAddMul(negQ, a_q.m_lanes[2], a_q.m_lanes[2]);
+
+            SimdVec4ca6de0 vxq;
+            SimdVec4ca6de0 vyq;
+            SimdVec4ca6de0 vzq;
+            vxq.SetMul(a_v.m_lanes[0], a_q.m_lanes[0]);
+            vyq.SetMul(a_v.m_lanes[1], a_q.m_lanes[1]);
+            vzq.SetMul(a_v.m_lanes[2], a_q.m_lanes[2]);
+
+            SimdVec4ca6de0 cx;
+            SimdVec4ca6de0 cy;
+            SimdVec4ca6de0 cz;
+            cx.SetMul(a_v.m_lanes[2], a_q.m_lanes[1]);
+            cx.SetSubMul(cx, a_v.m_lanes[1], a_q.m_lanes[2]);
+            cy.SetMul(a_v.m_lanes[0], a_q.m_lanes[2]);
+            cy.SetSubMul(cy, a_v.m_lanes[2], a_q.m_lanes[0]);
+            cz.SetMul(a_v.m_lanes[1], a_q.m_lanes[0]);
+            cz.SetSubMul(cz, a_v.m_lanes[0], a_q.m_lanes[1]);
+
+            SimdVec4ca6de0 sYZ;
+            SimdVec4ca6de0 sXZ;
+            SimdVec4ca6de0 sXY;
+            sYZ.SetAdd(vzq, vyq);
+            sXZ.SetAdd(vzq, vxq);
+            sXY.SetAdd(vyq, vxq);
+
+            SimdVec4ca6de0 qYZ;
+            SimdVec4ca6de0 qXZ;
+            SimdVec4ca6de0 qXY;
+            qYZ.SetAdd(qy2, qz2);
+            qXZ.SetAdd(qx2, qz2);
+            qXY.SetAdd(qx2, qy2);
+
+            m_lanes[0].SetMul(cx, a_q.m_lanes[3]);
+            m_lanes[0].SetAddMul(m_lanes[0], sYZ, a_q.m_lanes[0]);
+            m_lanes[0].SetSubMul(m_lanes[0], qYZ, a_v.m_lanes[0]);
+            m_lanes[0].SetAdd(m_lanes[0], m_lanes[0]);
+
+            m_lanes[1].SetMul(cy, a_q.m_lanes[3]);
+            m_lanes[1].SetAddMul(m_lanes[1], sXZ, a_q.m_lanes[1]);
+            m_lanes[1].SetSubMul(m_lanes[1], qXZ, a_v.m_lanes[1]);
+            m_lanes[1].SetAdd(m_lanes[1], m_lanes[1]);
+
+            m_lanes[2].SetMul(cz, a_q.m_lanes[3]);
+            m_lanes[2].SetAddMul(m_lanes[2], sXY, a_q.m_lanes[2]);
+            m_lanes[2].SetSubMul(m_lanes[2], qXY, a_v.m_lanes[2]);
+            m_lanes[2].SetAdd(m_lanes[2], m_lanes[2]);
+
+            m_lanes[3] = a_v.m_lanes[3];
+        }
     };
-
-    // Hot four-wide inverse quaternion vector rotation helper inlined into inverse point transformation.
-    __forceinline void InvRotateFourVectors(
-        const SimdQuatca6de0& a_q0,
-        const SimdQuatca6de0& a_q1,
-        const SimdQuatca6de0& a_q2,
-        const SimdQuatca6de0& a_q3,
-        const SimdVec4ca6de0& a_v0,
-        const SimdVec4ca6de0& a_v1,
-        const SimdVec4ca6de0& a_v2,
-        const SimdVec4ca6de0& a_v3,
-        SimdVec4ca6de0& a_o0,
-        SimdVec4ca6de0& a_o1,
-        SimdVec4ca6de0& a_o2,
-        SimdVec4ca6de0& a_o3)
-    {
-        FourTransposedVecs q;
-        FourTransposedVecs v;
-        q.Set(a_q0.m_vec, a_q1.m_vec, a_q2.m_vec, a_q3.m_vec);
-        // negate real W lane to apply inverse quaternion rotation
-        q.m_lanes[3].SetXor(q.m_lanes[3], g_signMask1864da0);
-        v.Set(a_v0, a_v1, a_v2, a_v3);
-
-        SimdVec4ca6de0 negQ;
-        negQ.m_quad = kNegQuarter;
-
-        SimdVec4ca6de0 qx2;
-        SimdVec4ca6de0 qy2;
-        SimdVec4ca6de0 qz2;
-        qx2.SetAddMul(negQ, q.m_lanes[0], q.m_lanes[0]);
-        qy2.SetAddMul(negQ, q.m_lanes[1], q.m_lanes[1]);
-        qz2.SetAddMul(negQ, q.m_lanes[2], q.m_lanes[2]);
-
-        SimdVec4ca6de0 vxq;
-        SimdVec4ca6de0 vyq;
-        SimdVec4ca6de0 vzq;
-        vxq.SetMul(v.m_lanes[0], q.m_lanes[0]);
-        vyq.SetMul(v.m_lanes[1], q.m_lanes[1]);
-        vzq.SetMul(v.m_lanes[2], q.m_lanes[2]);
-
-        SimdVec4ca6de0 cx;
-        SimdVec4ca6de0 cy;
-        SimdVec4ca6de0 cz;
-        cx.SetMul(v.m_lanes[2], q.m_lanes[1]);
-        cx.SetSubMul(cx, v.m_lanes[1], q.m_lanes[2]);
-        cy.SetMul(v.m_lanes[0], q.m_lanes[2]);
-        cy.SetSubMul(cy, v.m_lanes[2], q.m_lanes[0]);
-        cz.SetMul(v.m_lanes[1], q.m_lanes[0]);
-        cz.SetSubMul(cz, v.m_lanes[0], q.m_lanes[1]);
-
-        SimdVec4ca6de0 sYZ;
-        SimdVec4ca6de0 sXZ;
-        SimdVec4ca6de0 sXY;
-        sYZ.SetAdd(vzq, vyq);
-        sXZ.SetAdd(vzq, vxq);
-        sXY.SetAdd(vyq, vxq);
-
-        SimdVec4ca6de0 qYZ;
-        SimdVec4ca6de0 qXZ;
-        SimdVec4ca6de0 qXY;
-        qYZ.SetAdd(qy2, qz2);
-        qXZ.SetAdd(qx2, qz2);
-        qXY.SetAdd(qx2, qy2);
-
-        FourTransposedVecs out;
-        out.m_lanes[0].SetMul(cx, q.m_lanes[3]);
-        out.m_lanes[0].SetAddMul(out.m_lanes[0], sYZ, q.m_lanes[0]);
-        out.m_lanes[0].SetSubMul(out.m_lanes[0], qYZ, v.m_lanes[0]);
-        out.m_lanes[0].SetAdd(out.m_lanes[0], out.m_lanes[0]);
-
-        out.m_lanes[1].SetMul(cy, q.m_lanes[3]);
-        out.m_lanes[1].SetAddMul(out.m_lanes[1], sXZ, q.m_lanes[1]);
-        out.m_lanes[1].SetSubMul(out.m_lanes[1], qXZ, v.m_lanes[1]);
-        out.m_lanes[1].SetAdd(out.m_lanes[1], out.m_lanes[1]);
-
-        out.m_lanes[2].SetMul(cz, q.m_lanes[3]);
-        out.m_lanes[2].SetAddMul(out.m_lanes[2], sXY, q.m_lanes[2]);
-        out.m_lanes[2].SetSubMul(out.m_lanes[2], qXY, v.m_lanes[2]);
-        out.m_lanes[2].SetAdd(out.m_lanes[2], out.m_lanes[2]);
-
-        out.m_lanes[3] = v.m_lanes[3];
-        out.Extract(a_o0, a_o1, a_o2, a_o3);
-    }
 
     // Hot four-point inverse transform helper inlined into the batch loop.
     __forceinline void InvTransformFourPoints(
@@ -163,14 +141,21 @@ namespace
         d2.SetSub(a_v2, a_t2.translation);
         d3.SetSub(a_v3, a_t3.translation);
 
+        FourTransposedVecs q;
+        FourTransposedVecs v;
+        q.Set(a_t0.rotation.m_vec, a_t1.rotation.m_vec, a_t2.rotation.m_vec, a_t3.rotation.m_vec);
+        // negate real W lane to apply inverse quaternion rotation
+        q.m_lanes[3].SetXor(q.m_lanes[3], g_signMask1864da0);
+        v.Set(d0, d1, d2, d3);
+
+        FourTransposedVecs out;
+        out.SetRotatedDir(q, v);
+
         SimdVec4ca6de0 rot0;
         SimdVec4ca6de0 rot1;
         SimdVec4ca6de0 rot2;
         SimdVec4ca6de0 rot3;
-        InvRotateFourVectors(
-            a_t0.rotation, a_t1.rotation, a_t2.rotation, a_t3.rotation,
-            d0, d1, d2, d3,
-            rot0, rot1, rot2, rot3);
+        out.Extract(rot0, rot1, rot2, rot3);
 
         SimdVec4ca6de0 r0;
         SimdVec4ca6de0 r1;
@@ -198,7 +183,7 @@ void InvTransformPointsBatchca6de0(
     const int numQuads = (a_count + 3) / 4;
     for (int i = 0; i < numQuads; ++i, a_dst += 4, a_t += 4, a_v += 4) {
         InvTransformFourPoints(
-            (*a_t), a_t[1], a_t[2], a_t[3],
+            a_t[0], a_t[1], a_t[2], a_t[3],
             a_v[0], a_v[1], a_v[2], a_v[3],
             a_dst[0], a_dst[1], a_dst[2], a_dst[3]);
     }

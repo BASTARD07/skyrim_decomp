@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SimdVec4ca6b40, SimdQuatca6b40, QsTransformca6b40, TransformPointsBatchca6b40: GUESS(low) STANDIN
-// m_quad, m_vec, translation, rotation, scale, SetAdd, SetSub, SetMul, SetAddMul, SetSubMul: GUESS(low) STANDIN
+// m_quad, m_vec, translation, rotation, scale, SetAdd, SetMul, SetAddMul, SetSubMul: GUESS(low) STANDIN
 // a_dst, a_t, a_v, a_count, a_left, a_right, a_base, a_factorA, a_factorB: GUESS(low)
 #pragma once
 
@@ -17,13 +17,6 @@ struct SimdVec4ca6b40
     {
         // four-wide packed float addition
         m_quad = _mm_add_ps(a_left.m_quad, a_right.m_quad);
-    }
-
-    // Hot packed float subtraction inlined into four-wide point transformation.
-    __forceinline void SetSub(const SimdVec4ca6b40& a_left, const SimdVec4ca6b40& a_right)
-    {
-        // four-wide packed float subtraction
-        m_quad = _mm_sub_ps(a_left.m_quad, a_right.m_quad);
     }
 
     // Hot packed float multiplication inlined into four-wide point transformation.

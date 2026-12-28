@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SimdVec4ca68c0, SimdQuatca68c0, InvRotateVectorsByQuatsBatchca68c0, g_signMask1864da0: GUESS(low) STANDIN
-// m_quad, m_vec, SetAdd, SetSub, SetMul, SetXor, SetAddMul, SetSubMul: GUESS(low) STANDIN
+// m_quad, m_vec, SetAdd, SetMul, SetXor, SetAddMul, SetSubMul: GUESS(low) STANDIN
 // a_dst, a_q, a_v, a_count, a_left, a_right, a_value, a_mask, a_base, a_factorA, a_factorB: GUESS(low)
 #pragma once
 
@@ -19,13 +19,6 @@ struct SimdVec4ca68c0
     {
         // four-wide packed float addition
         m_quad = _mm_add_ps(a_left.m_quad, a_right.m_quad);
-    }
-
-    // Hot packed float subtraction inlined into four-wide inverse quaternion vector rotation.
-    __forceinline void SetSub(const SimdVec4ca68c0& a_left, const SimdVec4ca68c0& a_right)
-    {
-        // four-wide packed float subtraction
-        m_quad = _mm_sub_ps(a_left.m_quad, a_right.m_quad);
     }
 
     // Hot packed float multiplication inlined into four-wide inverse quaternion vector rotation.
