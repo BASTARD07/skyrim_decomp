@@ -5,7 +5,7 @@
 // 0x123b640 BSPathSmootherPOVSearch::Function123b640
 // CI hash: 0x123b640 ?Function123b640@BSPathSmootherPOVSearch@@QEAA_NXZ
 // Adapted bodies: none
-// BSPathSmootherPOVSearch::Function123b640, kRoundObstacle, kPassageMargin, kObstacleMargin, SqrDistance, a_left, a_right, way, blocked, passage, sqrPassage, first, second, obstacles, covered, obstacle, reach, sqrReach: GUESS(low)
+// BSPathSmootherPOVSearch::Function123b640, kRoundObstacle, kPassageMargin, kObstacleMargin, SqrDistance, a_left, a_right, way, blocked, passage, sqrPassage, first, second, obstacles, covered, obstacle, reach, sqrReach, i, j: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #include "BSPathSmootherPOVSearch_123b640.h"
 
