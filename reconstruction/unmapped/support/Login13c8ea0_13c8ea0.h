@@ -5,7 +5,7 @@
 // Login13c8ea0, Login1431f40, Params1321750, AuthCallback, CallbackQueues, ClientBase08, bnet, HandleReply_1434090: from unmapped/support/FreeFunction_1321020.h, labelled there
 // Optional1301920, GetSessionValue1305380: GUESS(low); from unmapped/support/Optional1301920.h and unmapped/support/LoginRequest1437000.h, labelled there
 // Session, LoginReplyHandler, MakeLoginReply, MakeLoginRequest, MakeRequestJob_13e55a0: from unmapped/support/RequestJob1446840.h, labelled there
-// Function1305850: declared through unmapped/support/RequestJob1446840.h, labelled there
+// Function1305850: GUESS(low); declared through unmapped/support/RequestJob1446840.h
 // Adapted bodies: none.
 #pragma once
 
