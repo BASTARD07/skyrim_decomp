@@ -19,7 +19,7 @@ public:
     // guess: the default allocator stands in for the original one, which uses the shared allocation functions.
     std::vector<Item1347620*> heap;  // 00
     std::size_t count;            // 18
-    // Room for four elements. OBSERVED: the function that adds them (0x1345fd0) moves them to the heap when four are there.
+    // Room for four elements: the function that adds them (0x1345fd0) moves them to the heap when four are there.
     Item1347620* local[4];  // 20
 };
 static_assert(offsetof(FixedVector1347620, count) == 0x18, "FixedVector1347620::count offset");
