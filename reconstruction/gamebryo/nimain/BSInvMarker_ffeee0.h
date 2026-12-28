@@ -9,7 +9,7 @@
 #include "BSInvMarker_ffeb50.h"
 
 // Writes the three rotations and then the zoom.
-// NOTE: this is 0xffec40, which gamebryo/nimain/BSInvMarker_ffeb50.cpp compares; it is repeated here because that unit keeps the body in its .cpp.
+// NOTE: this is 0xffec40, which the merged unit of that address compares; it is repeated here because that unit keeps the body in its .cpp.
 inline void BSInvMarker::Values::Save(NiStream& a_stream) const
 {
     a_stream.oStr->WriteValue(rotationX);

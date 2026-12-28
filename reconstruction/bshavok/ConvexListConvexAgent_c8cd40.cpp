@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing and type information, community declarations, CrashLogger PDB names and sibling declarations through the shared headers).
+// Source exposure: mixed (the pinned image listing and run-time type information, community declarations, CrashLogger PDB names and sibling declarations through the shared headers).
 // Code origin: original reconstruction from the pinned image listing using the existing factory declarations.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc8cd40 ConvexListConvexAgent::CreateForPair

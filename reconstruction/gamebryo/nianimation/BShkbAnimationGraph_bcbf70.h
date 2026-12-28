@@ -33,7 +33,7 @@ public:
 };
 
 // Finds the scene objects of all float controllers again.
-// NOTE: this is 0xbcc140, which gamebryo/nianimation/BShkbAnimationGraph_bcc140.cpp compares; it is repeated here because that unit keeps the body in its .cpp.
+// NOTE: this is 0xbcc140, which the merged unit of that address compares; it is repeated here because that unit keeps the body in its .cpp.
 inline void BShkbAnimationGraph::UpdateControllerTargetsbcc140()
 {
     const hkRefPtr<hkaSkeleton> skeleton(characterInstance.setup->animationSkeleton);

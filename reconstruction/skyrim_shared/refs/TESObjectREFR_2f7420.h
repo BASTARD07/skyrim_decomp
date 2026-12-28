@@ -6,8 +6,10 @@
 // TESObjectREFR::ApplyEffectShader, a_effectShader, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OwnedController::OwnedController, OwnedCameraEffectController::OwnedCameraEffectController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // OwnedController, OwnedCameraEffectController, ReferenceEffectController, SetFacingTarget, SetTarget, hTarget, pShader, pArt, hFacingTarget, spAttachRootOverride, bInheritRotation: from skyrim_shared/refs/TESObjectREFR_36d190.h, labelled there
-// InitializeTransientHitEffect: from skyrim_shared/tempeffects/ReferenceEffect_36d190.h, labelled there; g_invalidHandle219e55c: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
-// ShaderReferenceEffect, TESEffectShader: from skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there; NiAVObject, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
+// InitializeTransientHitEffect: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_invalidHandle219e55c: GUESS(low)
+// ShaderReferenceEffect, TESEffectShader: from skyrim_shared/tempeffects/ShaderReferenceEffect_5e05e0.h, labelled there
+// NiAVObject, TESObjectREFR: from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
 #pragma once
 
 #include "../tempeffects/ShaderReferenceEffect_5e05e0.h"
