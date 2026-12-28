@@ -108,7 +108,16 @@ public:
         return heap;
     }
 
+    // Fills a new buffer of a string.
+    class InitStruct
+    {
+    public:
+        virtual ~InitStruct() {}
+        virtual void InitString(char* pbuffer, UPInt size) const = 0;
+    };
+
     void AssignString(const char* putf8str, UPInt size);
+    void AssignString(const InitStruct& src, UPInt size);
     DataDesc* AllocData(MemoryHeap_cfe110* pheap, UPInt size, UPInt lengthIsSize);
 
     union
@@ -120,4 +129,20 @@ public:
 };
 
 extern String_cfe110::DataDesc g_emptyStringData_cfe110;  // data at 0x20cce00
+
+// Allocates a new string DataDesc of size bytes (or retains the shared empty string descriptor).
+inline String_cfe110::DataDesc* String_cfe110::AllocData(MemoryHeap_cfe110* pheap, UPInt size, UPInt lengthIsSize)
+{
+    DataDesc* pdesc;
+    if (size == 0)
+    {
+        g_emptyStringData_cfe110.AddRef();
+        return &g_emptyStringData_cfe110;
+    }
+    pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+    pdesc->GetChars()[size] = 0;
+    pdesc->RefCount = 1;
+    pdesc->Size = size | lengthIsSize;
+    return pdesc;
+}
 }

@@ -13,22 +13,6 @@
 
 namespace Scaleform
 {
-// Allocates a new string DataDesc of size bytes (or retains the shared empty string descriptor).
-inline String_cfe110::DataDesc* String_cfe110::AllocData(MemoryHeap_cfe110* pheap, UPInt size, UPInt lengthIsSize)
-{
-    DataDesc* pdesc;
-    if (size == 0)
-    {
-        g_emptyStringData_cfe110.AddRef();
-        return &g_emptyStringData_cfe110;
-    }
-    pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
-    pdesc->GetChars()[size] = 0;
-    pdesc->RefCount = 1;
-    pdesc->Size = size | lengthIsSize;
-    return pdesc;
-}
-
 // Replaces this string's buffer with a newly allocated copy of putf8str[0..size).
 void String_cfe110::AssignString(const char* putf8str, UPInt size)
 {
