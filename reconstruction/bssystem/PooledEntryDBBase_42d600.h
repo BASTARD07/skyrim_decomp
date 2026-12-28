@@ -19,7 +19,7 @@
 namespace BSResource
 {
     // TryExchange for a new object that the caller holds as a plain pointer; the target takes a reference of its own.
-    // a_value is a reference because the form for an object in a smart pointer takes one: both share the body at 0x151e20.
+    // a_value is a reference like the one in bssystem/EntryDBBase_20bd20.h: both forms share the body at 0x151e20.
     template <class T>
     // noinline: own body at 0x151e20, compared by a merged unit; the image calls it out of line.
     __declspec(noinline) bool TryExchange(BSTSmartPointer<T>& a_target, T* const& a_value, BSTSmartPointer<T>& a_previous)
@@ -154,7 +154,7 @@ namespace BSResource
         // Loads the resource by itself and puts it into the entry.
         void Load(StreamPtr& a_stream, const char* a_name, LoadArgs<Traits>* a_args, EntryT* a_entry, LoadsApart);  // callees at 0x42c0e0, 0x507880 and 0x513320
 
-        LoadArgsPool<LoadArgs<Traits>, LoadArgsCount<Traits>::value> argsPool;  // 168, directly behind the base, which has no such member; 438 for the textures, whose base is larger
+        LoadArgsPool<LoadArgs<Traits>, LoadArgsCount<Traits>::value> argsPool;
     };
 
     template <class Traits>
