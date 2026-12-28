@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Functioncd4250 from matched repository exemplar 0x8660d0 (reconstruction/unmapped/support/FreeFunction_8660d0.cpp); its erase and scan shape follows BSTScatterTable436e90::RemoveAtImpl and FirstUsedEntry in bscore/BSTScatterTable436e90.h (MIT).
 // Functioncd4250, Entry_cd4250, Iterator_cd4250, ScatterTable_cd4250, HashKey_ce2570, FirstUsedEntry_cd4250: GUESS(low) STANDIN
+// Entry_cd4250::key00, Entry_cd4250::value08, Entry_cd4250::next10, Iterator_cd4250::entry00, Iterator_cd4250::end08, ScatterTable_cd4250::unk00, ScatterTable_cd4250::size04, ScatterTable_cd4250::free08, ScatterTable_cd4250::lastFree0c, ScatterTable_cd4250::sentinel10, ScatterTable_cd4250::unk18, ScatterTable_cd4250::entries20: GUESS(low); inferred layout members
 // HeldValue436e90, NiRefObject: from bscore/BSTScatterTable436e90.h, labelled there
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -13,6 +15,7 @@ void HashKey_ce2570(std::uint32_t* a_hashOut, std::uint32_t a_key);
 
 struct Entry_cd4250
 {
+    // Clears the link pointer without releasing the stored value.
     ~Entry_cd4250() { next10 = nullptr; }
 
     std::uint32_t key00;

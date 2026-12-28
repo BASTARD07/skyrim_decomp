@@ -31,8 +31,13 @@ struct Queue_a898f0 {
     std::size_t first;
     std::size_t count;
 
+    // Returns the index of the first live slot.
     std::size_t& Start_a898f0() { return first; }
+
+    // Returns the number of live entries.
     std::size_t& Size_a898f0() { return count; }
+
+    // Returns the number of slots in the ring.
     std::size_t& Capacity_a898f0() { return capacity; }
 };
 
