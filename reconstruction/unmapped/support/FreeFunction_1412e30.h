@@ -13,8 +13,7 @@
 #include "JsonText.h"
 #include "ReplyRequest.h"
 
-// The logging functions, from the units that define them. The C declarations of the same functions are taken as unable
-// to throw, and the unwind data of the constructor covers the logging calls.
+// The logging functions, from the units that define them: declared there as C++ functions, which may throw.
 #include "../../bssystem/Owner128c340.h"
 #include "FreeFunction_128c1a0.h"
 #include "FreeFunction_128c360.h"
@@ -64,8 +63,7 @@ private:
 };
 static_assert(sizeof(AddressText_1412e30) == 0x820, "AddressText_1412e30 size");
 
-// Where a file is and how it is loaded. guess: a class of its own, since the states of the unwind data end with its
-// constructor.
+// Where a file is and how it is loaded. guess: that this part of the record is a class of its own.
 class DownloadSource_1412e30
 {
 public:
