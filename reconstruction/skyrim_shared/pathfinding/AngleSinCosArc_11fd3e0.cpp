@@ -8,7 +8,7 @@
 // a_angle, start, end: GUESS(low)
 // 0x11fd3e0 AngleSinCosArc::WithinRange
 // CI hash: 0x11fd3e0 ?WithinRange@AngleSinCosArc@@QEBA_NAEBUAngleSinCos@@@Z
-#include "AngleSinCosArc_123f8c0.h"
+#include "AngleSinCosArc_11fd3e0.h"
 
 // Whether an angle lies on the arc.
 bool AngleSinCosArc::WithinRange(const AngleSinCos& a_angle) const

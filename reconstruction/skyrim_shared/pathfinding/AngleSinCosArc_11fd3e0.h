@@ -1,0 +1,11 @@
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing, on the angle types of this repository.
+// SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_8_f2_mnipoint3ops.cpp:9 (the name WithinRange only)
+// Adapted bodies: none.
+// AngleSinCosArc, WithinRange, Start, End, Dir, AngleSinCos, Counterclockwise: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_angle, start, end: GUESS(low)
+#pragma once
+
+// AngleSinCosArc and the declaration of its member WithinRange, which the unit of this header defines.
+#include "AngleSinCosArc_123f8c0.h"
