@@ -56,6 +56,7 @@ public:
     // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
     // GetFileSize: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     std::uint32_t GetFileSize() const override;
+    // imported: the observed call goes through the import slot for this override
     __declspec(dllimport) int Write(int a_numBytes, void* a_bytes) override;
 
 };
