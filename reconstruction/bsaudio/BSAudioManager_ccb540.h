@@ -16,7 +16,8 @@
 // NewMessage, kFlagRunning, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 // SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
-// BSAudioManager::StopAudioThread, BSAudioManager::audioThread, AudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
+// BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
+// BSAudioManager::ownerThread, BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -163,7 +164,7 @@ extern std::uint32_t g_soundStateLock3273950;
 
 void RegisterSoundStatecd4400(std::uint32_t a_soundID, std::uint32_t a_flags, std::uint32_t* a_lock, void* a_stateMap);  // callee at 0xcd4400
 
-struct AudioThread;
+class BSAudioManagerThread;
 
 class BSAudioManager
 {
@@ -283,7 +284,7 @@ public:
     ActiveSoundTable activeSounds;       // 028
     std::uint8_t stateMap[0x30];         // 058
     std::uint8_t unk088[0x70];           // 088
-    AudioThread* audioThread;            // 0F8
+    BSAudioManagerThread* ownerThread;   // 0F8
     std::uint8_t unk100[0x6C];           // 100
     std::uint32_t flags;                 // 16C
     std::uint8_t unk170[0x20];           // 170
