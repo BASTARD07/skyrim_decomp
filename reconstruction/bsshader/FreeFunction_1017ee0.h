@@ -1,24 +1,26 @@
-// Source exposure: mixed (the pinned image listing; through the included bsshader/FreeFunction_10187b0.h the public Fallout 4 sibling momusdigital/f4_decomp, image RTTI, CrashLogger PDB names and community headers).
+// Source exposure: mixed (the pinned image listing; the run-time type information; the FO4 PDB; the 2013 linker map; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsshader/FreeFunction_10187b0.h, bscore/MemoryManager.h, gamebryo/nimain/NiTransform_f09600.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted bsshader/FreeFunction_10187b0.h; the class and the offsets are from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:152
 // BSGraphics, Utility, CreateDynamicTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bsshader/FreeFunction_10187b0.h
 // BSDynamicTriShape_1017ee0, LockDynamicData, UnlockDynamicData: GUESS(low) STANDIN; the image's BSDynamicTriShape
-// unk158, unk164, dynamicDataSize, dynamicData: GUESS(low)
-// BSGeometry_10187b0: EXE_RTTI STANDIN; declared in the included headers
-// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
-// Instance: SYMBOLS(fo4-pdb); declared in the included headers
-// Allocate, ScrapHeap, GetThreadScrapHeap, Deallocate: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
-// a_dynamicAttributes, dynamicTangentX, kDynamicPosition, g_renderer: GUESS(low); declared in the included headers
-// NiPoint3, NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); declared in the included headers
-// a_size, a_vertexDesc, a_vertexCount, a_triangleCount, a_dynamicDataSize, unk160, a_indices, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_boneWeights, a_boneIndices, a_landData1, a_landData2, a_eyeData, scrapHeap, bufferSize, dynamicStride, buffer, shape: GUESS(low); parameters, locals and members of this unit
+// unk158, unk160: GUESS(low)
+// BSGeometry_10187b0: EXE_RTTI STANDIN; from bsshader/FreeFunction_10187b0.h
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; from bscore/MemoryManager.h
+// Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h
+// Allocate, ScrapHeap, GetThreadScrapHeap, Deallocate: CRASHLOGGER_PDB(59818@2026.10.24); from bsshader/FreeFunction_10187b0.h
+// a_dynamicAttributes, dynamicTangentX, kDynamicPosition, g_renderer: GUESS(low); from bsshader/FreeFunction_10187b0.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/NiTransform_f09600.h
+// NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsshader/FreeFunction_10187b0.h
+// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); from gamebryo/nimain/NiTransform_f09600.h
+// a_size, a_vertexDesc, a_vertexCount, a_triangleCount, a_dynamicDataSize, a_indices, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_boneWeights, a_boneIndices, a_landData1, a_landData2, a_eyeData, scrapHeap, bufferSize, dynamicStride, buffer, shape: GUESS(low); parameters, locals and members of this unit
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "FreeFunction_10187b0.h"
+#include "gamebryo/nimain/NiTransform_f09600.h"
 
 // The image's BSDynamicTriShape with the members this function reaches. The merged views of the class lack the model
 // bound and the renderer data.

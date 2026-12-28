@@ -1,17 +1,26 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, sibling sources and solved units through skyrim_shared/forms/TESObjectBOOK_280760.h, TESBoundObject_3c8410.h, TESFullName_3c8410.h, TESForm_262b20.h, TESFile_262b20.h and the bscore headers, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information; the FO4 PDB; CrashLogger PDB names; community declarations; through the included skyrim_shared/forms/TESFullName_3c8410.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h, bscore/ByteOrder.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESObjectBOOK_280760.h, declarations/BaseFormComponent.h, skyrim_shared/forms/TESBoundObject_3c8410.h, bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x25b810 (skyrim_shared/forms/BGSAddonNode_25b810.h); the class follows CommonLibSSE-NG and the pinned image listing.
 // TESObjectTREE, TESProduceForm, OBJ_TREE, BaseTreeData, harvestSound, produceItem, produceChance, data, baseData, type, trunkFlexibility, branchFlexibility, trunkAmplitude, frontAmplitude, backAmplitude, sideAmplitude, frontFrequency, backFrequency, sideFrequency, leafFlexibility, leafAmplitude, leafFrequency: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, Tree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // harvestSoundFormID, produceItemFormID, produceChances, SwapByteOrder, ReadNumber: GUESS(low)
-// BGSSoundDescriptorForm, TESFullName, Load, TESFile, a_mod, ReadData, GetFormType, GetCurrentSubRecordType, isBigEndian, LoadObjectBound, SetFormEditorID, SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// ByteOrder: GUESS(low) STANDIN; declared in the included headers
-// Swap, PrepareLoad, kFormTextContext, GetChunkSize, kScratchAlignment, kEditorIDReadLimit, LoadScriptData, LoadSubrecord: GUESS(low); declared in the included headers
-// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// TESBoundObject: STANDIN EXE_RTTI; declared in the included headers
-// TESModel: EXE_RTTI; declared in the included headers
-// AutoMemContext, QPtr: SYMBOLS(fo4-pdb); declared in the included headers
-// AutoScrapBuffer, LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
+// BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFullName_3c8410.h
+// Load, TESFile, a_mod, LoadObjectBound, SetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESForm_262b20.h
+// ReadData, GetFormType, GetCurrentSubRecordType, isBigEndian, SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFile_262b20.h
+// ByteOrder: GUESS(low) STANDIN; from bscore/ByteOrder.h
+// Swap: GUESS(low); from bscore/ByteOrder.h
+// PrepareLoad, LoadScriptData: GUESS(low); from skyrim_shared/forms/TESForm_262b20.h
+// kFormTextContext, GetChunkSize, kEditorIDReadLimit: GUESS(low); from skyrim_shared/forms/TESFile_262b20.h
+// kScratchAlignment: GUESS(low); from bscore/AutoScrapBuffer_117f070.h
+// LoadSubrecord: GUESS(low); from skyrim_shared/forms/TESObjectBOOK_280760.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from declarations/BaseFormComponent.h
+// TESBoundObject: STANDIN EXE_RTTI; from skyrim_shared/forms/TESBoundObject_3c8410.h
+// TESModel: EXE_RTTI; from skyrim_shared/forms/TESObjectBOOK_280760.h
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h
+// QPtr: SYMBOLS(fo4-pdb); from bscore/AutoScrapBuffer_117f070.h
+// AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24); from bscore/AutoScrapBuffer_117f070.h
+// LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24); from skyrim_shared/forms/TESFullName_3c8410.h
 // number, chunk, itemID, context, buffer, soundID: GUESS(low); parameters, locals and members of this unit
 // kCNAM, kEDID, kFULL, kMODL, kMODT, kOBND, kPFIG, kPFPC, kSNAM, kVMAD, editorID: GUESS(low)
 #pragma once
@@ -22,6 +31,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/AutoScrapBuffer_117f070.h"
 #include "bscore/ByteOrder.h"
+#include "declarations/BaseFormComponent.h"
 #include "skyrim_shared/forms/TESBoundObject_3c8410.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"

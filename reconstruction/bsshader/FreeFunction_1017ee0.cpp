@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included header the public Fallout 4 sibling momusdigital/f4_decomp, image RTTI, CrashLogger PDB names and community headers).
+// Source exposure: mixed (the pinned image listing; the run-time type information; the FO4 PDB; the 2013 linker map; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsshader/FreeFunction_10187b0.h, bscore/MemoryManager.h, gamebryo/nimain/NiTransform_f09600.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted bsshader/FreeFunction_10187b0.cpp, itself adapted from the Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:152
 // Adapted bodies: BSGraphics::Utility::CreateDynamicTriShape, after BSGraphics::Utility::CreateDynamicLineShape in bsshader/FreeFunction_10187b0.cpp, itself from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
@@ -6,7 +6,7 @@
 // 0x1017ee0 BSGraphics::Utility::CreateDynamicTriShape
 // CI hash: 0x1017ee0 ?CreateDynamicTriShape@Utility@BSGraphics@@YAPEAVBSDynamicTriShape_1017ee0@@IIPEBGIPEBVNiPoint3@@PEBUNiPoint2@@PEBUNiColorA@@11133PEBE33PEBM@Z
 // BSGraphics, Utility, CreateDynamicTriShape, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3, NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// Labels: in the header.
 #include "FreeFunction_1017ee0.h"
 
 // Packs the static attributes into a scratch buffer, creates the geometry and its render buffers from it, and sets the

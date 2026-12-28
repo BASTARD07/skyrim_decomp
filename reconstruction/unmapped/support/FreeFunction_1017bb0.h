@@ -1,19 +1,24 @@
-// Source exposure: mixed (the pinned image listing; through the included headers names and declarations from the sibling decompilation, community declarations, the 2013 linker map and the FO4 PDB).
+// Source exposure: mixed (the pinned image listing; the FO4 PDB; the 2013 linker map; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsshader/Renderer_100b530.h, gamebryo/nimain/BSInstanceTriShape.h, bscore/ThreadScrapBlock_3280e0.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_1015ca0.h, generated/crashlogger_pdb/types/NiPoint3.h, generated/crashlogger_pdb/types/NiPoint2.h, generated/crashlogger_pdb/types/NiColorA.h, labelled there).
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1018210.cpp; the class and its two constructors are from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:80
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through unmapped/support/FreeFunction_1018210.cpp
 // BSTriShape_1017bb0: GUESS(low) STANDIN; the image's BSTriShape
-// BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
-// BSTriShape, a_size, Allocate, ScrapHeap, Deallocate, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
-// Instance: SYMBOLS(fo4-pdb); declared in the included headers
-// TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// a_vertexDesc, a_vertexCount, GetThreadScrapHeap, CreateTriShape: GUESS(low); declared in the included headers
-// auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, Utility, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included headers
-// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); declared in the included headers
+// BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24); from bsshader/Renderer_100b530.h
+// BSTriShape, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/BSInstanceTriShape.h
+// a_size, Allocate, ScrapHeap, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/ThreadScrapBlock_3280e0.h
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; from bscore/MemoryManager.h
+// Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h
+// TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsshader/Renderer_100b530.h
+// a_vertexDesc, a_vertexCount, CreateTriShape: GUESS(low); from bsshader/Renderer_100b530.h
+// GetThreadScrapHeap: GUESS(low); from bscore/ThreadScrapBlock_3280e0.h
+// auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, Utility, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from unmapped/support/FreeFunction_1015ca0.h
+// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); from gamebryo/nimain/BSInstanceTriShape.h
+// NiPoint3: GUESS(low); from generated/crashlogger_pdb/types/NiPoint3.h
+// NiPoint2: GUESS(low); from generated/crashlogger_pdb/types/NiPoint2.h
+// NiColorA: GUESS(low); from generated/crashlogger_pdb/types/NiColorA.h
 // a_rendererData, a_triangleCount, auiNumTriangles, apIndices, heap, size, buffer, desc, shape, result: GUESS(low); parameters, locals and members of this unit
-// g_renderer3331f40, NiPoint3, NiPoint2, NiColorA: declared and labelled in the included headers
+// g_renderer3331f40: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and declarations from the sibling decompilation through the included headers).
+// Source exposure: mixed (the pinned image listing; the FO4 PDB; the 2013 linker map; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsshader/Renderer_100b530.h, gamebryo/nimain/BSInstanceTriShape.h, bscore/ThreadScrapBlock_3280e0.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_1015ca0.h, generated/crashlogger_pdb/types/NiPoint3.h, generated/crashlogger_pdb/types/NiPoint2.h, generated/crashlogger_pdb/types/NiColorA.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1018210.cpp, itself adapted from the sibling decompilation; adapted bodies: CreateTriShape_1017bb0.
 // CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through unmapped/support/FreeFunction_1018210.cpp
@@ -7,7 +7,7 @@
 // CI hash: 0x1017bb0 ?CreateTriShape_1017bb0@@YAPEAVBSTriShape_1017bb0@@IPEAGIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@11133PEAE33PEAM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:80
 // Adapted bodies: CreateTriShape_1017bb0, after CreateSubIndexTriShape_1018210 in unmapped/support/FreeFunction_1018210.cpp, from momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// MemoryManager, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// Labels: in the header.
 #include "FreeFunction_1017bb0.h"
 
 // Makes a triangle shape from separate attribute arrays; without vertices or triangles it returns an empty shape.

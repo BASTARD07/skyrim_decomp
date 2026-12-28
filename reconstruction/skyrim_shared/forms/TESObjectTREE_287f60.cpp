@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, sibling sources and solved units through the included header, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information; the FO4 PDB; CrashLogger PDB names; community declarations; through the included skyrim_shared/forms/TESFullName_3c8410.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h, bscore/ByteOrder.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESObjectBOOK_280760.h, declarations/BaseFormComponent.h, skyrim_shared/forms/TESBoundObject_3c8410.h, bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x25b810 (skyrim_shared/forms/BGSAddonNode_25b810.cpp)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,7 +6,6 @@
 // CI hash: 0x287f60 ?Load@TESObjectTREE@@UEAA_NPEAVTESFile@@@Z
 // Labels: in the header.
 // Adapted bodies: TESObjectTREE::Load, adapted from BGSAddonNode::Load in skyrim_shared/forms/BGSAddonNode_25b810.cpp of this repository.
-// TESObjectTREE, Load, TESFile, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #include "TESObjectTREE_287f60.h"
 
 // Reads one four-byte number of the current subrecord, as the file holds it.
