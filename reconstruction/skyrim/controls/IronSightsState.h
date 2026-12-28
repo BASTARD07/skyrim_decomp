@@ -1,4 +1,4 @@
-// Source exposure: mixed
+// Source exposure: mixed (fo4-private sibling; the pinned image listing; community headers)
 // Code origin: IronSightsState::GetRotation was adapted from the anonymous fo4-private sibling as labelled (author permission); IronSightsState::GetCurrentPosition was written from the pinned image listing by Taylor Turner with Claude Sonnet 5.5 (first drafts by DeepSeek V4.1 Flash) with no adapted body; declarations from the pinned community headers.
 // IronSightsState::GetRotation: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/IronSightsState.cpp:37

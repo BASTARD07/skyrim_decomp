@@ -1,26 +1,27 @@
-// Source exposure: mixed (pinned image listing; authorized sibling hints; community name list).
+// Source exposure: mixed (pinned image listing; authorized sibling hints; community name list; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none
 // FreeCameraState: SIBLING(fo4-private@1b765c70, author-permission)
 // FreeCameraState::OnExitState: CRASHLOGGER_PDB(59818@2026.10.24)
-// FreeCameraState::End: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the inventory name of this slot
-// The CrashLogger PDB names the slot OnExitState; the inventory's community name for it is End.
-// TESCameraState, PlayerInputHandler, gCameraMover, gCameraState, gZoomSpeed, gZoomTarget, gZoomSpeedDefault, gZoomTargetDefault, gMoverDistanceMin, gMoverDistanceMax, ResetMoverDistance, SetZoomLimits: GUESS(low)
-// FreeCameraState: STANDIN SIBLING(fo4-private@1b765c70, author-permission); partial view that only carries the two base subobjects
+// FreeCameraState::End: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); the inventory name of this slot
+// The CrashLogger PDB names the slot OnExitState; the community header declares End() for it.
+// TESCameraStateView, PlayerInputHandler, gCameraMover, gCameraState, gZoomSpeed, gZoomTarget, gZoomSpeedDefault, gZoomTargetDefault, gMoverDistanceMin, gMoverDistanceMax, ResetMoverDistance, SetZoomLimits: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 
-class TESCameraState
+// TESCameraStateView: GUESS(low) STANDIN; partial view of the TESCameraState base of FreeCameraState.
+class TESCameraStateView
 {
 public:
-    virtual ~TESCameraState();
+    virtual ~TESCameraStateView();
 
     std::uint64_t unk08;
     std::uint64_t unk10;
     std::uint64_t unk18;
 };
-static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
+static_assert(sizeof(TESCameraStateView) == 0x20, "TESCameraStateView size");
 
+// PlayerInputHandler: GUESS(low) STANDIN; partial view of the PlayerInputHandler base of FreeCameraState.
 class PlayerInputHandler
 {
 public:
@@ -41,7 +42,7 @@ extern std::uint32_t gMoverDistanceMax;  // RVA 0x20ba1ec
 void ResetMoverDistance(void* a_mover, PlayerInputHandler* a_handler);
 void SetZoomLimits(void* a_state, std::uint32_t a_min, std::uint32_t a_max);
 
-class FreeCameraState : public TESCameraState, public PlayerInputHandler
+class FreeCameraState : public TESCameraStateView, public PlayerInputHandler
 {
 public:
     void OnExitState();
