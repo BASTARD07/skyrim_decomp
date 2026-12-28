@@ -7,6 +7,7 @@
 // heap, size, storage, local, begin, end, items, item, result: GUESS(low)
 // ConfigNode, ConfigText, FixedVector, clear, reserve: from unmapped/support/FreeFunction_13f2020.h, labelled there
 // Element1404af0, text00: from unmapped/support/Element1404af0.h, labelled there
+// Function142dbd0, TextList142dbd0: from unmapped/support/FreeFunction_142dbd0.h, labelled there
 #pragma once
 
 #include <cstddef>
