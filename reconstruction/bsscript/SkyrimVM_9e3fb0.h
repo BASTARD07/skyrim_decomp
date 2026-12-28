@@ -145,7 +145,7 @@ struct InventoryEventFilterLists
 static_assert(sizeof(InventoryEventFilterLists) == 0x68, "InventoryEventFilterLists size");
 
 // The table behind the maps of the script machine. An entry is in use while its next is set.
-// The bodies are those of the merged scatter table, whose header cannot stand beside the key table's: each brings its own MemoryManager.
+// The bodies are those of the merged scatter table. Its header cannot stand beside that of the key table, because each of them brings its own MemoryManager.
 template <class Key, class Value>
 struct ScriptMap
 {
