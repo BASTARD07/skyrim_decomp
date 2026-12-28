@@ -28,7 +28,7 @@ inline OwnedCameraEffectController::OwnedCameraEffectController() : bInheritRota
 }
 
 // Makes the controller for the wanted kind of attachment and hands it to a new shader effect.
-// BUG: with a_attachToCamera the controller is made without the shader: a_effectShader is used only in the other case.
+// BUG: with a_attachToCamera the controller is made without the shader, which is used only in the other case, and a_inheritRotation is never used.
 void TESObjectREFR::ApplyEffectShader(TESEffectShader* a_effectShader, float a_duration, TESObjectREFR* a_facingRef, bool a_attachToCamera, bool a_inheritRotation,
     NiAVObject* a_attachNode, bool a_interfaceEffect)
 {

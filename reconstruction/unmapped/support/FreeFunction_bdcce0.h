@@ -4,7 +4,7 @@
 // CopyTrimmedText_bdcce0, CopyIfRoom_bdcce0: GUESS(low); names chosen here, the body follows the file named in the .cpp
 // a_dest, a_source, a_sourceLength, a_destSize, a_text, a_length, kBufferSize, first, last, fits: GUESS(low)
 // buffer, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// strncpy_s: OBSERVED; the C runtime's checked copy
+// strncpy_s: the C runtime's secure string copy function, as declared in the standard headers
 // FindTrimmedBounds_ce7820: from unmapped/support/FreeFunction_ce7820.h, labelled there
 #pragma once
 

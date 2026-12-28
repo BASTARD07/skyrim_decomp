@@ -73,7 +73,7 @@ static_assert(sizeof(ReferenceEffectController) == 0x08, "ReferenceEffectControl
 class OwnedController : public ReferenceEffectController
 {
 public:
-    // Keeps nothing yet.
+    // Belongs to no reference and faces none.
     OwnedController();
     // Keeps the art, where to attach it and the handles of the two references.
     OwnedController(TESObjectREFR* a_target, BGSArtObject* a_artObject, TESObjectREFR* a_facingTarget, NiAVObject* a_attachRoot);
@@ -105,7 +105,7 @@ static_assert(sizeof(OwnedController) == 0x30, "OwnedController size");
 class OwnedCameraEffectController : public OwnedController
 {
 public:
-    // Keeps nothing yet.
+    // Does not turn with the camera.
     OwnedCameraEffectController();
     OwnedCameraEffectController(BGSArtObject* a_artObject, bool a_inheritRotation);  // callee at 0x5dc3b0
 

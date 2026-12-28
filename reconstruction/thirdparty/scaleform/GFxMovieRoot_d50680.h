@@ -2,6 +2,7 @@
 // Code origin: written from the pinned image listing; the controller mask repeats the merged thirdparty/scaleform/GFxMovieRoot_d48170, and the counting follows the merged thirdparty/scaleform/GFxEditTextCharacter_d90520.h (MIT). No Scaleform SDK source was used.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot, GFxMovieRoot::ResetFocusForCharacter, GFxMovieRoot::GetControllerMaskByFocusGroup, GFxMovieRoot::TransferKeyboardFocus, focusGroups, focusGroupCount, controllerGroups: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
+// GFxMovieRoot::IsFocused: GUESS(low)
 // GFxFocusGroupDescr, lastFocused: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there lastFocused is an untyped pointer
 // GetControllerCount, a_focusGroupIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Characterd50680, Characterd50680::AddRef: STANDIN GUESS(low); the CrashLogger name of the compared function only says character, and its layout has an untyped pointer
@@ -195,6 +196,9 @@ public:
     void TransferKeyboardFocus(Characterd50680* a_character, std::uint32_t a_controllerIndex);  // callee at 0xd51d10
 
     void ResetFocusForCharacter(Characterd50680* a_character);  // compared: 0xd50680
+
+    // Says whether the character is the last focused one of any focus group.
+    bool IsFocused(Characterd50680* a_character);  // compared: 0xd4b5c0
 
     std::uint8_t       unk0008[0x2640];                    // 0008
     GFxFocusGroupDescr focusGroups[kMaxControllers];       // 2648

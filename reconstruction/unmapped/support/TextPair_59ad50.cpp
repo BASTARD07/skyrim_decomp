@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "TextPair_59ad50.h"
 
-// Starts with two empty texts and no number.
+// Starts with two empty texts, unk10 at -1 and unk28 at zero.
 TextPair_59ad50::TextPair_59ad50() : unk28(0)
 {
     // literal: OBSERVED; empty string
