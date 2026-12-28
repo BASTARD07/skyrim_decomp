@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:201
 // Adapted bodies: GetScriptEventSourceHolder from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp; SendSpellCast follows SendQuestStartStop of the merged skyrim_shared/quest/TESQuest_3d3b20.h
+// Actor::SendSwitchRaceComplete5d56c0, Actor::switchRaceEventPending, Actor::unkC0, Actor::unk27BHigh: GUESS(low)
 // ActorMagicCaster, MagicItem, SpellItem, EffectSetting, TESImageSpaceModifier, TESShout, ActorValueOwner, MagicTarget, Actor, ScriptEventSourceHolder, TESSpellCastEvent: EXE_RTTI STANDIN; partial views with what the function uses
 // ActorMagicCaster::SpellCast, a_doCast, a_spell, ActorMagicCaster::actor, castingSource, currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellType, kPower, kLesserPower, kEnchantment, kVoicePower, kScroll, Delivery, kTouch, ACTOR_VALUE_MODIFIER, kDamage, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
@@ -172,8 +173,13 @@ public:
     // guess: whether the shout in use has this spell and counts its spells as powers.
     // The merged Actor_6d9340.h declares the parameter as an actor; this caller passes the spell.
     bool            Function6d9340(MagicItem* a_spell);                                      // callee at 0x6d9340
+    void            SendSwitchRaceComplete5d56c0();                                          // compared: 0x5d56c0
+
+    std::uint8_t unkC0[0x1BB];                // C0
+    std::uint8_t switchRaceEventPending : 1;  // 27B, bit 0
+    std::uint8_t unk27BHigh : 7;              // 27B
 };
-static_assert(sizeof(Actor) == 0xC0, "Actor partial size");
+static_assert(sizeof(Actor) == 0x280, "Actor partial size");
 
 extern Actor* g_actor31df300;  // data at 0x31df300, the player
 
