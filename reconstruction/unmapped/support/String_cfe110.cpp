@@ -5,9 +5,10 @@
 // 0xcfe110 Scaleform::String_cfe110::AssignString
 // CI hash: 0xcfe110 ?AssignString@String_cfe110@Scaleform@@QEAAXPEBD_K@Z
 // 0xcfe010 Scaleform::String_cfe110::AssignString
-// CI hash: 0xcfe010 ?AssignString@String_cfe110@Scaleform@@QEAAXAEBVInitStruct@12@_K@Z
+// CI hash: 0xcfe010 ?AssignString@String_cfe110@Scaleform@@QEAAXAEBUInitStruct@12@_K@Z
 // The second form (0xcfe010) takes its bytes from an initialiser.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_4_o2.cpp:499
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142081630.cpp:446 (the declaration of InitStruct; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Scaleform::String_cfe110::AssignString.
@@ -42,12 +43,12 @@ void String_cfe110::AssignString(const char* putf8str, UPInt size)
     poldData->Release();
 }
 
-// Replaces this string's buffer with a new one of size bytes that src fills.
-void String_cfe110::AssignString(const InitStruct& src, UPInt size)
+// Replaces this string's buffer with a new one of size bytes that a_source fills.
+void String_cfe110::AssignString(const InitStruct& a_source, UPInt size)
 {
     DataDesc* poldData = GetData();
     DataDesc* pnewData = AllocData(GetHeap(), size, 0);
-    src.InitString(pnewData->GetChars(), size);
+    a_source.InitString(pnewData->GetChars(), size);
     SetData(pnewData);
     poldData->Release();
 }

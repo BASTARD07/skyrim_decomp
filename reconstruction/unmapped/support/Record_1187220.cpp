@@ -8,36 +8,36 @@
 #include "Record_1187220.h"
 
 // Takes over every value of a_other.
-// NOTE: original copies valueD8 before valueC0.
+// NOTE: original copies unkD8 before unkC0.
 Record_1187220& Record_1187220::operator=(const Record_1187220& a_other)
 {
-    value00 = a_other.value00;
-    value08 = a_other.value08;
-    value0C = a_other.value0C;
-    value10 = a_other.value10;
-    value14 = a_other.value14;
-    value18 = a_other.value18;
-    value1C = a_other.value1C;
-    pairs[0] = a_other.pairs[0];
-    pairs[1] = a_other.pairs[1];
-    pairs[2] = a_other.pairs[2];
-    pairs[3] = a_other.pairs[3];
-    valueA0 = a_other.valueA0;
-    valueA8 = a_other.valueA8;
-    valueAC = a_other.valueAC;
-    valueB0 = a_other.valueB0;
-    valueB4 = a_other.valueB4;
-    valueB8 = a_other.valueB8;
-    valueBC = a_other.valueBC;
-    valueD8 = a_other.valueD8;
-    valueC0 = a_other.valueC0;
-    valueC4 = a_other.valueC4;
-    valueC8 = a_other.valueC8;
-    valueCC = a_other.valueCC;
-    valueD0 = a_other.valueD0;
-    valueD4 = a_other.valueD4;
-    valueDC = a_other.valueDC;
-    valueE0 = a_other.valueE0;
-    valueE8 = a_other.valueE8;
+    unk00 = a_other.unk00;
+    unk08 = a_other.unk08;
+    unk0C = a_other.unk0C;
+    unk10 = a_other.unk10;
+    unk14 = a_other.unk14;
+    unk18 = a_other.unk18;
+    unk1C = a_other.unk1C;
+    unk20[0] = a_other.unk20[0];
+    unk20[1] = a_other.unk20[1];
+    unk20[2] = a_other.unk20[2];
+    unk20[3] = a_other.unk20[3];
+    unkA0 = a_other.unkA0;
+    unkA8 = a_other.unkA8;
+    unkAC = a_other.unkAC;
+    unkB0 = a_other.unkB0;
+    unkB4 = a_other.unkB4;
+    unkB8 = a_other.unkB8;
+    unkBC = a_other.unkBC;
+    unkD8 = a_other.unkD8;
+    unkC0 = a_other.unkC0;
+    unkC4 = a_other.unkC4;
+    unkC8 = a_other.unkC8;
+    unkCC = a_other.unkCC;
+    unkD0 = a_other.unkD0;
+    unkD4 = a_other.unkD4;
+    unkDC = a_other.unkDC;
+    unkE0 = a_other.unkE0;
+    unkE8 = a_other.unkE8;
     return *this;
 }

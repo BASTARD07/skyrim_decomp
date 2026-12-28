@@ -4,8 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 // 0xc33a70 hkAlgorithm::quickSortRecursive
 // CI hash: 0xc33a70 ??$quickSortRecursive@UIndexPair_c33a70@@UPairOrder_c33a70@@@hkAlgorithm@@YAXPEAUIndexPair_c33a70@@HHUPairOrder_c33a70@@@Z
-// IndexPair_c33a70, PairOrder_c33a70: GUESS(low)
-// hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through hkDefaultMemoryTracker_abde70.h
+// Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_b_o2.cpp:1012 hkAlgorithm::quickSortRecursive (CC0-1.0)
 // Adapted bodies: hkAlgorithm::quickSortRecursive through hkDefaultMemoryTracker_abde70.h.
 #include "IndexPair_c33a70.h"

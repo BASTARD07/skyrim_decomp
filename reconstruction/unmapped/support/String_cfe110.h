@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::String_cfe110::AssignString, DataDesc, AddRef, Release, GetHeapType, GetData, SetData, GetHeap, AllocData, HeapType, HT_Global, HT_Local, HT_Dynamic, HT_Mask, Size, RefCount, Data, pData, HeapTypeBits, pHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // Scaleform, String_cfe110, MemoryHeap_cfe110, g_globalHeap_cfe110, g_emptyStringData_cfe110: GUESS(low); replaces a Scaleform string buffer with a copy of a UTF-8 text range
-// InitStruct, InitString, pbuffer, size, src: GUESS(low); the caller-supplied filler of a new buffer
+// InitStruct, InitString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4global/f4g_142081630.cpp:446
+// a_source, a_dest, a_size, size: GUESS(low)
 // flags, thisPtr, pdesc, putf8str, pheap, lengthIsSize, dst, poldData, pnewData: GUESS(low)
 #pragma once
 
@@ -111,15 +112,14 @@ public:
     }
 
     // Fills a new buffer of a string.
-    class InitStruct
+    struct InitStruct
     {
-    public:
-        virtual ~InitStruct() {}
-        virtual void InitString(char* pbuffer, UPInt size) const = 0;
+        virtual ~InitStruct();
+        virtual void InitString(char* a_dest, UPInt a_size) const = 0;
     };
 
     void AssignString(const char* putf8str, UPInt size);
-    void AssignString(const InitStruct& src, UPInt size);
+    void AssignString(const InitStruct& a_source, UPInt size);
     DataDesc* AllocData(MemoryHeap_cfe110* pheap, UPInt size, UPInt lengthIsSize);
 
     union

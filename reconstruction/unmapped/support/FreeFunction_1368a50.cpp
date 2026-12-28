@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ContentFilters13d22f0.h, labelled there).
-// Code origin: original, from the pinned image listing; the form follows FreeFunction_1367a70.cpp.
+// Code origin: written from the pinned image listing; the form follows the merged FreeFunction_1367a70 and MakeSearchUrl in bssystem/BookmarkedContentRequest135f330.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json
-// Adapted bodies: the lists are written as in MakeSearchUrl in reconstruction/bssystem/BookmarkedContentRequest135f330.h:46
+// Adapted bodies: the lists follow MakeSearchUrl in bssystem/BookmarkedContentRequest135f330.h (CC0-1.0).
 // 0x1368a50 MakeCollectionListUrl1368a50
 // CI hash: 0x1368a50 ?MakeCollectionListUrl1368a50@@YA?AVUrl@bnet@@AEBUCollectionListParams1368a50@@@Z
 #include "FreeFunction_1368a50.h"

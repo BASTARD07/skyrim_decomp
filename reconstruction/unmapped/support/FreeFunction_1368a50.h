@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its strings; CrashLogger PDB names and merged declarations through unmapped/support/ContentFilters13d22f0.h, labelled there).
-// Code origin: original, from the pinned image listing; the form follows FreeFunction_1367a70.h.
+// Code origin: written from the pinned image listing; the form follows the merged FreeFunction_1367a70 and MakeSearchUrl in bssystem/BookmarkedContentRequest135f330.h.
 // SPDX-License-Identifier: CC0-1.0
 // MakeCollectionListUrl1368a50, CollectionListParams1368a50, MakeUrl13d2010, AddCollectionIds, a_params, a_url, a_ids, a_array, a_id: GUESS(low)
 // g_path1af8258, g_name1af83e8: GUESS(low); texts of the image, named by address
