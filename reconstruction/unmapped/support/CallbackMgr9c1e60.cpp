@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the included headers).
+// Source exposure: mixed (the pinned image listing; the included headers).
 // Code origin: adapted from unmapped/support/AnimCallbackMgr9af850.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9c1e60 CallbackMgr9c1e60<KindA9c1e60>::Save
