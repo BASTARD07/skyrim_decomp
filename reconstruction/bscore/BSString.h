@@ -36,6 +36,7 @@ public:
         }
     }
 
+    // literal: OBSERVED; empty string
     const char* c_str() const { return _data ? _data : ""; }
 
     char* _data;              // 00

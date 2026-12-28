@@ -4,6 +4,8 @@
 // 0x97da30 StatsMenu::Function97da30
 // a_value, TESFullName, TESFullName::GetFullName, TESRace, TESRace::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRace::unk00, TESFullName::Unk_01, TESFullName::Unk_02, TESFullName::Unk_03, TESFullName::Unk_04: GUESS(low)
+// PlayerSkills: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerSkills::Function78dc60, a_experience, a_nextExperience: GUESS(low)
 // Function992510, Greater, a_first, a_second: GUESS(low)
 // kText_1980518: GUESS(low); the name of the movie function that is called
 // Actor, ActorValue, ACTOR_VALUE_MODIFIER, FxDelegate, FxResponseArgs, GFxMovieView, GFxValue, TESNPC, Add, GetActorValue, GetActorValueModifier, GetLevel, GetReferenceName, Invoke, SetString, kDamage, kHealth, kMagicka, kStamina: from the included headers, labelled there
@@ -12,7 +14,6 @@
 
 // race: from skyrim_shared/actors/Actor_3308c0.h, labelled there
 // StatsMenu, StatsMenu::Function97da30, uiMovie, PlayerCharacter, GetActorBase, GetSkills, GetUndamagedActorValue, g_player3230778: from unmapped/support/StatsMenu.h, labelled there
-// PlayerSkills, PlayerSkills::Function78dc60: from unmapped/support/PlayerSkills_78dc10.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
@@ -41,6 +42,13 @@ public:
 };
 
 static_assert(offsetof(TESNPC, race) == 0x158, "TESNPC::race offset");
+
+// The skills of the player; only one function is declared.
+class PlayerSkills
+{
+public:
+    void Function78dc60(float* a_experience, float* a_nextExperience);  // callee at 0x78dc60; the merged unmapped/support/FreeFunction_78dc60.h has this body as a free function
+};
 
 // The movie function that takes these values.
 extern const char kText_1980518[];

@@ -1,8 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes FxResponseArgs_97da30.h, PlayerSkills_78dc10.h and skyrim_shared/actors/Actor_3308c0.h, labelled there; none of the three GPL-labelled names of the latter is used here
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing). Includes FxResponseArgs_97da30.h and skyrim_shared/actors/Actor_3308c0.h, labelled there; none of the three GPL-labelled names of the latter is used here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, written from the pinned image listing; the player and the first part of the menu stood in StatsMenu_97da30.h before
 // StatsMenu, StatsMenu::sub_1408C2990: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_value, PlayerCharacter, PlayerCharacter::GetActorBase, PlayerCharacter::skills, StatsMenu::uiMovie, StatsMenu::skillTrees, StatsMenu::selectedTree, StatsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_value, PlayerSkills, PlayerCharacter, PlayerCharacter::GetActorBase, PlayerCharacter::skills, StatsMenu::uiMovie, StatsMenu::skillTrees, StatsMenu::selectedTree, StatsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StatsTreeList, StatsTreeList::_data, StatsTreeList::_capacity, StatsTreeList::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout of the community BSTArray
 // StatsTreeList::_pad0C, StatsTreeList::_pad14: GUESS(low)
 // StatsMenu::Function97da30, StatsMenu::Function97a2e0, StatsMenu::Function97e710, StatsMenu::Function9794f0, StatsMenu::unk08, StatsMenu::unk18, StatsMenu::unk68, StatsMenu::cardType, StatsMenu::unk1BC, StatsMenu::unk1C4, StatsMenu::selected, SkillTreeNodePtr, SkillTreeLookup, a_result, a_selected: GUESS(low)
@@ -12,14 +12,13 @@
 
 // Actor, ActorValue, ACTOR_VALUE_MODIFIER, TESNPC, GetActorValue, GetActorValueModifier, kDamage: from skyrim_shared/actors/Actor_3308c0.h, labelled there
 // GFxMovieView: from unmapped/support/FxResponseArgs_97da30.h, labelled there
-// PlayerSkills: from unmapped/support/PlayerSkills_78dc10.h, labelled there
 #include <cstddef>
 #include <cstdint>
 
 #include "FxResponseArgs_97da30.h"
-#include "PlayerSkills_78dc10.h"
 #include "../../skyrim_shared/actors/Actor_3308c0.h"
 
+class PlayerSkills;
 class SkillTreeNodePtr;
 struct SkillTreeLookup;
 class StatsNode;

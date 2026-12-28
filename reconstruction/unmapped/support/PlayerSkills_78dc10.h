@@ -1,8 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerSkills::Function78dc60, a_experience, a_nextExperience: GUESS(low)
-// a_skill, skill, record: GUESS(low)
+// a_skill: GUESS(low); parameter names
 // PlayerSkills, PlayerSkills::Data, SkillData, xp, levelThreshold, skills, legendaryLevels, level, data, kOneHanded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // PlayerSkills::GetSkillData, FindSkill, kSkillCount, a_actorValue, a_level, a_xp, a_levelThreshold, a_legendaryLevel: GUESS(low)
 #pragma once
@@ -32,8 +31,6 @@ public:
         SkillData     skills[kSkillCount];           // 008
         std::uint32_t legendaryLevels[kSkillCount];  // 0E0
     };
-
-    void Function78dc60(float* a_experience, float* a_nextExperience);  // callee at 0x78dc60; the merged FreeFunction_78dc60.h has this body as a free function
 
     // The record of the given skill.
     const SkillData* FindSkill(std::uint32_t a_skill) const

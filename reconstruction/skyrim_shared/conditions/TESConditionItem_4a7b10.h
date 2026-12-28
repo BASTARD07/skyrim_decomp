@@ -2,6 +2,13 @@
 // Code origin: adapted from the cited sibling body, with the cases and the call that this game has, and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_c_f4.cpp:11
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_6_f4.cpp:43 resembles NiPointer::NiPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14040e690.cpp:136 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:520 resembles AsActor (found by the origin check after drafting; CC0-1.0)
 // TESConditionItem, TESConditionItem::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // CONDITIONITEMOBJECT, kSelf, kTarget, kRef, kCombatTarget, kLinkedRef, kQuestAlias, kPackData, kEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESConditionItem::next, TESConditionItem::data, CONDITION_ITEM_DATA, GlobalOrFloat, GlobalOrFloat::g, GlobalOrFloat::f, comparisonValue, runOnRef, dataID, functionData, flags, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -69,23 +69,30 @@ void StatsMenu::Function97a2e0()
         switch (cardType) {
         case kCardEmpty:
             arguments.Add(false);
+            // literal: OBSERVED; empty string
             arguments.Add("");
             arguments.Add(0.0);
+            // literal: OBSERVED; empty string
             arguments.Add("");
+            // literal: OBSERVED; empty string
             arguments.Add("");
             arguments.Add(0.0);
+            // literal: OBSERVED; empty string
             arguments.Add("");
             arguments.Add(0.0);
             break;
         case kCardSkill: {
             arguments.Add(false);
+            // literal: OBSERVED; empty string
             arguments.Add("");
             arguments.Add(0.0);
             Function443070(&name, skill);
             arguments.Add(name.c_str());
+            // literal: OBSERVED; empty string
             arguments.Add("");
             GFxValue value(static_cast<double>(g_player3230778->GetActorValue(skill)));
             arguments.Add(value);
+            // literal: OBSERVED; empty string
             arguments.Add("");
             GFxValue total(static_cast<double>(legendary));
             arguments.Add(total);
@@ -138,6 +145,7 @@ void StatsMenu::Function97a2e0()
                         }
                         requirements[0] = 0;
                         if (g_flag3258650) {
+                            // literal: OBSERVED; empty string
                             arguments.Add("");
                         } else {
                             current->Function397900(requirements, kTextSize, kText_1980598, kText_19783a0);
