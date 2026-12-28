@@ -1,6 +1,5 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; community declarations; the pinned image listing; the FNV sibling named below).
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:36 resembles NiAVObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Code origin: original reconstruction from the pinned image listing; names and message layout from CrashLogger PDB and the merged bsaudio/BSAudioManager_ccb540.h.
+// Source exposure: mixed (CrashLogger PDB names and layouts; community declarations; the sources of NiPointer_4cb130.h, named there; the pinned image listing).
+// Code origin: written from the pinned image listing; names and message layout from CrashLogger PDB and the merged bsaudio/BSAudioManager_ccb540.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcd0040 BSAudioManager::Functioncd0040
 // CI hash: 0xcd0040 ?Functioncd0040@BSAudioManager@@QEAAPEAUBSSoundMessage@@W4SOUND_MSG@@IHPEAXAEBV?$NiPointer@VNiAVObject@@@@AEBUNiPoint3@@@Z
