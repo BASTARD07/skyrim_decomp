@@ -4,7 +4,7 @@
 // GFxDrawText, GFxDrawTextManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDrawText::ProcessImageTags: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::String, Scaleform::StringDH, Scaleform::StringDH::StringDH, Scaleform::Render::Text::TextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
-// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap, Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr, wchar_t: from GFxDrawTextImpl_1181c50.h, labelled there
+// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap, Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr: from GFxDrawTextImpl_1181c50.h, labelled there
 // StringData, StringData::size, StringData::refCount, StringData::text: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDesc there
 // String::Pointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDescUnion there
 // StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
