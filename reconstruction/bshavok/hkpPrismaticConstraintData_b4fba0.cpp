@@ -2,11 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // atoms, transforms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bshavok/hkpPrismaticConstraintData_b4f760.h
-// hkpPrismaticConstraintData, SetInBodySpace, a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB: declared and labelled in bshavok/hkpPrismaticConstraintData_b4f760.h
-// PackedVector: declared and labelled in bshavok/PackedVector_b4fba0.h
-// frameA, frameB: GUESS(low)
+// hkpPrismaticConstraintData, SetInBodySpace: declared and labelled in bshavok/hkpPrismaticConstraintData_b4f760.h
+// a_pivotA, a_pivotB, a_axisA, a_axisB, a_secondAxisA, a_secondAxisB, frameA, frameB: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb4fba0 hkpPrismaticConstraintData::SetInBodySpace
+// CI hash: 0xb4fba0 ?SetInBodySpace@hkpPrismaticConstraintData@@QEAAXAEBUhkVector4@@00000@Z
 // Adapted bodies: none.
 #include "hkpPrismaticConstraintData_b4fba0.h"
 
