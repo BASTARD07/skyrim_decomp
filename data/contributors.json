@@ -457,8 +457,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 310,
-      "matched_bytes": 295312
+      "verified_matches": 311,
+      "matched_bytes": 296366
     },
     "unwit1": {
       "handle": "unwit1",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5420,
-      "matched_bytes": 691001
+      "verified_matches": 5515,
+      "matched_bytes": 709245
     },
     "v-macrev": {
       "handle": "v-macrev",
