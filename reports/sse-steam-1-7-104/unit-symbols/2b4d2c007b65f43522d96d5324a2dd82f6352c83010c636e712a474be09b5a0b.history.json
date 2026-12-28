@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b4d2c007b65f43522d96d5324a2dd82f6352c83010c636e712a474be09b5a0b.json",
+  "versions": [
+    {
+      "sha256": "2b4d2c007b65f43522d96d5324a2dd82f6352c83010c636e712a474be09b5a0b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load@NavMesh@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?PrepareLoad@TESForm@@QEAA_NAEAVTESFile@@@Z",
+        "?GetFormType@TESFile@@QEAAIXZ",
+        "??_7PathingStreamMasterFileRead@@6B@",
+        "??_7BSPathingStreamRead@@6B@",
+        "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "?Load@BSNavmesh@@QEAAXAEAVBSPathingStreamRead@@@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?LoadScriptData@TESForm@@QEAAXPEAVTESFile@@@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "?g_tes@@3PEAVTES@@EA",
+        "?GetNavMeshInfoMap@TES@@QEAAPEAVNavMeshInfoMap@@XZ",
+        "?CreateNavmeshInfo@NavMesh@@QEAA_NXZ",
+        "?SetNavmesh@BSNavmeshInfo@@QEAAXPEAVBSNavmesh@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1PathingStreamMasterFileRead@@UEAA@XZ"
+      ]
+    }
+  ]
+}

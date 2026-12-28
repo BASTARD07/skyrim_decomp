@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/15a8b84c6e3e9903ac590f2e66970f8164e6073a22d4a2077e64be42057d3533.json",
+  "versions": [
+    {
+      "sha256": "15a8b84c6e3e9903ac590f2e66970f8164e6073a22d4a2077e64be42057d3533",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?InitializeGraphVariables@Actor@@UEAA_NAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@@Z",
+        "_Init_thread_epoch",
+        "?GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "?$TSS0@?4??InitializeGraphVariables@Actor@@UEAA_NAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@@Z@4HA",
+        "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?SetGraphVariableFloat@BShkbAnimationGraph@@QEAA_NAEBVBSFixedString@@M@Z",
+        "?isBeastRaceName@?4??InitializeGraphVariables@Actor@@UEAA_NAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@@Z@4VBSFixedStringCI@@A",
+        "?SetGraphVariableBool@BShkbAnimationGraph@@QEAA_NAEBVBSFixedString@@_N@Z",
+        "?SetGraphVariableInt@BShkbAnimationGraph@@QEAA_NAEBVBSFixedString@@H@Z",
+        "?g_humanoidFootIKEnable@@3VSetting@@A",
+        "?GetEquippedLeftHand@AIProcess@@QEAAPEAVTESForm@@XZ",
+        "?GetEquippedItemTypeId@TESForm@@QEAAFXZ",
+        "?GetEquippedRightHand@AIProcess@@QEAAPEAVTESForm@@XZ",
+        "?IsFemale@TESNPC@@QEAA?AW4SEX@@XZ",
+        "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVActor@@PEAVBShkbAnimationGraph@@@Z",
+        "_Init_thread_header",
+        "?kIsBeastRaceName@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FisBeastRaceName@?4??InitializeGraphVariables@Actor@@UEAA_NAEBV?$BSTSmartPointer@VBShkbAnimationGraph@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}
