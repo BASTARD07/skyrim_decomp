@@ -4,19 +4,17 @@
 // Adapted bodies: none written here; the included header names its own.
 // TESObjectREFR, BSHandleRefObject, DecRefCount: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
-// HeldReference174b300, object: GUESS(low); a counted reference, named after the first function that releases one
-// g_reference31e0778, g_player3230778, g_reference3255c68: GUESS(low); named after their addresses
-// g_reference3244c88: GUESS(low); the name under which another unit of unmapped/static declares this data
+// HeldReference174c4b0, object: GUESS(low); a counted reference, named after the first function of the unit
 #pragma once
 
 #include "bscore/BSPointerHandleManagerInterface.h"
 #include "gamebryo/nimain/NiPointer.h"
 
 // Holds one reference of an object of the game world and gives it back.
-struct HeldReference174b300
+struct HeldReference174c4b0
 {
     // Gives the reference back when one is held.
-    ~HeldReference174b300()
+    ~HeldReference174c4b0()
     {
         if (TESObjectREFR* held = object) {
             held->DecRefCount();
