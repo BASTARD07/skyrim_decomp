@@ -5,7 +5,7 @@
 // CI hash: 0x15a0350 ?OpenForUpdate@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 // Labels: in the header of this unit.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292e150.cpp:1 (CC0-1.0)
-// Adapted bodies: OpenForUpdate, from src/f4global/f4g_14292e150.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the rest from FutBinaryFileC::OpenForAppending, from reconstruction/skyrim_shared/facegen/FutBinaryFileC_15a0260.cpp.
+// Adapted bodies: OpenForUpdate, from src/f4global/f4g_14292e150.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0) the check of the format mark only; the rest from FutBinaryFileC::OpenForAppending, from reconstruction/skyrim_shared/facegen/FutBinaryFileC_15a0260.cpp.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FutBinaryFileC_15a0350.h"
 

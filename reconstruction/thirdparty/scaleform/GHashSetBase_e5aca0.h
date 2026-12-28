@@ -57,6 +57,7 @@ public:
             return hash == a_it.hash && index == a_it.index;
         }
 
+        // The opposite of operator==.
         bool operator!=(const const_iterator& a_it) const { return !(*this == a_it); }
 
         // Tells whether the walk is over.
