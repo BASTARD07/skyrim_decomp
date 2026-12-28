@@ -8,10 +8,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:719 resembles GFxValue::~GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The script values, the movie and the menu base that several menu units use, each declared once. Partial views: slots and members that no unit uses are named by number.
-// Adapted bodies: GFxValue's constructors, GetType, IsObject, IsDisplayObject, GetMember and Invoke (CommonLibSSE-NG src/RE/G/GFxValue.cpp:462, 480, 691, 708, 818 and 829, MIT); GFxValue::~GFxValue and IsManaged (the merged bsscaleform/GFxValue.h); GArrayDataBase::~GArrayDataBase (CommonLibSSE-NG include/RE/G/GArrayDataBase.h, MIT); FxResponseArgsList's constructor (the merged unmapped/support/Owner9725e0.cpp)
-// GFxValue, GFxValue::GFxValue, GFxValue::ObjectInterface, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::Invoke, GFxValue::ValueType, ValueType::kUndefined, ValueType::kNull, ValueType::kBoolean, ValueType::kNumber, ValueType::kString, ValueType::kObject, ValueType::kArray, ValueType::kDisplayObject, GFxValue::ValueUnion, ValueUnion::obj, ValueUnion::number, ValueUnion::boolean, ValueUnion::string, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::GetMember, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::GetNumber, ObjectInterface::GetArraySize, ObjectInterface::GetElement, a_idx, GFxValue::Invoke, a_value, a_data, a_name, a_result, a_args, a_numArgs, a_isDObj, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GPtr, GPtr::get, GPtr::_ptr, GArray, GArray::PushBack, GArrayDataBase, GArrayDataBase::data, GArrayDataBase::size, FxResponseArgsBase, FxResponseArgsBase::GetValues, FxResponseArgsList, FxDelegate, FxDelegate::Invoke, a_params, a_movieView, a_methodName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: GFxValue's constructors, GetType, IsObject, IsDisplayObject, GetMember, SetMember and Invoke (CommonLibSSE-NG src/RE/G/GFxValue.cpp:462, 480, 525, 691, 708, 818, 823 and 829, MIT); GFxValue::~GFxValue and IsManaged (the merged bsscaleform/GFxValue.h); GArrayDataBase::~GArrayDataBase and ResizeNoConstruct (CommonLibSSE-NG include/RE/G/GArrayDataBase.h, MIT); FxResponseArgsList's constructor (the merged unmapped/support/Owner9725e0.cpp)
+// GFxValue, GFxValue::GFxValue, GFxValue::ObjectInterface, ObjectInterface::ObjectAddRef, ObjectInterface::ObjectRelease, ObjectInterface::GetMember, ObjectInterface::SetMember, ObjectInterface::Invoke, GFxValue::ValueType, ValueType::kUndefined, ValueType::kNull, ValueType::kBoolean, ValueType::kNumber, ValueType::kString, ValueType::kObject, ValueType::kArray, ValueType::kDisplayObject, GFxValue::ValueUnion, ValueUnion::obj, ValueUnion::number, ValueUnion::boolean, ValueUnion::string, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::GetType, GFxValue::IsObject, GFxValue::IsDisplayObject, GFxValue::GetMember, GFxValue::SetMember, GFxValue::GetArraySize, GFxValue::GetElement, GFxValue::GetNumber, ObjectInterface::GetArraySize, ObjectInterface::GetElement, a_idx, GFxValue::Invoke, a_value, a_data, a_name, a_result, a_args, a_numArgs, a_isDObj, a_rhs, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GPtr, GPtr::get, GPtr::_ptr, GArray, GArray::PushBack, GArrayDataBase, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::Reserve, GArrayDataBase::ResizeNoConstruct, a_heapAddr, a_newCapacity, a_newSize, oldSize, FxResponseArgsBase, FxResponseArgsBase::GetValues, FxResponseArgsList, FxDelegate, FxDelegate::Invoke, a_params, a_movieView, a_methodName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovie, GFxMovie::GetVariable, GFxMovieView, GFxMovieView::SetMouseCursorCount, a_pathToVar, a_count, FxDelegateHandler, IMenu, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, IMenu::fxDelegate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // GFxValue::kManagedShift, GFxValue::IsManaged, GFxValue::unk0C, DestructItems, a_items, a_object, a_item, GArrayDataBase::capacity, FxResponseArgsList::args, FxResponseArgsList::Add, GFxMovie::Slot01 to GFxMovie::Slot18, GFxMovieView::Slot19 to GFxMovieView::Slot37, FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24: GUESS(low)
 // GMemoryHeap, g_globalHeap: from bsscaleform/GMemoryHeap.h, labelled there
@@ -30,10 +30,12 @@ public:
     class ObjectInterface
     {
     public:
+        void ObjectAddRef(GFxValue* a_value, void* a_object);  // callee at 0xcf6830
         void ObjectRelease(GFxValue* a_value, void* a_object);  // callee at 0xcf6890
         bool GetMember(void* a_data, const char* a_name, GFxValue* a_value, bool a_isDObj) const;  // callee at 0xcf5a40
         std::uint32_t GetArraySize(void* a_data) const;  // callee at 0xcf54a0
         bool GetElement(void* a_data, std::uint32_t a_idx, GFxValue* a_val) const;  // callee at 0xcf5820
+        bool SetMember(void* a_data, const char* a_name, const GFxValue& a_value, bool a_isDObj);  // callee at 0xcf8350
         bool Invoke(void* a_data, GFxValue* a_result, const char* a_name, const GFxValue* a_args, std::uint64_t a_numArgs, bool a_isDObj);  // callee at 0xcf6160
     };
 
@@ -70,6 +72,14 @@ public:
     GFxValue(bool a_rhs) : _objectInterface(nullptr), _type(ValueType::kBoolean) { _value.boolean = a_rhs; }
     // Starts as a text; the characters are not copied.
     GFxValue(const char* a_rhs) : _objectInterface(nullptr), _type(ValueType::kString) { _value.string = a_rhs; }
+    // Copies a value; a managed object gets one more user.
+    GFxValue(const GFxValue& a_rhs) : _objectInterface(nullptr), _type(a_rhs._type), _value(a_rhs._value)
+    {
+        if (a_rhs.IsManaged()) {
+            _objectInterface = a_rhs._objectInterface;
+            _objectInterface->ObjectAddRef(this, _value.obj);
+        }
+    }
     // Gives a managed object back.
     ~GFxValue()
     {
@@ -116,6 +126,12 @@ public:
     // The number that the value holds.
     double GetNumber() const { return _value.number; }
 
+    // Sets a named member of this object.
+    bool SetMember(const char* a_name, const GFxValue& a_val)
+    {
+        return _objectInterface->SetMember(_value.obj, a_name, a_val, IsDisplayObject());
+    }
+
     // Calls a function of the object.
     bool Invoke(const char* a_name, GFxValue* a_result, const GFxValue* a_args, std::uint64_t a_numArgs)
     {
@@ -144,6 +160,23 @@ struct GArrayDataBase
     {
         DestructItems(data, size);
         g_globalHeap->Free(data);
+    }
+
+    void Reserve(const void* a_heapAddr, std::size_t a_newCapacity);  // callee at 0x905c70, for script values
+
+    // Sets the number of elements. Surplus ones are destroyed; new ones are left for the caller to make.
+    void ResizeNoConstruct(const void* a_heapAddr, std::size_t a_newSize)
+    {
+        const std::size_t oldSize = size;
+        if (a_newSize < oldSize) {
+            DestructItems(data + a_newSize, oldSize - a_newSize);
+            if (a_newSize < (capacity >> 1)) {
+                Reserve(a_heapAddr, a_newSize);
+            }
+        } else if (a_newSize >= capacity) {
+            Reserve(a_heapAddr, a_newSize + (a_newSize >> 2));
+        }
+        size = a_newSize;
     }
 
     T*          data;      // 00
@@ -214,7 +247,7 @@ public:
     std::uint32_t GetValues(GFxValue** a_params) override;  // 01
 
     // Appends a value.
-    void Add(const GFxValue& a_value) { args.PushBack(a_value); }
+    void Add(const GFxValue& a_value) { args.PushBack(a_value); }  // own body at 0x942700, compared in the merged unit unmapped/support/Owner905790_905790.cpp
 
     GArray<GFxValue> args;  // 08
 };
