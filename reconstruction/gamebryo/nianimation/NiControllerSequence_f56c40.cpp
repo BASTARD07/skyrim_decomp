@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf56c40 NiControllerSequence::Functionf56c40
+// CI hash: 0xf56c40 ?Functionf56c40@NiControllerSequence@@QEAAMAEBVBSFixedString@@@Z
 // Adapted bodies: none
 #include "NiControllerSequence_f56c40.h"
 

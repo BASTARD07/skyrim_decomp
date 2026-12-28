@@ -1,6 +1,6 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community library source: DirectXTex, MIT, as copied in the sibling decompilation; names and declarations from that sibling; the pinned image listing).
+// Code origin: adapted from DirectXTex (MIT) library code, taken over from the copy in the sibling decompilation; adapted bodies are named in the .cpp.
+// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // DirectX::ScratchImage_1020e20::Initialize2D, TexMetadata, Image, _CalculateMipLevels, _DetermineImageArray, _SetupImageArray, Release, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels, _nimages, _size, _metadata, _image, _memory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // DirectX, ScratchImage_1020e20, DXGI_FORMAT_1020e20, AllocAligned_1020e20: GUESS(low); initializes a 2D ScratchImage from dimensions and format
 #pragma once

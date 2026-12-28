@@ -6,6 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x13e82a0 Function13e82a0
 // CI hash: 0x13e82a0 ?Function13e82a0@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAV?$FixedText@$0FA@@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAUTexts13e82a0@@_N8@Z
+// Compared again on current main with the CI hash line above; no statement changed.
 #include "FreeFunction_13e82a0.h"
 
 // Reads the array named a_key and converts each item into a new record of a_out.

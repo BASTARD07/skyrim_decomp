@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1ab080 TES::LoadGridCells
+// CI hash: 0x1ab080 ?LoadGridCells@TES@@QEAAXXZ
 // Adapted bodies: none known. The header's TESObjectCELL::IsInteriorCell follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140 (MIT); that body was not opened. The two buffer searches have the same loop as this project's merged units bsmain/TES_1ab430 and bsmain/TES_1ab720, the out-of-line copies of the same searches. The origin check reports TestBit as similar to the momusdigital/f3_decomp@f5bac1b5 file cited in the Sibling source line (CC0-1.0); that file was not opened while drafting; nothing was adapted from it. The shared AutoMemContext header carries its own sibling credit.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TES_1ab080.h"

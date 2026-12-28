@@ -6,6 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1428570 std::_Uninitialized_backout_al<bnet::UniquePtr<Object1428570>*, AcquiringAllocator1302e30<bnet::UniquePtr<Object1428570>>>::~_Uninitialized_backout_al
 // CI hash: 0x1428570 ??1?$_Uninitialized_backout_al@PEAV?$UniquePtr@UObject1428570@@@bnet@@V?$AcquiringAllocator1302e30@V?$UniquePtr@UObject1428570@@@bnet@@@@@std@@QEAA@XZ
+// Compared again on current main with the CI hash line above; no statement changed.
 #include "StdElement1428570.h"
 
 // Cleanup guard for constructing elements in place: unless the finished range was released from the guard, its

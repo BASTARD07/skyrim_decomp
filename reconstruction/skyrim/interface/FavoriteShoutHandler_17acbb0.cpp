@@ -7,6 +7,7 @@
 // 0x17acc30 g_favoriteSpellHandler_20bc6b8 (teardown)
 // 0x17accb0 g_favoriteWeaponHandler_20bc698 (teardown)
 // CI hash: 0x17acbb0 ??__Fg_favoriteShoutHandler_20bc6d8@@YAXXZ
+// Compared again on current main with the CI hash line above; no statement changed.
 // CI hash: 0x17acc30 ??__Fg_favoriteSpellHandler_20bc6b8@@YAXXZ
 // CI hash: 0x17accb0 ??__Fg_favoriteWeaponHandler_20bc698@@YAXXZ
 // Adapted bodies: the three destructors, from the merged units named above; here inline, since each teardown repeats its destructor.

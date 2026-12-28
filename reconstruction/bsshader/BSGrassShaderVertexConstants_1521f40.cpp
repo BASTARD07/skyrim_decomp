@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1521f40 BSGrassShaderVertexConstants::GetString
 // CI hash: 0x1521f40 ?GetString@BSGrassShaderVertexConstants@@SAPEBDI@Z
+// Compared again on current main with the CI hash line above; no statement changed.
 // Adapted bodies: none
 #include "BSGrassShaderVertexConstants_1521f40.h"
 

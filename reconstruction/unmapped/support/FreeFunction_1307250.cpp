@@ -6,6 +6,7 @@
 #include "FreeFunction_1307250.h"
 
 // CI hash: 0x1307250 ?Function1307250@@YAXPEAX0@Z
+// Compared again on current main with the CI hash line above; no statement changed.
 // Invokes g_callback1307250(a_arg) via a noexcept scope when guard and callback are non-null.
 void Function1307250(void*, void* a_arg)
 {

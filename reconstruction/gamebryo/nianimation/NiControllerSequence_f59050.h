@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; one F4 sibling body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375800.cpp:89 resembles RefPtr::RefPtr (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Base form: shared header declarations/NiObject.h for NiObject.
 // NiControllerSequence, NiControllerSequence::~NiControllerSequence, NiControllerSequence::GetRTTI, NiControllerSequence::CreateClone, NiControllerSequence::LoadBinary, NiControllerSequence::LinkObject, NiControllerSequence::RegisterStreamables, NiControllerSequence::SaveBinary, NiControllerSequence::IsEqual, NiControllerSequence::ProcessClone, NiControllerSequence::PostLinkObject, NiControllerSequence::Deactivate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence::Functionf59050, NiAVObjectRef, InterpArrayItem, IdTagItem, ControllerTarget, ControllerOwner, PaletteEntry, RefPalette, RefPtr, Global_331ddb8, InvalidIndex_1a5318c, Functioneeb7a0, unknown10, unknown28, unknown30, unknown68, arraySize, interpArray, idTags, owner: GUESS(low)

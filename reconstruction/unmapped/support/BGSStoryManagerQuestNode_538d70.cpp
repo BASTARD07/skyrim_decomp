@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x538d70 BGSStoryManagerQuestNode::ResetReadyQuests
 // CI hash: 0x538d70 ?ResetReadyQuests@BGSStoryManagerQuestNode@@QEAAII@Z
+// PDB: the CrashLogger PDB name is BGSStoryManagerQuestNode::sub_1404D5FC0, a placeholder; the descriptive name here is kept.
 // Adapted bodies: none
 #include "BGSStoryManagerQuestNode_538d70.h"
 

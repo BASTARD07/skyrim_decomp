@@ -1,6 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; two F4 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // NiRefObject, BSFixedString, KeyMatcher, TextKeyEntry, TextKeyContainer, NiControllerSequence, Functionf56c40, Functioneb1270, Copy, Slot01, Slot02, ms_totalObjects, kInvalidFloat17f4248, refCount, data, unk00, unk10, unk18, unk38, textKeys, count, entries, time, text, a_rhs, a_key: GUESS(low) STANDIN
 // Observed offsets: NiRefObject::refCount (0x08), KeyMatcher::unk10 (0x10), KeyMatcher::unk18 (0x18), TextKeyEntry::time (0x00), TextKeyEntry::text (0x08), TextKeyContainer::count (0x18), TextKeyContainer::entries (0x20), NiControllerSequence::textKeys (0x38)
 #pragma once

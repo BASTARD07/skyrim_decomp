@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x158e150 BSUtilityShaderVertexConstants::GetString
 // CI hash: 0x158e150 ?GetString@BSUtilityShaderVertexConstants@@SAPEBDI@Z
+// Compared again on current main with the CI hash line above; no statement changed.
 // Adapted bodies: the compared body, from its twin 0x158d0e0 (bsshader/BSSkyShaderTechniques_158d0e0.cpp)
 #include "BSUtilityShaderVertexConstants_158e150.h"
 
