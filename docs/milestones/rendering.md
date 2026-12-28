@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 221 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 223 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 504 | 483 | 95.8% | 3 | 0 | 18 | 0 | 7887 |
 | B: Shaders and materials | 558 | 511 | 91.6% | 17 | 1 | 29 | 0 | 24283 |
-| C: Batching, passes, camera, culling | 378 | 356 | 94.2% | 14 | 1 | 7 | 0 | 4778 |
+| C: Batching, passes, camera, culling | 378 | 357 | 94.4% | 13 | 1 | 7 | 0 | 4778 |
 | D: Image space, sky, water system | 866 | 829 | 95.7% | 14 | 0 | 23 | 0 | 32229 |
 | E: Shadows | 137 | 122 | 89.1% | 10 | 0 | 5 | 0 | 9145 |
-| **Total A-E** | 2443 | 2301 | 94.2% | 58 | 2 | 82 | 0 | 78322 |
-| Adjacent, not assigned | 1358 | 1281 | 94.3% | 41 | 0 | 36 | 0 | 49419 |
+| **Total A-E** | 2443 | 2302 | 94.2% | 57 | 2 | 82 | 0 | 78322 |
+| Adjacent, not assigned | 1359 | 1282 | 94.3% | 41 | 0 | 36 | 0 | 49419 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -237,7 +237,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | C1 Render passes, batch renderer, accumulators | 143 | 136 | 7 | 0 | 0 | 0 |  | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 235 | 220 | 7 | 1 | 7 | 0 | absent from the ready queue (6) | gamebryo |
+| C2 Camera, frustum, culling, occlusion and portals | 235 | 221 | 6 | 1 | 7 | 0 | absent from the ready queue (6) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
@@ -254,7 +254,6 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | BSOcclusionBox | C2 | 17 | 16 | 1 | 0 | 0 | 0 | 19 |
 | BSPortalGraphEntry | C2 | 12 | 11 | 1 | 0 | 0 | 0 | 19 |
 | BSGeometryListCullingProcess | C2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
-| NiFrustumPlanes | C2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
 
 </details>
 
@@ -325,7 +324,7 @@ Scope: listed for context, owned by the general rounds.
 | X1 Particle systems and emitters | 821 | 799 | 15 | 0 | 7 | 0 | absent from the ready queue (5) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 41 | 4 | 0 | 4 | 0 | absent from the ready queue (4) | unmapped |
 | X3 Game cameras and camera states | 184 | 168 | 5 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 304 | 273 | 17 | 0 | 14 | 0 | absent from the ready queue (12) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 305 | 274 | 17 | 0 | 14 | 0 | absent from the ready queue (12) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -357,8 +356,8 @@ Scope: listed for context, owned by the general rounds.
 | PlayerCameraTransitionState | X3 | 7 | 5 | 2 | 0 | 0 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 23 | 21 | 1 | 0 | 1 | 0 | 0 |
 | BSTerrainEffect | X4 | 22 | 16 | 4 | 0 | 2 | 0 | 0 |
+| TESLandTexture | X4 | 17 | 15 | 2 | 0 | 0 | 0 | 0 |
 | TESEffectShader | X4 | 16 | 15 | 1 | 0 | 0 | 0 | 83 |
-| TESLandTexture | X4 | 16 | 14 | 2 | 0 | 0 | 0 | 0 |
 | BSTempEffectGeometryDecal | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
 | BGSTextureSet | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 13 | 11 | 0 | 0 | 2 | 0 | 36 |
