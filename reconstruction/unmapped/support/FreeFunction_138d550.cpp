@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; declarations through FreeFunction_138d3c0.h).
+// Source exposure: mixed (the pinned image listing; declarations through unmapped/support/FreeFunction_138d3c0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x138d550 Function138d550
+// CI hash: 0x138d550 ?Function138d550@@YAPEAVJob_138d550@@PEAXAEBQEBD1AEBGAEB_KAEBUByteSpan_138d3c0@@AEBV?$weak_ptr@USharedTarget_138d3c0@@@std@@AEBQEAXAEBVCallbackSource_138d3c0@@@Z
+// acquire, g_allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
 // Adapted bodies: none.
 #include "FreeFunction_138d550.h"
 

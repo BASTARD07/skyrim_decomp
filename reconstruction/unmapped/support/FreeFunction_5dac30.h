@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30, the second with a sibling body named in its header; the included headers, the sources named there; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations and other sources through gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h, the sources named there).
 // Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10.
 // SPDX-License-Identifier: CC0-1.0
 // VisitGraphs_5dac30, a_manager, a_functor, context, lock, result, i: GUESS(low)
@@ -15,7 +15,7 @@
 
 namespace RagdollSystemUtils
 {
-    // Only the call of the functor is used here; the whole class stands in HasRagdollFunctor_555f30.h.
+    // Only the call of the functor is used here; the whole class stands in the merged unit at 0x555f30.
     class HasRagdollFunctor
     {
     public:

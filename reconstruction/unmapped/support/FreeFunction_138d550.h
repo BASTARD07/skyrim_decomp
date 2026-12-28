@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; declarations through FreeFunction_138d3c0.h).
-// Code origin: original reconstruction from the pinned image listing; a form of the job in FreeFunction_138d3c0.h with one more value.
+// Source exposure: mixed (the pinned image listing; declarations through unmapped/support/FreeFunction_138d3c0.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the accepted job of 0x138d3c0 with one more value.
 // SPDX-License-Identifier: CC0-1.0
 // OptionalNumber_138d550, value00, active08, a_value, Job_138d550, Function138d550, a_number: GUESS(low)
-// context40, firstText48, secondText90, portD8, numberE0, payloadF0, shared310, queue320, callback328: GUESS(low); as in FreeFunction_138d3c0.h
-// ByteSpan_138d3c0, SharedTarget_138d3c0, CallbackSource_138d3c0, CallbackTarget_138d3c0, JobBase_138d3c0, SecondBase_138d3c0, Text48_138d3c0, PayloadF0_138d3c0: from FreeFunction_138d3c0.h, labelled there
-// a_context, a_firstText, a_secondText, a_port, a_span, a_shared, a_queue, a_callback, memory: GUESS(low); as in FreeFunction_138d3c0.h
-// requestId08, requestId78, data, size, Clone, Get, load, acquire, g_allocator3356368, bnet::UniquePtr: declared and labelled in FreeFunction_138d3c0.h and the headers it includes
+// context40, firstText48, secondText90, portD8, numberE0, payloadF0, shared310, queue320, callback328: GUESS(low)
+// ByteSpan_138d3c0, SharedTarget_138d3c0, CallbackSource_138d3c0, CallbackTarget_138d3c0, JobBase_138d3c0, SecondBase_138d3c0, Text48_138d3c0, PayloadF0_138d3c0: from unmapped/support/FreeFunction_138d3c0.h, labelled there
+// a_context, a_firstText, a_secondText, a_port, a_span, a_shared, a_queue, a_callback, memory: GUESS(low)
+// requestId08, requestId78, data, size, Clone, Get, load, bnet::UniquePtr: from unmapped/support/FreeFunction_138d3c0.h, labelled there
 #pragma once
 
 #include "FreeFunction_138d3c0.h"
@@ -30,7 +30,7 @@ public:
 };
 static_assert(sizeof(OptionalNumber_138d550) == 0x10, "OptionalNumber_138d550 size");
 
-// The job of FreeFunction_138d3c0.h with a number that is given.
+// The job of 0x138d3c0 with a number that is given.
 class Job_138d550 : public JobBase_138d3c0, public SecondBase_138d3c0
 {
 public:

@@ -1,4 +1,4 @@
-// Source exposure: mixed (this project's units for 0x549d10 and 0x555f30, the second with a sibling body named in its header; the included headers, the sources named there; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations and other sources through gamebryo/nianimation/BSAnimationGraphManager_7dd8c0.h, the sources named there).
 // Code origin: original, from the pinned image listing; the form follows the unit for 0x549d10.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
