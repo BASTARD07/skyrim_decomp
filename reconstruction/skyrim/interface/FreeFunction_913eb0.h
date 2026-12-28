@@ -4,7 +4,10 @@
 // Adapted bodies: the walk over the entries follows InventoryMenu::Function9457b0 (skyrim/interface/InventoryMenu_9457b0.cpp).
 // Function913eb0, Filter914af0, Filter914af0::Function914af0: GUESS(low) STANDIN
 // a_list, a_changes, a_filter: GUESS(low)
-// ItemList, ItemList::Function904df0, Function940e50, InventoryChanges, InventoryEntryData, Item, obj: from skyrim/interface/InventoryMenu_9457b0.h and the headers it includes, labelled there
+// a_entry, entry, index, actor, owner, ownerHandle, changes, item: GUESS(low)
+// ItemList, ItemList::Function904df0, Function940e50, Item, obj: from skyrim/interface/InventoryMenu_9457b0.h, labelled there
+// InventoryChanges, InventoryEntryData, GetInventoryItemAt: from skyrim_shared/inventory/InventoryEntryData_9457b0.h, labelled there
+// ObjectRefHandle, ReferencePtr, Actor, PlayerCharacter, Function941130, CreateRefHandle, AsActor, hNull: from skyrim_shared/refs/TESObjectREFR_69ff80.h and the headers it includes, labelled there
 #pragma once
 
 #include "InventoryMenu_9457b0.h"
