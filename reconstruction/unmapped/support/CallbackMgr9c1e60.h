@@ -38,7 +38,7 @@ public:
     std::uint32_t freeCount;  // 08
 };
 
-// Keeps script callbacks that wait for an event.
+// guess: keeps script callbacks that wait for an event.
 template <class Kind>
 class CallbackMgr9c1e60
 {

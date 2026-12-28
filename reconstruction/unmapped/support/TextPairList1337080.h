@@ -37,16 +37,16 @@ struct TextPair1337080
 };
 static_assert(sizeof(TextPair1337080) == 0x1B0, "TextPair1337080 size");
 
-// noinline: the game has this member of the standard library out of line at 0x133b9e0.
+// noinline: the target calls this member of the standard library out of line, at 0x133b9e0.
 template <>
 bool std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>>::_Buy(const std::size_t);
 
-// noinline: the game has this member of the standard library out of line at 0x13348a0.
+// noinline: the target calls this member of the standard library out of line, at 0x13348a0.
 template <>
 template <>
 TextPair1337080* std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>>::_Ucopy<TextPair1337080*>(TextPair1337080*, TextPair1337080*, TextPair1337080*);
 
-// noinline: the game has this function of the standard library out of line at 0x1334390.
+// noinline: the target calls this function of the standard library out of line, at 0x1334390.
 template <>
 TextPair1337080* std::_Copy_unchecked<TextPair1337080*, TextPair1337080*>(TextPair1337080*, TextPair1337080*, TextPair1337080*);
 
@@ -70,10 +70,11 @@ struct TextPairList1337080
 
     std::vector<TextPair1337080, GrowthAllocator<TextPair1337080>> heap;  // 00
     std::size_t count;                                                    // 18
-    // The items kept in the list itself; guess: only the first place is declared, as their number is not known.
+    // The items kept in the list itself. Room for three: the list takes 0x530 bytes in the object that holds it.
     union
     {
-        TextPair1337080 items[1];  // 20
+        TextPair1337080 items[3];  // 20
     };
 };
 static_assert(offsetof(TextPairList1337080, items) == 0x20, "inline text offset");
+static_assert(sizeof(TextPairList1337080) == 0x530, "TextPairList1337080 size");

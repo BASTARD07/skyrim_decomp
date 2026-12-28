@@ -12,8 +12,8 @@
 #include "FreeFunction_126ff30.h"
 #include "GrowthAllocator.h"
 
-// The items are destroyed through the object's deleting destructor without freeing; the image also has this function of its own at
-// 0x1262ef0 (Obj1262ef0.h).
+// The items are destroyed through the object's deleting destructor, called without freeing. _Assign_range, compared at 0x1264230,
+// uses this.
 template <>
 template <>
 inline void GrowthAllocator<Obj126ff30>::destroy<Obj126ff30>(Obj126ff30* a_object)
@@ -23,19 +23,19 @@ inline void GrowthAllocator<Obj126ff30>::destroy<Obj126ff30>(Obj126ff30* a_objec
     }
 }
 
-// noinline: the game calls this copy out of line at 0x12742e0, from the growth check of _Assign_range.
+// noinline: the target calls this copy out of line, at 0x12742e0.
 template <>
 void std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Xlength();  // callee at 0x12742e0
 
-// noinline: the game calls this copy out of line at 0x1273760, from the new block that _Assign_range asks for.
+// noinline: the target calls this copy out of line, at 0x1273760.
 template <>
 bool std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Buy(const std::size_t);  // callee at 0x1273760
 
-// noinline: the game calls this copy out of line at 0x1268ca0, from the copy construction of the items in _Assign_range.
+// noinline: the target calls this copy out of line, at 0x1268ca0.
 template <>
 template <>
 Obj126ff30* std::vector<Obj126ff30, GrowthAllocator<Obj126ff30>>::_Ucopy<const Obj126ff30*>(const Obj126ff30*, const Obj126ff30*, Obj126ff30*);  // callee at 0x1268ca0
 
-// noinline: the game calls this copy out of line at 0x1264d00, from the assignment over the items already there in _Assign_range.
+// noinline: the target calls this copy out of line, at 0x1264d00.
 template <>
 Obj126ff30* std::_Copy_unchecked<const Obj126ff30*, Obj126ff30*>(const Obj126ff30*, const Obj126ff30*, Obj126ff30*);  // callee at 0x1264d00

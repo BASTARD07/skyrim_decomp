@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing; included community declarations).
 // Code origin: adapted from unmapped/support/ExtraDataList_160c70.cpp (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraDataType::kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // 0x160630 ExtraDataList::SetHealth
 // CI hash: 0x160630 ?SetHealth@ExtraDataList@@QEAAXM@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
