@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf3055c446de92f6474eeab6af1fec0b1c2dece2e9c0e8b427024c2b2169cbc3.json",
+  "versions": [
+    {
+      "sha256": "bf3055c446de92f6474eeab6af1fec0b1c2dece2e9c0e8b427024c2b2169cbc3",
+      "base": null,
+      "added": [
+        "?ProcessEvent@BoundItemEffect@@UEAA?AW4BSEventNotifyControl@@PEBUActorInventoryEvent@@PEAV?$BSTEventSource@UActorInventoryEvent@@@@@Z",
+        "?sub_140552840@MagicTarget@@QEAAXPEAVMagicItem@@AEBIPEAX2I@Z"
+      ]
+    }
+  ]
+}

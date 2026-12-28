@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a9f761d6305581fb93c643b31b087f196af40f9858aee9842e5a544b9594ee5.json",
+  "versions": [
+    {
+      "sha256": "5a9f761d6305581fb93c643b31b087f196af40f9858aee9842e5a544b9594ee5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetEquippedHandItem@ActorProcess@@QEAA_NPEAVInventoryEntryData@@_NPEAVNiAVObject@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_rightHandValue3257cf8@@3MA",
+        "?g_rightHandDamage3257cec@@3MA",
+        "?g_leftHandValue3257cf4@@3MA",
+        "?g_leftHandDamage3257ce8@@3MA",
+        "?GetDamageAndValue@InventoryEntryData@@QEAAXPEAM0@Z",
+        "?Dispatch@HandItemChangeSource720740@@QEAAXPEBUHandItemChange720740@@@Z",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?AddQueuedFile@GarbageCollector@@QEAAXAEBV?$BSTSmartPointer@VQueuedFile@@UBSTSmartPointerGamebryoRefCount@@@@@Z",
+        "?AddCloneReserver@GarbageCollector@@QEAAXAEBV?$BSTSmartPointer@VBSCloneReserver@@UBSTSmartPointerGamebryoRefCount@@@@@Z",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "?PrecacheDescriptor@BSAudioManager@@QEAAXPEAVBSISoundDescriptor@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0QueuedFile@@QEAA@IPEAV0@@Z",
+        "?AssignQueuedFile@@YAAEAV?$BSTSmartPointer@VQueuedFile@@UBSTSmartPointerGamebryoRefCount@@@@AEAV1@PEAVQueuedFile@@@Z",
+        "??_7?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@6B@",
+        "?BeginProcessing@QueuedFile@@QEAAXXZ",
+        "?DecRefCount@BSCloneReserver@@QEAAXXZ",
+        "?g_playerWeaponNode32441b8@@3PEAVNiAVObject@@EA",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?LookupBoneNodeByName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?FindScabbardNode@BSFadeNode@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
