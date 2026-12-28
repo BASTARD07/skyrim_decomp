@@ -4,8 +4,7 @@
 // PooledEntryDBBase, ProcessStatus, LoadEntry, Load, LoadsIntoEntry, LoadsApart, LoadKind, argsPool, EntryT: GUESS(low) STANDIN
 // NamedLoadArgs, BlockLoadArgs, unk00, unk08, texture10, texture18, LoadArgs, LoadArgsPool, Count, Free, entries, freeList, freeIndex: GUESS(low) STANDIN
 // Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits5144f0: GUESS(low) STANDIN; one tag per instance, named by the address of its OpenStream
-// ctrl, done, old, state, locked, unlocked, args, result, current, expected, stream, name, slot, backoff: GUESS(low)
-// a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
+// ctrl, done, old, state, locked, unlocked, args, result, current, expected, stream, name, slot, backoff, a_entry, a_path, a_args, a_state, a_stream, a_data: GUESS(low)
 // OpenStream: from bssystem/EntryDBBase_152e60.h
 // BSResource, ErrorCode, Stream, StreamPtr, TryExchange, IncRef, DecRef, DoGetName, SpinBackoff, Pause, Entry, EntryDBBase, CASCtrl, userData, data, rootLocation: from bssystem/EntryDBBase_20bd20.h
 // BSFixedString, value: from bscore/BSFixedString.h
