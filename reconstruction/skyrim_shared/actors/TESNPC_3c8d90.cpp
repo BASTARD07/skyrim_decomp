@@ -6,31 +6,41 @@
 // Adapted bodies: none
 #include "TESNPC_3c8d90.h"
 
-// Look up this NPC in the base overlay table and return the entry's overlay count, or zero.
-std::uint32_t TESNPC::GetNumBaseOverlays() const
+namespace
 {
-    std::uint32_t result = 0;
-    if (this != nullptr) {
-        std::uint32_t hash;
-        HashOverlayKey(hash, this);
-        if (gOverlayTable.entries != nullptr) {
-            OverlayEntry* entry =
-                &gOverlayTable.entries[hash & (gOverlayTable.capacity - 1)];
-            if (entry->next != nullptr) {
-                OverlayEntry* end = gOverlayTable.sentinel;
-                bool          found = false;
-                do {
-                    if (entry->key == this) {
-                        found = true;
-                    } else {
-                        entry = entry->next;
+    // Look up `key` in the global overlay table; return its overlay count, or
+    // zero when the table is empty, the key is absent, or the list is null.
+    std::uint32_t LookupNumBaseOverlays(const void* key)
+    {
+        std::uint32_t result = 0;
+        if (key != nullptr) {
+            std::uint32_t hash;
+            HashOverlayKey(hash, key);
+            if (gOverlayTable.entries != nullptr) {
+                OverlayEntry* entry =
+                    &gOverlayTable.entries[hash & (gOverlayTable.capacity - 1)];
+                if (entry->next != nullptr) {
+                    OverlayEntry* end = gOverlayTable.sentinel;
+                    bool          found = false;
+                    do {
+                        if (entry->key == key) {
+                            found = true;
+                        } else {
+                            entry = entry->next;
+                        }
+                    } while (!found && entry != end);
+                    if (found && entry->value != nullptr) {
+                        result = entry->value->size;
                     }
-                } while (!found && entry != end);
-                if (found && entry->value != nullptr) {
-                    result = entry->value->size;
                 }
             }
         }
+        return result;
     }
-    return result;
+}
+
+// Return how many base overlays this NPC has, or zero when it has none.
+std::uint32_t TESNPC::GetNumBaseOverlays() const
+{
+    return LookupNumBaseOverlays(this);
 }
