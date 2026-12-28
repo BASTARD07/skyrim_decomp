@@ -9,7 +9,7 @@
 // String::Pointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDescUnion there
 // StringData::Release, String::GetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted bodies
 // StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
-// kBlack, FontHandle, FontHandle::Release, HtmlImageArray, HtmlImageArray::size, TextParams, TextSize, DrawTextState, TextFormat::refCount: GUESS(low) STANDIN
+// kBlack, FontHandle, HtmlImageArray, TextParams, TextSize, DrawTextState, the members of these and of TextFormat: GUESS(low) STANDIN
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
 // a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, image, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
