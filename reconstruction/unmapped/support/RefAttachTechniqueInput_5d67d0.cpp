@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations through the included header; the pinned image listing).
 // Code origin: original, from the pinned image listing; class name from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5d67d0 ModelReferenceEffect::ModelReferenceEffect
 // CI hash: 0x5d67d0 ??0ModelReferenceEffect@@QEAA@XZ
 // Adapted bodies: none

@@ -12,8 +12,8 @@
 
 namespace
 {
-    // What stands between the steps of a path.
-    constexpr char kSeparator = '\\';
+    // The backslash, which stands between the steps of a path.
+    constexpr char kSeparator = 0x5C;
 }
 
 // Resolves the steps to the same and to the parent directory inside a path, in place.
@@ -46,7 +46,7 @@ void NiPath_ead600::RemoveDotDots(char* pcPath)
     std::size_t stLen = strlen(pcPtr);
     char* pcEndPlusOne = pcPtr + (stLen + 1);
     // literal: OBSERVED; copied inline
-    const char acSlashDotDot[] = "\\..";
+    const char acSlashDotDot[] = { kSeparator, '.', '.', 0 };
     char* pcNextDir = strstr(pcPtr, acSlashDotDot);
     while (pcNextDir) {
         *pcNextDir = 0;

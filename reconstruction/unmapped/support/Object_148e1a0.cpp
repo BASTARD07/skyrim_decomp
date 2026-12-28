@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// 0x148e1a0 Object::Dtor
+// 0x148e1a0 Object::~Object
 // CI hash: 0x148e1a0 ??1Object@@QEAA@XZ
 // Adapted bodies: none
 #include "Object_148e1a0.h"

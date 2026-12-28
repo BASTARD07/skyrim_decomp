@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// Object, Object::Dtor, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
+// Object, Object::~Object, BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectTypeInfo, TypeInfoPtr, ScriptVariable, GetTotalNumVariables, Clear, refCount, unk04, ptr, data, unk00, flags, unk04Obj, typeInfo, currentState, taggedRef, unk20, type, value, Variables: GUESS(low)
 #pragma once
 
