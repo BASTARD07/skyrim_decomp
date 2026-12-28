@@ -37,6 +37,7 @@ inline void ExtraGuardedRefData::SetGuard(GuardArray& a_guards, std::uint32_t a_
     info.unk8 = a_flag;
 }
 
+// Sets the entry of the given guard form, with its value and flag, in this extra data's list.
 void ExtraGuardedRefData::Function1866b0(const TESForm* a_guard, std::uint32_t a_value, bool a_flag)
 {
     AutoMemContext context(0x61);

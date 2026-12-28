@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x64b510 ChainExplosion::~ChainExplosion
 // CI hash: 0x64b510 ??1ChainExplosion@@UEAA@XZ
-// 0x64c740 ChainExplosion::~ChainExplosion
+// 0x64c740 ChainExplosion::`scalar deleting destructor'
 // CI hash: 0x64c740 ??_GChainExplosion@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "ChainExplosion_64c740.h"

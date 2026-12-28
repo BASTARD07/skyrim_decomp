@@ -11,5 +11,5 @@ BGSEntryPointPerkEntry::BGSEntryPointPerkEntry() : functionData(nullptr), condit
 {
     entryData.entryPoint = 0;
     entryData.function = 0;
-    entryData.numConditions = 0;
+    entryData.numArgs = 0;
 }

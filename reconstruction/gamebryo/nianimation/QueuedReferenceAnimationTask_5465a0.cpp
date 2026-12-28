@@ -6,7 +6,7 @@
 // CI hash: 0x5465a0 ??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBVGraphReferencePtr@@PEBDI@Z
 #include "QueuedReferenceAnimationTask_5465a0.h"
 
-// Starts the loading task, keeps the reference and passes its graph manager to the holder's check.
+// Starts the loading task, keeps the reference and then calls an unnamed member of the reference's graph manager holder.
 AnimationSystemUtils::QueuedReferenceAnimationTask::QueuedReferenceAnimationTask(const GraphReferencePtr& a_reference, const char* a_path, std::uint32_t a_unk2) :
     IAnimationGraphManagerLoadingTask(a_path, a_unk2),
     reference(a_reference)

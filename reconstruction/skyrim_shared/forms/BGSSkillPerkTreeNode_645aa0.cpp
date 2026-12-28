@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BGSSkillPerkTreeNode_645aa0.h"
 
-// Turns the ids stored in place of the perk and the skill into the forms they name, and reports the ones that are missing.
+// Turns the ids stored in place of the perk and the skill into the forms they name, and reports a missing perk.
 void BGSSkillPerkTreeNode645aa0::Function645aa0(TESForm* a_owner)
 {
     std::uint32_t id;
@@ -23,12 +23,14 @@ void BGSSkillPerkTreeNode645aa0::Function645aa0(TESForm* a_owner)
     }
     id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(associatedSkill));
     if (id != 0) {
+        // NOTE: original repeats the same lookup once per skill and never uses the counter.
         for (std::uint32_t i = 0; i < kSkillCount; ++i) {
             TESForm* form = LookupFormByID1e5860(id);
             if (form) {
                 associatedSkill = static_cast<ActorValueInfo*>(form);
             }
         }
+        // BUG: original; the field still holds the id when no form is found, so a missing skill is never reported.
         if (!associatedSkill) {
             ReportProblem21fe70(g_skillMissing190d440, id, a_owner->GetFormEditorID(), IdOf(a_owner));
             associatedSkill = nullptr;
