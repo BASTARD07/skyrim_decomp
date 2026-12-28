@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; symbol tables; the public Fallout 4 sibling, named by the origin check only; pinned-image analysis).
+// Source exposure: mixed (community headers; symbol tables; the public sibling decompilation f4_decomp, named by the origin check only; pinned-image analysis).
 // Code origin: declarations and layout from community headers and pinned-image analysis.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinData, NiSkinData::BoneData, NiSkinData::BoneVertData, NiSkinData::SaveBinary, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
