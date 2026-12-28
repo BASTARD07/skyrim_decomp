@@ -6,6 +6,7 @@
 // EntryDBBase, Entry: STANDIN EXE_RTTI
 // name, stream: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
 // OpenStream, CreateStream, OpenByName, result, previous, opened, current, found, a_name, a_entry: GUESS(low) STANDIN
+// StreamPtr, Traits, ExchangeStream, ReleaseQueueCount, value, kInvalidPath, kNone, kNotExist: from EntryDBBase_20bd20.h, labelled there
 // Traits152e60, Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits50e830, Traits5144f0, Traits5471e0: GUESS(low) STANDIN; one tag per instance, named by its address
 #pragma once
 

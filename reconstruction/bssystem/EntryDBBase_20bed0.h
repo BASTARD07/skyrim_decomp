@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSResource, EntryDBBase, Entry, StreamPtr, ErrorCode, LoadEntry, LoadArgs, ReleaseQueueCount, Traits152e60, Traits42e280, Traits5471e0, Traits509070: from EntryDBBase_20bd20.h and EntryDBBase_152e60.h, labelled there
+// BSResource, EntryDBBase, Entry, StreamPtr, ErrorCode, LoadEntry, LoadArgs, ReleaseQueueCount, Traits152e60, Traits42e280, Traits5471e0, Traits509070, OpenStream: from EntryDBBase_20bd20.h and EntryDBBase_152e60.h, labelled there
+// Traits, GetStream, DoGetName, rootLocation, data, userData, value, kNone, kNotExist, kStateOpening: from EntryDBBase_20bd20.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // Create: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, which the merged bsmain/BSModelDB_fc86e0.h gives to the function of the model database
 // CreateResource, result, stream, streamName, a_entry, a_name, a_args, a_state, a_stream, a_data, a_userData: GUESS(low) STANDIN
