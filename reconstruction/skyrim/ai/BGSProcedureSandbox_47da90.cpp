@@ -31,6 +31,6 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& a_context, BGSVis
     } else {
         a_visitor.Function4964b0(state.pLocation);
         a_visitor.unk1C = 1;
-        a_visitor.unk1D = state.unkAD[2];
+        a_visitor.unk1D = state.unkAF;
     }
 }

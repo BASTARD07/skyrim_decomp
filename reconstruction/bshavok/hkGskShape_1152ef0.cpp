@@ -9,6 +9,7 @@
 #include "hkGskShape_1152ef0.h"
 
 // Reports that this shape cannot be used with a cache; it stops in a debugger when the reporter asks for it.
+// The ids and the vertices it is given are not read.
 void hkGskShape::convertVertexIdsToVertices(std::uint8_t*, std::int32_t, hkVector4*) const
 {
     char        text[0x200];

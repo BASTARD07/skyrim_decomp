@@ -1,11 +1,10 @@
 // Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: written from the pinned image listing; the function body is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written.
+// Code origin: written from the pinned image listing; the function body is adapted from unmapped/support/FreeFunction_13e8e70.cpp.
 // Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13e82a0, Text13e82a0, Items13e82a0, Texts13e82a0, Convert13e82a0, heap, size, local, begin, end, Capacity: GUESS(low)
-// JsonReadArray_13f1260, Reserve_1405e80, Append_1404d50: GUESS(low)
-// Function1404390, SmallVec1404390: labelled in FreeFunction_1404390.h
+// JsonReadArray_13f1260, Append_1404d50, Back_1404390: GUESS(low)
 // JsonFieldExtractors1 types, log functions and texts, HeapBlock, FixedText: GUESS(low) STANDIN; declared in the included headers
 #pragma once
 
@@ -13,7 +12,6 @@
 #include <cstdint>
 #include <vector>
 
-#include "FreeFunction_1404390.h"
 #include "ServiceRequest.h"
 #include "../wrappers/JsonFieldExtractors1.h"
 
@@ -43,6 +41,10 @@ struct Items13e82a0
 static_assert(offsetof(Items13e82a0, size) == 0x18, "Items13e82a0 size");
 static_assert(offsetof(Items13e82a0, local) == 0x20, "Items13e82a0 local");
 
+// The image has one out-of-line reserve for records of this size.
+template <>
+void std::vector<Text13e82a0>::reserve(std::size_t);  // callee at 0x1405e80, declared only
+
 // The converted records: up to four in place, more in the heap block.
 struct Texts13e82a0
 {
@@ -56,7 +58,7 @@ static_assert(offsetof(Texts13e82a0, size) == 0x18, "Texts13e82a0 size");
 using Convert13e82a0 = void (*)(std::uint64_t a_item, Text13e82a0* a_out, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message);
 
 int JsonReadArray_13f1260(void* a_doc, const char* a_key, Items13e82a0* a_items);
-void Reserve_1405e80(Texts13e82a0* a_texts, std::size_t a_count);
 void Append_1404d50(Texts13e82a0* a_texts);
+Text13e82a0* Back_1404390(Texts13e82a0* a_texts);
 
 bool Function13e82a0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key, Convert13e82a0 a_convert, Texts13e82a0* a_out, bool a_quietMissing, bool a_quietType);  // compared: 0x13e82a0

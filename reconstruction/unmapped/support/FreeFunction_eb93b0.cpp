@@ -6,6 +6,7 @@
 #include "FreeFunction_eb93b0.h"
 
 // Releases cached buffers on a_self unless bit 2 of flags208 is set, then clears bit 5.
+// The pointers in the list are freed only when a_keepArrays is false.
 void Functioneb93b0(Owner_eb93b0* a_self, bool a_keepArrays)
 {
     if ((a_self->flags208 & 0x04u) == 0u) {

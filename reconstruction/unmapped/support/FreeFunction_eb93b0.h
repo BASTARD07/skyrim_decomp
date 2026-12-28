@@ -25,7 +25,7 @@ struct Heap_eb93b0
         return &g_heap_eb93b0;
     }
 
-    // noexcept: terminates on throw at the deallocation sites
+    // noexcept: the target's exception data has a terminate state covering each of its calls
     static void Free(void* a_memory) noexcept
     {
         GetSingleton()->Free_cde6a0(a_memory, false);

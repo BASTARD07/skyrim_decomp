@@ -7,10 +7,11 @@
 // Adapted bodies: the compared body, after hkpRigidBody_b4cff0::setLinearVelocityAsCriticalOperation (bshavok/hkpRigidBody_b4cff0.cpp)
 #include "hkpRigidBody_b4d260.h"
 
+// The CrashLogger PDB prototype lists no parameter; the body reads the impulse from the second argument register.
 // Applies an angular impulse now, or queues it while the world is locked for critical operations.
 void hkpRigidBody_b4d260::applyAngularImpulseAsCriticalOperation(const hkVector4& a_impulse)
 {
-    hkpWorld_b5c280* world = static_cast<hkpWorld_b5c280*>(static_cast<void*>(m_world));
+    hkpWorld* world = m_world;
     if (world && world->criticalOperationsLockCount) {
         VelocityOperation operation(hkWorldOperation::kApplyAngularImpulse, this, a_impulse);
         world->queueOperation(operation);

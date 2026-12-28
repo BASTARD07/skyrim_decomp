@@ -9,10 +9,11 @@
 // Adapted bodies: none
 #include "hkpRigidBody_b4cff0.h"
 
+// The CrashLogger PDB prototype lists no parameter; the body reads the new velocity from the second argument register.
 // Sets the linear velocity now, or queues the change while the world is locked for critical operations.
 void hkpRigidBody_b4cff0::setLinearVelocityAsCriticalOperation(const hkVector4& a_value)
 {
-    hkpWorld_b5c280* world = static_cast<hkpWorld_b5c280*>(static_cast<void*>(m_world));
+    hkpWorld* world = m_world;
     if (world && world->criticalOperationsLockCount) {
         VelocityOperation operation(hkWorldOperation::kSetLinearVelocity, this, a_value);
         world->queueOperation(operation);
@@ -24,7 +25,7 @@ void hkpRigidBody_b4cff0::setLinearVelocityAsCriticalOperation(const hkVector4& 
 // Sets the angular velocity now, or queues the change while the world is locked for critical operations.
 void hkpRigidBody_b4cff0::setAngularVelocityAsCriticalOperation(const hkVector4& a_value)
 {
-    hkpWorld_b5c280* world = static_cast<hkpWorld_b5c280*>(static_cast<void*>(m_world));
+    hkpWorld* world = m_world;
     if (world && world->criticalOperationsLockCount) {
         VelocityOperation operation(hkWorldOperation::kSetAngularVelocity, this, a_value);
         world->queueOperation(operation);
