@@ -7,6 +7,20 @@
 // CI hash: 0x3a8540 ?Function3a8540@BGSScene@@QEAAXXZ
 #include "BGSScene_3a8540.h"
 
+namespace
+{
+// Names the two actors in the log when one of them is in another scene, and lets the next try wait a second. Says nothing while
+// a delay is running, so the log gets one line a second at most.
+inline void ReportOtherScene(Actor* a_first, Actor* a_second)
+{
+    if (g_sceneFloat > 0.0f) {
+        return;
+    }
+    g_sceneFloat = 1.0f;
+    Obj1b5300::Function1b5300(kText_18594f8, a_first->GetFormEditorID(), a_second->GetFormEditorID());
+}
+}
+
 // Starts a conversation between the first two actors the scene's aliases hold. The search stops at the first alias that holds
 // a reference which is not an actor; the talk starts when two actors were found by then and the shared delay has run out. An
 // actor that is in another scene puts the delay back to one second.
@@ -48,12 +62,7 @@ void BGSScene::Function3a8540()
         return;
     }
     if (first->GetCurrentScene() || second->GetCurrentScene()) {
-        // NOTE: original tests the delay again after asking both actors for their scene, though the test above found it run out
-        if (g_sceneFloat > 0.0f) {
-            return;
-        }
-        g_sceneFloat = 1.0f;
-        Obj1b5300::Function1b5300(kText_18594f8, first->GetFormEditorID(), second->GetFormEditorID());
+        ReportOtherScene(first, second);
         return;
     }
     if (!first->lock280.TryLock()) {

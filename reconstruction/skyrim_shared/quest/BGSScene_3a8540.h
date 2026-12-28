@@ -11,7 +11,7 @@
 // AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions called here are declared
 // g_sceneFloat: GUESS(low); the global float skyrim_shared/quest/BGSScene.h gives this name
 // g_flag31e02a8, g_float3275608, g_float209f950, kText_18594d0, kText_18594f8: GUESS(low); named after their place in the image
-// first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low)
+// ReportOtherScene, a_first, a_second, first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low); names chosen here
 // actors, parentQuest, BGSScene::unkB2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
 // BGSScene::unkB5, Function3a8540, kNoAlias: GUESS(low); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
 // SetSceneActive, fRandomSceneTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from skyrim_shared/quest/BGSScene_3a7de0.h, labelled there
