@@ -5,7 +5,7 @@
 // NiRefObject::IncRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29
 // NiRefObject::DecRefCount body adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 (CC0-1.0) Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626
 // TESLandTexture::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); adapted initialization. Sibling source: fo4-private@1b765c70 src/Shared/TESForms/World/TESLandTexture.cpp:27
-// names: GUESS(low); Function2b71c0, FillTextureSet, BSTextureSet: GUESS(low) STANDIN shapes follow CommonLibSSE-NG@b93280e NiSmartPointer.h/NiRefObject.h declarations (MIT).
+// Function2b71c0, FillTextureSet, BSTextureSet: GUESS(low); STANDIN shapes follow CommonLibSSE-NG@b93280e NiSmartPointer.h/NiRefObject.h declarations (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "../forms/TESForm_2b68d0.h"
