@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community headers; through bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandle_2e7400.h, sibling sources named there; a sibling body).
+// Source exposure: mixed (the pinned image listing; community headers; through bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandle_2e7400.h, sibling sources named there; the sibling bodies the origin check names).
 // Code origin: original reconstruction written from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, TESBoundObject, ObjectRefHandle, TESForm, TESWorldSpace, TESObjectREFR, PlayerCharacter, TESForm::formType, TESObjectREFR::location, TESObjectREFR::parentCell, TESObjectREFR::SetObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_9_f4.cpp:288 resembles TESObjectREFR::operator new (CC0-1.0); nothing was adapted from it
 // NiPoint3::operator=: GUESS(low)
 // TESForm::SetTemporary, TESObjectREFR::operator new, TESObjectREFR::operator delete: GUESS(low)

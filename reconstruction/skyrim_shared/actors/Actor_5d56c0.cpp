@@ -5,6 +5,8 @@
 // CI hash: 0x5d56c0 ?SendSwitchRaceComplete5d56c0@Actor@@QEAAXXZ
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there
+// TESObjectREFR, CreateRefHandle: from skyrim/magic/ActorMagicCaster_5bfdd0.h and the headers it includes, labelled there
 #include "Actor_5d56c0.h"
 
 // Sends the event for a finished race switch once: only while it is still due.
