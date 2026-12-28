@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing; standard headers only).
 // Code origin: original from local analysis; no adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
-// Inner143c6e0, InnerHandle143c6e0, Session143c6e0, TimerState143c6e0, GetSession143c6e0, QueryPerfFreq143c6e0, QueryPerfCounter143c6e0, Function143c6e0: GUESS(low); partial layout and names inferred from local listing.
+// Inner143c6e0, Session143c6e0, TimerState143c6e0, GetSession143c6e0, QueryPerfFreq143c6e0, QueryPerfCounter143c6e0, Function143c6e0: GUESS(low); partial layout and names inferred from local listing.
 #pragma once
 
 #include <cstdint>
