@@ -36824,6 +36824,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/combat/FreeFunction_55e610` | `Function55e610` (GUESS) | `sse-steam-1-7-104` / `0x55e610` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x55e610.json` | matched | full | - |
 | `gamebryo/nimain/Owner55e670` | `Function55e670` (GUESS) | `sse-steam-1-7-104` / `0x55e670` / 43 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x55e670.json` | matched | full | - |
 | `gamebryo/nimain/Owner55e6b0` | `Function55e6b0` (GUESS) | `sse-steam-1-7-104` / `0x55e6b0` / 43 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x55e6b0.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorTreeRanged_55e6f0` | `Function55e6f0` (GUESS) | `sse-steam-1-7-104` / `0x55e6f0` / 1210 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x55e6f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_55ebb0` | `Function55ebb0` (GUESS) | `sse-steam-1-7-104` / `0x55ebb0` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x55ebb0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_55ebd0` | `Function55ebd0` (GUESS) | `sse-steam-1-7-104` / `0x55ebd0` / 65 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x55ebd0.json` | matched | full | - |
 | `unmapped/wrappers/BSInlineHost55ec20` | `BSInlineHost55ec20::~BSInlineHost55ec20` (GUESS) | `sse-steam-1-7-104` / `0x55ec20` / 48 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x55ec20.json` | matched | full | open |
@@ -52290,6 +52291,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/CombatBehaviorContextMelee_8b8d10` | `Function8b8d10` (GUESS) | `sse-steam-1-7-104` / `0x8b8d10` / 282 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8b8d10.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorAttack_8b9550` | `Function8b9550` (GUESS) | `sse-steam-1-7-104` / `0x8b9550` / 538 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8b9550.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorSpecialAttack_8b9880` | `Function8b9880` (GUESS) | `sse-steam-1-7-104` / `0x8b9880` / 521 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8b9880.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorTreeMelee_8b9ba0` | `Function8b9ba0` (GUESS) | `sse-steam-1-7-104` / `0x8b9ba0` / 1619 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8b9ba0.json` | matched | full | - |
 | `bscore/Owner8ba200` | `Function8ba200` (GUESS) | `sse-steam-1-7-104` / `0x8ba200` / 59 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ba200.json` | matched | full | - |
 | `unmapped/leaves/ArrayLeaf8ba240` | `Function8ba240` (GUESS) | `sse-steam-1-7-104` / `0x8ba240` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ba240.json` | matched | full | - |
 | `unmapped/wrappers/BSInlineHost8ba2a0` | `BSInlineHost8ba2a0::~BSInlineHost8ba2a0` (GUESS) | `sse-steam-1-7-104` / `0x8ba2a0` / 48 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8ba2a0.json` | matched | full | open |
