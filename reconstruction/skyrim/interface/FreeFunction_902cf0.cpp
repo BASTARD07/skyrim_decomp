@@ -9,7 +9,7 @@
 #include "FreeFunction_902cf0.h"
 
 // Adds the entries that the filter takes to the list, each with the handle of the inventory's owner. An entry that the
-// filter turns down is deleted. An owner that is an actor is first given to the player's function for its items.
+// filter turns down is deleted. When the owner is an actor, the items it wears are visited first.
 void Function902cf0(ItemList* a_list, InventoryChanges* a_changes, Filter904840* a_filter)
 {
     if (a_changes) {
@@ -17,8 +17,7 @@ void Function902cf0(ItemList* a_list, InventoryChanges* a_changes, Filter904840*
         const ReferencePtr    owner(ownerHandle);
         Actor* const          actor = owner ? owner->AsActor() : nullptr;
         if (actor) {
-            // guess: the owner of the player's items is the player itself, whose class has this function.
-            static_cast<PlayerCharacter*>(actor)->Function941130(a_changes);
+            actor->Function941130(a_changes);
         }
 
         std::int32_t index = 0;

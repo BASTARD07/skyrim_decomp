@@ -76,7 +76,7 @@ public:
         }
     }
 
-    // The same for one byte.
+    // Reads one byte and steps past it; leaves the target alone when the chunk is too short.
     void ReadByte(std::uint8_t& a_byte)
     {
         const auto next = reinterpret_cast<std::uintptr_t>(cursor) + sizeof(a_byte);

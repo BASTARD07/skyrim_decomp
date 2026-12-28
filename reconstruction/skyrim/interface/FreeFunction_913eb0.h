@@ -6,7 +6,7 @@
 // a_list, a_changes, a_filter, a_entry, entry, index, actor, owner, ownerHandle, item: GUESS(low)
 // ItemList, ItemList::Function904df0, Function940e50, Item, obj: from skyrim/interface/InventoryMenu_9457b0.h, labelled there
 // InventoryChanges, InventoryEntryData, GetInventoryItemAt: from skyrim_shared/inventory/InventoryEntryData_9457b0.h, labelled there
-// ObjectRefHandle, ReferencePtr, Actor, PlayerCharacter, Function941130, CreateRefHandle, AsActor: from skyrim_shared/refs/TESObjectREFR_69ff80.h, labelled there; hNull: from skyrim_shared/refs/BSPointerHandle_5e4540.h, labelled there
+// ObjectRefHandle, ReferencePtr, Actor, Actor::Function941130, CreateRefHandle, AsActor: from skyrim_shared/refs/TESObjectREFR_69ff80.h, labelled there; hNull: from skyrim_shared/refs/BSPointerHandle_5e4540.h, labelled there
 #pragma once
 
 #include "InventoryMenu_9457b0.h"
