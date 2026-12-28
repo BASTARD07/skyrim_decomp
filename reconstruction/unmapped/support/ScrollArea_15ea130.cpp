@@ -7,10 +7,10 @@
 // Adapted bodies: none.
 #include "ScrollArea_15ea130.h"
 
-// Content that fits into the area does not scroll at all.
 // The room that is left free below the content.
 constexpr float kBottomRoom = 250.0f;
 
+// Content that fits into the area does not scroll at all.
 bool ScrollArea_15ea130::IsScrolledToEnd(float a_offset) const
 {
     const float height = GetHeight();

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0xb377e0 hkpConvexShape::getCentre
-// CI hash: 0xb377e0 ?getCentre@hkpConvexShape@@QEBAXAEAUQuadVector@@@Z
+// CI hash: 0xb377e0 ?getCentre@hkpConvexShape@@UEBAXAEAUQuadVector@@@Z
 // Adapted bodies: none.
 #include "hkpConvexShape_b377e0.h"
 

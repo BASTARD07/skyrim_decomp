@@ -7,10 +7,10 @@
 // Adapted bodies: none.
 #include "ButtonRow_160f4c0.h"
 
-// Adds up the widths of the elements and the room between them.
 // The room that every element has beside it.
 constexpr float kSpacing = 40.0f;
 
+// Adds up the widths of the elements and the room between them.
 float ButtonRow_160f4c0::GetTotalWidth() const
 {
     float width = 0.0f;

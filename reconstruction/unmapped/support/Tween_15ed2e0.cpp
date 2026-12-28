@@ -17,6 +17,7 @@ void Tween_15ed2e0::Start(float a_target, float a_duration, std::uint32_t a_easi
     Begin(a_target, a_duration, a_easing);
 }
 
+// Moves from the present value, after a delay.
 void Tween_15ed2e0::StartDelayed(float a_target, float a_duration, float a_delay)
 {
     const float present = value;
@@ -32,6 +33,7 @@ void Tween_15ed2e0::StartDelayed(float a_target, float a_duration, float a_delay
     elapsed = 0.0f;
 }
 
+// Moves from a given value, after a delay.
 void Tween_15ed2e0::StartFrom(float a_start, float a_target, std::uint32_t a_easing, float a_delay, float a_duration)
 {
     if (a_start == a_target) {

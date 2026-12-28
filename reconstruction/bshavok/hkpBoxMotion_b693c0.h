@@ -4,7 +4,7 @@
 // Adapted bodies: none.
 // hkpBoxMotion: EXE_RTTI
 // QuadVector: from the included header, labelled there
-// getInertiaWorld, changeBasis, InertiaMatrix_b693c0, column, unk00, unk60, rotation, inverseInertia, a_inertia, a_rotation, smallest, g_smallest19ba540, zero: GUESS(low)
+// getInertiaWorld, changeBasis, InertiaMatrix_b693c0, column, unk10, unk50, Slot00 to Slot05, rotation, inverseInertia, a_inertia, a_rotation, g_smallest19ba540, zero: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -25,9 +25,15 @@ struct InertiaMatrix_b693c0
 class hkpBoxMotion
 {
 public:
-    void getInertiaWorld(InertiaMatrix_b693c0& a_inertia) const;  // compared: 0xb693c0
+    virtual void Slot00();                                                // 00
+    virtual void Slot01();                                                // 01
+    virtual void Slot02();                                                // 02
+    virtual void Slot03();                                                // 03
+    virtual void Slot04();                                                // 04
+    virtual void Slot05();                                                // 05
+    virtual void getInertiaWorld(InertiaMatrix_b693c0& a_inertia) const;  // 06, compared: 0xb693c0
 
-    std::uint8_t unk00[0x20];     // 00
+    std::uint8_t unk10[0x10];     // 10
     QuadVector   rotation[3];     // 20
     std::uint8_t unk50[0x80];     // 50
     QuadVector   inverseInertia;  // D0

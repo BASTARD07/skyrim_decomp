@@ -7,10 +7,10 @@
 // Adapted bodies: the change flag part, from its merged twin skyrim_shared/forms/TESAIForm_1deed0.cpp (TESAIForm::Function1deed0).
 #include "TESAIForm_1de9b0.h"
 
-// Sets whom the character helps and marks its base form as changed.
 // The bit for the behaviour of a character among the changes that a saved game keeps.
 constexpr std::uint32_t kAIDataChange = 1 << 3;
 
+// Sets whom the character helps and marks its base form as changed.
 void TESAIForm::SetAssistanceLevel(std::uint8_t a_level)
 {
     aiData.assistance = a_level;

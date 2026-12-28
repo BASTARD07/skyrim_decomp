@@ -7,5 +7,8 @@
 // Adapted bodies: none.
 #include "Tree_12f9b60.h"
 
+// noinline: target calls the out-of-line std::_Tree::clear instantiation at 0x12ff980
+extern template void NumberTree12f9b60::clear() noexcept;
+
 // Releases the nodes and then the head.
 template NumberTree12f9b60::~_Tree() noexcept;

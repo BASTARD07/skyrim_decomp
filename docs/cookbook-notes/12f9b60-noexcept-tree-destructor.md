@@ -24,11 +24,11 @@ only the second has an action. The hand-written class had no state, or one.
 
 ## Spelling that fixed it
 
-Use the real standard template with the allocator, keep its `clear` as a declared specialization, and instantiate the destructor:
+Use the real standard template with the allocator, declare its `clear` as an `extern template`, and instantiate the destructor:
 
 ```cpp
 using NumberTree = std::_Tree<std::_Tmap_traits<int, int, std::less<int>, HookAllocator<std::pair<const int, int>>, false>>;
-template <> void NumberTree::clear() noexcept;
+extern template void NumberTree::clear() noexcept;
 template NumberTree::~_Tree() noexcept;
 ```
 

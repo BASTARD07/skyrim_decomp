@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0xb693c0 hkpBoxMotion::getInertiaWorld
-// CI hash: 0xb693c0 ?getInertiaWorld@hkpBoxMotion@@QEBAXAEAUInertiaMatrix_b693c0@@@Z
+// CI hash: 0xb693c0 ?getInertiaWorld@hkpBoxMotion@@UEBAXAEAUInertiaMatrix_b693c0@@@Z
 // Adapted bodies: none.
 #include "hkpBoxMotion_b693c0.h"
 

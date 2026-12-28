@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // hkpStiffSpringChainData, hkBaseObject: EXE_RTTI
-// Allocator_b77ce0, ContainerAllocator_b77ce0, blockFree, g_containerAllocator20bce08, SpringInfo_b77ce0, pivotInA, pivotInB, springLength, SpringArray_b77ce0, data, size, capacityAndFlags, kCapacityMask, kDoNotFree, infos, unk*, Slot00 to Slot03, a_block, a_numBytes: GUESS(low)
+// Allocator_b77ce0, ContainerAllocator_b77ce0, bufFree, g_containerAllocator20bce08, SpringInfo_b77ce0, pivotInA, pivotInB, springLength, SpringArray_b77ce0, data, size, capacityAndFlags, kCapacityMask, kDoNotFree, infos, unk*, Slot00 to Slot03, a_block, a_numBytes: GUESS(low)
 // the classes between hkpStiffSpringChainData and hkBaseObject are left out
 #pragma once
 
@@ -16,7 +16,7 @@ public:
     virtual void Slot01();                                         // 01
     virtual void Slot02();                                         // 02
     virtual void Slot03();                                         // 03
-    virtual void blockFree(void* a_block, std::int32_t a_numBytes);  // 04
+    virtual void bufFree(void* a_block, std::int32_t a_numBytes);  // 04
 };
 
 // Gives out the memory of arrays.
@@ -48,7 +48,7 @@ public:
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            a_allocator.blockFree(data, (capacityAndFlags & kCapacityMask) * sizeof(SpringInfo_b77ce0));
+            a_allocator.bufFree(data, (capacityAndFlags & kCapacityMask) * sizeof(SpringInfo_b77ce0));
         }
         data = nullptr;
         capacityAndFlags = kDoNotFree;

@@ -5,7 +5,7 @@
 // hkxMaterialShader: EXE_RTTI
 // hkFinishLoadedObjectFlag, hkStringPtr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkReferencedObject_af3a50.h, whose classes with exception handling are not used here
 // finishing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FinishLoadedObject, name, type, vertexEntryName, geometryEntryName, pixelEntryName, unk*, a_flag, a_object, a_finishing, flag: GUESS(low)
+// FinishLoadedObject, name, vertexEntryName, geometryEntryName, pixelEntryName, unk*, a_flag, a_object, a_finishing, flag: GUESS(low)
 #pragma once
 
 #include <cstdint>

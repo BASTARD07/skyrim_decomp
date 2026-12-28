@@ -14,6 +14,7 @@ constexpr std::uint32_t kPairedType8 = 8;
 std::int32_t Objff9190::CountPairs() const
 {
     std::int32_t count = 0;
+    // NOTE: original reads the entry with an unsigned index, although the counter is signed.
     for (std::int32_t i = 0; i < itemCount; ++i) {
         const Item_ff9190& item = items[static_cast<std::uint32_t>(i)];
         if (item.type == kPairedType7 || item.type == kPairedType8) {

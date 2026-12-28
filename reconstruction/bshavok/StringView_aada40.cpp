@@ -10,7 +10,7 @@
 // Only the letters of the English alphabet have two sizes here.
 namespace
 {
-    char ToLower(const char& a_character)
+    char ToLower(char a_character)
     {
         return static_cast<char>(a_character >= 'A' && a_character <= 'Z' ? a_character + ('a' - 'A') : a_character);
     }

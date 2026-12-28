@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// EntryAllocator2dd2a0, SetEntry, MapEntry_2dd2a0, Value2dd2a0, next, key, value, unk*, a_entry, a_key, a_value: GUESS(low)
+// NiTMapBase2dd2a0: STANDIN EXE_RTTI; the function stands in slot 3 of the table of NiTMapBase for a NiAVObject pointer and a QUEUED_ATTACH
+// SetValue, Slot00 to Slot02, MapEntry_2dd2a0, Value2dd2a0, next, key, value, unk*, a_entry, a_key, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -27,9 +28,12 @@ struct MapEntry_2dd2a0
     Value2dd2a0  value;  // 10
 };
 
-// Owner of a helper that does not use the object.
-class EntryAllocator2dd2a0
+// The map that the entries belong to. Partial view.
+class NiTMapBase2dd2a0
 {
 public:
-    void SetEntry(MapEntry_2dd2a0* a_entry, const void* a_key, Value2dd2a0 a_value);  // compared: 0x2dd2a0
+    virtual void Slot00();                                                                    // 00
+    virtual void Slot01();                                                                    // 01
+    virtual void Slot02();                                                                    // 02
+    virtual void SetValue(MapEntry_2dd2a0* a_entry, const void* a_key, Value2dd2a0 a_value);  // 03, compared: 0x2dd2a0
 };

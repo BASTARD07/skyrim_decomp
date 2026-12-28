@@ -8,6 +8,7 @@
 #include "Obj98bf00.h"
 
 // Keeps the arguments and leaves both links empty.
+// NOTE: original copies the first vector as a whole and the second one number by number.
 Obj98bf00::Obj98bf00(const Vector98bf00& a_first, const Vector98bf00& a_second, float a_unk18, float a_unk1C, bool a_unk20) :
     first(a_first),
     second{ a_second.x, a_second.y, a_second.z },

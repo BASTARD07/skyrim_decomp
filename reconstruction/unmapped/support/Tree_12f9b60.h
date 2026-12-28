@@ -18,7 +18,3 @@ class Tree_12f9b60
 
 // A sorted tree whose memory comes from the application.
 using NumberTree12f9b60 = std::_Tree<std::_Tmap_traits<int, int, std::less<int>, HookAllocator_12740b0<std::pair<const int, int>>, false>>;
-
-// Releases every node but the head.
-template <>
-void NumberTree12f9b60::clear() noexcept;  // callee at 0x12ff980; noexcept: as the standard header declares it

@@ -14,7 +14,7 @@ hkBool NumberRow_c46290::IsNear(const float* a_other, std::int32_t a_count, std:
         return false;
     }
     const float* own = numbers;
-    for (std::int64_t i = 0; i < static_cast<std::int64_t>(a_count); ++i) {
+    for (std::int32_t i = 0; i < a_count; ++i) {
         if (std::fabs(own[i] - *a_other) > a_tolerance) {
             return false;
         }

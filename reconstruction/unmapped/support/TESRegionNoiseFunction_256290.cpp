@@ -10,6 +10,7 @@
 // Keeps both numbers within their limits.
 TESRegionNoiseFunction::TESRegionNoiseFunction(std::uint16_t a_arg1, std::uint16_t a_arg2)
 {
+    // NOTE: original steps the first number towards its limits one by one, but sets the second one at once.
     unk08 = a_arg1;
     while (unk08 > kMaxUnk08) {
         --unk08;
