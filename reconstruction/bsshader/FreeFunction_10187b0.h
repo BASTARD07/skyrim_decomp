@@ -40,6 +40,11 @@ namespace BSGraphics
         DynamicLineShape* CreateDynamicLineShape(const void* a_vertexData, std::uint32_t a_vertexDataSize,
             std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount, const std::uint16_t* a_indices,
             std::uint32_t a_indexCount);
+
+        // Creates the vertex and index buffers of a triangle list. Callee at 0x100c2f0.
+        DynamicLineShape* CreateDynamicTriShape(const void* a_vertexData, std::uint32_t a_vertexDataSize,
+            std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount, const std::uint16_t* a_indices,
+            std::uint32_t a_indexCount);
     };
 }
 
