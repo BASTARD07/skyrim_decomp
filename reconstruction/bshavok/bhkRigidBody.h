@@ -29,6 +29,7 @@
 // hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
+// bhkRigidBodyCinfo::operator delete(void*): GUESS(low); inferred from the exception table of 0x1058180, whose last state is what an unused call of it leaves
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
 // ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
@@ -322,6 +323,8 @@ struct bhkRigidBodyCinfo : bhkEntityCinfo
     // The records are built in storage the caller has already taken from a heap.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
     static void operator delete(void*, void*) {}  // out-of-line copy at 0x105c8a0
+    // The form without a place belongs to the record too; no known function reaches it, and its heap is a guess.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, true); }
 
     HavokBodySettings rigidBody;  // 30
 };
@@ -899,7 +902,7 @@ public:
 
     void Unk_2E(bhkCinfo* a_cinfo) override;         // 2E, not compared: 0x10572a0
     std::uint32_t Unk_2D(NiStream& a_stream) override;  // 2D, compared: 0x10575c0
-    void Unk_2B(bool a_free) override;              // 2B, not compared: 0x1058180
+    void Unk_2B(bool a_free) override;              // 2B, compared: 0x1058180
     bool MoveToWorld(bhkWorld* a_world) override;   // 29, compared: 0x10583d0
 };
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody size");
