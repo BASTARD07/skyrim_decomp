@@ -13,7 +13,7 @@
 
 namespace
 {
-    // Adds nothing to the radius of the package.
+    // guess: adds nothing to the radius of the package.
     constexpr float kNoExtraRadius = -1.0f;
     // The location types below this one name a reference or a cell.
     constexpr std::int32_t kFirstOtherLocType = 2;
@@ -66,7 +66,8 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
                 }
                 CheckforNewPackage(apActor, false);
             } else {
-                // NOTE: original does not use the result of this call.
+                // NOTE: original does not use the answer here. The call is no plain read: it goes to the mover of the actor and
+                // from there to the movement controller, as in ProcessFollowOneHour_MiddleHigh.
                 apActor->IsPathingComplete();
             }
         }

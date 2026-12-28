@@ -287,15 +287,16 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_SLEEPING = 7
 };
 
-// Somebody who acts on their own.
-// The part of an actor that says what it is doing.
+// The part of an actor at C0 that sets its state. The numbers of the state follow it at C8 as members of Actor: nMoveMode is
+// the one that DoSetMoveMode is asked to change.
 class ActorState
 {
 public:
-    virtual ~ActorState();                       // 00
-    bool DoSetMoveMode(std::uint16_t a_mode);    // external: 0x6e1490
+    virtual ~ActorState();                     // 00
+    bool DoSetMoveMode(std::uint16_t a_mode);  // external: 0x6e1490
 };
 
+// Somebody who acts on their own.
 class Actor : public TESObjectREFR
 {
 public:

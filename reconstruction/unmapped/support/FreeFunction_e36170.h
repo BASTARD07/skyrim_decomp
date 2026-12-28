@@ -9,7 +9,7 @@
 
 #include "unmapped/support/StyleTexte35bf0.h"
 
-extern const char g_text1839ab4[5];  // data at 0x1839ab4; the word for alignment to the left
+extern const char g_text1839ab4[5];  // data at 0x1839ab4; the word for alignment to the left; the texts are read from the pinned image
 extern const char g_text1a30260[7];  // data at 0x1a30260; the word for centered text
 extern const char g_text1839abc[6];  // data at 0x1839abc; the word for alignment to the right
 extern const char g_text1a37640[8];  // data at 0x1a37640; the word for justified text
@@ -49,4 +49,5 @@ struct StyledParagraphse36170
 };
 
 // Handles a style value for the alignment: each of the four words sets it for every paragraph; other values change nothing.
+// The first parameter is not used, as in Functione35bf0.
 void Functione36170(void*, StyledParagraphse36170* a_paragraphs, const StyleTokense35bf0* a_tokens);  // compared: 0xe36170

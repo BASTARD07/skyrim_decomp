@@ -25,35 +25,35 @@ constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
 constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 
 // Reads the record of an idle: its names, its conditions, its data and the numbers of its parent and of the idle before it.
-bool TESIdleForm::Load(TESFile* a_mod)
+bool TESIdleForm::Load(TESFile* a_file)
 {
-    if (a_mod->GetFormType() != kIdleForm) {
+    if (a_file->GetFormType() != kIdleForm) {
         return false;
     }
-    Function1e6900(this, a_mod);
+    Function1e6900(this, a_file);
 
-    for (std::int32_t chunkID = a_mod->GetCurrentSubRecordType(); chunkID != 0; chunkID = a_mod->GetCurrentSubRecordType()) {
+    for (std::int32_t chunkID = a_file->GetCurrentSubRecordType(); chunkID != 0; chunkID = a_file->GetCurrentSubRecordType()) {
         switch (chunkID) {
         case kEDID:
         {
             AutoMemContext context(kFormTextContext);
-            AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
+            AutoScrapBuffer buffer(a_file->GetChunkSize(), kScratchAlignment);
             char* editorID = static_cast<char*>(buffer.QPtr());
-            a_mod->ReadData(editorID, kEditorIDReadLimit);
+            a_file->ReadData(editorID, kEditorIDReadLimit);
             SetFormEditorID(editorID);
             break;
         }
         case kVMAD:
-            Function1e6640(this, a_mod);
+            Function1e6640(this, a_file);
             break;
         case kOBND:
-            LoadObjectBound(a_mod);
+            LoadObjectBound(a_file);
             break;
         case kDNAM:
         {
             char name[0x104];
             name[0] = 0;
-            a_mod->ReadData(name, sizeof(name));
+            a_file->ReadData(name, sizeof(name));
             if (name[0]) {
                 animFileName = BSFixedString(name);
             }
@@ -63,23 +63,23 @@ bool TESIdleForm::Load(TESFile* a_mod)
         {
             char name[0x104];
             name[0] = 0;
-            a_mod->ReadData(name, sizeof(name));
+            a_file->ReadData(name, sizeof(name));
             if (name[0]) {
                 animEventName = name;
             }
             break;
         }
         case kCTDA:
-            Function4a6870(&conditions, a_mod);
+            Function4a6870(&conditions, a_file);
             break;
         case kDATA:
-            LoadData(a_mod, &data, sizeof(data) - sizeof(data.unk06));
+            LoadData(a_file, &data, sizeof(data) - sizeof(data.unk06));
             break;
         case kANAM:
         {
             std::uint32_t formIDs[2] = {};
-            a_mod->ReadData(formIDs, sizeof(formIDs));
-            if (a_mod->isBigEndian) {
+            a_file->ReadData(formIDs, sizeof(formIDs));
+            if (a_file->isBigEndian) {
                 ByteOrder::Swap(formIDs[0]);
                 ByteOrder::Swap(formIDs[1]);
             }
@@ -89,10 +89,10 @@ bool TESIdleForm::Load(TESFile* a_mod)
             break;
         }
         }
-        if (chunkID == kDATA && a_mod->isBigEndian) {
+        if (chunkID == kDATA && a_file->isBigEndian) {
             ByteOrder::Swap(data.replayDelay);
         }
-        if (!a_mod->SeekNextSubrecord()) {
+        if (!a_file->SeekNextSubrecord()) {
             break;
         }
     }

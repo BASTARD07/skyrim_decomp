@@ -1,11 +1,11 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names; merged units of this project: skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; CommonLibSSE-NG (MIT) declarations for the members of the form.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESIdleForm, TESForm, TESFile, IDLE_DATA, IdleEventName, TESCondition: labelled in the included headers
+// TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IDLE_DATA, IdleEventName, TESCondition: labelled in the included headers
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// replayDelay: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
-// a_idle, a_form, a_file, a_conditions, a_mod, chunkID, editorID, kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD, formIDs, name: GUESS(low)
+// replayDelay, animEventName, animFileName, kIdleForm, parentIdle, prevIdle, unk06: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
+// a_idle, a_form, a_file, a_conditions, chunkID, editorID, kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD, formIDs, name: GUESS(low)
 // Function1e6900, Function1e6640, Function4a6870, TESIdleManager, TESIdleManager::Function3b8480, g_idleManager21a05f0: GUESS(low); the names that merged units use for these addresses
 #pragma once
 
