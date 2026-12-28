@@ -1,17 +1,17 @@
-// Source exposure: mixed (names of the included headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // CombatManager, CombatGroup, CombatController, Actor: from CombatManager.h and Actor.h, labelled there
 // AutoMemContext, MemoryManager: from the bscore headers, labelled there
-// CombatController::operator new: GUESS(low); the heap calls stand in the listing of 0x8521a0
+// CombatController::operator new: GUESS(low)
 // kCombatMemContext, a_size: GUESS(low)
 // a_group, context, controller, current: GUESS(low)
-#pragma once
-
 // Function8521a0, Function818f00, Function819730, Function8198e0: from skyrim/ai/CombatManager.h, labelled there
 // combatController, combatGroup, a_attacker: from skyrim/ai/Actor.h, labelled there
 // Instance, Allocate: from bscore/MemoryManager.h, labelled there
+#pragma once
+
 #include <cstddef>
 #include <cstdint>
 

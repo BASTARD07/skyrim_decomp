@@ -1,10 +1,9 @@
-// Source exposure: mixed (names of the included headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x8521a0 CombatManager::Function8521a0
 // CI hash: 0x8521a0 ?Function8521a0@CombatManager@@QEAAPEAVCombatController@@PEAVActor@@PEAVCombatGroup@@@Z
-// Labels: CombatManager_8521a0.h.
 // Adapted bodies: none.
 #include "CombatManager_8521a0.h"
 

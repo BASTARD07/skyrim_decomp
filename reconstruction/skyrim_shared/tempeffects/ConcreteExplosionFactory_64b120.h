@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; CrashLogger PDB names; community declarations and sibling symbol-file names through the included headers; the pinned image listing). Includes ConcreteExplosionFactory_7e3470.h, bscore/BSTArray_ce0cb0.h and bscore/BSTEventSink.h, labelled there
+// Source exposure: mixed (the image's run-time type information; community declarations, sibling symbol-file names and CrashLogger PDB names through the included headers; the pinned image listing). Includes ConcreteExplosionFactory_7e3470.h, bscore/BSTArray_ce0cb0.h and bscore/BSTEventSink.h, labelled there
 // Code origin: the constructor is adapted from the merged unit unmapped/support/ChainExplosion_64b370; everything else is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ChainExplosion: EXE_RTTI; the merged unmapped/support/ChainExplosion_64b370.h has this class over stand-ins of its two bases, here it stands on the merged Explosion that the factory gives back
@@ -7,14 +7,15 @@
 // ExplosionCause, ExplosionCauseSlots, asProjectile, ChainExplosionList, kNoSource, Unk_01 to Unk_14: GUESS(low)
 // ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::unk28, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
 // ChainExplosion::Function64c130, position, list, target, projectile, unk188, castingSource, index, scale, strength, active, a_data, a_actor: GUESS(low)
+// slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData: GUESS(low)
 // Adapted bodies: ChainExplosion::ChainExplosion, from unmapped/support/ChainExplosion_64b370.cpp
 #pragma once
 
 // BSTArrayBase_ce0970, BSTArrayHeapAllocator_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent: from bscore/BSTEventSink.h, labelled there
-// ConcreteExplosionFactory, Create: from skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h, labelled there
-// Explosion, IExplosionFactory, ConcreteExplosionFactory, ExplosionData7e3470: from ConcreteExplosionFactory_7e3470.h, labelled there
-// TESObjectREFR, TESBoundObject, NiPoint3, GetBaseObject: from skyrim_shared/refs/TESObjectREFR.h, labelled there
+// Explosion, IExplosionFactory, ConcreteExplosionFactory, Create, ExplosionData7e3470: from skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h, labelled there
+// TESObjectREFR, NiPoint3, GetBaseObject: from skyrim_shared/refs/TESObjectREFR.h, labelled there
+// TESBoundObject: from skyrim_shared/forms/TESContainer.h, labelled there
 // FormType::ActorCharacter, formType: from skyrim_shared/forms/TESForm.h, labelled there
 #include <cstddef>
 #include <cstdint>
