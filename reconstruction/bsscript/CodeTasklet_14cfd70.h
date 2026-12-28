@@ -277,6 +277,7 @@ namespace BSScript
             void HandleFAdd(BSBitReader& a_reader);             // compared: 0x14d0030
             void HandleFSubtract(BSBitReader& a_reader);        // compared: 0x14d05d0
             void HandleFMultiply(BSBitReader& a_reader);        // compared: 0x14d0b70
+            void HandleFDivide(BSBitReader& a_reader);          // compared: 0x14d1120
             void HandleIntegerSubtract(BSBitReader& a_reader);  // compared: 0x14d0310
             void HandleIMultiply(BSBitReader& a_reader);        // compared: 0x14d08b0
             void HandleINegate(BSBitReader& a_reader);          // compared: 0x14d1820
@@ -309,3 +310,5 @@ extern const char g_addTypeError[];  // 0x1b2be78, the message for operands of a
 extern const char g_floatAddTypeError[];       // 0x1b2bea8, the message for operands that are not floats
 extern const char g_floatSubtractTypeError[];  // 0x1b2bf00
 extern const char g_floatMultiplyTypeError[];  // 0x1b2bf68
+extern const char g_floatDivideByZeroError[];  // 0x1b2bfc8, the message for a divisor close to zero
+extern const char g_floatDivideTypeError[];    // 0x1b2bfe0
