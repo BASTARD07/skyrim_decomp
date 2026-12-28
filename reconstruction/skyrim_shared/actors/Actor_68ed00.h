@@ -13,7 +13,7 @@
 // operator new, a_size: GUESS(low)
 // sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started, target: GUESS(low)
+// context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, packageTarget, previous, secondLocation, started: GUESS(low)
 // Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

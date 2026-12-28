@@ -58,8 +58,8 @@ bool Actor::InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLo
         package->SetPackageSecondLocation(&secondLocation);
 
         // The package keeps a copy of the target; whom to talk to is set on that copy.
-        PackageTarget target;
-        package->SetPackageTarget(&target);
+        PackageTarget packageTarget;
+        package->SetPackageTarget(&packageTarget);
         package->procedureType = kDialogueProcedure;
         package->packTarg->SetTargType(0);
         package->packTarg->SetTargReference(a_target);
