@@ -1,10 +1,12 @@
-// Source exposure: mixed (local observations, community declarations and 2013 linker map names; declarations of reconstruction/bsscript/BSTScatterTableBase_9bb380.h, labelled there).
+// Source exposure: mixed (through reconstruction/bsscript/BSTScatterTableBase_9bb380.h, the sources named there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTScatterTableBase, ClearEachImpl, KillTable, ReleaseEntries, entries, g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: from bsscript/BSTScatterTableBase_9bb380.h, labelled there
 // Code origin: adapted from this project's reconstruction of 0x9bb380 (reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp).
 // 0x1561d70 BSTScatterTableBase<std::uint32_t, std::uint32_t>::KillTable
 // Adapted bodies: PassTable1561d70::ReleaseEntries and KillTable, from reconstruction/bsscript/BSTScatterTableBase_9bb380.cpp.
 // CI hash: 0x1561d70 ?KillTable@?$BSTScatterTableBase@II@@QEAAXXZ
+// ReleaseEntries, storage: GUESS(low)
+// PassTable1561d70, DestroyPassEntry1562020: from bsscript/BSTScatterTableBase_1561d70.h, labelled there
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSTScatterTableBase_1561d70.h"
 
@@ -19,10 +21,10 @@ inline void PassTable1561d70::ReleaseEntries()
     g_memoryManager.Free(storage, false);
 }
 
-// Destroys every occupied entry and returns the storage to the heap.
+// Destroys every occupied entry and gives the storage back to the heap.
 template <>
 // noexcept: The compared cleanup terminates if storage release unwinds (docs/cookbook-notes/126db00-inlined-noexcept-terminate-state.md).
 void PassTable1561d70::KillTable() noexcept  // compared: 0x1561d70
 {
-    ClearEachImpl(DestroyPassEntry1561d70, true);
+    ClearEachImpl(DestroyPassEntry1562020, true);
 }
