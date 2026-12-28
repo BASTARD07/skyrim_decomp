@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from this project's reconstruction of 0x25b810 (skyrim_shared/forms/BGSAddonNode_25b810.h); the class follows CommonLibSSE-NG and the pinned image listing.
 // TESObjectTREE, TESProduceForm, OBJ_TREE, BaseTreeData, harvestSound, produceItem, produceChance, data, baseData, type, trunkFlexibility, branchFlexibility, trunkAmplitude, frontAmplitude, backAmplitude, sideAmplitude, frontFrequency, backFrequency, sideFrequency, leafFlexibility, leafAmplitude, leafFrequency: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// harvestSoundFormID, produceItemFormID: GUESS(low)
+// FormType, Tree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// harvestSoundFormID, produceItemFormID, produceChances, SwapByteOrder, ReadNumber: GUESS(low)
 #pragma once
 
 #include <cstddef>

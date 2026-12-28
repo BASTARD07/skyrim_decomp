@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included bsscript/CodeTasklet_14cfd70.h run-time type information, CrashLogger PDB names, community headers and the Fallout 4 sibling).
+// Source exposure: mixed (the pinned image listing; through the included bsscript/CodeTasklet_14cfd70.h run-time type information, CrashLogger PDB names, community headers and the Fallout 4 sibling, a sibling body named there and others below).
 // Code origin: adapted from the accepted bsscript/CodeTasklet_14cfd70.cpp, itself adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:500
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14d0030 BSScript::Internal::CodeTasklet::HandleFAdd
@@ -9,6 +9,9 @@
 // CI hash: 0x14d0b70 ?HandleFMultiply@CodeTasklet@Internal@BSScript@@AEAAXAEAVBSBitReader@@@Z
 // Adapted bodies: BSScript::Internal::CodeTasklet::HandleFAdd, BSScript::Internal::CodeTasklet::HandleFSubtract and BSScript::Internal::CodeTasklet::HandleFMultiply, after BSScript::Internal::CodeTasklet::HandleIAdd in bsscript/CodeTasklet_14cfd70.cpp, itself from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp (CC0-1.0).
 // HandleFAdd, HandleFSubtract, HandleFMultiply, g_floatAddTypeError, g_floatSubtractTypeError, g_floatMultiplyTypeError: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:735 resembles CodeTasklet::HandleFAdd (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:1243 resembles CodeTasklet::HandleFSubtract (CC0-1.0); nothing was adapted from it
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_0_f4.cpp:444 resembles CodeTasklet::HandleFMultiply (CC0-1.0); nothing was adapted from it
 #include "CodeTasklet_14cfd70.h"
 
 // Reads the target and two operands and stores the sum of two floats.
