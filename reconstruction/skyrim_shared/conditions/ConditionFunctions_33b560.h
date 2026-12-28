@@ -4,7 +4,7 @@
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::GetCurrentShoutVariation: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it GameFunc::native::GetCurrentShoutVariation
 // FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::GetBaseObject, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, data at 0x40 with objectReference at 0x00 (RE/T/TESObjectREFR.h), currentProcess at 0xF8 (RE/A/Actor.h)
-// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
+// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a form-type checked cast to Actor
 // TESForm, TESBoundObject, TESObjectREFR, Actor, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::GetFullName: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::Function700080: GUESS(low); the merged unit skyrim/ai/ActorProcess_700020.h uses the same name
