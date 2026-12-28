@@ -78,8 +78,8 @@ static inline const BSNavmeshEdgeExtraInfo* ExtraInfoOf(const BSNavmesh& navmesh
     return info;
 }
 
-// The walk of BSNavmeshRaycast::Cast, written out for this matcher and this filter: from triangle to triangle until the end
-// point, an edge that may not be crossed, or the limit of 1000 steps.
+// The walk of BSNavmeshRaycast::Cast from triangle to triangle until the end point, an edge that may not be crossed, or the
+// limit of 1000 steps; true at the end point.
 bool StraightWayRaycast11c2030::Cast(const FindMatchingEdgeFunctorUseSmartPointers& matchEdge,
     const StraightWayFilter11c2030& canTraverse, BSFastNavmeshEdgeLocation& result)
 {

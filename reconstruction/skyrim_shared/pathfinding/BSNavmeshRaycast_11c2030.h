@@ -2,8 +2,9 @@
 // Code origin: the matcher, the filter and the class of the ray are written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header
-// FindMatchingEdgeFunctorUseSmartPointers, navmeshes, held, found, otherEdge, CrossingCallback11c2030, CanCross, StraightWayFilter11c2030, Agrees, callback, a_from, a_to, StraightWayRaycast11c2030: GUESS(low)
-// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmesh, BSNavmeshEdgeExtraInfo, Cast, CheckPathingLineOfSightFilter, CombatNavmeshUtilities, Function11dfcf0, NiPoint3, Set, canTraverse, edge, end, from, info, matchEdge, matchingEdge, navmesh, result, start, to, triangle: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
+// FindMatchingEdgeFunctorUseSmartPointers, navmeshes, held, found, otherEdge, CrossingCallback11c2030, CanCross, StraightWayFilter11c2030, Agrees, callback, a_from, a_to, StraightWayRaycast11c2030, start, end, from, to: GUESS(low)
+// Cast, matchEdge, canTraverse, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/pathfinding/BSNavmeshRaycast.h
+// BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation, BSNavmesh, BSNavmeshEdgeExtraInfo, BSNavmeshRaycast, BSNavmeshTriangle, CheckPathingLineOfSightFilter, CombatNavmeshUtilities, ComputeTriangleZForLocation, data, edge, extraEdgeInfo, fEpsilonSC, FindExitEdge, flags, Function11df7f0, Function11dfcf0, Function11fb290, info, location, matchingEdge, navmesh, NavmeshArray, NiPoint3, Set, size, triangle, triangles, vertices, x, y: from skyrim_shared/pathfinding/BSNavmeshRaycast.h, labelled there
 // Add, BSScrapArray, size: from bscore/BSTArray_301750.h, labelled there
 // BSTSmartPointer, get: from bscore/BSTSmartPointer_73cb60.h, labelled there
 #pragma once
@@ -69,7 +70,8 @@ public:
 class StraightWayRaycast11c2030
 {
 public:
-    // Walks from triangle to triangle to the end point; false when an edge may not be crossed on the way.
+    // The walk of BSNavmeshRaycast::Cast from triangle to triangle until the end point, an edge that may not be crossed, or the
+    // limit of 1000 steps; true at the end point.
     bool Cast(const FindMatchingEdgeFunctorUseSmartPointers& matchEdge, const StraightWayFilter11c2030& canTraverse,
         BSFastNavmeshEdgeLocation& result);  // compared: 0x11c2030
 

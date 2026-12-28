@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community and sibling declarations through the included headers).
 // Code origin: original; one static object for each function
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none.
 // g_reference31e0778, g_player3230778, g_reference3255c68: GUESS(low); named after their addresses
