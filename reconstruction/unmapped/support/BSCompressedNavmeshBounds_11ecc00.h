@@ -4,7 +4,7 @@
 // BSNavmeshBounds, BSCompressedNavmeshBounds: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the PDB has only the names
 // NavMeshBoundsTriangle, NavMeshBoundsVertex, FromBSNavmeshBounds, arBounds, fMaxCoordSC, BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, uiNumVertices, Vertices, Coords: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // i, kSize, fScaleX, fScaleY, fScaleZ, kVertex, kPacked: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NavMeshBoundsTriangle::operator new[], NavMeshBoundsVertex::operator new[], a_size: GUESS(low); the bodies are written from the listing
+// NavMeshBoundsTriangle::operator new[], NavMeshBoundsVertex::operator new[], a_size: GUESS(low)
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // NiPoint3, x, y, z: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // Adapted bodies: none
