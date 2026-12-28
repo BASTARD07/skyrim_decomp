@@ -7,6 +7,7 @@
 
 #include "../../skyrim/magic/ActorMagicCaster_5bfdd0.h"
 
+// Tells that a reference has finished switching its race.
 struct TESSwitchRaceCompleteEvent
 {
     NiPointer<TESObjectREFR> subject;  // 00

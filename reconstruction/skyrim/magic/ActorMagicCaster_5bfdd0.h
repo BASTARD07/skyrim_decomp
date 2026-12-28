@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:201
 // Adapted bodies: GetScriptEventSourceHolder from the merged bsscript/ScriptEventSourceHolder_1da8f0.cpp; SendSpellCast follows SendQuestStartStop of the merged skyrim_shared/quest/TESQuest_3d3b20.h
+// Actor::SendSwitchRaceComplete5d56c0, Actor::switchRaceEventPending, Actor::unkC0, Actor::unk27BHigh: GUESS(low)
 // ActorMagicCaster, MagicItem, SpellItem, EffectSetting, TESImageSpaceModifier, TESShout, ActorValueOwner, MagicTarget, Actor, ScriptEventSourceHolder, TESSpellCastEvent: EXE_RTTI STANDIN; partial views with what the function uses
 // ActorMagicCaster::SpellCast, a_doCast, a_spell, ActorMagicCaster::actor, castingSource, currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellType, kPower, kLesserPower, kEnchantment, kVoicePower, kScroll, Delivery, kTouch, ACTOR_VALUE_MODIFIER, kDamage, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here

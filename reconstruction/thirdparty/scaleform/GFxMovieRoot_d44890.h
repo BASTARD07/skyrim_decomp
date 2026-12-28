@@ -92,7 +92,9 @@ public:
 
     static constexpr std::uint32_t kUnloadedBit = 6;  // in characterFlags
 
+    // Whether the character is still part of the movie.
     bool IsLoaded() const { return !((characterFlags >> kUnloadedBit) & 1); }
+    // Whether the character is in the optimized advance list.
     bool IsOptimized() const { return optimized; }
 
     void AddToOptimizedPlayList(GFxMovieRoot* a_root);  // callee at 0xd310b0
@@ -117,6 +119,7 @@ static_assert(offsetof(GFxASCharacter, optimizedPlayNext) == 0xC0, "optimizedPla
 class GFxMovieRoot
 {
 public:
+    // Whether the optimized advance list has to be built again.
     bool IsOptimizedListDirty() const { return optimizedListDirty; }
 
     // Advances the characters that are due, from the optimized list or, when that is out of date, from the whole play list.
