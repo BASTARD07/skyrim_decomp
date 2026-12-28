@@ -120289,7 +120289,9 @@
 {"id":"sse-steam-1-7-104-0x790180","build_id":"sse-steam-1-7-104","rva":7930240,"size":380,"status":"matched","name":"ActorMover::Function790180","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x790180.json","report":"reports/sse-steam-1-7-104/0x790180.json"},
 {"id":"sse-steam-1-7-104-0x15419a0","build_id":"sse-steam-1-7-104","rva":22288800,"size":928,"status":"matched","name":"BSImagespaceShader::Function15419a0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x15419a0.json","report":"reports/sse-steam-1-7-104/0x15419a0.json"},
 {"id":"sse-steam-1-7-104-0x1548820","build_id":"sse-steam-1-7-104","rva":22317088,"size":3344,"status":"matched","name":"BSLightingShader::Function1548820","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1548820.json","report":"reports/sse-steam-1-7-104/0x1548820.json"},
-{"id":"sse-steam-1-7-104-0x155f050","build_id":"sse-steam-1-7-104","rva":22409296,"size":1948,"status":"matched","name":"BSBatchRenderer::Function155f050","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x155f050.json","report":"reports/sse-steam-1-7-104/0x155f050.json"}
+{"id":"sse-steam-1-7-104-0x155f050","build_id":"sse-steam-1-7-104","rva":22409296,"size":1948,"status":"matched","name":"BSBatchRenderer::Function155f050","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x155f050.json","report":"reports/sse-steam-1-7-104/0x155f050.json"},
+{"id":"sse-steam-1-7-104-0xf77880","build_id":"sse-steam-1-7-104","rva":16218240,"size":1413,"status":"matched","name":"Functionf77880","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf77880.json","report":"reports/sse-steam-1-7-104/0xf77880.json"},
+{"id":"sse-steam-1-7-104-0xfa27f0","build_id":"sse-steam-1-7-104","rva":16394224,"size":361,"status":"matched","name":"NiPSysUpdateCtlr::Functionfa27f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfa27f0.json","report":"reports/sse-steam-1-7-104/0xfa27f0.json"}
   ],
   "milestones": [
     {
@@ -120331,7 +120333,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-28T09:43:16Z",
+  "updated_at": "2026-12-28T10:00:31Z",
   "work_items": [
     {
       "id": "pin-target",
