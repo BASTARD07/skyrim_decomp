@@ -7,7 +7,7 @@
 // CI hash: 0x13a96a0 ?SendFollowUpRequests@?$LoginOperation13a96a0@ULoginHandlers13a96a0@@@@QEAAXXZ
 // CI hash: 0x1432830 ?SendFollowUpRequests@?$LoginOperation13a96a0@ULoginHandlers1432830@@@@QEAAXXZ
 // jobs, client, job: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: none in this file; MakeConnectJob in the header follows MakeLoginRequest of unmapped/support/RequestJob1446840.h (this project, CC0-1.0).
 #include "LoginOperation13a96a0.h"
 
 #include <utility>

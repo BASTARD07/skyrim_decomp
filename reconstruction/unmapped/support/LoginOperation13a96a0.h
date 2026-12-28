@@ -34,7 +34,7 @@ static_assert(sizeof(SystemsCallback) == 0x4D0, "SystemsCallback size");
 using ConnectCallback = bnet::Callback<bnet_std::void_t, bnet::impl::FixedString<0x200, 1, 1, bnet::impl::StdAllocator<char>>>;
 static_assert(sizeof(ConnectCallback) == 0x2C0, "ConnectCallback size");
 
-// The base of the callback below. The destructor of the merged CallbackImpl is written into its callers; the game calls this one.
+// The base of the callback below. It has a destructor of its own, which the merged CallbackImpl does not declare.
 class ReportCallbackBase12f7310 : public bnet::detail::CallbackImpl<1, bnet::impl::FixedString<500, 1, 1, bnet::impl::StdAllocator<char>>, bnet::HttpResponseInfo>
 {
 public:
@@ -50,7 +50,7 @@ public:
     ~ReportCallbackBase12f7310() override;  // callee at 0x128b440
 };
 
-// Receives the reply to the request that 0x12f7310 starts. Its destructor, 0x128b430, only leads to the one of its base.
+// Receives the reply to the request that 0x12f7310 starts.
 class ReportCallback12f7310 : public ReportCallbackBase12f7310
 {
 public:
@@ -167,7 +167,7 @@ template <class Handlers>
 class LoginOperation13a96a0 : public SourcedOperation13af5d0
 {
 public:
-    // Asks for the account and for the notification systems, connects to the notifications and starts one more request, each only when it is wanted.
+    // Asks for the account (not for elements of kind 3), asks for the notification systems and connects to the notifications when the settings want them, and starts one more request.
     void SendFollowUpRequests();  // compared: 0x13a96a0 with LoginHandlers13a96a0, 0x1432830 with LoginHandlers1432830
 
 private:
