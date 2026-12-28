@@ -140,6 +140,7 @@ struct Chunk
     unsigned char unk58[8];
 
     Chunk(const Chunk& other);
+    Chunk& operator=(const Chunk& other);  // callee at 0x10ab8a0
     Chunk() : vertices(nullptr), indices(nullptr), strips(nullptr), welding(nullptr),
               reference(0xffff), transform(0xffff)
     {
