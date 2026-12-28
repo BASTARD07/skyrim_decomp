@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the declarations of unmapped/support/CatalogEntryHead.h, unmapped/support/FixedVector1281c90.h, unmapped/support/FreeFunction_13ecab0.h, unmapped/support/FreeFunction_13ed0b0.h, unmapped/support/FreeFunction_13ed4a0.h, unmapped/support/FreeFunction_13fd240.h, unmapped/support/FreeFunction_13fe850.h, unmapped/support/FreeFunction_13ff420.h, unmapped/support/FreeFunction_13ffb50.h, unmapped/support/JsonText.h, unmapped/support/OptionalText13e7bc0.h, unmapped/support/ReplyRequest.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the declarations of unmapped/support/CatalogEntryHead.h, unmapped/support/FixedVector1281c90.h, unmapped/support/FreeFunction_13ecab0.h, unmapped/support/FreeFunction_13ed0b0.h, unmapped/support/FreeFunction_13ed4a0.h, unmapped/support/FreeFunction_13fd240.h, unmapped/support/FreeFunction_13fe850.h, unmapped/support/FreeFunction_13ff560.h, unmapped/support/FreeFunction_13ff6b0.h, unmapped/support/FreeFunction_13ff800.h, unmapped/support/FreeFunction_13ff420.h, unmapped/support/FreeFunction_13ffb50.h, unmapped/support/JsonText.h, unmapped/support/OptionalText13e7bc0.h, unmapped/support/ReplyRequest.h, labelled there).
 // Code origin: original reconstruction written from the pinned image listing; adapted are only the text classes in FreeFunction_13fd330.h.
 // SPDX-License-Identifier: CC0-1.0
-// ConvertCollectionBase_13fde80: OBSERVED; the messages that the function writes carry its name
-// TextStorage13fd330, TextStorage13fd330::length, TextStorage13fd330::heap, RoomText13fd330, RoomText13fd330::data, RoomText13fd330::clear, RoomText13fd330::local, Text13fd330, CollectionLayout_13fde80, CollectionLayout_13fde80::collectionID, CollectionLayout_13fde80::product, CollectionLayout_13fde80::title, CollectionLayout_13fde80::description, CollectionLayout_13fde80::overview, CollectionLayout_13fde80::customData, CollectionLayout_13fde80::language, CollectionLayout_13fde80::deleted, CollectionLayout_13fde80::moderated, CollectionLayout_13fde80::subscribed, CollectionLayout_13fde80::bookmarked, CollectionLayout_13fde80::beta, CollectionLayout_13fde80::maintenance, CollectionLayout_13fde80::published, CollectionLayout_13fde80::isAuthor, CollectionLayout_13fde80::editable, CollectionLayout_13fde80::authorVerified, CollectionLayout_13fde80::authorOfficial, CollectionLayout_13fde80::authorBuid, CollectionLayout_13fde80::authorDisplayName, CollectionLayout_13fde80::updatedBuid, CollectionLayout_13fde80::publishedBuid, CollectionLayout_13fde80::deletedBuid, CollectionLayout_13fde80::createTime, CollectionLayout_13fde80::updateTime, CollectionLayout_13fde80::publishTime, CollectionLayout_13fde80::deleteTime, CollectionLayout_13fde80::categories, CollectionLayout_13fde80::hardwarePlatforms, CollectionLayout_13fde80::previewImage, CollectionLayout_13fde80::contentVersions, CollectionLayout_13fde80::draftContentVersions, CollectionLayout_13fde80::moderationState, SetText_13fbe90, AssignText_13e7bc0, ParseLanguage_1301ba0, ParseModerationText_1400fb0, ParseStatusText_1401aa0, ConvertLanguage_1400380, ConvertCategory_13fdc60, ConvertDLC_1401520, ConvertMod_1401570, ConvertCatalog_1400770, ReadStats_14016b0, LanguageConverter_13e9750, ReadLocales_13e9750, CategoryConverter_13e82a0, ReadCategories_13e82a0, DLCConverter_13e8590, ReadDLC_13e8590, ModConverter_13e7cb0, ReadMods_13e7cb0, CatalogConverter_13e8880, ReadCatalog_13e8880, ContentVersionConverter_13eb270, ReadContentVersions_13eb270, MediaItemConverter_13ec770, ReadMediaItem_13ec770, ReadItems_13e7fa0, Text_1b0fd38, Text_1af31c0, Text_1af31d0, Text_18eecdc, Text_1af2cf8, Text_1aed608, Text_1af8240, Text_1af9588, Text_1aed630, Text_1b0f6d8, Text_1b0f6e8, Text_1b0f6f8, Text_1b0f708, Text_1b0f710, Text_1b0f718, Text_1b0f720, Text_1b0f728, Text_1b0f740, Text_1b0f748, Text_1b0f758, Text_1b0f778, Text_1b0f788, Text_1b0b010, Text_1af81d8, Text_1b0f7d0, Text_1b0f798, Text_1b0f7a8, Text_1b0f7b8, Text_1ae0c78, Text_1af31e8, Text_1af31f8, Text_1b0f7e0, Text_1b0f7f0, Text_1af60f0, Text_1b0f808, Text_1b0f818, Text_1b0f828, Text_1b0fd50, Text_1b0fd60, Text_1b0f918, Text_1aed688, Text_1a398c0, Text_18f4878, Text_1af9298, Text_1af92a0, Text_1af2d20, Text_1b0f930, Text_1b0f6c0, Text_1b0f768, Text_1b0f7c8, Text_1b0f830: GUESS(low) STANDIN; the members of the collection are named after the keys of their fields
-// ContentStats, MarketplaceData, authorPrice, catalogInfo, contentID, contentType, defaultLocale, errorInfo, requiredDLC, requiredMods, stats, status, supportedLocales, HookAllocator1281c90, JsonReader13ecab0, OptionalValue13ecab0, Function13ed0b0, Function13ed4a0, BundleLayout_13fd240, achievementFriendly, body, bundleDiscount, bundleItems, marketplace, reviewRevision, userReported: from unmapped/support/CatalogEntryHead.h, unmapped/support/FixedVector1281c90.h, unmapped/support/FreeFunction_13ecab0.h, unmapped/support/FreeFunction_13ed0b0.h, unmapped/support/FreeFunction_13ed4a0.h, unmapped/support/FreeFunction_13fd240.h, labelled there
-// ContentLayout_13fe850, legacyContentID, liked, restricted, ContentVersion_13ff420, ConvertContentVersion_13ff420, Text_1aed5f8, FindText_13e7030, ReadText_13ede40, Text_18f48f0, Text_1aed590, Text_1af2ce8, Text_1af2d08, ConvertHardwarePlatforms_1400330, DecodeText_13bf730, FindJson_13e6bd0, FindText_13e71d0, Get, InlineList, JsonErrorState, JsonErrorText, JsonReader, JsonText, OptionalField, ReadBool_1447b10, ReadHardwarePlatforms_13e9450, ReadTime_1447fc0, ReadUnsigned_14488d0, ReadUnsigned_1448b90, OptionalText13e7bc0: from unmapped/support/FreeFunction_13fe850.h, unmapped/support/FreeFunction_13ff420.h, unmapped/support/FreeFunction_13ffb50.h, unmapped/support/JsonText.h, unmapped/support/OptionalText13e7bc0.h, labelled there
+// ConvertBundleBase_13fd330, ConvertCollectionBase_13fde80, ConvertContentBase_13fe9a0: OBSERVED; the messages that each function writes carry its name
+// TextStorage13fd330, TextStorage13fd330::length, TextStorage13fd330::heap, RoomText13fd330, RoomText13fd330::data, RoomText13fd330::clear, RoomText13fd330::local, Text13fd330, SetText_13fbe90, AssignText_13e7bc0, ParseLanguage_1301ba0, ParseModerationText_1400fb0, ParseStatusText_1401aa0, ConvertLanguage_1400380, ConvertCategory_13fdc60, ConvertDLC_1401520, ConvertMod_1401570, ConvertCatalog_1400770, ReadStats_14016b0, LanguageConverter_13e9750, ReadLocales_13e9750, CategoryConverter_13e82a0, ReadCategories_13e82a0, DLCConverter_13e8590, ReadDLC_13e8590, ModConverter_13e7cb0, ReadMods_13e7cb0, CatalogConverter_13e8880, ReadCatalog_13e8880, ContentVersionConverter_13eb270, ReadContentVersions_13eb270, MediaItemConverter_13ec770, ReadMediaItem_13ec770, ReadItems_13e7fa0, Text_1b0fd38, Text_1af31c0, Text_1af31d0, Text_18eecdc, Text_1af2cf8, Text_1aed608, Text_1af8240, Text_1af9588, Text_1aed630, Text_1b0f6d8, Text_1b0f6e8, Text_1b0f6f8, Text_1b0f708, Text_1b0f710, Text_1b0f718, Text_1b0f720, Text_1b0f728, Text_1b0f740, Text_1b0f748, Text_1b0f758, Text_1b0f778, Text_1b0f788, Text_1b0b010, Text_1af81d8, Text_1b0f7d0, Text_1b0f798, Text_1b0f7a8, Text_1b0f7b8, Text_1ae0c78, Text_1af31e8, Text_1af31f8, Text_1b0f7e0, Text_1b0f7f0, Text_1af60f0, Text_1b0f808, Text_1b0f818, Text_1b0f828, Text_1b0fd50, Text_1b0fd60, Text_1b0f918, Text_1aed688, Text_1a398c0, Text_18f4878, Text_1af9298, Text_1af92a0, Text_1af2d20, Text_1b0f930, Text_1b0f6c0, Text_1b0f768, Text_1b0f7c8, Text_1b0f830: GUESS(low) STANDIN; the names of functions and globals are stand-ins, and each key or name text is described where it is declared
+// ContentStats, MarketplaceData, authorPrice, catalogInfo, contentID, contentType, defaultLocale, errorInfo, requiredDLC, requiredMods, stats, status, supportedLocales, HookAllocator1281c90, JsonReader13ecab0, OptionalValue13ecab0, Function13ed0b0, Function13ed4a0, achievementFriendly, body, bundleDiscount, bundleItems, marketplace, reviewRevision, userReported: from unmapped/support/CatalogEntryHead.h, unmapped/support/FixedVector1281c90.h, unmapped/support/FreeFunction_13ecab0.h, unmapped/support/FreeFunction_13ed0b0.h, unmapped/support/FreeFunction_13ed4a0.h, unmapped/support/FreeFunction_13ff560.h, labelled there
+// legacyContentID, liked, restricted, ContentVersion_13ff420, ConvertContentVersion_13ff420, Text_1aed5f8, FindText_13e7030, ReadText_13ede40, Text_18f48f0, Text_1aed590, Text_1af2ce8, Text_1af2d08, ConvertHardwarePlatforms_1400330, DecodeText_13bf730, FindJson_13e6bd0, FindText_13e71d0, Get, InlineList, JsonErrorState, JsonErrorText, JsonReader, JsonText, OptionalField, ReadBool_1447b10, ReadHardwarePlatforms_13e9450, ReadTime_1447fc0, ReadUnsigned_14488d0, ReadUnsigned_1448b90, OptionalText13e7bc0: from unmapped/support/FreeFunction_13ff800.h, unmapped/support/FreeFunction_13ff420.h, unmapped/support/FreeFunction_13ffb50.h, unmapped/support/JsonText.h, unmapped/support/OptionalText13e7bc0.h, labelled there
+// collectionID, product, title, description, overview, customData, language, deleted, moderated, subscribed, bookmarked, beta, maintenance, published, isAuthor, editable, authorVerified, authorOfficial, authorBuid, authorDisplayName, updatedBuid, publishedBuid, deletedBuid, createTime, updateTime, publishTime, deleteTime, categories, hardwarePlatforms, previewImage, contentVersions, draftContentVersions, moderationState: from unmapped/support/FreeFunction_13ff6b0.h, labelled there
 // Adapted bodies: the text classes in FreeFunction_13fd330.h, from bnet::impl::FixedString (reconstruction/unmapped/support/FixedString_1349f30.h).
 // a_convert, a_json, a_key, a_list, a_message, a_name, a_out, a_path, a_quietErr, a_quietMissing, a_reader, a_state, a_text, a_to, a_value, json, languageName, locale, object, text, time, value: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -68,55 +69,6 @@ public:
 };
 static_assert(sizeof(Text13fd330<0x28>) == 0x48, "Text13fd330<0x28> size");
 static_assert(sizeof(Text13fd330<0x3E8>) == 0x408, "Text13fd330<0x3E8> size");
-
-// All members of a collection up to its entries. The merged Collection_13fddc0 is the same class and has the texts and lists as
-// unknown bytes.
-class CollectionLayout_13fde80
-{
-public:
-    InlineText<char, 0x28> collectionID;                     // 000
-    FixedText<0x100> product;                                // 048
-    InlineText<char, 0x40> title;                            // 158
-    InlineText<char, 0x100> description;                     // 1B8
-    InlineText<char, 0x100> overview;                        // 2D8
-    ServiceText<0x100> customData;                           // 3F8
-    std::int32_t language;                                   // 518
-    bool deleted;                                            // 51C
-    bool moderated;                                          // 51D
-    bool subscribed;                                         // 51E
-    bool bookmarked;                                         // 51F
-    bool beta;                                               // 520
-    bool maintenance;                                        // 521
-    bool published;                                          // 522
-    bool isAuthor;                                           // 523
-    bool editable;                                           // 524
-    bool authorVerified;                                     // 525
-    bool authorOfficial;                                     // 526
-    InlineText<char, 0x28> authorBuid;                       // 528
-    InlineText<char, 0x40> authorDisplayName;                // 570
-    InlineText<char, 0x28> updatedBuid;                      // 5D0
-    OptionalText13e7bc0 publishedBuid;                       // 618
-    OptionalText13e7bc0 deletedBuid;                         // 668
-    std::int64_t createTime;                                 // 6B8
-    std::int64_t updateTime;                                 // 6C0
-    OptionalField<std::int64_t> publishTime;                 // 6C8
-    OptionalField<std::int64_t> deleteTime;                  // 6D8
-    InlineList<InlineText<char, 0x40>, 4> categories;        // 6E8
-    InlineList<std::uint64_t, 9> hardwarePlatforms;          // 888
-    MediaItem_1400a60 previewImage;                          // 8F0
-    HeapBlock<ContentVersion_13ff420> contentVersions;       // E98
-    HeapBlock<ContentVersion_13ff420> draftContentVersions;  // EB0
-    std::uint64_t moderationState;                           // EC8
-};
-static_assert(offsetof(CollectionLayout_13fde80, customData) == 0x3F8, "CollectionLayout_13fde80 customData offset");
-static_assert(offsetof(CollectionLayout_13fde80, deleted) == 0x51C, "CollectionLayout_13fde80 deleted offset");
-static_assert(offsetof(CollectionLayout_13fde80, authorBuid) == 0x528, "CollectionLayout_13fde80 authorBuid offset");
-static_assert(offsetof(CollectionLayout_13fde80, publishedBuid) == 0x618, "CollectionLayout_13fde80 publishedBuid offset");
-static_assert(offsetof(CollectionLayout_13fde80, createTime) == 0x6B8, "CollectionLayout_13fde80 createTime offset");
-static_assert(offsetof(CollectionLayout_13fde80, categories) == 0x6E8, "CollectionLayout_13fde80 categories offset");
-static_assert(offsetof(CollectionLayout_13fde80, previewImage) == 0x8F0, "CollectionLayout_13fde80 previewImage offset");
-static_assert(offsetof(CollectionLayout_13fde80, contentVersions) == 0xE98, "CollectionLayout_13fde80 contentVersions offset");
-static_assert(sizeof(CollectionLayout_13fde80) == 0xED0, "CollectionLayout_13fde80 size");
 
 // Copies a text into a member. The merged FixedString has no such function.
 void SetText_13fbe90(ServiceText<0x100>* a_to, const char* a_text);

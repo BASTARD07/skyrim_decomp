@@ -16,8 +16,8 @@
 #include "ReplyRequest.h"
 #include "ServiceRequest.h"
 
-// The parts that a content (0x13fe9a0 fills one in) and a bundle (0x13fd330) have in common. The merged Content_13fe850
-// and Bundle_13fd240 name some of the members and leave the rest as unknown bytes.
+// The parts that a content (0x13fe9a0 fills one in) and a bundle (0x13fd330) have in common. Content_13fe850
+// and Bundle_13fd240 are derived from CatalogEntryHead.
 
 // How often something can be bought in some time.
 class PriceVelocityLimit
