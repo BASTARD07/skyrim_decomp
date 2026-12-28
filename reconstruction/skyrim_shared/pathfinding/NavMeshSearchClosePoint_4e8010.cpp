@@ -8,6 +8,7 @@
 // NavmeshSearchTraversalData, SetFromNode, BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
 // Adapted bodies: NavMeshSearchClosePoint::GetNodeConnections follows the body of BSNavmeshSearch::GetNodeConnections in the merged BSNavmeshSearch_11ffbc0.cpp, after the sibling line cited here (CC0-1.0); the random first edge, the filter and the cost of this class come from the pinned image listing.
 // NiPoint3, BSNavmeshTriangle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the merged Pathing_4d7ac0.h
+// step, generator, pick, edge, stride, i, offset, cost, id, node, reached, toTriangle, multiplier, x, y, z, distance, heuristic: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x4e8010 NavMeshSearchClosePoint::GetNodeConnections
 // CI hash: 0x4e8010 ?GetNodeConnections@NavMeshSearchClosePoint@@UEAA_NPEBUAStarNode@@AEAVNodeConnections@@@Z
