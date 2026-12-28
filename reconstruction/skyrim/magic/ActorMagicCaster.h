@@ -26,6 +26,7 @@
 // ActorMagicCaster::PlaySpellSound: GUESS(low); the callee at RVA 0x5cd990 that PrepareSound tail-calls with the resolved spell
 // ActorMagicCaster::StartCast: GUESS(low); the callee at RVA 0x5cda50 that Cast tail-calls with true
 // SoundName5c15e0, Function5c12a0, Function5caca0: GUESS(low); names invented for this unit
+// ActorMagicCaster::Function5c1fe0: GUESS(low); method name from the community symbol binding
 // vslot_60, vslot_68, vslot_70, vslot_78, vslot_80, vslot_88, vslot_90, vslot_98, vslot_A0: GUESS(low); virtual slots named by their vtable offset
 #pragma once
 
@@ -154,6 +155,7 @@ public:
     virtual void vslot_A0(MagicItem* a_spell);
     void Cast();  // compared: 0x5cdb80
     void Function5c15e0();  // compared: 0x5c15e0
+    int Function5c1fe0(void* a_entry);  // compared: 0x5c1fe0
     SoundName5c15e0* Function5c12a0();  // compared: 0x5c12a0
     void sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4);  // compared: 0x5ca5e0
     void Function5caca0(float a_arg1, std::uint32_t* a_arg2, void* a_arg3, bool a_arg4, bool a_arg5);
