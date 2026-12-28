@@ -9,7 +9,6 @@
 // a_count, ExtraAttachedArrows3D::operator new: GUESS(low)
 // ExtraAttachedArrows3D::Function18a010: GUESS(low); the name and prototype of the merged skyrim_shared/extradata/ExtraAttachedArrows3D_18a010.h, whose own view of the class cannot be included beside this one
 // ArrowModel, ArrowProjectile, a_model, a_projectile, size: GUESS(low) STANDIN; declared only
-// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, MIT)
 // Community source: powerof3/CommonLibSSE@654e55f src/RE/B/BSExtraData.cpp:9 resembles BSExtraData::BSExtraData (origin check, GPL-3.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:2473 resembles BSExtraData::BSExtraData (origin check, CC0-1.0)
@@ -21,7 +20,6 @@
 #include <cstdint>
 
 #include "../../bscore/BSTArray_ce0a20.h"
-#include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/NiPointer.h"
 
 class BGSProjectile;
@@ -58,7 +56,7 @@ public:
     };
     static_assert(sizeof(DataItem) == 0x18, "DataItem size");
 
-    static void* operator new(std::size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void* operator new(std::size_t size);
 
     explicit ExtraAttachedArrows3D(std::uint32_t a_count);  // compared: 0x17b0d0
 
