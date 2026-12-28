@@ -1,15 +1,28 @@
 // Source exposure: mixed (sibling sources, for resemblance only; community headers; the pinned image listing; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
-// From the included headers, labelled there: GFxValue, FxResponseArgsList (skyrim/interface/IMenu_945050.h); the settings (skyrim/interface/CategoryNameSettings.h)
+// From the included headers, labelled there: GFxValue, FxResponseArgsList (skyrim/interface/IMenu_945050.h); Setting (skyrim_shared/forms/Setting_692eb0.h)
+// g_sAllItems, g_sWeapons, g_sApparel, g_sPotions, g_sScrolls, g_sFood, g_sIngredients, g_sBooks, g_sKeys, g_sMisc: OBSERVED; the setting names in the image behind a prefix
 // Function9404e0, a_args, a_allText, a_otherSide, ItemCategory, kWeapons, kApparel, kPotions, kScrolls, kFood, kIngredients, kBooks, kKeys, kMisc, kAllCategories, kOtherSideShift, GetFilterBits, a_category: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-#include "skyrim/interface/CategoryNameSettings.h"
 #include "skyrim/interface/IMenu_945050.h"
+#include "skyrim_shared/forms/Setting_692eb0.h"
+
+// The texts of the item categories.
+extern Setting g_sAllItems;       // data at 0x20ad680
+extern Setting g_sWeapons;        // data at 0x20ad698
+extern Setting g_sApparel;        // data at 0x20ad6b0
+extern Setting g_sPotions;        // data at 0x20ad6c8
+extern Setting g_sScrolls;        // data at 0x20ad6f8
+extern Setting g_sFood;           // data at 0x20aec88
+extern Setting g_sIngredients;    // data at 0x20ad6e0
+extern Setting g_sBooks;          // data at 0x20ad728
+extern Setting g_sKeys;           // data at 0x20ad740
+extern Setting g_sMisc;           // data at 0x20ad710
 
 // The item categories, one bit each, as the movies of the item menus filter their lists. Bit 0 is not used here.
 enum ItemCategory : std::int32_t

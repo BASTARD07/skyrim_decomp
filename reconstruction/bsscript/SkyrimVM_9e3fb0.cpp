@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9e3fb0 SkyrimVM::Function9e3fb0
 // Adapted bodies: none in this file; SkyrimVM_9e4760.h names those of its lock and its tables
-#include "SkyrimVM_9e4760.h"
+#include "SkyrimVM_9e3fb0.h"
 
 // Forgets everything the scripts have queued and registered, each list under its lock,
 // then lets the other parts of the script machine drop what they hold.

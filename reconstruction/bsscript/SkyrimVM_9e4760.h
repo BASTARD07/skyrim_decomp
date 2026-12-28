@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; the sibling sources cited below; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); ScriptMap::ReleaseEntries and ScriptMap::ClearEachImpl (the merged bsscript/BSTScatterTable_7c8140.h and bscore/KeyTable_14fa20.h);
@@ -11,7 +11,7 @@
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, handlePolicy, objectBindPolicy, profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, BSScript::IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table, DeleteUserLog, DestroyInventoryFilter: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
+// ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table: GUESS(low); the table is written and named as in the merged BSTScatterTable_7c8140.h
 // SkyrimVM::Function9e3fb0 and the functions named by their address, unk*: GUESS(low)
 // From the included headers, labelled there: BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_3c39c0.h); MemoryManager (bscore/MemoryManager.h); BSFixedString (bscore/BSFixedString.h); KeyTable, Key14fa20, Key29c8f0 (bscore/KeyTable_14fa20.h); BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr (BSTCommonLLMessageQueue_9ec440.h)
 // SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its other members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
@@ -329,14 +329,6 @@ struct ScriptMap
     Entry*        entries;    // 20
 };
 
-// Ends a user log; the map owns it.
-struct DeleteUserLog
-{
-    void operator()(const BSFixedString&, SkyrimScript::Logger* a_log) const { delete a_log; }
-};
-
-// Nothing to do for a filter besides what its owners do.
-void DestroyInventoryFilter(const VMHandle& a_handle, const BSTSmartPointer<InventoryEventFilterLists>& a_lists) noexcept;  // callee at 0x9f1930
 
 struct SaveMapState
 {
@@ -416,7 +408,6 @@ extern SavedSectionD* g_savedSectionD;
 
 int SaveVersion(BSStorage* a_storage, unsigned int a_version);
 bool SaveAdditionalState(BSStorage* a_storage);
-void Functiona329a0(); // callee at 0xa329a0
 
 class SkyrimVM
 {
