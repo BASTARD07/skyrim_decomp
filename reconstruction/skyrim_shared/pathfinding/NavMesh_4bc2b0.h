@@ -9,6 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_3_f4.cpp:328 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_5_o2.cpp:304 resembles BSTScatterTableIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_d_o2_mbstarray.cpp:167 resembles BSTHashMap::SetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_6_f4.cpp:164 resembles NavMesh::operator new (found by the origin check after drafting; CC0-1.0)
 // NavMesh, BSNavmesh, TESChildCell, BSNavmeshObstacleData, BSNavmeshObstacleUndoData: EXE_RTTI STANDIN; partial views
 // CopyNavMeshDataTo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSTScatterTableIterator, entry, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

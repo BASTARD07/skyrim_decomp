@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/world/FlagWord.h, skyrim_shared/world/TESWorldSpace_1bbc80.h).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; merged units of this project; the public Fallout 4 sibling decompilation; bscore/AutoMemContext.h, bscore/HavokPtr2d1050.h, skyrim/controls/TESDataHandler.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/world/FlagWord.h, skyrim_shared/world/TESWorldSpace_1bbc80.h).
 // Code origin: adapted from the project's earlier draft of 0x1bbc80 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_2_o2.cpp:213 resembles TESObjectLAND::GetCellCoordinates (found by the origin check after drafting; CC0-1.0)
 // TESObjectLAND::sub_140256770, TESObjectCELL::GetLand, TESObjectCELL::UnloadCellMopp, TESObjectCELL::Unload: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, TESObjectCELL::GetCoordinates: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
