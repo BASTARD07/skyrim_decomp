@@ -116,43 +116,43 @@ void StatsMenu::Function97a2e0()
                         perk = perk->nextPerk;
                         ++total;
                     } while (perk);
-                    if (current) {
-                        char rank[kTextSize];
-                        char requirements[kTextSize];
-                        char text[kTitleSize];
-                        const bool next = owned && owned < total && Function97e710();
-                        arguments.Add(true);
-                        arguments.Add(current->GetFullName());
-                        arguments.Add(xp);
-                        if (next) {
-                            current->GetDescription(description, nullptr, kDescriptionField);
-                            sprintf_s(rank, kTextSize, kText_1817260, g_text20aebb8, description.c_str());
-                            GFxValue value;
-                            uiMovie->CreateString(&value, rank);
-                            arguments.Add(value);
-                            value.SetNull();  // the card holds a reference of its own now, so the movie gets this one back at once
-                        } else if (previous && total > 1 && owned < total) {
-                            previous->GetDescription(description, nullptr, kDescriptionField);
-                            arguments.Add(description.c_str());
-                        } else {
-                            current->GetDescription(description, nullptr, kDescriptionField);
-                            arguments.Add(description.c_str());
-                        }
-                        requirements[0] = 0;
-                        if (g_flag3258650) {
-                            // literal: OBSERVED; empty string
-                            arguments.Add("");
-                        } else {
-                            current->Function397900(requirements, kTextSize, kText_1980598, kText_19783a0);
-                            arguments.AddText(requirements);
-                        }
-                        arguments.Add(level);
-                        if (g_flag3258650) {
-                            arguments.Add(node->associatedSkill->fullName.GetFullName());
-                        } else {
-                            FormatSkillTitle(text, requirements, node->associatedSkill->fullName, *g_player3230778, skill);
-                            arguments.AddText(text);
-                        }
+                }
+                if (current) {
+                    char rank[kTextSize];
+                    char requirements[kTextSize];
+                    char text[kTitleSize];
+                    const bool next = owned && owned < total && Function97e710();
+                    arguments.Add(true);
+                    arguments.Add(current->GetFullName());
+                    arguments.Add(xp);
+                    if (next) {
+                        current->GetDescription(description, nullptr, kDescriptionField);
+                        sprintf_s(rank, kTextSize, kText_1817260, g_text20aebb8, description.c_str());
+                        GFxValue value;
+                        uiMovie->CreateString(&value, rank);
+                        arguments.Add(value);
+                        value.SetNull();  // the card holds a reference of its own now, so the movie gets this one back at once
+                    } else if (previous && total > 1 && owned < total) {
+                        previous->GetDescription(description, nullptr, kDescriptionField);
+                        arguments.Add(description.c_str());
+                    } else {
+                        current->GetDescription(description, nullptr, kDescriptionField);
+                        arguments.Add(description.c_str());
+                    }
+                    requirements[0] = 0;
+                    if (g_flag3258650) {
+                        // literal: OBSERVED; empty string
+                        arguments.Add("");
+                    } else {
+                        current->Function397900(requirements, kTextSize, kText_1980598, kText_19783a0);
+                        arguments.AddText(requirements);
+                    }
+                    arguments.Add(level);
+                    if (g_flag3258650) {
+                        arguments.Add(node->associatedSkill->fullName.GetFullName());
+                    } else {
+                        FormatSkillTitle(text, requirements, node->associatedSkill->fullName, *g_player3230778, skill);
+                        arguments.AddText(text);
                     }
                 }
                 arguments.Add(0.0);
