@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the sibling decompilation momusdigital/f4_decomp@ac7151ed).
 // Code origin: adapted from the cited sibling body; the arithmetic and the copies of the points are checked against the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: NiFrustumPlanes::Set, from src/f4staging/f4blk_141ba0000_b_f2.cpp (0x141bab570) of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_b_f2.cpp:7
