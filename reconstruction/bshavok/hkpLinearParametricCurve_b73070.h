@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkpPointToPathConstraintData_b73660.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation through the merged header that names the members; through bshavok/hkpPointToPathConstraintData_b73660.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpLinearParametricCurve: EXE_RTTI STANDIN; only what this function needs is declared

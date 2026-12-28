@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpConstraintData_b4f760.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpConstraintData_b4f760.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPointToPlaneConstraintData: EXE_RTTI STANDIN; only what this function needs is declared

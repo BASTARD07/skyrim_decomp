@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/AngleTable_b392b0.h, bshavok/FreeFunction_aabb90.h and bshavok/VectorDirection_b38940.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -7,7 +7,7 @@
 // 0xb392b0 AngleTable::GetAngle
 // CI hash: 0xb392b0 ?GetAngle@AngleTable@@QEBAMAEAM0@Z
 // Adapted bodies: none
-#include "bshavok/AngleTable_b392b0.h"
+#include "AngleTable_b392b0.h"
 #include "bshavok/FreeFunction_aabb90.h"
 #include "bshavok/VectorDirection_b38940.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkpRagdollLimitsData_b775b0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkpRagdollLimitsData_b775b0.h, the sources named there).
 // Code origin: original; the class is declared in the included header.
 // SPDX-License-Identifier: CC0-1.0
 // hkpRagdollLimitsData: EXE_RTTI; declared in hkpRagdollLimitsData_b775b0.h

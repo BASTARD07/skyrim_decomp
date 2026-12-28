@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included header, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/AngleTable_b39240.h, the sources named there).
 // Code origin: original; the class is declared in the included header.
 // SPDX-License-Identifier: CC0-1.0
 // fromFirst, fromSecond, normal, firstNormal, secondNormal, edge: GUESS(low)

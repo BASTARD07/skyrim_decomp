@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/VectorDirection_b38940.h and the included hkpPointToPlaneConstraintData_b741e0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkpPointToPlaneConstraintData_b741e0.h and bshavok/VectorDirection_b38940.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -6,7 +6,7 @@
 // CI hash: 0xb741e0 ?SetInBodySpace@hkpPointToPlaneConstraintData@@QEAAXAEBUhkVector4@@00@Z
 // Adapted bodies: none
 // columns, axis: GUESS(low)
-#include "bshavok/hkpPointToPlaneConstraintData_b741e0.h"
+#include "hkpPointToPlaneConstraintData_b741e0.h"
 
 #include "bshavok/VectorDirection_b38940.h"
 

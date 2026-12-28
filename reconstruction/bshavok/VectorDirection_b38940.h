@@ -29,7 +29,7 @@ struct VectorDirection
         const __m128 xy = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);  // the sum of the first two lanes
         const __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), xy);  // the sum of the first three lanes
         float value;
-        _mm_store_ss(&value, sum);
+        _mm_store_ss(&value, sum);  // the first lane as a number
         return value;
     }
 
