@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; community declarations; the 2013 linker map and the FO4 PDB for one name; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: CreateSubIndexTriShape_1018210.
+// CreateSubIndexTriShape_1018210: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 // ScrapHeap, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/ThreadScrapBlock_3280e0.h
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); declared in gamebryo/nimain/BSInstanceTriShape.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
