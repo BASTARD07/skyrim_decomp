@@ -7,7 +7,6 @@
 // 0xea3a10 OnPadCommandSent_ea3a10
 // CI hash: 0xea3a10 ?OnPadCommandSent_ea3a10@@YAXPEAX0H@Z
 // context, param, deviceId, pad: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// Lockea4a00, Unlockea4a30, SendPadCommand_ea67c0, PadDevice_ea3440, PadCommand_ea3440, currentCommand, pendingCommand, handle: from the included headers, labelled there
 #include "FreeFunction_ea3a10.h"
 
 #include "PadMotionFilter_e7bba0.h"

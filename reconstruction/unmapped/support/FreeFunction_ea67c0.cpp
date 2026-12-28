@@ -6,8 +6,7 @@
 // Adapted bodies: SendPadCommand_ea67c0, from src/f4staging/f4blk_141b30000_8_o2.cpp (0x141b384c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // 0xea67c0 SendPadCommand_ea67c0
 // CI hash: 0xea67c0 ?SendPadCommand_ea67c0@@YAHIPEAUPadCommand_ea3440@@GPEAX@Z
-// memory, node, head, tail: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// handle, command, size, callback, g_malloc3280d98, gCustomFreeFn, PadCommand_ea3440: from the included headers, labelled there
+// bytes, memory, node, head, tail: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
 #include "FreeFunction_ea67c0.h"
 
 #include "FreeFunction_ea5b60.h"

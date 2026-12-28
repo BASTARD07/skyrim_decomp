@@ -7,8 +7,6 @@
 // 0xe7b450 OpenPad_e7b450
 // CI hash: 0xe7b450 ?OpenPad_e7b450@@YAHIIII@Z
 // handle, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// userId, type, index, param: GUESS(low); names chosen here
-// g_isStarted32768f6, Lockea4a00, Unlockea4a30, kPadNotStarted, kPadFailed: from unmapped/support/PadMotionFilter_e7bba0.h, labelled there
 #include "FreeFunction_e7b450.h"
 
 #include "PadMotionFilter_e7bba0.h"

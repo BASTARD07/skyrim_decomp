@@ -3,6 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // OpenPad_e7b450: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
 // OpenDevicea41f0, a_userId, a_handle: GUESS(low); names chosen here
+// handle, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// userId, type, index, param, x80010001, x80920001, x80920004: GUESS(low); names chosen here
+// g_isStarted32768f6, Lockea4a00, Unlockea4a30, kPadNotStarted, kPadFailed: from unmapped/support/PadMotionFilter_e7bba0.h, labelled there
 #pragma once
 
 #include <cstdint>

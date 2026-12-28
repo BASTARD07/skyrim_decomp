@@ -7,7 +7,6 @@
 // 0xea5c00 Functionea5c00
 // CI hash: 0xea5c00 ?Functionea5c00@@YA_NXZ
 // first, second: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// Functionea4480, Functionea4a50: from the included headers, labelled there
 #include "FreeFunction_ea5c00.h"
 
 #include "FreeFunction_ea4480.h"

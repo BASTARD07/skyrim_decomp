@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionea5c00: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// _beginthread, a_start, a_stackSize, a_arg: LIBRARY
 // PadThread_ea8ab0, PadThread_ea7880, g_padStarted_327f860, g_padFlag_327f862, g_padFlag_327f863, g_padFlag_327f864, g_padThread_327f850, g_padThread_327f858: GUESS(low); names chosen here
+// _beginthread, a_start, a_stackSize, a_arg: GUESS(low); the import of the C runtime
+// first, second: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Functionea4480, Functionea4a50: from unmapped/support/FreeFunction_ea4480.h and unmapped/support/FreeFunction_ea4a50.h, labelled there
 #pragma once
 
 #include <cstdint>

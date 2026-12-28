@@ -7,7 +7,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142390000_e_o2.cpp:1262
 // Adapted bodies: Object_e2c3a0::~Object_e2c3a0, from src/f4staging/f4blk_142390000_e_o2.cpp (0x14239ef40) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // table, last, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named above
-// Functione25250, Functione251c0, Functione2c480, Functione2c540, tableRef, Clear: from the included headers, labelled there
 #include "Object_e2c3a0.h"
 
 // Empties and frees the table, cleans up the four members and drops the three references.
