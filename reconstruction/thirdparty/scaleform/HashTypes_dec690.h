@@ -1,0 +1,43 @@
+// Source exposure: mixed (community headers and CrashLogger PDB names, both through the included headers; the pinned image listing).
+// Code origin: adapted from the shared templates in GHashSetBase.h and checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: KeyHash from GFixedSizeHash in GHashSetBase.h, which adapts it from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
+// HashTypes_dec690, KeyHash, Node, a_key, data, size, hash: GUESS(low); the original names are not known
+// SetRawCapacity, Table, Allocator, Entry, a_memAddr, a_newSize, newHash, lastIndex, entry, bits: as in GHashSetBase.h, labelled there
+// GHashSetBase, GHash, GHashNode, NodeHashF, GHashsetCachedEntry, AutoHashAllocator, UPInt: from GHashSetBase.h, labelled there
+// HeapString: from HeapString.h, labelled there
+#pragma once
+
+#include <cstdint>
+
+#include "GHashSetBase.h"
+#include "HeapString.h"
+
+// A map from a number of eight bytes to a string. The table of 0xe573a0 has the same key and value.
+struct HashTypes_dec690
+{
+    // Hashes the bytes of the key as GFixedSizeHash does, but with the loop in the operator itself.
+    struct KeyHash
+    {
+        UPInt operator()(const std::uint64_t& a_key) const
+        {
+            const std::uint8_t* data = reinterpret_cast<const std::uint8_t*>(&a_key);
+            int                 size = sizeof(a_key);
+            UPInt               hash = 5381;
+            while (size > 0) {
+                --size;
+                hash = (hash << 16) + (hash << 6) - hash + data[size];
+            }
+            return hash;
+        }
+    };
+
+    using Allocator = AutoHashAllocator<0x2>;
+    using Node = GHashNode<std::uint64_t, HeapString, KeyHash>;
+    using Entry = GHashsetCachedEntry<Node, Node::NodeHashF>;
+    using Table = GHash<std::uint64_t, HeapString, KeyHash, Allocator>;
+};
+
+// The grow function of this table has a body of its own.
+template <>
+void HashTypes_dec690::Table::Container::BaseType::SetRawCapacity(void* a_memAddr, UPInt a_newSize);  // compared: 0xdec690
