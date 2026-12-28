@@ -34,6 +34,8 @@ public:
     public:
         bool GetMember(void* a_object, const char* a_name, GFxValue* a_val, bool a_isDisplayObject);  // callee at 0xcf5a40
         bool Invoke(void* a_object, GFxValue* a_result, const char* a_name, const GFxValue* a_args, std::uint64_t a_numArgs, bool a_isDisplayObject);  // callee at 0xcf6160
+        bool PushBack(void* a_object, const GFxValue& a_val);                                // callee at 0xcf6ab0
+        bool RemoveElements(void* a_object, std::uint32_t a_index, std::int32_t a_count);  // callee at 0xcf6f40; a negative count takes all that follow
         void ObjectRelease(GFxValue* a_val, void* a_object);  // callee at 0xcf6890
     };
 
@@ -71,6 +73,11 @@ public:
     {
         return GetType() == ValueType::kObject || GetType() == ValueType::kArray || GetType() == ValueType::kDisplayObject;
     }
+
+    // Adds an element at the end of the array.
+    bool PushBack(const GFxValue& a_val) { return objectInterface->PushBack(object, a_val); }
+    // Takes all elements out of the array.
+    bool ClearElements() { return objectInterface->RemoveElements(object, 0, -1); }
 
     // Reads a member of the object.
     bool GetMember(const char* a_name, GFxValue* a_val) const
