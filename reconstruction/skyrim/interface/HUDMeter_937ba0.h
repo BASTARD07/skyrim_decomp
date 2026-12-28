@@ -6,6 +6,7 @@
 // HUDObject::view, HUDObject::root: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue, GFxMovieView, GPtr, BSFixedString, MemoryManager: from the included headers, labelled there
 // HUDObject::ResetScriptValue, HUDObject::ClearRoot, HUDObject::kUndefined, a_value, a_type, a_view, a_size, kFullFill, unk44: GUESS(low)
+// HUDObject::Update, HUDObject::ProcessMessage, HUDObject::RegisterHUDComponent, HUDObject::CleanUp, HUDMeter::Update, HUDMeter::ProcessMessage, HUDMeter::GetFillPct, HUDMeter::SetFillPct, UIMessage, FxDelegateArgs, a_message, a_params, a_forceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -15,6 +16,9 @@
 #include "bscore/MemoryManager.h"
 #include "bsscaleform/GFxMovieView_907130.h"
 #include "bsscaleform/GFxValue.h"
+
+class FxDelegateArgs;
+class UIMessage;
 
 // A part of the head-up display; it keeps the movie that shows it.
 class HUDObject
@@ -30,6 +34,10 @@ public:
         view()
     {}
     virtual ~HUDObject();  // 00
+    virtual void Update();  // 01; pure in CommonLibSSE-NG, but not every derived class here declares its own
+    virtual bool ProcessMessage(UIMessage* a_message);  // 02
+    virtual void RegisterHUDComponent(FxDelegateArgs& a_params);  // 03
+    virtual void CleanUp();  // 04
 
     // Gives up what a script value of this part holds and sets its type.
     static void ResetScriptValue(GFxValue& a_value, std::uint32_t a_type)
@@ -56,6 +64,11 @@ class HUDMeter : public HUDObject
 public:
     explicit HUDMeter(GPtr<GFxMovieView>& a_view);  // compared: 0x937ba0
     ~HUDMeter() override;  // 00
+    void Update() override;  // 01
+    bool ProcessMessage(UIMessage* a_message) override;  // 02
+    virtual float GetFillPct();  // 05
+
+    void SetFillPct(bool a_forceUpdate);  // compared: 0x937c30
 
     BSFixedString setPctName;  // 28
     BSFixedString setBlinkingName;  // 30
