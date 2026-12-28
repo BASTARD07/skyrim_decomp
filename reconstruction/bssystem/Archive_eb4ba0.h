@@ -25,7 +25,7 @@
 // FileFinder::Functioneb3a20, Archive::FindFile(std::uint64_t, const BSHash&, std::uint64_t*, const char*, bool): GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
 // ArchiveExtension, GetArchiveTypeFromPath, WildCardMatch: GUESS(low)
-// IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
+// IsFileEntryValid, GetFileEntry, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
 // ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::RemoveArchive(Archive*), ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName: GUESS(low)
 // gArchiveExtensions, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C: GUESS(low)
