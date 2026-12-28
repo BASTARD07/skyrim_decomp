@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, community declarations, symbol and sibling sources via unmapped/support/TerrainLoad_510440.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TerrainLoad_510440, TerrainChunk510440, OpenTerrain, TerrainInput510440, TerrainStream510440, Load, Notify, Set, cellX, cellY, first, second, g_setting31fd0a0, grid, loaded: from unmapped/support/TerrainLoad_510440.h, labelled there
+// TerrainLoad_510440, TerrainChunk510440, OpenTerrain, TerrainInput510440, TerrainStream510440, Load, Notify, Set, cellX, cellY, first, second, g_setting31fd0a0, grid, loaded, x, y: from unmapped/support/TerrainLoad_510440.h, labelled there
 // BSResource: declared through unmapped/support/TerrainLoad_510440.h, labelled there
 // Adapted bodies: none.
 // TerrainLoader513320, TerrainResult513320, chunk, unk00, a_input, a_path, a_args, a_result: GUESS(low)
