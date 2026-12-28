@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; the pinned image listing; the headers named in TESPackage_497810.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source; sibling symbol map of FO4; the pinned image listing; the headers named in TESPackage_497810.h, labelled there).
 // Code origin: the cases and their order follow the cited sibling function; the bodies are written from the pinned image listing; names as labelled in this unit's header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

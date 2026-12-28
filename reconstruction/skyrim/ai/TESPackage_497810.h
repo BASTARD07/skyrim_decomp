@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; sibling symbol map; the pinned image listing; bscore/MemoryManager.h and skyrim/ai/TESPackage_680db0.h, labelled there; member names of the merged headers named below).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source; sibling symbol map of FO4; the pinned image listing; bscore/MemoryManager.h and skyrim/ai/TESPackage_680db0.h, labelled there; member names of the merged headers named below).
 // Code origin: the cases and their order follow the cited sibling function; the bodies are written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:6569
@@ -11,7 +11,8 @@
 // TESTopic, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // location, distance, searchLocation, flag08, flag09, unk08, unk10, unk18, unk20, unk28, unk30, unk38, a_size: GUESS(low); location, distance, searchLocation, flag08 and flag09 as in the merged headers for 0x4a0e50, 0x4a13e0 and 0x4a1070
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
-// TESPackage, TESPackageData, PackageLocation, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget, SetPackageType, SetPackageSecondLocation, GetPackageSecondLocation, GetTargType, SetTargType, PACKAGE_DATA, packData, packFlags, packType, packageSpecificFlags, data, a_type, a_location, a_packageTarget, kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: from skyrim/ai/TESPackage_680db0.h, labelled there
+// PackageLocation: from skyrim/ai/PackageLocation_496dd0.h, labelled there
+// TESPackage, TESPackageData, PackageTarget, packLoc, packTarg, Copy, SetPackageLocation, SetPackageTarget, SetPackageType, SetPackageSecondLocation, GetPackageSecondLocation, GetTargType, SetTargType, PACKAGE_DATA, packData, packFlags, packType, packageSpecificFlags, data, a_type, a_location, a_packageTarget, kFind, kFollow, kEscort, kEat, kSleep, kWander, kTravel, kAccompany, kUseItemAt, kAmbush, kFleeNotCombat, kCastMagic, kSandbox, kPatrol, kGuard, kDialogue, kUseWeapon, kFind2, kPackage, kPackageTemplate, kInGameDialogue, kWeaponDrawn: from skyrim/ai/TESPackage_680db0.h, labelled there
 #pragma once
 
 #include <cstddef>

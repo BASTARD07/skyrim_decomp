@@ -1,17 +1,25 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source fnv_decomp; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source fnv_decomp; the pinned image listing; bscore/AutoMemContext.h, bscore/MemoryManager.h, bsmain/Setting_86b5d0.h, skyrim/ai/TESPackage_680db0.h, skyrim_shared/actors/ActorMover_78fc60.h, skyrim_shared/actors/Actor_180a90.h and unmapped/support/ActorKnowledge_7c3eb0.h, with their sources labelled there).
 // Code origin: written from the pinned image listing; the steps that build the package follow the merged unit skyrim_shared/actors/Actor_690780
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:75050 resembles Actor::InitiateDialogue (CC0-1.0); read for the names of the steps, its body is not taken over
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Actor, ActorState, TESPackage, PackageLocation, PackageTarget, ActorMover, ActorKnowledge, Target7c3eb0, SettingT and AutoMemContext: from the included headers, labelled there
+// Actor, ActorState, PackageLocation and ActorMover: from the included headers, labelled there
+// TESPackage, PackageTarget: from skyrim/ai/TESPackage_680db0.h, labelled there
+// ActorKnowledge: from skyrim_shared/actors/Actor_180a90.h, labelled there
+// Target7c3eb0: from unmapped/support/ActorKnowledge_7c3eb0.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// SettingT, f, i: from bsmain/Setting_86b5d0.h, labelled there
+// package: from skyrim_shared/actors/Actor_180a90.h, labelled there
 // DialoguePackage, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialoguePackage::speaker, DialoguePackage::target, a_speaker, a_listener, a_arg3, unkE0, unkE4, unkF0, unkF1, unkF4, unkF8, unkFC: GUESS(low)
 // g_aiSocialDistanceToTriggerEvent, g_aiMaxSocialDistanceToTriggerEvent, g_sandBoxExtraDialogueRange: GUESS(low); after the names the settings have in the game
-// ActorHandleOf, a_actor: GUESS(low); CommonLibSSE-NG gives BSPointerHandle itself such a constructor
+// ActorHandleOf, a_actor: GUESS(low)
 // CompareState, a_state, a_other: GUESS(low); as in the merged unit skyrim_shared/actors/Character_6a1120.h
 // operator new, a_size: GUESS(low); the function at 0x10b9f0 has this body
-// ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, IsTryingToEnterFurniture, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, sub_1407186C0, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from the included headers, labelled there
+// ActorHandle, AdvanceProcedureIndex, Allocate, BSHandleRefObject, ClearRunOncePackage, ComputeLastTimeProcessed, Copy, CopyAllFlags, CreateRefHandle17e4b0, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, Function6ff550, Function790790, Function791c00, GameSettingCollection, GetActorMover, GetCurrentScene, GetHandle, GetLocationRadius, GetProcessLevel, GetTarget, Instance, IsDead, IsLimbGone, IsOnMount, MemoryManager, ObjectRefHandle, ObjectRefHandlePtr, PACKAGE_DATA, PROCESS_TYPE, PutCreatedPackage, SetLocReference, SetMarkerReserved, SetPackageLocation, SetPackageSecondLocation, SetPackageTarget, SetPackageType, SetRadius, SetTargReference, SetTargType, SetTargValue, a_loc1, a_loc2, currentPackage, currentProcess, data, dialogueItemTarget, g_invalidHandle219e55c, handle, kHigh, kInGameDialogue, kMustComplete, kPackageFlag1, kRefCountMask, packData, packFlags, packTarg, procedureType, refCount, unk15, IsSittingOrSleeping, actorState1, sitSleepState: from the included headers, labelled there
+// sub_1407186C0: CRASHLOGGER_PDB(59818@2026.10.24)
+// IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // context, detection, distance, extraRange, furniture, kDetectionPriority, kDialogueProcedure, kHeadLimb, kMemContextActor, kMemContextMover, kSeatDistance, knowledge, firstLocation, moverContext, previous, secondLocation, started: GUESS(low)
 // Actor::InitiateDialogue, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -80,12 +88,13 @@ enum class SIT_SLEEP_STATE : std::uint32_t
     kIsSleeping = 7
 };
 
-// The signed difference of two states, as in the merged unit skyrim_shared/actors/Character_6a1120.
+// The signed difference of two states, as the merged unit for 0x6a1120 compares them.
 inline std::int32_t CompareState(std::uint32_t a_state, SIT_SLEEP_STATE a_other)
 {
     return static_cast<std::int32_t>(a_state) - static_cast<std::int32_t>(a_other);
 }
 
+// Whether the actor has settled on a seat or in a bed.
 inline bool ActorState::IsSittingOrSleeping() const
 {
     // NOTE: original: the state is compared with the normal one first, although the two tests after it leave that out as well
