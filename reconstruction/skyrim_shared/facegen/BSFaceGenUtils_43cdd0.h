@@ -11,6 +11,6 @@
 class BSFaceGenUtils
 {
 public:
-    // Appends smaller copies of a square image of four bytes per pixel, each half as wide, every byte the mean of the level before over two by two pixels.
+    // Appends smaller copies of a square image of four bytes per pixel, each half as wide, every byte the mean of two by two pixels of the level before, or of two pixels when that level is one pixel wide.
     static void GenerateMipmapLevels(std::uint8_t* a_pixelBuffer, std::uint32_t a_dimensions, std::uint32_t a_mipmapLevels);  // compared: 0x43cdd0
 };
