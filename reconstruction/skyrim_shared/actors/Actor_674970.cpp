@@ -1,12 +1,12 @@
 // Source exposure: mixed (the sibling decompilation: the body; through the included header, the sources it names; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies: Actor::Function674970, TestBit.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_2_o2.cpp:1196
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Adapted bodies: Actor::Function674970, from src/f4staging/f4blk_140d70000_2_o2.cpp (0x140d72c90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0;
-// TestBit, from skyrim_shared/actors/Actor_675040.h of this project, treated as adapted from the other two sibling bodies cited above (CC0-1.0).
+// TestBit, from the header of the merged unit for 0x675040 (skyrim_shared/actors), treated as adapted from the other two sibling bodies cited above (CC0-1.0).
 // Actor::Function674970: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named above
 // TestBit, a_flags, a_bit: GUESS(low)
 // 0x674970 Actor::Function674970

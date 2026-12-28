@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and declarations through skyrim/ai/FleePackage_7bafd0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names and declarations through the included header, labelled there).
 // Code origin: adapted from the merged unit skyrim/ai/FleePackage_7bafd0.cpp; what differs follows the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -6,6 +6,7 @@
 // 0x46c370 IsGuardOrFriend46c370
 // CI hash: 0x46c370 ?IsGuardOrFriend46c370@@YA_NPEAVTESObjectREFR@@PEBUFleeFilter_46c370@@@Z
 // Adapted bodies: IsGuardOrFriend46c370, from FleePackage::EvaluateReferenceforGuardorFriend (merged skyrim/ai/FleePackage_7bafd0.cpp, CC0-1.0).
+// actor, hostile, height: GUESS(low)
 #include "FleeFilter_46c370.h"
 
 namespace

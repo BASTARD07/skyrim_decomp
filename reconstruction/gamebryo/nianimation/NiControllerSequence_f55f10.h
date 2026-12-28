@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:859 NiControllerSequence::AssignInterpolatorRef (CC0-1.0)
 // Adapted bodies: NiControllerSequence::TakeInterpolator, NiControllerSequence::InterpArrayItem::ClearValues
 // NiInterpolator, NiInterpController, NiBlendInterpolator, NiControllerSequence, InterpArrayItem, interpolator, interpCtlr, blendInterp, blendIdx, IDTag, avObjectName, propertyType, ctlrType, ctlrID, interpolatorID, interpArray, idTagArray, arraySize, arrayGrowBy, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, Copy: from bscore/BSFixedString.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer_f55f10.h, labelled there
 // a_index, ClearValues, kInvalidIndex, TakeInterpolator, a_removed: GUESS(low)
 // RemoveInterpolator, priority: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // CycleType, kLoop, kReverse, kClamp, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, CreatePoseInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

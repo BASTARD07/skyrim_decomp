@@ -1,5 +1,5 @@
 // Source exposure: mixed (through reconstruction/bsscript/BSTScatterTableBase_9bb380.h, the sources named there; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSTScatterTableBase, ClearEachImpl, KillTable, ReleaseEntries, entries, g_memoryManager, g_memoryManagerState, MemoryManagerReady, EnsureInit, Free: from bsscript/BSTScatterTableBase_9bb380.h, labelled there
 // Code origin: declarations only; the bodies are in the .cpp.
 // PassTable1561d70, DestroyPassEntry1562020, a_key, a_value: GUESS(low)
