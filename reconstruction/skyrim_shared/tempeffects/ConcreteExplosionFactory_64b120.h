@@ -13,7 +13,8 @@
 
 // BSTArrayBase_ce0970, BSTArrayHeapAllocator_ce0cb0: from bscore/BSTArray_ce0cb0.h, labelled there
 // BSTEventSink, BSTEventSource, BSEventNotifyControl, ProcessEvent: from bscore/BSTEventSink.h, labelled there
-// Explosion, IExplosionFactory, ConcreteExplosionFactory, Create, ExplosionData7e3470: from skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h, labelled there
+// Explosion, IExplosionFactory, ConcreteExplosionFactory, Create: from skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h, labelled there
+// ExplosionData7e3470: GUESS(low); declared in skyrim_shared/tempeffects/ConcreteExplosionFactory_7e3470.h, defined here
 // TESObjectREFR, NiPoint3, GetBaseObject: from skyrim_shared/refs/TESObjectREFR.h, labelled there
 // TESBoundObject: from skyrim_shared/forms/TESContainer.h, labelled there
 // FormType::ActorCharacter, formType: from skyrim_shared/forms/TESForm.h, labelled there
@@ -145,7 +146,7 @@ public:
 };
 static_assert(offsetof(ChainExplosion, position) == 0x150, "ChainExplosion::position offset");
 static_assert(offsetof(ChainExplosion, list) == 0x160, "ChainExplosion::list offset");
-static_assert(sizeof(ChainExplosion) == 0x1A8, "the allocation size the factory requests");
+static_assert(sizeof(ChainExplosion) == 0x1A8, "ChainExplosion size");
 
 // How much of its scale a chain explosion loses with each target. data at 0x20aaf28
 extern const float g_ChainExplosionScaleStep;

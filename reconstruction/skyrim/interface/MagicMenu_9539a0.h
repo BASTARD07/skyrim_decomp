@@ -46,7 +46,7 @@ enum MagicCategory : std::int32_t
     kShouts = 1 << 6,
     kPowers = 1 << 7,
     kActiveEffects = 1 << 8,
-    kAllMagic = ~kActiveEffects
+    kAllMagic = ~kActiveEffects  // every bit but that of the active effects; guess: they are not entries the list of all shows
 };
 
 // The magic menu; what follows its root object is left out.

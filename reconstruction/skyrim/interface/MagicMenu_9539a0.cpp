@@ -7,7 +7,8 @@
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
 #include "MagicMenu_9539a0.h"
 
-// Hands the magic categories to the menu's movie: for each its text, its filter bit and whether it is the one shown first.
+// Hands the magic categories to the menu's movie: for each its text, its filter bit and a flag that only the category of
+// all entries has set (guess: the list starts on it). The favorites stand first.
 // guess: then tells the movie at which category the buttons are hidden.
 void MagicMenu::Function9539a0()
 {

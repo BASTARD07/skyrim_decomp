@@ -17,7 +17,8 @@ inline void GArray<T>::PushBack(const T& a_item)  // own body at 0x905790 for sc
     new (&this->data[this->size - 1]) T(a_item);
 }
 
-// Adds three values for each item category: its text, its filter bits and whether it is the one shown first.
+// Adds three values for each item category: its text, its filter bits and a flag that only the first, the category of all
+// items, has set (guess: the list starts on it).
 void Function9404e0(FxResponseArgsList* a_args, const char* a_allText, bool a_otherSide)
 {
     if (!a_allText || !*a_allText) {

@@ -1,10 +1,10 @@
-// Source exposure: mixed (pinned image listing; the sources of the included bsscript/SkyrimVM_9e4760.h).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names; 2013 map symbol names).
 // Code origin: original reconstruction from the pinned image listing; names are labelled in the header
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9e3fb0 SkyrimVM::Function9e3fb0
 // CI hash: 0x9e3fb0 ?Function9e3fb0@SkyrimVM@@QEAAXXZ
-// Adapted bodies: none in this file; bsscript/SkyrimVM_9e4760.h names those of its lock and its tables
+// Adapted bodies: none in this file; SkyrimVM_9e3fb0.h names those of its tables
 #include "SkyrimVM_9e3fb0.h"
 
 // Forgets everything the scripts have queued and registered, each list under its lock,
@@ -27,7 +27,7 @@ void SkyrimVM::Function9e3fb0()
     }
     {
         BSSpinLockGuard guard(queuedLOSEventCheckLock);
-        queuedLOSEventChecks.Clear();
+        queuedLOSEventChecks.Clear(true);
     }
     {
         BSSpinLockGuard guard(registeredSleepEventsLock);

@@ -9,7 +9,7 @@
 #include "ConcreteExplosionFactory_64b120.h"
 
 // Goes on with the source, the strength and the kind of the projectile that set it off; without one the chain starts at
-// full strength with what the data name. An actor that was hit is the first target.
+// full strength with what the data name. A target in the data is passed on if it is an actor, and costs one step of scale.
 inline ChainExplosion::ChainExplosion(const ExplosionData7e3470& a_data) :
     Explosion(a_data),
     position{ a_data.position.x, a_data.position.y, a_data.position.z },

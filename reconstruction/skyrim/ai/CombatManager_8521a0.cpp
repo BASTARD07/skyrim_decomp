@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; FO3 and FO4 sibling resemblances named in the header, similar short helpers; names from skyrim/ai/CombatManager.h, skyrim/ai/Actor.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the header names one body that a sibling source has too.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x8521a0 CombatManager::Function8521a0
 // CI hash: 0x8521a0 ?Function8521a0@CombatManager@@QEAAPEAVCombatController@@PEAVActor@@PEAVCombatGroup@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; skyrim/ai/CombatManager_8521a0.h names CombatController::operator new.
 #include "CombatManager_8521a0.h"
 
 // guess: brings an actor into the fight of a group. When the actor fights in another group and
