@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the sibling decompilation momusdigital/f4_decomp@ac7151ed).
 // Code origin: reconstructed from the pinned image listing; the order of the planes and the names follow the cited sibling.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts, also through generated/crashlogger_pdb/types/NiFrustum.h; the public Fallout 4 sibling decompilation; gamebryo/nimain/NiAVObject_f23b90.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts, also through generated/crashlogger_pdb/types/NiFrustum.h; the sibling decompilation momusdigital/f4_decomp@ac7151ed; gamebryo/nimain/NiAVObject_f23b90.h, labelled there).
 // Code origin: declarations after the CrashLogger types; the point and transform classes come from the included shared headers.
 // SPDX-License-Identifier: CC0-1.0
 // NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, activePlanes, basePlaneStates, NiPlane: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -7,7 +7,8 @@
 // kNear, kFar, kLeft, kRight, kTop, kBottom, kPlaneCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // operator- (NiPoint3), a_normal, a_point, a_frustum, a_world, unk68, unk6C: GUESS(low); names chosen here
 // NiFrustum, bOrtho, fBottom, fFar, fLeft, fNear, fRight, fTop: from generated/crashlogger_pdb/types/NiFrustum.h, labelled there
-// NiPoint3, NiMatrix3, NiTransform, m_Rotate, m_Translate, m_pEntry: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// NiMatrix3, NiTransform, m_Rotate, m_Translate, m_pEntry: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there
 #pragma once
 
 #include "../../generated/crashlogger_pdb/types/NiFrustum.h"
