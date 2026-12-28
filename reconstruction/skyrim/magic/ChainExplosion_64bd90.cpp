@@ -13,11 +13,14 @@
 bool ChainExplosion::ProcessTarget(float afDelta)
 {
     bool result = false;
+    // A copy, so that the lookup leaves the member alone when the target is gone (the lookup on a
+    // changeable handle would clear it).
     const ActorHandle handle = hCurrentTarget;
     ActorRefPtr target(handle);
     if (target) {
         if (!bWaiting) {
-            // NOTE: original: the flag is cleared again on the path where it is already clear; the sibling body has the same store
+            // NOTE: original: the image writes the flag on this path although it is already clear, and the
+            // compiler adds no store the source does not make; the Fallout 4 body has the same line.
             bWaiting = false;
             if (FindNextTarget()) {
                 LaunchProjectile();

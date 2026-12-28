@@ -37,5 +37,6 @@ if (!(fTimer > 0.0f)) {
 }
 ```
 
-The redundant `bWaiting = false;` on the branch where the flag is already clear stays: the Fallout 4
-sibling body has the same store, and without it the code differs.
+The redundant `bWaiting = false;` on the branch where the flag is already clear stays: the pinned image
+writes the flag on that path, the compiler never adds a memory store the source does not make, and the
+Fallout 4 sibling body has the same line, so the original source had it.
