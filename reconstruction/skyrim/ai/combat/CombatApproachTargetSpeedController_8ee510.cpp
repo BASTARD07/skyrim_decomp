@@ -8,15 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_c_o2.cpp:343 resembles GetActorHandle (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "CombatApproachTargetSpeedController_8ee510.h"
 
-// Reads the state back from a saved game. The actor is saved by its form number.
+// Reads the state back from a saved game.
 void CombatApproachTargetSpeedController::LoadGame(BGSLoadGameBuffer* a_buf)
 {
     CombatPathSpeedController::LoadGame(a_buf);
-    {
-        std::uint32_t formID = 0;
-        a_buf->LoadFormID(formID);
-        targetHandle = GetActorHandle(dynamic_cast<Actor*>(LookupFormByID(formID)));
-    }
+    LoadActorHandle(a_buf, targetHandle);
     a_buf->LoadValue(unk14);
     a_buf->LoadValue(unk18);
     a_buf->LoadValue(unk1C);

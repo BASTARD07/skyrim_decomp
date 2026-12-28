@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesenchantableform.cpp:23
 // TESEnchantableForm::InitItem: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESEnchantableForm, EnchantmentItem, formEnchanting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EnchantmentItem::CanEnchantObject: as in the merged skyrim_shared/magic/EnchantmentItem_14dcf0.h: CRASHLOGGER_PDB(59818@2026.10.24)
+// EnchantmentItem::CanEnchantObject: GUESS(low); as in the merged skyrim_shared/magic/EnchantmentItem_14dcf0.h
 // FormLookup1e1e90, GetFile, AddCompileIndex, LookupByID, g_editorIDQueryBusy21a3788: GUESS(low); as in the merged skyrim_shared/forms/TESSpellList_1f0e80.h
 // loadedFormID, a_owner, unk10: GUESS(low)
 #pragma once

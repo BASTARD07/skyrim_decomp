@@ -6,7 +6,7 @@
 // BSShaderAccumulator::IssueSunOcclusionQuery: as in the merged bsshader/BSShaderAccumulator_1520db0.h: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // BSTriShape, BSShaderAccumulator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared
-// kSkyContext, kCulled, SetCulled, a_test, a_accumulator, a_camera, unk00, unk10, unk30, unk4D: GUESS(low)
+// kSkyContext, kCulled, SetCulled, a_test, a_accumulator, a_camera, unk00, unk10, unk30: GUESS(low)
 // BSTriShape::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

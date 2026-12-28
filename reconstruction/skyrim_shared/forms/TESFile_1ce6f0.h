@@ -30,6 +30,7 @@ public:
     // Frees the nodes that are left.
     ~BSSimpleList() { RemoveAll(nullptr, nullptr); }
 
+    // guess: noexcept, since the body at that address only reads and calls nothing.
     bool IsEmpty() const noexcept;  // callee at 0x1d0e70
 
     // Hands every node after the first to a_destroy, or deletes it without one, and clears the first item.

@@ -8,8 +8,8 @@
 // BSHandleRefObject, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, ActorHandle::handle: GUESS(low)
-// targetHandle, unk14, unk18, unk1C, unk20, timer, unk2C, formID, a_actor, a_rhs: GUESS(low)
-// LookupFormByID, CreateRefHandle17e4b0, GetActorHandle, g_invalidHandle219e55c: GUESS(low); named as in merged units
+// targetHandle, unk14, unk18, unk1C, unk20, timer, unk2C, formID, a_handle, a_actor, a_rhs: GUESS(low)
+// LookupFormByID, CreateRefHandle17e4b0, GetActorHandle, LoadActorHandle, g_invalidHandle219e55c: GUESS(low); named as in merged units
 // TESForm: STANDIN EXE_RTTI; partial view
 // CombatObject, AITimer: from CombatObject_80a0b0.h; BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h; labelled there
 #pragma once
@@ -71,8 +71,8 @@ public:
     std::uint32_t handle;  // 00
 };
 
-TESForm*        LookupFormByID(std::uint32_t a_formID);        // callee at 0x1e5860
-ActorHandle CreateRefHandle17e4b0(Actor* a_actor);  // callee at 0x17e4b0
+TESForm*    LookupFormByID(std::uint32_t a_formID);  // callee at 0x1e5860
+ActorHandle CreateRefHandle17e4b0(Actor* a_actor);    // callee at 0x17e4b0
 
 // The handle of an actor, or the invalid one for an actor nothing counts yet.
 inline ActorHandle GetActorHandle(Actor* a_actor)
@@ -81,6 +81,14 @@ inline ActorHandle GetActorHandle(Actor* a_actor)
         return ActorHandle();
     }
     return CreateRefHandle17e4b0(a_actor);
+}
+
+// Reads the handle of an actor, which is saved by its form number.
+inline void LoadActorHandle(BGSLoadGameBuffer* a_buf, ActorHandle& a_handle)
+{
+    std::uint32_t formID = 0;
+    a_buf->LoadFormID(formID);
+    a_handle = GetActorHandle(dynamic_cast<Actor*>(LookupFormByID(formID)));
 }
 
 // Sets how fast an actor in combat follows its path.
@@ -94,13 +102,13 @@ class CombatApproachTargetSpeedController : public CombatPathSpeedController
 public:
     void LoadGame(BGSLoadGameBuffer* a_buf) override;  // 04, compared: 0x8ee510
 
-    ActorHandle targetHandle;  // 10
-    std::uint32_t   unk14;         // 14
-    std::uint32_t   unk18;         // 18
-    std::uint32_t   unk1C;         // 1C
-    std::uint32_t   unk20;         // 20
-    AITimer         timer;         // 24
-    std::uint32_t   unk2C;         // 2C
+    ActorHandle   targetHandle;  // 10
+    std::uint32_t unk14;         // 14
+    std::uint32_t unk18;         // 18
+    std::uint32_t unk1C;         // 1C
+    std::uint32_t unk20;         // 20
+    AITimer       timer;         // 24
+    std::uint32_t unk2C;         // 2C
 };
 static_assert(offsetof(CombatApproachTargetSpeedController, targetHandle) == 0x10, "targetHandle offset");
 static_assert(offsetof(CombatApproachTargetSpeedController, timer) == 0x24, "timer offset");

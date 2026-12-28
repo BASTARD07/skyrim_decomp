@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/saveload/bgssaveloadheader.cpp:61 (name only)
 // BGSSaveLoadHeader::ReadSaveHeader: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the function there reads the header itself, here a buffer does it
-// BGSLoadGameBuffer, BGSLoadGameBuffer::FillFromSaveFile: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BGSLoadGameBuffer_6378a0.h
+// BGSLoadGameBuffer: EXE_RTTI; as in the merged BGSLoadGameBuffer_6378a0.h
+// BGSLoadGameBuffer::FillFromSaveFile: GUESS(low); as in the merged BGSLoadGameBuffer_6378a0.h
 // Win32FileType, Seek, Read, g_seekOrigin1a41400: from skyrim_shared/saveload/FreeFunction_61f470.h, labelled there
 // kSaveLoadContext, kMaxSignature, g_saveSignature20b53d8, a_file, a_buffer: GUESS(low)
 #pragma once

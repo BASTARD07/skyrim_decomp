@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:734
 // BGSProcedureKeepAnEyeOnExecState::SaveGame, pObservationLoc, pEndPursuitLoc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureKeepAnEyeOnExecState: EXE_RTTI
-// SaveLocation, a_location, hasLocation, a_buffer: GUESS(low)
+// hasObservationLoc, hasEndPursuitLoc, a_buffer, a_context: GUESS(low)
 // IProcedureTreeExecState, BGSSaveGameBuffer, IAIWorldLocation, Function639b90: from skyrim/ai/BGSProcedureWanderExecState_495060.h and the headers it includes, labelled there
 #pragma once
 

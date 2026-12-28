@@ -1,7 +1,9 @@
-// Source exposure: mixed (guessed names; a CrashLogger PDB name; labelled declarations through the included header; the pinned image listing).
+// Source exposure: mixed (guessed names; a name from the public FNV sibling decompilation and the community address library; labelled declarations through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiAVObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject_edc850.h
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/staging/blk_00a40000_o2.cpp:3206 (name only)
+// NiObject::Clone, here declared on NiAVObject: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence) COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged NiAVObject_edc850.h
+// The owner NiAVObject of Clone: OBSERVED; as in the same merged header
 // CloneBlended, BlendResult, a_object, a_other, a_amount, a_clone: GUESS(low)
 // BlendGeometry, a_target, a_source, a_result: GUESS(low); as in the merged NiAVObject_feada0.h
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what is used here is declared

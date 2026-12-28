@@ -13,15 +13,17 @@ void TES::AddToExteriorBuffer(TESObjectCELL* a_cell)
 {
     PromoteBufferedCellsNearQueuedGrid();
 
-    bool isVisible = a_cell->IsVisible();
+    bool goesToFront = a_cell->IsVisible();
+    // With a free place at the end of the grid the cell goes to the front, visible or not.
     const std::uint32_t gridCells = g_gridsToLoad2079eb0 * g_gridsToLoad2079eb0;
     if (!exteriorBuffer[gridCells - 1]) {
-        isVisible = true;
+        goesToFront = true;
     }
 
+    // The size is read here for the start and again by the loop.
     TESObjectCELL* moved = a_cell;
     const std::uint32_t bufferSize = g_exteriorBufferSize2077768;
-    for (std::uint32_t i = !isVisible && gridCells < bufferSize ? gridCells : 0; i < static_cast<std::uint32_t>(g_exteriorBufferSize2077768); ++i) {
+    for (std::uint32_t i = !goesToFront && gridCells < bufferSize ? gridCells : 0; i < static_cast<std::uint32_t>(g_exteriorBufferSize2077768); ++i) {
         TESObjectCELL* const previous = exteriorBuffer[i];
         exteriorBuffer[i] = moved;
         if (previous == a_cell) {

@@ -22,14 +22,13 @@ extern const std::int32_t g_seekEnd1a41408;      // data at 0x1a41408
 class NiFile
 {
 public:
-    void Seek(std::int32_t a_offset, std::int32_t a_origin);  // callee at 0xeadc50
-
     virtual ~NiFile();       // 00
     virtual void Slot01();   // 01
     virtual void Slot02();   // 02
     virtual void Slot03();   // 03
     virtual void Slot04();   // 04
     virtual void Slot05();   // 05
+    virtual void Seek(std::int32_t a_offset, std::int32_t a_origin);  // 06, callee at 0xeadc50
 
     std::uint8_t  unk08[0x38];  // 08
     std::uint32_t openMode;     // 40
@@ -40,7 +39,7 @@ static_assert(offsetof(NiFile, openMode) == 0x40, "NiFile::openMode offset");
 class BSFile : public NiFile
 {
 public:
-    virtual void          Seek(std::int32_t a_offset, std::int32_t a_origin);  // 06, compared: 0xebe960
+    void                  Seek(std::int32_t a_offset, std::int32_t a_origin) override;  // 06, compared: 0xebe960
     virtual void          Slot07();                                            // 07
     virtual void          Slot08();                                            // 08
     virtual void          Slot09();                                            // 09
