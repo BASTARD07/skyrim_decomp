@@ -1,10 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through FreeFunction_3fa250.h, the sources named there; unmapped/support/FreeFunction_aa46d0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h, labelled there
-// AngleOf, GetAxis, Normalize3, Rotate, SetShortestRotation: from bshavok/FreeFunction_3fa250.h, labelled there
-// hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h, labelled there
-// hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h, labelled there
+// Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h; AngleOf, GetAxis, Normalize3, Rotate, SetShortestRotation: from bshavok/FreeFunction_3fa250.h; hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h; hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h; labelled there
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xad6d00 DirectionLimit::TurnPartway
 // CI hash: 0xad6d00 ?TurnPartway@DirectionLimit@@SAXMAEBUhkVector4@@AEAU2@@Z

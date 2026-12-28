@@ -6,9 +6,7 @@
 // groundRotationShare, hkbFootIkGains_ad4a90, hkbRaycastInterface: from bshavok/hkbFootIkDriver_ad6c00.h, labelled there
 // character, data, g_vector19ba670, hkQsTransform, hkbContext, hkbGeneratorOutput, kWorldFromModel, modelUpMS, setup: from bshavok/hkbContext_ad4a90.h, labelled there
 // AngleOf, GetAxis, IsNear3, Normalize3, Rotate, SetProduct, SetShortestRotation: from bshavok/FreeFunction_3fa250.h, labelled there
-// Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h, labelled there
-// hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h, labelled there
-// hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h, labelled there
+// Functionaa46d0: from unmapped/support/FreeFunction_aa46d0.h; hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h; hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h; labelled there
 #pragma once
 
 #include "hkbFootIkDriver_ad6c00.h"
