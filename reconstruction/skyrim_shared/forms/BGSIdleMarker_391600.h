@@ -42,14 +42,14 @@ public:
     static void LoadIdleFormIDs1d83c0(TESFile* a_mod, std::uint8_t a_count, IdleSlot** a_idles);  // callee at 0x1d83c0
 
     // Makes an empty list with one place for each idle.
-    static void ResizeIdles(const std::uint8_t& a_count, IdleSlot*& a_idles)
+    void ResizeIdles()
     {
-        if (a_count) {
-            if (a_idles) {
-                delete[] a_idles;
+        if (idleCount) {
+            if (idles) {
+                delete[] idles;
             }
-            a_idles = new IdleSlot[a_count];
-            std::memset(a_idles, 0, a_count * sizeof(IdleSlot));
+            idles = new IdleSlot[idleCount];
+            std::memset(idles, 0, idleCount * sizeof(IdleSlot));
         }
     }
 

@@ -37,6 +37,7 @@ bool BGSSceneActionDialogue::LoadSceneAction(TESFile* a_mod)
         }
         case kHTID:
         {
+            // NOTE: a quirk of the original. The value is stored even when the read failed and left it unset.
             std::int32_t actor;
             loaded = a_mod->ReadData(&actor, sizeof(actor));
             if (a_mod->isBigEndian) {

@@ -6,7 +6,7 @@
 // CI hash: 0x38b2f0 ?Load@BGSBodyPartData@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSApparatus_25c640.cpp (BGSApparatus::Load)
 // BGSBodyPartData::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// kBPNN, kBPTN, kEDID, kMODL, kMODT, kOBND, kPNAM, kRAGA, kVMAD, kBodyPartForm, chunkID, buffer, context, editorID, formID, part, type, atNextSubrecord: GUESS(low)
+// kBPNN, kBPTN, kEDID, kMODL, kMODT, kOBND, kPNAM, kRAGA, kVMAD, kBodyPartForm, chunkID, buffer, context, editorID, formID, part, atNextSubrecord: GUESS(low)
 #include "BGSBodyPartData_38b2f0.h"
 
 constexpr std::int32_t kBPNN = 0x4E4E5042;  // four letters, first one lowest
@@ -80,13 +80,7 @@ bool BGSBodyPartData::Load(TESFile* a_mod)
                 atNextSubrecord = true;
                 break;
             }
-            if (part) {
-                const std::uint32_t type = part->data.type;
-                if (type < kPartCount) {
-                    delete parts[type];
-                    parts[type] = part;
-                }
-            }
+            SetPart(part);
             break;
         }
         }

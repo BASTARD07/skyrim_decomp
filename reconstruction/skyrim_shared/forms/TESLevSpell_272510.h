@@ -74,6 +74,7 @@ static_assert(sizeof(LeveledObjectRecord) == 0xC, "LeveledObjectRecord size");
 // The entry read last; the owner data that follows it in the file belongs to it.
 extern LEVELED_OBJECT* g_lastLeveledObject31a5490;
 
+// Declared again here because skyrim_shared/forms/TESLeveledList_1e88a0.h leaves out the base class, which this form needs.
 class TESLeveledList : public BaseFormComponent
 {
 public:

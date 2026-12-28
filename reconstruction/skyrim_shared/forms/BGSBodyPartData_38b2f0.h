@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSBodyPartData, InitializeData, ClearData, Load, InitItemImpl, parts, ragdoll, BGSBodyPart, BGSBodyPart::data, PART_DATA, damageMult, flags, type, BGSRagdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSBodyPart::Load, BGSBodyPart::unk00, PART_DATA::unk06, kPartCount, a_size: GUESS(low)
+// SetPart, a_part, SetPart::type, BGSBodyPart::Load, BGSBodyPart::unk00, PART_DATA::unk06, kPartCount, a_size: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
@@ -60,6 +60,18 @@ public:
     void ClearData() override;           // 05
     bool Load(TESFile* a_mod) override;  // 06, compared: 0x38b2f0
     void InitItemImpl() override;        // 13
+
+    // Puts a part in the place for its kind and frees the one that was there.
+    void SetPart(BGSBodyPart* a_part)
+    {
+        if (a_part) {
+            const std::uint32_t type = a_part->data.type;
+            if (type < kPartCount) {
+                delete parts[type];
+                parts[type] = a_part;
+            }
+        }
+    }
 
     BGSBodyPart* parts[kPartCount];  // 50
     BGSRagdoll*  ragdoll;            // 80

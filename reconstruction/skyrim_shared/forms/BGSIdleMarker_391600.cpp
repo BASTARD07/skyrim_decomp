@@ -62,7 +62,7 @@ bool BGSIdleMarker::Load(TESFile* a_mod)
                 }
                 idleCount = static_cast<std::uint8_t>(count);
             }
-            ResizeIdles(idleCount, idles);
+            ResizeIdles();
             break;
         }
         case kIDLA:
