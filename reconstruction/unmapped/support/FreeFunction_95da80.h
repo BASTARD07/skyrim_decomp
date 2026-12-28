@@ -1,12 +1,12 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and FO4 PDB name through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through bscore/MemoryManager.h and unmapped/support/FreeFunction_5b5470.h; FO4 PDB name Instance through bscore/MemoryManager.h, labelled there; unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h for the bounded copy callees).
 // Code origin: String_5b5470::Set is adapted from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h); everything else is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: String_5b5470::Set, from the merged String_610d20::Set (reconstruction/unmapped/support/FreeFunction_610d20.h).
-// BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback, doDownloads, waitingCallback: EXE_RTTI
+// BNetUnavailable, ModsNotMountedCallback, OpenConnectingToNetworkCallback: EXE_RTTI
 // String_5b5470, MessageCallback_5b5470, MessageBoxData_5b5470, QueueMessageBox_5b5470, Add, bodyText, buttons, callback, capacity, data, size, unk38, unk48: from unmapped/support/FreeFunction_5b5470.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from bscore/MemoryManager.h, labelled there
 // Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h in that order, labelled there
-// g_messageBox3258218, g_messageBox32207b0, g_button20abcc0, FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, ShowWaitingForData_6064d0, a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); numbers in names are addresses
+// Set, g_messageBox3258218, g_button20abcc0, FreeText_95da80, ClampLength_95da80, AllocateText_95da80, ShowLoadingNetwork_95da80, ShowModsNotMounted_95dd00, a_block, a_length, a_size, a_out, a_text, a_maxLen, count, limit, needed, room, oldData, oldCapacity, current: GUESS(low); numbers in names are addresses
 #pragma once
 
 #include <cstddef>
@@ -89,7 +89,7 @@ class ModsNotMountedCallback : public MessageCallback_5b5470
 {
 public:
     ModsNotMountedCallback() {}  // Holds nothing of its own to set.
-    ~ModsNotMountedCallback() override;  // 0x95e640
+    ~ModsNotMountedCallback() override;  // callee at 0x95e640
 };
 
 // Hears of the button in the box that is up while the network loads. Table: 0x197b750.
@@ -97,24 +97,12 @@ class OpenConnectingToNetworkCallback : public MessageCallback_5b5470
 {
 public:
     OpenConnectingToNetworkCallback() {}  // Holds nothing of its own to set.
-    ~OpenConnectingToNetworkCallback() override;  // 0x95e6a0
+    ~OpenConnectingToNetworkCallback() override;  // callee at 0x95e6a0
 };
 }  // namespace BNetUnavailable
 
-namespace doDownloads
-{
-// Belongs to the box that is up while data is on its way. Table: 0x19050f8.
-class waitingCallback : public MessageCallback_5b5470
-{
-public:
-    waitingCallback() {}  // Holds nothing of its own to set.
-    ~waitingCallback() override;  // 0x6072f0
-};
-}  // namespace doDownloads
-
-// The boxes that are up, or null.
+// The box that is up, or null.
 extern MessageBoxData_5b5470* g_messageBox3258218;  // 0x3258218
-extern MessageBoxData_5b5470* g_messageBox32207b0;  // 0x32207b0
 
 // The text of the one button.
 extern const char* g_button20abcc0;  // 0x20abcc0
@@ -124,6 +112,3 @@ void ShowLoadingNetwork_95da80();  // compared: 0x95da80
 
 // Shows the box for mods that are not mounted, unless a box is up.
 void ShowModsNotMounted_95dd00();  // compared: 0x95dd00
-
-// Shows the box without a button that stands while the game waits for data.
-void ShowWaitingForData_6064d0();  // compared: 0x6064d0
