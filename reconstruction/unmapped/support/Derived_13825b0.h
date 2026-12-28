@@ -58,7 +58,7 @@ class Base1_13825b0
 {
 public:
     // Secondary interface virtual slot.
-    virtual void Slot0() {}
+    virtual void Slot0();
 };
 
 class Derived_13825b0 : public Base0_13825b0, public Base1_13825b0

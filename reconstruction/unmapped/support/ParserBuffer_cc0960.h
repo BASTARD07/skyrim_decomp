@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BoolResult_cc0960, CharArray_cc0960, ParserBuffer_cc0960, StringLength_aa5a90, End, MatchPrefix, Functioncc0960, value, data, size, capacity, unk00, current, buffer, a_value, a_text, a_pattern, a_length: GUESS(low) STANDIN
+// BoolResult_cc0960, CharArray_cc0960, ParserBuffer_cc0960, StringLength_aa5a90, End, MatchPrefix, Functioncc0960, value, data, size, capacity, unk00, unk08, unk10, current, buffer, a_value, a_text, a_pattern, a_length: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -38,9 +38,11 @@ public:
     BoolResult_cc0960 MatchPrefix(const void* a_pattern, int a_length);  // callee at 0xcc09e0
     BoolResult_cc0960 Functioncc0960(const char* a_text);                // compared: 0xcc0960
 
-    std::uint8_t     unk00[0x18];  // 00
-    char*            current;      // 18
-    CharArray_cc0960 buffer;       // 20
+    std::uint64_t    unk00;    // 00
+    std::uint64_t    unk08;    // 08
+    std::uint64_t    unk10;    // 10
+    char*            current;  // 18
+    CharArray_cc0960 buffer;   // 20
 };
 static_assert(offsetof(ParserBuffer_cc0960, current) == 0x18, "ParserBuffer_cc0960::current offset");
 static_assert(offsetof(ParserBuffer_cc0960, buffer) == 0x20, "ParserBuffer_cc0960::buffer offset");

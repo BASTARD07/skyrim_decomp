@@ -23,7 +23,7 @@ void GFxFontCache::SetRenderer(Renderer_e73970* a_renderer)
         renderer->GetCaps(&caps);
         if ((caps.capBits & kCapsEventHandlerMask) != 0) {
             hasHandler = true;
-            renderer->AddEventHandler(handler);
+            renderer->AddEventHandler(&handler);
         }
     }
 }
