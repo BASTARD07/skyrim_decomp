@@ -5,6 +5,7 @@
 // ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReferenceEffectController: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ITempEffectFactory::Create, ConcreteTempEffectFactory::Create, TypeID, a_size: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_c_o2.cpp:1183 holds the same helper as ReferenceEffect::ReferenceEffect (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cfloat>

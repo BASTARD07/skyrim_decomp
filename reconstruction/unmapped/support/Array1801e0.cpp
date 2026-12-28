@@ -15,8 +15,7 @@ bool Array1801e0<T>::Resize(std::uint32_t a_size)
     if (a_size == 0) {
         DestroyAll();
     } else if (a_size == size) {
-        // Set again, as in the merged 0x9d5630 and 0x4c0f60.
-        success = true;
+        success = true;  // nothing to construct
     } else if (a_size > capacity) {
         if (capacity == 0) {
             success = ArrayAllocate_ce0cd0(this, a_size, sizeof(T));

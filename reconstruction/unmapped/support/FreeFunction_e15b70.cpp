@@ -6,7 +6,8 @@
 #include "FreeFunction_e15b70.h"
 #include <cstring>
 
-// Return a pointer to the substring after the last slash or backslash in a_path.
+// Return what follows the last slash or backslash in a_path, or all of a_path without one.
+// NOTE: original never tests the first character, so a path whose only separator stands there is returned whole.
 const char* GetFileNameFromPath(const char* a_path)
 {
     std::size_t idx = std::strlen(a_path);

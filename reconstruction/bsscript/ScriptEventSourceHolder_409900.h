@@ -15,6 +15,11 @@
 // BSHandleRefObject, BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESForm, TESForm::~TESForm, TESObjectREFR, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // NiPointer::Acquire, a_object: GUESS(low); the copy has the shape of the merged ReferencePtr in bsscript/SkyrimVM_9e0340.h; the shared unmapped/support/NiPointer.h copies differently and does not match here
 // owningThread, lockCount, unk0C, unk14, unk51, unk52, unk54, TESForm::unk08, BSHandleRefObject::refCount, event: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 holds the same helper as BSHandleRefObject::IncRefCount (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 holds the same helper as BSHandleRefObject::DecRefCount (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 holds the same helper as NiPointer::NiPointer (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 holds the same helper as NiPointer::Acquire (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

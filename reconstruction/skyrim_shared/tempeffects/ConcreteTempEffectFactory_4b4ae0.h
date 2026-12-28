@@ -5,6 +5,7 @@
 // ITempEffectFactory, ConcreteTempEffectFactory, BSTempEffectSPG: EXE_RTTI
 // BSTempEffectSPG::data, BSTempEffectSPG::spg3D, BSTempEffectSPG::unk40, BSTempEffectSPG::unk44, BSTempEffectSPG::unk48, BGSShaderParticleGeometryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ITempEffectFactory::Create, ConcreteTempEffectFactory::Create, kSPGEffect: GUESS(low); the value is the one in the factory's type name
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_7_f4.cpp:330 holds the same helper as BSTempEffectSPG::operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

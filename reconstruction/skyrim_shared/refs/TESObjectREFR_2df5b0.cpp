@@ -71,12 +71,21 @@ bool TESObjectREFR::Function2e6600() const
     return actor == nullptr;
 }
 
+namespace
+{
+    // Runs the function on a list that may be missing.
+    inline void CallOnList2e6a70(ExtraDataList* a_list)
+    {
+        if (a_list) {
+            a_list->Function172b80();
+        }
+    }
+}
+
+// Passes the call on to the extra data of the reference.
 void TESObjectREFR::Function2e6a70()
 {
-    auto* list = &extraList;
-    if (list) {
-        return list->Function172b80();
-    }
+    CallOnList2e6a70(&extraList);
 }
 
 TESObjectREFR* TESObjectREFR::Function2e7b40() const

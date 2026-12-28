@@ -50,18 +50,14 @@ public:
     class LockFreeQueueNode
     {
     public:
-        ~LockFreeQueueNode() { value.~T(); }
 
-        LockFreeQueueNode* GetNextDelete() { return nextDelete; }
-        void SetNextDelete(LockFreeQueueNode* a_node) { nextDelete = a_node; }
+        // A removed node has given up its value, so the room of the value holds the link of the delete list. A null link is
+        // the same as an empty value, which the destructor may then destroy.
+        LockFreeQueueNode* GetNextDelete() { return *reinterpret_cast<LockFreeQueueNode**>(&value); }
+        void SetNextDelete(LockFreeQueueNode* a_node) { *reinterpret_cast<LockFreeQueueNode**>(&value) = a_node; }
 
         LockFreeQueueNode* next;  // 00
-        // A removed node has given up its value, and the link of the delete list takes the place of the value.
-        union
-        {
-            T value;                        // 08
-            LockFreeQueueNode* nextDelete;  // 08
-        };
+        T value;                  // 08
     };
 
     // One thread's access to the queue.

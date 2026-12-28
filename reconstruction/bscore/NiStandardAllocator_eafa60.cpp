@@ -9,6 +9,8 @@
 
 #include <cstring>
 
+// Allocates a zeroed block that the tracking knows of.
+// BUG: original asks for a block twice unless the type is 13; the first one, without tracking, is lost.
 void* NiStandardAllocator::TrackAllocate_140C26F60(std::size_t* a_size, bool* a_flag, std::uint32_t a_type)
 {
     void* result = nullptr;

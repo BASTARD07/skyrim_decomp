@@ -4,6 +4,7 @@
 // IAITarget: EXE_RTTI; its base is the one the image's class hierarchy gives
 // PackageTarget, PackageTarget::PackageTarget, kPackageDataRef2TypeName, PackageTargetAssignView::Assign: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageTarget::CopyFrom, PackageTarget::unk00, PackageTargetAssignView, PackageTargetAssignView::unk08, PackageTargetAssignView::pointer, a_other, a_source, a_size, other, source: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:32 holds the same helper as PackageTarget::operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

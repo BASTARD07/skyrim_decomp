@@ -5,6 +5,7 @@
 // std::shared_ptr::_Setpd: the toolchain's own <memory>
 // Lambda407b4391: GUESS(low) STANDIN; a lambda, named after the first 8 characters of its RTTI name hash
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 holds the same helper as operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

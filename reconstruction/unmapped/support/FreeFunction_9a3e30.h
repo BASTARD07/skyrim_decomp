@@ -6,6 +6,8 @@
 // BSTTuple, first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItemCount, ItemAt, SwapItems, a_array, a_functor, a_low, a_high: GUESS(low)
 // BSTArray, Unlockce0f40: declared in the included headers
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401acc00.cpp:215 holds the same helper as ItemAt (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_7_o2.cpp:325 holds the same helper as ArrayPartitionRecursive (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

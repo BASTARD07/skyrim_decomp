@@ -19,6 +19,7 @@
 // g_zeroPoint331c458: GUESS(low); the point the angle starts from, named for its address
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 holds the same helper as MovementMessage::operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

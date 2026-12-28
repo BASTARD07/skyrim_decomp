@@ -9,6 +9,8 @@
 // BSTTuple<float, CombatInventoryItem*> as the element: GUESS(low); the 2013 map has this insertion for these pairs with room for 128 of them, as here
 // InlineBytes, unk04, grower: GUESS(low)
 // BSTArrayBase, BSTArrayAllocatorFunctor, InsertSlotce0ab0: declared and labelled in the included header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_c_f4_mbstarray.cpp:123 holds the same helper as BSTSmallArrayHeapAllocator::QBuffer (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400cd6e0.cpp:23 holds the same helper as BSTSmallArrayHeapAllocator::QAllocSize (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

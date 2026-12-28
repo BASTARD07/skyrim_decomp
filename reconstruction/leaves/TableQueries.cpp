@@ -116,7 +116,7 @@ bool TableQueries::TestBit_180680(const TestBitData* state, unsigned bit)
     return (state->value & (1u << bit)) != 0;
 }
 
-// Reduce an input value modulo the stored divisor.
+// Reduce the low 32 bits of an input value modulo the stored divisor.
 unsigned TableQueries::Remainder_fc4f90(const RemainderData* state, unsigned long long input)
 {
     return static_cast<unsigned>(input) % state->value;

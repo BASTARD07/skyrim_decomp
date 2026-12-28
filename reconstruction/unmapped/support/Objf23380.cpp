@@ -6,13 +6,13 @@
 // so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0xf23380 Objf23380::Functionf23380
-// CI hash: 0xf23380 ?Functionf23380@Objf23380@@QEAAXPEAUDataAf23380@@@Z
 // Adapted bodies: none.
 #include "Objf23380.h"
 
-void Objf23380::Functionf23380(DataAf23380* a_arg1)
+// Copies the members into the other object, and gives it a new one of the object at 38.
+void Objf23380::Functionf23380(DataAf23380* a_arg1, void* a_arg2)
 {
-    Callee156ad60();
+    Callee156ad60(this, a_arg1, a_arg2);
     a_arg1->unk30 = unk30;
     a_arg1->unk34 = unk34;
     if (unk38 != nullptr)

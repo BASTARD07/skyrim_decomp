@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES_1a9290: STANDIN EXE_RTTI; the merged TES does not declare this function
 // GetNavMeshInfoMap, kNavMeshContext: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 holds the same helper as operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -11,6 +11,7 @@
 // Owner125ad10: as labelled in its header
 // Item95e1a0, unk00, unk20: GUESS(low) STANDIN; the element, by its destructor and size
 // Owner6116f0, Function6116f0, g_owner3223e00, Owner6057e0, Function6057e0, g_owner3220818, a_items: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426e0000_3_f4_mbsscraparray-bstarray.cpp:154 holds the same helper as BSTArray::~BSTArray (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstdint>

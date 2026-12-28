@@ -15,6 +15,7 @@
 // g_imageSpaceModifier31a5818: GUESS(low); the cached hit-shader image space modifier, named by its address
 // kHitShaderFormID: GUESS(low); the form ID of the modifier the command triggers
 // strength, modifier: GUESS(low)
+// GetHitShaderModifier: GUESS(low)
 #pragma once
 
 #include <cstddef>

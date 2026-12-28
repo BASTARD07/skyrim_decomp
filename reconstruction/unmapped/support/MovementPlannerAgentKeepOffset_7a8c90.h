@@ -4,6 +4,8 @@
 // Adapted bodies: none
 // MovementPlannerAgentKeepOffset_7a8c90: CRASHLOGGER_PDB(59818@2026.10.24); the address suffix is ours
 // LoadStream_7a8c90, Slot00, ReadValue, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, ReadFormID, Load, LookupFormByID, AsActor, ReadPoint, a_point, kActorFormType, a_stream, a_out, a_form, a_formID: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140084700.cpp:394 holds the same helper as AsActor (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_3_o2.cpp:521 holds the same helper as ReadPoint (found by the origin check; CC0-1.0)
 #pragma once
 
 #include "MovementPlannerAgentKeepOffset_7a84d0.h"

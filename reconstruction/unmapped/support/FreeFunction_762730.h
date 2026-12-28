@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function762730, Bindings762730, unknown, first, second, third, reserved, g_bindings762730, g_manager762730, Default762730, Query762730: GUESS(low)
+// BindingFor762730, a_code: GUESS(low)
 #pragma once
 
 struct Bindings762730 {

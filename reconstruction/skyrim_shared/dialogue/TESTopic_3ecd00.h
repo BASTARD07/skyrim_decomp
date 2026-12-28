@@ -7,6 +7,7 @@
 // TESQuest, TESQuest::~TESQuest, TESTopicInfo, TESTopicInfo::~TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopic::BuildFileName3ecd00, TESTopic::DeleteInfos3ee170, TESTopic::fullName, FormatBuffer118990, g_topicFileNameFormat1862354, FreeMemory: GUESS(low)
 // kMaxEditorID, kMaxCombinedLength, kQuestPartLength, kTopicPartLength, a_topic, a_buffer, a_size, a_format, a_memory: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:263 holds the same helper as FreeMemory (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

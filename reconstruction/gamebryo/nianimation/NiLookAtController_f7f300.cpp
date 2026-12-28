@@ -10,13 +10,9 @@
 void NiLookAtController::Functionf7f300(NiLookAtController* a_dest, NiCloningProcess& a_cloning)
 {
     NiTimeController::CopyMembers(a_dest, a_cloning);
-    std::uint16_t flags = lookAtFlags;
-    a_dest->lookAtFlags = flags;
-    if (lookAtFlags & 1) {
-        a_dest->lookAtFlags = static_cast<std::uint16_t>(flags | 1);
-    } else {
-        a_dest->lookAtFlags = static_cast<std::uint16_t>(flags & 0xFFFE);
-    }
-    a_dest->lookAtFlags = static_cast<std::uint16_t>(a_dest->lookAtFlags ^ ((a_dest->lookAtFlags ^ lookAtFlags) & 0x6));
+    a_dest->lookAtFlags = lookAtFlags;
+    // NOTE: original sets the flip and the axis once more, although the flags hold both already
+    a_dest->SetFlip(GetFlip());
+    a_dest->SetAxis(GetAxis());
     a_dest->lookAt = lookAt;
 }

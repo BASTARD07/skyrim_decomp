@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Function1348ec0, Element_1348ec0, Holder_1348ec0, DestroyElement_1348ec0, AllocateElements_1348ec0, gAllocator_1348ec0, gFree_1348ec0, unk00, count, elements: GUESS(low)
+// DestroyIfPresent_1348ec0, a_element: GUESS(low)
 #pragma once
 
 #include <cstddef>

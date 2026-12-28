@@ -7,6 +7,7 @@
 // BGSStoryEvent: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
 // BGSStoryEvent_9d2c90, StoryEventArguments::converter1 to converter6, storyEvent, vm, count, index, kScriptMemoryContext: GUESS(low)
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 holds the same helper as BSScrapArray::operator[] (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstdint>

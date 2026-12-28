@@ -2,11 +2,10 @@
 // Code origin: reconstruction written from the pinned image listing; a twin of 0x1347620 (unmapped/support/FixedVector1347620.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector1339fa0: CRASHLOGGER_PDB(59818@2026.10.24); an instance of bnet::_impl::FixedVector there
-// moveToHeap, local, heap, count, storage, Item1339fa0, a_capacity: GUESS(low); the item type is unknown
+// moveToHeap, local, heap, count, Item1339fa0, a_capacity: GUESS(low); the item type is unknown
 #pragma once
 
 #include <cstddef>
-#include <type_traits>
 #include <vector>
 
 struct Item1339fa0;
@@ -17,16 +16,15 @@ class FixedVector1339fa0
 public:
     void moveToHeap(std::size_t a_capacity);  // compared: 0x1339fa0
 
+    // The places for the elements follow the object; how many there are is not known here.
     Item1339fa0** local()
     {
-        return reinterpret_cast<Item1339fa0**>(storage);
+        return reinterpret_cast<Item1339fa0**>(this + 1);
     }
 
     // guess: the default allocator stands in for the original one, which uses the shared allocation functions.
     std::vector<Item1339fa0*> heap;  // 00
     std::size_t count;            // 18
-    // guess: room for one element; the real number is unknown.
-    std::aligned_storage_t<sizeof(Item1339fa0*), alignof(Item1339fa0*)> storage[1];  // 20
 };
 static_assert(offsetof(FixedVector1339fa0, count) == 0x18, "FixedVector1339fa0::count offset");
-static_assert(offsetof(FixedVector1339fa0, storage) == 0x20, "FixedVector1339fa0::storage offset");
+static_assert(sizeof(FixedVector1339fa0) == 0x20, "the elements start at 0x20");

@@ -5,6 +5,7 @@
 // NiRefObject: EXE_RTTI
 // NiRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::totalObjects, NiRefObject::unk0C, AnimGroupBlock, FreeAnimGroupBlock, TESAnimGroup::unk10, TESAnimGroup::block20, TESAnimGroup::unk28, TESAnimGroup::count48, TESAnimGroup::unk4C, TESAnimGroup::block50, a_block: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 holds the same helper as NiRefObject::~NiRefObject (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

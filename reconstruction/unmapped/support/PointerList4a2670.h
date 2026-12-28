@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PointerList4a2670: STANDIN GUESS(low); an instantiation of the engine's simple list whose item type is not known
 // PointerList4a2670::Append, PointerList4a2670::Node, PointerList4a2670::Node::item, PointerList4a2670::Node::next, PointerList4a2670::head: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 holds the same helper as Node::operatornew (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -5,6 +5,8 @@
 // BSShaderMaterial, BSShaderMaterial::Create, BSShaderMaterial::CopyMembers, BSShaderMaterial::DoIsCopy, BSShaderMaterial::ComputeCRC32, BSShaderMaterial::GetDefault, BSShaderMaterial::GetFeature, BSShaderMaterial::GetType, BSShaderMaterial::Feature, BSShaderMaterial::Type, NiPoint2, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, texCoordOffset, texCoordScale, hashKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk30, unk34: GUESS(low)
 // The merged BSShaderMaterial headers are not used: none of them has the heap operator that the compared function calls.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142830000_a_o2.cpp:844 holds the same helper as BSShaderMaterial::Create (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142830000_a_o2.cpp:746 holds the same helper as BSShaderMaterial::BSShaderMaterial (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

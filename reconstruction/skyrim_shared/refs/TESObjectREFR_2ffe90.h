@@ -6,6 +6,7 @@
 // TESObjectREFR_2ffe90::SetRadius, TESObjectREFR_2ffe90::HasFormFlag, TESObjectREFR_2ffe90::baseObject, NearlyEqual, g_static31df280, g_defaultRadius20a8588: GUESS(low)
 // kLightFormType, kStaticFormType, kRadiusFlagBit, a_radius: GUESS(low)
 // TESObjectREFR_2ffe90::unk00, TESObjectREFR_2ffe90::unk14, TESObjectREFR_2ffe90::unk48, TESBoundObject_2ffe90::unk00, TESBoundObject_2ffe90::unk1B, TESObjectLIGH_2ffe90::unk20, LOADED_REF_DATA_2ffe90::unk00: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_b_f2_mnipoint3ops-nipoint3.cpp:35 holds the same helper as NearlyEqual (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Effect, EffectArg, EffectSubobject, Function148660, Callee, HasFlagBit: GUESS(low)
+// CallSubobject, a_subobject: GUESS(low)
 #pragma once
 
 #include <cstddef>

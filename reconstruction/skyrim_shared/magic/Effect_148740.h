@@ -8,6 +8,7 @@
 // Effect::Save, Effect::Load, LoadForm, LoadValue, unk0C, unk18, unk1C: GUESS(low)
 // The merged Effect_148680.h has an EffectSetting that is not a form, so it cannot be the target of the cast in Load;
 // the merged BGSLoadGameBuffer.h gives LoadDataEndian two parameters, and this function passes three.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_d_f4_mbstarray-nipoint3.cpp:381 holds the same helper as BGSLoadGameBuffer::LoadForm (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

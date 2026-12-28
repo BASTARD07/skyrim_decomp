@@ -7,6 +7,8 @@
 // BSTHashMap_9cb360, GetAt, BSTScatterTableEntry_9cb360: SYMBOLS(tesv-2013-map) STANDIN; the map's BSTHashMapBase::GetAt and entry type in a simpler form
 // key, value, next, capacity, freeCount, lastFree, sentinel, entries, unk00, unk08, unk20: GUESS(low)
 // BSTSmartPointer, CRC32Calculator, Array9cac50: declared and labelled in the included headers
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_a_f4.cpp:503 holds the same helper as WaitingOnProcessEventScripts::IncRef (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141340000_a_f4.cpp:504 holds the same helper as WaitingOnProcessEventScripts::DecRef (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

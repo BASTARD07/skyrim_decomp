@@ -10,7 +10,7 @@
 // Returns the first item float of the indexed slot, or 0.0f when the slot is empty.
 float Function824f60(const Host824f60* a_host, std::int32_t a_index)
 {
-    const Slot824f60& s = a_host->slots[a_index];
+    const Slot824f60& s = a_host->SlotAt(a_index);
     if (s.count18 != 0)
     {
         return s.ptr08[0]->f18;

@@ -5,6 +5,17 @@
 // Adapted bodies: none.
 #include "FreeFunction_1348ec0.h"
 
+namespace
+{
+    // Destroys an element that may be missing.
+    inline void DestroyIfPresent_1348ec0(Element_1348ec0* a_element)
+    {
+        if (a_element != nullptr) {
+            DestroyElement_1348ec0(a_element);
+        }
+    }
+}
+
 // Destroy and free any existing element array on self, then allocate newCount elements (or clear elements when newCount is 0) and update count.
 void Function1348ec0(Holder_1348ec0* self, std::uint64_t newCount)
 {
@@ -12,11 +23,7 @@ void Function1348ec0(Holder_1348ec0* self, std::uint64_t newCount)
     if (oldElements != nullptr) {
         std::uint64_t oldCount = self->count;
         for (std::uint64_t i = 0; i < oldCount; ++i) {
-            Element_1348ec0* elem = &oldElements[i];
-            // NOTE: original checks each element pointer for null before destroying it.
-            if (elem != nullptr) {
-                DestroyElement_1348ec0(elem);
-            }
+            DestroyIfPresent_1348ec0(&oldElements[i]);
         }
         if (gAllocator_1348ec0 != nullptr && gFree_1348ec0 != nullptr) {
             gFree_1348ec0(oldElements);

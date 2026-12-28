@@ -8,6 +8,7 @@
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::Function161ed0, ExtraDataList::Remove17fa30, a_destroy, a_cell, list, writerOwner, readerCount, held, a_state, a_size, a_alignment, a_alignedBlock, a_owner, a_type, a_extra: GUESS(low)
 // g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 holds the same helper as BSWriteLockGuard::BSWriteLockGuard (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

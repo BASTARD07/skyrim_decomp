@@ -1,7 +1,7 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
-// SPDX-License-Identifier: CC0-1.0
-// DirectX::ScratchImage_1020b60::Initialize, TexMetadata, Image, TEX_DIMENSION, TEX_DIMENSION_TEXTURE1D, TEX_DIMENSION_TEXTURE2D, TEX_DIMENSION_TEXTURE3D, TEX_MISC_TEXTURECUBE, CP_FLAGS_NONE, _CalculateMipLevels, _CalculateMipLevels3D, _DetermineImageArray, _SetupImageArray, Release, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels, _nimages, _size, _metadata, _image, _memory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; the sibling decompilation; the pinned image listing).
+// Code origin: adapted from DirectXTex/DirectXTexImage.cpp through the sibling decompilation; debug checks and the parts that this older version lacks are left out.
+// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
+// DirectX::ScratchImage_1020b60::Initialize, TexMetadata, Image, TEX_DIMENSION, TEX_DIMENSION_TEXTURE1D, TEX_DIMENSION_TEXTURE2D, TEX_DIMENSION_TEXTURE3D, TEX_MISC_TEXTURECUBE, CP_FLAGS_NONE, _CalculateMipLevels, _CalculateMipLevels3D, _DetermineImageArray, _SetupImageArray, Release, width, height, depth, arraySize, mipLevels, miscFlags, format, dimension, rowPitch, slicePitch, pixels, _nimages, _size, _metadata, _image, _memory: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DirectX, ScratchImage_1020b60, DXGI_FORMAT_1020b60, AllocAligned_1020b60: GUESS(low); initializes a ScratchImage from TexMetadata
 #pragma once
 
@@ -10,7 +10,8 @@
 
 namespace DirectX
 {
-enum DXGI_FORMAT_1020b60
+// The numbers of the Windows formats; only the first has a name here.
+enum DXGI_FORMAT_1020b60 : std::uint32_t
 {
     DXGI_FORMAT_UNKNOWN = 0
 };
@@ -75,6 +76,7 @@ inline bool IsValidFormat(DXGI_FORMAT_1020b60 fmt)
 
 bool _CalculateMipLevels(std::size_t width, std::size_t height, std::size_t& mipLevels);  // external: 0x10321a0
 bool _CalculateMipLevels3D(std::size_t width, std::size_t height, std::size_t depth, std::size_t& mipLevels);  // external: 0x1032230
+// noalias, a guess: the original compiler could see from the body that this function touches only what its arguments point to.
 __declspec(noalias) void _DetermineImageArray(const TexMetadata_1020b60& metadata, unsigned long cpFlags, std::size_t& nImages, std::size_t& pixelSize);  // external: 0x10219c0
 bool _SetupImageArray(std::uint8_t* pMemory, std::size_t pixelSize, const TexMetadata_1020b60& metadata, unsigned long cpFlags, Image_1020b60* images, std::size_t nImages);  // external: 0x1021b90
 }

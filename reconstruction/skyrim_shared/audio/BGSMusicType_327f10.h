@@ -6,6 +6,7 @@
 // BGSMusicType::BGSMusicType, BSIMusicType::BSIMusicType, TESForm::TESForm: OBSERVED
 // BSTArrayAllocator, BSTArraySize, capacity, unk04, unk00, formType: GUESS(low); the two array bases as in the merged bscore/IOManager.h
 // The merged BGSMusicType_3286a0.h has no body for the BSIMusicType constructor, and its array has no constructor.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_c_f4.cpp:142 holds the same helper as BGSMusicType::BGSMusicType (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstddef>

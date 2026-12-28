@@ -1,8 +1,11 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
+// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMovableStatic, BGSMovableStatic::InitItemImpl, TESFullName, BGSDestructibleObjectForm, TESBoundObject, TESObjectSTAT, TESModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMovableStatic::soundLoop, BGSMovableStatic::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk08, unk30, unkA8: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 holds the same helper as TestBit (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 holds the same helper as TestBit (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstdint>

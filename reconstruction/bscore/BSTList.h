@@ -5,6 +5,8 @@
 // BSTList, BSTListNode, sentinel, next, prev, item: CRASHLOGGER_PDB(59818@2026.10.24); there the list is declared with one template argument
 // BSTListHeapAllocator, Deallocate, Clear, CollisionSoundHistoryItem: SYMBOLS(tesv-2013-map)
 // unk00: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c10000_1_o2.cpp:814 holds the same helper as BSTList::~BSTList (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_2_o2.cpp:4449 holds the same helper as BSTList::Clear (found by the origin check; CC0-1.0)
 #pragma once
 
 #include <cstdint>

@@ -15,6 +15,7 @@
 // Function2f6280, Function2ffa40, Function300250, Function3002f0, Function300310, Function300ed0: GUESS(low)
 // Function300ee0, Function301940, Function301bc0, Function302060: GUESS(low)
 
+// CallOnList2e6a70, a_list: GUESS(low)
 #pragma once
 
 #include <cstdint>

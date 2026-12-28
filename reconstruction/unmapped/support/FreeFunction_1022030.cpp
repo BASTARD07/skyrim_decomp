@@ -1,10 +1,10 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: DirectX::LoadFromDDSMemory_1022030.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; the sibling decompilation; the pinned image listing).
+// Code origin: adapted from DirectXTex/DirectXTexDDS.cpp through the sibling decompilation; adapted bodies: DirectX::LoadFromDDSMemory_1022030.
+// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1022030 DirectX::LoadFromDDSMemory_1022030
 // CI hash: 0x1022030 ?LoadFromDDSMemory_1022030@DirectX@@YAJPEBX_KIPEAUTexMetadata_1022030@1@AEAUScratchImage_1022030@1@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_8_o2.cpp:692
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_8_o2.cpp:692 holds the same library text
 // Adapted bodies: DirectX::LoadFromDDSMemory_1022030.
 #include "FreeFunction_1022030.h"
 
