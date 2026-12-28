@@ -12,14 +12,9 @@ bool SaveHandles9cf350(BSStorage* a_storage, const StackHandleArray9cf350& a_han
 {
     const bool written = a_storage->WriteNumber(static_cast<std::int32_t>(a_handles.count)) == 0;
     if (written) {
-        bool ok = true;
-        for (const StackHandle9cf350 *i = a_handles.begin(), *last = a_handles.end(); i != last; ++i) {
-            ok = ok && i->Save(a_storage);
-            if (!ok) {
-                break;
-            }
-        }
-        return ok;
+        HandleSaver9cf350 saver(a_storage);
+        a_handles.ForEach(saver);
+        return saver.ok;
     }
     return written;
 }

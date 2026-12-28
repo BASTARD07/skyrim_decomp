@@ -10,7 +10,7 @@
 // HasValue, GetDefaultPath, GetMaxAllowedSize, GetAsNormalFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // Clouds::QueueTextures: GUESS(low); as in the merged skyrim_shared/sky/Clouds_40d030.h
 // Moon::Function40e8b0: GUESS(low); as in the merged skyrim_shared/sky/Moon_40e8b0.h
-// Sky::Function418ae0, a_textures, a_text, a_source, TextureQueue, kMoonShadowPath, kUnkFlag6, unk2A8, texture, path, the other unk members: GUESS(low)
+// Sky::Function418ae0, QueueTexturePath, a_texture, a_textures, a_text, a_source, TextureQueue, kMoonShadowPath, kUnkFlag6, unk2A8, path, the other unk members: GUESS(low)
 #pragma once
 
 #include <cstddef>

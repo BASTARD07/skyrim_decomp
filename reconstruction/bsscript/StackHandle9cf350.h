@@ -5,7 +5,7 @@
 // BSStorage: EXE_RTTI
 // swapBytes, GetSize, GetPosition, Seek, Read, Write, a_numBytes, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/saveload/SaveStorageWrapper.h
 // WriteBuffer, buffer, bWriteToBuffer, start, head: GUESS(low); as in the merged skyrim_shared/saveload/SaveStorageWrapper.h
-// Reserve, WriteNumber, handles, capacity, count, begin, end, a_size, a_value, a_storage, a_handles, gameVM, result, target, written, ok, i, last, unk members: GUESS(low)
+// Reserve, WriteNumber, handles, capacity, count, begin, end, a_size, a_value, a_storage, a_handles, gameVM, result, target, written, ForEach, a_functor, HandleSaver9cf350, a_handle, storage, saver, ok, i, last, unk members: GUESS(low)
 // ByteOrder: from bscore/ByteOrder.h; BSTSmartPointer, IVirtualMachine, g_21a36e0: from bsscript/SkyrimVM.h; labelled there
 #pragma once
 
@@ -87,10 +87,36 @@ struct StackHandleArray9cf350
     const StackHandle9cf350* begin() const { return count ? handles : nullptr; }
     const StackHandle9cf350* end() const { return count ? handles + count : nullptr; }
 
+    // Calls the functor with each handle until it says stop.
+    template <class Functor>
+    void ForEach(Functor& a_functor) const
+    {
+        for (const StackHandle9cf350 *i = begin(), *last = end(); i != last; ++i) {
+            if (!a_functor(*i)) {
+                break;
+            }
+        }
+    }
+
     StackHandle9cf350* handles;   // 00
     std::uint64_t      capacity;  // 08
     std::uint32_t      count;     // 10
 };
 static_assert(offsetof(StackHandleArray9cf350, count) == 0x10, "StackHandleArray9cf350::count offset");
+
+// Saves one handle after another and remembers whether all of them were written.
+struct HandleSaver9cf350
+{
+    explicit HandleSaver9cf350(BSStorage* a_storage) : storage(a_storage), ok(true) {}
+
+    bool operator()(const StackHandle9cf350& a_handle)
+    {
+        ok = ok && a_handle.Save(storage);
+        return ok;
+    }
+
+    BSStorage* storage;  // 00
+    bool       ok;       // 08
+};
 
 bool SaveHandles9cf350(BSStorage* a_storage, const StackHandleArray9cf350& a_handles);  // compared: 0x9cf350

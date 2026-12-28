@@ -17,8 +17,7 @@ bool PlayerCharacter::InitializeGraphVariables(const BSTSmartPointer<BShkbAnimat
         a_graph.ptr->SetGraphVariableBool(FixedStrings::GetSingleton()->QIsPlayer(), true);
         a_graph.ptr->SetGraphVariableBool(FixedStrings::GetSingleton()->QIsnpc(), false);
         a_graph.ptr->SetGraphVariableInt(FixedStrings::GetSingleton()->QIIsPlayer(), 1);
-        const PlayerGraph761170* const graph = static_cast<PlayerGraph761170*>(a_graph.ptr);
-        if (graph->projectName.value == firstPersonProject.value) {
+        if (a_graph.ptr->projectName.value == firstPersonProject.value) {
             a_graph.ptr->SetGraphVariableBool(FixedStrings::GetSingleton()->QIsFirstPerson(), true);
             a_graph.ptr->SetGraphVariableInt(FixedStrings::GetSingleton()->QI1stPerson(), 1);
             a_graph.ptr->SetGraphVariableFloat(FixedStrings::GetSingleton()->QFIsFirstPerson(), 1.0f);

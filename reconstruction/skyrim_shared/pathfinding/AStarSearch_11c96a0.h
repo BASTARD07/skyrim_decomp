@@ -2,12 +2,13 @@
 // Code origin: adapted from the cited sibling, with the hash map of this build in place of its tree, and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_7_o2.cpp:1071 resembles AStarNodeHeap::AllocateNode (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1137 resembles ExtractValueFunctor::operator() (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1137 (ExtractValueFunctor::operator(), adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1262
 // AStarNode, AStarQueue: from skyrim_shared/pathfinding/AStarQueue_11c9610.h, labelled there
 // AStarSearch, AddNode, NodeHeap, AStarNodeMap, SearchQueue, GetOrCreateAStarNode, CREATE_ASTARNODE_RESULT, ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, CopyConstructNodeHelper, rHeap, rNodeData, Create, AStarNodeHeap, AllocateNode, Reserve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); Reserve belongs to the arena inside the heap there
 // ExtractValueFunctor, rValueStore, GetAt, SetAt, SearchAtRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the map class there
 // _capacity, _free, _good, _sentinel, _entries, first, second, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its scatter table and of the entries
+// AStarNodePage, firstPage, lastLink, lastPage, freePages, writePos, readPos, count: GUESS(low); as in the merged skyrim_shared/pathfinding/NavMeshSearchFitSphere_4eaa20.h
 // BSCRC32, hashValue: STANDIN GUESS(low); the hash of an eight-byte key
 // AStarNodeMap::Entry, a_key, a_data, a_cost, a_heuristic, a_node, a_helper, a_heap, a_store, a_value, a_functor, a_added, added, extract, helper, hash, entry, key, node, unk members: GUESS(low)
 #pragma once
@@ -26,7 +27,9 @@ struct BSCRC32
     std::uint32_t hashValue;  // 00
 };
 
-// Gives out the nodes of a search from pages. Partial view.
+struct AStarNodePage;
+
+// Gives out the nodes of a search from pages.
 class AStarNodeHeap
 {
 public:
@@ -34,8 +37,16 @@ public:
 
     AStarNode* AllocateNode(std::uint64_t a_data) { return new (Reserve()) AStarNode(a_data); }
 
-    std::uint8_t unk00[0x40];  // 00
+    AStarNodePage*  firstPage;  // 00
+    AStarNodePage** lastLink;   // 08
+    AStarNodePage*  lastPage;   // 10
+    AStarNodePage*  freePages;  // 18
+    AStarNode*      writePos;   // 20
+    AStarNode*      readPos;    // 28
+    std::uint32_t   count;      // 30
+    std::uint64_t   unk38;      // 38
 };
+static_assert(sizeof(AStarNodeHeap) == 0x40, "AStarNodeHeap size");
 
 // Finds the node of a key.
 class AStarNodeMap

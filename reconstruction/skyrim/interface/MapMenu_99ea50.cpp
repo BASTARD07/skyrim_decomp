@@ -30,7 +30,7 @@ void MapMenu::RefreshPickTarget()
                         UpdateCustomMarker(markers30470);
                         FocusMarker(UpdateCustomMarker(markers30470));
                     } else {
-                        PlaySound(InterfaceStrings::GetSingleton()->QShowText());
+                        PlaySound(InterfaceStrings::GetSingleton()->QUIMenuCancel());
                     }
                 } else {
                     pick.PickObjects(cameraPickOrigin, cameraPickDirection, false);

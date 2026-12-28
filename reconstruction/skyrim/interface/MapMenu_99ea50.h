@@ -4,11 +4,11 @@
 // MapMenu: EXE_RTTI STANDIN; partial view
 // MapMenu::RefreshPickTarget, pickState: GUESS(low); as in the merged skyrim/interface/MapMenu_99d780.h
 // cameraPickOrigin, cameraPickDirection, PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
-// InterfaceStrings, InterfaceStrings::GetSingleton, InterfaceStrings::showText: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// InterfaceStrings, InterfaceStrings::GetSingleton, InterfaceStrings::uiMenuCancel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, eight bytes further here than in that header, as in the merged skyrim/interface/InterfaceStrings_660a60.h
 // MapMenu::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of its runtime data there
 // NiPick, PickType, TESWorldSpace: from skyrim_shared/world/TESWorldSpace_9976d0.h; TESObjectREFR, ObjectRefHandle, ObjectRefHandlePtr, NiPoint3, NiAVObject, NiPointer, PlayerCharacter, SetMarker74cc30, g_player3230778: from the headers it includes; labelled there
 // g_object3203538, g_zeroPoint331c458, g_interfaceStrings21a05c8: GUESS(low); names merged units give these globals
-// MarkerList, UpdateCustomMarker, FocusMarker, QShowText, g_position3258c20, markers00060, markers30470, a_name, a_markers, a_marker, marker, land, pick, position, unk members: GUESS(low)
+// MarkerList, MapMarker99ea50, data, capacity, size, UpdateCustomMarker, FocusMarker, QUIMenuCancel, g_position3258c20, markers00060, markers30470, a_name, a_markers, a_marker, marker, land, pick, position, unk members: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,11 +18,18 @@
 
 void PlaySound(const char* a_name);  // callee at 0x9920a0
 
-// The marks on a map. Partial view.
+struct MapMarker99ea50;
+
+// The marks on a map: an array of the engine, whose marks are not known here.
 struct MarkerList
 {
-    std::uint8_t unk00[0x18];  // 00
+    MapMarker99ea50* data;      // 00
+    std::uint32_t    capacity;  // 08
+    std::uint32_t    unk0C;     // 0C
+    std::uint32_t    size;      // 10
+    std::uint32_t    unk14;     // 14
 };
+static_assert(sizeof(MarkerList) == 0x18, "MarkerList size");
 
 // Brings the mark that the player has set up to date in a list and gives back its reference, or an empty handle when the
 // list has none.
@@ -37,12 +44,12 @@ class InterfaceStrings
 public:
     static InterfaceStrings* GetSingleton() { return g_interfaceStrings21a05c8; }
 
-    const char* QShowText() const { return showText.value; }
+    const char* QUIMenuCancel() const { return uiMenuCancel.value; }
 
     std::uint8_t  unk000[0x200];  // 000
-    BSFixedString showText;       // 200
+    BSFixedString uiMenuCancel;   // 200
 };
-static_assert(offsetof(InterfaceStrings, showText) == 0x200, "InterfaceStrings::showText offset");
+static_assert(offsetof(InterfaceStrings, uiMenuCancel) == 0x200, "InterfaceStrings::uiMenuCancel offset");
 
 extern NiPointer<NiAVObject> g_object3203538;     // data at 0x3203538, the parent of the distant land
 extern const NiPoint3        g_zeroPoint331c458;  // data at 0x331c458
