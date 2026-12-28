@@ -18,6 +18,7 @@
 // context: GUESS(low)
 // TESObjectWEAP::Unk1B8::unk00, TESObjectWEAP::Unk1B8::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectWEAP::RangedData::unk00, TESObjectWEAP::CriticalData::unk00, TESObjectWEAP::Data::unk08, unk0A, unk0C, unk14, unk21C: GUESS(low); members and bytes whose use is not needed here
+// TESObjectWEAP::Unk1B8::Unk1B8, TESObjectWEAP::Unk1B8::operator new, TESObjectWEAP::SetEffectShader, a_shader, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -214,6 +215,11 @@ public:
 
     struct Unk1B8
     {
+        Unk1B8();  // callee at 0x28d970, compared as TESObjectWEAP::ModelSlot
+
+        // Allocated from the engine's heap.
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
         TESModel unk00;          // 00
         TESEffectShader* unk28;  // 28
     };
@@ -233,6 +239,8 @@ public:
         embeddedNode.Copy(ClassTypeLeaf17eed0::QClassType());
     }
     void Slot04() override;
+
+    void SetEffectShader(TESEffectShader* a_shader);  // compared: 0x28c040
 
     Data weaponData;                          // 168
     CriticalData criticalData;                // 1A0

@@ -1,5 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling).
+// Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling). The origin check identified a resemblance to the public F4 sibling.
 // Code origin: from the pinned image listing; the function and the list template follow the merged skyrim_shared/quest/TESQuestStage_3e1820.h, the sibling bodies are cited below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404812d0.cpp:151 resembles BSSimpleList::RemoveHead (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_2_f4.cpp:61 resembles BSSimpleList::Remove (CC0-1.0, comparison only, nothing adapted in this revision).
 // Adapted bodies: BSSimpleList::RemoveHead, BSSimpleList::IsEmpty and BSSimpleList::~BSSimpleList follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl (CC0-1.0); TESFaction::Function3b5830 and BSSimpleList::Remove follow the merged TESQuestStage_3e1820.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty, and ~BSSimpleList at :75 and RemoveHead at :97; adapted; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

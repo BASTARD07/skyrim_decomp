@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB layout; sibling sources through a solved unit; solved units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB layout; sibling sources through a solved unit; solved units of this project; run-time type information and names of the 2013 map through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -10,6 +10,9 @@
 // ItemFilter930c80: STANDIN GUESS(low)
 // GiftMenu::changedObjects: GUESS(low); unk58 in the community header, an array of untyped pointers there; ItemList::Function903920 looks for each element as the object of an inventory entry
 // The types of the included headers are declared and labelled there
+// GFxMovieView, GiftMenu::uiMovie: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GiftMenu::UpdatePlayerInfo: GUESS(low); named after the script function it calls
+// GiftMenu::unk18: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +23,7 @@
 
 class BGSListForm;
 class IGiftMenuScriptCallback;
+class GFxMovieView;
 struct ItemCard;
 
 extern ActorHandle g_gifterHandle3256688;  // data at 0x3256688
@@ -46,7 +50,11 @@ public:
         BGSListForm* a_filterList, bool a_showStolenItems, bool a_useFavorPoints);  // 0x930040, in GiftMenu_930040.cpp
     void Function9308d0();                                                           // compared: 0x9308d0
 
-    std::uint8_t     unk00[0x48];  // 00
+    void UpdatePlayerInfo();                                                         // compared: 0x930290
+
+    std::uint8_t     unk00[0x10];  // 00
+    GFxMovieView*    uiMovie;      // 10
+    std::uint8_t     unk18[0x30];  // 18
     ItemList*        itemList;     // 48
     ItemCard*        itemCard;     // 50
     BSTArray<TESBoundObject*> changedObjects;  // 58
