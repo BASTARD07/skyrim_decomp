@@ -1,6 +1,6 @@
 // Source exposure: mixed (compared functions from the pinned image; through BSTScatterTable.h and ScatterTableTraits_63def0.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names, community headers and locations in the FO4 sibling, reported by the origin check and not opened).
 // Code origin: KeyTable_63c320::TryInsert is adapted from TrySetAt of the MIT-licensed BSTScatterTable (bscore/BSTScatterTable.h); everything else is an original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations and the adapted TryInsert body, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KeyTable_63c320::TryInsert from BSTScatterTable<Traits>::TrySetAt in bscore/BSTScatterTable.h
 // Key_63def0, ScatterTableTraits_63def0, KeyType, ValueType, EntryType, HashPolicy, unk00, unk04, unk08: from unmapped/support/ScatterTableTraits_63def0.h, labelled there
 // BSTScatterTable, NoOpPreviousValueFunctor, KeysEqual, Construct, GetNewEntry, HashOf, Generate, GetKey, Rehash, kStorage, pTable, pNext, pSentinel, uiSize, uiFree: from bscore/BSTScatterTable.h, labelled there
