@@ -115,8 +115,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1,
-      "matched_bytes": 39
+      "verified_matches": 194,
+      "matched_bytes": 43746
     },
     "dovasins": {
       "handle": "dovasins",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 550,
-      "matched_bytes": 95053
+      "verified_matches": 567,
+      "matched_bytes": 95490
     },
     "taylorturnerit": {
       "handle": "taylorturnerit",

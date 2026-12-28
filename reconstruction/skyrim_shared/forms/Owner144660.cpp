@@ -7,6 +7,6 @@
 #include "Owner144660.h"
 
 // Constructs the heap storage followed by the element count.
-Owner144660::Owner144660()
+Owner144660::Owner144660() : storage(), count()
 {
 }

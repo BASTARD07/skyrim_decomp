@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // PlayerCharacter: CRASHLOGGER_PDB(59818@2026.10.24); the owner CrashLogger gives this function
 // PlayerCharacter::Function7dd840, a_newPosition, position, controller, noSim, keepHeight: GUESS(low); CrashLogger calls it sub_140731A50, an old-build address that carries no name
 // NiPoint3::operator=, a_point: GUESS(low); a member-wise copy

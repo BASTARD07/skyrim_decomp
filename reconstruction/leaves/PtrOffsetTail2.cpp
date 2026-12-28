@@ -1,48 +1,48 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned-image analysis and community boundary metadata).
-// Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none.
-// Callee targets, offsets, sizes and static addresses are observed in the pinned image.
+// Source exposure: mixed (pinned image, community boundary metadata and existing project declarations).
+// Code origin: original reconstruction. Parameter roles inferred from the corresponding target routines.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// PtrOffsetTail2: GUESS(low) STANDIN; stand-in helper definitions
+// Adapted bodies: none
 // 0x1159270 PtrOffsetTail2::Op1159270
-// CI hash: 0x1159270 ?Op1159270@PtrOffsetTail2@@SAXPEAE@Z
+// CI hash: 0x1159270 ?Op1159270@PtrOffsetTail2@@SAXPEAUIndexOwner@Tail2@@PEBUIndexKey@3@PEAX@Z
 // 0x124b070 PtrOffsetTail2::Op124b070
-// CI hash: 0x124b070 ?Op124b070@PtrOffsetTail2@@SAXPEAE@Z
+// CI hash: 0x124b070 ?Op124b070@PtrOffsetTail2@@SAIPEAUVisitOwner@Tail2@@PEAUVisitor@3@@Z
 // 0x125dd10 PtrOffsetTail2::Op125dd10
-// CI hash: 0x125dd10 ?Op125dd10@PtrOffsetTail2@@SAXPEAE@Z
+// CI hash: 0x125dd10 ?Op125dd10@PtrOffsetTail2@@SAXPEAUArrayOwner@Tail2@@PEBUArrayStorage@3@@Z
 // 0x125dee0 PtrOffsetTail2::Op125dee0
-// CI hash: 0x125dee0 ?Op125dee0@PtrOffsetTail2@@SAXPEAE@Z
+// CI hash: 0x125dee0 ?Op125dee0@PtrOffsetTail2@@SA_NPEBUArrayOwner@Tail2@@PEAUArrayStorage@3@@Z
 // 0x125df30 PtrOffsetTail2::Op125df30
-// CI hash: 0x125df30 ?Op125df30@PtrOffsetTail2@@SAXPEAE@Z
+// CI hash: 0x125df30 ?Op125df30@PtrOffsetTail2@@SAXPEAUArrayOwner@Tail2@@PEBUArrayStorage@3@@Z
 #include "PtrOffsetTail2.h"
 
-// Forward the address of the embedded object.
-void PtrOffsetTail2::Op1159270(unsigned char* base)
+using namespace Tail2;
+
+// Forward a key and value to the index.
+void PtrOffsetTail2::Op1159270(IndexOwner* owner, const IndexKey* key, void* value)
 {
-    Target_11506c0(base + 0x460);
+    Target_11506c0(&owner->index, key, value);
 }
 
-// Forward the address of the embedded object.
-void PtrOffsetTail2::Op124b070(unsigned char* base)
+// Dispatch the embedded record to the visitor.
+std::uint32_t PtrOffsetTail2::Op124b070(VisitOwner* owner, Visitor* visitor)
 {
-    Target_11ebbf0(base + 0x4);
+    return Target_11ebbf0(&owner->record, visitor);
 }
 
-// Forward the address of the embedded object.
-void PtrOffsetTail2::Op125dd10(unsigned char* base)
+// Update the first array.
+void PtrOffsetTail2::Op125dd10(ArrayOwner* owner, const ArrayStorage* source)
 {
-    Target_5ac640(base + 0x1f8);
+    Target_5ac640(&owner->first, source);
 }
 
-// Forward the address of the embedded object.
-void PtrOffsetTail2::Op125dee0(unsigned char* base)
+// Copy the second array into the destination.
+bool PtrOffsetTail2::Op125dee0(const ArrayOwner* owner, ArrayStorage* destination)
 {
-    Target_1262870(base + 0x210);
+    return Target_1262870(&owner->second, destination);
 }
 
-// Forward the address of the embedded object.
-void PtrOffsetTail2::Op125df30(unsigned char* base)
+// Update the final array.
+void PtrOffsetTail2::Op125df30(ArrayOwner* owner, const ArrayStorage* source)
 {
-    Target_5ac640(base + 0x240);
+    Target_5ac640(&owner->last, source);
 }
-

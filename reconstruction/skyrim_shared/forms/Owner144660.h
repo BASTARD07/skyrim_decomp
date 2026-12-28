@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: storage and count inferred from the merged callees at 0xce0cb0 and 0xce0970.
-// Owner144660, ArrayStorage144660, ArrayCount144660, data, capacity, size: GUESS(low); the element type is unknown
+// Owner144660, ArrayStorage144660, ArrayCount144660, data, capacity, size, storage, count: GUESS(low); the element type is unknown
 #pragma once
 
 #include <cstdint>
@@ -23,8 +23,11 @@ struct ArrayCount144660
     std::uint32_t size;
 };
 
-class Owner144660 : public ArrayStorage144660, public ArrayCount144660
+class Owner144660
 {
 public:
-    Owner144660();
+    Owner144660();  // compared: 0x144660
+
+    ArrayStorage144660 storage;
+    ArrayCount144660 count;
 };

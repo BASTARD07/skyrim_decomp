@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling source f3_decomp, cited for a resemblance only; sibling-build symbol names through the included shared header).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling sources f3_decomp and f4_decomp, cited for resemblances only; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations and the constructor are written from the pinned image listing and the image's run-time type information, and MovementArbiter follows the merged skyrim/ai/movement/MovementArbiter.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPostUpdateArbiter, IMovementQueryDeltas: EXE_RTTI STANDIN; partial views, only the destructor slots are declared
@@ -10,6 +10,7 @@
 // deltas, unk00, unk0C, unk10, unk1C, unk28, unk34, PostUpdateDeltas::PostUpdateDeltas, PostUpdateDeltas::Clear: GUESS(low)
 // MemoryManager, BSTDerivedCreator: from bscore/MemoryManager.h and bssystem/BSTDerivedCreator.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
