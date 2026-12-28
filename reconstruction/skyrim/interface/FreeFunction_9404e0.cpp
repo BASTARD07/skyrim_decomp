@@ -9,9 +9,9 @@
 
 #include <new>
 
-// Appends a copy of the item. The other menu units only call this function, so the shared header only declares it.
+// Appends a copy of the item. The menu units include this unit's header and only call the member, so the body is here, not in the header.
 template <class T>
-inline void GArray<T>::PushBack(const T& a_item)  // own body at 0x905790 for script values, compared in the merged unit unmapped/support/Owner905790_905790.cpp
+void GArray<T>::PushBack(const T& a_item)  // own body at 0x905790 for script values, compared in the merged unit unmapped/support/Owner905790_905790.cpp
 {
     this->ResizeNoConstruct(this, this->size + 1);
     new (&this->data[this->size - 1]) T(a_item);

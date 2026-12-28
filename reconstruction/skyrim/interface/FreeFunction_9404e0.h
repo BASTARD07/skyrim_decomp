@@ -26,7 +26,7 @@ extern Setting g_sBooks;          // data at 0x20ad728
 extern Setting g_sKeys;           // data at 0x20ad740
 extern Setting g_sMisc;           // data at 0x20ad710
 
-// The item categories, one bit each, as the movies of the item menus filter their lists. No category is bit 0; kAllCategories sets it as well.
+// The item categories, one bit each, as the movies of the item menus filter their lists (guess). No category is bit 0; kAllCategories sets it as well.
 enum ItemCategory : std::int32_t
 {
     kWeapons = 1 << 1,
@@ -41,7 +41,7 @@ enum ItemCategory : std::int32_t
     kAllCategories = (1 << 10) - 1
 };
 
-// The second list of a menu, that of a container or a merchant, has the same bits above those of the player's own.
+// The second list of a menu (guess: that of a container or a merchant) has the same bits above those of the player's own.
 constexpr std::int32_t kOtherSideShift = 10;
 
 // The filter bits of a category in one of the two lists.

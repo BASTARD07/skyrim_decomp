@@ -7,7 +7,7 @@
 // ExplosionCause, ExplosionCauseSlots, asProjectile, ChainExplosionList, kNoSource, Unk_01 to Unk_14: GUESS(low)
 // ExplosionData7e3470::definition, ExplosionData7e3470::target, ExplosionData7e3470::cause, ExplosionData7e3470::origin, ExplosionData7e3470::caster, ExplosionData7e3470::position, unk08, unk30: GUESS(low)
 // ChainExplosion::Function64c130, SetSource, position, list, targetHandle, projectileHandle, projectile, ChainExplosion::origin, ChainExplosion::castingSource, index, scale, strength, active, a_data, a_actor, a_castingSource, a_strength, a_projectile: GUESS(low)
-// slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData, g_ChainExplosionScaleStep: GUESS(low)
+// slots, unk00, unk0A0, unk16C, a_event, a_source, a_explosionData, g_ChainExplosionScaleStep, cause, hit: GUESS(low)
 // Adapted bodies: ChainExplosion::ChainExplosion, from unmapped/support/ChainExplosion_64b370.cpp
 #pragma once
 
@@ -150,3 +150,26 @@ static_assert(sizeof(ChainExplosion) == 0x1A8, "ChainExplosion size");
 
 // How much of its scale a chain explosion loses with each target. data at 0x20aaf28
 extern const float g_ChainExplosionScaleStep;
+
+// Goes on with the source, the strength and the kind of the projectile that set it off; without one the chain starts at
+// full strength with what the data name. A target in the data is passed on if it is an actor, and costs one step of scale.
+inline ChainExplosion::ChainExplosion(const ExplosionData7e3470& a_data) :
+    Explosion(a_data),
+    position{ a_data.position.x, a_data.position.y, a_data.position.z },
+    origin(a_data.origin)
+{
+    ExplosionCause* const cause = a_data.cause;
+    const Projectile* const hit = cause ? cause->slots->asProjectile(cause) : nullptr;
+    if (hit) {
+        SetSource(*hit);
+        projectile = hit->GetBaseObject();
+    } else {
+        SetSource(a_data.caster ? a_data.caster->GetCastingSource() : kNoSource, 1.0f);
+        projectile = a_data.definition->spawnProjectile;
+    }
+
+    if (a_data.target) {
+        Function64c130(a_data.target->formType == FormType::ActorCharacter ? a_data.target : nullptr);
+        scale -= g_ChainExplosionScaleStep;
+    }
+}
