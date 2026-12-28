@@ -7,13 +7,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140cdbd30.cpp:225 resembles BGSSaveLoadChangesMap::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // kContextSaveLoad, BGSSaveLoadBuffer::operator=, BGSSaveLoadBuffer::Free, BGSChangeFlags::bits, BGSFormChanges::savedData, ChangesMapTraits, ChangesMapTraits::KeyType, ChangesMapTraits::ValueType, ChangesMapTraits::EntryType, ChangesMapTraits::HashPolicy, ChangesMapTraits::StorageType: GUESS(low)
-// SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::operator new, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
+// SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
 // BGSSaveLoadBuffer, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSChangeFlags, BGSFormChanges: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // BGSFormChanges::changeFlags, BGSSaveLoadChangesMap::AddChangeFlags, BGSSaveLoadChangesMap::SetChangeFlags, BGSSaveLoadChangesMap::RemoveChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FormChangesMap::unk00: GUESS(low); placeholders, purpose unknown
-// BGSChangeFlags::GetUnrevertibleChanges, BGSChangeFlags::IsSet, BGSSaveLoadChangesMap::GetChangeBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSChangeFlags::GetUnrevertibleChanges, BGSChangeFlags::IsSet, BGSSaveLoadChangesMap::GetChangeBuffer, BGSSaveLoadChangesMap::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSUnloadedFormBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only named in declarations
 // BGSSaveLoadChangesMap: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadChangesMap::changes, BGSSaveLoadChangesMap::lock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
