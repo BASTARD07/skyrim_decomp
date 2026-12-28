@@ -6,16 +6,18 @@
 // CI hash: 0xf1cba0 ?LoadBinary@NiAGDDataBlock@@QEAAXAEAVNiStream@@PEAUNiAGDDataStream@@IG@Z
 // Adapted bodies: none.
 // NiAGDDataBlock: from gamebryo/nimain/NiAdditionalGeometryData_f1b910.h, labelled there
-// NiAGDDataBlock::LoadBinary, dataBlockSize, data, unknown10, a_stream: GUESS(low); names of the merged unit for 0xf1b910
+// dataBlockSize, data, ownsData: from gamebryo/nimain/NiAdditionalGeometryData_f1b910.h, labelled there
+// NiAGDDataBlock::LoadBinary, a_stream: GUESS(low)
 // numRows, offsets, numElements, componentSizes, count, row, stream, rowSize, i, j, a_streams, a_numStreams, a_numVertices: GUESS(low)
 #include "NiAGDDataBlock_f1cba0.h"
 
 // Reads the data block: its size, then (guess:) a list of row offsets, and for each row its component sizes and the data of its vertices.
+// a_streams and a_numStreams are taken and not used.
 void NiAGDDataBlock::LoadBinary(NiStream& a_stream, NiAGDDataStream* a_streams, std::uint32_t a_numStreams, std::uint16_t a_numVertices)
 {
     NiStreamLoadBinary(a_stream, &dataBlockSize);
     data = Functioneac790(dataBlockSize);
-    unknown10[0] = 1;
+    ownsData = 1;
 
     std::uint32_t numRows;
     NiStreamLoadBinary(a_stream, &numRows);
