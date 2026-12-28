@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling-build symbol names through bscore/MemoryManager.h; run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling-build symbol names through bscore/MemoryManager.h; run-time type information; the pinned image listing; symbol names of the 2013 map through the included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_7_f4.cpp:84
@@ -12,6 +12,8 @@
 // MovementMessageReceiver3350a40::FunctionSlot01, MovementMessageReceiver3350a40::FunctionSlot02, a_message: GUESS(low); the slots as in skyrim/ai/movement/MovementControllerNPC_798c30.h
 // g_movementKey3350a40: GUESS(low); named as in that header; the teardown at 0x17b6a20 shows a pooled string
 // BSFixedString, MemoryManager: declared in the merged headers; Actor, Character and its method 0x6b5240: from bsscript/Actor_6c5220.h; AIProcess: from bsscript/Actor_6ad970.h; MovementControllerNPC, MovementRegistrant: from skyrim/ai/movement/MovementControllerNPC_796550.h; labelled there
+// MaxSpeeds::operator=, a_rhs: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_7_o2.cpp:473 resembles MaxSpeeds::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>
@@ -44,14 +46,27 @@ namespace Movement
         };
 
         // Starts with every speed at zero.
+        // NOTE: the counters differ in signedness: 0x6ae740 matches with a signed direction and an unsigned type, not with two unsigned ones.
         MaxSpeeds()
         {
             for (std::int32_t direction = 0; direction < static_cast<std::int32_t>(SPEED_DIRECTIONS::kTotal); ++direction) {
-                for (std::int32_t type = 0; type < kTotal; ++type) {
+                for (std::uint32_t type = 0; type < kTotal; ++type) {
                     speeds[direction][type] = 0.0f;
                 }
             }
             rotateWhileMovingRun = 0.0f;
+        }
+
+        // Copies every speed.
+        MaxSpeeds& operator=(const MaxSpeeds& a_rhs)
+        {
+            for (std::uint32_t direction = 0; direction < SPEED_DIRECTIONS::kTotal; ++direction) {
+                for (std::uint32_t type = 0; type < kTotal; ++type) {
+                    speeds[direction][type] = a_rhs.speeds[direction][type];
+                }
+            }
+            rotateWhileMovingRun = a_rhs.rotateWhileMovingRun;
+            return *this;
         }
 
         float speeds[SPEED_DIRECTIONS::kTotal][kTotal];  // 00

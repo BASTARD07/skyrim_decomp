@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation; symbol names of the 2013 map through bssystem/QueuedPromoteQuestTask_3e0a50.h).
 // Code origin: declarations follow the community headers; offsets and prototypes come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:199 (declares GetTimeDelta)
@@ -25,6 +25,8 @@
 // GarbageCollector: EXE_RTTI STANDIN
 // GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::Function64df30, g_garbageCollector219e5d0, a_refr, a_unkFlag, a_object: GUESS(low); the first two as in skyrim_shared/actors/Character_678a50.h
+// BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// TESRace::GetMovementType: GUESS(low); as the merged skyrim_shared/actors/TESRace.h names it
 #pragma once
 
 #include <cstddef>
@@ -37,6 +39,7 @@ struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 struct TESTrackedStatsEvent;
 class BGSListForm;
+class BGSMovementType;
 class BSSystemEvent;
 class BGSVoiceType;
 class MenuModeChangeEvent;
@@ -304,6 +307,8 @@ class TESRace :
 public:
     // Whether this is one of the two races kept in a registry.
     bool IsSpecialRace3e8a20();  // callee at 0x3e8a20
+    // The movement type that the race has for one way of moving; null when it has none.
+    BGSMovementType* GetMovementType(std::uint32_t a_index);  // callee at 0x3e64a0
 };
 
 template <class Event>
