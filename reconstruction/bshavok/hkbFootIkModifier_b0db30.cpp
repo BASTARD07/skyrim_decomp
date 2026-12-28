@@ -1,6 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkbFootIkModifier_b0db30.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h, labelled there
+// hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h, labelled there
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xb0db30 hkbFootIkModifier_b0db30::AlignToGround
 // CI hash: 0xb0db30 ?AlignToGround@hkbFootIkModifier_b0db30@@QEAAXAEBVhkbContext@@PEAVhkbRaycastInterface@@AEAVhkbGeneratorOutput@@M@Z
