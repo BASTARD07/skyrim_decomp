@@ -8,7 +8,7 @@
 // BGSQuestInstanceText, BGSQuestInstanceText::id, BGSQuestInstanceText::journalStage, BGSQuestInstanceText::journalStageItem: CRASHLOGGER_PDB(59818@2026.10.24); named as in the merged header skyrim_shared/forms/BGSQuestInstanceText_399740.h
 // TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::Function3d8d30, TESQuest::Function3d8b10: GUESS(low); the names the merged units bsscript/TESQuest_3d8d30.h and skyrim_shared/quest/TESQuest_3d0390.h use
-// AutoMemContext, BSString, BSTArray, BSTArrayHeapAllocator: from the included headers, labelled there
+// AutoMemContext, BSString, BSTArray, BSTArrayIterator, BSTArrayHeapAllocator: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -34,6 +34,7 @@ public:
     // The quest instance remembers the name of what fills the alias.
     static constexpr std::uint32_t kStoreName = 1 << 8;
 
+    // Returns whether the given alias flag bit is set.
     bool HasFlag(std::uint32_t a_flag) const { return (uiFlags & a_flag) != 0; }
 
     std::uint8_t  unk00[0x18];  // 00

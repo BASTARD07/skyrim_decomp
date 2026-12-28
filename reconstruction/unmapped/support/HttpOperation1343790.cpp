@@ -7,6 +7,8 @@
 // 0x1343ac0 HttpOperation1343790::ReceiveHeaders
 // CI hash: 0x1343ac0 ?ReceiveHeaders@HttpOperation1343790@@QEAAXXZ
 // Adapted bodies: none.
+// headerError: GUESS(low)
+// GetLastError, WinHttpQueryDataAvailable: from Connection13752c0.h, labelled there
 #include "HttpOperation1343790.h"
 
 #include "Connection13752c0.h"

@@ -1,5 +1,5 @@
-// Source exposure: mixed (names from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the names and the order of the cases follow momusdigital/f4_decomp@ac7151ed
+// Source exposure: mixed (momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing).
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed and checked against the pinned image listing; the buffer reads are written anew.
 // SPDX-License-Identifier: CC0-1.0
 // 0x614440 LoadVariableSizedValueFromBuffer
 // CI hash: 0x614440 ?LoadVariableSizedValueFromBuffer@@YAIPEBDAEAI@Z

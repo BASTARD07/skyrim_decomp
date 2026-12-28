@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names; names and the order of steps from momusdigital/f4_decomp@ac7151ed, a sibling decompilation).
-// Code origin: original reconstruction from the pinned image listing; BGSQuestInstanceText::UpdateValueForAlias follows momusdigital/f4_decomp@ac7151ed.
+// Code origin: GetText399b70 is an original reconstruction from the pinned image listing; UpdateValueForAlias is adapted from momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x399b70 BGSQuestInstanceText::GetText399b70
 // CI hash: 0x399b70 ?GetText399b70@BGSQuestInstanceText@@QEBAXPEAVTESQuest@@PEAVBSString@@@Z

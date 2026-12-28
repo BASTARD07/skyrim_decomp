@@ -2,12 +2,12 @@
 // Code origin: adapted; the array classes are adapted from the community headers cited below and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GConstructorMov, GConstructorMov::Construct, Destruct, DestructArray, IsMovable, a_ptr, a_source, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReallocArrayBase, ReallocArray: GUESS(low) STANDIN; GArrayDataBase and GArrayBase in the community headers. The merged GArrayDataBase_e5f480.h has the first of those names for a view without the path that moves elements one by one
+// ReallocArrayBase, ReallocArray, MovableHeapAllocator: GUESS(low) STANDIN; GArrayDataBase, GArrayBase and GAllocatorGH in the community headers. The merged GArrayDataBase_e5f480.h has the first of those names for a view without the path that moves elements one by one
 // GArrayDataBase::Reserve, GArrayDataBase::ResizeNoConstruct, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy, GArrayDataBase::a_heapAddr, GArrayDataBase::a_newCapacity, GArrayDataBase::a_newSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names reused in ReallocArrayBase
 // GArrayDataBase::gran, GArrayDataBase::newCapacity, GArrayDataBase::newData, GArrayDataBase::oldSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of locals reused in ReallocArrayBase
 // GArrayBase::Clear, GArrayBase::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names reused in ReallocArray
 // GArrayDefaultPolicy, GlobalHeapAllocator, GMemory, UPInt: from GArrayDataBase_e5f480.h, labelled there
-// ListSourcee34dc0, Iteme34dc0, ClearItems, Unk01, Unk02, Unk03, Unk04, Unk05, Unk07, unk00, a_items: GUESS(low) STANDIN; the class is unknown
+// ListSourcee34dc0, Iteme34dc0, ItemArray, ClearItems, Unk01, Unk02, Unk03, Unk04, Unk05, Unk07, unk00, a_items, i, SizePolicy, SID: GUESS(low) STANDIN; the class is unknown
 // Adapted bodies: GConstructorMov::Construct, Destruct, DestructArray and IsMovable are adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GConstructorMov.h:15 to 75, ReallocArrayBase::Reserve and ReallocArrayBase::ResizeNoConstruct are GArrayDataBase::Reserve and GArrayDataBase::ResizeNoConstruct from include/RE/G/GArrayDataBase.h:46 to 96, and ReallocArray::Clear is GArrayBase::Clear from include/RE/G/GArrayBase.h:301 without the step that makes new elements (all MIT).
 #pragma once
 
@@ -21,7 +21,9 @@ template <class T>
 class GConstructorMov
 {
 public:
+    // Copy-constructs one element in place at a_ptr.
     static void Construct(void* a_ptr, const T& a_source) { ::new (a_ptr) T(a_source); }
+    // Destroys one element at a_ptr.
     static void Destruct(T* a_ptr) { a_ptr->~T(); }
 
     // Ends a run of elements, last to first.
@@ -33,11 +35,17 @@ public:
         }
     }
 
+    // Reports that elements of T may be relocated with heap realloc.
     static bool IsMovable() { return true; }
 };
 
-// The storage of an array on the global heap.
-template <class T, class Allocator>
+// Combines global-heap allocation with movable-element construction traits.
+template <class T, std::uint32_t SID>
+struct MovableHeapAllocator : GlobalHeapAllocator<SID>, GConstructorMov<T>
+{};
+
+// The storage of an array parameterized by its allocator/element-trait policy and size policy.
+template <class T, class Allocator, class SizePolicy>
 struct ReallocArrayBase
 {
     // Frees the storage for a zero capacity; otherwise rounds the capacity up to the granularity and moves the elements to a block of that size.
@@ -61,13 +69,13 @@ struct ReallocArrayBase
             const UPInt gran = policy.GetGranularity();
             const UPInt newCapacity = (a_newCapacity + gran - 1) / gran * gran;
             if (data) {
-                if (GConstructorMov<T>::IsMovable()) {
+                if (Allocator::IsMovable()) {
                     data = static_cast<T*>(GMemory::pGlobalHeap->Realloc(data, sizeof(T) * newCapacity));
                 } else {
                     T* newData = static_cast<T*>(Allocator::Alloc(a_heapAddr, sizeof(T) * newCapacity));
                     for (UPInt i = 0; i < size; ++i) {
-                        GConstructorMov<T>::Construct(&newData[i], data[i]);
-                        GConstructorMov<T>::Destruct(&data[i]);
+                        Allocator::Construct(&newData[i], data[i]);
+                        Allocator::Destruct(&data[i]);
                     }
                     GMemory::pGlobalHeap->Free(data);
                     data = newData;
@@ -84,7 +92,7 @@ struct ReallocArrayBase
     {
         const UPInt oldSize = size;
         if (a_newSize < oldSize) {
-            GConstructorMov<T>::DestructArray(data + a_newSize, oldSize - a_newSize);
+            Allocator::DestructArray(data + a_newSize, oldSize - a_newSize);
             if (a_newSize < (policy.GetCapacity() >> 1)) {
                 Reserve(a_heapAddr, a_newSize);
             }
@@ -94,18 +102,18 @@ struct ReallocArrayBase
         size = a_newSize;
     }
 
-    T*                  data;    // 00
-    UPInt               size;    // 08
-    GArrayDefaultPolicy policy;  // 10
+    T*         data;    // 00
+    UPInt      size;    // 08
+    SizePolicy policy;  // 10
 };
 
-template <class T, class Allocator>
+template <class T, class Allocator, class SizePolicy = GArrayDefaultPolicy>
 struct ReallocArray
 {
     // Removes every element.
     void Clear() { data.ResizeNoConstruct(&data, 0); }
 
-    ReallocArrayBase<T, Allocator> data;  // 00
+    ReallocArrayBase<T, Allocator, SizePolicy> data;  // 00
 };
 
 struct Iteme34dc0
@@ -118,7 +126,7 @@ static_assert(sizeof(Iteme34dc0) == 0x8, "element size, from the function that r
 class ListSourcee34dc0
 {
 public:
-    using ItemArray = ReallocArray<Iteme34dc0, GlobalHeapAllocator<2>>;
+    using ItemArray = ReallocArray<Iteme34dc0, MovableHeapAllocator<Iteme34dc0, 2>, GArrayDefaultPolicy>;
 
     virtual ~ListSourcee34dc0();                   // 00
     virtual void Unk01() = 0;                      // 01

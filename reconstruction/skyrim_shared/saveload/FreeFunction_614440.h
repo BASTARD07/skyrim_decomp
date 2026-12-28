@@ -1,5 +1,5 @@
 // Source exposure: mixed (names from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the names and the order of the cases follow momusdigital/f4_decomp@ac7151ed
+// Code origin: original declarations from the pinned image listing; names follow momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: CC0-1.0
 // LoadVariableSizedValueFromBuffer, apBuffer, ariVariableValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kValueShift, kTwoByteTag, kFourByteTag: from FreeFunction_6143f0.h, labelled there
