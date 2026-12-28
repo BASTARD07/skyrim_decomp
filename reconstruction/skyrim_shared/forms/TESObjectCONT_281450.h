@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140319620.cpp:38 (AllocateNewContainerArray)
 // LoadContainerChunk, AllocateNewContainerArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of TESContainer there
 // kCNTO, kCOCT, kCOED, a_count, a_file, a_size, context, count, entry, extra, g_lastContainerObject31a5608: GUESS(low)
-// TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls 0x281450 TESObjectCONT::ctor, but the body destroys the bases in reverse order, so it is the destructor
+// TESObjectCONT::~TESObjectCONT: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger list calls 0x281450 a constructor, this is the destructor
 // CONT_DATA, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESMagicCasterForm, TESMagicTargetForm, BGSOpenCloseForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCONT, data, openSound, closeSound, TESObjectCONT::Load, a_mod, HandleOpen, HandleClose, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -85,7 +85,7 @@ public:
     void HandleClose(TESObjectREFR* a_target, TESObjectREFR* a_activator) override;  // 02 of BGSOpenCloseForm
 
     // Makes the array for the given number of items, all empty; an array that is there already stays.
-    // hot path: a part of the reader below, which the engine inlines in the loaders of containers and recipes
+    // hot path: a step of the reader below; forced, because the compiler leaves it as a call otherwise
     __forceinline void AllocateNewContainerArray(std::uint32_t a_count)
     {
         if (a_count != 0 && !containerObjects) {
@@ -96,7 +96,7 @@ public:
     }
 
     // Reads one record of a container: the number of its items, one item, or the owner data of the item read last.
-    // hot path: runs for every item record in the data files; the engine inlines it in the loaders of containers and recipes
+    // hot path: runs for every item record while the data files load; forced, because a function of this size stays a call otherwise
     __forceinline void LoadContainerChunk(TESFile* a_file)
     {
         AutoMemContext context(kContainerMemoryContext);
