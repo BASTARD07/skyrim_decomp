@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkModifier_b0db30: EXE_RTTI STANDIN; hkbFootIkModifier as far as these functions need it; the merged classes of that name stand on other headers
 // hkbRaycastInterface, unk00, AlignToGround, FindGroundNormal, a_context, a_raycast, a_output, a_share, a_worldFromModel, a_normal, direction, worldFromModel, modelUp, up, turn, rotation: GUESS(low)
-// hkQuaternion, vec: from bshavok/hkQuaternion_ad7100.h; hkVector4, quad: from bshavok/hkpCdBody_b3fce0.h; labelled there
+// hkQuaternion, vec, hkVector4, quad: from bshavok/hkQuaternion_ad7100.h and bshavok/hkpCdBody_b3fce0.h, labelled there
 // alignWithGroundRotation: GUESS(low); the merged bshavok/hkbFootIkModifier_b0ad40.h has a rotation of this name at the same offset
 // character, data, g_vector19ba670, hkQsTransform, hkbContext, hkbGeneratorOutput, kWorldFromModel, modelUpMS, setup: from bshavok/hkbContext_ad4a90.h, labelled there
 // AngleOf, GetAxis, IsNear3, Normalize3, Rotate, SetProduct, SetShortestRotation: from bshavok/FreeFunction_3fa250.h, labelled there
