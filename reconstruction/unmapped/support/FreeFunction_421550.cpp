@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community headers; the pinned image listing and data).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x421550 Function421550
 // CI hash: 0x421550 ?Function421550@@YAHH@Z
 // Adapted bodies: none
-// total, bump, amount, i: GUESS(low)
+// total, step, term, i: GUESS(low)
 #include "FreeFunction_421550.h"
 
-// Sums the amounts of all level ups before the given level; each one is the setting
-// iXPBumpBase larger than the one before, starting from iXPBase.
-std::int32_t Function421550(std::int32_t a_level)
+// Sums an arithmetic progression of (a_count - 1) terms starting at g_baseSetting_421550
+// and increasing by g_stepSetting_421550 on each step, returning 0 when a_count <= 1.
+std::int32_t Function421550(std::int32_t a_count)
 {
-    if (!HasLevelUps(a_level)) {
+    if (!HasSteps_421550(a_count)) {
         return 0;
     }
-    std::int32_t total = iXPBase.GetSInt();
-    const std::int32_t bump = iXPBumpBase.GetSInt();
-    std::int32_t amount = total;
-    for (std::int32_t i = 1; i < a_level - 1; ++i) {
-        amount += bump;
-        total += amount;
+    std::int32_t       total = g_baseSetting_421550.GetSInt();
+    const std::int32_t step = g_stepSetting_421550.GetSInt();
+    std::int32_t       term = total;
+    for (std::int32_t i = 1; i < a_count - 1; ++i) {
+        term += step;
+        total += term;
     }
     return total;
 }

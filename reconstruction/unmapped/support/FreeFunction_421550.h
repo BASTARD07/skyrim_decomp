@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community headers; the pinned image listing and data).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Setting::GetSInt, i, f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// iXPBase, iXPBumpBase: OBSERVED
-// Function421550, HasLevelUps, SettingValue, settingValue, settingName, a_level: GUESS(low)
+// Function421550, HasSteps_421550, SettingValue, settingValue, settingName, g_baseSetting_421550, g_stepSetting_421550, a_count: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-// A game setting: a scalar value union and its name, behind a virtual table.
+// A setting entry storing a scalar value union and a name pointer behind a virtual table.
 class Setting
 {
 public:
@@ -30,13 +29,13 @@ public:
 };
 static_assert(sizeof(Setting) == 0x18, "Setting is 0x18 bytes");
 
-extern Setting iXPBase;      // the amount the first level up adds
-extern Setting iXPBumpBase;  // how much each further level up adds on top of the one before
+extern Setting g_baseSetting_421550;  // base term of the arithmetic progression
+extern Setting g_stepSetting_421550;  // increment added to each successive term
 
-// Only levels above the first have an amount to accumulate.
-inline bool HasLevelUps(std::int32_t a_level)
+// Returns whether a_count has at least one progression term to sum.
+inline bool HasSteps_421550(std::int32_t a_count)
 {
-    return a_level > 1;
+    return a_count > 1;
 }
 
-std::int32_t Function421550(std::int32_t a_level);  // compared: 0x421550
+std::int32_t Function421550(std::int32_t a_count);  // compared: 0x421550
