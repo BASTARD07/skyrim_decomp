@@ -1,11 +1,12 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through hkMotionState_b4f6a0.h; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// hkSweptTransform, hkTransform, hkVector4: declared and labelled in bshavok/hkMotionState_b4f6a0.h and bshavok/hkpCdBody_b3fce0.h
-// SimdReal, VectorLength: declared and labelled in bshavok/VectorLength.h
-// SampleTransform_c02580: named like the declaration in bshavok/FreeFunction_c9c590.h, GUESS(low)
+// hkSweptTransform: declared and labelled in bshavok/hkMotionState_b4f6a0.h
+// hkVector4, quad, hkTransform, translation, RotateDirection: declared and labelled in bshavok/hkpCdBody_b3fce0.h
+// SimdReal, Broadcast, GetReal, VectorLength, Dot4: declared and labelled in bshavok/VectorLength.h
+// SampleTransform_c02580: GUESS(low); bshavok/FreeFunction_c9c590.h declares its callee under this name
 // SampleTransformRough_c02200, SampleTransform_c023c0, SetRotation, Interpolate, Subtract, InverseLengthOfSum, SetHalfway, MoveToOrigin, g_vectorOne: GUESS(low)
-// a_out, a_from, a_to, a_fraction, fraction, a_sum, lengthSquared, guess, a_first, a_second, inverse, a_transform, a_rotation, a_localCenter, offset, a_vector, a_other, a_swept, a_time, a_offset: GUESS(low)
+// a_out, a_from, a_to, a_fraction, fraction, a_sum, lengthSquared, guess, a_first, a_second, inverse, a_transform, a_rotation, a_localCenter, offset, a_vector, a_other, a_swept, a_time, a_offset, from, to, rotation: GUESS(low)
 #pragma once
 
 #include "bshavok/VectorLength.h"

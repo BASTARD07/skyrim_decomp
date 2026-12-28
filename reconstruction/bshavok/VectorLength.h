@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // hkVector4, quad: declared and labelled in bshavok/hkpCdBody_b3fce0.h
 // SimdReal, value, Broadcast, GetReal, InverseRoot, VectorLength, Dot3, Dot4, Scale, Normalize3, Normalize4, a_number, a_value, a_first, a_second, a_vector, a_factor: GUESS(low)
+// number, isZero, guess, three, half, better, inverse, product, pairs, yx, sum: GUESS(low)
 #pragma once
 
 #include <cstddef>

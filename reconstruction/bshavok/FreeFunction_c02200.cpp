@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names through hkMotionState_b4f6a0.h; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
@@ -6,7 +6,7 @@
 // 0xc023c0 SampleTransform_c023c0
 // 0xc02580 SampleTransform_c02580
 // Adapted bodies: none
-#include "bshavok/SweptTransformSampling.h"
+#include "FreeFunction_c02200.h"
 
 // Mixes both rotations lane by lane and scales the result, which is quick but turns faster in the middle of the step.
 void SampleTransformRough_c02200(const hkSweptTransform& a_swept, float a_time, hkTransform& a_out)
