@@ -6,7 +6,7 @@
 // ScriptParamInfo, ScriptFunctionInfo, g_scriptFunctions, a_paramIndex: GUESS(low)
 // ScriptFunctionInfo::needsReference, ScriptFunctionInfo::condition, ConditionFunction, a_subject, a_param0, a_param1, a_value: GUESS(low)
 // TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24); declared only
-// ScriptParamInfo::name, paramType, optional, numParams, params, functionIndex, pad00, pad21, pad24, pad30, pad48: GUESS(low)
+// ScriptParamInfo::name, paramType, optional, numParams, params, functionIndex, pad00, unk21, pad24, pad30, unk48: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -27,13 +27,13 @@ struct ScriptFunctionInfo
 {
     std::uint8_t pad00[0x20];
     bool needsReference;  // 20
-    std::uint8_t pad21;
+    std::uint8_t unk21;
     std::uint16_t numParams;
     std::uint32_t pad24;
     ScriptParamInfo* params;
     std::uint8_t pad30[0x10];
     ConditionFunction* condition;  // 40; null for a function that is no condition
-    std::uint64_t pad48;
+    std::uint64_t unk48;
 };
 
 extern ScriptFunctionInfo g_scriptFunctions[];

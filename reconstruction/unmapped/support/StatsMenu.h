@@ -4,7 +4,7 @@
 // StatsMenu, StatsMenu::sub_1408C2990: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_value, PlayerSkills, PlayerCharacter, PlayerCharacter::GetActorBase, PlayerCharacter::skills, StatsMenu::uiMovie, StatsMenu::skillTrees, StatsMenu::selectedTree, StatsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StatsTreeList, StatsTreeList::_data, StatsTreeList::_capacity, StatsTreeList::_size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout of the community BSTArray
-// StatsTreeList::_pad0C, StatsTreeList::_pad14: GUESS(low)
+// StatsTreeList::unk0C, StatsTreeList::unk14: GUESS(low)
 // StatsMenu::Function97da30, StatsMenu::Function97a2e0, StatsMenu::Function97e710, StatsMenu::Function9794f0, StatsMenu::unk08, StatsMenu::unk18, StatsMenu::unk68, StatsMenu::cardType, StatsMenu::unk1BC, StatsMenu::unk1C4, StatsMenu::selected, SkillTreeNodePtr, SkillTreeLookup, a_result, a_selected: GUESS(low)
 // PlayerCharacter::unk260, PlayerCharacter::GetSkills, PlayerCharacter::GetUndamagedActorValue, g_player3230778: GUESS(low)
 // Adapted bodies: none
@@ -53,9 +53,9 @@ struct StatsTreeList
 {
     std::uint32_t* _data;      // 00
     std::uint32_t  _capacity;  // 08
-    std::uint32_t  _pad0C;     // 0C
+    std::uint32_t  unk0C;      // 0C
     std::uint32_t  _size;      // 10
-    std::uint32_t  _pad14;     // 14
+    std::uint32_t  unk14;      // 14
 };
 static_assert(sizeof(StatsTreeList) == 0x18, "StatsTreeList size");
 

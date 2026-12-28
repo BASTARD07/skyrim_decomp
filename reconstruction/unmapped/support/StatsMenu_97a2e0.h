@@ -36,6 +36,19 @@
 #include "../../skyrim_shared/forms/BGSSkillPerkTreeNode.h"
 #include "../../skyrim_shared/perks/BGSPerk.h"
 
+// Whether the menu shows the trees of the two beast forms instead of the skills.
+extern bool g_flag3258650;
+// The text that precedes the description of the next rank.
+extern const char* g_text20aebb8;
+// Texts of the game: the two movie functions, the formats and the tags around the requirements.
+extern const char kText_1980580[];
+extern const char kText_1980680[];
+extern const char kText_1817260[];
+extern const char kText_1980598[];
+extern const char kText_19783a0[];
+extern const char kText_19805e0[];
+extern const char kText_1980630[];
+
 class GFxMovieView
 {
 public:
