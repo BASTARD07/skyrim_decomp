@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and CrashLogger PDB names through the included headers, labelled there; the pinned image listing).
+// Source exposure: mixed (community headers and CrashLogger PDB names through GHashSetBase.h and the other included headers, labelled there; the pinned image listing).
 // Code origin: explicit instantiation of the templates in GHashSetBase_e5aca0.h, which are adapted from the community header cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe5aca0 GHashSetBase::Assign, CountedSet_e5aca0

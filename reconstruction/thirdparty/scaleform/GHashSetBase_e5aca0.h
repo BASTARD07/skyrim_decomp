@@ -1,10 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names through the included headers).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names through GHashSetBase.h and the other included headers).
 // Code origin: adapted from the community header cited below and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GHashSetBase_e5aca0: STANDIN GUESS(low); the community GHashSetBase with an address suffix, because the merged GHashSetBase.h leaves the members below out
 // Assign, IsEmpty, GetSize, SetCapacity, const_iterator, iterator, IsEnd, hash, index, a_memAddr, a_src, a_newSize, newRawSize, a_hash, a_index, a_it: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEntry: from GHashSetBase.h, here for a constant set
-// BaseType, C, HashF, Allocator, Entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); first, it: GUESS(low)
+// begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetEntry: from GHashSetBase.h, labelled there; here for a constant set
+// BaseType, C, HashF, Allocator, Entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// first, it: GUESS(low)
 // CountedSet_e5aca0, StringSet_e5aca0: STANDIN GUESS(low); the game's own names for these types are not known
 // GHashSetBase, GHashsetCachedEntry, SetRawCapacity, Add, Clear, table, entryCount, sizeMask, SPInt: from GHashSetBase.h, labelled there
 // HashTypes_dec410, HashTypes_e573a0, Table, Container, ValueType, NodeHashF, AutoHashAllocator, value, UPInt: from the included headers, labelled there

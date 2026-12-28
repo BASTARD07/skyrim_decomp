@@ -3,19 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x15a0350 FutBinaryFileC::OpenForUpdate
 // CI hash: 0x15a0350 ?OpenForUpdate@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-// Labels: FutBinaryFileC_15a0260.h; kUpdateMode, kFirstVersion, mark, comparable: GUESS(low)
+// Labels: FutBinaryFileC_15a0350.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14292e150.cpp:1 (CC0-1.0)
 // Adapted bodies: OpenForUpdate, from src/f4global/f4g_14292e150.cpp of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-#include "FutBinaryFileC_15a0260.h"
+#include "FutBinaryFileC_15a0350.h"
 
 #include <vector>
-
-// The mode the file is opened with: reading and writing, the file must exist.
-extern const char kUpdateMode[];
-
-// The version digit that the mark gets when a file is opened for an update.
-constexpr char kFirstVersion = '0';
 
 // Closes the file that is open, opens the one at the path and checks its format mark, whatever its version digit is.
 bool FutBinaryFileC::OpenForUpdate(const std::string& a_path)
