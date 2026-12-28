@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; declarations of the included headers, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of the included headers Operation14868d0.h and ReplyForwarder147cf00.h, labelled there).
 // Code origin: operator() is adapted from the merged ReplyForwarder147cf00 and Fail from the merged Operation14868d0, both checked against the pinned image listing; the rest is written from it.
 // SPDX-License-Identifier: CC0-1.0
 // ReplyForwarder1478ca0, ReplyOperation1478ca0: GUESS(low) STANDIN; the owners have no run-time type information
 // operator(), Unk_00 to Unk_04, SetStatus, Fail, status, unk10, callback, response, unk1C0, isDone, operation, queues, a_params, a_result, a_text, text, params, result: GUESS(low)
-// ReplyParams147cf00, ReplyCallback147cf00, ReplyQueues147cf00: from ReplyForwarder147cf00.h, labelled there
+// ReplyParams147cf00, ReplyCallback147cf00, ReplyQueues147cf00, Get, Push, requestId: from ReplyForwarder147cf00.h, labelled there
 // Response14868d0, errorText: from Operation14868d0.h, labelled there; Text1486650: from Operation1486650.h, labelled there; bnet::UniquePtr: from UniquePtr.h, labelled there
 // Adapted bodies: ReplyOperation1478ca0::Fail, from Operation14868d0::Fail in unmapped/support/Operation14868d0.cpp (this project, CC0-1.0)
 #pragma once

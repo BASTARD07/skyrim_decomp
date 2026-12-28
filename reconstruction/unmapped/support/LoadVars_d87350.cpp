@@ -6,6 +6,7 @@
 // 0xd87900 LoadVarsConstructor_d87900::CreateObject
 // CI hash: 0xd87900 ?CreateObject@LoadVarsConstructor_d87900@@QEAAPEAVGASObject@@PEAVGASEnvironment@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// context: GUESS(low)
 // Adapted bodies: none
 #include "LoadVars_d87350.h"
 
@@ -25,7 +26,7 @@ LoadVars_d87350::LoadVars_d87350(GASEnvironment* a_env) :
     SetMember(context, context->CreateConstString(g_secondKey_d87350, 6), GASValue(), MemberValue::kNotEnumerable);
 }
 
-// Makes a LoadVars object on the heap of the environment's global context.
+// Makes a LoadVars object on the heap of the environment's global context; null when the heap has no room.
 GASObject* LoadVarsConstructor_d87900::CreateObject(GASEnvironment* a_env)
 {
     return new (a_env->stringContext.globalContext->heap) LoadVars_d87350(a_env);

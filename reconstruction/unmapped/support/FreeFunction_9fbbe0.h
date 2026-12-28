@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: the declarations are written from the pinned image listing; the bodies in the .cpp are adapted from the merged Function9fc270.
+// Source exposure: binary-analysis (the pinned image listing, also through the included unmapped/support/FreeFunction_9fc270.h).
+// Code origin: the declarations are written from the pinned image listing.
 // Function9fbbe0, Functiona138e0, Dispatch_9af400, g_errMsg1992db0, a_vm, a_stackID, a_obj, a_form, a_str, a_mgr, a_payload, a_handle: GUESS(low)
 // VM_9fc270, Policy_9fc270, Form_9fc270, FixedStr_9fc270, Payload_9fc270, Mgr_9fc270, g_mgr3258ee8, formID14, getHandle20, getPolicy168, trace10, vtable00: from FreeFunction_9fc270.h, labelled there
 // Adapted bodies: none in this file

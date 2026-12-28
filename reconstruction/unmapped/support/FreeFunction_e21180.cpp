@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and declarations via the included project headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the merged FreeFunction_e21390 (unmapped/support/FreeFunction_e21390.cpp), checked against the pinned image listing.
+// kTransform, kCachedResult, kValidBounds, box, hit, ref, reader: GUESS(low); as in FreeFunction_e21390
 // Adapted bodies: FreeFunction_e21180, from FreeFunction_e21390 in unmapped/support/FreeFunction_e21390.cpp (this project)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe21180 FreeFunction_e21180

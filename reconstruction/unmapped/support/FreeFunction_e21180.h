@@ -1,11 +1,11 @@
-// Source exposure: mixed (pinned image listing and declarations via the included project headers).
+// Source exposure: mixed (the pinned image listing; declarations of the included headers unmapped/support/FreeFunction_e21390.h and thirdparty/scaleform/FreeFunction_e21f10.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: the declaration is written from the pinned image listing; the body in the .cpp is adapted from the merged FreeFunction_e21390.
+// Code origin: the declaration is written from the pinned image listing.
 // Adapted bodies: none in this file
 // FreeFunction_e21180: GUESS(low) STANDIN; the same test as FreeFunction_e21390, for a shape that keeps its paths in a list
 // precise, character, point, shape, box, hit, ref, reader: GUESS(low); as in FreeFunction_e21390
 // GPointF: from GRectF.h, labelled there
-// HitShapeBase, HitCharacter, HitTransform, HitBounds, TransformRef, Contains, GetBounds, GetTransform, Matches, Remember, Transform, Update, bounds, flags: from FreeFunction_e21390.h, labelled there
+// HitShapeBase, HitCharacter, HitTransform, HitBounds, TransformRef, Contains, GetBounds, GetTransform, Matches, Remember, Transform, Update, bounds, flags, value, x, y: from FreeFunction_e21390.h, labelled there
 // ShapeDatae21f10, PathReadere21f10, TestPaths: from FreeFunction_e21f10.h, labelled there
 #pragma once
 
