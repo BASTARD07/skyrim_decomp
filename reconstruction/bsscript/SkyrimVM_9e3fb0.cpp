@@ -1,0 +1,75 @@
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; the sources of the included headers).
+// Code origin: original reconstruction from the pinned image listing; names are labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x9e3fb0 SkyrimVM::Function9e3fb0
+// Adapted bodies: none
+// kScriptMemoryContext: GUESS(low); as in the merged SkyrimVM_9e4760.cpp
+#include "SkyrimVM_9e4760.h"
+
+// Forgets everything the scripts have queued and registered, each list under its lock,
+// then lets the other parts of the script machine drop what they hold.
+void SkyrimVM::Function9e3fb0()
+{
+    constexpr std::uint32_t kScriptMemoryContext = 20;
+    AutoMemContext context(kScriptMemoryContext);
+
+    {
+        BSSpinLockGuard guard(queuedWaitEventLock);
+        queuedWaitCalls.Clear(true);
+        queuedWaitMenuModeCalls.Clear(true);
+        queuedWaitGameCalls.Clear(true);
+    }
+    {
+        BSSpinLockGuard guard(queuedOnUpdateEventLock);
+        queuedOnUpdateEvents.Clear(true);
+        queuedOnUpdateGameEvents.Clear(true);
+    }
+    {
+        BSSpinLockGuard guard(queuedLOSEventCheckLock);
+        queuedLOSEventChecks.Clear();
+    }
+    {
+        BSSpinLockGuard guard(registeredSleepEventsLock);
+        registeredSleepEvents.ClearEachImpl(DestroyKey14fa20, false);
+    }
+    {
+        BSSpinLockGuard guard(registeredStatsEventsLock);
+        registeredStatsEvents.ClearEachImpl(DestroyKey14fa20, false);
+    }
+
+    // The calls that wait for the main thread are taken out of their queues and never made.
+    DelayFunctorPtr functor;
+    {
+        BSSpinLockGuard guard(renderSafeQueueLock);
+        while (renderSafeQueueToReadFrom->Pop(functor)) {
+        }
+        while (renderSafeQueueToWriteTo->Pop(functor)) {
+        }
+    }
+    {
+        BSSpinLockGuard guard(postRenderQueueLock);
+        while (postRenderQueueToReadFrom->Pop(functor)) {
+        }
+        while (postRenderQueueToWriteTo->Pop(functor)) {
+        }
+    }
+    {
+        BSSpinLockGuard guard(userLogMapLock);
+        userLogMap.ClearEachImpl(DeleteUserLog(), false);
+    }
+    {
+        BSSpinLockGuard guard(InventoryEventFilterMapLock);
+        InventoryEventFilterMap.ClearEachImpl(DestroyInventoryFilter, false);
+    }
+
+    g_savedHandles->Function9afba0();
+    g_savedSectionB->Function9c2120();
+    g_savedSectionC->Function9c7bc0();
+    g_savedSectionD->Function9cd910();
+    objectBindPolicy.Function9bc510();
+    profiler.Function9c3260();
+    Functiona329a0();
+    saveLoadInterface->DropAllRunningData();
+    handlePolicy.Function9ba710();
+}

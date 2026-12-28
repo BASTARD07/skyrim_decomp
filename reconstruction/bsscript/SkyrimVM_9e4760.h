@@ -8,6 +8,12 @@
 // BSSpinLockGuard::lock: GUESS(low)
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, renderSafeQueueLock, postRenderQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents, registeredSleepEventsLock, registeredSleepEvents, registeredStatsEventsLock, registeredStatsEvents, handlePolicy, objectBindPolicy, profiler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WaitCall, timeToSendEvent, stackID, vm, UpdateDataEvent, updateType, updateTime, LOSDataEvent, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, InventoryEventFilterLists, itemsForFiltering, itemListsForFiltering, IVirtualMachine, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SaveLoadInterface::DropAllRunningData, HandlePolicy, ObjectBindPolicy, Profiler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ScriptMap, ReleaseEntries, ClearEachImpl, Entry, key, value, next, sentinel, entries, lastFree, storage, left, a_visit, a_release, FormIDSet, table, DeleteUserLog, DestroyInventoryFilter, DestroyLOSCheck: GUESS(low); the table follows the merged BSTScatterTableBase_9bb380.h
+// SkyrimVM::Function9e3fb0 and the functions named by their address, unk*: GUESS(low)
+// From the included headers, labelled there: BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_3c39c0.h); MemoryManager (bscore/MemoryManager.h); BSFixedString (bscore/BSFixedString.h); KeyTable, Key14fa20, Key29c8f0 (bscore/KeyTable_14fa20.h); BSTSmartPointer, BSTMessageQueue, DelayFunctorPtr (BSTCommonLLMessageQueue_9ec440.h)
 // SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
 #pragma once
 
@@ -16,7 +22,11 @@
 #include <cstring>
 #include <intrin.h>
 
+#include "../bscore/BSFixedString.h"
 #include "../bscore/BSStorageWord.h"
+#include "../bscore/BSTArray_3c39c0.h"
+#include "../bscore/KeyTable_14fa20.h"
+#include "BSTCommonLLMessageQueue_9ec440.h"
 
 // noexcept: non-throwing operation matching the target signature
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() noexcept;
@@ -148,6 +158,12 @@ class SaveLoadInterface
 public:
     virtual ~SaveLoadInterface(); // 00
     virtual bool Save(BSStorage* a_storage, SaveFileHandleReaderWriter* a_handles, bool a_measureOnly) = 0; // 01
+    virtual void Slot02(); // 02
+    virtual void Slot03(); // 03
+    virtual void Slot04(); // 04
+    virtual void Slot05(); // 05
+    virtual void Slot06(); // 06
+    virtual void DropAllRunningData() = 0; // 07
 };
 
 struct ScriptLogger
@@ -155,7 +171,173 @@ struct ScriptLogger
     void PostMessage(const char* a_text, int a_severity);
 };
 
-struct DeferredQueue;
+// The calls that wait for the main thread.
+using DeferredQueue = BSTMessageQueue<DelayFunctorPtr>;
+
+namespace BSScript
+{
+    // The script machine behind the game's one. Partial view: its destructor and the count of its owners.
+    class IVirtualMachine
+    {
+    public:
+        virtual ~IVirtualMachine();  // 00
+
+        long refCount;  // 08
+    };
+}
+
+namespace SkyrimScript
+{
+    // The log of a script. Partial view: its destructor.
+    class Logger
+    {
+    public:
+        virtual ~Logger();  // 00
+    };
+
+    // Which script objects are held by a handle. Partial view.
+    struct HandlePolicy
+    {
+        void Function9ba710();  // callee at 0x9ba710
+
+        std::uint64_t unk00;  // 00
+    };
+
+    // What waits to be bound to a script object. Partial view.
+    struct ObjectBindPolicy
+    {
+        void Function9bc510();  // callee at 0x9bc510
+
+        std::uint64_t unk00;  // 00
+    };
+
+    // Measures the scripts. Partial view.
+    struct Profiler
+    {
+        void Function9c3260();  // callee at 0x9c3260
+
+        std::uint64_t unk00;  // 00
+    };
+}
+
+// A script call that waits for its time and holds the machine it goes back to.
+struct WaitCall
+{
+    std::uint32_t timeToSendEvent;                  // 00
+    std::uint32_t stackID;                          // 04
+    BSTSmartPointer<BSScript::IVirtualMachine> vm;  // 08
+};
+static_assert(sizeof(WaitCall) == 0x10, "WaitCall size");
+
+// A script that asked to be called again after a time.
+struct UpdateDataEvent
+{
+    long          refCount;         // 00
+    bool          updateType;       // 04
+    std::uint32_t timeToSendEvent;  // 08
+    std::uint32_t updateTime;       // 0C
+    VMHandle      handle;           // 10
+};
+static_assert(sizeof(UpdateDataEvent) == 0x18, "UpdateDataEvent size");
+
+// A script that asked whether one object sees another.
+struct LOSDataEvent
+{
+    long          refCount;            // 00
+    VMHandle      handle;              // 08
+    std::uint32_t akViewerFormID;      // 10
+    std::uint32_t akTargetFormID;      // 14
+    std::uint32_t losEventType;        // 18
+    std::uint32_t lastLOSCheckResult;  // 1C
+};
+static_assert(sizeof(LOSDataEvent) == 0x20, "LOSDataEvent size");
+
+// A set of form ids that frees its table at the end of its life.
+struct FormIDSet
+{
+    ~FormIDSet() { table.KillTable(); }
+
+    std::uint64_t        unk00;  // 00
+    KeyTable<Key29c8f0>  table;  // 08
+};
+static_assert(sizeof(FormIDSet) == 0x30, "FormIDSet size");
+
+// The items a script wants to hear about.
+struct InventoryEventFilterLists
+{
+    long      refCount;               // 00
+    FormIDSet itemsForFiltering;      // 08
+    FormIDSet itemListsForFiltering;  // 38
+};
+static_assert(sizeof(InventoryEventFilterLists) == 0x68, "InventoryEventFilterLists size");
+
+// The table behind the maps of the script machine. An entry is in use while its next is set.
+// It is the table of the merged BSTScatterTable_7c8140.h, which cannot stand beside bscore/KeyTable_14fa20.h: each of them brings its own MemoryManager.
+template <class Key, class Value>
+struct ScriptMap
+{
+    struct Entry
+    {
+        Key    key;    // 00
+        Value  value;  // 08
+        Entry* next;   // 10
+    };
+
+    // Gives the storage back to where it came from.
+    void ReleaseEntries()
+    {
+        Entry* const storage = entries;
+        MemoryManager::Instance().Deallocate(storage, false);
+    }
+
+    // Shows every entry in use to a_visit and destroys it; a_release gives the storage back too.
+    template <class Visitor>
+    void ClearEachImpl(const Visitor& a_visit, bool a_release)
+    {
+        Entry* entry = entries;
+        if (entry) {
+            std::uint32_t left = capacity;
+            while (left--) {
+                if (entry->next) {
+                    a_visit(entry->key, entry->value);
+                    entry->next = nullptr;
+                    entry->~Entry();
+                }
+                ++entry;
+            }
+            if (a_release) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = nullptr;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+
+    std::uint32_t unk00;      // 00
+    std::uint32_t capacity;   // 04
+    std::uint32_t freeCount;  // 08
+    std::uint32_t lastFree;   // 0C
+    Entry*        sentinel;   // 10
+    std::uint64_t unk18;      // 18
+    Entry*        entries;    // 20
+};
+
+// Ends a user log; the map owns it.
+struct DeleteUserLog
+{
+    void operator()(const BSFixedString&, SkyrimScript::Logger* a_log) const { delete a_log; }
+};
+
+// Nothing to do for a filter besides what its owners do.
+void DestroyInventoryFilter(const VMHandle& a_handle, const BSTSmartPointer<InventoryEventFilterLists>& a_lists) noexcept;  // callee at 0x9f1930
+
 struct SaveMapState
 {
     bool saved;
@@ -169,38 +351,63 @@ struct SaveHandleState
     SaveFileHandleReaderWriter* handles;
 };
 
-struct UserLogMap
+struct UserLogMap : public ScriptMap<BSFixedString, SkyrimScript::Logger*>
 {
     void SaveEntries(SaveMapState& a_state);
     std::uint32_t Size() const noexcept { return capacity - freeCount; }
-    std::uint32_t unk00;     // 00
-    std::uint32_t capacity;  // 04
-    std::uint32_t freeCount; // 08
 };
+static_assert(sizeof(UserLogMap) == 0x28, "UserLogMap size");
 
-struct InventoryFilterMap
+struct InventoryFilterMap : public ScriptMap<VMHandle, BSTSmartPointer<InventoryEventFilterLists>>
 {
     void SaveEntries(SaveHandleState& a_state);
-    std::uint32_t unk00;     // 00
-    std::uint32_t capacity;  // 04
-    std::uint32_t freeCount; // 08
 };
+static_assert(sizeof(InventoryFilterMap) == 0x28, "InventoryFilterMap size");
 
-struct LOSCheckArray
+// The merged SaveGame reads the number of checks as count, so this is not a BSTArray.
+struct LOSCheckArray : public BSTArrayHeapAllocator
 {
     void SaveEntries(SaveHandleState& a_state);
-    std::uint8_t unk00[0x10]; // 00
+
+    // Destroys the checks and frees the block.
+    void Clear()
+    {
+        if (_data) {
+            auto* const         checks = static_cast<BSTSmartPointer<LOSDataEvent>*>(_data);
+            const std::uint32_t number = count;
+            for (std::uint32_t i = 0; i < number; ++i) {
+                checks[i].~BSTSmartPointer();
+            }
+            Deallocate();
+            count = 0;
+        }
+    }
+
     std::uint32_t count;     // 10
 };
+static_assert(sizeof(LOSCheckArray) == 0x18, "LOSCheckArray size");
 
 struct SavedHandleSection
 {
     bool Save(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);
+    void Function9afba0(); // callee at 0x9afba0
 };
 
-struct SavedSectionB { bool Save(BSStorage* a_storage); };
-struct SavedSectionC { bool Save(BSStorage* a_storage); };
-struct SavedSectionD { bool Save(BSStorage* a_storage); };
+struct SavedSectionB
+{
+    bool Save(BSStorage* a_storage);
+    void Function9c2120(); // callee at 0x9c2120
+};
+struct SavedSectionC
+{
+    bool Save(BSStorage* a_storage);
+    void Function9c7bc0(); // callee at 0x9c7bc0
+};
+struct SavedSectionD
+{
+    bool Save(BSStorage* a_storage);
+    void Function9cd910(); // callee at 0x9cd910
+};
 
 extern SavedHandleSection* g_savedHandles;
 extern SavedSectionB* g_savedSectionB;
@@ -209,11 +416,13 @@ extern SavedSectionD* g_savedSectionD;
 
 int SaveVersion(BSStorage* a_storage, unsigned int a_version);
 bool SaveAdditionalState(BSStorage* a_storage);
+void Functiona329a0(); // callee at 0xa329a0
 
 class SkyrimVM
 {
 public:
     bool SaveGame(BSStorage* a_storage, bool a_measureOnly);
+    void Function9e3fb0(); // compared: 0x9e3fb0
 
 private:
     bool SaveScheduledEvents(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);
@@ -225,10 +434,31 @@ private:
     SaveLoadInterface* saveLoadInterface; // 218
     std::uint8_t unk220[0x68];             // 220
     ScriptLogger logger;                 // 288
-    std::uint8_t unk289[0x477];            // 289
+    std::uint8_t unk289[0xAF];             // 289
+    SkyrimScript::HandlePolicy handlePolicy; // 338
+    std::uint8_t unk340[0x68];             // 340
+    SkyrimScript::ObjectBindPolicy objectBindPolicy; // 3A8
+    std::uint8_t unk3B0[0x1F0];            // 3B0
+    SkyrimScript::Profiler profiler;      // 5A0
+    std::uint8_t unk5A8[0x104];            // 5A8
+    BSSpinLock queuedWaitEventLock;       // 6AC
+    BSTArray<WaitCall> queuedWaitCalls;   // 6B8
+    BSTArray<WaitCall> queuedWaitMenuModeCalls; // 6D0
+    BSTArray<WaitCall> queuedWaitGameCalls; // 6E8
     BSSpinLock queuedLOSEventCheckLock;   // 700
     LOSCheckArray queuedLOSEventChecks;   // 708
-    std::uint8_t unk71C[0x81BC];           // 71C
+    std::uint32_t unk720;                  // 720
+    BSSpinLock queuedOnUpdateEventLock;   // 724
+    BSTArray<BSTSmartPointer<UpdateDataEvent>> queuedOnUpdateEvents; // 730
+    BSTArray<BSTSmartPointer<UpdateDataEvent>> queuedOnUpdateGameEvents; // 748
+    std::uint32_t unk760;                  // 760
+    BSSpinLock registeredSleepEventsLock; // 764
+    std::uint64_t unk770;                  // 770
+    KeyTable<Key14fa20> registeredSleepEvents; // 778
+    BSSpinLock registeredStatsEventsLock; // 7A0
+    std::uint64_t unk7A8;                  // 7A8
+    KeyTable<Key14fa20> registeredStatsEvents; // 7B0
+    std::uint8_t unk7D8[0x8100];           // 7D8
     BSSpinLock renderSafeQueueLock;       // 88D8
     DeferredQueue* renderSafeQueueToReadFrom;  // 88E0
     DeferredQueue* renderSafeQueueToWriteTo;   // 88E8
@@ -238,8 +468,9 @@ private:
     BSSpinLock userLogMapLock;            // 8908
     std::uint8_t unk8910[8];               // 8910
     UserLogMap userLogMap;                // 8918
-    std::uint8_t unk8924[0x2C];            // 8924
+    std::uint8_t unk8940[0x10];            // 8940
     BSSpinLock InventoryEventFilterMapLock; // 8950
     std::uint8_t unk8958[8];                // 8958
     InventoryFilterMap InventoryEventFilterMap; // 8960
 };
+static_assert(sizeof(SkyrimVM) == 0x8988, "SkyrimVM size");
