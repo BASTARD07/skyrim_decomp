@@ -23,6 +23,7 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // volatile: changed only through the interlocked intrinsics, as NiRefObject::_refCount in CommonLibSSE-NG
     volatile long _refCount;  // 08
     std::uint32_t unk0C;      // 0C
 };
