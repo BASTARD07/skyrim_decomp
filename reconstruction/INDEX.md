@@ -56938,6 +56938,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_9c1ba0` | `Function9c1ba0` (GUESS) | `sse-steam-1-7-104` / `0x9c1ba0` / 139 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9c1ba0.json` | matched | full | - |
 | `bsscript/PathingCallbackMgr_9c1c40` | `Function9c1c40` (GUESS) | `sse-steam-1-7-104` / `0x9c1c40` / 123 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9c1c40.json` | matched | full | - |
 | `bsscript/PathingCallbackMgr_9c1cd0` | `Function9c1cd0` (GUESS) | `sse-steam-1-7-104` / `0x9c1cd0` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9c1cd0.json` | matched | full | - |
+| `unmapped/support/CallbackMgr9c1e60` | `Function9c1e60` (GUESS) | `sse-steam-1-7-104` / `0x9c1e60` / 262 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9c1e60.json` | matched | full | - |
 | `bsscript/PathingCallbackMgr_9c2260` | `Function9c2260` (GUESS) | `sse-steam-1-7-104` / `0x9c2260` / 662 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9c2260.json` | matched | full | - |
 | `unmapped/support/CallbackTable_9c2720` | `Function9c2720` (GUESS) | `sse-steam-1-7-104` / `0x9c2720` / 227 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9c2720.json` | matched | full | - |
 | `unmapped/support/ScatterTableTraits_9c2810` | `Function9c2810` (GUESS) | `sse-steam-1-7-104` / `0x9c2810` / 492 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9c2810.json` | matched | full | - |
@@ -57049,6 +57050,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/Func009cc220_9cd280` | `Function9cd280` (GUESS) | `sse-steam-1-7-104` / `0x9cd280` / 62 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9cd280.json` | matched | full | - |
 | `skyrim/papyrus/SoundCallbackMgr_9cd2c0` | `Function9cd2c0` (GUESS) | `sse-steam-1-7-104` / `0x9cd2c0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9cd2c0.json` | matched | full | - |
 | `skyrim/papyrus/SoundCallbackMgr_9cd310` | `Function9cd310` (GUESS) | `sse-steam-1-7-104` / `0x9cd310` / 59 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9cd310.json` | matched | full | - |
+| `unmapped/support/CallbackMgr9c1e60` | `Function9cd610` (GUESS) | `sse-steam-1-7-104` / `0x9cd610` / 262 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9cd610.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_9cdd70` | `Function9cdd70` (GUESS) | `sse-steam-1-7-104` / `0x9cdd70` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9cdd70.json` | matched | full | - |
 | `bsscript/LatentCallList_9cdd90` | `Function9cdd90` (GUESS) | `sse-steam-1-7-104` / `0x9cdd90` / 170 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9cdd90.json` | matched | full | - |
 | `unmapped/support/Obj9cde40` | `Function9cde40` (GUESS) | `sse-steam-1-7-104` / `0x9cde40` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9cde40.json` | matched | full | - |
