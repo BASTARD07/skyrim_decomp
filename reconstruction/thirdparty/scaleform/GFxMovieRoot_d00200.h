@@ -1,13 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through the included header: CrashLogger PDB names, community declarations).
+// Source exposure: mixed (the pinned image listing; sibling sources named by the origin check, not opened; through the included header: CrashLogger PDB names, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot_d00200: STANDIN GUESS(low); the class GFxMovieRoot, partial view. The merged GFxMovieRoot_d51eb0.h has another one, with a script value that cannot be created or turned into a string
 // Invoke, FindRegisteredMethod, CallMethodFormatted, timeline, returnValues, registeredMethods, unk000, unk060, unk24B0: GUESS(low); CallMethodFormatted and timeline as in GFxMovieRoot_d51eb0.h
 // RegisteredMethodd00200, Sprited00200, GetEnvironment, CallInSprite: GUESS(low) STANDIN; CallInSprite as in GFxSprite_d62fb0.h
 // ReturnValuesd00200, StringArrayd00200, ResetReturnValues, TakeReturnValue, Resize, data, size, capacity, defaultValue, strings, count, unk00: GUESS(low) STANDIN
-// a_method, a_format, a_name, a_target, a_result, a_arguments, a_sprite, a_newSize, index, newSize: GUESS(low)
+// a_method, a_format, a_name, a_target, a_result, a_arguments, a_sprite, a_newSize, index, Max, a_first, a_second: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B: GUESS(low)
 // Environmentd85f20, Stringd85f20, GASValuecf69d0: from Environmentd85f20.h and the header it includes, labelled there
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/speedtree/treeengine_ob1_variant.cpp:1728 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b00000_o2.cpp:7381 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_b_o2.cpp:543 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
@@ -15,6 +18,13 @@
 #include <cstdint>
 
 #include "Environmentd85f20.h"
+
+// The larger of two values.
+template <class T>
+inline const T& Max(const T& a_first, const T& a_second)
+{
+    return a_first < a_second ? a_second : a_first;
+}
 
 // A method that the game has registered under a name. Declared only.
 struct RegisteredMethodd00200;
@@ -95,8 +105,8 @@ public:
     {
         const std::uint32_t index = returnValues->count++;
         if (returnValues->strings.size < returnValues->count) {
-            const std::uint32_t newSize = returnValues->count;
-            returnValues->strings.Resize(newSize < 1 ? 1 : newSize);
+            // NOTE: the original keeps a lower bound of one, although the count is never zero here.
+            returnValues->strings.Resize(Max<std::uint32_t>(returnValues->count, 1));
         }
         return index;
     }

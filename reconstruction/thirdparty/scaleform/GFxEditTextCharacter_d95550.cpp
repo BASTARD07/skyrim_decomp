@@ -33,7 +33,7 @@ void GFxEditTextCharacter_d95550::NotifyChanged()
 {
     Environmentd85f20* const environment = GetEnvironment();
     std::uint32_t            argumentCount = 1;
-    if (environment->globalContext->extensions == true && controllerIndex != kNoController) {
+    if (environment->globalContext->extensions == GlobalContextd85f20::kExtensionsOn && controllerIndex != kNoController) {
         PushInteger(environment->stack, controllerIndex);
         argumentCount = 2;
     }
