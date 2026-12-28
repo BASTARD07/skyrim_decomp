@@ -1,9 +1,9 @@
 // Source exposure: mixed (image RTTI; symbol names of the 2013 map; the pinned image listing; through the included headers, CrashLogger PDB names, sibling decompilation code and sibling symbol-file names).
-// Code origin: the scan follows SynchronizedQueue<T>::LockFreeQueueInterface::ScanForDeletedNodes (reconstruction/unmapped/support/SynchronizedQueue_19e980.h); the layouts are written from the pinned image listing.
+// Code origin: the scan follows SynchronizedQueue<T>::LockFreeQueueInterface::ScanForDeletedNodes (reconstruction/unmapped/support/SynchronizedQueue_19e980.h), the exchange of a link follows TryChangeState (reconstruction/bssystem/BSQueuedResourceCollectionBase_fc8540.h); the layouts and the rest are written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_d_o2.cpp:1062 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d30000_2_f4.cpp:453 resembles NiPointer::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Adapted bodies: SynchronizedMap::MapInterface::ScanForDeletedNodes, GetMaxThreads, GetNextDelete and SetNextDelete, from reconstruction/unmapped/support/SynchronizedQueue_19e980.h.
+// Adapted bodies: SynchronizedMap::MapInterface::ScanForDeletedNodes, GetMaxThreads, GetNextDelete and SetNextDelete, from reconstruction/unmapped/support/SynchronizedQueue_19e980.h; SynchronizedMap::MapLink::CompareAndSwap, from TryChangeState of reconstruction/bssystem/BSQueuedResourceCollectionBase_fc8540.h.
 // SynchronizedMap, BSTask, NiPointer: EXE_RTTI STANDIN; the class is named SynchronizedMap<__int64, NiPointer<BSTask>> in the type information
 // ScanForDeletedNodes, GetNextDelete, SetNextDelete, GetMaxThreads: SYMBOLS(tesv-2013-map); the names the merged queue header gives the same steps
 // MapNode, MapInterface: GUESS(low) STANDIN; a node of the map and the access of one thread to it
@@ -35,7 +35,7 @@ template <class T>
 class NiPointer
 {
 public:
-    // Holds another object, or none, and gives the old one back.
+    // Holds another object, or none, and gives up the reference to the old one.
     NiPointer& operator=(T* a_object)
     {
         if (object != a_object) {
@@ -103,13 +103,12 @@ public:
             }
         }
 
-        // Replaces a link if it still equals a_old; tells whether it did.
+        // Replaces a link unless another thread was faster.
         static bool CompareAndSwap(MapLink* a_link, std::int64_t a_new, std::int64_t a_old)
         {
-            // One step for all threads: another one may change the same link.
+            // Other threads change the links of the chain at the same time.
             const bool replaced = _InterlockedCompareExchange64(&a_link->bits, a_new, a_old) == a_old;
-            // No later read may come before the exchange.
-            _mm_mfence();
+            _mm_mfence();  // full fence after the exchange
             return replaced;
         }
 
@@ -117,7 +116,7 @@ public:
 
         static constexpr std::int64_t kMark = 1;
 
-        // volatile: 0xfc5c60 loads a link again at every use, even the two links that only live on its own stack
+        // volatile: operand of _InterlockedCompareExchange64; threads change the links of a chain without a lock
         volatile std::int64_t bits;  // 00
     };
 

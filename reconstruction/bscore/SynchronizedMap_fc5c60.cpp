@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xfc5c60 SynchronizedMap<std::int64_t, NiPointer<BSTask>>::MapInterface::Remove
 // CI hash: 0xfc5c60 ?Remove@MapInterface@?$SynchronizedMap@_JV?$NiPointer@VBSTask@@@@@@QEAA_NIAEB_J@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; the included header names the origin of its helpers.
 #include "SynchronizedMap_fc5c60.h"
 
 // Takes one task out of the task manager's map.

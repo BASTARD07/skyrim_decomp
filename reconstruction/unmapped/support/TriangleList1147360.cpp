@@ -5,10 +5,8 @@
 // 0x11520d0 TriangleList1147360::Add
 // CI hash: 0x11520d0 ?Add@TriangleList1147360@@QEAAPEAUTriangle1147360@@AEBU2@@Z
 // Adapted bodies: TriangleList1147360::Add from ItemList1151fd0::AppendCopy of bshavok/ItemList1151fd0.cpp
-// a_triangle, slot, triangle: GUESS(low)
+// a_triangle, slot, item, triangle: GUESS(low)
 #include "TriangleList1147360.h"
-
-#include <cstring>
 
 // Takes a free slot from the first block, or from a new one when that block is full, and links the copy behind the last triangle.
 Triangle1147360* TriangleList1147360::Add(const Triangle1147360& a_triangle)
@@ -20,19 +18,11 @@ Triangle1147360* TriangleList1147360::Add(const Triangle1147360& a_triangle)
     Slot* slot = block->freeSlots;
     block->freeSlots = slot->nextFree;
 
-    ListTriangle1147360* triangle = &slot->item;
-    triangle->block = block;
+    ListTriangle1147360* item = &slot->item;
+    item->block = block;
     ++block->used;
 
-    std::memcpy(triangle->vertices, a_triangle.vertices, sizeof(triangle->vertices));
-    std::memcpy(triangle->links, a_triangle.links, sizeof(triangle->links));
-    triangle->plane = a_triangle.plane;
-    triangle->index = a_triangle.index;
-    triangle->unk54 = a_triangle.unk54;
-    triangle->unk58 = a_triangle.unk58;
-    triangle->unk60 = a_triangle.unk60;
-    triangle->unk68 = a_triangle.unk68;
-
+    Triangle1147360* triangle = new (item) Triangle1147360(a_triangle);
     triangle->next = nullptr;
     triangle->previous = GetLast();
     if (GetLast()) {
