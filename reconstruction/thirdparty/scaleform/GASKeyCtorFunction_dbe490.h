@@ -4,7 +4,7 @@
 // GASKeyCtorFunction, GASKeyCtorFunction::GASKeyCtorFunction: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxKey, GFxKey::Code, kBackspace, kTab, kReturn, kShift, kControl, kCapsLock, kEscape, kSpace, kPageUp, kPageDown, kEnd, kHome, kLeft, kUp, kRight, kDown, kInsert, kDelete: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxKeyboardState, GFxKeyboardState::IListener, OnKeyDown, OnKeyUp, Update, a_sc, a_code, a_ascii, a_charCode, a_keyboardIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the class is declared again because the views of it on main have no listener
-// GASKeyCtorFunction::LastKey, code, ascii, charCode, GASKeyCtorFunction::kKeyboardCount, kKeyboardCount, GASKeyCtorFunction::lastKeys, GASKeyCtorFunction::movieRoot: GUESS(low); the members by how the class's own Update (0xdbf5b0) fills them
+// GASKeyCtorFunction::LastKey, code, ascii, charCode, kKeyboardCount, GASKeyCtorFunction::lastKeys, GASKeyCtorFunction::movieRoot: GUESS(low); the members by how the class's own Update (0xdbf5b0) fills them
 // Functiondbf350, g_functions1a354c0, g_text1a2da20, g_text1a2da28, g_text1a35a00, g_text1a35a10, g_text1a35a20, g_text1a35a28, g_text1a35a34, g_text1a35a3c, g_text1a35a40, g_text1a35a48, g_text1a35a50, g_text1a35a58, g_text1a35a60, g_text1a35a68, g_text1a35a70, g_text1a35a78, g_text1a35a80, g_text1a35a84, a_context, a_movieRoot: GUESS(low)
 // GASCFunctionObject, GASStringContext, NameFunction, MemberFlags, MemberFlags::kNone, kNone, AddConstMembersd1d920: from thirdparty/scaleform/GASPrototypeBase.h, labelled there
 // GFxMovieRoot, GFxMovieRoot::Functiond52040: from thirdparty/scaleform/GFxMovieRoot_d52040.h, labelled there
