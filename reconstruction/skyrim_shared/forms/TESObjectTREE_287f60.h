@@ -4,6 +4,16 @@
 // TESObjectTREE, TESProduceForm, OBJ_TREE, BaseTreeData, harvestSound, produceItem, produceChance, data, baseData, type, trunkFlexibility, branchFlexibility, trunkAmplitude, frontAmplitude, backAmplitude, sideAmplitude, frontFrequency, backFrequency, sideFrequency, leafFlexibility, leafAmplitude, leafFrequency: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, Tree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // harvestSoundFormID, produceItemFormID, produceChances, SwapByteOrder, ReadNumber: GUESS(low)
+// BGSSoundDescriptorForm, TESFullName, Load, TESFile, a_mod, ReadData, GetFormType, GetCurrentSubRecordType, isBigEndian, LoadObjectBound, SetFormEditorID, SeekNextSubrecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// ByteOrder: GUESS(low) STANDIN; declared in the included headers
+// Swap, PrepareLoad, kFormTextContext, GetChunkSize, kScratchAlignment, kEditorIDReadLimit, LoadScriptData, LoadSubrecord: GUESS(low); declared in the included headers
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// TESBoundObject: STANDIN EXE_RTTI; declared in the included headers
+// TESModel: EXE_RTTI; declared in the included headers
+// AutoMemContext, QPtr: SYMBOLS(fo4-pdb); declared in the included headers
+// AutoScrapBuffer, LoadFullNameChunk: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
+// number, chunk, itemID, context, buffer, soundID: GUESS(low); parameters, locals and members of this unit
+// kCNAM, kEDID, kFULL, kMODL, kMODT, kOBND, kPFIG, kPFPC, kSNAM, kVMAD, editorID: GUESS(low)
 #pragma once
 
 #include <cstddef>

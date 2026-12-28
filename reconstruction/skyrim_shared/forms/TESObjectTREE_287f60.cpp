@@ -6,6 +6,7 @@
 // CI hash: 0x287f60 ?Load@TESObjectTREE@@UEAA_NPEAVTESFile@@@Z
 // Labels: in the header.
 // Adapted bodies: TESObjectTREE::Load, adapted from BGSAddonNode::Load in skyrim_shared/forms/BGSAddonNode_25b810.cpp of this repository.
+// TESObjectTREE, Load, TESFile, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #include "TESObjectTREE_287f60.h"
 
 // Reads one four-byte number of the current subrecord, as the file holds it.

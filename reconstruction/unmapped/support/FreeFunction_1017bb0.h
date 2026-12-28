@@ -4,6 +4,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) through unmapped/support/FreeFunction_1018210.cpp
 // BSTriShape_1017bb0: GUESS(low) STANDIN; the image's BSTriShape
+// BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
+// BSTriShape, a_size, Allocate, ScrapHeap, Deallocate, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
+// Instance: SYMBOLS(fo4-pdb); declared in the included headers
+// TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// a_vertexDesc, a_vertexCount, GetThreadScrapHeap, CreateTriShape: GUESS(low); declared in the included headers
+// auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, Utility, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the included headers
+// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); declared in the included headers
+// a_rendererData, a_triangleCount, auiNumTriangles, apIndices, heap, size, buffer, desc, shape, result: GUESS(low); parameters, locals and members of this unit
+// g_renderer3331f40, NiPoint3, NiPoint2, NiColorA: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>

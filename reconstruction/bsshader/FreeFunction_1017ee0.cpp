@@ -6,6 +6,7 @@
 // 0x1017ee0 BSGraphics::Utility::CreateDynamicTriShape
 // CI hash: 0x1017ee0 ?CreateDynamicTriShape@Utility@BSGraphics@@YAPEAVBSDynamicTriShape_1017ee0@@IIPEBGIPEBVNiPoint3@@PEBUNiPoint2@@PEBUNiColorA@@11133PEBE33PEBM@Z
 // BSGraphics, Utility, CreateDynamicTriShape, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPoint3, NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #include "FreeFunction_1017ee0.h"
 
 // Packs the static attributes into a scratch buffer, creates the geometry and its render buffers from it, and sets the

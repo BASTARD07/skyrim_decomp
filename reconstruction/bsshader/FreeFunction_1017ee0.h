@@ -5,6 +5,14 @@
 // BSGraphics, Utility, CreateDynamicTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) through bsshader/FreeFunction_10187b0.h
 // BSDynamicTriShape_1017ee0, LockDynamicData, UnlockDynamicData: GUESS(low) STANDIN; the image's BSDynamicTriShape
 // unk158, unk164, dynamicDataSize, dynamicData: GUESS(low)
+// BSGeometry_10187b0: EXE_RTTI STANDIN; declared in the included headers
+// MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included headers
+// Instance: SYMBOLS(fo4-pdb); declared in the included headers
+// Allocate, ScrapHeap, GetThreadScrapHeap, Deallocate: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included headers
+// a_dynamicAttributes, dynamicTangentX, kDynamicPosition, g_renderer: GUESS(low); declared in the included headers
+// NiPoint3, NiPoint2, NiColorA, vertexDesc, rendererData, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
+// ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); declared in the included headers
+// a_size, a_vertexDesc, a_vertexCount, a_triangleCount, a_dynamicDataSize, unk160, a_indices, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_boneWeights, a_boneIndices, a_landData1, a_landData2, a_eyeData, scrapHeap, bufferSize, dynamicStride, buffer, shape: GUESS(low); parameters, locals and members of this unit
 #pragma once
 
 #include <cstddef>

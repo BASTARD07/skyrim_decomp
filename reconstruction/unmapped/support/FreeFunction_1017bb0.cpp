@@ -7,6 +7,7 @@
 // CI hash: 0x1017bb0 ?CreateTriShape_1017bb0@@YAPEAVBSTriShape_1017bb0@@IPEAGIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@11133PEAE33PEAM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:80
 // Adapted bodies: CreateTriShape_1017bb0, after CreateSubIndexTriShape_1018210 in unmapped/support/FreeFunction_1018210.cpp, from momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// MemoryManager, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #include "FreeFunction_1017bb0.h"
 
 // Makes a triangle shape from separate attribute arrays; without vertices or triangles it returns an empty shape.
