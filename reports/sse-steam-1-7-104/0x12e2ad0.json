@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d952b79943367f57420a8a858d2dc214974a11f6fe82f8440326e5b727177c0f",
+        "object_sha256": "c9391046dc78aae693ec1d1294a29c64fe6d736e40f0f31217431192bcbe9162",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",
@@ -54,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "48b71d310d39585f44a81e997ac4c88ad398ee41",
+    "base_sha": "ca1cf0271021a1fad977abb8cdf8064f0becf284",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -65,7 +65,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "da69e77cee58f68b366bb2f01b8f351a84c48ab4",
+    "head_sha": "47ed9457867c9af6aeceaf8b8a6844f3c876b811",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +78,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52181883181,
+    "run_id": 52269115130,
     "rva": "0x12e2ad0",
     "schema": 2,
-    "source_sha256": "c0004964447a053b177e0172c54027297414f81a38403e4d505c63423af0ee4c",
+    "source_sha256": "2db7959b863744a8ed62140a68ac6d5d7d16293ae19ce7240f3f20fb58223c10",
     "status": "pass",
     "symbols": [
       "?Function12e2ad0@@YA?AVAsyncOperationProxy@bnet@@PEAVService_12e8b90@@AEBUCuratedListInfo@@AEBV?$Callback@V?$UniquePtr@VGetCuratedListResponse@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@2@@Z"
@@ -117,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "8d7638384f1065c90d4341e51265609db2b1dc737f6446ff7b89b8f48e5bdd78",
           "code_sections": 6,
-          "object_sha256": "d952b79943367f57420a8a858d2dc214974a11f6fe82f8440326e5b727177c0f"
+          "object_sha256": "c9391046dc78aae693ec1d1294a29c64fe6d736e40f0f31217431192bcbe9162"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -219,7 +219,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_12e2ad0.cpp",
-          "source_revision": "c0004964447a053b177e0172c54027297414f81a38403e4d505c63423af0ee4c"
+          "source_revision": "2db7959b863744a8ed62140a68ac6d5d7d16293ae19ce7240f3f20fb58223c10"
         },
         "symbol_map_sha256": "50fe5fb0da271ee7e7b870f6dd8f4d1c03cbdc39aa2a4f59d9e0b87a8210d7bd",
         "target": {
@@ -232,7 +232,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_12e2ad0.cpp",
-    "digest": "c0004964447a053b177e0172c54027297414f81a38403e4d505c63423af0ee4c",
+    "digest": "2db7959b863744a8ed62140a68ac6d5d7d16293ae19ce7240f3f20fb58223c10",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsmain/AsyncOperationProxy_1290ca0.h",

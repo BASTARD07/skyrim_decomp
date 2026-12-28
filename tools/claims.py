@@ -295,30 +295,51 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def _claim_owners(raw):
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    return {(owner.get('login') or '').casefold() for owner in owners if owner.get('login')}
+
+
 def holds_claim(pull, raw):
     """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
-    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
     login = ((pull.get('user') or {}).get('login') or '').casefold()
     # A draft counts only through its own update time, like any other activity.
     return ('pull_request' in pull and pull.get('state') == 'open' and not pull.get('draft') and bool(login)
-            and login in {(owner.get('login') or '').casefold() for owner in owners}
+            and login in _claim_owners(raw)
             and raw.get('number') in linked_claims(pull.get('body')))
 
 
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim.
+    """Comments and linked PR activity from the claimant also renew the containing claim.
 
     A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
-    and nothing else holds the functions of a PR without a claim block."""
-    updated = raw.get('updated_at')
+    and nothing else holds the functions of a PR without a claim block. Only allowlisted owner actions extend the
+    lapse window: comments from others, cross-referenced PRs from others, closed-unmerged PRs (whose updated_at changes
+    when a bot closes them), and passive events such as mentions/labels/subscriptions do not renew the claim. For a
+    merged owner PR, merged_at (not post-merge updated_at) counts."""
+    owners = _claim_owners(raw)
+    updated = raw.get('created_at') if (raw.get('comments') and raw.get('created_at') and owners) else raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
         return updated
+
+    def by_owner(actor):
+        if not owners:
+            return True
+        return ((actor or {}).get('login') or '').casefold() in owners
+
     for page in range(1, 101):
         events = api(f'repos/{repo}/issues/{raw["number"]}/timeline?per_page=100&page={page}')
         for event in events:
+            for match in re.finditer(r'<!-- skyrim-claim-takeover-v1 (0x[0-9a-f]+)-(0x[0-9a-f]+) -->',
+                                     event.get('body') or ''):
+                a, b = int(match[1], 16), int(match[2], 16)
+                if a < b:
+                    raw.setdefault('claim_takeovers', []).append((a, b))
             renewal = re.search(r'<!-- ' + RENEWAL + r' (.*?) -->', event.get('body') or '')
             if renewal:
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
                 try:
                     value = json.loads(renewal[1])
                     entries = [(rva(a), rva(b)) for a, b in value['entries']]
@@ -329,21 +350,34 @@ def activity(api, repo, raw):
                 except (KeyError, TypeError, ValueError):
                     pass  # malformed renewal text cannot extend a claim
                 continue
-            for match in re.finditer(r'<!-- skyrim-claim-takeover-v1 (0x[0-9a-f]+)-(0x[0-9a-f]+) -->',
-                                     event.get('body') or ''):
-                a, b = int(match[1], 16), int(match[2], 16)
-                if a < b:
-                    raw.setdefault('claim_takeovers', []).append((a, b))
-            if event.get('event') == 'renamed' and MANAGED in (raw.get('body') or ''):
-                continue  # automatic scope/title maintenance is not a broad renewal
+            kind = event.get('event')
             linked = (event.get('source') or {}).get('issue') or {}
-            if event.get('event') == 'cross-referenced' and 'pull_request' not in linked:
-                continue  # another issue merely naming the claim is not work on it
-            dates = [event.get('updated_at'), event.get('created_at')]
-            if 'pull_request' in linked:
-                dates.append(linked.get('updated_at'))
-                if holds_claim(linked, raw):
-                    dates.append(datetime.now(timezone.utc).isoformat())
+            if kind == 'commented':
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            elif kind == 'cross-referenced':
+                if 'pull_request' not in linked or not by_owner(linked.get('user')):
+                    continue
+                if linked.get('state') == 'closed':
+                    merged_at = (linked.get('pull_request') or {}).get('merged_at')
+                    if not merged_at:
+                        continue  # closed-unmerged PR (e.g. closed by the PR bot) must not renew the claim
+                    dates = [event.get('created_at'), merged_at]
+                else:
+                    dates = [event.get('updated_at'), event.get('created_at'), linked.get('updated_at')]
+                    if holds_claim(linked, raw):
+                        dates.append(datetime.now(timezone.utc).isoformat())
+            elif kind == 'renamed':
+                if MANAGED in (raw.get('body') or '') or not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            elif kind == 'reopened':
+                if not by_owner(event.get('actor') or event.get('user')):
+                    continue
+                dates = [event.get('updated_at'), event.get('created_at')]
+            else:
+                continue  # passive/non-owner events (mentioned, subscribed, labeled, etc.) do not renew a claim
             ordinary.extend(filter(None, dates))
             for value in filter(None, dates):
                 if not updated or stamp(value) > stamp(updated):
@@ -807,12 +841,21 @@ def sweep(gh, public, dry_run=False, now=None):
     with unmatched functions closes as lapsed; a recently active claim with unmatched functions stays.
     Claims are advisory, so closing only tidies the list; the single comment says why.
 
-    The timeline is read (one GitHub call each) only for a claim that its listing alone would close as lapsed: the
-    timeline can only show later activity, so it cannot make a claim listed as recently updated lapse any sooner than
-    a day after that update.
+    The timeline is read for any uncompleted claim that looks lapsed or whose created_at is at least CLAIM_LAPSE old,
+    so a non-owner comment or bot update that bumped GitHub's updated_at cannot hide a lapsed claim.
     """
+    ref = now or datetime.now(timezone.utc)
+
+    def needs_timeline(item):
+        if completed(item, public):
+            return False
+        if lapsed(item, now):
+            return True
+        created = item.get('created_at')
+        return bool(created) and ref - stamp(created) >= CLAIM_LAPSE
+
     done, stale = [], []
-    for item in gh.open_claims(with_activity=lambda item: not completed(item, public) and lapsed(item, now)):
+    for item in gh.open_claims(with_activity=needs_timeline):
         if completed(item, public):
             reason, bucket = DONE_COMMENT, done
         elif lapsed(item, now):

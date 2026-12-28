@@ -1,7 +1,14 @@
 // Source exposure: mixed (community declarations; F3 sibling declarations; the contributor-owned pack).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header skyrim/camera/TESCameraState.h for TESCameraState.
+// Camera declarations follow ThirdPersonState_8fe720.h and the math types in TESCameraState.h.
+// TESCameraState, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion::FromEulerAnglesXYZ: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_c_o2.cpp:153 resembles NiQuaternion::operator* in TESCameraState.h (CC0-1.0, no sibling body taken).
+// PlayerInputHandler::Unk_02, PlayerInputHandler::Unk_03, PlayerInputHandler::Unk_04, PlayerInputHandler::Unk_05: GUESS(low) STANDIN
+// The camera accessors use the const form found in ThirdPersonState.h.
+// The method names and Revert buffer follow the community camera interface. The buffer is unused here.
+// SetFreeRotationMode takes only the weapon state, as in ThirdPersonState_8fe720.h. The sibling signature may differ.
 // ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::Revert, ThirdPersonState::~ThirdPersonState, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::LoadGame, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer, RefHandle, NiPoint2, PlayerInputHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState layout fields, BGSLoadFormBuffer, Actor, PlayerCharacter, TESObjectREFR, TESForm, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,7 +24,49 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "skyrim/camera/TESCameraState.h"
+
+// NiPoint3, NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::x, ::y, ::z, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+
+class NiPoint3
+{
+public:
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
+
+class NiQuaternion
+{
+public:
+    float w;  // 00
+    float x;  // 04
+    float y;  // 08
+    float z;  // 0C
+
+    void FromEulerAnglesXYZ(float a_pitch, float a_roll, float a_yaw);
+
+    // Multiply this rotation by the right operand before replacing its components.
+    NiQuaternion& operator*=(const NiQuaternion& a_rhs)
+    {
+        float nw = w * a_rhs.w - x * a_rhs.x - y * a_rhs.y - z * a_rhs.z;
+        float nx = w * a_rhs.x + x * a_rhs.w + y * a_rhs.z - z * a_rhs.y;
+        float ny = w * a_rhs.y + y * a_rhs.w + z * a_rhs.x - x * a_rhs.z;
+        float nz = w * a_rhs.z + z * a_rhs.w + x * a_rhs.y - y * a_rhs.x;
+        w = nw; x = nx; y = ny; z = nz;
+        return *this;
+    }
+
+    // Return the product in left-to-right operand order without changing this rotation.
+    NiQuaternion operator*(const NiQuaternion& a_rhs) const
+    {
+        NiQuaternion result = *this;
+        result *= a_rhs;
+        return result;
+    }
+};
+static_assert(sizeof(NiQuaternion) == 0x10, "NiQuaternion size");
 
 template <class T> class BSTSmartPointer;
 
@@ -326,10 +375,36 @@ public:
     bool Function8fb240(ActorPointer& target) const;
 };
 
+class TESCameraState
+{
+public:
+    virtual ~TESCameraState();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update(BSTSmartPointer<TESCameraState>& nextState);
+    virtual void GetRotation(NiQuaternion& value) const;
+    virtual void GetTranslation(NiPoint3& value) const;
+    virtual void SaveGame(BGSSaveFormBuffer* buffer);
+    virtual void LoadGame(BGSLoadFormBuffer* buffer);
+    virtual void Revert(BGSLoadFormBuffer* buffer);
+    std::uint64_t unknown08;
+    TESCamera* camera;
+    std::uint64_t unknown18;
+};
+
+static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
+
+// PlayerInputHandler::ProcessButton: CRASHLOGGER_PDB(59818@2026.10.24); slot 06 as in PlayerControls_7ae910.h
 class PlayerInputHandler
 {
 public:
     virtual ~PlayerInputHandler();
+    virtual bool CanProcess(InputEvent* event);
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void ProcessButton(ButtonEvent* event, PlayerControlsData* data);
     std::uint64_t unknown08;  // 08
 };
 static_assert(sizeof(PlayerInputHandler) == 0x10, "PlayerInputHandler size");
@@ -353,17 +428,17 @@ extern NiPoint2 g_neutralInput331c658;
 class ThirdPersonState : public TESCameraState, public PlayerInputHandler
 {
 public:
-    virtual ~ThirdPersonState() ;  // 00
-    virtual void Begin();  // compared: 0x8fd390  // slot 01
-    virtual bool CanProcess(InputEvent* a_event) ;  // 01
-    virtual void End() ;  // 02
-    virtual void Update(BSTSmartPointer<TESCameraState>& a_nextState) ;  // 03
-    virtual void GetRotation(NiQuaternion& a_rotation) ;  // 04
-    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData) ;  // 04
-    virtual void GetTranslation(NiPoint3& a_translation) ;  // 05
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf) ;  // 06
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 07
-    virtual void Revert(BGSLoadFormBuffer* a_buf);  // compared: 0x8fe260  // slot 08
+    ~ThirdPersonState() override;  // 00
+    void Begin() override;  // compared: 0x8fd390  // slot 01
+    bool CanProcess(InputEvent* a_event) override;  // 01
+    void End() override;  // 02
+    void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03
+    void GetRotation(NiQuaternion& a_rotation) const override;  // 04
+    void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData) override;  // 06
+    void GetTranslation(NiPoint3& a_translation) const override;  // 05
+    void SaveGame(BGSSaveFormBuffer* a_buf) override;  // 06
+    void LoadGame(BGSLoadFormBuffer* a_buf) override;  // 07
+    void Revert(BGSLoadFormBuffer* a_buf) override;  // compared: 0x8fe260  // slot 08
     virtual void SetCameraHandle(RefHandle& a_handle);  // 09
     virtual void Unk_0A(void);  // 0A
     virtual void ProcessWeaponDrawnChange(bool a_drawn);  // 0B

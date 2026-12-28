@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // NiBSplineData_f77110::EvaluateCubic, CubicSplineBasis_f77110, ComputeBasisWeights, minIndex, maxIndex, quantity, values, controlPoints, basisData, dimension, handle, basis, src, weight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// NiBSplineData_f77110, NiBSplineBasisData_f77110, EvaluateCubic, GetCubicBasis, t, out, i, j, k: GUESS(low); names chosen for what the code does
+// NiBSplineData_f77110, NiBSplineBasisData_f77110, EvaluateCubic, GetCubicBasis, t, out, i, j, k, lastTimeBits, lastMinIndex, lastMaxIndex: GUESS(low); names chosen for what the code does
 // NiObject: from gamebryo/nimain/NiObject.h, labelled there
 #pragma once
 
@@ -17,10 +17,13 @@ class NiBSplineBasisData_f77110;
 class CubicSplineBasis_f77110
 {
 public:
-    void ComputeBasisWeights(float t, int& minIndex, int& maxIndex);  // external: 0xf77880
+    void ComputeBasisWeights(float t, int& minIndex, int& maxIndex);  // compared: 0xf77880
 
-    int quantity;     // 00
-    float values[4];  // 04
+    int           quantity;      // 00
+    float         values[4];     // 04
+    std::uint32_t lastTimeBits;  // 14, the time the last weights are for, kept as a whole number
+    int           lastMinIndex;  // 18
+    int           lastMaxIndex;  // 1C
 };
 
 // The control points of one or more curves.

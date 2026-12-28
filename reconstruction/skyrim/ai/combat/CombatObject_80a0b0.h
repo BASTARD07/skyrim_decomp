@@ -7,6 +7,7 @@
 // AITimer, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetStartTime, a_size: GUESS(low)
 // MemoryManager, NiRefObject: from the included headers, labelled there
+// AITimer::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -35,6 +36,8 @@ struct AITimer
 {
     // The time the timer was set at.
     float GetStartTime() const { return aiTimer; }
+
+    void LoadGame(BGSLoadGameBuffer* a_buf);  // callee at 0x736f20
 
     float aiTimer;  // 0
     float timer;    // 4
