@@ -32,7 +32,7 @@ T* UsedItems<T>::GetMostUsed() const
     return counts.Size() == 0 ? nullptr : counts.At(counts.Size() - 1).item;
 }
 
-// The same for magic, of which only spells, powers, abilities and scrolls count.
+// Returns the item that the list holds most often, or null when the list is empty. The one for magic counts only spells, powers, abilities and scrolls.
 template <>
 MagicItem* UsedItems<MagicItem>::GetMostUsed() const
 {

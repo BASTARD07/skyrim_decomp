@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and src/RE/G/GString.cpp; CrashLogger PDB names; GFxDrawTextImpl_1181c50.h, labelled there).
 // Code origin: written from the pinned image listing; StringData::Release and String::GetData do what the community bodies named below do.
 // GFxDrawText, GFxDrawTextManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxDrawText::ProcessImageTags: CRASHLOGGER_PDB(59818@2026.10.24)
 // Scaleform::String, Scaleform::StringDH, Scaleform::StringDH::StringDH, Scaleform::Render::Text::TextFormat: CRASHLOGGER_PDB(59818@2026.10.24)
-// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap: declared and labelled in the included header
+// Scaleform::Render::Text::ParagraphFormat, Scaleform::Render::Text::DocView, GRefCountNTSImpl, RefPtr, MemoryHeap, g_globalHeap, Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr, wchar_t: from GFxDrawTextImpl_1181c50.h, labelled there
 // StringData, StringData::size, StringData::refCount, StringData::text: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDesc there
 // String::Pointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDescUnion there
 // StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetData, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
-// TextFormat members, kBlack, FontHandle, FontHandle::Release, HtmlImageArray and its members, TextParams and its members, TextSize and its members, DrawTextState and its members: GUESS(low) STANDIN
+// kBlack, FontHandle, FontHandle::Release, HtmlImageArray, TextParams, TextSize, DrawTextState, the members of these and of TextFormat: GUESS(low) STANDIN
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
 // a_heap, a_height, a_html, a_images, a_manager, a_number, a_other, a_paragraphFormat, a_params, a_pixels, a_size, a_text, a_textFormat, a_twips, a_view, a_width, alignment, bits, capacity, color, data, defaultParams, fontHandle, fontList, fontName, fontSize, fontStyle, formatFlags, height, image, images, indent, leading, leftMargin, letterSpacing, multiline, paragraphFormat, params, plain, presentMask, rightMargin, textFormat, underline, unk000, url, verticalAlignment, view, width, wordWrap: GUESS(low)
-// Free, GetTextHeight, GetTextWidth, SetHtml, SetText, ptr, wchar_t: from the included headers, labelled there
 // Adapted bodies: StringData::Release and String::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
 #pragma once
 
