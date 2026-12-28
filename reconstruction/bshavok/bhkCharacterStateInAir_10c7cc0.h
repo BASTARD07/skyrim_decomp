@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; CommonLibSSE-NG declarations; merged units of this project).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstructed from the pinned image listing with adapted helper bodies as listed under Adapted bodies.
 // Adapted bodies: GetReal, ToNiPoint3 and GetGamePosition, from reconstruction/bshavok/bhkCharRigidBodyController_1099c20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterStateInAir_10c7cc0: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); bhkCharacterStateInAir, the function is in slot 8 of its vftable
