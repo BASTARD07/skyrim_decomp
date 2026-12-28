@@ -10,5 +10,5 @@
 CombatDisableActionController::CombatDisableActionController(Actor* a_actor) :
     actorHandle(a_actor)
 {
-    a_actor->flags204 |= 0x00300000u;
+    a_actor->flags204 |= kDisableActionFlags;
 }

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the shape follows the merged twin at 0x8ce290
 // SPDX-License-Identifier: CC0-1.0
 // CombatNavmeshSearch, CombatNavmeshSearchT, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard: EXE_RTTI
-// CombatNavmeshSearchT::CombatNavmeshSearchT: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the registers the constructor passes on
+// CombatNavmeshSearchT::CombatNavmeshSearchT: CRASHLOGGER_PDB(59818@2026.10.24); it hands both parameters to its base
 // CombatNavmeshSearch::unk08, CombatNavmeshSearch::unk160, CombatNavmeshSearch::context, CombatNavmeshSearch::unk170, CombatNavmeshSearch::field1E0, CombatNavmeshSearch::unk1E4, a_goal, a_policy, a_search: GUESS(low)
 // SearchContext_8c1670, SearchContext_8c1670::Slot00 to SearchContext_8c1670::Slot06, SearchContext_8c1670::Check: GUESS(low) STANDIN
 // SearchOwner_8c1670, SearchOwner_8c1670::unk00, SearchOwner_8c1670::settings, SearchSettings_8c1670, SearchSettings_8c1670::unk00, SearchSettings_8c1670::flagA9: GUESS(low) STANDIN

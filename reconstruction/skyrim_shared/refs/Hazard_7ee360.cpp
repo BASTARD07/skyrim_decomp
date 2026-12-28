@@ -18,7 +18,7 @@ void Hazard::SaveGame(BGSSaveGameBuffer* a_buffer)
     a_buffer->SaveValue(magnitude);
     a_buffer->SaveValue(flags);
     a_buffer->SaveForm(hazard, 0);
-    // The image copies the owner's handle to the stack before the lookup.
+    // The lookup works on a copy of the owner's handle.
     const ActorHandle        ownerHandle(ownerActor);
     const ActorPointer18ff80 owner(ownerHandle);
     a_buffer->SaveForm(owner.get(), 0);

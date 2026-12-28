@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; through EhFactoryHeap.h, CommonLibSSE-NG declarations and sibling symbol-file names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the shape follows the merged twin at 0x82d9b0
 // SPDX-License-Identifier: CC0-1.0
-// BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingLocation::unk00, Location1203f70, Location1203f70::Clone, Location1203f70::holder30, Location1203f70::unk38, Location1203f70::unk3C, Location1203f70::unk40, a_other: GUESS(low); the class is not identified
+// BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the members of the merged skyrim_shared/pathfinding/BSPathingLocation.h
+// BSPathingLocation::unk0C, BSPathingLocation::unk2C, Location1203f70, Location1203f70::Clone, Location1203f70::holder30, Location1203f70::unk38, Location1203f70::unk3C, Location1203f70::unk40, a_other: GUESS(low); the class is not identified
 // Counted1203f70, Counted1203f70::refCount, Holder1203f70, Holder1203f70::ptr: GUESS(low) STANDIN; a shared object with its count at 8
 #pragma once
 
@@ -17,7 +17,15 @@ class BSPathingLocation
 public:
     BSPathingLocation(const BSPathingLocation& a_other);  // compared callee: 0x11b6600
 
-    std::uint64_t unk00[6];  // 00
+    float         location[3];       // 00
+    std::uint32_t unk0C;             // 0C
+    void*         navMeshInfo;       // 10
+    void*         navMeshInfoArray;  // 18
+    void*         pathingCell;       // 20
+    std::uint16_t triangle;          // 28
+    std::uint8_t  flags;             // 2A
+    std::uint8_t  clientData;        // 2B
+    std::uint32_t unk2C;             // 2C
 };
 static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
 

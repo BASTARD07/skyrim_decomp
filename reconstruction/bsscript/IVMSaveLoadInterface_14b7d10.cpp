@@ -13,6 +13,6 @@ void BSScript::IVMSaveLoadInterface_14b7d10::CleanupSave()
     AutoMemContext context(kSaveMemContext);
     unk94B4 = 0;
     unk94B8 = 0;
-    writableStringTable.Reset14ab2f0();
+    writableStringTable.Reset();
     Owner14aca40::Destroy14aca40(&writeableTypeTable);
 }

@@ -9,7 +9,7 @@
 // Sets the path's speed from the distance to the target: 0 inside the range, 3 outside it.
 void DiveBombSpeedController_8ae960::UpdateSpeed(CombatPath* a_path)
 {
-    // The image copies the actor's handle to the stack before the lookup.
+    // The lookup works on a copy of the actor's handle.
     const ActorHandle       actorHandle(a_path->actorHandle);
     const ActorRefPtr       actor(actorHandle);
     const RefrPointer18ff80 target(targetHandle);

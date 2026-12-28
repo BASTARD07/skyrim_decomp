@@ -1,18 +1,23 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the DirectXTex declaration of the picture, MIT; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the mip walk follows the merged 0x1020650 (unmapped/support/FreeFunction_1020650.cpp).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // ScratchImage_1021930: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); ScratchImage, as in the merged ScratchImage_1021510.h
-// Image1021930: STANDIN GUESS(low)
+// Image1021930, width, height, format, rowPitch, slicePitch, pixels: STANDIN COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); Image there, as in the merged ScratchImage.h
 // FindImage, Dimension, kTexture1D, kTexture2D, kTexture3D, unk00, depth, arraySize, mipLevels, unk38, dimension, unk44, images, a_mip, a_item, a_slice: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// One picture of a texture; its contents are not used here.
+// One picture of a texture.
 struct Image1021930
 {
-    std::uint8_t unk00[0x30];  // 00
+    std::size_t   width;       // 00
+    std::size_t   height;      // 08
+    std::int32_t  format;      // 10
+    std::size_t   rowPitch;    // 18
+    std::size_t   slicePitch;  // 20
+    std::uint8_t* pixels;      // 28
 };
 static_assert(sizeof(Image1021930) == 0x30, "Image1021930 size");
 

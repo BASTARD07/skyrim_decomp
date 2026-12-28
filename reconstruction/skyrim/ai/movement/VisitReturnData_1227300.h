@@ -7,7 +7,7 @@
 // NiPoint3::operator=, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VisitReturnData::Slot00, VisitReturnData::Slot01, VisitReturnData::Next, VisitReturnData::items, VisitReturnData::index, VisitReturnData::member, a_result: GUESS(low)
 // MovementVector::operator=, a_other, MovementVector::unk00, MovementVector::unk04, MovementVector::unk08, MovementVector::unk0C, KeyedValue1227300, KeyedValue1227300::key, KeyedValue1227300::value: GUESS(low); the sizes follow from the values copied
-// VisitedItem1227300, VisitedItem1227300::unk00, ItemArray1227300, ItemArray1227300::allocator, ItemArray1227300::data, ItemArray1227300::capacity, ItemArray1227300::unk14, ItemArray1227300::size: GUESS(low)
+// VisitedItem1227300, VisitedItem1227300::unk00, VisitedItem1227300::unk08, VisitedItem1227300::unk10, VisitedItem1227300::unk18, VisitedItem1227300::unk20, VisitedItem1227300::unk28, VisitedItem1227300::unk30, VisitedItem1227300::unk38, VisitedItem1227300::unk40, VisitedItem1227300::unk48, VisitedItem1227300::unk50, ItemArray1227300, ItemArray1227300::allocator, ItemArray1227300::data, ItemArray1227300::capacity, ItemArray1227300::unk14, ItemArray1227300::size: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -59,7 +59,17 @@ struct KeyedValue1227300
 
 struct VisitedItem1227300
 {
-    std::uint64_t unk00[11];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
 };
 static_assert(sizeof(VisitedItem1227300) == 0x58, "VisitedItem1227300 size");
 

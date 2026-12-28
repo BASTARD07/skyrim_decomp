@@ -13,6 +13,7 @@ bool bhkListShape_10b4730::RegisterStreamables(NiStream& a_stream)
     const std::uint32_t count = referencedObject ? static_cast<hkpListShape10b4730*>(referencedObject)->numChildren : 0;
     for (std::uint32_t i = 0; i < count; ++i) {
         const hkpListShape10b4730* list = static_cast<const hkpListShape10b4730*>(referencedObject);
+        // Havok arrays take a signed index.
         const hkpShape* child = list ? list->childInfo[static_cast<std::int32_t>(i)].shape : nullptr;
         if (child) {
             NiObject* wrapper = reinterpret_cast<NiObject*>(child->userData);

@@ -6,24 +6,27 @@
 // CleanupSave: CRASHLOGGER_PDB(59818@2026.10.24)
 // WritableStringTable14b7d10: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); WritableStringTable there
 // writableStringTable, writeableTypeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Reset14ab2f0, kSaveMemContext, unk00, unk0000, unk94B4, unk94B8, unk94BC, unk94D8: GUESS(low)
+// WritableStringTable14b7d10::indexSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScrapTableOwner, ScrapTableOwner::Reset: from the merged header ScrapTableOwner_14ab2f0.h, labelled there; its queue and table are the names and their places
+// kSaveMemContext, unk14, unk0000, unk94B4, unk94B8, unk94BC, unk94D8: GUESS(low)
 #pragma once
 
 #include "../bscore/AutoMemContext.h"
 #include "../unmapped/support/Owner14aca40_14aca40.h"
+#include "ScrapTableOwner_14ab2f0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 namespace BSScript
 {
-    // The names gathered while a game is saved.
-    struct WritableStringTable14b7d10
+    // The names gathered while a game is saved, and the size of an index into them.
+    struct WritableStringTable14b7d10 : public ScrapTableOwner
     {
-        void Reset14ab2f0();  // callee at 0x14ab2f0
-
-        std::uint8_t unk00[0x18];  // 00
+        std::int32_t  indexSize;  // 10
+        std::uint32_t unk14;      // 14
     };
+    static_assert(sizeof(WritableStringTable14b7d10) == 0x18, "WritableStringTable14b7d10 size");
 
     // The memory context of the save data.
     constexpr std::uint32_t kSaveMemContext = 0x14;

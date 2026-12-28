@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the DirectXTex declaration of the picture, MIT; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the mip walk follows the merged 0x1020650 (unmapped/support/FreeFunction_1020650.cpp).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // 0x1021930 ScratchImage_1021930::FindImage
 // CI hash: 0x1021930 ?FindImage@ScratchImage_1021930@@QEBAPEBUImage1021930@@_K00@Z
 // Adapted bodies: the compared body, from the merged 0x1020650 (unmapped/support/FreeFunction_1020650.cpp)

@@ -1,28 +1,27 @@
-// Source exposure: mixed (the executable's run-time type information; through the included headers, community declarations and CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included headers, community declarations, CrashLogger PDB names and sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RefreshEnchantedWeaponsVisitor: STANDIN EXE_RTTI; the image has it in an unnamed namespace, declared at file scope here so its symbol can be named
-// Character_942830, Character_942830::Function6d9400, TESForm: GUESS(low) STANDIN; a view of Character with the member that the merged index records at 0x6d9400
-// RefreshEnchantedWeaponsVisitor::owner, a_form, a_extraList: GUESS(low)
+// Character_942830, Character_942830::Function6d9400: GUESS(low) STANDIN; a view of Character with the member that the merged index records at 0x6d9400
+// RefreshEnchantedWeaponsVisitor::owner, a_object, a_extraList: GUESS(low)
+// InventoryChanges, InventoryEntryData, TESBoundObject, ExtraDataList, BSContainer: from the included headers, labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "../actors/Actor_41de80.h"
-#include "InventoryEntryData_228e10.h"
-
-class TESForm;
+#include "InventoryChanges_5d5f90.h"
+#include "InventoryEntryData_22ad60.h"
 
 class Character_942830
 {
 public:
-    bool Function6d9400(TESForm* a_form, ExtraDataList* a_extraList);  // compared callee: 0x6d9400
+    bool Function6d9400(TESBoundObject* a_object, ExtraDataList* a_extraList);  // compared callee: 0x6d9400
 };
 
 class RefreshEnchantedWeaponsVisitor : public InventoryChanges::IItemChangeVisitor
 {
 public:
-    InventoryChanges::VisitResult Visit(InventoryEntryData* a_entryData) override;  // 01; compared: 0x942830
+    BSContainer::ForEachResult Visit(InventoryEntryData* a_entryData) override;  // 01; compared: 0x942830
 
     Character_942830* owner;  // 08
 };

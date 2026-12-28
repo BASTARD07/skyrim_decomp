@@ -16,7 +16,7 @@ public:
     static constexpr std::int32_t  kNoTarget = -1;
     static constexpr std::uint32_t kKeepContents = 3;
 
-    // The body of the merged Function10155b0. The image calls that function for the first slot and has its body inside the loop for the others.
+    // The inline form of the merged Function10155b0, with the same body.
     void SetTargetInline(std::uint32_t a_slot, std::int32_t a_targetIndex, std::uint32_t a_mode, bool a_updateViewport)
     {
         if (a_mode == 5) {

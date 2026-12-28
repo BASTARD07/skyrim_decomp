@@ -13,7 +13,7 @@ void DialoguePackage::Function7b9340(bool a_unk0FC)
 {
     unk0FC = a_unk0FC;
     const ActorPointer18ff80 first(unk0E8);
-    // The image copies the second handle to the stack before the lookup.
+    // The lookup works on a copy of the second handle.
     const ActorHandle secondHandle(unk0EC);
     const ActorRefPtr second(secondHandle);
     if (first && second && first->currentProcess) {

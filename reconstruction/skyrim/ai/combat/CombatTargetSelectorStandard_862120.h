@@ -47,7 +47,7 @@ public:
     {
         CombatObject::SaveGame(a_buffer);
         {
-            // The image copies the target's handle to the stack before the lookup.
+            // The lookup works on a copy of the target's handle.
             const ActorHandle        targetHandle(target);
             const ActorPointer18ff80 targetActor(targetHandle);
             a_buffer->SaveForm(targetActor.get(), 0);

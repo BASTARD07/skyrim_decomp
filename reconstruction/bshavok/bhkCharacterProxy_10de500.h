@@ -5,28 +5,44 @@
 // AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
 // bhkCharacterProxy_10de500: EXE_RTTI STANDIN; the class in the image is bhkCharacterProxy
 // bhkCharacterProxy_10de500::Create: CRASHLOGGER_PDB(59818@2026.10.24)
-// ProxyPart10de500, unk00, unk20, objectCount, a_value: GUESS(low) STANDIN; the member is built out of line
+// bhkCharacterPointCollector: EXE_RTTI STANDIN; the class of the merged bshavok/bhkCharacterPointCollector_10dd3d0.h, which cannot be included here: it and bhkRigidBody.h both define NiRefObject
+// ignoredCollisionStartCollector, table, unk0C, storage, other, arrayData, arrayCapacity, unk234, arraySize, unk23C, a_other: GUESS(low); as in the merged bshavok/bhkCharacterProxy_10de660.h
+// hkArray: from bshavok/hkArray.h, labelled there
+// earlyOutDistance, hits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objectCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/bhkRigidBody.h"
+#include "bshavok/hkArray.h"
 
-// The member that holds the rest of the proxy.
-class ProxyPart10de500
+// The collector the proxy keeps; only its constructor is called here.
+class bhkCharacterPointCollector
 {
 public:
-    explicit ProxyPart10de500(std::uint32_t a_value);  // callee at 0x10dd3d0
+    explicit bhkCharacterPointCollector(bhkCharacterPointCollector* a_other);  // callee at 0x10dd3d0
 
-    std::uint8_t unk00[0x240];  // 00
+    void*                       table;             // 000
+    float                       earlyOutDistance;  // 008
+    std::uint32_t               unk0C;             // 00C
+    hkArray<void*>              hits;              // 010
+    std::uint64_t               storage[0x40];     // 020, the storage of the first contacts, as in the merged header
+    bhkCharacterPointCollector* other;             // 220
+    void*                       arrayData;         // 228
+    std::uint32_t               arrayCapacity;     // 230
+    std::uint32_t               unk234;            // 234
+    std::uint32_t               arraySize;         // 238
+    std::uint32_t               unk23C;            // 23C
 };
+static_assert(sizeof(bhkCharacterPointCollector) == 0x240, "bhkCharacterPointCollector size");
 
 // bhkCharacterProxy, the wrapper of a character proxy. The merged bshavok/bhkCharacterProxy_10deb30.h has no constructor; this view adds it.
 class bhkCharacterProxy_10de500 : public bhkSerializable
 {
 public:
-    bhkCharacterProxy_10de500() : unk20(0) { ++objectCount; }
+    bhkCharacterProxy_10de500() : ignoredCollisionStartCollector(nullptr) { ++objectCount; }
 
     void      Unk_2E(bhkCinfo* a_cinfo) override;  // 2E, not reconstructed here
     bhkCinfo* Unk_2F(bool& a_created) override;    // 2F, not reconstructed here
@@ -35,7 +51,7 @@ public:
 
     static std::uint32_t objectCount;
 
-    ProxyPart10de500 unk20;  // 20
+    bhkCharacterPointCollector ignoredCollisionStartCollector;  // 20
 };
-static_assert(offsetof(bhkCharacterProxy_10de500, unk20) == 0x20, "bhkCharacterProxy_10de500::unk20 offset");
+static_assert(offsetof(bhkCharacterProxy_10de500, ignoredCollisionStartCollector) == 0x20, "bhkCharacterProxy_10de500::ignoredCollisionStartCollector offset");
 static_assert(sizeof(bhkCharacterProxy_10de500) == 0x260, "bhkCharacterProxy_10de500 size");

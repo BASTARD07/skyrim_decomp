@@ -20,7 +20,7 @@ namespace BSPlatform
 
 using Completion5f4090 = std::function<void(BSPlatform::BNetResult, std::uint64_t, int)>;
 
-// A pointer to a member function of the platform object, as the image lays it out.
+// A pointer to a member function of the platform object: the function and what is added to the object's address.
 struct Request5f4090
 {
     std::int64_t (*fn)(std::uintptr_t a_target, void* a_first, void* a_second, Completion5f4090 a_completion);  // 00

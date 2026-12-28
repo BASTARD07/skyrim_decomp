@@ -1,6 +1,6 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB names, labelled in the header; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e6ea0 ValueModifierEffect::Create5e6ea0
 // CI hash: 0x5e6ea0 ?Create5e6ea0@ValueModifierEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
 // Adapted bodies: the constructor in the header, after the merged unit of 0x5e6dd0 (reconstruction/skyrim/magic/ValueModifierEffect_5e6dd0.cpp); the image builds it into this function

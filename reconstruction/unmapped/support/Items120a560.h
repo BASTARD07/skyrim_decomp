@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Items120a560, Items120a560::IndexOf, Items120a560::unk00, Items120a560::capacity, Items120a560::unk0C, Items120a560::heap, Items120a560::local, Items120a560::size, a_item: GUESS(low); the class is not identified
-// Item120a560, Item120a560::unk00: GUESS(low) STANDIN; only the size is known
+// Item120a560, Item120a560::unk00, Item120a560::unk08, Item120a560::unk10, Item120a560::unk18, Item120a560::unk20, Item120a560::unk28, Item120a560::unk30: GUESS(low) STANDIN; only the size is known
 #pragma once
 
 #include <cstddef>
@@ -10,7 +10,13 @@
 
 struct Item120a560
 {
-    std::uint64_t unk00[7];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(Item120a560) == 0x38, "Item120a560 size");
 

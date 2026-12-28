@@ -11,5 +11,5 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape(void* a_first, void
     BSTriShape(a_first, a_second, a_vertexCount, a_triangleCount), activeCount(0), groupAlloc(nullptr)
 {
     shapeType = kMultiStreamShapeType;
-    instanceId = g_shapeRenderer331d7c0->ops->registerShape(g_shapeRenderer331d7c0, this, a_instances);
+    instanceId = g_shapeRenderer331d7c0->RegisterShape(this, a_instances);
 }
