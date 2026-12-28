@@ -8,7 +8,6 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:859 NiControllerSequence::AssignInterpolatorRef (CC0-1.0)
 // Adapted bodies: NiControllerSequence::RemoveInterpolator, NiControllerSequence::TakeInterpolator, NiControllerSequence::InterpArrayItem::ClearValues
 // removed: GUESS(low)
-// NiControllerSequence, TakeInterpolator, a_index, a_removed, ClearValues, interpolator, interpArray, idTagArray, NiInterpolator: from gamebryo/nianimation/NiControllerSequence_f55f10.h, labelled there
 // 0xf56030 NiControllerSequence::TakeInterpolator
 // CI hash: 0xf56030 ?TakeInterpolator@NiControllerSequence@@QEAAXIAEAV?$NiPointer@VNiInterpolator@@@@@Z
 #include "NiControllerSequence_f55f10.h"
