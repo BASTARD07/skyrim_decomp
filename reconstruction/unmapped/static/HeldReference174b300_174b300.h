@@ -14,6 +14,7 @@
 // Holds one reference of an object of the game world and gives it back.
 struct HeldReference174b300
 {
+    // Gives the reference back when one is held.
     ~HeldReference174b300()
     {
         if (TESObjectREFR* held = object) {

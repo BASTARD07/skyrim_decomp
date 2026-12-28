@@ -8,9 +8,7 @@
 // CI hash: 0xb392b0 ?GetAngle@AngleTable@@QEBAMAEAM0@Z
 // Adapted bodies: none
 // fromFirst, fromSecond, normal, firstNormal, secondNormal, edge: GUESS(low)
-#include "bshavok/AngleTable_b39240.h"
-#include "bshavok/FreeFunction_aabb90.h"
-#include "bshavok/VectorDirection.h"
+#include "AngleTable_b392b0.h"
 
 // noinline: the image has this function at 0xb38940, and GetAngle calls it there twice.
 __declspec(noinline) void AngleTable::SetTriangleNormal(
