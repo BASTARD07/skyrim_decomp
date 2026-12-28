@@ -13,7 +13,7 @@
 // Read: GUESS(low); from bsscript/Argument_14a29f0.h
 // Argument: CRASHLOGGER_PDB(59818@2026.10.24); from bsscript/Argument_14a29f0.h
 // Variable, TypeInfo, GetFloat, ErrorLogger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsscript/CodeTasklet_14cfd70.h
-// target, left, right, ok, leftValue, rightValue, a, b, text: GUESS(low); parameters, locals and members of this unit
+// target, left, right, ok, leftValue, rightValue, a, b, text, kSmallestDivisor: GUESS(low); parameters, locals and members of this unit
 #pragma once
 
 #include "CodeTasklet_14cfd70.h"

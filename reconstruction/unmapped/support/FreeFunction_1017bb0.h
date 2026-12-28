@@ -6,18 +6,15 @@
 // BSTriShape_1017bb0: GUESS(low) STANDIN; the image's BSTriShape
 // BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24); from bsshader/Renderer_100b530.h
 // BSTriShape, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nimain/BSInstanceTriShape.h
-// a_size, Allocate, ScrapHeap, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/ThreadScrapBlock_3280e0.h
+// ScrapHeap, Allocate, Deallocate, GetThreadScrapHeap: from bscore/ThreadScrapBlock_3280e0.h, labelled there
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; from bscore/MemoryManager.h
 // Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h
 // TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bsshader/Renderer_100b530.h
 // a_vertexDesc, a_vertexCount, CreateTriShape: GUESS(low); from bsshader/Renderer_100b530.h
-// GetThreadScrapHeap: GUESS(low); from bscore/ThreadScrapBlock_3280e0.h
 // auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, Utility, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from unmapped/support/FreeFunction_1015ca0.h
 // ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); from gamebryo/nimain/BSInstanceTriShape.h
-// NiPoint3: GUESS(low); from generated/crashlogger_pdb/types/NiPoint3.h
-// NiPoint2: GUESS(low); from generated/crashlogger_pdb/types/NiPoint2.h
-// NiColorA: GUESS(low); from generated/crashlogger_pdb/types/NiColorA.h
-// a_rendererData, a_triangleCount, auiNumTriangles, apIndices, heap, size, buffer, desc, shape, result: GUESS(low); parameters, locals and members of this unit
+// NiPoint3, NiPoint2, NiColorA: CRASHLOGGER_PDB(59818@2026.10.24); from the three files of these names in generated/crashlogger_pdb/types
+// a_size, a_rendererData, a_triangleCount, auiNumTriangles, apIndices, heap, size, buffer, desc, shape, result: GUESS(low); parameters, locals and members of this unit
 // g_renderer3331f40: GUESS(low)
 #pragma once
 

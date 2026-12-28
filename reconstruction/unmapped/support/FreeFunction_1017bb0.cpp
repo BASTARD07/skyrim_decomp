@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the FO4 PDB; the 2013 linker map; CrashLogger PDB names; community declarations; the Fallout 4 sibling; through the included bsshader/Renderer_100b530.h, gamebryo/nimain/BSInstanceTriShape.h, bscore/ThreadScrapBlock_3280e0.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_1015ca0.h, generated/crashlogger_pdb/types/NiPoint3.h, generated/crashlogger_pdb/types/NiPoint2.h, generated/crashlogger_pdb/types/NiColorA.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the accepted unmapped/support/FreeFunction_1018210.cpp, itself adapted from the sibling decompilation; adapted bodies: CreateTriShape_1017bb0.
-// CreateTriShape_1017bb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through unmapped/support/FreeFunction_1018210.cpp
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1017bb0 CreateTriShape_1017bb0
 // CI hash: 0x1017bb0 ?CreateTriShape_1017bb0@@YAPEAVBSTriShape_1017bb0@@IPEAGIPEAUNiPoint3@@PEAUNiPoint2@@PEAUNiColorA@@11133PEAE33PEAM@Z

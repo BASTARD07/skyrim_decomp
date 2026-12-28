@@ -5,7 +5,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1017ee0 BSGraphics::Utility::CreateDynamicTriShape
 // CI hash: 0x1017ee0 ?CreateDynamicTriShape@Utility@BSGraphics@@YAPEAVBSDynamicTriShape_1017ee0@@IIPEBGIPEBVNiPoint3@@PEBUNiPoint2@@PEBUNiColorA@@11133PEBE33PEBM@Z
-// BSGraphics, Utility, CreateDynamicTriShape, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Labels: in the header.
 #include "FreeFunction_1017ee0.h"
 
