@@ -9,7 +9,7 @@
 #include "BGSMaterialObject_3210b0.h"
 
 // Frees the raw blocks and lets go of the property list in the memory context of the form type; members and bases follow by themselves.
-BGSMaterialObject::~BGSMaterialObject()
+BGSMaterialObject::~BGSMaterialObject()  // compared: 0x3210b0
 {
     AutoMemContext context(0x65);
     fileData.Clear(true);
