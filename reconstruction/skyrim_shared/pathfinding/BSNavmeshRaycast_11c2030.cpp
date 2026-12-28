@@ -6,7 +6,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x11c2030 StraightWayRaycast11c2030::Cast
 // CI hash: 0x11c2030 ?Cast@StraightWayRaycast11c2030@@QEAA_NAEBVFindMatchingEdgeFunctorUseSmartPointers@@AEBVStraightWayFilter11c2030@@AEAUBSFastNavmeshEdgeLocation@@@Z
-// Way, Scaled, BufferOf, ItemsOf, ItemOf, ScaleBy, CentreOf, ExtraInfoOf, way, scale, array, point, corners, index, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, t, edgeDirection, centre, side, z: GUESS(low)
+// Way, Scaled, ItemsOf, ItemOf, ScaleBy, CentreOf, ExtraInfoOf, way, scale, array, point, corners, index, success, position, target, current, steps, targetOnEdge, positionOnEdge, next, edgeStart, edgeEnd, t, edgeDirection, centre, side, z: GUESS(low)
 #include "BSNavmeshRaycast_11c2030.h"
 
 // The way from one point to another.
@@ -22,18 +22,11 @@ static inline NiPoint3 Scaled(const NiPoint3& way, float scale)
     return NiPoint3(way.x * scale, way.y * scale, way.z * scale);
 }
 
-// The memory of an array of the navmesh.
-template <class T>
-static inline const void* BufferOf(const NavmeshArray<T>& array)
-{
-    return array.data;
-}
-
 // The elements of an array of the navmesh.
 template <class T>
 static inline const T* ItemsOf(const NavmeshArray<T>& array)
 {
-    return static_cast<const T*>(BufferOf(array));
+    return array.data;
 }
 
 // One element of an array of the navmesh.
