@@ -155,7 +155,7 @@ class HandleManager17ebe0
 public:
     using value_type = T;
 
-    // noinline: own body at 0x17ebe0, held by the merged unit skyrim_shared/refs/BSPointerHandle_17ebe0.cpp; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x17ebe0, held by the merged unit skyrim_shared/refs/BSPointerHandle_17ebe0.cpp; the target calls this instantiation out of line from 0x484c30, and that function's compare binds the call
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
@@ -168,7 +168,7 @@ class HandleManager18ff80
 public:
     using value_type = T;
 
-    // noinline: own body at 0x18ff80, compared by the merged unit bscore/BSPointerHandleManagerInterface.cpp; the image calls it out of line from every function that uses this manager
+    // noinline: own body at 0x18ff80, compared by the merged unit bscore/BSPointerHandleManagerInterface.cpp; the target calls this instantiation out of line from 0x484c30, and that function's compare binds the call
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
     {
         return BSPointerHandleLookup::Lookup(a_handle, a_out);
