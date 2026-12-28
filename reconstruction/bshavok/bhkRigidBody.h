@@ -41,6 +41,8 @@
 // deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal: CRASHLOGGER_PDB(59818@2026.10.24); hkSweptTransform
 // deltaAngle, objectRadius, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::Seek, a_bytes: GUESS(low); name from bhkCompressedMeshShape_10aa0a0.h, signature from CommonLibSSE-NG seek
+// NiBinaryStream::good, NiBinaryStream::tell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::WriteFn, NiStream, iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // absoluteCurrentPos, readFn, writeFn, hkpMotion::ApplyForceAtPoint: GUESS(low)
 // NiBinaryStream::Read, bsVersion, fileName, hkpRigidBody::GetStoredMotion: GUESS(low)
@@ -550,7 +552,10 @@ public:
     using ReadFn = std::uint32_t (*)(NiBinaryStream* a_this, void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
     using WriteFn = std::uint32_t (*)(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
 
-    virtual ~NiBinaryStream();  // 00
+    virtual ~NiBinaryStream();                       // 00
+    virtual bool good() const = 0;                    // 01
+    virtual void Seek(std::int32_t a_bytes) = 0;      // 02
+    virtual std::uint32_t tell() const;               // 03
 
     // Reads raw bytes; without component sizes nothing is swapped.
     void Read(void* a_buffer, std::uint32_t a_bytes)

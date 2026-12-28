@@ -4,7 +4,7 @@
 // ProcessLists_787c50: GUESS(low) EXE_RTTI STANDIN; partial view of ProcessLists (skyrim/ai/ProcessLists.h), which declares neither this function nor its callee; that both belong to it is a guess
 // GetActorsFilter: GUESS(low) STANDIN; only declared here, in the partial view ProcessLists_787c50; that the argument is such a filter, and that the filter belongs into the view, are guesses
 // the name GetActorsFilter: EXE_RTTI; the type information has a class of that name inside ProcessLists
-// ReferenceArray787c50, Position787c50, ActorRequest787c50, actors, filter, ClearItems787c50, T, GetActors787c50, VisitActors78ad20, a_array, a_center, a_radius, a_actors, a_filter, a_request, a_flag, items, count, i, request: GUESS(low)
+// ReferenceArray787c50, Position787c50, ActorRequest787c50, actors, filter, ClearItems787c50, T, GetActors787c50, VisitActors78ad20, GetActors787d30, VisitActors78a860, a_array, a_center, a_radius, a_actors, a_filter, a_request, a_flag, items, count, i, request: GUESS(low)
 // ProcessLists: from skyrim/ai/ProcessLists.h, labelled there
 // BSScrapArray, data, size: from bscore/BSScrapArray_9c5200.h, labelled there
 // NiPointer, TESObjectREFR: from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/extradata/ExtraDataList_162e90.h, labelled there
@@ -58,4 +58,10 @@ public:
 
     // Not reconstructed here (0x78ad20); guess: adds the actors within a_radius of a_center that pass the filter.
     void VisitActors78ad20(const Position787c50& a_center, float a_radius, const ActorRequest787c50& a_request, bool a_flag);
+
+    // Empties a_actors and then has VisitActors78a860 fill it, through a request made of a_actors and a_filter.
+    void GetActors787d30(const Position787c50& a_center, float a_radius, ReferenceArray787c50& a_actors, GetActorsFilter& a_filter, bool a_flag);  // compared: 0x787d30
+
+    // Not reconstructed here (0x78a860); guess: a second visit of the actors within a_radius of a_center.
+    void VisitActors78a860(const Position787c50& a_center, float a_radius, const ActorRequest787c50& a_request, bool a_flag);
 };
