@@ -1,13 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts, also through generated/crashlogger_pdb/types/NiFrustum.h; the sibling decompilation momusdigital/f4_decomp@ac7151ed; gamebryo/nimain/NiAVObject_f23b90.h, labelled there).
 // Code origin: declarations after the CrashLogger types; the point and transform classes come from the included shared headers.
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:147 resembles operator- (found by the origin check after drafting; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:20 resembles operator- (found by the origin check after drafting; CC0-1.0)
 // NiFrustumPlanes, NiFrustumPlanes::cullingPlanes, activePlanes, basePlaneStates, NiPlane: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes::Set: GUESS(low); as declared in the accepted gamebryo/nimain/NiFrustumPlanes_ef76f0.h, whose camera overload calls it
 // NiPlane::NiPlane, normal, constant: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNear, kFar, kLeft, kRight, kTop, kBottom, kPlaneCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// operator- (NiPoint3), a_normal, a_point, a_frustum, a_world, unk68, unk6C: GUESS(low); names chosen here
+// operator- (NiPoint3), a_normal, a_point, a_frustum, a_world, unk68, unk6C: GUESS(low); names chosen here; the origin check found operator- like powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:147 (MIT) after drafting
 // NiFrustum, bOrtho, fBottom, fFar, fLeft, fNear, fRight, fTop: from generated/crashlogger_pdb/types/NiFrustum.h, labelled there
 // NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // NiMatrix3, NiTransform, m_Rotate, m_Translate, m_pEntry: from gamebryo/nimain/NiAVObject_f23b90.h, labelled there

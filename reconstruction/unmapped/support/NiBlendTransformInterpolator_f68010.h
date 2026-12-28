@@ -1,15 +1,15 @@
 // Source exposure: mixed (names and the body from the sibling decompilation momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the pinned image listing; unmapped/support/BSBlendTreadTransfInterpolator_f6d4c0.h and the headers it includes, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendTransformInterpolator::BlendValues.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:789 resembles operator* (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1037 resembles operator* (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:789 resembles operator* (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1037 resembles operator* (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_5_o2.cpp:314 resembles operator* (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_5_f5_mnipoint2.cpp:439 resembles operator*= (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:797 resembles operator+= (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1045 resembles operator+= (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:797 resembles operator+= (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp:1045 resembles operator+= (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:165 resembles operator+= (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/imagespacemanager.cpp:2068 resembles Dot (found by the origin check after drafting; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespacemanager.cpp:2398 resembles Dot (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:2068 resembles Dot (found by the origin check after drafting; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespacemanager.cpp:2398 resembles Dot (found by the origin check after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_7_f2.cpp:23 resembles Dot (found by the origin check after drafting; CC0-1.0)
 // NiBlendTransformInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
 // BlendValues, Dot, Normalize, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, SetTranslateValid, SetRotateValid, SetScaleValid, GetScale, SetScale, MakeInvalid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); all but BlendValues are members there and free functions here
