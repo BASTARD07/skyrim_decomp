@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling container shapes; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names and shapes as labelled below
+// Code origin: reconstructed from the pinned image listing with adapted helper bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // NiRefObject, DeleteThis, ShadowSceneNode, NiLight, NiDirectionalLight, BSLight, NiPoint3, NiColor, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views that skip the bases between them and NiRefObject, offsets from the image
@@ -11,7 +11,7 @@
 // NiPoint3::{Unitize, operators}, Max, Min, pBuffer, iAllocSize, iSize, pCurrent, worldTranslate: GUESS(low)
 // g_zeroPoint331c458: GUESS(low); the name most merged units give this global
 // unknownNNN, unkNNN: GUESS(low); data this unit does not use, named by position
-// Adapted bodies: none known. The origin check reports NiPoint3::operator- (src/RE/N/NiPoint3.cpp:53), NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator* (src/RE/N/NiPoint3.cpp:43), NiPoint3::operator+= (src/RE/N/NiPoint3.cpp:58), NiPoint3::operator*= (src/RE/N/NiPoint3.cpp:90) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: active-light lookup helper from the merged unit cited below and sibling container/iterator helpers labelled below. The origin check reports NiPoint3::operator- (src/RE/N/NiPoint3.cpp:53), NiPoint3::operator+ (src/RE/N/NiPoint3.cpp:28), NiPoint3::operator* (src/RE/N/NiPoint3.cpp:43), NiPoint3::operator+= (src/RE/N/NiPoint3.cpp:58), NiPoint3::operator*= (src/RE/N/NiPoint3.cpp:90) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)

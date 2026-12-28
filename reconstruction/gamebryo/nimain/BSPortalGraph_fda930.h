@@ -1,5 +1,5 @@
-// Source exposure: mixed (local pinned-image analysis, community declarations, and Fallout 3 and private Fallout 4 sibling shapes).
-// Code origin: original graph reconstruction with adapted community lock release.
+// Source exposure: mixed (local pinned-image analysis, community declarations, and Fallout 3 and private Fallout 4 sibling shapes; CrashLogger PDB names).
+// Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // Adapted bodies: PortalMutex::Unlock (NG MIT); AutoMemContext ctor/dtor and NiPointer ctor/dtor match sibling shape (CC0-1.0).
 // Adapted bodies: BSTArrayIterator, BSTArray::begin, BSTArray::end and BSTArray::Clear follow bsshader/ShadowSceneNode_R5B2.h of this repository.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
@@ -35,7 +35,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct PortalMutex
 {
-    void Lock(std::uint32_t a_spins) noexcept;
+    void Lock(std::uint32_t a_spins);
     void Unlock()
     {
         // Order ownership reads and publish the transition before the atomic release.
