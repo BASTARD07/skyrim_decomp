@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Indexing the seven crime lists improved the score over a range loop",
+        "The shared list removal, a restart helper and the alternative list with direct head promotion all reached the same best score"
+      ],
+      "still_differs": "Promoting the next item into the head should call the node deleting destructor. The compiler expands it and shares cleanup with ordinary unlinking.",
+      "suspected_cause": "The original list implementation or its inlining context may have distinguished the two deletion paths.",
+      "best_similarity": 89.94,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/782350.cpp"
+      }
     }
   ]
 }

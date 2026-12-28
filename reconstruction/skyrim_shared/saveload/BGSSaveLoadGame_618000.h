@@ -16,6 +16,10 @@
 // QueuedSubBufferTraits, QueuedSubBufferTraits::KeyType, QueuedSubBufferTraits::ValueType, QueuedSubBufferTraits::EntryType, QueuedSubBufferTraits::HashPolicy, QueuedSubBufferTraits::StorageType, ConstructFormsTraits, ConstructFormsTraits::KeyType, ConstructFormsTraits::ValueType, ConstructFormsTraits::EntryType, ConstructFormsTraits::HashPolicy, ConstructFormsTraits::StorageType: GUESS(low)
 // TESFileCollection::files, TESFileCollection::smallFiles, BGSSaveLoadGame::worldspaceFormIDMap, BGSSaveLoadQueuedSubBufferMap::queuedSubBuffers, BGSSaveLoadGame::queuedSubBuffers, BGSSaveLoadGame::formIDMap, BGSSaveLoadGame::saveLoadChanges, BGSSaveLoadGame::currentMinorVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_format19086d0: GUESS(low); data named after its use, with its address
+// BGSSaveLoadGame::Function615af0, BGSSaveLoadGame::Function616430, LoadFormDataArray::QItems, LoadFormDataArray::Clear, a_flag: GUESS(low)
+// BGSSaveLoadGame::kInitingForms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSLoadFormData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named in declarations
 // a_unk, a_format: GUESS(low)
 // Adapted bodies: the layout of BGSSaveLoadGame, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_b_f4.cpp:60 (CC0-1.0); none in the function
 #pragma once
@@ -60,6 +64,7 @@ class TESForm;
 class Actor;
 class TESObjectCELL;
 class BGSLoadFormBuffer;
+class BGSLoadFormData;
 
 // A form that was built from a file.
 struct ConstructedForm
@@ -132,6 +137,8 @@ public:
     BGSSaveLoadQueuedSubBufferMap();   // callee at 0x6388c0
     ~BGSSaveLoadQueuedSubBufferMap();  // callee at 0x638900
 
+    void LoadAllQueuedSubBuffers();  // callee at 0x638b20
+
     SaveLoadMap<QueuedSubBufferTraits> queuedSubBuffers[3];  // 00
 };
 static_assert(sizeof(BGSSaveLoadQueuedSubBufferMap) == 0x90, "BGSSaveLoadQueuedSubBufferMap size");
@@ -170,6 +177,18 @@ class LoadFormDataArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     LoadFormDataArray() {}
     ~LoadFormDataArray();  // callee at 0x61ada0
+
+    // The queued forms.
+    BGSLoadFormData** QItems() { return static_cast<BGSLoadFormData**>(QBuffer()); }
+
+    // Gives the storage back.
+    void Clear()
+    {
+        if (QBuffer()) {
+            Deallocate();
+            iSize = 0;
+        }
+    }
 
     void Deallocate();  // callee at 0xce0ed0
 };
@@ -212,6 +231,8 @@ public:
     void LoadCellReferences(TESObjectCELL* apCell, BGSLoadFormBuffer* apBuffer);  // compared: 0x6167c0
     bool LoadForm(TESForm* apForm, BGSLoadFormBuffer* apBuffer);  // callee at 0x616160
     void DeleteForm(TESForm* apForm);  // callee at 0x617f50
+    void Function615af0(bool a_flag);  // compared: 0x615af0
+    void Function616430(TESForm* apForm, bool a_unk);  // callee at 0x616430
     void QueueInitPackageLocations(Actor* apActor);
 
     // The number that a form of the save has in the plugins of now; zero without its plugin.
@@ -223,6 +244,7 @@ public:
     // The bit of globalFlags that is set while a game is loaded.
     static constexpr std::uint32_t kLoadingBit = 1;
     static constexpr std::uint32_t kAllowChanges = 1 << 0;
+    static constexpr std::uint32_t kInitingForms = 1 << 3;
     static constexpr std::uint8_t kNoMinorVersion = 0xFF;
 
     TESFileCollection savedFiles;                     // 000
