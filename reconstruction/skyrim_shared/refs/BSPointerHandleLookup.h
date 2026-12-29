@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the FNV sibling; the Fallout 3 sibling; the FO4 sibling; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except NiPointer::Release, which is adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same declarations as the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h, here with a visible lookup body
 // BSHandleRefObject::refCount, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup, a_out: STANDIN GUESS(low)
@@ -16,9 +16,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_o2_mbstarray.cpp:128 resembles NiPointer::Release (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_o2.cpp:392 (NiPointer::Release)
-// The adapted body of NiPointer::Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_o2_mbstarray.cpp:128 resembles NiPointer::Release (another copy in the sibling of the body that is adapted here; found by the similarity check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_o2.cpp:392 (NiPointer::Release; CC0-1.0)
+// Adapted bodies: NiPointer::Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
