@@ -9,8 +9,8 @@
 // Adapted bodies: TESPackage::CopyAllFlags, from src/f4staging/f4blk_140710000_7_o2.cpp (0x1407179d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TESPackage_496fb0.h"
 
-// Copies the behavior flags, most option flags, the combat style and the speed from another package. The option flags 27 and
-// 28 forbid something when they are set, so they are copied as permissions; the sibling body has helpers of its own for the
+// Copies the behavior flags, most option flags, the combat style and the speed from another package. A flag that forbids
+// something is copied as a permission: kNoCombatAlertBit and, a guess, bit 28; the sibling body has helpers of its own for
 // inverted flags and uses them for the same two.
 void TESPackage::CopyAllFlags(const TESPackage* a_other)
 {
@@ -24,18 +24,18 @@ void TESPackage::CopyAllFlags(const TESPackage* a_other)
     SetBehaviorFlag(7, a_other->HasBehaviorFlag(7));
     SetBehaviorFlag(8, a_other->HasBehaviorFlag(8));
     SetBehaviorFlag(9, a_other->HasBehaviorFlag(9));
-    SetPackFlag(23, a_other->HasPackFlag(23));
-    SetPackFlag(20, a_other->HasPackFlag(20));
-    SetPackFlag(21, a_other->HasPackFlag(21));
-    SetPackFlag(13, a_other->HasPackFlag(13));
-    SetPackFlag(17, a_other->HasPackFlag(17));
-    SetAllows(27, a_other->Allows(27));
+    SetPackFlag(kWeaponDrawnBit, a_other->HasPackFlag(kWeaponDrawnBit));
+    SetPackFlag(kIgnoreCombatBit, a_other->HasPackFlag(kIgnoreCombatBit));
+    SetPackFlag(kWeaponsUnequippedBit, a_other->HasPackFlag(kWeaponsUnequippedBit));
+    SetPackFlag(kPreferredSpeedBit, a_other->HasPackFlag(kPreferredSpeedBit));
+    SetPackFlag(kAlwaysSneakBit, a_other->HasPackFlag(kAlwaysSneakBit));
+    SetAllows(kNoCombatAlertBit, a_other->Allows(kNoCombatAlertBit));
     combatStyle = a_other->combatStyle;
     SetPackFlag(26, a_other->HasPackFlag(26));
     SetPackFlag(22, a_other->HasPackFlag(22));
     SetPackFlag(19, a_other->HasPackFlag(19));
-    SetPackFlag(18, a_other->HasPackFlag(18));
+    SetPackFlag(kAllowSwimmingBit, a_other->HasPackFlag(kAllowSwimmingBit));
     SetAllows(28, a_other->Allows(28));
-    SetPackFlag(29, a_other->HasPackFlag(29));
+    SetPackFlag(kWearSleepOutfitBit, a_other->HasPackFlag(kWearSleepOutfitBit));
     packData.maxSpeed = a_other->packData.maxSpeed;
 }
