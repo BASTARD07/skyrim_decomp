@@ -1,17 +1,16 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included bscore/BSStringT_10d710.h, bscore/BSUserContent_584ba0.h, skyrim/interface/ContentMenu_5741b0.h, skyrim/interface/FreeFunction_5b17e0.h and skyrim/interface/FreeFunction_5b1cd0.h, community declarations, CrashLogger PDB names, sibling game code, sibling decompilation code and symbol names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included bscore/BSStringT_10d710.h, bscore/BSUserContent_584ba0.h, bscore/ContentArray5b5ff0.h, skyrim/interface/ContentMenu_5741b0.h, skyrim/interface/FreeFunction_5b17e0.h and skyrim/interface/FreeFunction_5b1cd0.h, community declarations, CrashLogger PDB names, sibling game code, sibling decompilation code and symbol names).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Function5b5ff0, Function591b80, Function125dd10, Function125dee0, GetEmptyArray, a_response, a_accepted, a_result, a_content, a_ids, a_entry, a_name, a_array, g_string18f48f0, g_string18f4900, g_string18f4910, g_string18f4928, g_string18f4938, Function5f4ee0, Function5f5fe0, g_bnetRequester5b5ff0, a_kind, a_contentId, a_flag, a_request, kContentRequest5b5ff0, kNoRequest5b5ff0, PrintedText5b5ff0, Release, VPrint, Format, a_format, a_arguments, buffer, written, arguments: GUESS(low)
 // ContentResponse5b5ff0: STANDIN EXE_RTTI; BNETRequester::ModRequestResponse, declared again because the merged unmapped/support/BNETRequester_5f92a0.h that has it brings another BSUserContent
 // name, result, content, unk00, unk08, unk20, unk24, unk28: GUESS(low); name and result as in the merged unmapped/support/BNETRequester_5f8e60.h
 // BNETRequester5b5ff0: STANDIN EXE_RTTI; a declaration of BNETRequester with the two functions that are called here
-// ContentArray5b5ff0, FreeBlock, a_capacity: GUESS(low) STANDIN; an array of the merged BSTArray with a destructor
+// ContentArray5b5ff0, FreeBlock, BSStringT, DynamicMemoryManagementPol, FreeBlock10d710: from bscore/ContentArray5b5ff0.h and bscore/BSStringT_10d710.h, labelled there
 // BSPlatform, BSUserContent, BSPlatform::ContentObject1B0, TextPairKey, Function125dfb0, Function125e450, downloads, favorites, number, second, unk18, unk98, unkD0, unk1B0, BSString, BSTArray, BSTArrayHeapAllocator: from bscore/BSUserContent_584ba0.h, labelled there
-// BSStringT, DynamicMemoryManagementPol, FreeBlock10d710: from bscore/BSStringT_10d710.h, labelled there
 // Function116f100, g_string18f4798, g_string18f47a8: from skyrim/interface/FreeFunction_5b1cd0.h, labelled there
 // g_contentMenu3211220, g_modManagerMovie32111a8, g_value32111b0, g_string18eecd4, g_string18eee40: GUESS(low); from skyrim/interface/FreeFunction_5b17e0.h
 // Function5702b0, Function572cc0, Function570fa0, Function5710a0, g_string18eeed8, g_string18eef00, g_string18eef18: GUESS(low); from skyrim/interface/ContentMenu_5741b0.h
-// Adapted bodies: PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after BSString::VPrint and BSString::Format of the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::Release, after Text610c00::~Text610c00 of the merged unmapped/support/Request610c00_610c00.h; ContentArray5b5ff0::Release, after BSTArray_ce0cb0::~BSTArray_ce0cb0 of the merged bscore/BSTArray_ce0cb0.h
+// Adapted bodies: PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after BSString::VPrint and BSString::Format of the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::Release, after Text610c00::~Text610c00 of the merged unmapped/support/Request610c00_610c00.h; bscore/ContentArray5b5ff0.h has one more and names it
 #pragma once
 
 #include <cstdarg>
@@ -22,6 +21,7 @@
 
 #include "../../bscore/BSStringT_10d710.h"
 #include "../../bscore/BSUserContent_584ba0.h"
+#include "../../bscore/ContentArray5b5ff0.h"
 #include "ContentMenu_5741b0.h"
 #include "FreeFunction_5b1cd0.h"
 
@@ -113,35 +113,6 @@ public:
     }
 };
 static_assert(sizeof(PrintedText5b5ff0) == 0x10, "PrintedText5b5ff0 size");
-
-// Gives the block of an array back.
-void FreeBlock(BSTArrayHeapAllocator* a_array);  // callee at 0xce0ed0
-
-// RULE-EXCEPTION: R1, the merged BSTArray does not destroy its elements.
-// An array that destroys its elements and gives its block back.
-template <class T>
-class ContentArray5b5ff0 : public BSTArray<T, BSTArrayHeapAllocator>
-{
-public:
-    // Makes room for a number of elements.
-    explicit ContentArray5b5ff0(std::uint32_t a_capacity) : BSTArray<T, BSTArrayHeapAllocator>(a_capacity) {}
-
-    // Destroys the elements and gives the block back.
-    ~ContentArray5b5ff0()
-    {
-        Release();
-    }
-
-    // Destroys the elements in order, then gives the block back; the array is empty afterwards.
-    void Release()
-    {
-        if (this->QItems()) {
-            this->DestructItems(0, this->QSize());
-            FreeBlock(this);
-            this->iSize = 0;
-        }
-    }
-};
 
 // Copy the ids of the content that a_content needs, and the numbers of the downloadable content (DLC) that it needs.
 void Function125dd10(const BSPlatform::BSUserContent& a_content, ContentArray5b5ff0<BSPlatform::TextPairKey>& a_ids);  // callee at 0x125dd10
