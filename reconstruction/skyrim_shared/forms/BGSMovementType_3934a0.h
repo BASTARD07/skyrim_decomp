@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; merged units of this project: the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; merged units of this project: the included headers; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFile_3934a0.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
 // Code origin: declarations and small steps, written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -6,7 +6,7 @@
 // Movement::TypeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because skyrim/ai/ActorProcess_700020.h has filler in place of its first members; as there, the last three numbers are one member
 // MovementSpeeds: STANDIN GUESS(low); as skyrim/ai/ActorProcess_700020.h has it, with the step that turns its numbers around
 // currentSpeeds, SwapBytes, ReadMaxSpeeds, kLastVersionWithoutTurning, a_file, a_speeds, a_mod: GUESS(low)
-// AutoMemContext, AutoScrapBuffer, BSFixedString, ByteOrder, TESForm, TESFile, formVersion, ReadFloats, ReadNumbers: from the included headers, labelled there
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSFixedString, ByteOrder, TESForm, TESFile, formVersion, GetChunkSize, GetCurrentSubRecordType, ReadData, ReadFloats, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext, ReadNumbers: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESFile_3934a0.h, labelled there
 #pragma once
 
 #include <cstddef>

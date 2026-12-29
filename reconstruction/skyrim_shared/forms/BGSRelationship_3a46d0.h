@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; merged units of this project: the included headers; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
+// Source exposure: mixed (community declarations; the image's run-time type information; merged units of this project: the included headers; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFile_3934a0.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSRelationship: EXE_RTTI STANDIN; declared on the form class that names the steps of a loader; skyrim_shared/perks/BGSRelationship.h has the same class on another form class, without its loader
 // BGSRelationship::Load, BGSRelationship::npc1, BGSRelationship::npc2, BGSRelationship::assocType, TESNPC, BGSAssociationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RelationshipRecord, SwapBytes, levelAndFlags, a_mod: GUESS(low)
-// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, ReadNumbers, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, TESForm, FormIDStorage: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/FormIDStorage.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, ReadNumbers, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, TESForm, FormIDStorage: from skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFile_3934a0.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/FormIDStorage.h, labelled there
 #pragma once
 
 #include <cstddef>
