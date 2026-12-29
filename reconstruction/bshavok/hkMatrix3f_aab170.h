@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; Fallout 4 layout hints).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling symbol file fo4-pdb, layout hints).
 // Code origin: original, from the pinned image listing.
 // hkMatrix3f, hkMatrix3f::sub: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkVector4f, m_col0, m_col1, m_col2: SYMBOLS(fo4-pdb)
