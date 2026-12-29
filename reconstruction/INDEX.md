@@ -91471,6 +91471,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | - | `IMovementControllerRegisterInterface::Unk_02` (COMMUNITY) | `sse-steam-1-7-104` / `0x1213650` / 196 | - | - | mapped | - | - |
 | - | `IMovementControllerRegisterInterface::Unk_04` (COMMUNITY) | `sse-steam-1-7-104` / `0x1213720` / 335 | - | - | mapped | - | - |
 | `unmapped/support/Object10ec630` | `Function1213880` (GUESS) | `sse-steam-1-7-104` / `0x1213880` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1213880.json` | matched | full | - |
+| `skyrim/ai/movement/MovementControllerAI_1214580` | `MovementControllerNPC::Function1214580` (GUESS) | `sse-steam-1-7-104` / `0x1214580` / 3738 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1214580.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerAI_1215420` | `MovementControllerNPC::Function1215420` (GUESS) | `sse-steam-1-7-104` / `0x1215420` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1215420.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerAI_1215420` | `MovementControllerNPC::Function12154f0` (GUESS) | `sse-steam-1-7-104` / `0x12154f0` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12154f0.json` | matched | full | - |
 | `skyrim/ai/movement/MovementControllerAI_1215420` | `MovementControllerNPC::Function12155c0` (GUESS) | `sse-steam-1-7-104` / `0x12155c0` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12155c0.json` | matched | full | - |
