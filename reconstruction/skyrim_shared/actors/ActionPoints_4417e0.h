@@ -4,7 +4,7 @@
 // Adapted bodies: ActionPoints::GetAttackAction from skyrim_shared/actors/ActionPoints_441710.cpp and ActionPoints::GetActionCost from unmapped/support/FreeFunction_441780.cpp (both CC0-1.0, merged units of this project)
 // TESObjectWEAP: from skyrim_shared/forms/TESObjectWEAP_41efc0.h; Entry_441780, g_table_441780, g_multA_441780, g_multB_441780, g_multC_441780: from unmapped/support/FreeFunction_441780.h; labelled there
 // ActionPoints, ActionPoints::GetAttackAction: CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged ActionPoints_441710.h declares GetAttackAction without a body, and here it is inline
-// ActionPoints::Function4417e0, ActionPoints::GetActionCost, a_type, a_action, a_weapon, a_inVATS, a_powerAttack, action, cost, scaled: GUESS(low); from the names of the settings in the table and of the three factors
+// ActionPoints::Function4417e0, ActionPoints::GetActionCost, kLastScaledAction, kLastAttackAction, a_type, a_action, a_weapon, a_inVATS, a_powerAttack, action, cost, scaled: GUESS(low); from the names of the settings in the table and of the three factors
 #pragma once
 
 #include <cstdint>
@@ -44,6 +44,9 @@ public:
         return action;
     }
 
+    static constexpr std::uint32_t kLastScaledAction = 2;  // the kinds of attack without a bow
+    static constexpr std::uint32_t kLastAttackAction = 4;  // with a bow or crossbow
+
     // The cost of an action, with the factors that apply to it. The function of its own is at 0x441780.
     static float GetActionCost(std::uint32_t a_action, bool a_inVATS, bool a_powerAttack)
     {
@@ -51,9 +54,10 @@ public:
         if (a_action < 12u) {
             cost = g_table_441780[static_cast<std::int32_t>(a_action)]->value08;
         }
-        if (a_action <= 4u) {
-            float scaled = (a_powerAttack && a_action <= 2u) ? (g_multA_441780 * cost) : cost;
-            if (a_inVATS && a_action <= 2u) {
+        // NOTE: original asks first whether the action is an attack, although the kinds 3 and 4 then pass without being scaled.
+        if (a_action <= kLastAttackAction) {
+            float scaled = (a_powerAttack && a_action <= kLastScaledAction) ? (g_multA_441780 * cost) : cost;
+            if (a_inVATS && a_action <= kLastScaledAction) {
                 scaled *= g_multB_441780;
             }
             cost = scaled;

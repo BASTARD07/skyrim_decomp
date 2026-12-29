@@ -4,7 +4,7 @@
 // Adapted bodies: none in this file
 // Owner_13977f0, ReportError_13977f0: GUESS(low) STANDIN; the method name is the one that the merged Owner_1399e20.h declares
 // bnet::AsyncOperationProxy: STANDIN EXE_RTTI; declared again because none of the merged ones has the move constructor, and only the one in FreeFunction_12e1aa0.h has the constructor from a result, beside another view of bnet::Callback
-// OperationLink13977f0, Detach, peer, lock, result, Unk00, Unk01, Unk02, number, link: GUESS(low) STANDIN
+// OperationLink13977f0, Detach, peer, lock, result, Unk00, Unk01, Unk02, number, link: GUESS(low) STANDIN; the member that PeerLink1284e80.h and AsyncOperationProxy.h also have, which cannot be included here because each declares bnet::AsyncOperationProxy in its own way
 // TextCallback13977f0, Text_1b00840: GUESS(low) STANDIN
 // a_result, a_other, a_queue, a_callback: GUESS(low)
 // CallbackQueue1435cf0, bnet::Callback, bnet::UniquePtr, bnet_std::void_t, Refusal1397980, kDisconnectedError: declared and labelled in the included headers

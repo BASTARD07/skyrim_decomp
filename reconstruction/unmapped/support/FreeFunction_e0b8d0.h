@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; names from the sibling momusdigital/f4_decomp@ac7151ed, through merged units; the pinned image listing).
+// Source exposure: mixed (community headers; names and the body of GetStream from the sibling momusdigital/f4_decomp@ac7151ed, through merged units; the pinned image listing).
 // Code origin: written from the pinned image listing after the merged unmapped/support/FreeFunction_e0bac0, the loader of a similar tag; the class names follow thirdparty/scaleform/FreeFunction_d918c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASExecuteTag: from thirdparty/scaleform/GFxPlaceObject3_d48370.h, labelled there
@@ -9,6 +9,7 @@
 // PlaceObjectTag_e0b8d0, PlaceObjectTag_e0b8d0::PlaceObjectTag_e0b8d0, Functiond45100, fits, data: STANDIN GUESS(low); the merged unmapped/support/Objd3f060.h and unmapped/support/FreeFunction_d45100.h each have one half of the tag, the first without its bytes, the second without its virtual table
 // Functiond456d0, Functiond798a0, bufferPosition, bufferedSize, filePosition: GUESS(low); the first as in thirdparty/scaleform/Ownerd456d0.h, the second a free function ReadStream_117e400 with the same three arguments in thirdparty/scaleform/GFxZlibSupport.h
 // AddExecuteTag, GFxTagInfo, Functione0b8d0, g_text1a3d100, Derived, a_process, a_tag, a_format, a_dst, a_size, unk00, unk08, unk10, unk18, unk28, unk40, unk58, unk2B8: GUESS(low); the last two cover whole ranges that are not read here, not the single members that CommonLibSSE-NG has at the same places
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_7_f4.cpp:6
 // Adapted bodies: Arena_e0b8d0::Alloc from the merged unmapped/support/FreeFunction_e0bac0.h (CC0-1.0); GFxLoadProcess::GetStream from the merged thirdparty/scaleform/FreeFunction_d918c0.h, which has it from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 #pragma once
 
@@ -65,7 +66,7 @@ public:
 };
 static_assert(sizeof(GFxStream) == 0x270, "GFxStream size");
 
-// A tag that puts an object on the stage; its bytes follow the object as they stand in the file.
+// guess, from the text that the function logs: a tag that puts an object on the stage. Its bytes follow the object as they stand in the file.
 class PlaceObjectTag_e0b8d0 : public GASExecuteTag
 {
 public:

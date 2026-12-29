@@ -5,7 +5,7 @@
 // TextFormat, ParagraphFormat: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again for the same reason, with only what this function needs
 // FormatPointer, FormatPointer::~FormatPointer, CursorManager, TextSystem, TextOwner, LineList, HighlightList: STANDIN GUESS(low); as in the merged twin, declared again with it for the same reason
 // HighlightState, HighlightState::unk00, unk04, unk08, HighlightList::entries, count, unk10, states, unk80, unk81, unk84: STANDIN GUESS(low); entries and count as in the merged unmapped/support/FreeFunction_e3b6a0.h, the rest from the places that the function at 0xe505a0 sets; it was not seen setting the first three values of unk10
-// refCount, format, held, Functione76d50, a_cursor, Functione48c80, unk00, system, Functione3e8c0, a_object, data, size, capacity, kNumCursors, textFormat, owner, unk20, lines, paragraphFormat, highlights, cursors, unkF8, cursorSystem, manager, i: GUESS(low); as in the merged twin, offsets and the size from the listing
+// refCount, format, held, Functione76d50, a_cursor, Functione48c80, unk00, system, Functione3e8c0, a_object, data, size, capacity, kNumCursors, textFormat, owner, unk20, lines, paragraphFormat, highlights, cursors, unkF8, cursorSystem, manager, i: GUESS(low); as in the merged twin, offsets from the listing
 // GRefCountNTSImpl, GPtr, g_globalHeap: from thirdparty/scaleform/GRefCountImplCore.h, labelled there
 // Adapted bodies: TextDocument_e50b50::~TextDocument_e50b50 and FormatPointer::~FormatPointer from the merged thirdparty/scaleform/TextDocument_e50940 (MIT)
 #pragma once
@@ -136,4 +136,4 @@ public:
 static_assert(offsetof(TextDocument_e50b50, owner) == 0x18, "TextDocument_e50b50::owner offset");
 static_assert(offsetof(TextDocument_e50b50, paragraphFormat) == 0x40, "TextDocument_e50b50::paragraphFormat offset");
 static_assert(offsetof(TextDocument_e50b50, cursors) == 0xD0, "TextDocument_e50b50::cursors offset");
-static_assert(sizeof(TextDocument_e50b50) == 0x100, "the size the deleting destructor gives");
+static_assert(sizeof(TextDocument_e50b50) == 0x100, "the size that follows from the last member that is known");
