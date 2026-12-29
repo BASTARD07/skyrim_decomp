@@ -4,7 +4,7 @@
 // Functionddef10: GUESS(low); the name that the merged thirdparty/scaleform/GASDropShadowFilterCtorFunction_ddf870.h has for it, there without its parameter
 // g_distanceName_1a327c0, g_angleName_1a3a1e8, g_colorName_18429f4, g_alphaName_1a29d1c, g_hideObjectName_1a3a1f0, g_innerName_1a3a1fc: GUESS(low); named after the script properties whose names they hold
 // GASDropShadowFilterObject, a_environment: GUESS(low) STANDIN; the filter class is the one whose global name the merged GASDropShadowFilterCtorFunction_ddf870.h registers with this function
-// GASBitmapFilterObject, filter, SetKnockout, SetHideObject, SetInner, g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938, SetColorKeepAlpha, ToAlpha: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
+// GASBitmapFilterObject, filter, SetDistance, SetAngle, SetDistanceInPixels, SetAngleInDegrees, SetKnockout, SetHideObject, SetInner, g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938, SetColorKeepAlpha, ToAlpha: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
 // kDropShadowFilter, object, color, context, a_call: GUESS(low)
 // GFxPlaceObjectUnpackedData, GRenderer, GColor and their members: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
 // GASFnCall, GASEnvironment, GASStringContext, GASValue, ScriptObjectType, CollectedPtr and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
