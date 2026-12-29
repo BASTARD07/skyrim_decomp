@@ -31,6 +31,7 @@ void FxDelegate::CallbackHash::SetCapacity(void* a_memAddr, std::size_t a_capaci
     newHash.table = static_cast<CallbackTable*>(g_globalHeap3275ae0->Alloc(offsetof(CallbackTable, entries) + capacity * sizeof(CallbackEntry), &info));
     newHash.table->entryCount = 0;
     newHash.table->sizeMask = capacity - 1;
+    // NOTE: a signed index; the unsigned forms that were tried do not match.
     for (std::ptrdiff_t i = 0; i != static_cast<std::ptrdiff_t>(capacity); ++i) {
         newHash.table->entries[i].next = CallbackEntry::kEmpty;
     }

@@ -9,8 +9,7 @@
 #include "FxDelegate_117b0c0.h"
 
 // Destroys the entries in use and frees the table.
-// NOTE: CallbackHash::Clear says the same, but through the destructors of the entry's members the compiler addresses the entries in another
-// way than the image does here, so the steps are written out.
+// RULE-EXCEPTION: R16, CallbackHash::Clear has the same steps; calling it, or the destructors of the entry's members, was tried here and does not match.
 FxDelegate::CallbackHash::~CallbackHash()
 {
     if (table)

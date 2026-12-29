@@ -27,5 +27,5 @@ extern const char kText1af0bd8[];  // data at 0x1af0bd8
         }                                                                                            \
     } while (0)
 
-// Maps a status code and a platform code to a result; unknown pairs go on to the callee at 0x1341ed0.
+// Maps a code and a second number, whose meaning is not known, to a result; unknown pairs go on to the callee at 0x1341ed0.
 std::uint64_t Function133f8b0(std::int32_t a_code, std::int32_t a_kind, void* a_data);  // compared: 0x133f8b0

@@ -19,10 +19,10 @@ void MainMenu::Function95c490()
     if (unk6E && ready) {
         if (g_contentChecker3223e00->CheckAny()) {
             MessageBoxData_95c490* const data = new MessageBoxData_95c490();
-            // literal: OBSERVED; length folded. A key of the interface's translation files; the assignment takes the length of the text, as the note in unmapped/support/FreeFunction_95da80.cpp says.
+            // literal: OBSERVED; length folded. A key of the interface's translation files; the assignment takes the length of the text. The same text declared as an array elsewhere was tried and does not match, because its length is then not known here.
             data->bodyText = "$SKY10_UPDATE_REQUIRED";
             data->buttons.Add(g_button18eee18);
-            data->unk38 = kMessageBoxType;
+            data->unk38 = kMessageBoxUnk38;
             data->unk48 = kMessageBoxUnk48;
             data->callback = new NeedToUpdateCreationClubCallback;
             QueueMessageBox962a90(data);

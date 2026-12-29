@@ -6,7 +6,7 @@
 // UISaveLoadManager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in the merged unmapped/support/FreeFunction_9590f0.h and MainMenu_958de0.h, which each declare one of its two functions
 // MessageBoxData_95c490, CallbackPtr_95c490: GUESS(low) STANDIN; the layout of MessageBoxData_5b5470, but the image assigns the callback out of line here
 // unk6E, a_value, a_data, a_rhs, ptr, bodyText, buttons, callback, unk*, Function95c490, Function95ad80, ResetRequest, Function990c40, QueueMessageBox962a90: GUESS(low); the callees as their merged units name them
-// g_uiSaveLoadManager31e0140, g_mainMenu3258220, g_contentChecker3223e00, g_button18eee18, g_string197ba90, kMessageBoxType, kMessageBoxUnk48: GUESS(low)
+// g_uiSaveLoadManager31e0140, g_mainMenu3258220, g_contentChecker3223e00, g_button18eee18, g_string197ba90, kMessageBoxUnk38, kMessageBoxUnk48: GUESS(low)
 // RecordChecker_611540, CheckAny: from unmapped/support/FreeFunction_611540.h; String_5b5470, ButtonList_5b5470, MessageCallback_5b5470: from unmapped/support/FreeFunction_5b5470.h; FxResponseArgs, FxDelegate, GFxMovieView: from unmapped/support/FxResponseArgs_97da30.h; labelled there
 #pragma once
 
@@ -66,7 +66,7 @@ static_assert(offsetof(MessageBoxData_95c490, callback) == 0x40, "MessageBoxData
 static_assert(sizeof(MessageBoxData_95c490) == 0x50, "MessageBoxData_95c490 size");
 
 // What the menu writes into the message box; what the two numbers stand for is unknown.
-constexpr std::uint32_t kMessageBoxType = 0x19;
+constexpr std::uint32_t kMessageBoxUnk38 = 0x19;
 constexpr std::uint32_t kMessageBoxUnk48 = 10;
 
 // The menu that the game starts with; only what is used here is typed.

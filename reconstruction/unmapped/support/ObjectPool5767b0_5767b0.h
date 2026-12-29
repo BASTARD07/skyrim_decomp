@@ -19,12 +19,12 @@ class ObjectPool5767b0
 public:
     ~ObjectPool5767b0();  // compared: 0x5767b0
 
-    void Create576840(std::uint32_t a_capacity, void* a_context);  // compared: 0x576840
-    void Clear576940();                                            // compared: 0x576940
+    void Create576840(std::uint32_t a_capacity, const Value_576470* a_context);  // compared: 0x576840
+    void Clear576940();                                                             // compared: 0x576940
 
     std::uint32_t           capacity;  // 00
     PooledObject576840*     objects;   // 08
-    void*                   context;   // 10
+    const Value_576470*     context;   // 10
     std::uint64_t           unk18;     // 18
     BSTArray<Entry_576bc0*> array20;   // 20
     std::uint64_t           unk38;     // 38

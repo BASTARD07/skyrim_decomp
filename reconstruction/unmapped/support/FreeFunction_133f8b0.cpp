@@ -16,35 +16,35 @@ std::uint64_t Function133f8b0(std::int32_t a_code, std::int32_t a_kind, void* a_
     }
     switch (a_kind) {
     case 0:
-        if (static_cast<std::uint32_t>(a_code - 0x12B) > 0xC8) {
-            return Callee1341ed0(a_code, 0, a_data);
+        if (a_code < 299 || a_code > 499) {
+            return Callee1341ed0(a_code, a_kind, a_data);
         }
         break;
     case 1:
         return 0xA000000000000ULL;
     case 4:
         return 0xA000000000001ULL;
-    case 0xD:
+    case 13:
         return 0xA000000000002ULL;
-    case 0xF:
-        WRITE_LOG_133f8b0(1, kText1af0bd8, a_code, 0xF);
+    case 15:
+        WRITE_LOG_133f8b0(1, kText1af0bd8, a_code, a_kind);
         return 0x1000000000000ULL;
-    case 0xCA:
-        if (a_code == 0xCA) {
+    case 202:
+        if (a_code == 202) {
             return 0;
         }
         break;
-    case 0xCB33:
+    case 52019:
         return 0xF000000000000ULL;
     default:
         break;
     }
     switch (a_code) {
-    case 0x191:
-    case 0x193:
+    case 401:
+    case 403:
         WRITE_LOG_133f8b0(3, kText1af0c08, a_code, a_kind);
         return 0x2000000000003ULL;
-    case 0x194:
+    case 404:
         return 0x2000000000005ULL;
     default:
         break;
