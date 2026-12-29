@@ -3,13 +3,30 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: ReplaceBracketTags949980, after ReplaceTagsWithText in FreeFunction_5bdd80.h of this project, without the modifier and with one fixed tag; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
 // BSString, Set, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
-// ReplaceBracketTags949980, g_text1978580, a_text: GUESS(low)
+// ReplaceBracketTags949980, CutBefore949980, g_text1978580, a_text, a_character, a_end, place: GUESS(low)
 #pragma once
+
+#include <string.h>
 
 #include "../../bscore/BSString_5bdd80.h"
 #include "../../skyrim/magic/ActiveEffect_5bcc20.h"
 
 extern const char g_text1978580[];  // data at 0x1978580
+
+// Cuts a text in two at a character in front of a place, and gives the second part; null when the character is not there. The text can go on
+// behind the place.
+inline char* CutBefore949980(char* a_text, char a_character, const char* a_end)
+{
+    char* place = strchr(a_text, a_character);
+    if (place) {
+        if (place > a_end) {
+            place = nullptr;
+        } else {
+            *place++ = 0;
+        }
+    }
+    return place;
+}
 
 // Replaces the tags in square brackets. A tag is a name that can be followed by an equals sign and a text.
 void ReplaceBracketTags949980(BSString& a_text);  // compared: 0x949980

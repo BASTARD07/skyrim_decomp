@@ -37,14 +37,7 @@ void ReplaceBracketTags949980(BSString& a_text)
             char* const end = strchr(start, kBracketEnd);
             if (end) {
                 *end = 0;
-                // NOTE: original tests that the equals sign stands before the end, although the zero there already ends the search.
-                char* value = strchr(start, kTextSign);
-                if (value && value > end) {
-                    value = nullptr;
-                }
-                if (value) {
-                    *value++ = 0;
-                }
+                const char* const value = CutBefore949980(start, kTextSign, end);
                 *start = 0;
                 a_text += position;
                 if (_stricmp(start + 1, g_text1978580) == 0 && Function9924d0()) {
