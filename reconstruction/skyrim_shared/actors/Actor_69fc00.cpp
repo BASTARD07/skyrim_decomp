@@ -29,8 +29,8 @@ void Actor::Function69fc00(float a_magnitude, Actor* a_aggressor)
             }
             SetGraphVariable(FixedStrings::GetSingleton()->staggerDirection, direction);
             BGSAction* const action = static_cast<BGSAction*>(BGSDefaultObjectManager::GetSingleton()->GetObject(kActionStaggerStart));
-            TESActionData    data(ActionInput::kTryAction, this, action, nullptr);
-            if (data.Process()) {
+            TESActionData    actionData(ActionInput::kTryAction, this, action, nullptr);
+            if (actionData.Process()) {
                 actorState2.staggered = 1;
                 if (currentProcess) {
                     currentProcess->Function7286f0();

@@ -7,8 +7,8 @@
 #include "Sky_418ae0.h"
 
 // Queues the path of a texture that has a name.
-// __forceinline: guess: a small helper that the engine expands wherever the sky queues a texture; the merged Clouds_40d030.cpp has
-// it as a plain inline function, which would stay a call here.
+// __forceinline: guess: a small helper that the engine expands wherever the sky queues a texture.
+// The merged Clouds_40d030.cpp has it as a plain inline function.
 __forceinline void QueueTexturePath(const TESTexture* a_texture, TextureQueue& a_textures)
 {
     if (a_texture && a_texture->textureName.HasValue()) {
@@ -23,6 +23,7 @@ __forceinline void QueueTexturePath(const TESTexture* a_texture, TextureQueue& a
 void Sky::Function418ae0(TextureQueue& a_textures)
 {
     if (!unk2A8) {
+        // NOTE: original also accepts the value behind the last mode, kTotal.
         if ((mode == Mode::kNone || mode == Mode::kInterior || mode == Mode::kTotal) && sun && currentClimate) {
             QueueTexturePath(&currentClimate->skyObjects[TESClimate::SkyObjects::kSun], a_textures);
             QueueTexturePath(&currentClimate->skyObjects[TESClimate::SkyObjects::kSunGlare], a_textures);

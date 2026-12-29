@@ -6,7 +6,7 @@
 // ENTRY_POINT, kModIncomingStagger, kModTargetStagger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleEntryPoint, a_entryPoint, a_perkOwner: GUESS(low); as in the merged skyrim_shared/actors/Actor_6b0340.h, the callee takes other arguments for other entry points
 // WrapAngle: GUESS(low); as in the merged unmapped/support/Obj340620.h
-// a_other, a_value, a_angle, kTurnsPerRadian, magnitude, direction, offset, polarAngle, action, data: GUESS(low)
+// a_other, a_value, a_angle, kTurnsPerRadian, magnitude, direction, offset, polarAngle, action, actionData: GUESS(low)
 #pragma once
 
 #include <cstdint>

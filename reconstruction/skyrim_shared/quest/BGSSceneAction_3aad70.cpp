@@ -7,7 +7,7 @@
 #include "BGSSceneAction_3aad70.h"
 
 // Reads the subrecords that all kinds of action share, up to the one with the last phase. An unknown subrecord or one that
-// cannot be read ends the loading without success.
+// cannot be read ends the loading without success; only a failure to read the flags is passed over.
 bool BGSSceneAction::LoadSceneAction(TESFile* a_mod)
 {
     std::uint32_t actor;

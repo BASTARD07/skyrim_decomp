@@ -51,7 +51,7 @@ public:
 };
 static_assert(offsetof(InterfaceStrings, uiMenuCancel) == 0x200, "InterfaceStrings::uiMenuCancel offset");
 
-extern NiPointer<NiAVObject> g_object3203538;     // data at 0x3203538, the parent of the distant land
+extern NiPointer<NiNode>     g_object3203538;     // data at 0x3203538, the parent of the distant land
 extern const NiPoint3        g_zeroPoint331c458;  // data at 0x331c458
 extern NiPoint3              g_position3258c20;   // data at 0x3258c20
 

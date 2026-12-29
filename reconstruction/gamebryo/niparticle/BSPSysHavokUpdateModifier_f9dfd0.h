@@ -10,7 +10,7 @@
 // BSPSysHavokUpdateModifier, NiPSysMeshUpdateModifier, NiPSysModifier, NiTArray, NiTNewInterface, NiAVObject: EXE_RTTI; that the function belongs to BSPSysHavokUpdateModifier is a guess from its place between functions of that class
 // BSFixedString: from the included headers, labelled there
 // NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// name, order, target, active, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiObjectNET::maxExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// name, order, target, active, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiObjectNET::maxExtraData (maxSize there): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::SetAt, NiTArray::SetAtGrow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiTArrayfa3e90.h
 // NiPSysMeshUpdateModifier::SetMeshAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPSysHavokUpdateModifier::Functionf9dfd0, GetMeshCount, GetMeshAt, NiTArray::SetSize, base, maxSize, size, filledSize, growBy, meshes, empty, previous, old, mesh, clone, a_mesh, a_previous, a_source, cloning, count: GUESS(low)
