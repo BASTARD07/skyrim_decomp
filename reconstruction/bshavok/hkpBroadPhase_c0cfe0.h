@@ -9,7 +9,7 @@
 // g_vector19ba680, g_signBits1864da0, kMaxCoordinate, boxes, first, second, outside, divisor, YZ, SetNegated, SetWithOne, SetReciprocal, Scale, estimate, a_y, a_out, a_value, a_vector, a_factor: GUESS(low)
 // InsertPair, a_nodes, a_index, a_low, a_high, a_lower, a_upper: GUESS(low); pair of endpoints
 // BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_markers, a_node, a_nodeIndex, a_other, minYZ, maxYZ: GUESS(low)
+// a_markers, a_node, a_nodeIndex, a_other, minYZ, maxYZ: GUESS(low); a_pairsOut has its label above, among the names from the community headers
 #pragma once
 
 #include <cstddef>
@@ -202,7 +202,7 @@ public:
     void           CastAabb(const hkpCastAabbInput& a_input, hkpBroadPhaseCastCollector& a_collector) const override;                                                                                                                       // 1D
     void           Set32BitOffsetAndScale(const hkVector4& a_offsetLow, const hkVector4& a_offsetHigh, const hkVector4& a_scale) override;                                                                                                  // 1E
 
-    // Report that two boxes begin or end to overlap. The first two also take markers: an odd handle is an offset from a_markers to a list of node indices.
+    // Report that two boxes begin or end to overlap. The first two also take markers; guess: an odd handle is an offset from a_markers to a list of node indices.
     static void BeginOverlapCheckMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_nodeIndex, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10cd0, matched as CollisionFilterLog::OnAdded in bshavok/CollisionFilterLog_c10cd0
     static void EndOverlapCheckMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_nodeIndex, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10da0, matched as CollisionFilterLog::OnRemoved in bshavok/CollisionFilterLog_c10da0
     static void BeginOverlap(const hkpBpNode& a_node, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10e90, matched as PairCollector_c10e90<1>::Add in bshavok/PairCollector_c10e90

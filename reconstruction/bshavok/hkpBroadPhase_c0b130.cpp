@@ -232,7 +232,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
     }
 }
 
-// The even coordinate at or below the given one, which is already on the grid; the grid has 16 bits for a coordinate.
+// The even coordinate at or below the given one. What lies beyond the 16 bits of the grid is cut off.
 inline std::uint32_t RoundDown(std::uint32_t a_coordinate)
 {
     return a_coordinate & kLastCoordinate & ~kUpperEnd;
