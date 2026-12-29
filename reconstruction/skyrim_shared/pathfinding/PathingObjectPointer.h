@@ -7,7 +7,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142734970.cpp:68 resembles BSTSmartPointerIntrusiveRefCount::Acquire (reported by the origin check after the draft; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_e_f4_mbsfixedstring-nipoint3copy.cpp:161 resembles BSTSmartPointerIntrusiveRefCount::Release (reported by the origin check after the draft; CC0-1.0)
 // BSPathingRequest, IMovementPlayIdleResult: EXE_RTTI STANDIN; partial views
-// BSPathingRequest::unk10, BSPathingRequest::unkD4: GUESS(low)
+// BSPathingRequest::unk48, BSPathingRequest::unkD4, unk34: GUESS(low)
+// BSPathingStart, start, tangent: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation, location: from BSPathingNode.h, labelled there
 // BSPathingSolution, BSPathingRequest::GetType, BSPathingRequest::CopyTo, BSPathingRequest::Write: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingNode, BSVirtualPathingNode, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmallArrayHeapAllocator, capacity, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,6 +28,16 @@
 
 #include "../../bscore/BSTArray_3aa130.h"
 #include "../../bscore/BSTSmartPointer.h"
+#include "BSPathingNode.h"
+
+// Where a path starts and which way the mover faces there.
+struct BSPathingStart
+{
+    BSPathingLocation location;  // 00
+    float             tangent;   // 30
+    std::uint32_t     unk34;     // 34
+};
+static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
 
 class BSPathingStreamWrite;
 class BSPathingRequest;
@@ -59,7 +71,8 @@ public:
     // Presumably whether the restrictions of the request are final; the arbiter then asks no agent for more.
     bool IsRestricted() const { return (actorFlags >> kRestrictedBit) & 1; }
 
-    std::uint8_t  unk10[0xC0];  // 10
+    BSPathingStart start;       // 10
+    std::uint8_t  unk48[0x88];  // 48
     std::uint32_t actorFlags;   // D0; the data member of the PDB's actorAttributes
     std::uint8_t  unkD4[0x2C];  // D4
 
