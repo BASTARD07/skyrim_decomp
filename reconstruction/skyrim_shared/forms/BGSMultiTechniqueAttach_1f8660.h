@@ -7,8 +7,6 @@
 // ActionPolicySlot01, FunctorSlot01, ProcessTechniques, AttachedObjectArray, a_objects, a_input, a_functor, a_technique, a_object, ReplaceAttachedArt, reference, root, rootReference, item, object, detach, node, allBack: GUESS(low)
 // SetAttachedArt: GUESS(low); the merged unit of this callee declares it as ObjectHolder1f8bc0::SetObject(NiAVObject*), a member of a class that stands in for AttachTechniqueInput
 // AttachTechniqueInput, attachedArt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim/magic/ActorMagicCaster_5c08e0.h, labelled there
-// NiNode: from gamebryo/nimain/NiAVObject_193770.h, labelled there
-// NiPointer: from skyrim/magic/ActorMagicCaster_5c08e0.h, labelled there
 // BSTArray, BSTArray::Clear, size, _size: from bscore/BSTArray_301750.h, labelled there
 // BGSMultiTechniqueAttach: from unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there
 #pragma once
