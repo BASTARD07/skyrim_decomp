@@ -46,7 +46,7 @@ inline void SetCross(hkVector4& a_out, const hkVector4& a_left, const hkVector4&
 }
 }
 
-// Works out both velocities at the points, which are kept in the space of their bodies.
+// Turns both points with their bodies, then adds the cross product of point and angular part to the linear part.
 void LocalPoints_b707f0::Functionb707f0(void* a_unused1, void* a_unused2, const Body_b707f0* a_bodyA, Velocity_b707f0* a_velocityA, const Body_b707f0* a_bodyB, Velocity_b707f0* a_velocityB) const
 {
     hkVector4 armA;

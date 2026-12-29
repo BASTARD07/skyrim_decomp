@@ -6,7 +6,8 @@
     {
       "category": "other",
       "tried": [
-        "own clock and duration classes, clock function noexcept"
+        "own clock and duration classes, clock function noexcept",
+        "the standard time header instead of own classes: equal in the local variant checker, but that header is not on the allowed list"
       ],
       "still_differs": "order of the products and register of the last sum",
       "suspected_cause": "steady clock and duration classes of the C++ library",

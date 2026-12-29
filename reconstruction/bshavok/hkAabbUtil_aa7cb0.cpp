@@ -39,7 +39,7 @@ inline void SetScaled(hkVector4& a_out, const __m128& a_factor, const hkVector4&
 }
 }
 
-// Turns the center and the half extents of the box; the extents take the absolute columns.
+// Turns the center and the half extents of the box; of the products of the extents only the size counts.
 void hkAabbUtil::CalcAabb(const hkTransform& a_transform, const hkAabb& a_box, const hkVector4& a_extraRadius, hkAabb& a_out)
 {
     hkVector4 radius;
