@@ -11,7 +11,7 @@
       "still_differs": "with the writes in only one of the two places, two steps are missing",
       "suspected_cause": "the original has a purpose for the first writes that was not found",
       "best_similarity": 97.0,
-      "similarity_basis": "share of aligned steps in the project comparator, with the writes only at the start",
+      "similarity_basis": "aligned steps in the project comparator",
       "model": "claude-code",
       "harness": "sr.cmd",
       "lane": "contributor",
