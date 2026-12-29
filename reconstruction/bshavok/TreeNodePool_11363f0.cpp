@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, project reconstructions, executable RTTI, CrashLogger names and layout, CommonLibSSE-NG declarations and 2013 linker map names).
+// Source exposure: mixed (pinned image listing, project reconstructions, executable RTTI, CrashLogger names and layout, CommonLibSSE-NG declarations, 2013 linker map names only through hkReferencedObject_af3a50.h).
 // Code origin: adapted for 32-bit node numbers from hkAabbTreeNodeAdder_1136360.cpp at 179ce13b66 using the pinned listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json

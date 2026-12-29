@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, project reconstructions, executable RTTI, CrashLogger names and layout, CommonLibSSE-NG declarations and 2013 linker map names).
+// Source exposure: mixed (pinned image listing, project reconstructions, executable RTTI, CrashLogger names and layout, CommonLibSSE-NG declarations, 2013 linker map names only through hkReferencedObject_af3a50.h).
 // Code origin: pool, node and free list accessors adapted for 32-bit indices from hkAabbTreeNodeAdder_1136360.h at 179ce13b66 using the pinned listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TreeNodePool_11363f0, AddNode, Grow, LastOf, a_list, TakeFreeNumber, kGrowStep, a_count, a_heldNode, a_heldIndex, a_node, index, end: GUESS(low) STANDIN

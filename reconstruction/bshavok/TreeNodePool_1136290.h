@@ -25,12 +25,14 @@ private:
     // Growth may move the pool. Refresh the caller's node pointer from its index.
     void Grow(std::uint16_t a_count, Node** a_heldNode, const std::uint16_t* a_heldIndex);  // 0x1137d80
 
+    // Read the last index of a nonempty list.
     static std::uint16_t LastOf(const hkArray<std::uint16_t>& a_list)
     {
         const auto* end = a_list._data + a_list._size;
         return end[-1];
     }
 
+    // Remove and return the last available node index.
     std::uint16_t TakeFreeNumber()
     {
         const std::uint16_t index = LastOf(m_freeList);
