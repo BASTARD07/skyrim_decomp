@@ -14,7 +14,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "BGSPackageDataLocation_44f8c0.h"
 
-// The explicit instances emit the creator's vftable and its functions.
+// The creators of the location data and of the target selector data: each Create makes one object on the game's heap.
 template struct BSTDerivedCreator<BGSPackageDataLocation, IPackageData>;
 template struct BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>;
 template struct BSTDerivedCreator<BGSPackageDataRef, IPackageData>;

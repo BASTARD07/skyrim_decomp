@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling-build symbol names through the included shared header; names drawn from the included bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bssystem/BSTDerivedCreator.h, labelled there).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MountInteraction: EXE_RTTI; named by the type descriptors of the creator and of the class's virtual table
@@ -10,6 +10,8 @@
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
+// Allocate: from bscore/BSTArray_73c7e0.h, labelled there
+// Allocate, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

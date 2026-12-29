@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 3 and Fallout 4 siblings only as resemblances the origin check reports, not opened; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 3 and Fallout 4 siblings only as resemblances the origin check reports, not opened; the pinned image listing; names drawn from the included skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -21,6 +21,7 @@
 // TESObjectREFR::unk08, MagicTarget::unk08, ActorValueInfo::unk00, ActorValueList::unk04, a_flags, a_bit, actorValue, amount, actor, damage, index, log: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// ACTOR_VALUE_MODIFIERS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>

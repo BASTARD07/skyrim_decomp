@@ -1,9 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers; sibling-build symbol names through the included shared header).
+// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers; sibling-build symbol names through the included shared header; names drawn from the included skyrim/ai/combat/CombatPathT_8e8d90.h, labelled there).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAimController, CombatProjectileAimController, CombatAimControllerBase: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables, which also give the bases
 // MagicCaster, CombatController, mcaster, P, field_24, combat_control, target, priority1, priority2: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout of the aim controller
-// aimFlags, aimTimer: GUESS(low); the CrashLogger layout calls them flags and timer
+// aimFlags, aimTimer: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout calls them flags and timer
 // unk48, unk50, unk54, unk58, unk5C, unk68, unk74, unk80, unk8C, unk98, unk9C, unkA0, unkA8, unkB0, unkB4, unkC0, unkC8, kNoTime: GUESS(low)
 // AITimeStamp, timeStamp: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); that the members at 0xB0 and 0xC0 are time stamps is a guess from the value they start at
 // NiPointer, _ptr, BSFixedString, _data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members that use them have the types the merged unit skyrim/ai/combat/CombatProjectileAimController_80d5e0.h gives them

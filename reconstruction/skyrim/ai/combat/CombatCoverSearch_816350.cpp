@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers; sibling-build symbol names).
+// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers; sibling-build symbol names from the FO4 PDB).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names as labelled in the header.
@@ -11,8 +11,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatCoverSearch_816350.h"
 
-// The explicit instances emit the creators' vftables and their functions. The CrashLogger PDB calls 0x816350
-// CombatCoverSearch::Create; here it is the Create of the creator of that class, as the image's run-time type
-// information names the vftable.
+// The creators of the cover search and of the target location search: each Create makes one on the game's heap.
+// The CrashLogger PDB calls 0x816350 CombatCoverSearch::Create.
 template struct BSTDerivedCreator<CombatCoverSearch, CombatObject>;
 template struct BSTDerivedCreator<CombatTargetLocationSearch, CombatObject>;

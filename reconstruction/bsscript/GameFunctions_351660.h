@@ -13,7 +13,7 @@
 // TESObjectREFR::GetMagicCaster, TESObjectREFR::parentCell, MagicSystem::CastingSource, MagicSystem::CastingSource::kInstant, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual at slot 0x5C, the cell at 0x60 and the casting source value 3 (RE/T/TESObjectREFR.h, RE/M/MagicSystem.h)
 // MagicCaster::CastSpellImmediate, a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual at slot 0x01 (RE/M/MagicCaster.h)
 // MagicCaster::InterruptCast, a_refund: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit skyrim/magic/MagicCaster.h
-// Actor::Function6d6d40: GUESS(low); the name and the slot parameter of the merged unit skyrim_shared/actors/Actor_6d6d40.h, where CrashLogger calls it Actor::RevertSelectedSpell; here it receives the spell, so its item parameter is a magic item
+// Actor::Function6d6d40: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); the name and the slot parameter of the merged unit skyrim_shared/actors/Actor_6d6d40.h, where CrashLogger calls it Actor::RevertSelectedSpell; here it receives the spell, so its item parameter is a magic item
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TES, TES::Function1a2200, a_loadedCell, a_flag, g_tes32303b8: GUESS(low); declared as in the merged unit skyrim/papyrus/VisualEffect_a1c850.h
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, MagicItem::Slot01 to MagicItem::Slot52, TESObjectREFR::Slot01 to TESObjectREFR::Slot5B, spell, target, castSource, caster, magicCaster, cell, spellType: GUESS(low); the Slot names are virtual slots whose names are unknown

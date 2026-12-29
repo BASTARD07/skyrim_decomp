@@ -5,11 +5,11 @@
 // GameFunctions::Disable: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
+// a_result: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESObjectREFR, ScriptLocals, NiAVObject, BSFadeNode, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::formFlags, TESObjectREFR::Get3D2, ScriptLocals::flags, NiAVObject::AsFadeNode, BSFadeNode::unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10 (RE/T/TESForm.h), Get3D2 in slot 0x70 (RE/T/TESObjectREFR.h), flags at 0x08 (RE/C/CommandTable.h), AsFadeNode in slot 0x05 (RE/N/NiObject.h), unk153 in the runtime data at 0x128 (RE/B/BSFadeNode.h)
-// TESObjectREFR::kDisabledBit, TESObjectREFR::kTemporaryBit: GUESS(low); the bit numbers of CommonLibSSE-NG's TESForm::RecordFlags::kDisabled and kTemporary
+// TESObjectREFR::kDisabledBit, TESObjectREFR::kTemporaryBit: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit numbers of CommonLibSSE-NG's TESForm::RecordFlags::kDisabled and kTemporary
 // BSFadeNode::kFadeClearMask, BSFadeNode::kFadeOutFlags: GUESS(low); the bits the command clears and sets on the fade node before a fading disable
 // ScriptLocals::kChangedFlag: GUESS(low); the flag the command always sets on the locals, its meaning is unknown
 // TESObjectREFR::Function302ec0, a_parentOut: GUESS(low); declared as in the merged unit unmapped/support/FreeFunction_35b410.h (fills the handle with the parent reference)

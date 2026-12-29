@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; CrashLogger PDB names and layout; community declarations; sibling-build symbol names; the public Fallout 4 sibling only as a resemblance the origin check reports, not opened).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; CrashLogger PDB names and layout; community declarations; sibling-build symbol names; the public Fallout 4 sibling only as a resemblance the origin check reports, not opened; names drawn from the included bscore/BSTArray_73c7e0.h, bssystem/BSTDerivedCreator.h, skyrim/ai/BGSPackageDataLocation_44f8c0.h, labelled there).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_0_f4.cpp:34 resembles BGSPackageDataObjectList::BGSPackageDataObjectList (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSPackageDataObjectList: EXE_RTTI STANDIN; the name and bases from the type descriptors of the creator and of the class's virtual table. The CrashLogger PDB names the function after a creator of CombatDisableAimController, which those descriptors contradict
+// BGSPackageDataObjectList: EXE_RTTI STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name and bases from the type descriptors of the creator and of the class's virtual table. The CrashLogger PDB names the function after a creator of CombatDisableAimController, which those descriptors contradict
 // ObjectListEntry, items: GUESS(low); the names the merged unit BGSPackageDataObjectList_451d90.h uses
 // unk18, unk38: GUESS(low)
 // BGSNamedPackageData, IAITarget, IPackageData: from BGSPackageDataLocation_44f8c0.h, labelled there

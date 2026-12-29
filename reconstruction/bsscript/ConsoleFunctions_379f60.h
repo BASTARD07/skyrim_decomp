@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling only as a resemblance the origin check reports, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling only as a resemblance the origin check reports, not opened; names drawn from the included bscore/MemoryManager.h, skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f60000_c_f4_mnipoint3.cpp:247 resembles BSTerrainEffect::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -13,7 +13,7 @@
 // BSTerrainEffect::BSTerrainEffect: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the constructor at 0x4b6ec0
 // BSTerrainEffect::operator new, a_size: GUESS(low); the object comes from the game heap, as in the merged unit bsscript/Script_3436e0.h
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// ObjectRefHandle, ObjectRefHandle::handle, g_invalidHandle219e55c: STANDIN GUESS(low); a reference handle after the CommonLibSSE-NG alias of that name, the handle value and the shared empty handle, spelled as in the merged unit bsscript/GameFunctions_3678f0.h
+// ObjectRefHandle, ObjectRefHandle::handle, g_invalidHandle219e55c: STANDIN GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference handle after the CommonLibSSE-NG alias of that name, the handle value and the shared empty handle, spelled as in the merged unit bsscript/GameFunctions_3678f0.h
 // ProcessLists::Function784ad0, a_effect: GUESS(low); the call the merged unit skyrim_shared/sky/Sky_4181d0.h makes on the same global with a new effect; presumably starts tracking the effect
 // g_processLists219e570: GUESS(low); the process lists pointer, as named in the merged unit bsscript/ConsoleFunctions_370d70.h
 // g_format1842360, g_format18423b0: GUESS(low); the messages for an effect that could not be set up and for a missing reference

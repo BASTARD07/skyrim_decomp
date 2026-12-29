@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 3 and Fallout 4 siblings only as resemblances the origin check reports, not opened; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 3 and Fallout 4 siblings only as resemblances the origin check reports, not opened; the pinned image listing; names drawn from the included skyrim/interface/ConsoleLog_90f1b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
@@ -11,7 +11,7 @@
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/actors/Actor_3308c0.h uses the same name
 // Actor::Function688fb0: GUESS(low); the merged unit skyrim_shared/actors/Actor_688fb0.h uses the same name; it takes whether the actor's AI runs
 // Actor::Function6a6050: GUESS(low); named as in the merged unit skyrim_shared/actors/Actor_681420.h
-// Actor::kProcessMeBit: GUESS(low); the bit number of CommonLibSSE-NG's BOOL_BITS::kProcessMe
+// Actor::kProcessMeBit: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit number of CommonLibSSE-NG's BOOL_BITS::kProcessMe
 // TestBit, a_flags, a_bit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16); the merged unit bsscript/GameFunctions_360900.h declares the same helper
 // ProcessLists, ProcessLists::runSchedules: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); runSchedules at 0x1E4 as in the merged unit skyrim/ai/ProcessLists_77edb0.h (RE/P/ProcessLists.h)
 // ProcessLists::Function77edb0: GUESS(low); named as in the merged unit skyrim/ai/ProcessLists_77edb0.h; presumably toggles AI processing for all actors
