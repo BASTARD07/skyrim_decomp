@@ -1353,6 +1353,15 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertRegex(body, r'unbound names of \d+ more functions are left out')
         self.assertNotIn('comment cut', body)
 
+    def test_a_function_unbound_on_both_hosts_is_charged_twice(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: `?F{r}@@YAXXZ`'] for r in rvas}
+        left = {}
+        for label, why in (('one', {'host2': 'unbound'}), ('both', {'host1': 'unbound', 'host2': 'unbound'})):
+            left[label] = pr_bot.budget_unbound(dict(host_why={r: why for r in rvas}, host_unbound=names,
+                                                     verdicts={r: 'fail:host2' for r in rvas}))[1]
+        self.assertGreater(left['both'], left['one'])
+
     def test_the_packs_placeholder_symbol_is_not_published(self):
         report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},
                   'detail': "candidate object does not define the task symbol: 'unbound:Eye'"}
