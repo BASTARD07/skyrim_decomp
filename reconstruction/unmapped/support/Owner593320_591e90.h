@@ -6,7 +6,7 @@
 // Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
 // Function586f30, Function5a8470, Function596cf0: GUESS(low); placeholder names
 // kEvent26, kEvent2A: GUESS(low)
-// Owner593320, ContentArray593320, Clear, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
+// Owner593320, ContentArray593320, Clear, Empty, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
 // CollectionListRequestResponse, CopiedList_5fa200, values: from unmapped/support/FreeFunction_5fa930.h, labelled there
 // BNETRequester, RequestResponse, BSPlatform, result, details: from the headers those two include, labelled there
 #pragma once
