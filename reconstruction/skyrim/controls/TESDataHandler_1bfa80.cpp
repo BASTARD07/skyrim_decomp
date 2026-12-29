@@ -4,8 +4,11 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1bfa80 TESDataHandler::BuildLoadOrder
+// CI hash: 0x1bfa80 ?BuildLoadOrder@TESDataHandler@@QEAA_N_N@Z
 #include "TESDataHandler_1bfa80.h"
 
+// Puts the list of plugin files in the order in which they are loaded: files with a fixed place, masters, the rest. Unless a_keepChecked is
+// set, it marks the files with a fixed place and those that the user's list has as active. Returns whether a file of that list was marked.
 bool TESDataHandler::BuildLoadOrder(bool a_keepChecked)
 {
     bool anyActive = false;
