@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6a6c2f8fdf5cce6fbfdc088fbbd264ca7d1a871168caddfd68c2c3dcef6e80e7",
+        "object_sha256": "eafec4933841845ea3fde450794df98778baa594066610dfa3594b09f38fcf99",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiBound_efe640.cpp",
@@ -36,18 +36,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3424c07c7a17557ea44f7286a4c7fe1c1d959060",
+    "base_sha": "511d9dcd28b73acce6b3c3b80fb52c20072c7721",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "0d09bf173496eb08a72bec13b9c35596d0e147c0",
+    "head_sha": "46de49c56a273cacbb972512867f47758ff45aa9",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +60,10 @@
     "recipe_sha256": "d592dd04a605d1196e9dfd62ffa556c0e3354adc62e4b7aaeaa43d0f727aace1",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52373140482,
+    "run_id": 52471115517,
     "rva": "0xefe640",
     "schema": 2,
-    "source_sha256": "d17806e6de6ca0a8ca5faed0fb7edcb7d5a3782d1071fa876c856471bd4a3694",
+    "source_sha256": "7e7ce19499eb7d60151733c732dedfa0462039f7d5851d17ea56ef251b290d3b",
     "status": "pass",
     "symbols": [
       "?ComputeFromData@NiBound@@QEAAXHPEBVNiPoint3@@@Z"
@@ -92,14 +92,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "29ee25c64b22eec149537ef7c85a8b50ca3df8fec5af8a5e5f68a5a041e9e535",
           "code_sections": 1,
-          "object_sha256": "6a6c2f8fdf5cce6fbfdc088fbbd264ca7d1a871168caddfd68c2c3dcef6e80e7"
+          "object_sha256": "eafec4933841845ea3fde450794df98778baa594066610dfa3594b09f38fcf99"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +161,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiBound_efe640.cpp",
-          "source_revision": "d17806e6de6ca0a8ca5faed0fb7edcb7d5a3782d1071fa876c856471bd4a3694"
+          "source_revision": "7e7ce19499eb7d60151733c732dedfa0462039f7d5851d17ea56ef251b290d3b"
         },
         "symbol_map_sha256": "fd27f0a36f2b1d7b61950f9232b07c2c58a31a9d16c60d77aa735175fda63887",
         "target": {
@@ -174,7 +174,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiBound_efe640.cpp",
-    "digest": "d17806e6de6ca0a8ca5faed0fb7edcb7d5a3782d1071fa876c856471bd4a3694",
+    "digest": "7e7ce19499eb7d60151733c732dedfa0462039f7d5851d17ea56ef251b290d3b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiBound_efe640.cpp",
