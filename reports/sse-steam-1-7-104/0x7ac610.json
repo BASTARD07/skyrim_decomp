@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c4a3a0913ac6696a05a38836f9c6d1365a9723bf9f0b64c2274106771cfa8da1",
+        "object_sha256": "5db6d09f238554eca670df1f68918703e79419f05fee285310736424fc14c2c0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -34,6 +34,7 @@
           "reconstruction/bscore/BSTArray_4e9760.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bscore/ScrapHeap_ce01d0.h",
+          "reconstruction/skyrim_shared/pathfinding/BSPathingNode.h",
           "reconstruction/skyrim_shared/pathfinding/BSTPathingSmartPointerMap.h",
           "reconstruction/skyrim_shared/pathfinding/PathingObjectPointer.h",
           "reconstruction/skyrim_shared/pathfinding/PathingStreamSaveGame_7ac610.cpp",
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "928e6f525ccf96122a148fdf25bb8c79c5da3979",
+    "base_sha": "cd9f47fa7f24b7914dd60f0f0a5fea831bbbddb6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "86f2517a6ee7db718088c1db1a502cbc80946bbd",
+    "head_sha": "929f75ad629fa9cf5562491f191dcbe6da11ec8c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52406794154,
+    "run_id": 52453833906,
     "rva": "0x7ac610",
     "schema": 2,
-    "source_sha256": "988bb49e6848522fd85a08ce878492e16a66ab1711fea9b44a1e0414dfdd335a",
+    "source_sha256": "ad060cd4ec6a819fb69f4bc076212fd6c1935ba02d479d4c8747e2ffea58f2a3",
     "status": "pass",
     "symbols": [
       "?DoWritePathingRequest@PathingStreamSaveGame@@UEAA_NAEBV?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1c24628332679a03fa6a26494d259ac865a8a4cfe1025207ca99476a541fcb80",
           "code_sections": 2,
-          "object_sha256": "c4a3a0913ac6696a05a38836f9c6d1365a9723bf9f0b64c2274106771cfa8da1"
+          "object_sha256": "5db6d09f238554eca670df1f68918703e79419f05fee285310736424fc14c2c0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathingStreamSaveGame_7ac610.cpp",
-          "source_revision": "988bb49e6848522fd85a08ce878492e16a66ab1711fea9b44a1e0414dfdd335a"
+          "source_revision": "ad060cd4ec6a819fb69f4bc076212fd6c1935ba02d479d4c8747e2ffea58f2a3"
         },
         "symbol_map_sha256": "fe18a99e4350277c7db3b70e48b0d397235b7333b5c79431ec08ab583507f618",
         "target": {
@@ -197,7 +198,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathingStreamSaveGame_7ac610.cpp",
-    "digest": "988bb49e6848522fd85a08ce878492e16a66ab1711fea9b44a1e0414dfdd335a",
+    "digest": "ad060cd4ec6a819fb69f4bc076212fd6c1935ba02d479d4c8747e2ffea58f2a3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -205,6 +206,7 @@
       "reconstruction/bscore/BSTArray_4e9760.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bscore/ScrapHeap_ce01d0.h",
+      "reconstruction/skyrim_shared/pathfinding/BSPathingNode.h",
       "reconstruction/skyrim_shared/pathfinding/BSTPathingSmartPointerMap.h",
       "reconstruction/skyrim_shared/pathfinding/PathingObjectPointer.h",
       "reconstruction/skyrim_shared/pathfinding/PathingStreamSaveGame_7ac610.cpp",
