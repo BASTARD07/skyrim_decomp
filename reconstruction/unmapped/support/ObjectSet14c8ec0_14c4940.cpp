@@ -32,6 +32,7 @@ bool ObjectSet14c8ec0::InsertInto(ObjectSetNode14c8ec0* a_node, std::uint32_t& a
         }
         if (place < filled && a_node->keys[place].object == a_key.object) {
             if (!a_onlyNew) {
+                // A map of this kind stores the new value here; a set has none.
                 a_result.added = 0;
                 return true;
             }

@@ -32,6 +32,7 @@ bool InsertEntry14991b0(BSTBTreePolicy1499650& a_tree, BSTBTreePolicy1499650::No
         }
         if (place < filled && a_node->entries[place].key.value == a_key.value) {
             if (!a_onlyNew) {
+                // A map of this kind stores the new value here; a set has none.
                 a_result.added = 0;
                 return true;
             }
