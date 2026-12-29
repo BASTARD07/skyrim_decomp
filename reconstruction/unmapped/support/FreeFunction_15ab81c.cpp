@@ -10,7 +10,7 @@
 // Scans wide text in the supplied locale, requiring sizes for destination buffers.
 int ScanWideTextSecureLocale(const wchar_t* text, const wchar_t* format, __crt_locale_pointers* locale, ...)
 {
-    constexpr std::uint64_t secureScan = 1;
+    constexpr std::uint64_t secureScan = 0x1;
     __crt_locale_pointers* const selectedLocale = locale;
     std::va_list args;
     va_start(args, locale);
