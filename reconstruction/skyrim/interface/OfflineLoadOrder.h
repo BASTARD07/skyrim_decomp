@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // OfflineLoadOrder: EXE_RTTI
-// Focus, kFocus_List, kFocus_Description, Draw, Tick, HitTest, Hover, FocusList, UpdateHints, list, focus, unk74, unk78, description: GUESS(low)
+// Focus, kFocus_List, kFocus_Description, Draw, Tick, HitTest, Hover, FocusList, a_page, UpdateHints, ListDown, ListUp, StepDown, StepUp, HoldDown, HoldUp, list, focus, isMoving, unk75, unk78, description: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,12 +29,20 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
     virtual void Hover(UIHit* a_hit);                            // 0F
 
-    void FocusList();
     void UpdateHints();
+
+    // The six reactions to a direction. In a moving list the marked line itself changes its place.
+    void ListDown();  // compared: 0x15df780
+    void ListUp();    // compared: 0x15df7d0
+    void StepDown();  // compared: 0x15df820
+    void StepUp();    // compared: 0x15df890
+    void HoldDown();  // compared: 0x15dfa10
+    void HoldUp();    // compared: 0x15dfa80
 
     LoadOrderBox*   list;         // 68
     std::int32_t    focus;        // 70
-    std::uint32_t   unk74;        // 74
+    bool            isMoving;     // 74
+    std::uint8_t    unk75[0x3];   // 75
     std::uint64_t   unk78;        // 78
     DescriptionBox* description;  // 80
 };

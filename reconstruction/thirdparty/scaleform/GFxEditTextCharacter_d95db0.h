@@ -5,6 +5,7 @@
 // GFxEditTextCharacter, GFxMovieRoot: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // FocusEventType, FocusMovedType, kKillFocus, kSetFocus, kByMouse, IsReadOnly, IsEditable, IsSelectable, SetModes, RestartCursor, HideCursor, ClearHighlight: GUESS(low)
 // GetLength, UpdateList, GetMovieRoot, OnFocus, SetSelection, SetDirtyFlag, kRootTextDirty, rootFlags, flags, unk00, unk10, definition, document: GUESS(low)
+// CursorType, kArrow, kHand, kText, GetCursorType, IsShowingHand: GUESS(low); after the merged GFxCursorCharacter_dd8070.h
 // styledText, editorKit, controllerIndex, unk160, IsKeepingSelection, IsKeepingHighlight, kWantsUpdate, kNoController, unk008, unk162: GUESS(low)
 // a_event, a_other, a_controllerIndex, a_moveType, a_root, a_start, a_end, a_selectable, a_reformat: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D: GUESS(low)
@@ -217,10 +218,19 @@ public:
     virtual void Slot5D();  // 5D
     virtual void SetSelection(std::size_t a_start, std::size_t a_end);  // 5E
 
+    // The cursors that the movie shows over a character.
+    enum CursorType : std::uint32_t
+    {
+        kArrow = 0,
+        kHand = 1,
+        kText = 2
+    };
+
     static constexpr std::int32_t  kNoController = -1;
     static constexpr std::uint16_t kWantsUpdate = 0x4000;
 
     void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType) override;  // 44, compared: 0xd95db0
+    CursorType GetCursorType() const;  // compared: 0xd920d0
     void UpdateList(GFxMovieRoot* a_root);  // callee at 0xd8be70
 
     // Whether the text can not be changed: as the editor kit says, without one as the file says.
@@ -242,6 +252,9 @@ public:
 
     // Whether a loss of focus leaves the highlight as it is.
     bool IsKeepingHighlight() const { return (unk160 >> 9) & 1; }
+
+    // guess: whether the mouse is over a link in the text.
+    bool IsShowingHand() const { return (unk160 >> 5) & 1; }
 
     // Asks the movie root to draw the movie again.
     void SetDirtyFlag()

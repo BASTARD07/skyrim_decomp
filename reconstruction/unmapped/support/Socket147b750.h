@@ -6,7 +6,7 @@
 // JobAdder147b750, Slot00: GUESS(low) STANDIN; SecondaryBase130a390 of Object130a390.h, declared again because it takes PrimaryBase130a390
 // SocketReceive147b750: GUESS(low) STANDIN; the class that Object1479ab0.h has as Object1479ab0, declared again because that one has no constructor and a base without one. It receives: the update at 0x147a910 calls recv. SocketSend147b8a0 of the merged Socket147b8a0.h is the same job, which that header takes for one that sends
 // SocketSend147b750: GUESS(low) STANDIN; the class that CallbackJob_1479c90.h has as CallbackJob_1479c90, declared again because that one keeps most members in filler. It sends: the update at 0x147ad10 calls send
-// Receive147b750, Receive147b9b0, Send147c000: GUESS(low); what they do is known from the job that they start
+// Receive147b750, Receive147b9b0, Send147c000, Send147c140: GUESS(low); what they do is known from the job that they start
 // Receive, Send, Start, IsReady, IsClosed, Delete, Slot03, Slot04, Slot05, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low)
 // handle, job, owner, socket, callback, queue, isDone, bytes, doneCount, progress, unk20, socketHandle, unk1A8, unk1C8, closedFlag, flag1D1, operation, proxy: GUESS(low)
 // a_owner, a_socket, a_bytes, a_queue, a_callback, a_job, a_child, a_unk, a_args: GUESS(low)
@@ -114,6 +114,19 @@ public:
         callback->params.requestId = GetId();
     }
 
+    // The same, but copies the callback.
+    SocketSend147b750(std::uint64_t a_socket, const SocketBytes147b8a0& a_bytes, void* const& a_queue,
+                      const bnet::TextReplyCallback& a_callback) :
+        socket(a_socket),
+        callback(a_callback.Clone()),
+        queue(a_queue),
+        isDone(false),
+        bytes(a_bytes),
+        doneCount(0)
+    {
+        callback->params.requestId = GetId();
+    }
+
     ~SocketSend147b750() override;              // 00, 0x147a150
     void Slot03() override;                     // 03, 0x147ad10: sends
     void Slot05(std::uint64_t a_unk) override;  // 05, 0x147b080
@@ -174,11 +187,12 @@ public:
         return Start<SocketReceive147b750>(this, socketHandle, a_bytes, a_queue, std::forward<Callback>(a_callback));
     }
 
-    // Starts a job that sends a_bytes. Moves the callback.
-    bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, bnet::TextReplyCallback&& a_callback)
+    // Starts a job that sends a_bytes. The callback is copied or moved, as it is given.
+    template <class Callback>
+    bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, Callback&& a_callback)
     {
         ReleaseCheck147b8a0(IsReady());
-        return Start<SocketSend147b750>(socketHandle, a_bytes, a_queue, std::move(a_callback));
+        return Start<SocketSend147b750>(socketHandle, a_bytes, a_queue, std::forward<Callback>(a_callback));
     }
 
     std::uint64_t                       unk20[0x30];   // 020
@@ -209,10 +223,11 @@ struct SocketHandle147b750
     }
 
     // Lets the job send a_bytes.
-    bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, bnet::TextReplyCallback&& a_callback)
+    template <class Callback>
+    bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, Callback&& a_callback)
     {
         ReleaseCheck147b8a0(IsClosed());
-        return job->Send(a_bytes, a_queue, std::move(a_callback));
+        return job->Send(a_bytes, a_queue, std::forward<Callback>(a_callback));
     }
 
     SocketJob147b750* job;  // 00
@@ -226,8 +241,9 @@ public:
     bnet::AsyncOperationProxy Receive147b750(SocketBuffer147b750 a_bytes, void* const& a_queue, bnet::DataReplyCallback&& a_callback);       // compared: 0x147b750
     bnet::AsyncOperationProxy Receive147b9b0(SocketBuffer147b750 a_bytes, void* const& a_queue, const bnet::DataReplyCallback& a_callback);  // compared: 0x147b9b0
 
-    // Starts a job that sends bytes and returns the proxy for it. Moves the callback.
+    // Start a job that sends bytes and return the proxy for it. The first moves the callback, the second copies it.
     bnet::AsyncOperationProxy Send147c000(SocketBytes147b8a0 a_bytes, void* const& a_queue, bnet::TextReplyCallback&& a_callback);  // compared: 0x147c000
+    bnet::AsyncOperationProxy Send147c140(SocketBytes147b8a0 a_bytes, void* const& a_queue, const bnet::TextReplyCallback& a_callback);  // compared: 0x147c140
 
     bnet::UniquePtr<SocketHandle147b750> handle;  // 00
 };

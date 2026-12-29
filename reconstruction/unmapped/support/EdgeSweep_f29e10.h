@@ -7,7 +7,7 @@
 // Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // stationaryProjection, movingProjection, stationaryOrder, movingOrder, contact, duration, contactTime, faceDelta, stationary, fixedOrder, moving, order, side, time: from gamebryo/nimain/TriangleSweep_f295d0.h, labelled there; CopyEdgeProjection, SortEdgeProjections: from unmapped/support/EdgeSweep_f2a8f0.h, labelled there
 // EdgeSweep_f29e10: STANDIN GUESS(low); the object of the merged EdgeSweep and TriangleSweep, declared again because the first has no member for the places and speeds before 0x9C and 0xC0, nor for the lengths at 0x12C and 0x1C8, and the second leaves the places and the speeds in an unnamed block
-// axisOrigin, axisVelocity, edgeProjection, TestEdgeDifference, RecordContact, TestInterval, speed, unk000, unk0E0, unk138, unk1CC: GUESS(low)
+// axisOrigin, axisVelocity, edgeProjection, TestEdgeDifference, TestEdge8, faceDepth, RecordContact, TestInterval, speed, unk000, unk0E0, unk138, unk1D4: GUESS(low)
 // body: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); of RecordContact and TestInterval, through the merged headers
 #pragma once
 
@@ -20,6 +20,7 @@
 struct EdgeSweep_f29e10
 {
     bool TestEdgeDifference();  // compared: 0xf29e10
+    bool TestEdge8();           // compared: 0xf2a720
 
     // Keeps how the corners of both triangles lie along the axis on which they touch.
     void RecordContact(std::uint32_t side, const float (&stationary)[3], const int (&fixedOrder)[3], const float (&moving)[3], const int (&order)[3])
@@ -63,7 +64,8 @@ struct EdgeSweep_f29e10
     float         edgeProjection[3];        // 12C, lengths of the first triangle's edges
     float         unk138[36];               // 138
     float         faceDelta;                // 1C8
-    float         unk1CC[19];               // 1CC
+    float         faceDepth[2];             // 1CC
+    float         unk1D4[17];               // 1D4
     std::uint32_t contact;                  // 218
     float         stationaryProjection[3];  // 21C
     float         movingProjection[3];      // 228
