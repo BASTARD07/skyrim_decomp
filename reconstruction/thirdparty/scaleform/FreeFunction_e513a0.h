@@ -126,5 +126,5 @@ static_assert(offsetof(EditorKit, flags) == 0x88, "flags sits at 0x88");
 }  // namespace GFx
 }  // namespace Scaleform
 
-// Looks up the paragraph covering a text position.
-Scaleform::Render::Text::Paragraph* FindParagraphe76f30(Scaleform::Render::Text::Document* document, std::uint32_t position);
+// Looks up a paragraph by its id.
+Scaleform::Render::Text::Paragraph* FindParagraphe76f30(Scaleform::Render::Text::Document* document, std::uint32_t id);

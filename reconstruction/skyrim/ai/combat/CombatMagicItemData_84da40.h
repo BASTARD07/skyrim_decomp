@@ -20,7 +20,7 @@ class CombatMagicItemData : public MagicItemTraversalFunctor
 {
 public:
     CombatMagicItemData();
-    virtual ~CombatMagicItemData() = default;
+    virtual ~CombatMagicItemData() = default;  // compared: 0x82b7c0
 
     std::uint8_t unk08[0x18];  // 08
     ReferenceHolder_82b7c0 unk20;  // 20

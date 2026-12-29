@@ -6,7 +6,7 @@
 // SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPerkEntryRunEvent, IVirtualMachine, VMHandle, Actor, TESForm, BSHandleRefObject, formType, BSFixedString, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchMethodCall2, IStackCallbackFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PerkFragmentArguments: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations: GUESS(low)
-// BSHandleRefObject::ReleaseHandle: GUESS(low)
+// BSHandleRefObject::ReleaseHandle, counted: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -62,7 +62,7 @@ public:
     {
         constexpr long kReferenceCountMask = 0x3ff;
         // The atomic release updates the shared count.
-        if ((_InterlockedDecrement(&referenceCount) & kReferenceCountMask) == 0) {
+        if (((_InterlockedExchangeAdd(&referenceCount, -1) - 1) & kReferenceCountMask) == 0) {
             DeleteThis();
         }
     }
@@ -95,7 +95,8 @@ public:
     ~ObjectPtr()
     {
         if (pointer) {
-            pointer->ReleaseHandle();
+            BSHandleRefObject* counted = pointer;
+            counted->ReleaseHandle();
         }
     }
 
@@ -264,6 +265,7 @@ public:
     virtual IObjectHandlePolicy* GetObjectHandlePolicy1() = 0;
 };
 
+// Its destructor is left to the compiler (compared: 0x9ed350); the local object in SkyrimVM::ProcessEvent needs it.
 class PerkFragmentArguments : public BSScript::IFunctionArguments
 {
 public:
