@@ -1,9 +1,10 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration of the array classes for the units that share them. The merged bscore/BSTArray_ce0a20.h has the same classes without the inline release of a scratch array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
+// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50; DestructItems and the Clear that takes a flag, from f4g_140148c40.cpp:136 (CC0-1.0) by way of the merged bscore/BSTArray_3c39c0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:136
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_6_f4.cpp:102
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:50
@@ -38,7 +39,8 @@
 // BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex: GUESS(low)
+// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex, iterator::operator*, a_freeMemory, a_start: GUESS(low)
+// BSTArray::DestructItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
@@ -166,6 +168,7 @@ public:
         ~iterator() {}
 
         T* operator->() const { return pPtr; }
+        T& operator*() const { return *pPtr; }
 
         // Steps to the next element.
         iterator& operator++()
@@ -211,6 +214,27 @@ public:
     {
         if (this->data()) {
             this->_size = 0;
+        }
+    }
+
+    // Destroys all elements, for those that have something of their own to release; the storage goes too when that is asked for.
+    void Clear(bool a_freeMemory)
+    {
+        if (this->data()) {
+            DestructItems(0, this->_size);
+            if (a_freeMemory) {
+                Allocator::Deallocate();
+            }
+            this->_size = 0;
+        }
+    }
+
+    // Destroys a run of elements.
+    void DestructItems(std::uint32_t a_start, std::uint32_t a_count)
+    {
+        T* const items = static_cast<T*>(this->data()) + a_start;
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            items[i].~T();
         }
     }
 
