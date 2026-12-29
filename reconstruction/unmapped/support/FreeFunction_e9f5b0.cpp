@@ -7,7 +7,7 @@
 // Functione9f5b0, SlotTarget_e9f5b0, SlotEntry_e9f5b0, TableOwner_e9f5b0, Selector_e9f5b0, target_00, width_00, height_04, GetEntries, owner_08, index_10, vfn_00, vfn_01, vfn_02: GUESS(low) STANDIN
 #include "FreeFunction_e9f5b0.h"
 
-// Resizes the target of the chosen entry to the size its table keeps.
+// guess: resizes the target of the chosen entry to the size its table keeps.
 void Functione9f5b0(Selector_e9f5b0* a_selector)
 {
     auto* owner = a_selector->owner_08;

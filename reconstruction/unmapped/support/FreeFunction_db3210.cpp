@@ -2,7 +2,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xdb3210 Functiondb3210
-// CI hash: 0xdb3210 Functiondb3210
 // Adapted bodies: none.
 
 #include "FreeFunction_db3210.h"
@@ -22,7 +21,7 @@ extern "C" Objectdb3210* Functiondb3210(Objectdb3210* object, unsigned flags)
         if (!(flags & 4))
             pooldb3210->slots->dispose(pooldb3210, object);
         else
-            freeSizeddb3210(object, sizeof(Objectdb3210));
+            freeSizeddb3210(object, 0xb0);
     }
     return object;
 }

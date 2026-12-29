@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; community declarations, sibling-build symbol names, and CrashLogger PDB names through the included CellReferenceTable_2ceac0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table walk follows CellReferenceTable::ForEachImpl in CellReferenceTable_2ceac0.h (MIT).
+// Adapted bodies: the table walk, from CellReferenceTable::ForEachImpl in CellReferenceTable_2ceac0.h
 // Function2cec80: GUESS(low) STANDIN
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2cec80 Function2cec80

@@ -13,7 +13,7 @@ namespace
     constexpr std::uint32_t kSettingReadContext = 0x66;
 }
 
-// Setting reads can allocate, so they run under an allocation context of their own.
+// guess: setting reads can allocate, so they run under an allocation context of their own.
 // Reads every non-null setting of the map while the handle is open;
 // returns false when the handle is closed or any read fails.
 bool SettingCollectionMap::ReadAllSettings()

@@ -8,7 +8,8 @@
 // at 0x124a490 passes all four.
 #include "BSNavmesh_11df6e0.h"
 
-// Writes the vertex numbers at both ends of an edge of a triangle; false when the navmesh has no such triangle.
+// Writes the vertex numbers at both ends of an edge. A navmesh without triangles has no storage for them, so its
+// triangle 0 is null; then the answer is false. Other triangle numbers are not checked.
 bool BSNavmesh::GetEdgeVertexIndices(std::uint16_t triangle, std::uint32_t edge, std::uint16_t& first, std::uint16_t& second) const
 {
     return BSNavmeshTriangle::GetEdge(GetTriangle(triangle), edge, first, second);

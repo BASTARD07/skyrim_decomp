@@ -8,7 +8,7 @@
 #include "TESObjectREFR_22b2e0.h"
 
 // Tells whether a reference has a list to keep the record in and can hold items at all.
-static bool CanKeepItems(const ExtraDataList* a_list, TESObjectREFR* a_reference)
+inline bool CanKeepItems(const ExtraDataList* a_list, TESObjectREFR* a_reference)
 {
     return a_list && a_reference->GetContainer();
 }

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (the pinned image listing; community declarations through bscore/MemoryManager.h).
 // Code origin: written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; the two constructors 0x5865d0 and 0x586410 share the member layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5865d0 Item_5865d0::Item_5865d0
@@ -9,7 +9,7 @@
 
 #include "FreeFunction_5865d0.h"
 
-// Default-initializes all fields and populates this item from a_other.
+// Starts with empty members, all but unk70, and populates this item from a_other.
 Item_5865d0::Item_5865d0(const void* a_other) :
     id08(),
     str30(),
@@ -36,7 +36,7 @@ Item_5865d0::Item_5865d0(const void* a_other) :
     CopyFrom_589ed0(this, a_other);
 }
 
-// Default-initializes all fields and populates this item from a_other, a descriptor of the second kind.
+// Starts with empty members, all but unk70, and populates this item from a_other, a descriptor of the second kind.
 Item_5865d0::Item_5865d0(const Source_586410* a_other) :
     id08(),
     str30(),

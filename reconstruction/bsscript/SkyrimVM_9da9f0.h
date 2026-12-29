@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names).
 // Code origin: original declaration view.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
@@ -11,6 +11,8 @@
 // queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // registeredSleepEventsLock, registeredSleepEvents, InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateList, RemoveRegistration, HandleRemoval, removal, removed: GUESS(low)
+// UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateList::entries, capacityState, count: GUESS(low); as in the array of the merged bsscript/SkyrimVM_9d6580.h
 // InventoryEventFilterMap, inventoryEventFilters, ScriptRegistrationRegistry, registrationRegistry, Remove: GUESS(low)
 #pragma once
 
@@ -197,14 +199,20 @@ struct HandleRemoval
     bool removed;     // 08
 };
 
+struct UpdateDataEvent;
+
+// An array of the update events that wait.
 class UpdateList
 {
 public:
     void RemoveRegistration(HandleRemoval& removal) noexcept;
 
 private:
-    std::uint8_t unknown000[0x18];
+    UpdateDataEvent** entries;        // 00
+    std::uint64_t     capacityState;  // 08
+    std::uint32_t     count;          // 10
 };
+static_assert(sizeof(UpdateList) == 0x18, "UpdateList size");
 
 class InventoryEventFilterMap
 {

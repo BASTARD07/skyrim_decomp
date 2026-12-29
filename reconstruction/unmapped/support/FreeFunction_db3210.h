@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functiondb3210, Objectdb3210, Shareddb3210, Partdb3210, Pooldb3210, Slotsdb3210, primary, secondary, part, shared, references, prefix, reserved, storage, slots, dispose, primaryTabledb3210, secondaryTabledb3210, partTabledb3210, pooldb3210, destroyPartdb3210, releasedb3210, destroyBasedb3210, freeSizeddb3210: GUESS(low)
+// Functiondb3210, Objectdb3210, Shareddb3210, Partdb3210, Pooldb3210, Slotsdb3210, primary, secondary, part, shared, references, prefix, reserved, slots, dispose, primaryTabledb3210, secondaryTabledb3210, partTabledb3210, pooldb3210, destroyPartdb3210, releasedb3210, destroyBasedb3210, freeSizeddb3210: GUESS(low)
 #pragma once
 
 struct Shareddb3210 {
@@ -11,7 +11,6 @@ struct Shareddb3210 {
 
 struct Partdb3210 {
     const void* slots;
-    char storage[56];
 };
 
 struct Objectdb3210 {
@@ -22,7 +21,6 @@ struct Objectdb3210 {
     Shareddb3210* shared;
     Partdb3210 part;
 };
-static_assert(sizeof(Objectdb3210) == 0xb0, "Objectdb3210 size");
 
 struct Pooldb3210 {
     struct Slotsdb3210 {

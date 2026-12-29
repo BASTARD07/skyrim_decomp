@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9da9f0 SkyrimVM::UnregisterForAllEvents
 // CI hash: 0x9da9f0 ?UnregisterForAllEvents@SkyrimVM@@QEAAX_K@Z

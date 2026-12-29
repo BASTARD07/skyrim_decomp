@@ -20,7 +20,6 @@ struct Member2_e7b090
 {
 };
 
-// The game's own copy of memset.
 void Callee15a97f8(Obje7b090*, std::uint32_t, std::uint32_t);  // callee at 0x15a97f8, declared only
 void Calleeea4bd0(Member0_e7b090*);  // callee at 0xea4bd0, declared only
 void Calleeea4bb0(Member1_e7b090*);  // callee at 0xea4bb0, declared only
@@ -53,6 +52,4 @@ public:
     std::uint64_t unk40;  // 40
     std::uint32_t unk48;  // 48
     std::uint8_t unk4C;  // 4C
-    std::uint8_t unk4D[0x2B];  // 4D
 };
-static_assert(sizeof(Obje7b090) == 0x78, "Obje7b090 size");

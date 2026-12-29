@@ -5,6 +5,8 @@
 // MakeInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24); a function of the reference there, spelled as a free function here because it tests the reference itself
 // TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::formType, Actor, ExtraDataList, InventoryChanges, BSSimpleList, TESContainer, InventoryEntryData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because the merged headers give the two classes and the list in units that cannot stand together
 // TESObjectREFR::GetContainer, InventoryChanges::InventoryChanges, InventoryChanges::unk19, InventoryChanges::unk1C, a_changes, InventoryChanges::owner, entryList, totalWeight, armorWeight, changed, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList, data, presence, _extraData, _lock, BSReadWriteLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/actors/Actor_285a30.h
+// BaseExtraList::unk10, writerThread, lockCount: GUESS(low); as in that header
 // ExtraDataList::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::AddInventoryChanges: GUESS(low); the callee at 0x161520, which the merged leaves/ExtraDataListMore_02.h calls Op_161520
 // kInventoryContext, kFormTypeActor, kUnknownWeight, InvalidateWeight, AsActor, a_owner, a_reference, unk200: GUESS(low); as in the merged InventoryChanges_22b760.h where it has them
@@ -38,13 +40,29 @@ struct BSSimpleList
     BSSimpleList* next;  // 08
 };
 
+class BSReadWriteLock
+{
+public:
+    std::uint32_t writerThread;  // 00
+    std::uint32_t lockCount;     // 04
+};
+
+// The extra records of a reference, and a bit for each kind that is there.
+struct BaseExtraList
+{
+    void* data;      // 00
+    void* presence;  // 08
+    void* unk10;     // 10
+};
+
 class ExtraDataList
 {
 public:
     InventoryChanges* GetInventoryChanges() const;                    // callee at 0x164c20
     void              AddInventoryChanges(InventoryChanges* a_changes);  // callee at 0x161520
 
-    std::uint8_t unk00[0x20];  // 00
+    BaseExtraList           _extraData;  // 00
+    mutable BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
