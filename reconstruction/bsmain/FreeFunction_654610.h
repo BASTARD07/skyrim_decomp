@@ -11,8 +11,7 @@
 // SaveCollection: GUESS(low); as in the merged bsscript/ConsoleFunctions_372510.cpp
 // CoUninitialize: OBSERVED; a function of the Windows COM library
 // AutoMemContext, BSString, BSTSmallArray, BSTArrayHeapAllocator, BSTArrayBase, _data, Free, _size, BSTArray, Clear: from bscore/AutoMemContext.h, bscore/BSString_10d710.h and bscore/BSTArray_ce0980.h, labelled there
-// BSTSingletonSDM, GetSingleton, KillSDM, SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h and bsmain/INIPrefSettingCollection_cede70.h, labelled there
-// InstalledContent: from unmapped/support/InstalledContent_60ae60.h, labelled there
+// BSTSingletonSDM, GetSingleton, KillSDM, SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey, InstalledContent: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h, bsmain/INIPrefSettingCollection_cede70.h and unmapped/support/InstalledContent_60ae60.h, labelled there
 // NiPointer, NiNode, g_menuSceneGraph, g_menu3DSceneGraph, g_particleSystemManager, g_treeLODNode, g_waterLODNode, NiRefObject, SetParent: from bsmain/Main_655a10.h, gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiNode_ee1330.h, labelled there
 // Adapted bodies: SaveCollection, from the merged bsscript/ConsoleFunctions_372510.cpp
 #pragma once
