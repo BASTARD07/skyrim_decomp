@@ -202,7 +202,7 @@ public:
 class PathBuilderClosePointPath
 {
 public:
-    bool Build(const PathingPointer<PathingRequestClosePoint>& a_request, const PathingPointer<BSPathingSolution>& a_solution);  // callee at 0x4f9980
+    bool Build(const BSTSmartPointer<PathingRequestClosePoint>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution);  // callee at 0x4f9980
 };
 
 // Builds a path that ends where it starts. The functions of the stop and rotate factories are equal up to the request
