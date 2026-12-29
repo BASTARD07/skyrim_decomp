@@ -425,6 +425,24 @@ class DropLandedTests(unittest.TestCase):
             bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
             self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
 
+    def test_a_fetch_refused_for_a_bad_tracking_ref_deletes_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            for name in ('gone', 'also-gone'):  # the branches are not upstream and their commit is not here
+                ref = down / '.git/refs/remotes/origin' / name
+                ref.write_text('1' * 40 + '\n')
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'rev-parse', 'origin/main'), git(up, 'rev-parse', 'main'))
+            self.assertNotIn('gone', git(down, 'for-each-ref', '--format=%(refname)'))
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -1341,6 +1359,52 @@ class CompanionProcessTests(unittest.TestCase):
         d['host_why'] = {'16': {'host2': 'bytes differ'}}
         self.assertIn('did not byte-match when compiled and compared locally (bytes differ)',
                       pr_bot.comment_body(HEAD, d))
+
+    def test_many_unbound_functions_all_stay_in_the_comment(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: the function is unbound; it defines `?F{r}@@YAXXZ`'] for r in rvas}
+        d = dict(pr_bot.decide(rvas, {r: 'pass' for r in rvas}, {r: 'fail' for r in rvas}, {r: 'reject' for r in rvas}),
+                 host_why={r: {'host2': 'unbound'} for r in rvas}, host_unbound=names)
+        body = pr_bot.sticky_body(HEAD, pr_bot.outcome_body(HEAD, d))
+        self.assertEqual([r for r in rvas if not re.search(f'0x{r:x}\\b', body)], [])
+        self.assertIn(f'`?F{rvas[0]}@@', body)
+        self.assertRegex(body, r'unbound names of \d+ more functions are left out')
+        self.assertNotIn('comment cut', body)
+
+    def test_a_function_unbound_on_both_hosts_is_charged_twice(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: `?F{r}@@YAXXZ`'] for r in rvas}
+        left = {}
+        for label, why in (('one', {'host2': 'unbound'}), ('both', {'host1': 'unbound', 'host2': 'unbound'})):
+            left[label] = pr_bot.budget_unbound(dict(host_why={r: why for r in rvas}, host_unbound=names,
+                                                     verdicts={r: 'fail:host2' for r in rvas}))[1]
+        self.assertGreater(left['both'], left['one'])
+
+    def test_the_packs_placeholder_symbol_is_not_published(self):
+        report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},
+                  'detail': "candidate object does not define the task symbol: 'unbound:Eye'"}
+        self.assertEqual(pr_bot.unbound_notes(report, '', 0x10), [])
+
+    def test_unbound_names_and_reasons_are_published_censored(self):
+        report = {'reason': 'unresolved-symbol', 'detail': "no target RVA for referenced symbol '__CxxFrameHandler3'",
+                  'function': {'symbol': '?F@@YAXXZ'}}
+        output = ('  UNBOUND function 0x10 (F): the object defines nothing under that name. If ...\n'
+                  '    defined in object: ??_C@_05ABC@hello?$AA@, ?G@@YAXXZ\n'
+                  '  UNBOUND reference ?Secret@Hidden@@3HA: find its target in the pack and add the RVA to /home/x/h.json\n'
+                  '  WARNING bind hint ?H@@YAXXZ -> 0x10 ignored: not defined in the compiled object\n'
+                  '  WARNING bind hint ?Other@@YAXXZ -> 0x20 ignored: not defined in the compiled object\n')
+        notes = pr_bot.unbound_notes(report, output, 0x10, private=('secret',))
+        text = '\n'.join(notes)
+        for wanted in ('`__CxxFrameHandler3`', 'defines nothing under that name', '`<string-literal>`', '`?G@@YAXXZ`',
+                       '<private-name>', 'not defined in the compiled object'):
+            self.assertIn(wanted, text)
+        for hidden in ('hello', 'Secret', '/home', '?Other'):
+            self.assertNotIn(hidden, text)
+        d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'fail'}, {0x10: 'approve'}),
+                 host_why={0x10: {'host2': 'unbound'}}, host_unbound={'16': notes})
+        self.assertIn(f'  - {notes[0]}', pr_bot.comment_body(HEAD, d))
+        d['host_why'] = {0x10: {'host2': 'bytes differ'}}
+        self.assertNotIn('CxxFrameHandler3', pr_bot.comment_body(HEAD, d))
 
     def test_removed_accepted_functions_are_named_when_nothing_else_blocks(self):
         d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'}), removed=[0x2e6a70])

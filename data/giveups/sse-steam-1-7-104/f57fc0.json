@@ -22,6 +22,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/f57fc0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the project draft, changed the key time declaration scope and tried a fallback lambda and conditional expression."
+      ],
+      "still_differs": "The key times use different registers and blend dispatch is scheduled differently.",
+      "suspected_cause": "The lifetimes of key times and the fallback expression may affect call scheduling.",
+      "best_similarity": 81.93,
+      "similarity_basis": "390 of 476 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
