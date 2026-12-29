@@ -8,7 +8,7 @@
 // CI hash: 0x593320 ?Function593320@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // accepted, items, content, kept, i, kEvent29: GUESS(low)
-// Owner593320::Function591e90, a_response, handled: GUESS(low); placeholder names
+// handled: GUESS(low)
 // Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, ResponseAs, Function5829a0, Function5860a0, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
 // TextOrEmpty593320, a_text: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
