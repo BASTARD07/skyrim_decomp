@@ -1,0 +1,38 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing).
+// Code origin: declarations only
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none
+// BGSReferenceEffect: EXE_RTTI
+// BGSReferenceEffect::Load, BGSReferenceEffect::Data, data, artObject, effectShader, flags, BGSArtObject, TESEffectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Every other name comes from an included header and is labelled there.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/AutoMemContext.h"
+#include "bscore/AutoScrapBuffer_117f070.h"
+#include "skyrim_shared/forms/TESFile_262b20.h"
+#include "skyrim_shared/forms/TESForm_262b20.h"
+#include "unmapped/support/ChunkReader.h"
+
+class BGSArtObject;
+class TESEffectShader;
+
+class BGSReferenceEffect : public TESForm
+{
+public:
+    // The art and shader the effect shows, and its flags.
+    struct Data
+    {
+        BGSArtObject*    artObject;     // 00
+        TESEffectShader* effectShader;  // 08
+        std::uint32_t    flags;         // 10
+    };
+    static_assert(sizeof(Data) == 0x18, "BGSReferenceEffect::Data size");
+
+    bool Load(TESFile* a_mod) override;  // 06, compared: 0x29e950
+
+    Data data;  // 20
+};
+static_assert(offsetof(BGSReferenceEffect, data) == 0x20, "BGSReferenceEffect::data offset");
