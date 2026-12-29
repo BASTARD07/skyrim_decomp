@@ -4,9 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // the body of InsertEntry14991b0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTBTreePolicy1499650: from unmapped/support/BSTBTreePolicy_1499650.h, labelled there
-// Node, kMaxEntries, entries, children, entryCount: from unmapped/support/BSTBTreePolicy_61ae10.h, labelled there
-// BSTScrapSet, BSTScrapSet::Entry, key: from unmapped/support/BSTScrapSet_14c6f20.h, labelled there
-// BSFixedString, value: from bscore/BSFixedString.h, labelled there
+// Node, kMaxEntries, entries, children, entryCount, BSTScrapSet, BSTScrapSet::Entry, key, BSFixedString, value: labelled in the headers that unmapped/support/BSTBTreePolicy_1499650.h includes: unmapped/support/BSTBTreePolicy_61ae10.h, unmapped/support/BSTScrapSet_14c6f20.h and bscore/BSFixedString.h
 // Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // InsertEntry14991b0, StringSplit14991b0, InsertResult14991b0, IgnorePrevious14991b0, GetKey, entry, right, previous, added, kHalf14991b0, CopyFirstEntries14991b0, a_tree, a_node, a_hasSplit, a_split, a_key, a_value, a_result, a_onlyNew, a_begin, a_end, a_index, a_to, a_toIndex, a_from, a_fromIndex, a_count, bytes, GetEmptyString: GUESS(low); GetEmptyString as in the merged bscore/NonNullFixedString_bda0f0.h
 // MakeRoom1499be0, TakeEntry14997e0, NewNode1499b90, CopyEntries1499b10: GUESS(low); the merged FreeFunction_1499be0.h, FreeFunction_14997e0.h, Obj1499b90.h and Owner1499b10_1499b10.h have these four functions with views of the same node and the same tree
