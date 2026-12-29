@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included bscore/BSStringT_10d710.h, bscore/BSUserContent_584ba0.h and skyrim/interface/FreeFunction_5b1cd0.h, community declarations, CrashLogger PDB names, sibling game code, sibling decompilation code and symbol names).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included bscore/BSStringT_10d710.h, bscore/BSUserContent_584ba0.h, skyrim/interface/ContentMenu_5741b0.h, skyrim/interface/FreeFunction_5b17e0.h and skyrim/interface/FreeFunction_5b1cd0.h, community declarations, CrashLogger PDB names, sibling game code, sibling decompilation code and symbol names).
 // Code origin: written from the pinned image listing, except the bodies of the header that are listed under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x5b5ff0 Function5b5ff0
