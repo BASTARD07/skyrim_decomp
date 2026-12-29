@@ -44464,6 +44464,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/ObjectEquipParams_6dc0d0` | `Function6dc0d0` (GUESS) | `sse-steam-1-7-104` / `0x6dc0d0` / 280 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6dc0d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6dc1f0` | `Function6dc1f0` (GUESS) | `sse-steam-1-7-104` / `0x6dc1f0` / 28 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x6dc1f0.json` | matched | full | - |
 | `unmapped/support/EquipManager6dc220` | `Function6dc220` (GUESS) | `sse-steam-1-7-104` / `0x6dc220` / 230 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dc220.json` | matched | full | - |
+| `skyrim_shared/actors/ActorEquipManager_6dc310` | `ActorEquipManager::Function6dc310` (GUESS) | `sse-steam-1-7-104` / `0x6dc310` / 461 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x6dc310.json` | matched | full | - |
 | `skyrim_shared/actors/ActorEquipManager_6dc4f0` | `ActorEquipManager::Function6dc4f0` (GUESS) | `sse-steam-1-7-104` / `0x6dc4f0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dc4f0.json` | matched | full | - |
 | `unmapped/support/Obj6dc560` | `ActorEquipManager::Function6dc560` (GUESS) | `sse-steam-1-7-104` / `0x6dc560` / 103 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dc560.json` | matched | full | - |
 | `skyrim_shared/actors/ActorEquipManager_6dc5d0` | `ActorEquipManager::Function6dc5d0` (GUESS) | `sse-steam-1-7-104` / `0x6dc5d0` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dc5d0.json` | matched | full | - |
@@ -52997,6 +52998,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/combat/CombatBehaviorAction_87ff30` | `Function87ff30` (GUESS) | `sse-steam-1-7-104` / `0x87ff30` / 186 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x87ff30.json` | matched | full | - |
 | `gamebryo/nimain/Owner87fff0` | `Function87fff0` (GUESS) | `sse-steam-1-7-104` / `0x87fff0` / 43 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x87fff0.json` | matched | full | - |
 | `gamebryo/nimain/Owner880030` | `Function880030` (GUESS) | `sse-steam-1-7-104` / `0x880030` / 43 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x880030.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorBlock_880070` | `Function880070` (GUESS) | `sse-steam-1-7-104` / `0x880070` / 682 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x880070.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorBlock_880320` | `Function880320` (GUESS) | `sse-steam-1-7-104` / `0x880320` / 626 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x880320.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorAction_87ff30` | `Function8805a0` (GUESS) | `sse-steam-1-7-104` / `0x8805a0` / 186 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8805a0.json` | matched | full | - |
 | `unmapped/leaves/CombatBehaviorBlock880660_880660` | `Function880660` (GUESS) | `sse-steam-1-7-104` / `0x880660` / 55 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x880660.json` | matched | full | - |
@@ -53932,6 +53934,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/combat/CombatBehaviorHover_8aa3c0` | `Function8aa3c0` (GUESS) | `sse-steam-1-7-104` / `0x8aa3c0` / 199 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x8aa3c0.json` | matched | full | - |
 | `unmapped/leaves/CombatBehaviorFindLateral8aa490_8aa490` | `Function8aa490` (GUESS) | `sse-steam-1-7-104` / `0x8aa490` / 61 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8aa490.json` | matched | full | - |
 | `unmapped/leaves/CombatBehaviorFindLateral8aa4e0_8aa4e0` | `Function8aa4e0` (GUESS) | `sse-steam-1-7-104` / `0x8aa4e0` / 155 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8aa4e0.json` | matched | full | - |
+| `skyrim/ai/combat/CombatBehaviorOrbit_8aa590` | `Function8aa590` (GUESS) | `sse-steam-1-7-104` / `0x8aa590` / 455 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x8aa590.json` | matched | full | - |
 | `skyrim/ai/combat/CombatBehaviorOrbit_8aa760` | `Function8aa760` (GUESS) | `sse-steam-1-7-104` / `0x8aa760` / 314 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8aa760.json` | matched | full | - |
 | `unmapped/support/Obj8aa8a0` | `Function8aa8a0` (GUESS) | `sse-steam-1-7-104` / `0x8aa8a0` / 49 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8aa8a0.json` | matched | full | - |
 | `skyrim/ai/combat/SavedObjectTime823990` | `Function8aa8e0` (GUESS) | `sse-steam-1-7-104` / `0x8aa8e0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8aa8e0.json` | matched | full | - |
@@ -71933,6 +71936,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsaudio/BSXAudio2Audio_cd7a60` | `BSXAudio2Audio::Functioncd7a60` (GUESS) | `sse-steam-1-7-104` / `0xcd7a60` / 91 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcd7a60.json` | matched | full | - |
 | `unmapped/support/MonitorMixer_cd7ad0` | `BSXAudio2Audio::Functioncd7ad0` (GUESS) | `sse-steam-1-7-104` / `0xcd7ad0` / 211 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0xcd7ad0.json` | matched | full | - |
 | `bsaudio/BSXAudio2Audio_cd7bb0` | `BSXAudio2Audio::Functioncd7bb0` (GUESS) | `sse-steam-1-7-104` / `0xcd7bb0` / 252 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcd7bb0.json` | matched | full | - |
+| `bsaudio/BSXAudio2Audio_cd8050` | `BSXAudio2Audio::Functioncd8050` (GUESS) | `sse-steam-1-7-104` / `0xcd8050` / 376 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xcd8050.json` | matched | full | - |
 | `bsaudio/BSXAudio2Audio_cd81d0` | `BSXAudio2Audio::Functioncd81d0` (GUESS) | `sse-steam-1-7-104` / `0xcd81d0` / 392 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xcd81d0.json` | matched | full | - |
 | `bsaudio/AutoRegisterCreator_cd8360` | `Functioncd8360` (GUESS) | `sse-steam-1-7-104` / `0xcd8360` / 301 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcd8360.json` | matched | full | - |
 | `skyrim_shared/quest/Ownercd84a0` | `Functioncd84a0` (GUESS) | `sse-steam-1-7-104` / `0xcd84a0` / 42 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcd84a0.json` | matched | full | - |
