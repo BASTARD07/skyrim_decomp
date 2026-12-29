@@ -6,7 +6,7 @@
 - Label: EXE_RTTI, SYMBOLS(tesv-2013-map), GUESS(low)
 - Outcome: unsolved
 - Cause: other
-- Best score: 342/342 bytes; the locked Pop at 0x59e4c0 follows with 436/436
+- Best score: 342/342 bytes, only with the node locals described below, which cannot be kept
 - Attempts: 11
 
 ## What differed
@@ -20,7 +20,9 @@ between all uses. In 0x59e4c0, which calls this function inline, one store of th
 - For 0x19cf80 and 0x19d160 (still unsolved): assigning `nullptr` through an overload for plain pointers, other orders of the assignment
   steps, other recipes.
 
-## What the bytes show
+## Spelling that fixed it
+
+None that can be kept.
 
 If the two node locals are volatile, or have a small pointer class with a volatile member, 0x59e680 has the same code as the original. That is no
 solution: code rule R17 refuses a volatile local, a class invented only to carry it gets around the rule, and nothing explains why locals that no
