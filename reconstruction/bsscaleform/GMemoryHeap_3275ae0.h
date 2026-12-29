@@ -31,7 +31,7 @@ public:
     virtual void AddRef();                                         // 07
     virtual void Release();                                        // 08
     virtual void* Slot09(std::size_t a_size);                      // 09
-    virtual void* Alloc(std::size_t a_size, std::size_t a_align);  // 0A
+    virtual void* Alloc(std::size_t a_size, const GAllocInfo* a_info);  // 0A
     virtual void  Realloc();                                       // 0B
     virtual void  Free(void* a_ptr);                               // 0C
     virtual void* Slot0D(const void* a_owner, std::size_t a_size, std::size_t a_align, const GAllocInfo* a_info);  // 0D

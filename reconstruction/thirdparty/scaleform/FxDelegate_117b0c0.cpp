@@ -9,6 +9,8 @@
 #include "FxDelegate_117b0c0.h"
 
 // Destroys the entries in use and frees the table.
+// NOTE: CallbackHash::Clear says the same, but through the destructors of the entry's members the compiler addresses the entries in another
+// way than the image does here, so the steps are written out.
 FxDelegate::CallbackHash::~CallbackHash()
 {
     if (table)
@@ -19,11 +21,15 @@ FxDelegate::CallbackHash::~CallbackHash()
             CallbackEntry* entry = &table->entries[i];
             if (!entry->IsEmpty())
             {
-                entry->~CallbackEntry();
+                if (entry->node.handler.object)
+                {
+                    entry->node.handler.object->Release();  // callee at 0xcf3250
+                }
+                entry->node.key.GetData()->Release();
                 entry->next = CallbackEntry::kEmpty;
             }
         }
-        g_globalHeap->Free(table);
+        g_globalHeap3275ae0->Free(table);
         table = nullptr;
     }
 }

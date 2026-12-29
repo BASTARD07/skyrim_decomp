@@ -4,6 +4,7 @@
 // hkpWorldObject, hkpWorldObject::ctor_140A7F610: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpTypedBroadPhaseHandle, hkpLinkedCollidable, BoundingVolumeData, hkMultiThreadCheck, hkStringPtr, FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion, a_broadPhaseType: GUESS(low)
+// hkStringPtr::operator=, a_text: GUESS(low); as in the merged hkReferencedObject_af3a50.h
 // finishWorldCollidable, hkStringPtr::Finish: GUESS(low); local names for completion helpers
 // BoundingVolumeData (invalidation body): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -103,6 +104,7 @@ struct hkStringPtr
     char* m_stringAndFlag;
     // The nonthrowing specification is inferred from the sibling flag constructor.
     void Finish(FinishingFlag flag) throw();
+    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0, compared in hkStringPtr_aa77f0.cpp
 };
 
 class hkpShape;
