@@ -10,7 +10,7 @@
 // ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorValueList, a_actorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged skyrim_shared/actors/ActorValueList.h and the header of the menu both define BaseFormComponent
-// BSStringT, DynamicMemoryManagementPol, Set, Init, pString, sLen, sMaxLen: from bscore/BSStringT_10d660.h; BSTArray, BSTArrayAllocatorFunctor: from bscore/BSTArray_3c39c0.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h; labelled there
+// BSStringT, DynamicMemoryManagementPol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen: from bscore/BSStringT_10d660.h; BSTArray, BSTArrayAllocatorFunctor: from bscore/BSTArray_3c39c0.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -154,6 +154,7 @@ class IMessageBoxCallback : public BSIntrusiveRefCounted
 public:
     enum class Message : std::uint8_t;
 
+    // Starts without a holder.
     IMessageBoxCallback() {}
     virtual ~IMessageBoxCallback();       // 00
     virtual void Run(Message a_msg) = 0;  // 01
@@ -169,6 +170,7 @@ static_assert(sizeof(IMessageBoxCallback) == 0x10, "IMessageBoxCallback size");
 class ConfirmLevelUpAttributeCallback : public IMessageBoxCallback
 {
 public:
+    // Keeps the menu and the attribute for the answer.
     ConfirmLevelUpAttributeCallback(LevelUpMenu* a_menu, ActorValue a_attribute) : levelUpMenu(a_menu), attribute(a_attribute) {}
     void Run(Message a_msg) override;  // 01
 
