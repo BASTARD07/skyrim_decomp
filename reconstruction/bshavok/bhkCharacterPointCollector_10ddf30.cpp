@@ -3,9 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
+// 0x10dd460 bhkCharacterPointCollector::~bhkCharacterPointCollector
+// CI hash: 0x10dd460 ??1bhkCharacterPointCollector@@UEAA@XZ
 // 0x10ddf30 bhkCharacterPointCollector::`scalar deleting destructor'
 // CI hash: 0x10ddf30 ??_GbhkCharacterPointCollector@@UEAAPEAXI@Z
+// context, collision: GUESS(low)
 #include "bhkCharacterPointCollector_10ddf30.h"
 
-// emission helper, not compared: a constructor makes the compiler emit the deleting destructor compared here.
-bhkCharacterPointCollector::bhkCharacterPointCollector() {}
+// Lets go of the bodies the collected contacts belong to.
+bhkCharacterPointCollector::~bhkCharacterPointCollector()
+{
+    AutoMemContext context(kCollectorMemoryContext);
+    for (auto collision = CollisionA.begin(); collision != CollisionA.end(); ++collision) {
+        collision->point.rootCollidableB->GetOwner()->removeReference();
+    }
+    CollisionA.clear();
+}

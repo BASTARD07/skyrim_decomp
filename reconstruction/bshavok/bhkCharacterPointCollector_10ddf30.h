@@ -6,12 +6,13 @@
 // Similar body: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (MIT); its declarations were read, its body was not copied.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:607 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1213 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1214 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a26f60.cpp:122 resembles BSTArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:169 resembles BSTArray::GetData (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:170 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:171 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_3_f4.cpp:938 resembles BSTArray::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // bhkCharacterPointCollector: EXE_RTTI
 // CollisionA, CollisionData, pStartCollector: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Free: GUESS(low); CommonLib's array has no function of this name
+// Free, GetData: GUESS(low); CommonLib's array has no function of these names
 // BSTArray, BSTArrayBase, begin, end, size, a_point, GetOwner, ownerOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkReferencedObject::removeReference: SYMBOLS(tesv-2013-map)
 // item, a_item, a_other, hkpCollidable, startPosition, point, hkMemoryRouter, g_hkMemoryRouterTlsSlot, TlsGetValue, allocator58, kCollectorMemoryContext, unk00, BSTAlignedHeapArrayAllocator, BSTAlignedHeapArrayAllocator::Allocator, data, capacity: GUESS(low)
@@ -116,20 +117,26 @@ public:
         T* item;  // 00
     };
 
+    // The first element in the heap block, or null without a block.
+    T* GetData()
+    {
+        return static_cast<T*>(this->data);
+    }
+
     iterator begin()
     {
-        return iterator(size == 0 ? nullptr : static_cast<T*>(this->data));
+        return iterator(size == 0 ? nullptr : GetData());
     }
 
     iterator end()
     {
-        return iterator(size == 0 ? nullptr : static_cast<T*>(this->data) + size);
+        return iterator(size == 0 ? nullptr : GetData() + size);
     }
 
     // Gives the storage back; the elements need no cleanup.
     void clear()
     {
-        if (this->data) {
+        if (GetData()) {
             this->Free();
             size = 0;
         }
@@ -147,8 +154,7 @@ public:
     };
     static_assert(sizeof(CollisionData) == 0x50, "CollisionData size");
 
-    bhkCharacterPointCollector();
-    ~bhkCharacterPointCollector() override;               // 00, compared: 0x10ddf30 (deleting destructor)
+    ~bhkCharacterPointCollector() override;               // 00, compared: 0x10dd460 and 0x10ddf30 (deleting destructor)
     void AddCdPoint(const hkpCdPoint& a_point) override;  // 01
     void Reset() override;                                // 02
 
@@ -164,13 +170,3 @@ public:
 };
 static_assert(offsetof(bhkCharacterPointCollector, CollisionA) == 0x228, "bhkCharacterPointCollector::CollisionA offset");
 static_assert(sizeof(bhkCharacterPointCollector) == 0x240, "bhkCharacterPointCollector size");
-
-// Lets go of the bodies the collected contacts belong to.
-inline bhkCharacterPointCollector::~bhkCharacterPointCollector()
-{
-    AutoMemContext context(kCollectorMemoryContext);
-    for (auto collision = CollisionA.begin(); collision != CollisionA.end(); ++collision) {
-        collision->point.rootCollidableB->GetOwner()->removeReference();
-    }
-    CollisionA.clear();
-}

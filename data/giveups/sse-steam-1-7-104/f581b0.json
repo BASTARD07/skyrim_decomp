@@ -39,6 +39,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the project draft with promoted priority, local weight, split dispatch, a blend reference and 113 private variants."
+      ],
+      "still_differs": "Register selection and virtual call placement still differ.",
+      "suspected_cause": "Priority promotion and the point at which the fallback weight is read may affect scheduling.",
+      "best_similarity": 91.32,
+      "similarity_basis": "400 of 438 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

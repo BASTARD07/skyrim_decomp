@@ -8,7 +8,8 @@
 // Adapted bodies: none
 #include "FreeFunction_1d1510.h"
 
-// Queues the textures of every texture set the model swaps in, as children of the task and at its priority.
+// Queues the textures of every texture set the model swaps in, as children of the task and at its priority. The
+// alternate-text count is re-read after each queued texture set.
 void QueueModelTextureSets1d1510(TESModel* a_model, QueuedFile* a_task)
 {
     if (a_model) {
