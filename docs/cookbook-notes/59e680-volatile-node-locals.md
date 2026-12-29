@@ -17,7 +17,7 @@ between all uses. In 0x59e4c0, which calls this function inline, one store of th
 ## Spellings tried that did not help
 
 - For the empty exit of 0x59e4c0: a flag, other orders of the stores, other forms of the return.
-- For 0x19cf80, 0x19d160 and 0x19d530 (still unsolved): assigning `nullptr` through an overload for plain pointers, other orders of the assignment
+- For 0x19cf80 and 0x19d160 (still unsolved): assigning `nullptr` through an overload for plain pointers, other orders of the assignment
   steps, other recipes.
 
 ## Spelling that fixed it
