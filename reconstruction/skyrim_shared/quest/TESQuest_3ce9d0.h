@@ -10,8 +10,8 @@
 // BGSLocAlias, BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias, BGSLocAlias::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::unk38, TESQuest::unk70, TESQuest::unkF8, TESQuest::unk118, TESQuestTarget::unk10, BGSStoryManagerTreeForm::unk20, QUEST_STAGE_DATA::unk03, a_size: GUESS(low)
 // delayTime: GUESS(low)
-// OldQuestData, PackedQuestData, QuestTextGlobal, QuestTextGlobal::global, SwapByteOrder, QUEST_DATA::Set, TESQuestStage::LoadStage, TESQuestStageItem::LoadScript, TESQuestStageItem::LoadLogEntry, TESQuestTarget::LoadTarget, TESQuestStageItem::unk14, TESQuestTarget::unk00: GUESS(low)
-// TESCondition::LoadConditions, BGSQuestObjective::LoadObjective, BGSQuestObjective::AddTarget, TESQuest::AddObjective, SetInitialized, ReadQuestData, ReadNumber, a_data, a_number, a_flags, a_priority, a_delay, a_type, a_global, a_target, a_objective, a_form, a_set, a_index, a_quest, a_aliasID: GUESS(low)
+// OldQuestData, PackedQuestData, QuestTextGlobal, QuestTextGlobal::formID, QuestTextGlobal::global, SwapByteOrder, QUEST_DATA::Set, TESQuestStage::LoadStage, TESQuestStageItem::LoadScript, TESQuestStageItem::LoadLogEntry, TESQuestTarget::LoadTarget, TESQuestStageItem::unk14, TESQuestTarget::unk00: GUESS(low)
+// TESCondition::LoadConditions, BGSQuestObjective::LoadObjective, BGSQuestObjective::AddTarget, TESQuest::AddObjective, SetInitialized, ReadQuestData, ReadNumber, a_data, a_number, a_flags, a_priority, a_delay, a_type, a_formID, a_target, a_objective, a_form, a_set, a_index, a_quest, a_aliasID: GUESS(low)
 // AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24); from bscore/AutoScrapBuffer_117f070.h
 // QPtr: SYMBOLS(fo4-pdb); from bscore/AutoScrapBuffer_117f070.h
@@ -24,8 +24,9 @@
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFile_262b20.h
 // IsBigEndian, kEditorIDReadLimit, kFormTextContext: GUESS(low); from skyrim_shared/forms/TESFile_262b20.h
 // TESForm: STANDIN EXE_RTTI; from skyrim_shared/forms/TESForm_262b20.h
+// LoadObjectBound, LoadScriptData, PrepareLoad, SetFormEditorID: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // LoadFullNameChunk, TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFullName_3c8410.h
-// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, number, objective, old, packed, seenNext, stage, target, unused, buffer, context, globalContext, textContext, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
+// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, objective, old, packed, seenNext, stage, target, unused, buffer, context, globalContext, textContext, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -151,13 +152,17 @@ struct QUEST_STAGE_DATA
     std::uint8_t  unk03;  // 03
 };
 
-// One global whose value the quest text shows. It holds the form number as the file names it until the forms are resolved.
+// One global whose value the quest text shows: its form number until the forms are resolved, the global afterwards.
 struct QuestTextGlobal
 {
-    // Lets the array take the number where it takes the global.
-    QuestTextGlobal(TESGlobal* a_global) : global(a_global) {}
+    // A new entry has only the number from the file.
+    QuestTextGlobal(std::uintptr_t a_formID) : formID(a_formID) {}
 
-    TESGlobal* global;  // 00
+    union
+    {
+        std::uintptr_t formID;  // 00
+        TESGlobal*     global;  // 00
+    };
 };
 
 class TESQuestStageItem

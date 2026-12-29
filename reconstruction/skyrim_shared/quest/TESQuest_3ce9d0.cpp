@@ -12,7 +12,7 @@
 template <class T>
 static inline void ReadQuestData(TESFile& a_mod, T& a_data)
 {
-    // A block shorter than the structure fills only its start: the rest is turned before the read, so the turn after it leaves it as it was.
+    // A chunk shorter than the structure leaves part of the old contents, so those are put in file order first and the swap after the read brings them back.
     if (a_mod.IsBigEndian() && a_mod.GetChunkSize() < sizeof(a_data)) {
         a_data.SwapByteOrder();
     }
@@ -74,7 +74,7 @@ bool TESQuest::Load(TESFile* a_mod)
             break;
         }
         case kDNAM: {
-            // NOTE: original: a DNAM block shorter than the structure leaves the rest unset, and it is copied as it is.
+            // NOTE: original leaves the rest of the structure unset when the DNAM block is shorter, and copies it as it is.
             PackedQuestData packed;
             ReadQuestData(*a_mod, packed);
             data.Set(packed.flags, packed.priority, packed.delayTime, packed.type);
@@ -103,9 +103,7 @@ bool TESQuest::Load(TESFile* a_mod)
                 if (!textGlobals) {
                     textGlobals = new BSTArray<QuestTextGlobal>;
                 }
-                // The array holds the number until the forms are resolved.
-                const std::uintptr_t number = formID;
-                textGlobals->PushBack(reinterpret_cast<TESGlobal*>(number));
+                textGlobals->PushBack(formID);
             }
             break;
         }
@@ -137,6 +135,7 @@ bool TESQuest::Load(TESFile* a_mod)
             seenNext = true;
             break;
         case kINDX:
+            // NOTE: original keeps the last entry of the stage before, so a condition that comes before the first entry of this stage goes to that one.
             stage = new TESQuestStage;
             stage->LoadStage(a_mod);
             executedStages.AddTail(stage, nullptr, nullptr);
