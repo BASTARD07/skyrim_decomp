@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMoppBvTreeShapeBase: EXE_RTTI STANDIN; only what this function needs is declared
 // hkMoppBvTreeShapeBase::QueryAabbImpl, hkMoppBvTreeShapeBase::code, hkMoppBvTreeShapeBase::moppData, hkMoppBvTreeShapeBase::moppDataSize, hkMoppBvTreeShapeBase::codeInfoCopy, a_aabb, a_hits, a_maxNumKeys: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MoppCodeBytes, MoppCodeData, BufferKeyArray, hkpMoppObbVirtualMachine: GUESS(low) STANDIN; only what this function needs is declared
-// data, size, capacityAndFlags, header, offset, bytes, buildType, SetCodeBytes, BuildCodeView, ClearAndDeallocate, out, unk08, unk10, unk18, high, unk2C, low, unk3C, codeView, unk48, unk4C, QueryAabb, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, unk20, a_bytes, a_data, a_size, a_capacity, a_buffer, a_shape, a_code, a_out, a_alloc: GUESS(low); offsets and sizes are from the listing
+// hkpMoppCode, MoppCodeBytes, MoppCodeData, BufferKeyArray, hkpMoppObbVirtualMachine: GUESS(low) STANDIN; layouts sized to the objects in this function
+// kDontDeallocateFlag, data, size, capacityAndFlags, header, offset, bytes, buildType, SetCodeBytes, BuildCodeView, ClearAndDeallocate, out, unk08, unk10, unk18, high, unk2C, low, unk3C, codeView, unk48, unk4C, QueryAabb, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, unk20, a_bytes, a_data, a_size, a_capacity, a_buffer, a_shape, a_code, a_out, a_alloc: GUESS(low); offsets and sizes are from the listing
 // hkpShape, hkAabb, hkVector4, hkMemoryAllocator, g_containerHeapAllocator: from bshavok/hkpCdBody_b3fce0.h, labelled there
 // Bases left out: hkMoppBvTreeShapeBase (hkpBvTreeShape)
 #pragma once
@@ -36,17 +36,20 @@ struct BufferKeyArray
 {
     static constexpr std::int32_t kDontDeallocateFlag = static_cast<std::int32_t>(0x80000000u);
 
+    // Wraps a caller-supplied key buffer marked non-owning.
     BufferKeyArray(std::uint32_t* a_data, std::int32_t a_capacity) :
         data(a_data),
         size(0),
         capacityAndFlags(a_capacity | kDontDeallocateFlag)
     {}
 
+    // Frees heap storage if the key array grew past the caller buffer.
     ~BufferKeyArray()
     {
         ClearAndDeallocate(g_containerHeapAllocator);
     }
 
+    // Resets the element count and frees owned buffer memory through a_alloc.
     void ClearAndDeallocate(hkMemoryAllocator& a_alloc)
     {
         size = 0;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_vectorOne183dd50, SphereRayInput_b46150, SphereRayOutput_b46150, from, to, normal, hitFraction, shapeKey, unk18, shapeKeys, shapeKeyIndex, SelectClosestSphereRayHit, a_spheres, a_unused, a_fractions, a_indices, a_count, a_ray, a_out: GUESS(low) STANDIN
