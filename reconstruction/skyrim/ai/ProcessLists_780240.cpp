@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; MIT for the CommonLibSSE-NG declarations of the included headers
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/ai/ProcessLists_219e570.h, skyrim/ai/Actor.h, skyrim/ai/BSPointerHandleManagerInterface.h and skyrim_shared/extradata/ExtraPackage.h; through the included headers, community declarations, CrashLogger PDB names, address library names, names of sibling builds and sibling code).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x780240 ProcessLists::ForgetReference
 // CI hash: 0x780240 ?ForgetReference@ProcessLists@@QEAAXPEAVTESObjectREFR@@@Z

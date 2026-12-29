@@ -5,7 +5,7 @@
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // BSExtraData: from skyrim_shared/extradata/BSExtraData.h, labelled there; ObjectRefHandle: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
-// ExtraPackage::target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ExtraPackage::kType, ExtraPackage::package: GUESS(low); as in skyrim_shared/extradata/ExtraDataList_161610.h
+// ExtraPackage::kType, ExtraPackage::package, ExtraPackage::target: as in skyrim_shared/extradata/ExtraDataList_161610.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>

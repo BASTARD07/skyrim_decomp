@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below; MIT for the CommonLibSSE-NG declarations of the included headers
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ProcessLists::ForgetReference: GUESS(low); declared in ProcessLists_219e570.h
-// DialogueTargetOf, IsHandleOf, ForgetDialogueTarget, ForgetTargets, a_handle, a_actor, a_process, a_ref: GUESS(low)
-// ExtraPackage: from skyrim_shared/extradata/ExtraPackage.h, labelled there; the other names from ProcessLists_219e570.h and Actor.h, labelled there
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/ai/ProcessLists_219e570.h, skyrim/ai/Actor.h, skyrim/ai/BSPointerHandleManagerInterface.h and skyrim_shared/extradata/ExtraPackage.h; through the included headers, community declarations, CrashLogger PDB names, address library names, names of sibling builds and sibling code).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// DialogueTargetOf, IsHandleOf, ForgetDialogueTarget, ForgetTargets, a_handle, a_actor, a_process, a_ref, actor, actorHandle, refHandle, level, handles, current, process, running, own, extra, extraList, guard, target, moved, object: GUESS(low)
+// ProcessLists, ForgetReference, allProcesses, tempShouldMoves, ActorHandleArray: from skyrim/ai/ProcessLists_219e570.h, labelled there
+// Actor, AIProcess, TESPackage, PackageTarget, TESObjectREFR, ExtraDataList, BSReadLockGuard, ProcessType, CombatController, PlayerCharacter, g_player3230778, GetTarget, RemoveReference and the other members used: from skyrim/ai/Actor.h, labelled there
+// ActorHandle, ObjectRefHandle, ActorRefPtr, ObjectRefPtr, ReadAt, QItems, QSize, get: from skyrim/ai/BSPointerHandleManagerInterface.h and its includes, labelled there
+// ExtraPackage, kType, target, TESPackage: from skyrim_shared/extradata/ExtraPackage.h, labelled there
 #pragma once
 
 #include "../../skyrim_shared/extradata/ExtraPackage.h"
