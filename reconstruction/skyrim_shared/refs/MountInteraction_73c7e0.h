@@ -7,11 +7,9 @@
 // refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // InteractionEntry: STANDIN GUESS(low); an element of the array, only its size is known
 // unk00, unk20, kFirstCapacity, a_size: GUESS(low)
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
-// Allocate: from bscore/BSTArray_73c7e0.h, labelled there
-// Allocate, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

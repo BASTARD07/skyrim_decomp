@@ -7,11 +7,9 @@
 // NullPlannerTracker, tracker: GUESS(low); presumably the accessor of the shared tracker that does nothing
 // unk20, unk24, unk28, unk30, unk48, unk50, unk58, unk60, unk68, a_size: GUESS(low)
 // MovementAgentNullTracker, IMovementAgentDataTracker: from MovementAgentNullTracker.h, labelled there
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
-// Allocate: from bscore/BSTArray_73c7e0.h, labelled there
-// Allocate, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

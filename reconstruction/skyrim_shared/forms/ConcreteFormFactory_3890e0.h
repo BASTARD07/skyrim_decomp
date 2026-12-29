@@ -9,7 +9,7 @@
 // BGSAssociationType::unk44: GUESS(low); the community header treats it as padding
 // member, sex: GUESS(low)
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
-// AssociationType, CreateImpl, FormType, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// AssociationType, FormType, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
 #pragma once
 
 #include <cstddef>

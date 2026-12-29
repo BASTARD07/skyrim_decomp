@@ -7,11 +7,9 @@
 // PathingRequest::PathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kUnk120Default, unk08, unk100, unk108, unk120, unk124, unk128, unk12C, unk130, a_size: GUESS(low); the members are named by offset
-// MemoryManager: from bscore/MemoryManager.h, labelled there
+// MemoryManager, Allocate, Instance: from bscore/MemoryManager.h, labelled there
 // BSTArray: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
-// Allocate, Instance: from bscore/MemoryManager.h, labelled there
-// Allocate: from bscore/BSTArray_73c7e0.h, labelled there
 #pragma once
 
 #include <cstddef>

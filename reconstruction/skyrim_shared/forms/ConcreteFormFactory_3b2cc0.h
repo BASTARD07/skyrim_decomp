@@ -7,7 +7,7 @@
 // TESEyes::TESEyes: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls the separate copy at 0x3b2eb0 TESEyes::ctor
 // TESEyes::unk41, TESEyes::unk42, TESEyes::unk44: GUESS(low); the community header treats them as padding
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
-// CreateImpl, Eyes, FormType, TESForm, TESFullName, TESTexture: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// Eyes, FormType, TESForm, TESFullName, TESTexture: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
 #pragma once
 
 #include <cstddef>

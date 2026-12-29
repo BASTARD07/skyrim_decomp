@@ -11,7 +11,7 @@
 // a_dialogueType: GUESS(low)
 // kDefaultPriority, kPriorityShift: GUESS(low); the community header reads the priority from the top byte
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
-// CreateImpl, Dialogue, FormType, TESForm, TESFullName: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// Dialogue, FormType, TESForm, TESFullName: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
 #pragma once
 
 #include <cstddef>

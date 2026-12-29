@@ -11,7 +11,7 @@
 // BGSStoryManagerTreeForm::BGSStoryManagerTreeForm, BGSStoryManagerNodeBase::BGSStoryManagerNodeBase, BGSStoryManagerBranchNode::BGSStoryManagerBranchNode: GUESS(low); inlined here, no separate copies are known
 // BGSStoryManagerTreeForm::unk24: GUESS(low); the community header treats it as padding
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
-// BSTArray, CreateImpl, FormType, StoryManagerBranchNode, TESCondition, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
+// BSTArray, FormType, StoryManagerBranchNode, TESCondition, TESForm: from skyrim_shared/forms/TESForm_2636c0.h, labelled there
 #pragma once
 
 #include <cstddef>
