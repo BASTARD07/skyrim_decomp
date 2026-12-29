@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations, merged project units, sibling names and symbol data via BSTScatterTable.h and data/symbol-names.json, FNV sibling bhkEntity::Getbhk signature, origin reports for powerof3/CommonLibSSE@654e55f, CommonLibSSE-NG and momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed without opening the reported sources).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations, merged project units, sibling names and symbol data via BSTScatterTable.h and data/symbol-names.json, FNV sibling momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448 read to check the bhkEntity::Getbhk accessor name, Fallout 4 sibling momusdigital/f4_decomp@ac7151ed ProcessHurtfulBody read after drafting to compare structure with nothing adapted from it, and origin reports for powerof3/CommonLibSSE@654e55f, CommonLibSSE-NG, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed without opening the origin-report-flagged helper files).
 // Code origin: original reconstruction from the pinned image listing using the shared bscore/BSTScatterTable.h template and names labelled in the header.
 // Adapted bodies: GetReal and ToNiPoint3 in the header follow bshavok/bhkCharRigidBodyController_1099c20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -32,14 +32,15 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_0_f4_mbstarray-nipoint3copy.cpp:133 resembles NiPointer::operator= (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d90000_b_f4_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3.cpp:185 is the later game's ProcessHurtfulBody (read after drafting to compare its structure; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448 shows bhkEntity::Getbhk forwarding to bhkWorldObject::Getbhk (read to compare the Getbhk accessor hierarchy; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448 notes the bhkEntity::Getbhk helper forwarding to the base wrapper lookup (read to check the accessor name; nothing was adapted from it; CC0-1.0)
 // bhkCharacterController, bhkWorldObject, bhkEntity, bhkRigidBody, hkpWorldObject, hkpEntity, hkpRigidBody: EXE_RTTI STANDIN; only what the function needs is declared
 // ProcessHurtfulBody: CRASHLOGGER_PDB(59818@2026.10.24)
-// Getbhk: SYMBOLS(tesv-2013-map); bhkRigidBody::Getbhk is in the 2013 map and bhkEntity::Getbhk / bhkWorldObject::Getbhk follow the same naming in momusdigital/fnv_decomp@2b07cb3e
-// GetLinearVelocityImpl, a_velocity, NiPoint3, NiPointer, NiRefObject, hkVector4, quad, hkContactPoint, position, separatingNormal, userData, referencedObject, GetUserData, SqrLength, IncRefCount, DecRefCount, unk300, x, y, z, a_x, a_y, a_z, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRigidBody::Getbhk: SYMBOLS(tesv-2013-map)
+// bhkEntity::Getbhk, bhkWorldObject::Getbhk: GUESS(medium); by analogy to bhkRigidBody::Getbhk in tesv-2013-map and the bhkEntity::Getbhk comment in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448
+// GetLinearVelocityImpl, a_velocity, NiPoint3, NiPointer, NiRefObject, hkVector4, quad, hkContactPoint, position, separatingNormal, userData, referencedObject, GetUserData, SqrLength, IncRefCount, DecRefCount, DeleteThis, unk300, x, y, z, a_x, a_y, a_z, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, ScatterTableEntry, ScatterTableCRCHash, ScatterTableHeapStorage, CRC32Calculator, SizeOf64, KeyType, ValueType, EntryType, HashPolicy, StorageType, SetAtImpl, NoOpPreviousValueFunctor: from bscore/BSTScatterTable.h, labelled there
 // HurtfulContact_1066c60, HurtfulContactTraits_1066c60, HurtfulContactTable_1066c60, hurtfulContacts, rigidBody, normal, velocity, SetAt, HashKey: GUESS(low)
-// GetReal, ToNiPoint3, kHavokToGame, g_zeroVector_1066c60, GetHavokVelocity, motionLinearVelocity, refCount, pObject, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, unk00, unk00C, unk010, unk020: GUESS(low)
+// GetReal, ToNiPoint3, kHavokToGame, g_zeroVector_1066c60, GetHavokVelocity, motionLinearVelocity, refCount, pObject, Unk_02, Unk_03, Unk_04, Unk_05, unk00, unk00C, unk010, unk020: GUESS(low)
 // a_other, a_scale, a_vector, a_point, a_entity, a_body, a_key, a_value, a_crc, a_physicsBody, a_contact, real, released, previousValue: GUESS(low)
 #pragma once
 

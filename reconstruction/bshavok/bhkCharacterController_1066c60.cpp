@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations, merged project units, sibling names and symbol data via BSTScatterTable.h and data/symbol-names.json, FNV sibling bhkEntity::Getbhk signature, origin reports for powerof3/CommonLibSSE@654e55f, CommonLibSSE-NG and momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed without opening the reported sources).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations, merged project units, sibling names and symbol data via BSTScatterTable.h and data/symbol-names.json, FNV sibling momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448 read to check the bhkEntity::Getbhk accessor name, Fallout 4 sibling momusdigital/f4_decomp@ac7151ed ProcessHurtfulBody read after drafting to compare structure with nothing adapted from it, and origin reports for powerof3/CommonLibSSE@654e55f, CommonLibSSE-NG, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed without opening the origin-report-flagged helper files).
 // Code origin: original reconstruction from the pinned image listing using the shared bscore/BSTScatterTable.h template and names labelled in the header.
 // Adapted bodies: GetReal and ToNiPoint3 in the header follow bshavok/bhkCharRigidBodyController_1099c20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -11,7 +11,7 @@
 // the part of the character's own velocity that goes the same way: running along with the body softens the hit.
 void bhkCharacterController::ProcessHurtfulBody(const hkpRigidBody* a_physicsBody, const hkContactPoint* a_contact)
 {
-    // The contact table keys on the physics entity wrapper (bhkEntity::Getbhk, corroborated by the FNV sibling) and
+    // The contact table keys on the physics entity wrapper (bhkEntity::Getbhk, inferred by analogy to the FNV note) and
     // stores a counted rigid body pointer (bhkRigidBody::Getbhk, corroborated by the 2013 map).
     bhkEntity* const entity = bhkEntity::Getbhk(a_physicsBody);
     bhkRigidBody* const rigidBody = bhkRigidBody::Getbhk(a_physicsBody);
