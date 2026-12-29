@@ -10,6 +10,8 @@
 // StringData::Release, String::GetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted bodies
 // StringData::Users, StringData::Users::number, StringData::Users::LeavesNone, StringData::RemoveUser, String::GetText, String::GetLength, kHeapTypeMask, String::pointer, heap: GUESS(low)
 // kBlack, FontHandle, HtmlImageArray, TextParams, TextSize, DrawTextState, the members of these and of TextFormat: GUESS(low) STANDIN
+// TextFormat::SetFontHandle, TextFormat::SetFontSizeInTwips, TextFormat::kFirstTooLargeSize, a_handle: GUESS(low)
+// TextFormat::operator=, TextFormat::InitByDefaultValues: GUESS(low); the second as in the merged TextFormat_dff030.h
 // TextFormat::Merge, SetFontList, SetBold, SetItalic, SetUnderline, SetColor, SetFontSize, kColorPresent, kFontSizePresent, kTwipsPerFontUnit, kFontSizeLimit, kLargestFontSize, a_names, a_length, a_bold, a_italic, a_underline, a_color: GUESS(low)
 // DocView::UpdateDefaultTextFormat, format, defFmt: GUESS(low); follows DocView::UpdateDefaultParagraphFormat in GFxDrawTextImpl_1181c50.h
 // GetTextSize, GetHtmlTextSize, CheckFontStates, MakeView, ApplyParams, state, unk00, kTwipsPerPixel, kGutter, PixelsToTwips, TwipsToPixels, GetUtf8Length_d05b60, GetWideLength_cfc570: GUESS(low)
@@ -130,6 +132,7 @@ public:
     static constexpr float         kTwipsPerFontUnit = 20.0f;
     static constexpr double        kFontSizeLimit = 3276.8;       // sizes from here on are stored as the largest one
     static constexpr std::uint16_t kLargestFontSize = 0xFFFF;
+    static constexpr std::uint32_t kFirstTooLargeSize = 0x10000;
 
     // Black text with no other part set.
     explicit TextFormat(MemoryHeap* a_heap)
@@ -146,6 +149,9 @@ public:
     {
     }
 
+    void operator=(const TextFormat& a_other);  // callee at 0xd8e400
+    void InitByDefaultValues();                 // callee at 0xdff030
+
     // The parts that either format sets; where both set one, the other format's is taken.
     TextFormat Merge(const TextFormat& a_other) const;  // callee at 0xdffb60
 
@@ -153,11 +159,20 @@ public:
     void SetBold(bool a_bold);            // callee at 0xe00240
     void SetItalic(bool a_italic);        // callee at 0xe00740
     void SetUnderline(bool a_underline);  // callee at 0xe00970
+    void SetFontHandle(FontHandle* a_handle);  // callee at 0xe002c0
 
     void SetColor(std::uint32_t a_color)
     {
         color = a_color;
         presentMask |= kColorPresent;
+    }
+
+    // Takes a size in twips.
+    void SetFontSizeInTwips(std::uint32_t a_size)
+    {
+        // NOTE: original lets 0x10000 through, which becomes 0.
+        fontSize = a_size <= kFirstTooLargeSize ? static_cast<std::uint16_t>(a_size) : kLargestFontSize;
+        presentMask |= kFontSizePresent;
     }
 
     // Takes a size in pixels.
