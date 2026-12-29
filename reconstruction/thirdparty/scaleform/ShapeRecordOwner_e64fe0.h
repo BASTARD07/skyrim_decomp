@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ShapeRecordOwner_e64fe0, AddShape, GetShapes, ShapeIndex_e64fe0, ShapeRecord_e64fe0, ShapePoint_e64fe0, ShapeEdge_e64fe0, GrowingArray_e64fe0: GUESS(low) STANDIN
-// Resize, PushBack, shapes, indices, isLocked, needsUpdate, index, unk00, unk04, unk08, unk0C,  unk20, unk98, kind, first, second, x, y, z, edges, unk144, unk148, unk14C, unk150: GUESS(low)
+// Resize, PushBack, shapes, indices, isLocked, needsUpdate, index, unk00, unk04, unk08, unk0C, unk20, unk98, kind, first, second, x, y, z, edges, unk144, unk148, unk14C, unk150: GUESS(low)
 // a_shape, a_size, a_value, a_index, a_other, added, list, info, memory, oldSize: GUESS(low)
 // GArrayDataBase, AutoHeapAllocator, GMemory, AllocInfo: from GArrayDataBase_e5f480.h, labelled there
 #pragma once

@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function946fe0, a_entry, a_ignoreWorn, percent, extraData, enchantment, maxCharge, chargeValue, kFullPercent, kNoActorValue: GUESS(low)
-// TESForm, TESForm::GetEnchantment, EnchantmentItem, ExtraDataList, InventoryEntryData, InventoryEntryData::IsWorn, extraLists, object, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESForm, EnchantmentItem, ExtraDataList, InventoryEntryData, InventoryEntryData::IsWorn, extraLists, object, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::GetMaxCharge, InventoryEntryData::GetItemCharge, GetFirstExtraData, GetChargeActorValue5d51c0, ExtraListNode, item, next: GUESS(low)
+// TESForm::GetEnchantment, TESForm::GetMaxCharge, InventoryEntryData::GetItemCharge, GetFirstExtraData, GetChargeActorValue5d51c0, ExtraListNode, item, next: GUESS(low)
 // Slot00, unk000, actorValueOwner, g_player3230778, a_extraList, a_value, a_enchantment, a_hand, a_leftHand: GUESS(low)
 #pragma once
 

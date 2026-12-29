@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpShape, hkpShape::GetContainer, hkpShape::userData, hkpShape::type, hkpShapeType, hkpShapeContainer, hkpShapeContainer::GetChildShape, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpShapeCollection, bhkShape, bhkShape::referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// hkpShape, hkpShape::GetContainer, hkpShape::userData, hkpShape::type, hkpShapeType, hkpShapeContainer, hkpShapeContainer::GetChildShape, a_key, a_buffer, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpShapeCollection, bhkShape, bhkShape::referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kCollection8, kBvTree9, kMopp10, kInvalidKey: GUESS(low); the kinds tested here, their names are not confirmed
-// GetShapeAtKeys1051b70, FindLastKey1051b70, a_shape, a_keys, a_numKeys, a_key, a_buffer, a_lastLevel: GUESS(low)
+// GetShapeAtKeys1051b70, FindLastKey1051b70, a_shape, a_keys, a_numKeys, a_lastLevel: GUESS(low)
 // shape, wrapper, level, key, collection, children, found, last, Slot01, Slot02, Slot03, unk00, unk08: GUESS(low)
 #pragma once
 
