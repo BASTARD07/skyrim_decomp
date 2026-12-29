@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing and its run-time type information; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there; through them, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x1f8660 BGSMultiTechniqueAttach::DetachPolicy::ActionPolicySlot01
 // CI hash: 0x1f8660 ?ActionPolicySlot01@DetachPolicy@BGSMultiTechniqueAttach@@UEAA_NAEAPEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEAUAttachTechniqueInput@BSAttachTechniques@@@Z
 // Adapted bodies: none

@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing and its run-time type information; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there; through them, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // BGSMultiTechniqueAttach::ActionPolicy, BGSMultiTechniqueAttach::DetachPolicy, BSAttachTechniques::BSAttachTechnique: EXE_RTTI
 // BGSAttachTechniquesUtil, ProcessTechniquesFunctor, DetachTechniquesFunctor: EXE_RTTI
