@@ -6,9 +6,9 @@
 // BGSTerrainNode::manager, BGSTerrainNode::parent, BGSTerrainNode::nodeNumber, BGSTerrainNode::baseCellX, BGSTerrainNode::baseCellY: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:977 (RHandleType::operator->, from ResourceHandle there)
-// BGSTerrainNode::UnloadData, BGSTerrainNode::CONTENT_TYPE, BGSTerrainNode::kObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.h
+// BGSTerrainNode::UnloadData, BGSTerrainNode::CONTENT_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/world/BGSQueuedObjectUpgrade_51b040.h
 // BGSDistantObjectBlock, BGSDistantTreeBlock: EXE_RTTI; the resources of the block and tree databases, as in the merged bssystem/EntryDB_246390.h
-// BGSTerrainNode::NodeState, kTerrain, kTrees, kMap, kTerrainUnloaded, kTerrainStateMask, kObjectsUnloaded, kObjectStateMask, kTreesUnloaded, kTreeStateMask, BGSTerrainNode::SetNodeState, BGSTerrainNode::GetLevel, a_type, a_mask, a_state: GUESS(low)
+// BGSTerrainNode::NodeState, BGSTerrainNode::kObjects, kTerrain, kTrees, kMap, kTerrainUnloaded, kTerrainStateMask, kObjectsUnloaded, kObjectStateMask, kTreesUnloaded, kTreeStateMask, BGSTerrainNode::SetNodeState, BGSTerrainNode::GetLevel, a_type, a_mask, a_state: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:437 resembles GetStateBit and GetChild (not opened; adapted accessors came from the cited GetChunkForPoint file).
 #pragma once
 #include <cstddef>

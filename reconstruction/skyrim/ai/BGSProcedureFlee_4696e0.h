@@ -36,7 +36,7 @@ public:
     virtual ~IAIWorldLocation();                 // 00
     virtual void Slot01();                       // 01
     virtual void Slot02();                       // 02
-    virtual bool IsInSameSpaceAs(Actor* a_actor);  // 03; true once the actor is there
+    virtual bool IsInSameSpaceAs(Actor* a_actor);  // 03; asks whether the actor is in the same space as this place
     virtual void Slot04();                       // 04
     virtual bool IsAt(Actor* a_actor) const;     // 05
     virtual void Slot06();                       // 06

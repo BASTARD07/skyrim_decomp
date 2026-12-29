@@ -39,7 +39,7 @@
 // BSSpinLock::TryLock, BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSSpinLockGuard, BSSpinLockGuard::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard::lock: GUESS(low)
-// BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from BSReadWriteLock.h, labelled there
+// BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // Setting, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::u, Setting::Data::f, Setting::Data::s, Setting::GetFloat, Setting::GetString, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ScopedMemoryContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScopedMemoryContext::savedContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140d80000_9_f4.cpp:417
@@ -156,7 +156,7 @@
 // a_rhs, a_context, a_other, a_actor, a_secondTarget, a_set, a_isPlayer, a_package, a_arg2, a_handle, a_arg4, a_arg5, a_arg6, a_interaction, a_list, a_arg, a_ignoreDisabled, a_ignoreWorldspace, a_arg3, a_target, a_point, a_state, a_furniture, a_door, a_activated, a_flag, a_form, a_force, a_crime, a_skipped, a_hour, a_function, a_ref, a_radius, a_priority, a_distance, a_out, a_changed, a_pursuer, a_reason, a_cell: GUESS(low)
 #pragma once
 
-#include "BSReadWriteLock.h"
+#include "../../bscore/BSReadWriteLock.h"
 #include "BSPointerHandleManagerInterface.h"
 #include <cmath>
 
