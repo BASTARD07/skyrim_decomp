@@ -2,9 +2,9 @@
 // Code origin: original, from the pinned image listing; names as labelled below; the licence line is for the community name MagicItem
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// ReplaceTagsWithText: from FreeFunction_5bdd80.h, labelled there
+// ReplaceTagsWithText: SYMBOLS(tesv-2013-map); as in skyrim/magic/ActiveEffect_5bcc20.h
 // BSString, Effect: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
-// EffectTags949e40, replacement, effect, numberOpen, numberClose, item, a_tag, a_modifier, a_value: GUESS(low)
+// EffectTags949e40, replacement, effect, numberOpen, numberClose, item, a_text, a_func, a_tag, a_modifier, a_value: GUESS(low)
 // MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -26,3 +26,6 @@ public:
     MagicItem*  item;         // 28
 };
 static_assert(sizeof(EffectTags949e40) == 0x30, "EffectTags949e40 size");
+
+// noinline: own body at 0x949e40; the image calls it out of line
+extern template void ReplaceTagsWithText(BSString& a_text, EffectTags949e40& a_func);  // compared: 0x949e40

@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through skyrim/magic/ActiveEffect_5bcc20.h and bscore/BSString_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class and sibling symbol-file names, labelled there; a sibling body named below).
+// Source exposure: mixed (the pinned image listing; through skyrim/magic/ActiveEffect_5bcc20.h and bscore/BSString_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class and sibling symbol-file names, labelled there; a similar sibling body named below).
 // Code origin: original, from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
-// ReplaceTagsWithText, ActiveEffectReplaceTagsFunc, BSString, Set, SetAt, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
+// ReplaceTagsWithText: SYMBOLS(tesv-2013-map); as in skyrim/magic/ActiveEffect_5bcc20.h
+// ActiveEffectReplaceTagsFunc, BSString, Set, SetAt, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
 // ThreadScrapBlock, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_5_o2.cpp:636 resembles ReplaceTagsWithText (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// g_text17e1070, a_character, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
+// g_text17e1070, a_text, a_func, a_character, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through skyrim/magic/ActiveEffect_5bcc20.h and bscore/BSString_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class and sibling symbol-file names, labelled there; a sibling body named below).
+// Source exposure: mixed (the pinned image listing; through skyrim/magic/ActiveEffect_5bcc20.h and bscore/BSString_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class and sibling symbol-file names, labelled there; a similar sibling body named below).
 // Code origin: original, from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
