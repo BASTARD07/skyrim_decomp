@@ -20,6 +20,7 @@ bool TESObjectCELL::UpdateFadingReference(float a_time, ReferencePtr2baf50 a_ref
                     fade->flags02Bit5 = 0;
                 }
 
+                // An int, as the unit does not match with a bool.
                 const int    isMarker = IsMarkerReference(a_reference.get());
                 NiUpdateData update = { a_time, kUpdateFlags };
                 if (!isMarker) {

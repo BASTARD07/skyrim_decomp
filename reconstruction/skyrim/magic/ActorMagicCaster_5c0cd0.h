@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_3_o2.cpp:852 ActorMagicCaster::AttachEnchantmentVisuals (CC0-1.0)
 // WeaponEnchantmentController, WeaponEnchantmentController::caster, target, shader, art, attachRoot, lastWeapon, firstPerson: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); partial view, the base class is reduced to its slots
-// ReferenceEffectController, TESEffectShader, kUseBloodGeometry, BGSReferenceEffect, Data, BGSReferenceEffect::data, artObject, effectShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ReferenceEffectController, ReferenceEffect, BSSimpleList, TESEffectShader, kUseBloodGeometry, BGSReferenceEffect, Data, BGSReferenceEffect::data, artObject, effectShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // EnableBloodDecalGeometry, BSShaderUtil, BSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ActorMagicCaster, EffectSetting, MagicItem, Actor, AIProcess: from the included headers, labelled there
 // GetEnchantmentShader, WeaponEnchantmentController::WeaponEnchantmentController, Function5db1a0, Function15153e0, a_caster, a_target, a_spell, a_effects, a_object, a_enable, a_fade, a_size: GUESS(low)
@@ -15,6 +15,10 @@
 #include <cstdint>
 
 #include "ActorMagicCaster_5c08e0.h"
+
+class ReferenceEffect;
+template <class T>
+class BSSimpleList;
 
 // The look of an effect on a model. Partial view: the flags.
 class TESEffectShader : public TESForm
@@ -88,7 +92,7 @@ public:
     virtual void Slot21();  // 21
     virtual void Slot22();  // 22
 
-    void Function5db1a0(void* a_effects);  // callee at 0x5db1a0; guess: puts the effects on and lists them when asked to
+    void Function5db1a0(BSSimpleList<ReferenceEffect*>* a_effects);  // callee at 0x5db1a0; guess: puts the effects on and lists them when asked to
 };
 
 // A model that can fade. Partial view.

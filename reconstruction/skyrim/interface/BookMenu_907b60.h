@@ -6,19 +6,23 @@
 // BookMenu, BookMenu::bookTextures, BookMenu::book, BookMenu::book3D, BookMenu::unk78, BookMenu::unk80, BookMenu::unk88, BookMenu::unk90, BookMenu::unk92, BookMenu::closeMenu, BookMenu::isNote, BookMenu::unk96, BSAnimationGraphEvent, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner of the function is a guess, it does not touch the menu
 // SimpleAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view
 // BookMenu::GetIMGTagFilename, BSstristr, BSResource, BSResource::RemapTable, RemapTable::RemapChar, RemapTable::TableA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_imagePrefix196ffa4, kImagePrefixLength, kNameOffset, a_bookText, a_strLength, a_tagOffset, a_filename: GUESS(low)
+// a_bookText, a_strLength, a_tagOffset, a_filename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled there with type prefixes
+// g_imagePrefix196ffa4, kImagePrefixLength, kNameOffset: GUESS(low)
 // a_char, a_string1, a_string2, a_length2, length1, nameStart, nameEnd, scan, count, i, j: GUESS(low)
 // SimpleAnimationGraphManagerHolder::unk08, SimpleAnimationGraphManagerHolder::unk10: GUESS(low)
 // IMenu, GPtr, GFxMovieView, BSTEventSink, IAnimationGraphManagerHolder, BSTSingletonImplicit: declared and labelled in the included headers
 // BookMenu::unk7C, BookMenu::unk97: GUESS(low); filler words, called pad there in the community headers
 // tolower, a_ch: OBSERVED; a function of the C runtime
-// Adapted bodies: BSstristr, from f4blk_140120000_7_o2.cpp:155; RemapTable::RemapChar and the names of GetIMGTagFilename, from f4blk_141250000_9_o2.cpp:52.
+// Adapted bodies: BSstristr, from f4blk_140120000_7_o2.cpp:155; RemapTable::RemapChar and the names of GetIMGTagFilename, from f4blk_141250000_9_o2.cpp:52; BookTextureArray::Add and BookTextureArray::AddUninitialized, from src/BSCore/BSTArray.h:332 through the merged bscore/BSTArray_3aa130.h.
 // BookMenu::PrepareBookText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_8_f4.cpp:1069
 // BSScaleformExternalTexture, BSScaleformExternalTexture::LoadPNG, BSScaleformExternalTexture::SetTexture, gamebryoTexture, renderTarget, filePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScaleformExternalTexture::BSScaleformExternalTexture, NiTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BookTextureArray::Add, BookTextureArray::AddUninitialized: GUESS(low); the bodies follow the array template in bscore/BSTArray_3aa130.h, labelled there
-// BookTextureArray, kNoRoom, index, item, a_index, a_allocator, a_path, a_texture, BSScaleformExternalTexture::unk0C: GUESS(low); the array template of the engine, written out for one element type
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// BookTextureArray::Add, BookTextureArray::AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
+// a_path, a_texture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScaleformExternalTexture::unk0C: GUESS(low); a filler word, called pad there in the community headers
+// BookTextureArray, kNoRoom, index, item, a_index, a_allocator: GUESS(low); the array template of the engine, written out for one element type
 #pragma once
 
 #include <cstddef>

@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; run-time type information through the included headers).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; the names and the order of the steps then agreed with it.
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; the names of the parameters and locals were then taken from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_8_f4.cpp:1069
 // BookMenu, BookMenu::PrepareBookText: from BookMenu_907b60.h, labelled there
 // NiTexture, NiTexture::formatPrefs, NiTexture::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
 // NiRefObject, NiRefObject::DecRefCount, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::refCount, NiRefObject::unk0C, count: GUESS(low)
+// NiRefObject::refCount, NiRefObject::unk0C, NiTexture::unk1C, count: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -54,7 +54,8 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 class NiTexture : public NiRefObject
 {
 public:
-    std::uint32_t formatPrefs[4];  // 10
+    std::uint32_t formatPrefs[3];  // 10
+    std::uint32_t unk1C;           // 1C
     BSFixedString name;            // 20
 };
 static_assert(offsetof(NiTexture, name) == 0x20, "NiTexture::name offset");

@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; run-time type information through the included headers).
-// Code origin: drafted from the pinned image listing before the cited sibling body was read; the names and the order of the steps then agreed with it.
+// Code origin: drafted from the pinned image listing before the cited sibling body was read; the names of the parameters and locals were then taken from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_8_f4.cpp:1069
 // 0x9078c0 BookMenu::PrepareBookText
-// Adapted bodies: none; the cited sibling body was read after the match, for the names
+// inTag, tagName, texturePath, texture, index, path: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); most are spelled there with type prefixes
+// Adapted bodies: BookMenu::PrepareBookText, named after the match with the parameters and locals of the cited sibling body
 #include "BookMenu_9078c0.h"
 
 // Loads the picture of every image tag into the menu's textures. Inside a tag double quotes become single ones, and a carriage return
@@ -14,6 +15,7 @@ void BookMenu::PrepareBookText(char* a_bookText, std::uint32_t a_strLength)
     bool inTag = false;
     for (std::uint32_t i = 0; i < a_strLength; ++i) {
         if (a_bookText[i] == '<') {
+            // NOTE: original; the test makes no difference
             if (!inTag) {
                 inTag = true;
             }

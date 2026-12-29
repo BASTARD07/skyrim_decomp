@@ -11,7 +11,7 @@
 
 #include <cfloat>
 
-// Tells every actor of a scene that it begins or ends. BGSScene::Function3a93c0 does the same; the start of a scene has the loop in place of a call.
+// Tells every actor of a scene that it begins or ends. BGSScene::Function3a93c0 does the same.
 static inline void AddorRemoveSceneOnActors(BGSScene* a_scene, bool a_add)
 {
     SceneActorVisitor visitor;
