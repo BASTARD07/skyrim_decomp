@@ -19,7 +19,7 @@
 // PlayerCharacter::sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepWaitMenu::Function975470: GUESS(low)
 // GetCurrentThreadId: OBSERVED; named import of the image
-// SleepWaitMenu::unk30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a float as in the CrashLogger layout, an integer in the community header
+// SleepWaitMenu::unk30: CRASHLOGGER_PDB(59818@2026.10.24); for the float type, the community header has the name with an integer type
 #pragma once
 
 #include <cstddef>

@@ -5,7 +5,7 @@
 // TESObjectREFR::CreateDuplicateForm, TESObjectREFR::SetParentCell, TESObjectREFR::parentCell, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetExtraDataUnsafe: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraTeleport, ExtraEnableStateParent, ExtraRandomTeleportMarker, ExtraLinkedRef, ExtraActivateRef, ExtraMultiBoundRef: EXE_RTTI STANDIN
 // ExtraDataList::GetExtraDataLocked, kExtraTeleport, kExtraRandomTeleportMarker, kExtraMultiBoundRef, a_type, a_cell, a_persists, a_object, a_createEditorID, a_arg2: GUESS(low)
 // TESObjectREFR::unk40, TESObjectREFR::unk68, TESObjectREFR::unk90, Slot3B to Slot97: GUESS(low)

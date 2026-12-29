@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimScript, ObjectBindPolicy, SkyrimVM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimScript, SkyrimVM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectBindPolicy: CRASHLOGGER_PDB(59818@2026.10.24); it puts 0x9beb10 in this class; the community headers declare the class too
 // ObjectBindPolicy::Function9beb10, a_key, a_storage, SkyrimVM::unk488, g_skyrimVM21a36e0, ReadText148b450, a_text, ReadText, a_out: GUESS(low)
 // Owner9b5c20 and its members: from the shared header Owner9b5c20_9b5c20.h, labelled there
 // BSStorage: from the shared header BSStorage.h, labelled there
