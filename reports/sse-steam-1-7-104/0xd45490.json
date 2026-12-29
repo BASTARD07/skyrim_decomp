@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6a641ed2eeace1d55baf701aeb14d33c15d958f2911f3b008da5c3c63fd0f35d",
+        "object_sha256": "892c5796d6c58fc7c558f21b289fef2eae2ffff721054f6db400a6d27c882b70",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/Cxform_d6ea60.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b76550d62b5ebe385c53bbcc2111842c555079d9",
+    "base_sha": "7a186b59adcaadfd9957732fcda924a0e24b4215",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fb112b0e556ef1741cb2c5ffd1d7b42dea72f9c3",
+    "head_sha": "967c967f512c48c99718ffc3a67a8c22f91db24c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52474241232,
+    "run_id": 52519188509,
     "rva": "0xd45490",
     "schema": 2,
-    "source_sha256": "d5b46240d352dee530f410aefb5b78cfa72505a4cb3f7b588f67e65b5ae5d52b",
+    "source_sha256": "60a964e929ec72e6a92b77cf5e06d9174c58758ac64bf1c90461308b9f590083",
     "status": "pass",
     "symbols": [
       "?Clear@MovieActionQueue@@QEAAXXZ"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "ed08461cd9effd8b9416f722f61fd5e0b46d05aaf599f1d89870182193fce818",
           "code_sections": 1,
-          "object_sha256": "6a641ed2eeace1d55baf701aeb14d33c15d958f2911f3b008da5c3c63fd0f35d"
+          "object_sha256": "892c5796d6c58fc7c558f21b289fef2eae2ffff721054f6db400a6d27c882b70"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,9 +167,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/MovieActionQueue_d45490.cpp",
-          "source_revision": "d5b46240d352dee530f410aefb5b78cfa72505a4cb3f7b588f67e65b5ae5d52b"
+          "source_revision": "60a964e929ec72e6a92b77cf5e06d9174c58758ac64bf1c90461308b9f590083"
         },
-        "symbol_map_sha256": "5a03d62aee1cd1f54f918e62aaa5ac07ff721a07ff674fdc53971ebeac6a989e",
+        "symbol_map_sha256": "2381755938fc240c8c97e97b3b07bf094c1ea39ad217d097c7cba357fe787bd4",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/MovieActionQueue_d45490.cpp",
-    "digest": "d5b46240d352dee530f410aefb5b78cfa72505a4cb3f7b588f67e65b5ae5d52b",
+    "digest": "60a964e929ec72e6a92b77cf5e06d9174c58758ac64bf1c90461308b9f590083",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/Cxform_d6ea60.h",
@@ -196,8 +196,8 @@
   },
   "submitter": "bencorbin91",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/5a03d62aee1cd1f54f918e62aaa5ac07ff721a07ff674fdc53971ebeac6a989e.json",
-    "sha256": "5a03d62aee1cd1f54f918e62aaa5ac07ff721a07ff674fdc53971ebeac6a989e"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2381755938fc240c8c97e97b3b07bf094c1ea39ad217d097c7cba357fe787bd4.json",
+    "sha256": "2381755938fc240c8c97e97b3b07bf094c1ea39ad217d097c7cba357fe787bd4"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
