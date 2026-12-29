@@ -12,7 +12,7 @@
 // ActorProcess::CreateActorKnowledge, GetActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has the first in AIProcess
 // unk08, a_owner, a_target, a_size, a_object, a_other, a_first, a_second, a_functor, a_data, a_capacity, a_index, a_itemSize, a_entry, count, index, low, middle, order, slot: GUESS(low)
 // high: GUESS(low); the community header declares a member of this name and offset in AIProcess
-// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00, unk10: GUESS(low) STANDIN
+// kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00: GUESS(low) STANDIN
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Acquire, InsertUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, Acquire are treated as adapted; the sources below have bodies of the same shape.
