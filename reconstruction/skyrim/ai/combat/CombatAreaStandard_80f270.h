@@ -21,7 +21,7 @@
 // CombatAreaRadius::location: GUESS(low)
 // TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatUtilities, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
 // ActorState1, actorState1, flyState, ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, IsAMount, IsBeingRidden, unk*: GUESS(low)
+// ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, unk*: GUESS(low)
 // g_clock324430c, g_angle19216d4, fUnk20a41d8, fUnk20a41f0, fUnk20a41c0, fUnk20a4178, fUnk20a4190, fUnk20a41a8, g_one1b5be28: GUESS(low)
 // a_other, a_type, a_form, a_duration, a_value, a_lo, a_hi, a_from, a_to, a_ref1, a_ref2, a_target, a_position: GUESS(low)
 // The types of the included headers are declared and labelled there
@@ -30,6 +30,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f1d8a0.cpp:54 resembles ExtraDataList::HasType (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // kPerching, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNotFlying: GUESS(low)
+// IsAMount, IsBeingRidden: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
 #pragma once
 
 #include <cfloat>
@@ -150,7 +151,6 @@ public:
     std::int32_t Function6af250();                            // callee at 0x6af250
     float        Function6a32c0(const NiPoint3& a_position);  // callee at 0x6a32c0
 
-    // The second of the flags at 0x204.
     // Whether the actor is one that can be ridden.
     bool IsAMount() const { return isAMount; }
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSStream, NiStream, NiObject, NiObjectNET, NiRTTI, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStream::RegisterSaveObject, BSStream::GetObjectReference, BSReference, BSNodeReferences, BSNodeReferences::AddParentRef, a_stream, a_object, a_name: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// objectRefMap, nodeReferences, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objectRefMap, nodeReferences: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_kName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSReference::SetName, BSReference::name, NiObjectNET::ms_RTTI, NiDynamicCastObjectNET: GUESS(low)
 // NiStream, NiObject, NiPointer, NiTLargeArray, NiTMapBase, NiRTTI: from bssystem/NiStream_ee3980.h, labelled there

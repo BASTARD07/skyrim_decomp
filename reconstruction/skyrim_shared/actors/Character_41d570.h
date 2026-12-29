@@ -9,10 +9,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f2.cpp:231 resembles BSScrapArray::begin (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (found by the origin check; nothing was adapted from it; CC0-1.0)
 // ExtraFollower, ExtraFollower::FollowerInfo, actor, intendedFollowDistance, actorFollowers, ExtraDataList, lock, TESObjectREFR, position, extraList, Actor, Character, GetBoundRadius, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, size, capacity, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScrapArray::BSScrapArray, BSScrapArray::~BSScrapArray, BSScrapArray::reserve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through the merged bscore/BSTArray_3c39c0.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37 (the scratch array, through the merged header; CC0-1.0)
 // BSScrapArray::SetSize, SetSize: SIBLING(fo4-private@1b765c70, author-permission); through the merged header
 // ExtraDataList::GetFollowerExtra: SYMBOLS(tesv-2013-map)
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
-// Character::Function41d570, Function41e000, After41e000, FollowerPosition, distanceSquared, followDistance, radius, BSTArrayAllocatorFunctor, reserve: GUESS(low)
+// Character::Function41d570, Function41e000, After41e000, FollowerPosition, distanceSquared, followDistance, radius, BSTArrayAllocatorFunctor: GUESS(low)
 // fFollowSpaceBetweenFollowers: OBSERVED; the text that the setting object holds
 // a_leader, a_array, a_order, a_low, a_high, a_size, a_count, a_front, a_shift, a_back, a_itemSize, a_allocator, unk00, unk08, unk0C, unk10, unk20, unk30, unk50, unk60: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer, NiPoint3, SettingT, Setting, GameSettingCollection: declared and labelled in the included headers

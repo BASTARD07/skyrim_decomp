@@ -340,7 +340,7 @@ public:
 
     const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090
     void                 Dispel(bool a_force);   // callee at 0x5bb3b0
-    bool                 Function5bb910();       // callee at 0x5bb910
+    bool                 Function5bb910() const;  // callee at 0x5bb910
 
     // The handle of the caster, by value.
     BSPointerHandle<Actor> GetCasterHandle() const { return caster; }

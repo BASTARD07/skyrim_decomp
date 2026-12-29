@@ -2,8 +2,8 @@
 // Code origin: declarations follow the community headers and the sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonCreatureEffect, SummonCreatureEffect::commandedActor, SummonCreatureEffect::summonPlacementEffect, SummonPlacementEffect, artObject3D, animationComplete, NiNode, NiAVObject, NiUpdateData, children, AIProcess, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged SummonCreatureEffect_5e3a50.h holds the visual by a plain pointer
-// SummonCreatureEffect::Update, AIProcess::SetCommandingActor, IsBeingRidden: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// DoSummon, UpdateObjectUpwards, QueueNodeAttach, location, rotation, refCount, time, flags, childCount, GetChildAt, IncRefCount, DecRefCount, DeleteThis, Attach, HasExtraData, GetCommandedActor, Function6d85d0: GUESS(low)
+// SummonCreatureEffect::Update, AIProcess::SetCommandingActor, IsBeingRidden, DoSummon, GetActorHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// UpdateObjectUpwards, QueueNodeAttach, location, rotation, refCount, time, flags, childCount, GetChildAt, IncRefCount, DecRefCount, DeleteThis, Attach, HasExtraData, GetCommandedActor, Function6d85d0: GUESS(low)
 // g_taskQueue3242650, g_summonDelay20ab858, a_data, a_index, a_object, a_parent, a_arg3, a_arg4, a_commander, a_commanded, a_effect, a_actor, a_list, a_type, a_delta: GUESS(low)
 // unk000, unk0C, unk10, unk120, unk88, unkAC, unkB8, unkB9, unkBA: GUESS(low)
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:764 resembles Actor::IsBeingRidden (found by the similarity check after the draft; nothing was adapted from it)

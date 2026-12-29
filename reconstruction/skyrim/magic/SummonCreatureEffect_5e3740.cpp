@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_o2.cpp:523 (SummonCreatureEffect::Update; CC0-1.0)
 #include "SummonCreatureEffect_5e3740.h"
 
-// The handle of an actor, as a value of the caller's own.
+// The accessor that the sibling's Actor has under this name. The merged Actor declares only the callee, as GetHandle.
 inline BSPointerHandle<Actor> GetActorHandle(Actor* a_actor)
 {
     BSPointerHandle<Actor> result = a_actor->GetHandle();
