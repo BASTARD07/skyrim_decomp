@@ -6,6 +6,8 @@
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d95000.h"
 
+// Plays one queued key event on a text field that can be edited or selected: 2 is a typed character, 1 a release and 0 a press.
+// The second argument holds the key with the state of the modifier keys above it.
 void Functiond95000(const GASFnCall& a_fn)
 {
     GFxEditTextCharacter* field = static_cast<GFxEditTextCharacter*>(a_fn.thisPtr);
@@ -31,7 +33,7 @@ void Functiond95000(const GASFnCall& a_fn)
                 SpecialKeysStated95000 state(static_cast<std::uint8_t>(key >> 16));
                 const std::uint32_t code = static_cast<std::uint16_t>(key);
                 field->document->editorKit->HandleKeyDown(code, state);
-                if (code == 0x2D) {
+                if (code == kInsertKey) {
                     field->SetOverwriteMode(!field->IsOverwriteMode());
                 }
                 break;

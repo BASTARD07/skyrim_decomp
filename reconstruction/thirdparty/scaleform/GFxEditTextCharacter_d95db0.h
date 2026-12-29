@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // EditorKitd95db0, HighlighterOwnerd95db0, DocViewd95db0, StyledTextd95db0, EditTextDefd95db0, GFxASCharacterd95db0: GUESS(low)
@@ -107,7 +107,7 @@ enum FocusMovedType : std::int32_t
     kByMouse = 1
 };
 
-// A character that scripts can use. Partial view: the slots after the last one used are left out.
+// A character that scripts can use. Partial view.
 class GFxASCharacterd95db0
 {
 public:
@@ -191,6 +191,15 @@ public:
     virtual void Slot4C();  // 4C
     virtual void Slot4D();  // 4D
     virtual void Slot4E();  // 4E
+
+    std::uint8_t unk008[0x108];  // 008
+};
+
+// An editable text field.
+class GFxEditTextCharacter : public GFxASCharacterd95db0
+{
+public:
+    // The slots that a text field adds; those after the last one used are left out.
     virtual void Slot4F();  // 4F
     virtual void Slot50();  // 50
     virtual void Slot51();  // 51
@@ -208,13 +217,6 @@ public:
     virtual void Slot5D();  // 5D
     virtual void SetSelection(std::size_t a_start, std::size_t a_end);  // 5E
 
-    std::uint8_t unk008[0x108];  // 008
-};
-
-// An editable text field.
-class GFxEditTextCharacter : public GFxASCharacterd95db0
-{
-public:
     static constexpr std::int32_t  kNoController = -1;
     static constexpr std::uint16_t kWantsUpdate = 0x4000;
 

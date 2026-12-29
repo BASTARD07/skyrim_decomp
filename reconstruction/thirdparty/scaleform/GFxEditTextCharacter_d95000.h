@@ -6,7 +6,7 @@
 // Characterd95000: STANDIN GUESS(low)
 // GFxEditTextCharacter: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // IsReadOnly, IsSelectable, IsOverwriteMode, HandleKeyDown, HandleKeyUp, InsertCharacter, flags, editorKit: GUESS(low)
-// document, unk10, unkB0, unk00, unk008, SetOverwriteMode, Functiond95000, a_fn, a_code, a_state, a_overwrite: GUESS(low)
+// document, unk10, unkB0, unk00, unk008, SetOverwriteMode, Functiond95000, kInsertKey, a_fn, a_code, a_state, a_overwrite: GUESS(low)
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D: GUESS(low)
 // Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B: GUESS(low)
 // Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29: GUESS(low)
@@ -77,7 +77,7 @@ public:
 };
 static_assert(offsetof(EditTextDefd95000, flags) == 0x70, "EditTextDefd95000::flags offset");
 
-// What everything on the stage has in common. Partial view: the slots after the last one used are left out.
+// What everything on the stage has in common. Partial view.
 class CharacterBased95000
 {
 public:
@@ -160,6 +160,23 @@ public:
     virtual void Slot4C();  // 4C
     virtual void Slot4D();  // 4D
     virtual void Slot4E();  // 4E
+
+    std::uint64_t unk008[0x12];  // 08
+};
+static_assert(sizeof(CharacterBased95000) == 0x98, "CharacterBased95000 size");
+
+// Something on the stage that scripts can use as an object.
+class Characterd95000 :
+    public CharacterBased95000,  // 00
+    public GASObjectInterface    // 98
+{
+};
+
+// An editable text field.
+class GFxEditTextCharacter : public Characterd95000
+{
+public:
+    // The slots that a text field adds; those after the last one used are left out.
     virtual void Slot4F();  // 4F
     virtual void Slot50();  // 50
     virtual void Slot51();  // 51
@@ -181,21 +198,6 @@ public:
     virtual void Slot61();  // 61
     virtual void SetOverwriteMode(bool a_overwrite);  // 62
 
-    std::uint64_t unk008[0x12];  // 08
-};
-static_assert(sizeof(CharacterBased95000) == 0x98, "CharacterBased95000 size");
-
-// Something on the stage that scripts can use as an object.
-class Characterd95000 :
-    public CharacterBased95000,  // 00
-    public GASObjectInterface    // 98
-{
-};
-
-// An editable text field.
-class GFxEditTextCharacter : public Characterd95000
-{
-public:
     // Whether the text can not be changed: as the editor kit says, without one as the file says.
     bool IsReadOnly() const
     {
@@ -225,6 +227,9 @@ public:
     DocViewd95000*     document;                                // 118
 };
 static_assert(offsetof(GFxEditTextCharacter, document) == 0x118, "GFxEditTextCharacter::document offset");
+
+// The code of the key that turns overwrite mode on and off, Insert.
+constexpr std::uint32_t kInsertKey = 0x2D;
 
 // Plays one key event of a text field: press, release or typed character.
 void Functiond95000(const GASFnCall& a_fn);  // compared: 0xd95000
