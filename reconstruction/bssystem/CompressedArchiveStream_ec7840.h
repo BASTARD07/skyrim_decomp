@@ -17,9 +17,8 @@
 #include "../bscore/AutoMemContext.h"
 #include "ArchiveStream_ec6be0.h"
 
-// Lets go of the stream held so far and holds another one. The included header only declares this member; the body stands
-// here, because it shows that the assignment cannot throw.
-// noinline: own body at 0xeca460, compared in a unit of its own; the image calls it out of line
+// Lets go of the stream held so far and holds another one. The included header only declares this member.
+// noinline: own body at 0xeca460, compared by the merged unit unmapped/support/FreeFunction_eca460.cpp; 0xec7840 calls it there
 __declspec(noinline) inline StreamPointer_ec6be0& StreamPointer_ec6be0::operator=(BSResource::Stream* a_stream)
 {
     BSResource::Stream* const previous = ptr;
