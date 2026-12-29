@@ -26,7 +26,8 @@ public:
     void Function125b7a0(std::int32_t a_kind, std::uint32_t a_flags, const char* a_name);  // compared: 0x125b7a0
 
     // Joins the text of the kind, one more text for flags of 1, and the name; the text at 0x20d4e20 follows each of the first two.
-    // The image also has this as a function of its own, at 0x125b8e0.
+    // The image also has this as a function of its own, at 0x125b8e0. That the flags are tested with a switch is a guess; the merged
+    // unit of that function has an if.
     void BuildName(std::int32_t a_kind, std::uint32_t a_flags, const char* a_name, String& a_result) const
     {
         switch (a_kind) {

@@ -221,7 +221,7 @@ public:
     virtual void PickObject();  // 33
     virtual void Unk_34();      // 34
 
-    // Takes the collision of a scene object into this world; false when the object has none to give.
+    // Asks the collision objects of a scene object to join this world; false when nothing was asked.
     virtual bool AddSceneObject(NiAVObject* a_object, bool a_recurse, bool a_notify, std::uint32_t a_filterGroup, bool a_force);  // 35, compared: 0x104c2f0
 
     bool RemoveEntity(hkpEntity* a_entity);     // compared: 0x104a570

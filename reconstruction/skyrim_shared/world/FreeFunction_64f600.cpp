@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the declarations follow the merged skyrim_shared/world/GarbageCollection_64fe10.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// result, last, nodes: GUESS(low)
+// result, last: GUESS(low)
 // 0x64f600 CleanupActorNodes
 // CI hash: 0x64f600 ?CleanupActorNodes@@YAIPEAUGarbageCollection@@@Z
 // Adapted bodies: none in this file; the included headers name those of their helpers
@@ -14,10 +14,9 @@ std::uint32_t CleanupActorNodes(GarbageCollection* a_collection)
     std::uint32_t result = 0;
     if (a_collection->actorNodes.QSize() != 0) {
         const std::uint32_t last = a_collection->actorNodes.QSize() - 1;
-        auto&               nodes = a_collection->actorNodes;
-        nodes.RemoveUnordered(last, 1);
+        a_collection->actorNodes.RemoveUnordered(last, 1);
         if (a_collection->actorNodes.QSize() == 0) {
-            nodes.Shrink();
+            a_collection->actorNodes.Shrink();
         }
         result = 1;
     }

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionbdedd0, a_character, a_template: GUESS(low)
-// RandomGenerator_bdedd0, Restart, startSeed, currentSeed, a_seed: STANDIN GUESS(low); the merged RandomGenerator_acb240 is the same object, but its header defines hkMemoryRouter in another way than hkbBehaviorGraph_accb40.h
+// RandomGenerator_bdedd0, Restart, startSeed, currentSeed, a_seed: STANDIN GUESS(low); the merged RandomGenerator_acb240 is the same object, but its header and hkbBehaviorGraph_accb40.h both define hkMemoryRouter, so one unit cannot include the two
 // g_graphSeedSetting20c5cc0: GUESS(low); a setting with a flag, as its table and the first letter of its name show
 #pragma once
 

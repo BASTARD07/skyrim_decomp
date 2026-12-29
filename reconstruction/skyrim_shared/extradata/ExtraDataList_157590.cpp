@@ -7,6 +7,7 @@
 // Adapted bodies: ExtraDataList::RemoveAllCopyableExtra, from ExtraDataList_159ec0::RemoveCopyable in the merged unmapped/support/FreeFunction_159ec0.h (MIT)
 #include "ExtraDataList_157590.h"
 
+// Takes the records of every copyable kind out of the list, deletes them when asked to, and forgets the records looked up last.
 // NOTE: original does not free the records it takes out when a_destroy is false.
 void ExtraDataList::RemoveAllCopyableExtra(bool a_destroy)
 {

@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations and sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the first members follow unmapped/support/MovementPlannerAgentNavmeshBounds_122de40.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementPlannerAgentNavmeshBounds, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent: EXE_RTTI STANDIN; partial views, the interfaces' own base left out; declared again because the merged headers of this class have neither slot 0B nor the members it writes
+// MovementPlannerAgentNavmeshBounds, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent: EXE_RTTI STANDIN; partial views, the interfaces' own base left out; declared again because no merged header of this class has slot 0B together with all the members it writes
 // SaveGame: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has this name for the same slot of MovementAgentPathFollowerVirtual, at 0x122a550
 // MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24)
-// eState, fTimeSinceLastRequest, spPendingObstacles, polygons: GUESS(low); as in the merged unmapped/support/MovementPlannerAgentNavmeshBounds_122de40.h, where the last is Polygons
+// eState, fTimeSinceLastRequest, spPendingObstacles, polygons: GUESS(low); the first three as in the merged unmapped/support/MovementPlannerAgentNavmeshBounds_122de40.h, where the obstacle operation has a member Polygons
 // MovementSaveStream, WritePath: STANDIN GUESS(low); the stream of FreeFunction_1248320.h with its later slots, whose names are unknown
 // WritePolygons, path, a_stream, a_polygons, a_path, polygonCount, i, Slot01 to Slot0A, Unk_05 to Unk_0C, unk08, unk28, unk44, unk4C: GUESS(low)
 // Shape_1248320, Stream_1248320, Function1248320: from unmapped/support/FreeFunction_1248320.h; BSTSmallArray: from bscore/BSTArray_3c39c0.h; BSPathingSolution, BSTSmartPointer: from skyrim_shared/pathfinding/BSPathingSolution_8ded50.h; labelled there

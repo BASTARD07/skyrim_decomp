@@ -9,7 +9,8 @@
 #include "bhkEntityListener_1081b50.h"
 
 // Puts a new reference right behind the sentinel; does nothing when memory runs out. ObjectRing::PushFront does the same for an object that
-// may be null. Here the object is never null, and its reference is counted without a test.
+// may be null. Here the object is never null, and
+// its reference is counted without a test; the constructor of NiPointer always has that test.
 inline void InsertFront(ObjectRing& a_ring, NiRefObject* a_object)
 {
     if (!a_ring.EnsureSentinel()) {

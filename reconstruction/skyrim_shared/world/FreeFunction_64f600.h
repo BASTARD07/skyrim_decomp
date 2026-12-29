@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_f_f4.cpp:25 resembles NiRefObject::DecRef (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)
-// GarbageCollection, actorNodes: CRASHLOGGER_PDB(59818@2026.10.24); partial view, declared again because the image needs an exception specification on the destructor of the pointers, which GarbageCollection_64fe10.h has on DecRef
-// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, no data members of its own are declared
+// GarbageCollection, actorNodes: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view, declared again because the merged GarbageCollection_64fe10.h has the exception specification on DecRef, and with it there this function did not match
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view, no data members of its own are declared
 // NiPointer, _ptr, NiRefObject, NiRefObject::DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the function uses is declared
 // CleanupActorNodes, a_collection: GUESS(low); after the array it works on, as CleanupCloneReservers in the merged skyrim_shared/world/FreeFunction_64fcc0.h
 // CollectionArray_64f600, RemoveUnordered, Shrink, kKeptRoom, NiRefObject::DecRef, a_index, a_count, tail, moved, held, left, unk00: GUESS(low)
@@ -45,7 +45,8 @@ class NiPointer
 {
 public:
     // Gives the reference back.
-    // noexcept: the exception data of the function at 0x64f600 has a terminate state that covers the call of DeleteThis
+    // noexcept: the exception data of the function at 0x64f600 has a terminate state that covers the call of DeleteThis;
+    // that the specification is on this function is a guess
     ~NiPointer() noexcept
     {
         T* const held = _ptr;
@@ -90,5 +91,6 @@ struct GarbageCollection
 };
 static_assert(offsetof(GarbageCollection, actorNodes) == 0x50, "GarbageCollection::actorNodes offset");
 
-// One of the steps the garbage collector keeps in a table of functions. Returns 1 when it gave a node back, 0 when there was none.
+// One of the steps the garbage collector keeps in a table of functions. Returns 1 when it gave a node back, 0 when there was none;
+// a whole number, as in the merged FreeFunction_64fcc0.h, where the table in GarbageCollector.h has bool.
 std::uint32_t CleanupActorNodes(GarbageCollection* a_collection);  // compared: 0x64f600

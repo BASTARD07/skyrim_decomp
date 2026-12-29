@@ -32,7 +32,7 @@ inline bool operator==(const AnimVariableCacheInfo& a_left, const AnimVariableCa
     return a_right.variableName._data == a_left.variableName._data;
 }
 
-// The remembered variables, in the order in which they were first asked for.
+// The remembered variables; presumably in the order in which they were first asked for.
 using VariableCachebec260 = BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>;
 
 extern SettingT<INISettingCollection> g_variableCacheSetting20c5d28;  // data at 0x20c5d28

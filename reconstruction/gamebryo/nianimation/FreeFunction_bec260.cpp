@@ -60,6 +60,7 @@ bool Functionbec260(const BSFixedString& a_name, T& a_out, VariableCachebec260& 
         if (a_cache.QAllocSize() > 0 && !askGraph) {
             BSSpinLockGuard guard(a_lock);
 
+            // guess: an entry made for the search; the string class of the included headers copies the pointer and counts no reference
             const AnimVariableCacheInfo wanted = { a_name, nullptr };
             const std::uint32_t         index = a_cache.Find(wanted);
             AnimVariableCacheInfo*      entry = index != VariableCachebec260::kNoIndex ? &a_cache[index] : nullptr;

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xab8dc0 hkTrackerScanSnapshot::AddText
 // CI hash: 0xab8dc0 ?AddText@hkTrackerScanSnapshot@@QEAAX_KPEBD@Z
-// Adapted bodies: ReserveFor, from SetArraySize in the merged bshavok/hkpCdBody_b3fce0.h (MIT), without the store of the size
+// Adapted bodies: AppendSpace, from ExpandBy in the merged bshavok/TextCollector_ab4cf0.h (CC0-1.0)
 #include "hkTrackerScanSnapshot_ab8dc0.h"
 
 // Appends a text and its end mark, and stores where it starts under the key. Does nothing when the key has a text already.

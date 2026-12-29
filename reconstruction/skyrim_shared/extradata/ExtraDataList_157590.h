@@ -18,6 +18,7 @@ class ExtraDataList;
 // Guess: a cache of the records looked up last, one for each thread, and the counters that tell when a list has changed.
 extern std::uint32_t                              g_listRevision_159ec0;                   // data at 0x219e528
 extern __declspec(thread) std::uint32_t           g_threadRevision_tls_0x10_159ec0;
+// RULE-EXCEPTION: R2, the merged FreeFunction_159ec0.h has its own stand-in class for the list; this unit uses ExtraDataList.
 extern __declspec(thread) const ExtraDataList*    g_cachedList_tls_0x18_159ec0;
 extern __declspec(thread) void*                   g_cachedRecords_tls_0x20_159ec0[0xB6];
 

@@ -19,6 +19,7 @@ namespace
 }
 
 // Takes a body out of the Havok world, or notes it for later while removals are held back.
+// NOTE: original also returns true, and does nothing, for a body without a wrapper or with one that is on its way out.
 bool bhkWorld::RemoveEntity(hkpEntity* a_entity)
 {
     bool            result = false;
@@ -51,6 +52,7 @@ bool bhkWorld::RemoveEntity(hkpEntity* a_entity)
 }
 
 // The same for a phantom; the list of the waiting phantoms grows as needed.
+// NOTE: original also returns true, and does nothing, when the wrapper is missing, on its way out or in no world.
 bool bhkWorld::RemovePhantom(hkpPhantom* a_phantom)
 {
     bool            result = false;
@@ -73,7 +75,8 @@ bool bhkWorld::RemovePhantom(hkpPhantom* a_phantom)
     return result;
 }
 
-// Lets the collision objects of a model with physics join this world, and tells whether it did.
+// Lets the collision objects of a model join this world. Returns whether they were asked to: true for a model with the physics flag
+// or when forced, even if no collision object was found.
 bool bhkWorld::AddSceneObject(NiAVObject* a_object, bool a_recurse, bool a_notify, std::uint32_t a_filterGroup, bool a_force)
 {
     bool result = false;
