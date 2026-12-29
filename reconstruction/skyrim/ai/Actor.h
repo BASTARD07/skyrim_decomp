@@ -132,7 +132,7 @@
 // CombatController::unk10, a_attacker, a_combatGroup: GUESS(low)
 // CombatController::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
-// Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::SetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // Actor::IsTalking: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
 // Actor::Function687f30, Actor::Function674970: GUESS(low); named by address, purpose unknown
 // Actor::kCanSpeak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -1125,7 +1125,7 @@ public:
     virtual void Unk0D2();  // 0D2
     virtual bool CalculateCachedOwnerIsInCombatantFaction() const;  // 0D3
     virtual CombatGroup* GetCombatGroup() const;  // 0D4
-    virtual void Unk0D5();  // 0D5
+    virtual void SetCombatGroup(CombatGroup* a_group);  // 0D5
     virtual void Unk0D6();  // 0D6
     virtual void Unk0D7();  // 0D7
     virtual void Unk0D8();  // 0D8
