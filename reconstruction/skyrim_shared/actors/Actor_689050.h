@@ -14,7 +14,7 @@
 // Actor::GetUpdateTimeSinceLastUpdate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::hourLastProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetTimeScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk28: GUESS(low)
+// unk28, GetHourLastProcessed, GetDayLastProcessed, GetMonthLastProcessed, GetYearLastProcessed: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -184,6 +184,15 @@ class Actor
 public:
     void  GetMissedPacks(BSScrapArray<TESPackage*>& a_missed) const;  // compared: 0x689050
     float GetUpdateTimeSinceLastUpdate() const;                       // compared: 0x6b3c40
+
+    // The hour in which the actor was processed last, or -1 without a current process.
+    float GetHourLastProcessed() const { return currentProcess ? currentProcess->hourLastProcessed : -1.0f; }
+    // The day of the month in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetDayLastProcessed() const { return currentProcess ? currentProcess->GetProcessedDay() : -1; }
+    // The month in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetMonthLastProcessed() const { return currentProcess ? currentProcess->GetProcessedMonth() : -1; }
+    // The year in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetYearLastProcessed() const { return currentProcess ? currentProcess->GetProcessedYear() : -1; }
 
     TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword) const;  // callee at 0x302050
     void           Function6af9d0(BSScrapArray<TESPackage*>& a_all, BSScrapArray<TESPackage*>& a_missed, PackageDating a_start, const PackageDating& a_end, std::uint32_t a_dayOfTheWeek, TESObjectREFR* a_linkedRef) const;  // callee at 0x6af9d0

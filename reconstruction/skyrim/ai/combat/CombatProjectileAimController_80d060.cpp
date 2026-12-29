@@ -13,7 +13,7 @@
 #include <cmath>
 
 // Where the shot from the origin is aimed: the clamped tracking offset, turned by the difference of the attacker's heading and the angle, added to
-// the origin. The origin itself when there is no offset.
+// the origin. The origin itself when there is no offset. guess: what the call to the attacker returns is his heading.
 void CombatProjectileAimController::GetOffsetAimPosition(const NiPoint3& a_origin, float a_angle, NiPoint3& a_position)
 {
     NiPoint3 offset(0.0f, 0.0f, 0.0f);

@@ -13,17 +13,17 @@
 // guess: the result counts hundredths of a minute of real time; the calendar gives hours of the game, which the time scale turns back.
 float Actor::GetUpdateTimeSinceLastUpdate() const
 {
-    const float         lastHour = currentProcess ? currentProcess->hourLastProcessed : -1.0f;
+    const float         lastHour = GetHourLastProcessed();
     const float         hour = Calendar::GetSingleton()->GetHour();
-    const std::uint32_t processedDay = currentProcess ? currentProcess->GetProcessedDay() : -1;
-    const std::uint32_t processedMonth = currentProcess ? currentProcess->GetProcessedMonth() : -1;
-    const std::uint32_t processedYear = currentProcess ? currentProcess->GetProcessedYear() : -1;
+    const std::uint32_t processedDay = GetDayLastProcessed();
+    const std::uint32_t processedMonth = GetMonthLastProcessed();
+    const std::uint32_t processedYear = GetYearLastProcessed();
     const std::uint32_t day = Calendar::GetSingleton()->GetDay();
     const std::uint32_t month = Calendar::GetSingleton()->GetMonth();
     float               elapsed = 0.0f;
     if (Calendar::GetSingleton()->GetYear() == processedYear && month == processedMonth) {
         elapsed = hour;
-        // Another day of the month adds 24 hours, however many days lie between.
+        // NOTE: original: another day of the month adds 24 hours, however many days lie between.
         if (processedDay != day) {
             elapsed += 24.0f;
         }

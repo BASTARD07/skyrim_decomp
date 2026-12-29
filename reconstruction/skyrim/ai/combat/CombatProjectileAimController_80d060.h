@@ -6,7 +6,7 @@
 // CombatProjectileAimController: from skyrim/ai/combat/ActorMagicCaster.h, labelled there
 // Actor, NiPoint3, CombatActorLock: from skyrim/ai/combat/CombatController.h, labelled there
 // GetAttacker: from skyrim/ai/combat/CombatPath.h, labelled there
-// Character::Function6add10: GUESS(low); the name of the merged unit that declares this callee
+// Character::Function6add10: GUESS(low); a merged unit declares the function under the same name
 #pragma once
 
 #include "ActorMagicCaster.h"
