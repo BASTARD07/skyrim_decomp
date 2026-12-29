@@ -33,8 +33,8 @@ void SplitText159cce0(const char* a_text, const char* a_separators, TextList159c
     char* part = strtok_s(copy, a_separators, &next);
     while (part) {
         a_parts.Add(Text159cce0(part));
-        // strtok_s would take all separators up to the next part together, so each one is taken by itself here.
-        // NOTE: original checks the position that strtok_s hands back before it uses it.
+        // strtok_s would take all separators up to the next part together, so each one is taken by itself here. What it notes in next is
+        // its own affair: after the last part the same function of the BSD libraries leaves null there, so next is looked at first.
         if (a_keepEmpty && next) {
             while (*next && strchr(a_separators, *next)) {
                 *next = 0;
