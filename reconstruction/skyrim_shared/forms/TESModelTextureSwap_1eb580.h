@@ -10,9 +10,10 @@
 // TESBoundObject::boundMin, TESBoundObject::boundMax, TESModelTextureSwap::alternateTextures, TESModelTextureSwap::numAlternateTextures, BGSAddonNode::index, BGSAddonNode::sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_dataHandler219ded8: GUESS(low); the spelling of the matched units
 // TESBoundObject::unk2C: GUESS(low)
-// TESModel::unk23, TESModel::unk24, AddonNodeData::masterParticleLimit, AddonNodeData::flags, AddonNodeData, kQueuedWithModelBit, GetTaskPriority, a_file, a_parent, a_loadLevel, a_queued, a_index: GUESS(low)
+// TESModel::unk23, TESModel::unk24, AddonNodeData, kQueuedWithModelBit, GetTaskPriority, a_file, a_parent, a_loadLevel, a_queued, a_index: GUESS(low)
 // BSTextureDB::QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTextureDB::TextureID, unk0, unk4, a_id, a_unk1, a_unk3, a_priority: GUESS(low)
+// AddonNodeData::masterParticleLimit, AddonNodeData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of its ADDON_DATA
 #pragma once
 
 #include <cstddef>
