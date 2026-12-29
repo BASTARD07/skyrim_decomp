@@ -43,12 +43,11 @@ namespace BGSAttachTechniquesUtil
 // Makes an object the attached one.
 void SetAttachedArt(BSAttachTechniques::AttachTechniqueInput& a_input, NiAVObject* a_object);  // callee at 0x1f8bc0
 
-// Does what SetAttachedArt does, inline.
-// NOTE: original holds the attached art as any scene object; the merged AttachTechniqueInput holds it as a node, hence the cast.
+// Makes an object the attached one, the same step as in SetAttachedArt.
 inline void ReplaceAttachedArt(BSAttachTechniques::AttachTechniqueInput& a_input, NiAVObject* a_object)
 {
-    NiPointer<NiAVObject> reference(a_object);
-    a_input.attachedArt = static_cast<NiNode*>(reference.get());
+    const NiPointer<NiAVObject> reference(a_object);
+    a_input.attachedArt = reference;
 }
 
 using AttachedObjectArray = BSTArray<NiPointer<NiAVObject>>;

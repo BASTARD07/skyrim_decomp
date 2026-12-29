@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
 // ActorMagicCaster, castingArtData, cloneTask, ActorMagicCaster::actor, magicNode, light, interruptHandler, InterruptHandler_t, castingArt, weaponEnchantmentController, costCharged, castingSource, ActorMagicCaster::flags, ActorMagicCaster::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleAnimationGraphManagerHolder, animationGraphManager, loadingTask, SimpleAnimationGraphManagerLoadingTask, a_out, a_in: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, see the class
-// BSAttachTechniques, AttachTechniqueInput, AttachTechniqueInput::Clear, current3DRoot, attachedArt, attachPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAttachTechniques, AttachTechniqueInput, AttachTechniqueInput::Clear, current3DRoot, attachedArt, attachPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); attachedArt is a node there and any scene object here, as in the merged skyrim_shared/tempeffects/ConcreteTempEffectFactory_5d6660.h
 // RefAttachTechniqueInput, RefAttachTechniqueInput::actor, actorRace, physicsWorld, collisionFilter, nodeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiLight, BGSArtObject, BGSArtObjectCloneTask, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCasterAsActor, GetMagicNode, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, ConstructAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared first in the included base classes
@@ -45,10 +45,10 @@ namespace BSAttachTechniques
         virtual ~AttachTechniqueInput();  // 00
         virtual void Clear();             // 01
 
-        NiPointer<NiNode> current3DRoot;  // 08
-        NiPointer<NiNode> attachedArt;    // 10
-        std::uint32_t     attachPoint;    // 18
-        std::uint32_t     unk1C;          // 1C
+        NiPointer<NiNode>     current3DRoot;  // 08
+        NiPointer<NiAVObject> attachedArt;    // 10
+        std::uint32_t         attachPoint;    // 18
+        std::uint32_t         unk1C;          // 1C
     };
     static_assert(sizeof(AttachTechniqueInput) == 0x20, "AttachTechniqueInput size");
 }
