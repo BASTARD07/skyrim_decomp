@@ -11,7 +11,7 @@
 // BSImagespaceShaderNoiseNormalmap, BSImagespaceShaderNoiseScrollAndBlend, BSImagespaceShaderWaterDisplacementNormals, BSImagespaceShaderWaterDisplacementTexOffset, BSImagespaceShaderWaterRainHeightmap, BSImagespaceShaderWaterSmoothHeightmap, BSImagespaceShaderWaterWadingHeightmap: EXE_RTTI
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, Add, Reserve, capacity, size, _capacity: from BSScrapArray.h, labelled there
 // NiTPrimitiveArray, effectTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReloadShaders, data, SetSize, Larger: GUESS(low)
+// ReloadShaders, data, SetSize, Larger, a_left, a_name, a_right, a_size: GUESS(low)
 // CreateShaders, className, fileName, technique, constants, textures, outputs, unk138, computeOnly, hasComputeShader: GUESS(low); named after what the constructors store there
 // kBlurComputeFile, kNoiseFile, kWaterDisplacementFile, kOutputScreenInfosConstant, kDynamicResolutionRangeConstant, kImageTexture, kDepthTexture, kOutputBuffer: GUESS(low) STANDIN
 // kTexScroll0Constant, kTexScroll1Constant, kTexScroll2Constant, kNoiseScaleConstant, kTexScaleConstant, kAmplitudeConstant, kNoiseMapTexture, kTimeConstant: GUESS(low) STANDIN

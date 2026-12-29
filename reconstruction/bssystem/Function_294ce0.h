@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the growth step is the template of ../bscore/GrowingScatterTable_3255b0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// Entry294ce0, ScatterTable294ce0, Traits294ce0: GUESS(low)
+// Function_294ce0, Entry294ce0, ScatterTable294ce0, Traits294ce0: GUESS(low)
 // BSTScatterTableTraits, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared through the included header
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 // GrowingScatterTable, HeapScatterStorage, Grow: from ../bscore/GrowingScatterTable_3255b0.h, labelled there
@@ -20,4 +20,9 @@ static_assert(sizeof(Entry294ce0) == 0x18, "Entry294ce0 size");
 // The same table with its entries on a heap.
 using ScatterTable294ce0 = GrowingScatterTable<Traits294ce0, HeapScatterStorage<Entry294ce0>>;
 
-static_assert(sizeof(ScatterTable294ce0) == 0x28, "ScatterTable294ce0 size");
+// The class of the table that 0x294ce0 grows.
+class Function_294ce0 : public ScatterTable294ce0
+{
+};
+
+static_assert(sizeof(Function_294ce0) == 0x28, "Function_294ce0 size");

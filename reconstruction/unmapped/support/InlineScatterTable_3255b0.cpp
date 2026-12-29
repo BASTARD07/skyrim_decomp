@@ -32,16 +32,16 @@
 #include "InlineScatterTable_3255b0.h"
 
 // The compared tables; they differ in the value type and in the number of stored entries.
-template void InlineScatterTable<Value3255b0, 8>::Grow();
-template void InlineScatterTable<Value32cac0, 8>::Grow();
-template void InlineScatterTable<Value4e09a0, 64>::Grow();
-template void InlineScatterTable<Value4e20a0, 64>::Grow();
-template void InlineScatterTable<Value4e2d70, 64>::Grow();
-template void InlineScatterTable<Value4e3640, 64>::Grow();
-template void InlineScatterTable<Value4f3bd0, 32>::Grow();
-template void InlineScatterTable<Value6c1f70, 16>::Grow();
-template void InlineScatterTable<Value73de90, 8>::Grow();
-template void InlineScatterTable<Value792f10, 64>::Grow();
-template void InlineScatterTable<Value7a6ed0, 64>::Grow();
-template void InlineScatterTable<Value80dd40, 256>::Grow();
-template void InlineScatterTable<Value11dcc00, 64>::Grow();
+template void InlineTableBase<Value3255b0, 8>::Grow();
+template void InlineTableBase<Value32cac0, 8>::Grow();
+template void InlineTableBase<Value4e09a0, 64>::Grow();
+template void InlineTableBase<Value4e20a0, 64>::Grow();
+template void InlineTableBase<Value4e2d70, 64>::Grow();
+template void InlineTableBase<Value4e3640, 64>::Grow();
+template void InlineTableBase<Value4f3bd0, 32>::Grow();
+template void InlineTableBase<Value6c1f70, 16>::Grow();
+template void InlineTableBase<Value73de90, 8>::Grow();
+template void InlineTableBase<Value792f10, 64>::Grow();
+template void InlineTableBase<Value7a6ed0, 64>::Grow();
+template void InlineTableBase<Value80dd40, 256>::Grow();
+template void InlineTableBase<Value11dcc00, 64>::Grow();

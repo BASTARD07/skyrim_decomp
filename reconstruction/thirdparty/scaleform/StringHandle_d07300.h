@@ -5,7 +5,7 @@
 // HandlePaird7bcc0, HandlePairde7450, HandlePaire346b0, HandlePaire34980, HandlePaire5b230, hash, key, value: GUESS(low) STANDIN; what each table stores is not known, only the size of an entry
 // GHashSetBase, Clear, GMemory, GMemory::pGlobalHeap: from GHashSetBase_de8370.h, labelled there
 // StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore: GUESS(low) STANDIN
-// handleBits, kFlagMask, size, refCount, handle: GUESS(low)
+// handleBits, kFlagMask, size, refCount, handle, a_object: GUESS(low)
 // unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data: GUESS(low)
 // Adapted bodies: GHashSetBase::Clear, through GHashSetBase_de8370.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 (MIT).
 #pragma once
@@ -29,6 +29,7 @@ class StringHandle
 public:
     static constexpr std::uintptr_t kFlagMask = 3;
 
+    // Drops one reference; the last owner frees the data.
     ~StringHandle()
     {
         StringData* data = GetData();
@@ -38,6 +39,7 @@ public:
         }
     }
 
+    // The data without the flag bits.
     StringData* GetData() const { return reinterpret_cast<StringData*>(handleBits & ~kFlagMask); }
 
     std::uintptr_t handleBits;  // 00
@@ -49,6 +51,7 @@ class LargeOwnerCore
 public:
     virtual ~LargeOwnerCore();  // callee at 0xd116d0
 
+    // The object came from the global heap.
     static void operator delete(void* a_object) { GMemory::pGlobalHeap->Free(a_object); }
 };
 
@@ -57,6 +60,7 @@ class OwnerCore
 public:
     virtual ~OwnerCore();  // callee at 0xcf3100
 
+    // The object came from the global heap.
     static void operator delete(void* a_object) { GMemory::pGlobalHeap->Free(a_object); }
 };
 
