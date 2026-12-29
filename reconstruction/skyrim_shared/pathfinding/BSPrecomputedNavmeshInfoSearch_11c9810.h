@@ -7,14 +7,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:150 (AStarSearch::AddStartNode)
 // AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue, AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
 // fCost, fHeuristic, NodeData, ParentLink, iKey, pParentAStarNode, ppPrevNode, pNextNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CopyConstructNodeHelper, Create, rHeap, rNodeData, AllocateNode, RemoveNode, AddNode, AddStartNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AllocateNode, RemoveNode, AddNode, AddStartNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CREATE_ASTARNODE_RESULT, ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, fMaxFitness, Buckets, NUM_BUCKETS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // savedGoalNode, currentNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshInfoSearch, BSPrecomputedNavmeshInfoSearch: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, only the AStarSearch base is modelled here
 // BSNavmeshInfo, BSPathingDoor: EXE_RTTI; the image names them as arguments of the search
-// DoorPointer_11c9810, pObject, startNode, HashKey_11c9810, Entry_11c9810, key, value, next, capacity, freeCount, lastFree, sentinel, entries, Reserve, GetAt, SetAt, SetAtImpl: GUESS(low)
-// firstPage, lastPageLink, lastPage, freePages, addPosition, headPosition, size, unk00, unk18, unk40, a_data, a_key, a_value, a_replaced, a_node, a_cost, a_heuristic, a_hash, a_helper: GUESS(low)
-// Adapted bodies: AStarNode::AStarNode, AllocateNode, Create, RemoveNode, GetOrCreateAStarNode, AddNode and AddStartNode from the cited Fallout 4 sibling sources (CC0-1.0); GetAt and SetAt are original stand-in map wrappers.
+// NodeFactory_11c9810, Create, rHeap, rNodeData, DoorPointer_11c9810, pObject, startNode, HashKey_11c9810, Entry_11c9810, key, value, next, capacity, freeCount, lastFree, sentinel, entries, Reserve, GetAt, SetAt, SetAtImpl: GUESS(low)
+// firstPage, lastPageLink, lastPage, freePages, addPosition, headPosition, size, unk00, unk18, unk40, a_data, a_key, a_value, a_previousValueFunctor, NoOpPreviousValueFunctor, a_node, a_cost, a_heuristic, a_hash, a_helper: GUESS(low)
+// Adapted bodies: AStarNode::AStarNode, AllocateNode, RemoveNode, GetOrCreateAStarNode, AddNode and AddStartNode (with zero cost) from the cited Fallout 4 sibling sources (CC0-1.0); NodeFactory_11c9810 (which sets iKey during node creation, unlike the sibling helper) and GetAt/SetAt are original stand-ins.
 #pragma once
 
 #include <cstddef>
@@ -84,7 +84,12 @@ static_assert(sizeof(AStarNodeHeap) == 0x38, "AStarNodeHeap size");
 class AStarNodeMap
 {
 public:
-    struct Entry_11c9810
+    // Empty functor discarding any previous map value on insert, as in bscore/BSTHashMap_1200650.h.
+struct NoOpPreviousValueFunctor
+{
+};
+
+struct Entry_11c9810
     {
         std::uint64_t      key;    // 00
         AStarNode* value;  // 08
@@ -112,11 +117,11 @@ public:
 
     bool SetAt(const std::uint64_t& a_key, AStarNode* a_value)
     {
-        bool replaced;
-        return SetAtImpl(a_key, a_value, replaced);
+        NoOpPreviousValueFunctor previousValueFunctor;
+        return SetAtImpl(a_key, a_value, previousValueFunctor);
     }
 
-    bool SetAtImpl(const std::uint64_t& a_key, AStarNode* const& a_value, bool& a_replaced);  // callee at 0x11c8f90, declared only
+    bool SetAtImpl(const std::uint64_t& a_key, AStarNode* const& a_value, NoOpPreviousValueFunctor& a_previousValueFunctor);  // callee at 0x11c8f90, declared only
 
     std::uint32_t  unk00;      // 00
     std::uint32_t  capacity;   // 04
@@ -155,7 +160,7 @@ public:
 static_assert(sizeof(AStarQueue) == 0xA8, "AStarQueue size");
 
 // Makes the node of a key when the search does not know it yet.
-struct CopyConstructNodeHelper
+struct NodeFactory_11c9810
 {
     AStarNode* Create() const
     {
@@ -185,7 +190,7 @@ public:
 
     // Finds the node of a key, or makes one. A known node that the new cost improves leaves the queue.
     CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(
-        std::uint64_t a_key, float a_cost, const CopyConstructNodeHelper& a_helper, AStarNode*& a_node)
+        std::uint64_t a_key, float a_cost, const NodeFactory_11c9810& a_helper, AStarNode*& a_node)
     {
         if (AStarNodeMap.GetAt(a_key, a_node)) {
             if (a_cost >= a_node->fCost) {
@@ -205,7 +210,7 @@ public:
     // Puts a new node in the queue. Returns null when the node is known at no higher cost.
     AStarNode* AddNode(std::uint64_t a_key, const BSNavmeshInfo* const& a_data, float a_cost, float a_heuristic)
     {
-        const CopyConstructNodeHelper helper = { NodeHeap, a_key, a_data };
+        const NodeFactory_11c9810 helper = { NodeHeap, a_key, a_data };
         AStarNode* node = nullptr;
         switch (GetOrCreateAStarNode(a_key, a_cost, helper, node)) {
         case ASTAR_CREATED_NEW_NODE:
@@ -218,7 +223,7 @@ public:
             node = nullptr;
             break;
         default:
-            // NOTE: original keeps a separate defensive default arm repeating the null fallback,
+            // NOTE: original appears to keep a separate defensive default arm repeating the null fallback,
             // matching the merged NavMeshSearchFitSphere_4eaa20.h AddNode switch and the cited
             // Fallout 4 sibling switch (f4blk_140770000_e_o2.cpp:1125).
             node = nullptr;
