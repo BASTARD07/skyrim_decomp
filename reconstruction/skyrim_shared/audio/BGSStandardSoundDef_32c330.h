@@ -178,7 +178,7 @@ static_assert(offsetof(BGSStandardSoundDef, soundCharacteristics) == 0x30, "soun
 static_assert(offsetof(BGSStandardSoundDef, conditions) == 0x40, "conditions offset");
 static_assert(offsetof(BGSStandardSoundDef, unk54) == 0x54, "unk54 offset");
 
-// The random number generator, made on first use; the game takes this body into its callers.
+// The random number generator, made on first use. Here the body is taken in; it is also a function of its own at 0x1b53a0.
 inline std::uint32_t Function1b53a0(std::uint32_t a_bound)
 {
     static Generator_ce4400 generator;

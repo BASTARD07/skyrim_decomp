@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; symbol-file names and sibling sources through included and merged headers).
 // Code origin: drafted from the pinned image listing; the array steps follow the merged bscore/BSTArray_3c39c0.h and bscore/BSTArray_ce0a20.h
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScrapArray::BSScrapArray, BSScrapArray::reserve and BSScrapArray::~BSScrapArray as in the merged bscore/BSTArray_3c39c0.h; BSScrapArray::SetSize follows BSTArray::SetSize of the merged bscore/BSTArray_ce0a20.h
 // The adapted body of BSScrapArray::SetSize: SIBLING(fo4-private@1b765c70, author-permission); through the merged header
@@ -8,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f5_mbsscraparray-bstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops.cpp:151 resembles BSScrapArray::SetSize (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f2.cpp:231 resembles BSScrapArray::begin (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (found by the origin check; nothing was adapted from it; CC0-1.0)
-// ExtraFollower, ExtraFollower::FollowerInfo, actor, intendedFollowDistance, actorFollowers, ExtraDataList, lock, TESObjectREFR, position, extraList, Actor, Character, GetBoundRadius, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, size, capacity, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraFollower, ExtraFollower::FollowerInfo, actor, intendedFollowDistance, actorFollowers, ExtraDataList, TESObjectREFR, extraList, Actor, Character, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, size, capacity, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArray::BSScrapArray, BSScrapArray::~BSScrapArray, BSScrapArray::reserve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through the merged bscore/BSTArray_3c39c0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37 (the scratch array, through the merged header; CC0-1.0)
 // BSScrapArray::SetSize, SetSize: SIBLING(fo4-private@1b765c70, author-permission); through the merged header
@@ -18,6 +19,9 @@
 // fFollowSpaceBetweenFollowers: OBSERVED; the text that the setting object holds
 // a_leader, a_array, a_order, a_low, a_high, a_size, a_count, a_front, a_shift, a_back, a_itemSize, a_allocator, unk00, unk08, unk0C, unk10, unk20, unk30, unk50, unk60: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer, NiPoint3, SettingT, Setting, GameSettingCollection: declared and labelled in the included headers
+// GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::lock: GUESS(low)
 #pragma once
 
 #include <cstddef>

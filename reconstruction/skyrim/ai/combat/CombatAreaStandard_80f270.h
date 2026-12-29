@@ -19,7 +19,7 @@
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReferencePositionInSpace, space: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, whose position member ReferencePositionInSpace repeats
 // CombatAreaRadius::location: GUESS(low)
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatUtilities, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
+// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
 // ActorState1, actorState1, flyState, ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, unk*: GUESS(low)
 // g_clock324430c, g_angle19216d4, fUnk20a41d8, fUnk20a41f0, fUnk20a41c0, fUnk20a4178, fUnk20a4190, fUnk20a41a8, g_one1b5be28: GUESS(low)
@@ -31,6 +31,7 @@
 // kPerching, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNotFlying: GUESS(low)
 // IsAMount, IsBeingRidden: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
+// CombatUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cfloat>
