@@ -1,13 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 and Fallout: New Vegas sibling decompilations; CrashLogger PDB names).
-// Code origin: original for the compared function; the inlined parts are in the header, adapted from the cited sibling sources.
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names).
+// Code origin: adapted from the cited sibling source and corrected to the pinned image listing; inlined helpers are declared in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1068
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:150 (AStarSearch::AddStartNode)
 // 0x11c9810 AStarSearch::AddStartNode
 // CI hash: 0x11c9810 ?AddStartNode@AStarSearch@@QEAAPEAUAStarNode@@_KAEBQEBVBSNavmeshInfo@@M@Z
-// Adapted bodies: none here; those of the inlined functions are listed in the header.
+// Adapted bodies: AStarSearch::AddStartNode follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:150 (CC0-1.0); inlined helper bodies are declared in the header.
 #include "BSPrecomputedNavmeshInfoSearch_11c9810.h"
 
 // Queues a node that costs nothing to reach. The first one is kept as the start of the search.

@@ -1,24 +1,20 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 and Fallout: New Vegas sibling decompilations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names).
 // Code origin: adapted from the cited sibling bodies and corrected to the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1068
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_e_o2.cpp:1125
-// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
-// AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; the sibling template without its arguments
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_7_o2.cpp:1071
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_e_o2.cpp:1125 (the arms of the result switch in AddNode)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:150 (AStarSearch::AddStartNode)
+// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue, AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
 // fCost, fHeuristic, NodeData, ParentLink, iKey, pParentAStarNode, ppPrevNode, pNextNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AllocateNode, RemoveNode, AddNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, fMaxFitness, Buckets, NUM_BUCKETS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AddStartNode: GUESS(low); matches the PDB comment name in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
-// Reserve, GetAt, SetAt, SetAtImpl, Create, rHeap, rNodeData, CreateAStarNodeResult: GUESS(low); standin helper/enum names matching the sibling template wrappers
+// CopyConstructNodeHelper, Create, rHeap, rNodeData, AllocateNode, RemoveNode, AddNode, AddStartNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CREATE_ASTARNODE_RESULT, ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, fMaxFitness, Buckets, NUM_BUCKETS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // savedGoalNode, currentNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshInfoSearch, BSPrecomputedNavmeshInfoSearch: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, only the AStarSearch base is modelled here
 // BSNavmeshInfo, BSPathingDoor: EXE_RTTI; the image names them as arguments of the search
-// DoorPointer_11c9810, pObject, CreateNodeHelper_11c9810, startNode, HashKey_11c9810, Entry_11c9810, key, value, next, capacity, freeCount, lastFree, sentinel, entries: GUESS(low)
+// DoorPointer_11c9810, pObject, startNode, HashKey_11c9810, Entry_11c9810, key, value, next, capacity, freeCount, lastFree, sentinel, entries, Reserve, GetAt, SetAt, SetAtImpl: GUESS(low)
 // firstPage, lastPageLink, lastPage, freePages, addPosition, headPosition, size, unk00, unk18, unk40, a_data, a_key, a_value, a_replaced, a_node, a_cost, a_heuristic, a_hash, a_helper: GUESS(low)
-// Adapted bodies: the constructor of the node, AllocateNode, RemoveNode, GetOrCreateAStarNode and AddNode from the cited Fallout 4 sibling source (CC0-1.0); the separate defensive default in AddNode also follows the cited Fallout: New Vegas sibling sources (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_7_o2.cpp:1071 resembles AStarNodeHeap::AllocateNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: AStarNode::AStarNode, AllocateNode, Create, RemoveNode, GetOrCreateAStarNode, AddNode and AddStartNode from the cited Fallout 4 sibling sources (CC0-1.0); GetAt and SetAt are original stand-in map wrappers.
 #pragma once
 
 #include <cstddef>
@@ -30,7 +26,7 @@ class BSPathingDoor;
 
 void HashKey_11c9810(std::uint32_t& a_hash, std::uint64_t a_key);  // callee at 0xce25f0, declared only
 
-// A counted reference to a door; the image names it BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>.
+// Partial stand-in for BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> (null-init only; refcount ops not needed here).
 struct DoorPointer_11c9810
 {
     DoorPointer_11c9810() : pObject(nullptr) {}
@@ -159,7 +155,7 @@ public:
 static_assert(sizeof(AStarQueue) == 0xA8, "AStarQueue size");
 
 // Makes the node of a key when the search does not know it yet.
-struct CreateNodeHelper_11c9810
+struct CopyConstructNodeHelper
 {
     AStarNode* Create() const
     {
@@ -173,7 +169,7 @@ struct CreateNodeHelper_11c9810
     const BSNavmeshInfo* const& rNodeData;
 };
 
-enum CreateAStarNodeResult
+enum CREATE_ASTARNODE_RESULT
 {
     ASTAR_CREATED_NEW_NODE,
     ASTAR_MUST_SET_LINKDATA,
@@ -188,8 +184,8 @@ public:
     virtual ~AStarSearch();  // 00
 
     // Finds the node of a key, or makes one. A known node that the new cost improves leaves the queue.
-    CreateAStarNodeResult GetOrCreateAStarNode(
-        std::uint64_t a_key, float a_cost, const CreateNodeHelper_11c9810& a_helper, AStarNode*& a_node)
+    CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(
+        std::uint64_t a_key, float a_cost, const CopyConstructNodeHelper& a_helper, AStarNode*& a_node)
     {
         if (AStarNodeMap.GetAt(a_key, a_node)) {
             if (a_cost >= a_node->fCost) {
@@ -209,7 +205,7 @@ public:
     // Puts a new node in the queue. Returns null when the node is known at no higher cost.
     AStarNode* AddNode(std::uint64_t a_key, const BSNavmeshInfo* const& a_data, float a_cost, float a_heuristic)
     {
-        const CreateNodeHelper_11c9810 helper = { NodeHeap, a_key, a_data };
+        const CopyConstructNodeHelper helper = { NodeHeap, a_key, a_data };
         AStarNode* node = nullptr;
         switch (GetOrCreateAStarNode(a_key, a_cost, helper, node)) {
         case ASTAR_CREATED_NEW_NODE:
@@ -224,8 +220,7 @@ public:
         default:
             // NOTE: original keeps a separate defensive default arm repeating the null fallback,
             // matching the merged NavMeshSearchFitSphere_4eaa20.h AddNode switch and the cited
-            // Fallout: New Vegas (astarsearch.h:129, pathsmootherpov.cpp:3826) and Fallout 4
-            // (f4blk_140770000_e_o2.cpp:1125) AStarSearch switch forms.
+            // Fallout 4 sibling switch (f4blk_140770000_e_o2.cpp:1125).
             node = nullptr;
             break;
         }
@@ -246,12 +241,12 @@ static_assert(offsetof(AStarSearch, AStarNodeMap) == 0x48, "AStarSearch::AStarNo
 static_assert(offsetof(AStarSearch, SearchQueue) == 0x70, "AStarSearch::SearchQueue offset");
 static_assert(offsetof(AStarSearch, startNode) == 0x128, "AStarSearch::startNode offset");
 
-// Partial stand-in view of the intermediate search base (full layout is 0x238 bytes).
+// Partial stand-in view of the intermediate search base (only the AStarSearch base is modelled here).
 class BSNavmeshInfoSearch : public AStarSearch
 {
 };
 
-// Partial stand-in view of the concrete precomputed navmesh info search (full layout is 0x238 bytes).
+// Partial stand-in view of the concrete precomputed navmesh info search (only the AStarSearch base is modelled here).
 class BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch
 {
 };
