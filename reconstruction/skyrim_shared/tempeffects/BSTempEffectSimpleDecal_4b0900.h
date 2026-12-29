@@ -9,7 +9,9 @@
 // Attach, unk18, unk30, unk33, unkF8, unk100, unkB5, unkBD, unkBF, a_rhs, a_ptr, a_decalNode, a_lifetime, a_data: GUESS(low)
 // g_zeroPoint331c458, g_point20ced48, g_unk20b2f10, g_unk2079240, g_decalAngleCos20b2f14: GUESS(low)
 // DECAL_CREATION_DATA::unk7C, DECAL_CREATION_DATA::unk8C, DECAL_CREATION_DATA::unk90, DECAL_CREATION_DATA::width, DECAL_CREATION_DATA::height, DECAL_CREATION_DATA::depth, DECAL_CREATION_DATA::parallaxScale, DECAL_CREATION_DATA::parallaxPasses, DECAL_CREATION_DATA::shininess, DECAL_CREATION_DATA::alphaBlending: CRASHLOGGER_PDB(59818@2026.10.24)
-// DECAL_CREATION_DATA::color: GUESS(low)
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
+// parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DECAL_CREATION_DATA::color, NiAVObject::unk10, BSTempEffectSimpleDecal::Function4b3e60, a_buffer: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -20,9 +22,20 @@
 #include "../../gamebryo/nimain/BSTempEffect_4a98e0.h"
 
 class BGSDecalNode;
+class BGSSaveGameBuffer;
 class BGSTextureSet;
+class NiNode;
+// A part of a model.
+class NiAVObject : public NiRefObject
+{
+public:
+    std::uint8_t unk10[0x20];  // 10
+    NiNode*      parent;       // 30
+};
+static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset");
+
 // The shape a decal is drawn on.
-class BSTriShape : public NiRefObject
+class BSTriShape : public NiAVObject
 {
 };
 
@@ -45,6 +58,9 @@ public:
         }
         _ptr = a_ptr;
     }
+
+    // The held object.
+    operator T*() const { return _ptr; }
 
     T* _ptr;  // 00
 };
@@ -132,6 +148,8 @@ class BSTempEffectSimpleDecal : public BSTempEffect
 public:
     BSTempEffectSimpleDecal(BGSDecalNode* a_decalNode, float a_lifetime, const DECAL_CREATION_DATA& a_data);  // compared: 0x4b0900
     ~BSTempEffectSimpleDecal() override;
+
+    bool Function4b3e60(BGSSaveGameBuffer* a_buffer);  // compared: 0x4b3e60
 
     std::uint8_t            unk30;            // 030
     std::uint8_t            unk31;            // 031
