@@ -1,4 +1,4 @@
-// Source exposure: mixed (local target analysis, public declarations and permitted sibling).
+// Source exposure: mixed (local target analysis, permitted sibling and community declarations, including TESForm through TESForm_2b68d0.h).
 // Origin: reconstructed from target and sibling hints.
 // names: GUESS(low); signatures and type names are hypotheses.
 // TESBoundObject::Clone3D: SIBLING(fo4-private@1b765c70, author-permission); adapted virtual forwarding.
