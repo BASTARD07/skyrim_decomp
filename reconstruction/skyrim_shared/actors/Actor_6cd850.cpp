@@ -1,20 +1,20 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; authentic engine class names and helper boundaries informed by the cited sibling sources and community headers.
+// Code origin: Actor::ObjectHit and Actor::GetWeaponMovement are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp:1
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x6cd850 Actor::ObjectHit
-// CI hash: 0x6cd850 ?ObjectHit@Actor@@QEAAPEAUTESObjectREFR@@XZ
-// Adapted bodies: none known; names and helper boundaries informed by the cited sibling sources and community headers.
+// CI hash: 0x6cd850 ?ObjectHit@Actor@@QEAAPEAV1@XZ
+// Adapted bodies: Actor::ObjectHit and Actor::GetWeaponMovement, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp (CC0-1.0); GetReal and ToNiPoint3, from the merged skyrim/ai/ActorProcess_723b60.h; bhkWorldObject::GetCollisionFilter and GetShapeHolder, from the merged unmapped/support/FreeFunction_404540.h.
 #include "Actor_6cd850.h"
 
 // Casts the actor's melee swing against the physics world, applying impulse, hit events, decals, particles, and impact
 // sound when a non-actor physical object is struck, or returning the hit actor reference.
-TESObjectREFR* Actor::ObjectHit()
+Actor* Actor::ObjectHit()
 {
-    TESObjectREFR* result = nullptr;
+    Actor*         result = nullptr;
     bhkWorld*      world = parentCell ? parentCell->GetbhkWorld() : nullptr;
     HitCaster*     caster = GetHitCaster(false, true);
     BGSAttackData* attack = GetAttackData();
@@ -25,25 +25,25 @@ TESObjectREFR* Actor::ObjectHit()
     hit.Populate(this, nullptr, entry, false);
 
     TESObjectWEAP* weapon = hit.weapon;
-    if (!weapon && hit.HasFlagBit(14)) {
+    if (!weapon && hit.IsBash()) {
         weapon = GetAnyEquippedWeapon();
     }
     if (!weapon) {
         weapon = g_unarmedWeapon31df2c0;
     }
 
-    float reach = static_cast<float>(g_iObjectHitWeaponReach);
+    float reach = static_cast<float>(g_iObjectHitWeaponReach.data.i);
     if (hit.weapon) {
         switch (hit.weapon->animationType) {
-        case 0:
-            reach = g_fObjectHitH2HReach;
+        case TESObjectWEAP::kHandToHandMelee:
+            reach = g_fObjectHitH2HReach.GetFloat();
             break;
-        case 5:
-        case 6:
-            reach = g_fObjectHitTwoHandReach;
+        case TESObjectWEAP::kTwoHandSword:
+        case TESObjectWEAP::kTwoHandAxe:
+            reach = g_fObjectHitTwoHandReach.GetFloat();
             break;
         default:
-            reach = g_fObjectHitOneHandReach;
+            reach = g_fObjectHitOneHandReach.GetFloat();
             break;
         }
     }
@@ -57,9 +57,9 @@ TESObjectREFR* Actor::ObjectHit()
         if (IsOnMount() && this == g_player31df300) {
             NiAVObject* bone = FindMountBone(Get3D2(), GetFixedStringHolder());
             if (bone && bone->collisionObject) {
-                NiCollisionObject* bhkCol = bone->collisionObject->AsBhkNiCollisionObject();
+                bhkNiCollisionObject* bhkCol = bone->collisionObject->AsBhkNiCollisionObject();
                 if (bhkCol && bhkCol->body) {
-                    group = bhkCol->body->GetFilterInfo() >> 16;
+                    group = bhkCol->body->GetCollisionFilter().GetGroup();
                 }
             }
         }
@@ -84,14 +84,12 @@ TESObjectREFR* Actor::ObjectHit()
                 float         damage = hit.totalDamage;
                 std::uint32_t cooldownFlags = CheckImpactCooldown(g_frameTime3275608);
                 if (body) {
-                    bhkWorldObject* bhkObj = reinterpret_cast<bhkWorldObject*>(body->userData);
+                    bhkWorldObject* bhkObj = body->userData;
                     bool            allowEffects = true;
-                    NiPoint3        swingDir = g_zeroPoint331c458;
-                    if (Get3D1(false) && currentProcess) {
-                        GetWeaponMovement(this, leftHand, swingDir);
-                    }
+                    NiPoint3        swingDir;
+                    GetWeaponMovement(leftHand, swingDir);
 
-                    NiPoint3 hitPos = HavokPointToGame(&caster->hit->position.quad.m128_f32[0]);
+                    NiPoint3 hitPos = ToNiPoint3(caster->hit->position, kHavokToGame);
                     float    force = 0.0f;
                     if (weapon != g_unarmedWeapon31df2c0) {
                         force = weapon->GetWeight();
@@ -102,7 +100,7 @@ TESObjectREFR* Actor::ObjectHit()
 
                     std::uint32_t shapeKey = caster->hit->shapeKey;
                     std::uint32_t materialID = 0;
-                    if ((bhkObj->GetFilterInfo() & 0x7F) == 0x11) {
+                    if (bhkObj->GetCollisionFilter().GetLayer() == kLayerGround) {
                         materialID = g_tes32303b8->GetLandMaterialType(hitPos);
                     } else {
                         GetHitMaterial(bhkObj, shapeKey, materialID);
@@ -113,19 +111,19 @@ TESObjectREFR* Actor::ObjectHit()
                     NiPoint3    impulse = g_fWeaponClutterKnockMult.GetFloat() * swingDir * clampedForce;
 
                     float        mass = body->motion.GetMass();
-                    const float& minMass = g_fWeaponClutterKnockMinClutterMass.GetFloatRef();
+                    const float& minMass = g_fWeaponClutterKnockMinClutterMass.data.f;
                     if (mass < minMass) {
                         impulse *= mass / minMass;
                     }
                     CFilter filter = bhkObj->GetCollisionFilter();
-                    if (IsHeavyLayer(filter)) {
-                        impulse *= g_fWeaponClutterKnockBipedScale.GetFloatRef();
+                    if (IsBipedLayer(filter)) {
+                        impulse *= g_fWeaponClutterKnockBipedScale.data.f;
                     }
 
                     hkVector4 havokImpulse;
-                    havokImpulse.quad.m128_f32[0] = impulse.x * 0.0142875f;
-                    havokImpulse.quad.m128_f32[1] = impulse.y * 0.0142875f;
-                    havokImpulse.quad.m128_f32[2] = impulse.z * 0.0142875f;
+                    havokImpulse.quad.m128_f32[0] = impulse.x * kGameToHavok;
+                    havokImpulse.quad.m128_f32[1] = impulse.y * kGameToHavok;
+                    havokImpulse.quad.m128_f32[2] = impulse.z * kGameToHavok;
                     havokImpulse.quad.m128_f32[3] = 0.0f;
 
                     {
@@ -136,59 +134,52 @@ TESObjectREFR* Actor::ObjectHit()
                     }
 
                     if (hitRef) {
+                        // NOTE: original tests the weapon here, although it falls back to the unarmed one above.
                         std::uint32_t     sourceID = weapon ? weapon->formID : 0;
                         ObjectRefSmartPtr targetPtr(hitRef->CreateRefHandle());
                         ObjectRefSmartPtr causePtr(CreateRefHandle());
                         GetScriptEventSourceHolder()->SendHitEvent(targetPtr, causePtr, sourceID, 0);
                     }
 
-                    BGSImpactData*    impact = nullptr;
                     BGSMaterialType*  material = GetMaterialType(materialID);
                     BGSImpactDataSet* impactSet;
-                    if (hit.HasFlagBit(14)) {
+                    if (hit.IsBash()) {
                         BGSBlockBashData* bashData = weapon->GetBlockBashData();
                         impactSet = bashData ? bashData->blockBashImpactData : g_unarmedWeapon31df2c0->impactDataSet;
-                    } else if (weapon->formType == 0x29) {
+                    } else if (weapon->formType == kFormWeapon) {
                         impactSet = weapon->impactDataSet;
                     } else {
                         impactSet = nullptr;
                     }
-                    impact = impactSet ? impactSet->GetImpactData(material) : nullptr;
+                    BGSImpactData* const impact = impactSet ? impactSet->GetImpactData(material) : nullptr;
 
-                    TextureSetRef decalTex;
-                    decalTex = impact ? impact->decalTextureSet : nullptr;
+                    BGSTextureSet* const decalTex = impact ? impact->GetDecalTextureSet() : nullptr;
                     if (decalTex) {
-                        __m128 normalQuad = caster->hit->normal.quad;
-                        float  nx;
-                        float  ny;
-                        float  nz;
-                        // extract x lane from packed physics surface normal
-                        _mm_store_ss(&nx, _mm_shuffle_ps(normalQuad, normalQuad, 0));
-                        float ax = nx * 69.99124908f;
-                        // extract y lane from packed physics surface normal
-                        _mm_store_ss(&ny, _mm_shuffle_ps(normalQuad, normalQuad, 0x55));
-                        float ay = ny * 69.99124908f;
-                        // extract z lane from packed physics surface normal
-                        _mm_store_ss(&nz, _mm_shuffle_ps(normalQuad, normalQuad, 0xAA));
-                        float    az = nz * 69.99124908f;
-                        NiPoint3 normal(ax, ay, az);
+                        // the surface normal is a packed four-lane value
+                        const __m128 normalQuad = caster->hit->normal.quad;
+                        const float  normalX = GetReal(normalQuad) * kHavokToGame;
+                        // the second lane holds the y part
+                        const float normalY = GetReal(_mm_shuffle_ps(normalQuad, normalQuad, _MM_SHUFFLE(1, 1, 1, 1))) * kHavokToGame;
+                        // the third lane holds the z part
+                        const float normalZ = GetReal(_mm_shuffle_ps(normalQuad, normalQuad, _MM_SHUFFLE(2, 2, 2, 2))) * kHavokToGame;
+                        NiPoint3    normal(normalX, normalY, normalZ);
                         normal.Normalize2b6540();
 
                         NiPoint3 center = hitPos;
                         float    radius = RandomFloat(impact->minWidth, impact->maxWidth);
                         DecalQuery* query = GetDecalQuery(radius, true);
                         query->SetCollisionGroup(0);
-                        g_collisionFilter21a3e00->SetCollisionEnabled(43, 8, false);
-                        g_collisionFilter21a3e00->SetCollisionEnabled(43, 32, false);
-                        g_collisionFilter21a3e00->SetCollisionEnabled(43, 33, false);
+                        g_collisionFilter21a3e00->SetCollisionEnabled(kLayerUnused, kLayerBiped, false);
+                        g_collisionFilter21a3e00->SetCollisionEnabled(kLayerUnused, kLayerDeadBiped, false);
+                        g_collisionFilter21a3e00->SetCollisionEnabled(kLayerUnused, kLayerBipedNoCharacter, false);
 
-                        DecalCollector collector;
+                        bhkFilteredCdBodyCollector collector;
                         query->CollectHits(world, hitPos, collector);
-                        int hitCount = collector.hits.size;
+                        int hitCount = collector.hits._size;
 
                         NiMatrix3 rot;
                         GetRotationZToVectorTranspose(normal, rot);
-                        float angle = RandomFloatRange(0.0f, 6.2831853f);
+                        float angle = RandomFloatRange(0.0f, kTwoPi);
                         float sinVal;
                         float cosVal;
                         ComputeSinCos(angle, sinVal, cosVal);
@@ -206,14 +197,14 @@ TESObjectREFR* Actor::ObjectHit()
 
                         int subIndex = static_cast<int>(floorf(RandomFloat(0.0f, 4.0f)));
                         for (int i = 0; i < hitCount; ++i) {
-                            const DecalHitEntry& entryHit = collector.hits.data[i];
-                            hkpCollidable*       coll = entryHit.collidable;
+                            const hkpRootCdBodyPair& entryHit = collector.hits._data[i];
+                            hkpCollidable*       coll = entryHit.rootCollidableB;
                             if (!coll) {
                                 continue;
                             }
                             std::uint32_t entryMat = 0;
-                            std::uint32_t entryKey = entryHit.shapeKey;
-                            if (entryKey != 0xFFFFFFFFu) {
+                            std::uint32_t entryKey = entryHit.shapeKeyB;
+                            if (entryKey != kInvalidShapeKey) {
                                 if (!coll->shape || !coll->shape->userData) {
                                     continue;
                                 }
@@ -231,10 +222,10 @@ TESObjectREFR* Actor::ObjectHit()
                                 continue;
                             }
 
-                            CollisionFilterBits filterBits;
-                            filterBits.raw = coll->filterInfo;
+                            CFilter collFilter;
+                            collFilter.filter = coll->filterInfo;
                             NiAVObject* decalNode;
-                            if (filterBits.fields.group == 1) {
+                            if (collFilter.GetGroup() == 1) {
                                 decalNode = g_tes32303b8->GetLandAVObject(hitPos);
                                 if (decalNode && decalNode->parent) {
                                     decalNode = decalNode->parent;
@@ -244,7 +235,7 @@ TESObjectREFR* Actor::ObjectHit()
                             }
 
                             NiPointer<TESObjectREFR> decalRef(GetRefFromAVObject(decalNode));
-                            if (!(filterBits.fields.group == 1) && (!decalRef || !decalRef->CanAcceptDecals())) {
+                            if (collFilter.GetGroup() != 1 && (!decalRef || !decalRef->CanAcceptDecals())) {
                                 continue;
                             }
 
@@ -260,7 +251,7 @@ TESObjectREFR* Actor::ObjectHit()
                             decalData.texSet2 = impact->secondaryTextureSet;
                             decalData.rotation = rot;
                             decalData.subtextureIndex =
-                                (impact->decalFlags & 8) ? 0xFF : static_cast<std::uint8_t>(subIndex);
+                                (impact->decalFlags & BGSImpactData::kNoSubtextures) ? 0xFF : static_cast<std::uint8_t>(subIndex);
                             decalData.alphaBlending = (impact->decalFlags >> 1) & 1;
                             decalData.alphaTesting = (impact->decalFlags >> 2) & 1;
                             decalData.parallax = impact->decalFlags & 1;
@@ -270,10 +261,10 @@ TESObjectREFR* Actor::ObjectHit()
                             decalData.angleThreshold = impact->angleThreshold;
 
                             std::uint32_t packedColor = impact->color;
-                            float         blue = static_cast<std::uint8_t>(packedColor >> 16) * 0.0039215689f;
+                            float         blue = static_cast<std::uint8_t>(packedColor >> 16) * kColorScale;
                             float         green =
-                                static_cast<std::uint8_t>(static_cast<std::uint16_t>(packedColor) >> 8) * 0.0039215689f;
-                            float red = static_cast<std::uint8_t>(packedColor) * 0.0039215689f;
+                                static_cast<std::uint8_t>(static_cast<std::uint16_t>(packedColor) >> 8) * kColorScale;
+                            float red = static_cast<std::uint8_t>(packedColor) * kColorScale;
                             decalData.color = NiColor(red, green, blue);
                             decalCell->ApplyDecal(decalData, nullptr);
                         }
@@ -281,7 +272,7 @@ TESObjectREFR* Actor::ObjectHit()
 
                     if (!(cooldownFlags & 0xE) && allowEffects) {
                         if (hitRef && hitRef->AsActor()) {
-                            allowEffects = !g_bShowBlood20b6a18;
+                            allowEffects = !g_disableHitEffectsOnActors20b6a10.data.b;
                         }
                         if (allowEffects && impact && impact->model.GetModel() && *impact->model.GetModel()) {
                             NiPoint3 reflected = swingDir;
@@ -305,8 +296,8 @@ TESObjectREFR* Actor::ObjectHit()
                             hitRef->SetActorCause(GetActorCause());
                         }
                         hitRef->DamageObject(damage, false);
-                        if (hitRef->HasFormFlagBit(23) && this == g_playerSingleton3230778) {
-                            NotifyPlayerObjectHit(g_playerSingleton3230778, 9, hitRef);
+                        if (hitRef->IsDestroyed() && this == g_playerSingleton3230778) {
+                            g_playerSingleton3230778->AddPlayerAction(PlayerCharacter::kActionDestroyObject, hitRef);
                         }
                     }
                 }
@@ -316,6 +307,3 @@ TESObjectREFR* Actor::ObjectHit()
 
     return result;
 }
-
-// Explicit instantiation of reference handle helpers used in this translation unit.
-template struct BSPointerHandle<TESObjectREFR>;

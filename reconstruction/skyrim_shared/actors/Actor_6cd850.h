@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; authentic engine class names and helper boundaries informed by the cited sibling sources and community headers.
+// Code origin: Actor::ObjectHit and Actor::GetWeaponMovement are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), and free operator* as similar to powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:155 (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: Actor::ObjectHit and Actor::GetWeaponMovement, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp (CC0-1.0); GetReal and ToNiPoint3, from the merged skyrim/ai/ActorProcess_723b60.h; bhkWorldObject::GetCollisionFilter and GetShapeHolder, from the merged unmapped/support/FreeFunction_404540.h. The origin check reports NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), and free operator* as similar to powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:155 (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp:1
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780
@@ -24,27 +24,28 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 resembles CFilter::GetLayer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:80351 resembles CFilter::GetGroup (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14022bfd0.cpp:102 resembles CFilter::GetGroup (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:36 resembles NiAVObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_c_f4.cpp:140 resembles NiAVObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiodefines_decls.h:16 resembles NiAVObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_a_o2.cpp:1547 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_9_f4.cpp:86 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402fad30.cpp:215 resembles BSPointerHandle::get (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_a_f2.cpp:27 resembles TESObjectREFR::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_8_f4.cpp:423 resembles TESObjectREFR::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, TESForm, BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, TESObjectCELL, BGSAttackData, TESObjectWEAP, InventoryEntryData, AIProcess, BGSImpactData, BGSImpactDataSet, BGSTextureSet, BGSMaterialType, TESModel, TES, NiAVObject, NiNode, NiCollisionObject, NiPoint3, NiMatrix3, NiColor, BSFixedString, hkVector4, hkpShape, hkpCollidable, hkpMotion, hkpWorldObject, hkpRigidBody, hkpWorld, bhkShape, bhkWorldObject, bhkWorld, Setting, ScriptEventSourceHolder, TESHitEvent, BGSImpactManager, bhkCollisionFilter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views containing only the members and virtual slots used here
-// Actor::ObjectHit, Actor::GetWeaponMovement, BSPointerHandleSmartPointer, BGSImpactManager::ImpactSoundData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenelight.cpp:477 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_3_o2.cpp:54 resembles TESObjectREFR::IsDestroyed (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Actor, PlayerCharacter, TESObjectREFR, TESForm, TESObjectCELL, BGSAttackData, TESObjectWEAP, InventoryEntryData, AIProcess, BGSImpactData, BGSImpactDataSet, BGSTextureSet, BGSMaterialType, BGSBlockBashData, TESModel, TES, NiAVObject, NiNode, NiPoint3, NiMatrix3, NiColor, BSFixedString, hkVector4, hkpShape, hkpCollidable, hkpMotion, hkpWorldObject, hkpRigidBody, hkpWorld, bhkShape, bhkWorldObject, bhkWorld, bhkNiCollisionObject, ScriptEventSourceHolder, TESHitEvent, BGSImpactManager, bhkCollisionFilter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only the members and virtual slots used here
+// WeaponType, kHandToHandMelee, kTwoHandSword, kTwoHandAxe, DecalFlag, kParallax, kAlphaBlending, kAlphaTesting, kNoSubtextures, kActionDestroyObject: GUESS(low); the values are those the listing uses
+// IsLeftAttack, GetCollisionFilterInfo, CreateRefHandle, DamageObject, SetActorCause, GetActorCause, Get3D1, Get3D2, GetEyeVector, GetbhkWorld, GetLandMaterialType, GetMaterialID, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::ObjectHit, Actor::GetWeaponMovement, PlayerCharacter::AddPlayerAction, GetRotationZToVectorTranspose: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ImpactSoundData, GetChildShapeHolder: GUESS(low)
 // HitData, HitData::Populate, DECAL_CREATION_DATA, CFilter, CFilter::filter: CRASHLOGGER_PDB(59818@2026.10.24)
-// HitCaster, HitCasterResult, DecalQuery, DecalHitEntry, DecalHitArray, DecalCollectorBase, DecalCollector, HavokWorldLock, WorldWriteLock, BGSBlockBashData, FixedStringHolder, HitEventSource, RandomGenerator, TextureSetRef, HandleTableEntry, CollisionFilterBits, formBase00: GUESS(low) STANDIN
-// g_noAttack31e7950, g_handleTable, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_bShowBlood20b6a18, g_frameTime3275608: GUESS(low)
+// hkpCdBodyPairCollector, hkpAllCdBodyPairCollector, bhkFilteredCdBodyCollector: EXE_RTTI STANDIN; only what this function needs is declared
+// hkpCdBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkInplaceArray: GUESS(low) STANDIN; named as in the merged bshavok headers
+// hkpRootCdBodyPair, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, AddCdBodyPair, earlyOut, hits, Reset: GUESS(low); the first class and the pair callback are named as in the merged bshavok/hkpCdBody_b3fce0.h
+// GetReal, ToNiPoint3, kHavokToGame, kGameToHavok: GUESS(low); as in the merged skyrim/ai/ActorProcess_723b60.h
+// GetShapeHolder, GetHitMaterial, GetCollidable, GetCollisionFilter, GetLayer, GetGroup, IsBipedLayer, kInvalidShapeKey, CollisionLayer, kLayerBiped, kLayerGround, kLayerDeadBiped, kLayerBipedNoCharacter, kLayerUnused, FormType, kFormWeapon, kFormActorCharacter: GUESS(low)
+// HitCaster, HitCasterResult, DecalQuery, HavokWorldLock, WorldWriteLock, FixedStringHolder, HitEventSource, RandomGenerator: GUESS(low) STANDIN
+// GetHitCaster, SetCollisionGroup, Cast, GetDecalQuery, CollectHits, SetCollisionEnabled, GetAVObjectFromCollidable, GetNodeFromCollidable, GetRefFromAVObject, GetFixedStringHolder, FindMountBone, GetAnyEquippedWeapon, GetWeaponEntry, GetAttackData, IsBash, kBashBit, IsDestroyed, kDestroyedBit, CheckImpactCooldown, GetCurrentWeaponPos, GetLastWeaponPos: GUESS(low)
+// CanAcceptDecals, AsActor, ApplyDecal, GetLandAVObject, GetDecalTextureSet, SpawnImpactParticle, PlayImpactSound, IsMovableMotionType, GetScriptEventSourceHolder, SendHitEvent, SendEvent: GUESS(low)
+// MultiplyMatrices, ComputeSinCos, Normalize2b6540, RandomFloat, RandomFloatRange, NextRandomInt, NormalizeRandomUint, GetRandomGenerator, kTwoPi, kColorScale: GUESS(low)
+// g_noAttack31e7950, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_disableHitEffectsOnActors20b6a10, g_frameTime3275608: GUESS(low)
+// Setting, NiPointer, NiObject, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, hkArray: from the included headers, labelled there
 // Unk_00 to Unk_C1, unk00 to unkF8, a_*: GUESS(low)
 #pragma once
 
@@ -52,6 +53,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../bshavok/hkArray.h"
+#include "../../bsmain/Setting_116fda0.h"
+#include "../refs/BSPointerHandle_194880.h"
 
 // Three-component floating-point vector.
 struct NiPoint3
@@ -98,7 +103,7 @@ struct NiPoint3
     }
 
     float Dot(const NiPoint3& a_other) const { return x * a_other.x + y * a_other.y + z * a_other.z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
+    float Length() const { return std::sqrt(x * x + y * y + z * z); }
 
     // Normalizes the vector in place and returns its previous length.
     float Unitize()
@@ -125,6 +130,8 @@ inline NiPoint3 operator*(float a_scalar, const NiPoint3& a_point)
     return NiPoint3(a_scalar * a_point.x, a_scalar * a_point.y, a_scalar * a_point.z);
 }
 
+extern NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
+
 // 3x3 floating-point rotation matrix.
 struct NiMatrix3
 {
@@ -146,8 +153,7 @@ struct NiMatrix3
 
     NiPoint3 GetRow(std::uint32_t a_row) const
     {
-        const NiPoint3 row(GetEntry(a_row, 0), GetEntry(a_row, 1), GetEntry(a_row, 2));
-        return row;
+        return NiPoint3(GetEntry(a_row, 0), GetEntry(a_row, 1), GetEntry(a_row, 2));
     }
 };
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
@@ -168,6 +174,9 @@ inline NiMatrix3 MultiplyMatrices(const NiMatrix3& a_lhs, const NiMatrix3& a_rhs
     return result;
 }
 
+// One full turn in radians.
+constexpr float kTwoPi = 6.2831853f;
+
 // Computes sine and cosine of an angle.
 inline void ComputeSinCos(float a_angle, float& a_sin, float& a_cos)
 {
@@ -182,50 +191,49 @@ struct hkVector4
 };
 static_assert(sizeof(hkVector4) == 0x10, "hkVector4 size");
 
-// Reads a single scalar lane from a packed physics float array.
-inline float ReadPhysicsLaneScalar(const float* a_ptr)
+// Game units in one unit of the physics world, and the other way round.
+constexpr float kHavokToGame = 69.99125f;
+constexpr float kGameToHavok = 0.0142875f;
+
+// The lowest lane as a scalar.
+inline float GetReal(const __m128& a_vector)
 {
-    float value;
-    // extract scalar float from packed physics vector memory
-    _mm_store_ss(&value, _mm_load_ss(a_ptr));
-    return value;
+    float real;
+    // the vector is a packed four-lane value
+    _mm_store_ss(&real, _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(0, 0, 0, 0)));
+    return real;
 }
 
-// Broadcasts and extracts a lane from a packed physics float array.
-inline float ReadPhysicsLaneBroadcast(const float* a_ptr)
+// A physics vector as a point in game units.
+inline NiPoint3 ToNiPoint3(const hkVector4& a_vector, float a_scale)
 {
-    float value;
-    // broadcast float lane from packed physics vector memory
-    _mm_store_ss(&value, _mm_load1_ps(a_ptr));
-    return value;
-}
-
-// Converts a Havok physics point into game-world NiPoint3 units.
-inline NiPoint3 HavokPointToGame(const float* a_ptr)
-{
-    NiPoint3 result;
-    result.x = ReadPhysicsLaneBroadcast(a_ptr) * 69.99124908f;
-    result.y = ReadPhysicsLaneScalar(a_ptr + 1) * 69.99124908f;
-    result.z = ReadPhysicsLaneBroadcast(a_ptr + 2) * 69.99124908f;
-    return result;
+    const __m128& quad = a_vector.quad;
+    NiPoint3      point;
+    point.x = GetReal(quad) * a_scale;
+    // the second lane holds the y part
+    point.y = GetReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(1, 1, 1, 1))) * a_scale;
+    // the third lane holds the z part
+    point.z = GetReal(_mm_shuffle_ps(quad, quad, _MM_SHUFFLE(2, 2, 2, 2))) * a_scale;
+    return point;
 }
 
 struct hkpShape;
-struct TESObjectREFR;
-struct NiAVObject;
-struct Actor;
-struct NiNode;
+class bhkWorldObject;
+class TESObjectREFR;
+class NiAVObject;
+class Actor;
+class NiNode;
 struct TESObjectCELL;
 struct BGSTextureSet;
 struct hkpRigidBody;
 struct bhkWorld;
 struct DECAL_CREATION_DATA;
-struct TESObjectWEAP;
+class TESObjectWEAP;
 struct InventoryEntryData;
 struct BGSImpactDataSet;
 struct BGSBlockBashData;
 struct BGSMaterialType;
-struct DecalCollector;
+class hkpAllCdBodyPairCollector;
 
 // Engine wrapper around a Havok collision shape.
 struct bhkShape
@@ -293,6 +301,9 @@ struct bhkShape
 };
 static_assert(offsetof(bhkShape, materialID) == 0x20, "bhkShape::materialID offset");
 
+// The key of a shape that has no parts.
+constexpr std::uint32_t kInvalidShapeKey = 0xFFFFFFFF;
+
 struct hkpShape
 {
     void*     vtable;    // 00
@@ -322,15 +333,6 @@ struct hkpCollidable
 static_assert(offsetof(hkpCollidable, ownerOffset) == 0x20, "hkpCollidable::ownerOffset offset");
 static_assert(offsetof(hkpCollidable, type) == 0x28, "hkpCollidable::type offset");
 static_assert(offsetof(hkpCollidable, filterInfo) == 0x2C, "hkpCollidable::filterInfo offset");
-
-inline std::uint32_t ReadCollidableFilter(const hkpCollidable* a_collidable)
-{
-    std::uint32_t result = 0;
-    if (a_collidable) {
-        result = a_collidable->filterInfo;
-    }
-    return result;
-}
 
 struct hkpMotion
 {
@@ -368,10 +370,20 @@ struct hkpWorldObject
     void*         vtable;      // 00
     void*         unk08;       // 08
     void*         world;       // 10
-    void*         userData;    // 18
+    bhkWorldObject* userData;  // 18
     hkpCollidable collidable;  // 20
 };
 static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::collidable offset");
+
+// Collision layers that this unit tells apart.
+enum CollisionLayer : std::uint32_t
+{
+    kLayerBiped = 8,
+    kLayerGround = 17,
+    kLayerDeadBiped = 32,
+    kLayerBipedNoCharacter = 33,
+    kLayerUnused = 43,
+};
 
 struct CFilter
 {
@@ -384,29 +396,28 @@ struct CFilter
 };
 static_assert(sizeof(CFilter) == 0x4, "CFilter size");
 
-inline bool IsHeavyLayer(const CFilter& a_filter)
+// Whether a filter is that of a living or dead character.
+inline bool IsBipedLayer(const CFilter& a_filter)
 {
-    return a_filter.GetLayer() == 8 || a_filter.GetLayer() == 32 || a_filter.GetLayer() == 33;
+    return a_filter.GetLayer() == kLayerBiped || a_filter.GetLayer() == kLayerDeadBiped || a_filter.GetLayer() == kLayerBipedNoCharacter;
 }
 
-struct bhkWorldObject
+class bhkWorldObject
 {
+public:
     void*           vtable;            // 00
     void*           unk08;             // 08
     hkpWorldObject* referencedObject;  // 10
 
+    // The body's collision data, or null without a body.
     hkpCollidable* GetCollidable() const { return referencedObject ? &referencedObject->collidable : nullptr; }
 
-    std::uint32_t GetFilterInfo() const
-    {
-        hkpCollidable* coll = GetCollidable();
-        return referencedObject ? ReadCollidableFilter(coll) : 0;
-    }
-
+    // The filter the body collides with, or an empty one without a body.
     CFilter GetCollisionFilter() const
     {
         const hkpCollidable* coll = GetCollidable();
         CFilter              filter;
+        // NOTE: original also tests the body itself, although a collidable is only there with a body.
         if (referencedObject && coll) {
             filter.filter = coll->filterInfo;
         }
@@ -504,146 +515,48 @@ struct HavokWorldLock
     }
 };
 
-struct NiCollisionObject
+// The link from a scene object to its body in the physics world.
+class bhkNiCollisionObject : public NiObject
 {
-    virtual void               Unk_00();
-    virtual void               Unk_01();
-    virtual void               Unk_02();
-    virtual void               Unk_03();
-    virtual void               Unk_04();
-    virtual void               Unk_05();
-    virtual void               Unk_06();
-    virtual void               Unk_07();
-    virtual void               Unk_08();
-    virtual void               Unk_09();
-    virtual void               Unk_0A();
-    virtual void               Unk_0B();
-    virtual void               Unk_0C();
-    virtual void               Unk_0D();
-    virtual void               Unk_0E();
-    virtual void               Unk_0F();
-    virtual void               Unk_10();
-    virtual void               Unk_11();
-    virtual NiCollisionObject* AsBhkNiCollisionObject();  // 12
-
-    void*           unk08[3];  // 08
-    bhkWorldObject* body;      // 20
+public:
+    void*           sceneObject;  // 10
+    void*           unk18;        // 18
+    bhkWorldObject* body;         // 20
 };
-static_assert(offsetof(NiCollisionObject, body) == 0x20, "NiCollisionObject::body offset");
+static_assert(offsetof(bhkNiCollisionObject, body) == 0x20, "bhkNiCollisionObject::body offset");
 
 struct BSFixedString
 {
     const char* data;  // 00
 };
 
-struct NiAVObject
+class NiAVObject : public NiObject
 {
-    virtual ~NiAVObject();      // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t      refCount;         // 08
-    std::uint32_t      unk0C;            // 0C
-    void*              unk10[4];         // 10
-    NiNode*            parent;           // 30
-    void*              unk38;            // 38
-    NiCollisionObject* collisionObject;  // 40
-
+public:
     NiAVObject* GetObjectByName(const BSFixedString& a_name, bool a_tryInternal);  // callee at 0xfddac0
 
-    void IncRefCount()
-    {
-        // reference count is shared across engine threads
-        _InterlockedIncrement(reinterpret_cast<long*>(&refCount));
-    }
-
-    void DecRefCount()
-    {
-        // reference count is shared across engine threads
-        if (_InterlockedExchangeAdd(reinterpret_cast<long*>(&refCount), -1) == 1) {
-            DeleteThis();
-        }
-    }
+    void*     unk10[4];         // 10
+    NiNode*   parent;           // 30
+    void*     unk38;            // 38
+    NiObject* collisionObject;  // 40
 };
 static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset");
 static_assert(offsetof(NiAVObject, collisionObject) == 0x40, "NiAVObject::collisionObject offset");
 
-struct NiNode : NiAVObject
+class NiNode : public NiAVObject
 {
 };
 
-struct BSHandleRefObject
+// Form types that this unit tells apart.
+enum FormType : std::uint8_t
 {
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    long refCount;  // 08
-
-    void IncRefCount()
-    {
-        // reference count is shared across engine threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // reference count is shared across engine threads
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
-static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
-
-template <class T>
-struct NiPointer
-{
-    T* ptr;  // 00
-
-    NiPointer() : ptr(nullptr) {}
-
-    NiPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (a_ptr) {
-            a_ptr->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& a_other) : ptr(a_other.ptr)
-    {
-        if (ptr) {
-            ptr->IncRefCount();
-        }
-        ptr = a_other.ptr;
-    }
-
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-    NiPointer& operator=(T* a_ptr)
-    {
-        T* old = ptr;
-        if (old != a_ptr) {
-            if (a_ptr) {
-                a_ptr->IncRefCount();
-            }
-            ptr = a_ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
+    kFormWeapon = 0x29,
+    kFormActorCharacter = 0x3E,
 };
 
-struct TESForm
+class TESForm
 {
+public:
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -703,6 +616,23 @@ struct TESForm
     virtual void Unk_38();
     virtual void Unk_39();
     virtual void Unk_3A();
+
+    void*         unk08;     // 08
+    std::uint32_t formFlags; // 10
+    std::uint32_t formID;    // 14
+    std::uint16_t unk18;     // 18
+    std::uint8_t  formType;  // 1A
+};
+static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // The slots added to those of TESForm.
     virtual void Unk_3B();
     virtual void Unk_3C();
     virtual void Unk_3D();
@@ -806,6 +736,51 @@ struct TESForm
     virtual void Unk_9F();
     virtual void Unk_A0();
     virtual void Unk_A1();
+
+    std::uint8_t      unk30[0x30];      // 30
+    TESObjectCELL*    parentCell;       // 60
+
+    static constexpr std::uint32_t kDestroyedBit = 23;
+
+    bool            IsDestroyed() const { return (formFlags >> kDestroyedBit) & 1; }
+    ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
+    bool            CanAcceptDecals();  // callee at 0x200340
+    Actor*          AsActor();
+};
+static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
+
+using ObjectRefSmartPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+
+struct TESObjectCELL
+{
+    bhkWorld* GetbhkWorld();                                            // callee at 0x2be9b0
+    void      ApplyDecal(DECAL_CREATION_DATA& a_data, void* a_unused);  // callee at 0x2c3980
+};
+
+struct BGSAttackData
+{
+    std::uint8_t  unk00[0x28];  // 00
+    std::uint32_t flags;        // 28
+
+    bool IsLeftAttack() const { return (flags >> 3) & 1; }
+};
+static_assert(offsetof(BGSAttackData, flags) == 0x28, "BGSAttackData::flags offset");
+
+extern BGSAttackData* g_noAttack31e7950;  // data at 0x31e7950
+
+struct AIProcess
+{
+    BGSAttackData*&     GetCurrentAttackData();         // callee at 0x700c60
+    InventoryEntryData* GetCurrentWeapon(bool a_left);  // callee at 0x720660
+    TESObjectWEAP*      GetEquippedLeftHand();          // callee at 0x6eb4a0
+    TESObjectWEAP*      GetEquippedRightHand();         // callee at 0x6eb4b0
+    NiPoint3*           GetLastWeaponPos(bool a_left);  // callee at 0x6f66f0
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    // The slots added to those of TESObjectREFR.
     virtual void Unk_A2();
     virtual void Unk_A3();
     virtual void Unk_A4();
@@ -840,142 +815,6 @@ struct TESForm
     virtual void Unk_C1();
     virtual void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_flag);  // C2
 
-    void*         unk08;     // 08
-    std::uint32_t formFlags; // 10
-    std::uint32_t formID;    // 14
-    std::uint16_t unk18;     // 18
-    std::uint8_t  formType;  // 1A
-};
-static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
-static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-
-template <class HandleType, class PtrType>
-struct BSPointerHandleManagerInterface
-{
-    static bool GetSmartPointer(const HandleType& a_handle, PtrType& a_out);  // callee at 0x17ed00
-};
-
-template <class T>
-struct BSPointerHandle
-{
-    std::uint32_t handle;  // 00
-
-    NiPointer<T> get() const
-    {
-        NiPointer<T> result;
-        BSPointerHandleManagerInterface<BSPointerHandle<T>, NiPointer<T>>::GetSmartPointer(*this, result);
-        return result;
-    }
-};
-
-using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-struct TESObjectREFR : TESForm
-{
-    BSHandleRefObject handleRefObject;  // 20
-    std::uint8_t      unk30[0x30];      // 30
-    TESObjectCELL*    parentCell;       // 60
-
-    void IncRefCount() { handleRefObject.IncRefCount(); }
-    void DecRefCount() { handleRefObject.DecRefCount(); }
-
-    bool            HasFormFlagBit(std::uint32_t a_bit) const { return (formFlags >> a_bit) & 1; }
-    ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
-    bool            CanAcceptDecals();  // callee at 0x200340
-    Actor*          AsActor();
-};
-static_assert(offsetof(TESObjectREFR, handleRefObject) == 0x20, "TESObjectREFR::handleRefObject offset");
-static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
-
-struct HandleTableEntry
-{
-    std::uint32_t  bits;    // 00
-    TESObjectREFR* object;  // 08
-};
-static_assert(sizeof(HandleTableEntry) == 0x10, "HandleTableEntry size");
-
-extern HandleTableEntry g_handleTable[0x100000];
-
-template <class HandleType, class PtrType>
-bool BSPointerHandleManagerInterface<HandleType, PtrType>::GetSmartPointer(const HandleType& a_handle, PtrType& a_out)
-{
-    std::uint32_t value = a_handle.handle;
-    if (value) {
-        std::uint32_t     index = value & 0xFFFFF;
-        std::uint32_t     age = value & 0x3F00000;
-        HandleTableEntry& entry = g_handleTable[index];
-        TESObjectREFR*    next = entry.object;
-        TESObjectREFR*    old = a_out.ptr;
-        if (old != next) {
-            if (next) {
-                next->IncRefCount();
-            }
-            a_out.ptr = next;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        std::uint32_t bits = entry.bits;
-        if (!((bits >> 26) & 1) || (bits & 0x3F00000) != age ||
-            (static_cast<std::uint32_t>(a_out.ptr->handleRefObject.refCount) >> 11) != index) {
-            TESObjectREFR* stale = a_out.ptr;
-            if (stale) {
-                a_out.ptr = nullptr;
-                stale->DecRefCount();
-            }
-        }
-    } else {
-        TESObjectREFR* stale = a_out.ptr;
-        if (stale) {
-            a_out.ptr = nullptr;
-            stale->DecRefCount();
-        }
-    }
-    return a_out.ptr != nullptr;
-}
-
-template <class Manager>
-class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
-{
-public:
-    explicit BSPointerHandleSmartPointer(const ObjectRefHandle& a_handle)
-    {
-        Manager::GetSmartPointer(a_handle, *this);
-    }
-};
-
-using ObjectRefSmartPtr =
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<ObjectRefHandle, NiPointer<TESObjectREFR>>>;
-
-struct TESObjectCELL
-{
-    bhkWorld* GetbhkWorld();                                            // callee at 0x2be9b0
-    void      ApplyDecal(DECAL_CREATION_DATA& a_data, void* a_unused);  // callee at 0x2c3980
-};
-
-struct BGSAttackData
-{
-    std::uint8_t  unk00[0x28];  // 00
-    std::uint32_t flags;        // 28
-
-    bool IsLeftAttack() const { return (flags >> 3) & 1; }
-};
-static_assert(offsetof(BGSAttackData, flags) == 0x28, "BGSAttackData::flags offset");
-
-extern BGSAttackData* g_noAttack31e7950;  // data at 0x31e7950
-
-struct AIProcess
-{
-    BGSAttackData*&     GetCurrentAttackData();         // callee at 0x700c60
-    InventoryEntryData* GetCurrentWeapon(bool a_left);  // callee at 0x720660
-    TESObjectWEAP*      GetEquippedLeftHand();          // callee at 0x6eb4a0
-    TESObjectWEAP*      GetEquippedRightHand();         // callee at 0x6eb4b0
-    NiPoint3*           GetLastWeaponPos(bool a_left);  // callee at 0x6f66f0
-};
-
-struct Actor : TESObjectREFR
-{
     std::uint8_t unk68[0xF8 - 0x68];  // 68
     AIProcess*   currentProcess;      // F8
 
@@ -983,7 +822,10 @@ struct Actor : TESObjectREFR
     std::uint32_t* GetCollisionFilterInfo(std::uint32_t& a_out) const;       // callee at 0x690be0
     std::uint32_t  CheckImpactCooldown(float a_time);                        // callee at 0x6a5f80
     NiPoint3*      GetCurrentWeaponPos(bool a_left);                         // callee at 0x6c9fa0
-    TESObjectREFR* ObjectHit();                                              // compared: 0x6cd850
+    Actor*         ObjectHit();                                              // compared: 0x6cd850
+
+    // The direction one weapon moved in since the last frame, as a unit vector; zero without a body or a process.
+    bool GetWeaponMovement(bool a_left, NiPoint3& a_direction);
 
     TESObjectWEAP* GetAnyEquippedWeapon()
     {
@@ -1003,18 +845,30 @@ struct Actor : TESObjectREFR
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
+class PlayerCharacter : public Actor
+{
+public:
+    static constexpr std::uint32_t kActionDestroyObject = 9;
+
+    void AddPlayerAction(std::uint32_t a_action, TESObjectREFR* a_ref);  // callee at 0x756d20
+};
+
 inline Actor* TESObjectREFR::AsActor()
 {
-    return formType == 0x3E ? static_cast<Actor*>(this) : nullptr;
+    return formType == kFormActorCharacter ? static_cast<Actor*>(this) : nullptr;
 }
 
-// Computes normalized swing direction from previous and current weapon positions.
-inline void GetWeaponMovement(Actor* a_actor, bool a_left, NiPoint3& a_out)
+inline bool Actor::GetWeaponMovement(bool a_left, NiPoint3& a_direction)
 {
-    const NiPoint3& prevPos = *a_actor->currentProcess->GetLastWeaponPos(a_left);
-    NiPoint3*       currPos = a_actor->GetCurrentWeaponPos(a_left);
-    a_out = NiPoint3(currPos->x - prevPos.x, currPos->y - prevPos.y, currPos->z - prevPos.z);
-    a_out.Unitize();
+    a_direction = g_zeroPoint331c458;
+    if (Get3D1(false) && currentProcess) {
+        const NiPoint3&       last = *currentProcess->GetLastWeaponPos(a_left);
+        const NiPoint3* const current = GetCurrentWeaponPos(a_left);
+        a_direction = NiPoint3(current->x - last.x, current->y - last.y, current->z - last.z);
+        a_direction.Unitize();
+        return true;
+    }
+    return false;
 }
 
 struct HitData
@@ -1031,7 +885,9 @@ struct HitData
     ~HitData();  // callee at 0x7ef9e0
 
     void Populate(Actor* a_aggressor, Actor* a_target, InventoryEntryData* a_weapon, bool a_left);  // callee at 0x7efca0
-    bool HasFlagBit(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
+    static constexpr std::uint32_t kBashBit = 14;
+
+    bool IsBash() const { return (flags >> kBashBit) & 1; }
 };
 static_assert(offsetof(HitData, weapon) == 0x30, "HitData::weapon offset");
 static_assert(offsetof(HitData, totalDamage) == 0x50, "HitData::totalDamage offset");
@@ -1045,13 +901,17 @@ struct BGSBlockBashData
 };
 static_assert(offsetof(BGSBlockBashData, blockBashImpactData) == 0x08, "BGSBlockBashData::blockBashImpactData offset");
 
-struct TESObjectWEAP
+class TESObjectWEAP : public TESForm
 {
-    std::uint8_t      formBase00[0x14];       // 00
-    std::uint32_t     formID;                 // 14
-    std::uint16_t     unk18;                  // 18
-    std::uint8_t      formType;               // 1A
-    std::uint8_t      unk1B[0x19D - 0x1B];    // 1B
+public:
+    enum WeaponType : std::uint8_t
+    {
+        kHandToHandMelee = 0,
+        kTwoHandSword = 5,
+        kTwoHandAxe = 6,
+    };
+
+    std::uint8_t      unk20[0x19D - 0x20];    // 20
     std::uint8_t      animationType;          // 19D
     std::uint8_t      unk19E[0x1F8 - 0x19E];  // 19E
     BGSImpactDataSet* impactDataSet;          // 1F8
@@ -1059,8 +919,6 @@ struct TESObjectWEAP
     float             GetWeight();          // callee at 0x1f37b0
     BGSBlockBashData* GetBlockBashData();   // callee at 0x1d2390
 };
-static_assert(offsetof(TESObjectWEAP, formID) == 0x14, "TESObjectWEAP::formID offset");
-static_assert(offsetof(TESObjectWEAP, formType) == 0x1A, "TESObjectWEAP::formType offset");
 static_assert(offsetof(TESObjectWEAP, animationType) == 0x19D, "TESObjectWEAP::animationType offset");
 static_assert(offsetof(TESObjectWEAP, impactDataSet) == 0x1F8, "TESObjectWEAP::impactDataSet offset");
 
@@ -1075,6 +933,17 @@ struct TESModel
 
 struct BGSImpactData
 {
+    // Bits of the decal flags.
+    enum DecalFlag : std::uint8_t
+    {
+        kParallax = 1 << 0,
+        kAlphaBlending = 1 << 1,
+        kAlphaTesting = 1 << 2,
+        kNoSubtextures = 1 << 3,
+    };
+
+    BGSTextureSet* GetDecalTextureSet() const { return decalTextureSet; }
+
     std::uint8_t   unk00[0x20];          // 00
     TESModel       model;                // 20
     std::uint8_t   unk28[0x48 - 0x28];   // 28
@@ -1149,7 +1018,7 @@ struct TES
 extern TES*           g_tes32303b8;            // data at 0x32303b8
 extern TESObjectWEAP* g_unarmedWeapon31df2c0;  // data at 0x31df2c0
 extern Actor*         g_player31df300;         // data at 0x31df300
-extern Actor*         g_playerSingleton3230778;// data at 0x3230778
+extern PlayerCharacter* g_playerSingleton3230778;  // data at 0x3230778
 
 struct FixedStringHolder
 {
@@ -1241,7 +1110,7 @@ inline float RandomFloatRange(float a_min, float a_max)
 struct DecalQuery
 {
     void SetCollisionGroup(std::uint32_t a_group);                                  // callee at 0x105df00
-    void CollectHits(bhkWorld* a_world, NiPoint3& a_pos, DecalCollector& a_out);    // callee at 0x105e0a0
+    void CollectHits(bhkWorld* a_world, NiPoint3& a_pos, hkpAllCdBodyPairCollector& a_out);    // callee at 0x105e0a0
 };
 
 DecalQuery* GetDecalQuery(float a_radius, bool a_flag);  // callee at 0x105e1d0
@@ -1253,39 +1122,68 @@ struct bhkCollisionFilter
 
 extern bhkCollisionFilter* g_collisionFilter21a3e00;  // data at 0x21a3e00
 
-struct DecalHitEntry
+// Two bodies that overlap, each with the key of the part of its shape.
+struct hkpRootCdBodyPair
 {
-    void*          unk00[2];    // 00
-    hkpCollidable* collidable;  // 10
-    std::uint32_t  shapeKey;    // 18
-    std::uint32_t  unk1C;       // 1C
+    hkpCollidable* rootCollidableA;  // 00
+    std::uint32_t  shapeKeyA;        // 08
+    hkpCollidable* rootCollidableB;  // 10
+    std::uint32_t  shapeKeyB;        // 18
 };
-static_assert(sizeof(DecalHitEntry) == 0x20, "DecalHitEntry size");
+static_assert(sizeof(hkpRootCdBodyPair) == 0x20, "hkpRootCdBodyPair size");
 
-struct DecalHitArray
+// A Havok array with room for its first elements in itself.
+template <class T, int kCount>
+struct hkInplaceArray : hkArray<T>
 {
-    DecalHitEntry* data;         // 00
-    int            size;         // 08
-    std::uint32_t  capacity;     // 0C
-    DecalHitEntry  inlineBuf[16];// 10
+    hkInplaceArray() : hkArray<T>(storage, 0, hkArray<T>::kDontDeallocate | kCount) {}
 
-    DecalHitArray() : data(inlineBuf), capacity(0x80000010u) { size = 0; }
-};
-
-struct DecalCollectorBase
-{
-    bool          earlyOut;  // 00
-    DecalHitArray hits;      // 08
-
-    DecalCollectorBase() { earlyOut = false; }
+    T storage[kCount];  // 10
 };
 
-struct DecalCollector : DecalCollectorBase
+class hkpCdBody;
+
+// Is told about each pair of bodies that overlap.
+class hkpCdBodyPairCollector
 {
-    DecalCollector() {}
-    virtual ~DecalCollector();  // callee at 0x109f070
-    virtual void AddCdPoint();
+public:
+    virtual ~hkpCdBodyPairCollector() {}                                                     // 00
+    virtual void AddCdBodyPair(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB) = 0;  // 01
+    virtual void Reset() { earlyOut = false; }                                               // 02
+
+    bool earlyOut;  // 08
 };
+
+// Keeps all the pairs.
+class hkpAllCdBodyPairCollector : public hkpCdBodyPairCollector
+{
+public:
+    hkpAllCdBodyPairCollector() { hkpAllCdBodyPairCollector::Reset(); }
+    ~hkpAllCdBodyPairCollector() override;                                             // 00
+    void AddCdBodyPair(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB) override;  // 01, body at 0xb3b0d0
+
+    // Drops the pairs.
+    void Reset() override  // 02
+    {
+        hits._size = 0;
+        hkpCdBodyPairCollector::Reset();
+    }
+
+    hkInplaceArray<hkpRootCdBodyPair, 16> hits;  // 10
+};
+static_assert(offsetof(hkpAllCdBodyPairCollector, hits) == 0x10, "hkpAllCdBodyPairCollector::hits offset");
+static_assert(sizeof(hkpAllCdBodyPairCollector) == 0x220, "hkpAllCdBodyPairCollector size");
+
+// The pairs that the decals of a hit are placed on.
+class bhkFilteredCdBodyCollector : public hkpAllCdBodyPairCollector
+{
+public:
+    ~bhkFilteredCdBodyCollector() override;                                            // 00, callee at 0x109f070
+    void AddCdBodyPair(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB) override;  // 01, body at 0x109f090
+};
+
+// Scales a color channel of one byte to the range from 0 to 1.
+constexpr float kColorScale = 0.0039215689f;
 
 struct NiColor
 {
@@ -1298,21 +1196,15 @@ struct NiColor
 };
 static_assert(sizeof(NiColor) == 0xC, "NiColor size");
 
-extern NiPoint3      g_zeroPoint331c458;      // data at 0x331c458
 extern NiMatrix3     g_identityMatrix20ced98; // data at 0x20ced98
 extern std::uint32_t g_nullHandle219e55c;     // data at 0x219e55c
-
-struct DecalObjectHandle
-{
-    std::uint32_t handle;  // 00
-};
 
 struct DECAL_CREATION_DATA
 {
     NiPoint3              origin;          // 00
     NiPoint3              direction;       // 0C
     NiPoint3              surfaceNormal;   // 18
-    DecalObjectHandle     objRef;          // 24
+    ObjectRefHandle       objRef;          // 24
     NiPointer<NiAVObject> avObj;           // 28
     NiNode*               clone;           // 30
     BGSTextureSet*        texSet;          // 38
@@ -1427,84 +1319,40 @@ struct BGSImpactManager
 extern BGSImpactManager* g_impactManager31dfd70;  // data at 0x31dfd70
 
 bool IsMovableMotionType(const std::uint32_t& a_motionType);                          // callee at 0x105a590
-void NotifyPlayerObjectHit(Actor* a_player, std::uint32_t a_kind, TESObjectREFR* a_ref);  // callee at 0x756d20
 
-struct Setting
-{
-    void* vtable;  // 00
-    union
-    {
-        float f;
-        int   i;
-    } data;            // 08
-    const char* name;  // 10
-
-    float        GetFloat() const { return data.f; }
-    const float& GetFloatRef() const { return data.f; }
-};
-static_assert(sizeof(Setting) == 0x18, "Setting size");
-
-extern int     g_iObjectHitWeaponReach;               // data at 0x20a9b18
-extern float   g_fObjectHitTwoHandReach;              // data at 0x20a9b60
-extern float   g_fObjectHitOneHandReach;              // data at 0x20a9b30
-extern float   g_fObjectHitH2HReach;                  // data at 0x20a9b48
-extern Setting g_fWeaponClutterKnockMaxWeaponMass;    // data at 0x20a6668
-extern Setting g_fWeaponClutterKnockMult;             // data at 0x20a6650
-extern Setting g_fWeaponClutterKnockMinClutterMass;   // data at 0x20a6680
-extern Setting g_fWeaponClutterKnockBipedScale;       // data at 0x20a6698
-extern bool    g_bShowBlood20b6a18;                   // data at 0x20b6a18
+extern Setting g_iObjectHitWeaponReach;               // data at 0x20a9b10
+extern Setting g_fObjectHitOneHandReach;              // data at 0x20a9b28
+extern Setting g_fObjectHitH2HReach;                  // data at 0x20a9b40
+extern Setting g_fObjectHitTwoHandReach;              // data at 0x20a9b58
+extern Setting g_fWeaponClutterKnockMult;             // data at 0x20a6648
+extern Setting g_fWeaponClutterKnockMaxWeaponMass;    // data at 0x20a6660
+extern Setting g_fWeaponClutterKnockMinClutterMass;   // data at 0x20a6678
+extern Setting g_fWeaponClutterKnockBipedScale;       // data at 0x20a6690
+extern Setting g_disableHitEffectsOnActors20b6a10;    // data at 0x20b6a10
 extern float   g_frameTime3275608;                    // data at 0x3275608
 
-// Resolves the material ID of a physics world object at a given shape key.
-inline void GetHitMaterial(bhkWorldObject* a_worldObj, std::uint32_t a_shapeKey, std::uint32_t& a_outMaterial)
+// The engine's holder of a collidable's shape, or null.
+inline bhkShape* GetShapeHolder(const hkpCollidable* a_collidable)
 {
-    hkpWorldObject* havokObj = a_worldObj->referencedObject;
+    return a_collidable && a_collidable->shape ? a_collidable->shape->userData : nullptr;
+}
+
+// The material of one part of a body's shape, or of the whole shape if it has no parts. Leaves the output alone
+// without a shape.
+inline void GetHitMaterial(const bhkWorldObject* a_worldObj, std::uint32_t a_shapeKey, std::uint32_t& a_outMaterial)
+{
+    const hkpWorldObject* const havokObj = a_worldObj->referencedObject;
     if (havokObj) {
-        hkpCollidable* coll = &havokObj->collidable;
-        if (coll && coll->shape) {
-            bhkShape* shape = coll->shape->userData;
-            if (shape) {
-                a_outMaterial = shape->materialID;
-                if (a_shapeKey != 0xFFFFFFFFu) {
-                    shape = shape->GetChildShapeHolder();
-                    if (shape) {
-                        a_outMaterial = shape->GetMaterialID(a_shapeKey);
-                    }
+        // NOTE: original also tests the address of the collidable, which a body always has; the test is the helper's.
+        bhkShape* shape = GetShapeHolder(&havokObj->collidable);
+        if (shape) {
+            a_outMaterial = shape->materialID;
+            if (a_shapeKey != kInvalidShapeKey) {
+                shape = shape->GetChildShapeHolder();
+                if (shape) {
+                    a_outMaterial = shape->GetMaterialID(a_shapeKey);
                 }
             }
         }
     }
 }
-
-// Holds the active decal texture set pointer.
-struct TextureSetRef
-{
-    BGSTextureSet* ptr;  // 00
-
-    TextureSetRef() : ptr(nullptr) {}
-    explicit TextureSetRef(BGSTextureSet* a_ptr) : ptr(a_ptr) {}
-
-    TextureSetRef& operator=(BGSTextureSet* a_ptr)
-    {
-        if (ptr != a_ptr) {
-            ptr = a_ptr;
-        }
-        return *this;
-    }
-
-    operator BGSTextureSet*() const { return ptr; }
-};
-
-union CollisionFilterBits
-{
-    std::uint32_t raw;
-    struct
-    {
-        std::uint32_t layer : 7;
-        std::uint32_t flag : 1;
-        std::uint32_t part : 6;
-        std::uint32_t unk14 : 1;
-        std::uint32_t noCollide : 1;
-        std::uint32_t group : 16;
-    } fields;
-};
