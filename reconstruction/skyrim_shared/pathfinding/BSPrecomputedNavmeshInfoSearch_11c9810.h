@@ -4,12 +4,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1068
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
-// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue, AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_e_o2.cpp:1125
+// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
+// AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; the sibling template without its arguments
 // fCost, fHeuristic, NodeData, ParentLink, iKey, pParentAStarNode, ppPrevNode, pNextNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AllocateNode, RemoveNode, AddNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, fMaxFitness, Buckets, NUM_BUCKETS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AddStartNode, Reserve, GetAt, SetAt, SetAtImpl, Create, rHeap, rNodeData, CreateAStarNodeResult: GUESS(low); standin helper/enum names matching the sibling comments and template wrappers
-// BSPrecomputedNavmeshInfoSearch, savedGoalNode, currentNode: CRASHLOGGER_PDB(59818@2026.10.24)
+// AddStartNode: GUESS(low); matches the PDB comment name in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
+// Reserve, GetAt, SetAt, SetAtImpl, Create, rHeap, rNodeData, CreateAStarNodeResult: GUESS(low); standin helper/enum names matching the sibling template wrappers
+// savedGoalNode, currentNode: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshInfoSearch, BSPrecomputedNavmeshInfoSearch: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, only the AStarSearch base is modelled here
 // BSNavmeshInfo, BSPathingDoor: EXE_RTTI; the image names them as arguments of the search
 // DoorPointer_11c9810, pObject, CreateNodeHelper_11c9810, startNode, HashKey_11c9810, Entry_11c9810, key, value, next, capacity, freeCount, lastFree, sentinel, entries: GUESS(low)
 // firstPage, lastPageLink, lastPage, freePages, addPosition, headPosition, size, unk00, unk18, unk40, a_data, a_key, a_value, a_replaced, a_node, a_cost, a_heuristic, a_hash, a_helper: GUESS(low)
@@ -218,8 +222,10 @@ public:
             node = nullptr;
             break;
         default:
-            // NOTE: original keeps a separate default arm repeating the fallback (matching sibling
-            // AStarSearch::AddStartNode / AddNode switch structure; likely an assert stripped in release).
+            // NOTE: original keeps a separate defensive default arm repeating the null fallback,
+            // matching the merged NavMeshSearchFitSphere_4eaa20.h AddNode switch and the cited
+            // Fallout: New Vegas (astarsearch.h:129, pathsmootherpov.cpp:3826) and Fallout 4
+            // (f4blk_140770000_e_o2.cpp:1125) AStarSearch switch forms.
             node = nullptr;
             break;
         }
@@ -240,7 +246,12 @@ static_assert(offsetof(AStarSearch, AStarNodeMap) == 0x48, "AStarSearch::AStarNo
 static_assert(offsetof(AStarSearch, SearchQueue) == 0x70, "AStarSearch::SearchQueue offset");
 static_assert(offsetof(AStarSearch, startNode) == 0x128, "AStarSearch::startNode offset");
 
-// Concrete precomputed navmesh info search instantiating AStarSearch.
-class BSPrecomputedNavmeshInfoSearch : public AStarSearch
+// Partial stand-in view of the intermediate search base (full layout is 0x238 bytes).
+class BSNavmeshInfoSearch : public AStarSearch
+{
+};
+
+// Partial stand-in view of the concrete precomputed navmesh info search (full layout is 0x238 bytes).
+class BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch
 {
 };
