@@ -101,7 +101,7 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         ForEachArbiter(GetIndex, ActivateArbiter, startedArbiters);
         ForEachAgent(GetIndex, ActivateAgent, startedAgents);
     } else {
-        // The names on both sides are put together but not used here; presumably a warning was left out of this build.
+        // NOTE: original quirk: the names on both sides are written to two local buffers that nothing reads.
         char controllerNames[0x104];
         GetNames(controllerNames);
         char descriptionNames[0x104];
