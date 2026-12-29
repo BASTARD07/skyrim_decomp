@@ -2,7 +2,7 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSReferenceEffect: EXE_RTTI
+// BGSReferenceEffect: EXE_RTTI STANDIN; declared on the form class that names the steps of a loader; skyrim_shared/tempeffects/BGSReferenceEffect.h has the same class on another form class, without its loader
 // BGSReferenceEffect::Load, BGSReferenceEffect::Data, data, artObject, effectShader, flags, BGSArtObject, TESEffectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mod: GUESS(low)
 // GetChunkSize, GetCurrentSubRecordType, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, TESForm, ChunkReader, Read, ReadForm: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESForm_262b20.h and unmapped/support/ChunkReader.h, labelled there

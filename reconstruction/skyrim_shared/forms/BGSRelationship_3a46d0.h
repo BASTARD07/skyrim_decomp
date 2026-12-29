@@ -2,7 +2,7 @@
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSRelationship: EXE_RTTI
+// BGSRelationship: EXE_RTTI STANDIN; declared on the form class that names the steps of a loader; skyrim_shared/perks/BGSRelationship.h has the same class on another form class, without its loader
 // BGSRelationship::Load, BGSRelationship::npc1, BGSRelationship::npc2, BGSRelationship::assocType, TESNPC, BGSAssociationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RelationshipRecord, SwapBytes, ReadRecord, levelAndFlags, a_record, a_file, a_mod: GUESS(low)
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, TESForm, FormIDStorage: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/FormIDStorage.h, labelled there

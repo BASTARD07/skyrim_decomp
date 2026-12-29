@@ -44,7 +44,7 @@ bool BGSRelationship::Load(TESFile* a_mod)
             break;
         case kDATA:
         {
-            // BUG: the record is not set before the read; a chunk shorter than it leaves those numbers to chance.
+            // BUG: original gives this record no values before it reads, so a subrecord that is too short leaves some undefined.
             RelationshipRecord record;
             ReadRecord(a_mod, record);
             FormIDStorage::Store(npc1, record.npc1);

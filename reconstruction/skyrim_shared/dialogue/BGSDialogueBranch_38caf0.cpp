@@ -19,10 +19,6 @@ constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 // Reads the dialogue branch subrecords: editor ID, scripts, bounds, flags, type, first topic and quest.
 bool BGSDialogueBranch::Load(TESFile* a_mod)
 {
-    std::uint32_t branchType;
-    std::uint32_t topicID;
-    std::uint32_t questID;
-
     PrepareLoad(*a_mod);
     SetInitialized(false);
 
@@ -47,22 +43,28 @@ bool BGSDialogueBranch::Load(TESFile* a_mod)
             ReadNumber(a_mod, flags);
             break;
         case kTNAM:
-            branchType = 0;
+        {
+            std::uint32_t branchType = 0;
             ReadNumber(a_mod, branchType);
             type = branchType;
             break;
+        }
         case kSNAM:
-            topicID = 0;
+        {
+            std::uint32_t topicID = 0;
             ReadNumber(a_mod, topicID);
             // The number of the form waits in the place of the pointer until the forms are linked.
             FormIDStorage::Store(startingTopic, topicID);
             break;
+        }
         case kQNAM:
-            questID = 0;
+        {
+            std::uint32_t questID = 0;
             ReadNumber(a_mod, questID);
             AddFormCompileIndex(questID, GetFile(-1));
             FormIDStorage::Store(quest, questID);
             break;
+        }
         }
         if (!a_mod->SeekNextSubrecord()) {
             break;
