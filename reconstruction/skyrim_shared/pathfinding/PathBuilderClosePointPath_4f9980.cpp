@@ -42,6 +42,7 @@ bool PathBuilderClosePointPath::Build(const BSTSmartPointer<PathingRequestCloseP
                     a_request->SetGoalLocation(location);
                 }
 
+                // A path that ends where it starts, as the merged builders for standing requests make it: its first and its last node are the same place.
                 const BSPathingLocation& start = a_request->start.location;
                 a_solution->Function4f3a10(start);
                 a_solution->Function4f3a10(start);

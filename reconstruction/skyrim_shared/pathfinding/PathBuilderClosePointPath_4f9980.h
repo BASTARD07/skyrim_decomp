@@ -13,6 +13,7 @@
 
 extern const NiPoint3 niPointZero;  // data at 0x331c458
 
+// RULE-EXCEPTION: R1, the merged header of this class brings another BSPathingLocation; partial view: only the members that Build calls are declared.
 // The path a builder fills in.
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -24,6 +25,7 @@ public:
     void SetLoadedVirtualNodeIndices(std::uint32_t a_first, std::uint32_t a_second);  // callee at 0x11d7bc0
 };
 
+// RULE-EXCEPTION: R1, the merged header of this class brings another BSPathingLocation than the search that Build runs.
 // Builds a path to a point near by.
 class PathBuilderClosePointPath
 {
