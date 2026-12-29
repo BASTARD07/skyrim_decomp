@@ -151,6 +151,12 @@ public:
         return index;
     }
 
+    // Appends a copy of a_item without looking at the index.
+    void PushBack(T a_item)
+    {
+        const std::uint32_t index = BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->_capacity, sizeof(T));
+        ConstructItems(index, 1, a_item);
+    }
     // Makes room for a number of elements; false without memory.
     bool Reserve(std::uint32_t a_newCapacity)
     {

@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/MemoryManager.h"
 
 class TESFile;
 class TESForm;
@@ -70,6 +71,8 @@ static_assert(sizeof(GenericFillData) == 0x18, "GenericFillData size");
 class BGSRefAlias : public BGSBaseAlias
 {
 public:
+    // Aliases live on the game heap, whose singleton is initialised on first use.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     BGSRefAlias();                                                                           // compared: 0x39ef00
     BGSRefAlias(TESQuest* a_quest, std::uint32_t a_aliasID);                                 // compared: 0x39ef90
     BGSRefAlias(TESQuest* a_quest, std::uint32_t a_aliasID, const BSFixedString& a_name);  // compared: 0x39f040
