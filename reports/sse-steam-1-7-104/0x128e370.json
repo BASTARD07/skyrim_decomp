@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "927b191953ffd7894c444d80372cee85aa090391c01c08d368e47a4668b06806",
+        "object_sha256": "3dba7c70f6d6324f5498ac0512b0ceb5eb6180605e4bea5c5790af3df2299ebf",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/leaves/RecordUpdates.h",
@@ -38,8 +38,10 @@
           "reconstruction/unmapped/buffers/InlineText1379400.h",
           "reconstruction/unmapped/buffers/InlineTextShared.h",
           "reconstruction/unmapped/support/Allocator3356368.h",
+          "reconstruction/unmapped/support/FixedBuffer128d8e0.h",
           "reconstruction/unmapped/support/FreeFunction_128bf80.h",
           "reconstruction/unmapped/support/FreeFunction_128c380.h",
+          "reconstruction/unmapped/support/FreeFunction_128d700.h",
           "reconstruction/unmapped/support/FreeFunction_128e370.cpp",
           "reconstruction/unmapped/support/FreeFunction_128e370.h",
           "reconstruction/unmapped/support/Obj12586a0.h",
@@ -52,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dd30c0fe07e4e2ccc49c242d9de8e70aee041cf3",
+    "base_sha": "60149ddf6f0af92c81068c380516ab778aaae813",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +65,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f82c9514a61edd936ff782f0d810f4177f200585",
+    "head_sha": "da183cd0fc3db857c242e55240f1da5eb322b155",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +78,10 @@
     "recipe_sha256": "eab08fc18ea90dcb0ff39d47c110a4f58d94f4c51773b3e2be74c9b712696827",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52469661133,
+    "run_id": 52533001219,
     "rva": "0x128e370",
     "schema": 2,
-    "source_sha256": "fbab8ea585b80b77177019e77d1d02bebbceec8b24d24383e96deb9053f28856",
+    "source_sha256": "772b2410ee713285ed7a19adc4008d7965aa754b31a09cda4dcb7c5d05dabd59",
     "status": "pass",
     "symbols": [
       "?Function128e370@@YAXHHPEBD_K0PEAD@Z"
@@ -114,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "689b0e7810cbdf0410b2707b39c0808899db233c0e5fbd9b18b19000e7e7d451",
           "code_sections": 2,
-          "object_sha256": "927b191953ffd7894c444d80372cee85aa090391c01c08d368e47a4668b06806"
+          "object_sha256": "3dba7c70f6d6324f5498ac0512b0ceb5eb6180605e4bea5c5790af3df2299ebf"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -203,9 +205,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_128e370.cpp",
-          "source_revision": "fbab8ea585b80b77177019e77d1d02bebbceec8b24d24383e96deb9053f28856"
+          "source_revision": "772b2410ee713285ed7a19adc4008d7965aa754b31a09cda4dcb7c5d05dabd59"
         },
-        "symbol_map_sha256": "609d3430fa708dc100d03c893d50346a5944d2a5271919551b96b2d3b95aa808",
+        "symbol_map_sha256": "aa5e14716fcf0e2a951944bdab6dd30fe2ffbe8dedc9be3927beebeb8bb6bd3f",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -216,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_128e370.cpp",
-    "digest": "fbab8ea585b80b77177019e77d1d02bebbceec8b24d24383e96deb9053f28856",
+    "digest": "772b2410ee713285ed7a19adc4008d7965aa754b31a09cda4dcb7c5d05dabd59",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/leaves/RecordUpdates.h",
@@ -227,8 +229,10 @@
       "reconstruction/unmapped/buffers/InlineText1379400.h",
       "reconstruction/unmapped/buffers/InlineTextShared.h",
       "reconstruction/unmapped/support/Allocator3356368.h",
+      "reconstruction/unmapped/support/FixedBuffer128d8e0.h",
       "reconstruction/unmapped/support/FreeFunction_128bf80.h",
       "reconstruction/unmapped/support/FreeFunction_128c380.h",
+      "reconstruction/unmapped/support/FreeFunction_128d700.h",
       "reconstruction/unmapped/support/FreeFunction_128e370.cpp",
       "reconstruction/unmapped/support/FreeFunction_128e370.h",
       "reconstruction/unmapped/support/Obj12586a0.h",
@@ -240,8 +244,8 @@
   },
   "submitter": "whocares66-dev",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/609d3430fa708dc100d03c893d50346a5944d2a5271919551b96b2d3b95aa808.json",
-    "sha256": "609d3430fa708dc100d03c893d50346a5944d2a5271919551b96b2d3b95aa808"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/aa5e14716fcf0e2a951944bdab6dd30fe2ffbe8dedc9be3927beebeb8bb6bd3f.json",
+    "sha256": "aa5e14716fcf0e2a951944bdab6dd30fe2ffbe8dedc9be3927beebeb8bb6bd3f"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
