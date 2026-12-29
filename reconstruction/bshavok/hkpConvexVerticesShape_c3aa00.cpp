@@ -11,7 +11,7 @@
 
 namespace
 {
-// Havok writes vectors through their address.
+// Writes a vector through its address. guess: Havok has a helper like this.
 inline void Store(hkVector4& a_vector, __m128 a_value)
 {
     _mm_store_ps(a_vector.quad.m128_f32, a_value);  // all four numbers

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations, also through the included shared header; the sibling sources named below only for a resemblance, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// DoorTeleportData, TESFile, TESFile::GetCurrentSubRecordType, TESFile::ReadData, isBigEndian, NiPoint3, linkedDoor, position, rotation, flags, a_buffer, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, declared again because the merged headers of the first class only have its first member
+// DoorTeleportData, TESFile, TESFile::GetCurrentSubRecordType, TESFile::ReadData, isBigEndian, NiPoint3, linkedDoor, position, rotation, flags, a_buffer, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, declared again because the merged skyrim_shared/extradata/ExtraDataList_15fa30.h holds the position and the rotation as arrays of numbers
 // Load, kTeleportRecord, a_file, loaded, a_rhs: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)

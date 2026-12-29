@@ -1,12 +1,14 @@
 // Source exposure: mixed (the pinned image listing; community declarations and the sources named in the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkAabbUtil, CalcAabb, columns, g_absoluteMask17f3db0, g_half19ba490, g_signBits1864da0, a_transform, a_box, a_extraRadius, a_out: GUESS(low)
-// hkTransform, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
+// hkAabbUtil, CalcAabb, g_absoluteMask17f3db0, g_half19ba490, g_signBits1864da0, a_transform, a_box, a_extraRadius, a_out: GUESS(low)
+// hkTransform, rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
 // hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the merged one holds vectors with constructors, which change the code
+// hkRotation: from bshavok/hkRotation_aaaff0.h, labelled there
 // hkVector4: from bshavok/hkVector4_1081450.h, labelled there
 #pragma once
 
+#include "bshavok/hkRotation_aaaff0.h"
 #include "bshavok/hkVector4_1081450.h"
 
 // A box between two corners.
@@ -27,8 +29,8 @@ extern const hkVector4 g_signBits1864da0;
 
 struct hkTransform
 {
-    hkVector4 columns[3];   // 00
-    hkVector4 translation;  // 30
+    hkRotation rotation;     // 00
+    hkVector4  translation;  // 30
 };
 static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
 

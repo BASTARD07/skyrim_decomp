@@ -11,7 +11,7 @@
 
 namespace
 {
-// Havok reads and writes vectors through their address.
+// Reads and writes of a vector through its address. guess: Havok has helpers like these.
 inline __m128 Load(const hkVector4& a_vector)
 {
     return _mm_load_ps(a_vector.quad.m128_f32);  // all four numbers

@@ -54,9 +54,9 @@ void hkAabbUtil::CalcAabb(const hkTransform& a_transform, const hkAabb& a_box, c
     hkVector4 x;
     hkVector4 y;
     hkVector4 z;
-    SetScaled(x, Broadcast<0>(halfExtents), a_transform.columns[0]);
-    SetScaled(y, Broadcast<1>(halfExtents), a_transform.columns[1]);
-    SetScaled(z, Broadcast<2>(halfExtents), a_transform.columns[2]);
+    SetScaled(x, Broadcast<0>(halfExtents), a_transform.rotation.col0);
+    SetScaled(y, Broadcast<1>(halfExtents), a_transform.rotation.col1);
+    SetScaled(z, Broadcast<2>(halfExtents), a_transform.rotation.col2);
     x.quad = _mm_and_ps(x.quad, g_absoluteMask17f3db0);  // drops the sign bits
     y.quad = _mm_and_ps(y.quad, g_absoluteMask17f3db0);  // drops the sign bits
     z.quad = _mm_and_ps(z.quad, g_absoluteMask17f3db0);  // drops the sign bits
@@ -69,9 +69,9 @@ void hkAabbUtil::CalcAabb(const hkTransform& a_transform, const hkAabb& a_box, c
     hkVector4 centerX;
     hkVector4 centerY;
     hkVector4 centerZ;
-    SetScaled(centerX, Broadcast<0>(center), a_transform.columns[0]);
-    SetScaled(centerY, Broadcast<1>(center), a_transform.columns[1]);
-    SetScaled(centerZ, Broadcast<2>(center), a_transform.columns[2]);
+    SetScaled(centerX, Broadcast<0>(center), a_transform.rotation.col0);
+    SetScaled(centerY, Broadcast<1>(center), a_transform.rotation.col1);
+    SetScaled(centerZ, Broadcast<2>(center), a_transform.rotation.col2);
     hkVector4 middle;
     SetAdd(centerX, centerX, centerY);
     SetAdd(centerZ, centerZ, a_transform.translation);

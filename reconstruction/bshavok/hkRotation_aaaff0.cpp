@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
 // 0xaaaff0 hkRotation::SetInverseMul
-// CI hash: 0xaaaff0 ?SetInverseMul@hkRotation@@QEAAXAEBU1@0@Z
+// CI hash: 0xaaaff0 ?SetInverseMul@hkRotation@@QEAAXAEBV1@0@Z
 // Adapted bodies: none
 #include "hkRotation_aaaff0.h"
 
@@ -17,12 +17,12 @@ inline void SetMul(hkVector4& a_out, const hkVector4& a_left, const hkVector4& a
 // The three dot products of the columns with a vector. The inverse of a rotation is its transpose.
 inline void SetRotatedInverse(hkVector4& a_out, const hkRotation& a_rotation, const hkVector4& a_vector)
 {
-    hkVector4 x = a_rotation.columns[0];
+    hkVector4 x = a_rotation.col0;
     hkVector4 y;
     hkVector4 z;
     SetMul(x, x, a_vector);
-    SetMul(y, a_vector, a_rotation.columns[1]);
-    SetMul(z, a_vector, a_rotation.columns[2]);
+    SetMul(y, a_vector, a_rotation.col1);
+    SetMul(z, a_vector, a_rotation.col2);
 
     // Turn the rows into columns, so that the products of one column can be added.
     const __m128 low = _mm_unpacklo_ps(x.quad, y.quad);
@@ -36,7 +36,7 @@ inline void SetRotatedInverse(hkVector4& a_out, const hkRotation& a_rotation, co
 
 void hkRotation::SetInverseMul(const hkRotation& a_left, const hkRotation& a_right)
 {
-    SetRotatedInverse(columns[0], a_left, a_right.columns[0]);
-    SetRotatedInverse(columns[1], a_left, a_right.columns[1]);
-    SetRotatedInverse(columns[2], a_left, a_right.columns[2]);
+    SetRotatedInverse(col0, a_left, a_right.col0);
+    SetRotatedInverse(col1, a_left, a_right.col1);
+    SetRotatedInverse(col2, a_left, a_right.col2);
 }

@@ -10,7 +10,7 @@
 // Moves past the end of a comment: two dashes and a closing bracket.
 void MarkupReader_e469f0::SkipComment()
 {
-    // How many characters of the end stand before the current place; three when it is complete.
+    // How much of the end has been found so far; three when it is complete.
     constexpr int kCommentEnd = 3;
 
     int matched = 0;
@@ -18,8 +18,11 @@ void MarkupReader_e469f0::SkipComment()
         ++chars;
         if (chars.character == '-') {
             // More dashes than two may stand before the bracket.
-            matched = matched >= 2 ? matched : matched + 1;
+            if (matched < 2) {
+                ++matched;
+            }
         } else if (chars.character == '>') {
+            // NOTE: a bracket after a single dash does not start the count again.
             matched = matched != 2 ? matched : kCommentEnd;
         } else {
             matched = 0;

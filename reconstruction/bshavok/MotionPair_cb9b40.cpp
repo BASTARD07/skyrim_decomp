@@ -14,9 +14,9 @@ inline void SetRotated(hkVector4& a_out, const Matrix3_cb9b40& a_matrix, const h
 {
     const __m128 vector = a_vector.quad;
     // Each column times one number of the vector.
-    const __m128 first = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(0, 0, 0, 0)), a_matrix.columns[0].quad);
-    const __m128 second = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(1, 1, 1, 1)), a_matrix.columns[1].quad);  // times the second number
-    const __m128 third = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(2, 2, 2, 2)), a_matrix.columns[2].quad);   // times the third number
+    const __m128 first = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(0, 0, 0, 0)), a_matrix.col0.quad);
+    const __m128 second = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(1, 1, 1, 1)), a_matrix.col1.quad);  // times the second number
+    const __m128 third = _mm_mul_ps(_mm_shuffle_ps(vector, vector, _MM_SHUFFLE(2, 2, 2, 2)), a_matrix.col2.quad);   // times the third number
     a_out.quad = _mm_add_ps(_mm_add_ps(first, second), third);  // the sum of the three
 }
 }
