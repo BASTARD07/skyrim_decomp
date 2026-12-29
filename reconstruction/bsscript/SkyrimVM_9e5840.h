@@ -1,10 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names; bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSStorage.h, bsscript/HandlePolicy.h and bsscript/SaveFileHandleReaderWriter_9bab70.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
-// AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h; HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
-// SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
+// BSSpinLock, BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bscore/BSSpinLockGuard_14b8dd0.h and bscore/BSStorage.h, labelled there
+// HandlePolicy, EmptyHandle, PersistHandle, VMHandle, SkyrimScript, SaveFileHandleReaderWriter, ReadHandle: from bsscript/HandlePolicy.h, bsscript/IObjectHandlePolicy.h, bsscript/SaveFileHandleReaderWriter_9bab70.h and bsscript/IHandleReaderWriter.h, labelled there
 // SkyrimVM, SkyrimVM::impl, SkyrimVM::logger, SkyrimVM::objectBindPolicy, SkyrimVM::handlePolicy, SkyrimVM::saveLoadInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::renderSafeQueueLock, SkyrimVM::renderSafeQueueToReadFrom, SkyrimVM::renderSafeQueueToWriteTo, SkyrimVM::postRenderQueueLock, SkyrimVM::postRenderQueueToReadFrom, SkyrimVM::postRenderQueueToWriteTo, SkyrimVM::registeredSleepEventsLock, SkyrimVM::registeredSleepEvents, SkyrimVM::registeredStatsEventsLock, SkyrimVM::registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleSet::AddElement, SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(tesv-2013-map)
@@ -16,7 +15,6 @@
 
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 #include "bscore/BSStorage.h"
 #include "bsscript/HandlePolicy.h"

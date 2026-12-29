@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names; bscore/BSStorage.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the release of the list follows the community code named below.
 // Adapted bodies: CallbackList::Unlock is similar to BSSpinLock::Unlock in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSStorage.h, labelled there
 // BSContainer, ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
-// StackCallbackArchive, SaveCallbacks, StackCallback, Slot01, Slot02, Slot03, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head, acquired, node, SaveCallbacksFunctor, storage, success, count, kStop, kContinue, Functor, a_functor, a_storage, a_callback, a_callbacks, unknown00, unknown0C: GUESS(low)
+// StackCallbackArchive, SaveCallbacks, StackCallback, Slot01, Slot02, Slot03, Save, CallbackNode, CallbackList, TryLock, Lock, locked, callback, next, head, acquired, node, SaveCallbacksFunctor, storage, success, count, kStop, kContinue, Functor, a_functor, a_storage, a_callback, a_callbacks, unknown00, unknown0C: GUESS(low)
+// CallbackList::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>

@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; similar sibling bodies named below; bscore/BSStorage.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141450000_a_f4.cpp:111 resembles CallbackPtr::~CallbackPtr (CC0-1.0); nothing was adapted from it
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bscore/BSStorage.h, labelled there
 // StackCallbackArchive, LoadCallbacks, LoadCallback, StackCallback, refCount, CallbackPtr, callback, released, CallbackReceiver, Add, a_storage, a_version, a_receiver, a_callback: GUESS(low)
 #pragma once
 

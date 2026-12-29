@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names; bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
@@ -6,7 +6,10 @@
 // 0x9e5840 SkyrimVM::LoadSavedState
 // CI hash: 0x9e5840 ?LoadSavedState@SkyrimVM@@QEAA_NAEAVBSStorage@@PEA_N@Z
 // kSaveVersion, kInvalidVersion, kStatsVersion, kInventoryFilterVersion, kScriptMemoryContext, handles, hasScriptState, invalidSave, ok, version, context, message, guard, count, handle, i: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "SkyrimVM_9e5840.h"
+
+#include "bscore/AutoMemContext.h"
 
 namespace
 {

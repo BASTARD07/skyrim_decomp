@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations; names from the 2013 linker map; sibling symbol-file names; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; community declarations; names from the 2013 linker map; sibling symbol-file names; similar sibling bodies named below; bscore/BSStorage.h and bsscript/SkyrimVMGlobals.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_5_f4_mbstarrayheap-bstarray.cpp:179 resembles ConstIterator::operator++ (CC0-1.0); nothing was adapted from it
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSStorage.h, labelled there
 // g_waitOffsetWarning: from bsscript/SkyrimVMGlobals.h, labelled there
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End: SYMBOLS(tesv-2013-map)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there; bscore/AutoMemContext.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
@@ -6,7 +6,10 @@
 // 0x9e4760 SkyrimVM::SaveGame
 // CI hash: 0x9e4760 ?SaveGame@SkyrimVM@@QEAA_NPEAVBSStorage@@_N@Z
 // kSaveVersion, kScriptMemoryContext, savedVM, context, guard, state: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "SkyrimVM_9e4760.h"
+
+#include "bscore/AutoMemContext.h"
 
 namespace
 {

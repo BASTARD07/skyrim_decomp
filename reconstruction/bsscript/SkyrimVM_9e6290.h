@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; through the included header, the other sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; bsscript/SkyrimVM_9e5840.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the MIT line is for declarations of CommonLibSSE-NG in the included headers.
 // Adapted bodies: none.
-// SkyrimVM, LoadPersistentScriptNames, RestorePersistentScript, persistentNamesLock, BSSpinLock, BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
+// LoadPersistentScriptNames, RestorePersistentScript, persistentNamesLock: from bsscript/SkyrimVM_9e5840.h, labelled there
+// BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue: from bscore/BSSpinLockGuard_14b8dd0.h and bscore/BSStorage.h, labelled there
+// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment: GUESS(low)
 #pragma once
 
@@ -32,7 +34,7 @@ public:
     // Gives the name back.
     ~RetainedScriptName() { Release(); }
 
-    // noexcept: the destructor calls it.
+    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
     void Release() noexcept;
 
     RetainedScriptName& operator=(const RetainedScriptName& a_other);

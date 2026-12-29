@@ -1,7 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the 2013 linker map; through the included header, the other sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the 2013 linker map; bsscript/SkyrimVM_9e82e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// SkyrimVM, InventoryEventFilter, Load, items, lists, FormIDSet, Insert, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bsscript/SkyrimVM_9e82e0.h and the headers it includes, labelled there
+// Load, items, lists, Insert: from bsscript/SkyrimVM_9e82e0.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bscore/BSStorage.h, labelled there
+// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
+// InventoryEventFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimScript: SYMBOLS(tesv-2013-map)
 // ReadFormIDFromSave, a_storage, a_formID: GUESS(low)
 #pragma once

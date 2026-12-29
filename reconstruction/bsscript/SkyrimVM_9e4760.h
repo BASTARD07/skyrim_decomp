@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; similar sibling bodies named below; bscore/BSSpinLockGuard_14b8dd0.h, bscore/BSStorage.h and bsscript/SaveFileHandleReaderWriter_9bab70.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
@@ -7,9 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_f_o2.cpp:823 resembles SetForEachShimFunctor::operator() (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1412f9220.cpp:290 resembles BSTSetBase::QSize (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140202360.cpp:190 resembles BSTSetBase::ForEach (CC0-1.0); nothing was adapted from it
-// AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h; SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
-// BSScript, IHandleReaderWriter: from bsscript/IHandleReaderWriter.h, labelled there
+// BSSpinLock, BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSSpinLockGuard_14b8dd0.h and bscore/BSStorage.h, labelled there
+// VMHandle, SkyrimScript, SaveFileHandleReaderWriter: from bsscript/IObjectHandlePolicy.h and bsscript/SaveFileHandleReaderWriter_9bab70.h, labelled there
 // SkyrimVM, SkyrimVM::logger, SkyrimVM::saveLoadInterface, SkyrimVM::impl, SkyrimVM::queuedWaitEventLock, SkyrimVM::queuedWaitCalls, SkyrimVM::queuedWaitMenuModeCalls, SkyrimVM::queuedWaitGameCalls, SkyrimVM::queuedLOSEventCheckLock, SkyrimVM::queuedLOSEventChecks, SkyrimVM::queuedOnUpdateEventLock, SkyrimVM::queuedOnUpdateEvents, SkyrimVM::queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // IVirtualMachine, UpdateDataEvent, SkyrimVM::registeredSleepEventsLock, SkyrimVM::registeredSleepEvents, SkyrimVM::renderSafeQueueLock, SkyrimVM::renderSafeQueueToReadFrom, SkyrimVM::renderSafeQueueToWriteTo, SkyrimVM::postRenderQueueLock, SkyrimVM::postRenderQueueToReadFrom, SkyrimVM::postRenderQueueToWriteTo, SkyrimVM::userLogMapLock, SkyrimVM::userLogMap, SkyrimVM::InventoryEventFilterMapLock, SkyrimVM::InventoryEventFilterMap, SkyrimVM::registeredStatsEventsLock, SkyrimVM::registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSetBase, BSTScatterTableBase, GetOccupied, ForEach, SetForEachShimFunctor, ForEachImpl, BeginImpl, EndImpl, QKey, QValue, QSize, QSizeImpl, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
@@ -21,7 +20,6 @@
 
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 #include "bscore/BSStorage.h"
 #include "bsscript/SaveFileHandleReaderWriter_9bab70.h"
@@ -299,9 +297,12 @@ public:
 
 private:
     bool SaveDeferredQueue(BSStorage* a_storage, DeferredQueue* a_queue);  // callee at 0x9e7bb0
-    std::uint32_t GetCurrentVMTime();
-    std::uint32_t GetCurrentVMMenuModeTime();
-    std::uint32_t GetCurrentVMGameTime();
+    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    std::uint32_t GetCurrentVMTime() noexcept;
+    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    std::uint32_t GetCurrentVMMenuModeTime() noexcept;
+    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    std::uint32_t GetCurrentVMGameTime() noexcept;
 
     std::uint8_t unk000[0x210];                  // 000
     IVirtualMachine* impl;                       // 210

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; similar sibling bodies named below).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141450000_a_f4.cpp:111 resembles CallbackPtr::~CallbackPtr (CC0-1.0); nothing was adapted from it

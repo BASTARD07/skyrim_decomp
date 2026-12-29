@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling symbol-file names; through the included header, the other sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling symbol-file names; bscore/BSFixedString.h, bscore/MemoryManager.h and bsscript/SkyrimVM_9e5840.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
-// BSFixedString, BSFixedString::value: from bscore/BSFixedString.h; MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// SkyrimVM, LoadUpdate, impl, handlePolicy, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue, SkyrimScript, HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString, SaveFileHandleReaderWriter, ReadHandle, VMHandle: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
+// LoadUpdate: from bsscript/SkyrimVM_9e5840.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue, BSFixedString, BSFixedString::value, MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: from bscore/BSStorage.h, bscore/BSFixedString.h and bscore/MemoryManager.h, labelled there
+// EmptyHandle, PersistHandle, ConvertHandleToString, VMHandle, SkyrimScript, SaveFileHandleReaderWriter, ReadHandle: from bsscript/IObjectHandlePolicy.h, bsscript/SaveFileHandleReaderWriter_9bab70.h and bsscript/IHandleReaderWriter.h, labelled there
+// SkyrimVM, SkyrimVM::impl, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateDataEvent, updateType, timeToSendEvent, updateTime, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveUp, Push, Add, AddUninitialized: SYMBOLS(tesv-2013-map)
 // FormatDiagnostic, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, Allocate, Reallocate, Deallocate, ArrayLength, Append, RegistrationPtr, RegistrationArray, ScriptVM, Slot01, Slot02, Post, g_updateLimitWarning, g_updateUnderflowWarning, handle, array, count, ptr, entries, capacity, length, allocator, index, data, added, UpdateDataEvent::operator new: GUESS(low)
@@ -17,8 +19,8 @@
 #include <new>
 
 #include "bscore/BSFixedString.h"
-#include "SkyrimVM_9e5840.h"
 #include "bscore/MemoryManager.h"
+#include "SkyrimVM_9e5840.h"
 
 int FormatDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);
 
