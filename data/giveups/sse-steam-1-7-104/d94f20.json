@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd94f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Point construction, position reference, accessor by value, local coordinates and a bounded permutation run."
+      ],
+      "still_differs": "The two mouse coordinates are loaded in a different order.",
+      "suspected_cause": "The original point access expression or temporary lifetime may differ.",
+      "best_similarity": 95.89,
+      "similarity_basis": "210 of 219 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
