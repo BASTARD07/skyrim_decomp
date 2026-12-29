@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceEffect, ImageSpaceShaderParam, ImageSpaceManager, BSImagespaceShader, operator new: from the included headers, labelled there
 // ImageSpaceEffectDepthOfField, kBlur7, kDepthOfFieldShader, kDepthOfFieldFogged, kDepthOfFieldMaskedFogged, kHDRDownSample4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function1554480, Function1554550, g_dofParams20d7410, a_pass, a_first0, a_first1, a_first2, a_first3, a_first4, a_second0, a_second1, a_second2, a_second3, a_second4: GUESS(low)
+// kDepthOfFieldPassCount, kPass1, kPass2, kPass3, kPass4, kTexture3, kTexture4, kTexture5, kTexture6, kDepthOfFieldConstant, kFlagSet, Function1554480, Function1554550, g_dofParams20d7410, a_pass, a_first0, a_first1, a_first2, a_first3, a_first4, a_second0, a_second1, a_second2, a_second3, a_second4: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -19,6 +19,20 @@ constexpr std::uint32_t kDepthOfFieldShader = 45;
 constexpr std::uint32_t kDepthOfFieldFogged = 46;
 constexpr std::uint32_t kDepthOfFieldMaskedFogged = 47;
 constexpr std::uint32_t kHDRDownSample4 = 58;
+
+// The passes, the texture slots that are not named in the included header, the first pixel constant of the shader
+// parameters that is set here, and the one texture flag that is set.
+constexpr std::uint32_t kDepthOfFieldPassCount = 5;
+constexpr std::uint32_t kPass1 = 1;
+constexpr std::uint32_t kPass2 = 2;
+constexpr std::uint32_t kPass3 = 3;
+constexpr std::uint32_t kPass4 = 4;
+constexpr std::uint32_t kTexture3 = 3;
+constexpr std::uint32_t kTexture4 = 4;
+constexpr std::uint32_t kTexture5 = 5;
+constexpr std::uint32_t kTexture6 = 6;
+constexpr std::int32_t kDepthOfFieldConstant = 2;
+constexpr std::uint32_t kFlagSet = 1;
 
 // The depth of field effect of the image space: five passes.
 class ImageSpaceEffectDepthOfField : public ImageSpaceEffect

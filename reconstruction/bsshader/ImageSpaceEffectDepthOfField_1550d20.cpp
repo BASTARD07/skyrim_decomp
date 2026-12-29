@@ -10,39 +10,42 @@
 // and the last three blend it with the sharp picture: plain, fogged and masked fogged.
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam*)
 {
-    Function1553df0(5);
+    Function1553df0(kDepthOfFieldPassCount);
 
     ImageSpaceShaderParam* param = new ImageSpaceShaderParam();
     param->Function152b1e0();
     BSImagespaceShader* shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kHDRDownSample4));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    param->Function152b1b0(2, g_dofParams20d7410, sizeof(g_dofParams20d7410));
-    Function1554150(0, shader, param, 2);
-    effectParams.SetAt(0, param);
-    Function1554270(0, 1, 1);
+    param->Function152b1b0(kDepthOfFieldConstant, g_dofParams20d7410, sizeof(g_dofParams20d7410));
+    Function1554150(kFirstPass, shader, param, kSecondTexture);
+    effectParams.SetAt(kFirstPass, param);
+    Function1554270(kFirstPass, kInputTexture, kFlagSet);
 
-    effectParams.SetAt(1, nullptr);
-    Function1554310(1, 2, 3, 0, 0);
-    Function1554150(1, a_manager->effects.GetAt(kBlur7), nullptr, 2);
+    effectParams.SetAt(kPass1, nullptr);
+    Function1554310(kPass1, kSecondTexture, kTexture3, kNoFlags, kNoFlags);
+    Function1554150(kPass1, a_manager->effects.GetAt(kBlur7), nullptr, kSecondTexture);
 
     param = new ImageSpaceShaderParam();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kDepthOfFieldShader));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    effectParams.SetAt(2, param);
-    Function1554480(2, 1, 2, 4, 5, 0, 1, 0, 0);
-    Function1554150(2, shader, param, 0);
+    effectParams.SetAt(kPass2, param);
+    Function1554480(kPass2, kInputTexture, kSecondTexture, kTexture4, kTexture5,
+        kNoFlags, kFlagSet, kNoFlags, kNoFlags);
+    Function1554150(kPass2, shader, param, kOutputTexture);
 
     param = new ImageSpaceShaderParam();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kDepthOfFieldFogged));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    effectParams.SetAt(3, param);
-    Function1554480(3, 1, 2, 4, 5, 3, 1, 0, 0);
-    Function1554150(3, shader, param, 0);
+    effectParams.SetAt(kPass3, param);
+    Function1554480(kPass3, kInputTexture, kSecondTexture, kTexture4, kTexture5,
+        kTexture3, kFlagSet, kNoFlags, kNoFlags);
+    Function1554150(kPass3, shader, param, kOutputTexture);
 
     param = new ImageSpaceShaderParam();
     shader = static_cast<BSImagespaceShader*>(a_manager->effects.GetAt(kDepthOfFieldMaskedFogged));
     param->ResizeConstantGroup(shader->GetVertexConstantCount() - 1, shader->GetPixelConstantCount());
-    effectParams.SetAt(4, param);
-    Function1554550(4, 1, 2, 4, 5, 6, 3, 1, 0, 0, 0);
-    Function1554150(4, shader, param, 0);
+    effectParams.SetAt(kPass4, param);
+    Function1554550(kPass4, kInputTexture, kSecondTexture, kTexture4, kTexture5, kTexture6,
+        kTexture3, kFlagSet, kNoFlags, kNoFlags, kNoFlags);
+    Function1554150(kPass4, shader, param, kOutputTexture);
 }
