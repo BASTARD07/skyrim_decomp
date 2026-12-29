@@ -29,7 +29,8 @@ constexpr std::uint32_t kLastCoordinate = 0xFFFF;  // the end of the grid
 constexpr int           kGridShift = 15;           // from the fine grid of the boxes to the grid of the end points
 constexpr std::uint32_t kUpperEnd = 1;             // the lowest bit of a coordinate: set for the upper end of a box
 
-// On x the y and z sides are compared together, as two halves of one number.
+// On x one subtraction serves both other axes: y and z lie side by side in a node, which is laid out for it, and the cited sibling tests them so.
+// On y and on z the other two axes do not lie side by side, so each of them is tested by itself.
 template <int kAxis>
 using SeparationBits = std::conditional_t<kAxis == kAxisX, std::uint32_t, BpInt>;
 template <int kAxis>
@@ -101,7 +102,7 @@ inline hkpBpNode& NodeAt(hkpBpNode* a_nodes, std::uint32_t a_index)
 // Moves the two ends of a box to their new places on one axis. The end points are sorted by value, then by node.
 // First the box grows, which can only begin pairs, then it shrinks, which can only end them; on the upper side both are done in one go.
 template <int kAxis>
-// forced inline: hot path: runs for every moved body in every step, once for each axis
+// forced inline: hot path: runs for every moved body in every step, once for each axis; the image has it expanded for all three in its one caller
 __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node, std::uint32_t a_index,
                               std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
 {
@@ -109,12 +110,12 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
     {
         std::int32_t   position = minimum<kAxis>(a_node);
         hkpBpEndPoint* point = a_axis.endPoints._data + position;
-        std::uint32_t  value = point[-1].value;
-        while (a_low < value) {
+        std::uint32_t  coordinate = point[-1].value;
+        while (a_low < coordinate) {
             hkpBpNode* const other = &NodeAt(a_nodes, point[-1].nodeIndex);
             *point = point[-1];
             --point;
-            if (value & kUpperEnd) {
+            if (coordinate & kUpperEnd) {
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 maximum<kAxis>(*other) = static_cast<BpInt>(position);
                 if (!(separation & kSignBits<kAxis>)) {
@@ -123,7 +124,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
             } else {
                 minimum<kAxis>(*other) = static_cast<BpInt>(position);
             }
-            value = point[-1].value;
+            coordinate = point[-1].value;
             --position;
         }
         while (a_low == point[-1].value && a_index < point[-1].nodeIndex) {
@@ -141,13 +142,13 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
     {
         std::int32_t   position = maximum<kAxis>(a_node);
         hkpBpEndPoint* point = a_axis.endPoints._data + position;
-        std::uint32_t  value = point[1].value;
-        while (a_high > value) {
+        std::uint32_t  coordinate = point[1].value;
+        while (a_high > coordinate) {
             *point = point[1];
             ++point;
             hkpBpNode* const other = &NodeAt(a_nodes, point->nodeIndex);
             ++position;
-            if (!(value & kUpperEnd)) {
+            if (!(coordinate & kUpperEnd)) {
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 --minimum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
@@ -156,7 +157,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
             } else {
                 --maximum<kAxis>(*other);
             }
-            value = point[1].value;
+            coordinate = point[1].value;
         }
         while (a_high == point[1].value) {
             const std::uint32_t otherIndex = point[1].nodeIndex;
@@ -169,13 +170,13 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
             --maximum<kAxis>(NodeAt(a_nodes, otherIndex));
             ++position;
         }
-        value = point[-1].value;
-        while (a_high < value) {
+        coordinate = point[-1].value;
+        while (a_high < coordinate) {
             *point = point[-1];
             hkpBpNode* const other = &NodeAt(a_nodes, point[-1].nodeIndex);
             --point;
             --position;
-            if (!(value & kUpperEnd)) {
+            if (!(coordinate & kUpperEnd)) {
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 ++minimum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
@@ -184,7 +185,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
             } else {
                 ++maximum<kAxis>(*other);
             }
-            value = point[-1].value;
+            coordinate = point[-1].value;
         }
         while (a_high == point[-1].value && a_index < point[-1].nodeIndex) {
             const std::uint32_t otherIndex = point[-1].nodeIndex;
@@ -201,13 +202,13 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
     {
         std::int32_t   position = minimum<kAxis>(a_node);
         hkpBpEndPoint* point = a_axis.endPoints._data + position;
-        std::uint32_t  value = point[1].value;
-        while (a_low > value) {
+        std::uint32_t  coordinate = point[1].value;
+        while (a_low > coordinate) {
             hkpBpNode* const other = &NodeAt(a_nodes, point[1].nodeIndex);
             *point = point[1];
             ++point;
             ++position;
-            if (value & kUpperEnd) {
+            if (coordinate & kUpperEnd) {
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 --maximum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
@@ -216,7 +217,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
             } else {
                 --minimum<kAxis>(*other);
             }
-            value = point[1].value;
+            coordinate = point[1].value;
         }
         while (a_low == point[1].value && a_index > point[1].nodeIndex) {
             const std::uint32_t otherIndex = point[1].nodeIndex;

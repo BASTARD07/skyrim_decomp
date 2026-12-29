@@ -1,5 +1,5 @@
 // Source exposure: mixed (run-time type information; community headers; sibling decompilation code; CrashLogger PDB names and layouts through hkMultiThreadCheck_aa96a0.h; sibling decompilation code through hkVector4_b06940.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; the four functions that report a pair are declared as the sibling decompilation has them; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpBroadPhase: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkAabbUint32, hkpBroadPhaseHandle, hkpBroadPhaseHandlePair, hkpBroadPhaseCastCollector, hkCriticalSection, hkpCollidable, hkArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
