@@ -27,6 +27,7 @@ void NumberWriter::WriteUnsigned(const char* a_begin, std::uint32_t a_value, boo
     }
 
     do {
+        // NOTE: original checks space only once per iteration and assumes room for both the separator and the digit.
         if (a_begin == ValueStr) {
             return;
         }

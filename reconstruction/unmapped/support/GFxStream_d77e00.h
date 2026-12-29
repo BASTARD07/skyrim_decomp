@@ -4,7 +4,8 @@
 // GFxStream: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); destructor in this table at 0xd77fe0 and adjacent constructor at 0xd77e70
 // GFxState, GFxParseControl, parseControl, unk58, buffer, bufferSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFile: EXE_RTTI; as in thirdparty/scaleform/GFile_120cf0.h. The caller also uses this type.
-// log, parseFlags: from thirdparty/scaleform/GFxLoadProcess_df6fd0.h, labelled there for the loader. Their use in the stream follows the file initializer.
+// GFxLoadStates::log, GFxLoadProcess::parseFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, via thirdparty/scaleform/GFxLoadProcess_df6fd0.h
+// The stream fields log and parseFlags follow that header's stream declaration. Their offsets come from the file initializer.
 // ScaleformHeape43af0, file, currentByte, unusedBits, fileName, tagEndPositions, tagCount, bufferPosition, bufferedSize, filePosition, ownBuffer: GUESS(low); from the caller's layout
 // Initialize, a_file, a_heap, a_log, a_parseControl: GUESS(low); the file, log and parse control are passed to the initializer
 // StringDHcfcc30: declared and labelled in StringDHcfcc30.h

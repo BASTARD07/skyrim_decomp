@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "VirtualMachine_14b8d20.h"
 
-// Older saves carry only the low half of the value. Leave the result zero on failure.
+// Initializes the output to zero before reading. Older saves carry only the low half of the value.
 bool VirtualMachine_14b8d20::Unk_0E(BSStorage* a_storage, std::uint64_t& a_value)
 {
     constexpr std::uint16_t kWideVersion = 5;

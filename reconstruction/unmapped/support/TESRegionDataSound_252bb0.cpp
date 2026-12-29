@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "TESRegionDataSound_252bb0.h"
 
-// The region clears its music again after constructing the sound array.
+// NOTE: The original clears music twice, before and after constructing the sound array.
+// The first clear occurs in SoundData's initializer. The second follows both array base constructors.
 TESRegionDataSound::TESRegionDataSound()
 {
     soundData.music = nullptr;

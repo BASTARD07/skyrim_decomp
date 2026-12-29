@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "Builder112abc0.h"
 
-// Summarizes a nonempty batch. The two initialized limits leave room for one property interval.
+// Summarizes a nonempty batch. The single value slot and two bounds assume that the
+// provider returns at most one property per item.
 void Builder112abc0::Summarize(const Batch112abc0& a_batch, Summary112abc0& a_summary)
 {
     const auto* item = a_batch.items;
