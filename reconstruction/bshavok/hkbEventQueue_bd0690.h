@@ -98,6 +98,9 @@ class hkbEventQueue
 {
 public:
     hkbEventQueue() : symbolIdMap(nullptr), takesLocalIds(false) {}
+
+    // The queue does not own the map; it only lets go of it.
+    // NOTE: original clears both members although the queue is going away.
     ~hkbEventQueue() { SetSymbolIdMap(nullptr, false); }
 
     void Functionafdba0(const hkbEventQueue& a_other);  // callee at 0xafdba0; guess: takes over the events and the map of another queue

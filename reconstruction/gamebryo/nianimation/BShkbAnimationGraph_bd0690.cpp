@@ -29,6 +29,7 @@ bool BShkbAnimationGraph::Functionbd0690(IAnimationStreamWrite& arWriteTo, bool 
     const hkbBehaviorGraph* const graph = behaviorGraph;
     if (graph && graph->HasVariables()) {
         VariableWriter variables = { graph, &arWriteTo };
+        // NOTE: original does not test projectDBData here, although it does so for the events below.
         WriteChangedVariables(projectDBData->variableIndices, variables);
     }
     // This text follows the last variable.
@@ -107,8 +108,10 @@ bool BShkbAnimationGraph::Functionbd0690(IAnimationStreamWrite& arWriteTo, bool 
         while (!waiting.IsEmpty()) {
             hkbEvent event;
             waiting.Dequeue(event);
+            // NOTE: original leaves out the event with the number 0 as well.
             if (event.id > 0 && static_cast<std::uint32_t>(event.id) < project->eventNames.QSize()) {
                 saved.name = project->eventNames[event.id];
+                // NOTE: original takes the data of every event for a text without asking for its kind.
                 // literal: OBSERVED; empty string
                 saved.payload = NonNullText((event.payload ? static_cast<const hkbStringEventPayload*>(event.payload)->data : hkStringPtr("")).Text());
                 events.Add(saved);

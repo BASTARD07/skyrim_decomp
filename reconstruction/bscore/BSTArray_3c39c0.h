@@ -372,6 +372,7 @@ public:
     // Starts with a number of new elements and room for more.
     BSScrapArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) : BSTArray<T, BSScrapArrayAllocator>(a_reserveSize, a_initialSize) {}
 
+    // The elements and the storage go in the destructor of BSTArray.
     ~BSScrapArray() {}
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
