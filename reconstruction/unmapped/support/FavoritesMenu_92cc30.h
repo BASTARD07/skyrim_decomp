@@ -1,10 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger layouts; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: adapted from alphatech-development's draft, PR #2026 at d878ef581c (drafts/sse-steam-1-7-104/92cc30.cpp and its header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FavoritesMenu, IMenu, FxDelegateHandler, UIMessageQueue, InterfaceStrings: EXE_RTTI
 // FavoritesMenu::favorites, UIMessageQueue::AddMessage, InterfaceStrings::favoritesMenu: CRASHLOGGER_PDB(59818@2026.10.24)
 // FxDelegateArgs, GetHandler, GetArgCount, _responseID, _handler, _movieView, _args, GFxValue, IsNumber, GetNumber, _objectInterface, _value, number, BSFixedString, IUIMessageData, UI_MESSAGE_TYPE, kHide, GetSingleton, BSTArray, capacity, FavoritesMenu::Entry, Entry::item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FavoritesMenu::SelectEntry, g_selectedFavoriteIndex3256408, g_selectedFavoriteItem3256400, g_messageQueue21a05c0, g_interfaceStrings21a05c8, call, menuName, messageKind, payload, valueType, argCount, entries, count, position, unk*: GUESS(low)
+// FavoritesMenu::SelectEntry, g_selectedFavoriteIndex3256408, g_selectedFavoriteItem3256400, g_messageQueue21a05c0, g_interfaceStrings21a05c8, call, menuName, messageKind, payload, valueType, argCount, entries, position, unk*: GUESS(low)
+// picked, selection, index, menu, text: GUESS(low)
+// BSTArray::count: GUESS(low); from the credited draft header at drafts/sse-steam-1-7-104/include/92cc30/FavoritesMenu_92cc30.h
 #pragma once
 
 #include <cstdint>
@@ -42,7 +44,9 @@ public:
 extern UIMessageQueue*   g_messageQueue21a05c0;
 extern InterfaceStrings* g_interfaceStrings21a05c8;
 
+// Get the shared queue.
 inline UIMessageQueue*   UIMessageQueue::GetSingleton() { return g_messageQueue21a05c0; }
+// Get the shared interface strings.
 inline InterfaceStrings* InterfaceStrings::GetSingleton() { return g_interfaceStrings21a05c8; }
 
 class GFxValue
@@ -50,6 +54,7 @@ class GFxValue
 public:
     // A value is a number when its type, without the conversion flags, says so.
     bool   IsNumber() const { return (valueType & 0x8F) == 3; }
+    // Read a numeric value.
     double GetNumber() const { return _value.number; }
 
     // 00
@@ -74,8 +79,11 @@ public:
 class FxDelegateArgs
 {
 public:
+    // Return the menu handling the callback.
     FxDelegateHandler* GetHandler() const { return _handler; }
+    // Return the number of arguments.
     std::uint32_t      GetArgCount() const { return argCount; }
+    // Read an argument by position.
     const GFxValue&    operator[](std::uint32_t position) const { return _args[position]; }
 
     // 00
