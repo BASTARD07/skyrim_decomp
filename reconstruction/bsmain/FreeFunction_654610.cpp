@@ -178,7 +178,7 @@ void Function654610()
     Singleton219e5d0::KillSDM();
     Singleton3220820::KillSDM();
     Singleton3220818::KillSDM();
-    Singleton3210eb0::KillSDM();
+    BSTSingletonSDM<InstalledContent>::KillSDM();
     Singleton21a36f8::KillSDM();
     Singleton3220b68::KillSDM();
     Singleton3223e10::KillSDM();

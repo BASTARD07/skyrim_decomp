@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through the included bscore/AutoMemContext.h, skyrim/controls/AttackBlockHandler_7b42a0.h and skyrim/controls/PlayerControls_761490.h, sibling sources too).
 // Code origin: written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SixaxisEvent: STANDIN EXE_RTTI; the members are those of the merged bsinput/SixaxisEvent_7b1380.h
+// SixaxisEvent: EXE_RTTI; the members are those of the merged bsinput/SixaxisEvent_7b1380.h
 // SixaxisEvent::SixaxisEvent, SixaxisEvent::orientation: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementHandler, LookHandler, SprintHandler, ReadyWeaponHandler, AutoMoveHandler, ToggleRunHandler, ActivateHandler, JumpHandler, ShoutHandler, RunHandler, SneakHandler, TogglePOVHandler: STANDIN EXE_RTTI
+// MovementHandler, LookHandler, SprintHandler, ReadyWeaponHandler, AutoMoveHandler, ToggleRunHandler, ActivateHandler, JumpHandler, ShoutHandler, RunHandler, SneakHandler, TogglePOVHandler: EXE_RTTI; name and base, only the overrides this file needs
 // ActivateHandler::unk18, ActivateHandler::unk19, ActivateHandler::heldButtonActionSuccess, ActivateHandler::disabled, TogglePOVHandler::pressRegistered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LookHandler::kNoTarget, LookHandler::lookTarget: GUESS(low); as in the merged PlayerControls_7adfc0.h
 // LookHandler::unk18, ShoutHandler::unk18, unk10, unk11, unkA8, unkB4, unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74: GUESS(low)
@@ -20,8 +20,8 @@
 #include "AttackBlockHandler_7b42a0.h"
 #include "PlayerControls_761490.h"
 
-// The state of a motion controller. Declared again on the input events of the included headers: the merged class in
-// bsinput, with its constructor at 0x7b1380, brings events of its own.
+// The state of a motion controller; its constructor stands at 0x7b1380.
+// RULE-EXCEPTION: R1, the merged header of this class brings input events of its own, which clash with those of the included headers.
 class SixaxisEvent : public IDEvent
 {
 public:
@@ -40,8 +40,7 @@ public:
 };
 static_assert(sizeof(SixaxisEvent) == 0x90, "SixaxisEvent size");
 
-// The handlers below are declared again on the bases of the included headers: the merged headers that show one of them
-// each bring bases of their own.
+// RULE-EXCEPTION: R1, the merged headers that show one of the handlers below each bring a base class of their own, so they cannot be included together.
 
 // Walking and running.
 class MovementHandler : public PlayerInputHandler
@@ -50,6 +49,7 @@ public:
     ~MovementHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(MovementHandler) == 0x10, "MovementHandler size");
 
 // Looking around, also with a motion controller.
 class LookHandler : public PlayerInputHandler
@@ -83,6 +83,7 @@ public:
     ~SprintHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(SprintHandler) == 0x18, "SprintHandler size");
 
 // Drawing and sheathing.
 class ReadyWeaponHandler : public PlayerInputHandler
@@ -91,6 +92,7 @@ public:
     ~ReadyWeaponHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(ReadyWeaponHandler) == 0x10, "ReadyWeaponHandler size");
 
 // Walking on without a held button.
 class AutoMoveHandler : public PlayerInputHandler
@@ -99,6 +101,7 @@ public:
     ~AutoMoveHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(AutoMoveHandler) == 0x10, "AutoMoveHandler size");
 
 // Switching between walking and running.
 class ToggleRunHandler : public PlayerInputHandler
@@ -107,6 +110,7 @@ public:
     ~ToggleRunHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(ToggleRunHandler) == 0x10, "ToggleRunHandler size");
 
 // Using what the player looks at.
 class ActivateHandler : public HeldStateHandler
@@ -136,6 +140,7 @@ public:
     ~JumpHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(JumpHandler) == 0x10, "JumpHandler size");
 
 // Shouts and powers.
 class ShoutHandler : public PlayerInputHandler
@@ -163,6 +168,7 @@ public:
     ~RunHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(RunHandler) == 0x18, "RunHandler size");
 
 // Sneaking.
 class SneakHandler : public PlayerInputHandler
@@ -171,6 +177,7 @@ public:
     ~SneakHandler() override;
     bool CanProcess(InputEvent* a_event) override;
 };
+static_assert(sizeof(SneakHandler) == 0x10, "SneakHandler size");
 
 // Switching between the first and the third person.
 class TogglePOVHandler : public HeldStateHandler

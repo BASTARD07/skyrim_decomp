@@ -4,9 +4,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x5b1cd0 Function5b1cd0
 // CI hash: 0x5b1cd0 ?Function5b1cd0@@YAXAEBVBSUserContent@BSPlatform@@@Z
-// BSstristr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // entry, text, name, tag: GUESS(low)
-// Adapted bodies: BSstristr, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_7_o2.cpp:155 (CC0-1.0), through the merged skyrim/interface/BookMenu_907b60.h
+// Adapted bodies: BSstristr, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_7_o2.cpp:155 (CC0-1.0), through the merged skyrim/interface/BookMenu_907b60.h, in the header
 #include "FreeFunction_5b1cd0.h"
 
 // Makes the script entry that describes a_userContent, unless the content menu has one for its id already. The names of

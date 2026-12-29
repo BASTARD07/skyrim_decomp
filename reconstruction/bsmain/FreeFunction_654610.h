@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSString_10d710.h, bscore/BSTArray_ce0980.h, skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h, bsmain/INIPrefSettingCollection_cede70.h and bsmain/Main_655a10.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the included bscore/AutoMemContext.h, bscore/BSString_10d710.h, bscore/BSTArray_ce0980.h, skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h, unmapped/support/InstalledContent_60ae60.h, bsmain/INIPrefSettingCollection_cede70.h and bsmain/Main_655a10.h, labelled there).
 // Code origin: written from the pinned image listing, except SaveCollection, which follows the merged bsscript/ConsoleFunctions_372510.cpp; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MessageEntry660ef0, MessageArrays660ef0, MessageArrays661010, EventSink664500, Base31df208, Singleton31df208, Singleton31a5720, Singleton31df408, Singleton21a36d0, Front8, Front10, SingletonArray, Singleton3211948, Singleton3230a28, Singleton21a36f0, Singleton31a5000, Singleton31a5698, Singleton32113e8, Singleton31dfb70, Singleton219e5c0, Singleton21a05c0, Singleton32309f8, Singleton3223e50, Singleton31e0140, Singleton3230018, Singleton3230a00, Singleton369b060, Singleton31dfd78, Singleton3211910, Singleton21a3df8, Singleton21a05d0, Singleton21a36e0, Singleton3230010, Singleton3230a18, Singleton32309f0, Singleton32309e8, Message32423c0, Message32423b8, Message32423b0, Message32423a8, Message32423a0, Message3242398, Message3242390, Message3242388, Message3242380, Message3242378, Message3242370, Message3242368, Message3242358, Message3242350, Message3242348, Message3242340: GUESS(low)
-// Message3242338, Message3242330, Message3242328, Message3242360, MessageStore, Singleton3230a20, Base3230a10, Singleton3230a10, Singleton3230a08, Singleton21a05a8, Singleton219e5e0, Singleton219e5d8, Singleton32309c0, Singleton21a05f8, Singleton31a5690, Singleton32048d0, Singleton3204b30, Singleton21a05b8, Singleton31e0b68, Singleton21a05c8, Part660270, Singleton21a05b0, Singleton3230a38, Singleton219e5c8, Singleton219e570, Singleton31a57a0, Singleton21a3700, Singleton21a36e8, Singleton219dec8, Singleton219e5d0, Singleton3220820, Singleton3220818, Singleton3210eb0, Singleton21a36f8, Singleton3220b68, Singleton3223e10, Singleton3223e00, Singleton3220e70, Singleton32049c0, Singleton32309d8, Singleton3211b68, EventSource664500, Object32303b8, Object31e0d80, Object3230530, Object219e5e8, Object33016a0, EventSource662e10, Objectcca610, Object4d45c0, Objectec3870, Object159de50: GUESS(low)
+// Message3242338, Message3242330, Message3242328, Message3242360, MessageStore, Singleton3230a20, Base3230a10, Singleton3230a10, Singleton3230a08, Singleton21a05a8, Singleton219e5e0, Singleton219e5d8, Singleton32309c0, Singleton21a05f8, Singleton31a5690, Singleton32048d0, Singleton3204b30, Singleton21a05b8, Singleton31e0b68, Singleton21a05c8, Part660270, Singleton21a05b0, Singleton3230a38, Singleton219e5c8, Singleton219e570, Singleton31a57a0, Singleton21a3700, Singleton21a36e8, Singleton219dec8, Singleton219e5d0, Singleton3220820, Singleton3220818, Singleton21a36f8, Singleton3220b68, Singleton3223e10, Singleton3223e00, Singleton3220e70, Singleton32049c0, Singleton32309d8, Singleton3211b68, EventSource664500, Object32303b8, Object31e0d80, Object3230530, Object219e5e8, Object33016a0, EventSource662e10, Objectcca610, Object4d45c0, Objectec3870, Object159de50: GUESS(low)
 // Renderer3331f40, ObjectLists31eca70: GUESS(low)
 // Function9d6f20, Function782fa0, Function785670, Function664500, Function197440, Function6629f0, Functionccae20, Function11f3000, Function1008580, Function10085a0, CreateINIPrefSettingCollection, Function662e10, Functioncca610, Function4d45c0, Functionec3870, Function159de50, Function66f680, Function94dbf0, Function66f070, Function24a0f0, Function9a0020, Function9a0890, Function787b00, Function60e7f0, Functionebb630, Function152bd80, Function7c51d0, Function644660, Function1d26b0, Function213cd0, Function2dd510, Function2cb780, Function3f1380, Function39f970, Function11785a0, Function152f670, Function55a070, Function5e8720, Function105e2c0, Function3ff440, Function909da0, Function1251f20, Function3969d0, Function6a7f30, Function11745e0, Function8518a0, Function204490, Function2965b0, Function14d460, Function2b2a50, Function4b5de0, Functioncedf30, Function15623d0: GUESS(low)
 // Function1561200, Function63bfd0, Function63e510, Function456550, Function549be0, Function7d9aa0, Functioncca730, Function26d150, Function51d6f0, Function3f0080, Function1a9660, Function516c90, Functionce91c0, Function60f4b0, Function1f6160, Functionfc8cf0, Functionfd6180, Function14e9f80, Function429020, Function2428a0, Function1555be0, Function20dd20, Function5596c0, Functionbc5100, Functionece330, Function3fd7e0, Function2a6f30, Functioneaeb90, Function227c10, Functioneb0ed0, Functioneac470, Function909f90, Function654610: GUESS(low)
@@ -12,6 +12,7 @@
 // CoUninitialize: OBSERVED; a function of the Windows COM library
 // AutoMemContext, BSString, BSTSmallArray, BSTArrayHeapAllocator, BSTArrayBase, _data, Free, _size, BSTArray, Clear: from bscore/AutoMemContext.h, bscore/BSString_10d710.h and bscore/BSTArray_ce0980.h, labelled there
 // BSTSingletonSDM, GetSingleton, KillSDM, SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h and bsmain/INIPrefSettingCollection_cede70.h, labelled there
+// InstalledContent: from unmapped/support/InstalledContent_60ae60.h, labelled there
 // NiPointer, NiNode, g_menuSceneGraph, g_menu3DSceneGraph, g_particleSystemManager, g_treeLODNode, g_waterLODNode, NiRefObject, SetParent: from bsmain/Main_655a10.h, gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiNode_ee1330.h, labelled there
 // Adapted bodies: SaveCollection, from the merged bsscript/ConsoleFunctions_372510.cpp
 #pragma once
@@ -24,6 +25,7 @@
 #include "../bscore/BSString_10d710.h"
 #include "../bscore/BSTArray_ce0980.h"
 #include "../skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h"
+#include "../unmapped/support/InstalledContent_60ae60.h"
 #include "INIPrefSettingCollection_cede70.h"
 #include "Main_655a10.h"
 
@@ -560,13 +562,6 @@ class Singleton3220818 : public BSTSingletonSDM<Singleton3220818>
 {
 public:
     ~Singleton3220818();  // callee at 0x605710
-};
-
-// The object at 0x3210eb0.
-class Singleton3210eb0 : public BSTSingletonSDM<Singleton3210eb0>
-{
-public:
-    virtual ~Singleton3210eb0();  // 00
 };
 
 // The object at 0x21a36f8.
