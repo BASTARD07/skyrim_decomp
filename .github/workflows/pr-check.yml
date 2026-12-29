@@ -42,31 +42,29 @@ jobs:
         run: python tools/mapping_check.py --base "$BASE_SHA" --head "$PR_HEAD"
   scope:
     needs: shape
-    if: needs.shape.outputs.mapping != 'true'
+    if: needs.shape.outputs.mapping != 'true' && needs.shape.outputs.tooling != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       # Trusted tools come from the base revision; the PR head is only read as data.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          persist-credentials: false
-          # All commits and folders, but only the base's own files: old file versions are most of the
-          # history's size and nothing here reads them.
-          fetch-depth: 0
-          filter: blob:none
-      # The checks read files of three revisions: the base, the PR head and their merge base. A diff
-      # that needs contents fetches all the ones that are missing in one batch. Without it the
-      # duplicate-RVA scan of a branch behind main would fetch them one request at a time.
-      - name: Fetch the files of the PR head and the merge base
+      # Pull BASE_SHA's blobs in one non-promisor shallow pack and check all of them out, then unshallow
+      # the commit graph (tree:0) to compute merge_base and batch-fetch only the diffed blobs for
+      # merge_base and PR_HEAD. No sparse checkout: the tools read many folders of the base.
+      - name: Fetch base, PR head and merge base
         env:
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch --no-tags --no-filter origin "$PR_HEAD"
+          git init -q .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --depth=1 --no-tags origin "$BASE_SHA"
+          git checkout --force --detach "$BASE_SHA"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --unshallow --filter=tree:0 origin "$BASE_SHA" "$PR_HEAD"
           merge_base=$(git merge-base "$BASE_SHA" "$PR_HEAD")
-          git diff --no-renames --shortstat "$BASE_SHA" "$merge_base"
-          git diff --no-renames --shortstat "$merge_base" "$PR_HEAD"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" diff --no-renames --shortstat "$BASE_SHA" "$merge_base"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" diff --no-renames --shortstat "$merge_base" "$PR_HEAD"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -84,12 +82,31 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          persist-credentials: false
-          fetch-depth: 0
-          filter: blob:none
+      # The same fetch as in scope.
+      - name: Fetch base, PR head and merge base
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git remote add origin "https://github.com/$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:GH_TOKEN"))
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --depth=1 --no-tags origin $env:BASE_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git checkout --force --detach $env:BASE_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --unshallow --filter=tree:0 origin $env:BASE_SHA $env:PR_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $mergeBase = git merge-base $env:BASE_SHA $env:PR_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" diff --no-renames --shortstat $env:BASE_SHA $mergeBase
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" diff --no-renames --shortstat $mergeBase $env:PR_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -101,15 +118,6 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch --no-tags --no-filter origin $env:PR_HEAD
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # As in `scope`: the merge base's and the head's missing files come in one batch each.
-          $mergeBase = git merge-base $env:BASE_SHA $env:PR_HEAD
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git diff --no-renames --shortstat $env:BASE_SHA $mergeBase
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git diff --no-renames --shortstat $mergeBase $env:PR_HEAD
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/ci_target_hash_check.py prepare --base "$env:BASE_SHA" --head "$env:PR_HEAD" --work "$env:RUNNER_TEMP/target-hash" --out "$env:RUNNER_TEMP/intake.json"
       - name: Compute trusted full-manifest cache key
         if: steps.prepare.outputs.mode == 'check'
