@@ -64,8 +64,9 @@ struct Curve1574230
 static_assert(offsetof(Curve1574230, samples) == 0x18, "Curve1574230 samples offset");
 
 // Sample the curve at uniform intervals and accumulate the distance along the resulting segments.
+// With multiple samples, the initial distance comes from the first slot after resizing.
 template <class Controls>
-void SampleCurve1574230(Curve1574230* a_curve, const Controls& a_controls, std::uint32_t a_sampleCount)
+inline void SampleCurve1574230(Curve1574230* a_curve, const Controls& a_controls, std::uint32_t a_sampleCount)
 {
     auto& controls = a_curve->controls;
     auto& samples = a_curve->samples;
