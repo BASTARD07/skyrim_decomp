@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations through the included headers; the FNV sibling's reconstruction).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations through the included headers; the FNV sibling's reconstruction; names of the Fallout 3 sibling through a merged header).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

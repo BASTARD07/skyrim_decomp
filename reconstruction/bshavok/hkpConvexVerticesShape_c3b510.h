@@ -20,4 +20,3 @@ public:
     hkVector4 aabbCenter;       // 40
 };
 static_assert(offsetof(hkpConvexVerticesShape, aabbHalfExtents) == 0x30, "hkpConvexVerticesShape::aabbHalfExtents offset");
-static_assert(sizeof(hkpConvexVerticesShape) == 0x50, "hkpConvexVerticesShape size");

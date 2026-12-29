@@ -4,11 +4,12 @@
 // hkpMotorAction, hkpRigidBody, hkpMotion: EXE_RTTI STANDIN; declared here because the merged views have no motion with the calls made here
 // axis, spinRate, gain, active: OBSERVED; names and offsets from the reflection data of the image, as in bshavok/hkpMotorAction_ba2cc0.h
 // hkStepInfo, startTime, endTime, deltaTime, invDeltaTime, motion, angularVelocity, ApplyTorque: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Activate: CRASHLOGGER_PDB(59818@2026.10.24)
+// Activate: CRASHLOGGER_PDB(59818@2026.10.24); spelled activate there
+// a_deltaTime, a_torque, a_inertiaOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInertiaLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ApplyAction: GUESS(low); as in the merged bshavok/hkpAction_ba29d0.h
 // hkpMotorAction::entity: CRASHLOGGER_PDB(59818@2026.10.24)
-// transform, a_stepInfo, a_deltaTime, a_torque, a_inertiaOut: GUESS(low)
+// transform, a_stepInfo: GUESS(low)
 // world, island, userData, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk38, unk60, unk100: GUESS(low)
 // Slot01, Slot02, Slot03, Slot04, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low); offsets and sizes are from the listing

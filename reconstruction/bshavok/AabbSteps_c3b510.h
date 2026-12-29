@@ -15,6 +15,7 @@ extern const __m128 g_signBits1864da0;  // data at 0x1864da0, only the sign bit 
 class AabbSteps
 {
 public:
+    // The sum of two vectors.
     static void SetAdd(hkVector4& a_out, const hkVector4& a_left, const hkVector4& a_right)
     {
         a_out.quad = _mm_add_ps(a_left.quad, a_right.quad);  // each number by itself
