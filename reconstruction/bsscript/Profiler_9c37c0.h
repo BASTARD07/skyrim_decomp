@@ -5,7 +5,7 @@
 // SkyrimScript::Profiler, SkyrimScript::Internal::IProfileCallQuery: EXE_RTTI
 // BSScript::IProfilePolicy, BSScript::IProfilePolicy::StackFramePushQueued, BSScript::IProfilePolicy::StackFramePushed, BSScript::IProfilePolicy::StackFramePopQueued, BSScript::IProfilePolicy::StackFramePopped, BSScript::Internal::IFuncCallQuery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLog, SkyrimScript::Profiler::RegisterScriptForProfile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SkyrimScript::Profiler::forms, SkyrimScript::Profiler::RemoveForm9c3e40, SkyrimScript::Profiler::MoveForm9c3f30, BSLog::~BSLog, ProfiledForm, ProfiledFormTable, ProfiledFormMap, Find, Insert, Remove, HashForm: GUESS(low)
+// SkyrimScript::Profiler::forms, SkyrimScript::Profiler::ForgetHandle9c3e40, SkyrimScript::Profiler::MoveForm9c3f30, BSLog::~BSLog, ProfiledForm, ProfiledFormTable, ProfiledFormMap, Find, Insert, Remove, HashForm: GUESS(low)
 // BSLog::BSLog, ProfiledScript, ProfiledScriptMap, SkyrimScript::Profiler::lock, SkyrimScript::Profiler::scripts, SkyrimScript::Profiler::WriteQuery9c4590, OverwritePolicy, GetAt, SetAt, HashPointer, g_profileFolder20bca30, kText198c390, kMaxNameLength, unkNN, local and parameter names: GUESS(low)
 #pragma once
 
@@ -22,7 +22,8 @@ public:
     BSLog(const char* a_name, const char* a_folder, bool a_append, std::uint32_t a_count, std::uint32_t a_size);  // compared callee: 0xff9ac0
     ~BSLog();  // compared callee: 0xff9de0
 
-    // Takes the log's memory from the engine heap.
+    // Takes the log's memory from the engine heap. No matching operator delete is declared: the merged and the new
+    // units both free a log through the global one.
     static void* operator new(std::size_t a_bytes)
     {
         return GetMemoryManager()->Allocate(static_cast<std::uint32_t>(a_bytes), 0, false);
@@ -194,7 +195,7 @@ namespace SkyrimScript
 
         void RegisterScriptForProfile(const PooledString& a_scriptName);  // compared: 0x9c37c0
         void WriteQuery9c4590(const char* a_what, std::uint32_t a_stackID, std::uint32_t a_depth, Internal::IProfileCallQuery* a_query);  // compared callee: 0x9c4590
-        void RemoveForm9c3e40(std::uint64_t a_form);  // compared: 0x9c3e40
+        void ForgetHandle9c3e40(std::uint64_t a_form);  // compared: 0x9c3e40
         void MoveForm9c3f30(std::uint64_t a_form, std::uint64_t a_newForm);  // compared: 0x9c3f30
 
         BSSpinLock        lock;         // 08

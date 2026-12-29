@@ -12,7 +12,9 @@
 #include "hkReferencedObject_af3a50.h"
 
 // Holds named resources and further containers.
-// RULE-EXCEPTION: R1, the accepted hkMemoryResourceContainer_b333a0.h declares neither the parent nor the children.
+// RULE-EXCEPTION: R1, the accepted hkMemoryResourceContainer_b333a0.h declares neither the parent nor the children; the
+// ones of hkMemoryResourceContainer_b337c0.h and hkMemoryResourceContainer_b338b0.h have no constructor for loaded objects,
+// which their array and pointer types would need as well.
 class hkMemoryResourceContainer : public hkReferencedObject
 {
 public:

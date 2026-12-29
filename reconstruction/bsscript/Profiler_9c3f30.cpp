@@ -10,6 +10,7 @@
 // The log moves to the new number.
 void SkyrimScript::Profiler::MoveForm9c3f30(std::uint64_t a_form, std::uint64_t a_newForm)
 {
+    // The search works with a copy; the map gets the number itself, which it takes by reference.
     const std::uint64_t form = a_form;
     BSSpinLockGuard     guard(lock);
     const ProfiledForm* entry = forms.table.Find(form);

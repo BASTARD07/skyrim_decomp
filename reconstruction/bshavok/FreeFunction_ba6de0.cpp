@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_ba6de0.h"
 
+// Multiplies every number of a vector with one factor.
 inline void SetScaled(hkVector4& a_out, float a_factor, const hkVector4& a_vector)
 {
     a_out.quad = _mm_mul_ps(_mm_set1_ps(a_factor), a_vector.quad);  // multiplies all lanes at once
