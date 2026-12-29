@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; a Fallout 4 sibling name; through the included headers, the other sources named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; a Fallout 4 sibling name; bsscript/SkyrimVM_9e82e0.h, labelled there; through it, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none.
 // Load, items, lists, Insert: from bsscript/SkyrimVM_9e82e0.h, labelled there
