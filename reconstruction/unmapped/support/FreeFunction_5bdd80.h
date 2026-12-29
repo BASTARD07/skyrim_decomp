@@ -6,7 +6,7 @@
 // ActiveEffectReplaceTagsFunc, BSString, Set, SetAt, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
 // ThreadScrapBlock, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_5_o2.cpp:636 resembles ReplaceTagsWithText (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// g_text17e1070, kTagStart, kTagEnd, kModifierSign, kValueSign, a_text, a_func, a_character, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
+// g_text17e1070, kTagStart, kTagEnd, kModifierSign, kValueSign, FindBefore5bdd80, a_text, a_func, a_character, a_end, place, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -27,6 +27,16 @@ constexpr char kTagEnd = '>';
 constexpr char kModifierSign = '.';
 constexpr char kValueSign = '=';
 
+// Finds a character of a text in front of a place, null when there is none. The text can go on behind the place.
+inline char* FindBefore5bdd80(char* a_text, char a_character, const char* a_end)
+{
+    char* place = strchr(a_text, a_character);
+    if (place && place > a_end) {
+        place = nullptr;
+    }
+    return place;
+}
+
 // Replaces each tag in angle brackets by the text the function object gives for it. A tag is a name that can be followed by a dot with a
 // modifier and by an equals sign with a value. A tag for which there is no text stays in the text.
 // The instances are 0x148e40, 0x5bdd80 and 0x949e40, each in the unit of its address.
@@ -46,15 +56,8 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
             const char* text = nullptr;
             if (end) {
                 *end = 0;
-                // NOTE: original tests that the dot and the equals sign stand before the end, although the zero there already ends both searches.
-                char* modifier = strchr(start, kModifierSign);
-                if (modifier && modifier > end) {
-                    modifier = nullptr;
-                }
-                char* value = strchr(start, kValueSign);
-                if (value && value > end) {
-                    value = nullptr;
-                }
+                char* modifier = FindBefore5bdd80(start, kModifierSign, end);
+                char* value = FindBefore5bdd80(start, kValueSign, end);
                 if (modifier) {
                     *modifier++ = 0;
                 }
