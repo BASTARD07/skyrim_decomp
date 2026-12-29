@@ -363,10 +363,9 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // Adds a copy of every element to the end of another array; false when that array cannot get the room.
 // Compared for a pair of numbers, scratch to scratch: 0x12162e0, in bscore/BSTTuple_12162e0.cpp on the array class of bscore/BSTArray_11c15f0.h.
-// The instance is not declared extern here, because the body at 0x1214580 in skyrim/ai/movement contains it.
 template <class T, class Allocator>
 template <class OtherAllocator>
-bool BSTArray<T, Allocator>::AppendTo(BSTArray<T, OtherAllocator>& a_dest) const
+inline bool BSTArray<T, Allocator>::AppendTo(BSTArray<T, OtherAllocator>& a_dest) const
 {
     bool result = false;
     if (a_dest.ReserveAdditional(_size)) {
