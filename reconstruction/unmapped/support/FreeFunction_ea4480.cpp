@@ -2,7 +2,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xea4480 Functionea4480
-// CI hash: 0xea4480 ?Functionea4480@@YAXXZ
 // Adapted bodies: none.
 #include "FreeFunction_ea4480.h"
 
