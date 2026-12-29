@@ -195,8 +195,13 @@ public:
     // Starts empty.
     BSTArray() {}
 
-    // Starts empty with room for a number of elements.
-    explicit BSTArray(std::uint32_t a_capacity) { reserve(a_capacity); }
+    // Starts empty with room for a number of elements. A constructor cannot say that there is no memory, so it does not go through
+    // reserve, whose caller is to look at the result.
+    explicit BSTArray(std::uint32_t a_capacity)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        InitialReserve(functor, a_capacity, sizeof(T));
+    }
 
     // Starts with a number of new elements and room for more.
     BSTArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) { InitialSetup(a_reserveSize, a_initialSize); }
