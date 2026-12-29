@@ -4,16 +4,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xcf4ee0 GFxMovieRoot::GFxValueToASValue
 // CI hash: 0xcf4ee0 ?GFxValueToASValue@GFxMovieRoot@@QEAAXAEBVGFxValue@@PEAVGASValue@@@Z
-// kInvalidCharacter, kTruncate, FirstByte, IsLocalText: GUESS(low)
+// kInvalidCharacter, kTruncate, FirstByte, TextSize, IsLocalText: GUESS(low)
 // Adapted bodies: none
 #include "GFxMovieRoot_cf4ee0.h"
 
 #include <cstring>
 
 #include "FreeFunction_d048a0.h"
-
-// The import is called through its stub here, so it is declared without dllimport.
-extern "C" int __cdecl mbstowcs_s(std::size_t* a_converted, wchar_t* a_buffer, std::size_t a_size, const char* a_source, std::size_t a_count);
 
 namespace
 {
@@ -22,6 +19,9 @@ namespace
 
     // The first byte of a text; a missing text counts as empty.
     inline int FirstByte(const char* a_text) { return a_text ? *a_text : 0; }
+
+    // The number of bytes in a text; a missing text counts as empty.
+    inline std::uint32_t TextSize(const char* a_text) { return a_text ? static_cast<std::uint32_t>(strlen(a_text)) : 0; }
 
     // Whether a text is not valid UTF-8, so that it must be in the local code page. Moves a_text over the part that was read.
     inline bool IsLocalText(const char*& a_text)
@@ -73,7 +73,7 @@ void GFxMovieRoot::GFxValueToASValue(const GFxValue& a_value, GASValue* a_result
             const char* text = a_value._value.string;
             if (IsLocalText(text)) {
                 text = a_value.GetString();
-                const std::uint32_t size = (text ? static_cast<std::uint32_t>(strlen(text)) : 0) + 1;
+                const std::uint32_t size = TextSize(text) + 1;
                 wchar_t* const      buffer = new wchar_t[size];
                 std::size_t         converted = 0;
                 mbstowcs_s(&converted, buffer, size, a_value.GetString(), kTruncate);

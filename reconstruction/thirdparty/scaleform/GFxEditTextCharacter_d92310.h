@@ -59,7 +59,7 @@ public:
     StringLH();  // callee at 0xcfd1b0
 };
 
-// Holds one reference to a resource.
+// Holds one reference to a resource. Partial view: nothing here destroys one, so the release is left out.
 template <class T>
 class CountedPtr
 {
@@ -90,6 +90,7 @@ public:
     }
 
     // A handle comes from the heap that the text field is in.
+    // noexcept: the caller tests the block for null before it runs the constructor.
     static void* operator new(std::size_t a_size, const void* a_field) noexcept
     {
         const AllocInfo info = { kStatId };

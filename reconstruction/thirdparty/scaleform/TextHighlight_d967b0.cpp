@@ -10,6 +10,7 @@
 
 namespace
 {
+    // Whether a script string has exactly this text.
     inline bool IsText(const ASConstString& a_string, const char* a_text) { return std::strcmp(a_string.GetText(), a_text) == 0; }
 
     // Whether a script turns a colour off.
@@ -22,6 +23,7 @@ namespace
     // All of these bits are set in an infinity and in what is not a number.
     constexpr std::uint64_t kExponentBits = 0x7FF0000000000000;
 
+    // Whether a script number can be a colour.
     inline bool IsFinite(double a_number) { return (reinterpret_cast<const std::uint64_t&>(a_number) & kExponentBits) != kExponentBits; }
 }
 

@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd92310 GFxEditTextCharacter::LoadFormats_d92310
 // CI hash: 0xd92310 ?LoadFormats_d92310@GFxEditTextCharacter@@QEAAXPEAVTextFormat@Text@Render@Scaleform@@PEAVParagraphFormat@345@@Z
-// kTypeCode_Mask, kFontTypeCode, FileAlignment and its values, kTwipsPerUnit: GUESS(low)
+// kTypeCode_Mask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kFontTypeCode, FileAlignment and its values, kTwipsPerUnit: GUESS(low)
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d92310.h"
 
@@ -69,7 +70,7 @@ void GFxEditTextCharacter::LoadFormats_d92310(TextFormat* a_text, ParagraphForma
     a_text->SetFontSizeInTwips(static_cast<std::uint32_t>(definition->fontHeight));
     a_text->SetColor(definition->textColor);
 
-    // NOTE: original makes this empty format and does not use it.
+    // NOTE: original makes this empty format and only destroys it at the end.
     ParagraphFormat unused;
     switch (definition->alignment) {
     case kFileLeft:

@@ -48,6 +48,7 @@ namespace
     };
 }
 
+// A colour or a style that is not set gets no member.
 void TextHighlight::Return_d951c0(const GASFnCall& a_call, const TextHighlight& a_highlight)
 {
     const CollectedPtr<GASObject> object(new (a_call.env->stringContext.globalContext->heap) GASObject(a_call.env));

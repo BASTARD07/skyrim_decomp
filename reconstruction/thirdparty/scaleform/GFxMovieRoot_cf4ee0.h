@@ -13,6 +13,9 @@
 #include "GASFnCall_d0c840.h"
 #include "GFxValue_9911b0.h"
 
+// From the C runtime. Declared here without dllimport, which <cstdlib> would add.
+extern "C" int __cdecl mbstowcs_s(std::size_t* a_converted, wchar_t* a_buffer, std::size_t a_size, const char* a_source, std::size_t a_count);
+
 // What stands before the characters of a wide text that a movie keeps.
 struct WideStringHeader
 {
