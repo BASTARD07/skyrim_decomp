@@ -46,9 +46,14 @@ inline const char* BSString::c_str() const
 }
 
 // The block of characters, for writing; null for a string without one.
+// NOTE: original looks at the block first, although a string without one gives null either way. guess: a check stood here that the release
+// build leaves out.
 inline char* BSString::GetBuffer()
 {
-    return text ? text : nullptr;
+    if (!text) {
+        return nullptr;
+    }
+    return text;
 }
 
 // Gives the number of characters; the stored 0xFFFF means that the text has to be counted.

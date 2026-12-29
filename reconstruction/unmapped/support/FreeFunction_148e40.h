@@ -10,9 +10,8 @@
 
 #include "FreeFunction_5bdd80.h"
 
-// What the tags of an effect's description are replaced from: the effect that supplies the values and the texts around each value. The
-// merged skyrim_shared/magic header of 0x148b40 has this struct too, with a string class of its own, so that the two headers cannot be used
-// together.
+// What the tags of an effect's description are replaced from: the effect that supplies the values and the texts around each value.
+// RULE-EXCEPTION: R1, the merged header with this struct has a string class of its own under the name BSString; one unit cannot include both.
 struct DescriptionTags148b40
 {
     // Gives the text for a tag, or null when it knows none. A tag can have a modifier and a value; one that is missing is null.
