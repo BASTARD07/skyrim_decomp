@@ -47,7 +47,7 @@
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
-// FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kInteraction, GetCommandingActor, FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -104,10 +104,8 @@
 // ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40: GUESS(low)
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
-// ExtraDataType::kInteraction, Actor::GetCommandingActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under BSExtraDataList
-// Actor::Function6d8890, a_commander: GUESS(low)
+// GetCell3D, HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); the second under BSExtraDataList
+// Function6d8890, a_commander: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -620,7 +618,7 @@ public:
     bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
 
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
-    NiNode* GetCell3D() const;                                  // callee at 0x2be360
+    NiNode* GetCell3D() const;  // callee at 0x2be360
     void GetWorldCoordinates(float& a_x, float& a_y) const;     // callee at 0x2bc6d0
 
     std::uint64_t grassCreateLock;  // 30
@@ -970,7 +968,7 @@ public:
 
     void EvaluatePackage(bool a_immediate, bool a_resetAI);          // callee at 0x67f7b0
     void Function69d450(TESFaction* a_faction, std::int8_t a_rank);  // callee at 0x69d450
-    ActorHandle GetCommandingActor() const;                          // callee at 0x69c120
+    ActorHandle GetCommandingActor() const;  // callee at 0x69c120
     void Function6d8890(Actor* a_commander, ActiveEffect* a_effect);  // callee at 0x6d8890
     bool RemoveSpell(SpellItem* a_spell);                            // callee at 0x6d3f70
     bool CanUseMount();            // callee at 0x6acc10
