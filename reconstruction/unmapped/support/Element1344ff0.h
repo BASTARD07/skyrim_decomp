@@ -17,7 +17,7 @@ class MovableText1344ff0 : public CopyableText1344a70
 {
 public:
     // Copies the other text and empties it.
-    // noexcept: guess, as for the merged move constructor; without it the compiler writes the range move in another order
+    // noexcept: the exception data of 0x1344ff0 has a terminate state, and it covers the call of Append
     MovableText1344ff0& operator=(MovableText1344ff0&& a_other) noexcept
     {
         Clear();

@@ -92,7 +92,8 @@ public:
 };
 static_assert(sizeof(hkpRayHitCollector) == 0x10, "hkpRayHitCollector size");
 
-// Keeps every hit of a ray.
+// Keeps every hit of a ray. Partial view: the room for eight hits that the merged hkpAllRayHitCollector_1061760.h has after the array
+// is left out.
 class hkpAllRayHitCollector : public hkpRayHitCollector
 {
 public:

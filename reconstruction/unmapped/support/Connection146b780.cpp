@@ -1,12 +1,12 @@
 // Source exposure: mixed (type names in the pinned image and CrashLogger PDB names through the included headers; the pinned image listing and its exception data).
-// Code origin: the refusal follows WebSocketOwner139aa40::RefuseDisconnected1397980 of unmapped/support/WebSocketOwner139aa40_1397980 of pull request 6576 at b52e8b5c36 (same contributor, CC0-1.0); offsets and callees are checked against the pinned image listing.
+// Code origin: the refusal follows WebSocketOwner139aa40::RefuseDisconnected1397980 in the merged unmapped/support/WebSocketOwner139aa40_1397980 (CC0-1.0); offsets and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x146b780 Connection146b780::Send146b780
 // CI hash: 0x146b780 ?Send146b780@Connection146b780@@QEAA?AVAsyncOperationProxy@bnet@@UPayload146b780@@PEAVCallbackQueue1435cf0@@PEBV?$Callback@UResponse146b780@@UErrorInfo146b780@@@3@@Z
 // 0x146d580 Connection146b780::Send146d580
 // CI hash: 0x146d580 ?Send146d580@Connection146b780@@QEAA?AVAsyncOperationProxy@bnet@@UPayload146b780@@PEAVCallbackQueue1435cf0@@PEBV?$Callback@Uvoid_t@bnet_std@@UErrorInfo146b780@@@3@@Z
-// Adapted bodies: the refusal, from RefuseDisconnected1397980 of that pull request 6576 at b52e8b5c36 (same contributor, CC0-1.0)
+// Adapted bodies: the refusal, from RefuseDisconnected1397980 in the merged unmapped/support/WebSocketOwner139aa40_1397980.cpp (CC0-1.0)
 // locked, proxy, refusal: GUESS(low); the other names as labelled in the header
 #include "Connection146b780.h"
 

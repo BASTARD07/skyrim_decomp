@@ -10,7 +10,7 @@
 // Removes the bindings of one input device from every context that exists, and gives their storage back.
 void ControlMap::Functioncf04c0(std::int32_t a_deviceIndex)
 {
-    // The device index also picks the list.
+    // The same list is used in every context, so the index is converted once, before the loop.
     const std::size_t device = static_cast<std::size_t>(a_deviceIndex);
     for (std::uint32_t i = 0; i < kContextCount; ++i) {
         InputContext* const context = controlMap[i];

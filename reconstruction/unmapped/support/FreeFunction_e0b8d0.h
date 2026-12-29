@@ -4,12 +4,12 @@
 // GASExecuteTag: from thirdparty/scaleform/GFxPlaceObject3_d48370.h, labelled there
 // GFxStream, GFxLogBase, GFxLoaderTask, GFxLoadProcess, loadTaskData, stream, streamEx: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views. Declared again because the merged thirdparty/scaleform/FreeFunction_d918c0.h and thirdparty/scaleform/GFxLoadProcess_df6fd0.h do not have the arena of the loaded data, nor the functions of the stream and of the tag list that this body calls
 // LoadTaskData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in thirdparty/scaleform/FreeFunction_d918c0.h
-// GetStream, LogParse: GUESS(low); named as in the merged thirdparty/scaleform/FreeFunction_d918c0.h, which gives momusdigital/f4_decomp@ac7151ed (CC0-1.0) as their source
+// GetStream, LogParse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in thirdparty/scaleform/FreeFunction_d918c0.h
 // Arena_e0b8d0, Alloc, Functiond818b0, cursor, remaining, arena, aligned, block: STANDIN GUESS(low); blocks that live as long as the movie, as in the merged unmapped/support/FreeFunction_d270d0.h
 // PlaceObjectTag_e0b8d0, PlaceObjectTag_e0b8d0::PlaceObjectTag_e0b8d0, Functiond45100, fits, data: STANDIN GUESS(low); the merged unmapped/support/Objd3f060.h and unmapped/support/FreeFunction_d45100.h each have one half of the tag, the first without its bytes, the second without its virtual table
 // Functiond456d0, Functiond798a0, bufferPosition, bufferedSize, filePosition: GUESS(low); the first as in thirdparty/scaleform/Ownerd456d0.h, the second a free function ReadStream_117e400 with the same three arguments in thirdparty/scaleform/GFxZlibSupport.h
 // AddExecuteTag, GFxTagInfo, Functione0b8d0, g_text1a3d100, Derived, a_process, a_tag, a_format, a_dst, a_size, unk00, unk08, unk10, unk18, unk28, unk40, unk58, unk2B8: GUESS(low); the last two cover whole ranges that are not read here, not the single members that CommonLibSSE-NG has at the same places
-// Adapted bodies: Arena_e0b8d0::Alloc from the merged unmapped/support/FreeFunction_e0bac0.h (CC0-1.0); GFxLoadProcess::GetStream from the merged thirdparty/scaleform/FreeFunction_d918c0.h (MIT)
+// Adapted bodies: Arena_e0b8d0::Alloc from the merged unmapped/support/FreeFunction_e0bac0.h (CC0-1.0); GFxLoadProcess::GetStream from the merged thirdparty/scaleform/FreeFunction_d918c0.h, which has it from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 #pragma once
 
 #include "../../thirdparty/scaleform/GFxPlaceObject3_d48370.h"
@@ -42,8 +42,9 @@ struct Arena_e0b8d0
 };
 
 // What is loaded of one movie file; partial view.
-struct LoadTaskData
+class LoadTaskData
 {
+public:
     std::uint64_t unk00[2];  // 00
     Arena_e0b8d0  arena;     // 10
 };

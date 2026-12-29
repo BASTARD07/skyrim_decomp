@@ -7,7 +7,7 @@
 // Set: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, which merged headers give to the callee at 0x10d710
 // ContentInfo: STANDIN GUESS(low); declared again because none of the merged views has all members with their types
 // FreeMemory, a_memory, a_text, a_length, a_other: GUESS(low)
-// title, summary, description, unk060, unk080, unk090, unk0A8, unk0D0, unk0D4, baseImageId, imageId, imageIds, unk128, texts, moreTexts, Function15bda90, a_unk080: GUESS(low)
+// title, summary, description, unk060, unk080, unk090, unk0A8, unk0D0, unk0D4, baseImageId, imageId, pictures, unk128, texts, moreTexts, Function15bda90, a_unk080: GUESS(low)
 // IdText_97f40, BSTArray, MemoryManager: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:263 resembles FreeMemory (found by the origin check after drafting; not opened; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 resembles BSString::BSString (found by the origin check after drafting; not opened; CC0-1.0)
@@ -39,7 +39,7 @@ public:
     StringText15bdf90(const StringText15bdf90& a_other) : _data(nullptr), _size(0), _capacity(0) { Set(a_other.c_str()); }
 
     // Frees the block. The image also has it as a function of its own, at 0x10d6a0.
-    // __forceinline: small cleanup of every string; the image has it written out where a string parameter ends (0x15bde20).
+    // __forceinline: guess: a small cleanup that every string runs, which the library wants without a call
     __forceinline ~StringText15bdf90()
     {
         if (_data) {
@@ -66,7 +66,7 @@ public:
     BSString(const char* a_text) { Set(a_text); }
 
     // Leaves the work to the base. The image also has it as a function of its own, at 0x10c540.
-    // __forceinline: as for the base.
+    // __forceinline: guess: it only passes on to the base, so a call would cost more than the work
     __forceinline ~BSString() {}
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
@@ -92,13 +92,13 @@ public:
     std::uint8_t               unk0D4[0x2C];   // 0D4
     std::uint64_t              baseImageId;    // 100
     std::uint64_t              imageId;        // 108
-    std::vector<std::uint64_t> imageIds;       // 110
+    std::vector<void*>         pictures;       // 110; named as in the merged ContentInfo15bda90_15bda90.h
     std::vector<void*>         unk128;         // 128; the type of the elements is not known
-    BSTArray<void*>            texts;          // 140; the type of the elements is not known
-    BSTArray<void*>            moreTexts;      // 158; the same
+    BSTArray<BSString>         texts;          // 140; strings, as in the merged CreationTexts15bcd20_15bcd20.h
+    BSTArray<void*>            moreTexts;      // 158; the type of the elements is not known
 };
 static_assert(offsetof(ContentInfo, unk080) == 0x80, "ContentInfo::unk080 offset");
 static_assert(offsetof(ContentInfo, unk0D0) == 0xD0, "ContentInfo::unk0D0 offset");
 static_assert(offsetof(ContentInfo, baseImageId) == 0x100, "ContentInfo::baseImageId offset");
-static_assert(offsetof(ContentInfo, imageIds) == 0x110, "ContentInfo::imageIds offset");
+static_assert(offsetof(ContentInfo, pictures) == 0x110, "ContentInfo::pictures offset");
 static_assert(offsetof(ContentInfo, moreTexts) == 0x158, "ContentInfo::moreTexts offset");

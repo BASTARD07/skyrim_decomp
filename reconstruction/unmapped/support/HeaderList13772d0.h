@@ -30,7 +30,7 @@ public:
     ~HeaderList13772d0();  // declared only
 
     // Destroys all headers. The merged unit StaticVector137a2a0 has the body.
-    // noexcept: the state that destroys the vector starts at the call after this one in the exception data of the compared constructor.
+    // noexcept: guess; in the exception data of the compared constructor, the state that destroys the vector starts only after this call
     void Clear137a2a0() noexcept;  // callee at 0x137a2a0
 
     // Replaces the headers with copies of those of a_other.

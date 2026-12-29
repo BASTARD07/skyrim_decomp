@@ -78,7 +78,8 @@ static_assert(offsetof(UI_page, manager) == 0x60, "UI_page::manager offset");
 static_assert(sizeof(UI_page) == 0x68, "UI_page size");
 
 // Guess from the name alone: the options page of the menu. Declared again because the merged views have no HandleInput
-// and the merged Options.h no index of the selected button.
+// and the merged Options.h no index of the selected button. That header gives the name `buttons` to another vector, at 0x68, which lies
+// in the unread bytes here, and has no name for the one at 0xA8; it is `buttons` here because one template serves both pages.
 class Options : public UI_page
 {
 public:
