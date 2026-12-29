@@ -7,10 +7,10 @@
 // Adapted bodies: none
 #include "BSPathSmootherPOVSearch_1238b90.h"
 
-// Makes the two ends of the search, asks the placer about each and runs the four steps of the search.
+// Makes the two ends of the search, asks the placer about each and calls four further functions of the class, whose purpose is not known.
 void BSPathSmootherPOVSearch::Function1238b90()
 {
-    // NOTE: original writes the members of each end without a test of its own after the new expression.
+    // NOTE: original does not test the result of either new expression.
     buffer2E0 = new PathSmootherEnd();
     buffer2E0->state = 2;
     buffer2E0->position = start;
