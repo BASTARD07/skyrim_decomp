@@ -92,6 +92,15 @@ public:
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
     virtual void Slot3A();  // 3A
+
+    std::uint8_t unk08[0x18];  // 08
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+// A placed object; its own fields are not used here.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -195,6 +204,48 @@ public:
     virtual void Slot9F();  // 9F
     virtual void SlotA0();  // A0
     virtual void SlotA1();  // A1
+
+    std::uint8_t unk30[0x98 - 0x30];  // 30
+};
+
+// The base that takes magic effects; only its place matters here.
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();  // 00
+
+    std::uint8_t unk08[0x18];  // 08
+};
+
+// The actor values read here.
+enum class ActorValue : std::int32_t
+{
+    kAggression = 0,
+    kMorality = 3,
+    kAssistance = 5,
+};
+
+// The base that answers for actor values.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();                                  // 00
+    virtual float GetActorValue(ActorValue a_value) const;      // 01
+};
+
+// How an actor feels about another one in a fight.
+enum class FIGHT_REACTION : std::int32_t
+{
+    kNeutral = 0,
+    kEnemy = 1,
+    kAlly = 2,
+    kFriend = 3,
+};
+
+// A character or creature; partial view.
+class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
+{
+public:
     virtual void SlotA2();  // A2
     virtual void SlotA3();  // A3
     virtual void SlotA4();  // A4
@@ -262,55 +313,6 @@ public:
     virtual void SlotE2();  // E2
     virtual bool IsInCombat() const;  // E3
 
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-// A placed object; its own fields are not used here.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t unk30[0x98 - 0x30];  // 30
-};
-
-// The base that takes magic effects; only its place matters here.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-// The actor values read here.
-enum class ActorValue : std::int32_t
-{
-    kAggression = 0,
-    kMorality = 3,
-    kAssistance = 5,
-};
-
-// The base that answers for actor values.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();                                  // 00
-    virtual float GetActorValue(ActorValue a_value) const;      // 01
-};
-
-// How an actor feels about another one in a fight.
-enum class FIGHT_REACTION : std::int32_t
-{
-    kNeutral = 0,
-    kEnemy = 1,
-    kAlly = 2,
-    kFriend = 3,
-};
-
-// A character or creature; partial view.
-class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner
-{
-public:
     // The values of the two temper settings that this function looks for.
     static constexpr std::int32_t kFrenzied = 3;
     static constexpr std::int32_t kHelpsAllies = 1;

@@ -42,7 +42,7 @@ public:
     struct InterpArrayItem
     {
         InterpArrayItem();   // callee at 0xf5af80
-        // Visible, so that freeing an array of these gives the exception data of the image; the image also keeps it at 0xf5b120.
+        // Releases the two pointers; the image also has it at 0xf5b120.
         ~InterpArrayItem() = default;
 
         NiPointer<NiInterpolator>     interpolator;  // 00
@@ -56,7 +56,7 @@ public:
     struct IDTag
     {
         IDTag();   // callee at 0xf5b430
-        // Visible for the same reason; also at 0xf5b0e0.
+        // Releases the five strings; the image also has it at 0xf5b0e0.
         ~IDTag() = default;
 
         BSFixedString avObjectName;    // 00

@@ -16,11 +16,16 @@
 // HasLeveledBaseTemplate: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorBaseData::InitializeDataComponent, TESActorBaseData::ClearDataComponent, TESActorBaseData::CopyComponent, TESActorBaseData::CopyFromTemplateForms, TESActorBaseData::GetIsGhost, TESActorBaseData::GetInvulnerable, TESActorBaseData::Unk_07, TESActorBaseData::GetVoiceType, TESActorBaseData::deathItem, TESActorBaseData::voiceType, TESActorBaseData::baseTemplateForm, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorPackage, ActorProcess::hourLastProcessed, ActorProcess::dateLastProcessed, ActorProcess::cachedValues, ActorProcess::numberItemsActivate, ActorProcess::equippedForms, ActorProcess::genericLocations, ActorProcess::lowProcessFlags, ActorProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess::lowProcess, ActorProcess::middleProcess, ActorProcess::highProcess, ActorProcess::package, ActorProcess::objectsToAcquire, ActorProcess::acquiring, ActorProcess::savedAcquiring, ActorProcess::downTimer, ActorProcess::timeOfDeath, ActorProcess::damageTaken, ActorProcess::loadedResources, ResourceArena, ResourceArena::firstPage, ResourceArena::pageLink, ResourceArena::lastPage, ResourceArena::freeSlot, ResourceArena::endSlot, ResourceArena::beginSlot, ResourceArena::slotCount, BSSimpleList::element, BSSimpleList::link, ProcessDataLow, ProcessDataMiddle, ProcessDataHigh, ObjectsToAcquire, EquippedEntry, LoadedResource, TESActorBaseData::actorBaseFlags: GUESS(low); as skyrim/ai/ActorProcess_6e66a0.h names them
+// CachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
@@ -45,6 +50,8 @@ public:
 };
 
 class Actor;
+class BGSVoiceType;
+class TESLevItem;
 
 class TESActorBaseData
 {
@@ -52,10 +59,35 @@ public:
     bool HasLeveledBaseTemplate() const;                        // callee at 0x1dcb60
     void Function1dcba0(Actor* a_actor, void* a_arg2);      // callee at 0x1dcba0
 
-    std::uint8_t unk00[8];  // 00
+    virtual ~TESActorBaseData();            // 00
+    virtual void InitializeDataComponent();  // 01
+    virtual void ClearDataComponent();       // 02
+    virtual void CopyComponent();            // 03
+    virtual void CopyFromTemplateForms();    // 04
+    virtual bool GetIsGhost() const;         // 05
+    virtual bool GetInvulnerable() const;    // 06
+    virtual bool Unk_07();                   // 07
+    virtual BGSVoiceType* GetVoiceType();    // 08
+
+    std::uint32_t actorBaseFlags;    // 08
+    std::uint8_t  unk0C[0x14];       // 0C
+    TESLevItem*   deathItem;         // 20
+    BGSVoiceType* voiceType;         // 28
+    TESForm*      baseTemplateForm;  // 30
 };
 
 class TESNPC;
+
+class BSExtraData;
+
+class BaseExtraList
+{
+public:
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData* data;      // 08
+    void*        presence;  // 10
+};
 
 class ExtraDataList
 {
@@ -66,8 +98,10 @@ public:
     void RemoveSavedHavokData();                  // callee at 0x1701b0
     bool HasExtraAliasInstance() const;            // callee at 0x172e00
 
-    std::uint8_t unk00[0x20];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR :
     public TESForm,
@@ -210,6 +244,44 @@ public:
 static_assert(offsetof(TESNPC, actorData) == 0x30, "TESNPC::actorData offset");
 
 // The AI state of an actor.
+struct ProcessDataLow;
+struct ProcessDataMiddle;
+struct ProcessDataHigh;
+struct CachedValues;
+struct ObjectsToAcquire;
+struct EquippedEntry;
+struct LoadedResource;
+
+// The package an actor runs and how far it is.
+class ActorPackage
+{
+public:
+    std::uint64_t unk00[6];  // 00
+};
+
+template <class T>
+class BSSimpleList
+{
+public:
+    T             element;  // 00
+    BSSimpleList* link;     // 08
+};
+
+// The model resources a process keeps loaded, in pages.
+template <class T>
+class ResourceArena
+{
+public:
+    void*         firstPage;  // 00
+    void**        pageLink;   // 08
+    void*         lastPage;   // 10
+    T*            freeSlot;   // 18
+    T*            endSlot;    // 20
+    T*            beginSlot;  // 28
+    std::uint32_t slotCount;  // 30
+};
+
+// Declared here with the members of the merged skyrim/ai/ActorProcess_6e66a0.h, whose array classes clash with the shared ones.
 class ActorProcess
 {
 public:
@@ -221,8 +293,35 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    std::uint8_t unk00[0x140];  // 00
+    ProcessDataLow*                                lowProcess;           // 000
+    ProcessDataMiddle*                             middleProcess;        // 008
+    ProcessDataHigh*                               highProcess;          // 010
+    ActorPackage                                   package;              // 018
+    float                                          hourLastProcessed;    // 048
+    float                                          dateLastProcessed;    // 04C
+    CachedValues*                                  cachedValues;         // 050
+    std::int32_t                                   numberItemsActivate;  // 058
+    BSSimpleList<ObjectsToAcquire*>                objectsToAcquire;     // 060
+    BSSimpleList<TESObjectREFR*>                   genericLocations;     // 070
+    ObjectsToAcquire*                              acquiring;            // 080
+    ObjectsToAcquire*                              savedAcquiring;       // 088
+    float                                          downTimer;            // 090
+    float                                          timeOfDeath;          // 094
+    float                                          damageTaken;          // 098
+    BSTArray<EquippedEntry*, BSTArrayHeapAllocator> equippedForms;       // 0A0
+    ResourceArena<LoadedResource>                  loadedResources;      // 0B8
+    TESForm*                                       unk0F0[2];            // 0F0
+    std::uint64_t                                  unk100[2];            // 100
+    std::uint32_t                                  unk110[4];            // 110
+    std::uint64_t                                  unk120[2];            // 120
+    std::uint32_t                                  unk130;               // 130
+    std::uint16_t                                  unk134;               // 134
+    std::uint8_t                                   lowProcessFlags;      // 136
+    std::uint8_t                                   processLevel;         // 137
+    bool                                           unk138[4];            // 138
 };
+static_assert(offsetof(ActorProcess, equippedForms) == 0xA0, "ActorProcess::equippedForms offset");
+static_assert(offsetof(ActorProcess, processLevel) == 0x137, "ActorProcess::processLevel offset");
 static_assert(sizeof(ActorProcess) == 0x140, "ActorProcess size");
 
 enum class PROCESS_TYPE : std::int32_t

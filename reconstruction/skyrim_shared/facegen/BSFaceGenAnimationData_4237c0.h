@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; a CC0-1.0 sibling read for the shape of the body; sibling bodies reported by the origin check).
-// Code origin: adapted: NiPoint3::operator= is as in the merged gamebryo/nimain/BSBound_ff1900.h; the rest is an original reconstruction from the pinned image listing.
+// Code origin: adapted from the New Vegas sibling constructor named below; members, values and the blink wait come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::operator=, from the merged gamebryo/nimain/BSBound_ff1900.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:1224
+// Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0); NiPoint3::operator=, from the merged gamebryo/nimain/BSBound_ff1900.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, x, y, z, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

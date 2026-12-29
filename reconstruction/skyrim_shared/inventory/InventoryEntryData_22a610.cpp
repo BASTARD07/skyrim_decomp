@@ -22,7 +22,7 @@ inline void AppendExtraList(BSSimpleList<ExtraDataList*>* a_list, ExtraDataList*
 }
 
 // Reads the object, the count and the extra lists. A list with a saved reference handle gets the empty handle unless the
-// handle names a reference of the object that has no leveled base. An empty list is dropped, and an entry left without
+// handle names a reference that has the object as its base, or a leveled base. An empty list is dropped, and an entry left without
 // any list has none.
 void InventoryEntryData::LoadGame(BGSLoadGameBuffer* a_buffer, TESObjectREFR* a_owner)
 {

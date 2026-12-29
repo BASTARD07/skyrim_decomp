@@ -38,6 +38,8 @@ void BSScript::Internal::CodeTasklet::HandleStrCat(BSBitReader& a_reader)
             const std::size_t leftLength = leftText.length();
             const std::size_t rightLength = rightText.length();
             // The joined length and its terminator have to fit in a size.
+            // NOTE: original: never true, since the lengths come as 32-bit numbers and are added as 64-bit ones.
+            // NOTE: original: never true, since the lengths come as 32-bit numbers and are added as 64-bit ones.
             if (leftLength > static_cast<std::size_t>(-2) - rightLength) {
                 char text[kErrorTextSize];
                 FormatError(pStack, g_concatOverflowError1b2c1b8, ErrorLogger::kError, text, kErrorTextSize);

@@ -17,6 +17,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_f4.cpp:129 resembles BSTSmartPointer::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// World::unk20, World::unk50, World::unk68, World::unk70: GUESS(low); the members the merged unmapped/support/FreeFunction_997600 sets
 #pragma once
 
 #include <cstddef>
@@ -166,7 +167,10 @@ namespace MapCameraStates
         World(MapCamera* a_camera);  // callee at 0x997600
         ~World() override;           // 00
 
-        std::uint8_t unk20[0x58];  // 20
+        void*        unk20[6];     // 20
+        std::uint8_t unk50[0x18];  // 50
+        void*        unk68;        // 68
+        bool         unk70;        // 70
     };
     static_assert(sizeof(World) == 0x78, "World size");
 

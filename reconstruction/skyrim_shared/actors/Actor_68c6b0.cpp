@@ -14,7 +14,7 @@ bool Actor::Function68c6b0(Actor* a_other)
     if (!a_other) {
         return false;
     }
-    bool sided = false;
+    bool ruledOut = false;
     if (a_other == this) {
         return true;
     }
@@ -35,7 +35,7 @@ bool Actor::Function68c6b0(Actor* a_other)
                 (a_other->currentProcess->Function6fd9a0() > 0 ||
                     (a_other->currentProcess->Function6e9840() && !Function852840(g_combatManager3254a78, this, a_other))))) &&
         GetActorValue(ActorValue::kMorality) > 0.0f) {
-        sided = true;
+        ruledOut = true;
     } else if (IsPlayerTeammate()) {
         if (a_other == g_player3230778) {
             return !AttackPlayerOnSight();
@@ -54,7 +54,7 @@ bool Actor::Function68c6b0(Actor* a_other)
         return Function68c6b0(g_player3230778);
     }
     bool result = false;
-    if (!sided) {
+    if (!ruledOut) {
         if (static_cast<std::int32_t>(a_other->GetActorValue(ActorValue::kAggression)) == kFrenzied) {
             return false;
         }

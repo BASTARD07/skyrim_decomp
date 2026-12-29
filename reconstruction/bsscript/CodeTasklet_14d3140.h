@@ -2,8 +2,8 @@
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_3_f4.cpp:1238
-// Adapted bodies: BSScript::Internal::CodeTasklet::HandleStrCat and MakeStringVariable (MakeStringVar there), from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:186 resembles Argument::~Argument (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSScript::Internal::CodeTasklet::HandleStrCat and MakeStringVariable (MakeStringVar there) and the constructor and destructor of ByteCode::Argument, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:186
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141330000_8_o2.cpp:92 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Similar short helper: powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (GPL-3.0) resembles Variable::~Variable (not opened while drafting; nothing was adapted from it)

@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; a CC0-1.0 sibling read for the shape of the body; sibling bodies reported by the origin check).
-// Code origin: adapted: NiPoint3::operator= is as in the merged gamebryo/nimain/BSBound_ff1900.h; the rest is an original reconstruction from the pinned image listing.
+// Code origin: adapted from the New Vegas sibling constructor; members, values and the blink wait come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4237c0 BSFaceGenAnimationData::BSFaceGenAnimationData
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none in this file; NiPoint3::operator= in the header
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:1224
+// Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0)
 #include "BSFaceGenAnimationData_4237c0.h"
 
 // A number from the shared generator, up to the limit.
@@ -70,6 +71,7 @@ BSFaceGenAnimationData::BSFaceGenAnimationData() :
     unk1EC = 0.0f;
     unk1F0 = 0.0f;
     unk1F4 = 0.0f;
+    // NOTE: original: set a second time, as in the sibling.
     unk1A0 = g_zeroPoint331c458;
     unk21B = false;
     unk21C = false;
