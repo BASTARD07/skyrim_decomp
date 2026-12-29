@@ -18,6 +18,7 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayConstIterator, BSTArrayIterator: STANDIN GUESS(low); adapted from reconstruction/skyrim/interface/BGSListForm_9a7b90.h (MIT)
 // BSContainer::ForEachResult, BSContainer::ForEachResult::kStop, BSContainer::ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxMovieView, IMenu, MenuEventHandler: from the included shared headers, labelled there
+// GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::GetMember, GFxValue::ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24); declarations come from the included FxResponseArgs.h
 // GetDefaultObject, g_instance3223e50, g_memberName1975238, g_memberName196f628, g_methodName1975260, g_methodName1975270, g_methodName1975278, kDefaultObject15B: GUESS(low)
 #pragma once
 

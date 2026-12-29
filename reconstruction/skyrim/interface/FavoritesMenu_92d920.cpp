@@ -22,6 +22,7 @@ bool FavoritesMenu::Function92d920()
             BGSListForm* const list = static_cast<BGSListForm*>(GetDefaultObject(kDefaultObject15B));
             if (list) {
                 FavoriteCollector collector{ &uiMovie, &entries, &entryList };
+                // A stop result moves the position to the end so every exit uses the same loop condition.
                 for (auto place = list->forms.Begin(); place != list->forms.End();) {
                     if (collector.Function92e670(*place) == BSContainer::ForEachResult::kStop) {
                         place = list->forms.End();
