@@ -6,7 +6,7 @@
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators, a_info, a_motions, a_numMotions, a_motionOffset, a_accumulatorsOut: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name and parameters of the function at src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
 // the meaning of the fourth lanes of centerOfMass0 and centerOfMass1: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); getBaseTime and getInvDeltaTime of include/hkSweptTransform.h
 // the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BuildAccumulators_b84620: GUESS(low); the same work without slowing the bodies down first, except for spheres and characters
+// BuildAccumulators_b84620: GUESS(low); the same work, but only sphere and character motions are slowed down, and only in the accumulator
 // hkpMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // transform, sweptTransform, deltaAngle, objectRadius, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

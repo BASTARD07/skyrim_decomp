@@ -62,7 +62,7 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             // lane 2 of column x and of column y, then lanes 2 and 3 of column z
             const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
             x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns
+            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns; the upper half of the inner result is not used
             z.quad = high;
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
@@ -70,12 +70,14 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpMotion& box = *motion;
+            const hkpMotion& box = *motion;  // a box, or a motion without a valid type, which counts as one
             box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
             // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
             // counts by its share; the two shares add up to one.
+            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
+            // It is written out here: to, from and toShare are those parameters.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -111,6 +113,8 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
 
             // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
             // counts by its share; the two shares add up to one.
+            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
+            // It is written out here: to, from and toShare are those parameters.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -206,7 +210,7 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             // lane 2 of column x and of column y, then lanes 2 and 3 of column z
             const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
             x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns
+            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns; the upper half of the inner result is not used
             z.quad = high;
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
@@ -214,12 +218,14 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpMotion& box = *motion;
+            const hkpMotion& box = *motion;  // a box, or a motion without a valid type, which counts as one
             box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
             // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
             // counts by its share; the two shares add up to one.
+            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
+            // It is written out here: to, from and toShare are those parameters.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -267,6 +273,8 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
 
             // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
             // counts by its share; the two shares add up to one.
+            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
+            // It is written out here: to, from and toShare are those parameters.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
