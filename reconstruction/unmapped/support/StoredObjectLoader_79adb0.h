@@ -4,7 +4,7 @@
 // BSTSmartPointer, BSIntrusiveRefCounted, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSTSmartPointer.h
 // Assign follows the shape of BSTSmartPointer::reset, TryAttach and TryDetach from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
 // BSTScatterTableKernel, Key, Value, pNext, uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in bscore/BSTScatterTableKernel_12b7770.h
-// BSTScatterTable, EntryType, HashOf, pSentinel, kStorage, pTable: from bscore/BSTScatterTable.h, labelled there; InlineTableTraits: from InlineScatterTable_3255b0.h, labelled there
+// EntryType, HashOf, pSentinel, kStorage, pTable: from bscore/BSTScatterTable.h, labelled there
 // StoredObjectLoader_79adb0, Load, LoadStream, ReadId, ObjectCreator, Create, CreatorTable, CreatorRegistry, GetSingleton, CreateObject, Assign, endOfChain, StoredObject79adb0, StoredObject7acbf0, StoredObject11b8ac0, StoredObject11cc2b0, StoredObject11eb040, StoredObject12304c0: GUESS(low) STANDIN; the classes are not identified
 // unk*, Vfunc*, a_stream, a_object, a_holder, a_id, id, object, held, found, entry, registry, table: GUESS(low)
 #pragma once
@@ -38,7 +38,7 @@ public:
 
 // The creators by class id.
 template <class T>
-class CreatorTable : public BSTScatterTable<InlineTableTraits<ObjectCreator<T>, 64>>
+class CreatorTable : public InlineScatterTable_3255b0<ObjectCreator<T>, 64>
 {
 public:
     // An empty table. The original clears the whole object first and then sets the fields one by one.
@@ -54,7 +54,7 @@ public:
 
     ~CreatorTable();  // compiled as a StaticHashMap destructor in bscore/StaticHashMap_3253b0.cpp
 
-    using EntryType = typename BSTScatterTable<InlineTableTraits<ObjectCreator<T>, 64>>::EntryType;
+    using EntryType = typename InlineScatterTable_3255b0<ObjectCreator<T>, 64>::EntryType;
 
     static std::uint32_t endOfChain;  // its address ends every chain
 };
