@@ -32,6 +32,7 @@ namespace BSContainer
 class WriteFormIDToSaveFunctor
 {
 public:
+    // Starts without a failure.
     explicit WriteFormIDToSaveFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
     BSContainer::ForEachResult operator()(std::uint32_t a_formID);
     // Whether every write has succeeded.
@@ -46,8 +47,9 @@ private:
 class FormIDTable
 {
 public:
+    // The number of entries.
     std::uint32_t QSize() const { return capacity - freeCount; }
-    std::uint32_t* Insert(const std::uint32_t& a_key, const std::uint32_t& a_value, bool& a_inserted);  // callee at 0x29c0b0
+    std::uint32_t* Insert(const std::uint32_t& a_key, const std::uint32_t& a_value, bool& a_inserted);  // external: 0x29c0b0
 
 private:
     std::uint32_t unk00;       // 00
@@ -59,15 +61,16 @@ private:
 class FormIDSet
 {
 public:
+    // The number of form IDs.
     std::uint32_t QSize() const { return table.QSize(); }
-    // Adds a form id; one that the set has already changes nothing.
+    // Adds a form id.
     void Insert(const std::uint32_t& a_formID)
     {
         bool inserted;
         table.Insert(a_formID, a_formID, inserted);
     }
     template <class Functor>
-    void ForEach(Functor& a_functor) const;  // callee at 0x9eab50
+    void ForEach(Functor& a_functor) const;  // external: 0x9eab50
 
 private:
     std::uint64_t unk00;  // 00
@@ -78,6 +81,7 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Whether it points to something.
     explicit operator bool() const { return ptr != nullptr; }
     // The object held.
     T* operator->() const { return ptr; }
@@ -89,7 +93,7 @@ private:
 class SkyrimVM
 {
 public:
-    // The items and item lists one script wants to hear about.
+    // The items and the item lists that this filter names.
     class InventoryEventFilter
     {
     public:

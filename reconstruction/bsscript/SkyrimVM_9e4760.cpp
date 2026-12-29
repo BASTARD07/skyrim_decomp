@@ -18,7 +18,7 @@ namespace
     constexpr std::uint32_t kScriptMemoryContext = 20;
 }
 
-// Saves the names of the user logs under their lock: the number, then each entry.
+// Saves the map of the user logs under its lock: the number of entries, then each entry.
 // The same function as the one compared at 0x9e4ff0 in its own unit.
 inline bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 {

@@ -10,7 +10,8 @@
 // sprintf_s: OBSERVED; a function of the C runtime
 // gLoadingScriptState, gUnsupportedScriptVersion, gInvalidScriptSave, FragmentStateReader, RegistrationReader, Section, BeginReadingRegistrations, gFragmentStateReader, gFirstRegistrationReader, gSecondRegistrationReader, gThirdRegistrationReader, SaveLoadInterface, ScriptLogger, ObjectBindPolicy, HandleSet, Slot00, Slot01, Load, Log, Clear, previous: GUESS(low)
 // RetainedScriptName, ScriptVM, UpdateQueue, WaitQueue, LoadWait, LoadUpdate, RestorePersistentScript, persistentNamesLock, LoadSavedState, LoadDeferredQueues, LoadSleepRegistrations, LoadStatsRegistrations, LoadQueuedCallbacks, LoadPersistentScriptNames, LoadQueuedLOSChecks, LoadInventoryEventFilters, LoadDeferredQueue: GUESS(low)
-// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unk000, unk220, unk289, unk340, unk3A9, unk76C, unk779, unk7A8, unk7B1: GUESS(low)
+// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unk000, unk220, unk289, unk340, unk3A9, unk76C, unk7A8, unk7D8: GUESS(low)
+// HandleSet::unk00, HandleSet::capacity, HandleSet::freeCount, HandleSet::nextFree, HandleSet::endMarker, HandleSet::unk18, HandleSet::entries: GUESS(low); laid out like the HandleSet of the merged bsscript/SkyrimVM_9d6580.h
 #pragma once
 
 #include <cstdint>
@@ -68,7 +69,16 @@ private:
     struct NoOpPreviousValueFunctor {};
     bool SetAtImpl(const std::uint64_t& a_key, const std::uint64_t& a_value,
         NoOpPreviousValueFunctor& a_previous);
+
+    std::uint32_t unk00;      // 00
+    std::uint32_t capacity;   // 04
+    std::uint32_t freeCount;  // 08
+    std::uint32_t nextFree;   // 0C
+    const void* endMarker;    // 10
+    std::uint64_t unk18;      // 18
+    std::uint64_t* entries;   // 20
 };
+static_assert(sizeof(HandleSet) == 0x28, "HandleSet size");
 
 class SkyrimVM
 {
@@ -83,11 +93,11 @@ private:
     bool LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // compared: 0x9e68b0
     bool LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // compared: 0x9e6a10
 
-    bool LoadQueuedCallbacks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e5eb0
-    bool LoadQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e6610
-    bool LoadInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e6b70
+    bool LoadQueuedCallbacks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e5eb0
+    bool LoadQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e6610
+    bool LoadInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e6b70
     bool RestorePersistentScript(const RetainedScriptName& a_name);
-    bool LoadDeferredQueue(BSStorage& a_storage, std::uint16_t a_version, void* a_queue);  // callee at 0x9e7d00
+    bool LoadDeferredQueue(BSStorage& a_storage, std::uint16_t a_version, void* a_queue);  // compared: 0x9e7d00
 
     std::uint8_t unk000[0x210];                       // 000
     ScriptVM* impl;                                   // 210
@@ -102,11 +112,10 @@ private:
     BSSpinLock registeredSleepEventsLock;             // 764
     std::uint8_t unk76C[0xC];                         // 76C
     HandleSet registeredSleepEvents;                  // 778
-    std::uint8_t unk779[0x27];                        // 779
     BSSpinLock registeredStatsEventsLock;             // 7A0
     std::uint8_t unk7A8[0x8];                         // 7A8
     HandleSet registeredStatsEvents;                  // 7B0
-    std::uint8_t unk7B1[0x8127];                      // 7B1
+    std::uint8_t unk7D8[0x8100];                      // 7D8
     BSSpinLock renderSafeQueueLock;                   // 88D8
     void* renderSafeQueueToReadFrom;                  // 88E0
     void* renderSafeQueueToWriteTo;                   // 88E8

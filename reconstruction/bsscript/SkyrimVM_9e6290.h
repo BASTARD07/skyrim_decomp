@@ -34,7 +34,7 @@ public:
     // Gives the name back.
     ~RetainedScriptName() { Release(); }
 
-    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    // noexcept: the destructor calls it, and a destructor does not throw.
     void Release() noexcept;
 
     RetainedScriptName& operator=(const RetainedScriptName& a_other);

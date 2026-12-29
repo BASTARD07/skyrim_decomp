@@ -4,7 +4,7 @@
 // LoadWait: from bsscript/SkyrimVM_9e5840.h, labelled there
 // BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bscore/BSStorage.h, labelled there
 // SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unk00: GUESS(low)
+// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, ScriptVM::refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +16,7 @@
 class ScriptVM
 {
 public:
-    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    // noexcept: this slot is the destructor, and a destructor does not throw.
     virtual void Destroy(std::uint32_t a_flags) noexcept;
     virtual void Slot01();
     virtual void Slot02();

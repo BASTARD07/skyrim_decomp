@@ -31,10 +31,10 @@ struct CallbackNode
 
 namespace BSContainer
 {
-    enum ForEachResult
+    enum class ForEachResult : unsigned int
     {
-        kStop = 0,
-        kContinue = 1
+        kStop,
+        kContinue
     };
 }
 
@@ -67,7 +67,7 @@ public:
     {
         Lock();
         for (auto* node = head; node; node = node->next) {
-            if (a_functor(node->callback) == BSContainer::kStop) {
+            if (a_functor(node->callback) == BSContainer::ForEachResult::kStop) {
                 break;
             }
         }
@@ -86,11 +86,11 @@ struct ForEachCounter
     // Starts at none.
     ForEachCounter() : count(0) {}
 
-    // Saves one callback; a failure ends the walk.
+    // Counts one callback and goes on.
     BSContainer::ForEachResult operator()(StackCallback* const&)
     {
         ++count;
-        return BSContainer::kContinue;
+        return BSContainer::ForEachResult::kContinue;
     }
 
     std::uint32_t count;
@@ -106,7 +106,7 @@ struct SaveCallbacksFunctor
     BSContainer::ForEachResult operator()(StackCallback* const& a_callback)
     {
         success = success && a_callback->Save(storage);
-        return success ? BSContainer::kContinue : BSContainer::kStop;
+        return success ? BSContainer::ForEachResult::kContinue : BSContainer::ForEachResult::kStop;
     }
 
     BSStorage& storage;

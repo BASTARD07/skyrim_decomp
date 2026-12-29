@@ -52,7 +52,7 @@ public:
 
 struct ScriptLogger
 {
-    void PostMessage(const char* a_text, int a_severity);  // callee at 0x1499d90
+    void PostMessage(const char* a_text, int a_severity);  // external: 0x1499d90
 };
 
 // What a walk over the user logs carries.
@@ -73,6 +73,7 @@ struct SaveHandleState
 // What a walk over the waiting calls carries.
 struct SaveWaitState
 {
+    // Starts without a failure.
     SaveWaitState(BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_maxDelay, IVirtualMachine* a_vm) :
         saved(true), storage(a_storage), now(a_now), maxDelay(a_maxDelay), vm(a_vm)
     {}
@@ -87,11 +88,12 @@ struct SaveWaitState
 // What a walk over the scheduled updates carries.
 struct SaveUpdateState
 {
+    // Starts without a failure.
     SaveUpdateState(BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_maxDelay,
         SkyrimScript::SaveFileHandleReaderWriter* a_handles, IVirtualMachine* a_vm) :
         saved(true), storage(a_storage), now(a_now), maxDelay(a_maxDelay), handles(a_handles), vm(a_vm)
     {}
-    BSContainer::ForEachResult SaveEntry(UpdateDataEvent* const& a_event);  // callee at 0x9e7290
+    BSContainer::ForEachResult SaveEntry(UpdateDataEvent* const& a_event);  // external: 0x9e7290
 
     bool saved;                                         // 00
     BSStorage* storage;                                 // 08
@@ -104,7 +106,7 @@ struct SaveUpdateState
 class WaitQueue
 {
 public:
-    void SaveEntries(SaveWaitState& a_state);  // callee at 0x9ea950
+    void SaveEntries(SaveWaitState& a_state);  // compared: 0x9ea950
 
     std::uint8_t unk00[0x10];  // 00
     std::uint32_t count;       // 10
@@ -125,7 +127,7 @@ public:
 
 struct UserLogMap
 {
-    void SaveEntries(SaveMapState& a_state);  // callee at 0x9eb170
+    void SaveEntries(SaveMapState& a_state);  // external: 0x9eb170
     // The number of entries.
     std::uint32_t Size() const { return capacity - freeCount; }
 
@@ -136,7 +138,7 @@ struct UserLogMap
 
 struct InventoryFilterMap
 {
-    void SaveEntries(SaveHandleState& a_state);  // callee at 0x9eae70
+    void SaveEntries(SaveHandleState& a_state);  // compared: 0x9eae70
     // The number of entries.
     std::uint32_t Size() const { return capacity - freeCount; }
 
@@ -147,7 +149,7 @@ struct InventoryFilterMap
 
 struct LOSCheckArray
 {
-    void SaveEntries(SaveHandleState& a_state);  // callee at 0x9ea660
+    void SaveEntries(SaveHandleState& a_state);  // external: 0x9ea660
 
     std::uint8_t unk00[0x10];  // 00
     std::uint32_t size;        // 10
@@ -190,6 +192,7 @@ protected:
         // Stands on an entry, or at the end.
         ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
 
+        // Whether the two stand on different entries.
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
         // The entry it stands on.
         const Entry& operator*() const { return *current; }
@@ -259,6 +262,7 @@ class BSTSetBase : private BSTScatterTableBase
     class SetForEachShimFunctor
     {
     public:
+        // Takes the functor of the set.
         explicit SetForEachShimFunctor(Visitor& a_visit) : visit(a_visit) {}
 
         // Passes the key on to the functor of the set.
@@ -272,6 +276,7 @@ class BSTSetBase : private BSTScatterTableBase
     };
 
 public:
+    // The number of elements.
     std::uint32_t QSize() const { return QSizeImpl(); }
 
     // Passes each element to the functor until it says stop.
@@ -296,12 +301,12 @@ public:
     bool SaveInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);  // compared: 0x9e5710
 
 private:
-    bool SaveDeferredQueue(BSStorage* a_storage, DeferredQueue* a_queue);  // callee at 0x9e7bb0
-    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    bool SaveDeferredQueue(BSStorage* a_storage, DeferredQueue* a_queue);  // compared: 0x9e7bb0
+    // noexcept: reads one number under a spin lock; nothing in it can throw.
     std::uint32_t GetCurrentVMTime() noexcept;
-    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    // noexcept: reads one number under a spin lock; nothing in it can throw.
     std::uint32_t GetCurrentVMMenuModeTime() noexcept;
-    // noexcept: the exception data of the caller has no state for this call; a declaration that may throw adds one.
+    // noexcept: reads one number under a spin lock; nothing in it can throw.
     std::uint32_t GetCurrentVMGameTime() noexcept;
 
     std::uint8_t unk000[0x210];                  // 000

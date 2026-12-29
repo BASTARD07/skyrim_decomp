@@ -8,7 +8,7 @@
 // guard, saved, state: GUESS(low)
 #include "SkyrimVM_9e4ff0.h"
 
-// Saves the names of the user logs under their lock: the number, then each entry.
+// Saves the map of the user logs under its lock: the number of entries, then each entry.
 bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 {
     BSSpinLockGuard guard(userLogMapLock);

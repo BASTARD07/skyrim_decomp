@@ -15,6 +15,7 @@ namespace
     class SleepEventSaveFunctor
     {
     public:
+        // Starts without a failure.
         SleepEventSaveFunctor(BSStorage& a_storage, const BSScript::IHandleReaderWriter& a_handles) :
             success(true), storage(a_storage), handles(a_handles)
         {}

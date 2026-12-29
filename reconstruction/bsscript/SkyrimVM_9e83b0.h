@@ -16,6 +16,6 @@
 
 namespace SkyrimScript
 {
-    // Reads the number of a form as the save file has it and turns it into the one of this game.
-    bool ReadFormIDFromSave(const BSStorage& a_storage, std::uint32_t& a_formID);  // callee at 0x9cfa00
+    // Reads the number of a form from the save.
+    bool ReadFormIDFromSave(const BSStorage& a_storage, std::uint32_t& a_formID);  // external: 0x9cfa00
 }
