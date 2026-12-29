@@ -4,7 +4,7 @@
 // CellReferenceTable, TESObjectREFR, TESBoundObject, TESForm, FormType, NiPointer, BSTArray, BSContainer: from the included header, labelled there
 // NiAVObject, NiAVObject::flags, BSFadeNode, AsFadeNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what is used here
 // NiAVObject::Slot00 to NiAVObject::Slot04, NiAVObject::unk08, BSFadeNode::unkF8, BSFadeNode::unk130, BSFadeNode::unk134, BSFadeNode::unk144: GUESS(low)
-// kFormTypeTree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the form type Tree
+// kFormTypeTree: GUESS(low); our name for the value that CommonLibSSE-NG lists as FormType::Tree
 // AsCharacter: from CellReferenceTable_2cf9d0.h, labelled there
 // g_multiBoundBase31df250, g_multiBoundBase31df240: GUESS(low); the names of the merged skyrim_shared/world/TESWorldSpace_30efb0.h
 // g_base31df258, CharacterCollector2ce680, characters, found, a_ref, base, object, node, kRecordFlag6, kNodeFlag4000: GUESS(low) STANDIN; the visitor has no name in any source

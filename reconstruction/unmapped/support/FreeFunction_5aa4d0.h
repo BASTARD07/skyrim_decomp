@@ -12,6 +12,7 @@
 // BNETRequester, RequestResponse, ModListRequestResponse, ContentArray593320, kResultOk593320, BSPlatform, TextPair, BSStringT_5f8e60: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fb870.cpp:39 resembles ContentIterator5aa4d0::operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_a_o2.cpp:1342 resembles ContentIterator5aa4d0::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141270000_0_o2.cpp:646 resembles begin and, at line 649, end (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
