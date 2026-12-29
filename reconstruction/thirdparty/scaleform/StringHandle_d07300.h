@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; bsscaleform/GMemoryHeap.h, labelled there).
 // Code origin: adapted (HandleTable::Clear, GetEntry, HandleEntry::IsEmpty and HandleEntry::Clear) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h and GHashsetEntry.h; the rest is reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleOwnerd07300, HandleOwnerdb4bb0, HandleOwnerde7d80, HandleOwnerde7e60, HandleOwnere5a3a0: GUESS(low) STANDIN; what each object is for is not known
 // HandleKeyd7bcc0, HandleValued7bcc0, HandleKeyde7450, HandleValuede7450, HandleKeye346b0, HandleValuee346b0, HandleKeye34980, HandleValuee34980, HandleKeye5b230, HandleValuee5b230: GUESS(low) STANDIN; the two halves of each table's entries
-// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in GMemoryHeap.h
+// GMemoryHeap, GMemoryHeap::Free, Free, g_globalHeap: from bsscaleform/GMemoryHeap.h, labelled there
 // StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, HandleTable: GUESS(low) STANDIN
 // HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty, kEmpty, next, entryCount, sizeMask, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: HandleTable::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); HandleTable::HandleEntry::IsEmpty and Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT).
@@ -176,6 +176,7 @@ private:
     Table* table;  // 00
 };
 
+// Destroys the entries in use and frees the block.
 template <class Key, class Value>
 void HandleTable<Key, Value>::Clear()
 {

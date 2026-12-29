@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; bsscaleform/GMemoryHeap.h, labelled there).
 // Code origin: adapted (HandleTable::Clear, GetEntry, HandleEntry::IsEmpty and HandleEntry::Clear) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h and GHashsetEntry.h; the rest is reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
