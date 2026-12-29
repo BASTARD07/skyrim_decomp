@@ -11,6 +11,7 @@
 
 // Gives up one use of the object. The last user cancels a start that has not begun, asks a running object to stop,
 // and steps it until it is idle. The lock is held all the while, so no other thread can start the object in between.
+// What each state stands for is a guess from how this function uses it.
 bool UpdateTarget11f3a00::Release()
 {
     BSSpinLockGuard guard(lock);

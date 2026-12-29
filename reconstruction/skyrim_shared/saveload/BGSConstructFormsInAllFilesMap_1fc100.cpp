@@ -6,7 +6,7 @@
 // 0x1fc100 BGSConstructFormsInAllFilesMap::InitConstructedForm
 // Adapted bodies: BGSConstructFormsInAllFilesMap::InitConstructedForm, from src/f4staging/f4blk_140170000_9_f2.cpp:256 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the helpers are named in the header
 // InitConstructedForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kScalePerUnit, reference, root, shownScale, actor, inactive, processLists, person: GUESS(low)
+// reference, root, shownScale, actor, inactive, processLists, person: GUESS(low)
 #include "BGSConstructFormsInAllFilesMap_1fc100.h"
 
 // Finishes a form that was built from its plugin file. A reference shows its scale again and may lose its mark of being
@@ -14,16 +14,13 @@
 // The base form of a person takes over what its templates give.
 void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructedForm& a_form, bool a_stillLoading)
 {
-    // A reference stores its scale in hundredths.
-    constexpr float kScalePerUnit = 0.01f;
-
     TESObjectREFR* const reference = const_cast<TESObjectREFR*>(a_form.form->AsReference2());
     if (reference) {
         const NiAVObject* const root = reference->Get3D2();
         if (root) {
             const float shownScale = root->local.scale;
             if (shownScale != reference->GetScale2e6f30()) {
-                reference->SetScale(reference->refScale * kScalePerUnit);
+                reference->SetScale(reference->GetScale());
             }
         }
         if (!a_stillLoading) {
