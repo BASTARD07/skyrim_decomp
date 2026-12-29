@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc38c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged helpers of 0xc38e60 with the centre kept in a local; the columns copied by element, by loop, as a whole and through a matrix type"
+      ],
+      "still_differs": "the order of the stores of the second and third column",
+      "suspected_cause": "the copy of the three inertia columns",
+      "best_similarity": 99.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

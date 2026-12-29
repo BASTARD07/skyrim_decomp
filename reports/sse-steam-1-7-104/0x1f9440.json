@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "634bc755799c0d0b3e3d6d53c856d54a5e9746ec6b804a25c5e29a93cdf98ffc",
+        "object_sha256": "11f770727e6a7f152b00d233204c1840649d0e802d78f8c16a2ad88b45a353e9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ddd83763a6fbd380001abc6bec81f5a040b8518b",
+    "base_sha": "4c21a89c5671730b0b41283bb61f73162ba6ee1d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "4a2c189bb10eb1f15d582d1d921185e1f9963c2c",
+    "head_sha": "a90eac47f9a46811266b85f676c6c00ae8cdfd6d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52554581105,
+    "run_id": 52571023492,
     "rva": "0x1f9440",
     "schema": 2,
-    "source_sha256": "4f5b732fe94f4aa5b64fa0f746ee61e86e7a348f584b67d22ded097fcfc8637b",
+    "source_sha256": "6b245a57464752c4c51d34b93586a1e7fb903f51f202aeab316b6fd1add0886a",
     "status": "pass",
     "symbols": [
       "?AddAt@BlockTable@@QEAAXPEAXHHPEAVTESForm@@II@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "12fd7c7f727a02d265c49125b181f8e93953d57c2a623fecef61d3b6d6134a61",
           "code_sections": 1,
-          "object_sha256": "634bc755799c0d0b3e3d6d53c856d54a5e9746ec6b804a25c5e29a93cdf98ffc"
+          "object_sha256": "11f770727e6a7f152b00d233204c1840649d0e802d78f8c16a2ad88b45a353e9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,9 +170,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/BlockTable_1f9440.cpp",
-          "source_revision": "4f5b732fe94f4aa5b64fa0f746ee61e86e7a348f584b67d22ded097fcfc8637b"
+          "source_revision": "6b245a57464752c4c51d34b93586a1e7fb903f51f202aeab316b6fd1add0886a"
         },
-        "symbol_map_sha256": "ed1c67d346b10096c70791821440226abe7d293fcc8795ad73c2d81f36965c0d",
+        "symbol_map_sha256": "c1f127340b31af903b71a1b2b54d4239c1940f76c54504075e43adee0def9842",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/BlockTable_1f9440.cpp",
-    "digest": "4f5b732fe94f4aa5b64fa0f746ee61e86e7a348f584b67d22ded097fcfc8637b",
+    "digest": "6b245a57464752c4c51d34b93586a1e7fb903f51f202aeab316b6fd1add0886a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -199,8 +199,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/ed1c67d346b10096c70791821440226abe7d293fcc8795ad73c2d81f36965c0d.json",
-    "sha256": "ed1c67d346b10096c70791821440226abe7d293fcc8795ad73c2d81f36965c0d"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c1f127340b31af903b71a1b2b54d4239c1940f76c54504075e43adee0def9842.json",
+    "sha256": "c1f127340b31af903b71a1b2b54d4239c1940f76c54504075e43adee0def9842"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
