@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
 // Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the helper that empties a list and the two setters repeat the bodies of merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
@@ -39,11 +39,16 @@
 // TESTrackedStatsEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, unkA30, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
 // unkBB0, StandingStonePerk, CachedVelocity, velocity, time, PlayerFace, PlayerFace::unk38, Singleton409c30, Singleton76f700, g_player31df300, Function756ba0, Function756c10, Function76f700: GUESS(low)
-// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, Player73f670, Function675520, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
+// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, PlayerBase, Function675520, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
-// NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer: GUESS(low)
-// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, Crime, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
+// BGSActorCellEvent, PerkRankData, TESQuestStageItem, TESQuestTarget, BGSNote, BGSPerk, BGSTextureSet, BGSQuestObjective, Projectile, ImageSpaceModifierInstanceForm, ImageSpaceModifierInstanceTemp, BSSystemEvent, CombatGroup, DialoguePackage, ImageSpaceModifierInstanceDOF, MenuModeChangeEvent, TESClass, TESImageSpaceModifier, TESQuest, TintMask, UserEventEnabledEvent, BSTArray, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCamera::SetCameraTarget: SIBLING(fo4-private@1b765c70, author-permission)
+// GetTickCount, _time64: OBSERVED
+// LeafForward768770::Forward, the merged unit of the function at 0x768770, is the destructor declared as PlayerBase::Character::~Character here: GUESS(low)
+// NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, first, movement, kAIControlledToPos, kAIControlled: GUESS(low)
+// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTEventSink, BSTSmartPointer, CreateActorMover, Crime, GetHandle, NiPointer, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
 #pragma once
@@ -245,7 +250,11 @@ struct PlayerFlags
 {
     union
     {
-        std::uint8_t bytes[6];  // 0
+        struct
+        {
+            std::uint8_t first[2];  // 0
+            std::uint8_t movement;  // 2: the bits of 2:0 to 2:7 as one byte
+        };
         struct
         {
             bool travelUseDoor : 1;                  // 0:0
@@ -300,6 +309,10 @@ struct PlayerFlags
             bool servingJailTime : 1;                // 5:4
         };
     };
+
+    // The bits of movement: the game moves the player to a place, from a place or by a package.
+    static constexpr std::uint8_t kAIControlledToPos = 1u << 1;
+    static constexpr std::uint8_t kAIControlled = 0x0E;
 };
 
 // RULE-EXCEPTION: R1, the merged door unit under skyrim_shared/forms declares only what its own function reads.
@@ -659,8 +672,8 @@ inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
 // guess: an object there is one of, made for the player.
 struct Singleton76f700;
 
-// RULE-EXCEPTION: R1, the project's symbol map gives the destructor of Character the address of Actor's; this constructor needs Character's own at 0x768770, so the class stands in a namespace of its own.
-namespace Player73f670
+// RULE-EXCEPTION: R1, merged units bind the name Character::~Character to 0x670e20, the destructor of Actor that it jumps to. This constructor calls Character's own at 0x768770, so its base class cannot be the merged declaration of that name.
+namespace PlayerBase
 {
 class Character : public Actor
 {
@@ -670,12 +683,12 @@ public:
 
     std::int32_t Function675520();  // external: 0x675520
 };
-}  // namespace Player73f670
+}  // namespace PlayerBase
 
 // The community gives the offsets of an older version; the members stand further on here, at the offsets written beside them.
 // RULE-EXCEPTION: R1, the merged headers declare partial views of the player; none has the bases and members this constructor sets.
 class PlayerCharacter :
-    public Player73f670::Character,              // 000
+    public PlayerBase::Character,                // 000
     public BSTEventSource<BGSActorCellEvent>,     // 2E0
     public BSTEventSource<BGSActorDeathEvent>,    // 338
     public BSTEventSource<PositionPlayerEvent>,   // 390
@@ -695,7 +708,8 @@ public:
 
     PlayerCharacter();
 
-    Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; noexcept: it only makes a static object that keeps two pointers (PlayerCharacter_76f700.cpp)
+    // noexcept: the function makes one static object that keeps two pointers; no step of it can throw.
+    Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body is in PlayerCharacter_76f700.cpp
     void Function778cb0();                // callee at 0x778cb0
     void Function300b60(void* a_object);  // callee at 0x300b60
 
@@ -706,9 +720,10 @@ public:
         if (a_set) {
             boolBits &= ~kEvpBuffered;
         }
-        const std::uint8_t updated = static_cast<std::uint8_t>((playerFlags.bytes[2] & ~0x02u) | (static_cast<std::uint8_t>(a_set) << 1));
-        playerFlags.bytes[2] = updated;
-        if ((updated & 0x0Eu) != 0) {
+        // Bits 2:1 to 2:3 of the flags: the game moves the player to a place, from a place or by a package.
+        const std::uint8_t updated = static_cast<std::uint8_t>((playerFlags.movement & ~PlayerFlags::kAIControlledToPos) | (a_set ? PlayerFlags::kAIControlledToPos : 0));
+        playerFlags.movement = updated;
+        if ((updated & PlayerFlags::kAIControlled) != 0) {
             SetAvoidanceDisabled(false);
         } else {
             SetAvoidanceDisabled(true);
@@ -863,6 +878,7 @@ public:
     float                                                      chaseTimer;                    // A24
     float                                                      drawSheatheSafetyTimer;        // A28
     std::uint32_t                                              unkA2C;                        // A2C
+    // The community layout declares no members for this range.
     void*                                                      unkA30[20];                    // A30
     std::uint32_t                                              unkAD0;                        // AD0
     std::uint32_t                                              unkAD4;                        // AD4

@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
 // Code origin: original reconstruction from the pinned image listing; the helper that empties droppedRefList and the two setters, in the header, repeat merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // noReference: GUESS(low)
 // BSSimpleList: from bscore/BSSimpleList.h, labelled there
-// _capacity: from bscore/BSTSmallArray_670c60.h, labelled there
+// _capacity, _size, Reallocate: from bscore/BSTSmallArray_670c60.h, labelled there
 // 0x73f670 PlayerCharacter::PlayerCharacter
 // CI hash: 0x73f670 ??0PlayerCharacter@@QEAA@XZ
 // Adapted bodies: RemoveAllNodes and the two setters the constructor calls stand in the header, each named there with its merged unit.
 #include "PlayerCharacter_73f670.h"
 
-// Sets every member to its first value, makes the skills and the marker path, and registers the player for the events he listens to.
+// Gives the members of the player their first values, makes the skills and the marker path, and registers the player for the events he listens to.
 PlayerCharacter::PlayerCharacter() :
     lastKnownGoodPosition(g_zeroPoint331c458),
     bulletAutoAim(g_zeroPoint331c458),
@@ -101,7 +101,7 @@ PlayerCharacter::PlayerCharacter() :
     PlayerCamera::GetSingleton()->SetCameraTarget(this);
     // The object is made on the first call; the pointer is not needed here.
     Singleton409c30::GetSingleton();
-    // Function77a940 takes the handle out of the list of one process level. CreateData6f0370 sets the level to 0, so the player is taken out of the list of his old level and then of level 0.
+    // CreateData6f0370 sets the process level to 0, so the level that Function675520 gives can differ between the two calls of Function77a940.
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
     currentProcess->CreateData6f0370();
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
