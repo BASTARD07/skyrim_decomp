@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbEventsFromRangeModifier: EXE_RTTI; the RTTI name of the vtable that holds Update; declared again because bshavok/hkbEventsFromRangeModifier_b0a2f0.h has no events in its ranges and no input value
+// hkbEventsFromRangeModifier: EXE_RTTI STANDIN; the RTTI name of the vtable that holds Update; declared again because bshavok/hkbEventsFromRangeModifier_b0a2f0.h has no events in its ranges and no input value
 // hkbEventRangeDataArray: EXE_RTTI STANDIN; declared again because the one in that header has ranges without events
 // hkbEventRangeData: STANDIN GUESS(low); the element of the range array; declared again because hkbEventsFromRangeModifier_b0a2f0.h names only the bound
 // inputValue, lowerBound, eventRanges, wasActiveInPreviousFrame, eventData, upperBound, event, eventMode: OBSERVED; member names and offsets in the image's reflection data

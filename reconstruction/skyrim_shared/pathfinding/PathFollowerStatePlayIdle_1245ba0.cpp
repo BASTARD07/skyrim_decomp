@@ -14,7 +14,7 @@ inline void ReadName1245ba0(BSPathingStreamRead& a_stream, BSFixedStringCI& a_na
     a_name = BSFixedStringCI(text);
 }
 
-// Reads the number of a state.
+// Reads the number of a state. guess: the state is an enumeration in the original, so the number goes through a local.
 inline void ReadState1245ba0(BSPathingStreamRead& a_stream, std::uint32_t& a_state)
 {
     std::uint32_t stateValue;

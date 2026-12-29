@@ -5,7 +5,7 @@
 // 0x1421720 RelayComposite1421720::Slot03
 // CI hash: 0x1421720 ?Slot03@RelayComposite1421720@@UEAAXXZ
 // Adapted bodies: the update of the first child, from SequentialComposite130a960::Slot03 in unmapped/support/SequentialComposite130a960.h; the adding to the queues, from QueuesHandle12f11d0::Add in unmapped/support/FreeFunction_12f11d0.h.
-// waitingChildren, result: GUESS(low); the other names as labelled in the header
+// waitingChildren, result, listed: GUESS(low); the other names as labelled in the header
 #include "RelayComposite1421720.h"
 
 // Runs the update of the base. Once the job was stopped and no child is left, keeps its error, gives the callback the error if there is
@@ -21,6 +21,7 @@ void RelayComposite1421720::Slot03()
             if (error) {
                 callback->params.result = result;
             }
+            // the merged Node130a390 has this member as a pointer; here it keeps the number of the error
             unk20 = reinterpret_cast<void*>(result);
             queues.Add(std::move(callback));
         }

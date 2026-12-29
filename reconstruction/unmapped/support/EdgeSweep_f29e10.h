@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // stationaryProjection, movingProjection, stationaryOrder, movingOrder, contact, duration, contactTime, faceDelta, stationary, fixedOrder, moving, order, side, time: from gamebryo/nimain/TriangleSweep_f295d0.h, labelled there; CopyEdgeProjection, SortEdgeProjections: from unmapped/support/EdgeSweep_f2a8f0.h, labelled there
-// EdgeSweep_f29e10: STANDIN GUESS(low); the object of the merged EdgeSweep and TriangleSweep, declared again because the first has no member for the places and speeds before 0x9C and 0xC0, nor for the lengths at 0x12C and 0x134 and the one at 0x1C8, and the second leaves the places and the speeds in an unnamed block
+// EdgeSweep_f29e10: STANDIN GUESS(low); the object of the merged EdgeSweep and TriangleSweep, declared again because the first has no member for the places and speeds before 0x9C and 0xC0, nor for the lengths at 0x12C and 0x1C8, and the second leaves the places and the speeds in an unnamed block
 // axisOrigin, axisVelocity, edgeProjection, TestEdgeDifference, RecordContact, TestInterval, speed, unk000, unk0E0, unk138, unk1CC: GUESS(low)
 // body: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); of RecordContact and TestInterval, through the merged headers
 #pragma once

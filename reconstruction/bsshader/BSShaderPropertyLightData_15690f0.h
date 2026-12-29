@@ -20,10 +20,10 @@ class BSLight;
 class LightArray15690f0 : public BSTArray<BSLight*, BSTArrayHeapAllocator>
 {
 public:
-    // The index of the first entry that is a_light, or kNoIndex.
+    // The index of the first entry that is a_light, or kNoIndex. Takes the pointer by value; Find itself takes a reference, which the bytes do not fit.
     std::uint32_t FindLight(BSLight* a_light) const { return Find(a_light); }
 
-    // Appends a light; nothing is stored without memory.
+    // Appends a light; nothing is stored without memory. A plain store, as a pointer needs no construction; the bytes do not fit Add.
     void AddLast(BSLight* a_light)
     {
         const std::uint32_t index = AddUninitialized(Functor(this), QAllocSize(), sizeof(BSLight*));

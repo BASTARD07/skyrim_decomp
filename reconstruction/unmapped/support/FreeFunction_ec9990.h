@@ -2,7 +2,7 @@
 // Code origin: adapted from the merged unmapped/support/FreeFunction_ec9840, which splits a list the same way, and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN; the merged bscore/BSTArray_ce0a20.h has it on a BSTArrayBase of its own, which cannot be included next to the one of bssystem/ArchiveManager_ecc4e0.h
-// BSTArrayAllocatorFunctor::BSTArrayAllocatorFunctor, Slot00, Slot01, Slot02, owner, a_owner: GUESS(low); the slots as in BSTArrayBase::IFunctor
+// BSTArrayAllocatorFunctor::BSTArrayAllocatorFunctor, Slot00, Slot01, Slot02, owner, a_owner, a_count, a_elemSize, a_min, a_front, a_shift, a_back: GUESS(low); the slots as in BSTArrayBase::IFunctor
 // ArchiveName_ec9990, value, a_text, a_other, NamesOf_ec9990, AddArchiveName_ec9990, a_name, entries, index, ForEachPart_ec9990, Action, a_action, Functionec9990, a_input: GUESS(low)
 // token, dst, ch, state: GUESS(low); as in unmapped/support/FreeFunction_ec9840.cpp
 // Adapted bodies: ForEachPart_ec9990 from Functionec9840 of unmapped/support/FreeFunction_ec9840.cpp (written in this project from the pinned image listing)

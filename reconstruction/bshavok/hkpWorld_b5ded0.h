@@ -127,7 +127,7 @@ public:
     }
 
     // Gives the block back; an array that never outgrew it is emptied first.
-    // hot path: Havok inlines the release of its arrays into the code that owns them, as in the merged hkReferencedObject_af3a50.h
+    // hot path: Havok inlines the release of its arrays into the code that owns them, as hkArray of the merged hkReferencedObject_af3a50.h does; the two merged headers named above have this destructor without the attribute
     __forceinline ~hkLocalArray()
     {
         if (localMemory == this->_data) {

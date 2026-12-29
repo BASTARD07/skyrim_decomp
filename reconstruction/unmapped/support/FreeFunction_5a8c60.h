@@ -5,7 +5,7 @@
 // ReplyKind5a8c60, kDone, kUnanswered02, kUnanswered31, kUnanswered4B: GUESS(low) STANDIN; what the kinds mean is not known
 // g_emptyText1b58020, unk00, name, unk10, kind, unk08, unk18, unk20, a_name, a_flag, a_reply, content: GUESS(low)
 // Function5a9060, Content5a9060, Function588ff0, FindContent5869a0, contents, kFailedEvent, kFailedResult: GUESS(low) STANDIN; what the flag of the content stands for is not known
-// Function15bb460: GUESS(low) STANDIN; named in unmapped/support/FreeFunction_15bb460.h, declared again because that header has the last parameter without a sign and this caller passes a negative number
+// Function15bb460, a_kind, a_contents, a_result: GUESS(low) STANDIN; named in unmapped/support/FreeFunction_15bb460.h, declared again because that header has the last parameter without a sign and this caller passes a negative number
 #pragma once
 
 #include <cstddef>

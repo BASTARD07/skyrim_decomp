@@ -6,17 +6,17 @@
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), which the function runs; that body stands in bscore/BSTArray_ce0a20.h
 #include "FreeFunction_1250490.h"
 
-// Adds the two ends of an edge to the lists. When the start is listed already and the edge does not end where it starts, its place in the list of
-// starts is noted in a_known, once.
+// Adds the end of an edge to the first list. When the first list has the start of the edge already and the edge does not end where it starts, the
+// place of the start is noted in a_known, once; a start that is not there goes to the second list.
 void Function1250490(const Edge1250490& a_edge, EdgeEnds1250490& a_ends, BSTArray<std::uint32_t, BSScrapArrayAllocator>& a_known)
 {
-    const std::uint32_t index = a_ends.starts.Find(a_edge.start);
+    const std::uint32_t index = a_ends.list00.Find(a_edge.start);
     if (index != BSTArrayBase::kNoIndex) {
         if (!(a_edge.start == a_edge.stop)) {
             a_known.AddUnique(index);
         }
     } else {
-        a_ends.stops.AddUnique(a_edge.start);
+        a_ends.list18.AddUnique(a_edge.start);
     }
-    a_ends.starts.AddUnique(a_edge.stop);
+    a_ends.list00.AddUnique(a_edge.stop);
 }

@@ -7,7 +7,7 @@
 // Character, BGSHeadPart, TESNPC, BSFaceGenNiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Character is declared again because the merged BSFaceGenUtils_43d670.h has it without ChangeHeadPart
 // GetFaceNodeSkinned, GetActorBase, extraParts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HeadPartRemovalContext, RemoveHeadPartFromFaceNode, actorBase, faceNode, headPart: GUESS(low); named as in the merged BSFaceGenUtils_43d670.h, declared again together with Character
-// HeadPartIterator, HeadPartArray, Begin, End, pItem, a_item, a_other: GUESS(low); HeadPartArray is declared again because the merged ones (TESRace_3e6620.h, RaceSexMenu_96c230.h) are plain structs without iterators
+// HeadPartIterator, HeadPartArray, Begin, End, pItem, a_item, a_other: GUESS(low); HeadPartArray is declared again because the merged ones of TESRace_3e6620.h and RaceSexMenu_96c230.h are plain structs without iterators, and the one of skyrim/interface/RaceSexMenu_96d6d0.h comes with the whole race menu
 // a_oldPart, a_newPart, a_subject, a_headPart, a_faceNode, a_context, context, part, last, unk00: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, QSize, QItems: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
