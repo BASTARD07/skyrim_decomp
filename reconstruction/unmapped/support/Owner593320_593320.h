@@ -8,6 +8,7 @@
 // BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there
 // ContentArray593320, ArrayCount593320, ArrayCount593320::size, ArrayCount593320::unk04: STANDIN GUESS(low); declared again because the arrays of bscore/BSTArray.h, bscore/BSTArray_ce0cb0.h and BNETRequester_5f8e60.h have no append step and no step that destroys the elements and empties the array (BSTArray::Clear only frees the storage), and bscore/BSTArray_3aa130.h, which has the append step, defines BSTArrayBase differently from the array header used here
 // ContentArray593320::Clear, ContentArray593320::Empty, ContentArray593320::Function585a50, count, item, i, index, a_index, a_content: GUESS(low); Function585a50 has the name of the merged unit that matches it
+// a_freeMemory: GUESS(low); BSTArray::Clear of the merged bscore/BSTArray_3c39c0.h has the same parameter
 // ContentArray593320::Add, ArrayCount593320::AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
 // Allocate, Reallocate, Deallocate: GUESS(low); named like the slots of BSTArrayBase::IAllocatorFunctor in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // IAllocatorFunctor593320: STANDIN GUESS(low); a stand-in for BSTArrayBase::IAllocatorFunctor, declared again because bscore/BSTArray_3aa130.h defines BSTArrayBase differently from the array header used here
@@ -105,8 +106,8 @@ public:
     // Tells whether the array holds less than one element; written this way because size == 0 does not match.
     bool Empty() const { return size < 1; }
 
-    // Destroys the elements in order, then gives the storage back.
-    void Clear()
+    // Destroys the elements in order, then gives the storage back when that is asked for.
+    void Clear(bool a_freeMemory = true)
     {
         if (data) {
             const std::uint32_t count = size;
@@ -115,7 +116,9 @@ public:
                 item->~BSUserContent();
                 ++item;
             }
-            Free();
+            if (a_freeMemory) {
+                Free();
+            }
             size = 0;
         }
     }
@@ -163,8 +166,7 @@ inline bool IsAcceptedResult593320(BSPlatform::BNetResult a_result)
 void Function587640(std::uint32_t a_event, const ContentArray593320& a_items, std::uint32_t a_number, bool a_flag);  // callee at 0x587640
 
 // Handles the responses to requests for user content; probably a part of the menu that lists it.
-// Its functions are in four files, because ContentArray593320::Clear is inlined only in a file with one caller. How the original
-// files were divided is unknown.
+// Its functions are in five files; how the original files were divided is unknown.
 class Owner593320
 {
 public:
