@@ -6,7 +6,7 @@
 // CI hash: 0x31c7c0 ?Load@BGSFootstep@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
 // BGSFootstep::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kANAM, kDATA, kEDID, kOBND, kVMAD, kFootstepForm, kStringAlignment, chunkID, buffer, context, editorID, formID, text: GUESS(low)
+// kANAM, kDATA, kEDID, kOBND, kVMAD, kFootstepForm, kStringAlignment, chunkID, buffer, context, editorID, formID, text, a_mod: GUESS(low)
 #include "BGSFootstep_31c7c0.h"
 
 constexpr std::int32_t kANAM = 0x4D414E41;  // four letters, first one lowest

@@ -6,7 +6,7 @@
 // CI hash: 0x3a46d0 ?Load@BGSRelationship@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
 // BGSRelationship::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDATA, kEDID, kOBND, kVMAD, kRelationshipForm, chunkID, buffer, context, loadContext, editorID, record: GUESS(low)
+// kDATA, kEDID, kOBND, kVMAD, kRelationshipForm, chunkID, buffer, context, loadContext, editorID, record, a_mod: GUESS(low)
 #include "BGSRelationship_3a46d0.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest
@@ -48,9 +48,9 @@ bool BGSRelationship::Load(TESFile* a_mod)
             // BUG: the record is not set before the read; a chunk shorter than it leaves those numbers to chance.
             RelationshipRecord record;
             ReadRecord(a_mod, record);
-            npc1 = FormPointer<TESNPC>(record.npc1);
-            npc2 = FormPointer<TESNPC>(record.npc2);
-            assocType = FormPointer<BGSAssociationType>(record.assocType);
+            FormIDStorage::Store(npc1, record.npc1);
+            FormIDStorage::Store(npc2, record.npc2);
+            FormIDStorage::Store(assocType, record.assocType);
             levelAndFlags = record.levelAndFlags;
             break;
         }

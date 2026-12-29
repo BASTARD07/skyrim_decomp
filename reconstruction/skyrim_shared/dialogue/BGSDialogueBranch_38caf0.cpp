@@ -6,7 +6,7 @@
 // CI hash: 0x38caf0 ?Load@BGSDialogueBranch@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
 // BGSDialogueBranch::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDNAM, kEDID, kOBND, kQNAM, kSNAM, kTNAM, kVMAD, chunkID, context, buffer, editorID, branchType, topicID, questID: GUESS(low)
+// kDNAM, kEDID, kOBND, kQNAM, kSNAM, kTNAM, kVMAD, chunkID, context, buffer, editorID, branchType, topicID, questID, a_mod: GUESS(low)
 #include "BGSDialogueBranch_38caf0.h"
 
 constexpr std::int32_t kDNAM = 0x4D414E44;  // four letters, first one lowest
@@ -56,13 +56,13 @@ bool BGSDialogueBranch::Load(TESFile* a_mod)
             topicID = 0;
             ReadNumber(a_mod, topicID);
             // The number of the form waits in the place of the pointer until the forms are linked.
-            startingTopic = reinterpret_cast<TESTopic*>(static_cast<std::uintptr_t>(topicID));
+            FormIDStorage::Store(startingTopic, topicID);
             break;
         case kQNAM:
             questID = 0;
             ReadNumber(a_mod, questID);
             AddFormCompileIndex(questID, GetFile(-1));
-            quest = reinterpret_cast<TESQuest*>(static_cast<std::uintptr_t>(questID));
+            FormIDStorage::Store(quest, questID);
             break;
         }
         if (!a_mod->SeekNextSubrecord()) {

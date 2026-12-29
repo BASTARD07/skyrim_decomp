@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSDualCastData_146db0.h; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSDualCastData_146db0.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, unmapped/support/ChunkReader.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -7,7 +7,12 @@
 // BGSDualCastDataDEF, data, pProjectile, pExplosion, pEffectShader, pHitEffectArt, pImpactDataSet, flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProjectile, BGSExplosion, TESEffectShader, BGSArtObject, BGSImpactDataSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk20: GUESS(low)
-// Every other name comes from an included header and is labelled there.
+// a_mod: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// TESFile, TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
+// ChunkReader, Read, ReadForm, TESFile: from unmapped/support/ChunkReader.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>

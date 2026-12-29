@@ -7,6 +7,7 @@
 // Adapted bodies: BGSCameraShot::Load follows the record loop of the merged unmapped/support/TESEyes.cpp (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402d0000_1_f4.cpp:455, CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402d0000_1_f4.cpp:455
 // BGSCameraShot::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); record loop only. BGSCameraShot.h credits the method name.
+// a_mod, type, formID: GUESS(low)
 #include "BGSCameraShot_318ca0.h"
 
 #include <cstring>
@@ -49,7 +50,7 @@ bool BGSCameraShot::Load(TESFile* a_mod)
         case 'MANM': {
             std::uint32_t formID = 0;
             a_mod->ReadNumber(formID);
-            imageSpaceModifying = reinterpret_cast<TESImageSpaceModifier*>(static_cast<std::uintptr_t>(formID));
+            FormIDStorage::Store(imageSpaceModifying, formID);
             break;
         }
         }
