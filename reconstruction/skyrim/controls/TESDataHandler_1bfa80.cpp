@@ -9,6 +9,7 @@
 
 // Puts the list of plugin files in the order in which they are loaded: files with a fixed place, masters, the rest. Unless a_keepChecked is
 // set, it marks the files with a fixed place and those that the user's list has as active. Returns whether a file of that list was marked.
+// NOTE: original reaches the list of files through the game's data handler, although that is this object: the game has only one.
 bool TESDataHandler::BuildLoadOrder(bool a_keepChecked)
 {
     bool anyActive = false;
