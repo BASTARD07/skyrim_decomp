@@ -1,6 +1,6 @@
 // 0x3a4f30 BGSRelationship::SaveGame
 // CI hash: 0x3a4f30 ?SaveGame@BGSRelationship@@UEAAXPEAVBGSSaveFormBuffer@@@Z
-// Source exposure: mixed (pinned image analysis and community declarations). Also the run-time type information of the image (EXE_RTTI).
+// Source exposure: mixed (pinned image analysis and community declarations). Also the run-time type information of the image.
 // Code origin: project-authored reconstruction restored from an archived draft.
 // BGSRelationship::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

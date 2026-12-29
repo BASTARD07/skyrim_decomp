@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and Also the declarations of skyrim_shared/forms/TESForm_3a4f30.h, labelled there. Also the run-time type information of the image (EXE_RTTI).
-// the compared functions from the pinned image).
+// Source exposure: mixed (names and declarations from community headers, among them those of skyrim_shared/forms/TESForm_3a4f30.h, labelled there;
+// base classes, sizes, the run-time type information and the compared functions from the pinned image).
 // BGSRelationship: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSRelationship::InitializeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kRelationshipDataBit, npc1, npc2, assocType, level, a_buf: GUESS(low)
