@@ -20,7 +20,7 @@ void GFxDrawTextImpl::SetColor(const std::uint32_t& color, std::size_t startPos,
 }
 
 // Changes the font of a part of the text, and of the text that is added later.
-void GFxDrawTextImpl::SetFont(const wchar_t* fontName, std::size_t startPos, std::size_t endPos)
+void GFxDrawTextImpl::SetFont(const char* fontName, std::size_t startPos, std::size_t endPos)
 {
     Scaleform::Render::Text::TextFormat format(heap);
     format.SetFontList(fontName);

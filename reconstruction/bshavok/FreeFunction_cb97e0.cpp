@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_cb97e0.h"
 
+// Adds the numbers of one group of points to those of another.
 void AddTo_cb97e0(FourTransposedMatrix_cb97e0& a_sum, const FourTransposedMatrix_cb97e0& a_other)
 {
     a_sum.columns[0].Add(a_other.columns[0]);

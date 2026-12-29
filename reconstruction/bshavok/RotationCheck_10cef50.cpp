@@ -12,6 +12,8 @@ inline float Max(float a_left, float a_right)
     return a_left > a_right ? a_left : a_right;
 }
 
+// Lets two poses pass when the larger of their two rotation angles stays within the limit. The angles are compared by size, so
+// each one loses its sign first.
 bool RotationCheck_10cef50::IsWithinLimit(const void*, const void*, const Pose_10cef50* a_firstPose, const Pose_10cef50* a_secondPose) const
 {
     if (mode != kCheckAngle) {

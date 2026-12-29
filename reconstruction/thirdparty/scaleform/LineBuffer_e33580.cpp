@@ -12,6 +12,7 @@ namespace Render
 {
 namespace Text
 {
+// Tells whether the line lies before the place in the text.
 int LineBuffer::LineTextPosComparator::Less(const Line* a_line, int a_textPos)
 {
     return Compare(a_line, a_textPos) < 0;

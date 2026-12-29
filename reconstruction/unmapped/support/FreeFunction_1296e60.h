@@ -40,7 +40,7 @@ static_assert(sizeof(Task_1296e60) == 0xB0, "Task_1296e60 size");
 // Ends a task that nobody holds any more.
 struct TaskDeleter_1296e60
 {
-    void operator()(Task_1296e60* a_task) const;
+    void operator()(Task_1296e60* a_task) const;  // declared only; the function that ends the task is not known
 };
 
 std::shared_ptr<Task_1296e60> MakeTask_1296e60(BSPlatform::TextPairKey a_key, const void* a_content);  // compared: 0x1296e60

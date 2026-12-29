@@ -3,18 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxLoaderImpl, GFxLoaderImpl::CreateMovieImpl, GFxMovieDef: from GFxLoader_df2c10.h, labelled there
 // GFxLoadStates, lib, loadOnThread: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view, because the full class of GFxLoadProcess_df6fd0.h comes with another GString and another GRefCountImpl
-// GFxFileLocation, kind, fileName, parentPath, CreateMovieFromLocation, a_impl, a_unk1, a_unk2, a_states, a_location, a_flags, a_unk3, a_arena, kLoadOnThread: GUESS(low) STANDIN; the layout of PathLocationdf2c40 in GFxLoader_df2c40.h, which has no constructor and a string subclass of its own
+// GFxFileLocation, kind, fileName, parentPath, CreateMovieFromLocation, a_impl, a_stateBag, a_bindStates, a_states, a_location, a_flags, a_unk3, a_arena, kLoadOnThread: GUESS(low) STANDIN; the layout of PathLocationdf2c40 in GFxLoader_df2c40.h, which has no constructor and a string subclass of its own
+// GFxStateBag, GFxMovieDefBindStates: from GFxLoadProcess_df6fd0.h, labelled there; only named here
 // GString, GRefCountImpl: from GString_cff530.h and the header that it includes, labelled there
 #pragma once
 
 #include "GFxLoader_df2c10.h"
 #include "GString_cff530.h"
 
+class GFxMovieDefBindStates;
+class GFxStateBag;
+
 // The states that are picked up once when a load starts and then used by all its tasks.
 class GFxLoadStates : public GRefCountImpl
 {
 public:
-    GFxLoadStates(GFxLoaderImpl* a_impl, void* a_unk1, void* a_unk2);  // callee at 0xdf71d0
+    GFxLoadStates(GFxLoaderImpl* a_impl, GFxStateBag* a_stateBag, GFxMovieDefBindStates* a_bindStates);  // callee at 0xdf71d0
 
     std::uint64_t unk10[10];     // 10
     void*         lib;           // 60

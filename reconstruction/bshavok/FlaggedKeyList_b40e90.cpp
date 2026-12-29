@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FlaggedKeyList_b40e90.h"
 
+// Moves the flags of each index from the table into its key, and clears them in the table.
 void FlaggedKeyList_b40e90::TakeFlags(FlagTable_b40e90& a_table)
 {
     for (std::int32_t i = 0; i < count; ++i) {
