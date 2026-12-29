@@ -1,8 +1,13 @@
-// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; the pinned image listing; through bssystem/PGFSEDL_20f130.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there: CrashLogger PDB names).
+// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PGFSEDL_20f130.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there: CrashLogger PDB names).
 // Code origin: adapted from the Fallout 4 decompilation; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp:368
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_8_f4.cpp:388 resembles BSBTreeFile::PGFSEDL::BalancedInsert (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:153 resembles BSBTreeFile::PGFSEDL::MoveLeft (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:144 resembles BSBTreeFile::PGFSEDL::MoveRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_6_f4.cpp:371 resembles BSBTreeFile::PGFSEDL::MoveToNode (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSBTreeFile::PGFSEDL::BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount and SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
 // Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
 // bytes, distance, leftCount, rightCount, done, kept, moved, rightPosition, leftOver, rest: GUESS(low)

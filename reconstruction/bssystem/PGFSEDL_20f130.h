@@ -1,11 +1,16 @@
-// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; the pinned image listing; through bssystem/PageBasics_ecbdb0.h, labelled there: CrashLogger PDB names).
+// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PageBasics_ecbdb0.h, labelled there: CrashLogger PDB names).
 // Code origin: adapted from the Fallout 4 decompilation; page capacities, offsets and the kind of entry from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp:368
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_8_f4.cpp:388 resembles BSBTreeFile::PGFSEDL::BalancedInsert (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:153 resembles BSBTreeFile::PGFSEDL::MoveLeft (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:144 resembles BSBTreeFile::PGFSEDL::MoveRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_6_f4.cpp:371 resembles BSBTreeFile::PGFSEDL::MoveToNode (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSBTreeFile::PGFSEDL::QActiveCount and BSBTreeFile::PGFSEDL::SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
-// PGFSEDL, LeafNode, BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount, SetActiveCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PGFSEDL, Entry, Key, LeafNode, BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount, SetActiveCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSBTreeFile, PageBasics, InteriorNode: from bssystem/PageBasics_ecbdb0.h, labelled there
-// kKeyCapacity, keys, pages, count: GUESS(medium); named as in the merged bssystem/PageBasics_ecbdb0.h
+// Size, kKeyCapacity, keys, pages, count: GUESS(medium); named as in the merged bssystem/PageBasics_ecbdb0.h
 // Entry20f130, keyHigh, keyLow, value, GetKey, entries, unk3F8, unkEnd, kEntryCapacity, kLeafFlag, kLeftChanged, kRightChanged, KeyPages, a_other, a_node, a_count, a_dest, a_destIndex, a_source, a_sourceIndex, a_first, a_end, a_left, a_right, a_entry, a_position, a_parent, a_parentPosition, a_changed: GUESS(medium)
 #pragma once
 
