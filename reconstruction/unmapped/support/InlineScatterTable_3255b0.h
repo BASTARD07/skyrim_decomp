@@ -1,8 +1,8 @@
-// Source exposure: mixed (sibling game-code names, through the included header; the pinned image listing).
+// Source exposure: mixed (sibling game-code names, through bscore/GrowingScatterTable_3255b0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the growth step is the one of 0x294ce0 (bssystem/Function_294ce0.cpp) with the entry storage inside the table.
 // SPDX-License-Identifier: CC0-1.0
 // InlineScatterTable, InlineTableTraits, InlineTableBase, Value3255b0, Value32cac0, Value4e09a0, Value4e20a0, Value4e2d70, Value4e3640, Value4f3bd0, Value6c1f70, Value73de90, Value792f10, Value7a6ed0, Value80dd40, Value11dcc00, T, N: GUESS(low)
-// GrowingScatterTable, InlineScatterStorage, Grow: from ../../bscore/GrowingScatterTable_3255b0.h, labelled there
+// GrowingScatterTable, InlineScatterStorage, Grow: from bscore/GrowingScatterTable_3255b0.h, labelled there
 // BSTScatterTableTraits, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared through the included header
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
 #pragma once

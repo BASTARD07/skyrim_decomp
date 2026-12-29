@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names, through the included header; the pinned image listing).
+// Source exposure: mixed (sibling game-code names, through bscore/GrowingScatterTable_3255b0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the growth step is the one of 0x294ce0 (bssystem/Function_294ce0.cpp) with the entry storage inside the table.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

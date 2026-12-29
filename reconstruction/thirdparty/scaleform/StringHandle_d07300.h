@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleOwnerd07300, HandleOwnerdb4bb0, HandleOwnerde7d80, HandleOwnerde7e60, HandleOwnere5a3a0: GUESS(low) STANDIN; what each object is for is not known
 // HandlePaird7bcc0, HandlePairde7450, HandlePaire346b0, HandlePaire34980, HandlePaire5b230, hash, key, value: GUESS(low) STANDIN; what each table stores is not known, only the size of an entry
-// GHashSetBase, Clear, GMemory, GMemory::pGlobalHeap: from GHashSetBase_de8370.h, labelled there
+// GHashSetBase, Clear, Free, GMemory, GMemory::pGlobalHeap: from thirdparty/scaleform/GHashSetBase_de8370.h, labelled there
 // StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore: GUESS(low) STANDIN
 // handleBits, kFlagMask, size, refCount, handle, a_object: GUESS(low)
 // unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data: GUESS(low)

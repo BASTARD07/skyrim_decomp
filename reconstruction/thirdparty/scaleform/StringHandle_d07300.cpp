@@ -31,18 +31,18 @@ template void GHashSetBase<HandlePaire346b0>::Clear();
 template void GHashSetBase<HandlePaire34980>::Clear();
 template void GHashSetBase<HandlePaire5b230>::Clear();
 
-// Emission helpers, not compared (docs/declaration-kit.md): a constructor makes the compiler emit the destructor.
-// Emission helper: nothing to set up.
+// Each constructor below only makes the compiler emit the destructor (docs/declaration-kit.md).
+// emission helper, not compared: nothing to set up.
 HandleOwnerd07300::HandleOwnerd07300() {}
 
-// Emission helper: nothing to set up.
+// emission helper, not compared: nothing to set up.
 HandleOwnerdb4bb0::HandleOwnerdb4bb0() {}
 
-// Emission helper: nothing to set up.
+// emission helper, not compared: nothing to set up.
 HandleOwnerde7d80::HandleOwnerde7d80() {}
 
-// Emission helper: nothing to set up.
+// emission helper, not compared: nothing to set up.
 HandleOwnerde7e60::HandleOwnerde7e60() {}
 
-// Emission helper: nothing to set up.
+// emission helper, not compared: nothing to set up.
 HandleOwnere5a3a0::HandleOwnere5a3a0() {}
