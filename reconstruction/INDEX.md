@@ -95818,6 +95818,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Optional12c86b0` | `Function12c8720` (GUESS) | `sse-steam-1-7-104` / `0x12c8720` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12c8720.json` | matched | full | - |
 | `unmapped/support/Element12c8790` | `Function12c8790` (GUESS) | `sse-steam-1-7-104` / `0x12c8790` / 116 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12c8790.json` | matched | full | - |
 | `unmapped/support/Obj12c8810` | `Function12c8810` (GUESS) | `sse-steam-1-7-104` / `0x12c8810` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12c8810.json` | matched | full | - |
+| `unmapped/support/Obj12c8820` | `Function12c8820` (GUESS) | `sse-steam-1-7-104` / `0x12c8820` / 338 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x12c8820.json` | matched | full | - |
 | `unmapped/support/CreateContentInfo` | `Function12c8980` (GUESS) | `sse-steam-1-7-104` / `0x12c8980` / 456 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x12c8980.json` | matched | full | - |
 | `unmapped/support/Obj12c8b50` | `Function12c8b50` (GUESS) | `sse-steam-1-7-104` / `0x12c8b50` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12c8b50.json` | matched | full | - |
 | `unmapped/support/Obj12c8b60` | `Function12c8b60` (GUESS) | `sse-steam-1-7-104` / `0x12c8b60` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12c8b60.json` | matched | full | - |
