@@ -1,17 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; names from leaves/RecordUpdates.h, unmapped/buffers/FixedText13d4ab0.h, unmapped/buffers/FixedText13d4fe0.h, unmapped/buffers/InlineText130c6e0.h, unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/support/Element1376860_13762f0.h, unmapped/support/FixedBuffer13d7100.h, unmapped/support/FixedBuffer13d7180.h, unmapped/support/Obj12f8170.h, unmapped/support/Obj12f81e0.h, unmapped/support/ServiceRequestBase_13d41d0.h and unmapped/support/WarningLog12586a0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except WriteRequestWarning, which is adapted (see Adapted bodies).
 // SPDX-License-Identifier: CC0-1.0
-// RecordUpdates: from leaves/RecordUpdates.h, labelled there
-// Append, FixedText13d4ab0, length, text: from unmapped/buffers/FixedText13d4ab0.h, labelled there
-// Append, FixedText13d4fe0, length, text: from unmapped/buffers/FixedText13d4fe0.h, labelled there
-// Append, InlineText130c6e0, heap, inlineText, length: from unmapped/buffers/InlineText130c6e0.h, labelled there
-// CopyableText13762f0, Element1376860, Length, Text, text00, text80: from unmapped/support/Element1376860_13762f0.h, labelled there
-// FixedBuffer13d7100, Format: from unmapped/support/FixedBuffer13d7100.h, labelled there
-// FixedBuffer13d7180, data, length: from unmapped/support/FixedBuffer13d7180.h, labelled there
-// Function12f8170, Obj12f8170: from unmapped/support/Obj12f8170.h, labelled there
-// Function12f81e0, Obj12f81e0: from unmapped/support/Obj12f81e0.h, labelled there
-// ServiceRequestBase_13d41d0, WriteLog: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there
-// WRITE_WARNING_LOG, WarningLog12586a0, kLevel: from unmapped/support/WarningLog12586a0.h, labelled there
+// RecordUpdates: from leaves/RecordUpdates.h, labelled there; Append, FixedText13d4ab0, length, text: from unmapped/buffers/FixedText13d4ab0.h, labelled there; Append, FixedText13d4fe0, length, text: from unmapped/buffers/FixedText13d4fe0.h, labelled there; Append, InlineText130c6e0, heap, inlineText, length: from unmapped/buffers/InlineText130c6e0.h, labelled there; CopyableText13762f0, Element1376860, Length, Text, text00, text80: from unmapped/support/Element1376860_13762f0.h, labelled there; FixedBuffer13d7100, Format: from unmapped/support/FixedBuffer13d7100.h, labelled there; FixedBuffer13d7180, data, length: from unmapped/support/FixedBuffer13d7180.h, labelled there; Function12f8170, Obj12f8170: from unmapped/support/Obj12f8170.h, labelled there; Function12f81e0, Obj12f81e0: from unmapped/support/Obj12f81e0.h, labelled there; GetBody, GetBodyLength, GetHost13d69e0, GetResponseUnk78, GetUnk3B8, MethodName, ServiceRequestBase_13d41d0, WriteBody13d5330, WriteLog, headers, hiddenAfter, hidesHeaders, outputPlayerId, playerId, secondPlayerId: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there; WRITE_WARNING_LOG, WarningLog12586a0, kLevel: from unmapped/support/WarningLog12586a0.h, labelled there
 // RequestLogLine, HiddenHeaderLine, HeaderValueStart, BodyText13d5910, AppendPiece, Compare, WriteRequestWarning, Replace, Format, Get: GUESS(low) STANDIN; the pieces of the log text
 // g_invalidIdText, g_replaceWarning, g_threePlayersFormat, g_secondPlayerFormat, g_outputPlayerFormat, g_onePlayerFormat, g_noPlayerFormat, g_headerFormat, g_binaryFormat, g_bodyFormat, g_dots: GUESS(low); by what the texts say
 // g_contentTypeName, g_jsonType, g_binaryType, g_bnetKeyName, g_sessionTokenName, g_firstPartyTokenName, g_clientApiKeyName, g_accessTokenName, g_serverApiKeyName, g_serverPrivateKeyName, g_serverKeyName, g_authorizationName: GUESS(low); by the header names and types they hold
@@ -22,7 +12,7 @@
 // CountWideCharacters_128ebf0: GUESS(low) STANDIN; declared in leaves/RecordUpdates.h
 // LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, Text_1acd380: GUESS(low) STANDIN; declared in unmapped/wrappers/NullCheckedLogForwarders.h
 // data, length: GUESS(low) STANDIN; declared in unmapped/support/FixedBuffer13d7100.h
-// a_message, a_out, a_piece, a_text, a_other, a_start, a_count, a_with, a_format, a_haystack, a_needle, a_first, a_second: GUESS(low); by their use
+// Capacity, Parts, a_message, a_out, a_piece, a_text, a_other, a_start, a_count, a_with, a_format, a_haystack, a_needle, a_first, a_second: GUESS(low); by their use
 // Adapted bodies: WriteRequestWarning, from unmapped/support/WarningLog12586a0.h (this project, CC0-1.0)
 #pragma once
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none.
-// kNoOperation, kShownCharacters, a_out, line, operationId, start, isJson, isBinary, showsAll, header, name, size: GUESS(low); by their use
+// kNoOperation, kShownCharacters, a_out, line, operationId, start, isJson, isBinary, showsAll, header, name, size, text, found: GUESS(low); by their use
 // 0x13d5910 ServiceRequestBase_13d41d0::WriteLog
 // CI hash: 0x13d5910 ?WriteLog@ServiceRequestBase_13d41d0@@QEAAXAEAVFixedText13d4ab0@@@Z
 #include "ServiceRequestBase_13d41d0_13d5910.h"
