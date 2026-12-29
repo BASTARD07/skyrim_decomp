@@ -65,8 +65,9 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* a_event, BSTE
                 g_menuManager219e5c0->Function116b270();
                 consumed = true;
             }
-            bool forMenus = (event->eventType != INPUT_EVENT_TYPE::kKinect || g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
-            if (forMenus && !remapMode) {
+            const bool forHandlers = (event->eventType != INPUT_EVENT_TYPE::kKinect || g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
+            bool       forMenus = forHandlers;
+            if (forHandlers && !remapMode) {
                 g_menuEventHandled32583c0 = false;
                 g_menuEvent32583b8 = event;
                 isProcessing = true;

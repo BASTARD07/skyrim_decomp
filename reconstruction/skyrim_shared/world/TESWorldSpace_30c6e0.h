@@ -6,7 +6,7 @@
 // BGSTerrainManager, lodTreesHidden, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk31, unk33, unk34, unk35, unk36, unk37, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unkC8 is one word more than declared there
 // kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and value in BSContainer::ForEachResult
 // The adapted body of InitItemImpl: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// InitCellItem: GUESS(low); skyrim_shared unit unmapped/support/Obj3134a0 holds the callee under a placeholder name
+// InitCellItem: GUESS(low); the merged unit unmapped/support/Obj3134a0 holds the callee under a placeholder name
 // unkC8: GUESS(low)
 // TESWorldSpace, TESForm, FormType, TESObjectCELL, CellID, BSTHashMap, AutoMemContext, MemoryManager: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_3_f4.cpp:19 resembles BGSTerrainManager::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
