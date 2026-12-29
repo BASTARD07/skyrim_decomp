@@ -79194,6 +79194,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/BSTArrayPush_06` | `Functioneca890` (GUESS) | `sse-steam-1-7-104` / `0xeca890` / 99 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeca890.json` | matched | full | - |
 | `unmapped/storage/StorageIniteca900` | `StorageIniteca900::initialize` (GUESS) | `sse-steam-1-7-104` / `0xeca900` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeca900.json` | matched | family | open |
 | `unmapped/storage/StorageIniteca940` | `StorageIniteca940::initialize` (GUESS) | `sse-steam-1-7-104` / `0xeca940` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xeca940.json` | matched | family | open |
+| `bssystem/PGFSEDL_20f130` | `Functioneca980` (GUESS) | `sse-steam-1-7-104` / `0xeca980` / 885 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xeca980.json` | matched | full | - |
 | `bssystem/AsyncArchiveStream_ec9b20_ecb830` | `Functionecb830` (GUESS) | `sse-steam-1-7-104` / `0xecb830` / 277 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xecb830.json` | matched | full | - |
 | `unmapped/support/FreeFunction_ecb950` | `Functionecb950` (GUESS) | `sse-steam-1-7-104` / `0xecb950` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xecb950.json` | matched | full | - |
 | `unmapped/leaves/Leafecb980` | `Leafecb980::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xecb980` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xecb980.json` | matched | family | open |
