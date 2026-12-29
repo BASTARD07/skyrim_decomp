@@ -16,8 +16,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
-// NiPointer::Clear: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_o2_mbstarray.cpp:128 resembles NiPointer::Clear (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_o2_mbstarray.cpp:128 resembles NiPointer::Release (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_o2.cpp:392 (NiPointer::Release)
+// The adapted body of NiPointer::Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -89,7 +90,7 @@ public:
     }
 
     // Lets go of the object; the pointer is empty by the time the object may go away.
-    void Clear()
+    void Release()
     {
         T* const old = ptr;
         ptr = nullptr;

@@ -2,6 +2,7 @@
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSStandardSoundDef::DoResolve, AppendRequest (append there), BSAudioMonitor::Request::Request, BSAudioMonitor::clamp, FileID::fileID and FileID::setFileID, all from src/f4staging/f4blk_1404c0000_2_f2.cpp of the Fallout 4 sibling
+// From the pinned image instead: the order of the request's members, and its level as a 16-bit number (a float there)
 // AppendRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member append there
 // Partial views of the descriptor, its bases and its resolution: the merged skyrim_shared/audio/BGSStandardSoundDef_32bcc0.h and bsaudio/BSAudioManager_ccd400.h declare the same classes without these members and with their own array classes.
 // BSISoundDescriptor, BSIPlaybackCharacteristics, BGSSoundDescriptor, BGSStandardSoundDef, BGSSoundCategory, BGSSoundOutput, BSISoundOutputModel, BSISoundCategory, SoundPlaybackCharacteristics: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

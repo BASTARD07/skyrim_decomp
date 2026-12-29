@@ -19,6 +19,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 
@@ -201,8 +202,8 @@ public:
 
 extern float          g_updateTime219e5f0;             // data at 0x219e5f0
 extern float          g_secondsSinceLastFrame3275608;  // data at 0x3275608
-extern JobList*       g_jobList219e7d8;                // data at 0x219e7d8
-extern JobList*       g_jobList219e7e0;                // data at 0x219e7e0
+extern std::unique_ptr<JobList> g_jobList219e7d8;                // data at 0x219e7d8
+extern std::unique_ptr<JobList> g_jobList219e7e0;                // data at 0x219e7e0
 extern Object21a05d8* g_object21a05d8;                 // data at 0x21a05d8
 extern Object21a05b8* g_object21a05b8;                 // data at 0x21a05b8
 

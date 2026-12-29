@@ -2,7 +2,7 @@
 // Code origin: declarations follow the community headers and the sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonCreatureEffect, SummonCreatureEffect::commandedActor, SummonCreatureEffect::summonPlacementEffect, SummonPlacementEffect, NiNode, NiAVObject, NiUpdateData, children, AIProcess, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged SummonCreatureEffect_5e3a50.h holds the visual by a plain pointer
-// SummonCreatureEffect::Update, AIProcess::SetCommandingActor, IsBeingRidden, DoSummon, GetActorHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SummonCreatureEffect::Update, AIProcess::SetCommandingActor, IsBeingRidden, DoSummon: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // childCount, GetChildAt, Attach, HasExtraData, GetCommandedActor, Function6d85d0: GUESS(low)
 // g_taskQueue3242650, g_summonDelay20ab858, a_data, a_index, a_object, a_parent, a_arg3, a_arg4, a_commander, a_commanded, a_effect, a_actor, a_list, a_type, a_delta: GUESS(low)
 // unk000, unk0C, unk10, unk120, unk88, unkBA: GUESS(low)
@@ -13,7 +13,7 @@
 // AttachVisual, a_visual: GUESS(low)
 // NiAVObject::UpdateObjectUpwards, NiUpdateData::time, NiUpdateData::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // TaskQueueInterface::QueueNodeAttach: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiRefObject, which the visual has as a base
+// refCount, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiRefObject, a base of the visual that this partial view does not declare
 #pragma once
 
 #include <cstddef>

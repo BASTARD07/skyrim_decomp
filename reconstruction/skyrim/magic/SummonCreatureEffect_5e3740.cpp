@@ -7,13 +7,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_5_o2.cpp:523 (SummonCreatureEffect::Update; CC0-1.0)
 #include "SummonCreatureEffect_5e3740.h"
 
-// The accessor that the sibling's Actor has under this name. The merged Actor declares only the callee, as GetHandle.
-inline BSPointerHandle<Actor> GetActorHandle(Actor* a_actor)
-{
-    BSPointerHandle<Actor> result = a_actor->GetHandle();
-    return result;
-}
-
 // Shows the arrival of the creature, summons it after a short delay, and keeps it under the command of the one the effect
 // belongs to. The effect ends when that one is gone or the creature has died.
 void SummonCreatureEffect::Update(float a_delta)
@@ -33,7 +26,7 @@ void SummonCreatureEffect::Update(float a_delta)
         NiNode* const parent = root ? root->GetChildAt(4) : nullptr;
         AttachVisual(summonPlacementEffect.get(), parent);
     } else if (summonPlacementEffect && summonPlacementEffect->animationComplete) {
-        summonPlacementEffect.Clear();
+        summonPlacementEffect.Release();
     }
 
     CasterPointer creature(GetCommandedActor());
@@ -52,8 +45,9 @@ void SummonCreatureEffect::Update(float a_delta)
             }
         } else {
             if (creature->currentProcess && creature->GetCommandingActor().handle == g_invalidHandle219e55c) {
-                const BSPointerHandle<Actor> commander = GetActorHandle(owner);
-                creature->currentProcess->SetCommandingActor(commander, creature.get(), this);
+                // The sibling declares the first parameter by value, so the call gets a copy of its own.
+                const ActorHandle ownerHandle = owner->GetHandle();
+                creature->currentProcess->SetCommandingActor(ActorHandle(ownerHandle), creature.get(), this);
             }
             if (creature->modelState == 2) {
                 Function6d85d0(creature.get());

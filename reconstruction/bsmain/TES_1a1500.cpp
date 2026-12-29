@@ -38,24 +38,24 @@ void TES::Function1a1500(float a_delta)
         if (cell) {
             cell->Function2b9750(g_updateTime219e5f0);
             {
-                JobScope scope(g_jobList219e7e0);
-                cell->Function2b9b90(g_jobList219e7e0);
+                JobScope scope(g_jobList219e7e0.get());
+                cell->Function2b9b90(g_jobList219e7e0.get());
             }
             FinishCellUpdate(cell);
         } else {
             cell = worldSpace ? worldSpace->GetSkyCell() : nullptr;
             {
-                JobScope scope(g_jobList219e7d8);
+                JobScope scope(g_jobList219e7d8.get());
                 g_jobList219e7d8->QueueJob(Function2b79a0, nullptr, nullptr);
                 g_jobList219e7d8->Functionebb120(1);
                 if (cell) {
-                    cell->Function2b9d60(g_jobList219e7d8, g_jobList219e7e0);
+                    cell->Function2b9d60(g_jobList219e7d8.get(), g_jobList219e7e0.get());
                 }
                 g_jobList219e7d8->Functionebb120(2);
                 if (cell) {
                     g_jobList219e7d8->QueueJob(Function2b7ba0, cell, nullptr);
                 }
-                gridCells->Function227750(g_updateTime219e5f0, g_jobList219e7d8);
+                gridCells->Function227750(g_updateTime219e5f0, g_jobList219e7d8.get());
             }
             g_jobList219e7d8->Submit(nullptr, false);
             g_jobList219e7d8->Reset();
