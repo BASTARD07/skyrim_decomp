@@ -1,15 +1,19 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers, community declarations and CrashLogger PDB names).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bsmain/Setting_116fda0.h and skyrim_shared/actors/PlayerCharacter_73f670.h, labelled there: community declarations and CrashLogger PDB names).
 // Code origin: original declarations from the pinned image listing; names as labelled below
 // DebugText: EXE_RTTI; the object that 0x11784f0 gives out installs the table of this class
 // GetSingleton, GetLineHeight, Clear, Draw, kAlignCenter, a_create, a_text, a_x, a_y, a_align, a_color, a_arg6, a_arg7, a_arg8: GUESS(low)
 // g_debugTextTop, g_debugTextEnd, g_showReferenceText, g_screenWidth, g_lockLevelNames: GUESS(low); from the way the values are used
 // g_currentFurnitureFormat, g_ownerFormat, g_friendOfFactionFormat, g_countFormat, g_timeLeftFormat, g_unknownFurnitureFormat, g_furnitureFormat, g_orientationFormat, g_unlockedText, g_lockedText, g_lockFormat, g_keyFormat, g_unknownText, g_persistentText, g_teleportFormat, g_actionFlagsText, g_useDefaultText, g_activateText, g_openText, g_openByDefaultText: GUESS(low); named after the texts
 // Setting: from bsmain/Setting_116fda0.h, labelled there
+// a_handle, a_lock, a_reference, actionFlags, actor, buffer, cell, cellName, doorName, end, formID, index, kFirstLineOffset, kRadiansToDegrees, line, lineHeight, linkedDoor, lock, locked, owner, sitter, teleport, text, timeLeft, top, x: GUESS(low)
+// data, s: from bsmain/Setting_116fda0.h, labelled there
+// Function1918a0: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "../../bsmain/Setting_116fda0.h"
+#include "../../skyrim_shared/actors/PlayerCharacter_73f670.h"
 
 // The text for developers that is drawn over the picture. Its class table is left out, nothing here calls through it.
 class DebugText
@@ -50,3 +54,6 @@ extern const char g_useDefaultText[];          // data at 0x19710d0
 extern const char g_activateText[];            // data at 0x19710e0
 extern const char g_openText[];                // data at 0x19710ec
 extern const char g_openByDefaultText[];       // data at 0x19710f8
+
+// guess: the cell of the reference that the handle names.
+TESObjectCELL* Function1918a0(const ObjectRefHandle& a_handle);  // callee at 0x1918a0

@@ -1,12 +1,13 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers, community declarations, CrashLogger PDB names and sibling sources).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers skyrim/interface/Console_909ad0.h, bscore/BSString_60b4f0.h, skyrim_shared/actors/PlayerCharacter_73f670.h, skyrim_shared/extradata/ExtraTimeLeft_181690.h, skyrim_shared/forms/TESKey_90aeb0.h, skyrim_shared/pathfinding/PathingDoor_4e1950.h and skyrim_shared/refs/REFR_LOCK.h, labelled there: community declarations, CrashLogger PDB names and sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// Console, TESObjectREFR, BSString, Format, c_str, g_emptyText1b58020, Function7253c0, Function75b130, GetOccupiedFurniture, PlayerCharacter, angle, key, ExtraTimeLeft, GetTime, DoorTeleportData, flags, GetLockDifficultyRank, REFR_LOCK, kLocked: from skyrim/interface/Console_909ad0.h, bscore/BSString_60b4f0.h, skyrim_shared/actors/PlayerCharacter_73f670.h, skyrim_shared/extradata/ExtraTimeLeft_181690.h, skyrim_shared/pathfinding/PathingDoor_4e1950.h and skyrim_shared/refs/REFR_LOCK.h, labelled there
 // 0x90aeb0 Console::Function90aeb0
 // CI hash: 0x90aeb0 ?Function90aeb0@Console@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z
-// Adapted bodies: none.
 #include "Console_909ad0.h"
-#include "DebugText_90aeb0.h"
+#include "Console_90aeb0.h"
 
 #include <string.h>
 
@@ -16,9 +17,6 @@
 #include "skyrim_shared/forms/TESKey_90aeb0.h"
 #include "skyrim_shared/pathfinding/PathingDoor_4e1950.h"
 #include "skyrim_shared/refs/REFR_LOCK.h"
-
-// The cell of the reference a handle names, or null when the handle is empty; accepted in refs/FreeFunction_1918a0.cpp, whose header brings a reference class of its own.
-TESObjectCELL* Function1918a0(const ObjectRefHandle& a_handle);  // callee at 0x1918a0
 
 // Keeps the reference a handle names for as long as it lives.
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
