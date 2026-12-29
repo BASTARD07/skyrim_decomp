@@ -6,7 +6,7 @@
 // kModeLooping: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Echo: GUESS(low); the name bshavok/hkbClipGenerator_ae7560.h uses
 // ClipName_ae76a0: GUESS(low) STANDIN; hkStringPtr with one more constructor
-// ControlPtr_ae76a0: GUESS(low) STANDIN; hkRefPtr, declared again because the constructor of the one in bshavok/hkReferencedObject_af3a50.h stores the pointer before it takes the reference, and this one does it after that
+// ControlPtr_ae76a0: GUESS(low) STANDIN; hkRefPtr, declared again because the constructor of the one in bshavok/hkReferencedObject_af3a50.h stores the pointer before it takes the reference, and this one does it after that, as hkRefPtr_b03a80 of the merged hkbModifierGenerator_b03a80.h does. The destructor is only declared, because nothing compared here destroys a control pointer
 // _ptr, adopt, a_source, a_copy, a_control, a_rhs, a_ptr: GUESS(low)
 // Adapted bodies: ControlPtr_ae76a0 follows hkRefPtr of the merged bshavok/hkReferencedObject_af3a50.h, which is similar to CommonLibSSE-NG@b93280e include/RE/H/hkRefPtr.h:12-91 (MIT).
 // hkbGenerator, hkStringPtr, hkRefPtr, hkArray, hkQsTransform, hkEnum8, hkBool, hkaAnimationBinding, hkaDefaultAnimationControl: from the headers of bshavok/hkaDefaultAnimationControl_bf5ca0.h, labelled there
@@ -74,6 +74,7 @@ public:
     static_assert(sizeof(Echo) == 0x10, "Echo size");
 
     explicit hkbClipGenerator(hkaDefaultAnimationControl* a_control);  // compared: 0xae76a0
+    // guess: const, as the merged hkbGenerator and hkbNode declare theirs; the merged hkbNode_adbd30.cpp shows that the one of the node marks its source.
     hkbClipGenerator(const hkbClipGenerator& a_rhs);                   // compared: 0xae7820
     ~hkbClipGenerator() override;
 

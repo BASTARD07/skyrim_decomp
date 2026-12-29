@@ -27,12 +27,20 @@
 
 class SocketJob147b750;
 
+// Where received bytes go; kept by someone else. The merged SocketBytes147b8a0 is the same for bytes that are only read.
+struct SocketBuffer147b750
+{
+    char*       data;  // 00
+    std::size_t size;  // 08
+};
+static_assert(sizeof(SocketBuffer147b750) == 0x10, "SocketBuffer147b750 size");
+
 // A job that receives bytes from a socket into memory that someone else keeps. Tables: 0x1b1f3a0 and 0x1b1f3d8.
 class SocketReceive147b750 : public SocketOperation1479180, public SocketNode1479180
 {
 public:
     // Copies the callback and gives the copy the number of this operation. The queue comes by reference.
-    SocketReceive147b750(SocketJob147b750* a_owner, std::uint64_t a_socket, const SocketBytes147b8a0& a_bytes, void* const& a_queue,
+    SocketReceive147b750(SocketJob147b750* a_owner, std::uint64_t a_socket, const SocketBuffer147b750& a_bytes, void* const& a_queue,
                          const bnet::DataReplyCallback& a_callback) :
         owner(a_owner),
         socket(a_socket),
@@ -46,7 +54,7 @@ public:
     }
 
     // The same, but moves the callback.
-    SocketReceive147b750(SocketJob147b750* a_owner, std::uint64_t a_socket, const SocketBytes147b8a0& a_bytes, void* const& a_queue,
+    SocketReceive147b750(SocketJob147b750* a_owner, std::uint64_t a_socket, const SocketBuffer147b750& a_bytes, void* const& a_queue,
                          bnet::DataReplyCallback&& a_callback) :
         owner(a_owner),
         socket(a_socket),
@@ -75,7 +83,7 @@ public:
     bnet::UniquePtr<bnet::DataReplyCallback> callback;   // 50
     void*                                    queue;      // 60, guess: the queue the callback goes to
     std::atomic<bool>                        isDone;     // 68
-    SocketBytes147b8a0                       bytes;      // 70, where the bytes go
+    SocketBuffer147b750                       bytes;      // 70, where the bytes go
     std::int32_t                             doneCount;  // 80, how many have come
     bnet::UniquePtr<HeapCallback>            progress;   // 88, guess: told how far the job is; none here
 };
@@ -140,7 +148,8 @@ public:
 };
 
 // The job that owns a socket and runs the jobs that use it. Partial view: the children, their lock and the operation in front of the
-// socket are left out, as CompositeBase130a390, LockedComposite1479b90 and Node130a390 of the included headers have them.
+// socket are left out, as CompositeBase130a390, LockedComposite1479b90 and Node130a390 of the included headers have them. So are its
+// overrides of the slots, which the merged SocketJob147b8a0 lists; nothing here makes such a job.
 class SocketJob147b750 : public SocketOperation1479180, public JobAdder147b750
 {
 public:
@@ -159,7 +168,7 @@ public:
 
     // Starts a job that receives bytes into a_bytes. The callback is copied or moved, as it is given.
     template <class Callback>
-    bnet::AsyncOperationProxy Receive(const SocketBytes147b8a0& a_bytes, void* const& a_queue, Callback&& a_callback)
+    bnet::AsyncOperationProxy Receive(const SocketBuffer147b750& a_bytes, void* const& a_queue, Callback&& a_callback)
     {
         ReleaseCheck147b8a0(IsReady());
         return Start<SocketReceive147b750>(this, socketHandle, a_bytes, a_queue, std::forward<Callback>(a_callback));
@@ -193,7 +202,7 @@ struct SocketHandle147b750
 
     // Lets the job receive bytes into a_bytes.
     template <class Callback>
-    bnet::AsyncOperationProxy Receive(const SocketBytes147b8a0& a_bytes, void* const& a_queue, Callback&& a_callback)
+    bnet::AsyncOperationProxy Receive(const SocketBuffer147b750& a_bytes, void* const& a_queue, Callback&& a_callback)
     {
         ReleaseCheck147b8a0(IsClosed());
         return job->Receive(a_bytes, a_queue, std::forward<Callback>(a_callback));
@@ -214,8 +223,8 @@ class Socket147b750
 {
 public:
     // Start a job that receives bytes and return the proxy for it. The first moves the callback, the second copies it.
-    bnet::AsyncOperationProxy Receive147b750(SocketBytes147b8a0 a_bytes, void* const& a_queue, bnet::DataReplyCallback&& a_callback);       // compared: 0x147b750
-    bnet::AsyncOperationProxy Receive147b9b0(SocketBytes147b8a0 a_bytes, void* const& a_queue, const bnet::DataReplyCallback& a_callback);  // compared: 0x147b9b0
+    bnet::AsyncOperationProxy Receive147b750(SocketBuffer147b750 a_bytes, void* const& a_queue, bnet::DataReplyCallback&& a_callback);       // compared: 0x147b750
+    bnet::AsyncOperationProxy Receive147b9b0(SocketBuffer147b750 a_bytes, void* const& a_queue, const bnet::DataReplyCallback& a_callback);  // compared: 0x147b9b0
 
     // Starts a job that sends bytes and returns the proxy for it. Moves the callback.
     bnet::AsyncOperationProxy Send147c000(SocketBytes147b8a0 a_bytes, void* const& a_queue, bnet::TextReplyCallback&& a_callback);  // compared: 0x147c000

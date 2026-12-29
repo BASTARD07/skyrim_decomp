@@ -31,7 +31,7 @@ void CraftingSubMenus::SmithingMenu::Function920c30()
                 } else {
                     ShowNotification991a30(g_text20afe18, nullptr, true);
                 }
-            // the opposite of the test in CanImprove, so that a gain that is not a number counts as too small in both places
+            // the opposite of the test in CanImprove
             } else if (!(gain >= kNeededGain)) {
                 ShowNotification991a30(g_text20afe00, nullptr, true);
             } else {

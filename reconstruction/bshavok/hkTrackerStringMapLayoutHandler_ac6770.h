@@ -51,7 +51,7 @@ static_assert(sizeof(StorageStringMap_ac6770) == 0x18, "StorageStringMap_ac6770 
 
 // Runs the constructor of a number of new elements.
 template <class T>
-// __forceinline: as the merged bshavok/HavokArrayCopy.h and Sweep3Axisc10610.h have the construction helpers of Havok arrays, which cite both siblings for it
+// __forceinline: as the merged bshavok/HavokArrayCopy.h and Sweep3Axisc10610.h have the construction helpers of Havok arrays; the first cites the FO4 sibling for it, the second both siblings
 __forceinline void ConstructElements(T* a_elements, std::int32_t a_count)
 {
     for (std::int32_t i = 0; i < a_count; i++) {
@@ -59,7 +59,8 @@ __forceinline void ConstructElements(T* a_elements, std::int32_t a_count)
     }
 }
 
-// Adds an element, which the caller fills in, and returns it.
+// Adds an element, which the caller fills in, and returns it. The merged hkTrackerArray::ExpandOne leaves out the construction step,
+// and with it 0xac6770 does not match.
 template <class T>
 inline T& ExpandOne_ac6770(hkTrackerArray<T>& a_array)
 {

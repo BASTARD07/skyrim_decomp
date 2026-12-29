@@ -29,7 +29,8 @@ public:
     }
 
     // Frees the block and forgets it; the caller has tested that there is one.
-    // noexcept: the exception data of the compared function has a terminate state around each of the two releases, and none between them
+    // noexcept: the exception data of the compared function has a terminate state around each of the two releases, and none between them. FreeBlock10d710 of the
+    // merged header covers the call alone; the compared code clears the pointer inside the guarded part
     void Release() noexcept
     {
         MemoryManager::Instance().Deallocate(pString, false);

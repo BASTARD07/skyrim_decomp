@@ -17,25 +17,11 @@
 #include "Callback.h"
 #include "FreeFunction_1320610.h"
 #include "FreeFunction_14810d0.h"
+#include "LegalDocuments.h"
 #include "RequestJob1446840.h"
 #include "ServiceRequest_13b0ab0.h"
 #include "StdAllocator.h"
 #include "UniquePtr.h"
-
-namespace bnet
-{
-namespace Legal
-{
-class Document;
-}  // namespace Legal
-
-namespace impl
-{
-// The list that holds them, only named here: its definition in FixedVector_1404890.h needs the size of a document, which is not known.
-template <class T, std::size_t N, int CanGrow, int Unknown2, class Allocator>
-class FixedVector;
-}  // namespace impl
-}  // namespace bnet
 
 // Receives a list of legal documents.
 using DocumentsCallback = bnet::Callback<bnet::UniquePtr<bnet::impl::FixedVector<bnet::Legal::Document, 5, 1, 1, bnet::impl::StdAllocator<bnet::Legal::Document>>>, bnet::HttpResponseInfo>;

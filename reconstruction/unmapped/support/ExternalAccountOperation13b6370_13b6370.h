@@ -6,7 +6,7 @@
 // ExternalAccountOperation13b6370, ExternalAccountHandler13b5ec0, AccountInfoHandler, AccountInfoRequest1436220: GUESS(low) STANDIN; the names follow the callback's type
 // DeleteAccountInfoCallback_12a8fe0, DeleteAccountInfoRequest_13b61e0, DestroyAccountInfoHandler_13b6db0: GUESS(low)
 // owner, callback, received, queues, progress, unk174, GetNumber, a_params, a_text, a_queues, a_callback, a_reply, a_request, a_handler: GUESS(low)
-// MemberE0_130c810, Node_130c810, opId, CompositeBase130a390, AsyncSlot00, Slot03, Slot06, Unk_03, Unk_04, AccountInfoCallback, AccountInfoParams1324660, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, ServiceRequest, Response13b0ab0, bnet::Account::ExternalAccountInfoResult, bnet::UniquePtr: from the included headers, labelled there
+// MemberE0_130c810, Node_130c810, opId, CompositeBase130a390, AsyncSlot00, Slot03, Slot06, Slot08, Slot09, ChildBuffer130a390, Unk_03, Unk_04, AccountInfoCallback, AccountInfoParams1324660, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, ServiceRequest, Response13b0ab0, bnet::Account::ExternalAccountInfoResult, bnet::UniquePtr: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -43,18 +43,21 @@ class CompositeMid13b6370 : public CompositeBase13b6370
 {
 public:
     ~CompositeMid13b6370() override;
+    ChildBuffer130a390* Slot08() override;  // 08, 0x130aca0
+    ChildBuffer130a390* Slot09() override;  // 09, 0x130ac90
 
     MemberE0_130c810 buffer;  // E0
 };
 static_assert(offsetof(CompositeMid13b6370, buffer) == 0xE0, "CompositeMid13b6370::buffer offset");
 
-// Adds no member of its own. Tables: 0x1ae88c0 and 0x1ae8910.
+// Adds no member of its own, but has its own update. Tables: 0x1ae88c0 and 0x1ae8910.
 class BufferedComposite13b6370 : public CompositeMid13b6370
 {
 public:
     // Only passes through the class before it.
     BufferedComposite13b6370() {}
     ~BufferedComposite13b6370() override;  // callee at 0x130a2e0
+    void Slot03() override;                // 03, 0x130a960
 };
 static_assert(sizeof(BufferedComposite13b6370) == 0x120, "BufferedComposite13b6370 size");
 

@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; names from the public Fallout 4 sibling and CrashLogger; the pinned image listing; the sources the included headers name).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations; names from the public Fallout 4 sibling and CrashLogger, and through ExtraFollower_180a90.cpp a body of that sibling; the pinned image listing; the sources the included headers name).
+// Code origin: written from the pinned image listing; the walk over the followers follows the merged skyrim_shared/extradata/ExtraFollower_180a90.cpp, which adapts a body of the Fallout 4 sibling (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::GetNumberOfFollowers: GUESS(low); the name the merged skyrim/ai/AIProcess_6eca70.h gives this callee
+// PlayerCharacter::GetNumberOfFollowers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6eca70.h
 // Actor::IsFollowing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/Actor_6d8890.h
 // TESForm, TESObjectREFR, Actor, PlayerCharacter, BSExtraData, ExtraFollower: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because no merged header has the lock of the extra data, the follower list and this function together
 // ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, ExtraFollower::actorFollowers, ActorHandle, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

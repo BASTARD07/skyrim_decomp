@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; names from the public Fallout 4 sibling and CrashLogger; the pinned image listing; the sources the included headers name).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations; names from the public Fallout 4 sibling and CrashLogger, and through ExtraFollower_180a90.cpp a body of that sibling; the pinned image listing; the sources the included headers name).
+// Code origin: written from the pinned image listing; the walk over the followers follows the merged skyrim_shared/extradata/ExtraFollower_180a90.cpp, which adapts a body of the Fallout 4 sibling (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:609
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
