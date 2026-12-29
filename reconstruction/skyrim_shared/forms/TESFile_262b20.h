@@ -4,7 +4,7 @@
 // TESFile::IsActive, TESFile::IsOptimizedFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none
 // TESFile, TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, TESFile::ReadData, TESFile::GetFormType, TESFile::actualChunkSize, TESFile::filesize, TESFile::fileOffset, TESFile::isBigEndian, a_buf, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetFormType gives the enumeration there, a plain number here
-// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2AC, TESFile::GetChunkSize, TESFile::ReadValue, TESFile::ReadChunk, TESFile::ReadWords, a_words, a_count, SwapEndian, a_value, bits: GUESS(low)
+// kEditorIDReadLimit, kFormTextContext, TESFile::unk000, ::formVersion, ::unk29A, ::unk2AC, TESFile::GetChunkSize, TESFile::ReadValue, TESFile::ReadChunk, TESFile::ReadWords, TESFile::ReadWords17a320, a_words, a_count, SwapEndian, a_value, bits: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,6 +36,7 @@ public:
     bool          ReadData(void* a_buf, std::uint32_t a_size);  // callee at 0x1cdd10
     void          ReadChunk(void* a_buf);                       // callee at 0x1cdf30; reads the whole current subrecord
     bool          ReadWords(std::uint32_t* a_words, std::uint32_t a_count);  // callee at 0x1d8e30; reads numbers and puts their bytes in the machine's order
+    bool          ReadWords17a320(std::uint32_t* a_words, std::uint32_t a_count);  // callee at 0x17a320; Owner17a320 (Owner17a320.h) is a view of the same object
 
     // Gives the number of bytes of the current subrecord.
     std::uint32_t GetChunkSize() const { return actualChunkSize; }
