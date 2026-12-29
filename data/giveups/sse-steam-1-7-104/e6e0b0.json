@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6e0b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the deleting destructor in the merged font cache class, several loop shapes"
+      ],
+      "still_differs": "two memory operands with base and index swapped",
+      "suspected_cause": "the order in which the compiler takes base and index of the bucket address",
+      "best_similarity": 98.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

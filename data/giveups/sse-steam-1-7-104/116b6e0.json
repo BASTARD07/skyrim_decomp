@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Menu flag update with a named previous value and free function and member variants."
+      ],
+      "still_differs": "Registers are exchanged and cleanup reloads a pointer.",
+      "suspected_cause": "The lifetime of the previous flag and menu pointer may affect cleanup.",
+      "best_similarity": 58.87,
+      "similarity_basis": "83 of 141 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
