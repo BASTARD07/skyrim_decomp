@@ -4,10 +4,9 @@
 // 0x4f9980 PathBuilderClosePointPath::Build
 // CI hash: 0x4f9980 ?Build@PathBuilderClosePointPath@@QEAA_NAEBV?$BSTSmartPointer@VPathingRequestClosePoint@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z
 // Adapted bodies: none
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // kPathRoom, built, context, navMesh, triangle, startTriangle, search, triangles, edges, last, lastMesh, lastTriangle, corners, point, end, location, start: GUESS(low)
 // BSTSmartPointer, BSIntrusiveRefCounted, BSPathingLocation, NiPoint3, PathingRequestClosePoint, BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, BSNavmesh, Function11b7580, Function4e7920, GetNavMeshAndTriangle, GetRandomPointInTriangle, GetTriangleVertices, NavMeshSearchClosePoint, PathStepArray, SetGoalLocation, back, flag139, kNoTriangle, kPathingMemContext, mesh, position: from skyrim_shared/pathfinding/Pathing_4d7ec0.h, labelled there
-// Function4f3a10, Function4f9830, SetLoadedVirtualNodeIndices_11d7bc0, niPointZero: from skyrim_shared/pathfinding/FreeFunction_4f9830.h, labelled there
+// AutoMemContext, Function4f3a10, Function4f9830, SetLoadedVirtualNodeIndices_11d7bc0, niPointZero: from bscore/AutoMemContext.h and skyrim_shared/pathfinding/FreeFunction_4f9830.h, labelled there
 #include "PathBuilderClosePointPath_4f9980.h"
 
 #include "bscore/AutoMemContext.h"

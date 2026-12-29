@@ -42,7 +42,7 @@ static_assert(sizeof(Entry1418f10) == 0xB0, "Entry1418f10 size");
 struct Compare1418f10
 {
     // True when the first entry goes before the second one.
-    bool operator()(const Entry1418f10& a_left, const Entry1418f10& a_right) const;  // external: 0x128ec60; the other steps of the sort call it
+    bool operator()(const Entry1418f10& a_left, const Entry1418f10& a_right) const;  // declared only; the compared step does not call it
 };
 
 // noinline: own body at 0x14190f0; the image calls it out of line
