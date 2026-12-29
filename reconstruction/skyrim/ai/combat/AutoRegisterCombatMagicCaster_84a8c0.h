@@ -8,7 +8,7 @@
 // IBSTCreator, BSTDerivedCreator, BSTCreateFactoryManager, factories, Create, Destroy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // next, capacity, free, good, sentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSTScatterTable and its entries there, spelled with an underscore
 // Entry: GUESS(low)
-// CombatObjectFactoryMap, key, factory, room, entries, g_tableEnd20b96b0, instance, GetSingleton, Insert, GetClassType, Register, unk00, Key, Size, Parent, Manager, Product, Inventory, Caster, a_key, a_factory, a_replaced, a_type, a_object, replaced: GUESS(low) STANDIN; the image keeps AutoRegisterCombatMagicCaster in an unnamed namespace
+// CombatObjectFactoryMap, key, factory, room, entries, g_tableEnd20b96b0, GetSingleton, Insert, GetClassType, Register, unk00, Key, Size, Parent, Manager, Product, Inventory, Caster, a_key, a_factory, a_replaced, a_type, a_object, replaced: GUESS(low) STANDIN; the image keeps AutoRegisterCombatMagicCaster in an unnamed namespace
 #pragma once
 
 #include <cstddef>
@@ -67,11 +67,8 @@ class BSTCreateFactoryManager<unsigned int, CombatObject, 256>
 {
 public:
     // The one manager, made at the first call.
-    static BSTCreateFactoryManager* GetSingleton()  // callee at 0x80dc90
-    {
-        static BSTCreateFactoryManager instance;
-        return &instance;
-    }
+    // noexcept: the exception data of the constructors below leaves this call out; making an empty table cannot fail.
+    static BSTCreateFactoryManager* GetSingleton() noexcept;  // callee at 0x80dc90, declared only
 
     // Files a creator under its type id, taking the place of an earlier one.
     void Register(const std::uint32_t& a_type, const IBSTCreator<CombatObject>* a_factory)
