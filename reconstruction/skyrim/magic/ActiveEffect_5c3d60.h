@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; CrashLogger PDB names through the shared headers).
+// Source exposure: mixed (community headers; sibling sources; the pinned image listing and its run-time type information; CrashLogger PDB names through the shared headers; names of the 2013 symbol map in included headers).
 // Code origin: declarations; one declaration for the units that share these classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:925
@@ -8,6 +8,9 @@
 // MagicItem::GetAVEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name the merged skyrim/magic/MagicCaster_5cd990.h gives this callee; the merged unit unmapped/support/MagicItem_150aa0 names it after the CrashLogger tables
 // ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); also declared in the merged unit skyrim/magic/ActiveEffect_5bb090.h
 // Unk00 to Unk12, Unk14, unk00, unk08, unk10, unk38, unk48, unk58, unk8C: GUESS(low)
+// enchantShader, enchantVisuals, BGSReferenceEffect, TESEffectShader, CastingType, kConstantEffect, SpellType, kEnchantment, GetSpellType, SetCastingType, GetCastingType, CalculateCost, a_type, a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::GetCostActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_source, unk28, unk40: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,6 +18,22 @@
 
 #include "../../skyrim_shared/actors/Actor_180a90.h"
 #include "../../skyrim_shared/forms/TESBoundObject_2ffd70.h"
+
+class BGSReferenceEffect;
+class TESEffectShader;
+
+namespace MagicSystem
+{
+    enum class CastingType
+    {
+        kConstantEffect = 0
+    };
+
+    enum class SpellType
+    {
+        kEnchantment = 6
+    };
+}
 
 // What a magic effect does. Partial view: the form and the light in the data block.
 class EffectSetting :
@@ -26,11 +45,16 @@ class EffectSetting :
 public:
     struct EffectSettingData
     {
-        std::uint64_t  unk00;           // 00
-        TESForm*       associatedForm;  // 08
-        std::uint64_t  unk10[2];        // 10
-        TESObjectLIGH* light;           // 20
+        std::uint64_t       unk00;           // 00
+        TESForm*            associatedForm;  // 08
+        std::uint64_t       unk10[2];        // 10
+        TESObjectLIGH*      light;           // 20
+        std::uint64_t       unk28[2];        // 28
+        TESEffectShader*    enchantShader;   // 38
+        std::uint64_t       unk40[16];       // 40
+        BGSReferenceEffect* enchantVisuals;  // C0
     };
+    static_assert(offsetof(EffectSettingData, enchantVisuals) == 0xC0, "EffectSettingData::enchantVisuals offset");
 
     // The light a caster holds while this effect is ready.
     TESObjectLIGH* GetLight() const { return data.light; }
@@ -47,7 +71,13 @@ class MagicItem :
     public BGSKeywordForm   // 40
 {
 public:
-    EffectSetting* GetAVEffect() const;  // callee at 0x150aa0
+    virtual MagicSystem::SpellType   GetSpellType() const = 0;                 // 53
+    virtual void                     SetCastingType(MagicSystem::CastingType a_type);  // 54
+    virtual MagicSystem::CastingType GetCastingType() const = 0;               // 55
+
+    float          CalculateCost(Actor* a_caster) const;                                   // callee at 0x151780
+    EffectSetting* GetAVEffect() const;                                                    // callee at 0x150aa0
+    ActorValue     GetCostActorValue(MagicSystem::CastingSource a_source) const;           // callee at 0x5d51c0
 };
 
 // One running effect on a target. Partial view: most virtual functions are placeholders.
