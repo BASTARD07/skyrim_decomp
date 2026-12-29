@@ -9,7 +9,7 @@
 #include <cstring>
 
 // Files a copy of the action with the sequencer of its source, if there is one, under the name of the event.
-inline void AddToSequencer1f3b80(ActionData6dff90* a_action)
+inline void AddToSequencer1f3b80(BGSActionData* a_action)
 {
     if (BGSAnimationSequencer* const sequencer = a_action->GetSourceSequencer()) {
         a_action->result = 1;
@@ -23,13 +23,13 @@ inline void AddToSequencer1f3b80(ActionData6dff90* a_action)
 // Gives the action its first result. With a sequence, the result asks for a second run when the event name starts with the
 // skipped prefix; otherwise it is one when the source has a sequencer, which then takes a copy of the action.
 // True when the result is above zero.
-bool Prepare1f3b80(ActionData6dff90* a_action)
+bool Prepare1f3b80(BGSActionData* a_action)
 {
     std::int32_t& result = a_action->result;
     result = 0;
     if (a_action->sequence) {
         if (_strnicmp(a_action->animEvent.pData, g_skippedPrefix17fc0f8, 3) == 0) {
-            result = ActionData6dff90::kRepeat;
+            result = BGSActionData::kRepeat;
         } else {
             AddToSequencer1f3b80(a_action);
         }

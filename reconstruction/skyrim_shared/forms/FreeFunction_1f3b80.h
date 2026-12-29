@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActionInput, ActionInput::GetSourceActorState, ActionInput::Unk_02, ActionInput::GetSourceSequencer, ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSAnimationSequencer, BGSAnimationSequencer::numSequences, BGSAnimationSequencer::actions, ActionData6dff90::Clone, ActionData6dff90::Process, ActionData6dff90::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BGSActionData there
-// Prepare1f3b80, ActionData6dff90, ActionData6dff90::kRepeat: GUESS(low); as the merged unmapped/support/FreeFunction_6dff90.h names them. That header has the first two of the functions called here only as numbered slots.
+// BGSAnimationSequencer, BGSAnimationSequencer::numSequences, BGSAnimationSequencer::actions, BGSActionData, BGSActionData::Clone, BGSActionData::Process, BGSActionData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Prepare1f3b80, BGSActionData::kRepeat: GUESS(low); as the merged unmapped/support/FreeFunction_6dff90.h names them; its ActionData6dff90 is this class
 // AddToSequencer1f3b80, g_skippedPrefix17fc0f8, a_action, unk04, unk08, unk14, unk20, unk24, unk2C, unk5C: GUESS(low)
 // ScatterTable_1f4020, FixedString_1f4020, NoOpPreviousValueFunctor_1f4020, SetAtImpl: from unmapped/support/ScatterTable_1f4020.h, labelled there
 #pragma once
@@ -15,13 +15,13 @@
 
 extern const char g_skippedPrefix17fc0f8[];  // data at 0x17fc0f8
 
-class ActionData6dff90;
+class BGSActionData;
 class ActorState;
 class BGSAction;
 class TESIdleForm;
 class TESObjectREFR;
 
-// Keeps the actions that wait for their turn, one for each event name, and counts them.
+// Keeps actions by the name of their event, and counts how many were filed.
 class BGSAnimationSequencer
 {
 public:
@@ -64,18 +64,18 @@ public:
 };
 static_assert(sizeof(ActionOutput) == 0x30, "ActionOutput size");
 
-// The game's BGSActionData.
-class ActionData6dff90 : public ActionInput, public ActionOutput
+// One request to run an action.
+class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
     static constexpr std::int32_t kRepeat = 2;  // the result that asks for a second run
 
-    virtual ActionData6dff90* Clone() const;  // 04
+    virtual BGSActionData* Clone() const;  // 04
     virtual bool              Process();      // 05
 
     std::uint32_t flags;  // 58
     std::uint32_t unk5C;  // 5C
 };
-static_assert(sizeof(ActionData6dff90) == 0x60, "ActionData6dff90 size");
+static_assert(sizeof(BGSActionData) == 0x60, "BGSActionData size");
 
-bool Prepare1f3b80(ActionData6dff90* a_action);  // compared: 0x1f3b80
+bool Prepare1f3b80(BGSActionData* a_action);  // compared: 0x1f3b80
