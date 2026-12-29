@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PGFSEDL_20f130.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there: CrashLogger PDB names).
+// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PGFSEDL_20f130.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there: CrashLogger PDB names, community declarations).
 // Code origin: adapted from the Fallout 4 decompilation; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,9 +10,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSBTreeFile::PGFSEDL::BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount and SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
 // Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
-// bytes, distance, leftCount, rightCount, done, kept, moved, rightPosition, leftOver, rest: GUESS(low)
+// bytes, distance, leftCount, rightCount, done, kept, moved, rightPosition, rest: GUESS(low)
 // 0x20f130 BSBTreeFile::PGFSEDL<Entry20f130,unsigned __int64,1024>::BalancedInsert
 // CI hash: 0x20f130 ?BalancedInsert@?$PGFSEDL@UEntry20f130@@_K$0EAA@@BSBTreeFile@@SA_NPEAULeafNode@12@00AEBUEntry20f130@@IPEAUInteriorNode@?$PageBasics@_K$0EAA@@2@IAEAI@Z
+// 0x20ed40 BSBTreeFile::PGFSEDL<Entry20ed40,unsigned __int64,1024>::BalancedInsert
+// CI hash: 0x20ed40 ?BalancedInsert@?$PGFSEDL@UEntry20ed40@@_K$0EAA@@BSBTreeFile@@SA_NPEAULeafNode@12@00AEBUEntry20ed40@@IPEAUInteriorNode@?$PageBasics@_K$0EAA@@2@IAEAI@Z
 #include "PGFSEDL_20f130.h"
 
 #include <cstring>
@@ -101,10 +103,9 @@ namespace BSBTreeFile
             const std::uint32_t moved = kEntryCapacity - kept;
             if (moved <= a_position) {
                 MoveToNode(a_left, leftCount, a_node, 0, moved);
-                const std::uint32_t leftOver = a_position - moved;
-                MoveLeft(a_node, 0, moved, leftOver);
+                MoveLeft(a_node, 0, moved, a_position - moved);
                 new (a_node->entries + a_position - moved) Entry(a_entry);
-                MoveLeft(a_node, leftOver + 1, a_position, kEntryCapacity - a_position);
+                MoveLeft(a_node, a_position - moved + 1, a_position, kEntryCapacity - a_position);
             } else {
                 MoveToNode(a_left, leftCount, a_node, 0, a_position);
                 new (&a_left->entries[leftCount + a_position]) Entry(a_entry);
@@ -124,4 +125,5 @@ namespace BSBTreeFile
     }
 
     template bool PGFSEDL<Entry20f130, std::uint64_t, 1024>::BalancedInsert(LeafNode*, LeafNode*, LeafNode*, const Entry20f130&, std::uint32_t, InteriorNode*, std::uint32_t, std::uint32_t&);
+    template bool PGFSEDL<Entry20ed40, std::uint64_t, 1024>::BalancedInsert(LeafNode*, LeafNode*, LeafNode*, const Entry20ed40&, std::uint32_t, InteriorNode*, std::uint32_t, std::uint32_t&);
 }

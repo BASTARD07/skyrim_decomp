@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PageBasics_ecbdb0.h, labelled there: CrashLogger PDB names).
-// Code origin: adapted from the Fallout 4 decompilation; page capacities, offsets and the kind of entry from the pinned image listing.
+// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; similar sibling bodies, named below, found by the origin check after drafting and not opened; the pinned image listing; through bssystem/PageBasics_ecbdb0.h and bscore/BSFixedString.h, labelled there: CrashLogger PDB names, community declarations).
+// Code origin: adapted from the Fallout 4 decompilation; page capacities, offsets and the two kinds of entry from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp:368
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_8_f4.cpp:388 resembles BSBTreeFile::PGFSEDL::BalancedInsert (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
@@ -9,14 +9,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSBTreeFile::PGFSEDL::QActiveCount and BSBTreeFile::PGFSEDL::SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
 // PGFSEDL, Entry, Key, LeafNode, BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount, SetActiveCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSBTreeFile, PageBasics, InteriorNode: from bssystem/PageBasics_ecbdb0.h, labelled there
+// BSBTreeFile, PageBasics, InteriorNode, BSFixedString: from bssystem/PageBasics_ecbdb0.h and bscore/BSFixedString.h, labelled there
 // Size, kKeyCapacity, keys, pages, count: GUESS(medium); named as in the merged bssystem/PageBasics_ecbdb0.h
-// Entry20f130, keyHigh, keyLow, value, GetKey, entries, unk3F8, unkEnd, kEntryCapacity, kLeafFlag, kLeftChanged, kRightChanged, KeyPages, a_other, a_node, a_count, a_dest, a_destIndex, a_source, a_sourceIndex, a_first, a_end, a_left, a_right, a_entry, a_position, a_parent, a_parentPosition, a_changed: GUESS(medium)
+// Entry20f130, Entry20ed40, keyHigh, keyLow, value, text, GetKey, entries, unk3F8, unkEnd, kEntryCapacity, kLeafFlag, kLeftChanged, kRightChanged, KeyPages, a_other, a_node, a_count, a_dest, a_destIndex, a_source, a_sourceIndex, a_first, a_end, a_left, a_right, a_entry, a_position, a_parent, a_parentPosition, a_changed: GUESS(medium)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "bssystem/PageBasics_ecbdb0.h"
 
 // An entry of a leaf page: its key in two halves, and a number.
@@ -36,6 +37,24 @@ struct Entry20f130
     std::uint32_t value;    // 8
 };
 static_assert(sizeof(Entry20f130) == 0xC, "Entry20f130 size");
+
+// An entry of a leaf page: its key in two halves, and a pooled string.
+struct Entry20ed40
+{
+    Entry20ed40(const Entry20ed40& a_other) :
+        keyHigh(a_other.keyHigh),
+        keyLow(a_other.keyLow),
+        text(a_other.text)
+    {}
+
+    // The key as the pages above the leaves store it.
+    std::uint64_t GetKey() const { return (static_cast<std::uint64_t>(keyHigh) << 32) | keyLow; }
+
+    std::uint32_t keyHigh;  // 0
+    std::uint32_t keyLow;   // 4
+    BSFixedString text;     // 8
+};
+static_assert(sizeof(Entry20ed40) == 0x10, "Entry20ed40 size");
 
 namespace BSBTreeFile
 {
@@ -74,7 +93,7 @@ namespace BSBTreeFile
         struct LeafNode
         {
             Entry         entries[kEntryCapacity];                                                                          // 000
-            std::uint32_t unkEnd[(Size - sizeof(std::uint32_t) - kEntryCapacity * sizeof(Entry)) / sizeof(std::uint32_t)];  // 3F0
+            std::uint32_t unkEnd[(Size - sizeof(std::uint32_t) - kEntryCapacity * sizeof(Entry)) / sizeof(std::uint32_t)];  // 3F0 or 3E0
             std::uint32_t count;                                                                                            // 3FC; with kLeafFlag
         };
 
@@ -96,6 +115,6 @@ namespace BSBTreeFile
         // The right neighbour comes first; a missing one counts as full. a_parent gets the highest key of the lower one of the two pages, and
         // a_changed says which neighbour was changed. Returns false, and changes no page, when neither has room.
         static bool BalancedInsert(LeafNode* a_left, LeafNode* a_right, LeafNode* a_node, const Entry& a_entry, std::uint32_t a_position,
-            InteriorNode* a_parent, std::uint32_t a_parentPosition, std::uint32_t& a_changed);  // compared: 0x20f130
+            InteriorNode* a_parent, std::uint32_t a_parentPosition, std::uint32_t& a_changed);  // compared: 0x20f130, 0x20ed40
     };
 }
