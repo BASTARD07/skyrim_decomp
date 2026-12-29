@@ -96,7 +96,7 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
             Init();
         }
         if (old != pString && old) {
-            // NOTE: original gives the old block back through the destructor of an object and not with a plain call.
+            // NOTE: original gives the old block back through a scope object, as the merged string of 0x5865d0 does.
             const BufferRelease_5865d0 release(old);
         }
     }
