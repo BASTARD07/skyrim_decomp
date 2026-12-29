@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; through the included headers bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryManager.h, skyrim/interface/LevelUpMenu_94a920.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, sibling game-code names, 2013 map names and the public siblings named there; one short helper resembles momusdigital/f4_decomp@ac7151ed, found by the origin check and named below).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSStringT::Set, Smaller94b0d0, ClampLength94b0d0 and AllocateBlock94b0d0, after the merged bscore/BSStringT_630bb0.h; the constructor and the destructor of Text94b0d0, after Texta6f1c0 of the merged unmapped/support/ContentStorea6cb10_a6f1c0.h; IMessageBoxCallback, after the merged ConstructibleObjectMenu_920e30.h
+// Adapted bodies: BSStringT::Set, Smaller94b0d0, ClampLength94b0d0 and AllocateBlock94b0d0, after the merged bscore/BSStringT_630bb0.h; the constructor and the destructor of Text94b0d0, after Texta6f1c0 of the merged unmapped/support/ContentStorea6cb10_a6f1c0.h; IMessageBoxCallback with its operator new, after the merged skyrim/interface/ConstructibleObjectMenu_920e30.h, which has that body after MessageBoxData_5b5470::operator new of the merged unmapped/support/FreeFunction_5b5470.h (MIT)
 // LevelUpMenu, LevelUpMenu::Function94b0d0, LevelUpMenu::unk30: from LevelUpMenu_94a920.h, labelled there
 // ConfirmLevelUpAttributeCallback, IMessageBoxCallback: EXE_RTTI STANDIN; declared again because the merged ConfirmLevelUpAttributeCallback_94ad60.h has a menu class of its own and no count that starts at zero, and the header of ConstructibleObjectMenu_920e30.h has another array class
 // IMessageBoxCallback::Run, Message, a_msg, IMessageBoxCallback::unk0C, levelUpMenu, attribute: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,7 +16,7 @@
 // BSStringT, DynamicMemoryManagementPol, Pol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, AddUninitialized, QAllocSize, QBuffer, kNotFound, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h and bscore/BSTSmartPointer_73cb60.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate, Function10c240, BufferRelease_5865d0: from bscore/MemoryManager.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
 // IMessageBoxCallback::operator new: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class takes its memory from the game heap in the same way
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operatornew (found by the origin check; not opened for this file; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operator new (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -90,7 +90,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
         if (apString) {
             if (sMaxLen >= 1) {  // false when the noted size is zero, although there is a block
                 // memmove_s is used only when the text starts before the block and the copied part ends at the block's start or later.
-                // BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240.
+                // BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240, which is meant
+                // for two blocks that do not overlap.
                 if (pString > apString && pString <= apString + length) {
                     memmove_s(pString, sMaxLen, apString, length);
                 } else if (pString != apString) {
@@ -172,7 +173,7 @@ public:
 };
 static_assert(sizeof(IMessageBoxCallback) == 0x10, "IMessageBoxCallback size");
 
-// Raises the attribute once the player has confirmed the choice.
+// Keeps what the answer to the menu's question needs. Its run-time name says that it confirms the attribute of the new level.
 class ConfirmLevelUpAttributeCallback : public IMessageBoxCallback
 {
 public:

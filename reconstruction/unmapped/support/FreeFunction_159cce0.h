@@ -5,14 +5,13 @@
 // Text159cce0: GUESS(low) STANDIN; the merged BSStringT with a constructor, a copy constructor and a destructor
 // TextList159cce0: GUESS(low) STANDIN; the list that main has as BSTArray<BSString, BSScrapArrayAllocator>, to whose Add the merged bscore/BSTArray_90d080.h binds 0x90d080; declared here because the merged headers of that list bring a second BSStringT::Set beside the one of bscore/BSStringT_630bb0.h
 // TextList159cce0::Add: SYMBOLS(fo4-pdb); as in skyrim/ai/SweptShape_56b580.h
-// SplitText159cce0, AddEmptyParts159cce0, FreeBlock159cce0, a_next, a_text, a_separators, a_parts, a_keepEmpty, a_other, a_item, a_block, index: GUESS(low)
+// SplitText159cce0, FreeBlock159cce0, a_text, a_separators, a_parts, a_keepEmpty, a_other, a_item, a_block, index: GUESS(low)
 // BSStringT, DynamicMemoryManagementPol, Set, pString: from bscore/BSStringT_630bb0.h, labelled there
 // BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, QAllocSize, QBuffer, Clear: from bscore/BSTArray_3c39c0.h, labelled there
 // MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstdint>
-#include <cstring>
 #include <new>
 #include <utility>
 
@@ -63,18 +62,6 @@ public:
         return index;
     }
 };
-
-// Adds an empty part for each separator that stands at a_next, and steps over it. a_next is null when no search has set it yet.
-inline void AddEmptyParts159cce0(TextList159cce0& a_parts, const char* a_separators, char*& a_next)
-{
-    if (a_next) {
-        while (*a_next && std::strchr(a_separators, *a_next)) {
-            *a_next = 0;
-            a_parts.Add(Text159cce0(a_next));
-            ++a_next;
-        }
-    }
-}
 
 // Cuts a text at the separators and replaces what the list holds by the parts. a_separators holds one separator per character. With
 // a_keepEmpty, two separators in a row have an empty part between them.

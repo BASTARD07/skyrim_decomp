@@ -33,9 +33,14 @@ void SplitText159cce0(const char* a_text, const char* a_separators, TextList159c
     char* part = strtok_s(copy, a_separators, &next);
     while (part) {
         a_parts.Add(Text159cce0(part));
-        if (a_keepEmpty) {
-            // strtok_s would take all separators up to the next part together.
-            AddEmptyParts159cce0(a_parts, a_separators, next);
+        // strtok_s would take all separators up to the next part together, so each one is taken by itself here.
+        // NOTE: original checks the position that strtok_s hands back before it uses it.
+        if (a_keepEmpty && next) {
+            while (*next && strchr(a_separators, *next)) {
+                *next = 0;
+                a_parts.Add(Text159cce0(next));
+                ++next;
+            }
         }
         part = strtok_s(nullptr, a_separators, &next);
     }

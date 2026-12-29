@@ -8,7 +8,7 @@
 // message, buttons, text, confirmText: GUESS(low)
 #include "LevelUpMenu_94b0d0.h"
 
-// Asks the player to confirm the attribute chosen for the new level. While the question is open, another choice is ignored.
+// Asks the player to confirm the attribute chosen for the new level. Does nothing while unk30 is set.
 void LevelUpMenu::Function94b0d0(ActorValue a_attribute)
 {
     if (!unk30) {
