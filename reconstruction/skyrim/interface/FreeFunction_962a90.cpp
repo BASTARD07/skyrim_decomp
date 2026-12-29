@@ -22,9 +22,9 @@ bool MessageBoxMenu_QueueMessage(MessageBoxData* a_data)
         if (!g_tes32303b8->unk137 && !g_tes32303b8->unk138 && g_messageQueue21a05c0 &&
             (g_messageBoxQueue3258408.QSize() < kMaxQueued || type == kTypePastFullQueue) && type <= kLastType &&
             !g_messageBoxTypeDisabled32583d8[type]) {
-            for (std::uint32_t i = 0; i < a_data->bodyText.GetLength(); ++i) {
-                if (a_data->bodyText[i] == kCarriageReturn) {
-                    a_data->bodyText.SetAt(i, ' ');
+            for (std::uint32_t i = 0; i < TextLength(a_data->bodyText); ++i) {
+                if (CharacterAt(a_data->bodyText, i) == kCarriageReturn) {
+                    SetCharacter(a_data->bodyText, i, ' ');
                 }
             }
             {

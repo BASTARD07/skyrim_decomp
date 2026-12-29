@@ -9,8 +9,8 @@
 // BSPathingStreamRead, IPathFollowerState, ICheckEndReachedFunctor: STANDIN EXE_RTTI; partial views, only the slots up to the last one called
 // ReadFloat, ReadRequest, ReadSolution, ReadIdleResult, PATH_FOLLOWER_STATE and its values (PLAYING_START_IDLE there is kPlayingStartIdle here, and so on): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReadInt, Read, Slot00, Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C: GUESS(low)
-// eState, activeState, spRequest, turnToAngle, previousPosition, previousMotion, pathIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged partial views of the follower
-// a_stream, a_mapper, a_value, a_pointer, a_first, a_second, a_third, functors, spPath, playIdle, followPath, keepLastDirection, parameterCheck, goalCheck, stoppedCheck, direction, motion, pending: GUESS(low); as in the merged partial views of the follower where it has them
+// eState, activeState, spRequest, spPath, turnToAngle, previousPosition, previousMotion, pathIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged partial views of the follower
+// a_stream, a_mapper, a_value, a_pointer, a_first, a_second, a_third, functors, playIdle, followPath, keepLastDirection, parameterCheck, goalCheck, stoppedCheck, direction, motion, pending: GUESS(low); as in the merged partial views of the follower where it has them
 // unk08, unk104, unk130, unk150: GUESS(low)
 // BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: EXE_RTTI STANDIN; partial views. skyrim_shared/pathfinding/PathingObjectPointer.h declares them too, but its array header cannot be included with bscore/BSScrapArray.h
 // BSPathingSolution::IsValid, IncRef, DecRef: GUESS(low); IsValid as in the merged headers

@@ -6,15 +6,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_a_o2.cpp:87
 // MessageBoxMenu_QueueMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // MessageBoxData, IUIMessageData, MessageBoxData::bodyText, MessageBoxData::buttonText, MessageBoxData::unk38, MessageBoxData::unk3C, callback, MessageBoxData::unk48, unk4C, unk4D, unk4E, unk4F, IUIMessageData::unk08, InterfaceStrings, messageBoxMenu, loadingMenu, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSString, UIMessageQueue, UIMessageQueue::AddMessage, TES, TES::unk138: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// UIMessageQueue, UIMessageQueue::AddMessage, TES, TES::unk138: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // MenuManager::IsMenuOpen, BSFixedString::_data: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSSpinLock::Lock, BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_pauses: STANDIN GUESS(low)
-// BSString::GetLength, BSString::operator[], BSString::SetAt, BSString::_data, BSString::_size, BSString::_capacity, BSString::unk0C, TES::unk137, IUIMessageData::unk09, IMessageBoxCallback: GUESS(low)
+// MessageText, TextLength, CharacterAt, SetCharacter, a_text, TES::unk137, IUIMessageData::unk09: GUESS(low)
 // g_tes32303b8, g_messageQueue21a05c0, g_menuManager219e5c0, g_interfaceStrings21a05c8, g_messageBoxQueue3258408, g_messageBoxQueueLock3258420, g_messageBoxTypeDisabled32583d8, CompareMessageBoxes, a_queue, a_item, entries, count, found, low, high, middle, order, a_data, a_index, a_char, a_left, a_right, a_menu, a_type: GUESS(low)
 // InsertByPriority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body of the sibling's sorted insert, under a name of our own
+// IMessageBoxCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sleep: OBSERVED; the Win32 import
 // BSSpinLock, BSSpinLock::Unlock: from bscore/BSSpinLock.h, labelled there
+// BSStringT, DynamicMemoryManagementPol, pString, sLen: from bscore/BSStringT_10d660.h, labelled there
 // BSTArray, AutoMemContext: declared and labelled in the included headers
 // MenuManager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the community header names the class UI
 #pragma once
@@ -26,6 +28,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSSpinLock.h"
+#include "bscore/BSStringT_10d660.h"
 #include "bscore/BSTArray_3ac6e0.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -85,33 +88,29 @@ private:
     BSSpinLock& _lock;  // 00
 };
 
-// An owned text buffer.
-class BSString
+// The text of a message box.
+using MessageText = BSStringT<char, -1, DynamicMemoryManagementPol>;
+static_assert(sizeof(MessageText) == 0x10, "MessageText size");
+
+// The number of characters; the text is counted when the field cannot hold its length.
+inline std::uint32_t TextLength(const MessageText& a_text)
 {
-public:
-    // The number of characters; the length is counted when the field cannot hold it.
-    std::uint32_t GetLength() const
-    {
-        return _size == 0xFFFF ? static_cast<std::uint32_t>(std::strlen(_data)) : _size;
+    return a_text.sLen == 0xFFFF ? static_cast<std::uint32_t>(std::strlen(a_text.pString)) : a_text.sLen;
+}
+
+// The character at a position; position 0 while there is no text.
+inline const char& CharacterAt(const MessageText& a_text, std::uint32_t a_index)
+{
+    return a_text.pString[a_text.pString ? a_index : 0];
+}
+
+// Replaces one character of the text.
+inline void SetCharacter(MessageText& a_text, std::uint32_t a_index, char a_char)
+{
+    if (a_text.pString && a_index < TextLength(a_text)) {
+        a_text.pString[a_index] = a_char;
     }
-
-    // The character at a position; position 0 while there is no text.
-    const char& operator[](std::uint32_t a_index) const { return _data[_data ? a_index : 0]; }
-
-    // Replaces one character of the text.
-    void SetAt(std::uint32_t a_index, char a_char)
-    {
-        if (_data && a_index < GetLength()) {
-            _data[a_index] = a_char;
-        }
-    }
-
-    char*         _data;      // 00
-    std::uint16_t _size;      // 08
-    std::uint16_t _capacity;  // 0A
-    std::uint32_t unk0C;      // 0C
-};
-static_assert(sizeof(BSString) == 0x10, "BSString size");
+}
 
 // The data attached to a menu message.
 class IUIMessageData
@@ -130,8 +129,8 @@ class IMessageBoxCallback;
 class MessageBoxData : public IUIMessageData
 {
 public:
-    BSString             bodyText;    // 10
-    BSTArray<BSString>   buttonText;  // 20
+    MessageText             bodyText;    // 10
+    BSTArray<MessageText>   buttonText;  // 20
     std::uint32_t        unk38;       // 38
     std::int32_t         unk3C;       // 3C
     IMessageBoxCallback* callback;    // 40
