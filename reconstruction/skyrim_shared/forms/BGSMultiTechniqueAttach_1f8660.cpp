@@ -21,6 +21,7 @@ bool BGSMultiTechniqueAttach::DetachPolicy::ActionPolicySlot01(AttachedObjectArr
     }
     a_input.SetAttachedArt(root);
 
+    // NOTE: original quirk (R36): it asks the input for the attached node once more, although that is root again.
     const NiNode* const node = a_input.attachedArt->AsNode();
     const bool          allBack = node->children._size == a_objects->size();
     a_objects->Clear(true);
