@@ -3,9 +3,27 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xcca900 BSAudioManager::Initialize
-// Adapted bodies: BSAudioManager::Initialize, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (CC0-1.0)
+// Adapted bodies: BSAudioManager::Initialize and the start of the thread, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241
 #include "BSAudioManager_cca900.h"
+
+// Starts the audio thread unless it runs, and lets it go on when it waits.
+inline void BSAudioManager::StartAudioThread()
+{
+    if (ownerThread) {
+        if (ownerThread->threadID == 0) {
+            ownerThread->StartWithName(kThreadStackSize, g_threadName1a20498);
+            audioThreadID = ownerThread->threadID;
+            ownerThread->SetHardwareThread(uiAudioHWThread);
+            ownerThread->SetName(g_threadName1a20498);
+            ownerThread->SetPriority(kThreadPriority);
+            Functioneaed40(ownerThread->threadID, g_threadName1a20498);
+        }
+        if (ownerThread->unk61) {
+            ReleaseSemaphore(ownerThread->unk50.handle, 1, nullptr);
+        }
+    }
+}
 
 // Takes over the settings and creates the named audio system, fills the message pool and makes the audio thread.
 // Unless there is to be no audio it starts the thread and waits until the thread has handled the first message.
@@ -50,22 +68,14 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
     uiAudioHWThread = a_init.uiAudioHWThread;
     if (!GetFlag(kNoAudioBit)) {
         InitSettings = a_init;
-        if (ownerThread) {
-            if (ownerThread->threadID == 0) {
-                ownerThread->StartWithName(kThreadStackSize, g_threadName1a20498);
-                audioThreadID = ownerThread->threadID;
-                ownerThread->SetHardwareThread(uiAudioHWThread);
-                ownerThread->SetName(g_threadName1a20498);
-                ownerThread->SetPriority(kThreadPriority);
-                Functioneaed40(ownerThread->threadID, g_threadName1a20498);
-            }
-            if (ownerThread->unk61) {
-                ReleaseSemaphore(ownerThread->unk50.handle, 1, nullptr);
-            }
-        }
+        StartAudioThread();
         InitSemaphore platformInitSema;
-        QueueMessage(SOUND_MSG::Init, 0, 0, &platformInitSema, NiPointer<NiAVObject>(),
-            g_zeroPoint331c458);
+        const NiPointer<NiAVObject> noObject;
+        {
+            BSSpinLockGuard guard(g_audioLock3273958);
+            BSSoundMessage* const message = AcquireMessage(SOUND_MSG::Init, 0, 0, &platformInitSema, noObject, g_zeroPoint331c458);
+            messageQueues[frontQueue]->AddTail(message);
+        }
         platformInitSema.Wait();
     }
     if (GetFlag(kStartFailedBit)) {

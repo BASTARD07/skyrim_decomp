@@ -17,9 +17,11 @@
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 // SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
 // BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
-// BSAudioManager::Initialize, BSAudioInit, BSAudioCallbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, uiAudioHWThread, fMasterVolume, bUseNullImpl, bCacheSounds, SystemName, Callbacks, InitSettings, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSAudioManager::Initialize, BSAudioManager::StartAudioThread, BSAudioManager::AcquireMessage, BSAudioInit, BSAudioCallbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, uiAudioHWThread, fMasterVolume, bUseNullImpl, bCacheSounds, SystemName, Callbacks, InitSettings, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // freeMessages, processedMessages, SoundMessageStack, size, bottomless, top: CRASHLOGGER_PDB(59818@2026.10.24)
-// audioThreadID, SoundMessageStack::Push, BSSoundMessage::BSSoundMessage, BSSoundMessage::Set, QueueMessage, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
+// audioThreadID, SoundMessageStack::Push, BSSoundMessage::BSSoundMessage, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
+// Adapted bodies: BSSoundMessage::BSSoundMessage and AcquireMessage from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103 and :225 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:100 resembles BSSoundMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // SOUND_MSG::Unk15, SOUND_MSG::Unk43, BSAudioManager::Functionccbf80, BSAudioManager::Functionccc6c0: GUESS(low); the two messages are named by number, the two functions by address; the value of message 15 is presumably a flag
 // BSAudioManager::ownerThread, BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -102,18 +104,10 @@ public:
         curveValue.z = 0.0f;
     }
 
-    // Fills a message taken from the pool.
-    void Set(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
-        const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector)
+    BSSoundMessage(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
+        const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector) :
+        message(a_type), id(a_target), iData(a_number), pData(a_payload), spData(a_object), next(nullptr), prev(nullptr)
     {
-        message = a_type;
-        id = a_target;
-        iData = a_number;
-        pData = a_payload;
-        // NOTE: original stores the object without a release of what the pointer held; why it does not assign is not known.
-        new (&spData) NiPointer<NiAVObject>(a_object);
-        next = nullptr;
-        prev = nullptr;
         curveValue.x = a_vector.x;
         curveValue.y = a_vector.y;
         curveValue.z = a_vector.z;
@@ -335,28 +329,29 @@ public:
 
     void FadeSoundccb9a0(std::uint32_t a_soundID, std::uint16_t a_mode, std::uint16_t a_fadeTimeMS, std::uint32_t a_fadeFlags);  // callee at 0xccb9a0
 
-    // Queues a message for the audio thread. Before the manager runs, only Init and Shutdown are accepted.
-    // The image has this body in Initialize and calls it out of line everywhere else, hence the second name below.
-    void QueueMessage(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
-        const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector)
+    // Takes a message from the pool and makes it anew in its place.
+    BSSoundMessage* AcquireMessage(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
+                                   const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector)
     {
-        if ((flags & kFlagRunning) != 0 || a_type == SOUND_MSG::Init || a_type == SOUND_MSG::Shutdown) {
-            BSSpinLockGuard guard(g_audioLock3273958);
-            BSSoundMessage* const entry = NewMessage(nullptr);
-            entry->Set(a_type, a_target, a_number, a_payload, a_object, a_vector);
-            messageQueues[frontQueue]->AddTail(entry);
-        }
+        BSSoundMessage* const entry = NewMessage(nullptr);
+        ::new (entry) BSSoundMessage(a_type, a_target, a_number, a_payload, a_object, a_vector);
+        return entry;
     }
 
-    // The same out of line. This body is not compared. It is here because its callers drop the destructor of the empty pointer they
-    // pass, and the compiler can do that only when it sees that the function leaves the pointer alone.
+    // Queues a message for the audio thread. Before the manager runs, only Init and Shutdown are accepted.
+    // This body is not compared. It is here because its callers drop the destructor of the empty pointer they
+    // pass, and the compiler can do that only when it sees that ComposeMessage leaves the pointer alone.
     // noinline: out-of-line calls to 0xccd1a0 in the pinned image
     __declspec(noinline) void ComposeMessage(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
                                              const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector)
     {
-        QueueMessage(a_type, a_target, a_number, a_payload, a_object, a_vector);
+        if ((flags & kFlagRunning) != 0 || a_type == SOUND_MSG::Init || a_type == SOUND_MSG::Shutdown) {
+            BSSpinLockGuard guard(g_audioLock3273958);
+            messageQueues[frontQueue]->AddTail(AcquireMessage(a_type, a_target, a_number, a_payload, a_object, a_vector));
+        }
     }
 
+    inline void StartAudioThread();  // its body is in the unit that calls it
     void StopAudioThread();  // compared: 0xccafe0
 
     BSSoundMessage* NewMessage(const BSSoundMessage* a_source);  // callee at 0xccfe00

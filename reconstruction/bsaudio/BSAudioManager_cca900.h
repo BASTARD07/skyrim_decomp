@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (BSAudioManager::Initialize; CC0-1.0)
-// The adapted body of Initialize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The adapted body of Initialize and the constructor of BSAudioManagerThread: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24); partial view with the constructor taken in
 // AudioFactories, AudioFactories::QInstance, AudioFactories::GetFactory, Wait: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAudioManagerThread::ThreadProc, unk60, unk61: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -50,7 +50,7 @@ public:
     {}
 
     ~BSAudioManagerThread() override;     // 00, compared: 0xcd2710
-    virtual std::uint32_t ThreadProc();  // 01, runs the message queues
+    std::uint32_t ThreadProc() override;  // 01, runs the message queues
 
     bool StartWithName(std::int32_t a_stackSize, const char* a_name);  // callee at 0xce40a0
     void SetHardwareThread(std::uint32_t a_thread);                     // callee at 0xce4240
