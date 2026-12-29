@@ -5,7 +5,7 @@
 // DescriptionTags148b40, replacement, effect, tagStart, tagEnd: GUESS(low); as in the merged skyrim_shared/magic/Effect_148b40.h
 // ReplaceTagsWithText: SYMBOLS(tesv-2013-map); as in skyrim/magic/ActiveEffect_5bcc20.h; the merged Effect_148b40.h declares the function at 0x148e40 as ExpandTags148e40
 // BSString, Effect: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
-// a_text, a_func, a_tag, a_modifier, a_value: GUESS(low)
+// DescriptionTags148b40::operator(), a_text, a_func, a_tag, a_modifier, a_value: GUESS(low)
 #pragma once
 
 #include "FreeFunction_5bdd80.h"

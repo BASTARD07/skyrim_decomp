@@ -134,7 +134,8 @@ inline bool BSString::Set(const char* a_text, std::uint32_t a_maxLength)
 }
 
 // Appends a text; the block grows when the result does not fit in it. A null text changes nothing.
-// NOTE: original: a text appended to itself is not copied when neither copy below is used, yet the length grows.
+// BUG: original does not handle a string that has to grow when it is appended to itself: Set gives the old block back, and a_text still
+// points into it.
 inline BSString& BSString::operator+=(const char* a_text)
 {
     if (a_text) {
