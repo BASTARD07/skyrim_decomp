@@ -4,8 +4,10 @@
 // Adapted bodies: the TargetEntry, bhkTTNode and handle classes with their constructors, from unmapped/support/TargetEntry_3f6c90.h; TrapTargetEntry::operator new, after ZoneEntry::operator new of skyrim_shared/forms/BGSZoneTargetListener_3f7b30.h.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:16895 resembles TargetEntry::TargetEntry (cited as in the merged TargetEntry_3f6c90.h; not opened; nothing was adapted from it)
 // TrapEntry, ZoneEntry, TrapTargetEntry, TargetEntry, bhkTTNode, BSPointerHandle, BSUntypedPointerHandle, TESObjectREFR: EXE_RTTI STANDIN; base classes as the image's type information gives them
-// GetOrCreateTarget, Find, targets, startTicks, a_target, a_owner, a_flags, a_created, a_key, a_size, a_memory: GUESS(low)
-// Slot01, Slot02, first, second, status, bits, refCount, next, owner, key, unk28, entry: GUESS(low); as in the merged TargetEntry_3f6c90.h where it has them
+// GetOrCreateTarget, Find, targets, a_target, a_owner, a_flags, a_created, a_key, a_size, a_memory: GUESS(low)
+// Slot01, Slot02, first, second, status, bits, next, owner, key, unk28, entry: GUESS(low); as in the merged TargetEntry_3f6c90.h where it has them
+// flags: GUESS(low); after its use at 0x3f6e60. The merged TargetEntry_3f6c90.h calls it refCount, where it is only set to zero
+// WatchStart, WatchStart::ticks, Restart, watchStart: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h; Unlockce43d0: from bscore/Unlockce43d0.h; hkVector4: from bshavok/hkVector4_b06940.h; labelled there
 #pragma once
 
@@ -20,7 +22,8 @@ class TESObjectREFR;
 
 // A number that stands for an object; zero stands for nothing.
 // The handle, bhkTTNode and TargetEntry are declared again because in the merged TargetEntry_3f6c90.h a handle has no
-// starting value and the constructor of TargetEntry has no visible body.
+// starting value and the constructor of TargetEntry has no visible body. That header gives the handle five age bits; the six here
+// are those of the handle in the CrashLogger name of 0x3f7860.
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -45,12 +48,12 @@ public:
     {
         key = a_key;
         owner = a_owner;
-        refCount = 0;
+        flags = 0;
         next = nullptr;
     }
     virtual ~bhkTTNode();  // 00
 
-    std::uint32_t refCount;  // 08
+    std::uint32_t flags;  // 08
     bhkTTNode*    next;      // 10
     void*         owner;     // 18
     Key           key;       // 20
@@ -91,17 +94,25 @@ static_assert(offsetof(TargetEntry, first) == 0x30, "TargetEntry::first offset")
 static_assert(offsetof(TargetEntry, status) == 0x50, "TargetEntry::status offset");
 static_assert(sizeof(TargetEntry) == 0x60, "TargetEntry size");
 
+// The tick of the performance counter at which something began. It begins when it is made and can begin again.
+struct WatchStart
+{
+    WatchStart() { Restart(); }
+
+    void Restart() { ticks = Unlockce43d0::Functionce43d0(); }
+
+    std::int64_t ticks;  // 00
+};
+
 // What a trap remembers about one target.
 class TrapTargetEntry : public TargetEntry
 {
 public:
-    // Remembers the present time.
-    // NOTE: original reads the counter twice and keeps the second value.
+    // guess: watches the target from the moment everything else is set.
     TrapTargetEntry(const BSPointerHandle<TESObjectREFR>& a_target, void* a_owner) :
-        TargetEntry(a_target, a_owner),
-        startTicks(Unlockce43d0::Functionce43d0())
+        TargetEntry(a_target, a_owner)
     {
-        startTicks = Unlockce43d0::Functionce43d0();
+        watchStart.Restart();
     }
     ~TrapTargetEntry() override;  // 00
     void Slot01() override;       // 01
@@ -110,9 +121,9 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, alignof(hkVector4), true); }
     static void  operator delete(void* a_memory);  // callee at 0x3f7810
 
-    std::int64_t startTicks;  // 60
+    WatchStart watchStart;  // 60
 };
-static_assert(offsetof(TrapTargetEntry, startTicks) == 0x60, "TrapTargetEntry::startTicks offset");
+static_assert(offsetof(TrapTargetEntry, watchStart) == 0x60, "TrapTargetEntry::watchStart offset");
 static_assert(sizeof(TrapTargetEntry) == 0x70, "the size the allocation asks for");
 
 // One zone and the list of what is in it. Declared again because the merged BGSZoneTargetListener_3f7b30.h gives the

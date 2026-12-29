@@ -15,13 +15,15 @@ inline bool HasOpenCloseForm(std::uint32_t a_formType)
     case kContainer:
     case kDoor:
         return true;
-    // NOTE: original lists the other three kinds of activator by themselves and leaves them out, although their class has the part too.
+    // guess: the original names the other three kinds of activator to say that they are left out on purpose, although their classes
+    // have the part too. The merged BGSOpenCloseForm::SetOpenState (0x1d9eb0) names the same three.
     case kTalkingActivator:
     case kFlora:
     case kFurniture:
         return false;
+    default:
+        return false;
     }
-    return false;
 }
 
 // The part of an activator, a container or a door that opens and closes, or null for any other form.

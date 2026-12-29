@@ -55,7 +55,7 @@ public:
 };
 static_assert(sizeof(ContentName5a8c60) == 0x28, "ContentName size");
 
-// The piece of content that a name stands for. Function5a9060 and Function5a9220 only pass its address on.
+// The piece of content that a name stands for. Function5a8e00, Function5a9060 and Function5a9220 only pass its address on.
 class Content5a9060;
 
 void           Function588ff0(ContentName5a8c60& a_name, bool a_flag);  // callee at 0x588ff0; looks the content up and passes the flag to it

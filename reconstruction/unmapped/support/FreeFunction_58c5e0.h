@@ -30,7 +30,7 @@ class MarketplaceContent
 public:
     // Describes a piece of user content.
     explicit MarketplaceContent(BSPlatform::BSUserContent& a_content);  // callee at 0x586410
-    virtual ~MarketplaceContent();                                      // 00; declared only
+    virtual ~MarketplaceContent();                                      // 00; declared only, the slots after it are left out
 
     // Takes the memory from the game's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSOpenCloseForm, TESForm, FormType, TESObjectACTI, TESObjectCONT, TESObjectDOOR: from unmapped/support/TESForm_1b72e0.h, labelled there
-// kActivator, kTalkingActivator, kContainer, kDoor, kFlora, kFurniture: GUESS(low); the numbers are the form types of CommonLibSSE-NG, which the included header does not list
+// kActivator, kTalkingActivator, kContainer, kDoor, kFlora, kFurniture: GUESS(low); the names and numbers follow the form types of CommonLibSSE-NG, which the included header does not list
 // GetOpenCloseForm1d93c0, HasOpenCloseForm, a_form, a_formType, type, result: GUESS(low); CrashLogger lists the function under TESBoundAnimObject without a name of its own
 #pragma once
 

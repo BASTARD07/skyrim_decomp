@@ -7,7 +7,7 @@
 // CI hash: 0x14e5590 ?TranslateIPToLineNumber@ScriptFunction@Internal@BSScript@@UEBA_NIAEAI@Z
 #include "ScriptFunction_14e5590.h"
 
-// An instruction past the end of the table gets the last line of the table.
+// An instruction past the end of the table gets the last line of the table, and so does a position at which no instruction starts.
 bool BSScript::Internal::ScriptFunction::TranslateIPToLineNumber(std::uint32_t a_indexPtr, std::uint32_t& a_lineNumberOut) const
 {
     const bool hasLines = lineNumbers && lineNumberCount;

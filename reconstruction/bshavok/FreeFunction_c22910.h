@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through the included shared headers, community declarations, CrashLogger PDB names, run-time type information and sibling sources).
 // Code origin: the paired axis terms follow the merged bshavok/FreeFunction_c22be0.cpp, the marked entry the merged bshavok/FreeFunction_c24370.cpp; the rest is written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the axis terms in AddAngularEntry from BuildAngularPair in the merged bshavok/FreeFunction_c22be0.cpp; the marking of the entry from AddJacobianPair in the merged bshavok/FreeFunction_c24370.cpp
+// Adapted bodies: BuildDrivenPair from BuildAngularPair in the merged bshavok/FreeFunction_c22be0.cpp; the marking of the entry from AddJacobianPair in the merged bshavok/FreeFunction_c24370.cpp
 // JacobianInput, its members, Accumulator_10d9270, weight, rotation, Rotate, hkVector4, quad, g_signBits1864da0: from bshavok/FreeFunction_c22be0.h, labelled there or in the headers it includes
-// AngularDrivec22910, axis, unk10, unk14, unk18, tau, AngularEntryc22910, type, number, angular, unk20, unk24, unk28, unk2C, kEntryType, AddAngularEntry, a_drive, a_input, a_cursor, first, second, opposite, left, right, total, sum, value, rate, firstTerm, secondTerm, entry, written: GUESS(low) STANDIN
+// AngularDrivec22910, axis, unk10, unk14, unk18, tau, AngularEntryc22910, type, number, angular, unk20, unk24, unk28, unk2C, kEntryType, AddAngularEntry, BuildDrivenPair, a_axis, a_tau, a_pair, pair, a_drive, a_input, a_cursor, first, second, opposite, left, right, total, sum, value, rate, firstTerm, secondTerm, entry: GUESS(low) STANDIN
 #pragma once
 
 #include <cfloat>

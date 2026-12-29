@@ -8,14 +8,13 @@
 #include "TrapEntry_3f6e60.h"
 
 // Finds the entry of a target. When there is none, makes one for the owner and puts it in front of the list.
-// NOTE: original joins the flags into the word that the other zone code uses as a count (refCount).
 TargetEntry* TrapEntry::GetOrCreateTarget(const BSPointerHandle<TESObjectREFR>& a_target, void* a_owner, std::uint32_t a_flags, bool& a_created)
 {
     TargetEntry* entry = targets ? targets->Find(a_target) : nullptr;
     a_created = entry == nullptr;
     if (!entry) {
         entry = new TrapTargetEntry(a_target, a_owner);
-        entry->refCount |= a_flags;
+        entry->flags |= a_flags;
         entry->next = targets;
         targets = entry;
     }

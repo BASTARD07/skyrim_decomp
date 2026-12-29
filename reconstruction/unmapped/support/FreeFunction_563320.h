@@ -11,7 +11,8 @@
 // CombatBlackboardOffsets::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the entry of its hash tables
 // CRC32Calculator, CRC32Calculator::SizeOf64: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_key, a_value, a_offset, a_replaced, a_crc, a_data, a_size, a_block, hash, entry, replaced, end, oldBuffer, wantedSize, newSize, object, key, offset, place, kMinBufferSize: GUESS(low)
-// CombatArea, CombatArea::Slot01 to CombatArea::Slot04, CombatArea::Contains, a_location, a_radius: STANDIN GUESS(low); the area an actor is kept in while it fights, whose name CrashLogger gives; its slot 0x05 is the one that the merged unmapped/support/FreeFunction_563540.h calls too
+// CombatArea: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the area an actor is kept in while it fights
+// CombatArea::Slot01 to CombatArea::Slot04, CombatArea::Contains, a_location, a_radius: GUESS(low); slot 0x05 is the one that the merged unmapped/support/FreeFunction_563540.h calls too
 // Function563320, a_controller, a_distance, g_combatBlackboardKey20b9ff0, IsInCombatArea, inside, target: GUESS(low)
 // CombatController, CombatActorLock, BGSWorldLocation: from skyrim/ai/combat/CombatController.h; CombatBlackboardKeyBase, CombatBlackboardKey: from CombatBlackboardKey_17a15a0.h; MemoryManager: from bscore/MemoryManager.h; Function10c240: from unmapped/support/FreeFunction_10c240.h; labelled there
 #pragma once

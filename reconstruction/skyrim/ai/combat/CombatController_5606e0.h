@@ -4,7 +4,7 @@
 // Adapted bodies: CombatActorRef, CombatActorLock and CombatController_5606e0::GetAttackerRef, from the merged skyrim/ai/combat/CombatActorRef.h (MIT); TestBit, as in the merged skyrim_shared/quest/TESQuestTarget_3e2be0.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// CombatController_5606e0, attackerHandle, inactive, handleCount, cachedAttacker: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the CombatController of the merged CombatController.h, see the class
+// CombatController_5606e0, attackerHandle, inactive, handleCount, cachedAttacker, cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the CombatController of the merged CombatController.h, see the class
 // CombatController_5606e0::CanUpdate: GUESS(low); the name that the merged unmapped/support/FreeFunction_560820.h gives this function
 // Character: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the actor again, with the functions that skyrim/ai/Actor.h leaves out
 // Character::IsKnockedDown: GUESS(low); as in the merged skyrim_shared/actors/Actor_6767b0.h

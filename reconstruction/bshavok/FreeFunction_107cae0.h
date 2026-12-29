@@ -8,4 +8,5 @@
 
 #include "FreeFunction_107cb70.h"
 
+// The merged bshavok/FreeFunction_107cbd0.h has an inline copy with the same name for its own function; this is the copy with an address.
 void SetLayerPairCollisionEnabled(bhkCollisionFilter* a_filter, int a_layer, int a_otherLayer, bool a_collide);  // compared: 0x107cae0

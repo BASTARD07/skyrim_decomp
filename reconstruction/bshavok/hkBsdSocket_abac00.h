@@ -44,6 +44,7 @@ extern "C" std::uint32_t inet_addr(const char* a_name);                         
 extern "C" HostEntry*    gethostbyname(const char* a_name);                                                            // callee at 0xeac772
 extern "C" std::int32_t  WSAGetLastError();                                                                            // callee at 0xeac784
 
+// The merged unmapped/support/FreeFunction_abb370.h writes the returned hkBool out as a pointer to it and takes the character without sign.
 hkBool hkIsDigit(std::int32_t a_character);  // callee at 0xabb370
 
 // The merged hkBsdSocket views lack the virtual functions; the shared base view declares them.
