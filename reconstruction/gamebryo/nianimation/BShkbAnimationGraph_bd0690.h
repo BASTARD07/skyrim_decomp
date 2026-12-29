@@ -7,18 +7,8 @@
 // NonNullText, GetEmptyString, GetCharacters, StreamWriter, VariableWriter, GatherSaveData, WriteChangedVariables, FreeQueueItems, WriteName, WriteCount, WriteText, WriteUInt, WritePoint, WriteArray, HasVariables, GetName, CopyTo: GUESS(low)
 // payload, name, value, stream, graph, text, capacity, state, writer, variables, queue, events, waiting, project, saved, event, transform, count08, count28, a_character, a_count, a_data, a_items, a_name, a_out, a_point, a_saveClipInfo, a_stream, a_text, a_value, a_values, a_variables, a_writer, abSaveClipInfo, arWriteTo, i, j: GUESS(low)
 // unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1A, unk1C, unk20, unk22, unk24, unk26, unk27, unk28, unk38, unk3C, unk68, unk90, unk98, unk9C, unk9D, unk000, unk020, unk040, unk060, unk080, unk0A0, unk0C0, unk0E0, unk100, unk120, unk140, unk160, a_unk000, a_unk020, a_unk040, a_unk060, a_unk080, a_unk0A0, a_unk0C0, a_unk0E0, a_unk100, a_unk120, a_unk140, a_unk160: GUESS(low); numbered by offset
-// BShkbAnimationGraph, hkbCharacter: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h, labelled there
-// BShkbHkxDB, ProjectDBData, eventNames, hkbVariableValueSet, variableIndices: from gamebryo/nianimation/ProjectDBData_bd3040.h, labelled there
-// IAnimationStreamWrite, WriteVector, hkQsTransform, hkVector4: from gamebryo/nianimation/IAnimationStreamWrite.h, labelled there
-// BSScrapArray, BSTArray, QSize: from bscore/BSTArray_3c39c0.h, labelled there
-// Dequeue, Functionafdba0, IsEmpty, hkQueue, hkbEvent, hkbEventQueue, id: from bshavok/hkbEventQueue_bd0690.h, labelled there
-// Text, hkStringPtr: from bshavok/hkStringPtr_aa7850.h, labelled there
-// BSTScatterTable: from bscore/BSTHashMap_3dad50.h, labelled there
-// BSFixedString: from bscore/BSFixedString_95fb80.h, labelled there
-// GetThreadHeapc467a0, BlockFree: from bshavok/hkMemoryRouter_c467a0.h, labelled there
-// hkQsTransform: from bshavok/hkQsTransform.h, labelled there
-// hkVector4: from bshavok/hkVector4.h, labelled there
-// Obj17b0710, g_unk326fb48: from unmapped/support/Obj17b0710.h, labelled there
+// BShkbAnimationGraph, hkbCharacter, eventQueue: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h; BShkbHkxDB, ProjectDBData, eventNames, hkbVariableValueSet, variableIndices: from gamebryo/nianimation/ProjectDBData_bd3040.h; IAnimationStreamWrite, WriteVector: from gamebryo/nianimation/IAnimationStreamWrite.h; Obj17b0710, g_unk326fb48: from unmapped/support/Obj17b0710.h; labelled there
+// BSScrapArray, BSTArray, QSize: from bscore/BSTArray_3c39c0.h; Dequeue, Functionafdba0, IsEmpty, hkQueue, hkbEvent, hkbEventQueue, id: from bshavok/hkbEventQueue_bd0690.h; Text, hkStringPtr: from bshavok/hkStringPtr_aa7850.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSFixedString: from bscore/BSFixedString_95fb80.h; GetThreadHeapc467a0: from bshavok/hkMemoryRouter_c467a0.h; BlockFree: from bshavok/hkMemoryAllocator_aaa830.h; hkQsTransform: from bshavok/hkQsTransform.h; hkVector4: from bshavok/hkVector4.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -46,6 +36,7 @@ public:
     // Starts as the empty string.
     NonNullText() : BSFixedString(GetEmptyString()) {}
 
+    // A text that is missing becomes the empty string.
     NonNullText(const char* a_text) : BSFixedString(a_text)
     {
         if (!a_text) {
