@@ -9,7 +9,7 @@
 constexpr std::uint32_t kBipedContext = 0x68;
 constexpr std::uint32_t kHeadContext = 0x53;
 
-// Every queued actor has the actor's permanent magic preloaded, then queues the models of the reference.
+// Not compared here: this body stands inside the compared one. Every queued actor has the actor's permanent magic preloaded, then queues the models of the reference.
 inline void QueuedActor::QueueModels()
 {
     const AutoMemContext context(memContext);
@@ -51,6 +51,7 @@ void QueuedCharacter::QueueModels()
         if (biped) {
             bool initWorn = false;
             Actor* const actor = AsActor(ref.get());
+            // NOTE: original: the actor is not tested here, while QueuedActor::QueueModels tests it.
             if (actor->parentCell && actor->parentCell->HasFlagBit13() && !actor->Get3D2() && actor->UpdateSkyCellSkin()) {
                 initWorn = true;
             }

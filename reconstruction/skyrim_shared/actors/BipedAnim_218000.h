@@ -18,8 +18,8 @@
 // GarbageCollector_64e070, AddAnimations: GUESS(low) STANDIN; as in skyrim_shared/world/GarbageCollector_64e070.h
 // BipedAnim::Function217f70, TaskQueueInterface::Function667b50, Function2887e0, Slot14, g_taskQueue3242650, g_garbageCollector219e5d0, kWeaponFormType, ReferencePtr: GUESS(low); names as in the merged units for these addresses
 // ModelEntry20c650, ReleaseModel20c650, ModelHandle2178d0, HandlePage2178d0, HandleQueue2178d0, kHandlesPerPage, ReleaseHeadPage, Clear, FreePage, items, next, headPage, tailNextPtr, tailPage, freePages, writePtr, readPtr, count, entry, handles, unk68, unk70: GUESS(low); copied from skyrim_shared/actors/BIPOBJECT_2178d0.h
-// The adapted body of the queue loops: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kBipedSlotCount: GUESS(low)
+// The adapted bodies of BipedAnim::RefreshPart and of the queue loops: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// kBipedSlotCount, unk030, unk04, unk0F, unk10, unk108, unk11, unk12, unk13, unk184, unk3C: GUESS(low)
 // parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rangedData, speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESObjectWEAP::Data there
 // kStaff: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -171,7 +171,7 @@ static_assert(offsetof(TESObjectWEAP, animationType) == 0x19D, "TESObjectWEAP::a
 
 struct ModelEntry20c650;
 
-// noexcept: the caller has no cleanup for an exception from this call.
+// noexcept: as in the merged skyrim_shared/actors/BIPOBJECT_2178d0.h, which declares this callee the same way.
 void ReleaseModel20c650(ModelEntry20c650* a_entry) noexcept;  // callee at 0x20c650
 
 // A counted handle of a loaded model; the destructor gives the model back.

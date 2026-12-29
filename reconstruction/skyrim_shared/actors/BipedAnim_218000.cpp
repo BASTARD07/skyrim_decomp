@@ -3,10 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x218000 BipedAnim::RefreshPart
-// Adapted bodies: BipedAnim::RemovePart, the queue loops in BipedAnim_218000.h
+// Adapted bodies: BipedAnim::RemovePart (BipedAnim::RefreshPart here), the queue loops in BipedAnim_218000.h: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401bdf50.cpp:415
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a70000_d_o2.cpp:437
 #include "BipedAnim_218000.h"
+
+// Whether the object of a place is a weapon in the hand: it hangs on a plain node, and it is no staff.
+inline bool IsHeldWeapon(const BIPOBJECT& a_object)
+{
+    return a_object.partClone && a_object.item && a_object.item->formType == kWeaponFormType &&
+           a_object.partClone->m_pkParent && !a_object.partClone->m_pkParent->AsFadeNode() &&
+           static_cast<const TESObjectWEAP*>(a_object.item)->animationType != kStaff;
+}
 
 // Takes the scene objects of one place off the body and, when asked, empties the place for a new part.
 void BipedAnim::RefreshPart(BIPOBJECT* a_object, bool a_rebuild, std::int32_t a_part)
@@ -17,14 +25,12 @@ void BipedAnim::RefreshPart(BIPOBJECT* a_object, bool a_rebuild, std::int32_t a_
         ReferencePtr actor(actorRef);
         RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(a_object->partClone);
 
-        // The part is read and tested again here: calls stand between this test and the first one.
-        if (a_object->partClone && a_object->item && a_object->item->formType == kWeaponFormType &&
-            a_object->partClone->m_pkParent && !a_object->partClone->m_pkParent->AsFadeNode() &&
-            static_cast<TESObjectWEAP*>(a_object->item)->animationType != kStaff) {
-            NiNode*     parent = a_object->partClone->m_pkParent;
+        if (IsHeldWeapon(*a_object)) {
+            NiNode*              parent = a_object->partClone->m_pkParent;
             const BSFixedString& boneName = Function2887e0(static_cast<TESObjectWEAP*>(a_object->item)->animationType);
             NiAVObject*          bone = NiAVObject::GetBoneFromName(root, boneName, true);
 
+            // NOTE: original: this loop tests its node, which the weapon test has seen already; the sibling body does too.
             for (std::uint32_t i = 0; parent && i < parent->m_kChildren.m_usSize; ++i) {
                 NiAVObject* child = parent->m_kChildren.m_pBase[i];
                 if (child) {
@@ -84,7 +90,8 @@ void BipedAnim::RefreshPart(BIPOBJECT* a_object, bool a_rebuild, std::int32_t a_
     if (a_rebuild) {
         a_object->item = nullptr;
         a_object->addon = nullptr;
-        // NOTE: original: the 32-bit argument is widened with its sign into the pointer; the reason is not known.
+        // NOTE: original: the function takes a 32-bit number here and widens it with its sign into the pointer; the reason is not known. The callers
+        // that merged units have pass zero.
         a_object->part = reinterpret_cast<TESModel*>(static_cast<std::intptr_t>(a_part));
         if (a_object->handles.count != 0) {
             a_object->handles.Clear();

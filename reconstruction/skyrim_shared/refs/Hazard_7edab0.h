@@ -271,6 +271,7 @@ public:
     void Function2eedb0(const NiMatrix3& a_rotation);  // callee at 0x2eedb0
     void Function7edef0();                             // callee at 0x7edef0
 
+    static Hazard* Create(const HazardSpawnData& a_data);
     static Hazard* Spawn(const HazardSpawnData& a_data);  // compared: 0x7edab0
 
     ModelHandle             hazardDBHandle;             // A0

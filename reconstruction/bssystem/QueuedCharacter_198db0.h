@@ -1,16 +1,16 @@
 // Source exposure: mixed (community headers; sibling and merged headers of this reconstruction; CrashLogger PDB names; run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// QueuedCharacter, QueuedActor, QueuedReference, QueuedFile, QueuedHead: EXE_RTTI
+// QueuedCharacter, QueuedActor, QueuedReference, QueuedFile, QueuedHead, BSTask, IOTask: EXE_RTTI
 // BSPointerHandle, BSTSmartPointer, BIPOBJECT, BipedAnim, root, objects, bufferedObjects: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, objectReference, angle, location, parentCell, loadedData, extraList, refScale, modelState, TESObjectCELL, Actor, actorState1, actorState2, boolBits, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, middleLow, middleHigh, high, currentPackage, cachedValues, numberItemsActivate, objects, genericLocations, acquireObject, savedAcquireObject, essentialDownTimer, deathTime, trackedDamage, equippedForms, equippedObjects, followTarget, target, lowProcessFlags, processLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RACE_DATA, TESRace, TESRace::data, TESDescription, fileOffset, descriptionText, BGSBipedObjectForm, bipedObjectSlots, armorType, GetHandle, GetFaceNodeSkinned, Get3D2, GetBiped2, SetBiped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RACE_DATA::flags, QueuedFile::parent: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueueModels, UpdateSkyCellSkin, PreloadPermanentMagic, hRef, spCloned3D, UsesFaceGenHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as merged units name them
-// BeginProcessing: CRASHLOGGER_PDB(59818@2026.10.24)
+// BeginProcessing, BSTask::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // Clear3DUpdateFlags: GUESS(low); the name a merged unit gives this address
-// BipedAnim::refCount, actorRefBits, unk2774, Actor::actorValueOwner, unk2D0, unk2D8, queuedHead, unk2E8, handle, unk40, unk48, refCount, unk0C, taskData, memContext, unk28, unk30: GUESS(low)
+// BipedAnim::refCount, actorRefBits, unk2774, Actor::actorValueOwner, unk2D0, unk2D8, queuedHead, unk2E8, handle, unk40, unk48, unk0C, taskData, memContext, unk28, unk30: GUESS(low)
 // unk00, unk38, unk90, unk94, unk98, unkA0, unkC0, unkD0, unkEC, unk048, unk04C, unk05C, unk09C, unk0B8, unk100, unk118, unk130, unk134, unk098, unk2C4: GUESS(low)
 // Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12: GUESS(low)
 // Unk3B, Unk3C, Unk3D, Unk3E, Unk3F, Unk40, Unk41, Unk42, Unk43, Unk44, Unk45, Unk46, Unk47, Unk48, Unk49, Unk4A, Unk4B, Unk4C, Unk4D, Unk4E, Unk4F, Unk50, Unk51, Unk52, Unk53, Unk54, Unk55, Unk56, Unk57, Unk58, Unk59, Unk5A, Unk5B, Unk5C, Unk5D, Unk5E, Unk5F, Unk60, Unk62, Unk63, Unk64, Unk65, Unk66, Unk67, Unk68, Unk69, Unk6A, Unk6B, Unk6C, Unk6D, Unk6E, Unk6F, Unk71, Unk72, Unk73, Unk74, Unk75, Unk76, Unk77, Unk78, Unk79, Unk7A, Unk7B, Unk7C, Unk7D, Unk7E, Unk80: GUESS(low)
@@ -25,6 +25,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:126 resembles QueuedFile::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // item, addon, part, skinTexture, partClone, weaponManager, preDestroyed, updateTargetTimer, criticalStage, skillBoosts, RACE_DATA::height, RACE_DATA::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RACE_DATA::unk0E, TESObjectREFR::unk90, unk9C, unkF4, BIPOBJECT::unk28, unk68: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_0_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:84 resembles BSTSmartPointer::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -34,25 +35,13 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/actors/TESNPC_675e50.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
 
 class AIProcess;
 class Actor;
 class BipedAnim;
 class NiNode;
 class TESObjectREFR;
-
-// A handle of a reference is copied as a class, not as a plain word: the queued head gets its handle through a copy in memory. The
-// template of the included header has no copy constructor, and many merged units depend on that.
-template <>
-class BSPointerHandle<TESObjectREFR>
-{
-public:
-    BSPointerHandle() = default;
-    BSPointerHandle(const BSPointerHandle& a_rhs) : handle(a_rhs.handle) {}
-
-    std::uint32_t handle;  // 00
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -96,8 +85,14 @@ public:
     // Takes over what another pointer holds.
     BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
     {
-        if (_ptr != a_rhs._ptr) {
-            *this = a_rhs._ptr;
+        T* const next = a_rhs._ptr;
+        T* const old = _ptr;
+        if (old != next) {
+            if (next) {
+                next->IncRef();
+            }
+            _ptr = next;
+            Release(old);
         }
         return *this;
     }
@@ -383,19 +378,15 @@ public:
 };
 static_assert(offsetof(TESRace, data) + offsetof(RACE_DATA, flags) == 0x108, "RACE_DATA::flags offset");
 
-// A queued file load. The merged header of its constructor takes the priority as a byte; this caller passes a whole word.
-class QueuedFile
+// A piece of work for a task thread.
+class BSTask
 {
 public:
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfc7900
-    virtual ~QueuedFile();                                       // 00
-
-    void BeginProcessing();  // callee at 0xfc7a60
+    virtual ~BSTask();     // 00
+    virtual void Unk01();  // 01
+    virtual void Unk02();  // 02
+    virtual void Unk03();  // 03
+    virtual void Unk04();  // 04
 
     // Takes one reference.
     void IncRef()
@@ -410,9 +401,41 @@ public:
         return static_cast<std::uint32_t>(_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)));
     }
 
-    std::uint32_t refCount;    // 08
-    std::uint32_t unk0C;       // 0C
-    std::int64_t  taskData;    // 10
+    std::uint32_t refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+    std::int64_t  taskData;  // 10
+};
+static_assert(sizeof(BSTask) == 0x18, "BSTask size");
+
+// A task that reads files.
+class IOTask : public BSTask
+{
+public:
+    ~IOTask() override;    // 00
+    virtual void Unk05();  // 05
+    virtual void Unk06();  // 06
+    virtual void Unk07();  // 07
+    virtual void Unk08();  // 08
+};
+static_assert(sizeof(IOTask) == 0x18, "IOTask size");
+
+// A queued file load; other tasks can wait for it.
+class QueuedFile : public IOTask
+{
+public:
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfc7900
+    ~QueuedFile() override;                                     // 00
+    virtual void Unk09();                                       // 09
+    virtual void Unk0A();                                       // 0A
+    virtual void Unk0B();                                       // 0B
+
+    void BeginProcessing();  // callee at 0xfc7a60
+
     std::uint32_t memContext;  // 18
     void*         parent;      // 20
     std::uint64_t unk28;       // 28
@@ -440,17 +463,6 @@ static_assert(sizeof(QueuedHead) == 0x50, "QueuedHead size");
 class QueuedReference : public QueuedFile
 {
 public:
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void Unk0A();  // 0A
-    virtual void Unk0B();  // 0B
     virtual void Unk0C();  // 0C
     virtual void Unk0D();  // 0D
     virtual void Unk0E();  // 0E

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7edab0 Hazard::Spawn
-// Adapted bodies: Hazard::Spawn, Hazard::Hazard
+// Adapted bodies: Hazard::Spawn, Hazard::Hazard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_b_f2.cpp:89
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_b_f4.cpp:156
 #include "Hazard_7edab0.h"
@@ -21,6 +21,12 @@ inline Hazard::Hazard(BGSHazard* a_hazard, TESObjectCELL* a_cell, const NiPoint3
         a_cell->AttachReference(this, false);
     }
     lifetime = a_hazard->data.lifetime;
+}
+
+// Makes the hazard that the data describe, or nothing when they name no base form.
+inline Hazard* Hazard::Create(const HazardSpawnData& a_data)
+{
+    return a_data.hazard ? new Hazard(a_data.hazard, a_data.cell, a_data.location, a_data.actorCause) : nullptr;
 }
 
 // Whether a hazard already placed keeps this one from being made.
@@ -62,7 +68,7 @@ Hazard* Hazard::Spawn(const HazardSpawnData& a_data)
         }
         if (canSpawn && !IsBlockedByHazard(a_data)) {
             g_hazardManager3230a28->CheckHazardLimit(a_data);
-            result = a_data.hazard ? new Hazard(a_data.hazard, a_data.cell, a_data.location, a_data.actorCause) : nullptr;
+            result = Create(a_data);
             if (result) {
                 if (a_data.hazard->GetData()->IsFlagSet(BGSHazardData::kAlignToNormalBit)) {
                     const NiPoint3& normal = a_data.impactNormal;
