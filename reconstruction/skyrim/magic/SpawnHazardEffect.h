@@ -1,5 +1,5 @@
 // Source exposure: mixed (fo4 sibling; f3 sibling resemblance; the pinned image listing; community declarations).
-// Adapted bodies: none; the handle, smart-pointer and counted-reference declarations come from the included skyrim_shared/refs/BSPointerHandleLookup.h, labelled there. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: SpawnHazardEffect::HandleQueuedStart, from fo4-private@1b765c70 src/Game/Magic/SpawnHazardEffect.cpp:52 (author-permission), adapted to target observations. The handle, smart-pointer and counted-reference declarations come from the included skyrim_shared/refs/BSPointerHandleLookup.h, labelled there. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Origin: independently decoded target, anonymous sibling hint, and public declarations.
