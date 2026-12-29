@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh.json
 // 0xcf4ee0 GFxMovieRoot::GFxValueToASValue
 // CI hash: 0xcf4ee0 ?GFxValueToASValue@GFxMovieRoot@@QEAAXAEBVGFxValue@@PEAVGASValue@@@Z
+// kInvalidCharacter, kTruncate, FirstByte, IsLocalText: GUESS(low)
 // Adapted bodies: none
 #include "GFxMovieRoot_cf4ee0.h"
 
