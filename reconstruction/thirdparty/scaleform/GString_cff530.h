@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GString, DataDesc, Release, capacity, refCount, data, get_desc, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, DecRef, Clear: GUESS(low)
+// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, DecRef, Clear, UserCount, number, bits, before: GUESS(low)
 // g_emptyStringData, GetByteIndex: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp:1301 resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_3_f4.cpp:700 resembles DataDesc::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -24,12 +24,21 @@ public:
         // The top bit of the capacity says that every character is one byte long.
         bool HasOneByteCharacters() const { return static_cast<std::int64_t>(capacity) < 0; }
 
-        // Gives one reference back and returns how many are left.
-        long DecRef()
+        // A count, and the same count as the interlocked operations take it. guess: the library has one atomic helper for every
+        // four-byte type, which hands the bits of the value over as a long.
+        union UserCount
         {
+            std::int32_t number;
+            long         bits;
+        };
+
+        // Gives one reference back and returns how many are left.
+        std::int32_t DecRef()
+        {
+            UserCount before;
             // Strings are shared between threads, so the count changes with a locked instruction.
-            const long old = _InterlockedExchangeAdd(&refCount, -1);
-            return old - 1;
+            before.bits = _InterlockedExchangeAdd(&refCount, -1);
+            return before.number - 1;
         }
 
         void Release()
