@@ -7,10 +7,10 @@
 // Adapted bodies: none.
 #include "ProcessLists_780240.h"
 
-// The handle of the one an actor talks to or about.
+// The one an actor talks to or about, as the handle of an actor.
 static inline ActorHandle DialogueTargetOf(const Actor* a_actor)
 {
-    return a_actor->dialogueItemTarget;
+    return ActorHandle(a_actor->dialogueItemTarget.handle);
 }
 
 // Whether a handle names a reference.
@@ -24,7 +24,7 @@ static inline bool IsHandleOf(const ObjectRefHandle& a_handle, const TESObjectRE
 static inline void ForgetDialogueTarget(Actor* a_actor, AIProcess* a_process, const TESObjectREFR* a_ref)
 {
     if (ActorRefPtr(DialogueTargetOf(a_actor)).get() == a_ref) {
-        a_actor->dialogueItemTarget = ActorHandle();
+        a_actor->dialogueItemTarget = ObjectRefHandle();
         if (a_process) {
             a_process->SetGreetingPlayer(false);
             a_process->ClearMovementStopped_140651490();
@@ -51,7 +51,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
     if (actor) {
         actorHandle = actor->Function687400();
         if (ActorRefPtr(DialogueTargetOf(g_player3230778)).get() == a_ref) {
-            g_player3230778->dialogueItemTarget = ActorHandle();
+            g_player3230778->dialogueItemTarget = ObjectRefHandle();
         }
     }
     ObjectRefHandle refHandle(actorHandle.handle);

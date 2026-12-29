@@ -1262,7 +1262,7 @@ public:
     std::uint32_t   boolBits;             // 0E8
     std::uint32_t   unk0EC[3];            // 0EC
     AIProcess*      currentProcess;       // 0F8
-    ActorHandle     dialogueItemTarget;   // 100
+    ObjectRefHandle dialogueItemTarget;   // 100
     ActorHandle     currentCombatTarget;  // 104
     std::uint32_t   unk108[22];           // 108
     CombatController* combatController;   // 160
