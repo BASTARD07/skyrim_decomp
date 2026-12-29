@@ -79,12 +79,12 @@ namespace Movement
 constexpr std::uint16_t kLastVersionWithoutTurning = 27;
 
 // Reads the speeds of the current subrecord. An old file has no turning speed for a moving runner; the speed at which a
-// runner turns stands in for it. This step is shared: the function at 0x3e3da0 calls it as well, and it accepts that
-// there is no file.
+// runner turns stands in for it. This step is shared: the function at 0x3e3da0 calls it as well.
 // inline: the compared BGSMovementType::Load contains it; the separate copy, at 0x393780, is compared in a unit of its
 // own in unmapped/support, with the same test of the file.
 inline void ReadMaxSpeeds(TESFile* a_file, Movement::MaxSpeeds* a_speeds)
 {
+    // NOTE: original accepts here that there is no file, for every caller. The loader of a movement type always has one.
     if (a_file) {
         if (a_file->formVersion <= kLastVersionWithoutTurning) {
             a_file->ReadFloats(&a_speeds->speeds[0][0], Movement::SPEED_DIRECTIONS::kTotal * Movement::MaxSpeeds::kTotal);
