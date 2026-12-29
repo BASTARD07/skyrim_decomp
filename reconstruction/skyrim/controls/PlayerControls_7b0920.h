@@ -4,9 +4,9 @@
 // SixaxisEvent: STANDIN EXE_RTTI; the members are those of the merged bsinput/SixaxisEvent_7b1380.h
 // SixaxisEvent::SixaxisEvent, SixaxisEvent::orientation: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementHandler, LookHandler, SprintHandler, ReadyWeaponHandler, AutoMoveHandler, ToggleRunHandler, ActivateHandler, JumpHandler, ShoutHandler, RunHandler, SneakHandler, TogglePOVHandler: STANDIN EXE_RTTI
-// ActivateHandler::heldButtonActionSuccess, ActivateHandler::disabled, TogglePOVHandler::pressRegistered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActivateHandler::unk18, ActivateHandler::unk19, ActivateHandler::heldButtonActionSuccess, ActivateHandler::disabled, TogglePOVHandler::pressRegistered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LookHandler::kNoTarget, LookHandler::lookTarget: GUESS(low); as in the merged PlayerControls_7adfc0.h
-// unk10, unk11, unk18, unk19, unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74, unkA8, unkB4: GUESS(low)
+// LookHandler::unk*, ShoutHandler::unk*, unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // PlayerInputHandler, HeldStateHandler, AttackBlockHandler, CanProcess, a_event, IDEvent, InputEvent: from skyrim/controls/AttackBlockHandler_7b42a0.h, labelled there
 // NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there

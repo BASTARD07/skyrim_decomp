@@ -10,8 +10,9 @@
 // a_sink, a_event, a_collection, a_fileName, a_unk, a_text, instance, g_object3230530, g_object219e5e8, g_object32303b8, g_object31e0d80, g_object33016a0, g_object3230a40, g_object3230a30, g_object31a42f8, g_object31e7768, g_object3203538, g_object3203540, g_object31eca70, g_renderer3331f40, g_flag20b64a0, g_text20b5b60: GUESS(low)
 // SaveCollection: GUESS(low); as in the merged bsscript/ConsoleFunctions_372510.cpp
 // CoUninitialize: OBSERVED; a function of the Windows COM library
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there; BSString: from bscore/BSString_10d710.h, labelled there; BSTSmallArray, BSTArrayHeapAllocator, BSTArrayBase, _data, Free, _size, BSTArray, Clear: from bscore/BSTArray_ce0980.h, labelled there; BSTSingletonSDM, GetSingleton, KillSDM: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h, labelled there
-// SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey: from bsmain/INIPrefSettingCollection_cede70.h, labelled there; NiPointer, NiNode, g_menuSceneGraph, g_menu3DSceneGraph, g_particleSystemManager, g_treeLODNode, g_waterLODNode: from bsmain/Main_655a10.h, labelled there; NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there; SetParent: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// AutoMemContext, BSString, BSTSmallArray, BSTArrayHeapAllocator, BSTArrayBase, _data, Free, _size, BSTArray, Clear: from bscore/AutoMemContext.h, bscore/BSString_10d710.h and bscore/BSTArray_ce0980.h, labelled there
+// BSTSingletonSDM, GetSingleton, KillSDM, SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h and bsmain/INIPrefSettingCollection_cede70.h, labelled there
+// NiPointer, NiNode, g_menuSceneGraph, g_menu3DSceneGraph, g_particleSystemManager, g_treeLODNode, g_waterLODNode, NiRefObject, SetParent: from bsmain/Main_655a10.h, gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiNode_ee1330.h, labelled there
 // Adapted bodies: SaveCollection, from the merged bsscript/ConsoleFunctions_372510.cpp
 #pragma once
 
