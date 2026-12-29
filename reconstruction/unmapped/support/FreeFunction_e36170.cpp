@@ -12,7 +12,7 @@
 void Functione36170(void*, StyledParagraphse36170* a_paragraphs, const StyleTokense35bf0* a_tokens)
 {
     std::uint32_t index = 0;
-    // NOTE: original reads the first token before it looks at the count, as in the merged FreeFunction_e35bf0.cpp.
+    // NOTE: original reads the first token before it looks at the count, as the merged handler of the bold flag does.
     if (a_tokens->data[0].kind == kSkippedLeadingToken) {
         ++index;
         if (a_tokens->count < 2) {
