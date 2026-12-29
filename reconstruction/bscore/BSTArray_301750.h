@@ -179,7 +179,7 @@ public:
             return *this;
         }
 
-        bool operator!=(iterator aRhs) const { return pPtr != aRhs.pPtr; }
+        bool operator!=(const iterator& aRhs) const { return pPtr != aRhs.pPtr; }
 
         T* pPtr;  // 00
     };
@@ -219,7 +219,7 @@ public:
         }
     }
 
-    // Destroys all elements, for those that have something of their own to release; the storage goes too when that is asked for.
+    // Destroys all elements; the storage goes too when that is asked for.
     void Clear(bool a_freeMemory)
     {
         if (this->data()) {

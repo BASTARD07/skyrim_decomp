@@ -16,6 +16,7 @@
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
 // RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE: GUESS(low); the names merged units give these callees, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
 // ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
+// AttachTechniqueInput::SetAttachedArt, reference: GUESS(low); the merged unmapped/support/ObjectHolder1f8bc0.h has the function as ObjectHolder1f8bc0::SetObject, a member of a class that stands in for this one
 // unk1C, unk3C, unkD8: GUESS(low); neutral names
 #pragma once
 
@@ -44,6 +45,14 @@ namespace BSAttachTechniques
     {
         virtual ~AttachTechniqueInput();  // 00
         virtual void Clear();             // 01
+
+        // Makes an object the attached one.
+        // inline: its caller contains it; the separate copy, at 0x1f8bc0, is compared in its own unit.
+        void SetAttachedArt(NiAVObject* a_object)  // callee at 0x1f8bc0
+        {
+            NiPointer<NiAVObject> reference(a_object);
+            attachedArt = reference;
+        }
 
         NiPointer<NiNode>     current3DRoot;  // 08
         NiPointer<NiAVObject> attachedArt;    // 10

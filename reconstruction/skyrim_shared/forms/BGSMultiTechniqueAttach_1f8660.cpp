@@ -12,14 +12,14 @@ bool BGSMultiTechniqueAttach::DetachPolicy::ActionPolicySlot01(AttachedObjectArr
 {
     NiNode* const     root = a_input.attachedArt->AsNode();
     NiPointer<NiNode> rootReference(root);
-    for (AttachedObjectArray::iterator item = a_objects->begin(); item.pPtr != a_objects->end().pPtr; ++item) {
+    for (AttachedObjectArray::iterator item = a_objects->begin(); item != a_objects->end(); ++item) {
         NiPointer<NiAVObject> object(*item);
-        ReplaceAttachedArt(a_input, object.get());
+        a_input.SetAttachedArt(object.get());
         BGSAttachTechniquesUtil::DetachTechniquesFunctor detach;
         BGSAttachTechniquesUtil::ProcessTechniques(a_input, detach);
         root->AttachChild(object.get(), true);
     }
-    SetAttachedArt(a_input, root);
+    a_input.SetAttachedArt(root);
 
     const NiNode* const node = a_input.attachedArt->AsNode();
     const bool          allBack = node->children._size == a_objects->size();
