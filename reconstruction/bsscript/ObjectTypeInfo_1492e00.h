@@ -31,7 +31,11 @@
 // a_type, a_rhs, a_vm, a_idx, a_nameOut, a_typeOut, a_frame, a_stack, a_logger, a_arg4, a_indexPtr, a_lineNumberOut, a_callable, a_name, a_handle, a_typeID, a_srcData, a_strOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_object, a_value, a_storage, a_saveLoad, a_unk, a_out, a_index, a_requireLinkedValid, a_stateName, a_policy, a_propertiesToInit, a_header, a_variableCount, a_memory, a_count, a_elementType, a_size, a_array, a_str, a_severity, a_buffer, a_attached: GUESS(low); parameters
 // ObjectTypeInfo::InitialValueInfo, ObjectTypeInfo::PropertyInfo, ObjectTypeInfo::GlobalFuncInfo, ObjectTypeInfo::MemberFuncInfo, ObjectTypeInfo::NamedStateInfo, InitialValueInfo::variableIndex, InitialValueInfo::initialValue, PropertyInfo::name, PropertyInfo::info, GlobalFuncInfo::func, MemberFuncInfo::func, NamedStateInfo::name, ObjectTypeInfo::GetInitialValueIter, ObjectTypeInfo::GetPropertyIter, ObjectTypeInfo::GetGlobalFuncIter, ObjectTypeInfo::GetMemberFuncIter, ObjectTypeInfo::GetNamedStateIter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NamedStateInfo::data, ObjectTypeInfo::FindNamedState: GUESS(low)
+// NamedStateInfo::data, ObjectTypeInfo::FindNamedState, ObjectTypeInfo::FindGlobalFunction: GUESS(low)
+// ObjectTypeInfo::FindUnlinkedFunction, next, func, a_static, a_state: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the file named in bsscript/ObjectTypeInfo_1495210.cpp; its third parameter a_name is labelled above, with the other parameters
+// UnlinkedFunctionNode: GUESS(low); the sibling calls it FuncNode
+// Object::operator new, Object::operator delete: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there by its heap macro
+// Array::operator delete: GUESS(low); written like that of Object
 #pragma once
 
 #include "bsscript/ErrorLogger_149a140.h"
@@ -335,6 +339,16 @@ namespace BSScript
 
         ~ObjectTypeInfo();  // callee at 0x1491e00
 
+        // A function of a class that is not linked yet. Guess: data points to a list of these until the class is linked.
+        struct UnlinkedFunctionNode
+        {
+            UnlinkedFunctionNode* next;  // 00
+            IFunction* func;             // 08
+        };
+
+        // The first function of that name in the list: a static one when that is asked for, otherwise one of the given state; null when there is none.
+        IFunction* FindUnlinkedFunction(bool a_static, const BSFixedString& a_state, const BSFixedString& a_name) const;  // compared: 0x1495210
+
         bool GetVariableName(BSFixedString& a_out, std::uint32_t a_index) const;  // compared: 0x1492e00
 
         // The tables of a linked class stand one after the other behind one pointer.
@@ -345,6 +359,9 @@ namespace BSScript
         const GlobalFuncInfo* GetGlobalFuncIter() const { return reinterpret_cast<const GlobalFuncInfo*>(GetPropertyIter() + propertyCount); }
         const MemberFuncInfo* GetMemberFuncIter() const { return reinterpret_cast<const MemberFuncInfo*>(GetGlobalFuncIter() + staticFunctionCount); }
         const NamedStateInfo* GetNamedStateIter() const { return reinterpret_cast<const NamedStateInfo*>(GetMemberFuncIter() + emptyStateMemberFunctionCount); }
+
+        // The static function of that name in a linked class, null when there is none.
+        const GlobalFuncInfo* FindGlobalFunction(const char* a_name) const;  // callee at 0x14967d0
 
         // The named state of that name, null when the class has none.
         const NamedStateInfo* FindNamedState(const char* a_name) const;  // compared: 0x14966d0
@@ -367,7 +384,7 @@ namespace BSScript
             }
             return count;
         }
-        bool GetFunction(const BSFixedString& a_name, BSTSmartPointer<IFunction>& a_out, bool a_requireLinkedValid) const;  // callee at 0x1492470
+        bool GetFunction(const BSFixedString& a_name, BSTSmartPointer<IFunction>& a_out, bool a_requireLinkedValid) const;  // compared: 0x1492470
         bool GetMemberFunction(const BSFixedString& a_stateName, const BSFixedString& a_name, BSTSmartPointer<IFunction>& a_out, bool a_requireLinkedValid) const;  // callee at 0x14928d0
 
         bool IsLinkedValid() const { return linkedValid == kLinkedValid; }

@@ -1,5 +1,7 @@
 // Source exposure: mixed (community names and sibling declarations, through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; Resize follows the accepted function of the same kind in bscore/BSTArray_79b410.cpp.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/serialize/copier/hkobjectcopier.cpp:350 resembles Construct (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/serialize/copier/hkobjectcopier.cpp:384 resembles Construct (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Construct, Resize, a_elements, a_count, a_array, a_size, elements, result, count: GUESS(low)
@@ -9,6 +11,11 @@
 // CI hash: 0x11eb1f0 ?Load@?$StoredObjectArrayLoader_79b0c0@VStoredObject11eb040@@UScrapStorage_79b410@@@@SA_NPEAVLoadStream@@AEAV?$BSTArray_79b410@V?$BSTSmartPointer@VStoredObject11eb040@@@@UScrapStorage_79b410@@@@@Z
 // Adapted bodies: none
 #include "StoredObjectArrayLoader_79b0c0.h"
+
+// The loaders of single objects are compiled in unmapped/support/StoredObjectLoader_79adb0.cpp; here they are only called.
+// noinline: the image calls both loaders out of line, at 0x79adb0 from 0x79b0c0 and at 0x11eb040 from 0x11eb1f0.
+extern template struct StoredObjectLoader_79adb0<StoredObject79adb0>;
+extern template struct StoredObjectLoader_79adb0<StoredObject11eb040>;
 
 namespace
 {

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3eb6ac08a74cc55fddbc98bfd441561f7f63a28c3a686cf5f9688653486750f2",
+        "object_sha256": "eec42a1bfb7f0abb949fdd039c299c601084c669425cba243b8980069ee0b455",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSString_10d710.h",
@@ -43,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "519b06de97a86da6b00f3fc40adc9e091ad5a8c9",
+    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "e102140d7271013701e2b0b1bac6977eb11accdb",
+    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52217644620,
+    "run_id": 52509653970,
     "rva": "0x11e4b0",
     "schema": 2,
-    "source_sha256": "c5718e54dc2af6e9b06773dc1db7ecaddacd477e64afe329ce050f70f963282d",
+    "source_sha256": "92114a65c7f8fc13f3fb1e83a658ab9e079cda6da742e8a6438f91eabd6909f6",
     "status": "pass",
     "symbols": [
       "??0CreationRecord@@QEAA@AEBV0@@Z"
@@ -86,9 +86,17 @@
     "unit": "reconstruction/skyrim/interface/CreationRecord_11e4b0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-opus-5-6 and muse-ember-1.1",
   "function_id": "sse-steam-1-7-104-0x11e4b0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "redwatchwanderer"
+    },
+    {
+      "handle": "david581"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -99,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "79c9a7741ab63f914eb019471a296093274a0f55c4e9e5636d11c5c6e24a9568",
           "code_sections": 10,
-          "object_sha256": "3eb6ac08a74cc55fddbc98bfd441561f7f63a28c3a686cf5f9688653486750f2"
+          "object_sha256": "eec42a1bfb7f0abb949fdd039c299c601084c669425cba243b8980069ee0b455"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -215,7 +223,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/CreationRecord_11e4b0.cpp",
-          "source_revision": "c5718e54dc2af6e9b06773dc1db7ecaddacd477e64afe329ce050f70f963282d"
+          "source_revision": "92114a65c7f8fc13f3fb1e83a658ab9e079cda6da742e8a6438f91eabd6909f6"
         },
         "symbol_map_sha256": "d18e7e1792666a1a0a9bee367750e9f0bf6d53d00b009e284c7c4aeefab6acc6",
         "target": {
@@ -228,7 +236,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/CreationRecord_11e4b0.cpp",
-    "digest": "c5718e54dc2af6e9b06773dc1db7ecaddacd477e64afe329ce050f70f963282d",
+    "digest": "92114a65c7f8fc13f3fb1e83a658ab9e079cda6da742e8a6438f91eabd6909f6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSString_10d710.h",
@@ -242,7 +250,7 @@
       "reconstruction/unmapped/support/FreeFunction_ce7ac0.h"
     ]
   },
-  "submitter": "david581",
+  "submitter": "redwatchwanderer",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/d18e7e1792666a1a0a9bee367750e9f0bf6d53d00b009e284c7c4aeefab6acc6.json",
     "sha256": "d18e7e1792666a1a0a9bee367750e9f0bf6d53d00b009e284c7c4aeefab6acc6"

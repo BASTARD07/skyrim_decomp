@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3a760b075dad1d7af7f62185b08779da31b8c5b36df7a538b6df6761b4fd234f",
+        "object_sha256": "61d4fcbcdd880a13803a833776aef913b912d97d91636d8b7befaded95f33d9e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -37,13 +37,14 @@
           "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.cpp",
           "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.h",
           "reconstruction/skyrim_shared/forms/TESBoundObject_2ffd70.h",
-          "reconstruction/skyrim_shared/forms/TESForm_180a90.h"
+          "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "05c98693051e0d345505e65dda2ba9a146341172",
+    "base_sha": "0e786a2de452d63ba10f6577d096314545fa59a4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8d78137af294e21bbaacb890226f619fb012b480",
+    "head_sha": "940cef556a946336aaaece1f0ffbe6e04643def1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52234984321,
+    "run_id": 52560484419,
     "rva": "0x93f990",
     "schema": 2,
-    "source_sha256": "435500b45512641aef6572d1535d4a3ac123ad8a0e3759c112a8c9cb45d68336",
+    "source_sha256": "b3e5b2368fa2636f5849b8c171c28e3444272c0840a8c71600deed8e6465199c",
     "status": "pass",
     "symbols": [
       "?DoRequestHandles@NewInventoryMenuItemLoadTask@@UEAAXXZ"
@@ -106,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "384d886fe2b56fa231e91ce5c25e558308b820b609ed11d6b7a6bc04b7c52dc7",
           "code_sections": 7,
-          "object_sha256": "3a760b075dad1d7af7f62185b08779da31b8c5b36df7a538b6df6761b4fd234f"
+          "object_sha256": "61d4fcbcdd880a13803a833776aef913b912d97d91636d8b7befaded95f33d9e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.cpp",
-          "source_revision": "435500b45512641aef6572d1535d4a3ac123ad8a0e3759c112a8c9cb45d68336"
+          "source_revision": "b3e5b2368fa2636f5849b8c171c28e3444272c0840a8c71600deed8e6465199c"
         },
         "symbol_map_sha256": "c1636215fbb75be54ce09148b2a97a506f6a7ad3769f0ab5a5b15895c2fc8909",
         "target": {
@@ -215,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.cpp",
-    "digest": "435500b45512641aef6572d1535d4a3ac123ad8a0e3759c112a8c9cb45d68336",
+    "digest": "b3e5b2368fa2636f5849b8c171c28e3444272c0840a8c71600deed8e6465199c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -226,7 +227,8 @@
       "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.cpp",
       "reconstruction/skyrim/interface/NewInventoryMenuItemLoadTask_93f990.h",
       "reconstruction/skyrim_shared/forms/TESBoundObject_2ffd70.h",
-      "reconstruction/skyrim_shared/forms/TESForm_180a90.h"
+      "reconstruction/skyrim_shared/forms/TESForm_180a90.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
     ]
   },
   "submitter": "bastard07",

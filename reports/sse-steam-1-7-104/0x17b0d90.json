@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "07858bb3a5da4f197c5d3f46fe9ab5cdc4670c75ffb7972db2d27ec4c2c10590",
+        "object_sha256": "7f9960eb027fdd9eda3e0f7fad49b531ea4b3d64c31640d22afb4f0f36e6569a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f062482a6bf2478e099221f8167a006ac827d33f",
+    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a1b1516f58c97035ac4695896389b9b026e9bd5",
+    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52170392430,
+    "run_id": 52509653970,
     "rva": "0x17b0d90",
     "schema": 2,
-    "source_sha256": "afa5dae6ca170c67a84a465021b0f41eb6d4b7abc66f6440c4fdc168125f1941",
+    "source_sha256": "f85a040cd44d0d766e04a90405aaaaacbcb32c5d01f696862dd27910ea757384",
     "status": "pass",
     "symbols": [
       "??__Fg_array_3273970@@YAXXZ"
@@ -83,10 +83,13 @@
     "unit": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "drafter_model": "claude-opus-5-6 and muse-ember-1.1",
   "function_id": "sse-steam-1-7-104-0x17b0d90",
   "match_record_schema": 3,
   "matchers": [
+    {
+      "handle": "redwatchwanderer"
+    },
     {
       "handle": "schmuck176"
     },
@@ -111,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "24c7c25d61c779675c6574e012b6de5698ab9afc36cdee29e3a53041e8dd8ec6",
           "code_sections": 1,
-          "object_sha256": "07858bb3a5da4f197c5d3f46fe9ab5cdc4670c75ffb7972db2d27ec4c2c10590"
+          "object_sha256": "7f9960eb027fdd9eda3e0f7fad49b531ea4b3d64c31640d22afb4f0f36e6569a"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -168,13 +171,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-mx5wqqzb-rsmjmp3h-6crezulq-y54brxr5-uhniyljd-kma2s3xs-m7xq",
-            "object_sha256": "07858bb3a5da4f197c5d3f46fe9ab5cdc4670c75ffb7972db2d27ec4c2c10590",
+            "map_key": "local-at5aqiha-rgmvwhig-x4gmutxw-wrrdcpav-yavuxzlr-7scm5fjf-2hba",
+            "object_sha256": "7f9960eb027fdd9eda3e0f7fad49b531ea4b3d64c31640d22afb4f0f36e6569a",
             "section_name": ".text$yd",
             "section_number": 27,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-            "source_revision": "afa5dae6ca170c67a84a465021b0f41eb6d4b7abc66f6440c4fdc168125f1941",
+            "source_revision": "f85a040cd44d0d766e04a90405aaaaacbcb32c5d01f696862dd27910ea757384",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -205,9 +208,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-          "source_revision": "afa5dae6ca170c67a84a465021b0f41eb6d4b7abc66f6440c4fdc168125f1941"
+          "source_revision": "f85a040cd44d0d766e04a90405aaaaacbcb32c5d01f696862dd27910ea757384"
         },
-        "symbol_map_sha256": "958dea252d5a30bf707eab20d00fcb5ce318a90e45826addffff88703495a974",
+        "symbol_map_sha256": "91324bc1a2a181b160ab02087e5b8dc5be2cace75786d026981ff989c297e24f",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -218,7 +221,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-    "digest": "afa5dae6ca170c67a84a465021b0f41eb6d4b7abc66f6440c4fdc168125f1941",
+    "digest": "f85a040cd44d0d766e04a90405aaaaacbcb32c5d01f696862dd27910ea757384",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
@@ -227,10 +230,10 @@
       "reconstruction/bscore/OwningArray5b6ed0.h"
     ]
   },
-  "submitter": "schmuck176",
+  "submitter": "redwatchwanderer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/958dea252d5a30bf707eab20d00fcb5ce318a90e45826addffff88703495a974.json",
-    "sha256": "958dea252d5a30bf707eab20d00fcb5ce318a90e45826addffff88703495a974"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/91324bc1a2a181b160ab02087e5b8dc5be2cace75786d026981ff989c297e24f.json",
+    "sha256": "91324bc1a2a181b160ab02087e5b8dc5be2cace75786d026981ff989c297e24f"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

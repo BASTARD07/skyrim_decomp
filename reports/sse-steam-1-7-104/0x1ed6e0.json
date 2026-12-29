@@ -27,21 +27,29 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "eba39f327ad73c00f755fb6d0c7984f974047e83be108b088713fc03f0572900",
+        "object_sha256": "c1dac0aabc9d47dc1d4a1f1b26b60c675f6392593acf76fd79176dacbc2061b3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray_3ac6e0.h",
+          "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+          "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
           "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
           "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h",
           "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.cpp",
-          "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.h"
+          "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.h",
+          "reconstruction/unmapped/represented/BSTArrayReserve.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "c47714d98bb81d5754f2595e16af232209a2c7a4",
+    "base_sha": "4c251e3b427c75b2571c05a6c637adbdc58c468d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "7b51cb4002cf420a7c8a1e82f0e3b6b715140bab",
+    "head_sha": "132755bf2eef12628af29207a521081a28af3a5a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52227347137,
+    "run_id": 52548773485,
     "rva": "0x1ed6e0",
     "schema": 2,
-    "source_sha256": "a53e81ea512d9652baff35183b56ba0b36a96eda5b389d117d1922adf558647c",
+    "source_sha256": "50af90479e8705d08a5d8f48d1a9976ee698521eb4102d9824d64076a054754a",
     "status": "pass",
     "symbols": [
       "?RemoveAlternateTexture@TESModelTextureSwap_1ed110@@QEAAXI@Z"
@@ -104,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "f1c06c56fa84f8147199c7a6ad615ec34bc7cc9ddad94b87994871b3ebf2dbc5",
           "code_sections": 2,
-          "object_sha256": "eba39f327ad73c00f755fb6d0c7984f974047e83be108b088713fc03f0572900"
+          "object_sha256": "c1dac0aabc9d47dc1d4a1f1b26b60c675f6392593acf76fd79176dacbc2061b3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.cpp",
-          "source_revision": "a53e81ea512d9652baff35183b56ba0b36a96eda5b389d117d1922adf558647c"
+          "source_revision": "50af90479e8705d08a5d8f48d1a9976ee698521eb4102d9824d64076a054754a"
         },
         "symbol_map_sha256": "6c9a80c13e94e638707ea46680ff876d49b1825583138eafe54c6c7c1c077dfc",
         "target": {
@@ -195,15 +203,23 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.cpp",
-    "digest": "a53e81ea512d9652baff35183b56ba0b36a96eda5b389d117d1922adf558647c",
+    "digest": "50af90479e8705d08a5d8f48d1a9976ee698521eb4102d9824d64076a054754a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray_3ac6e0.h",
+      "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+      "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
       "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
       "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h",
       "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.cpp",
-      "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.h"
+      "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed6e0.h",
+      "reconstruction/unmapped/represented/BSTArrayReserve.h"
     ]
   },
   "submitter": "david581",

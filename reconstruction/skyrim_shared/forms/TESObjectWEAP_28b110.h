@@ -18,7 +18,8 @@
 // Function559a10, Function1ed110, Function1db770, ResolveEquipSlot1d7240, Function1d2270, Function1d89d0: GUESS(low); spelled as merged units of this project declare them
 // gWeaponFlagSetting, a_component, a_owner, a_form, a_index, a_file, a_set: GUESS(low)
 // a_slot, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of that source, signatures as read here
-// StoredFormID, ImpactEffectData, impactEffectData, effectShader, CopyFromTemplateWeapon, CopyTemplateComponents, LinkTemplate, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
+// TESObjectWEAP::Function28b920: GUESS(low)
+// StoredFormID, ImpactEffectData, impactEffectData, effectShader, GetImpactShader, CopyFromTemplateWeapon, CopyTemplateComponents, LinkTemplate, AttachImpactShader, HasInitializedFlag, ResolveFormPointer, ResolveSound, ResolveEffectShader, a_template, a_shader, a_pointer: GUESS(low)
 // BaseFormComponent: from reconstruction/declarations/BaseFormComponent.h, labelled there
 // TESForm, TESBoundObject, TESModel, TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations/TESForm.h has no component bases, which this unit needs in order
 // a_arg2, a_buf, a_changeFlags, a_createEditorID, a_mod, a_rhs, pad04, pad13, pad14, pad2C, unk1C, unk37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -317,6 +318,10 @@ class TESObjectWEAP :
 public:
     struct ImpactEffectData
     {
+        ImpactEffectData();  // callee at 0x28d970
+
+        static void* operator new(std::size_t a_size);  // defined in TESObjectWEAP_28b6c0.h
+
         TESModel model;                 // 00
         TESEffectShader* effectShader;  // 28
     };
@@ -356,7 +361,8 @@ public:
 
     void InitItemImpl() override;  // 13
 
-    void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // callee at 0x28b6c0
+    void Function28b920();                                   // compared: 0x28b920
+    void CopyFromTemplateWeapon(TESObjectWEAP* a_template);  // compared: 0x28b6c0
     void AttachImpactShader(TESEffectShader* a_shader);   // callee at 0x28c040
 
     // Whether the form is initialised already.
@@ -418,6 +424,12 @@ private:
             TESDescription::CopyComponent(static_cast<TESDescription*>(templateWeapon));
             CopyFromTemplateWeapon(templateWeapon);
         }
+    }
+
+    // The shader of the impact effect, or nothing for a weapon without one.
+    TESEffectShader* GetImpactShader() const
+    {
+        return impactEffectData ? impactEffectData->effectShader : nullptr;
     }
 
     // The impact effect data keeps the id of its shader until now.

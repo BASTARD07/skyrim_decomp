@@ -26,20 +26,28 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "644c011eaf868bebb281b875070711cb738c3905915d22d06263a45c4007f24b",
+        "object_sha256": "e36e72f3dbca8764617d5d30b1f93d5d23224a94a2cc787e9c220ba2b299f77c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray_3ac6e0.h",
+          "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+          "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
           "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
           "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.cpp",
-          "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h"
+          "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h",
+          "reconstruction/unmapped/represented/BSTArrayReserve.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "c47714d98bb81d5754f2595e16af232209a2c7a4",
+    "base_sha": "4c251e3b427c75b2571c05a6c637adbdc58c468d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "7b51cb4002cf420a7c8a1e82f0e3b6b715140bab",
+    "head_sha": "132755bf2eef12628af29207a521081a28af3a5a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52227347137,
+    "run_id": 52548773485,
     "rva": "0x1ed110",
     "schema": 2,
-    "source_sha256": "8c36dee048da0d64fb6625e518d647ace6f67d237cc4f31cc3c9496fa7be0845",
+    "source_sha256": "87dd494d2c55c0e09fb7115a6c29acdf821020a990c349d55ae55f1ef0abc1ab",
     "status": "pass",
     "symbols": [
       "?Function1ed110@TESModelTextureSwap_1ed110@@QEAAXPEBVTESForm@@@Z"
@@ -102,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "7c484d5368e57a84ccc23101d7c64de340f94047eed801ff1cf209fe3b681752",
           "code_sections": 2,
-          "object_sha256": "644c011eaf868bebb281b875070711cb738c3905915d22d06263a45c4007f24b"
+          "object_sha256": "e36e72f3dbca8764617d5d30b1f93d5d23224a94a2cc787e9c220ba2b299f77c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.cpp",
-          "source_revision": "8c36dee048da0d64fb6625e518d647ace6f67d237cc4f31cc3c9496fa7be0845"
+          "source_revision": "87dd494d2c55c0e09fb7115a6c29acdf821020a990c349d55ae55f1ef0abc1ab"
         },
         "symbol_map_sha256": "ed104c25cd3ef331585f40a73c0871f645a4696f07cd6f6360e7db5356aeb063",
         "target": {
@@ -192,14 +200,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.cpp",
-    "digest": "8c36dee048da0d64fb6625e518d647ace6f67d237cc4f31cc3c9496fa7be0845",
+    "digest": "87dd494d2c55c0e09fb7115a6c29acdf821020a990c349d55ae55f1ef0abc1ab",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray_3ac6e0.h",
+      "reconstruction/bscore/BSTSmallArray_7dd8c0.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/BSAutoQueuedResourceCollection_262530.h",
+      "reconstruction/bssystem/BSQueuedResourceCollection_194880.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
       "reconstruction/skyrim_shared/forms/TESModelTextureSwap.h",
       "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.cpp",
-      "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h"
+      "reconstruction/skyrim_shared/forms/TESModelTextureSwap_1ed110.h",
+      "reconstruction/unmapped/represented/BSTArrayReserve.h"
     ]
   },
   "submitter": "unwit1",

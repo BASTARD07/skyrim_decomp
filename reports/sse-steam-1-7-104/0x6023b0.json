@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fadb7604fea5f9137a437a25994a82a17a36ac861dc2015ed64f172a09e2a25d",
+        "object_sha256": "94b39c17deb831be1dcc1039964973149a4107831cfea19707cfb3ecf689661b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSPointerHandleManagerInterface.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f062482a6bf2478e099221f8167a006ac827d33f",
+    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a1b1516f58c97035ac4695896389b9b026e9bd5",
+    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52170392430,
+    "run_id": 52509653970,
     "rva": "0x6023b0",
     "schema": 2,
-    "source_sha256": "82a9d7efa40edf98fcf045cad32c76b052a983cc661a079221382a32aaff3e0c",
+    "source_sha256": "c2093bdb5034ead30633c805326cae93a0e5b29fe343811b7c84cb2cd69054da",
     "status": "pass",
     "symbols": [
       "?SetPoints@Obj6023b0@@QEAAXPEBXIAEBVNiPoint3@@1@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "da122aa17a0f7f8c48f4c192bb019c55ec2b22a77b900c0f24bce821452ee280",
           "code_sections": 1,
-          "object_sha256": "fadb7604fea5f9137a437a25994a82a17a36ac861dc2015ed64f172a09e2a25d"
+          "object_sha256": "94b39c17deb831be1dcc1039964973149a4107831cfea19707cfb3ecf689661b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Obj6023b0.cpp",
-          "source_revision": "82a9d7efa40edf98fcf045cad32c76b052a983cc661a079221382a32aaff3e0c"
+          "source_revision": "c2093bdb5034ead30633c805326cae93a0e5b29fe343811b7c84cb2cd69054da"
         },
         "symbol_map_sha256": "3c60baeacb2d7d0d3d21638158e2f0762453cbe80288ad6a1c311358f725a5d3",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Obj6023b0.cpp",
-    "digest": "82a9d7efa40edf98fcf045cad32c76b052a983cc661a079221382a32aaff3e0c",
+    "digest": "c2093bdb5034ead30633c805326cae93a0e5b29fe343811b7c84cb2cd69054da",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSPointerHandleManagerInterface.h",

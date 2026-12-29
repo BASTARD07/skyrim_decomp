@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d814a1e489f2fb8dc467d1588664b1d3b6e406a9a60f702cca8a244cd071f12e",
+        "object_sha256": "8ce6404eeaaba5701f8531bfdb2a188d9b6727954d26a0cb979ad6113a78cd95",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GRefCountImplCore.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8b57e7f21e8f2ffd2c9e46269d7190b086e53426",
+    "base_sha": "ff5734ce9dcb02a1971944dd474109962ecdb919",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "66ea9fd2a86b79a39c539eefb8820b2c5e82393a",
+    "head_sha": "cc3aa6a6a638fded70f68ecb9b1a9a83b6bf6cc1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52109195306,
+    "run_id": 52508777405,
     "rva": "0xdfa120",
     "schema": 2,
-    "source_sha256": "e6944066c01db64b24e7a5100c619385b62298e55d41f1ce8beca4ccd768fba8",
+    "source_sha256": "ab98ca56451d0e8ed1d8043628d69a4465b20d1b91c3aa8d5124510f9e2da696",
     "status": "pass",
     "symbols": [
       "??1FontGlyphCache_dfa120@@UEAA@XZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "1573686f9573f9776cc1ff4f40ffd7e8904face1b0bdd7842da2d45650b1f60e",
           "code_sections": 1,
-          "object_sha256": "d814a1e489f2fb8dc467d1588664b1d3b6e406a9a60f702cca8a244cd071f12e"
+          "object_sha256": "8ce6404eeaaba5701f8531bfdb2a188d9b6727954d26a0cb979ad6113a78cd95"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FontGlyphCache_dfa120.cpp",
-          "source_revision": "e6944066c01db64b24e7a5100c619385b62298e55d41f1ce8beca4ccd768fba8"
+          "source_revision": "ab98ca56451d0e8ed1d8043628d69a4465b20d1b91c3aa8d5124510f9e2da696"
         },
         "symbol_map_sha256": "66cc69aa726eef3668fbfb3bf082cb693e824bf5167057641db80ca545bffbaf",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FontGlyphCache_dfa120.cpp",
-    "digest": "e6944066c01db64b24e7a5100c619385b62298e55d41f1ce8beca4ccd768fba8",
+    "digest": "ab98ca56451d0e8ed1d8043628d69a4465b20d1b91c3aa8d5124510f9e2da696",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GRefCountImplCore.h",

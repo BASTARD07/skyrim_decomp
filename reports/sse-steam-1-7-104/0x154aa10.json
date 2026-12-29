@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "85a0e075fcb975bde2812db89beb07cf6223bfda05a2c305695a74c5d8db45d7",
+        "object_sha256": "2bbbe274092691a8b44be449de649decf67069031a9afac63632d501a49ebb0c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSAutoLock_4cb340.h",
@@ -50,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e5091e1455866bb6973e64f94b24de517a68f075",
+    "base_sha": "5ed4c642f76b7eca0bbe615486ed588af733951c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "7cac493c52ed63b0e17b6bb4e4828583c0af77ae",
+    "head_sha": "9732f2cd6109073aeca0290577cdbb9077d6d70a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52245288721,
+    "run_id": 52451260127,
     "rva": "0x154aa10",
     "schema": 2,
-    "source_sha256": "03ad27d81fc941e0282ebbe1bc428258d26b3444e754f5648ce10306a73f01ec",
+    "source_sha256": "2b098f5a935a524c7862072092a2f9ea3e60e2ad55f382a7e49f5e288006e120",
     "status": "pass",
     "symbols": [
       "?Function154aa10@BSLightingShader@@QEAAXI@Z"
@@ -113,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "46f09214dcfbe19f422c2fc594a6fb8cb6cf8d6d69428ceca69fd8185b02f8a8",
           "code_sections": 5,
-          "object_sha256": "85a0e075fcb975bde2812db89beb07cf6223bfda05a2c305695a74c5d8db45d7"
+          "object_sha256": "2bbbe274092691a8b44be449de649decf67069031a9afac63632d501a49ebb0c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSLightingShader_154aa10.cpp",
-          "source_revision": "03ad27d81fc941e0282ebbe1bc428258d26b3444e754f5648ce10306a73f01ec"
+          "source_revision": "2b098f5a935a524c7862072092a2f9ea3e60e2ad55f382a7e49f5e288006e120"
         },
         "symbol_map_sha256": "a158445dbcea21c094d6661fda13698867e4d1047b843a0271978e9323bfdb71",
         "target": {
@@ -218,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSLightingShader_154aa10.cpp",
-    "digest": "03ad27d81fc941e0282ebbe1bc428258d26b3444e754f5648ce10306a73f01ec",
+    "digest": "2b098f5a935a524c7862072092a2f9ea3e60e2ad55f382a7e49f5e288006e120",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSAutoLock_4cb340.h",

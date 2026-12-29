@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "490c2a9daab7f98451ab5cfa1e71c1d3ddb72baf01faf85f9c56247cfe71405d",
+        "object_sha256": "4f0f3bfbe8cf85aa8a6959cb25973918649f000f29bc0e006f730caec0cdd855",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/Actor.h",
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f062482a6bf2478e099221f8167a006ac827d33f",
+    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a1b1516f58c97035ac4695896389b9b026e9bd5",
+    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52170392430,
+    "run_id": 52509653970,
     "rva": "0x779090",
     "schema": 2,
-    "source_sha256": "5167e0c450052085c51501758eeda8487e98eddb72954d4896eee18a6170fd04",
+    "source_sha256": "0bc3b42ed52c12c48f5d062139e2a4102ce97bd23df9edd6971b613178b30b2a",
     "status": "pass",
     "symbols": [
       "?Function779090@CombatManager@@QEAAXAEAUPlayerEnemyCounts@@@Z"
@@ -102,9 +103,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "b6d3d31d23acb4faa28e2e4044fa790917f428e484670569c0188811d59589cc",
+          "code_section_sha256": "bc949c31dd306904c84035e4f1b8f70a735fdf6d17f75c1ca0252a3936dcc738",
           "code_sections": 3,
-          "object_sha256": "490c2a9daab7f98451ab5cfa1e71c1d3ddb72baf01faf85f9c56247cfe71405d"
+          "object_sha256": "4f0f3bfbe8cf85aa8a6959cb25973918649f000f29bc0e006f730caec0cdd855"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,9 +195,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/CombatManager_779090.cpp",
-          "source_revision": "5167e0c450052085c51501758eeda8487e98eddb72954d4896eee18a6170fd04"
+          "source_revision": "0bc3b42ed52c12c48f5d062139e2a4102ce97bd23df9edd6971b613178b30b2a"
         },
-        "symbol_map_sha256": "0352cd0182417531b918ddfeb6c42aa24594b075a02b1161ed3f88a0a4b8ec12",
+        "symbol_map_sha256": "8de643641d72bc7d1c98b0155fd07aa507be455e23b25131844fd01e6a01f879",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -207,9 +208,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/CombatManager_779090.cpp",
-    "digest": "5167e0c450052085c51501758eeda8487e98eddb72954d4896eee18a6170fd04",
+    "digest": "0bc3b42ed52c12c48f5d062139e2a4102ce97bd23df9edd6971b613178b30b2a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/Actor.h",
@@ -221,8 +223,8 @@
   },
   "submitter": "bencorbin91",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/0352cd0182417531b918ddfeb6c42aa24594b075a02b1161ed3f88a0a4b8ec12.json",
-    "sha256": "0352cd0182417531b918ddfeb6c42aa24594b075a02b1161ed3f88a0a4b8ec12"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8de643641d72bc7d1c98b0155fd07aa507be455e23b25131844fd01e6a01f879.json",
+    "sha256": "8de643641d72bc7d1c98b0155fd07aa507be455e23b25131844fd01e6a01f879"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

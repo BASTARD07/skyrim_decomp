@@ -7,8 +7,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4560,
-      "matched_bytes": 433040
+      "verified_matches": 4562,
+      "matched_bytes": 433136
     },
     "alphatech-development": {
       "handle": "alphatech-development",
@@ -16,8 +16,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1682,
-      "matched_bytes": 209519
+      "verified_matches": 1711,
+      "matched_bytes": 225302
     },
     "ariizona": {
       "handle": "ariizona",
@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8192,
-      "matched_bytes": 603905
+      "verified_matches": 8234,
+      "matched_bytes": 614429
     },
     "bastard07": {
       "handle": "bastard07",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6752,
-      "matched_bytes": 1599746
+      "verified_matches": 6830,
+      "matched_bytes": 1618372
     },
     "brekembe": {
       "handle": "brekembe",
@@ -88,8 +88,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 14,
-      "matched_bytes": 1376
+      "verified_matches": 17,
+      "matched_bytes": 1610
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -97,8 +97,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2993,
-      "matched_bytes": 681782
+      "verified_matches": 3303,
+      "matched_bytes": 785675
     },
     "david581": {
       "handle": "david581",
@@ -106,8 +106,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 508,
-      "matched_bytes": 49315
+      "verified_matches": 648,
+      "matched_bytes": 107533
     },
     "df4l": {
       "handle": "df4l",
@@ -142,8 +142,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 18,
-      "matched_bytes": 13354
+      "verified_matches": 213,
+      "matched_bytes": 60776
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -181,6 +181,15 @@
       "verified_matches": 7,
       "matched_bytes": 190
     },
+    "fullclogdestroyer": {
+      "handle": "fullclogdestroyer",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 138,
+      "matched_bytes": 87676
+    },
     "godschildgaming": {
       "handle": "godschildgaming",
       "false_claims": 0,
@@ -214,8 +223,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 442,
-      "matched_bytes": 38366
+      "verified_matches": 443,
+      "matched_bytes": 38375
     },
     "jiro3000": {
       "handle": "jiro3000",
@@ -223,8 +232,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8,
-      "matched_bytes": 1187
+      "verified_matches": 59,
+      "matched_bytes": 11503
     },
     "johnnyboyy": {
       "handle": "johnnyboyy",
@@ -241,8 +250,17 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 427,
-      "matched_bytes": 62121
+      "verified_matches": 429,
+      "matched_bytes": 62432
+    },
+    "maddsoap": {
+      "handle": "maddsoap",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 14,
+      "matched_bytes": 10774
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -259,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2031,
-      "matched_bytes": 251196
+      "verified_matches": 2274,
+      "matched_bytes": 299374
     },
     "orstedra": {
       "handle": "orstedra",
@@ -268,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 21,
-      "matched_bytes": 2673
+      "verified_matches": 34,
+      "matched_bytes": 7209
     },
     "patrickjnr": {
       "handle": "patrickjnr",
@@ -277,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 129,
-      "matched_bytes": 8107
+      "verified_matches": 148,
+      "matched_bytes": 13434
     },
     "paultony7": {
       "handle": "paultony7",
@@ -304,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 178,
-      "matched_bytes": 15593
+      "verified_matches": 189,
+      "matched_bytes": 24546
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -331,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 221,
-      "matched_bytes": 102976
+      "verified_matches": 266,
+      "matched_bytes": 127027
     },
     "rubengarciavilches": {
       "handle": "rubengarciavilches",
@@ -349,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 12,
-      "matched_bytes": 204
+      "verified_matches": 14,
+      "matched_bytes": 1050
     },
     "schmuck176": {
       "handle": "schmuck176",
@@ -358,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5042,
-      "matched_bytes": 1657309
+      "verified_matches": 5985,
+      "matched_bytes": 2113873
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -367,8 +385,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 301,
-      "matched_bytes": 4927
+      "verified_matches": 320,
+      "matched_bytes": 7756
     },
     "sirenbrink": {
       "handle": "sirenbrink",
@@ -394,8 +412,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 32530,
-      "matched_bytes": 1689680
+      "verified_matches": 32532,
+      "matched_bytes": 1689776
     },
     "struggle387": {
       "handle": "struggle387",
@@ -412,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3791,
-      "matched_bytes": 572220
+      "verified_matches": 3815,
+      "matched_bytes": 582849
     },
     "tharshan-jeeva": {
       "handle": "tharshan-jeeva",
@@ -448,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 84,
-      "matched_bytes": 57953
+      "verified_matches": 339,
+      "matched_bytes": 354164
     },
     "unwit1": {
       "handle": "unwit1",
@@ -457,8 +475,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5154,
-      "matched_bytes": 651335
+      "verified_matches": 6599,
+      "matched_bytes": 989469
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -520,8 +538,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7973,
-      "matched_bytes": 1183304
+      "verified_matches": 8271,
+      "matched_bytes": 1295987
     },
     "yn1046": {
       "handle": "yn1046",
@@ -529,8 +547,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 238,
-      "matched_bytes": 3857
+      "verified_matches": 239,
+      "matched_bytes": 4039
     }
   }
 }

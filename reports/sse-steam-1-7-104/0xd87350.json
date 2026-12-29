@@ -25,10 +25,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "375235eac82a380c28794e20b6204d2881c08fae657f8ff31661e968551ad88c",
+        "object_sha256": "23e9113dac7f810da503b44bf6751bb49284d15947844291f380cd4eebd83af1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",
+          "reconstruction/thirdparty/scaleform/PagedStackcf69d0.h",
           "reconstruction/unmapped/support/LoadVars_d87350.cpp",
           "reconstruction/unmapped/support/LoadVars_d87350.h"
         ]
@@ -36,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "636972d2814ae6cb82ec6fb19041bd76796a552e",
+    "base_sha": "309a378e7069a9d46b583d18ab767657e9e55ffb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -47,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "48718bf0f5b3c137ca35b8a46d882e8d1d5cf853",
+    "head_sha": "007d5df1951de7c7cb36ef7819d17e8a6949b869",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52190180191,
+    "run_id": 52537995813,
     "rva": "0xd87350",
     "schema": 2,
-    "source_sha256": "5bc8e80d3291761fca12b11957b144544f12478edc93d64c534c84e9339c1a3d",
+    "source_sha256": "280c9854c89917cedebd85e48ea7ad1e0040eba3af6276fdfcd053e85ef84362",
     "status": "pass",
     "symbols": [
       "??0LoadVars_d87350@@QEAA@PEAVGASEnvironment@@@Z"
@@ -99,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "e43c58fe7ee8e2dc45a219b4e2ec2e10d9a87eead856c3f4895c23620ecd1056",
           "code_sections": 1,
-          "object_sha256": "375235eac82a380c28794e20b6204d2881c08fae657f8ff31661e968551ad88c"
+          "object_sha256": "23e9113dac7f810da503b44bf6751bb49284d15947844291f380cd4eebd83af1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,9 +162,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/LoadVars_d87350.cpp",
-          "source_revision": "5bc8e80d3291761fca12b11957b144544f12478edc93d64c534c84e9339c1a3d"
+          "source_revision": "280c9854c89917cedebd85e48ea7ad1e0040eba3af6276fdfcd053e85ef84362"
         },
-        "symbol_map_sha256": "fa5a2a8e1a52d5d046404820faba55786b5f1e3af60299dc05f9fc3fa168977f",
+        "symbol_map_sha256": "ccd042849d5b05468750890743eda45c9f2ff29ef1a5f15d255c07e009303c73",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -174,18 +175,19 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/LoadVars_d87350.cpp",
-    "digest": "5bc8e80d3291761fca12b11957b144544f12478edc93d64c534c84e9339c1a3d",
+    "digest": "280c9854c89917cedebd85e48ea7ad1e0040eba3af6276fdfcd053e85ef84362",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",
+      "reconstruction/thirdparty/scaleform/PagedStackcf69d0.h",
       "reconstruction/unmapped/support/LoadVars_d87350.cpp",
       "reconstruction/unmapped/support/LoadVars_d87350.h"
     ]
   },
   "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/fa5a2a8e1a52d5d046404820faba55786b5f1e3af60299dc05f9fc3fa168977f.json",
-    "sha256": "fa5a2a8e1a52d5d046404820faba55786b5f1e3af60299dc05f9fc3fa168977f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ccd042849d5b05468750890743eda45c9f2ff29ef1a5f15d255c07e009303c73.json",
+    "sha256": "ccd042849d5b05468750890743eda45c9f2ff29ef1a5f15d255c07e009303c73"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

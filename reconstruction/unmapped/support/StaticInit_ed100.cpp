@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xed100 InitStaticTable_ed100
+// CI hash: 0xed100 ?InitStaticTable_ed100@@YAHXZ
 // Adapted bodies: none
 #include "StaticInit_ed100.h"
 

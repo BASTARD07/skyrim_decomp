@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f8b0d44d3766afd4fb16eebcf654d12d7a3d87df0fd9b41542c632414f34e7dc",
+        "object_sha256": "65bc38f284be78a781b85c6de69e7f5b8272debe5c4bb57d5894122e9fa0002c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_73c7e0.h",
@@ -34,6 +34,7 @@
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_4fa260.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+          "reconstruction/skyrim_shared/pathfinding/PathBuilderClosePointPath_4f9980.h",
           "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.cpp",
           "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.h"
         ]
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "15fc9e51ee9d8ca7af6cfb429304fb574d36ad72",
+    "base_sha": "b59ce8f7717312a619adcb2fdab27c2c03c3d3a3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "0e1eae18874efbf0616f7677e325354a29cce68d",
+    "head_sha": "f112db6c737e46d00bc732e1016c8ab35aaf127c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52154008474,
+    "run_id": 52485664891,
     "rva": "0x1204210",
     "schema": 2,
-    "source_sha256": "48a4e45617e6558a91b387e7611cae1c239b6ed2fae77d2726ab6d9d4c253cc3",
+    "source_sha256": "73bc0f35c2abb5beddd27e03947c1de648ba07e4ede98aaa571a45714a7833cc",
     "status": "pass",
     "symbols": [
       "?Slot01@?$AutoRegisterPathBuilderFactory@VBSPathingRequest@@VPathBuilderBSPathingRequest@@@@UEAA_NAEBV?$PathingPointer@VBSPathingRequest@@@@V?$PathingPointer@VBSPathingSolution@@@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "9e29788690f540cc2f2b07b67b3b88719f9445de5ccb0a5ad82fd28a8a160d45",
           "code_sections": 7,
-          "object_sha256": "f8b0d44d3766afd4fb16eebcf654d12d7a3d87df0fd9b41542c632414f34e7dc"
+          "object_sha256": "65bc38f284be78a781b85c6de69e7f5b8272debe5c4bb57d5894122e9fa0002c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -203,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.cpp",
-          "source_revision": "48a4e45617e6558a91b387e7611cae1c239b6ed2fae77d2726ab6d9d4c253cc3"
+          "source_revision": "73bc0f35c2abb5beddd27e03947c1de648ba07e4ede98aaa571a45714a7833cc"
         },
         "symbol_map_sha256": "600338e4776125c51cdd092da5668c60caf595703279f290a9163a7506e8e15e",
         "target": {
@@ -216,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.cpp",
-    "digest": "48a4e45617e6558a91b387e7611cae1c239b6ed2fae77d2726ab6d9d4c253cc3",
+    "digest": "73bc0f35c2abb5beddd27e03947c1de648ba07e4ede98aaa571a45714a7833cc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_73c7e0.h",
@@ -224,6 +225,7 @@
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_4fa260.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+      "reconstruction/skyrim_shared/pathfinding/PathBuilderClosePointPath_4f9980.h",
       "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.cpp",
       "reconstruction/unmapped/support/AutoRegisterPathBuilderFactory_1204210.h"
     ]

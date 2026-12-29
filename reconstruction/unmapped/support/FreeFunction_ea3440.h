@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // SetPadVibration_ea3440, SetPadColor_ea3700, AcquireCommand: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// context, param, deviceId: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in FreeFunction_ea3a10.h
 // PadCommand_ea3440, PadDevice_ea3440, SetPadVibration_ea3440, SetPadColor_ea3700, FindPad_ea47c0, SendPadCommand_ea67c0, OnPadCommandSent_ea3a10, GetPadTime_ea43d0, type, flags, unk02, unk03, largeMotor, smallMotor, red, green, blue, unk09, unk0A, unk0C, unk10, unk18, active, unk04, handle, commandBuffer0, commandBuffer1, currentCommand, pendingCommand, vibrating, vibrationStart, isNew, command, current, device, result, userId, index, size, callback, color: GUESS(low); game pad output reports (rumble and light bar)
 #pragma once
 
@@ -67,8 +68,8 @@ struct PadDevice_ea3440
 };
 
 PadDevice_ea3440* FindPad_ea47c0(int userId, int index);  // callee at 0xea47c0
-int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std::uint32_t size, void* callback);  // callee at 0xea67c0
-void OnPadCommandSent_ea3a10();  // address taken: 0xea3a10
+int SendPadCommand_ea67c0(std::uint32_t handle, PadCommand_ea3440* command, std::uint16_t size, void* callback);  // callee at 0xea67c0
+void OnPadCommandSent_ea3a10(void* context, void* param, std::int32_t deviceId);  // compared: 0xea3a10
 std::uint64_t GetPadTime_ea43d0();  // callee at 0xea43d0
 
 int SetPadVibration_ea3440(int userId, std::uint8_t largeMotor, std::uint8_t smallMotor);

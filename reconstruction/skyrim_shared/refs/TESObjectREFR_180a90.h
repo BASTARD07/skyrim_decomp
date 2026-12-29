@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; symbol file names of Fallout: New Vegas; names of the 2013 symbol map in included headers; the pinned image listing and its run-time type information).
 // Code origin: declarations, with short accessors named under Adapted bodies or written from the pinned image listing; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::HasRadiusOverride, from f4blk_140470000_e_f2.cpp:211; GetHandle, from f4blk_140400000_d_f4.cpp:234; LOADED_REF_DATA::HasHavok, from f4blk_140140000_3_o2.cpp:66 (all CC0-1.0). The other sibling files are where declared names come from.
@@ -28,8 +28,25 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
+// Function2e7310, Function290e50: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// formFlags: from skyrim_shared/forms/TESForm_180a90.h, labelled there
+// GetCurrentScene, BGSScene, IsDead, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetMarkerReserved, aiMarkerIndex, apActor, abVal, abAllowOverwriting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit skyrim_shared/refs/TESObjectREFR_6b2000.h
+// SetSequencePosition, apManager, apSequence, afPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_2_f2.cpp:288
+// EndSequence: SYMBOLS(fnv-x360-pdb)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:7308
+// LOADED_REF_DATA::underwaterCount, LOADED_REF_DATA::data3D, kHavokMoved: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LOADED_REF_DATA::handleList: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6709c0.h
+// LOADED_REF_DATA::unk2C: GUESS(low)
+// NiControllerManager, NiControllerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// Is3rdPersonVisible, GetBiped1, a_firstPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BipedAnim, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>
@@ -41,15 +58,23 @@
 #include "../extradata/ExtraDataList_2dfa60.h"
 #include "../forms/TESForm_180a90.h"
 
+class Actor;
+class BGSLocation;
+class BipedAnim;
 class BGSRefAlias;
+class BGSScene;
 class InventoryChanges;
 class MagicCaster;
 class NiAVObject;
+class NiControllerManager;
+class NiControllerSequence;
 class TESContainer;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWaterForm;
 class TESWorldSpace;
+template <class T>
+class BSTSmartPointer;
 struct BSAnimationGraphEvent;
 template <std::uint32_t N>
 class BSStaticStringT;
@@ -94,9 +119,14 @@ struct LOADED_REF_DATA
     float         relevantWaterHeight;  // 20
     float         cachedRadius;         // 24, negative until computed
     std::uint16_t flags;                // 28
+    std::int16_t  underwaterCount;      // 2A
+    std::uint32_t unk2C;                // 2C
+    std::uint64_t handleList[7];        // 30, kept as words
+    NiAVObject*   data3D;               // 68
 };
 static_assert(offsetof(LOADED_REF_DATA, cachedRadius) == 0x24, "LOADED_REF_DATA::cachedRadius offset");
 static_assert(offsetof(LOADED_REF_DATA, flags) == 0x28, "LOADED_REF_DATA::flags offset");
+static_assert(offsetof(LOADED_REF_DATA, data3D) == 0x68, "LOADED_REF_DATA::data3D offset");
 
 // An object placed in the world.
 class TESObjectREFR :
@@ -121,7 +151,7 @@ public:
     virtual void Unk47();  // 47
     virtual void Unk48();  // 48
     virtual void Unk49();  // 49
-    virtual void Unk4A();  // 4A
+    virtual BGSScene* GetCurrentScene() const;  // 4A
     virtual void Unk4B();  // 4B
     virtual void Unk4C();  // 4C
     virtual void Unk4D();  // 4D
@@ -160,7 +190,7 @@ public:
     virtual void Unk6E();  // 6E
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
-    virtual void Unk71();  // 71
+    virtual bool Is3rdPersonVisible() const;  // 71
     virtual bool PopulateGraphProjectsToLoad(const NiAVObject* apRoot3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // 72
     virtual void Unk73();  // 73
     virtual void Unk74();  // 74
@@ -173,7 +203,7 @@ public:
     virtual void Unk7B();  // 7B
     virtual void Unk7C();  // 7C
     virtual void Unk7D();  // 7D
-    virtual void Unk7E();  // 7E
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const;  // 7E
     virtual void Unk7F();  // 7F
     virtual void Unk80();  // 80
     virtual void Unk81();  // 81
@@ -200,7 +230,7 @@ public:
     virtual void Unk96();  // 96
     virtual TESObjectCELL* GetSaveParentCell() const;  // 97
     virtual void Unk98();  // 98
-    virtual void Unk99();  // 99
+    virtual bool IsDead(bool a_notEssential = true) const;  // 99
     virtual void Unk9A();  // 9A
     virtual void Unk9B();  // 9B
     virtual void Unk9C();  // 9C
@@ -216,6 +246,14 @@ public:
 
     // Whether the reference carries its own radius.
     bool HasRadiusOverride() const { return (formFlags >> kRadiusOverrideBit) & 1; }
+
+    static constexpr std::uint32_t kTemporaryBit = 14;
+
+    // What AddChange is told when the physics moved the reference.
+    static constexpr std::uint32_t kHavokMoved = 1u << 2;
+
+    // Whether the temporary flag of the record is set.
+    bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
 
     // The handle of the reference; the empty one while nothing holds the reference.
     ObjectRefHandle GetHandle()
@@ -234,6 +272,7 @@ public:
     TESWorldSpace* GetWorldSpace() const;
     bool           IsDeleted() const;
     bool           HasSearchableBase() const;
+    void           EndSequence(NiControllerSequence* apSequence);
     bool           Function2fd880(const NiAVObject* a_root, BSStaticStringT<260>& a_sink) const;
 
     bool ActivateRef(TESObjectREFR* a_activator, std::uint8_t a_arg2, TESBoundObject* a_object, std::int32_t a_count,
@@ -241,16 +280,22 @@ public:
     float GetDistanceBetweenSquared(const TESObjectREFR* a_from, bool a_skipDisabled, bool a_anyWorldspace) const;  // callee at 0x2f41e0
 
     bool              CanBeMoved();                                      // callee at 0x2e73a0
+    bool              Function290e50() const;                            // callee at 0x290e50
     const char*       Function2eeb70() const;                            // callee at 0x2eeb70; guess: the path of the base form's model
     void              Function2e6870(BGSRefAlias* a_alias);              // the function at 0x2e6870
+    BGSLocation*      GetCurrentLocation() const;                        // callee at 0x2f3b70
     InventoryChanges* GetInventoryChanges();                             // callee at 0x22b2c0
     float             GetRadius() const;                                 // the function at 0x2ffd70
     float             GetScale() const;                                  // callee at 0x2e6f30
     bool              GetVisibleDistant() const;                         // callee at 0x2e49c0
     void              InitFromLeveledItemBase();                         // the function at 0x301750
     void              InitScripts();                                     // the function at 0x2e7400
+    void              Function2e7310();                     // callee at 0x2e7310
     void              SetPositionBase(const NiPoint3& a_newPosition);    // callee at 0x2f0ef0
+    // Takes a place at a piece of furniture for an actor, or gives it back.
+    bool              SetMarkerReserved(std::uint32_t aiMarkerIndex, Actor* apActor, bool abVal, bool abAllowOverwriting);  // callee at 0x2ff520
     bool              UpdateChildActivates();                            // the function at 0x302d50
+    bool              SetSequencePosition(NiControllerManager* apManager, const char* apSequence, float afPosition);  // the function at 0x2e2f00
 
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
