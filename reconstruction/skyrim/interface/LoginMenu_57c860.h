@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included headers, community declarations, CrashLogger PDB names, sibling declarations and the public Fallout 4 and New Vegas siblings named there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through bscore/BSStringT_630bb0.h, bscore/BSTArray_3c39c0.h, bsscaleform/GFxValue.h, skyrim/interface/LoginMenu_57e020.h and unmapped/support/Array1790e30.h, community declarations, CrashLogger PDB names, sibling names and symbol-file names and the public Fallout 4 and New Vegas siblings, as labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // LoginMenu, GFxMovieView, GPtr, g_movie3204d18: from skyrim/interface/LoginMenu_57e020.h and skyrim/interface/IMenu_929240.h, labelled there

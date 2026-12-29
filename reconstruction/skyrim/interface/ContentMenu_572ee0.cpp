@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the executable's run-time type information; through the included headers, community declarations, CrashLogger PDB names, sibling declarations and the public Fallout 4 and New Vegas siblings named there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included header, community declarations, CrashLogger PDB names, sibling names and symbol-file names and the public Fallout 4 and New Vegas siblings, as labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none here; the string's Set stands in bscore/BSStringT_630bb0.h, the array's Clear in bscore/BSTArray_3c39c0.h and the script value's SetNull in bsscaleform/GFxValue.h, credited there

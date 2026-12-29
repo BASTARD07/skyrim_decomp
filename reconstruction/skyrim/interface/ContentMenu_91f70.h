@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the executable's run-time type information; through the included headers, community declarations, CrashLogger PDB names, sibling declarations and the public Fallout 4 and New Vegas siblings named there).
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information; through bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h, bsscaleform/GFxValue.h, unmapped/support/Array1790e30.h and skyrim/interface/IMenu_116ed80.h, community declarations, CrashLogger PDB names, sibling names and symbol-file names and the public Fallout 4 and New Vegas siblings, as labelled there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // ContentMenu: EXE_RTTI
