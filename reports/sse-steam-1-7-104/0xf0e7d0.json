@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "163ded4f411d398712f161aa3db3019338dd4e7292b5906fde2c5092870c2182",
+        "object_sha256": "86c7c3349321f53f56d2381eacf4fb30e88ab0087fac783f3242c4ca37042ab2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b5b5f52bb49afb3b82f99baf17745dde370b64ed",
+    "base_sha": "511d9dcd28b73acce6b3c3b80fb52c20072c7721",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6425af91b03d3f74ac98e5c8ba40da5c8846e6c1",
+    "head_sha": "46de49c56a273cacbb972512867f47758ff45aa9",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52424562199,
+    "run_id": 52471115517,
     "rva": "0xf0e7d0",
     "schema": 2,
-    "source_sha256": "d16a03899fa7766cee8cca04910777a55427f7139f13d2eaa88071346e66d037",
+    "source_sha256": "55cd9bd5f6e1a0ef71e104a8d05234f21110659efc02367fc0b57e21ed16e178",
     "status": "pass",
     "symbols": [
       "?ComputeBoneBounds@NiSkinData@@QEAAXPEBVNiPoint3@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "cd2ff656a246035fec0253c653edbd99f7e6eae7614124a91f899accef35a6b8",
           "code_sections": 5,
-          "object_sha256": "163ded4f411d398712f161aa3db3019338dd4e7292b5906fde2c5092870c2182"
+          "object_sha256": "86c7c3349321f53f56d2381eacf4fb30e88ab0087fac783f3242c4ca37042ab2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiSkinData_f0e7d0.cpp",
-          "source_revision": "d16a03899fa7766cee8cca04910777a55427f7139f13d2eaa88071346e66d037"
+          "source_revision": "55cd9bd5f6e1a0ef71e104a8d05234f21110659efc02367fc0b57e21ed16e178"
         },
         "symbol_map_sha256": "38b9d03aa1a13424c4bed5a1f2488edf7278fb35ef106b212716fd29f182eca4",
         "target": {
@@ -217,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiSkinData_f0e7d0.cpp",
-    "digest": "d16a03899fa7766cee8cca04910777a55427f7139f13d2eaa88071346e66d037",
+    "digest": "55cd9bd5f6e1a0ef71e104a8d05234f21110659efc02367fc0b57e21ed16e178",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
