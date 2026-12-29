@@ -2,7 +2,7 @@
 // Code origin: declarations follow the community classes; the adapted body is named in the source file.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSRefAlias, BGSBaseAlias: from skyrim_shared/extradata/ExtraAliasInstanceArray_1884a0.h; Actor, TESObjectREFR, ExtraDataList: from bsscript/Actor_6c5220.h; RefrPointer: from skyrim/ai/TESPackage_49c240.h; labelled there
-// g_aliasFactions209a410, g_aliasSpells209a3e0, g_aliasDisplayNames209a4a0, a_key: GUESS(low)
+// g_aliasFactions209a410, g_aliasSpells209a3e0, g_aliasDisplayNames209a4a0, a_key: GUESS(low); the tables that bsscript/BSTScatterTableBase_1f400.h, _1f410.h and _1f460.h name after their addresses
 #pragma once
 
 #include <cstddef>

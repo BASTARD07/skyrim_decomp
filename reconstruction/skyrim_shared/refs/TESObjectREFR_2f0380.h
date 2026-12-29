@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPrimitive, MakeMultiBoundShape, PRIMITIVE_TYPE: SYMBOLS(tesv-2013-map); as in the merged unit skyrim_shared/forms/BGSPrimitivePlane_212f90.h, whose header brings another NiPoint3 and cannot be included here
-// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, GetWithinPoint, SetCenter, center, size, rotation, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2E, GetWithinPoint, SetCenter, center, size, rotation, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSOcclusionShape, BSOcclusionShape::translation, BSOcclusionShape::rotation, BSOcclusionShape::updateFacesOrVertices: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // kTurnedBox: GUESS(low)
 // kSphere: GUESS(low); as in skyrim_shared/forms/BGSPrimitivePlane_212f90.h
@@ -51,6 +51,7 @@ public:
     virtual void          Unk_2B();                       // 2B
     virtual bool          GetWithinPoint(const NiPoint3& a_center);  // 2C
     virtual void          SetCenter(const NiPoint3& a_center);       // 2D
+    virtual void          Unk_2E();                                  // 2E
 
     std::uint32_t unk10;  // 10
     std::uint32_t unk14;  // 14

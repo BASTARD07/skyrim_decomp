@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c080.cpp:193 (LoadAgent::operator())
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c080.cpp:231 (ForEachAgentInPathingStream)
-// LoadAgent, LoadAgent::pController, GetTypeFromSaveType, ReadUInt32, ReadUInt8, LoadGame, agentType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadAgent, GetTypeFromSaveType, ReadUInt32, ReadUInt8, LoadGame, agentType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingStreamRead: EXE_RTTI STANDIN
 // GetDynamicDataVersionNumber: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSTPathingSmartPointerMap.h
 // MovementAgent: EXE_RTTI STANDIN; declared again because the merged headers lack these slots or clash with another stream
@@ -11,6 +11,7 @@
 // CRC32Calculator, SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the one function, as in the merged BSTScatterTable.h
 // Function799760, ReadString, FindCreator, AssignCounted, a_pointer, a_object, kSaveTypeVersion: GUESS(low)
 // every virtual named SlotNN and every a_*: GUESS(low)
+// LoadAgent::pController: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -101,8 +102,8 @@ inline auto FindCreator(Table& a_table, const BSFixedString& a_name)
     return decltype(a_table.pTable->Value)(nullptr);
 }
 
-// Makes a counted pointer refer to another object: takes the new reference, then drops the old one. The merged AssignPointer reads the old
-// pointer before it compares; here the comparison comes first.
+// Makes a counted pointer refer to another object: takes the new reference, then drops the old one. Assigning the
+// object it already has changes nothing.
 template <class Pointer, class T>
 inline void AssignCounted(Pointer& a_pointer, T* a_object)
 {

@@ -34,7 +34,7 @@ void BGSRefAlias::RemoveFromRef(const ObjectRefHandle& a_handle) const
         }
         BGSMessage* message = nullptr;
         g_aliasDisplayNames209a4a0.Lookup(this, message);
-        if (StoresText() && message) {
+        if (ClearsNameOnRemove() && message) {
             ref->extraList.DropTextDisplayFrom(message, owningQuest);
         }
         ref->Function2e6870(const_cast<BGSRefAlias*>(this));

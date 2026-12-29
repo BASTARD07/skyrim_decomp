@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c250.cpp:195 (LoadArbiter::operator())
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f2c250.cpp:233 (ForEachArbiterInPathingStream)
-// LoadArbiter, LoadArbiter::pController, arbiterType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadArbiter, arbiterType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementArbiterFactoryManager: GUESS(low) STANDIN; as in the merged AutoRegisterMovementArbiterCreator_f3f20.h
 // Function7999d0: GUESS(low)
 // every a_*: GUESS(low)
+// LoadArbiter::pController: GUESS(low)
 #pragma once
 
 #include <cstdint>

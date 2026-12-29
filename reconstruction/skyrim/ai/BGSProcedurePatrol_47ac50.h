@@ -15,7 +15,8 @@
 // GetBoolParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_9_o2.cpp:595 resembles BGSPackageDataBool::GetValue (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // BGSProcedurePatrol::InitActorAnimPose, BGSProcedurePatrolExecState::pSitSleepState, BGSProcedurePatrolExecState::furniture, BGSProcedurePatrolExecState::bStartFlight, pTarget, InitSit, InitSleep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SitSleepExecState, PatrolFurniture, Function45ab50, ExecStateFactory, ExecStateFactory::Create, ExecStateFactories, Get45adc0, Find45d070, g_execStateKind31ec960: GUESS(low); as in skyrim/ai/BGSProcedureSitSleepExecState_486bb0.h
+// BGSProcedureSitSleepExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial view, the merged skyrim/ai/BGSProcedureSitSleepExecState_486bb0.h lacks the two functions
+// PatrolFurniture, ExecStateFactory, ExecStateFactory::Create, ExecStateFactories, ExecStateFactories::Release, Get45adc0, Find45d070, g_execStateKind31ec960, a_state: GUESS(low)
 // a_kind, a_target, unk00, unk18, unk48, Slot00: GUESS(low)
 #pragma once
 
@@ -86,30 +87,32 @@ class BGSTypedItem : public Base
 struct PatrolFurniture
 {
     void*          unk00[3];  // 00
-    PackageTarget* pTarget;  // 18
+    PackageTarget* pTarget;   // 18
 };
 
 // The nested state that sits an actor down or lays it down.
-class SitSleepExecState : public IProcedureTreeExecState
+class BGSProcedureSitSleepExecState : public IProcedureTreeExecState
 {
 public:
-    void Function45ab50();                               // callee at 0x45ab50; ends the old state
-    void InitSit(PatrolFurniture* a_target);      // callee at 0x486810
-    void InitSleep(PatrolFurniture* a_target);    // callee at 0x4868c0
+    void InitSit(PatrolFurniture* a_target);    // callee at 0x486810
+    void InitSleep(PatrolFurniture* a_target);  // callee at 0x4868c0
 };
 
 class ExecStateFactory
 {
 public:
-    virtual void                      Slot00();  // 00
-    virtual SitSleepExecState* Create();  // 01
+    virtual void                           Slot00();  // 00
+    virtual BGSProcedureSitSleepExecState* Create();  // 01
 };
 
 // Every factory, looked up by the kind of state it makes.
 class ExecStateFactories
 {
 public:
-    static ExecStateFactories* Get45adc0();                        // callee at 0x45adc0
+    // Ends a state; the merged unit names the function ObjectTable::Release.
+    static void Release(IProcedureTreeExecState* a_state);  // callee at 0x45ab50
+
+    static ExecStateFactories* Get45adc0();                            // callee at 0x45adc0
     ExecStateFactory*          Find45d070(const void* const& a_kind);  // callee at 0x45d070
 };
 
@@ -122,7 +125,7 @@ public:
     float                   fStandardPatrolPointRadius;  // 08
     PatrolActorPackageData* pPatrolData;                 // 10
     std::uint64_t           unk18;                       // 18
-    SitSleepExecState*      pSitSleepState;              // 20
+    BGSProcedureSitSleepExecState* pSitSleepState;       // 20
     PatrolFurniture         furniture;                   // 28
     std::uint8_t            unk48[0xA];                  // 48
     bool                    bStartFlight;                // 52

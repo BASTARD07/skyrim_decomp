@@ -15,7 +15,8 @@
 // TESObjectREFR, ExtraDataType, BSFixedString, BSReadWriteLock and the handle: from bsscript/Actor_6c5220.h; BSTArray, TESQuest: from bssystem/QueuedPromoteQuestTask_3e0a50.h; labelled there
 // Other units that need extra data or the aliases of a quest include this header.
 // unk22, unk24: GUESS(low); unknown members, named by their offsets
-// BGSRefAlias::StoresText, BGSRefAlias::kStoresTextBit: GUESS(low)
+// BGSRefAlias::kClearNameOnRemoveBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSRefAlias::ClearsNameOnRemove: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2e6870.h
 #pragma once
 
 #include <cstddef>
@@ -53,10 +54,10 @@ static_assert(sizeof(BGSBaseAlias) == 0x28, "BGSBaseAlias size");
 class BGSRefAlias : public BGSBaseAlias
 {
 public:
-    static constexpr std::uint32_t kStoresTextBit = 17;
+    static constexpr std::uint32_t kClearNameOnRemoveBit = 17;
 
-    // Whether the alias gave the reference a display name.
-    bool StoresText() const { return ((flags >> kStoresTextBit) & 1) != 0; }
+    // Whether the name the alias gave goes away together with the alias.
+    bool ClearsNameOnRemove() const { return ((flags >> kClearNameOnRemoveBit) & 1) != 0; }
 
     // Takes what the alias gave a reference away from it again.
     void RemoveFromRef(const ObjectRefHandle& a_handle) const;  // compared: 0x3a0210

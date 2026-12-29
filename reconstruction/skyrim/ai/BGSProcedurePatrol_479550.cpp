@@ -36,7 +36,7 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext& a_context) const
         } else if (ref->IsFurniture() && !actor->IsPathing()) {
             const std::int32_t marker = ref->SetFirstFreeMarkerUsed(actor, true);
             if (marker != -1) {
-                state.pSitSleepState->Function45ab50();
+                ExecStateFactories::Release(state.pSitSleepState);
                 const TESFurniture* const furniture =
                     static_cast<const TESFurniture*>(ref->data.objectReference);
                 ExecStateFactory* const factory = ExecStateFactories::Get45adc0()->Find45d070(g_execStateKind31ec960);

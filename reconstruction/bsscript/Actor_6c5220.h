@@ -965,7 +965,7 @@ public:
     bool RemoveSpell(SpellItem* a_spell);                            // callee at 0x6d3f70
     bool CanUseMount();            // callee at 0x6acc10
     void FindHorsetoRideOnLoad();  // callee at 0x6abc90
-    bool Function673b40();         // callee at 0x673b40, a test of one bit; CanFly is another function
+    bool Function673b40();         // callee at 0x673b40; CanFly is another function
     bool IsPathing();              // callee at 0x6a6980
     void PutActorInChairBedQuick(TESObjectREFR* a_ref, std::int32_t a_marker);  // callee at 0x678b10
     void SwitchRace(TESRace* a_race, bool a_player);  // compared: 0x6ad970
