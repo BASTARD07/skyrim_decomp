@@ -11,12 +11,11 @@
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); as in the merged GiftMenu_930840.h
 // GiftMenu::RefillItemList, GiftMenu::Function9308d0, ItemList::ClearItems, ItemList::Function903920, ItemList::Function930c80, FillItemList930a00, ItemFilter930a00, ItemFilter930c80, GiftBuyer: GUESS(low); as in the merged GiftMenu_930840.h, GiftMenu_9308d0.h and GiftMenu_92fb30.h
 // g_gifterHandle3256688, g_receiverHandle325668c: GUESS(low); as in the merged GiftMenu_92fb30.h
-// GiftMenu::Function930390, GiftBuyer::Function90f870, ItemList::SortArray, ItemList::SortItems, ItemList::ForEachItem, ItemList::InvalidateListData, ItemSorter903340, ItemSorter903200, ItemSorter9030c0, QuickSortItems, Prepare, PrepareAll, g_invalidateListData196f638: GUESS(low)
+// GiftMenu::Function930390, GiftBuyer::Function90f870, ItemList::SortArray, ItemList::SortItems, ItemList::ForEachItem, ItemList::InvalidateListData, ItemSorter903340, ItemSorter903200, ItemSorter9030c0, QuickSortItems, Prepare, PrepareAll, kListMethodName196f638: GUESS(low)
 // numValues, values, ascending, changedObjects, a_*, unk*: GUESS(low)
-// StandardItemData, objDesc, StandardItemData::owner, unk14, ItemList::Item::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// InventoryEntryData, StandardItemData, objDesc, StandardItemData::owner, ItemList::Item::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 #pragma once
 
-#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 
@@ -66,7 +65,7 @@ using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor
 
 extern BSPointerHandle<Actor> g_gifterHandle3256688;    // data at 0x3256688
 extern BSPointerHandle<Actor> g_receiverHandle325668c;  // data at 0x325668c
-extern const char             g_invalidateListData196f638[];  // data at 0x196f638
+extern const char             kListMethodName196f638[];  // data at 0x196f638
 
 class FxResponseArgsBase
 {
@@ -156,7 +155,7 @@ struct ItemList
     void InvalidateListData()
     {
         FxResponseArgs<0> args;
-        FxDelegate::Invoke2(view, g_invalidateListData196f638, args);
+        FxDelegate::Invoke2(view, kListMethodName196f638, args);
     }
 
     GFxMovieView*   view;       // 00
@@ -186,9 +185,9 @@ struct ItemSorter903200
     // Readies every item for this order.
     void PrepareAll(const BSTArray<ItemList::Item*>& a_items)
     {
-        const BSTArrayConstIterator<ItemList::Item*> first = a_items.begin();
-        const BSTArrayConstIterator<ItemList::Item*> last = a_items.end();
-        std::for_each(first.p, last.p, [this](ItemList::Item* a_item) { Prepare(a_item); });
+        for (ItemList::Item* item : a_items) {
+            Prepare(item);
+        }
     }
 
     bool ascending;  // 00
@@ -201,9 +200,9 @@ struct ItemSorter9030c0
     // Readies every item for this order.
     void PrepareAll(const BSTArray<ItemList::Item*>& a_items)
     {
-        const BSTArrayConstIterator<ItemList::Item*> first = a_items.begin();
-        const BSTArrayConstIterator<ItemList::Item*> last = a_items.end();
-        std::for_each(first.p, last.p, [this](ItemList::Item* a_item) { Prepare(a_item); });
+        for (ItemList::Item* item : a_items) {
+            Prepare(item);
+        }
     }
 
     bool ascending;  // 00
@@ -239,8 +238,6 @@ inline void ItemList::ForEachItem(GiftBuyer& a_visitor)
         }
     }
 }
-
-class FxDelegate;
 
 class IMenu
 {

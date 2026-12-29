@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the sources of the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing, except the two bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x930390 GiftMenu::Function930390
-// Adapted bodies: none
+// Adapted bodies: GiftMenu::RefillItemList and GiftMenu::Function9308d0, from this project's skyrim/interface/GiftMenu_930840.cpp and skyrim/interface/GiftMenu_9308d0.cpp
 #include "GiftMenu_930390.h"
 
 // The body of the merged 0x930840, which stands inlined here: empties the item list and lists the giver's inventory again.
