@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names; names and layouts of the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCapsuleShape, hkpTriangleShape: EXE_RTTI STANDIN; the merged header bshavok/hkpCapsuleShape_b3b7e0.h has them on another view of hkpShape
+// hkpCapsuleShape, hkpTriangleShape: EXE_RTTI STANDIN; the merged header bshavok/hkpCapsuleShape_b3b7e0.h has them on another view of hkpShape and with one member for each point
 // hkpConvexShape, radius: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// vertices, capsule, triangle, capsulePoints, trianglePoints, xy, z, transform, CollisionInput_c85ad0, tolerance, unk00, TransformPoint, TransformPoints, CollideCapsuleTriangle_c85ad0, CapsuleTriangle_c94b90, kCapsulePoints, kTrianglePoints: GUESS(low)
+// vertices, capsule, triangle, capsulePoints, trianglePoints, xy, z, transform, CollisionInput_c85ad0, tolerance, unk00, TransformPoint, TransformPoints, CollideCapsuleTriangle, CapsuleTriangle_c94b90, kCapsulePoints, kTrianglePoints: GUESS(low)
 // a_transform, a_point, a_points, a_count, a_result, a_capsule, a_triangle, a_input, a_cache, a_flags, a_output, a_capsulePoints, a_capsuleRadius, a_trianglePoints, a_triangleRadius, a_tolerance, a_unk9: GUESS(low)
 // hkpCdBody, hkpShape, hkTransform, hkVector4: from the included header, labelled there
 #pragma once
@@ -45,9 +45,8 @@ constexpr std::int32_t kTrianglePoints = 3;
 void CapsuleTriangle_c94b90(const hkVector4* a_capsulePoints, float a_capsuleRadius, const hkVector4* a_trianglePoints, float a_triangleRadius,
     void* a_cache, float a_tolerance, std::uint32_t a_flags, void* a_output, void* a_unk9);
 
-// Takes a point into the space around the transform. The sum is one expression: it fixes the order of the products.
-// __forceinline: the compiler of this library keeps it out of line without it.
-__forceinline void TransformPoint(const hkTransform& a_transform, const hkVector4& a_point, hkVector4& a_result)
+// Takes a point into the space around the transform.
+inline void TransformPoint(const hkTransform& a_transform, const hkVector4& a_point, hkVector4& a_result)
 {
     const __m128 xy = _mm_add_ps(  // adds the two products
         _mm_mul_ps(_mm_shuffle_ps(a_point.quad, a_point.quad, 0x55), a_transform.rotation[1].quad),  // the second coordinate times its axis
@@ -59,8 +58,7 @@ __forceinline void TransformPoint(const hkTransform& a_transform, const hkVector
 }
 
 // Takes a_count points into the space around the transform, the last one first.
-// __forceinline: the compiler of this library keeps the second use out of line without it.
-__forceinline void TransformPoints(const hkTransform& a_transform, const hkVector4* a_points, std::int32_t a_count, hkVector4* a_result)
+inline void TransformPoints(const hkTransform& a_transform, const hkVector4* a_points, std::int32_t a_count, hkVector4* a_result)
 {
     const hkTransform transform = a_transform;
     for (std::int32_t i = a_count - 1; i >= 0; i--) {

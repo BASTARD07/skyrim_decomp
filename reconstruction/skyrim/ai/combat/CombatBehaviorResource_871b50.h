@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names and sibling declarations; names and layouts of the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SaveElement, SaveArray, SaveValue, a_value, a_count, a_entry, a_thread, a_array: GUESS(low)
+// SaveElement, SaveArray, SaveValue, a_value, a_size, count, a_entry, a_thread, a_array: GUESS(low)
 // CombatBehaviorResource, CombatBehaviorThread, ThreadEntry, BGSSaveGameBuffer, BSTArray: from the included headers, labelled there
 #pragma once
 
@@ -29,12 +29,13 @@ inline void SaveElement(BGSSaveGameBuffer& a_buffer, const CombatBehaviorResourc
     SaveElement(a_buffer, a_entry.second);
 }
 
-// Writes the count and then each element.
+// Writes the number of elements and then each element; no array counts as an empty one, as in the merged CombatBehaviorSpawnParallel_8709c0.h.
 template <class T>
-inline void SaveArray(BGSSaveGameBuffer& a_buffer, BSTArray<T, BSTArrayHeapAllocator>& a_array, std::uint32_t a_count)
+inline void SaveArray(BGSSaveGameBuffer& a_buffer, BSTArray<T, BSTArrayHeapAllocator>* a_array, const std::uint32_t& a_size)
 {
-    a_buffer.SaveVariable(a_count);
-    for (std::uint32_t i = 0; i < a_count; i++) {
-        SaveElement(a_buffer, a_array[i]);
+    const std::uint32_t count = a_array ? a_size : 0;
+    a_buffer.SaveVariable(count);
+    for (std::uint32_t i = 0; i < count; i++) {
+        SaveElement(a_buffer, (*a_array)[i]);
     }
 }

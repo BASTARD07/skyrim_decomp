@@ -37,7 +37,7 @@ public:
 
     SegmentEntry* segmentData;      // 138
     std::uint32_t numSegments;      // 140
-    std::uint32_t drawnSegments;          // 144
+    std::uint32_t drawnSegments;    // 144
     bool          segmentsChanged;  // 148
     std::uint8_t  unk149[7];        // 149
 };

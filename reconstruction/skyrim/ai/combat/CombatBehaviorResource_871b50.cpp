@@ -13,12 +13,6 @@ void CombatBehaviorResource::SaveGame(BGSSaveGameBuffer* a_buffer)
     const std::uint32_t ownerID = owner ? owner->threadID : kNoThread;
     SaveValue(*a_buffer, ownerID);
 
-    // NOTE: original quirk, the count of each array is guarded by a test of the address of the member, which is never null.
-    BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator>* const interrupted = &InterruptedThreadStack;
-    const std::uint32_t                                           interruptedCount = interrupted ? InterruptedThreadStack.QSize() : 0;
-    SaveArray(*a_buffer, *interrupted, interruptedCount);
-
-    BSTArray<ThreadEntry, BSTArrayHeapAllocator>* const threads = &ThreadArray;
-    const std::uint32_t                                 threadCount = threads ? ThreadArray.QSize() : 0;
-    SaveArray(*a_buffer, *threads, threadCount);
+    SaveArray(*a_buffer, &InterruptedThreadStack, InterruptedThreadStack.iSize);
+    SaveArray(*a_buffer, &ThreadArray, ThreadArray.iSize);
 }

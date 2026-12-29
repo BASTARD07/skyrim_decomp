@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing).
-// Code origin: declarations; one declaration for the units that share these systems. No unit uses a data member of them.
+// Code origin: declarations; one declaration for the units that share these systems. Only 0x667130 uses data members.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:785
-// TaskQueueInterface, ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, no member is declared
+// TaskQueueInterface, ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the queues of TaskQueueInterface are declared
 // TES: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the bases and members are left out
 // CanAttach3D, apRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TES::Function1a2050, a_point, Function6683b0, Function6686c0, a_queued: GUESS(low); as in the merged unit skyrim_shared/actors/Character_67c0d0.h
@@ -29,7 +29,7 @@ class TaskQueueInterface
 {
 public:
     void Function6670d0();  // callee at 0x6670d0; guess: takes the queue for this thread
-    void Function667130();  // compared: 0x667130, in unmapped/support/TaskQueueInterface_667130.cpp
+    void Function667130();  // compared: 0x667130, in bsmain/TaskQueueInterface_667130.cpp
     void Function667070();  // callee at 0x667070; guess: gives the queue back
 
     void Function6683b0(Character* a_queued);                                              // callee at 0x6683b0

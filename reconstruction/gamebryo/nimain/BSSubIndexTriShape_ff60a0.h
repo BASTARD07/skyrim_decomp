@@ -7,6 +7,7 @@
 // SegmentEntry, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, startIndex, numPrimitives, unknown08, unknown0C, unknown10, unknown15A, unknown170, unknown171: GUESS(low) STANDIN
 // NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // BSTriShape::CopyMembers, BSSubIndexTriShape::CopyMembers, BSSubIndexTriShape::Segment, a_dest, a_cloning, a_index: GUESS(low); CopyMembers as in the merged header bsshader/BSSubIndexLandTriShape_158dd30.h
+// SegmentEntry::DrawAlone, SegmentEntry::DrawTogether, a_nextCount, a_ownCount: GUESS(low)
 // BSSubIndexTriShape::RecomputeSegmentData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -68,6 +69,23 @@ struct SegmentEntry
         if (a_ptr) {
             MemoryManager::Instance().Deallocate(a_ptr, false);
         }
+    }
+
+    // Draws the segment on its own. Returns whether it is drawn: an empty one is not.
+    std::uint8_t DrawAlone()
+    {
+        if (!numPrimitives) {
+            return 0;
+        }
+        unknown0C = numPrimitives;
+        return unknown08;
+    }
+
+    // Draws the triangles of the next segment together with the segment's own.
+    void DrawTogether(std::uint32_t a_nextCount, std::uint32_t a_ownCount)
+    {
+        unknown0C = a_nextCount;
+        unknown0C += a_ownCount;
     }
 
     std::uint32_t startIndex;     // 00

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations, sibling declarations and CrashLogger PDB names; names and layouts of the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPackedTask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the size as in the merged unit bscore/TaskQueueInterface_668030.h, its members are left out
-// PackedTaskQueue, Slot01 to Slot03, TryPop, RunNext, unk08, count, unk34, runTask, a_task, data, g_queueLock3242688: GUESS(low); the lock is named as in bscore/TaskQueueInterface_66bfc0.h
+// BSPackedTaskArg, uiValue, fValue, bValue, pValue, BSPackedTask, uiType, kArgs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header bscore/TaskQueueInterface_668030.h
+// PackedTaskQueue, Slot01 to Slot03, TryPop, RunNext, unk08, count, unk34, runTask, a_task, g_queueLock3242688: GUESS(low); the lock is named as in bscore/TaskQueueInterface_66bfc0.h
 // ThreadBitScope, wasSet: GUESS(low); as in the merged unit unmapped/support/FreeFunction_6e54d0.h, here with its two functions out of line
 // TaskQueueInterface, BSSpinLock, BSSpinLockGuard: from the included headers, labelled there
 #pragma once
@@ -12,11 +12,22 @@
 #include "bscore/BSTEventSource_cf2b60.h"
 #include "bsmain/TaskQueueInterface_65b1f0.h"
 
+// One packed argument; every argument takes eight bytes.
+union BSPackedTaskArg
+{
+    std::uint32_t uiValue;
+    float         fValue;
+    bool          bValue;
+    void*         pValue;
+};
+
 // One queued call with its arguments.
 struct BSPackedTask
 {
-    std::uint8_t data[0x80];  // 00
+    std::uint32_t   uiType;     // 00
+    BSPackedTaskArg kArgs[15];  // 08
 };
+static_assert(sizeof(BSPackedTask) == 0x80, "BSPackedTask size");
 
 // A queue of packed tasks with the function that carries them out.
 class PackedTaskQueue

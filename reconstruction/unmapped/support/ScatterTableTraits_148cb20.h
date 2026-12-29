@@ -55,7 +55,7 @@ namespace BSScript
             void AllocateElements1497af0(std::uint32_t a_count);  // callee at 0x1497af0
 
             std::uint32_t GetType() const { return type; }
-            bool          IsArray() const { return GetType() - kObjectArray <= kLastArray - kObjectArray; }
+            bool          IsArray() const { return GetType() >= kObjectArray && GetType() <= kLastArray; }
             std::uint32_t GetElementCount() const
             {
                 std::uint32_t count = 0;
@@ -69,6 +69,7 @@ namespace BSScript
             BSFixedString&       GetText() { return reinterpret_cast<BSFixedString&>(value); }
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
 
+            // guess: two halves of one 32-bit word; the copy function reads the type as part of a word
             std::uint32_t type : 16;   // 00
             std::uint32_t unk02 : 16;  // 02
             std::uint64_t value;  // 08; a number, a handle or a pooled string; an element count for the types 0B to 0F

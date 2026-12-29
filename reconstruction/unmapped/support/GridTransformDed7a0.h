@@ -12,7 +12,7 @@
 struct RectDed7a0
 {
     RectDed7a0() = default;
-    // A rectangle from its four coordinates, as in the merged GRectF of bsscaleform/GFxMovieView_907130.h.
+    // A rectangle from its four coordinates. No unit calls it; GetBounds returns the rectangle as a class with constructors, and this is the one of the merged GRectF in bsscaleform/GFxMovieView_907130.h.
     RectDed7a0(float a_left, float a_top, float a_right, float a_bottom) : left(a_left), top(a_top), right(a_right), bottom(a_bottom) {}
 
     // Assign the rectangle from its four coordinates.

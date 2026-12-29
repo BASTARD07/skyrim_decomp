@@ -6,7 +6,7 @@
 // parent, functor, file, status, handle, kStateFlags, unk*, a_size: GUESS(low)
 // BSResource::AsyncStream, BSResource::ErrorCode: from AsyncArchiveStream_eca6c0.h, labelled there
 // BSTSmartPointer: from bscore/BSTSmartPointer.h, labelled there
-// kAsyncFlag, Result, kResultNone, kResultOther, kResultNotFound, kResultBadParameter, IsAsync, SetResult, Read, ReadAsync, Wait, state, thread, data, a_result, a_buffer, a_bytes, a_read, a_offset, a_functor, a_block: GUESS(low); ReadAsync, Wait and the functor members as in unmapped/support/FreeFunction_ebff50.h; 0xec0590 is BSSystemFileec36a0::Write in bssystem/BSSystemFileStorage_ec36a0.h
+// kAsyncFlag, Result, kResultNone, kResultOther, kResultNotFound, kResultBadParameter, IsAsync, SetResult, Read, ReadAsync, Wait, state, thread, data, a_result, a_buffer, a_bytes, a_read, a_offset, a_functor, a_block: GUESS(low); ReadAsync, Wait and the functor members as in unmapped/support/FreeFunction_ebff50.h; the merged bssystem/BSSystemFileStorage_ec36a0.h calls 0xec0590 BSSystemFileec36a0::Write, which looks wrong: its callers read
 #pragma once
 
 #include <cstddef>

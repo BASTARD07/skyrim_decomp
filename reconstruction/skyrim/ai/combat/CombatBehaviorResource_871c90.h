@@ -10,7 +10,8 @@
 // BGSLoadGameBuffer, BGSLoadFormBuffer, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views with what the function uses
 // ThreadEntry, Last, LoadValue, kNoThread, a_array, a_buffer, a_id, a_index, a_swapSize, a_value: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
-// CombatBehaviorResource::SaveGame, CombatBehaviorThread::threadID, CombatBehaviorThread::unk000: GUESS(low); SaveGame writes what LoadGame reads
+// CombatBehaviorThread::threadID: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorResource::SaveGame, CombatBehaviorThread::unk000: GUESS(low); SaveGame writes what LoadGame reads
 #pragma once
 
 #include <cstddef>

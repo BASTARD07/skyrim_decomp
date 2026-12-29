@@ -16,11 +16,12 @@ bool NiString::ToBool(NiString a_text)
     std::uint32_t       i = 0;
     for (; i < length && isBlank; ++i) {
         const char character = text[i];
-        if (character != '	' && character != ' ') {
+        if (character != '\t' && character != ' ') {
             isBlank = false;
         }
     }
 
+    // NOTE: original quirk, for an empty text this starts one character before the text.
     bool value;
     if (ParseBool(a_text.m_kHandle + i - 1, value)) {
         return value;

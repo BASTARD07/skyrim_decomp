@@ -11,6 +11,7 @@
 float hkgpMeshView::MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const
 {
     hkVector4 normal;
+    // RULE-EXCEPTION: a plain copy of the vector, the bytes copy the zero vector as raw memory and not through the assignment of the type
     std::memcpy(&normal, &g_zeroVector19ba670, sizeof(normal));
     bool        isInside = false;
     const float maxStep = a_offset * 0.5f;

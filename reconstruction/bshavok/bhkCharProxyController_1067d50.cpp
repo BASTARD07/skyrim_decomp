@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "bhkCharProxyController_1067d50.h"
 
-// Remembers the layer, the speed and the material of what the character touches; the first contact counts.
+// Remembers the layer, the velocity and the material of what the character touches; the first contact counts.
 void bhkCharacterController::SetSurface(const hkpRootCdPoint_3ffbe0& a_point)
 {
     if (surfaceMaterial != 0) {
@@ -23,6 +23,7 @@ void bhkCharacterController::SetSurface(const hkpRootCdPoint_3ffbe0& a_point)
     unk308 = layer;
     const hkpRigidBody* const body = GetRigidBody(collidable->GetRoot());
     const hkVector4& velocity = body ? body->linearVelocity : g_zeroVector19ba670;
+    // NOTE: the member is named up in the merged header; what is stored here is a velocity, so the name may be wrong
     _mm_storeu_ps(up.quad, _mm_loadu_ps(velocity.quad));  // copies all four parts
 
     if (a_point.shapeKeyB == kNoShapeKey) {

@@ -14,13 +14,8 @@ void BSSubIndexTriShape::RecomputeSegmentData()
         return;
     }
 
-    SegmentEntry&       last = segmentData[numSegments - 1];
-    const std::uint32_t lastCount = last.numPrimitives;
-    std::uint8_t        drawn = static_cast<std::uint8_t>(lastCount);
-    if (lastCount) {
-        last.unknown0C = lastCount;
-        drawn = last.unknown08;
-    }
+    SegmentEntry&      last = segmentData[numSegments - 1];
+    const std::uint8_t drawn = last.DrawAlone();
     last.unknown10 = drawn;
     unkSegCount = drawn ? 1 : 0;
 
@@ -28,10 +23,7 @@ void BSSubIndexTriShape::RecomputeSegmentData()
         if ((segmentData[i].unknown08 && segmentData[i + 1].unknown10) || (!segmentData[i].numPrimitives && segmentData[i + 1].unknown10)) {
             segmentData[i + 1].unknown10 = 0;
             segmentData[i].unknown10 = 1;
-            const std::uint32_t ownCount = segmentData[i].numPrimitives;
-            SegmentEntry&       segment = segmentData[i];
-            segment.unknown0C = segmentData[i + 1].unknown0C;
-            segment.unknown0C += ownCount;
+            segmentData[i].DrawTogether(segmentData[i + 1].unknown0C, segmentData[i].numPrimitives);
             if (!segmentData[i].numPrimitives) {
                 segmentData[i].startIndex = segmentData[i + 1].startIndex;
             }
