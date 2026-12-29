@@ -57,7 +57,9 @@ If you cannot identify your model, say so instead of inventing an ID.
 A string literal is an exception (docs/authorizations.md, #4950); `extern const char` stays the default. Allowed:
 the empty string; an accepted open-source library's own text (`// literal: LIBRARY`); short functional text (keys,
 identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code itself uses, after
-the `extern` form was tried and did not match (`// literal: OBSERVED; <reason>`). Under String literals count as
+the `extern` form was tried and did not match (`// literal: OBSERVED; <reason>`). The reason `comparison selected by
+length` is for a short text passed to a `strcmp` call the compiler makes because it knows the length (#6888); such a
+text is not "used only by address". Under String literals count as
 blocking any added literal that is prose (dialogue, book, quest, UI or other), script or shader source, part of a
 table or bulk list, used only by address, a placeholder or spelled another way, and any whose comment's reason the
 function does not show. A `static_assert` message, an `#include` path and the `"C"` of `extern "C"` are not
