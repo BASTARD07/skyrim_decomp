@@ -10,8 +10,9 @@
 // Composite the active lighting and flare effects into the destination target.
 std::int32_t Function1540ae0(CompositePass1540ae0* a_pass, std::int32_t, std::int32_t a_target)
 {
-    if (g_enabled3435f44 && g_manager33d40a0->lighting->enabled) {
-        const auto index = 43 + (static_cast<std::uint8_t>(~GetLightingConfig()->frame) & 0x1);
+    if (g_enabled3435f44 && ImageSpace::singleton->applyVolumetricLightingPass->enabled) {
+        // Select the other render target using the low byte of the frame count.
+        const auto index = 43 + (static_cast<std::uint8_t>(~GetLightingConfig()->frameLow) & 1);
         SetPixelShaderView(0, BSGraphics::g_renderer.data.renderTargets[index].SRV);
     }
     BSGraphics::g_shadowState.SetAlphaBlendMode(5);
@@ -23,20 +24,18 @@ std::int32_t Function1540ae0(CompositePass1540ae0* a_pass, std::int32_t, std::in
     CompositeColor1540ae0 color{1.0f, 1.0f, 1.0f, 1.0f};
     BlendTowardTarget(GetLightingConfig()->blend, color.red, color.green, color.blue);
     CompositeShader1540ae0* shader = nullptr;
-    if (g_enabled3435f44 && g_manager33d40a0->lighting->enabled && g_manager33d40a0->flare->enabled) {
-        CompositeColor1540ae0 combinedConstants;
-        combinedConstants = color;
-        a_pass->combined->SetCombined(&combinedConstants);
+    if (g_enabled3435f44 && ImageSpace::singleton->applyVolumetricLightingPass->enabled &&
+        ImageSpace::singleton->imageBasedLensFlarePass->enabled) {
+        const CombinedConstants1540ae0 constants{color};
+        a_pass->combined->SetCombined(&constants);
         shader = a_pass->combined;
-    } else if (g_enabled3435f44 && g_manager33d40a0->lighting->enabled) {
-        CompositeColor1540ae0 lightingConstants;
-        lightingConstants = color;
-        a_pass->lighting->SetLighting(&lightingConstants);
+    } else if (g_enabled3435f44 && ImageSpace::singleton->applyVolumetricLightingPass->enabled) {
+        const LightingConstants1540ae0 constants{color};
+        a_pass->lighting->SetLighting(&constants);
         shader = a_pass->lighting;
-    } else if (g_manager33d40a0->flare->enabled) {
-        CompositeColor1540ae0 flareConstants;
-        flareConstants = color;
-        a_pass->flare->SetFlare(&flareConstants);
+    } else if (ImageSpace::singleton->imageBasedLensFlarePass->enabled) {
+        const FlareConstants1540ae0 constants{color};
+        a_pass->flare->SetFlare(&constants);
         shader = a_pass->flare;
     }
     if (shader) {
