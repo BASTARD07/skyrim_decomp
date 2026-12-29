@@ -13,6 +13,7 @@
 // BSIntrusiveRefCounted, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because bscore/BSTSmartPointer.h has an 8-byte count and neither the constructor nor the assignment used here
 // BSIntrusiveRefCounted::BSIntrusiveRefCounted: GUESS(low)
 // BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SceneResultsCallBack::SceneResultsCallBack, a_sceneID: GUESS(low); the constructor with a number, as skyrim_shared/quest/BGSScene_3a8320.cpp uses it
 // BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, ptr, incoming, held, a_size: GUESS(low)
 // SceneResultsCallBack::unk10: GUESS(low); purpose unproven
@@ -49,7 +50,7 @@ public:
         return static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));  // the count is shared across threads
     }
 
-    volatile long refCount;  // volatile: changed only through the interlocked intrinsics
+    long refCount;
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
@@ -60,6 +61,14 @@ class BSTSmartPointer
 public:
     // Starts holding the object.
     explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
+    {
+        if (ptr) {
+            ptr->IncRef();
+        }
+    }
+
+    // Shares the object of the other pointer.
+    BSTSmartPointer(const BSTSmartPointer& a_rhs) : ptr(a_rhs.ptr)
     {
         if (ptr) {
             ptr->IncRef();
@@ -137,6 +146,8 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback
 public:
     // Starts empty.
     SceneResultsCallBack() : unk10(0) {}
+    // Belongs to the scene with this number.
+    explicit SceneResultsCallBack(std::uint32_t a_sceneID) : unk10(a_sceneID) {}
 
     virtual ~SceneResultsCallBack();  // 00
     virtual void Slot01() override;   // 01; 0x3a5ce0

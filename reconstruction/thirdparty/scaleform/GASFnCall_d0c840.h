@@ -11,11 +11,12 @@
 // Adapted bodies, all MIT and treated as adapted: GString::~GString and GString::DataDesc::Release, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:84 and src/RE/G/GString.cpp:24; CollectedPtr::~CollectedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142240000_f_f4.cpp:149 resembles GString::DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// GASEnvironment::stack, GASStringManager::CreateNode_d09c80, CollectedPtr::Assign, CollectedPtr::Adopt, unk050, unk18: GUESS(low); the stack type is from PagedStackcf69d0.h, labelled there
+// GASEnvironment::stack, GASStringManager::CreateNode_d09c80, CollectedPtr::Assign, CollectedPtr::Adopt, GASObjectInterface::GetMemberRaw, unk050, unk18: GUESS(low); the stack type is from PagedStackcf69d0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <intrin.h>
 
 #include "PagedStackcf69d0.h"
@@ -176,6 +177,7 @@ public:
     GASStringNode* CreateNode_d09c80(const char* a_text);
 
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return ASConstString(CreateConstNode_d09b20(a_text, a_length, 0)); }
+    ASConstString CreateConstString(const char* a_text) { return ASConstString(CreateConstNode_d09b20(a_text, std::strlen(a_text), 0)); }
     ASConstString CreateString(const char* a_text, std::size_t a_length) { return ASConstString(CreateNode_d0a130(a_text, a_length)); }
     ASConstString CreateString(const char* a_text) { return ASConstString(CreateNode_d09c80(a_text)); }
 };
@@ -291,6 +293,7 @@ public:
 
     // For a text that stays in memory, so that it need not be copied.
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return globalContext->stringManager->CreateConstString(a_text, a_length); }
+    ASConstString CreateConstString(const char* a_text) { return globalContext->stringManager->CreateConstString(a_text); }
 
     GASGlobalContext* globalContext;  // 00
     std::uint8_t      version;        // 08, the version of the movie file that runs
@@ -501,7 +504,7 @@ public:
     virtual void Slot01();
     virtual ScriptObjectType GetObjectType() const;  // 02
     virtual void Slot03();
-    virtual void Slot04();
+    virtual bool GetMemberRaw(GASEnvironment* a_env, const ASConstString& a_name, GASValue* a_value);  // 04
     virtual bool FindMember(GASStringContext* a_context, const ASConstString& a_name, MemberValue* a_member);  // 05
     virtual void Slot06();
     virtual void Slot07();

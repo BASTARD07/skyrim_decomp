@@ -1,8 +1,16 @@
-// Source exposure: mixed (the pinned image listing; community declarations and 2013 symbol map names through BSSpinLockGuard_14b8dd0.h and CellReferenceTable_2ceac0.h).
-// Code origin: original reconstruction from the pinned image listing; CellReferenceTable walk adapted from skyrim_shared/world/CellReferenceTable_2ceac0.h; spin lock guard from bscore/BSSpinLockGuard_14b8dd0.h; names as labelled below.
+// Source exposure: mixed (the pinned image listing; community declarations and 2013 symbol map names through BSSpinLockGuard_14b8dd0.h and CellReferenceTable_2ceac0.h; public Fallout 4 sibling resemblances reported after drafting).
+// Code origin: Whocares66-Dev (#6332) reconstructed the unit from the pinned image listing; CellReferenceTable walk adapted from skyrim_shared/world/CellReferenceTable_2ceac0.h; spin lock guard from bscore/BSSpinLockGuard_14b8dd0.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CellReferenceTable_2cfda0::{GetOccupied, BeginImpl, EndImpl, ForEachImpl, ConstIterator} from skyrim_shared/world/CellReferenceTable_2ceac0.h (MIT).
-// Function2cfda0, ForEachResult_2cfda0, kStop, kContinue, HandleRef_2cfda0, NiPtr_2cfda0, Form_2cfda0, Door_2cfda0, RefObj_2cfda0, RefList_2cfda0, Visitor_2cfda0, CellReferenceTable_2cfda0, Entry, ConstIterator, Cell_2cfda0, IncRefCount, DecRefCount, Retain, AsDoor, HasRandomTeleports, RandomlyTeleportsTo, GetTeleportData, Add, GetOccupied, BeginImpl, EndImpl, ForEachImpl, DeleteThis, refCount, unk0C, ptr, unk08, formFlags10, unk14, formType1A, unk1B, unk30, baseForm40, space00, list08, key, next, current, end, unk00, capacity04, unk0C, unk10, unk18, entries20, unk000, references090, unk0B8, spinLock120, a_object, a_rhs, a_space, a_ref, a_current, a_end, a_other, a_start, a_visit, a_cell, a_visitor: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (origin check only, file not opened and nothing adapted from it for this note, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (origin check only, file not opened and nothing adapted from it for this note, CC0-1.0)
+// ConstIterator, GetOccupied, BeginImpl, EndImpl, ForEachImpl: SYMBOLS(tesv-2013-map); as labelled in CellReferenceTable_2ceac0.h
+// Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in CellReferenceTable_2ceac0.h
+// kStop, kContinue, IncRefCount, DecRefCount, DeleteThis, get, a_rhs, GetTeleportData: GUESS(low); local stand-in names corresponding to the names labelled in CellReferenceTable_2ceac0.h
+// HandleRef_2cfda0, NiPtr_2cfda0, Form_2cfda0, Door_2cfda0, RefObj_2cfda0, RefList_2cfda0, Visitor_2cfda0, CellReferenceTable_2cfda0, Entry, Cell_2cfda0: GUESS(low) STANDIN
+// Function2cfda0, ForEachResult_2cfda0, Retain, AsDoor, HasRandomTeleports, RandomlyTeleportsTo, Add, refCount, ptr, formFlags10, formType1A, baseForm40, space00, list08: GUESS(low)
+// key, current, end, capacity04, entries20, references090, spinLock120, unk00, unk08, unk0C, unk10, unk14, unk18, unk1B, unk30, unk000, unk0B8: GUESS(low)
+// T, Visitor, a_object, a_space, a_ref, a_current, a_end, a_other, a_start, a_visit, a_cell, a_visitor, occupied, first, start, last, it, result, guard, visit, door: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -25,12 +33,14 @@ public:
     virtual ~HandleRef_2cfda0();  // 00
     virtual void DeleteThis();    // 01
 
+    // Increments the reference count.
     void IncRefCount()
     {
         // Reference counts are updated atomically across threads.
         _InterlockedIncrement(&refCount);
     }
 
+    // Releases a reference and deletes the object when the masked count reaches zero.
     void DecRefCount()
     {
         // Reference counts are updated atomically across threads.
@@ -54,6 +64,7 @@ public:
         ptr = Retain(a_rhs.ptr);
     }
 
+    // Releases the held reference.
     ~NiPtr_2cfda0()
     {
         if (ptr) {
@@ -61,11 +72,15 @@ public:
         }
     }
 
+    // Returns the stored pointer.
     T* get() const { return ptr; }
+    // Provides access to the referenced object.
     T* operator->() const { return ptr; }
+    // Tests whether the pointer holds a reference.
     explicit operator bool() const { return ptr != nullptr; }
 
 private:
+    // Takes a reference to a non-null object.
     static T* Retain(T* a_object)
     {
         if (a_object) {
@@ -102,6 +117,7 @@ public:
     bool RandomlyTeleportsTo(Form_2cfda0* a_space);     // external: 0x284a90
 };
 
+// Returns the door view only for a door form.
 inline Door_2cfda0* Form_2cfda0::AsDoor()
 {
     return (formType1A == 0x1D) ? static_cast<Door_2cfda0*>(this) : nullptr;
@@ -142,11 +158,16 @@ class CellReferenceTable_2cfda0
 
     struct ConstIterator
     {
+        // Constructs an empty iterator.
         ConstIterator() : current(nullptr), end(nullptr) {}
+        // Sets the current entry and the end of the range.
         ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
 
+        // Compares the current entries.
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
+        // Returns the current entry.
         const Entry& operator*() const { return *current; }
+        // Advances to the next occupied entry or the end.
         const ConstIterator& operator++()
         {
             do {
@@ -159,6 +180,7 @@ class CellReferenceTable_2cfda0
         const Entry* end;      // 08
     };
 
+    // Finds the first occupied entry in the range.
     static Entry* GetOccupied(Entry* a_start, const Entry* a_end)
     {
         bool   occupied = false;
@@ -173,6 +195,7 @@ class CellReferenceTable_2cfda0
         return current;
     }
 
+    // Starts at the first occupied entry.
     ConstIterator BeginImpl() const
     {
         ConstIterator first;
@@ -184,6 +207,7 @@ class CellReferenceTable_2cfda0
         return first;
     }
 
+    // Returns the past-the-end iterator.
     ConstIterator EndImpl() const
     {
         if (Entry* start = entries20) {
@@ -194,6 +218,7 @@ class CellReferenceTable_2cfda0
     }
 
 public:
+    // Visits occupied entries until the visitor stops or the table ends.
     template <class Visitor>
     ForEachResult_2cfda0 ForEachImpl(Visitor& a_visit) const
     {

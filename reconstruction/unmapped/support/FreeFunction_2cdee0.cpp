@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations through BSHandleRefObject.h; merged table-walk unit; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; BSHandleRefObject from skyrim_shared/refs/BSHandleRefObject.h; Begin and End follow unmapped/support/FreeFunction_297790.h.
+// Source exposure: mixed (community declarations through BSHandleRefObject.h; merged table walk; pinned image listing; resemblance to the public Fallout 4 sibling reported after drafting).
+// Code origin: Whocares66-Dev (#6332) reconstructed the walk from the pinned image listing with Begin and End adapted from unmapped/support/FreeFunction_297790.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2cdee0 Function2cdee0
 // Adapted bodies: Table_2cdee0::Begin and Table_2cdee0::End adapted from unmapped/support/FreeFunction_297790.h (MIT).
