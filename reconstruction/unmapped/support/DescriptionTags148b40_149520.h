@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DescriptionTags148b40: from FreeFunction_148e40.h, labelled there
 // BSString, Assign: from bscore/BSString_149520.h, labelled there
-// TESForm, TESGlobal, formType, value: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
+// TESForm, TESGlobal, formType: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
 // ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit bsscript/ConsoleFunctions_376c10.h
