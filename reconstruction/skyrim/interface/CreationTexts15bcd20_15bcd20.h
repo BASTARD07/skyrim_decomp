@@ -16,7 +16,7 @@
 #include "../../bscore/BSString_60b4f0.h"
 #include "../../bscore/BSTArray_ce0a20.h"
 
-// The characters of a string. BSString::c_str names the empty text by its address, which leaves other code here.
+// The characters of a string; one without characters reads as the empty text. BSString::c_str does the same with a named empty text.
 inline const char* TextOf(const BSString& a_text)
 {
     // literal: OBSERVED; empty string

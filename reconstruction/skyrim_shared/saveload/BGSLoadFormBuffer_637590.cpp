@@ -16,7 +16,7 @@ void BGSLoadFormBuffer::Function637590(Win32FileType* a_file)
     AutoMemContext context(kMemContext637590);
 
     const std::uint32_t unpackedSize = formData.uncompressedSize;
-    // size_t: the size that the scrap heap takes; the image hands it on in all 64 bits.
+    // guess: the wide type; it rests on the byte match alone, everything that takes the size here has 32 bits.
     const std::size_t   storedSize = formData.size;
     blockSize = unpackedSize == 0 ? storedSize : unpackedSize;
     block.Grow(blockSize);

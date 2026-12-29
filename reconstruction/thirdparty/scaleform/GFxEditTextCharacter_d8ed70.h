@@ -45,6 +45,12 @@ public:
         object = a_object;
     }
 
+    // Shares the object of another one.
+    ObjectRefd8ed70(const ObjectRefd8ed70& a_source) :
+        ObjectRefd8ed70(a_source.object)
+    {
+    }
+
     // Drops the object, if there is one.
     ~ObjectRefd8ed70()
     {

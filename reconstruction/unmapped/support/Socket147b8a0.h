@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Socket147b8a0, SocketHandle147b8a0, SocketJob147b8a0, SocketSend147b8a0, SocketBytes147b8a0: STANDIN GUESS(low); the classes are not identified
 // Function147b8a0, Function147bb00: GUESS(low); named after addresses
-// Send, Start, IsClosed, IsReady, Delete, MakeFromHook, handle, job, data, size, socketHandle, unk1A8, callback, unk1C8, closedFlag, flag1D1, flag1D2, event, memory, operation, proxy: GUESS(low)
+// Send, Start, IsClosed, IsReady, Delete, MakeFromHook, ReleaseCheck147b8a0, handle, job, data, size, socketHandle, unk1A8, callback, unk1C8, closedFlag, flag1D1, flag1D2, event, memory, operation, proxy: GUESS(low)
 // a_owner, a_socket, a_bytes, a_queue, a_callback, a_progress, a_send, a_unk, a_args: GUESS(low)
 // Slot03, Slot05, Slot06, AsyncSlot00, AsyncSlot01, Slot00, PrimaryBase130a390, SecondaryBase130a390, Node130a390, LockedComposite1479b90, Object1479ab0, bnet::AsyncOperationProxy, bnet::DataReplyCallback, HeapCallback, bnet::UniquePtr, bnet::BaseCallback, g_allocator3356368: from the included headers, labelled there
 // Adapted bodies: SocketJob147b8a0::Start, from JobSubmitter_146d810::SubmitOperation, and MakeFromHook, from MakeOperationJob_146d810 (both unmapped/support/FreeFunction_146d810).
@@ -55,8 +55,14 @@ inline T* MakeFromHook(Args&&... a_args)
     return new (memory) T(std::forward<Args>(a_args)...);
 }
 
+// guess: an assertion as a release build has it. The condition is still worked out, and nothing is done with the answer.
+inline void ReleaseCheck147b8a0(bool)
+{
+}
+
 // The job that owns a socket and runs the jobs that use it. Declared again: the merged Object1479b90 and Job1479400 keep
-// flag1D1 as a plain byte, while the functions compared here read it as a flag that threads share.
+// flag1D1 as a plain byte. guess: that it is a flag that threads share, like closedFlag beside it; the read whose answer is not used
+// stays only with such a type.
 class SocketJob147b8a0 : public LockedComposite1479b90, public Node130a390
 {
 public:
@@ -84,8 +90,7 @@ public:
     bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, const bnet::DataReplyCallback& a_callback,
                                    const bnet::UniquePtr<HeapCallback>& a_progress)
     {
-        // NOTE: original reads this flag and does not use it; presumably what is left of an assertion.
-        static_cast<void>(IsReady());
+        ReleaseCheck147b8a0(IsReady());
         return Start<SocketSend147b8a0>(this, socketHandle, a_bytes, a_queue, a_callback, a_progress);
     }
 
@@ -113,8 +118,7 @@ struct SocketHandle147b8a0
     bnet::AsyncOperationProxy Send(const SocketBytes147b8a0& a_bytes, void* const& a_queue, const bnet::DataReplyCallback& a_callback,
                                    const bnet::UniquePtr<HeapCallback>& a_progress)
     {
-        // NOTE: original makes this test and does not use the answer; presumably what is left of an assertion.
-        static_cast<void>(IsClosed());
+        ReleaseCheck147b8a0(IsClosed());
         return job->Send(a_bytes, a_queue, a_callback, a_progress);
     }
 
