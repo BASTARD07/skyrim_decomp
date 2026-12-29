@@ -76018,6 +76018,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/GASImeCtorFunction_dd3160` | `Functiondd3160` (GUESS) | `sse-steam-1-7-104` / `0xdd3160` / 1009 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdd3160.json` | matched | full | - |
 | `unmapped/support/Ownerdd3560_dd3560` | `Functiondd3560` (GUESS) | `sse-steam-1-7-104` / `0xdd3560` / 61 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdd3560.json` | matched | full | - |
 | `thirdparty/scaleform/GFxIMEManager_dd35a0` | `Functiondd35a0` (GUESS) | `sse-steam-1-7-104` / `0xdd35a0` / 167 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdd35a0.json` | matched | full | - |
+| `thirdparty/scaleform/GFxIMEManager_dd3650` | `Functiondd3650` (GUESS) | `sse-steam-1-7-104` / `0xdd3650` / 169 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdd3650.json` | matched | full | - |
 | `unmapped/support/Objdd3700` | `Functiondd3700` (GUESS) | `sse-steam-1-7-104` / `0xdd3700` / 101 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdd3700.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerdd3768_dd3768` | `Functiondd3768` (GUESS) | `sse-steam-1-7-104` / `0xdd3768` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdd3768.json` | matched | full | - |
 | `thirdparty/scaleform/ActionOwner_dd3dc0` | `Functiondd3dc0` (GUESS) | `sse-steam-1-7-104` / `0xdd3dc0` / 132 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdd3dc0.json` | matched | full | - |
