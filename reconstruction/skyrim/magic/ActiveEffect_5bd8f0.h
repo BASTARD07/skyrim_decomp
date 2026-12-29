@@ -25,6 +25,8 @@
 // MagicItem::Preload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem::Function150df0, MagicItem::Function150e80, a_flag, EffectArray, EffectArray::data, EffectArray::capacity, EffectArray::size, unkNN: GUESS(low)
 // HandleEvent, GetElapsedTime, GetScale, SwitchAttachedRoot, GetSourcePosition, GetUseSourcePosition, GetNoInitialFlare, GetEffectPersists, GetGoryVisuals, RemoveHitEffect, GetTargetReference, GetHitEffectArt, GetHitEffectShader, GetManagerHandlesSaveLoad, GetAttachRoot, GetParticleAttachExtent, GetUseParticleAttachExtent, GetDoParticles, GetParticlesUseLocalSpace, GetUseRootWorldRotate, GetIsRootActor, GetClearWhenCellIsUnloaded, EffectShouldFaceTarget, GetFacingTarget, GetShaderUseParentCell, EffectAttachesToCamera, EffectRotatesWithCamera, GetAllowTargetRoot, IsReadyForAttach, SetWindPoint, GetWindPoint, GetAllowNo3D, SaveGame, LoadGame, a_event, a_root, a_attachRoot, a_refEffect, a_point, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::Dispel, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::Function5bb910: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -337,6 +339,8 @@ public:
     void DoStandardCustomSkillUsage(float a_secondsElapsed);  // compared: 0x5bd8f0
 
     const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090
+    void                 Dispel(bool a_force);   // callee at 0x5bb3b0
+    bool                 Function5bb910();       // callee at 0x5bb910
 
     // The handle of the caster, by value.
     BSPointerHandle<Actor> GetCasterHandle() const { return caster; }

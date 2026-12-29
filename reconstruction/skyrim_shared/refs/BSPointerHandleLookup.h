@@ -16,6 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check when the copy assignment was added; not opened for that edit; nothing was adapted from it then; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
+// NiPointer::Clear: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -84,6 +85,16 @@ public:
             }
         }
         return *this;
+    }
+
+    // Lets go of the object: the pointer is empty before the count goes down.
+    void Clear()
+    {
+        T* const old = ptr;
+        ptr = nullptr;
+        if (old) {
+            old->DecRefCount();
+        }
     }
 
     void reset()

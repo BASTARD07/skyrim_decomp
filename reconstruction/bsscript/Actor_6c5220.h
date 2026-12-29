@@ -104,6 +104,10 @@
 // ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40: GUESS(low)
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
+// ExtraDataType::kInteraction, Actor::GetCommandingActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under BSExtraDataList
+// Actor::Function6d8890, a_commander: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -156,6 +160,7 @@ class TESBoundObject;
 class TESFaction;
 class TESFile;
 class TESModelTextureSwap;
+class ActiveEffect;
 class BGSMessage;
 class BGSRefAlias;
 class TESQuest;
@@ -615,6 +620,7 @@ public:
     bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
 
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
+    NiNode* GetCell3D() const;                                  // callee at 0x2be360
     void GetWorldCoordinates(float& a_x, float& a_y) const;     // callee at 0x2bc6d0
 
     std::uint64_t grassCreateLock;  // 30
@@ -640,7 +646,8 @@ struct AITimeStamp
 enum class ExtraDataType : std::uint32_t
 {
     kAliasInstanceArray = 0x88,
-    kLargeRefOwnerCells = 0xA5
+    kLargeRefOwnerCells = 0xA5,
+    kInteraction = 0xA9
 };
 
 // The pieces of extra data and which kinds there are.
@@ -677,6 +684,7 @@ public:
     BSExtraData* GetAliasInstanceArray() const;  // callee at 0x1728d0
     BSExtraData* Add(BSExtraData* a_extra);  // callee at 0x17e0e0
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
+    bool HasExtraData_Unsafe(ExtraDataType a_type) const;  // callee at 0x1573e0
 
     bool IsEmpty() const { return !_extraData.data; }
 
@@ -962,6 +970,8 @@ public:
 
     void EvaluatePackage(bool a_immediate, bool a_resetAI);          // callee at 0x67f7b0
     void Function69d450(TESFaction* a_faction, std::int8_t a_rank);  // callee at 0x69d450
+    ActorHandle GetCommandingActor() const;                          // callee at 0x69c120
+    void Function6d8890(Actor* a_commander, ActiveEffect* a_effect);  // callee at 0x6d8890
     bool RemoveSpell(SpellItem* a_spell);                            // callee at 0x6d3f70
     bool CanUseMount();            // callee at 0x6acc10
     void FindHorsetoRideOnLoad();  // callee at 0x6abc90
