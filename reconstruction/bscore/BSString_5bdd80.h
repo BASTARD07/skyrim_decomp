@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the licence line is for the community name c_str and for MemoryManager.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, ClampLength5bdd80 and AllocateBlock5bdd80, after the merged BSStringT_10d710.h, with its two bounded copies as calls; BSString::operator+= and BSString::GetLength, after the merged unmapped/support/Owner1497e0_1497e0.h and Owner1497e0_1497e0.cpp; BSString::EndAt, after the merged unmapped/support/BSStringT_3bacf0.h; BSString::c_str, after the merged BSString_10d710.h
-// BSString, CopyText, End, Set, SetAt, EndAt, GetLength, c_str, TextOr, GetBuffer, a_other, text, length, capacity, a_text, a_maxLength, a_length, a_index, a_char: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
+// BSString, Assign, EndBlockAt, CopyText, End, Set, SetAt, EndAt, GetLength, c_str, TextOr, GetBuffer, a_other, text, length, capacity, a_text, a_maxLength, a_length, a_index, a_char: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
 // MemoryManager, Instance, Allocate, BufferRelease_5865d0, Function10c1d0, Function10c240: from MemoryManager.h, unmapped/support/FreeFunction_5865d0.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_8_f4.cpp:57 resembles BSString::c_str (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Smaller5bdd80, ClampLength5bdd80, AllocateBlock5bdd80, a_first, a_second, a_size, a_block, count, limit, size, old, release, total: GUESS(low)
@@ -74,6 +74,16 @@ inline void BSString::EndAt(std::uint32_t a_length)
     length = ClampLength5bdd80(a_length);
 }
 
+// Ends the text in the block after a_length characters and notes the length, as EndAt does.
+// NOTE: original writes to the block itself here, while EndAt gets it from GetBuffer, which looks first whether there is one.
+// guess: the string has two members that copy a text, and only Set goes through the accessor. The result is the same, because CopyText
+// ends a text only when there is a block.
+inline void BSString::EndBlockAt(std::uint32_t a_length)
+{
+    text[a_length] = 0;
+    length = ClampLength5bdd80(a_length);
+}
+
 // Changes one character; a zero ends the text there. A place behind the text is left alone.
 inline void BSString::SetAt(std::uint32_t a_index, char a_char)
 {
@@ -138,6 +148,12 @@ inline bool BSString::CopyText(const char* a_text, std::uint32_t a_maxLength)
 inline bool BSString::Set(const char* a_text, std::uint32_t a_maxLength)
 {
     return CopyText<&BSString::EndAt>(a_text, a_maxLength);
+}
+
+// Copies a text as CopyText does and ends it with EndBlockAt.
+inline bool BSString::Assign(const char* a_text, std::uint32_t a_maxLength)
+{
+    return CopyText<&BSString::EndBlockAt>(a_text, a_maxLength);
 }
 
 // Appends a text; the block grows when the result does not fit in it. A null text changes nothing.

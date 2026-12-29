@@ -37,6 +37,8 @@ void ReplaceBracketTags949980(BSString& a_text)
             char* const end = strchr(start, kBracketEnd);
             if (end) {
                 *end = 0;
+                // BUG: original quirk (R36): the text is cut at the end of the tag before the search and not after it, so the search cannot run past
+                // the end any more.
                 const char* const value = CutBefore949980(start, kTextSign, end);
                 *start = 0;
                 a_text += position;

@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_149520.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
 // Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
+// Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
 // 0x149520 DescriptionTags148b40::operator()
 // CI hash: 0x149520 ??RDescriptionTags148b40@@QEAAPEBDPEBD00@Z
 // a_tag, a_modifier, a_value, magnitude, value, form, global: GUESS(low)

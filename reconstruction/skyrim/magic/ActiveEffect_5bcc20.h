@@ -31,7 +31,7 @@ public:
 
     bool Set(const char* a_text, std::uint32_t a_maxLength = 0);  // callee at 0x10d710
     // Appends a text.
-    bool Assign(const char* a_text, std::uint32_t a_maxLength = 0);  // the body is in bscore/BSString_149520.h
+    bool Assign(const char* a_text, std::uint32_t a_maxLength = 0);
     std::int32_t Format(const char* a_format, ...);  // callee at 0x127190
     BSString& operator+=(const char* a_text);  // callee at 0x1497e0
     // Changes one character of the text.
@@ -55,7 +55,7 @@ private:
     // The common part of Set and Assign. End is the member that ends the text in the block and notes its length.
     template <void (BSString::*End)(std::uint32_t)>
     bool CopyText(const char* a_text, std::uint32_t a_maxLength);
-    void EndBlockAt(std::uint32_t a_length);  // the body is in bscore/BSString_149520.h
+    void EndBlockAt(std::uint32_t a_length);
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 

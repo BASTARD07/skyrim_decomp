@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the licence line is for the community name kHealth
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
+// Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
 // 0x5be4e0 ActiveEffectReplaceTagsFunc::operator()
 // CI hash: 0x5be4e0 ??RActiveEffectReplaceTagsFunc@@QEAAPEBDPEBD00@Z
 // a_tag, a_modifier, a_value, magnitude, item, value, detrimental, info, inverted, form, global: GUESS(low)

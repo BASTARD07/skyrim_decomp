@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_149520.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
 // Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DescriptionTags148b40: from FreeFunction_148e40.h, labelled there
-// BSString, Assign: from bscore/BSString_149520.h, labelled there
+// BSString, Assign: from bscore/BSString_5bdd80.h, labelled there
 // TESForm, TESGlobal, formType: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
 // ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-#include "../../bscore/BSString_149520.h"
+#include "../../bscore/BSString_5bdd80.h"
 #include "../../skyrim_shared/actors/ActorValueList_4453e0.h"
 #include "../../skyrim_shared/forms/TESGlobal_340920.h"
 #include "FreeFunction_148e40.h"
