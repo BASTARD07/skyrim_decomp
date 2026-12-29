@@ -16,7 +16,9 @@
 struct Text1270740;
 struct Text1270a00;
 
+// noexcept: as the included header declares the constructor
 extern template InlineText130c6e0<0x27, Text1270740>::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x130c6e0
+// noexcept: as the included header declares the constructor
 extern template InlineText130c6e0<0x3F, Text1270a00>::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x137c470
 
 // Two texts and a word.
@@ -24,6 +26,7 @@ struct Entry1418f10
 {
     Entry1418f10(Entry1418f10&&) = default;
     // Takes over another entry.
+    // noexcept: a move assignment only takes over what the other entry owns
     Entry1418f10& operator=(Entry1418f10&& a_other) noexcept;  // callee at 0x141af80
 
     InlineText130c6e0<0x27, Text1270740> unk00;  // 00
