@@ -37,7 +37,7 @@ constexpr float         kPercentFactor = 100.0f;
 class Actor
 {
 public:
-    // guess: scales a change of health; the body in unmapped/leaves/Function6892f0.cpp multiplies it by a factor.
+    // guess: scales a change of health; the accepted body of 0x6892f0 in unmapped/leaves multiplies it by a factor.
     float ScaleDamage6892f0(float a_change, float a_unk);  // callee at 0x6892f0
 };
 extern Actor* g_player3230778;  // data at 0x3230778

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EffectTags949e40, MagicItem: from FreeFunction_949e40.h, labelled there
 // Actor, LookupByEditorID, g_player3230778, g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, kGlobalForm, kPercentFactor, kPercentValue: from DescriptionTags148b40_149520.h, labelled there
-// kModSpellMagnitude, kModSpellDuration, HandleEntryPoint38cff0, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of BGSEntryPoint there; the address in the function's name is ours
+// kModSpellMagnitude, kModSpellDuration, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HandleEntryPoint38cff0: GUESS(low); the name is that of a member of BGSEntryPoint in the community header, with the address added
 // a_item, a_target, a_value: GUESS(low)
 #pragma once
 
