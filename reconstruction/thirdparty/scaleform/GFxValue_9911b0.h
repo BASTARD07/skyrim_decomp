@@ -13,6 +13,7 @@
 // GFxValue::CleanManaged: GUESS(low); as in ManagedValue_cf6e60.h
 // Adapted bodies: GFxValue::GetType and GFxValue::GetString from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:656 and :735 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_c_f4.cpp:31 resembles GFxValue::IsManagedValue (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:749 resembles GFxValue::GetString (found by the origin check after the draft; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
