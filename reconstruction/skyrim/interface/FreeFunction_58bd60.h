@@ -2,8 +2,13 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CollectionView58bd60, CollectionVersion58bd60, PartName58bd60, NewPart58bd60: GUESS(low) STANDIN; named by what is done with them
-// FillCollectionInfo, TextOf, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, unk10, unk18, a_to, a_from, a_text, a_source, a_name, a_value, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
+// FillCollectionInfo, TextOf, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, unk10, unk18, a_to, a_from, a_other, a_text, a_source, a_name, a_value, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
 // Function12766f0, Function12760c0: GUESS(low); the merged units unmapped/support/FreeFunction_125d8d0.h and unmapped/support/FreeFunction_12760c0.h declare them for one placeholder of the collection each and for arrays without a constructor
+// BSTArray_ce0cb0, GetSize: from bscore/BSTArray_ce0cb0.h, labelled there
+// BSPlatform, BSBNETImage, HasText: from bssystem/BSMarketplaceImage_12ebc50.h, labelled there
+// CollectionPart, CreationsString, NumberedText, VectorElement11c980, number, text: from std/VectorElement11c980.h, labelled there
+// BSPlatform, BSStringT_5f8e60, BSUserContentCollection, Entry, NumberedText, TextPair, number, second, text: from unmapped/support/BSUserContent.h, labelled there
+// Set, TextPair_12766f0, c_str, data, shown: from unmapped/support/FreeFunction_125d8d0.h, labelled there
 #pragma once
 #include <cstdint>
 #include <memory>
