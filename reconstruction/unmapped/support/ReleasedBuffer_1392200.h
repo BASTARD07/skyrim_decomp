@@ -28,7 +28,7 @@ public:
     // NOTE: original clears the block pointer although the object is going away.
     ~ReleasedBuffer_1392200() override { Reset(); }
 
-    // Gives the block back and clears the members, presumably so that the object can be filled again.
+    // Gives the block back and clears the pointer to it, presumably so that the object can be filled again.
     void Reset()
     {
         if (release) {

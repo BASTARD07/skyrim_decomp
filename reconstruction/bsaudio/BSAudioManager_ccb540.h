@@ -17,7 +17,7 @@
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 // SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
 // BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
-// SOUND_MSG::Unk15, SOUND_MSG::Unk43, BSAudioManager::Functionccbf80, BSAudioManager::Functionccc6c0: GUESS(low); named after the message they send; the value of message 15 is presumably a flag
+// SOUND_MSG::Unk15, SOUND_MSG::Unk43, BSAudioManager::Functionccbf80, BSAudioManager::Functionccc6c0: GUESS(low); the two messages are named by number, the two functions by address; the value of message 15 is presumably a flag
 // BSAudioManager::ownerThread, BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
