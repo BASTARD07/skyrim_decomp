@@ -69,7 +69,8 @@ struct MiddleHighProcessData
 };
 static_assert(offsetof(MiddleHighProcessData, actorMountPosition) == 0xC8, "MiddleHighProcessData::actorMountPosition offset");
 
-// What runs an actor. Partial view: the data for the two middle distances. The merged view in ActorProcess_3ac6e0.h uses other handle classes than the actor here.
+// What runs an actor. Partial view: the data for the two middle distances. The merged view in ActorProcess_3ac6e0.h uses other handle classes than the actor here,
+// and the AIProcess of the included Actor_180a90.h, the same class, does not name this data.
 class ActorProcess
 {
 public:

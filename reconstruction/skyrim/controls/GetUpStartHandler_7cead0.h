@@ -284,7 +284,7 @@ constexpr std::int32_t kGetUpReanimated = 0;
 constexpr std::int32_t kGetUpPlain = 1;
 constexpr std::int32_t kGetUpSwimming = 2;
 
-extern float g_value20d1988;  // data at 0x20d1988; holds 5
+extern float g_value20d1988;  // data at 0x20d1988
 
 class BSIntrusiveRefCounted
 {

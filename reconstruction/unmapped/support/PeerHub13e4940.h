@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image, through the included headers; the pinned image listing and its strings).
 // Code origin: the class follows PeerHub_13e4aa0 of the merged unmapped/support/PeerHub_13e4aa0.h, the logging block WarnNoCallback13a56d0 of the merged unmapped/support/BatchOperation_13a56d0.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: PeerInUse, from PeerHub_13e4aa0 in unmapped/support/PeerHub_13e4aa0.h; LogThreadCheck13e4940, from WarnNoCallback13a56d0 in unmapped/support/BatchOperation_13a56d0.h (both this project, CC0-1.0)
+// Adapted bodies: PeerInUse, from PeerHub_13e4aa0 in unmapped/support/PeerHub_13e4aa0.h; LogThreadCheck13e4940, from WarnNoCallback13a56d0 in unmapped/support/BatchOperation_13a56d0.h; GetOwnerThread has the form of Item_13477c0::GetKeyOpt in unmapped/support/FreeFunction_13477c0.h (all this project, CC0-1.0)
 // GetPeer, Function13e4a60, Reconnect, a_number: GUESS(low); as in PeerHub_13e4aa0.h
 // PeerHub13e4940, Unk01, PeerInUse, GetOwnerThread, peers, current, unk82C8, ownerThread, a_thread, a_which: GUESS(low) STANDIN; that the numbers name threads is a guess from the message
 // LogThreadCheck13e4940, kErrorLevel13e4940, gLogChannel_20d5020, g_text1b0d480: GUESS(low)

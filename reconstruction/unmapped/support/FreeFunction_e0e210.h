@@ -19,7 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// guess: the bit pattern in the number of a picture that says of which kind it is.
+// The bits in the number of a picture that say of which kind it is.
 constexpr std::uint32_t kDynFontImage = 0x90000;
 
 // The corners of a part of a picture.

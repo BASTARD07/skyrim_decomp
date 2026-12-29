@@ -31,7 +31,7 @@
 class hkStepInfo
 {
 public:
-    alignas(16) float startTime;     // 00; aligned because a step is copied as one vector
+    alignas(16) float startTime;     // 00; aligned as in the merged hkpContinuousSimulation_b6e800.h; both steps lie at multiples of 16 in their classes
     float             endTime;       // 04
     float             deltaTime;     // 08
     float             invDeltaTime;  // 0C

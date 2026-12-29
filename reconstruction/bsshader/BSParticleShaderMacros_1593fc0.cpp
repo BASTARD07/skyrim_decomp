@@ -25,6 +25,7 @@ inline void AddMacro(ShaderMacro_158d770* a_macros, std::uint32_t& a_count, cons
 ShaderMacro_158d770* BSParticleShaderMacros::Function1593fc0(std::uint32_t a_technique, ShaderMacro_158d770* a_macros)
 {
     std::uint32_t count = 0;
+    // The cases stand in the order of the original: the techniques with two macros first.
     switch (a_technique) {
     case 4:
         AddMacro(a_macros, count, g_text1b51450);
