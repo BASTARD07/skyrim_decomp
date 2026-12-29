@@ -24,7 +24,7 @@ extern TESDataHandler* g_dataHandler219ded8;  // data at 0x219ded8
 extern const char g_text1908280[];            // guess: the file name of the game's master file, data at 0x1908280
 
 bool Function159a260(const char* a_name);                                  // callee at 0x159a260
-extern "C" int StrCompare15a990c(const char* a_left, const char* a_right);  // callee at 0x15a990c
+extern "C" int StrCompare15a990c(const char* a_left, const char* a_right);  // callee at 0x15a990c, a function of the C runtime and so with C linkage
 void FreeBlock(BSTArrayHeapAllocator* a_array);                            // callee at 0xce0ed0
 
 // A list of file names that releases its texts and its memory itself.
@@ -76,11 +76,11 @@ inline const TESFile* GetSmallFile(const TESFileCollection& a_files, std::uint32
     return a_files.smallFiles.Get(a_index);
 }
 
-// Appends the names of all loaded files, first the full and then the light ones, without the master file and the files that Function159a260 picks out as official or listed.
+// Appends the names of all loaded files, first the full and then the light ones, without the master file and the files for which Function159a260 is true.
 inline void CollectNames(const TESDataHandler& a_handler, NameLista69c40& a_names)
 {
     const TESFileCollection& loaded = a_handler.compiledFileCollection;
-    // The place of a full file in the load order has one byte, that of a light file two; the counts are cut to the same sizes.
+    // guess: the counts are cut to the size that a position in the load order has for each kind of file.
     for (std::uint32_t i = 0, count = static_cast<std::uint8_t>(loaded.files.QSize()); i < count; ++i) {
         const TESFile* const file = GetFile(loaded, i);
         if (file && StrCompare15a990c(file->fileName, g_text1908280) != 0 && !Function159a260(file->fileName)) {
@@ -98,6 +98,6 @@ inline void CollectNames(const TESDataHandler& a_handler, NameLista69c40& a_name
 class Objecta69f30
 {
 public:
-    // True when the names of the loaded files fit a_saved, a list of file names in load order. Nothing loaded fits every list.
+    // Tells whether the names of the loaded files fit a_saved, a list of file names in load order. Without a loaded file any list fits.
     bool Functiona69c40(const BSTArray<BSFixedString, BSTArrayHeapAllocator>& a_saved);  // compared: 0xa69c40
 };

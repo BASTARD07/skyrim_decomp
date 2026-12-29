@@ -6,7 +6,7 @@
 // CI hash: 0xa69c40 ?Functiona69c40@Objecta69f30@@QEAA_NAEBV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@@Z
 #include "Objecta69f30_a69c40.h"
 
-// True when the names of the loaded files fit a_saved, a list of file names in load order. Nothing loaded fits every list.
+// Tells whether the names of the loaded files fit a_saved, a list of file names in load order. Without a loaded file any list fits.
 bool Objecta69f30::Functiona69c40(const BSTArray<BSFixedString, BSTArrayHeapAllocator>& a_saved)
 {
     NameLista69c40 names;
