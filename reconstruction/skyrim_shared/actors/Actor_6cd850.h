@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::ObjectHit and Actor::GetWeaponMovement, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp (CC0-1.0); GetReal and ToNiPoint3, from the merged skyrim/ai/ActorProcess_723b60.h; bhkWorldObject::GetCollisionFilter and GetShapeHolder, from the merged unmapped/support/FreeFunction_404540.h. The origin check reports NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), and free operator* as similar to powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:155 (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp:1
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800 (consulted for comparison only; nothing adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780 (consulted for comparison only; nothing adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,26 +27,26 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenelight.cpp:477 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_3_o2.cpp:54 resembles TESObjectREFR::IsDestroyed (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_3_o2.cpp:54 resembles TESObjectREFR::IsObjectDestroyed (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, TESObjectCELL, BGSAttackData, TESObjectWEAP, InventoryEntryData, AIProcess, BGSImpactData, BGSImpactDataSet, BGSTextureSet, BGSMaterialType, BGSBlockBashData, TESModel, TES, NiAVObject, NiNode, NiPoint3, NiMatrix3, NiColor, BSFixedString, hkVector4, hkpShape, hkpCollidable, hkpMotion, hkpWorldObject, hkpRigidBody, hkpWorld, bhkShape, bhkWorldObject, bhkWorld, bhkNiCollisionObject, ScriptEventSourceHolder, TESHitEvent, BGSImpactManager, bhkCollisionFilter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only the members and virtual slots used here
 // WeaponType, kHandToHandMelee, kTwoHandSword, kTwoHandAxe, DecalFlag, kParallax, kAlphaBlending, kAlphaTesting, kNoSubtextures, kActionDestroyObject: GUESS(low); the values are those the listing uses
 // IsLeftAttack, GetCollisionFilterInfo, CreateRefHandle, DamageObject, SetActorCause, GetActorCause, Get3D1, Get3D2, GetEyeVector, GetbhkWorld, GetLandMaterialType, GetMaterialID, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ObjectHit, Actor::GetWeaponMovement, PlayerCharacter::AddPlayerAction, GetRotationZToVectorTranspose: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ImpactSoundData, GetChildShapeHolder: GUESS(low)
-// HitData, HitData::Populate, DECAL_CREATION_DATA, CFilter, CFilter::filter: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetChildShapeHolder: GUESS(low)
+// HitData, HitData::Populate, DECAL_CREATION_DATA, CFilter, CFilter::filter, ImpactSoundData, impactData, position, objectToFollow, sound1, sound2, playSound1, playSound2, lowPriority, pool: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpCdBodyPairCollector, hkpAllCdBodyPairCollector, bhkFilteredCdBodyCollector: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpCdBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkInplaceArray: GUESS(low) STANDIN; named as in the merged bshavok headers
-// hkpRootCdBodyPair, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, AddCdBodyPair, earlyOut, hits, Reset: GUESS(low); the first class and the pair callback are named as in the merged bshavok/hkpCdBody_b3fce0.h
+// hkInplaceArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN
+// hkpRootCdBodyPair, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, earlyOut, hits, Reset: GUESS(low); the first class and the pair callback are named as in the merged bshavok/hkpCdBody_b3fce0.h
 // GetReal, ToNiPoint3, kHavokToGame, kGameToHavok: GUESS(low); as in the merged skyrim/ai/ActorProcess_723b60.h
 // GetShapeHolder, GetHitMaterial, GetCollidable, GetCollisionFilter, GetLayer, GetGroup, IsBipedLayer, kInvalidShapeKey, CollisionLayer, kLayerBiped, kLayerGround, kLayerDeadBiped, kLayerBipedNoCharacter, kLayerUnused, FormType, kFormWeapon, kFormActorCharacter: GUESS(low)
 // HitCaster, HitCasterResult, DecalQuery, HavokWorldLock, WorldWriteLock, FixedStringHolder, HitEventSource, RandomGenerator: GUESS(low) STANDIN
-// GetHitCaster, SetCollisionGroup, Cast, GetDecalQuery, CollectHits, SetCollisionEnabled, GetAVObjectFromCollidable, GetNodeFromCollidable, GetRefFromAVObject, GetFixedStringHolder, FindMountBone, GetAnyEquippedWeapon, GetWeaponEntry, GetAttackData, IsBash, kBashBit, IsDestroyed, kDestroyedBit, CheckImpactCooldown, GetCurrentWeaponPos, GetLastWeaponPos: GUESS(low)
-// CanAcceptDecals, AsActor, ApplyDecal, GetLandAVObject, GetDecalTextureSet, SpawnImpactParticle, PlayImpactSound, IsMovableMotionType, GetScriptEventSourceHolder, SendHitEvent, SendEvent: GUESS(low)
+// GetHitCaster, SetCollisionGroup, Cast, GetDecalQuery, CollectHits, SetCollisionEnabled, GetAVObjectFromCollidable, GetNodeFromCollidable, GetRefFromAVObject, GetFixedStringHolder, FindMountBone, GetAnyEquippedWeapon, GetWeaponEntry, GetAttackData, IsBash, kBashBit, IsObjectDestroyed, kDestroyedBit, CheckImpactCooldown, GetCurrentWeaponPos, GetLastWeaponPos: GUESS(low)
+// CanAcceptDecals, AsActor, ApplyDecal, GetLandAVObject, SpawnImpactParticle, PlayImpactSound, IsMovableMotionType, GetScriptEventSourceHolder, SendHitEvent, SendEvent: GUESS(low)
 // MultiplyMatrices, ComputeSinCos, Normalize2b6540, RandomFloat, RandomFloatRange, NextRandomInt, NormalizeRandomUint, GetRandomGenerator, kTwoPi, kColorScale: GUESS(low)
 // g_noAttack31e7950, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_disableHitEffectsOnActors20b6a10, g_frameTime3275608: GUESS(low)
 // Setting, NiPointer, NiObject, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, hkArray: from the included headers, labelled there
-// Unk_00 to Unk_C1, unk00 to unkF8, a_*: GUESS(low)
+// Unk_00 to Slot_C1, unk00 to unkF8, a_*: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -742,7 +742,7 @@ public:
 
     static constexpr std::uint32_t kDestroyedBit = 23;
 
-    bool            IsDestroyed() const { return (formFlags >> kDestroyedBit) & 1; }
+    bool            IsObjectDestroyed() const { return (formFlags >> kDestroyedBit) & 1; }
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
     bool            CanAcceptDecals();  // callee at 0x200340
     Actor*          AsActor();
@@ -812,7 +812,7 @@ public:
     virtual void Unk_BE();
     virtual void Unk_BF();
     virtual void Unk_C0();
-    virtual void Unk_C1();
+    virtual void Slot_C1();
     virtual void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_flag);  // C2
 
     std::uint8_t unk68[0xF8 - 0x68];  // 68
@@ -1012,7 +1012,7 @@ struct TES
 {
     std::uint32_t  GetLandMaterialType(const NiPoint3& a_pos);  // callee at 0x1a59d0
     NiAVObject*    GetLandAVObject(const NiPoint3& a_pos);      // callee at 0x1a5760
-    TESObjectCELL* GetCell(const NiPoint3& a_pos);              // callee at 0x1a3c60
+    TESObjectCELL* GetCell(NiPoint3 a_pos);              // callee at 0x1a3c60
 };
 
 extern TES*           g_tes32303b8;            // data at 0x32303b8
@@ -1286,28 +1286,29 @@ void SpawnImpactParticle(TESObjectCELL*  a_cell,
                          std::uint32_t   a_flags,
                          NiAVObject*     a_obj);  // callee at 0x4ae870
 
+// Request payload passed to BGSImpactManager::PlayImpactSound.
 struct ImpactSoundData
 {
-    BGSImpactData* impactData;  // 00
-    NiPoint3*      position;    // 08
-    NiAVObject*    object;      // 10
-    void*          unk18;       // 18
-    void*          unk20;       // 20
-    bool           playSound1;  // 28
-    bool           playSound2;  // 29
-    bool           unk2A;       // 2A
-    void*          unk30;       // 30
+    BGSImpactData* impactData;      // 00
+    NiPoint3*      position;        // 08
+    NiAVObject*    objectToFollow;  // 10
+    void*          sound1;          // 18
+    void*          sound2;          // 20
+    bool           playSound1;      // 28
+    bool           playSound2;      // 29
+    bool           lowPriority;     // 2A
+    void*          pool;            // 30
 
     ImpactSoundData(BGSImpactData* a_impact, NiPoint3* a_pos)
         : impactData(a_impact)
         , position(a_pos)
-        , object(nullptr)
-        , unk18(nullptr)
-        , unk20(nullptr)
+        , objectToFollow(nullptr)
+        , sound1(nullptr)
+        , sound2(nullptr)
         , playSound1(true)
         , playSound2(true)
-        , unk2A(false)
-        , unk30(nullptr)
+        , lowPriority(false)
+        , pool(nullptr)
     {}
 };
 

@@ -2,8 +2,8 @@
 // Code origin: Actor::ObjectHit and Actor::GetWeaponMovement are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp:1
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800 (consulted for comparison only; nothing adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780 (consulted for comparison only; nothing adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x6cd850 Actor::ObjectHit
 // CI hash: 0x6cd850 ?ObjectHit@Actor@@QEAAPEAV1@XZ
@@ -239,7 +239,7 @@ Actor* Actor::ObjectHit()
                                 continue;
                             }
 
-                            TESObjectCELL*      decalCell = g_tes32303b8->GetCell(NiPoint3(hitPos));
+                            TESObjectCELL*      decalCell = g_tes32303b8->GetCell(hitPos);
                             DECAL_CREATION_DATA decalData;
                             decalData.origin = center;
                             decalData.direction = normal;
@@ -296,7 +296,7 @@ Actor* Actor::ObjectHit()
                             hitRef->SetActorCause(GetActorCause());
                         }
                         hitRef->DamageObject(damage, false);
-                        if (hitRef->IsDestroyed() && this == g_playerSingleton3230778) {
+                        if (hitRef->IsObjectDestroyed() && this == g_playerSingleton3230778) {
                             g_playerSingleton3230778->AddPlayerAction(PlayerCharacter::kActionDestroyObject, hitRef);
                         }
                     }
