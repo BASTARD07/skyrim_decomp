@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e23da7d9d281eaa078f01ca4929bc86b4906da915095fc0d39910bb55178f6f7",
+        "object_sha256": "25c28c93f02696d66aa646224875ca360ef8ce87e82965dec939105be108a0df",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSStorage.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cc2fb9b470598530bf1a0521e4ea04fdfedf2842",
+    "base_sha": "0841851f61f23cd447e9657b84c323aee1151ce7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "bb3eddb3a04fc3cc4c15ee33adb3dd9133b68d46",
+    "head_sha": "b5237dba5e02b20b297c653da7002e52cc59b6ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52482083130,
+    "run_id": 52539325303,
     "rva": "0x3acab0",
     "schema": 2,
-    "source_sha256": "20b10179a320c1e027a43d7f70be5751856a751c92504f9376b2a7acb2916682",
+    "source_sha256": "3fbd74a94d9e80051daafb76221c8be61619cc02575555bd40678b665cafa7f9",
     "status": "pass",
     "symbols": [
       "?Slot02@SceneActionResultsCallBack@@UEAA_NPEAVBSStorage@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "af00d23278dd4c27e94ee422a876c9aa64a4bd93cecc39828b3a78488c7f533d",
           "code_sections": 1,
-          "object_sha256": "e23da7d9d281eaa078f01ca4929bc86b4906da915095fc0d39910bb55178f6f7"
+          "object_sha256": "25c28c93f02696d66aa646224875ca360ef8ce87e82965dec939105be108a0df"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/SceneActionResultsCallBack_3acab0.cpp",
-          "source_revision": "20b10179a320c1e027a43d7f70be5751856a751c92504f9376b2a7acb2916682"
+          "source_revision": "3fbd74a94d9e80051daafb76221c8be61619cc02575555bd40678b665cafa7f9"
         },
         "symbol_map_sha256": "b7e8b69d6daeac3a185f41b81f725f1fee3a0d186d8923056bd2480b0ce3f1b9",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/SceneActionResultsCallBack_3acab0.cpp",
-    "digest": "20b10179a320c1e027a43d7f70be5751856a751c92504f9376b2a7acb2916682",
+    "digest": "3fbd74a94d9e80051daafb76221c8be61619cc02575555bd40678b665cafa7f9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSStorage.h",
