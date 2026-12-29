@@ -4,11 +4,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // hkpConvexVerticesShape: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpConvexVerticesShape::aabbHalfExtents, hkpConvexVerticesShape::aabbCenter: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// CalcAabb: from bshavok/hkAabbUtil_c3b510.h, labelled there
+// AabbSteps: from bshavok/AabbSteps_c3b510.h, labelled there
 // hkpConvexShape, GetAabb, a_transform, a_tolerance, a_aabbOut: from bshavok/hkpConvexShape_b419f0.h, labelled there
 #pragma once
 
-#include "bshavok/hkAabbUtil_c3b510.h"
+#include "bshavok/AabbSteps_c3b510.h"
 #include "bshavok/hkpConvexShape_b419f0.h"
 
 class hkpConvexVerticesShape : public hkpConvexShape

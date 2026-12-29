@@ -6,13 +6,13 @@
 // useCachedAabb, aabbHalfExtents, aabbCenter, childShapes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); spelled there with a member prefix
 // unk30, a_localToWorld, a_tolerance, a_out: GUESS(low)
 // hkpConvexShape, radius: from bshavok/hkpConvexShape_b419f0.h, labelled there; hkpShapeContainer, hkTransform, hkAabb, hkArray: from bshavok/hkpCdBody_b3fce0.h, labelled there
-// CalcAabb: from bshavok/hkAabbUtil_c3b510.h, labelled there
+// AabbSteps: from bshavok/AabbSteps_c3b510.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkAabbUtil_c3b510.h"
+#include "bshavok/AabbSteps_c3b510.h"
 #include "bshavok/hkpConvexShape_b419f0.h"
 
 class hkpConvexListShape : public hkpConvexShape, public hkpShapeContainer

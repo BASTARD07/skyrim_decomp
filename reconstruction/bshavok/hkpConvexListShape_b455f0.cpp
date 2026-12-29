@@ -13,7 +13,7 @@ void hkpConvexListShape::GetAabb(const hkTransform& a_localToWorld, float a_tole
     if (useCachedAabb) {
         hkVector4 extraRadius;
         extraRadius.quad = _mm_set1_ps(a_tolerance + radius);  // the same number everywhere
-        CalcAabb(a_localToWorld, aabbHalfExtents, aabbCenter, extraRadius, a_out);
+        AabbSteps::CalcAabb(a_localToWorld, aabbHalfExtents, aabbCenter, extraRadius, a_out);
     } else {
         childShapes._data[0]->GetAabb(a_localToWorld, a_tolerance, a_out);
         hkAabb childAabb;

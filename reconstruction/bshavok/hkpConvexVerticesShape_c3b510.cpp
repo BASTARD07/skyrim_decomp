@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc3b510 hkpConvexVerticesShape::GetAabb
-// Adapted bodies: none in this file; the steps of the box stand in hkAabbUtil_c3b510.h
+// Adapted bodies: none in this file; the steps of the box stand in AabbSteps_c3b510.h
 #include "hkpConvexVerticesShape_c3b510.h"
 
 // The box in the world around the local box of the vertices, grown by the radius and the tolerance.
@@ -12,5 +12,5 @@ void hkpConvexVerticesShape::GetAabb(const hkTransform& a_transform, float a_tol
 {
     hkVector4 grow;
     grow.quad = _mm_set1_ps(a_tolerance + radius);  // the same number everywhere
-    CalcAabb(a_transform, aabbHalfExtents, aabbCenter, grow, a_aabbOut);
+    AabbSteps::CalcAabb(a_transform, aabbHalfExtents, aabbCenter, grow, a_aabbOut);
 }
