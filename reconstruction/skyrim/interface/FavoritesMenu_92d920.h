@@ -1,7 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; F4 sibling resemblance; the executable's RTTI; the pinned image listing).
 // Code origin: written from the pinned image listing; declarations and inline array bodies follow the cited reconstruction units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArrayConstIterator, BSTArrayIterator and BSTArray from reconstruction/skyrim/interface/BGSListForm_9a7b90.h (MIT), which adapts them from reconstruction/skyrim_shared/forms/BGSListForm_3202f0.h (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:89 resembles BSTArrayIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // FavoritesMenu: EXE_RTTI STANDIN; declared again because the shared menu header has no nested collector or array iterators; bases and offsets follow reconstruction/skyrim/interface/FavoritesMenu.h
 // FavoritesMenu::Function92d920: GUESS(low); the bool result follows the shared declaration and its accepted caller
 // FavoritesMenu::Function92d7a0, FavoritesMenu::Function92d3d0: GUESS(low); the first follows the destructor units, and the second is named for its address
