@@ -104,6 +104,10 @@
 // ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40: GUESS(low)
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
+// TESForm::GetGoldValue, TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::GetLock, REFR_LOCK, ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetPersistentCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// FormType::Faction, ExtraDataType::kTimeLeft, TESObjectREFR::GetBaseObject, TESObjectREFR::GetAction, ActorState::GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::IsFurniture, ExtraDataList::FindByType: GUESS(low); merged headers use the first name for the same callee
 #pragma once
 
 #include <cmath>
@@ -126,6 +130,7 @@ struct DoorTeleportData;
 struct Effect;
 struct FORM;
 struct FORM_GROUP;
+struct REFR_LOCK;
 struct LOADED_REF_DATA;
 class AIProcess;
 class Actor;
@@ -422,6 +427,7 @@ static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 enum class FormType : std::uint8_t
 {
+    Faction = 0x0B,
     Spell = 0x16,
     Door = 0x1D,
     Reference = 0x3D,
@@ -502,6 +508,7 @@ public:
     virtual bool QAvailableInGame() const;  // 3A
 
     const char* GetFullName() const;  // callee at 0x1e8460
+    std::int32_t GetGoldValue() const;  // callee at 0x1f3560
 
     FormID GetFormID() const { return formID; }
 
@@ -609,6 +616,8 @@ public:
     static constexpr std::uint32_t kSkyBit = 13;
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
 
+    using TESFullName::GetFullName;  // the name of the cell itself, not the look-up every form has
+
     // True for the cell that holds what flies above a world.
     bool IsSkyCell() const { return ((formFlags >> kSkyBit) & 1) != 0; }
 
@@ -639,6 +648,7 @@ struct AITimeStamp
 // What a piece of extra data is about.
 enum class ExtraDataType : std::uint32_t
 {
+    kTimeLeft = 0x27,
     kAliasInstanceArray = 0x88,
     kLargeRefOwnerCells = 0xA5
 };
@@ -673,10 +683,19 @@ public:
     bool Function15ad80(ExtraDataList* a_other, bool a_flag);  // callee at 0x15ad80, guess: whether the lists differ in something this one has
     void SetCount(std::uint16_t a_count);  // callee at 0x160760
     std::int16_t GetCount() const;  // callee at 0x1648f0
+    TESObjectCELL* GetPersistentCell() const;  // callee at 0x164e50
     const char* Function164eb0() const;  // callee at 0x164eb0
     BSExtraData* GetAliasInstanceArray() const;  // callee at 0x1728d0
     BSExtraData* Add(BSExtraData* a_extra);  // callee at 0x17e0e0
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
+    BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0, for a caller that holds the lock
+
+    // The data of one kind, looked up while no other thread changes the list.
+    BSExtraData* FindByType(ExtraDataType a_type) const
+    {
+        BSReadLockGuard guard(_lock);
+        return GetExtraDataUnsafe(a_type);
+    }
 
     bool IsEmpty() const { return !_extraData.data; }
 
@@ -758,14 +777,21 @@ public:
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
     bool Function2e4800() const;  // callee at 0x2e4800
     float GetScale() const;  // callee at 0x2e6f30
+    std::uint32_t GetAction() const;  // callee at 0x2e7a10
     float Function2eeba0();  // callee at 0x2eeba0
     void SetPosition(const NiPoint3& a_pos);  // callee at 0x2f0ef0
+    const char* GetReferenceName() const;  // callee at 0x2f0b30
     TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
+    bool IsFurniture() const;  // callee at 0x2ffa40
     TESForm* GetOwner() const;  // callee at 0x300440
     bool IsAnOwner(const Actor* a_actor, bool a_checkFactions, bool a_checkBase) const;  // callee at 0x300cf0
     float Function300ee0() const;  // callee at 0x300ee0
     DoorTeleportData* GetTeleportData();  // callee at 0x301090
+    REFR_LOCK* GetLock();  // callee at 0x301360
+
+    // The object this reference places.
+    TESBoundObject* GetBaseObject() const { return data.objectReference; }
 
     // This reference as an actor, nothing when it is something else.
     Actor* AsActor();
@@ -874,6 +900,7 @@ class ActorState : public IMovementState
 public:
     ACTOR_LIFE_STATE GetLifeState() const { return static_cast<ACTOR_LIFE_STATE>((actorState1 >> 21) & 0xF); }
     FLY_STATE        GetFlyState() const { return static_cast<FLY_STATE>((actorState1 >> 18) & 7); }
+    std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // 0 for an actor that neither sits nor sleeps
 
     void Function6e1ab0(bool a_switch1);  // callee at 0x6e1ab0
 

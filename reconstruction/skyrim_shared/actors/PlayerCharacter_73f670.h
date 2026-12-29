@@ -51,6 +51,9 @@
 // NiAVObject, AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
+// AIProcess::GetOccupiedFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::Function7253c0, PlayerCharacter::Function75b130, a_owner, g_player3230778: GUESS(low)
+// PlayerCharacter::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
@@ -484,6 +487,9 @@ class AIProcess
 public:
     void CreateData6f0370();            // callee at 0x6f0370
     void Function7274a0(bool a_value);  // callee at 0x7274a0
+
+    ObjectRefHandle GetOccupiedFurniture() const;  // callee at 0x725300
+    std::int32_t    Function7253c0() const;        // callee at 0x7253c0, guess: which of its markers the actor uses
 };
 
 // RULE-EXCEPTION: R1, a merged pathfinding unit declares this constructor with its own point and array headers and without an allocator for new.
@@ -699,6 +705,9 @@ public:
 };
 }  // namespace PlayerBase
 
+class PlayerCharacter;
+extern PlayerCharacter* g_player3230778;  // data at 0x3230778, the player as most of the game reads him
+
 // The community gives the offsets of an older version; the members stand further on here, at the offsets written beside them.
 // RULE-EXCEPTION: R1, the merged headers declare partial views of the player; none has the bases and members this constructor sets.
 class PlayerCharacter :
@@ -722,11 +731,14 @@ public:
 
     PlayerCharacter();
 
+    static PlayerCharacter* GetSingleton() { return g_player3230778; }
+
     // noexcept: the function makes one static object that keeps two pointers, so no step of it can throw; the exception data of 0x73f670
     // has no entry for this call either.
     Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body is in PlayerCharacter_76f700.cpp
     void Function778cb0();                // callee at 0x778cb0
     void Function300b60(void* a_object);  // callee at 0x300b60
+    bool Function75b130(TESForm* a_owner, std::int32_t a_value);  // callee at 0x75b130, guess: whether that owner lets the player take a thing of that value
 
     // Stores whether the game moves the player to a place; he avoids others only while the game moves him.
     // The separate copy of this function is compared in PlayerCharacter_756ba0.cpp.
