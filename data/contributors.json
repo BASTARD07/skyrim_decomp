@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8192,
-      "matched_bytes": 603905
+      "verified_matches": 8234,
+      "matched_bytes": 614429
     },
     "bastard07": {
       "handle": "bastard07",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6809,
-      "matched_bytes": 1613035
+      "verified_matches": 6814,
+      "matched_bytes": 1614583
     },
     "brekembe": {
       "handle": "brekembe",
@@ -187,8 +187,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 103,
-      "matched_bytes": 70972
+      "verified_matches": 137,
+      "matched_bytes": 87073
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -252,6 +252,15 @@
       "label": null,
       "verified_matches": 429,
       "matched_bytes": 62432
+    },
+    "maddsoap": {
+      "handle": "maddsoap",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 358
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",

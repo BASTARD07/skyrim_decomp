@@ -3897,6 +3897,19 @@ def eh_field_note(diag):
     return f'{raw.get("field")} is {ours} in the candidate and {theirs} in the target'
 
 
+def misplaced_markers(root, task):
+    """Task markers between definitions can compare locally but be missed at intake."""
+    unit = Path(root) / task['compiled']
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace')
+             for p in (unit, unit.with_suffix('.h')) if p.is_file()]
+    missing = {parse_rva(fn['rva']) for fn in task['functions']} - rva_headers.claimed_rvas(texts)
+    if not missing:
+        return []
+    marked = {int(m[1], 16) for text in texts for line in text.splitlines()
+              if (m := rva_headers.COMPARED.match(line.lstrip()))}
+    return sorted(missing & marked)
+
+
 def uncompared_claims(root, task):
     """RVAs the unit's leading `// 0x<rva> <Name>` lines claim, without accepted ones and those the task compares."""
     from rva_headers import compact_claims
@@ -4365,6 +4378,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
     for line in stale_hashes:
         say(f'  FAIL {line}')
+    if own_unit and (misplaced := misplaced_markers(root, task)):
+        say(f'  warning: {", ".join(map(hex, misplaced))} marked outside the leading comment block. '
+            'Move the function markers to the top of the unit before submitting so the bot sees them.')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '

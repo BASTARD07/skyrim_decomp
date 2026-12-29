@@ -948,6 +948,28 @@ class CompareTests(Base):
             with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [dict(row, status=status)]}):
                 self.assertEqual(contrib.uncompared_claims(self.repo, task), want)
 
+    def test_compare_warns_about_a_function_marker_below_the_leading_block(self):
+        task = json.loads((self.private / 'tasks/contrib-synthetic/task.json').read_text())
+        unit = self.repo / task['compiled']
+        rva = task['functions'][0]['rva']
+        marker = f'// {rva} Synthetic::Lookup\n'
+        source = unit.read_text() + marker + '// 0x7f0010 Synthetic::Other\n'
+        unit.write_text(source)
+        code, data, _ = contrib.run_compare(self.ctx_)
+        self.assertEqual(code, contrib.OK, data)
+        notices = [line for line in self.ctx_.log if 'outside the leading comment block' in line]
+        self.assertEqual(len(notices), 1)
+        self.assertIn(rva, notices[0])
+        self.assertNotIn('0x7f0010', notices[0])
+        self.assertEqual(unit.read_text(), source)
+
+        for declaration in (marker, f'// compared at RVA {rva}\n'):
+            with self.subTest(declaration=declaration):
+                unit.with_suffix('.h').write_text(declaration + '#pragma once\n')
+                self.ctx_.log.clear()
+                contrib.run_compare(self.ctx_)
+                self.assertFalse(any('outside the leading comment block' in line for line in self.ctx_.log))
+
     def test_exception_table_numbers_are_shown_on_the_screen_only(self):
         real = contrib.compare_function
 
