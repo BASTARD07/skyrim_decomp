@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation, bodies adapted from it; the pinned image listing; through the included headers, labelled there: CrashLogger PDB names).
+// Source exposure: mixed (sibling decompilation momusdigital/f4_decomp, bodies adapted from it; the pinned image listing; through bssystem/PGFSEDL_20f130.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there: CrashLogger PDB names).
 // Code origin: adapted from the Fallout 4 decompilation; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
