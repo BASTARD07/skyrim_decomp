@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names; merged units of this project: bscore/ByteOrder.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there; the pinned image listing).
-// Code origin: declarations only, from the pinned image listing and CommonLibSSE-NG (MIT) for the members of the form; the form of the loop in the .cpp is adapted as named there.
+// Code origin: declarations from the pinned image listing and, for the members of the form, from CommonLibSSE-NG (MIT); the body of FixByteOrder is original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IdleEventName, TESCondition, BSFixedString: labelled in the included headers
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -27,8 +27,8 @@ constexpr std::int32_t kENAM = 0x4D414E45;  // four letters, first one lowest
 constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
 constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 
-// Puts the numbers of a chunk in the byte order of this machine after it was read. The common reader of the data block
-// leaves them as they stand in the file; the other chunks are turned around where they are read.
+// Puts the delay of the data block in the byte order of this machine. The common reader of the block leaves it as it stands
+// in the file; the other chunks are turned around where they are read.
 inline void FixByteOrder(std::int32_t a_chunkID, const TESFile& a_file, IDLE_DATA& a_data)
 {
     if (a_chunkID == kDATA && a_file.isBigEndian) {

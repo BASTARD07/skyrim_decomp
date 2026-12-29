@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names; merged units of this project: skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESIdleForm_3b6750.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h and skyrim_shared/forms/FormIDStorage.h, labelled there; skyrim_shared/forms/TESObjectBOOK_27f870.cpp; the pinned image listing).
-// Code origin: the form of the subrecord loop adapted from skyrim_shared/forms/TESObjectBOOK_27f870.cpp; the cases are original, from the pinned image listing.
+// Code origin: the form of the subrecord loop and the editor ID case adapted from skyrim_shared/forms/TESObjectBOOK_27f870.cpp; the other cases are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3b6f40 TESIdleForm::Load
