@@ -15,7 +15,7 @@
 // The number of the actor value for health.
 constexpr std::int32_t kHealth = 24;
 
-// Rounds to the nearest whole number; a half goes up.
+// The whole part of a number, and one more when what is cut off is a half or larger.
 inline float Round5be4e0(float a_value)
 {
     const std::int32_t whole = static_cast<std::int32_t>(a_value);

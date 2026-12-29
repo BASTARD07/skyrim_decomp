@@ -32,9 +32,11 @@ public:
     ~BSString();  // callee at 0x10d6a0
 
     bool Set(const char* a_text, std::uint32_t a_maxLength = 0);  // callee at 0x10d710
-    // Appends a text.
+    // Copies a text, as Set does, and ends the copy in the block without asking for it again.
     bool Assign(const char* a_text, std::uint32_t a_maxLength = 0);
+    // Writes the text that a format and its values give.
     std::int32_t Format(const char* a_format, ...);  // callee at 0x127190
+    // Appends a text.
     BSString& operator+=(const char* a_text);  // callee at 0x1497e0
     // Changes one character of the text.
     void SetAt(std::uint32_t a_index, char a_char);
