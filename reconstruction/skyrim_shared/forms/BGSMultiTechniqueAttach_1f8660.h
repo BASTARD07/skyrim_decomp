@@ -1,4 +1,4 @@
-// Source exposure: mixed (class names and bases from the image's RTTI; community declarations; the pinned image listing; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there).
+// Source exposure: mixed (community declarations; the pinned image listing and its run-time type information; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -32,6 +32,7 @@ namespace BGSAttachTechniquesUtil
     // Lets the technique detach.
     struct DetachTechniquesFunctor : public ProcessTechniquesFunctor
     {
+        // Nothing of its own to end; the class only adds the call for one object.
         ~DetachTechniquesFunctor() override {}  // 00
         bool FunctorSlot01(BSAttachTechniques::AttachTechniqueInput& a_input, BSAttachTechniques::BSAttachTechnique* a_technique) override;  // 01
     };
