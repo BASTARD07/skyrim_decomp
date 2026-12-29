@@ -13,7 +13,7 @@
 // HazardOverlapCheck, found, count, query, HazardManager, CheckHazardLimit, Function7ef110, Visit7eefd0, HazardSearch7ed530: GUESS(low); HazardSearch7ed530 and Visit7eefd0 as in unmapped/support/HazardFinder7ed530_7ed530.h
 // Hazard::SetMagnitude: CRASHLOGGER_PDB(59818@2026.10.24)
 // lock90, unk9C: GUESS(low); as in the merged unit skyrim_shared/refs/TESObjectREFR_69ff80.h
-// TESObjectCELL::AttachReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectCELL::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, ActorPointer, ModelHandle, Hazard::Function2eedb0, Hazard::Function7edef0, Function7ed000, GetMatrixAlongfddf10: GUESS(low); as in the merged units for these addresses
 // ProcessLists::GetSystemTimeClock, TESObjectREFR::SetActorCause, TESObjectREFR::SetObjectReference, TESObjectREFR::SetPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_player31df300, g_hazardManager3230a28, g_processLists219e570, g_lastHazardTime3252960, g_hazardSpawnDelay207a858, g_zeroPoint331c458: GUESS(low)
@@ -23,6 +23,7 @@
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:53 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Hazard::Create, IsBlockedByHazard, NiMatrix3::SetColumn: GUESS(low)
 #pragma once
 
 #include <cstddef>

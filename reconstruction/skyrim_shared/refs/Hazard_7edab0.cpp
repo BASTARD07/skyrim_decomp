@@ -23,7 +23,8 @@ inline Hazard::Hazard(BGSHazard* a_hazard, TESObjectCELL* a_cell, const NiPoint3
     lifetime = a_hazard->data.lifetime;
 }
 
-// Makes the hazard that the data describe, or nothing when they name no base form.
+// Makes the hazard that the data describe, or nothing when they name no base form. The form is read and tested again here: the caller
+// has made other calls since its own test. The sibling body has the same second test.
 inline Hazard* Hazard::Create(const HazardSpawnData& a_data)
 {
     return a_data.hazard ? new Hazard(a_data.hazard, a_data.cell, a_data.location, a_data.actorCause) : nullptr;

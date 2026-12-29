@@ -26,6 +26,7 @@
 // m_usESize, m_usGrowBy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Partial views of its own: no merged scene object header has the fade node slot and the children together, and gamebryo/nimain/NiPointer.h clashes with the
 // pointer that the handle header brings.
+// IsHeldWeapon, a_root, a_name, a_flag, a_node, a_animations: GUESS(low)
 #pragma once
 
 #include <cstddef>

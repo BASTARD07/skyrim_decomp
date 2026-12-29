@@ -30,7 +30,7 @@ void BipedAnim::RefreshPart(BIPOBJECT* a_object, bool a_rebuild, std::int32_t a_
             const BSFixedString& boneName = Function2887e0(static_cast<TESObjectWEAP*>(a_object->item)->animationType);
             NiAVObject*          bone = NiAVObject::GetBoneFromName(root, boneName, true);
 
-            // NOTE: original: this loop tests its node, which the weapon test has seen already; the sibling body does too.
+            // The node was read again after the virtual call in the weapon test, so the loop tests what it got, as the sibling body does.
             for (std::uint32_t i = 0; parent && i < parent->m_kChildren.m_usSize; ++i) {
                 NiAVObject* child = parent->m_kChildren.m_pBase[i];
                 if (child) {
@@ -87,6 +87,7 @@ void BipedAnim::RefreshPart(BIPOBJECT* a_object, bool a_rebuild, std::int32_t a_
         a_object->weaponManager = BSTSmartPointer<WeaponAnimationGraphManagerHolder>();
     }
 
+    // BUG: original: a place that is null is let through above but not here.
     if (a_rebuild) {
         a_object->item = nullptr;
         a_object->addon = nullptr;

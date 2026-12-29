@@ -26,6 +26,7 @@
 // item, addon, part, skinTexture, partClone, weaponManager, preDestroyed, updateTargetTimer, criticalStage, skillBoosts, RACE_DATA::height, RACE_DATA::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RACE_DATA::unk0E, TESObjectREFR::unk90, unk9C, unkF4, BIPOBJECT::unk28, unk68: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_0_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:84 resembles BSTSmartPointer::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// kBipedContext, kHeadContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
