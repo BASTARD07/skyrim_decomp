@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; through the included headers, sibling game-code names, 2013 map names and the public siblings named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; through the included headers bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h, bscore/MemoryManager.h, skyrim/interface/LevelUpMenu_94a920.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, sibling game-code names, 2013 map names and the public siblings named there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSStringT::Set, Smaller94b0d0, ClampLength94b0d0 and AllocateBlock94b0d0, after the merged bscore/BSStringT_630bb0.h; the constructor and the destructor of Text94b0d0, after Texta6f1c0 of the merged unmapped/support/ContentStorea6cb10_a6f1c0.h; IMessageBoxCallback, after the merged ConstructibleObjectMenu_920e30.h
@@ -10,12 +10,8 @@
 // ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorValueList, a_actorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged skyrim_shared/actors/ActorValueList.h and the header of the menu both define BaseFormComponent
-// BSStringT, DynamicMemoryManagementPol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen: from bscore/BSStringT_10d660.h, labelled there
-// BSTArray, BSTArrayAllocatorFunctor: from bscore/BSTArray_3c39c0.h, labelled there
-// BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h, labelled there
-// Allocate, Deallocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
-// BufferRelease_5865d0: from unmapped/support/FreeFunction_5865d0.h, labelled there
+// BSStringT, DynamicMemoryManagementPol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h and bscore/BSTSmartPointer_73cb60.h, labelled there
+// MemoryManager, Instance, Allocate, Deallocate, Function10c240, BufferRelease_5865d0: from bscore/MemoryManager.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
 #pragma once
 
 #include <cstddef>
