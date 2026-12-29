@@ -69,6 +69,10 @@ static_assert(sizeof(GMemoryHeap_cf8e00) == 0xC8, "heap size");
 // An empty child list points back to its sentinel in both directions.
 inline HeapChildren_cf8e00::HeapChildren_cf8e00()
 {
+    // NOTE: original uses heap addresses for the intrusive list. On this target the
+    // links follow the virtual table pointer, so the downcast adjusts the address
+    // back by one pointer. The standalone root has no enclosing heap. This downcast
+    // is undefined in standard C++ and the sentinel must never be dereferenced as a heap.
     root.prev = static_cast<GMemoryHeap_cf8e00*>(&root);
     root.next = root.prev;
 }
