@@ -35,8 +35,9 @@ static_assert(offsetof(PageInput16041a0, nextButtonPressed) == 0x74, "nextButton
 static_assert(offsetof(PageInput16041a0, closePressed) == 0x178, "closePressed offset");
 static_assert(offsetof(PageInput16041a0, activatePressed) == 0x18C, "activatePressed offset");
 
-// One value handed to a page that is opened. The function that opens the pages, 0x15ee050, reads the first value of its
-// list as an object, the second as a flag and the next two as numbers.
+// One value handed to a page that is opened. guess: the merged declarations of 0x15ee420 have a plain pointer here, but the function that
+// opens the pages, 0x15ee050, which no merged unit shows, reads the first value of its list as an object, the second as a flag and the
+// next two as numbers.
 struct PageValue16041a0
 {
     // Hands over an object, or nothing.
@@ -64,7 +65,7 @@ public:
     std::vector<std::int32_t> history;  // 00
 };
 
-// One page of the menu. Declared again because the merged UI_page.h has no argument for slot 0x0E.
+// One page of the menu; partial view, without the slots after 0E. Declared again because the merged UI_page.h has no argument for slot 0E.
 class UI_page : public UI_element
 {
 public:

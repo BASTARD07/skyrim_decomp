@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the body and the collector types follow the merged bshavok/hkpClosestRayHitCollector_b3a200.h and its .cpp, whose class keeps only the nearest hit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: hkpAllRayHitCollector::AddRayHit from hkpClosestRayHitCollector::AddRayHit in bshavok/hkpClosestRayHitCollector_b3a200.cpp (MIT).
-// hkpAllRayHitCollector, hkpRayHitCollector: EXE_RTTI STANDIN; declared again because the merged unmapped/support/hkpAllRayHitCollector_1061760.h only forward declares hkpCdBody, and its hits have no constructor
+// hkpAllRayHitCollector, hkpRayHitCollector: EXE_RTTI STANDIN; declared again because the merged unmapped/support/hkpAllRayHitCollector_1061760.h only forward declares hkpCdBody, and the hits in its array have no constructor. The CrashLogger names give this address to a destructor of the class and AddRayHit to 0xeda930; the body here adds a hit and stands in slot 00 of the table that the type information names, so it is taken for AddRayHit
 // AddRayHit, a_body, a_hitInfo, kMaxHierarchyDepth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // earlyOutHitFraction, normal, hitFraction, extraInfo, rootCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpShapeRayCastCollectorOutput, hkpWorldRayCastOutput, hkpShapeRayCastOutput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged bshavok/hkpClosestRayHitCollector_b3a200.h gives them no constructors

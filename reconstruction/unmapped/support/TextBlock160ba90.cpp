@@ -21,6 +21,7 @@ inline float MeasureHeight(const UI_Text* a_text)
 }
 
 // Puts the upper left corner of a rectangle somewhere else; the other two edges stay.
+// guess: a member of the rectangle class in the original; the merged UIRect has none.
 inline void MoveCorner(UIRect& a_rect, const UIPoint& a_corner)
 {
     a_rect.left = a_corner.x;

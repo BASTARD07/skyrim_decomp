@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MovableText1344ff0, Element1344ff0: GUESS(low) STANDIN; the item of Element1344a70.h, declared again because the merged item and its text have no move assignment
 // unk00, unk08, text10, a_other: GUESS(low)
-// CopyableText1344a70, Clear, data, size, Append: from Element1344a70.h, labelled there
+// CopyableText1344a70, Clear, data, size: from Element1344a70.h; Append: from unmapped/buffers/FixedText1347460.h; labelled there
 // Adapted bodies: none in this unit; the move assignment follows the move constructor of CopyableText1344a70 in Element1344a70.h (CC0-1.0, merged unit of this project).
 #pragma once
 

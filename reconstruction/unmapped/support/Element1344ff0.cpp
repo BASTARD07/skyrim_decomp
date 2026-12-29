@@ -9,5 +9,5 @@
 
 #include <algorithm>
 
-// Moves a range of items onto items that exist already, and returns the end there. A caller erases one item of a list this way.
+// Moves a range of items onto items that exist already, and returns the end there. guess: used to erase items of a list.
 template Element1344ff0* std::_Move_unchecked(Element1344ff0*, Element1344ff0*, Element1344ff0*);

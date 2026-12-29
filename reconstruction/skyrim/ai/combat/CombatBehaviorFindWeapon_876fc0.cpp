@@ -10,6 +10,7 @@
 void CombatBehaviorFindWeapon::LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     const std::uint32_t choiceCount = a_buffer->LoadPackedSize();
+    // NOTE: original does not check whether the list could grow before it fills the entries.
     choices.SetSize(choiceCount);
     for (std::uint32_t i = 0; i < choiceCount; ++i) {
         WeaponChoice87a240& choice = choices[i];

@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the class is HeaderList13772d0 of the merged unmapped/support/Settings1378360.h, here with the vector and the functions that its copy constructor uses.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
-// HeaderList13772d0: GUESS(low) STANDIN; declared again because the one in Settings1378360.h has three pointers where the copy constructor copies a vector, and because its items have no constructor
+// HeaderList13772d0: GUESS(low) STANDIN; declared again because the one in Settings1378360.h has three pointers where the copy constructor copies a vector, and because its items have no constructor. The merged FixedVector1281c90 (TextPair1293bc0.h), FixedVector_1404890.h and FreeFunction_13f2020.h have containers of the same kind for other items, none with this copy constructor
 // HeaderHeap13772d0, count, inPlace, kInPlaceCount, InPlace, Clear137a2a0, CopyFrom, a_other: GUESS(low)
-// The vector functions that are called here are merged for Element12ea460 and Header13764f0, two other views of Element1376860
+// Of the vector functions that are called here, 0x1377e20 and 0x13764f0 are merged for Element12ea460 and Header13764f0, two other views of Element1376860; the destructor at 0x1293d00 is only declared on main
 // Element1376860, Construct13762f0, GrowthAllocator: declared and labelled in the included headers
 #pragma once
 
@@ -30,7 +30,7 @@ public:
     ~HeaderList13772d0();  // declared only
 
     // Destroys all headers. The merged unit StaticVector137a2a0 has the body.
-    // noexcept: guess; in the exception data of the compared constructor, the state that destroys the vector starts only after this call
+    // noexcept: as in the merged ItemStore_1378c70.h, where a terminate state starts at the call after this one and the callee has no exception data
     void Clear137a2a0() noexcept;  // callee at 0x137a2a0
 
     // Replaces the headers with copies of those of a_other.

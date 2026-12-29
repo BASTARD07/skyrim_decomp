@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image and CrashLogger PDB names through the included headers; the pinned image listing and its exception data).
 // Code origin: the refusal follows WebSocketOwner139aa40::RefuseDisconnected1397980 in the merged unmapped/support/WebSocketOwner139aa40_1397980 (CC0-1.0); offsets and callees are checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the refusal, from RefuseDisconnected1397980 in the merged unmapped/support/WebSocketOwner139aa40_1397980.cpp (CC0-1.0)
+// Adapted bodies: none in this file
 // Connection146b780, Send146b780, Send146d580, Lock1467070, target, lock: GUESS(low) STANDIN; the class that the merged Obj1418970.h and Obj14189c0.h have as Inner1418970 and Inner14189c0
 // Sender146b780, Slot00, Slot01, Slot02: GUESS(low) STANDIN; virtual slots whose names are unknown
 // LockedSender146b780, sender, held, HeldLock146b780, block: GUESS(low) STANDIN; the merged LockedPointer1467070 of SharedHandle1467070.h does not give the lock back
