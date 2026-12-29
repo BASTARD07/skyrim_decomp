@@ -25,7 +25,7 @@
 // IsBigEndian, kEditorIDReadLimit, kFormTextContext: GUESS(low); from skyrim_shared/forms/TESFile_262b20.h
 // TESForm: STANDIN EXE_RTTI; from skyrim_shared/forms/TESForm_262b20.h
 // LoadFullNameChunk, TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFullName_3c8410.h
-// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, number, objective, old, packed, seenNext, stage, target, unused, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
+// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, number, objective, old, packed, seenNext, stage, target, unused, buffer, context, globalContext, textContext, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
 #pragma once
 
 #include <cstddef>

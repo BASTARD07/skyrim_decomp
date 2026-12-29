@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ce9d0 TESQuest::Load
 // CI hash: 0x3ce9d0 ?Load@TESQuest@@UEAA_NPEAVTESFile@@@Z
-// Labels: in the header.
+// TESQuest::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other labels are in the header.
 #include "TESQuest_3ce9d0.h"
 
 // Reads one data block of the quest and puts its numbers in the machine's order.
