@@ -11,7 +11,7 @@
 // unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one 16-bit field there, declared here as two separate bytes
 // unk09: GUESS(low); the second of those bytes
 // BSString::text, BSString::length, BSString::maxLength, a_size: GUESS(low)
-// BSString::Set, BSString::MakeBlock, a_text, a_maxLength: GUESS(low); Set is named as in the merged bscore/BSStringT_10d710.h
+// BSString::Set, BSString::MakeBlock, BSString::EndAt, a_text, a_maxLength, a_length: GUESS(low); Set and EndAt are named as in the merged bscore/BSStringT_630bb0.h
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, Free, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_675110.h
 // Add, AddUninitialized, a_allocator, a_capacity, a_value: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_675110.h
 // a_object: GUESS(low)
@@ -96,6 +96,8 @@ public:
     bool Set(const char* a_text, std::uint32_t a_maxLength);
     // Makes a new block and returns how much of a_size can be used.
     std::uint32_t MakeBlock(std::uint32_t a_size);
+    // Ends the text after a_length characters and notes the length.
+    void EndAt(std::uint32_t a_length);
 
     char*         text;       // 00
     std::uint16_t length;     // 08

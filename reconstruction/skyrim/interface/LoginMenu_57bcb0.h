@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Add, IMessageBoxCallback, QueueMessageBox962a90, g_string18eed98, g_string18eede8, kMessageBoxType5727a0: from skyrim/interface/ContentMenu_5727a0.h, labelled there
 // Run, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim/interface/ContentMenu_5727a0.h
-// LoginMenu::errorCallback, errorCallback, LoginMenu: EXE_RTTI STANDIN; declared again because the merged skyrim/interface/LoginMenu_57d2a0.h brings another BSString than the message box has
+// LoginMenu, LoginMenu::errorCallback: EXE_RTTI STANDIN; declared again because the merged skyrim/interface/LoginMenu_57d2a0.h brings another BSString than the message box has
 // LoginMenu::Function57bcb0, a_resultCode, resultCode, a_message, a_value, IsSet57bcb0: GUESS(low); 0x57bcb0 makes the error callback of this menu
 // g_value3204d20: GUESS(low); named as in the merged skyrim/interface/LoginMenu_57d2a0.h
 #pragma once
