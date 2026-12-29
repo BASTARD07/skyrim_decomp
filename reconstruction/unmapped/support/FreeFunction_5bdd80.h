@@ -1,0 +1,103 @@
+// Source exposure: mixed (the pinned image listing; through skyrim/magic/ActiveEffect_5bcc20.h and bscore/BSString_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class and sibling symbol-file names, labelled there; a sibling body named below).
+// Code origin: original, from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
+// ReplaceTagsWithText, ActiveEffectReplaceTagsFunc, BSString, Set, SetAt, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
+// ThreadScrapBlock, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_5_o2.cpp:636 resembles ReplaceTagsWithText (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// g_text17e1070, a_character, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
+#pragma once
+
+#include <cstdint>
+#include <string.h>
+
+#include "../../bscore/BSString_5bdd80.h"
+#include "../../bscore/ThreadScrapBlock_3280e0.h"
+#include "../../skyrim/magic/ActiveEffect_5bcc20.h"
+
+extern "C" __declspec(dllimport) int __cdecl isupper(int a_character);  // import at 0x17c9208
+extern "C" __declspec(dllimport) int __cdecl toupper(int a_character);  // import at 0x17c9200
+
+extern const char g_text17e1070[];  // data at 0x17e1070
+
+// Replaces each tag in angle brackets by the text the function object gives for it. A tag is a name that can be followed by a dot with a
+// modifier and by an equals sign with a value. A tag for which there is no text stays in the text.
+// The instances are 0x148e40, 0x5bdd80 and 0x949e40, each in the unit of its address.
+template <class T>
+void ReplaceTagsWithText(BSString& a_text, T& a_func)
+{
+    if (strchr(a_text.c_str(), '<')) {
+        // The text is written anew from a copy, and the tags are cut up in the copy.
+        const std::uint32_t size = a_text.GetLength() + 1;
+        char* const         copy = static_cast<char*>(ThreadScrapBlock::Allocate(size, 8));
+        strcpy_s(copy, size, a_text.c_str());
+        // literal: OBSERVED; empty string
+        a_text.Set("");
+        char* position = copy;
+        for (char* start = strchr(position, '<'); start; start = strchr(position, '<')) {
+            char*       end = strchr(start, '>');
+            const char* text = nullptr;
+            if (end) {
+                *end = 0;
+                // NOTE: original tests that the dot and the equals sign stand before the end, although the zero there already ends both searches.
+                char* modifier = strchr(start, '.');
+                if (modifier && modifier > end) {
+                    modifier = nullptr;
+                }
+                char* value = strchr(start, '=');
+                if (value && value > end) {
+                    value = nullptr;
+                }
+                if (modifier) {
+                    *modifier++ = 0;
+                }
+                if (value) {
+                    *value++ = 0;
+                }
+                bool capitalize = false;
+                if (modifier) {
+                    // The modifier can ask for a capital letter; that part is cut off before the function object sees it.
+                    // BUG: original does not undo this cut when there is no text for the tag; everything behind it is lost then.
+                    char* const capital = strstr(modifier, g_text17e1070);
+                    if (capital) {
+                        capitalize = true;
+                        *capital = 0;
+                    }
+                }
+                text = a_func(start + 1, modifier, value);
+                if (text) {
+                    *start = 0;
+                    a_text += position;
+                    std::uint32_t index = 0;
+                    if (capitalize) {
+                        index = a_text.GetLength();
+                    }
+                    a_text += text;
+                    // BUG: original hands a character above 0x7F to both functions as a negative number.
+                    if (capitalize && *text && !isupper(*text)) {
+                        a_text.SetAt(index, static_cast<char>(toupper(*text)));
+                    }
+                } else {
+                    *end = '>';
+                    if (modifier) {
+                        modifier[-1] = '.';
+                    }
+                    if (value) {
+                        value[-1] = '=';
+                    }
+                }
+            }
+            if (!text) {
+                // Only the opening bracket is passed over; what follows it is searched for the next tag.
+                *start = 0;
+                a_text += position;
+                // literal: OBSERVED; length folded
+                a_text += "<";
+                end = start;
+            }
+            position = end + 1;
+        }
+        a_text += position;
+        ThreadScrapBlock::Deallocate(copy);
+    }
+}
