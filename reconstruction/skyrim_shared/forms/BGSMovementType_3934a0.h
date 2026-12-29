@@ -81,8 +81,8 @@ constexpr std::uint16_t kLastVersionWithoutTurning = 27;
 // Reads the speeds of the current subrecord. An old file has no turning speed for a moving runner; the speed at which a
 // runner turns stands in for it. This step is shared: the function at 0x3e3da0 calls it as well, and it accepts that
 // there is no file.
-// inline: the compared BGSMovementType::Load contains it; the separate copy, at 0x393780, is compared in
-// unmapped/support/FreeFunction_393780.cpp, which has the same test of the file.
+// inline: the compared BGSMovementType::Load contains it; the separate copy, at 0x393780, is compared in a unit of its
+// own in unmapped/support, with the same test of the file.
 inline void ReadMaxSpeeds(TESFile* a_file, Movement::MaxSpeeds* a_speeds)
 {
     if (a_file) {
