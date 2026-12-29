@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout seen, none taken as a name of this unit; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h through BSTDerivedCreator.h; community declarations through the included headers; sibling-build symbol names through the included headers; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened; MemoryManager.h and NiObject.h, labelled there).
+// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations; sibling-build symbol names from the FO4 PDB; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened; MemoryManager.h and NiObject.h, labelled there).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,14 +9,14 @@
 // CombatPathingRequest, CombatPathingRequestAdapter, CombatPathingRequestMultiGoal, PathingRequestFly, PathingRequestFlyHover, PathingRequestFlyAction: EXE_RTTI; only the names are used
 // CombatObject: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declares only the slots up to the destructor
 // AITimer, aiTimer, timer, STATE, actorhandle, last_state, PathRetryTimer, speedcontroller: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout of the combat path and its timer
-// pathState, pathSpeed, pathTimer: GUESS(low); the recorded layout calls them state, speed and timer
+// pathState, pathSpeed, pathTimer: GUESS(low); the CrashLogger layout calls them state, speed and timer
 // BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayBase, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the creators construct is declared
 // NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // x, y, z, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hTarget: SYMBOLS(fo4-pdb)
 // DestinationPlace: STANDIN GUESS(low); a type for the position and pointer that the destinations keep together
-// Request, Destination, Adapted, pathingRequest, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk30, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
+// Request, Destination, Adapted, pathingRequest, unk00, unk04, unk08, unk0C, unk10, unk20, unk24, unk30, g_zeroPoint331c458, g_float19675c0, a_size, a_other: GUESS(low)
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 #pragma once
 

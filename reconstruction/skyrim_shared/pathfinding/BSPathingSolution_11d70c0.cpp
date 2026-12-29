@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h through BSTDerivedCreator.h; CrashLogger PDB names and layout seen, none taken as a name of this unit; community declarations through the included headers; sibling-build symbol names through the included headers; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; CrashLogger PDB names and layout; community declarations; sibling-build symbol names through the included headers; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
@@ -9,5 +9,5 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "BSPathingSolution_11d70c0.h"
 
-// The creator that builds new objects of its class for its callers.
+// The creator of the pathing solution: Create makes one on the game's heap.
 template struct BSTDerivedCreator<BSPathingSolution, BSPathingSolution>;

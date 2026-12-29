@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout seen, none taken as a name of this unit; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations through the included headers; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
+// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
@@ -10,5 +10,5 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathT_8e8d90.h"
 
-// The creator that builds new objects of its class for its callers.
+// The creator of the combat path for a standard request that ends at a reference.
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestStandard, CombatPathDestinationRef>, CombatObject>;

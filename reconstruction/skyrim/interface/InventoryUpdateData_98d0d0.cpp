@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names seen, none taken as a name of this unit; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations through the included headers; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
@@ -11,6 +11,6 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "InventoryUpdateData_98d0d0.h"
 
-// The creators that build new objects of their classes for their callers.
+// The creators of the data that menu messages carry: an inventory update and a message box.
 template struct BSTDerivedCreator<InventoryUpdateData, IUIMessageData>;
 template struct BSTDerivedCreator<MessageBoxData, IUIMessageData>;

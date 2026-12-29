@@ -9,5 +9,5 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "PathingLockData_4e22f0.h"
 
-// The creator that builds new objects of its class for its callers.
+// The creator of the game's lock data for pathing, made through its engine base class.
 template struct BSTDerivedCreator<PathingLockData, BSPathingLockData>;

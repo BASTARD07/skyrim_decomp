@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names seen, none taken as a name of this unit; the pinned image listing; the image's run-time type information; the creator template through BSTDerivedCreator.h and one class name from the sibling declarations; community declarations through the included headers; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template through BSTDerivedCreator.h and one class name from the sibling declarations; community declarations; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
@@ -13,7 +13,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "BGSProcedureDialogueExecState_4597c0.h"
 
-// The creators that build new objects of their classes for their callers.
+// The creators of the run states of a dialogue procedure, of a tree that runs its branches side by side and of one that picks a branch at random.
 template struct BSTDerivedCreator<BGSProcedureDialogueExecState, IProcedureTreeExecState>;
 template struct BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>;
 template struct BSTDerivedCreator<BGSProcedureTreeRandomExecState, IProcedureTreeExecState>;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names seen, none taken as a name of this unit; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations through the included headers; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations through BSTDerivedCreator.h; community declarations; sibling-build symbol names through the included shared header; the public Fallout 4 sibling only as similar bodies the origin check reports, not opened).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
@@ -19,7 +19,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "MovementMessageNewPath_12371b0.h"
 
-// The creators that build new objects of their classes for their callers.
+// The creators of six movement messages: a new path, a path that is complete, one that failed, a door to activate, and a warp to one place or to several.
 template struct BSTDerivedCreator<MovementMessageNewPath, MovementMessage>;
 template struct BSTDerivedCreator<MovementMessagePathComplete, MovementMessage>;
 template struct BSTDerivedCreator<MovementMessagePathFailed, MovementMessage>;

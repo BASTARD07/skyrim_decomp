@@ -8,5 +8,5 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathingRequestStandard_8e4690.h"
 
-// The creator that builds new objects of its class for its callers.
+// The creator of the standard combat path request: Create makes one on the game's heap.
 template struct BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>;
