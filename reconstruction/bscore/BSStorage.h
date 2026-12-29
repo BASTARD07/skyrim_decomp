@@ -4,7 +4,7 @@
 // BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSStorage::~BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::GetSize, BSStorage::GetPosition, BSStorage::Seek, BSStorage::Read, BSStorage::Write, BSStorageDefs, BSStorageDefs::ErrorCode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_offset, a_seekMode, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offset has 32 bits here, because the function at 0x9ceeb0 widens it with its sign
+// a_offset, a_seekMode, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offset has 32 bits here
 // a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; 32 bits in Read, like the lengths that its callers take from the save and pass on
 // SeekMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -130,7 +130,7 @@ public:
 
 struct UpdateDataEvent
 {
-    // operator new: takes the memory from the heap of the game.
+    // operator new: takes the memory from the heap of the game; the last holder gives it back with the global operator delete.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     UpdateDataEvent(std::uint32_t a_deadline, std::uint32_t a_interval, VMHandle a_handle, bool a_single) :

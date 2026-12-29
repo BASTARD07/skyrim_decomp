@@ -26,7 +26,7 @@ class ScriptVM;
 class UpdateQueue;
 class WaitQueue;
 
-// Declared directly, not through <cstdio>, whose C++ sprintf_s is an inline wrapper rather than the CRT export.
+// The function of the C runtime itself.
 extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
 
 extern const char gLoadingScriptState[];
