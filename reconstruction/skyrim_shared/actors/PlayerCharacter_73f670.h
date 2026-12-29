@@ -39,11 +39,11 @@
 // TESTrackedStatsEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, unkA30, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
 // unkBB0, StandingStonePerk, CachedVelocity, velocity, time, PlayerFace, PlayerFace::unk38, Singleton409c30, Singleton76f700, g_player31df300, Function756ba0, Function756c10, Function76f700: GUESS(low)
-// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
+// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, Player73f670, Function675520, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
 // NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer: GUESS(low)
-// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, Character, Crime, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
+// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, Crime, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
 #pragma once
@@ -659,10 +659,23 @@ inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
 // guess: an object there is one of, made for the player.
 struct Singleton76f700;
 
+// RULE-EXCEPTION: R1, the project's symbol map gives the destructor of Character the address of Actor's; this constructor needs Character's own at 0x768770, so the class stands in a namespace of its own.
+namespace Player73f670
+{
+class Character : public Actor
+{
+public:
+    Character();  // external: 0x739180
+    ~Character() override;  // external: 0x768770
+
+    std::int32_t Function675520();  // external: 0x675520
+};
+}  // namespace Player73f670
+
 // The community gives the offsets of an older version; the members stand further on here, at the offsets written beside them.
 // RULE-EXCEPTION: R1, the merged headers declare partial views of the player; none has the bases and members this constructor sets.
 class PlayerCharacter :
-    public Character,                             // 000
+    public Player73f670::Character,              // 000
     public BSTEventSource<BGSActorCellEvent>,     // 2E0
     public BSTEventSource<BGSActorDeathEvent>,    // 338
     public BSTEventSource<PositionPlayerEvent>,   // 390

@@ -96,7 +96,7 @@
 // Character::Function6a6dd0, Character::Function6ae740, a_speeds: GUESS(low); the number is an address
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
-// Actor::GetHandle, Character::Function675520: GUESS(low); declared only, the number is an address
+// Actor::GetHandle: GUESS(low); declared only
 #pragma once
 
 #include <cmath>
@@ -1100,10 +1100,6 @@ static_assert(sizeof(Actor) == 0x2B8, "Actor size");
 class Character : public Actor
 {
 public:
-    Character();  // callee at 0x739180
-
-    std::int32_t Function675520();  // callee at 0x675520
-
     bool Function3b92f0(const TESIdleForm* a_idle, NiPoint3& a_translation, NiPoint3& a_rotation, float& a_endTime, std::uint32_t a_mode);  // compared: 0x3b92f0
     void Function6b5240();  // compared: 0x6b5240
     std::uint32_t Function6a6dd0() const;  // callee at 0x6a6dd0, the place of the movement type for the way the character moves
