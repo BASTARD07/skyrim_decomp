@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::IStore, IStore::Open, IStore::Close, IStore::GetRelPath, IStore::HasOpenFile, IStore::FileIsGood, IStore::Unk_0B, a_fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimScript::Store, Store::GetSize, Store::GetPosition, Store::Seek, Store::Read, Store::unk20, Store::stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_offset, a_seekMode, a_numBytes, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_seekMode, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_offset, a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares both as std::size_t, the offset of Seek and the count of Read have 32 bits here, as in the merged bscore/BSStorage.h
 // PDB note: the CrashLogger name of 0x9ceeb0 is SkyrimScript::Store::SetFilePointer; the community name of the slot is kept.
 #pragma once
 

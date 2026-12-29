@@ -4,8 +4,8 @@
 // BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSStorage::~BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::GetSize, BSStorage::GetPosition, BSStorage::Seek, BSStorage::Read, BSStorage::Write, BSStorageDefs, BSStorageDefs::ErrorCode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_offset, a_seekMode, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offset has 32 bits here
-// a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; 32 bits in Read, like the lengths that its callers take from the save and pass on
+// a_seekMode, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_offset, a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares both as std::size_t, the listing uses only 32 bits of the offset of Seek and of the count of Read
 // SeekMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::unk08, BSStorage::unk0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
