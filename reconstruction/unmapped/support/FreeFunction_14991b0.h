@@ -3,7 +3,9 @@
 // Adapted bodies: InsertEntry14991b0, from InsertEntry in src/f4staging/f4blk_140060000_3_o2.cpp (0x140063740) of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // the body of InsertEntry14991b0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTBTreePolicy1499650, Node, kMaxEntries, entries, children, entryCount, BSTScrapSet, BSTScrapSet::Entry, key, BSFixedString, value: from unmapped/support/BSTBTreePolicy_1499650.h, labelled there or in the headers it includes
+// BSTBTreePolicy1499650, Node, kMaxEntries, entries, children, entryCount: from unmapped/support/BSTBTreePolicy_1499650.h, labelled there
+// BSTScrapSet, BSTScrapSet::Entry, key: from unmapped/support/BSTScrapSet_14c6f20.h, labelled there
+// BSFixedString, value: from bscore/BSFixedString.h, labelled there
 // Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // GetEmptyString: GUESS(low); as in the merged bscore/NonNullFixedString_bda0f0.h
 // InsertEntry14991b0, StringSplit14991b0, InsertResult14991b0, IgnorePrevious14991b0, GetKey, entry, right, previous, added, kHalf14991b0, CopyFirstEntries14991b0: GUESS(low)
