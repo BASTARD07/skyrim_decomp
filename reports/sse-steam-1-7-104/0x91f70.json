@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b17fffb49786f62c25951c08fd91249a7227deae7fd755ae9c24b4f6ff405370",
+        "object_sha256": "9e0233e24c614540bb4efbb0e6f7fc5485e211ca05d7232e682a9199d7e7a34d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSStringT_10d660.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2e69c89ec5500ac9ed3e5fbc460ce241de69245e",
+    "base_sha": "631d620d4207cb92e4fdc25df6c8550a141df340",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "b178a2edf71094f9aa7425f125cab033185a2962",
+    "head_sha": "3e74a8a74d23f0fb4496dda075a610621eb38f69",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52576798672,
+    "run_id": 52579869062,
     "rva": "0x91f70",
     "schema": 2,
-    "source_sha256": "8526c91955941d492f5438f9f716b8e11118bfb4644740d58ce10c4ece492192",
+    "source_sha256": "e5ce9e87a45114c4d7c4bb41479ef2cdf4f41c1041a41d2a54c24b7cd38e536b",
     "status": "pass",
     "symbols": [
       "??__Eg_contentMenu3211220@@YAXXZ"
@@ -110,9 +110,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "11d60aaf1d13d6b9c63de9d17713c196ec41fc2560f646763b2dba901180c997",
+          "code_section_sha256": "eb3b755c4ca64b87f196a6204075abc0320fb8e29715e24f9c6f9116753d5a26",
           "code_sections": 1,
-          "object_sha256": "b17fffb49786f62c25951c08fd91249a7227deae7fd755ae9c24b4f6ff405370"
+          "object_sha256": "9e0233e24c614540bb4efbb0e6f7fc5485e211ca05d7232e682a9199d7e7a34d"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -153,13 +153,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-lh3aqdvr-aiyhvi2y-s7feqyr7-6ybcsaxq-ibvsajqm-ruejsgil-ub4q",
-            "object_sha256": "b17fffb49786f62c25951c08fd91249a7227deae7fd755ae9c24b4f6ff405370",
+            "map_key": "local-s5te5br5-xfviggfy-egpzaard-y4lurmn2-hboh723q-dkhfcbfb-p3ga",
+            "object_sha256": "9e0233e24c614540bb4efbb0e6f7fc5485e211ca05d7232e682a9199d7e7a34d",
             "section_name": ".text$di",
             "section_number": 3,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/skyrim/interface/ContentMenu_91f70.cpp",
-            "source_revision": "8526c91955941d492f5438f9f716b8e11118bfb4644740d58ce10c4ece492192",
+            "source_revision": "e5ce9e87a45114c4d7c4bb41479ef2cdf4f41c1041a41d2a54c24b7cd38e536b",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -188,9 +188,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/ContentMenu_91f70.cpp",
-          "source_revision": "8526c91955941d492f5438f9f716b8e11118bfb4644740d58ce10c4ece492192"
+          "source_revision": "e5ce9e87a45114c4d7c4bb41479ef2cdf4f41c1041a41d2a54c24b7cd38e536b"
         },
-        "symbol_map_sha256": "9b3547eb64cdfb8749c08c34220cf9a499d68fb99e8368971406a60724979385",
+        "symbol_map_sha256": "72620fad450451fe281c016ca3f69732ec9040cfa340b5e434d22de7a0b0b843",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -201,7 +201,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/ContentMenu_91f70.cpp",
-    "digest": "8526c91955941d492f5438f9f716b8e11118bfb4644740d58ce10c4ece492192",
+    "digest": "e5ce9e87a45114c4d7c4bb41479ef2cdf4f41c1041a41d2a54c24b7cd38e536b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSStringT_10d660.h",
@@ -215,8 +215,8 @@
   },
   "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/9b3547eb64cdfb8749c08c34220cf9a499d68fb99e8368971406a60724979385.json",
-    "sha256": "9b3547eb64cdfb8749c08c34220cf9a499d68fb99e8368971406a60724979385"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/72620fad450451fe281c016ca3f69732ec9040cfa340b5e434d22de7a0b0b843.json",
+    "sha256": "72620fad450451fe281c016ca3f69732ec9040cfa340b5e434d22de7a0b0b843"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
