@@ -124413,7 +124413,9 @@
 {"id":"sse-steam-1-7-104-0x41d570","build_id":"sse-steam-1-7-104","rva":4314480,"size":733,"status":"matched","name":"Character::Function41d570","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x41d570.json","report":"reports/sse-steam-1-7-104/0x41d570.json"},
 {"id":"sse-steam-1-7-104-0x80f270","build_id":"sse-steam-1-7-104","rva":8450672,"size":776,"status":"matched","name":"CombatAreaStandard::Function80f270","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x80f270.json","report":"reports/sse-steam-1-7-104/0x80f270.json"},
 {"id":"sse-steam-1-7-104-0x929620","build_id":"sse-steam-1-7-104","rva":9606688,"size":734,"status":"matched","name":"CreditsMenu::Function929620","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x929620.json","report":"reports/sse-steam-1-7-104/0x929620.json"},
-{"id":"sse-steam-1-7-104-0xfd1730","build_id":"sse-steam-1-7-104","rva":16586544,"size":765,"status":"matched","name":"BSStream::Functionfd1730","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfd1730.json","report":"reports/sse-steam-1-7-104/0xfd1730.json"}
+{"id":"sse-steam-1-7-104-0xfd1730","build_id":"sse-steam-1-7-104","rva":16586544,"size":765,"status":"matched","name":"BSStream::Functionfd1730","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xfd1730.json","report":"reports/sse-steam-1-7-104/0xfd1730.json"},
+{"id":"sse-steam-1-7-104-0xd61eb0","build_id":"sse-steam-1-7-104","rva":14032560,"size":370,"status":"matched","name":"GFxSprite::Functiond61eb0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd61eb0.json","report":"reports/sse-steam-1-7-104/0xd61eb0.json"},
+{"id":"sse-steam-1-7-104-0xd64fa0","build_id":"sse-steam-1-7-104","rva":14045088,"size":480,"status":"matched","name":"GFxSprite::Functiond64fa0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd64fa0.json","report":"reports/sse-steam-1-7-104/0xd64fa0.json"}
   ],
   "milestones": [
     {
@@ -124455,7 +124457,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T20:02:59Z",
+  "updated_at": "2026-12-29T20:05:00Z",
   "work_items": [
     {
       "id": "pin-target",
