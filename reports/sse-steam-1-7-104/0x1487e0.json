@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ee93f9f7f1e9d60304bb1da13449e4627621295310261889e6d4ed1bc5f534be",
+        "object_sha256": "02b1d38567a755bf5e7ad5d7f17ca3cfdc1eb5fb707d28335163a7e916b83634",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/magic/Effect_148740.cpp",
@@ -37,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3424c07c7a17557ea44f7286a4c7fe1c1d959060",
+    "base_sha": "60f6de8299f00987675018e88a8a65185b673ef6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "cd64738d723f7597430151a11fb0d4b857e5b47c",
+    "head_sha": "d8d5059115f85266653964b43d80928b2a544d3b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52370646879,
+    "run_id": 52432752382,
     "rva": "0x1487e0",
     "schema": 2,
-    "source_sha256": "ebe2280399cf019ea0432c060df106101487bc908d6faeac6f7b5ba0aa0a3cb9",
+    "source_sha256": "19f9be2c6a2a8f1d234c17203085a80792ab0b68da4c96629a562012676eb3de",
     "status": "pass",
     "symbols": [
       "?Load@Effect@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -92,14 +92,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "33a606413ed57adfbe74ff192cbe6a69f46880d34b8dab77b1bdc762c0b70530",
           "code_sections": 1,
-          "object_sha256": "ee93f9f7f1e9d60304bb1da13449e4627621295310261889e6d4ed1bc5f534be"
+          "object_sha256": "02b1d38567a755bf5e7ad5d7f17ca3cfdc1eb5fb707d28335163a7e916b83634"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/Effect_148740.cpp",
-          "source_revision": "ebe2280399cf019ea0432c060df106101487bc908d6faeac6f7b5ba0aa0a3cb9"
+          "source_revision": "19f9be2c6a2a8f1d234c17203085a80792ab0b68da4c96629a562012676eb3de"
         },
         "symbol_map_sha256": "0b258aaefe0e653ed6009440bd3251aa742624383f08d3099b660d3090350adf",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/Effect_148740.cpp",
-    "digest": "ebe2280399cf019ea0432c060df106101487bc908d6faeac6f7b5ba0aa0a3cb9",
+    "digest": "19f9be2c6a2a8f1d234c17203085a80792ab0b68da4c96629a562012676eb3de",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/magic/Effect_148740.cpp",
