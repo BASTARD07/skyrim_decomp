@@ -31,6 +31,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BSSpinLock
 {
 public:
+    // noexcept: a memory context is live at the call, the release of the handle after it has an entry of its own in the
+    // exception data and this call has none; the callee only spins and sleeps, so it cannot throw.
     void Lock(std::uint32_t pauseAttempts = 0) noexcept;
     void Unlock()
     {
@@ -206,6 +208,8 @@ struct UpdateDataEvent;
 class UpdateList
 {
 public:
+    // noexcept: the lock and a memory context are live at the call, the release of the handle after it has an entry of its
+    // own in the exception data and this call has none; the callee moves entries, frees memory and reports bad arguments to the C runtime, none of which throws.
     void RemoveRegistration(HandleRemoval& removal) noexcept;
 
 private:

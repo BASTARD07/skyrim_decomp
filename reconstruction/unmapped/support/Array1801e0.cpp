@@ -2,10 +2,8 @@
 // Code origin: written from the pinned image listing; the resize shape follows the merged 0x9d5630 (bsscript/SkyrimVM_9d5630).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1801e0 Array1801e0<Item1801e0>::Resize
-// CI hash: 0x1801e0 ?Resize@?$Array1801e0@UItem1801e0@@@@QEAA_NI@Z
 // 0x82c980 Array1801e0<Item82c980>::Resize
 // 0x575fe0 Array1801e0<Item575fe0>::Resize
-// CI hash: 0x575fe0 ?Resize@?$Array1801e0@UItem575fe0@@@@QEAA_NI@Z
 // Adapted bodies: Array1801e0::Resize, from ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp).
 #include "Array1801e0.h"
 
@@ -17,7 +15,7 @@ bool Array1801e0<T>::Resize(std::uint32_t a_size)
     if (a_size == 0) {
         DestroyAll();
     } else if (a_size == size) {
-        // NOTE: original sets the flag again; there is nothing to construct or destroy
+        // Set again, as in the merged 0x9d5630 and 0x4c0f60.
         success = true;
     } else if (a_size > capacity) {
         if (capacity == 0) {
