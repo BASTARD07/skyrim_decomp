@@ -43,6 +43,8 @@
 // Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
 #pragma once
 
 #include <cfloat>
@@ -97,7 +99,7 @@ public:
 };
 
 // RULE-EXCEPTION: R1, the merged bscore/BSTEventSource.h declares neither the constructor nor AddEventSink used here.
-// Tells the registered sinks about an event. The array is the shared one of bscore/BSTArray_3def40.h.
+// Tells the registered sinks about an event. The array is the shared one of the engine headers included here.
 template <class Event>
 class BSTEventSource
 {
@@ -155,7 +157,7 @@ public:
     // Counts one owner less and deletes the object after the last one; the count is shared between threads.
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&refCount) == 0) {  // the count is shared between threads
             DeleteThis();
         }
     }
@@ -214,7 +216,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
-// RULE-EXCEPTION: R1, the merged bsaudio/BSSoundHandle_164a40.h declares no assignment, which the three sounds take here.
+// RULE-EXCEPTION: R1, the merged sound handle header under bsaudio declares no assignment, which the three sounds take here.
 // A sound that is not being played.
 struct BSSoundHandle
 {
@@ -299,7 +301,7 @@ struct PlayerFlags
     };
 };
 
-// RULE-EXCEPTION: R1, the merged skyrim_shared/forms/TESObjectDOOR_283ad0.h declares only what its own function reads.
+// RULE-EXCEPTION: R1, the merged door unit under skyrim_shared/forms declares only what its own function reads.
 // Where the player goes when he is moved.
 struct PLAYER_TARGET_LOC
 {
