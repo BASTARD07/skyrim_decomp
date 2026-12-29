@@ -45,6 +45,7 @@ bool FavoritesMenu::Function92d920()
             if (pcControlsReady) {
                 itemList.Invoke(g_methodName1975260);
             } else {
+                // The extern declaration was tried and did not match; the compared code uses this functional key's characters and length.
                 // literal: OBSERVED; copied inline
                 const char text[] = "text";
                 GFxValue textValue;

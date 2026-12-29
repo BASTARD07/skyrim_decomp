@@ -37,12 +37,16 @@ template <class T>
 class BSTArrayConstIterator
 {
 public:
+    // Copies the position.
     BSTArrayConstIterator(const BSTArrayConstIterator& other) : ptr(other.ptr) {}
+    // Owns no element.
     ~BSTArrayConstIterator() {}
 
+    // Compares two positions.
     bool operator!=(BSTArrayConstIterator other) const { return ptr != other.ptr; }
 
 protected:
+    // Starts at an element.
     explicit BSTArrayConstIterator(const T* item) : ptr(const_cast<T*>(item)) {}
 
     T* ptr;
@@ -55,11 +59,15 @@ template <class T>
 class BSTArrayIterator : public BSTArrayConstIterator<T>
 {
 public:
+    // Copies the position.
     BSTArrayIterator(const BSTArrayIterator& other) : BSTArrayConstIterator<T>(other) {}
+    // Owns no element.
     ~BSTArrayIterator() {}
 
+    // Reads the element at the position.
     T& operator*() const { return *this->ptr; }
 
+    // Advances to the next element.
     BSTArrayIterator& operator++()
     {
         ++this->ptr;
@@ -67,6 +75,7 @@ public:
     }
 
 protected:
+    // Starts at an element.
     explicit BSTArrayIterator(T* item) : BSTArrayConstIterator<T>(item) {}
 
     template <class, class>
@@ -76,6 +85,7 @@ protected:
 class BSTArrayBase
 {
 public:
+    // Returns the element count.
     std::uint32_t QSize() const { return size; }
 
 protected:
@@ -85,6 +95,7 @@ protected:
 class BSTArrayHeapAllocator
 {
 public:
+    // Returns the storage address.
     void* QBuffer() { return data; }
 
 private:
@@ -98,6 +109,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     using Iterator = BSTArrayIterator<T>;
 
+    // Returns the first element, or null when the array is empty.
     Iterator Begin()
     {
         if (QSize() == 0) {
@@ -106,6 +118,7 @@ public:
         return Iterator(static_cast<T*>(Allocator::QBuffer()));
     }
 
+    // Returns the position after the last element, or null when the array is empty.
     Iterator End()
     {
         return Iterator(QSize() == 0 ? nullptr : static_cast<T*>(Allocator::QBuffer()) + QSize());
