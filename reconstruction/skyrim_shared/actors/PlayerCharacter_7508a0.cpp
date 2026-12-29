@@ -72,6 +72,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* a_buf)
     questLog.RemoveAll();
     unk4B0.RemoveAll();
     for (auto it = questTargets.Begin(); it != questTargets.End(); ++it) {
+        // Always set by GetValue here: inside the loop there is an entry.
         BSTArray<TESQuestTarget*>* targets;
         it.GetValue(targets);
         delete targets;

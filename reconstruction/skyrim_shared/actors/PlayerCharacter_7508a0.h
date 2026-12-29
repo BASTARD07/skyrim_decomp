@@ -13,7 +13,7 @@
 #include "../../bsscript/ScriptLocals_3426b0.h"
 #include "../../gamebryo/nimain/NiAVObject_766a90.h"
 
-constexpr std::uint32_t kScaleBit = 4;       // in the change flags of a reference
+constexpr std::uint32_t kScaleBit = 4;       // in the old change flags that the load buffer brings
 constexpr std::uint32_t kRevertOnlyBit = 2;  // in the flags of the load buffer
 
 using ActorPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

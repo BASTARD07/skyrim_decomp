@@ -34,6 +34,7 @@ inline const char* GetLockLevelName(const REFR_LOCK* a_lock, TESObjectREFR* a_re
 // stands for, its time left, its lock and where its door leads. The lines the last call left below are drawn over with nothing.
 void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
 {
+    // NOTE: original asks for the object that draws before every line, and for the owner, the count, the lock and the door once to test and again to use them.
     const std::int32_t lineHeight = static_cast<std::int32_t>(DebugText::GetLineHeight());
     const std::int32_t top = g_debugTextTop;
     std::int32_t       line = top + kFirstLineOffset;
@@ -79,19 +80,21 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                 DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
                 line += lineHeight;
             }
-            Actor* const actor = static_cast<Actor*>(a_reference.get());
-            if (a_reference->AsActor() && actor->GetSitSleepState() != 0) {
-                if (!actor->currentProcess->GetOccupiedFurniture().handle) {
-                    // NOTE: original quirk: this text is put together and never drawn.
-                    text.Format(g_unknownFurnitureFormat, actor->currentProcess->Function7253c0());
-                } else {
-                    const ObjectRefHandlePtr furniture(actor->currentProcess->GetOccupiedFurniture());
-                    if (furniture) {
-                        const std::uint32_t formID = furniture->GetFormID();
-                        const std::int32_t  index = actor->currentProcess->Function7253c0();
-                        text.Format(g_furnitureFormat, furniture->GetFormEditorID(), formID, index);
-                        DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                        line += lineHeight;
+            if (a_reference->AsActor()) {
+                Actor* const actor = static_cast<Actor*>(a_reference.get());
+                if (actor->GetSitSleepState() != 0) {
+                    if (!actor->currentProcess->GetOccupiedFurniture().handle) {
+                        // NOTE: original quirk: this text is put together and never drawn.
+                        text.Format(g_unknownFurnitureFormat, actor->currentProcess->Function7253c0());
+                    } else {
+                        const ObjectRefHandlePtr furniture(actor->currentProcess->GetOccupiedFurniture());
+                        if (furniture) {
+                            const std::uint32_t formID = furniture->GetFormID();
+                            const std::int32_t  index = actor->currentProcess->Function7253c0();
+                            text.Format(g_furnitureFormat, furniture->GetFormEditorID(), formID, index);
+                            DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
+                            line += lineHeight;
+                        }
                     }
                 }
             }

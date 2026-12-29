@@ -57,10 +57,10 @@
 // AIProcess::GetOccupiedFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::Function7253c0, PlayerCharacter::Function75b130, a_owner, g_player3230778: GUESS(low)
 // PlayerCharacter::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESTexture, MagicItem, texture, color, alpha, PreTransformationData, storedSelectedSpells, storedRace, storedSelectedPower, storedLastOneHandItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTexture, MagicItem, texture, color, alpha, TintMask::type, PreTransformationData, storedSelectedSpells, storedRace, storedSelectedPower, storedLastOneHandItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::DestroyMouseSprings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::ClearMapMarkerArray: SYMBOLS(tesv-2013-map)
-// Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, TintCursor, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
+// Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, TintCursor, TintCursor::it, TintCursor::end, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
 // PlayerCamera::Revert8fbf00, TeleportPath::Function4e6c70, PlayerSkills::Function78e930, ControlMap::Functioncefbc0, PlayerCharacter::Function748d10: GUESS(low)
 // Unk17b860Item, g_handle3244c80, g_list3244cc0, g_float20b746c, g_float3244c9c, g_flag3244a94, kInvalidFloat17f4248, Function3df5c0: GUESS(low)
 // Function5e9ca0, Function763f20: GUESS(low)
@@ -175,7 +175,7 @@ public:
 
         bool operator!=(const Entry* a_entry) const { return current != a_entry; }
 
-        // Gives the value of the entry; nothing changes when there is none.
+        // Copies the value of the entry. Without a table there is no entry, and nothing is copied.
         void GetValue(Value& a_value) const
         {
             if (current) {
@@ -226,7 +226,7 @@ public:
         return Iterator(current, end);
     }
 
-    // Called for every entry in use before Clear gives it up.
+    // Called for every entry in use before Clear gives it up; the five functions of the game are empty.
     static void DropEntry(Key& a_key, Value& a_value);  // callee at 0x76b140, 0x76b150, 0x76b160, 0x76b170 and 0x76b180, one for each type of map
 
     // Marks every entry as unused and keeps the table.
