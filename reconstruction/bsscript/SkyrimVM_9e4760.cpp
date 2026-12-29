@@ -19,7 +19,7 @@ namespace
 }
 
 // Saves the map of the user logs under its lock: the number of entries, then each entry.
-// inline: the compared SaveGame contains it; the separate copy, at 0x9e4ff0, is compared in SkyrimVM_9e4ff0.cpp.
+// inline: the compared SaveGame contains it; the separate copy, at 0x9e4ff0, is compared in its own unit.
 inline bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 {
     BSSpinLockGuard guard(userLogMapLock);
@@ -33,7 +33,7 @@ inline bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 }
 
 // Saves both render-safe queues under their lock, then both post-render queues under theirs.
-// inline: the compared SaveGame contains it; the separate copy, at 0x9e5110, is compared in SkyrimVM_9e5110.cpp.
+// inline: the compared SaveGame contains it; the separate copy, at 0x9e5110, is compared in its own unit.
 inline bool SkyrimVM::SaveDeferredQueues(BSStorage* a_storage)
 {
     bool saved;
@@ -50,7 +50,7 @@ inline bool SkyrimVM::SaveDeferredQueues(BSStorage* a_storage)
 }
 
 // Saves the queued line-of-sight checks under their lock: the number, then each entry.
-// inline: the compared SaveGame contains it; the separate copy, at 0x9e5250, is compared in SkyrimVM_9e5250.cpp.
+// inline: the compared SaveGame contains it; the separate copy, at 0x9e5250, is compared in its own unit.
 inline bool SkyrimVM::SaveQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(queuedLOSEventCheckLock);
@@ -64,7 +64,7 @@ inline bool SkyrimVM::SaveQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWrit
 }
 
 // Saves the inventory event filters under their lock: the number, then each entry.
-// inline: the compared SaveGame contains it; the separate copy, at 0x9e5710, is compared in SkyrimVM_9e5710.cpp.
+// inline: the compared SaveGame contains it; the separate copy, at 0x9e5710, is compared in its own unit.
 inline bool SkyrimVM::SaveInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(InventoryEventFilterMapLock);

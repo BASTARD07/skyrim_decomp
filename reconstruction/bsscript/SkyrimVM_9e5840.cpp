@@ -23,7 +23,7 @@ namespace
 }
 
 // Loads both render-safe queues under their lock, then both post-render queues under theirs.
-// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e64c0, is compared in SkyrimVM_9e64c0.cpp.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e64c0, is compared in its own unit.
 inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version)
 {
     bool ok;
@@ -37,7 +37,7 @@ inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_v
 }
 
 // Loads the handles that registered for sleep events under their lock and holds each of them.
-// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e68b0, is compared in SkyrimVM_9e68b0.cpp.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e68b0, is compared in its own unit.
 inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredSleepEventsLock);
@@ -55,7 +55,7 @@ inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderW
 }
 
 // Loads the handles that registered for tracked statistics under their lock and holds each of them.
-// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e6a10, is compared in SkyrimVM_9e6a10.cpp.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e6a10, is compared in its own unit.
 inline bool SkyrimVM::LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredStatsEventsLock);
