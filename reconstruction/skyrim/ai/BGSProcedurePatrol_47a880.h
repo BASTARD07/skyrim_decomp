@@ -14,7 +14,7 @@
 // BGSProcessContext, BGSProcessParams, BSPathingRequest, BSPathingGoal, BSPathingLocation, Pathing: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only what the compared code uses is declared
 // PatrolActorPackageData, BGSProcedurePatrolExecState, IProcedureTreeExecState, BGSProcedureUseIdleMarkerExecState, BGSProcedureCleanUpContext: STANDIN EXE_RTTI; only what the compared code uses is declared
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
-// TESForm, TESBoundObject, FormType: from skyrim_shared/forms/TESForm_3f2180.h; BSHandleRefObject, ObjectRefHandle, ObjectRefPtr, NiPointer: from skyrim/ai/BSPointerHandleManagerInterface.h; BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h; NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h; labelled there
+// TESForm, TESBoundObject, FormType: from skyrim_shared/forms/TESForm_3f2180.h; BSHandleRefObject, ObjectRefHandle, ObjectRefPtr, NiPointer: from skyrim/ai/BSPointerHandleManagerInterface.h; NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h; labelled there
 // BGSProcedurePatrol::StartTravelToRefLow, BGSProcedureBase, BGSProcedureBase::MountOrDismountHorse, BGSProcessContext::SetNodeFailed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetTarget, BuildRequest, SetPathfindingGoal, IsSleepingorResting, DoesFloat, SetHeading, PatrolStage, kTraveling: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

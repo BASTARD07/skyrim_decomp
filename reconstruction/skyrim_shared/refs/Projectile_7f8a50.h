@@ -2,24 +2,19 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing; the layout follows the merged Projectile_7f8850.h, whose unit is built without the include paths that the shared form header needs. TESForm, its components, BSTEventSink and NiMatrix3 are labelled in the included headers.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_9_f4.cpp:808
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1162 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Projectile, TESObjectREFR, BSHandleRefObject, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiRefObject, NiPointer, BSTSmartPointer, NiPoint3, NiTransform, InventoryEntryData, BGSExplosion, MagicItem, EffectSetting, NiAVObject, NiLight, QueuedFile, TESAmmo, TESObjectWEAP, BSSoundHandle, RE::ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ObjectRefHandle is an alias in BSPointerHandle.h there
 // OBJ_REFR::objectReference, impacts, light, actorCause, shooter, desiredTarget, explosion, spell, castingSource, avEffect, power, speedMult, range, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags, soundID, assumeSuccess, state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
 // sound, countdownSound, inventoryEntry: GUESS(low); NG calls them sndHandle, sndCountdown and unk148, sound was not taken from the sibling that has it
 // refCount: GUESS(low); NG has the count as _refCount
-// Projectile::QueueModelLoads: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSimpleList, ImpactData, NiTransform::MakeIdentity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // followOffset, movementDirection, velocity, clonePoolKey, projectileFiles, muzzleFlashFile, muzzleFlash, age, damage, blinkTimer, movementDelta, artRequested, animationsLoaded: GUESS(low); the Fallout source has kFollowOffset, MovementDirection, Velocity, pClonePoolKey, spProjectileDBFiles, hMuzzleFlashDBHandle, spMuzzleFlashArt, fAge, fDamage, fBlinkTimer, fMovementDelta, bArtRequested and bAnimationsLoaded; the velocity of NG is the movementDirection here
 // alpha: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); NG calls it transparency
 // ActorCause: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what this function uses
-// ProjectileManager::Add, Projectile::StartManaging, g_projectileManager, g_zeroPoint331c458, g_nullHandle, kManagedBit, kCastingSourceNone, ActorCause::DecRef, NiPointer::Release, LightObject, ShapePhantom, PhantomPointer, QueuedFilePointer, ModelHandle, ModelPointer, phantom, ptr, unk1B, unk48, unkE4, unkF0, unk118, unk1B0: GUESS(low); the smart pointers are told apart only by the functions that release them
-// NiPointer::reset, BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_zeroPoint331c458, g_nullHandle, ActorCause::DecRef, NiPointer::Release, LightObject, ShapePhantom, PhantomPointer, QueuedFilePointer, ModelHandle, ModelPointer, phantom, ptr, unk1B, unk48, unkE4, unkF0, unk118, unk1B0: GUESS(low); the smart pointers are told apart only by the functions that release them
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
-// ProjectileManager: STANDIN GUESS(low); partial view, only what this function uses
 // object, extraLists, countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::unk14: GUESS(low)
 // TESModelTextureSwap, TESIcon, TESEnchantableForm, TESValueForm, TESWeightForm, TESAttackDamageForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSBlockBashData, BGSProjectile, LaunchData, Actor, MagicTarget, ActorValueOwner, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what gives the sizes and what the compared code uses is declared
@@ -60,7 +55,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140200000_a_f2.cpp:27 resembles NiPoint3::Cross (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_8_f5_mbstarray-nipoint3math-nipoint3ops-nipoint3.cpp:93 resembles BGSProjectile::IsFlagSet (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // The adapted body of the constructor from launch data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetRefHandle, AsActor, a_ref: GUESS(low)
+// GetRefHandle, AsActor, a_ref, kRefCountMask, kUnk19, kUseOrigin: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_4_f5.cpp:922 resembles GetRefHandle (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // BGSProjectile::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -182,15 +177,6 @@ public:
         }
     }
 
-    void reset()
-    {
-        T* const old = ptr;
-        if (old) {
-            ptr = nullptr;
-            Release(old);
-        }
-    }
-
 private:
     static void Release(T* a_object)
     {
@@ -219,15 +205,6 @@ public:
     {
         if (ptr) {
             ptr->DecRef();
-        }
-    }
-
-    void reset()
-    {
-        T* const old = ptr;
-        if (old) {
-            ptr = nullptr;
-            old->DecRef();
         }
     }
 
@@ -769,36 +746,14 @@ float Function41e9b0(ActorValueOwner* a_owner, TESObjectWEAP* a_weapon, const vo
 
 extern Actor*       g_actor31df300;                    // data at 0x31df300
 
-class ProjectileManager
-{
-public:
-    void Add(Projectile* a_projectile);  // callee at 0x7f7ab0, declared only
-};
-
-extern ProjectileManager* g_projectileManager;  // 0x21a36d0
-
 class Projectile : public TESObjectREFR
 {
 public:
-    static constexpr std::uint32_t kCastingSourceNone = 4;
-    static constexpr std::uint32_t kManagedBit = 16;
-
     Projectile();                                         // callee at 0x7f8850
     explicit Projectile(const LaunchData& a_launchData);  // compared: 0x7f8a50
     ~Projectile() override;  // callee at 0x7f8e30, declared only
 
-    void         QueueModelLoads();        // callee at 0x803a10
     MagicCaster* Function7fe200() const;  // callee at 0x7fe200
-
-    // Hands the projectile to the manager and asks for its models, once.
-    void StartManaging()
-    {
-        if (!(static_cast<std::uint8_t>(flags >> kManagedBit) & 1)) {
-            g_projectileManager->Add(this);
-            QueueModelLoads();
-            flags |= 1 << kManagedBit;
-        }
-    }
 
     BSSimpleList<ImpactData*>   impacts;          // 0A0
     NiTransform                 followOffset;     // 0B0

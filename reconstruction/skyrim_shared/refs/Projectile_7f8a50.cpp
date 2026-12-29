@@ -1,5 +1,6 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_9_f4.cpp:808
@@ -8,10 +9,16 @@
 // Adapted bodies: Projectile::Projectile
 #include "Projectile_7f8a50.h"
 
+// The part of the count word of a reference that counts its holders; the rest belongs to its handle.
+constexpr std::uint32_t kRefCountMask = 0x3FF;
+// Flags of a projectile. The first is set for shooters other than the player that pass a test whose meaning is not known.
+constexpr std::uint32_t kUnk19 = 1 << 19;
+constexpr std::uint32_t kUseOrigin = 1 << 29;
+
 // The handle of a reference; the null handle while nothing holds the reference.
 inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_ref)
 {
-    if (a_ref && !(a_ref->refCount & 0x3FF)) {
+    if (a_ref && !(a_ref->refCount & kRefCountMask)) {
         return g_nullHandle;
     }
     return CreateRefHandle17e640(a_ref);
@@ -78,12 +85,12 @@ Projectile::Projectile(const LaunchData& a_launchData) :
     }
     followOffset.MakeIdentity();
     if (actor && actor->SlotE3() && actor != g_actor31df300) {
-        flags |= 0x80000;
+        flags |= kUnk19;
     }
     if (a_launchData.useOrigin) {
-        flags |= 0x20000000;
+        flags |= kUseOrigin;
     } else {
-        flags &= ~0x20000000;
+        flags &= ~kUseOrigin;
     }
     SetInitialized(false);
 }

@@ -1,5 +1,6 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; names from the symbol files of sibling builds through merged units; the sources of the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing; names are labelled below
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_8_f5_mbstarray-nipoint3math-nipoint3ops-nipoint3.cpp:151
 // The adapted bodies of the constructors of the grenade and of its decal group: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

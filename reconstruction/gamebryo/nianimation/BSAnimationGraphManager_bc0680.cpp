@@ -35,8 +35,11 @@ inline void BSAnimationGraphManager::Functionbc0a40(const bool& a_flag)
 // manager for later work, or, when no queue is running, hands every graph the flag of the step.
 void BSAnimationGraphManager::Update(const BSAnimationUpdateData& a_data)
 {
-    // NOTE: original: a graph pointer that is never set; its release is all that the exception data keeps.
-    BSTSmartPointer<BShkbAnimationGraph> unusedGraph;
+    // NOTE: original quirk (R36): the image empties this pointer before it makes the array of events and then never sets or
+    // reads it; when the function is left by an exception it is released as a pointer to a graph. The sibling function
+    // BSAnimationGraphManager::Generate (momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1416081f0.cpp:179) begins with the
+    // same two locals and does use the pointer. The merged skyrim_shared/actors/Actor_6b1ab0.cpp has the same leftover.
+    BSTSmartPointer<BShkbAnimationGraph> spGraph;
     BSScrapArray<BSAnimationGraphQueuedEvent> events(32);
     {
         BSSpinLockGuard guard(updateLock);

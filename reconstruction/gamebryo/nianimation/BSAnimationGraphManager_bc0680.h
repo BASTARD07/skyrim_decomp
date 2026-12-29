@@ -6,6 +6,7 @@
 // BSAnimationGraphChannel, PollChannelUpdateImpl, channelName, BShkbAnimationGraph, BSTEventSource, BSTEventSource::sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying, BSTMessageQueue, BSTMessageQueue::Push, TryPush, Pop, TryPop, queueBuffer, numEntries, pushIdx, popIdx, BSTransformDeltaEvent, BSAnimationGraphEvent, TESObjectREFR, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSIRagdollDriver: EXE_RTTI
 // BShkbAnimationGraph::sub_140AEFD90: CRASHLOGGER_PDB(59818@2026.10.24)
+// spGraph: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the local of that name in Generate, src/f4global/f4g_1416081f0.cpp
 // UpdateChannels: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSAnimationGraphManager_bc0480.h
 // BSAnimationGraphManager::Update, Functionbc1a80, Functionbc0a40, Functionbcf480: GUESS(low); the names of the merged BSAnimationGraphManager_bc0480.h
 // BSAnimationGraphManagerQueue, BSAnimationGraphManagerQueue::Submit, semaphore, active, BSAnimationGraphQueuedEvent, tag, payload, ChannelNameMatch, BSAnimationChannelArray, Find, Functionbcedb0, Functionbcf360, Slot01, g_graphQueue3267470: GUESS(low)
@@ -86,6 +87,7 @@ struct ChannelNameMatch
 class BSAnimationChannelArray : public BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>
 {
 public:
+    // The place of the first channel with this name, or -1. noexcept: the exception data of 0xbc0680 has no range for this call.
     std::int32_t Find(const BSFixedString& a_name, std::uint32_t a_start, const ChannelNameMatch& a_match) const noexcept;  // callee at 0xbc21e0
 };
 
