@@ -7,7 +7,7 @@
 // _capacity: from bscore/BSTSmallArray_670c60.h, labelled there
 // 0x73f670 PlayerCharacter::PlayerCharacter
 // CI hash: 0x73f670 ??0PlayerCharacter@@QEAA@XZ
-// Adapted bodies: RemoveAllNodes and the two setters the constructor calls stand in the header, each named there with its merged unit.
+// Adapted bodies: RemoveAllNodes and the two setters the constructor calls, Function756ba0 and Function756c10, stand in the header, each named there with its merged unit.
 #include "PlayerCharacter_73f670.h"
 
 // Gives the members of the player their first values, makes the skills and the marker path, and registers the player for the events he listens to.
@@ -101,7 +101,7 @@ PlayerCharacter::PlayerCharacter() :
     PlayerCamera::GetSingleton()->SetCameraTarget(this);
     // The object is made on the first call; the pointer is not needed here.
     Singleton409c30::GetSingleton();
-    // CreateData6f0370 sets the process level to 0, so the level that Function675520 gives can differ between the two calls of Function77a940.
+    // guess: CreateData6f0370 changes the level that Function675520 gives, so the lists are told a second time.
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
     currentProcess->CreateData6f0370();
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
@@ -163,7 +163,7 @@ PlayerCharacter::PlayerCharacter() :
     yieldTimer = 0.0f;
     chaseTimer = 0.0f;
     Function300b60(g_object31a5728);
-    std::memset(unkA30, 0, sizeof(unkA30));
+    std::memset(cachedNodes, 0, sizeof(cachedNodes));
     aiConversationRunning = nullptr;
     playerFlags.unk0_4 = false;
     vampireFeedDetection = 0;

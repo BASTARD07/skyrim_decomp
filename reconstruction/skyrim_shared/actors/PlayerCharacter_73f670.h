@@ -37,7 +37,7 @@
 // TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESQuestStageItemDoneEvent, TESQuestStartStopEvent, TESResetEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESResolveNPCTemplatesEvent, TESSceneEvent, TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESPlayerBowShotEvent, TESTopicInfoEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTrackedStatsEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, unkA30, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
+// unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, cachedNodes, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
 // unkBB0, StandingStonePerk, CachedVelocity, velocity, time, PlayerFace, PlayerFace::unk38, Singleton409c30, Singleton76f700, g_player31df300, Function756ba0, Function756c10, Function76f700: GUESS(low)
 // Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, PlayerBase, Function675520, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
@@ -48,7 +48,7 @@
 // GetTickCount, _time64: OBSERVED
 // PlayerBase::Character::~Character: GUESS(low); the merged unit of the function at 0x768770 calls it LeafForward768770::Forward
 // NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, general, unk01, movement, kShowQuestItems, kEscaping, kUnk2_0, kAIControlledToPos, kAIControlled, _size, Reallocate: GUESS(low)
-// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
+// NiAVObject, AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
 #pragma once
@@ -57,6 +57,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <intrin.h>
+#include <new>
 
 #include "../../bsscript/Actor_6c5220.h"
 #include "../../bscore/BSSimpleList.h"
@@ -98,6 +100,7 @@ extern const NiPoint3 g_point20ced88;      // data at 0x20ced88
 class BSSpinLock
 {
 public:
+    // Makes a lock that no thread holds.
     BSSpinLock() : _owningThread(0), _lockCount(0) {}
 
     std::uint32_t _owningThread;  // 0
@@ -110,6 +113,7 @@ template <class Event>
 class BSTEventSource
 {
 public:
+    // Makes a source without sinks that is not telling anybody anything yet.
     BSTEventSource() : notifying(false) {}
 
     void AddEventSink(BSTEventSink<Event>* a_sink);
@@ -205,6 +209,7 @@ template <class Key, class Value>
 class NiTMap : public NiTMapBase<Key, Value>
 {
 public:
+    // Makes an empty map with this many chains.
     explicit NiTMap(std::uint32_t a_hashSize) : NiTMapBase<Key, Value>(a_hashSize) {}
     virtual ~NiTMap();  // 00
 };
@@ -326,6 +331,7 @@ struct PlayerFlags
 // Where the player goes when he is moved.
 struct PLAYER_TARGET_LOC
 {
+    // Makes a target that names no place.
     PLAYER_TARGET_LOC() :
         world(nullptr),
         interior(nullptr),
@@ -464,6 +470,7 @@ public:
 class ProcessLists
 {
 public:
+    // The one object of this class; it is made elsewhere.
     static ProcessLists* GetSingleton() { return singleton; }
 
     void Function77a940(const ActorHandle& a_handle, std::int32_t a_level);  // callee at 0x77a940
@@ -647,6 +654,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 extern "C" __declspec(dllimport) __int64 __cdecl _time64(__int64* a_timer);
 
 // Frees every node after the head and empties the head. The merged ListNode17f760.cpp is the version that takes a callback.
+// A node is taken off the chain before it is freed, because its destructor frees everything that still hangs on it.
 inline void RemoveAllNodes(ListNode17f760& a_list)
 {
     while (a_list.next) {
@@ -715,7 +723,8 @@ public:
 
     PlayerCharacter();
 
-    // noexcept: the function makes one static object that keeps two pointers; no step of it can throw.
+    // noexcept: the function makes one static object that keeps two pointers, so no step of it can throw; the exception data of 0x73f670
+    // has no entry for this call either.
     Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body is in PlayerCharacter_76f700.cpp
     void Function778cb0();                // callee at 0x778cb0
     void Function300b60(void* a_object);  // callee at 0x300b60
@@ -884,8 +893,8 @@ public:
     float                                                      chaseTimer;                    // A24
     float                                                      drawSheatheSafetyTimer;        // A28
     std::uint32_t                                              unkA2C;                        // A2C
-    // The community layout declares no members for this range.
-    void*                                                      unkA30[20];                    // A30
+    // guess: parts of the player's 3D model that are looked up once and kept; the community layout has no names for this range.
+    NiAVObject*                                                cachedNodes[20];               // A30
     std::uint32_t                                              unkAD0;                        // AD0
     std::uint32_t                                              unkAD4;                        // AD4
     BGSLocation*                                               currentLocation;               // AD8
