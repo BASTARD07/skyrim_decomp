@@ -15,7 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_f2.cpp:61 (the class around ToPoint3)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_2_f4.cpp:35 resembles NiString::~NiString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:515 resembles NiString::Header (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiString::ToBool: GUESS(low)
+// NiString::ToBool, NiString::MakeReversed: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -149,6 +149,9 @@ public:
     static bool ToBool(NiString a_text);  // compared: 0x156f760
 
     bool ToPoint3(NiPoint3& a_point) const;  // compared: 0x156cd80
+
+    // Turns the text around; a buffer that other strings share is copied first.
+    void MakeReversed();  // compared: 0x156c7a0
 
     char* m_kHandle;  // 00
 };
