@@ -10,6 +10,8 @@
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles is kept as a bare pointer
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

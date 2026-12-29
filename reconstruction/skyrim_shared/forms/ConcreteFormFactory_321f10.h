@@ -11,6 +11,8 @@
 // BGSImpactDataSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a pointer type
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_2636c0.h"
 

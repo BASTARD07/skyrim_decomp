@@ -10,6 +10,8 @@
 // ImageSpaceBaseData::ImageSpaceBaseData: GUESS(low); the callee at 0x1536a40 that builds the member
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

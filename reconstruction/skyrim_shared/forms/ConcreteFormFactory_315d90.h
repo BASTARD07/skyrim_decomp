@@ -11,6 +11,8 @@
 // unk39, unk3A, unk3C: GUESS(low); the community header treats them as padding
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_2636c0.h"
 

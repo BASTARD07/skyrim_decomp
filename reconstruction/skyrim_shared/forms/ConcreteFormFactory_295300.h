@@ -12,6 +12,7 @@
 // kDefaultInheritance, T: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "ConcreteFormFactory.h"

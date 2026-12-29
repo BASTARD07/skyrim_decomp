@@ -11,6 +11,8 @@
 // TESLandTexture::unk2A, TESLandTexture::unk2C, TESLandTexture::unk39, TESLandTexture::unk3A: GUESS(low); bytes the constructor leaves alone
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

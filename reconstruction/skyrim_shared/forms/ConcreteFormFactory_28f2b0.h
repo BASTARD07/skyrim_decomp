@@ -13,6 +13,7 @@
 // ENCOUNTER_ZONE_DATA::unk14, unk0E: GUESS(low); the community header treats them as padding
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "ConcreteFormFactory.h"

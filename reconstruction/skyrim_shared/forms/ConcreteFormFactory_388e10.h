@@ -12,6 +12,8 @@
 // unk2C: GUESS(low); the community header treats it as padding
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_2636c0.h"
 

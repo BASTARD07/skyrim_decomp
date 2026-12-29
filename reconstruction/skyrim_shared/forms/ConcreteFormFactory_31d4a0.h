@@ -14,6 +14,7 @@
 // unk1E, unkAC: GUESS(low); the community header treats both as padding
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "ConcreteFormFactory.h"

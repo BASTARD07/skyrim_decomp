@@ -4,7 +4,7 @@
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
 // BGSKeywordForm, BSTArray, Enchantment, FormType, TESBoundObject, TESForm, TESFullName: from skyrim_shared/forms/TESForm_264530.h, labelled there
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25
-// EnchantmentItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); the body is adapted from the sibling
+// EnchantmentItem::InitializeData: SIBLING(fo4-private@1b765c70, author-permission); the body is adapted from the sibling, the name is also in CommonLibSSE-NG
 // EnchantmentItem, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantmentItem::EnchantmentItem, EnchantmentItem::Data::Data: GUESS(low); inlined constructors; the cost override is written twice, so the data has a constructor of its own
 // EnchantmentItem::Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, baseEnchantment, wornRestrictions: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +15,8 @@
 // BGSListForm, EffectSetting, QueuedFile, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // unk74, unk84, unk1C: GUESS(low); the community header treats them as padding
 #pragma once
+
+#include <cstddef>
 
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"

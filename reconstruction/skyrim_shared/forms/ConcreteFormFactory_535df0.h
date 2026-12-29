@@ -11,6 +11,8 @@
 // BGSStoryManagerEventNode::BGSStoryManagerEventNode: GUESS(low); inlined here, no separate copy is known
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "ConcreteFormFactory_535910.h"
 #include "TESForm_2636c0.h"

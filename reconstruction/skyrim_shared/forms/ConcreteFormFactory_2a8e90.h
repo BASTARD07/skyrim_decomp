@@ -16,6 +16,7 @@
 // g_landCount31dee7c: GUESS(low); the counter at 0x31dee7c that grows with every land form
 #pragma once
 
+#include <cstddef>
 #include <cstring>
 
 #include "ConcreteFormFactory.h"

@@ -1,16 +1,18 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names through the included headers; the executable's run-time type information; sibling-build symbol names through the included shared header; the pinned image listing; ConcreteFormFactory.h and TESForm_264530.h, labelled there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names through the included shared header; the pinned image listing; ConcreteFormFactory.h and TESForm_264530.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConcreteFormFactory, CreateImpl: from skyrim_shared/forms/ConcreteFormFactory.h, labelled there
 // BSTArray, FormType, MusicType, TESForm: from skyrim_shared/forms/TESForm_264530.h, labelled there
 // BGSMusicType, formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSMusicType::BGSMusicType: GUESS(low); the PDB name BGSMusicType::ctor belongs to the destructor, so no constructor name is recorded
+// BGSMusicType::BGSMusicType: GUESS(low); CrashLogger names no constructor that fits, because its BGSMusicType::ctor is the destructor
 // BSIMusicType, flags, priority, ducksOtherMusicBy, fadeTime, currentTrackIndex, trackHistory, tracks, typeStatus: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoUpdate, DoPlay, DoPause, DoFinish, DoApplyDuckingAttenuation, DoClearDucking, DoPrepare, a_arg1, a_ducking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIMusicTrack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a pointer type
 // kDefaultPriority: GUESS(low)
 // unk0D, unk4C: GUESS(low); the community header treats both as padding, but the image clears the first one
 #pragma once
+
+#include <cstddef>
 
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"

@@ -8,6 +8,8 @@
 // TESWordOfPower::TESWordOfPower: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls the separate copy at 0x388ae0 TESWordOfPower::ctor
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_2636c0.h"
 

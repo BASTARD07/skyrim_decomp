@@ -9,6 +9,8 @@
 // BGSEquipSlot::unk3C: GUESS(low); the community header treats it as padding
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

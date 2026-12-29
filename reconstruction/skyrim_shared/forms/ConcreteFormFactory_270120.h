@@ -9,6 +9,8 @@
 // GRASS_DATA::unk03, GRASS_DATA::unk06, GRASS_DATA::unk1D, GRASS_DATA::unk1E: GUESS(low); the community header treats them as padding
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

@@ -10,6 +10,8 @@
 // kDefaultDisplayTime: GUESS(low)
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

@@ -10,6 +10,8 @@
 // packed: GUESS(low); the four channels as one value, because the constructors clear them together
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "TESForm_264530.h"
 

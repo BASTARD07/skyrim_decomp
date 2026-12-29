@@ -13,6 +13,7 @@
 // direction, pace: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cfloat>
 
 #include "ConcreteFormFactory.h"

@@ -10,6 +10,8 @@
 // Color: from ConcreteFormFactory_31b2f0.h, labelled there
 #pragma once
 
+#include <cstddef>
+
 #include "ConcreteFormFactory.h"
 #include "ConcreteFormFactory_31b2f0.h"
 #include "TESForm_264530.h"
