@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through Element1376860_13762f0.h).
 // Code origin: original reconstruction from the pinned image listing, except WriteRequestWarning, which is adapted (see Adapted bodies).
 // SPDX-License-Identifier: CC0-1.0
-// ServiceRequestBase_13d41d0, WriteLog: GUESS(low) STANDIN; declared in the included header
+// ServiceRequestBase_13d41d0, WriteLog, Element1376860, CopyableText13762f0, FixedBuffer13d7100, FixedBuffer13d7180, FixedText13d4ab0, FixedText13d4fe0, InlineText130c6e0, Obj12f8170, Obj12f81e0, WarningLog12586a0, Text_1acd380, RecordUpdates: declared and labelled in the included headers
 // RequestLogLine, HiddenHeaderLine, HeaderValueStart, BodyText13d5910, AppendPiece, Compare, WriteRequestWarning, Replace, Format, Get: GUESS(low) STANDIN; the pieces of the log text
 // g_invalidIdText, g_replaceWarning, g_threePlayersFormat, g_secondPlayerFormat, g_outputPlayerFormat, g_onePlayerFormat, g_noPlayerFormat, g_headerFormat, g_binaryFormat, g_bodyFormat, g_dots: GUESS(low); by what the texts say
 // g_contentTypeName, g_jsonType, g_binaryType, g_bnetKeyName, g_sessionTokenName, g_firstPartyTokenName, g_clientApiKeyName, g_accessTokenName, g_serverApiKeyName, g_serverPrivateKeyName, g_serverKeyName, g_authorizationName: GUESS(low); by the header names and types they hold
