@@ -39,13 +39,14 @@ void SummonCreatureEffect::Update(float a_delta)
     }
     if (creature && !creature->IsDead(false)) {
         if (unkB9) {
-            creature->Function6d8890(owner, this);
+            creature->UpdateCommandedActor(owner, this);
             if (creature->IsBeingRidden() && Function5bb910()) {
                 elapsedSeconds *= 0.9f;
             }
         } else {
             if (creature->currentProcess && creature->GetCommandingActor().handle == g_invalidHandle219e55c) {
-                // The sibling declares the first parameter by value, so the call gets a copy of its own.
+                // NOTE: original: the commander's handle is passed by value, as the sibling declares it, so the callee gets a
+                // copy of the local. The shared handle is a plain struct without a copy constructor, so the copy is written out.
                 const ActorHandle ownerHandle = owner->GetHandle();
                 creature->currentProcess->SetCommandingActor(ActorHandle(ownerHandle), creature.get(), this);
             }
