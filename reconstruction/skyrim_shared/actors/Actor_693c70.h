@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; class shapes and small inline bodies follow merged units and the cited sibling handle shape as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSPathfindingTemporary follows the merged skyrim/ai/AIProcess_7197d0.h; the BSTArray destructor follows skyrim/ai/movement/MovementPlannerArbiter_12247c0.h; the BSPathingAvoidNode constructor follows skyrim_shared/pathfinding/Pathing_4db970.h; the BSPathingAvoidNodeArray constructor follows skyrim/ai/combat/CombatPath_8d9320.h; the race flag tests follow skyrim_shared/actors/TESRace_6f6240.h; the by-value copy-constructor shape of BSUntypedPointerHandle follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_c_f2.cpp:46-61 (CC0-1.0)
+// Adapted bodies: BSPathfindingTemporary follows the merged skyrim/ai/AIProcess_7197d0.h; the BSTArray destructor follows skyrim/ai/movement/MovementPlannerArbiter_12247c0.h; the BSPathingAvoidNode constructor follows skyrim_shared/pathfinding/Pathing_4db970.h; the BSPathingAvoidNodeArray constructor follows skyrim/ai/combat/CombatPath_8d9320.h; IsImmobile follows skyrim_shared/actors/TESRace_6f6240.h (Walks, OnlySwims, and Flies follow the same flag-bit pattern); the by-value copy-constructor shape of BSUntypedPointerHandle follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_c_f2.cpp:46-61 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_c_f2.cpp:46-61 (BSUntypedPointerHandle by-value copy-constructor shape; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_5_o2.cpp:386 (NavMeshSearchFitSphere field names; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -26,7 +26,8 @@
 // fSphereRadius, pAvoidNodeArray, bAllowWaterTriangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/pathfinding/NavMeshSearchFitSphere_4eb2d0.h
 // keepMeshesAround: SYMBOLS(fo4-pdb); as in skyrim_shared/pathfinding/NavMeshSearchFitSphere_4ea9e0.h
 // ProcessLists, highActorHandles, TES, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// FindFittingLocation, startPoint, maxDistance, checkPlayerSight, MakePathingLocation, IsTaskPoolRequired, closePoint, minRadius, maxRadius, flag138, flag139, flag13A, nodeType, ActorCollector4db970 and its members: GUESS(low); as in the merged units of these functions
+// FindFittingLocation: GUESS(low); callee at 0x4eaa20 (named FindClosestLocationForSphere in NavMeshSearchFitSphere_4eaa20.h)
+// startPoint, maxDistance, checkPlayerSight, MakePathingLocation, IsTaskPoolRequired, closePoint, minRadius, maxRadius, flag138, flag139, flag13A, nodeType, ActorCollector4db970 and its members: GUESS(low); as in the merged units of these functions
 // Function4a3480, Function4d7ec0, Function668bd0, Function6e7dd0, Function674540, Function11b7580, Function1a2050: GUESS(low); named by address
 // g_pathing31df208, g_processLists219e570, g_player3230778, g_tes32303b8, g_taskQueue3242650, g_markerBase31df270, g_secondsSinceLastFrame3275608: GUESS(low); data named after its use, with its address
 // InitPackageLocation693c70, IsHeldInPlace, IsImmobile, OnlySwims, Swims, Flies, Walks, IsSittingOrSleeping, GetMoverRadius, SetPositionAndController, SetAllowsWalking, SetAllowsSwimming, kCanWalk, kCanSwim, Visitor, CompareDistance: GUESS(low)
@@ -543,13 +544,13 @@ public:
 };
 static_assert(sizeof(BSPathingAvoidNodeArray) == 0x20, "BSPathingAvoidNodeArray size");
 
-// Untyped handle base with user-defined copy construction so value parameters pass by hidden copy on x64.
+// Reference-handle wrapper storing a 32-bit object handle with an explicit copy constructor.
 class BSUntypedPointerHandle
 {
 public:
     // Starts empty.
     BSUntypedPointerHandle() : handle(0) {}
-    // Copies the raw handle word.
+    // Copies the stored handle value.
     BSUntypedPointerHandle(const BSUntypedPointerHandle& a_rhs) : handle(a_rhs.handle) {}
 
     std::uint32_t handle;  // 00

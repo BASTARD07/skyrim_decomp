@@ -48,6 +48,7 @@ bool Actor::InitPackageLocation693c70(bool a_evenIfHeld)
                 {
                     ActorPackage* const actorPackage = currentProcess->GetCurrentPackage();
                     BSSpinLockGuard     guard(actorPackage->packageLock);
+                    // BUG: original tests actorPackage for null after already binding actorPackage->packageLock.
                     if (actorPackage && packType == PACKAGE_PROCEDURE_TYPE::kPackage) {
                         // NOTE: original asks for the world space and does not use it.
                         GetWorldSpace();
