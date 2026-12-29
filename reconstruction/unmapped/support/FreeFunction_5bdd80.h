@@ -6,6 +6,7 @@
 // ActiveEffectReplaceTagsFunc, BSString, Set, SetAt, GetLength, c_str: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
 // ThreadScrapBlock, Allocate, Deallocate: from bscore/ThreadScrapBlock_3280e0.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_5_o2.cpp:636 resembles ReplaceTagsWithText (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// isupper, toupper: OBSERVED; imports of the image
 // g_text17e1070, kTagStart, kTagEnd, kModifierSign, kValueSign, FindBefore5bdd80, a_text, a_func, a_character, a_end, place, size, copy, position, start, end, text, modifier, value, capitalize, capital, index: GUESS(low)
 #pragma once
 
@@ -33,7 +34,7 @@ constexpr char kValueSign = '=';
 inline char* FindBefore5bdd80(char* a_text, char a_character, const char* a_end)
 {
     char* place = strchr(a_text, a_character);
-    // NOTE: original: never true, since ReplaceTagsWithText ends the text at a_end before it searches.
+    // NOTE: original tests the place against the end of the tag, although the text already ends there.
     if (place && place > a_end) {
         place = nullptr;
     }
@@ -104,7 +105,7 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
                 // Only the opening bracket is passed over; what follows it is searched for the next tag.
                 *start = 0;
                 a_text += position;
-                // literal: OBSERVED; length folded. The extern const char form was tried and did not match: the length is then counted when the game runs.
+                // literal: OBSERVED; length folded. The original has the length as a constant; with the extern const char form, which was tried, there is none.
                 a_text += "<";
                 position = start + 1;
             } else {
