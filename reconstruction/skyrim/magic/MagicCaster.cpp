@@ -7,6 +7,7 @@
 // 0x5cef10 MagicCaster::FindPickTarget
 // 0x5cdf50 MagicCaster::PlayReleaseSound
 // 0x5d03f0 BSPointerHandle<TESObjectREFR>::get
+// 0x5ce000 MagicCaster::FindTarget
 #include "MagicCaster.h"
 
 Actor* MagicCaster::GetCasterAsActor() const

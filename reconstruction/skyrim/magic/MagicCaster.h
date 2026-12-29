@@ -12,6 +12,9 @@
 // a_arg3: GUESS(low)
 // MagicCaster::GetCurrentSpellCost MagicCaster::InterruptCast MagicCaster::FindPickTarget MagicCaster::PlayReleaseSound MagicCaster::FinishCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::ContinueFindPickTarget: GUESS(low); callee at RVA 0x5cefc0 has no community name; bound by hint.
+// MagicCaster::GetCasterObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0d
+// MagicCaster::FindTarget: GUESS(low); wrapper at RVA 0x5ce000
+// g_zeroVector19ba670: data at 0x19ba670; a shared zero vector
 // MagicCaster unkNN virtuals: GUESS; filler slots so the used virtuals land on their NG slots.
 // BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer, capacity and size only, as BSTArrayHeapAllocator and BSTArrayBase lay them out
 // BSSoundHandle BSSoundHandle::soundID BSSoundHandle::Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
