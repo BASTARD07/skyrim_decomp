@@ -18,9 +18,9 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI STANDIN; declared here because the merged bscore/BSTArray_ce0a20.h omits Free and ~BSTArray while bscore/BSTArray_ce0980.h omits BSTArrayHeapAllocator::QBuffer
 // BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArray::Clear, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // BSTArrayHeapAllocator::QBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also in the merged bscore/BSTArray_ce0a20.h
-// BSTArray::operator[], BSTArray::~BSTArray, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::operator[], BSTArray::~BSTArray, a_start, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free, BSTArray::QItems, iSize, pBuffer, iAllocSize: GUESS(low); as in the merged bscore/BSTArray_ce0a20.h and bscore/BSTArray.h
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared and labelled in the included skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared and labelled in the included skyrim_shared/refs/BSPointerHandleLookup.h
 // RemoveUnordered, ObjectRefHandle, ObjectRefPtr: GUESS(low); as in the merged skyrim/ai/BSPointerHandleManagerInterface.h
 // BSTSmartPointer: declared and labelled in the included bscore/BSTSmartPointer_194880.h
 // BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,19 +29,19 @@
 // BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, type, portal, otherMeshID, edgeIndex, BSNavmeshTriangleEdgePortal::triangle: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangleDoorPortal, door, owningTriangleIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh::vertices, BSNavmesh::triangles, extraEdgeInfo, doorPortals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, objectReference, angle, OBJ_REFR::location, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// OBJ_REFR, objectReference, angle, OBJ_REFR::location, TESBoundObject, TESObjectCELL, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraDataList, _extraData, BaseExtraList::data, presence, next, GetType, IsNotEqual, a_rhs, ExtraDataType, BSReadWriteLock, _writerThread, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged NavMesh_4b9810.h, with the evidence there for the volatile word
 // ExtraDataList::Function16fc10: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_301030.h
 // PathingDoor::GetDoorHandle: GUESS(low); as in the merged PathingDoor_4e1950.h
 // NavMesh::RemoveDoorPortal, UpdateLinksToTriangle: GUESS(low)
 // ExtraNavMeshPortal::portal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NavMeshPortalData, triIndex: GUESS(low); as in the merged NavMesh_4b9810.h
-// BSNavmeshInfo, approxLocation, connectedDoorsArray, connectedDoorCount, adjacentMeshesArray, adjacentMeshCount, navMeshID: CRASHLOGGER_PDB(59818@2026.10.24); partial view
+// NavMeshPortalData::navMeshID, BSNavmeshInfo, approxLocation, connectedDoorsArray, connectedDoorCount, adjacentMeshesArray, adjacentMeshCount, BSNavmeshInfo::navMeshID: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // BSNavmeshInfoMap, NavMeshInfoMap, TES: EXE_RTTI STANDIN; partial views
 // BSNavmeshInfoMap::~BSNavmeshInfoMap, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, a_id, a_info, a_results: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfoMap::GetSingleton, bsNavmeshInfoMapInstance: GUESS(low); instance as in the merged BSNavmeshInfoMap.h
-// g_tes, TES::GetNavMeshInfoMap: GUESS(low); also used in the local draft NavMesh_4c13a0.h
-// BSNavmesh::RemoveEdgeExtraInfo: GUESS(low); also used in the local draft BSNavmesh_11e4f60.h
+// g_tes, TES::GetNavMeshInfoMap: GUESS(low); also used in the merged NavMesh_4c13a0.h
+// BSNavmesh::RemoveEdgeExtraInfo: GUESS(low); also used in the merged BSNavmesh_11e4f60.h
 // BSNavmesh::GetNavmeshInfo, BSNavmeshInfo::GetAdjacentMeshID: GUESS(low)
 // HasExtraInfo, SetExtraInfoFlag, SetExtraInfo, HasDoor, SetNeighbour, FindExtraInfoEdge, kEdgeCount, kAllEdgesExtraInfo, kDoorFlag, kNoTriangle, HeapArray: GUESS(low)
 // a_array, a_buffer, a_to, a_from, a_itemSize, a_index, a_edge, a_set, a_infoIndex, a_triangle, a_mesh, unk04, unk07, unk0A, unk0C, unk1B, unk1C, unk30, unk38: GUESS(low)
@@ -65,6 +65,7 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    // Returns the number of elements.
     std::uint32_t QSize() const { return iSize; }
 
     // Moves elements inside the buffer.
@@ -82,6 +83,7 @@ public:
 
     void Free();  // callee at 0xce0ed0
 
+    // Returns the allocated storage pointer.
     void* QBuffer() const { return pBuffer; }
 
     void*         pBuffer;     // 00
@@ -95,12 +97,16 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
+    // Default-constructs an empty array.
     BSTArray() = default;
+    // Destroys all elements and frees storage.
     ~BSTArray() { Clear(); }
 
+    // Returns a pointer to the first element.
     T*       QItems() { return static_cast<T*>(this->QBuffer()); }
     const T* QItems() const { return static_cast<const T*>(this->QBuffer()); }
 
+    // Returns the element at a_index.
     T& operator[](std::uint32_t a_index) { return QItems()[a_index]; }
 
     // Destroys the elements and frees the array storage.
@@ -350,6 +356,7 @@ static_assert(sizeof(BSNavmeshTriangleDoorPortal) == 0x10, "BSNavmeshTriangleDoo
 class BSNavmeshInfo
 {
 public:
+    // Returns the form ID of the adjacent mesh at a_index, or 0 if out of range.
     std::uint32_t GetAdjacentMeshID(std::uint16_t a_index) const
     {
         return adjacentMeshesArray && a_index < adjacentMeshCount ? adjacentMeshesArray[a_index] : 0;
@@ -389,6 +396,7 @@ public:
 extern TES* g_tes;                                      // data at 0x32303b8
 extern "C" BSNavmeshInfoMap* bsNavmeshInfoMapInstance;  // data at 0x31ecc58
 
+// Returns the global navmesh info map singleton.
 inline BSNavmeshInfoMap* BSNavmeshInfoMap::GetSingleton()
 {
     return bsNavmeshInfoMapInstance;
@@ -424,6 +432,7 @@ public:
     // Deletes a triangle with everything that is linked to it.
     void DeleteTriangle(std::uint16_t a_index);  // compared: 0x4b91d0
 
+    // Returns the triangle at a_index.
     BSNavmeshTriangle& GetTriangle(std::uint32_t a_index) { return triangles[a_index]; }
 
     // Finds the edge of a triangle that is linked to an extra edge info entry.
