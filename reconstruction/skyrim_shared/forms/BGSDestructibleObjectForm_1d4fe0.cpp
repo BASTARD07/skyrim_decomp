@@ -12,7 +12,8 @@
 
 #include "unmapped/support/FixedStrings_153a00.h"
 
-// The names the game uses often; made the first time they are asked for.
+// The names the game uses often; made the first time they are asked for. The same object as that of FixedStrings::GetSingleton in the
+// merged bsscript/ConsoleFunc_374a30.h; the FixedStrings of the header included here does not have that function.
 inline FixedStrings& GetFixedStrings1d4fe0()
 {
     static FixedStrings fixedStrings;

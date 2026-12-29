@@ -10,7 +10,7 @@
 
 namespace
 {
-    constexpr std::uint32_t kNoLimit = 0xFFFFFFFF;  // draws from the whole 32-bit range
+    constexpr std::uint32_t kNoLimit = 0xFFFFFFFF;  // the bound of the draw, the largest there is
 }
 
 // The game's shared generator, which is made on first use.

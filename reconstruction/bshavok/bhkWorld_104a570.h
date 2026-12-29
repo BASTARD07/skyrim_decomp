@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: WorldLock, bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite and bhkWorld::UnlockForWrite, from the merged bshavok/bhkWorld_104ac30.h; its destructor follows unmapped/support/Obj1b3060.cpp
 // bhkWorld: EXE_RTTI STANDIN; the merged bshavok/bhkWorld_104ac30.h keeps the waiting lists in one unnamed block, so the class is declared again with them
-// bhkRefObject, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject, a_increment, bhkSerializable, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// bhkRefObject, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject, a_increment, bhkSerializable, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views; the community header has MoveToWorld without a result and GetWorld2 without const
 // bhkWorldObject, bhkEntity, bhkPhantom, hkpWorldObject, hkpWorldObject::world, hkpWorldObject::userData, hkpEntity, hkpPhantom, hkpWorld, ahkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, and the type of the user data is only a question there
 // hkpWorld::criticalOperationsLockCount, hkpWorld::simulationType, bhkWorld::Unk_32, bhkWorld::PickObject, bhkWorld::Unk_34, bhkWorld::worldLock, NiAVObject, NiAVObject::collisionObject, BSXFlags, BSXFlags::value, kHavok: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::removeEntity, hkpWorld::RemovePhantom, GetBSXFlags, VisitCollisionObjectTree: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -207,7 +207,7 @@ public:
     bool HasFlag(std::uint8_t a_mask) const { return (flags & a_mask) != 0; }
 
     std::uint64_t unk20;  // 20
-    std::uint8_t  flags;  // 28; the merged bhkSimpleShapePhantom_1087940.h has a bool here, but this function tests and sets single bits
+    std::uint8_t  flags;  // 28; the merged bhkSimpleShapePhantom_1087940.h has a bool here, but RemovePhantom tests and sets single bits
 };
 static_assert(offsetof(bhkPhantom, flags) == 0x28, "bhkPhantom::flags offset");
 

@@ -38,7 +38,7 @@ struct NotificationText93b590
     ~NotificationText93b590();  // callee at 0x10d6a0
 
     // Copies a text into the block, which is replaced when it is too small. A limit that is not zero asks for room for as many characters.
-    // BUG: original does not handle a failed allocation: the old block is not given back.
+    // BUG: original does not handle a failed allocation: the old block is not given back, and count wraps around, so that the result is true.
     bool Set(const char* a_text, std::uint16_t a_maxLength = 0)
     {
         std::uint32_t       count = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;

@@ -45,8 +45,8 @@ class NiPointer
 {
 public:
     // Gives the reference back.
-    // noexcept: the exception data of the function at 0x64f600 has a terminate state that covers the call of DeleteThis;
-    // that the specification is on this function is a guess
+    // guess: the specification is on this function and not on DecRef.
+    // noexcept: the exception data of the function at 0x64f600 has a terminate state that covers the call of DeleteThis
     ~NiPointer() noexcept
     {
         T* const held = _ptr;

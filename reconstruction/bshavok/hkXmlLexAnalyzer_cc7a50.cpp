@@ -11,7 +11,7 @@
 int hkXmlLexAnalyzer::Functioncc7a50()
 {
     constexpr int kMarkLength = 3;
-    // literal: OBSERVED; copied inline
+    // literal: OBSERVED; copied inline: the extern form was tried and does not match
     const char endMark[] = "-->";
 
     int matched = 0;
