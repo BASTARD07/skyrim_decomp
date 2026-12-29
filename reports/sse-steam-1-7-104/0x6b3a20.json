@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "39f0d7ede97298d6abc1ac5638ac3ba3f0483264b8c5ae2bde728154913cebf7",
+        "object_sha256": "3136f34f77035634af148b1897141c58acb2d1d55702c64fd417eee35bb088cf",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSCriticalSection_cea7e0.h",
@@ -56,7 +56,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "68d9ea9b88650c526eb476b2662fab71fc69d4cd",
+    "base_sha": "1c402febe1355211791705edd9407c0942cf7463",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -67,7 +67,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ceaac3d080f7d237cbd55525bbb3f282adc1fcb5",
+    "head_sha": "54946a431f50367be2d5c6b2cf8ccd785e5489f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -80,10 +80,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52475041412,
+    "run_id": 52516909004,
     "rva": "0x6b3a20",
     "schema": 2,
-    "source_sha256": "657ba637ad2d22d032541008881c533eabcb4db653750c080fa1c16a05b71e2e",
+    "source_sha256": "b1cc931965a072752a0b3854f6c2e108f69a33d633929a2278395b11dee10c2a",
     "status": "pass",
     "symbols": [
       "?RemoveWornItem@Actor@@QEAA_NPEAVTESBoundObject@@HPEAVExtraDataList@@_N@Z"
@@ -119,7 +119,7 @@
         "candidate": {
           "code_section_sha256": "46e497ea1855356b5a4232e01383172d1e5920b2cc2c26b6d0a2f4abc6cd6130",
           "code_sections": 4,
-          "object_sha256": "39f0d7ede97298d6abc1ac5638ac3ba3f0483264b8c5ae2bde728154913cebf7"
+          "object_sha256": "3136f34f77035634af148b1897141c58acb2d1d55702c64fd417eee35bb088cf"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -215,7 +215,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6b3a20.cpp",
-          "source_revision": "657ba637ad2d22d032541008881c533eabcb4db653750c080fa1c16a05b71e2e"
+          "source_revision": "b1cc931965a072752a0b3854f6c2e108f69a33d633929a2278395b11dee10c2a"
         },
         "symbol_map_sha256": "895b867f50d4e041656f4f4e1b4b1c46ca7a8dc929bf29841d57837641512f41",
         "target": {
@@ -228,7 +228,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6b3a20.cpp",
-    "digest": "657ba637ad2d22d032541008881c533eabcb4db653750c080fa1c16a05b71e2e",
+    "digest": "b1cc931965a072752a0b3854f6c2e108f69a33d633929a2278395b11dee10c2a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSCriticalSection_cea7e0.h",
