@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h and skyrim/magic/ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; through DescriptionTags148b40_149520.h, community names and CrashLogger PDB names labelled there).
-// Code origin: written from the pinned image listing; the licence line is for the community names of the included headers
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; through DescriptionTags148b40_149520.h and FreeFunction_949e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there).
+// Code origin: written from the pinned image listing
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
 // 0x94a430 EffectTags949e40::operator()
 // CI hash: 0x94a430 ??REffectTags949e40@@QEAAPEBDPEBD00@Z
-// kSpellMagnitude, kSpellDuration, HandleEntryPoint38cff0: from EffectTags949e40_94a430.h, labelled there
-// setting, magnitude, value, duration, form: GUESS(low)
+// a_tag, a_modifier, a_value, setting, magnitude, value, duration, form, global: GUESS(low)
 #include "EffectTags949e40_94a430.h"
 
 #include <string.h>
@@ -41,7 +40,8 @@ const char* EffectTags949e40::operator()(const char* a_tag, const char* a_modifi
         } else if (_stricmp(a_tag, g_text17e1060) == 0) {
             TESForm* const form = LookupByEditorID(a_value);
             if (form && form->formType == kGlobalForm) {
-                replacement.Format(g_text17e104c, numberOpen, static_cast<std::uint32_t>(static_cast<TESGlobal*>(form)->value), numberClose);
+                const TESGlobal* const global = static_cast<const TESGlobal*>(form);
+                replacement.Format(g_text17e104c, numberOpen, static_cast<std::uint32_t>(global->value), numberClose);
             }
         } else {
             // Any other name is shown as it is.

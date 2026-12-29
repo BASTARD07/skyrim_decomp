@@ -5,7 +5,7 @@
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
 // 0x149520 DescriptionTags148b40::operator()
 // CI hash: 0x149520 ??RDescriptionTags148b40@@QEAAPEBDPEBD00@Z
-// magnitude, value, form: GUESS(low)
+// a_tag, a_modifier, a_value, magnitude, value, form, global: GUESS(low)
 #include "DescriptionTags148b40_149520.h"
 
 #include <string.h>
@@ -36,7 +36,8 @@ const char* DescriptionTags148b40::operator()(const char* a_tag, const char* a_m
         } else if (_stricmp(a_tag, g_text17e1060) == 0) {
             TESForm* const form = LookupByEditorID(a_value);
             if (form && form->formType == kGlobalForm) {
-                replacement.Format(g_text17e104c, tagStart, static_cast<std::uint32_t>(static_cast<TESGlobal*>(form)->value), tagEnd);
+                const TESGlobal* const global = static_cast<const TESGlobal*>(form);
+                replacement.Format(g_text17e104c, tagStart, static_cast<std::uint32_t>(global->value), tagEnd);
             }
         } else {
             // Any other name is shown as it is.
