@@ -13,7 +13,7 @@
 // BSString::Assign, BSString::CopyText, BSString::EndBlockAt, End, a_format, a_bit: GUESS(low)
 // EffectSetting::HasFlag: GUESS(low); written like ActorValueInfo::Is in the merged skyrim_shared/actors/ActorValueList_4453e0.h
 // BSString::operator+=, BSString::SetAt, BSString::TextOr, BSString::GetBuffer, a_other, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
-// BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, Effect::unk00, EffectSetting::unk000, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
+// BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, ActiveEffect::unk50, Effect::unk00, Effect::unk0C, EffectSetting::unk000, EffectSetting::unk06C, EffectSetting::unk0C8, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
 #pragma once
 
 #include <cstddef>

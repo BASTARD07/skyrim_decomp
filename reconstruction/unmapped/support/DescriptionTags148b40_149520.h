@@ -7,7 +7,7 @@
 // ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit bsscript/ConsoleFunctions_376c10.h
-// g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, g_player3230778, Actor::ScaleDamage6892f0, kGlobalForm, kInvertedValue, kPercentValue, kPercentFactor, Magnitude149520, a_effect, a_editorID, a_change, a_unk: GUESS(low)
+// g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, g_player3230778, Actor::ScaleDamage6892f0, kGlobalForm, kInvertedValue, kPercentValue, kPercentFactor, a_editorID, a_change, a_unk: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,7 +28,7 @@ extern const char g_text17e1060[];  // data at 0x17e1060, for a global variable,
 extern const char g_text17e104c[];  // data at 0x17e104c
 extern const char g_text17e1068[];  // data at 0x17e1068
 
-// The number that marks a global variable among the forms, as in the community header; the name is ours.
+// The number that marks a global variable among the forms.
 constexpr std::uint8_t kGlobalForm = 9;
 // The numbers of two flags of an actor value. guess: a change of the first kind is shown with the other sign, and one of the second kind in percent.
 constexpr std::uint32_t kInvertedValue = 9;
@@ -42,11 +42,5 @@ public:
     float ScaleDamage6892f0(float a_change, float a_unk);  // callee at 0x6892f0
 };
 extern Actor* g_player3230778;  // data at 0x3230778
-
-// The magnitude of an effect as Effect::GetMagnitude gives it: zero for an effect that has none.
-inline float Magnitude149520(const Effect& a_effect)
-{
-    return a_effect.baseEffect->HasFlag(EffectSetting::kNoMagnitude) ? 0.0f : a_effect.magnitude;
-}
 
 TESForm* LookupByEditorID(const char* a_editorID);  // callee at 0x1e5a30

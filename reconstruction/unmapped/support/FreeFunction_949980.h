@@ -20,6 +20,7 @@ inline char* CutBefore949980(char* a_text, char a_character, const char* a_end)
     char* place = strchr(a_text, a_character);
     if (place) {
         // NOTE: original tests the place against the end of the tag, although the text already ends there.
+        // RULE-EXCEPTION: R17, the original has this test and its branch, here and in the tags in angle brackets.
         if (place > a_end) {
             place = nullptr;
         } else {

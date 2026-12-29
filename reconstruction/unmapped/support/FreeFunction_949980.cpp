@@ -48,7 +48,7 @@ void ReplaceBracketTags949980(BSString& a_text)
                 // A bracket that is never closed stays in the text.
                 *start = 0;
                 a_text += position;
-                // literal: OBSERVED; length folded
+                // literal: OBSERVED; length folded. The original has the length as a constant; with the extern const char form, which was tried, there is none.
                 a_text += "[";
                 position = start + 1;
             }
