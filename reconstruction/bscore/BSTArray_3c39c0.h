@@ -62,6 +62,7 @@
 // BSTArray::AddAsRun: GUESS(low)
 // BSTArray::ConstructItems: SYMBOLS(tesv-2013-map); as in the merged BSTArray_3def40.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_2_f4_mbstarray.cpp:99 resembles BSTArray::AppendTo (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -362,7 +363,7 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // Adds a copy of every element to the end of another array; false when that array cannot get the room.
 // Compared for a pair of numbers, scratch to scratch: 0x12162e0, in bscore/BSTTuple_12162e0.cpp on the array class of bscore/BSTArray_11c15f0.h.
-// The instance is not declared extern here, because MovementControllerAI::ActivateSet (0x1214580) contains it.
+// The instance is not declared extern here, because the body at 0x1214580 in skyrim/ai/movement contains it.
 template <class T, class Allocator>
 template <class OtherAllocator>
 bool BSTArray<T, Allocator>::AppendTo(BSTArray<T, OtherAllocator>& a_dest) const
