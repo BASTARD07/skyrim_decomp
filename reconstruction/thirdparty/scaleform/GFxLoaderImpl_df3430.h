@@ -45,7 +45,7 @@ class GFxResourceWeakLib : public GRefCountImpl
 {
 };
 
-// The circular list of the load tasks that are running; empty while its root points at itself.
+// guess: the circular list of the load tasks that are running. It is empty while its root points at itself.
 struct ProcessList
 {
     struct Link

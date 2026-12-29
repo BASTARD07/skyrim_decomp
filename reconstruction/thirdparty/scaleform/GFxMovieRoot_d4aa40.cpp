@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
 // 0xd4aa40 GFxMovieRoot::InitFocusKeyInfo
-// Adapted bodies: GFxMovieRoot::InitFocusKeyInfo from the sibling bodies below; GetModalClip and the constructor of FillTabableParams in the header.
+// Adapted bodies: the filling and sorting of the tab order in InitFocusKeyInfo, and in the header GetModalClip and the constructor of FillTabableParams, from the sibling bodies cited here and there; the rest of InitFocusKeyInfo is written from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:869 (MovieImpl::FillTabableArray; CC0-1.0)
 #include "GFxMovieRoot_d4aa40.h"
 
@@ -33,12 +33,13 @@ void GFxMovieRoot::InitFocusKeyInfo(ProcessFocusKeyInfo* a_info, const KeyEntry&
     if (!(group->flags & GFxMovieRoot_d47b50FocusGroup::TabableArrayValid)) {
         TabArray&         tabables = group->tabables;
         FillTabableParams params(&group->tabables, a_info->InclFocusEnabled);
-        InteractiveObject* modal = reinterpret_cast<InteractiveObject*>(group->GetModalClip(this).object);
+        // NOTE: original uses the clip after it gave back the reference that kept it
+        GFxMovieRoot_d51eb0Character* modal = group->GetModalClip(this).object;
         if (modal) {
             modal->FillTabableArray(&params);
         } else {
             for (int i = static_cast<int>(levelCount); i > 0; --i) {
-                levels[i - 1].sprite->FillTabableArray(&params);
+                levels[i - 1].movie->FillTabableArray(&params);
             }
         }
         if (params.TabIndexed) {

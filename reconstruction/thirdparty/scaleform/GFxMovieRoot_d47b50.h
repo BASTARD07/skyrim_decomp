@@ -2,13 +2,12 @@
 // Code origin: declarations follow the merged views of the movie and the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SetFocusWithEvents, focusGroups, controllerGroups, flags, lastFocused, modalClip, lastFocusKeyCode, focusRectShown, ApplyFocusMoveEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// ProcessFocusKeyInfo, pFocusGroup, CurFocused, ManualFocus, InclFocusEnabled, GetModalClip, InteractiveObject, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, LastFocusedRect, TabableArrayValid, FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ProcessFocusKeyInfo, pFocusGroup, CurFocused, ManualFocus, InclFocusEnabled, GetModalClip, CurFocusIdx, Prev_aRect, PrevKeyCode, KeyboardIndex, Initialized, LastFocusedRect, TabableArrayValid, FocusMovedByKeyboard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GFxMovieRoot_d47b50, GFxMovieRoot_d47b50WeakRef, GFxMovieRoot_d47b50FocusGroup, kFocusRectChanged, focusGroupCount, unk00, unk01, unk3A, unk4D, unk0000, unk0050, unk25E4, a_character, a_unk2, a_controller, a_method: GUESS(low)
 // GFxMovieRoot_d51eb0Character, GetObjectType, kTextFieldType, GFxMovieRoot_d51eb0WeakRef, GFxMovieRoot_d51eb0TabArray, GFxMovieRoot_d51eb0Handle, tabables, data, size, object, GPtr, _ptr, GRectF, SetRect, left, top, right, bottom: from the included headers, labelled there
 // Partial views: GFxMovieRoot_d47b50
 // levels, levelCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// LevelInfo, level, sprite: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk04, a_root, TabableArrayWithFocusEnabled, ClearTabOrder: GUESS(low)
+// a_root, TabableArrayWithFocusEnabled, ClearTabOrder: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +26,6 @@ struct GFxMovieRoot_d47b50WeakRef : GFxMovieRoot_d51eb0WeakRef
 };
 
 class GFxMovieRoot;
-class InteractiveObject;
 
 // The character that a handle stands for, or null; the lookup of GFxMovieRoot_d51eb0.h for this view of the movie.
 GFxMovieRoot_d51eb0Character* ResolveCharacter_d37030(GFxMovieRoot_d51eb0Handle* a_handle, GFxMovieRoot* a_root);  // callee at 0xd37030
@@ -73,14 +71,6 @@ struct ProcessFocusKeyInfo
 };
 static_assert(offsetof(ProcessFocusKeyInfo, Initialized) == 0x29, "ProcessFocusKeyInfo::Initialized offset");
 
-// One loaded level of the movie.
-struct LevelInfo
-{
-    std::int32_t       level;   // 00
-    std::uint32_t      unk04;   // 04
-    InteractiveObject* sprite;  // 08
-};
-
 // A partial view of the movie: its levels, its flags and its focus groups.
 class GFxMovieRoot_d47b50
 {
@@ -95,7 +85,7 @@ public:
         std::uint32_t a_method);  // callee at 0xd4f710
 
     std::uint8_t                  unk0000[0x40];         // 0000
-    LevelInfo*                    levels;                // 0040
+    GFxMovieRoot_d51eb0Level*     levels;                // 0040
     std::uint64_t                 levelCount;            // 0048
     std::uint8_t                  unk0050[0x2590];       // 0050
     std::uint32_t                 flags;                 // 25E0
