@@ -7,6 +7,7 @@
 #pragma once
 #include <cstdint>
 class BSAudio;
+class BSAudioManager;
 
 // AudioStateF8, Functionccb0a0, pad00, stateF8: GUESS(low)
 struct AudioStateF8
@@ -15,7 +16,7 @@ struct AudioStateF8
     std::uint32_t value64;  // 64
 };
 extern BSAudio* platformInstance;
-extern void* g_audioManager3273930;
+extern BSAudioManager* g_audioManager3273930;
 class BSAudioManager {
 public:
     static BSAudio& QPlatformInstance();
