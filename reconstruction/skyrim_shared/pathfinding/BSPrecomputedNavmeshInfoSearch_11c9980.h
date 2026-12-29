@@ -4,11 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_3_o2.cpp:1068
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/pathsmootherpov.cpp:3826
-// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue, AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
+// AStarNode, AStarNodeHeap, AStarNodeMap, AStarQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the sibling templates without their arguments
+// AStarSearch: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; the sibling template without its arguments
 // fCost, fHeuristic, NodeData, ParentLink, iKey, pParentAStarNode, ppPrevNode, pNextNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AllocateNode, RemoveNode, AddNode, GetOrCreateAStarNode, NodeHeap, AStarNodeMap, SearchQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER, fMaxFitness, Buckets, NUM_BUCKETS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AddStartNode, Reserve, GetAt, SetAt, SetAtImpl, Create, rHeap, rNodeData, CreateAStarNodeResult: GUESS(low); standin helper/enum names matching the sibling comments and template wrappers
+// AddStartNode: GUESS(low); matches the PDB comment name in momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
+// Reserve, GetAt, SetAt, SetAtImpl, Create, rHeap, rNodeData, CreateAStarNodeResult: GUESS(low); standin helper/enum names matching the sibling template wrappers
 // BSPrecomputedNavmeshInfoSearch, savedGoalNode, currentNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshInfo, BSPathingDoor: EXE_RTTI; the image names them as arguments of the search
 // DoorPointer_11c9980, pObject, CreateNodeHelper_11c9980, startNode, HashKey_11c9980, Entry_11c9980, key, value, next, capacity, freeCount, lastFree, sentinel, entries: GUESS(low)
@@ -221,8 +223,10 @@ public:
             node = nullptr;
             break;
         default:
-            // NOTE: original keeps a separate default arm repeating the fallback (matching sibling
-            // AStarSearch::AddStartNode / AddNode switch structure; likely an assert stripped in release).
+            // NOTE: original keeps a separate defensive default arm repeating the null fallback;
+            // the same exhaustive-cases-plus-default switch idiom appears in the Fallout: New Vegas
+            // sibling (momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/pathfinding/astarsearch.h:129
+            // and pathsmootherpov.cpp:3826) and in sibling Skyrim AStarSearch instantiations (0x11c96a0, 0x11c9810, 0x11c9980).
             node = nullptr;
             break;
         }
