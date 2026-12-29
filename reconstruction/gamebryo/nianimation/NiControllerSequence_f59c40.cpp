@@ -9,8 +9,8 @@
 
 #include <cstring>
 
-// Adds every interpolator of a controller under the names of its target. The target can carry a property type and a
-// controller name on lines of their own. False when an interpolator cannot be added.
+// Adds every interpolator of a controller under the names of its target. The target can carry a property mark and a
+// property type on lines of their own. False when an interpolator cannot be added.
 bool NiControllerSequence_f59c40::AddController(const char* a_target, NiInterpController* a_controller)
 {
     constexpr std::size_t   kMaxName = 260;

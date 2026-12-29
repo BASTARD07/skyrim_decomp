@@ -51,7 +51,7 @@ class SaveLoadState_2310f0
 public:
     static constexpr std::uint32_t kBusyBit = 1;
 
-    // guess: a game is being loaded, so nothing is reported.
+    // guess: a game is being saved or loaded.
     bool IsBusy() const { return ((flags340 >> kBusyBit) & 1) != 0; }
 
     std::uint8_t  unk000[0x340];  // 000

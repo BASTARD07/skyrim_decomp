@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // NiRTTI, NiRTTI::name, NiObject::GetRTTI, NiInterpController::GetInterpolatorCount, NiInterpController::GetInterpolatorID, NiInterpController::GetInterpolator, NiInterpController::GetCtlrID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiInterpController_f59c40, NiControllerSequence_f59c40, AddController, SlotNN, a_*, kMaxName, kSeparator, kNoPriority, kNotAdded: GUESS(low); NN is the number of the slot
-// targetName, propertyType, controllerID, separator, tag, index, i: GUESS(low)
+// targetName, propertyType, propertyName, separator, tag, index, i: GUESS(low)
 // NiInterpController, NiControllerSequence, NiInterpolator, IDTag, BSFixedString: from the included headers, labelled there
 #pragma once
 

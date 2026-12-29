@@ -24,7 +24,7 @@ inline void SendUniqueIDChange(std::uint32_t a_objectID, std::uint16_t a_oldUniq
 }
 
 // Reports that the owner lost things to a reference in the world. An item with a number of its own loses that number.
-// The caller chooses which of the two events goes out first. Nothing is reported while the game is busy with a save.
+// The caller chooses which of the two events goes out first. Nothing is reported while the busy flag of the save and load state is set.
 void InventoryChanges_2310f0::Function2310f0(NiPointer<TESObjectREFR> a_reference, TESBoundObject* a_object, std::int32_t a_count, ExtraDataList* a_extraList, bool a_tellFirst)
 {
     if (!g_saveLoadGame3223e18->IsBusy()) {

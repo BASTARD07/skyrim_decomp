@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the sources of the included shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSWin32SystemUtility::Function1598ef0, BSWin32SystemUtility::Function15993d0: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSWin32SystemUtility: CRASHLOGGER_PDB(59818@2026.10.24)
 // RequestItem60f560, LoginState60f560, LoginCallback60f560, LoginRequest60f560, LoginQueue60f560, LoginResult60f560, kNotAvailable, kSuccess, callback, item, Append, Construct, a_callback, a_item, a_request, a_index, a_count, a_source: GUESS(low)
 // g_loginDone3220b1c, g_loginStarted3220b1d, g_queueLock3220b20, g_loginQueue3220b48, unk<offset>: GUESS(low)
-// Function60f560, Function60fa80, Function1599430: GUESS(low); known by their addresses only
+// Function60f560, Function60fa80, Function1598ef0, Function15993d0, Function1599430: GUESS(low); known by their addresses only
 #pragma once
 
 #include <cstddef>
