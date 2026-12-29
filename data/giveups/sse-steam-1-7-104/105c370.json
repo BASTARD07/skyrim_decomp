@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Children-first traversal with a visitor, shared interpolation and explicit weighted vectors, conditional and ternary weights and either product order."
+      ],
+      "still_differs": "The center blend differs in register allocation and how it handles a zero total.",
+      "suspected_cause": "The lifetime of the mass fraction and whether zero weight skips blending are uncertain.",
+      "best_similarity": 85.15,
+      "similarity_basis": "321 of 377 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

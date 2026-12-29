@@ -2,6 +2,8 @@
 
 Git is real here (local bare repositories); GitHub, the hosts and the reviewer are stubbed. Source text is invented.
 """
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -378,6 +380,16 @@ class LandWithRecordsTests(WorkDir):
             return plain(argv, **kw)
         self.bot.run = run
         return ran
+
+    def test_a_refused_push_is_logged_without_the_bare_remote_lines(self):
+        plain = self.bot.run
+        refused = subprocess.CompletedProcess([], 1, b'', b'remote:\nremote: rule says no\nremote: \n')
+        self.bot.run = lambda argv, **kw: refused if 'HEAD:main' in argv else plain(argv, **kw)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            with contextlib.suppress(pr_bot.Stop):
+                self.land()
+        self.assertIn('push to main refused: remote: rule says no\n', err.getvalue())
 
     def test_a_landing_that_lost_to_new_charts_keeps_its_records(self):
         ran = self.racing('docs/summary.svg', times=3)

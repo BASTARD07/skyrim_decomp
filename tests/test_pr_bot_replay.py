@@ -2570,6 +2570,19 @@ class SmallFixTests(Replay):
         verdicts = self.w.state(self.bot, 7).get('decision')['verdicts']
         self.assertEqual({int(r): v for r, v in verdicts.items()}, {0x1000: 'matched', 0x2000: 'fail:precheck'})
 
+    def test_an_unreviewed_head_does_not_merge_on_its_untouched_accepted_functions_alone(self):
+        self.bot.affected_accepted = lambda units, files, functions: ({}, [0x1000])
+        self.bot.unchanged_accepted = lambda base, files, units, credit_beyond=None: {0x1000} - set(credit_beyond or ())
+        self.refuse_until_fixed()
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        result, said = self.run_pr()
+        self.assertEqual((self.asked, self.merged(7)), ([], False), (result, said))
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'fail:precheck'}, said)
+        comment = self.w.github.comments[7][-1]['body']
+        self.assertIn('Nothing was merged. Matched: 0x1000.', comment)
+        self.assertNotIn('Merged and recorded', comment)
+
     def test_a_review_rejection_is_offered_after_land_for_a_precheck_refusal(self):
         self.refuse_until_fixed()
         self.reject = {0x1000}
@@ -2983,7 +2996,7 @@ class HashYieldAndReportsTests(Replay):
 class IncludeRefusalTests(Replay):
     """The verifier refuses a unit whose header its recipe cannot resolve; that is a finding, not a host failure."""
 
-    def compare(self, *codes, status=None):
+    def compare(self, *codes, status=None, report=None, output=''):
         """Compare one unit whose attempts end with `codes` in turn; one with `status` leaves it as its error."""
         cpp, tag = unit_path(0x1000), '7-abcdef12'
         self.runs = runs = []
@@ -3007,7 +3020,8 @@ class IncludeRefusalTests(Replay):
                 kept = task / f'attempts/{len(runs):03d}'
                 (kept / '0x1000').mkdir(parents=True)
                 if code == 0:
-                    (kept / '0x1000/report.json').write_text(json.dumps(dict(result='pass')))
+                    (kept / '0x1000/report.json').write_text(json.dumps(report or dict(result='pass')))
+                    (kept / 'attempt.txt').write_text(output)
                 elif status:
                     (kept / 'error.json').write_text(json.dumps(dict(status=status, detail='x')))
                 return subprocess.CompletedProcess(argv, code, b'REFUSED include (not counted)\n', b'')
@@ -3015,6 +3029,15 @@ class IncludeRefusalTests(Replay):
         with mock.patch.object(self.bot, 'run', run):
             result = pr_bot.Bot.compare_on_host(self.bot, {cpp: [0x1000]}, tag)
         return result, self.bot.host2_why[tag]
+
+    def test_an_unbound_functions_names_are_collected(self):
+        report = dict(result='fail', reason='unresolved-symbol', detail="no target RVA for referenced symbol '?G@@YAXXZ'")
+        output = '  UNBOUND reference ?H@@3HA: find its target in the pack and add the RVA\n'
+        result, why = self.compare(0, report=report, output=output)
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'unbound'}))
+        self.assertEqual(self.bot.host2_unbound['7-abcdef12'][0x1000],
+                         ['compare: no target RVA for referenced symbol `?G@@YAXXZ`',
+                          'bind: left unbound in this unit: `?H@@3HA`'])
 
     def test_a_refused_include_fails_the_function_with_its_own_category(self):
         result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT)

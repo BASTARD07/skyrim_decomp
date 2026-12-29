@@ -17,6 +17,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "implemented slab lookup and ordered free-run merge and insert with hkArray reserve and memmove",
+        "tried local declaration order, helper inlining, and direct array member rewrites"
+      ],
+      "still_differs": "Function length is one byte large and register allocation keeps the free-run size live across the search loop instead of reloading it, shifting the temporaries",
+      "suspected_cause": "Local declaration order and expression shape; the earlier record also points at local order",
+      "best_similarity": 32.3,
+      "similarity_basis": "aligned matching bytes",
+      "model": "deepseek-v4.1-flash",
+      "harness": "freebuff contrib.py compare",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
