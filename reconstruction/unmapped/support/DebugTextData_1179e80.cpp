@@ -19,6 +19,7 @@ DebugTextData::DebugTextData() :
     x = 0.0f;
     y = 0.0f;
     unk08 = 0;
+    // NOTE: original: the member is empty already; the body sets it like the others.
     unk10 = nullptr;
     text.Set(nullptr, 0);
     unk28 = -1.0f;

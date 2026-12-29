@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpPropertyValue, hkpProperty, hkpProperty::key, hkpProperty::value, hkpWorldObject, bhkWorld, ahkpWorld, hkpPropertyValue::data, hkpWorldObject::world, properties: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged ones lack the property members
-// bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map)
+// bhkWorld::LockForRead, bhkWorld::UnlockForRead, bhkWorld::LockForWrite, bhkWorld::UnlockForWrite: SYMBOLS(tesv-2013-map)
 // userData, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24)
-// hasProperty, AddProperty, removeProperty, PropertyArray, getSize, size, capacityAndFlags, lockCount, unk04, unk000, unk018: GUESS(low)
-// BhkWorldWriteLock10481e0, a_index, a_pointer, a_world, a_key, a_value, a_body, SetProperty10481e0, kDefaultPropertyKey: GUESS(low)
+// hasProperty, AddProperty, removeProperty, PropertyArray, getSize, size, capacityAndFlags, unk04, unk000, unk018: GUESS(low)
+// WorldLock, WorldLockMode, kRead, kWrite, mode, a_mode, a_index, a_pointer, a_world, a_key, a_value, a_body, SetProperty10481e0, kDefaultPropertyKey: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,6 +14,8 @@
 class bhkWorld
 {
 public:
+    void LockForRead();     // callee at 0x104fca0
+    void UnlockForRead();   // callee at 0x104fcc0
     void LockForWrite();    // callee at 0x104fce0
     void UnlockForWrite();  // callee at 0x104fd00
 };
@@ -76,25 +78,41 @@ public:
 };
 static_assert(offsetof(hkpWorldObject, properties) == 0xB8, "hkpWorldObject::properties offset");
 
-// Holds the write lock of the world that an object is in for the length of a scope.
-struct BhkWorldWriteLock10481e0
+enum class WorldLockMode : std::uint32_t
 {
-    explicit BhkWorldWriteLock10481e0(ahkpWorld* a_world) : world(a_world), lockCount(1)
+    kRead = 0,
+    kWrite = 1
+};
+
+// Holds a lock of the world that an object is in for the length of a scope, as in bshavok/bhkCharProxyController_1098800.h.
+class WorldLock
+{
+public:
+    WorldLock(ahkpWorld* a_world, WorldLockMode a_mode) : world(a_world), mode(a_mode)
     {
         if (world && world->userData) {
-            world->userData->LockForWrite();
+            if (mode == WorldLockMode::kRead) {
+                world->userData->LockForRead();
+            } else {
+                world->userData->LockForWrite();
+            }
         }
     }
 
-    ~BhkWorldWriteLock10481e0()
+    ~WorldLock()
     {
         if (world && world->userData) {
-            world->userData->UnlockForWrite();
+            if (mode == WorldLockMode::kRead) {
+                world->userData->UnlockForRead();
+            } else {
+                world->userData->UnlockForWrite();
+            }
         }
     }
 
-    ahkpWorld*    world;      // 00
-    std::uint32_t lockCount;  // 08
+private:
+    ahkpWorld*    world;  // 00
+    WorldLockMode mode;   // 08
 };
 
 constexpr std::uint32_t kDefaultPropertyKey = 1;

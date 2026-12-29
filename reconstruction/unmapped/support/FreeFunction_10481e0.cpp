@@ -10,11 +10,11 @@ void SetProperty10481e0(hkpWorldObject* a_body, void* a_value, std::uint32_t a_k
 {
     const std::uint32_t key = a_key ? a_key : kDefaultPropertyKey;
     if (a_body && a_body->hasProperty(key)) {
-        BhkWorldWriteLock10481e0 lock(a_body->world);
+        const WorldLock lock(a_body->world, WorldLockMode::kWrite);
         a_body->removeProperty(key);
     }
     if (a_value && a_body) {
-        BhkWorldWriteLock10481e0 lock(a_body->world);
+        const WorldLock lock(a_body->world, WorldLockMode::kWrite);
         a_body->AddProperty(key, a_value);
     }
 }

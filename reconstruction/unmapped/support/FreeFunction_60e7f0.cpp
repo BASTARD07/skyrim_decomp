@@ -1,50 +1,68 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through the included headers, run-time type information, CrashLogger PDB names, community and sibling sources).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x60e7f0 Function60e7f0
+// 0x60e7f0 ShutDownJobLists60e7f0
 #include "FreeFunction_60e7f0.h"
 
-// Lets every job thread finish its work; the merged function at 0x60ebd0 has the same steps.
-inline void WaitForJobThreads60e7f0()
+// Waits until every job list of a frame has run; the merged function at 0x60ebd0 has the same steps and the same signed index.
+inline void WaitForJobLists60e7f0()
 {
-    Function6e4c10();
-    for (std::uint32_t i = 0; i < kJobThreadCount; ++i) {
-        g_jobThreads60e7f0[static_cast<std::int32_t>(i)]->Functionebb260();
+    Helper6e4c10();
+    for (std::uint32_t i = 0; i < kJobListCount; ++i) {
+        HelperEbb260(g_jobLists3220a10[static_cast<std::int32_t>(i)].get());
     }
 }
 
-// Frees every entry of the array and leaves the entries empty.
-inline void FreeJobThreads60e7f0(JobThreadArray60e7f0& a_threads)
+// The places of the array; both ends are null when it is empty.
+inline JobListWithEvent** begin(JobListArray& a_lists)
 {
-    for (JobListThread60e7f0*& thread : a_threads) {
-        if (thread) {
-            delete thread;
-            thread = nullptr;
+    if (a_lists.iSize == 0) {
+        return nullptr;
+    }
+    return static_cast<JobListWithEvent**>(a_lists.QBuffer());
+}
+
+inline JobListWithEvent** end(JobListArray& a_lists)
+{
+    if (a_lists.iSize == 0) {
+        return nullptr;
+    }
+    return static_cast<JobListWithEvent**>(a_lists.QBuffer()) + a_lists.iSize;
+}
+
+// Frees every list of the array and leaves its places empty.
+inline void FreeJobLists60e7f0(JobListArray& a_lists)
+{
+    for (JobListWithEvent*& list : a_lists) {
+        if (list) {
+            delete list;
+            list = nullptr;
         }
     }
 }
 
-// Shuts the job threads down: waits for them, frees them and stops the thread that shares the lock.
-void Function60e7f0()
+// Takes down what SetupJobLists made: waits for the lists, frees them and stops the thread that serves them.
+void ShutDownJobLists60e7f0()
 {
-    WaitForJobThreads60e7f0();
+    using ServingThread = JobListManager::ServingThread;
 
-    FreeJobThreads60e7f0(g_jobArrayData);
+    WaitForJobLists60e7f0();
+    FreeJobLists60e7f0(g_jobLists3220a78);
 
-    ThreadLockState60e7f0* state = g_threadLockOwnerState;
-    WaitForSingleObjectEx(state->releaseEvent, 0xFFFFFFFF, 0);
-    state->quit = true;
-    SetEvent(state->grantEvent);
-    while (state->IsRunning()) {
+    ServingThread* const thread = ServingThread::liveInstance;
+    WaitForSingleObjectEx(thread->workDone.event, 0xFFFFFFFF, 0);
+    thread->bShutDown = true;
+    SetEvent(thread->newWork.event);
+    while (thread->bRunning) {
         Sleep(0);
     }
-    if (g_threadLockOwnerState) {
-        g_threadLockOwnerState->~ThreadLockState60e7f0();
-        g_threadLockOwnerState = nullptr;
+    if (ServingThread::liveInstance) {
+        ServingThread::liveInstance->~ServingThread();
+        ServingThread::liveInstance = nullptr;
     }
 
-    for (std::uint32_t i = 0; i < kJobThreadCount; ++i) {
-        g_jobThreads60e7f0[i].reset();
+    for (std::uint32_t i = 0; i < kJobListCount; ++i) {
+        g_jobLists3220a10[i].reset();
     }
 }
