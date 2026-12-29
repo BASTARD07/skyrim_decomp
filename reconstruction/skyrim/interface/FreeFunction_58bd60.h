@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; bscore/BSTArray_ce0cb0.h, bssystem/BSMarketplaceImage_12ebc50.h, std/VectorElement11c980.h, unmapped/support/BSUserContent.h and unmapped/support/FreeFunction_125d8d0.h, labelled there).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CollectionView58bd60, CollectionVersion58bd60, PartName58bd60, NewPart58bd60: GUESS(low) STANDIN; named by what is done with them
-// FillCollectionInfo, TextOf, CountOf, a_array, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, unk10, unk18, a_to, a_from, a_other, a_text, a_source, a_name, a_value, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
+// CollectionView58bd60: GUESS(low) STANDIN; named by what is done with it
+// FillCollectionInfo, TextOf, CountOf, a_array, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, a_to, a_from, a_other, a_text, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
 // Function12766f0, Function12760c0: GUESS(low); the merged units unmapped/support/FreeFunction_125d8d0.h and unmapped/support/FreeFunction_12760c0.h declare them for one placeholder of the collection each and for arrays without a constructor
-// BSTArray_ce0cb0, BSPlatform, BSBNETImage, HasText, CollectionPart, NumberedText, VectorElement11c980, BSUserContentCollection, Entry, TextPair, number, second, text, Set, TextPair_12766f0, c_str, data, shown: from bscore/BSTArray_ce0cb0.h, bssystem/BSMarketplaceImage_12ebc50.h, std/VectorElement11c980.h, unmapped/support/BSUserContent.h and unmapped/support/FreeFunction_125d8d0.h, labelled there
+// BSTArray_ce0cb0, BSPlatform, BSBNETImage, HasText, CollectionPart, PartName, GetVersion, NumberedText, VectorElement11c980, BSUserContentCollection, Entry, TextPair, number, second, text, Set, TextPair_12766f0, c_str, data, shown: from bscore/BSTArray_ce0cb0.h, bssystem/BSMarketplaceImage_12ebc50.h, std/VectorElement11c980.h, unmapped/support/BSUserContent.h and unmapped/support/FreeFunction_125d8d0.h, labelled there
 // BSTArrayBase, Free, CreationsString, BSStringT_5f8e60: from bscore/BSTArray.h, skyrim/interface/CreationsString.h and unmapped/support/BSStringT_5f8e60.h, labelled there
 #pragma once
 #include <cstdint>
@@ -25,7 +25,7 @@ inline const char* TextOf(const BSStringT_5f8e60& a_text)
 }
 
 // Copies the text.
-// inline: the included header only declares it; FillCollectionInfo contains it in the copies it makes of the collection's id.
+// inline: the included header only declares it; FillCollectionInfo contains it in the copies it makes of the collection's id and of the name of a part.
 inline BSStringT_5f8e60::BSStringT_5f8e60(const BSStringT_5f8e60& a_other) : _data(nullptr), _size(0), _capacity(0)
 {
     Set(TextOf(a_other));
@@ -38,39 +38,11 @@ inline CreationsString& Assign(CreationsString& a_to, const BSStringT_5f8e60& a_
     return a_to;
 }
 
-// The version of one collection.
-struct CollectionVersion58bd60 : BSPlatform::NumberedText
-{
-    // Copies the number and its text.
-    CollectionVersion58bd60(const BSPlatform::NumberedText& a_source) : NumberedText(a_source) {}
-    ~CollectionVersion58bd60();  // callee at 0xce7b10, declared only
-};
-
-// The text that names a piece of content. It is a class of its own over the string, as in skyrim/interface/CreationTexts15bcd20_15bcd20.h.
-class PartName58bd60 : public BSStringT_5f8e60
-{
-public:
-    explicit PartName58bd60(const char* a_text) { Set(a_text); }
-};
-
 // The number of elements of an array.
 inline std::uint32_t CountOf(const BSTArrayBase& a_array)
 {
     return a_array.size;
 }
-
-// One piece of content of a collection. The merged CollectionPart in std/VectorElement11c980.h has the same members, but no constructor, and
-// its name is a plain string.
-struct NewPart58bd60
-{
-    // Copies the name and the text.
-    NewPart58bd60(PartName58bd60 a_name, std::uint64_t a_value, const char* a_text) : name(a_name), unk10(a_value), unk18(a_text) {}
-
-    PartName58bd60   name;   // 00
-    std::uint64_t    unk10;  // 10
-    BSStringT_5f8e60 unk18;  // 18
-};
-static_assert(sizeof(NewPart58bd60) == sizeof(CollectionPart), "NewPart58bd60 size");
 
 // What the Creations menu shows about one collection, with the functions that fill it in. The merged class has the members; the merged units
 // of two of the functions declare one class for each of them.
@@ -81,10 +53,10 @@ public:
     void Function15bf470(const char* a_path);           // callee at 0x15bf470, adds a picture
     void Function15bf550(const char* a_path);           // callee at 0x15bf550
     void Function15bf520(const char* a_path);           // callee at 0x15bf520
-    void Function15bf5f0(const NewPart58bd60& a_part);  // callee at 0x15bf5f0
+    void Function15bf5f0(const CollectionPart& a_part);  // callee at 0x15bf5f0
 
     // Takes the version over.
-    void SetVersion(CollectionVersion58bd60 a_version)
+    void SetVersion(BSPlatform::NumberedText a_version)
     {
         unk70.number = a_version.number;
         Assign(unk70.text, a_version.text);

@@ -15,7 +15,7 @@ void FillCollectionInfo(const BSPlatform::BSUserContentCollection& a_content, Co
     a_info.unk40 = TextOf(a_content.unk38);
     a_info.unk90 = a_content.unkF0;
     a_info.unk98 = a_content.unkF8;
-    a_info.SetVersion(a_content.unk88);
+    a_info.SetVersion(a_content.GetVersion());
     a_info.unk8C = a_content.unkE4;
     a_info.unk8B = a_content.unkDB;
     BSTArray_ce0cb0<TextPair_12766f0> tags;
@@ -46,7 +46,7 @@ void FillCollectionInfo(const BSPlatform::BSUserContentCollection& a_content, Co
     Function12760c0(a_content, parts);
     a_info.RemoveParts();
     for (std::uint32_t i = 0; i < CountOf(parts); ++i) {
-        const PartName58bd60 name(TextOf(parts[i].unk00.second));
-        a_info.Function15bf5f0(NewPart58bd60(name, parts[i].unk28, TextOf(parts[i].unk30)));
+        const PartName name(TextOf(parts[i].unk00.second));
+        a_info.Function15bf5f0(CollectionPart(name, parts[i].unk28, TextOf(parts[i].unk30)));
     }
 }
