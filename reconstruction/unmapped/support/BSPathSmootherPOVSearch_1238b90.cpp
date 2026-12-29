@@ -8,13 +8,15 @@
 #include "BSPathSmootherPOVSearch_1238b90.h"
 
 // Makes the two ends of the search, asks the placer about each and calls four further functions of the class, whose purpose is not known.
+// Function1239d30 and Function123a350 make points of the same kind. Each of the three functions sets the state, the position and the
+// distance of a point itself: the others store a sum of distances, and an end gets zero, presumably because the path goes through it.
 void BSPathSmootherPOVSearch::Function1238b90()
 {
     // NOTE: original does not test the result of either new expression.
     buffer2E0 = new PathSmootherEnd();
     buffer2E0->state = 2;
     buffer2E0->position = start;
-    buffer2E0->unk10 = 0;  // NOTE: original sets this again, although the constructor just did
+    buffer2E0->distance = 0.0f;
     if (placer) {
         placer->Function01(buffer2E0->position);
     }
@@ -23,7 +25,7 @@ void BSPathSmootherPOVSearch::Function1238b90()
     buffer2E8 = new PathSmootherEnd();
     buffer2E8->state = 3;
     buffer2E8->position = goal;
-    buffer2E8->unk10 = 0;  // NOTE: original sets this again, although the constructor just did
+    buffer2E8->distance = 0.0f;
     if (placer) {
         placer->Function01(buffer2E8->position);
     }
