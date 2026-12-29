@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing, except the hkVector4 assignment, which is adapted as named under Adapted bodies.
 // Adapted bodies: hkVector4::operator= is similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT), as in the merged bshavok/hkpCdBody_b3fce0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TransformPhantom, a_phantom, a_transform: GUESS(low); the only caller, 0xb7b190, hands it every phantom of a physics system
 // hkpPhantomType, kAabb, kSimpleShape, kCachingShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4, quad, hkTransform, rotation, translation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
