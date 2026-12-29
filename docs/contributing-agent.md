@@ -288,8 +288,8 @@ open a `tooling.yml` issue, so that the project knows about it either way.
 3. Add a test that fails without the fix when you change code. Run the affected tests and
    `python3 tools/check.py`, and say in the description what you ran and what you did not.
 4. Open it with `gh pr create`, not `submit`, which is for functions. It needs no claim and no self-review.
-5. The `scope` check is skipped for a pull request of only tools, tests or workflows. It fails on one that changes
-   general docs, by design, because it only admits function files. The bot does not merge it either: a maintainer reviews and merges it. (Cookbook notes
+5. The `scope` check fails on a pull request that changes tools, tests or general docs by design, because it only
+   admits function files. The bot does not merge it either: a maintainer reviews and merges it. (Cookbook notes
    and `findings/` are different: the bot handles a pull request with only those.)
 
 Open an issue and wait for a maintainer's answer before you change the comparator, an acceptance rule, a

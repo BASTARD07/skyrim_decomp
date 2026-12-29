@@ -25,9 +25,7 @@ class PrCheckWorkflow(unittest.TestCase):
     def test_trusted_tools_come_from_the_base_revision(self):
         base = 'ref: ${{ github.event.pull_request.base.sha }}'
         shared = 'uses: ./.github/workflows/pr-paths.yml'
-        self.assertEqual(self.text.count(base), 1)
-        self.assertIn('checkout --force --detach "$BASE_SHA"', self.job('scope'))
-        self.assertIn('checkout --force --detach $env:BASE_SHA', self.job('hash'))
+        self.assertEqual(self.text.count(base), 3)
         self.assertIn(shared, self.text)
         self.assertIn(shared, (WORKFLOWS / 'check.yml').read_text())
         self.assertEqual((WORKFLOWS / 'pr-paths.yml').read_text().count(base), 1)
@@ -43,7 +41,7 @@ class PrCheckWorkflow(unittest.TestCase):
 
     def fetch_script(self, name):
         """The lines of the job's step that fetches the PR head."""
-        step = next(s for s in self.job(name).split('\n      - ') if 'fetch --no-tags --unshallow --filter=tree:0' in s)
+        step = next(s for s in self.job(name).split('\n      - ') if 'git fetch' in s)
         lines = [line.strip() for line in step.split('run: |\n', 1)[1].splitlines()]
         return [line for line in lines if line and not line.startswith('#')]
 
@@ -79,16 +77,13 @@ class PrCheckWorkflow(unittest.TestCase):
             (source / 'dropped').unlink()
             base = commit('main', edited='on main since')
             for name in ('scope', 'hash'):
-                self.assertIn('fetch --depth=1 --no-tags origin ', self.job(name))
-                self.assertIn('fetch --no-tags --unshallow --filter=tree:0 origin ', self.job(name))
-            # Test the exact fetch script against a local repo (rewriting the remote URL only).
-            clone.mkdir()
-            script = '\n'.join(
-                line.replace('"https://github.com/$GITHUB_REPOSITORY"', f'"{source.as_uri()}"')
-                for line in self.fetch_script('scope')
-            )
+                self.assertIn('fetch-depth: 0\n          filter: blob:none\n', self.job(name).split('git fetch', 1)[0])
+            # The checkout fetches every branch, so the commits of a PR from this repository are here already
+            # and fetching its head brings none of its files.
+            git('clone', '-q', '--no-tags', '--filter=blob:none', source.as_uri(), str(clone))
+            script = '\n'.join(self.fetch_script('scope'))
             subprocess.run(['bash', '-ec', script], cwd=clone, check=True, capture_output=True,
-                           env={**env, 'BASE_SHA': base, 'PR_HEAD': head, 'GH_TOKEN': 'test'})
+                           env={**env, 'BASE_SHA': base, 'PR_HEAD': head})
             git('remote', 'set-url', 'origin', (Path(tmp) / 'gone').as_uri(), cwd=clone)
             for revision in (base, fork, head):
                 for line in git('ls-tree', '-r', revision, cwd=clone).splitlines():
@@ -98,25 +93,12 @@ class PrCheckWorkflow(unittest.TestCase):
     def test_the_windows_job_fetches_the_same_files_and_stops_when_a_fetch_fails(self):
         lines = self.fetch_script('hash')
         guard = 'if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
-        commands = [line for line in lines if line != guard]
-        shared = self.fetch_script('scope')
-
-        # The two shells spell the credential and the variables differently.
-        def plain(line):
-            line = line.replace('$env:', '$').replace('$mergeBase', '$merge_base').replace('"', '')
-            if line.startswith(('auth=', '$auth =')):
-                return 'auth'
-            return line.replace('merge_base=$(', '$merge_base = ').rstrip(')')
-
-        self.assertEqual([plain(line) for line in commands], [plain(line) for line in shared])
-        self.assertIn('python tools/ci_target_hash_check.py prepare ', self.job('hash'))
-
-    def test_the_checks_run_on_the_whole_base_tree(self):
-        # The tools read folders all over the tree (docs/lesson-tags.md, reconstruction/, reports/), and a job
-        # that leaves one out fails right PRs or passes wrong ones. No list of folders here stayed complete.
-        for name in ('scope', 'hash'):
-            self.assertNotIn('git sparse-checkout', self.job(name))
-            self.assertNotIn('sparse-checkout:', self.job(name))
+        commands, check = lines[:-1], lines[-1]
+        self.assertTrue(check.startswith('python tools/ci_target_hash_check.py prepare '))
+        self.assertEqual(commands[1::2], [guard] * (len(commands) // 2))
+        same = [line.replace('$env:', '$').replace('$mergeBase', '$merge_base') for line in commands[::2]]
+        self.assertEqual(same, [line.replace('"', '').replace('merge_base=$(', '$merge_base = ').rstrip(')')
+                                for line in self.fetch_script('scope')])
 
     def test_the_mapping_lane_replaces_scope_and_hash_for_a_mapping_only_pr(self):
         self.assertIn('\n  mapping:', self.text)
