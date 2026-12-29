@@ -157,11 +157,11 @@ class PrecheckUnchangedTests(unittest.TestCase):
     evidence = ReviewContextTests.evidence
     fake_run = ReviewContextTests.fake_run
 
-    def run_precheck(self, evidence, unchanged, findings=(LINT,)):
+    def run_precheck(self, evidence, unchanged, findings=(LINT,), names=('reconstruction/a/B.cpp',)):
         state = pr_bot.State(self.tree / '.w' / 'state', 7, HEAD)
         state.set('ci', dict(run={'run_id': 555, 'head_sha': HEAD}, rows={'16': evidence[0x10]['row']}))
         self.bot.origin_hits = lambda units: ([], {}, False)
-        files = [{'filename': 'reconstruction/a/B.cpp', 'status': 'modified'}]
+        files = [{'filename': name, 'status': 'modified'} for name in names]
         units = {'reconstruction/a/B.cpp': [0x10]}
         found = [('reconstruction/a/B.cpp', line) for line in findings]
         with mock.patch.object(prereview, 'unit_findings', return_value=found):
@@ -173,6 +173,37 @@ class PrecheckUnchangedTests(unittest.TestCase):
 
     def test_the_same_finding_does_not_refuse_an_unchanged_function(self):
         self.assertEqual(self.run_precheck(self.evidence(), frozenset({0x10})), {})
+
+    BROKEN = 'reconstruction/a/B.h: header must declare class B'
+
+    def included_precheck(self, header='#include "C.h"\n', old_base=False):
+        """The precheck of a PR that changes B.cpp and C.h; B.h, which it leaves alone, fails the lint."""
+        (self.tree / 'reconstruction/a/B.h').write_text(header + '// RVA 0x10\nint f();\n')
+        (self.tree / 'reconstruction/a/C.h').write_text('int g();\n')
+
+        evidence = self.evidence()
+        if old_base:
+            evidence[0x10]['row']['source_sha256'] = '0' * 64
+
+        def lint_file(root, name, build):
+            return [self.BROKEN] if name == 'reconstruction/a/B.h' else ['a finding in a file the PR changes']
+        del self.bot.included_lint  # the real one
+        with mock.patch('lint_reconstruction.lint_file', lint_file):
+            return self.run_precheck(evidence, frozenset({0x10}), findings=(),
+                                     names=('reconstruction/a/B.cpp', 'reconstruction/a/C.h'))
+
+    def test_a_lint_finding_the_pr_causes_in_a_file_it_leaves_alone_refuses_an_unchanged_function_too(self):
+        found = self.included_precheck()
+        self.assertEqual(len(found[0x10]), 1)
+        self.assertIn(self.BROKEN, found[0x10][0])
+        self.assertIn('this PR does not change that file', found[0x10][0])
+
+    def test_a_lint_finding_in_an_included_file_the_pr_does_not_reach_is_not_held_against_it(self):
+        self.assertEqual(self.included_precheck(header=''), {})
+
+    def test_an_old_base_is_named_alone_so_that_merging_main_still_cures_it(self):
+        found = self.included_precheck(old_base=True)
+        self.assertEqual(pr_bot.old_base_only(found), {0x10})
 
     def test_a_binding_that_is_not_the_unit_as_pushed_still_refuses_an_unchanged_function(self):
         bad = self.evidence()
