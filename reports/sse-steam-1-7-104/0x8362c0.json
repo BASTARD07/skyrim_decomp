@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6acd63e6536a94750be9748ae149fc74e35b97cf5cc41ddb5e2a7331b77c4ff8",
+        "object_sha256": "02e2bbc7eb0a0951dfac51cf4a54c3fe56c9194d41d8a93e201ba7e3bfc9ab51",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -51,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "928e6f525ccf96122a148fdf25bb8c79c5da3979",
+    "base_sha": "b845fd435a74edda1a5e06d12eec2e26df2d6d06",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +62,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "b5ba20d0250c5d5975a07dec2235bdc1e04cdc97",
+    "head_sha": "38b521a021bfe1727f9f234c946094620cae9a56",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52394969033,
+    "run_id": 52481042472,
     "rva": "0x8362c0",
     "schema": 2,
-    "source_sha256": "4a575ee7ae2656291a67a2386d4f449c3ad16777e5ce8806dd84861c4a33a251",
+    "source_sha256": "e82bb7473d1ac38cd411433cf12684dfd0757f8c40f36c969aaf6ee8b43a84c7",
     "status": "pass",
     "symbols": [
       "?CheckShouldEquip@CombatMagicCasterCloak@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "66f563911b186e3b01e4c3497d4d3051f79410884a8d09c42f863163255c1c3c",
           "code_sections": 5,
-          "object_sha256": "6acd63e6536a94750be9748ae149fc74e35b97cf5cc41ddb5e2a7331b77c4ff8"
+          "object_sha256": "02e2bbc7eb0a0951dfac51cf4a54c3fe56c9194d41d8a93e201ba7e3bfc9ab51"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -213,7 +213,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterCloak_8362c0.cpp",
-          "source_revision": "4a575ee7ae2656291a67a2386d4f449c3ad16777e5ce8806dd84861c4a33a251"
+          "source_revision": "e82bb7473d1ac38cd411433cf12684dfd0757f8c40f36c969aaf6ee8b43a84c7"
         },
         "symbol_map_sha256": "5ecf82028aac22d1b2685b3b1eeb735f2d7686bd01be8eab27b500b44952bce3",
         "target": {
@@ -226,7 +226,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterCloak_8362c0.cpp",
-    "digest": "4a575ee7ae2656291a67a2386d4f449c3ad16777e5ce8806dd84861c4a33a251",
+    "digest": "e82bb7473d1ac38cd411433cf12684dfd0757f8c40f36c969aaf6ee8b43a84c7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

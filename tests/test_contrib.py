@@ -105,6 +105,55 @@ class Base(unittest.TestCase):
 
 
 class LocalDirectoryTests(Base):
+    def test_config_update_locks_before_reading_shared_settings(self):
+        import flow_state
+
+        ctx = self.ctx()
+        contrib.save_config(ctx, msvc='synthetic compiler')
+        read = contrib.load_config
+
+        def read_under_lock(context):
+            self.assertIsNotNone(flow_state.inherited_lock())
+            return read(context)
+
+        write = flow_state.atomic_write
+
+        def write_under_lock(path, blob):
+            self.assertIsNotNone(flow_state.inherited_lock())
+            write(path, blob)
+
+        with unittest.mock.patch.object(contrib, 'load_config', side_effect=read_under_lock), \
+                unittest.mock.patch.object(flow_state, 'atomic_write', side_effect=write_under_lock):
+            contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(read(ctx), {'msvc': 'synthetic compiler', 'profile': 'cheap'})
+
+    def test_interrupted_config_replace_preserves_previous_settings(self):
+        ctx = self.ctx()
+        before = contrib.save_config(ctx, msvc='synthetic compiler')
+        with unittest.mock.patch.object(os, 'replace', side_effect=OSError('write interrupted')):
+            with self.assertRaisesRegex(OSError, 'write interrupted'):
+                contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(contrib.load_config(ctx), before)
+
+    def test_config_read_and_replace_retry_a_busy_file(self):
+        ctx = self.ctx()
+        contrib.save_config(ctx, msvc='synthetic compiler')
+
+        def busy_twice(real):
+            refusals = [PermissionError('busy'), PermissionError('busy')]
+
+            def call(*args, **kwargs):
+                if refusals:
+                    raise refusals.pop()
+                return real(*args, **kwargs)
+            return call
+
+        with unittest.mock.patch.object(Path, 'read_text', autospec=True,
+                                        side_effect=busy_twice(Path.read_text)), \
+                unittest.mock.patch.object(os, 'replace', side_effect=busy_twice(os.replace)):
+            contrib.save_config(ctx, profile='cheap')
+        self.assertEqual(contrib.load_config(ctx), {'msvc': 'synthetic compiler', 'profile': 'cheap'})
+
     def test_default_and_shared_worktree_storage(self):
         shared = (self.tmp / 'shared').resolve()
         shared.mkdir()
