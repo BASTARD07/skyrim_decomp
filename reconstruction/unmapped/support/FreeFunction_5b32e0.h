@@ -61,6 +61,7 @@ struct ScriptValue_5b32e0
         return (type08 & kTypeMask) == kBoolean;
     }
 
+    // Whether the value is a number.
     bool IsNumber() const
     {
         return (type08 & kTypeMask) == kNumber;
@@ -81,6 +82,7 @@ struct ScriptValue_5b32e0
         return objectInterface00->SetMember(value10, a_name, a_val, IsDisplayObject());
     }
 
+    // Calls a function of the object that the value stands for; its answer is not wanted.
     bool Invoke(const char* a_name, const ScriptValue_5b32e0* a_args, std::uint64_t a_count)
     {
         return objectInterface00->Invoke(value10, nullptr, a_name, a_args, a_count, IsDisplayObject());
