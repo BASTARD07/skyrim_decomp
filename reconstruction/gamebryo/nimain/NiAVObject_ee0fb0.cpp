@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned-image observations; community declarations). Also CrashLogger PDB names.
 // Code origin: original; handwritten reconstruction from target observations
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0xee0fb0 NiAVObject::SavePreviousWorldTransformRecursive
 // CI hash: 0xee0fb0 ?SavePreviousWorldTransformRecursive@NiAVObject@@QEAAXXZ
 // Adapted bodies: none

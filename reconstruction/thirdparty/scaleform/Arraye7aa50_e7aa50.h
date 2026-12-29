@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GArrayDataBase::a_heapAddr, GArrayDataBase::a_newSize, GArrayDataBase::oldSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names used there in GArrayDataBase::ResizeNoConstruct, which Arraye7aa50::Resize follows
 // GArrayDataBase, AllocInfo, GMemory, UPInt: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
-// Arraye7aa50, Arraye7aa50::DestroyArray, Elemente7aa50, AutoHeapAllocator103, AutoHeapAllocator103::Alloc, unk08: GUESS(low) STANDIN; of the elements only the size and the virtual destructor are known
+// Arraye7aa50, Arraye7aa50::DestroyArray, Elemente7aa50, AutoHeapAllocator103, AutoHeapAllocator103::Alloc, unk08, unk0A, unk0C, unk10, unk18, unk1A, unk1C: GUESS(low) STANDIN; the members of the elements are those of the merged unmapped/support/Obje03a20.h, which has their constructor
 // Arraye7aa50::Resize, Elemente7aa50::Elemente7aa50, a_elements, a_count, a_size, element, info: GUESS(low)
 // Adapted bodies: Arraye7aa50::Resize follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT), and DestroyArray stands for the allocator call there. Reserve comes from GArrayDataBase_e5f480.h, which states its origin.
 #pragma once
@@ -12,14 +12,20 @@
 
 #include "GArrayDataBase_e5f480.h"
 
-// An element with a virtual destructor in its first slot; its class is not known.
+// An element with a virtual destructor in its first slot; the name of its class is not known.
 class Elemente7aa50
 {
 public:
     Elemente7aa50();           // callee at 0xe03a20
     virtual ~Elemente7aa50();  // slot 0x0
 
-    std::uint64_t unk08[3];  // 08
+    std::uint16_t unk08;  // 08
+    std::uint16_t unk0A;  // 0A
+    std::uint32_t unk0C;  // 0C
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
+    std::uint16_t unk1A;  // 1A
+    float         unk1C;  // 1C
 };
 static_assert(sizeof(Elemente7aa50) == 0x20, "Elemente7aa50 size");
 

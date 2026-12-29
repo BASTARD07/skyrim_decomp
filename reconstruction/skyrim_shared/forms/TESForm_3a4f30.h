@@ -196,7 +196,7 @@ public:
 };
 
 #pragma pack(push, 1)
-// The record header follows the buffer base without padding: a reference number of three bytes, then the change flags.
+// The record header follows the buffer base without padding: three bytes of unknown use, then the change flags.
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     // Says whether the change flag with the given bit number is set.

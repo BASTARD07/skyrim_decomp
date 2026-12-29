@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; through unmapped/leaves/Unk116f610_116f610.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
-// Function576d30, Entry_576d30, name, unknown18, Table_576d30, count_576d30, entries_576d30, EntryName_576d30, Matches_576d30, _stricmp: GUESS(low)
-// candidate, current, entry, i, table: GUESS(low)
+// Function576d30, Entry_576d30, name, unknown18, Table_576d30, count_576d30, entries_576d30, EntryName_576d30, IsBlank_576d30, Matches_576d30, _stricmp: GUESS(low)
+// entry, i, table, text: GUESS(low)
 // Unk116f610, Function116f610: from unmapped/leaves/Unk116f610_116f610.h, labelled there
 #pragma once
 

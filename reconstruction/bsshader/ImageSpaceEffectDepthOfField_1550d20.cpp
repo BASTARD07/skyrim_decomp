@@ -8,8 +8,8 @@
 // a_manager, param, shader: GUESS(low)
 #include "ImageSpaceEffectDepthOfField_1550d20.h"
 
-// Sets up the five passes of the depth of field effect. The first pass halves the picture, the second blurs it,
-// and the last three blend it with the sharp picture: plain, fogged and masked fogged.
+// Sets up the five passes of the depth of field effect: the first samples the picture down, the second blurs it, and the
+// last three draw the effect with the plain, the fogged and the masked fogged shader.
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam*)
 {
     Function1553df0(kDepthOfFieldPassCount);

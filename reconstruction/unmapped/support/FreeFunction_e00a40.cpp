@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). Also the declarations of thirdparty/scaleform/GString_cff530.h, labelled there.
 // Code origin: original reconstruction from the pinned image listing.
 // 0xe00a40 Functione00a40
 // CI hash: 0xe00a40 ?Functione00a40@@YAXPEAUText_e00a40@@PEB_W_K@Z

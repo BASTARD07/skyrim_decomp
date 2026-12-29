@@ -9,7 +9,7 @@
 // a_buf: GUESS(low)
 #include "BGSRelationship_3a4f30.h"
 
-// Saves the two persons and the association of a created relationship, and the level when it has changed.
+// Saves the two persons and the association when the relationship has a temporary form id, and the level when it has changed.
 void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 {
     TESForm::SaveGame(a_buf);

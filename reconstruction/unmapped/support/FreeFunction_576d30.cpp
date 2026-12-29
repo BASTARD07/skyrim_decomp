@@ -12,18 +12,19 @@ static inline const char* EntryName_576d30(Entry_576d30* entry)
     return static_cast<const char*>(entry->name.Function116f610());
 }
 
+// Tells whether a text is missing or empty.
+static inline bool IsBlank_576d30(const char* text)
+{
+    return !text || !*text;
+}
+
 // An entry matches by its name without regard to case; an entry without a name matches an empty name.
 static inline bool Matches_576d30(Entry_576d30* entry, const char* name)
 {
-    const char* current = EntryName_576d30(entry);
-    if (current && *current) {
-        const char* candidate = EntryName_576d30(entry);
-        if (!_stricmp(candidate, name)) {
-            return true;
-        }
+    if (!IsBlank_576d30(EntryName_576d30(entry)) && !_stricmp(EntryName_576d30(entry), name)) {
+        return true;
     }
-    current = EntryName_576d30(entry);
-    return (!current || !*current) && (!name || !*name);
+    return IsBlank_576d30(EntryName_576d30(entry)) && IsBlank_576d30(name);
 }
 
 // Find the first matching name, treating missing and empty names alike.

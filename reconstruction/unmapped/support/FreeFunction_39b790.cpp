@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). Also the declarations of unmapped/support/FreeFunction_4a6710.h, labelled there.
 // Code origin: original reconstruction from the pinned image listing.
 // 0x39b790 Function39b790
 // CI hash: 0x39b790 ?Function39b790@@YAXPEAUContext39b790@@PEAXE@Z
