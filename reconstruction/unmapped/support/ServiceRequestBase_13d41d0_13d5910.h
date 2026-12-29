@@ -150,7 +150,9 @@ struct BodyText13d5910 : InlineText130c6e0<0x7ff, Text133e1b0>
     // Writes the text with a printf format.
     BodyText13d5910& Format(const char* a_format, ...);  // callee at 0x13d7200
 
+    // The characters, from the heap when the text has moved there.
     const char* Get() const { return heap.capacity() ? heap.data() : inlineText; }
+    // How many characters the text has.
     std::size_t Length() const { return length; }
 };
 
@@ -160,11 +162,13 @@ inline void AppendPiece(FixedText13d4ab0& a_out, const FixedBuffer13d7180& a_pie
     a_out.Append(a_piece.data, a_piece.length);
 }
 
+// Adds a finished piece of the other kind to the end of the log text.
 inline void AppendPiece(FixedText13d4ab0& a_out, const FixedBuffer13d7100& a_piece)
 {
     a_out.Append(a_piece.data, a_piece.length);
 }
 
+// Adds the text of the body to the end of the log text.
 inline void AppendPiece(FixedText13d4ab0& a_out, const BodyText13d5910& a_piece)
 {
     a_out.Append(a_piece.Get(), a_piece.Length());

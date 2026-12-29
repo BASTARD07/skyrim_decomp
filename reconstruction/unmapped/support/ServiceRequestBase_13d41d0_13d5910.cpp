@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers; names from leaves/RecordUpdates.h, unmapped/buffers/FixedText13d4ab0.h, unmapped/buffers/FixedText13d4fe0.h, unmapped/buffers/InlineText130c6e0.h, unmapped/wrappers/NullCheckedLogForwarders.h, unmapped/support/Element1376860_13762f0.h, unmapped/support/FixedBuffer13d7100.h, unmapped/support/FixedBuffer13d7180.h, unmapped/support/Obj12f8170.h, unmapped/support/Obj12f81e0.h, unmapped/support/ServiceRequestBase_13d41d0.h and unmapped/support/WarningLog12586a0.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing, except WriteRequestWarning of the header, which is adapted (see Adapted bodies).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: none.
+// Adapted bodies: WriteRequestWarning of the header, from unmapped/support/WarningLog12586a0.h (this project, CC0-1.0)
 // kNoOperation, kShownCharacters, a_out, line, operationId, start, isJson, isBinary, showsAll, header, name, size, text, found: GUESS(low); by their use
 // 0x13d5910 ServiceRequestBase_13d41d0::WriteLog
 // CI hash: 0x13d5910 ?WriteLog@ServiceRequestBase_13d41d0@@QEAAXAEAVFixedText13d4ab0@@@Z

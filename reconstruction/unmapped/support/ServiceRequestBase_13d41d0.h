@@ -101,7 +101,7 @@ public:
 };
 static_assert(sizeof(FieldNameList<10>) == 0x1E8, "FieldNameList size");
 
-// The names of the request methods as they are sent: GET, POST, PUT and DELETE.
+// The names of the request methods as they are sent.
 extern const wchar_t* const g_methodNames20d61a0[];  // external: 0x20d61a0
 
 // The helpers of the wide text whose Append is at 0x1384710.
@@ -113,6 +113,7 @@ using HostText = CopyableText13762f0<0xFF, Parts1384710>;
 // A short text that marks a place in the log line.
 struct RequestMark : FixedText<0x20>
 {
+    // How many characters the mark has.
     std::size_t Length() const { return length; }
 };
 
@@ -152,6 +153,7 @@ public:
     // guess: writes the JSON body with the values of the hidden fields replaced.
     void WriteBody13d5330(FixedText13d4ab0& a_out);  // callee at 0x13d5330
 
+    // The name of this request's method as it is sent.
     const wchar_t* MethodName() const { return g_methodNames20d61a0[method]; }
 
     std::uint8_t                unk00008[0x3A8];  // 00008
