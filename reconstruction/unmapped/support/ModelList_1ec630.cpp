@@ -31,6 +31,7 @@ void ModelList_1ec630::Load(TESFile* a_file)
     if (a_file && a_file->GetCurrentSubRecordType() == kListBegin) {
         a_file->SeekNextSubrecord();
         std::int32_t type = a_file->GetCurrentSubRecordType();
+        // NOTE: original uses this without a test, so a model part before the first valid slot index would go through null
         TESModelTextureSwap* model = nullptr;
         while (type != kListEnd) {
             switch (type) {

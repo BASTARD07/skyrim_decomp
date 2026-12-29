@@ -10,6 +10,8 @@
 // Actor::Function6cba10: GUESS(low); it tests the attack state bits of actorState1
 // CombatController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB types the cached actors as NiPointer<Actor>, read here as plain pointers because the compared code takes no reference
 // CombatGroup, CombatController::combatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatState: EXE_RTTI; as in the merged skyrim/ai/combat/CombatController.h
+// CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/combat/CombatController.h
 // CombatController::unk10, CombatController::GetState, CombatController::unk30, CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState2::unk00: STANDIN GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

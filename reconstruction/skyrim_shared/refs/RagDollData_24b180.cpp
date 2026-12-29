@@ -14,7 +14,7 @@ bool RagDollData::Load(TESFile* a_file)
     if (a_file->GetCurrentSubRecordType() == kBonesTag) {
         const std::uint32_t size = a_file->GetChunkSize();
         boneCount = static_cast<std::uint8_t>(size / sizeof(RagDollBone));
-        // NOTE: original takes the remainder by the count, not by the size of a bone
+        // NOTE: original takes the remainder by the count, not by the size of a bone; a subrecord shorter than one bone makes the count zero and divides by it
         if (size % boneCount == 0) {
             bones = new RagDollBone[boneCount];
             a_file->ReadData(bones, size);

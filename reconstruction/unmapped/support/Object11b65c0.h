@@ -27,7 +27,7 @@ struct Object11b65c0
     std::uint32_t flags28;  // 0x28
 
     Object11b65c0();
-    ~Object11b65c0() noexcept;                                   // callee at 0x11b6ab0
+    ~Object11b65c0();                             // callee at 0x11b6ab0
     Object11b65c0& operator=(const Object11b65c0& a_other);  // callee at 0x11b6ae0
 };
 static_assert(offsetof(Object11b65c0, ptr10) == 0x10, "ptr10 offset");
