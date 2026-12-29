@@ -9,5 +9,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "MovementPlannerArbiter_1224590.h"
 
-// The explicit instance emits the creator's vftable and its functions.
+// The explicit instance emits the creator's vftable and its functions. The CrashLogger PDB calls
+// 0x1224590 ?_AutoRegisterMovementArbiterCreator::vfunc_1; the name here follows the image's run-time type information,
+// which names this vftable as the creator of MovementPlannerArbiter.
 template struct BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>;

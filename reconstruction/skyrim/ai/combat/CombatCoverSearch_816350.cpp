@@ -11,6 +11,8 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatCoverSearch_816350.h"
 
-// The explicit instances emit the creator's vftable and its functions.
+// The explicit instances emit the creators' vftables and their functions. The CrashLogger PDB calls 0x816350
+// CombatCoverSearch::Create; here it is the Create of the creator of that class, as the image's run-time type
+// information names the vftable.
 template struct BSTDerivedCreator<CombatCoverSearch, CombatObject>;
 template struct BSTDerivedCreator<CombatTargetLocationSearch, CombatObject>;

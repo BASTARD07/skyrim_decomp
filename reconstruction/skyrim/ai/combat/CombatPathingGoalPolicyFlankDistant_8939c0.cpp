@@ -10,6 +10,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathingGoalPolicyFlankDistant_8939c0.h"
 
-// The explicit instances emit the creators' vftables and their functions.
+// The explicit instances emit the vftables and functions of two creators: one of the path request for the
+// flank-distant goal policy and one of the combat path built on it.
 template struct BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, BSPathingRequest>;
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObject>;

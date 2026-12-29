@@ -9,5 +9,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "MountInteraction_73c7e0.h"
 
-// The explicit instance emits the creator's vftable and its functions.
+// The explicit instance emits the creator's vftable and its functions. The CrashLogger PDB calls
+// 0x73c7e0 BSScript::NativeFunction0_SpellItem_void_::Func1; the name here follows the image's run-time type information,
+// which names this vftable as the creator of MountInteraction.
 template struct BSTDerivedCreator<MountInteraction, RefrInteraction>;

@@ -11,6 +11,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatAimController_809780.h"
 
-// The explicit instances emit the creator's vftable and its functions.
+// The explicit instances emit the vftables and functions of two creators: one of the aim controller and one of
+// the projectile aim controller.
 template struct BSTDerivedCreator<CombatAimController, CombatObject>;
 template struct BSTDerivedCreator<CombatProjectileAimController, CombatObject>;
