@@ -14,7 +14,8 @@
 #include "bscore/BSStorage.h"
 #include "unmapped/support/Owner9b5c20_9b5c20.h"
 
-// Reads a text of the save; named as unmapped/support/ValueReader148b450.h names it, after the function that uses it there.
+// Reads a text of the save; named as unmapped/support/ValueReader148b450.h names it, after the function that uses it there. That unit
+// has a string type of its own for the text.
 bool ReadText148b450(BSStorage* a_storage, BSFixedString& a_text);  // callee at 0x148aba0
 
 class SkyrimVM

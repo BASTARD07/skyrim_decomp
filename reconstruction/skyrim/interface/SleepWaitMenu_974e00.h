@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations; a name from the Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SleepWaitMenu, SleepWaitMenu::~SleepWaitMenu, SleepWaitMenu::Accept, SleepWaitMenu::ProcessMessage, SleepWaitMenu::unk30, SleepWaitMenu::root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SleepWaitMenu, SleepWaitMenu::~SleepWaitMenu, SleepWaitMenu::Accept, SleepWaitMenu::ProcessMessage, SleepWaitMenu::root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepWaitMenu::unk50, SleepWaitMenu::unk51: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu, GFxValue: from the shared headers IMenu.h and GFxValue.h, labelled there
 // UIMessage, BSFixedString, UI_MESSAGE_TYPE, IUIMessageData, UIMessageQueue, UI, InterfaceStrings, Main::threadID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,6 +18,7 @@
 // PlayerCharacter::sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepWaitMenu::Function975470: GUESS(low)
 // GetCurrentThreadId: OBSERVED; named import of the image
+// SleepWaitMenu::unk30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a float as in the CrashLogger layout, an integer in the community header
 #pragma once
 
 #include <cstddef>

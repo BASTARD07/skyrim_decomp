@@ -47,6 +47,7 @@ inline float ClampPercent(float a_percent)
 }
 
 // Scales the weights of one point down when together they are more than full.
+// The sum only reads the loaded data; the scaled weights are written through the land.
 inline void NormalizePercents(TESObjectLAND& a_land, std::uint8_t a_quad, std::uint16_t a_vertex)
 {
     const LoadedLandData& data = *a_land.loadedData;

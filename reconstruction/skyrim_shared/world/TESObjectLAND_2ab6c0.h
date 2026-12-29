@@ -10,6 +10,10 @@
 // TESObjectLAND::AddTexturePercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESChildCell, TESChildCell::GetSaveParentCell, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm: from declarations/TESForm.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_o2.cpp:45 resembles TESObjectLAND::AddTexturePercent (found in review after the draft; the file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_o2.cpp:34 resembles ClampPercent (found in review after the draft; the file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// ClampPercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has a helper of this name
+// FindLayer, NormalizePercents, a_layers, a_percent, a_land: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,7 +45,6 @@ struct OBJ_LAND
     std::uint32_t flags;  // 00
 };
 
-// Partial view of a land.
 // Tells which cell a form that belongs to one lies in.
 class TESChildCell
 {
@@ -49,6 +52,7 @@ public:
     virtual TESObjectCELL* GetSaveParentCell();  // 00
 };
 
+// Partial view of a land.
 class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
