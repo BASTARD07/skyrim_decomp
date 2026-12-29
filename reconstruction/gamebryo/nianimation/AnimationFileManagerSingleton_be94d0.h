@@ -4,8 +4,8 @@
 // AnimationFileManagerSingleton, currentAnimation, AnimationFileInfo, crc32Filename, crc32Path, LoadedAnimation, fileInfo, counter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // extension: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community member is four characters, read here as one word
 // QueuedAnimation, queuedAnimations, loadedAnimations, unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functionbe94d0, packed, assign, handle: GUESS(low)
-// Every other name comes from an included header and is labelled there.
+// Functionbe94d0, Functionbc5230, AddLoadedAnimation, packed, assign, handle, g_unk20c5ce0: GUESS(low)
+// Names from included headers are labelled there.
 #pragma once
 
 #include <cstddef>
