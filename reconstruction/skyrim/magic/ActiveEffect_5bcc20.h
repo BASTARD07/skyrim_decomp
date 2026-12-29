@@ -10,7 +10,7 @@
 // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of BSStringT there
 // BSString::GetLength, BSString::EndAt: GUESS(low); named as in the merged unmapped/support/BSStringT_3bacf0.h
 // BSString::Format: GUESS(low); named as in the merged bsscript/Actor_a00040.h
-// BSString::Assign, a_format, a_bit: GUESS(low)
+// BSString::Assign, BSString::CopyText, BSString::EndBlockAt, End, a_format, a_bit: GUESS(low)
 // EffectSetting::HasFlag: GUESS(low); written like ActorValueInfo::Is in the merged skyrim_shared/actors/ActorValueList_4453e0.h
 // BSString::operator+=, BSString::SetAt, BSString::TextOr, BSString::GetBuffer, a_other, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
 // BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, Effect::unk00, EffectSetting::unk000, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
@@ -50,6 +50,12 @@ public:
     char*         text;      // 00
     std::uint16_t length;    // 08
     std::uint16_t capacity;  // 0A
+
+private:
+    // The common part of Set and Assign. End is the member that ends the text in the block and notes its length.
+    template <void (BSString::*End)(std::uint32_t)>
+    bool CopyText(const char* a_text, std::uint32_t a_maxLength);
+    void EndBlockAt(std::uint32_t a_length);  // the body is in bscore/BSString_149520.h
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 
