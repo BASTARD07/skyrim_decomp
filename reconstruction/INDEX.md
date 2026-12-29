@@ -38076,6 +38076,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/interface/ContentMenu_5727a0` | `Function5727a0` (GUESS) | `sse-steam-1-7-104` / `0x5727a0` / 1300 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x5727a0.json` | matched | full | - |
 | `bsscaleform/GFxValue_572cc0` | `Function572cc0` (GUESS) | `sse-steam-1-7-104` / `0x572cc0` / 136 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x572cc0.json` | matched | full | - |
 | `skyrim/interface/ContentMenu_572d50` | `Function572d50` (GUESS) | `sse-steam-1-7-104` / `0x572d50` / 389 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x572d50.json` | matched | full | - |
+| `skyrim/interface/ContentMenu_572ee0` | `Function572ee0` (GUESS) | `sse-steam-1-7-104` / `0x572ee0` / 1999 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x572ee0.json` | matched | full | - |
 | `skyrim/interface/ContentMenu_5736c0` | `Function5736c0` (GUESS) | `sse-steam-1-7-104` / `0x5736c0` / 332 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x5736c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_573820` | `Function573820` (GUESS) | `sse-steam-1-7-104` / `0x573820` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x573820.json` | matched | full | - |
 | `unmapped/support/Obj5738d0` | `Function5738d0` (GUESS) | `sse-steam-1-7-104` / `0x5738d0` / 110 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5738d0.json` | matched | full | - |
@@ -38238,6 +38239,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_57c510` | `Function57c510` (GUESS) | `sse-steam-1-7-104` / `0x57c510` / 310 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57c510.json` | matched | full | - |
 | `unmapped/support/FreeFunction_57c650` | `Function57c650` (GUESS) | `sse-steam-1-7-104` / `0x57c650` / 330 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57c650.json` | matched | full | - |
 | `unmapped/support/FreeFunction_57c7a0` | `Function57c7a0` (GUESS) | `sse-steam-1-7-104` / `0x57c7a0` / 186 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57c7a0.json` | matched | full | - |
+| `skyrim/interface/LoginMenu_57c860` | `Function57c860` (GUESS) | `sse-steam-1-7-104` / `0x57c860` / 1486 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x57c860.json` | matched | full | - |
 | `unmapped/support/FreeFunction_57ce40` | `Function57ce40` (GUESS) | `sse-steam-1-7-104` / `0x57ce40` / 71 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57ce40.json` | matched | full | - |
 | `unmapped/support/FreeFunction_57ce90` | `Function57ce90` (GUESS) | `sse-steam-1-7-104` / `0x57ce90` / 147 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57ce90.json` | matched | full | - |
 | `unmapped/support/FreeFunction_57cf30` | `Function57cf30` (GUESS) | `sse-steam-1-7-104` / `0x57cf30` / 259 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x57cf30.json` | matched | full | - |
@@ -95363,6 +95365,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_1292cb0` | `Function1292cb0` (GUESS) | `sse-steam-1-7-104` / `0x1292cb0` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1292cb0.json` | matched | full | - |
 | `unmapped/support/Download1292d80` | `Function1292d80` (GUESS) | `sse-steam-1-7-104` / `0x1292d80` / 105 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1292d80.json` | matched | full | - |
 | `bssystem/Download_1292df0` | `Function1292df0` (GUESS) | `sse-steam-1-7-104` / `0x1292df0` / 88 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1292df0.json` | matched | full | - |
+| `bssystem/Download_1292e50` | `Function1292e50` (GUESS) | `sse-steam-1-7-104` / `0x1292e50` / 910 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1292e50.json` | matched | full | - |
 | `unmapped/support/VisitorCall_12931f0` | `Function12931f0` (GUESS) | `sse-steam-1-7-104` / `0x12931f0` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12931f0.json` | matched | full | - |
 | `unmapped/support/VisitorCall_12931f0` | `Function1293250` (GUESS) | `sse-steam-1-7-104` / `0x1293250` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1293250.json` | matched | full | - |
 | `unmapped/support/Obj12932b0` | `Function12932b0` (GUESS) | `sse-steam-1-7-104` / `0x12932b0` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12932b0.json` | matched | full | - |
@@ -95411,6 +95414,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/BSBNETFile_1294730` | `Function1294730` (GUESS) | `sse-steam-1-7-104` / `0x1294730` / 143 | `msvc-19.16.27054-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0x1294730.json` | matched | full | - |
 | `unmapped/support/Function_12947c0` | `Function12947c0` (GUESS) | `sse-steam-1-7-104` / `0x12947c0` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x12947c0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1294800` | `Function1294800` (GUESS) | `sse-steam-1-7-104` / `0x1294800` / 231 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294800.json` | matched | full | - |
+| `bssystem/MarketplaceDownload_12948f0` | `Function12948f0` (GUESS) | `sse-steam-1-7-104` / `0x12948f0` / 967 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x12948f0.json` | matched | full | - |
 | `unmapped/support/Obj1294cc0` | `Function1294cc0` (GUESS) | `sse-steam-1-7-104` / `0x1294cc0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294cc0.json` | matched | full | - |
 | `unmapped/support/Obj1294d20` | `Function1294d20` (GUESS) | `sse-steam-1-7-104` / `0x1294d20` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1294d20.json` | matched | full | - |
 | `unmapped/support/MarketplaceDownload1295180` | `Function1295180` (GUESS) | `sse-steam-1-7-104` / `0x1295180` / 473 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1295180.json` | matched | full | - |
