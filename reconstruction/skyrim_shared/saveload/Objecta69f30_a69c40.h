@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the merged headers bscore/BSFixedString.h, bscore/BSTArray_ce0a20.h and skyrim_shared/saveload/BGSSaveLoadGame_619670.h).
+// Source exposure: mixed (the pinned image listing; bscore/BSFixedString.h, bscore/BSTArray_ce0a20.h and skyrim_shared/saveload/BGSSaveLoadGame_619670.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the lists, pooled texts and file collections come from the headers included below.
 // SPDX-License-Identifier: CC0-1.0
 // Objecta69f30: GUESS(low); as in skyrim_shared/saveload/Objecta69f30_a67fa0.h
-// Objecta69f30::Functiona69c40, NameLista69c40, NameLista69c40::Clear, NameLista69c40::Add, SameText, GetFile, GetSmallFile, CollectNames, g_text1908280, a_text, a_array, a_left, a_right, a_files, a_index, a_handler, a_names, a_saved, a_name, loaded, file, count, items, size, index, names, handler: GUESS(low)
+// Objecta69f30::Functiona69c40, NameLista69c40, NameLista69c40::Clear, NameLista69c40::Add, SameText, GetFile, GetSmallFile, CollectNames, g_text1908280, a_text, a_array, a_left, a_right, a_files, a_index, a_handler, a_names, a_saved, a_name, loaded, file, i, count, items, size, index, names, handler: GUESS(low)
 // g_dataHandler219ded8: GUESS(low); as in skyrim_shared/forms/TESDataHandler_1b6290.h
 // Function159a260: GUESS(low); as in unmapped/support/FreeFunction_159a0a0.h
 // StrCompare15a990c: GUESS(low); as in unmapped/support/Owner593320_593320.h
