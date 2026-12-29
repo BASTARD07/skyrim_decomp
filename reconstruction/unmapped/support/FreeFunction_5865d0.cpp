@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through bscore/MemoryManager.h).
+// Source exposure: mixed (the pinned image listing; community declarations and a sibling symbol-file name, through bscore/MemoryManager.h).
 // Code origin: written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; the two constructors 0x5865d0 and 0x586410 share the member layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5865d0 Item_5865d0::Item_5865d0

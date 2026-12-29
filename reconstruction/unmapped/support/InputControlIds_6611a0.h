@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB name of the class; the pinned image listing; through the included header, community declarations).
 // Code origin: original reconstruction from the pinned image listing. The entries are named members, whose destructors the compiler calls.
 // InputControlIds: CRASHLOGGER_PDB(59818@2026.10.24); its name for the compared function is InputControlIds::Free_1405BB1A0, for a body that is the destructor
-// unk008 to unk338: GUESS(low); one pooled name for each input control, named by offset. The generated layout of the type UserEvents names them; the function only destroys them
+// unk008 to unk338: GUESS(low); one pooled name for each input control, named by offset. The generated layout of the type UserEvents names them; the names are left out on purpose, since the function only destroys them
 // InputControlIdsSingleton, g_inputControlIds, unk00: GUESS(low)
 // BSFixedString: declared in the included BSFixedString.h, labelled there
 #pragma once

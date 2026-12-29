@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x108faa0 (reconstruction/bshavok/bhkLimitedHingeConstraint_108faa0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkWorld, bhkWorld::Unk_2E, bhkWorld::Unk_2F, bhkWorld::GetWorld1, hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkWorldCinfo, hkpWorldCinfo: SYMBOLS(tesv-2013-map); the class with 0x100 bytes of members this function builds, taken for the settings record of the world
+// bhkWorldCinfo: SYMBOLS(tesv-2013-map); the class with 0x100 bytes of members this function builds, taken for the settings record of the world
 // MemoryManager, ScrapHeap, ScrapHeap::Allocate, a_size, a_alignment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bshavok/bhkRigidBody_10568d0.h
 // bhkCinfo, GetThreadScrapHeap, GetWorldCinfo_b547d0, kWorldMemoryContext, kCinfoAlignment, a_created, a_cinfo, a_manager, a_reserved, a_storage, a_world: GUESS(low)
-// The offsets and types of the members of hkpWorldCinfo, and hkAabb with min and max: CRASHLOGGER_PDB(59818@2026.10.24); the types of the three pointers and of the enumerations are simplified
-// unk10 to unkF8: GUESS(low); the settings themselves, named by offset. This function uses none of them
+// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorldCinfo: CRASHLOGGER_PDB(59818@2026.10.24); the offsets and types of its members, with the types of the three pointers and of the enumerations simplified
+// unk10 to unkF8: GUESS(low); the settings themselves, named by offset. The generated layout names them; the names are left out on purpose, since this function uses none of them
 // hkReferencedObject, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4::x, hkVector4::y, hkVector4::z, hkVector4::w: GUESS(low); the four lanes of the vector
 #pragma once

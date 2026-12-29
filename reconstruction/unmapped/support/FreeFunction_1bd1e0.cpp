@@ -30,11 +30,11 @@ Handle_1bd1e0* Function1bd1e0(
         }
         if (cell) {
             LaunchData_1bd1e0 data;
-            data.projectileBase20 = a_form;
-            data.origin08 = *a_origin;
-            data.angleZ48 = a_angles->z;
-            data.angleX4C = a_angles->x;
-            data.parentCell68 = cell;
+            data.projectileBase = a_form;
+            data.origin = *a_origin;
+            data.angleZ = a_angles->z;
+            data.angleX = a_angles->x;
+            data.parentCell = cell;
             Handle_1bd1e0 launched;
             *a_out = *LaunchProjectile_1bd1e0(&launched, &data);
         }

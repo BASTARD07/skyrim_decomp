@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the fields of the launch data follow the community declaration named in the header.
-// LaunchData_1bd1e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::LaunchData, with its field names and an offset added to each
-// origin08, direction14, projectileBase20, shooter28, combatController30, weaponSource38, ammoSource40, angleZ48, angleX4C, parentCell68, spell70, castingSource78, power94, scale98, alwaysHit9C, noDamageOutsideCombat9D, autoAim9E, chainShatter9F, deferInitA0, forceConeOfFireA1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk50, unk58, unk60, unk80, unk88, unk90, unkA2: GUESS(low)
+// LaunchData_1bd1e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::LaunchData
+// origin, contactNormal, projectileBase, shooter, combatController, weaponSource, ammoSource, angleZ, angleX, desiredTarget, parentCell, spell, castingSource, enchantItem, poison, area, power, scale, alwaysHit, noDamageOutsideCombat, autoAim, chainShatter, useOrigin, deferInitialization, forceConeOfFire: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk50, unk60, unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown
 // Adapted bodies: none
 #pragma once
@@ -57,68 +57,74 @@ struct WorldSpace_1bd1e0 {
 
 struct LaunchData_1bd1e0 {
     LaunchData_1bd1e0()
-        : direction14(g_zeroPoint_1bd1e0)
-        , shooter28(nullptr)
-        , combatController30(nullptr)
-        , weaponSource38(nullptr)
-        , ammoSource40(nullptr)
+        : contactNormal(g_zeroPoint_1bd1e0)
+        , projectileBase(nullptr)
+        , shooter(nullptr)
+        , combatController(nullptr)
+        , weaponSource(nullptr)
+        , ammoSource(nullptr)
+        , angleZ(0.0f)
+        , angleX(0.0f)
         , unk50(nullptr)
-        , unk58(nullptr)
-        , unk60(nullptr)
-        , spell70(nullptr)
-        , castingSource78(4u)
-        , unk80(nullptr)
-        , unk88(nullptr)
-        , unk90(0.0f)
-        , power94(1.0f)
-        , scale98(1.0f)
-        , alwaysHit9C(false)
-        , noDamageOutsideCombat9D(false)
-        , autoAim9E(true)
-        , chainShatter9F(false)
-        , deferInitA0(false)
-        , forceConeOfFireA1(false)
-        , unkA2(false) {}
+        , desiredTarget(nullptr)
+        , unk60(0.0f)
+        , unk64(0.0f)
+        , parentCell(nullptr)
+        , spell(nullptr)
+        , castingSource(4u)
+        , enchantItem(nullptr)
+        , poison(nullptr)
+        , area(0)
+        , power(1.0f)
+        , scale(1.0f)
+        , alwaysHit(false)
+        , noDamageOutsideCombat(false)
+        , autoAim(true)
+        , chainShatter(false)
+        , useOrigin(false)
+        , deferInitialization(false)
+        , forceConeOfFire(false) {}
 
     virtual ~LaunchData_1bd1e0();
 
-    Vec3_1bd1e0 origin08;
-    Vec3_1bd1e0 direction14;
-    Form_1bd1e0* projectileBase20;
-    void* shooter28;
-    void* combatController30;
-    void* weaponSource38;
-    void* ammoSource40;
-    float angleZ48;
-    float angleX4C;
+    Vec3_1bd1e0 origin;
+    Vec3_1bd1e0 contactNormal;
+    Form_1bd1e0* projectileBase;
+    void* shooter;
+    void* combatController;
+    void* weaponSource;
+    void* ammoSource;
+    float angleZ;
+    float angleX;
     void* unk50;
-    void* unk58;
-    void* unk60;
-    Cell_1bd1e0* parentCell68;
-    void* spell70;
-    std::uint32_t castingSource78;
-    void* unk80;
-    void* unk88;
-    float unk90;
-    float power94;
-    float scale98;
-    bool alwaysHit9C;
-    bool noDamageOutsideCombat9D;
-    bool autoAim9E;
-    bool chainShatter9F;
-    bool deferInitA0;
-    bool forceConeOfFireA1;
-    bool unkA2;
+    void* desiredTarget;
+    float unk60;
+    float unk64;
+    Cell_1bd1e0* parentCell;
+    void* spell;
+    std::uint32_t castingSource;
+    void* enchantItem;
+    void* poison;
+    std::int32_t area;
+    float power;
+    float scale;
+    bool alwaysHit;
+    bool noDamageOutsideCombat;
+    bool autoAim;
+    bool chainShatter;
+    bool useOrigin;
+    bool deferInitialization;
+    bool forceConeOfFire;
 };
 
-static_assert(offsetof(LaunchData_1bd1e0, origin08) == 0x08, "LaunchData_1bd1e0::origin08 offset");
-static_assert(offsetof(LaunchData_1bd1e0, direction14) == 0x14, "LaunchData_1bd1e0::direction14 offset");
-static_assert(offsetof(LaunchData_1bd1e0, projectileBase20) == 0x20, "LaunchData_1bd1e0::projectileBase20 offset");
-static_assert(offsetof(LaunchData_1bd1e0, angleZ48) == 0x48, "LaunchData_1bd1e0::angleZ48 offset");
-static_assert(offsetof(LaunchData_1bd1e0, parentCell68) == 0x68, "LaunchData_1bd1e0::parentCell68 offset");
-static_assert(offsetof(LaunchData_1bd1e0, castingSource78) == 0x78, "LaunchData_1bd1e0::castingSource78 offset");
-static_assert(offsetof(LaunchData_1bd1e0, power94) == 0x94, "LaunchData_1bd1e0::power94 offset");
-static_assert(offsetof(LaunchData_1bd1e0, alwaysHit9C) == 0x9C, "LaunchData_1bd1e0::alwaysHit9C offset");
+static_assert(offsetof(LaunchData_1bd1e0, origin) == 0x08, "LaunchData_1bd1e0::origin offset");
+static_assert(offsetof(LaunchData_1bd1e0, contactNormal) == 0x14, "LaunchData_1bd1e0::contactNormal offset");
+static_assert(offsetof(LaunchData_1bd1e0, projectileBase) == 0x20, "LaunchData_1bd1e0::projectileBase offset");
+static_assert(offsetof(LaunchData_1bd1e0, angleZ) == 0x48, "LaunchData_1bd1e0::angleZ offset");
+static_assert(offsetof(LaunchData_1bd1e0, parentCell) == 0x68, "LaunchData_1bd1e0::parentCell offset");
+static_assert(offsetof(LaunchData_1bd1e0, castingSource) == 0x78, "LaunchData_1bd1e0::castingSource offset");
+static_assert(offsetof(LaunchData_1bd1e0, power) == 0x94, "LaunchData_1bd1e0::power offset");
+static_assert(offsetof(LaunchData_1bd1e0, alwaysHit) == 0x9C, "LaunchData_1bd1e0::alwaysHit offset");
 static_assert(sizeof(LaunchData_1bd1e0) == 0xA8, "LaunchData_1bd1e0 size");
 
 Handle_1bd1e0* LaunchProjectile_1bd1e0(Handle_1bd1e0* a_out, LaunchData_1bd1e0* a_data);
