@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DescriptionTags148b40: from FreeFunction_148e40.h, labelled there
-// BSString, Assign, Format, c_str, Effect, EffectSetting, HasFlag, baseEffect, magnitude, duration, area, primaryAV, kNoMagnitude, kNoDuration, kNoArea: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there; the string's bodies stand in bscore/BSString_5bdd80.h
+// BSString, Assign, Format, c_str, Effect, EffectSetting, HasFlag, baseEffect, Effect::magnitude, Effect::duration, area, primaryAV, kNoMagnitude, kNoDuration, kNoArea: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there; the string's bodies stand in bscore/BSString_5bdd80.h
 // TESForm, TESGlobal, formType: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
 // ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
