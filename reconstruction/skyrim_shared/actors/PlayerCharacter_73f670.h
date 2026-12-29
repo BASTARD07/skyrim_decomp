@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
-// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the two setters repeat the bodies of merged units, named under Adapted bodies.
+// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the helper that empties a list and the two setters repeat the bodies of merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
+// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
 // The community gives the offsets of an older version; every member stands 0x10 bytes further on here.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -23,7 +23,7 @@
 // pendingPoison, lastPlayingTimeUpdate, totalPlayingTime, characterSeed, lastKnownGoodLocation, firstPersonLight, thirdPersonLight, dropAngleMod, lastDropAngleMod, skills, autoAimActor, targeted3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // combatGroup, actorsToDisplayOnTheHUDArray, advanceObject, lastOneHandItems, teammateCount, combatTimer, yieldTimer, chaseTimer, drawSheatheSafetyTimer, currentLocation, cachedVelocityTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // telekinesisDistance, commandTimer, sunGazeTimer, sunGazeImageModifierSpace, advanceSkill, advanceAction, animationObjectAction, grabType, difficulty, assumedIdentity, murder, perkCount, byCharGenFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// resistArrestCrime, preTransformationData, playerFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// resistArrestCrime, preTransformationData, playerFlags, kPersistent, kCanSpeak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, unk0_4, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, unk1_0, unk1_1, sleeping, unk1_3, unk1_4, unk1_5, greetingPlayer, unk1_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk2_0, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, unk2_6, unk2_7, isInThirdPersonMode, unk3_1, unk3_2, unk3_3, target3DDistant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // isInCombat, attemptedYieldInCurrentCombat, unk3_7, isLoading, shouldUpdateCrosshair, unk4_2, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, unk4_7, isSprinting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -40,7 +40,7 @@
 // TESTrackedStatsEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, unkA30, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
 // unkBB0, StandingStonePerk, CachedVelocity, velocity, time, PlayerFace, PlayerFace::unk38, Singleton409c30, Singleton76f700, g_player31df300, Function756ba0, Function756c10, Function76f700: GUESS(low)
-// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
+// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
 #pragma once
@@ -85,6 +85,7 @@ class UserEventEnabledEvent;
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 extern const NiPoint3 g_point20ced88;      // data at 0x20ced88
 
+// RULE-EXCEPTION: R1, the merged bscore/BSSpinLock.h declares no constructor, and the one expanded here clears both words.
 // The engine's spin lock; it starts out free.
 class BSSpinLock
 {
@@ -95,6 +96,7 @@ public:
     std::uint32_t _lockCount;     // 4
 };
 
+// RULE-EXCEPTION: R1, the merged bscore/BSTEventSource.h declares neither the constructor nor AddEventSink used here.
 // Tells the registered sinks about an event. The array is the shared one of bscore/BSTArray_3def40.h.
 template <class Event>
 class BSTEventSource
@@ -111,6 +113,7 @@ public:
     bool                           notifying;           // 50
 };
 
+// RULE-EXCEPTION: R1, the merged maps are declared one per unit; none is an empty template with an end mark for each map type.
 // A hash map without entries. Every map type has an end mark of its own.
 template <class Key, class Value>
 class BSTHashMap
@@ -138,6 +141,7 @@ public:
     static Entry endMark;
 };
 
+// RULE-EXCEPTION: R1, the merged gamebryo/nimain/NiRefObject.h declares no reference count, which the lights kept here need.
 // An object that counts its owners.
 class NiRefObject
 {
@@ -158,6 +162,7 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
+// RULE-EXCEPTION: R1, the merged lights are declared one per unit on their own reference-counted bases.
 // A light. Its own members are not declared here.
 class BSLight : public NiRefObject
 {
@@ -165,6 +170,7 @@ class BSLight : public NiRefObject
 
 void* NiMallocFunctioneac790(std::size_t a_size);  // callee at 0xeac790
 
+// RULE-EXCEPTION: R1, the merged map bases are declared one per unit; none has the constructor expanded here for this map.
 // A hash table with one chain for each bucket.
 template <class Key, class Value>
 class NiTMapBase
@@ -192,6 +198,7 @@ public:
     virtual ~NiTMap();  // 00
 };
 
+// RULE-EXCEPTION: R1, the merged handle classes are declared one per unit, each with the members its own function needs.
 // The handle of a reference; empty when it is made.
 template <class T>
 class RefHandle
@@ -203,6 +210,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
+// RULE-EXCEPTION: R1, the merged bsaudio/BSSoundHandle_164a40.h declares no assignment, which the three sounds take here.
 // A sound that is not being played.
 struct BSSoundHandle
 {
@@ -223,6 +231,7 @@ struct BSSoundHandle
 
 extern BSSoundHandle g_noSound20cc2f0;  // data at 0x20cc2f0
 
+// RULE-EXCEPTION: R1, the merged units declare the few flags each of them reads; this one declares every flag set here.
 // The single bits of the player.
 struct PlayerFlags
 {
@@ -285,6 +294,7 @@ struct PlayerFlags
     };
 };
 
+// RULE-EXCEPTION: R1, the merged skyrim_shared/forms/TESObjectDOOR_283ad0.h declares only what its own function reads.
 // Where the player goes when he is moved.
 struct PLAYER_TARGET_LOC
 {
@@ -331,6 +341,7 @@ struct QueuedWeapon
     void* leftHandWeapon;   // 08
 };
 
+// RULE-EXCEPTION: R1, the merged classes of this name are class types with member functions, declared in the units of their own functions.
 // An objective of one instance of a quest.
 struct BGSInstancedQuestObjective
 {
@@ -346,6 +357,7 @@ struct CachedVelocity
     AITimeStamp time;      // 0C
 };
 
+// RULE-EXCEPTION: R1, the merged PlayerCharacter_758e70.h declares it inside the unit of one function and types the gold as whole numbers.
 // The gold a faction asks for.
 struct CrimeGoldStruct
 {
@@ -355,6 +367,7 @@ struct CrimeGoldStruct
     float violentInfamy;     // 0C
 };
 
+// RULE-EXCEPTION: R1, the merged declarations stand inside units of single player functions.
 struct StolenItemValueStruct
 {
     std::int32_t unwitnessed;  // 00
@@ -379,6 +392,7 @@ struct PlayerFace
     std::int32_t         unk38;             // 38
 };
 
+// RULE-EXCEPTION: R1, the merged skyrim/camera/PlayerCamera.h has no accessor that makes the camera in its static storage.
 class PlayerCamera
 {
 public:
@@ -414,6 +428,7 @@ public:
     static std::uint8_t     storage[];  // data at 0x3245340
 };
 
+// RULE-EXCEPTION: R1, the merged units declare partial views of this class; this one declares the accessor and the call used here.
 class ProcessLists
 {
 public:
@@ -424,6 +439,7 @@ public:
     static ProcessLists* singleton;  // data at 0x219e570
 };
 
+// RULE-EXCEPTION: R1, CreateData6f0370 is declared in unmapped/support/AIProcess_6f0370.h, a view of the class that lacks Function7274a0.
 // Only what the constructor calls.
 class AIProcess
 {
@@ -432,6 +448,7 @@ public:
     void Function7274a0(bool a_value);  // callee at 0x7274a0
 };
 
+// RULE-EXCEPTION: R1, skyrim_shared/pathfinding/Pathing_4d98d0.h declares this constructor in a unit with its own point and array headers, and no allocator for new.
 // guess: a path the player's map marker follows.
 class TeleportPath
 {
@@ -448,6 +465,7 @@ public:
 };
 static_assert(sizeof(TeleportPath) == 0x48, "TeleportPath size");
 
+// RULE-EXCEPTION: R1, the merged class of skyrim/ai/PlayerSkills_78e0a0.h declares the data of the skills, not the constructor called here.
 class PlayerSkills
 {
 public:
@@ -459,6 +477,7 @@ public:
 };
 static_assert(sizeof(PlayerSkills) == 0x8, "PlayerSkills size");
 
+// RULE-EXCEPTION: R1, the merged headers declare views of this class for other functions, without the two sources the player registers with.
 class UI
 {
 public:
@@ -469,6 +488,7 @@ public:
 };
 extern UI* g_ui219e5c0;  // data at 0x219e5c0
 
+// RULE-EXCEPTION: R1, the merged headers declare views of this class for other functions, on other base headers.
 class ControlMap
 {
 public:
@@ -522,6 +542,7 @@ struct TESSleepStopEvent;
 struct TESSpellCastEvent;
 struct TESTopicInfoEvent;
 
+// RULE-EXCEPTION: R1, the merged holders are declared one per unit with the sources each of them uses.
 // Holds one source for each kind of script event. The sources behind the tracked statistics are not declared here.
 class ScriptEventSourceHolder :
     public BSTEventSource<BGSEventProcessedEvent>,
@@ -575,6 +596,7 @@ ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
 void SetInitialized(TESForm* a_form, bool a_set);  // callee at 0x1e60b0
 
+// RULE-EXCEPTION: R1, the merged skyrim_shared/refs/RefHandleCreator_17e640.h declares it over another handle header.
 template <class T>
 class RefHandleCreator
 {
@@ -589,6 +611,18 @@ extern void*        g_object31a5728;               // data at 0x31a5728
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 extern "C" __declspec(dllimport) __int64 __cdecl _time64(__int64* a_timer);
+
+// Frees every node after the head and empties the head. The merged ListNode17f760.cpp is the version that takes a callback.
+inline void RemoveAllNodes(ListNode17f760& a_list)
+{
+    while (a_list.next) {
+        ListNode17f760* const next = a_list.next->next;
+        a_list.next->next = nullptr;
+        delete a_list.next;
+        a_list.next = next;
+    }
+    a_list.item = 0;
+}
 
 // Changes the number of pointers in an array; new places are left as they are.
 template <class T>
@@ -611,6 +645,7 @@ inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
 // guess: an object there is one of, made for the player.
 struct Singleton76f700;
 
+// RULE-EXCEPTION: R1, the merged headers declare partial views of the player; none has the bases and members this constructor sets.
 class PlayerCharacter :
     public Character,                             // 000
     public BSTEventSource<BGSActorCellEvent>,     // 2E0
@@ -625,10 +660,14 @@ class PlayerCharacter :
 public:
     // guess: the bit of boolBits for an evaluation of the package that waits.
     static constexpr std::uint32_t kEvpBuffered = 1u << 16;
+    // The record flag of a reference that stays loaded, in formFlags.
+    static constexpr std::uint32_t kPersistent = 1u << 10;
+    // The bit of boolFlags for an actor that can speak.
+    static constexpr std::uint32_t kCanSpeak = 1u << 13;
 
     PlayerCharacter();
 
-    Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body in PlayerCharacter_76f700.cpp throws nothing
+    Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; noexcept: it only makes a static object that keeps two pointers (PlayerCharacter_76f700.cpp)
     void Function778cb0();                // callee at 0x778cb0
     void Function300b60(void* a_object);  // callee at 0x300b60
 

@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, labelled there, community declarations and merged units).
-// Code origin: original reconstruction from the pinned image listing; the loop over droppedRefList repeats a merged unit, named under Adapted bodies.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
+// Code origin: original reconstruction from the pinned image listing; the helper that empties droppedRefList and the two setters, in the header, repeat merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x73f670 PlayerCharacter::PlayerCharacter
 // CI hash: 0x73f670 ??0PlayerCharacter@@QEAA@XZ
-// Adapted bodies: the loop over droppedRefList after the merged ListNode17f760.cpp; the two setters the constructor calls stand in the header, named there.
+// Adapted bodies: RemoveAllNodes and the two setters the constructor calls stand in the header, each named there with its merged unit.
 #include "PlayerCharacter_73f670.h"
 
 // Sets every member to its first value, makes the skills and the marker path, and registers the player for the events he listens to.
@@ -96,7 +96,9 @@ PlayerCharacter::PlayerCharacter() :
     Function76f700();
     SetInitialized(this, false);
     PlayerCamera::GetSingleton()->SetCameraTarget(this);
+    // The object is made on the first call; the pointer is not needed here.
     Singleton409c30::GetSingleton();
+    // Function77a940 takes the handle out of the list of one process level. CreateData6f0370 sets the level to 0, so the player is taken out of the list of his old level and then of level 0.
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
     currentProcess->CreateData6f0370();
     ProcessLists::GetSingleton()->Function77a940(GetHandle(), Function675520());
@@ -122,26 +124,21 @@ PlayerCharacter::PlayerCharacter() :
     unusedSound = g_noSound20cc2f0;
     magicFailureSound = g_noSound20cc2f0;
     shoutFailureSound = g_noSound20cc2f0;
-    // RemoveAll of the list without a callback, written out: its body stands in ListNode17f760.cpp.
-    while (droppedRefList.next) {
-        ListNode17f760* const next = droppedRefList.next->next;
-        droppedRefList.next->next = nullptr;
-        delete droppedRefList.next;
-        droppedRefList.next = next;
-    }
-    droppedRefList.item = 0;
+    // Empties the list; no node needs a callback.
+    RemoveAllNodes(droppedRefList);
     playerFlags.unk3_2 = false;
     playerFlags.unk3_3 = false;
     g_value20a0730 = 0.0f;
     dropAngleMod = 0.0f;
     lastDropAngleMod = 0.0f;
-    formFlags |= 0x400;
+    formFlags |= kPersistent;
     currentProcess->Function7274a0(false);
     CreateActorMover();
     numberofStealWarnings = 0;
     stealWarningTimer = -1.0f;
     numberofPickpocketWarnings = 0;
     pickPocketWarningTimer = -1.0f;
+    // NOTE: original sets it again
     warnToLeaveTimeStamp.timeStamp = -FLT_MAX;
     ironsightsDOFInstance = nullptr;
     vatsDOFInstance = nullptr;
@@ -177,6 +174,7 @@ PlayerCharacter::PlayerCharacter() :
     g_controlMap31a5690->userEventEnabled.AddEventSink(this);
     actorDoingPlayerCommand.handle = g_invalidHandle219e55c;
     animationObjectAction = 0x40;
+    // NOTE: original sets it again
     cachedVelocity = g_zeroPoint331c458;
     unk8E8 = 0;
     unk8EC = 0;
@@ -185,7 +183,7 @@ PlayerCharacter::PlayerCharacter() :
     resistArrestCrime = nullptr;
     commandTimer = 0.0f;
     commandWaitMarker.handle = g_invalidHandle219e55c;
-    boolFlags |= 0x2000;
+    boolFlags |= kCanSpeak;
     GetScriptEventSourceHolder()->BSTEventSource<TESTrackedStatsEvent>::AddEventSink(this);
     g_player31df300 = this;
 }
