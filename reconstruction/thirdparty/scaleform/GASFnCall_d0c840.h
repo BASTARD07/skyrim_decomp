@@ -11,11 +11,14 @@
 // Adapted bodies, all MIT and treated as adapted: GString::~GString and GString::DataDesc::Release, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:84 and src/RE/G/GString.cpp:24; CollectedPtr::~CollectedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142240000_f_f4.cpp:149 resembles GString::DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// GASEnvironment::stack, GASGlobalContext::GetGlobalObject, GASStringManager::CreateNode_d09c80, CollectedPtr::Assign, CollectedPtr::Adopt, unk050, unk18: GUESS(low); the stack type is from PagedStackcf69d0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "PagedStackcf69d0.h"
 
 // What the native functions of the script classes share: the call, its values, strings and objects.
 // These are partial views. Other merged headers of this folder hold smaller views of the same classes for one function each.
@@ -27,6 +30,8 @@ class GASObject;
 class GASObjectInterface;
 class GASValue;
 class BoundFunction;
+template <class T>
+class CollectedPtr;
 
 // The memory heap interface; only the two members that the script functions reach are named.
 class GMemoryHeap
@@ -170,9 +175,11 @@ class GASStringManager
 public:
     GASStringNode* CreateConstNode_d09b20(const char* a_text, std::size_t a_length, std::uint32_t a_flags);
     GASStringNode* CreateNode_d0a130(const char* a_text, std::size_t a_length);
+    GASStringNode* CreateNode_d09c80(const char* a_text);
 
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return ASConstString(CreateConstNode_d09b20(a_text, a_length, 0)); }
     ASConstString CreateString(const char* a_text, std::size_t a_length) { return ASConstString(CreateNode_d0a130(a_text, a_length)); }
+    ASConstString CreateString(const char* a_text) { return ASConstString(CreateNode_d09c80(a_text)); }
 };
 
 // The state that all script code of one movie shares.
@@ -195,6 +202,9 @@ public:
 
     // The list holds plain nodes; a string object is one node pointer, so an entry can be read as a string.
     const ASConstString& GetBuiltin(BuiltinIndex a_index) const { return reinterpret_cast<const ASConstString&>(builtins[a_index]); }
+
+    // A holder is one object pointer, so the member can be read as a holder.
+    const CollectedPtr<GASObject>& GetGlobalObject() const { return reinterpret_cast<const CollectedPtr<GASObject>&>(globalObject); }
 
     static constexpr std::uint8_t kExtensionsOn = 1;
 
@@ -220,6 +230,8 @@ public:
     const ASConstString& GetBuiltin(GASGlobalContext::BuiltinIndex a_index) const { return globalContext->GetBuiltin(a_index); }
     ASConstString CreateString(const char* a_text, std::size_t a_length) { return globalContext->stringManager->CreateString(a_text, a_length); }
 
+    ASConstString CreateString(const char* a_text) { return globalContext->stringManager->CreateString(a_text); }
+
     // For a text that stays in memory, so that it need not be copied.
     ASConstString CreateConstString(const char* a_text, std::size_t a_length) { return globalContext->stringManager->CreateConstString(a_text, a_length); }
 
@@ -242,7 +254,9 @@ public:
     GFxASCharacter* FindTargetByValue_d24e70(const GASValue& a_path);
     GFxASCharacter* FindTarget_d24cb0(const ASConstString& a_path, std::uint32_t a_flags = 0);
 
-    std::uint8_t unk000[0xE8];       // 000
+    std::uint8_t unk000[0x10];         // 000
+    PagedStackcf69d0<GASValue> stack;  // 010, the arguments of calls among others
+    std::uint8_t unk050[0x98];         // 050
     GFxASCharacter* target;          // 0E8
     GASStringContext stringContext;  // 0F0
 };
@@ -362,7 +376,8 @@ public:
         double number;
         GASStringNode* string;
     };
-    std::uint64_t unk10[2];  // 10
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
 
 private:
     // Gives the held reference back, if the value has one.
@@ -535,6 +550,27 @@ public:
             a_source.object->AddRef();
         }
         object = a_source.object;
+    }
+
+    // Holds another object in place of the one before.
+    void Assign(const CollectedPtr& a_source)
+    {
+        if (a_source.object) {
+            a_source.object->AddRef();
+        }
+        if (object) {
+            object->Release();
+        }
+        object = a_source.object;
+    }
+
+    // Takes over the reference that a new object starts with.
+    void Adopt(T* a_object)
+    {
+        if (object) {
+            object->Release();
+        }
+        object = a_object;
     }
 
     T* operator->() const { return object; }

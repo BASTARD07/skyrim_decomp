@@ -8,6 +8,8 @@
 // GFxValue::ObjectInterface::SetDisplayMatrix, GFxValue::ObjectInterface::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxASCharacter, GFxMovieRoot, GMatrix2D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_matrix: GUESS(low)
+// GFxValue::SetUndefined, GFxValue::IsManagedValue, GFxValue::kManagedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::CleanManaged: GUESS(low); as in ManagedValue_cf6e60.h
 #pragma once
 
 #include <cstddef>
@@ -43,8 +45,22 @@ public:
         const char*        string;
     };
 
+    static constexpr std::uint32_t kManagedBit = 1 << 6;  // the value holds a reference to an object
+
     GFxValue& operator=(const GFxValue& a_rhs);  // callee at 0x5759c0
 
+    void CleanManaged();  // callee at 0xcf6e60
+
+    // Whether the value holds a reference to an object.
+    bool IsManagedValue() const { return (_type >> 6) & 1; }
+
+    void SetUndefined()
+    {
+        if (IsManagedValue()) {
+            CleanManaged();
+        }
+        _type = 0;
+    }
 
     ObjectInterface* _objectInterface;  // 00
     std::uint32_t    _type;             // 08

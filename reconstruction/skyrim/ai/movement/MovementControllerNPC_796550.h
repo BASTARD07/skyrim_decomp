@@ -16,16 +16,23 @@
 // g_flyingSet3242398, g_directControlSet3242378, g_plannerDirectControlSet3242370, g_smallFlyingSet3242338, g_smallSet3242340: GUESS(low); the third is g_message798770 in the merged unit MovementControllerNPC_798770.h
 // every member named unkNNN: GUESS(low); named by offset
 // AutoMemContext, Actor, IMovementInterface, BSIntrusiveRefCounted, MovementAgent: from the included headers, labelled there
+// MovementControllerNPC::LoadGame, MovementControllerNPC::ForceCurrentMovementType, MovementControllerNPC::DoSetAnimationDriven, MovementControllerNPC::DoSetAnimationDrivenAllowPlannerRotation, MovementControllerNPC::DoSetAnimationDrivenAllowControlsRotation, MovementControllerNPC::DoSetMotionDrivenControls, MovementControllerNPC::DoSetMotionDrivenControlsWithTweener, MovementControllerNPC::DoSetStaticPathing, MovementControllerNPC::WarpToMessagesA, MovementControllerNPC::spIdleMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// MovementControllerNPC::movementMessages: CRASHLOGGER_PDB(59818@2026.10.24)
+// kAnimationDriven, kMotionDrivenControls, MovementType::kUnk02, kAnimationDrivenAllowPlannerRotation, kAnimationDrivenAllowControlsRotation, kUnk06, kStaticPathing, kUnk0D: GUESS(low); named after the method that starts each kind
+// OptWarpArray, Array6bd610, Array6bd610::Clear, Array6bd610::size, MovementControllerNPC::Function7984d0, MovementControllerNPC::Function798710, MovementControllerNPC::Function798820, MovementControllerNPC::Function798850, a_buffer, a_free, Unk_0A to Unk_12, Unk_14: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../bscore/AutoMemContext.h"
+#include "../../../bscore/BSSpinLockGuard_9c2260.h"
 #include "../../../bsscript/Actor_6b6a90.h"
 #include "../../../bsscript/Actor_6c5220.h"
 #include "MovementPlannerAgentWarp_7aa3f0.h"
 
+class BGSLoadFormBuffer;
+class MovementMessagePlayIdle;
 struct MovementControllerActiveSetDescription;
 
 extern const BSFixedString g_handlerKey3350f88;  // data at 0x3350f88
@@ -35,6 +42,25 @@ extern const MovementControllerActiveSetDescription* g_directControlSet3242378;
 extern const MovementControllerActiveSetDescription* g_plannerDirectControlSet3242370;
 extern const MovementControllerActiveSetDescription* g_smallFlyingSet3242338;
 extern const MovementControllerActiveSetDescription* g_smallSet3242340;
+
+// An engine array that is only handed on here.
+struct OptWarpArray
+{
+    void*         unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+
+// An engine array that can be emptied.
+class Array6bd610
+{
+public:
+    void Clear(bool a_free);  // callee at 0x6bd610
+
+    void*         unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint32_t size;   // 10
+};
 
 // What the controller keeps under a name.
 class MovementRegistrant
@@ -152,15 +178,35 @@ class MovementControllerNPC :
 {
 public:
     // The control the controller is under; the values are the ones the image stores.
-    enum class MovementType : std::uint32_t
+    enum class MovementType : std::int32_t
     {
+        kAnimationDriven = 0,
+        kMotionDrivenControls = 1,
+        kUnk02 = 2,
         kMotionDrivenFlying = 3,
+        kAnimationDrivenAllowPlannerRotation = 4,
+        kAnimationDrivenAllowControlsRotation = 5,
+        kUnk06 = 6,
         kDirectControl = 7,
         kPlannerDirectControl = 8,
         kSmallSet = 10,
         kSmallSetFlying = 11,
+        kStaticPathing = 12,
+        kUnk0D = 13,
         kUnk0E = 14
     };
+
+    virtual void Unk_0A();                               // 0A
+    virtual void Unk_0B();                               // 0B
+    virtual void Unk_0C();                               // 0C
+    virtual void Unk_0D();                               // 0D
+    virtual void Unk_0E();                               // 0E
+    virtual void Unk_0F();                               // 0F
+    virtual void Unk_10();                               // 10
+    virtual void Unk_11();                               // 11
+    virtual void Unk_12();                               // 12
+    virtual void LoadGame(BGSLoadFormBuffer* a_buffer);  // 13; compared: 0x7972f0
+    virtual void Unk_14();                               // 14
 
     void SetMotionDriven() override;  // interface at 128, 04; compared: 0x796550
 
@@ -169,6 +215,16 @@ public:
     void DoSetStaticPathing();                    // compared callee: 0x798880
     void Function798900();                        // compared callee: 0x798900
     void Function798450();                        // compared callee: 0x798450
+    void DoSetAnimationDriven();                  // callee at 0x798500
+    void Function7984d0();                        // callee at 0x7984d0
+    void DoSetAnimationDrivenAllowPlannerRotation();   // callee at 0x7986b0
+    void DoSetAnimationDrivenAllowControlsRotation();  // callee at 0x7986e0
+    void Function798710();                        // callee at 0x798710
+    void Function798820();                        // callee at 0x798820
+    void Function798850();                        // callee at 0x798850
+
+    // Puts the controller under a kind of control again, as one whose sets are not loaded yet.
+    inline void ForceCurrentMovementType(MovementType a_type);
 
     // Goes over to a state when the set that belongs to it can be activated.
     void ActivateSetFor(MovementType a_type, const MovementControllerActiveSetDescription& a_setDescription)
@@ -194,7 +250,13 @@ public:
         }
     }
 
-    std::uint64_t unk150[0xD];           // 150
+    mutable BSSpinLock unk150;            // 150
+    OptWarpArray       movementMessages;  // 158
+    OptWarpArray       WarpToMessagesA;   // 170
+    Array6bd610        unk188;            // 188
+    mutable BSSpinLock unk1A0;            // 1A0
+    void*              unk1A8;            // 1A8
+    BSTSmartPointer<MovementMessagePlayIdle> spIdleMessage;  // 1B0
     Actor*        actor;                 // 1B8
     MovementType  movementType;          // 1C0
     bool          flying;                // 1C4
