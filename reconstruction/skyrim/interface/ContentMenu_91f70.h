@@ -37,7 +37,7 @@ public:
 
     void Function572ee0();  // compared: 0x572ee0
 
-    std::function<void(std::uint32_t)>                       callback08;     // 008; 0x5738d0 calls it with zero
+    std::function<void(std::uint32_t)>                       callback08;     // 008
     GPtr<GFxMovieView>                                       movie48;        // 048
     GFxValue                                                 unk50;          // 050
     GFxValue                                                 unk68;          // 068
@@ -61,7 +61,7 @@ public:
     BSStringT<char, -1, DynamicMemoryManagementPol>          unk138;         // 138
     BSStringT<char, -1, DynamicMemoryManagementPol>          unk148;         // 148
     std::uint32_t                                            unk158;         // 158
-    std::uint32_t                                            flags;          // 15C; 0x570260, 0x570270 and 0x570280 set, clear and test bits of it
+    std::uint32_t                                            flags;          // 15C
     std::uint8_t                                             unk160[0x58];   // 160
     MessageBoxData*                                          messageBox1B8;  // 1B8
 };
