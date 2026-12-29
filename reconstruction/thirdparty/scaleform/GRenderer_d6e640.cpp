@@ -1,5 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations through GRenderer.h).
+// Source exposure: mixed (the pinned image listing; community declarations through GRenderer.h; sibling decompilations, for a resemblance).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // 0xd6e640 GRenderer::MakeViewAndPersp3D

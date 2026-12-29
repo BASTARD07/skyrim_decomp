@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing, its run-time type information and its reflection data).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; sibling decompilations, for a resemblance).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421a0000_d_o2.cpp:1682 resembles Add (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkbDampingModifier: EXE_RTTI STANDIN; its table holds the only caller, 0xb071b0
 // kP, kI, kD, enableScalarDamping, enableVectorDamping, rawValue, dampedValue, rawVector, dampedVector, vecErrorSum, vecPreviousError, errorSum, previousError: OBSERVED; member names in the reflection data of the image
 // Damp, AddScaled, SetScaled, Add, a_target, a_factor, a_vector, unk00: GUESS(low)

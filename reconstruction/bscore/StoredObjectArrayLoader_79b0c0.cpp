@@ -1,5 +1,7 @@
 // Source exposure: mixed (community names and sibling declarations, through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; Resize follows the accepted function of the same kind in bscore/BSTArray_79b410.cpp.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/serialize/copier/hkobjectcopier.cpp:350 resembles Construct (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/serialize/copier/hkobjectcopier.cpp:384 resembles Construct (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Construct, Resize, a_elements, a_count, a_array, a_size, elements, result, count: GUESS(low)

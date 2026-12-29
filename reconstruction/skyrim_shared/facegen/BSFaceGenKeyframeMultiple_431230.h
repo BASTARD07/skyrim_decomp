@@ -1,5 +1,6 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; sibling decompilations, for a resemblance).
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00580000_o2_2.cpp:25 resembles BSFaceGenKeyframe::SetType (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSFaceGenKeyframeMultiple, BSFaceGenKeyframe: EXE_RTTI
 // values, count, isUpdated, BSFaceGenKeyframeMultiple::SetValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // type, timer: names of the merged BSFaceGenAnimationData_423010.h
