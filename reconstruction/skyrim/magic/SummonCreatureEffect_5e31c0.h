@@ -13,11 +13,11 @@
 // SummonCreatureEffect::GetBestSummonLocation, fSummonDistanceCheckThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceEffect, ReferenceEffectController, ActiveEffectReferenceEffectController, hitEffectController, GetHitEffectArt, SummonPlacementEffect, SummonPlacementEffect::Init, artObject, artObject3D, loadedDataSubBuffer, BGSLoadGameSubBuffer, cloneTask, animationComplete, BGSArtObject, BGSArtObjectCloneTask, BSTSmartPointer, persistentSound, windPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // SimpleAnimationGraphManagerHolder, NiRefObject, NiObject, BSTempEffect, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// ProcessLists, Function784ad0: from bsmain/TaskQueueInterface_65b1f0.h, labelled there
+// ProcessLists, Function784ad0: from bsmain/TaskQueueInterface_65b1f0.h; SettingT, Setting: from bsmain/SettingT.h; labelled there
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // NiPoint3, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// NiRefObject::refCount, ActiveEffect::sourceData, g_unsetPosition331c458, a_controller, a_location, a_actor, a_result, TESForm::unk08, TESObjectREFR::unk30, ReferenceEffect::unk30, holder08, unkAC, unkB8, unk00, unk10, unk58, unk60, unk0D0: GUESS(low)
+// NiRefObject::refCount, ActiveEffect::sourceData, a_controller, a_location, a_actor, a_result, TESForm::unk08, TESObjectREFR::unk30, ReferenceEffect::unk30, holder08, unkAC, unkB8, unk00, unk10, unk58, unk60, unk0D0: GUESS(low)
 // Unk_00 to Unk_3E: GUESS(low); slots named by number
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -32,11 +32,14 @@
 // ActorValueOwner, ActorState, actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the state word is one number here, a set of bit-fields there
 // GetCurrentCombatTarget: GUESS(low)
 // IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is this unit's own
+// g_zeroPoint331c458: GUESS(low)
+// GameSettingCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsmain/SettingT.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager_63b950.h"
 #include "bsmain/TaskQueueInterface_65b1f0.h"
@@ -350,5 +353,6 @@ public:
 static_assert(offsetof(SummonCreatureEffect, summonPlacementEffect) == 0xB0, "SummonCreatureEffect::summonPlacementEffect offset");
 static_assert(sizeof(SummonCreatureEffect) == 0xC0, "SummonCreatureEffect size");
 
-extern const NiPoint3 g_unsetPosition331c458;          // data at 0x331c458, the place that means none yet
-extern float          fSummonDistanceCheckThreshold;  // data at 0x20aba08
+extern const NiPoint3 g_zeroPoint331c458;          // data at 0x331c458, the place that means none yet
+class GameSettingCollection;
+extern SettingT<GameSettingCollection> fSummonDistanceCheckThreshold;  // data at 0x20aba00

@@ -22,13 +22,13 @@ void SummonCreatureEffect::Start()
                 }
             }
             if (!found) {
-                if (location == g_unsetPosition331c458) {
+                if (location == g_zeroPoint331c458) {
                     if (!GetBestSummonLocation(actor, location)) {
                         location = actor->location;
                     }
                 } else {
                     const float distanceSq = (location - actor->location).SqrLength();
-                    if (distanceSq < fSummonDistanceCheckThreshold * fSummonDistanceCheckThreshold) {
+                    if (distanceSq < fSummonDistanceCheckThreshold.data.f * fSummonDistanceCheckThreshold.data.f) {
                         NiPoint3 defaultLocation;
                         if (GetBestSummonLocation(actor, defaultLocation)) {
                             if ((defaultLocation - actor->location).SqrLength() > distanceSq) {

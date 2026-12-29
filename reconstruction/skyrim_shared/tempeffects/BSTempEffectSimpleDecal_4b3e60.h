@@ -19,7 +19,6 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_5_f4.cpp:163 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// BSTempEffectSimpleDecal::unk30, BSTempEffectSimpleDecal::unk55, BSTempEffectSimpleDecal::unk1A8, BSTempEffectSimpleDecal::unk1D4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
