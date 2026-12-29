@@ -21,7 +21,7 @@
 #include "BGSSaveLoadGame_619670.h"
 
 extern TESDataHandler* g_dataHandler219ded8;  // data at 0x219ded8
-extern const char g_text1908280[];            // the file name of the game's master file, data at 0x1908280
+extern const char g_text1908280[];            // guess: the file name of the game's master file, data at 0x1908280
 
 bool Function159a260(const char* a_name);                                  // callee at 0x159a260
 extern "C" int StrCompare15a990c(const char* a_left, const char* a_right);  // callee at 0x15a990c
@@ -80,6 +80,7 @@ inline const TESFile* GetSmallFile(const TESFileCollection& a_files, std::uint32
 inline void CollectNames(const TESDataHandler& a_handler, NameLista69c40& a_names)
 {
     const TESFileCollection& loaded = a_handler.compiledFileCollection;
+    // The place of a full file in the load order has one byte, that of a light file two; the counts are cut to the same sizes.
     for (std::uint32_t i = 0, count = static_cast<std::uint8_t>(loaded.files.QSize()); i < count; ++i) {
         const TESFile* const file = GetFile(loaded, i);
         if (file && StrCompare15a990c(file->fileName, g_text1908280) != 0 && !Function159a260(file->fileName)) {

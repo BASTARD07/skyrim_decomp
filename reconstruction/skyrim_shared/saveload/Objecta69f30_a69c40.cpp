@@ -33,7 +33,7 @@ bool Objecta69f30::Functiona69c40(const BSTArray<BSFixedString, BSTArrayHeapAllo
                 }
             }
         } else {
-            // NOTE: original has this branch, although two different counts are always more or fewer.
+            // NOTE: original: never reached, since two different counts are always more or fewer. guess: the tests name both cases and let nothing else pass.
             return false;
         }
         return true;
