@@ -12,6 +12,8 @@
 // BSString::Set, BSString::text, BSString::capacity, IUIMessageData::unk08, IUIMessageData::unk0A, InterfaceStrings::unk00, InterfaceStrings::unk18, InterfaceStrings::unk50, InterfaceStrings::unk188, InterfaceStrings::unk88, InterfaceStrings::unkA8, InterfaceStrings::unkC0, InterfaceStrings::unkD8, InterfaceStrings::unkF0, InterfaceStrings::unk168, InterfaceStrings::unk178, InterfaceStrings::unk1C8, MessageDataFactoryManager::Create, MenuManager::unk000, g_menuManager219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, kMessageMemoryContext: GUESS(low)
 // a_text, a_size, a_length, a_name, a_menuName, a_type, a_data: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
+// MenuManager::modal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MenuManager::Function116b270, MenuManager::unk168: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -129,8 +131,12 @@ class MenuManager
 public:
     bool IsMenuOpen(const BSFixedString& a_menuName);  // callee at 0x1169530
 
+    void Function116b270();  // callee at 0x116b270
+
     std::uint8_t  unk000[0x164];  // 000
     std::uint32_t numItemMenus;   // 164
+    std::uint8_t  unk168[0x14];   // 168
+    bool          modal;          // 17C
 };
 static_assert(offsetof(MenuManager, numItemMenus) == 0x164, "MenuManager::numItemMenus offset");
 

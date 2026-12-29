@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the message, queue and repeat-clearing helpers follow merged units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ProcessInputEventByType, FlushQueuedRegistrations and ClearDirectionRepeat follow the merged units skyrim/interface/MenuControls_95fb80.cpp, MenuControls_9608c0.cpp and unmapped/support/FreeFunction_95fb40.cpp
-// MenuControls, MenuEventHandler, QueuedReg, ControlMap, BSInputDeviceManager, MenuCursor, MouseMessageSource3210e30, InterfaceStrings, BSTArray, InputEvent, ButtonEvent, CharEvent, SendUIMessage, SendUIMessageString: from the included headers, labelled there
+// MenuControls, MenuEventHandler, QueuedReg, ControlMap, BSInputDeviceManager, MenuCursor, MouseMessageSource3210e30, InterfaceStrings, MenuManager, BSTArray, InputEvent, ButtonEvent, CharEvent, SendUIMessage, SendUIMessageString: from the included headers, labelled there
 // DirectionHandler: EXE_RTTI; partial view
-// UI, IsMenuOpen, modal, UserEvents, click, KinectEvent, heard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Function116b270, EmptyString17eed0: GUESS(low); as in the merged units for these addresses
+// UserEvents, click, KinectEvent, heard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// EmptyString17eed0: GUESS(low); as in the merged units for these addresses
 // unk10, unk29, unk2A, unk000, begin, end, a_array: GUESS(low)
-// g_ui219e5c0, g_userEvents32048d0, g_menuEvent32583b8, g_menuEventHandled32583c0, g_flag95fb40: GUESS(low)
+// g_userEvents32048d0, g_menuEvent32583b8, g_menuEventHandled32583c0, g_flag95fb40: GUESS(low)
 // kThumbstick, kDeviceConnect, kKinect, kEventType6, kMouseDevice, kGamepadDevice, kUserEventMessage, kMousePressMessage, kMouseReleaseMessage: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f7840.cpp:60 resembles begin (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f7840.cpp:66 resembles end (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -28,18 +28,6 @@ public:
     BSFixedString heard;  // 28
 };
 
-// The open menus.
-class UI
-{
-public:
-    bool IsMenuOpen(const BSFixedString& a_menuName) const;  // callee at 0x1169530
-    void Function116b270();                                  // callee at 0x116b270
-
-    std::uint8_t unk000[0x17C];  // 000
-    bool         modal;          // 17C
-};
-static_assert(offsetof(UI, modal) == 0x17C, "UI::modal offset");
-
 // The names of the user's controls. Partial view.
 class UserEvents
 {
@@ -51,11 +39,10 @@ static_assert(offsetof(UserEvents, click) == 0x2B8, "UserEvents::click offset");
 
 const BSFixedString& EmptyString17eed0();  // callee at 0x17eed0
 
-extern UI*         g_ui219e5c0;                // data at 0x219e5c0
 extern UserEvents* g_userEvents32048d0;        // data at 0x32048d0
 extern InputEvent* g_menuEvent32583b8;         // data at 0x32583b8
 extern bool        g_menuEventHandled32583c0;  // data at 0x32583c0
-extern bool        g_flag95fb40;               // data at 0x32583c8
+extern std::uint8_t g_flag95fb40;               // data at 0x32583c8
 
 // The kinds of input events beside those of the included header.
 constexpr INPUT_EVENT_TYPE kThumbstick = static_cast<INPUT_EVENT_TYPE>(3);
@@ -96,5 +83,5 @@ inline T* end(BSTArray<T>& a_array)
 inline void MenuControls::ClearDirectionRepeat()
 {
     directionHandler->unk2A = false;
-    g_flag95fb40 = false;
+    g_flag95fb40 = 0;
 }

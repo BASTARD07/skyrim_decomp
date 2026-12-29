@@ -10,7 +10,7 @@
 // TESObjectREFR::InitChildActivates, BGSAnimSoundStateManager, BGSAnimSoundStateManager::IsAnimSoundTag, BGSAnimSoundEvent, QLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::Get3D2, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimTagEvent_2fcb80, AnimTextEvent_2fcb80, AnimTagEvent_2fcb80::tag, source, text, BGSAnimSoundEvent::payload, BGSAnimSoundEvent::handle, ObjectRefHandle::handle: GUESS(low); the event is made in three layers, as its clean-up shows
-// CreateRefHandle17e640, TaskQueueInterface::Function6684c0, Singleton219e5c8, Singleton219e5c8::Function7d88f0, QEmptyString_17eed0, QString1f5030, QStopSoundName_2fcb80, MakeHandle_2fcb80, HoldsText: GUESS(low)
+// CreateRefHandle17e640, TaskQueueInterface::Function6684c0, Singleton219e5c8, Singleton219e5c8::Function7d88f0, QEmptyString_17eed0, QString1f5030, QEmptyPayload_2fcb80, MakeHandle_2fcb80, HoldsText: GUESS(low)
 // BSHandleRefObject::refCount, unk*, g_animSoundManager21a3d68, g_singleton219e5c8, g_taskQueue3242650, g_nullHandle219e55c: GUESS(low)
 // a_ref, a_handle, a_tag, a_source, a_payload, a_root, a_searchAll, a_object, a_value, a_argument, a_string, a_pooledText, a_lhs, a_rhs: GUESS(low)
 // a_activator, a_allowActivate, a_arg2, a_arg3, a_motionType, a_name, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -80,7 +80,7 @@ void NiLookAtController::Update(NiUpdateData&)
     if (distSq < 0.001f) {
         Identity(rot);
     } else {
-        at.Function2b6540();
+        at.Unitize();
         NiPoint3 up;
         float d;
         if (at.z < 1.001f && at.z > 0.999f) {
@@ -91,7 +91,7 @@ void NiLookAtController::Update(NiUpdateData&)
             d = at.z;
         }
         up -= at * d;
-        up.Function2b6540();
+        up.Unitize();
         if (!GetFlip())
             at = -at;
         NiPoint3 right = up.Cross(at);

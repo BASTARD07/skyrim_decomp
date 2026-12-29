@@ -7,8 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_0_o2.cpp:402
 #include "TESObjectREFR_2fcb80.h"
 
-// The name that ends the sound of the holder, made on first use.
-inline const BSFixedString& QStopSoundName_2fcb80()
+// The empty text that stands for the payload when a sound is stopped, made on first use.
+inline const BSFixedString& QEmptyPayload_2fcb80()
 {
     static const BSFixedString name = QEmptyString_17eed0();
     return name;
@@ -43,7 +43,7 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent* a_
             handle = g_nullHandle219e55c;
         }
         BGSAnimSoundStateManager* const manager = g_animSoundManager21a3d68;
-        const BGSAnimSoundEvent event(handle, QString1f5030(), QStopSoundName_2fcb80());
+        const BGSAnimSoundEvent event(handle, QString1f5030(), QEmptyPayload_2fcb80());
         manager->ProcessEvent(&event, nullptr);
     } else if (HoldsText(a_event->tag, FixedStrings::GetSingleton()->unk598.value)) {
         InitChildActivates(nullptr);
@@ -81,7 +81,7 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent* a_
                 handled = true;
             }
         }
-        // NOTE: original: an ordered test of the pointer, true for all but null.
+        // NOTE: original compares the holder with "greater than" where "not equal" is meant; for a pointer the two are the same.
         if (!handled && a_event->holder > nullptr && QLength(a_event->tag)) {
             const ObjectRefHandle handle = a_event->holder->CreateRefHandle();
             g_singleton219e5c8->Function7d88f0(handle, *a_event);

@@ -18,10 +18,10 @@
 #include "bscore/BSSimpleList_3f31b0.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 
-// One model of a kind of debris. The members after the file name are left out, a partial view.
+class NiPoint3;
 class TESObjectCELL;
-struct NiPoint3;
 
+// One model of a kind of debris. The members after the file name are left out, a partial view.
 struct BGSDebrisData
 {
     std::int8_t   percentage;  // 00

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_a_f2.cpp:64
 // BGSDebris, BGSDebrisData: from skyrim_shared/forms/BGSDebris_5e0220.h; BSTempEffectDebris: from skyrim_shared/tempeffects/BSTempEffectDebris_4aa490.h; labelled there
 // BSTempEffectParticle, BSTempEffectParticle::Spawn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the factory is declared
-// BSRandom, BSRandom::Float: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the form of the merged skyrim_shared/pathfinding/BSNavmesh_11e43d0.h
+// BSRandom, BSRandom::Float: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/pathfinding/BSNavmesh_11e43d0.h has one of this name that takes the generator from an accessor
 // RandomGenerator::GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
 // RandomGenerator, kAllNumbers: GUESS(low); the names the merged path-finding units use
 // first, state, index, flag: GUESS(low); the members as the merged gamebryo/niparticle/BSPSysSubTexModifier_1003440.h declares them

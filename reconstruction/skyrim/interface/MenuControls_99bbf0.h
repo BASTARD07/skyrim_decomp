@@ -8,7 +8,8 @@
 // MenuControls::Function95fcd0, g_menuControlsSingleton, kMenuMemoryContext, unk0E, unk10, unk11, unk12, unk14, Unk_02, Unk_03: GUESS(low)
 // BSIntrusiveRefCounted: from bscore/BSTSmartPointer_8f9eb0.h; BSTEventSink: from declarations/BSTEventSink.h; BSTArray: from bscore/BSTArray.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 // MenuEventHandler::CanProcess, ProcessKinect, ProcessThumbstick, ProcessMouseMove, ProcessButton, MenuControls::ProcessEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots are those of this image
-// ClearDirectionRepeat, FlushQueuedRegistrations: GUESS(low)
+// ClearDirectionRepeat: GUESS(low)
+// FlushQueuedRegistrations: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

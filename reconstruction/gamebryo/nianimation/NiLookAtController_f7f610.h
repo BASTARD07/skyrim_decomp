@@ -8,7 +8,6 @@
 // NiObjectNET, NiAVObject, NiNode, NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here
 // NiTransform, rotate, translate, scale, parent, local, world, flags, target, Start, Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::Function2b6540: GUESS(low); as in skyrim_shared/world/TESObjectLAND_2b3950.h
 // GetActive, lookAtFlags: GUESS(low)
 // g_identity20ced98, g_unitY20ced58, g_unitZ20ced68: GUESS(low)
 // a_scale, a_data: GUESS(low)
@@ -43,6 +42,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a60000_o2.cpp:2662 resembles operator* (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:14731 resembles operator* (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // a_rhs, a_time, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -91,9 +91,9 @@ public:
     {
         return NiPoint3(y * a_rhs.z - z * a_rhs.y, z * a_rhs.x - x * a_rhs.z, x * a_rhs.y - y * a_rhs.x);
     }
-    // Scales the point to unit length; callee at 0x2b6540.
+    // Scales the point to unit length; callee at 0x2b6540, named as nimain/NiPoint3_f23b90.h names it.
     // noalias: the function reads and writes nothing but this point. The sibling declares its Unitize the same way.
-    __declspec(noalias) void Function2b6540();
+    __declspec(noalias) void Unitize();
 
     float x;  // 00
     float y;  // 04

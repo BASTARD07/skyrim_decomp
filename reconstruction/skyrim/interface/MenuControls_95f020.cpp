@@ -62,16 +62,16 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* a_event, BSTE
         for (InputEvent* event = *a_event; event; event = event->next) {
             bool consumed = false;
             if (event->eventType == kDeviceConnect && event->device == kGamepadDevice) {
-                g_ui219e5c0->Function116b270();
+                g_menuManager219e5c0->Function116b270();
                 consumed = true;
             }
-            bool forMenus = (event->eventType != kKinect || g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
+            bool forMenus = (event->eventType != kKinect || g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
             if (forMenus && !remapMode) {
                 g_menuEventHandled32583c0 = false;
                 g_menuEvent32583b8 = event;
                 isProcessing = true;
                 for (MenuEventHandler*& handler : handlers) {
-                    if (handler->registered && (!g_ui219e5c0->modal || handler->unk0D) && handler->CanProcess(g_menuEvent32583b8)) {
+                    if (handler->registered && (!g_menuManager219e5c0->modal || handler->unk0D) && handler->CanProcess(g_menuEvent32583b8)) {
                         switch (g_menuEvent32583b8->eventType) {
                         case INPUT_EVENT_TYPE::kButton:
                             g_menuEventHandled32583c0 = handler->ProcessButton(g_menuEvent32583b8);
