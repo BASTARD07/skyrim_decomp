@@ -44,6 +44,7 @@ bool BGSDialogueBranch::Load(TESFile* a_mod)
             break;
         case kTNAM:
         {
+            // A subrecord that is too short gives type zero.
             std::uint32_t branchType = 0;
             ReadNumber(a_mod, branchType);
             type = branchType;
