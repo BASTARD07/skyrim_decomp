@@ -4,7 +4,7 @@
 // PathBuilderClosePointPath::Build, a_request, a_solution, niPointZero: GUESS(low); as in the merged AutoRegisterPathBuilderFactory_4fa260.h and BSPathingStart.h
 // BSPathingSolution, BSPathingSolution::SetLoadedVirtualNodeIndices: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only what Build calls is declared
 // BSPathingSolution::Function4f3a10, BSPathingSolution::Function4f9830, a_location, a_tangent, a_first, a_second: GUESS(low)
-// BSTSmartPointer, BSIntrusiveRefCounted, BSPathingLocation, NiPoint3, PathingRequestClosePoint, BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, BSNavmesh, Function11b7580, Function4e7920, GetNavMeshAndTriangle, GetRandomPointInTriangle, GetTriangleVertices, NavMeshSearchClosePoint, PathStepArray, SetGoalLocation, back, flag139, kNoTriangle, kPathingMemContext, mesh: from skyrim_shared/pathfinding/Pathing_4d7ec0.h, labelled there
+// BSTSmartPointer, BSIntrusiveRefCounted, BSPathingLocation, NiPoint3, PathingRequestClosePoint, BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, BSNavmesh, Function11b7580, Function4e7920, GetNavMeshAndTriangle, GetRandomPointInTriangle, GetTriangleVertices, NavMeshSearchClosePoint, PathStepArray, SetGoalLocation, back, flag139, kNoTriangle, kPathingMemContext, mesh, position: from skyrim_shared/pathfinding/Pathing_4d7ec0.h, labelled there
 #pragma once
 
 #include <cstdint>
