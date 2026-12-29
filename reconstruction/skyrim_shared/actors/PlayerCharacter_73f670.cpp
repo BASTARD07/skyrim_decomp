@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // noReference: GUESS(low)
 // BSSimpleList: from bscore/BSSimpleList.h, labelled there
-// _capacity, _size, Reallocate: from bscore/BSTSmallArray_670c60.h, labelled there
+// _capacity: from bscore/BSTSmallArray_670c60.h, labelled there
 // 0x73f670 PlayerCharacter::PlayerCharacter
 // CI hash: 0x73f670 ??0PlayerCharacter@@QEAA@XZ
 // Adapted bodies: RemoveAllNodes and the two setters the constructor calls stand in the header, each named there with its merged unit.
