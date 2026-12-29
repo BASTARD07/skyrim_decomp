@@ -43,7 +43,7 @@ public:
     virtual void Add(const CallbackPtr& a_callback) = 0;
 };
 
-bool LoadCallback(BSStorage& a_storage, std::uint32_t a_version, CallbackPtr& a_callback);
+bool LoadCallback(BSStorage& a_storage, std::uint32_t a_version, CallbackPtr& a_callback);  // external: 0x9b2780
 
 class StackCallbackArchive
 {

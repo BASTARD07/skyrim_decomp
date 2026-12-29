@@ -9,7 +9,7 @@
 #include "SkyrimVM_9e8510.h"
 
 // Writes how many items and how many lists the filter has, then the form ids of both.
-// The same function as the one compared at 0x9e82e0 in its own unit.
+// inline: the compared operator() contains it; the separate copy, at 0x9e82e0, is compared in SkyrimVM_9e82e0.cpp.
 inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
     if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||

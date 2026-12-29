@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e5840 SkyrimVM::LoadSavedState
 // CI hash: 0x9e5840 ?LoadSavedState@SkyrimVM@@QEAA_NAEAVBSStorage@@PEA_N@Z
-// kSaveVersion, kInvalidVersion, kStatsVersion, kInventoryFilterVersion, kScriptMemoryContext, handles, hasScriptState, invalidSave, ok, version, context, message, guard, count, handle, i: GUESS(low)
+// kSaveVersion, kInvalidVersion, kStatsVersion, kInventoryFilterVersion, kScriptMemoryContext, handles, resolvedAll, invalidSave, ok, version, context, message, guard, count, handle, i: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #include "SkyrimVM_9e5840.h"
 
@@ -23,7 +23,7 @@ namespace
 }
 
 // Loads both render-safe queues under their lock, then both post-render queues under theirs.
-// The same function as the one compared at 0x9e64c0 in its own unit.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e64c0, is compared in SkyrimVM_9e64c0.cpp.
 inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version)
 {
     bool ok;
@@ -37,7 +37,7 @@ inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_v
 }
 
 // Loads the handles that registered for sleep events under their lock and holds each of them.
-// The same function as the one compared at 0x9e68b0 in its own unit.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e68b0, is compared in SkyrimVM_9e68b0.cpp.
 inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredSleepEventsLock);
@@ -55,7 +55,7 @@ inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderW
 }
 
 // Loads the handles that registered for tracked statistics under their lock and holds each of them.
-// The same function as the one compared at 0x9e6a10 in its own unit.
+// inline: the compared LoadSavedState contains it; the separate copy, at 0x9e6a10, is compared in SkyrimVM_9e6a10.cpp.
 inline bool SkyrimVM::LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredStatsEventsLock);
@@ -81,9 +81,9 @@ bool SkyrimVM::LoadSavedState(BSStorage& a_storage, bool* a_rejected)
     objectBindPolicy.Clear();
 
     SkyrimScript::SaveFileHandleReaderWriter handles;
-    bool hasScriptState = true;
+    bool resolvedAll = true;
     bool invalidSave = false;
-    bool ok = saveLoadInterface->Load(a_storage, handles, hasScriptState, invalidSave);
+    bool ok = saveLoadInterface->Load(a_storage, handles, resolvedAll, invalidSave);
     AutoMemContext context(kScriptMemoryContext);
 
     std::uint16_t version = 0;
@@ -100,7 +100,7 @@ bool SkyrimVM::LoadSavedState(BSStorage& a_storage, bool* a_rejected)
             logger.Log(message, 2);
             ok = false;
         } else if (ok) {
-            ok = LoadQueuedCallbacks(handles, a_storage) && LoadPersistentScriptNames(a_storage, hasScriptState) &&
+            ok = LoadQueuedCallbacks(handles, a_storage) && LoadPersistentScriptNames(a_storage, resolvedAll) &&
                  LoadDeferredQueues(a_storage, version) && LoadQueuedLOSChecks(handles, a_storage) &&
                  LoadSleepRegistrations(handles, a_storage);
             if (version >= kStatsVersion) {
@@ -110,12 +110,12 @@ bool SkyrimVM::LoadSavedState(BSStorage& a_storage, bool* a_rejected)
                 ok = ok && LoadInventoryEventFilters(handles, a_storage);
             }
             ok = ok && BeginReadingRegistrations(a_storage) &&
-                gFragmentStateReader->Load(handles, a_storage, hasScriptState) &&
+                gFragmentStateReader->Load(handles, a_storage, resolvedAll) &&
                 gFirstRegistrationReader->Load(a_storage) && gSecondRegistrationReader->Load(a_storage) &&
                 gThirdRegistrationReader->Load(a_storage);
         }
     }
 
     *a_rejected = !ok || invalidSave;
-    return ok && hasScriptState;
+    return ok && resolvedAll;
 }

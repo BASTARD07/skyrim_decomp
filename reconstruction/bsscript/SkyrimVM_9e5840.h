@@ -10,7 +10,7 @@
 // sprintf_s: OBSERVED; a function of the C runtime
 // gLoadingScriptState, gUnsupportedScriptVersion, gInvalidScriptSave, FragmentStateReader, RegistrationReader, Section, BeginReadingRegistrations, gFragmentStateReader, gFirstRegistrationReader, gSecondRegistrationReader, gThirdRegistrationReader, SaveLoadInterface, ScriptLogger, ObjectBindPolicy, HandleSet, Slot00, Slot01, Load, Log, Clear, previous: GUESS(low)
 // RetainedScriptName, ScriptVM, UpdateQueue, WaitQueue, LoadWait, LoadUpdate, RestorePersistentScript, persistentNamesLock, LoadSavedState, LoadDeferredQueues, LoadSleepRegistrations, LoadStatsRegistrations, LoadQueuedCallbacks, LoadPersistentScriptNames, LoadQueuedLOSChecks, LoadInventoryEventFilters, LoadDeferredQueue: GUESS(low)
-// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unk000, unk220, unk289, unk340, unk3A9, unk76C, unk7A8, unk7D8: GUESS(low)
+// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unk000, unk220, unk289, unk340, unk3A9, unk76C, unk7A8, unk7D8: GUESS(low)
 // HandleSet::unk00, HandleSet::capacity, HandleSet::freeCount, HandleSet::nextFree, HandleSet::endMarker, HandleSet::unk18, HandleSet::entries: GUESS(low); laid out like the HandleSet of the merged bsscript/SkyrimVM_9d6580.h
 #pragma once
 
@@ -40,7 +40,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual bool Load(BSStorage& a_storage, SkyrimScript::SaveFileHandleReaderWriter& a_handles,
-        bool& a_hasScriptState, bool& a_invalidSave);
+        bool& a_resolvedAll, bool& a_invalidSave);
 };
 
 class ScriptLogger
@@ -96,7 +96,7 @@ private:
     bool LoadQueuedCallbacks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e5eb0
     bool LoadQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e6610
     bool LoadInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // external: 0x9e6b70
-    bool RestorePersistentScript(const RetainedScriptName& a_name);
+    bool RestorePersistentScript(const RetainedScriptName& a_name);  // external: 0x9d8910
     bool LoadDeferredQueue(BSStorage& a_storage, std::uint16_t a_version, void* a_queue);  // compared: 0x9e7d00
 
     std::uint8_t unk000[0x210];                       // 000
@@ -128,7 +128,7 @@ private:
 class FragmentStateReader
 {
 public:
-    bool Load(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage, bool& a_hasScriptState);
+    bool Load(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage, bool& a_resolvedAll);
 };
 
 template <int Section>

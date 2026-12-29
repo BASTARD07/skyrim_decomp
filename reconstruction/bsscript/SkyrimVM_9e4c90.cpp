@@ -14,6 +14,7 @@ namespace
 }
 
 // Saves the entries until one of them fails.
+// inline: only the compared SaveScheduledEvents uses it, and contains it.
 inline void UpdateQueue::SaveEntries(SaveUpdateState& a_state) const
 {
     if (count != 0) {
