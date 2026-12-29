@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling declarations through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the inline helpers it uses are labelled in the header
+// Code origin: adapted in part; MessageBoxMenu_QueueMessage is from the pinned image listing, and the lock and the sorted insert it takes in are adapted in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x962a90 MessageBoxMenu_QueueMessage

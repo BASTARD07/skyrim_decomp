@@ -1,12 +1,12 @@
 // Source exposure: mixed (community headers; sibling declarations through the included headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; TrimExpired follows the merged unit unmapped/support/FreeFunction_4aaa10.cpp.
+// Code origin: from the pinned image listing; TrimExpired is adapted from the sibling decompilation through the merged unit unmapped/support/FreeFunction_4aaa10.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffect, BSTempEffectDebris, debris3D, debrisFileName, NiAVObject, NiNode, NiObjectNET, name, local, parent, AttachChild, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiUpdateData, NiTransform, rotate, translate, scale, lifetime, cell, age, initialized, effectID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetCell3D, NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiAVObject::collisionObject, NiAVObject::UpdateControllers, NiAVObject::PerformOp, NiAVObject::AttachProperty, NiAVObject::SetMaterialNeedsUpdate, NiAVObject::SetDefaultMaterialNeedsUpdateFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetObjectByName, NiAVObject::SetSelectiveUpdateFlags, NiAVObject::UpdateDownwardPass, NiAVObject::UpdateSelectedDownwardPass, NiAVObject::UpdateRigidDownwardPass, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, NiAVObject::UpdateTransformAndBounds, NiAVObject::PreAttachUpdate, NiAVObject::PostAttachUpdate, NiAVObject::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSModelDB, DBTraits, ArgsType, ArgsType::Demand, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSModelDB, DBTraits, ArgsType, BSModelDB::Demand, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::AddEffect, NiAVObject::SetScale, NiNode::GetChildAt: GUESS(low)
 // Function4aaa60, Function404e40, Function404f90, Function4aa630, inList, unk41, a_source, a_position, a_rotation, a_linearVelocity, a_angularVelocity, a_scale, a_useCache: GUESS(low)
 // NiAVObject and BSTempEffectDebris are partial views: the merged NiAVObject_150ed00.h lacks Function404e40 and Function404f90,

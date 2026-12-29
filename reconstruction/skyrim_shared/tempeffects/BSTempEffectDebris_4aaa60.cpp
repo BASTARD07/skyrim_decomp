@@ -1,10 +1,12 @@
 // Source exposure: mixed (community headers; sibling declarations through the included headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; TrimExpired follows the merged unit unmapped/support/FreeFunction_4aaa10.cpp.
+// Code origin: from the pinned image listing; TrimExpired is adapted from the sibling decompilation through the merged unit unmapped/support/FreeFunction_4aaa10.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4aaa60 BSTempEffectDebris::Function4aaa60
-// Adapted bodies: none
-// AddHead, TrimExpired: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_f_o2.cpp:592
+// Adapted bodies: TrimExpired, from src/f4staging/f4blk_140720000_f_o2.cpp (CC0-1.0), as Function4aaa10 in the merged unit unmapped/support/FreeFunction_4aaa10.cpp
+// TrimExpired: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, under a name of our own
+// AddHead, DebrisList, kDebrisHolderIndex: GUESS(low)
 #include "BSTempEffectDebris_4aaa60.h"
 
 #include "bscore/BSList_874e0.h"
@@ -12,6 +14,9 @@
 namespace
 {
 using DebrisList = BSList<BSTempEffectDebris*>;
+
+// The place, among the children of a cell's 3D, of the node that holds the debris.
+constexpr std::uint32_t kDebrisHolderIndex = 4;
 
 // Puts an effect at the front of the list.
 inline void AddHead(DebrisList& a_list, BSTempEffectDebris* a_effect)
@@ -70,7 +75,7 @@ void BSTempEffectDebris::Function4aaa60(TESObjectREFR* a_source, const NiPoint3&
 
     NiNode* root = cell->GetCell3D();
     if (root) {
-        NiAVObject* holder = root->GetChildAt(4);
+        NiAVObject* holder = root->GetChildAt(kDebrisHolderIndex);
         if (holder) {
             static_cast<NiNode*>(holder)->AttachChild(debris3D._ptr, true);
         }

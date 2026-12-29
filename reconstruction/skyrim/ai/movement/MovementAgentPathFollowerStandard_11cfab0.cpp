@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the Fallout 4 sibling decompilation; community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: adapted from the cited sibling file and checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11cfab0 MovementAgentPathFollowerStandard::Func12_1410BD520
-// Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_7_f4.cpp:233
+// Adapted bodies: MovementAgentPathFollowerStandard::Func12_1410BD520, from src/f4staging/f4blk_142500000_7_f4.cpp (MovementAgentPathFollowerStandard::LoadGame, CC0-1.0)
 #include "MovementAgentPathFollowerStandard_11cfab0.h"
 
 // Reads the follower back from a save: its values, its end checks and states, then picks the state it was in.
@@ -12,7 +13,7 @@ void MovementAgentPathFollowerStandard::Func12_1410BD520(BSPathingStreamRead& a_
 {
     std::int32_t value;
     a_stream.ReadInt(value);
-    eState = value;
+    eState = static_cast<PATH_FOLLOWER_STATE>(value);
     a_stream.ReadRequest(spRequest);
     a_stream.ReadSolution(spPath);
     a_stream.ReadFloat(previousPosition.x);
@@ -42,23 +43,23 @@ void MovementAgentPathFollowerStandard::Func12_1410BD520(BSPathingStreamRead& a_
     keepLastDirection.Read(a_stream, mapper);
 
     switch (eState) {
-    case 2:
-    case 6:
+    case PATH_FOLLOWER_STATE::kPlayingStartIdle:
+    case PATH_FOLLOWER_STATE::kPlayingEndIdle:
         activeState = &playIdle;
         break;
-    case 3:
-    case 7:
+    case PATH_FOLLOWER_STATE::kRotateBeforeMoving:
+    case PATH_FOLLOWER_STATE::kRotateAfterMoving:
         activeState = &turnToAngle;
         break;
-    case 4:
-    case 13:
+    case PATH_FOLLOWER_STATE::kFollowingPathFirstHalf:
+    case PATH_FOLLOWER_STATE::kFollowingPathSecondHalf:
         activeState = &followPath;
         break;
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
+    case PATH_FOLLOWER_STATE::kWaitingForFullStop:
+    case PATH_FOLLOWER_STATE::kPathInterrupted:
+    case PATH_FOLLOWER_STATE::kLoadedPathComplete:
+    case PATH_FOLLOWER_STATE::kWaitingForPathUpdate:
+    case PATH_FOLLOWER_STATE::kPathComplete:
         activeState = &keepLastDirection;
         break;
     default:

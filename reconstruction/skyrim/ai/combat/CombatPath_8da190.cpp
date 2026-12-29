@@ -8,9 +8,13 @@
 // Adapted bodies: CombatPath::Function8da190, from src/f4staging/f4blk_1411d0000_b_f4.cpp (CombatPath::BuildRequest, CC0-1.0)
 #include "CombatPath_8da190.h"
 
-// Two bits of what a request says about its actor: whether it opens doors, and one that is always set here.
+// What a request says about its actor. kUnkN is a bit whose meaning is not known.
 constexpr std::uint32_t kOpensDoors = 1 << 2;
 constexpr std::uint32_t kUnk3 = 1 << 3;
+constexpr std::uint32_t kUnk4 = 1 << 4;
+constexpr std::uint32_t kFightsInWater = 1 << 5;
+constexpr std::uint32_t kUnk6 = 1 << 6;
+constexpr std::uint32_t kUnk10 = 1 << 10;
 
 // Makes a request for a new path from where the actor stands and lets the combat controller set it up.
 void CombatPath::Function8da190()
@@ -26,23 +30,23 @@ void CombatPath::Function8da190()
         attributes.height = mover->GetHeight();
         attributes.data = (attributes.data & ~(kOpensDoors | kUnk3)) | (mover->race->CanOpenDoors() * kOpensDoors + kUnk3);
         if (mover->Function673b20()) {
-            attributes.data |= 0x10;
+            attributes.data |= kUnk4;
         } else {
-            attributes.data &= ~0x10u;
+            attributes.data &= ~kUnk4;
         }
         if (mover->FightsInWater()) {
-            attributes.data |= 0x20;
+            attributes.data |= kFightsInWater;
         } else {
-            attributes.data &= ~0x20u;
+            attributes.data &= ~kFightsInWater;
         }
         if (mover->Function673b40()) {
-            attributes.data |= 0x40;
+            attributes.data |= kUnk6;
         } else {
-            attributes.data &= ~0x40u;
+            attributes.data &= ~kUnk6;
         }
         request->searchParameters.flags &= 0xFFFE;
         request->ClearIndexList();
-        attributes.data &= ~0x400u;
+        attributes.data &= ~kUnk10;
         request->goal.location.SetClientData((request->goal.location.GetClientData() & ~2) | 1);
         const float radius = mover->GetBoundRadius();
         request->goal.goalRadius = radius > 0.0f ? radius : g_defaultRadius17ed6a8;

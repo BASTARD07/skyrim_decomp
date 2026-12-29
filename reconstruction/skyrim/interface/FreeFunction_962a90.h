@@ -11,7 +11,8 @@
 // BSSpinLock::Lock, BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_pauses: STANDIN GUESS(low)
 // BSString::GetLength, BSString::operator[], BSString::SetAt, BSString::_data, BSString::_size, BSString::_capacity, BSString::unk0C, TES::unk137, IUIMessageData::unk09, IMessageBoxCallback: GUESS(low)
-// g_tes32303b8, g_messageQueue21a05c0, g_menuManager219e5c0, g_interfaceStrings21a05c8, g_messageBoxQueue3258408, g_messageBoxQueueLock3258420, g_messageBoxTypeDisabled32583d8, CompareMessageBoxes, InsertByPriority, a_queue, a_item, entries, count, found, low, high, middle, order, a_data, a_index, a_char, a_left, a_right, a_menu, a_type: GUESS(low)
+// g_tes32303b8, g_messageQueue21a05c0, g_menuManager219e5c0, g_interfaceStrings21a05c8, g_messageBoxQueue3258408, g_messageBoxQueueLock3258420, g_messageBoxTypeDisabled32583d8, CompareMessageBoxes, a_queue, a_item, entries, count, found, low, high, middle, order, a_data, a_index, a_char, a_left, a_right, a_menu, a_type: GUESS(low)
+// InsertByPriority: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body of the sibling's sorted insert, under a name of our own
 // Sleep: OBSERVED; the Win32 import
 // BSSpinLock, BSSpinLock::Unlock: from bscore/BSSpinLock.h, labelled there
 // BSTArray, AutoMemContext: declared and labelled in the included headers

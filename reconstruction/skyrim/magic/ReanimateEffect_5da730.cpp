@@ -5,6 +5,7 @@
 // 0x5da730 ReanimateEffect::Start
 // Adapted bodies: ReanimateEffect::Start
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_b_f4.cpp:683
+// kGetUpPriority, kReanimatedFlag, kHeldStillMotion: GUESS(low)
 #include "ReanimateEffect_5da730.h"
 
 constexpr std::uint32_t kGetUpPriority = 2;

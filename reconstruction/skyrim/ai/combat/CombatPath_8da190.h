@@ -12,9 +12,10 @@
 // CombatController::SetupPathingRequest, STATE, kNone, kStarted, kStopped: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit CombatPath_8ecc80.h
 // BSPathingRequest, PathingRequest, CombatPathingRequest, CombatPath, CombatObject: EXE_RTTI
 // CombatObject::SaveGame, CombatObject::LoadGame, Actor::actorState1, Actor::combatController, Actor::race, Actor::GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatPathingRequest::SetActor, SetActor, PathingRequest::ClearIndexList, ClearIndexList, Function11cbe20, Actor::Function673b20, Actor::Function673b40, Actor::Function685970, TESRace::raceFlags, raceFlags, actor, GetClientData, SetClientData: GUESS(low)
-// g_pathing31df208, g_radiusScale1b5be14, g_defaultRadius17ed6a8, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, CreateRequest, GetRequest, Actor, a_actor, a_flag, a_buffer, a_request, a_data, a_rhs, a_lockData, apRequest: GUESS(low)
+// PathingRequest::ClearIndexList, ClearIndexList, Function11cbe20, Actor::Function673b20, Actor::Function673b40, Actor::Function685970, TESRace::raceFlags, raceFlags, actor, GetClientData, SetClientData: GUESS(low)
+// g_pathing31df208, g_radiusScale1b5be14, g_defaultRadius17ed6a8, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, GetRequest, Actor, a_actor, a_flag, a_buffer, a_request, a_data, a_rhs, a_lockData, apRequest: GUESS(low)
 // BSPathingRestrictions::areaCenter, BSPathingRestrictions::areaRadius, BSPathingSearchParameters::preferredCostFactor, BSPathingSearchParameters::tangentSmoothingFactor, BSPathingSearchParameters::retryCount: GUESS(low)
+// CombatPathingRequest::SetActor, SetActor, CombatPath::CreateRequest, CreateRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingLockData, BSPathingLockData, Pathing, BSPathingActorAttributes::data: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESRace, CombatController, CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial views. CombatPath_8ecc80.h declares slot 0B without the request it returns. BSPathingRequest_11cbb10.h gives the location no
@@ -24,7 +25,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_8_f4.cpp:785 resembles Actor::GetFlyState (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:50 resembles PathingLockData::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // kCantOpenDoorsBit: GUESS(low); the place of the flag kCantOpenDoors of the community header
-// CanOpenDoors, kOpensDoors, kUnk3: GUESS(low)
+// CanOpenDoors, kOpensDoors, kUnk3, kUnk4, kFightsInWater, kUnk6, kUnk10: GUESS(low)
 // BSPathingRequest::searchParameters, BSPathingLocation::flags, kUnreachable: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetBoundRadius, BSPathingSearchParameters::flags: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once

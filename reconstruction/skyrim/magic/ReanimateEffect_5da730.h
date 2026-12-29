@@ -4,13 +4,14 @@
 // The adapted body of ReanimateEffect::Start: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_b_f4.cpp:683
 // ReanimateEffect, CommandEffect, ActiveEffect, Actor, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, IAnimationGraphManagerHolder, BSTEventSinkBase: EXE_RTTI STANDIN; partial views
-// caster, spell, commandedActor, currentProcess, boolFlags, actorState1, actorState2, GetLifeState, ACTOR_LIFE_STATE, kDead, ActorValue, kHealth, ACTOR_VALUE_MODIFIER, kDamage, Get3D, iGetUpType, kActionGetUp, DEFAULT_OBJECT, objects, objectInit, BGSDefaultObjectManager, BGSAction, FixedStrings, MagicItem, formFlags, formID, BSAnimationGraphManager, BShkbAnimationGraph, GetObject, kTotal, RestoreActorValue, GetActorValueModifier, SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// caster, spell, commandedActor, currentProcess, boolFlags, actorState1, actorState2, GetLifeState, ACTOR_LIFE_STATE, kDead, ActorValue, kHealth, ACTOR_VALUE_MODIFIER, kDamage, Get3D, iGetUpType, kActionGetUp, DEFAULT_OBJECT, objects, objectInit, BGSDefaultObjectManager, BGSAction, FixedStrings, MagicItem, formFlags, formID, BSAnimationGraphManager, BShkbAnimationGraph, GetObject, RestoreActorValue, GetActorValueModifier, SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Dispel, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetReanimateData, AIProcess, GetAnimationGraphManagerImpl, TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // RagdollSystemUtils, HasRagdollFunctor, bHasRagdoll, ForEachAnimationGraph, QueueHavokMotionChange, QueueHavokInit, PostReanimate, IsInitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActionInput, ActionOutput, BGSActionData, TESActionData, ActionName, PooledText, Process, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, source, target, action: as in the merged skyrim_shared/actors/Actor_6d2a40.h
 // VisitGraphs_5dac30: GUESS(low); as in unmapped/support/FreeFunction_5dac30.h
-// g_taskQueue3242650, kRagdollReanimated, a_priority, a_source, a_action, a_target, a_manager, a_functor, a_graph, a_object, a_type, a_flag, a_actor, a_caster, a_spell, a_name, a_value, a_amount, a_modifier, unk08, unk10, unk18, unk20, unk24, unk40, unkD0, unk100, unk20C, unk38, unk48, unk598, unk94, unk14, unk2C, unk5C, refCount, SlotNN, value, text, GetSingleton, singleton: GUESS(low)
+// g_taskQueue3242650, a_priority, a_source, a_action, a_target, a_manager, a_functor, a_graph, a_object, a_type, a_flag, a_actor, a_caster, a_spell, a_name, a_value, a_amount, a_modifier, unk08, unk10, unk18, unk20, unk24, unk40, unkD0, unk100, unk20C, unk38, unk48, unk598, unk94, unk14, unk2C, unk5C, refCount, SlotNN, value, text, GetSingleton, singleton: GUESS(low)
+// BGSDefaultObjectManager::kTotal: OBSERVED; the number of objects this build makes room for, not one of the community header's totals
 // BSHandleRefObject, ActorRefPtr, ActorHandle, NiPointer: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
 // BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer.h, labelled there
 #pragma once
