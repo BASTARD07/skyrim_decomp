@@ -13,7 +13,7 @@ void CombatBehaviorOrbit::Enter()
     const CombatActorLock target(GetTargetRef(GetCombatController()));
     const float distance = fCombatOrbitDistance.GetFloat();
     pathing = CreateOrbitPath(attacker.actor, target.actor->GetWorldLocation(), distance, 3);
-    pathing->Start();
+    StartCombatPath(pathing.get());
     // The merged Character_8f22d0.h declares the callee on a class of its own, a view of the actor.
     timer08.Start(reinterpret_cast<Character*>(attacker.actor)->Function8f22d0());
 }

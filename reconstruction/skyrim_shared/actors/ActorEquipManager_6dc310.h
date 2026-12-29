@@ -1,0 +1,8 @@
+// Source exposure: mixed (the pinned image listing; merged units of this project; through the included header the Fallout 4 sibling decompilation, Address Library names, CommonLibSSE-NG names and CrashLogger PDB names).
+// Code origin: declarations only, from the merged ActorEquipManager_6dcb00.h of this folder; the body is described in the .cpp.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ActorEquipManager, ActorEquipManager::EquipObject, ActorEquipManager::GetNewEquipSlot, ActorEquipManager::Equip, ObjectEquipParams, BSSpinLockGuard: from skyrim_shared/actors/ActorEquipManager_6dcb00.h, labelled there
+// a_actor, a_object, a_extraData, a_count, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, slot, params, lock: from skyrim_shared/actors/ActorEquipManager_6dcb00.h, labelled there
+#pragma once
+
+#include "ActorEquipManager_6dcb00.h"

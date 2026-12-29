@@ -5,7 +5,7 @@
 // 0x6dc310 ActorEquipManager::EquipObject
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_c_f4.cpp:87
 // Adapted bodies: ActorEquipManager::EquipObject, after UnequipObject of the merged ActorEquipManager_6dcb00.cpp, which is adapted from the sibling file above (CC0-1.0)
-#include "ActorEquipManager_6dcb00.h"
+#include "ActorEquipManager_6dc310.h"
 
 // Puts an object on an actor, unless the given extra data says it is worn already.
 void ActorEquipManager::EquipObject(Actor* a_actor, TESBoundObject* a_object, ExtraDataList* a_extraData, std::uint32_t a_count, const BGSEquipSlot* a_slot, bool a_queueEquip, bool a_forceEquip, bool a_playSounds, bool a_applyNow)

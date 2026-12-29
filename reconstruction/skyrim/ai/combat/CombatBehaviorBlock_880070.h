@@ -17,7 +17,7 @@ public:
     bool IsWieldingMeleeOrUnarmed();  // callee at 0x868df0
 };
 
-// The merged CombatUtilities_86b240.h declares it as a member of its CombatUtilities, which clashes with the one used here.
+// How fast an actor moves toward a place. The merged CombatUtilities_86b240.h declares it as a member of its CombatUtilities, which clashes with the one used here.
 float CalculateRelativeVelocity(const Actor* a_actor, const NiPoint3& a_position);  // callee at 0x86aa70
 
 // How far the weapon of one actor reaches against another.

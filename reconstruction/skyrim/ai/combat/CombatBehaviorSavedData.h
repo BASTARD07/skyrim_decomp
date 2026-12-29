@@ -44,7 +44,6 @@
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
 // PathingStreamLoadGame: EXE_RTTI STANDIN
-// CombatPathing8d8da0::Start: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of CombatPath::Start of the merged skyrim/ai/combat/CombatPath.h
 #pragma once
 
 #include "../../../bscore/BSTSmartPointer.h"
@@ -240,7 +239,6 @@ class CombatPathing8d8da0 : public CombatObject
 public:
     void Function8d8da0();           // callee at 0x8d8da0
     std::uint32_t Function8eddc0();  // callee at 0x8eddc0
-    void Start();                    // callee at 0x8d9000
     bool IsRunning() const { return state >= 1 && state <= 3; }
     bool HasFailed() const { return state == kFailed; }
 
