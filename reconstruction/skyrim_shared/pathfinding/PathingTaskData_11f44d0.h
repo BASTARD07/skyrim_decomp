@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing with adapted bodies as listed below; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointerIntrusiveRefCount and BSTSmartPointer follow the merged bscore/BSTSmartPointer_194880.h (BSTSmartPointer::Set from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:601, CC0-1.0), with BSIntrusiveRefCounted::_refCount mutable and the converting constructor BSTSmartPointer(const BSTSmartPointer<Y, RefManager>&) following CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h:29 and include/RE/B/BSTSmartPointer.h:70 (MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_f4.cpp:63 (BSPathManager::QInstance)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_f4.cpp:63 (BSPathManager::QInstance, name only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:601 (BSTSmartPointer::Set via bscore/BSTSmartPointer_194880.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14087ff20.cpp:143 resembles BSPathingSolution::operator new (found by the origin check after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:110 resembles BSTSmartPointerIntrusiveRefCount::Acquire (found by the origin check; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -19,6 +19,7 @@
 // PathingTaskData: STANDIN EXE_RTTI; the counted base is that of the type information
 // BSWin32TaskletData: STANDIN EXE_RTTI; one class for the two tasklet bases, with the flag at 08 typed
 // BSPathing: STANDIN EXE_RTTI; partial view
+// BSPathingRequest: EXE_RTTI; forward-declared only
 // BSPathing::Function11b90f0, a_request, a_solution, g_pathing31ec8d8: GUESS(low); as in the solved units BSPathing_11b90f0.h and PathingTaskData_11f49c0.h
 // request, solution, unk40, lock, unk50, unk68, physicsQueued, physicsDone: GUESS(low); as in the solved unit PathingTaskData_11f4410.h
 // BSPathingSolution, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused, BSVirtualPathingNode, BSPathingNode: CRASHLOGGER_PDB(59818@2026.10.24); as in the solved unit Pathing_11be0f0.h

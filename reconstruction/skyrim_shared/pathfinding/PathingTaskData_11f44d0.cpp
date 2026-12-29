@@ -13,7 +13,7 @@
 void PathingTaskData::RunSearch()
 {
     AutoMemContext memContext(kMemContext4E);
-    // The first and the last call only make sure that the manager is there.
+    // NOTE: original binary evaluates BSPathManager::QInstance() at entry and exit without using the return value (e.g. a release-compiled-out hook on the manager).
     BSPathManager::QInstance();
     if (BSPathManager::QInstance()->scheduler->TryBeginTask()) {
         solution.Set(new BSPathingSolution());
@@ -38,5 +38,6 @@ void PathingTaskData::RunSearch()
     } else {
         runAgain = true;
     }
+    // NOTE: original trailing QInstance() evaluation matching entry.
     BSPathManager::QInstance();
 }
