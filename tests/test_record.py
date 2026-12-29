@@ -238,6 +238,14 @@ class RecordTests(GateFixture, unittest.TestCase):
                          ['first', 'first', 'second', 'second'])
         self.assertEqual(sum(c.args[1] == record.PROGRESS for c in load.call_args_list), 2)
 
+    def test_the_source_lint_prints_what_it_found_for_the_fault_report(self):
+        with mock.patch('lint_reconstruction.lint_file', lambda root, name, build: [f'{name}: bad'] if name == 'b.h' else []), \
+                mock.patch('builtins.print') as shown:
+            self.assertEqual(record.lint_findings(self.root, ['a.h'], 'b'), [])
+            shown.assert_not_called()
+            self.assertEqual(record.lint_findings(self.root, ['a.h', 'b.h'], 'b'), ['b.h: bad'])
+            shown.assert_called_once_with('b.h: bad', file=sys.stderr)
+
     def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
         built = []
 
