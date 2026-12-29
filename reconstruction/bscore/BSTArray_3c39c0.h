@@ -60,7 +60,7 @@
 // BSTArrayHeapAllocator::QBuffer: SYMBOLS(tesv-2013-map); as in bscore/BSTArray_10da30.h
 // BSTArrayBase::kNotFound, BSTArrayBase::QSize, BSScrapArrayAllocator::QBuffer, a_rhs, functor, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
 // BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, a_count, a_capacity, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddAsRun: GUESS(low)
+// BSTArray::AddAsRun, BSTArray::MakeRoom: GUESS(low)
 // BSTArray::ConstructItems: SYMBOLS(tesv-2013-map); as in the merged BSTArray_3def40.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_2_f4_mbstarray.cpp:99 resembles BSTArray::AppendTo (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -197,11 +197,7 @@ public:
 
     // Starts empty with room for a number of elements. A constructor cannot say that there is no memory, so it does not go through
     // reserve, whose caller is to look at the result.
-    explicit BSTArray(std::uint32_t a_capacity)
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        InitialReserve(functor, a_capacity, sizeof(T));
-    }
+    explicit BSTArray(std::uint32_t a_capacity) { MakeRoom(a_capacity); }
 
     // Starts with a number of new elements and room for more.
     BSTArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) { InitialSetup(a_reserveSize, a_initialSize); }
@@ -218,6 +214,13 @@ public:
     // The ends of the array; both are null when it is empty.
     T* begin() const { return _size == 0 ? nullptr : QBuffer(); }
     T* end() const { return _size == 0 ? nullptr : QBuffer() + _size; }
+
+    // Asks for the first storage; without memory the array stays empty.
+    void MakeRoom(std::uint32_t a_capacity)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        InitialReserve(functor, a_capacity, sizeof(T));
+    }
 
     // Makes room for a number of elements in an array without storage; false when there is no memory.
     bool reserve(std::uint32_t a_capacity)
