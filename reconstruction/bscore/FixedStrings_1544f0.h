@@ -46,10 +46,14 @@ public:
     BSFixedString backpack;       // 200
     std::uint8_t  unk208[0x248];  // 208
     BSFixedString endAnim;        // 450
-    std::uint8_t  unk458[0x198];  // 458
+    std::uint8_t  unk458[0x68];   // 458
+    BSFixedString unk4C0;         // 4C0
+    BSFixedString unk4C8;         // 4C8
+    std::uint8_t  unk4D0[0x120];  // 4D0
 };
 static_assert(offsetof(FixedStrings, backpack) == 0x200, "FixedStrings::backpack offset");
 static_assert(offsetof(FixedStrings, endAnim) == 0x450, "FixedStrings::endAnim offset");
+static_assert(offsetof(FixedStrings, unk4C0) == 0x4C0, "FixedStrings::unk4C0 offset");
 static_assert(sizeof(FixedStrings) == 0x5F0, "FixedStrings size");
 
 // The names of the menus. Partial view: only the ones used are named.
