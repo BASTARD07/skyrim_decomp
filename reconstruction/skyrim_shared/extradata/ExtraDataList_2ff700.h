@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ExtraDataType, kUsedMarkers, kAnimNoteReceiver, kReservedMarkers, BSExtraData, BSExtraData::next, GetType, IsNotEqual, a_rhs, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, a_type, ExtraDataList::Add, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList::~BaseExtraList: EXE_RTTI; the class table of the image has this one function
-// ExtraDataList::IsWorn, a_eitherHand, a_leftHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) for the function; the parameters GUESS(low), as in the merged skyrim_shared/actors/Actor_68acb0.h
+// ExtraDataList::IsWorn: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// a_eitherHand, a_leftHand: GUESS(low); as in the merged skyrim_shared/actors/Actor_68acb0.h
 // GetExtraDataUnsafe, ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsExtraDefaultforContainer, BaseExtraList_ItemsInList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // RemoveCount, Function1573b0, a_wornIgnore, a_extra, locker, guard: GUESS(low); the names of the merged units of these callees

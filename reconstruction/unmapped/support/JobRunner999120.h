@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // JobQueue995970, JobRunner999120: GUESS(low) STANDIN
 // BGSLocalizedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BGSLocalizedString::SetString: as in the merged skyrim_shared/actors/TESActorBase_3c2940.h; GUESS(low)
+// BGSLocalizedString::SetString: GUESS(low); as in the merged skyrim_shared/actors/TESActorBase_3c2940.h
 // BGSLocalizedString::GetLength, name, a_name, a_unk1C: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_size, MemoryManager, Instance, Allocate, unk00, a_id, a_unk3, queue, id, unk18, unk1C, unk20, unk28, unk30, AutoMemContext, context, a_other, unk08, unk11, unk12, a_queue: GUESS(low)
