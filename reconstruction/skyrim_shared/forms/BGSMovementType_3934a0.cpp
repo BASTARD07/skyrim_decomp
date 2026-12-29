@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSMaterialType_3222c0.cpp; the pinned image listing).
+// Source exposure: mixed (community declarations; merged units of this project: the included headers and skyrim_shared/forms/BGSMaterialType_3222c0.cpp; CrashLogger PDB names through the included headers, labelled there; the pinned image listing).
 // Code origin: the form of the subrecord loop and the editor ID case adapted from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (MIT); the other cases are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3934a0 BGSMovementType::Load
 // CI hash: 0x3934a0 ?Load@BGSMovementType@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (BGSMaterialType::Load)
-// BGSMovementType::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSMovementType::Load: from BGSMovementType_3934a0.h, labelled there
 // kNameLimit, kEDID, kINAM, kMNAM, kOBND, kSPED, kVMAD, chunkID, buffer, context, editorID, loadContext, name: GUESS(low)
 #include "BGSMovementType_3934a0.h"
 
