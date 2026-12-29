@@ -2,8 +2,8 @@
 // Code origin: project reconstruction from #3260 (37a743ead1), revised to use the channel virtuals.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTransformInterpolator_f63c00: STANDIN GUESS(low); transform fields through the key data pointer
-// GetKeyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetChannelPosed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb); guess based on the per-channel key and transform tests
+// NiKeyBasedInterpolator::GetKeyCount, ::GetChannelPosed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransformInterpolator::GetChannelPosed: SYMBOLS(fo4-pdb); guess based on the per-channel key and transform tests
 // value, data, channel: GUESS(low); transform and key data as in NiTransformInterpolator_f634d0.h
 #pragma once
 

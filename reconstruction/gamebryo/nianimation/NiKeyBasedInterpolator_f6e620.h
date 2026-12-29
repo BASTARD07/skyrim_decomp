@@ -2,7 +2,7 @@
 // Code origin: project reconstruction from #3262 (0de802e4ae), revised to use the shared Euler rotation fields.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiKeyBasedInterpolator_f6e620: STANDIN GUESS(low); adds channel virtuals absent from NiKeyBasedInterpolator.h
-// GetKeyChannelCount, GetKeyCount, GetKeyType, GetKeyContent, GetKeyArray, GetKeyStride, GetChannelPosed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiKeyBasedInterpolator::GetKeyChannelCount, ::GetKeyCount, ::GetKeyType, ::GetKeyContent, ::GetKeyArray, ::GetKeyStride, ::GetChannelPosed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAllocatedSize: SYMBOLS(fo4-pdb); guess based on the channel storage calculation
 // kEulerKeySize, channel, euler, total, stride, count, remaining: GUESS(low); names describe the three track sizes
 #pragma once
