@@ -1,12 +1,14 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; the sources that the included headers name).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names; FNV sibling, names only; the sources that the included headers name).
 // Code origin: the info list helpers and Function3f31b0 are adapted from this project's merged unit skyrim_shared/dialogue/TESTopicInfo_3f31b0.{h,cpp}; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: HasEntries, FindInfoList and TESTopicInfo::Function3f31b0, from skyrim_shared/dialogue/TESTopicInfo_3f31b0.h and TESTopicInfo_3f31b0.cpp (MIT); FindInfoList there follows skyrim_shared/forms/Owner3f4a40.cpp
+// Adapted bodies: HasEntries, FindInfoList and TESTopicInfo::Function3f31b0, from skyrim_shared/dialogue/TESTopicInfo_3f31b0.h and TESTopicInfo_3f31b0.cpp (MIT); IsTemporary, from skyrim_shared/forms/TESForm_2e1810.h (MIT); FindInfoList there follows skyrim_shared/forms/Owner3f4a40.cpp
 // BSSimpleList, BSTHashMap, TESForm, TESCondition4a6d90, ClearAllConditions: from bscore/BSSimpleList_3f31b0.h, bscore/BSTHashMap_3dad50.h, skyrim_shared/forms/TESForm_3f2180.h and unmapped/support/TESCondition4a6d90.h, labelled there
 // TESTopicInfo: STANDIN EXE_RTTI; declared again because the merged TESTopicInfo_3f4a40.h beside this file has the conditions as an untyped pointer and does not declare ClearData
 // TESTopic: STANDIN EXE_RTTI; declared again because the merged TESTopic_3ee750.h beside this file, the only one with Function3ee750, is built on another TESForm, and TESTopic_3ee9b0.h, which has the one used here, does not declare the function
 // TESTopicInfo::ClearData: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parentTopic, dataInfo, objConditions, infoIndex, saidOnce, favorLevel, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, timeUntilReset, TESTopicInfo::data, fileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TOPIC_INFO_DATA is declared again with its owner TESTopicInfo
+// IsTemporary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim_shared/forms/TESForm_2e1810.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:590 (IsTemporary; names only, through that header)
 // TESTopicInfo::unk44, TESTopicInfo::unk48: GUESS(low); as in the merged TESTopicInfo_3f4a40.h beside this file
 // TESTopic::Function3ee750: GUESS(low); the merged TESTopic_3ee750.h calls the entries of a topic DialogueEntry, here an info passes itself
 // TESTopicInfo::Function3f3710: GUESS(low); the merged unmapped/support/Obj3f3710.h declares it as a static function without an owner, the callers pass the info
@@ -38,8 +40,9 @@ extern InfoLinkMap g_infoLinks209dfe0;  // rva: 0x209dfe0
 // guess: the info whose responses are loaded; the list of them starts right behind it.
 extern const TESTopicInfo* g_responseInfo31e0a30;  // rva: 0x31e0a30
 
-// noinline: own body at 0x3f4790, compared in the merged unmapped/support/Obj3f4790.cpp; the image calls it out of line from the function here
-template __declspec(noinline) bool BSSimpleList<TESTopicInfo*>::IsEmpty() const;  // callee at 0x3f4790
+// Its own body is compared in the merged unmapped/support/Obj3f4790.cpp; declared only, as in the merged TESTopicInfo_3f31b0.h.
+template <>
+bool BSSimpleList<TESTopicInfo*>::IsEmpty() const;  // callee at 0x3f4790
 
 // Takes the list of an info out of the map; false when there is none.
 bool EraseInfoList(InfoListMap& a_map, const TESTopicInfo* const& a_info);  // callee at 0x3f5740
@@ -97,6 +100,9 @@ class TESTopicInfo : public TESForm
 public:
     static constexpr std::uint32_t kTemporaryBit = 14;  // in formFlags
     static constexpr std::uint16_t kNoIndex = 0xFFFF;   // infoIndex of an info that is not in the array of its topic
+
+    // Whether the info exists only for a while and is not kept with the others.
+    bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
 
     void ClearData() override;  // 05, compared: 0x3f22c0
 

@@ -14,5 +14,5 @@
 #include "BSStaticStringT_2fc9e0.h"
 #include "BSTArray_301750.h"
 
-// The list of project paths that the loading task of the animation graphs fills at 0x5547e0. Instantiated in the matching .cpp.
+// A scratch list of strings with room for 260 characters each. guess: its caller at 0x5547e0 gathers file paths in it. Instantiated in the matching .cpp.
 extern template std::uint32_t BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::Add(const BSStaticStringT<260>&);  // compared: 0x555e40

@@ -10,7 +10,7 @@
 #include <cstdint>
 
 // Called for an entry before it goes away. The callee's body is empty; the merged leaf unit of the same address declares no parameters.
-// noexcept: the merged body (unmapped/leaves/Leaf17eec0) is empty, and the exception data of the compared destructor has no entry for this call.
+// noexcept: the merged body (unmapped/leaves/Leaf17eec0) is empty, so nothing in it can throw.
 void ReleaseValue17eec0(const std::uint32_t* a_key, bool* a_value) noexcept;  // callee at 0x17eec0, declared only
 
 // A hash map from a number to a flag, with room for 256 entries, which it holds itself. The merged

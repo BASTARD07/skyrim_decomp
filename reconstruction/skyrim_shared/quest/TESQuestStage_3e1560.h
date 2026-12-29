@@ -5,7 +5,7 @@
 // BSSimpleList: from bscore/BSSimpleList_3f31b0.h; TESQuest, TESQuestStageItem: from skyrim_shared/quest/TESQuestStageItem_3e1aa0.h; labelled there
 // TESQuestStage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged TESQuest_3daf90.h beside this file has the destructor but no members, and TESQuestStage_3e19b0.h and TESQuestStage_3e1820.h have the list but no destructor
 // TESQuestStage::~TESQuestStage: GUESS(low); a destructor takes its class name, as in the merged TESQuest_3daf90.h, whose function calls it
-// QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, TESQuestStage::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged TESQuestStage_3e19b0.h
+// QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, TESQuestStage::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged TESQuestStage_3e19b0.h, which stops after the flags; here the record fills the 8 bytes before the list
 // QUEST_STAGE_DATA::unk03, QUEST_STAGE_DATA::unk04, TESQuestStage::items, DeleteAllItems, a_list: GUESS(low)
 #pragma once
 

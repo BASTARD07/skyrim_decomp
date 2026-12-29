@@ -2,7 +2,7 @@
 // Code origin: reconstruction from the pinned image listing; the clearing is ClearEach of ScatterTable_1f7340.h, which follows the merged unmapped/support/FreeFunction_66c880.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TaskPointer293de0::~TaskPointer293de0, from TaskPointer::~TaskPointer of the merged bsmain/TES_1a83d0.h (MIT), with the count changed in place; the destructor, through ClearEach, from the merged unmapped/support/FreeFunction_66c880 (CC0-1.0)
-// ScatterTable_293de0, ScatterTableTraits_293de0, Entry_293de0, EntryType, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low) STANDIN; the table at 0xA0 in the large reference data of a world. The merged ScatterTable_293780.h has the insertion for the same table, but its pointer class declares no destructor
+// ScatterTable_293de0, ScatterTableTraits_293de0, Entry_293de0, EntryType, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low) STANDIN; a table of tasks for the large references of a world; where its owner keeps it is not settled here. The merged ScatterTable_293780.h has the insertion for the same table, but its pointer class declares no destructor
 // TaskPointer293de0, task, held, remaining, Function294290, a_entry, a_value: GUESS(low)
 // QueuedPromoteLargeReferencesTask, refCount: from the included bssystem/QueuedPromoteReferencesTask_2939f0.h, labelled there; 0x291560 stores the task that 0x2939f0 constructs in this table
 // BSTScatterTableKernel, ClearEach: from the included ScatterTable_1f7340.h, labelled there
