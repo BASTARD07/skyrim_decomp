@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through BSStringT_10d660.h, sibling game-code names, the public Fallout 4 and New Vegas siblings, named by the origin check only; through MemoryManager.h, community headers and sibling symbol-file names; four merged headers of this project and two sibling bodies named below).
-// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; two of the merged headers named there, BSStringT_10d710.h and BSStringT_3bacf0.h, stand under the licence line below, so the bodies taken from them keep it here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSStringT::Set, ClampLength630bb0 and AllocateBlock630bb0, after the merged BSStringT_10d710.h, with its two bounded copies as calls; BSStringT::operator+= and BSStringT::GetLength, after the merged unmapped/support/Owner1497e0_1497e0.h and Owner1497e0_1497e0.cpp; BSStringT::EndAt, after the merged unmapped/support/BSStringT_3bacf0.h
 // BSStringT, DynamicMemoryManagementPol, Set, Init, GetLength, EndAt, pString, sLen, sMaxLen, apString, aiMaxLen, aiLength: from BSStringT_10d660.h, labelled there
@@ -104,7 +104,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
 }
 
 // Appends a text; the block grows when the result does not fit in it. A null text changes nothing.
-// NOTE: original: a text appended to itself is not copied when neither copy below is used, yet the length grows.
+// BUG: original does not handle a string that is appended to itself when its block has to grow: Set gives the old block back, and the text is
+// still read from there.
 template <class T, int N, template <class, int> class Pol>
 inline BSStringT<T, N, Pol>& BSStringT<T, N, Pol>::operator+=(const T* apString)
 {
