@@ -7,7 +7,7 @@
 #include "FreeFunction_5f78c0.h"
 
 // Process a request under the lock and clear the pending state after unlocking.
-bool Function5f78c0(Context5f78c0* context, unsigned id, void* data)
+bool Function5f78c0(Context5f78c0* context, unsigned int id, void* data)
 {
     bool result;
     {

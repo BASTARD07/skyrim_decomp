@@ -1,13 +1,15 @@
 // 0x3a4f30 BGSRelationship::SaveGame
 // CI hash: 0x3a4f30 ?SaveGame@BGSRelationship@@UEAAXPEAVBGSSaveFormBuffer@@@Z
-// Source exposure: mixed (pinned image analysis and community declarations).
+// Source exposure: mixed (pinned image analysis and community declarations). Also the run-time type information of the image (EXE_RTTI).
 // Code origin: project-authored reconstruction restored from an archived draft.
 // BGSRelationship::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// a_buf: GUESS(low)
 #include "BGSRelationship_3a4f30.h"
 
+// Saves the two persons and the association of a created relationship, and the level when it has changed.
 void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 {
     TESForm::SaveGame(a_buf);

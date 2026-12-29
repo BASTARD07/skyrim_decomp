@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names). Also community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // freeSegmentTiny: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::HeapPT::AllocEngine::freeSegmentTiny
@@ -6,6 +6,7 @@
 // GLock, GLock::Lock, GLock::Unlock, GLock::Locker, GLock::Locker::lock, GLock::cs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Adapted bodies: none
+// engine: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,11 +28,13 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 class GLock {
 public:
     void Lock() { EnterCriticalSection(&cs); }
+    // Leaves the critical section.
     void Unlock() { LeaveCriticalSection(&cs); }
 
     class Locker {
     public:
         explicit Locker(GLock* lockToHold) : lock(lockToHold) { lock->Lock(); }
+        // Releases the lock at the end of the scope.
         ~Locker() { lock->Unlock(); }
 
         GLock* lock;
@@ -51,6 +54,7 @@ static_assert(offsetof(Function1195520Seg, useCount) == 0x20, "useCount sits at 
 static_assert(offsetof(Function1195520Seg, dataSize) == 0x30, "dataSize sits at 0x30");
 
 struct Function1195520Root {
+    // The lock of this object.
     GLock* GetLock() { return &lock; }
 
     std::uint8_t unk00[0x888];
@@ -59,6 +63,7 @@ struct Function1195520Root {
 static_assert(offsetof(Function1195520Root, lock) == 0x888, "lock sits at 0x888");
 
 struct Function1195520Bin {
+    // The number of bytes that are free.
     std::size_t GetTotalFreeSpace(std::size_t shift) const { return freeUnits << shift; }
 
     std::uint8_t unk00[0x620];
@@ -67,6 +72,7 @@ struct Function1195520Bin {
 static_assert(offsetof(Function1195520Bin, freeUnits) == 0x620, "freeUnits sits at 0x620");
 
 struct Function1195520Allocator {
+    // The number of bytes that are free.
     std::size_t GetTotalFreeSpace() const { return bin.GetTotalFreeSpace(alignShift); }
 
     std::size_t        alignShift;
@@ -75,9 +81,10 @@ struct Function1195520Allocator {
 static_assert(offsetof(Function1195520Allocator, bin) == 0x8, "bin sits at 0x8");
 
 struct Function1195520Engine {
-    // Returns a segment to the system.
+    // Gives a segment back to the system.
     void FreeSegment(Function1195520Seg* seg);  // external
 
+    // The number of bytes that are in use.
     std::size_t GetUsedSpace() const { return footprint - allocator.GetTotalFreeSpace() - overhead; }
 
     std::uint8_t             unk00[0x28];

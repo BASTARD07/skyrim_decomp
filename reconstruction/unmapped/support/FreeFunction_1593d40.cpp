@@ -7,7 +7,7 @@
 #include "FreeFunction_1593d40.h"
 
 // Select a label for each supported kind and use a fallback for unknown values.
-const char* Function1593d40(unsigned kind)
+const char* Function1593d40(unsigned int kind)
 {
     switch (kind) {
     case 0: return g_label0_1593d40;

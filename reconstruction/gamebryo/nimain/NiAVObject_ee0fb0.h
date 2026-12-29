@@ -1,10 +1,12 @@
-// Source exposure: mixed (pinned-image observations; community declarations).
+// Source exposure: mixed (pinned-image observations; community declarations). Also CrashLogger PDB names.
 // Code origin: original; compact declarations using labelled names and observed offsets
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiAVObject::SavePreviousWorldTransformRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, NiPoint3, NiMatrix3, NiTransform, world, previousWorld, children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsNode, data, freeIdx: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk00, Unk01, Unk02, unknown08, unknownE4, flags02, unknown10A, unknown110, capacity, size, growSize: STANDIN GUESS(low); partial declarations at observed offsets
+// entry, rotate, translate, scale, ChildArray, other: GUESS(low)
+// i: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>

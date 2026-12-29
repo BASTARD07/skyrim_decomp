@@ -4,6 +4,7 @@
 // 0x940f50 Function940f50
 // CI hash: 0x940f50 ?Function940f50@@YA_NPEBURecord940f50@@@Z
 // Adapted bodies: none.
+// accepted: GUESS(low)
 #include "FreeFunction_940f50.h"
 
 // Check whether the record belongs to one of the accepted kinds.

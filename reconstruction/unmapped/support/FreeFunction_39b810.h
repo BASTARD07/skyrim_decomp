@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing). Also the declarations of unmapped/support/FreeFunction_4a6710.h, labelled there.
 // Code origin: original reconstruction from the pinned image listing.
 // Function39b810, Context_39b810, state, unk00, unk10, source, Request_39b810, target, result, enabled, Dispatch_39b810, context, request: GUESS(low)
 // Result_4a6710, Form_4a6710, Function4a6710: from the included header, labelled there

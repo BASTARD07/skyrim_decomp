@@ -5,6 +5,7 @@
 // 0x421cc0 Function421cc0
 // CI hash: 0x421cc0 ?Function421cc0@@YAMHH_N@Z
 // Adapted bodies: none
+// kHealthActorValue, a_difficulty, a_actorValue, a_byPC: GUESS(low)
 #include "FreeFunction_421cc0.h"
 
 namespace

@@ -5,7 +5,8 @@
 // NiPoint2, RefCountBase, CameraActor, CameraActorPtr, PlayerCameraBase, ScaleLookDelta: GUESS(low)
 // g_freeRotationSpeed, g_frameDeltaTime, g_zoomPitchScaleB: GUESS(low)
 // GetCameraActor, GetRotationX, DeleteThis, Slot00, refCount, refBase, camera, pitchZoomOffset, freeRotation, freeRotationEnabled: GUESS(low)
-// unk00, unk08, unk18, unk8C, unkDD: GUESS(low)
+// unk00, unk08, unk18, unk8C, unkDD, ptr, a_speed, a_point, a_rhs, a_out, a_input, result: GUESS(low)
+// base, remaining: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@ struct NiPoint2
 };
 static_assert(sizeof(NiPoint2) == 0x08, "NiPoint2 size");
 
+// Scales a look movement by the given speed.
 inline NiPoint2 ScaleLookDelta(float a_speed, NiPoint2 a_point)
 {
     NiPoint2 result;
@@ -63,6 +65,7 @@ class CameraActorPtr
 public:
     CameraActorPtr() : ptr(nullptr) {}
 
+    // Gives the reference to the actor back.
     ~CameraActorPtr()
     {
         if (ptr != nullptr) {

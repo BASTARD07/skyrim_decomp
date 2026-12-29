@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; sibling sources; sibling-build symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing; community headers). Also the declarations of bsshader/ImageSpaceEffectRefraction_15655b0.h, labelled there.
 // Code origin: written from the pinned image listing; the classes come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none.
 // 0x1550d20 ImageSpaceEffectDepthOfField::Setup
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x1550d20 ?Setup@ImageSpaceEffectDepthOfField@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z
+// a_manager, param, shader: GUESS(low)
 #include "ImageSpaceEffectDepthOfField_1550d20.h"
 
 // Sets up the five passes of the depth of field effect. The first pass halves the picture, the second blurs it,

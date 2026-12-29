@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing). Also community declarations. Also CrashLogger PDB names.
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0xe70130 ReleaseLineMeshEntry
 // CI hash: 0xe70130 ?ReleaseLineMeshEntry@@YAXPEAUFunctione70130Cache@@PEAUFunctione70130Entry@@@Z

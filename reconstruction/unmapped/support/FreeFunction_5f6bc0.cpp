@@ -7,7 +7,7 @@
 #include "FreeFunction_5f6bc0.h"
 
 // Process the input under the state lock and clear the pending count after unlocking.
-bool Function5f6bc0(Owner_5f6bc0* owner, unsigned id, void* input)
+bool Function5f6bc0(Owner_5f6bc0* owner, unsigned int id, void* input)
 {
     auto& state = owner->state;
     bool result;

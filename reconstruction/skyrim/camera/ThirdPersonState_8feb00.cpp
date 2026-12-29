@@ -5,6 +5,7 @@
 // 0x8feb00 ThirdPersonState::HandleLookInput
 // CI hash: 0x8feb00 ?HandleLookInput@ThirdPersonState@@UEAAXAEBUNiPoint2@@@Z
 // Adapted bodies: none
+// a_input, actor, pitchDelta, actorPitch, maxPitch, minPitch: GUESS(low)
 #include "ThirdPersonState_8feb00.h"
 
 // Applies look input to third-person free rotation and updates the pitch-based zoom offset.

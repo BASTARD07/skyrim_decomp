@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names). Also community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ReleaseLineMeshEntry: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::Render::Text::ReleaseLineMeshEntry
@@ -6,6 +6,7 @@
 // GLock, GLock::Lock, GLock::Unlock, GLock::Locker, GLock::Locker::lock, GLock::cs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Adapted bodies: none
+// cache, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,11 +28,13 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 class GLock {
 public:
     void Lock() { EnterCriticalSection(&cs); }
+    // Leaves the critical section.
     void Unlock() { LeaveCriticalSection(&cs); }
 
     class Locker {
     public:
         explicit Locker(GLock* lockToHold) : lock(lockToHold) { lock->Lock(); }
+        // Releases the lock at the end of the scope.
         ~Locker() { lock->Unlock(); }
 
         GLock* lock;

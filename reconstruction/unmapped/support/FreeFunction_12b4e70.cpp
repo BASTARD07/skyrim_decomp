@@ -4,6 +4,7 @@
 // 0x12b4e70 Function12b4e70
 // CI hash: 0x12b4e70 ?Function12b4e70@@YAHXZ
 // Adapted bodies: none.
+// index: GUESS(low)
 #include "FreeFunction_12b4e70.h"
 
 // Translate known kinds to indices, using seven for unknown kinds.

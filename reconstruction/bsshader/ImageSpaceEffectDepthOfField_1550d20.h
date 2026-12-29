@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; sibling sources and sibling-build symbol names through the included headers).
+// Source exposure: mixed (the pinned image listing; community headers). Also the declarations of bsshader/ImageSpaceEffectRefraction_15655b0.h, labelled there.
 // Code origin: written from the pinned image listing; the classes come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceEffect, ImageSpaceShaderParam, ImageSpaceManager, BSImagespaceShader, operator new: from the included headers, labelled there
 // ImageSpaceEffectDepthOfField, kBlur7, kDepthOfFieldShader, kDepthOfFieldFogged, kDepthOfFieldMaskedFogged, kHDRDownSample4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kDepthOfFieldPassCount, kPass1, kPass2, kPass3, kPass4, kTexture3, kTexture4, kTexture5, kTexture6, kDepthOfFieldConstant, kFlagSet, Function1554480, Function1554550, g_dofParams20d7410, a_pass, a_first0, a_first1, a_first2, a_first3, a_first4, a_second0, a_second1, a_second2, a_second3, a_second4: GUESS(low)
+// kDepthOfFieldPassCount, kPass1, kPass2, kPass3, kPass4, kTexture3, kTexture4, kTexture5, kTexture6, kDepthOfFieldConstant, kFlagSet, Function1554480, Function1554550, g_dofParams20d7410, a_pass, a_first0, a_first1, a_first2, a_first3, a_first4, a_second0, a_second1, a_second2, a_second3, a_second4, a_manager, a_param: GUESS(low)
+// GetAt, GetPixelConstantCount, GetVertexConstantCount, ResizeConstantGroup, SetAt, effects, kFirstPass, kInputTexture, kNoFlags, kOutputTexture, kSecondTexture: from bsshader/ImageSpaceEffectRefraction_15655b0.h, labelled there
 #pragma once
 
 #include <cstdint>

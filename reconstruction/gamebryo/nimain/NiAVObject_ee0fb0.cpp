@@ -1,11 +1,13 @@
-// Source exposure: mixed (pinned-image observations; community declarations).
+// Source exposure: mixed (pinned-image observations; community declarations). Also CrashLogger PDB names.
 // Code origin: original; handwritten reconstruction from target observations
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xee0fb0 NiAVObject::SavePreviousWorldTransformRecursive
 // CI hash: 0xee0fb0 ?SavePreviousWorldTransformRecursive@NiAVObject@@QEAAXXZ
 // Adapted bodies: none
+// node, count, child: GUESS(low)
 #include "NiAVObject_ee0fb0.h"
 
+// Keeps the world transform of this object and of all its children as the previous one.
 void NiAVObject::SavePreviousWorldTransformRecursive()
 {
     flags02 |= 0x40;

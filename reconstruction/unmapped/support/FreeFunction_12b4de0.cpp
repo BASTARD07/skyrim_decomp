@@ -4,6 +4,7 @@
 // 0x12b4de0 Function12b4de0
 // CI hash: 0x12b4de0 ?Function12b4de0@@YA_N_J@Z
 // Adapted bodies: none.
+// current: GUESS(low)
 #include "FreeFunction_12b4de0.h"
 
 // Accept exact values and the interchangeable pairs of codes.

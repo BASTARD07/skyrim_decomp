@@ -7,7 +7,7 @@
 #include "FreeFunction_157a6e0.h"
 
 // Map recognized codes to their numeric categories and return zero for other codes.
-unsigned Function157a6e0(unsigned code)
+unsigned Function157a6e0(unsigned int code)
 {
     unsigned result = 0;
     switch (code) {
