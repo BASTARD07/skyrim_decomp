@@ -56,6 +56,8 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
             const char* text = nullptr;
             if (end) {
                 *end = 0;
+                // BUG: original asks whether the two signs stand behind the end of the tag only after it has cut the text there, so that the
+                // answer is always no.
                 char* modifier = FindBefore5bdd80(start, kModifierSign, end);
                 char* value = FindBefore5bdd80(start, kValueSign, end);
                 if (modifier) {

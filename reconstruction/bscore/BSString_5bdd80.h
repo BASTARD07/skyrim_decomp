@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the licence line is for the community name c_str and for MemoryManager.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, ClampLength5bdd80 and AllocateBlock5bdd80, after the merged BSStringT_10d710.h, with its two bounded copies as calls; BSString::operator+= and BSString::GetLength, after the merged unmapped/support/Owner1497e0_1497e0.h and Owner1497e0_1497e0.cpp; BSString::EndAt, after the merged unmapped/support/BSStringT_3bacf0.h; BSString::c_str, after the merged BSString_10d710.h
-// BSString, Set, SetAt, EndAt, GetLength, c_str, GetBuffer, text, length, capacity, a_text, a_maxLength, a_length, a_index, a_char: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
+// BSString, Set, SetAt, EndAt, GetLength, c_str, TextOr, GetBuffer, a_other, text, length, capacity, a_text, a_maxLength, a_length, a_index, a_char: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
 // MemoryManager, Instance, Allocate, BufferRelease_5865d0, Function10c1d0, Function10c240: from MemoryManager.h, unmapped/support/FreeFunction_5865d0.h, unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_8_f4.cpp:57 resembles BSString::c_str (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Smaller5bdd80, ClampLength5bdd80, AllocateBlock5bdd80, a_first, a_second, a_size, a_block, count, limit, size, old, release, total: GUESS(low)
@@ -38,22 +38,24 @@ inline std::uint32_t AllocateBlock5bdd80(std::uint32_t a_size, T*& a_block)
     return a_block ? a_size : 0;
 }
 
-// The text, or an empty one for a string without a block.
+// The text, or a_other for a string without a block.
+template <class T>
+inline T* BSString::TextOr(T* a_other) const
+{
+    return text ? text : a_other;
+}
+
+// The text for reading, an empty one for a string without a block.
 inline const char* BSString::c_str() const
 {
     // literal: OBSERVED; empty string
-    return text ? text : "";
+    return TextOr<const char>("");
 }
 
-// The block of characters, for writing; null for a string without one.
-// NOTE: original looks at the block first, although a string without one gives null either way. guess: a check stood here that the release
-// build leaves out.
+// The block for writing, null for a string without one.
 inline char* BSString::GetBuffer()
 {
-    if (!text) {
-        return nullptr;
-    }
-    return text;
+    return TextOr<char>(nullptr);
 }
 
 // Gives the number of characters; the stored 0xFFFF means that the text has to be counted.
