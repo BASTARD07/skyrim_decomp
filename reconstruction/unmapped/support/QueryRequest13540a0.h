@@ -1,14 +1,14 @@
 // Source exposure: mixed (pinned image listing and project headers with their own source labels).
-// Code origin: revised Little7om's QueryRequest13540a0.h at 3d162a39eb (#4634, CC0-1.0) using WebRequest_1353b50.h.
+// Code origin: revised Little7om's QueryRequest13540a0.h (#4634, 3d162a39eb, CC0-1.0) using WebRequest_1353b50.h and the typed requests in our #6646 (3577da14e4).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: MakeQueryPath13540a0 and MakeQueryPath1356220 from Little7om (#4634, 3d162a39eb, CC0-1.0).
 // pathPart, queryFlag, queryText, includeLanguage: GUESS(low); inferred from the query and the optional language header
 // a_session, Session, kServiceMods, kMethodGet, SetDefaultHeaders, SetSession, SetLanguageHeader: GUESS(low); declared and labelled in WebRequest_1353b50.h
-// QueryRequest13540a0, QueryRequest1356220, QueryRequest1357780, a_source, a_input, a_callback: GUESS(low) STANDIN; each constructor stores a table of its own
-// Input13540a0, Input1356220, unk00, unk08, unk10, OptionalFlag13540a0, flag, hasFlag: GUESS(low) STANDIN; the input of a request, as far as the constructors read it
+// QueryRequest13540a0, QueryRequest1356220, QueryRequest1357780, a_input, a_callback: GUESS(low) STANDIN; each constructor stores a table of its own
+// Input13540a0, Input1356220, OptionalFlag13540a0, flag, hasFlag: GUESS(low) STANDIN; the input of a request, as far as the constructors read it
 // MakeQueryPath13540a0, MakeQueryPath1356220, a_start, path, Function128eed0, a_text: GUESS(low); the merged Obj128eed0 knows 0x128eed0 only with a type of its own
 // g_path1af3d78, g_path1af4490, g_path1af4988, g_name1aed590, g_string1836cb8, g_string1836cb0: GUESS(low); texts of the image, declared only
-// UrlPath13e5980, AddPart, AddParameter, g_name1af40f8, PrepareRequest13d4000, SetSource13d48b0, SetHeader13d40c0, Holder1305930, kMethod10, kPriority0, WebRequest, RequestCallback, Reply1353b50, Reply1356040, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
+// UrlPath13e5980, AddPart, AddParameter, g_name1af40f8, WebRequest, RequestCallback, Reply1353b50, Reply1356040, Reply1357580: GUESS(low) STANDIN; declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -51,11 +51,12 @@ static_assert(offsetof(Input13540a0, includeLanguage) == 0x18, "Input13540a0::in
 // What the request without a flag sends.
 struct Input1356220
 {
-    const char* unk00;  // 00; the last part of the path
-    const char* unk08;  // 08; a parameter of the query
-    bool        unk10;  // 10; whether to set the header of SetHeader13d40c0
+    const char* pathPart;         // 00
+    const char* queryText;        // 08
+    bool        includeLanguage;  // 10
 };
-static_assert(offsetof(Input1356220, unk10) == 0x10, "Input1356220::unk10 offset");
+static_assert(offsetof(Input1356220, queryText) == 0x08, "Input1356220::queryText offset");
+static_assert(offsetof(Input1356220, includeLanguage) == 0x10, "Input1356220::includeLanguage offset");
 
 // Returns the path of a request with a flag: the parameters that are missing or empty are left out.
 inline UrlPath13e5980 MakeQueryPath13540a0(const char* a_start, const Input13540a0& a_input)
@@ -75,9 +76,9 @@ inline UrlPath13e5980 MakeQueryPath13540a0(const char* a_start, const Input13540
 inline UrlPath13e5980 MakeQueryPath1356220(const char* a_start, const Input1356220& a_input)
 {
     UrlPath13e5980 path(a_start);
-    path.AddPart(a_input.unk00);
-    if (!Function128eed0(a_input.unk08)) {
-        path.AddParameter(g_name1aed590, a_input.unk08);
+    path.AddPart(a_input.pathPart);
+    if (!Function128eed0(a_input.queryText)) {
+        path.AddParameter(g_name1aed590, a_input.queryText);
     }
     return path;
 }
@@ -96,15 +97,15 @@ public:
 };
 static_assert(sizeof(QueryRequest13540a0) == 0x23040, "QueryRequest13540a0 size");
 
-// Compiled in bssystem/WebRequest_1353b50.cpp.
-extern template WebRequest<Reply1356040>::WebRequest(std::uint32_t, void*, std::uint32_t, RequestCallback<Reply1356040>&&, bool, bool);  // callee at 0x1356040
+template <>
+WebRequest<Reply1356040>::WebRequest(std::uint32_t, const char*, std::uint32_t, RequestCallback<Reply1356040>&&, bool, bool);  // callee at 0x1356040
 
 // A web request that carries everything in its path.
 class QueryRequest1356220 : public WebRequest<Reply1356040>
 {
 public:
     // Builds the path from a_input and sets the headers.
-    QueryRequest1356220(std::shared_ptr<Holder1305930> a_source, const Input1356220& a_input,
+    QueryRequest1356220(std::shared_ptr<Session> a_session, const Input1356220& a_input,
         RequestCallback<Reply1356040>&& a_callback);  // compared: 0x1356220
     ~QueryRequest1356220() override;
 };
