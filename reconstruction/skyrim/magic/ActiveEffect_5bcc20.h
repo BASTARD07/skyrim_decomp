@@ -2,14 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none here; AutoMemContext is that of the merged bscore/AutoMemContext.h, credited there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_2_o2.cpp:39 resembles EffectSetting::HasFlag (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // ActiveEffect::GetDescription, ActiveEffectReplaceTagsFunc, ReplaceTagsWithText, EffectSetting::QMagicItemDescription: SYMBOLS(tesv-2013-map); the map gives GetDescription a string and two texts
 // ActiveEffect, ActiveEffect::effect, ActiveEffect::duration, ActiveEffect::GetMagnitude, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: STANDIN SYMBOLS(tesv-2013-map)
 // BSString::Set: SYMBOLS(tesv-2013-map)
 // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in BSStringT, of which BSString is an alias there
 // BSString::GetLength, BSString::EndAt: GUESS(low); named as in the merged unmapped/support/BSStringT_3bacf0.h
-// BSString::Format: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSString::Assign, EffectSetting::HasFlag, a_format, a_bit: GUESS(low)
+// BSString::Format: GUESS(low); named as in the merged bsscript/Actor_a00040.h
+// BSString::Assign, a_format, a_bit: GUESS(low)
+// EffectSetting::HasFlag: GUESS(low); written like ActorValueInfo::Is in the merged skyrim_shared/actors/ActorValueList_4453e0.h
 // BSString::operator+=, BSString::SetAt, BSString::GetBuffer, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
 // BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, Effect::unk00, EffectSetting::unk000, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
 #pragma once
