@@ -21,7 +21,7 @@ using String57c860 = BSStringT<char, -1, DynamicMemoryManagementPol>;
 // What the login menu keeps between its functions.
 extern GFxValue       g_value3204d20;  // data at 0x3204d20; the script object of the login dialog
 extern GFxValue       g_value3204d38;  // data at 0x3204d38
-extern BSTArray<char> g_array3204db8;  // data at 0x3204db8; guess: a text, as the content menu keeps one at the same place
+extern BSTArray<char> g_array3204db8;  // data at 0x3204db8; guess: characters, like the array that 0x572ee0 in skyrim/interface/ContentMenu_572ee0.cpp clears at the same point
 extern bool           g_flag3204d08;   // data at 0x3204d08
 extern bool           g_flag3204d09;   // data at 0x3204d09
 extern bool           g_flag3204d0a;   // data at 0x3204d0a; set by 0x57c650
