@@ -14,6 +14,14 @@ inline void ReadName1245ba0(BSPathingStreamRead& a_stream, BSFixedStringCI& a_na
     a_name = BSFixedStringCI(text);
 }
 
+// Reads the number of a state.
+inline void ReadState1245ba0(BSPathingStreamRead& a_stream, std::uint32_t& a_state)
+{
+    std::uint32_t stateValue;
+    a_stream.ReadUInt32(stateValue);
+    a_state = stateValue;
+}
+
 // Loads the state from a stream: whether there is idle data, then the name of its animation, then the number of the state. Of the idle data
 // only the name is read; the rest keeps its first values. The lookup is for the states that refer to other objects.
 void PathFollowerStatePlayIdle_1245ba0::Read1245ba0(BSPathingStreamRead& a_stream, PathFollowerTargetLookup&)
@@ -24,9 +32,5 @@ void PathFollowerStatePlayIdle_1245ba0::Read1245ba0(BSPathingStreamRead& a_strea
         spIdleData = new PathIdleData;
         ReadName1245ba0(a_stream, spIdleData->IdleData.DynamicAnimationFilename);
     }
-    {
-        std::uint32_t stateValue;
-        a_stream.ReadUInt32(stateValue);
-        eState = stateValue;
-    }
+    ReadState1245ba0(a_stream, eState);
 }

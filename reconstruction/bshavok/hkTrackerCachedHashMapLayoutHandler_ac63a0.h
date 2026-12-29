@@ -5,7 +5,7 @@
 // hkTrackerTypeLayout: EXE_RTTI STANDIN; declared again because the merged hkTrackerTypeLayout.h has one 16-bit member at 0x3C, of which this function sets the second byte alone
 // hkTrackerLayoutHandler: EXE_RTTI STANDIN; as in the merged hkTrackerTypeLayout.h, which cannot be included because of hkTrackerTypeLayout
 // hkTrackerLayoutCalculator, hkTrackerTypeTreeCache: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views as in the merged hkTrackerTypeLayout.h, with the functions that are called here
-// getLayout, TYPE_CLASS: GUESS(low); as in the merged hkTrackerTypeLayout.h, which credits momusdigital/f4_decomp@ac7151ed for them
+// getLayout, TYPE_CLASS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged hkTrackerTypeLayout.h
 // hkReferencedObject_ac63a0: STANDIN GUESS(low); hkReferencedObject with the inline constructor and the release that the shared header leaves out
 // hkTrackerMember, hkTrackerArray, hkMemoryRouter, allocator58, ExpandOne, AddMember, CreateLayout, TlsGetValue, g_hkMemoryRouterTlsSlot, g_havokHeap20bce08, ParseTypeab9aa0: GUESS(low) STANDIN; as in the merged hkTrackerTypeLayout.h
 // intern: GUESS(low); as in the merged hkTrackerTypeTreeCache_abe3e0.h

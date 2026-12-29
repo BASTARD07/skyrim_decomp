@@ -43,6 +43,7 @@ public:
 private:
     // Translates a number between the graph's own numbers and the shared ones. The flag tells which of the two the senders use; a reader
     // uses the other one. A negative number stays as it is.
+    // NOTE: the second step is the one of hkbSymbolIdMap::ToLocal, written out with the test the other way round; through ToLocal the function does not match.
     std::int32_t Translate(std::int32_t a_id, bool a_forReader) const
     {
         if (!symbolIdMap) {

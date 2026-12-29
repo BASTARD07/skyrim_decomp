@@ -11,7 +11,7 @@
 AsyncOperationProxy Function13d9b80(const char* a_text, const PayloadCallback& a_callback)
 {
     if (!IsReady_12fce70()) {
-        return Fail_13d83f0(0x1000000000006, a_callback.Clone());
+        return Fail_13d83f0(ServiceResultCodes::kNotReady, a_callback.Clone());
     }
 
     return GetContext_12fc5f0()->client->Submit(MakeRequest<Request13d9b80>(InlineText<char, 0x50>(a_text), a_callback.Clone(), &DeleteRequest_13d7f70));

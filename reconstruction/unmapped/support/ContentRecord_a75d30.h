@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing, except the two string comparisons, which follow the merged bscore/BSTArray_12b8aa0.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ContentRecord_a75d30, ContentVersion_a75d30: GUESS(low) STANDIN; the record has the layout of the merged Record_a75bc0 in unmapped/support/FreeFunction_a75bc0.h, declared again because that one has no destructors and leaves the number and the text at 78 apart
-// BSPlatform::BSContentId: EXE_RTTI STANDIN; from the type of a std::function in the image. guess: that this record holds that class. Declared again because the merged unmapped/support/BSContentId.h has no assignment and a string class that cannot be compared
+// BSPlatform::BSContentId: EXE_RTTI STANDIN; from the type of a std::function in the image. guess: that this record holds that class. Declared again because the merged unmapped/support/BSContentId.h has no assignment and a string class that cannot be compared. Its copy constructor is the one the compiler makes, where that header declares one as the function at 0x584b00
 // GetId, GetVersion, SetId, IsSame, IsDifferent, Matches, id, version, number, text, mine: GUESS(low)
 // unk00, unk04, unk08, unk10, unk18, unk20, unk30, unk70, unk90, unk98, unkA8, unkA9, unkAA, unkAB, unkAC: GUESS(low)
 // operator==, a_string, a_text, a_left, a_right, a_other, a_id: GUESS(low)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image, some only in included headers; CrashLogger PDB names, only in included headers; the pinned image listing and its exception data).
-// Code origin: written from the pinned image listing over the merged Connection146b780.h and the callback classes of FreeFunction_138d6f0.h; the reply follows NamedReply141c920 of the merged InlineReplyText_130c2d0.h (this project, CC0-1.0).
+// Code origin: written from the pinned image listing over the merged Connection146b780.h and the callback classes of MovedCallback138d6f0.h; the reply follows NamedReply141c920 of the merged InlineReplyText_130c2d0.h (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file
 // Channel141faa0, Function1418970, Send141faa0, connection: GUESS(low) STANDIN; Obj1418970 of the merged Obj1418970.h, declared again because it returns a plain value and takes untyped pointers
@@ -15,8 +15,8 @@
 #include <cstdint>
 
 #include "Connection146b780.h"
-#include "FreeFunction_138d6f0.h"
 #include "InlineReplyText_145df90.h"
+#include "MovedCallback138d6f0.h"
 #include "UniquePtr.h"
 
 // A response with three unknown values and a short text.

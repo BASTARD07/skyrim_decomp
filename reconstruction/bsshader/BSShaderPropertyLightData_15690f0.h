@@ -4,7 +4,7 @@
 // BSLight, lights: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSShaderPropertyLightData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged bsshader/BSShaderPropertyLightData_1569260.h holds the lights in a storage of its own without the insert and append steps, and does not declare AddLight
 // AddLight, lightListFence, activeLightMask, lightListChanged: CRASHLOGGER_PDB(59818@2026.10.24)
-// LightArray15690f0, FindLight, AddLast, Insert, RemoveItems, a_index, a_light, a_count, index, found, i, moved, unk21: GUESS(low) STANDIN
+// LightArray15690f0, FindLight, AddLast, Insert, RemoveItems, a_index, a_light, a_count, index, moved, unk21: GUESS(low) STANDIN
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: declared and labelled in the included header
 // Adapted bodies: none.
 #pragma once
@@ -21,14 +21,7 @@ class LightArray15690f0 : public BSTArray<BSLight*, BSTArrayHeapAllocator>
 {
 public:
     // The index of the first entry that is a_light, or kNoIndex.
-    std::uint32_t FindLight(BSLight* a_light) const
-    {
-        std::uint32_t found = kNoIndex;
-        for (std::uint32_t i = 0; i < QSize() && found == kNoIndex; ++i) {
-            found = QItems()[i] != a_light ? kNoIndex : i;
-        }
-        return found;
-    }
+    std::uint32_t FindLight(BSLight* a_light) const { return Find(a_light); }
 
     // Appends a light; nothing is stored without memory.
     void AddLast(BSLight* a_light)

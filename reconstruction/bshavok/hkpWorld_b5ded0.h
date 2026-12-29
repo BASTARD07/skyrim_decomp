@@ -126,6 +126,7 @@ public:
         localMemory = this->_data;
     }
 
+    // NOTE: the merged headers do these steps in the destructor of hkLocalArray. This compiler calls such a destructor here, where the image has the steps in place.
     // Gives the block back; an array that never outgrew it is emptied first. To be called when the array is no longer needed.
     void ReturnBlock()
     {

@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations, sibling sources and a sibling symbol map, only in the included headers).
 // Code origin: the loop and the reading of the texts are written from the pinned image listing; the record and its insertion are adapted from the merged unmapped/support/NameHandler12cdbe0.h, the insertion through the included FreeFunction_12cdfa0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: LicenseRef-Author-Permission
 // Adapted bodies: the constructor of CategoryRecord_12ce780, from NamedRecord12cdbe0 in unmapped/support/NameHandler12cdbe0.h; InsertByName is adapted in the included header
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x12ce780 ReadCategories_12ce780

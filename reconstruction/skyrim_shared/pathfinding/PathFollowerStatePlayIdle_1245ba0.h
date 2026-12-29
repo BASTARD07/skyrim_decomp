@@ -3,22 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathFollowerStatePlayIdle (in the suffixed name), IPathFollowerState, BSPathingStreamRead, BSFixedStringCI: EXE_RTTI STANDIN; partial views
 // spIdleData, eState: SYMBOLS(fo4-pdb); as in PathFollowerStatePlayIdle_1245730.h
-// PathIdleData, IdleResultMovementData, MovementCorrection: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0d60.h; declared again because that header has the constructors of the first two out of line, the string as a plain BSFixedString and the points as loose numbers
-// _refCount: GUESS(low); named as in the merged bscore/BSIntrusiveRefCounted.h; a member here, since the merged BSIntrusiveRefCounted has no constructor and the image clears the count before the next member is built
-// Correction, IdleData, DynamicAnimationFilename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
+// PathIdleData, IdleResultMovementData, MovementCorrection: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0d60.h; declared again because that header has the constructors of the first two out of line, the string as a plain BSFixedString and the points as loose numbers; the correction has the members of that header
+// eCorrectionType, Correction, IdleData, DynamicAnimationFilename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195 uses these names; taken over through that merged header
 // PathFollowerTargetLookup, a_lookup: GUESS(low) STANDIN; only declared, the name is that of the merged PathFollowerStateFollowPathToParameter_1246150.h, whose class uses this argument in the same slot
 // PathIdleDataPtr_1245ba0, PathIdleDataPtr_1245ba0::operator=: GUESS(low) STANDIN; the merged BSTSmartPointer declares this assignment without saying that it cannot throw
-// NoName1245ba0, name, Read1245ba0, ReadName1245ba0, a_name, ReadString, ReadUInt32, ReadBool, a_stream, a_size, a_rhs, a_text, a_value, present, text, stateValue: GUESS(low)
+// NoName1245ba0, name, Read1245ba0, ReadName1245ba0, ReadState1245ba0, a_state, parameters, times, a_name, ReadString, ReadUInt32, ReadBool, a_stream, a_size, a_rhs, a_text, a_value, present, text, stateValue: GUESS(low)
 // unk00, unk0C, unk18, unk24, unk30, unk3C, unk48, unk4C, unk50, unk60, unk8C, Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low); members and virtual slots whose names are unknown
-// BSFixedString: from bscore/BSFixedString.h; BSTSmartPointer: from bscore/BSTSmartPointer_194880.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h; labelled there
+// BSFixedString: from bscore/BSFixedString.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
-#include "../../bscore/BSTSmartPointer_194880.h"
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
@@ -74,7 +73,9 @@ struct MovementCorrection
     MovementCorrection();   // callee at 0x1218830
     ~MovementCorrection();  // callee at 0x1218890
 
-    std::uint32_t unk00[0x22];  // 00
+    std::uint32_t eCorrectionType;   // 00
+    float         parameters[0x1E];  // 04
+    float         times[3];          // 7C
 };
 static_assert(sizeof(MovementCorrection) == 0x88, "MovementCorrection size");
 
@@ -108,14 +109,10 @@ static_assert(offsetof(IdleResultMovementData, DynamicAnimationFilename) == 0x58
 static_assert(sizeof(IdleResultMovementData) == 0x68, "IdleResultMovementData size");
 
 // An idle that was picked for a path. Its owners share it by count.
-struct PathIdleData
+struct PathIdleData : public BSIntrusiveRefCounted  // 00
 {
-    // Starts without owners.
-    PathIdleData() : _refCount(0) {}
-
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    std::uint32_t          _refCount;   // 00
     MovementCorrection     Correction;  // 04
     std::uint32_t          unk8C;       // 8C
     IdleResultMovementData IdleData;    // 90
@@ -128,7 +125,7 @@ static_assert(sizeof(PathIdleData) == 0xF8, "PathIdleData size");
 struct PathIdleDataPtr_1245ba0 : public BSTSmartPointer<PathIdleData>
 {
     // Takes the new object before it drops the old one.
-    // noexcept: the merged body of 0x11d28e0 (unmapped/support/FreeFunction_11d28e0) only counts, runs two destructors and frees the block, so it cannot throw. The spelling of the specification is a guess.
+    // noexcept: the target's exception data still has the state of the new object's memory at this call, although the construction has ended; only a call that cannot throw leaves it so.
     PathIdleDataPtr_1245ba0& operator=(PathIdleData* a_rhs) noexcept;  // callee at 0x11d28e0
 };
 

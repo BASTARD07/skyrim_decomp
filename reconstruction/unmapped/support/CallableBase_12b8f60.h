@@ -96,6 +96,7 @@ struct ListContentHandler_12b8f60
         if (a_params.result == 0) {
             if (const bnet::Mods::ListContentResponse* const page = a_params.response.Get()) {
                 const std::size_t count = static_cast<std::size_t>(page->items.end - page->items.begin);
+                // NOTE: original tests for an empty list first, although the loop would not run for one.
                 if (count != 0) {
                     // The contents are walked as a range of a pointer and a count.
                     for (const Content_135e680 *entry = page->items.begin, *last = entry + count; entry != last; ++entry) {

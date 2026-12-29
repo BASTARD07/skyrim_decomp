@@ -21,7 +21,7 @@ inline void StartReader(JsonReader* a_reader, void* a_json, JsonErrorState* a_st
     a_reader->errBuf = a_message;
 }
 
-// Clears the error, gets the reader of the times ready for the caller, and reads the fields before the language. Stops at the first that cannot be read.
+// Clears the error, gets the reader of the times ready for the caller, and reads the fields before the language, each with a test of its own.
 inline bool ReadFirstFields(void* a_json, ReleaseNote_1350ed0* a_value, JsonErrorState* a_state, JsonErrorText* a_message, JsonReader* a_times)
 {
     JsonReader bools;
@@ -30,13 +30,22 @@ inline bool ReadFirstFields(void* a_json, ReleaseNote_1350ed0* a_value, JsonErro
     StartReader(&texts, a_json, a_state, a_message);
     StartReader(a_times, a_json, a_state, a_message);
     a_state->code = 0;
-    return JsonFieldExtractors1::Wrap13ee540(&texts, Text_1af2d48, &a_value->unk000, false, false) &&
-           JsonFieldExtractors1::Wrap13edc60(&texts, Text_1af35d8, &a_value->unk048, false, false) &&
-           JsonFieldExtractors1::Wrap13ee360(&texts, Text_1af35c8, &a_value->unk168, false, false) &&
-           ReadBool_1447b10(&bools, Text_1b0f758, &a_value->unk1A8, false, false);
+    if (!JsonFieldExtractors1::Wrap13ee540(&texts, Text_1af2d48, &a_value->unk000, false, false)) {
+        return false;
+    }
+    if (!JsonFieldExtractors1::Wrap13edc60(&texts, Text_1af35d8, &a_value->unk048, false, false)) {
+        return false;
+    }
+    if (!JsonFieldExtractors1::Wrap13ee360(&texts, Text_1af35c8, &a_value->unk168, false, false)) {
+        return false;
+    }
+    if (!ReadBool_1447b10(&bools, Text_1b0f758, &a_value->unk1A8, false, false)) {
+        return false;
+    }
+    return true;
 }
 
-// Reads the fields one after another and stops at the first that cannot be read. Only the language may be missing.
+// Reads the fields one after another, and leaves at the first that cannot be read. Only the language may be missing.
 void ConvertReleaseNote_14011b0(void* a_json, ReleaseNote_1350ed0* a_value, JsonErrorState* a_state, JsonErrorText* a_message)
 {
     JsonReader languages;
@@ -56,7 +65,6 @@ void ConvertReleaseNote_14011b0(void* a_json, ReleaseNote_1350ed0* a_value, Json
     if (!Owner1447fc0::Function1447fc0(&times, Text_1b0f708, &a_value->unk1B8, false, false)) {
         return;
     }
-    // NOTE: every field is read in the same way, so the original also tests the last one; the exception data of the image shows the state of that step.
     if (!Owner1447fc0::Function1447fc0(&times, Text_1b0f710, &a_value->unk1B0, false, false)) {
         return;
     }

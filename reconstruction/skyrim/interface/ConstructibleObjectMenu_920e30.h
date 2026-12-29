@@ -8,19 +8,21 @@
 // ConstructibleObjectMenu::CreationConfirmCallback, CreationConfirmCallback::~CreationConfirmCallback, Run, Message, a_msg, menu, ConstructibleObjectMenu::Accept, a_cbReg, crafts, ItemEntry, constructibleObject, filterFlag: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class names are in the type information, the rest is the library's
 // BGSConstructibleObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because CraftingSubMenu_918c30.h comes with a menu that has no list of recipes, and the class of skyrim_shared/forms/BGSConstructibleObject_25e420.h wants an argument that no caller sets
 // BGSConstructibleObject::Function25e420: GUESS(low); as in CraftingSubMenu_918c30.h
-// IMessageBoxCallback, BSIntrusiveRefCounted, MessageBoxData: EXE_RTTI STANDIN; declared again because the merged MessageBoxData_575b30.h and unmapped/support/MessageBoxData_5821b0.h cannot be filled: they declare no way to set the text, to add a button or to assign the callback
-// IMessageBoxCallback::unk0C, BSString, BSTSmartPointer, _ptr, bodyText, buttonText, callback, MessageBoxData::unk08, MessageBoxData::unk48, MessageBoxData::unk4C, FxDelegateArgs, GFxValue, _objectInterface, _type, _value, GetNumber, _responseID, _handler, _movieView, _args, _numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetNumber without the type check of that library; GFxValue, FxDelegateArgs, BSString and BSTSmartPointer are declared again as partial views with only the parts this function uses
-// BSIntrusiveRefCounted::BSIntrusiveRefCounted, IMessageBoxCallback::IMessageBoxCallback, BSIntrusiveRefCounted::refCount, CreationConfirmCallback::CreationConfirmCallback, a_menu, a_object, a_size, a_length, a_text, GetEntries, MessageBoxData::type, MessageBoxData::cancelId, ConstructibleObjectMenu::unk010, ItemEntry::unk0C, BSString::Set, BSString::_data, BSString::_size, BSString::_capacity, BSString::unk0C: GUESS(low)
+// IMessageBoxCallback, MessageBoxData: EXE_RTTI STANDIN; declared again because the merged MessageBoxData_575b30.h and unmapped/support/MessageBoxData_5821b0.h cannot be filled: they declare no way to set the text, to add a button or to assign the callback
+// IMessageBoxCallback::unk0C, BSString, bodyText, buttonText, callback, MessageBoxData::unk08, MessageBoxData::unk48, MessageBoxData::unk4C, FxDelegateArgs, GFxValue, _objectInterface, _type, _value, GetNumber, _responseID, _handler, _movieView, _args, _numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetNumber without the type check of that library; GFxValue, FxDelegateArgs and BSString are declared again as partial views with only the parts this function uses
+// IMessageBoxCallback::IMessageBoxCallback, CreationConfirmCallback::CreationConfirmCallback, a_menu, a_object, a_size, a_length, a_text, GetEntries, MessageBoxData::type, MessageBoxData::cancelId, ConstructibleObjectMenu::unk010, ItemEntry::unk0C, BSString::Set, BSString::_data, BSString::_size, BSString::_capacity, BSString::unk0C: GUESS(low)
+// MessageBoxCallbackPtr920e30, MessageBoxCallbackPtr920e30::operator=: GUESS(low) STANDIN; the merged BSTSmartPointer declares this assignment without saying that it cannot throw
 // BSStringArray920e30, AddText: GUESS(low) STANDIN; as BSStringArray_1447d0 of unmapped/support/BSStringArray_1447d0.h, which has an array class of its own
 // QueueMessageBox962a90, a_data, ConstructibleObjectMenu::Function920e30, a_params, Function5e9ae0, g_confirmText20afad0, g_buttonText20abc90, g_buttonText20abca8, g_missingItemsText20afab8, kMessageBoxType, kMessageBoxUnk48: GUESS(low)
 // FxDelegateHandler, CallbackProcessor, AddRef: from skyrim/interface/IMenu.h, labelled there
-// BSTArray, size, data: from bscore/BSTArray.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; BGSSoundDescriptorForm, PlayMenuSound: from skyrim_shared/audio/BGSSoundDescriptorForm_992170.h; ShowNotification991a30: from skyrim/interface/FreeFunction_991a30.h; labelled there
+// BSTArray, size, data: from bscore/BSTArray.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; BGSSoundDescriptorForm, PlayMenuSound: from skyrim_shared/audio/BGSSoundDescriptorForm_992170.h; ShowNotification991a30: from skyrim/interface/FreeFunction_991a30.h; labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTArray.h"
+#include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim/interface/FreeFunction_991a30.h"
 #include "skyrim/interface/IMenu.h"
@@ -57,15 +59,6 @@ class BGSConstructibleObject
 {
 public:
     bool Function25e420() const;  // callee at 0x25e420; presumably tells whether the player has what the recipe needs
-};
-
-// The count that shared objects carry.
-class BSIntrusiveRefCounted
-{
-public:
-    BSIntrusiveRefCounted() : refCount(0) {}
-
-    std::uint32_t refCount;  // 00
 };
 
 // Is told which button of a message box was pressed.
@@ -106,16 +99,12 @@ public:
 };
 static_assert(sizeof(BSStringArray920e30) == 0x18, "BSStringArray920e30 size");
 
-// Holds one count of a shared object.
-template <class T>
-class BSTSmartPointer
+// The pointer to the callback, with its assignment as the function that the image calls.
+struct MessageBoxCallbackPtr920e30 : public BSTSmartPointer<IMessageBoxCallback>
 {
-public:
     // Shares a_object and lets go of the object held before.
-    // noexcept: the exception data of the compared function has no state change for this call, so it cannot throw.
-    BSTSmartPointer& operator=(T* a_object) noexcept;  // callee at 0x91c770 for IMessageBoxCallback
-
-    T* _ptr;  // 00
+    // noexcept: the target's exception data still has the state of the callback's construction at this call, although that has ended; only a call that cannot throw leaves it so.
+    MessageBoxCallbackPtr920e30& operator=(IMessageBoxCallback* a_object) noexcept;  // callee at 0x91c770
 };
 
 // A message box that is to be shown.
@@ -133,7 +122,7 @@ public:
     BSStringArray920e30                  buttonText;  // 20
     std::uint32_t                        type;        // 38
     std::int32_t                         cancelId;    // 3C
-    BSTSmartPointer<IMessageBoxCallback> callback;    // 40
+    MessageBoxCallbackPtr920e30          callback;    // 40
     std::uint32_t                        unk48;       // 48
     std::uint32_t                        unk4C;       // 4C
 };

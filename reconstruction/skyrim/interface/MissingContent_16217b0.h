@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MissingContent, UI_Text2: STANDIN EXE_RTTI; each is declared again below, with the reason there
 // UI_page, UI_element2, UIRect, UIAnimation, UIColor, UIShapeRef: from the headers of those names, UI_element.h and UI_Text.h in skyrim/interface; TextSize1620ba0, g_textManager369ade0, GetTextExtent: from unmapped/support/UI_tag_1620ba0.h; all labelled there
-// ScrollEnd, TextHeight, unk68, heading, text, unk80, scroll, view, line, step, label, altLabel, color, unk9C, shape, useAltLabel: GUESS(low)
+// ScrollEnd, a_elapsed, unk68, heading, text, unk80, scroll, view, line, step, label, altLabel, color, unk9C, shape, useAltLabel: GUESS(low)
 // MeasureHeight, a_text, width, size, kEndSpace: GUESS(low)
 // Adapted bodies: MeasureHeight, from UI_tag_1620ba0.cpp in unmapped/support (MIT); the classes MissingContent and UI_Text2, from MissingContent.h and UI_Text2.h in skyrim/interface (CC0-1.0).
 #pragma once

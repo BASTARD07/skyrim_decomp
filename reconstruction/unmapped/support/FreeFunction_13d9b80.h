@@ -17,6 +17,7 @@
 #include "FreeFunction_13d97f0.h"
 #include "Obj12586a0.h"
 #include "Obj12586e0.h"
+#include "ServiceResultCodes.h"
 
 // The level that the message about a null text is logged at. guess: that it is the level of warnings.
 constexpr std::int32_t kWarningLevel = 3;

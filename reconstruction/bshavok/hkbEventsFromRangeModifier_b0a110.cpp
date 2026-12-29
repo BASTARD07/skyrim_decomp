@@ -18,6 +18,7 @@ void hkbEventsFromRangeModifier::Update(const hkbContext& a_context, float)
             const hkbEventRangeData& range = eventRanges._ptr->eventData._data[i];
             if (inputValue <= range.upperBound && isAboveLowerBound && !found) {
                 if (range.ShouldSend(wasActiveInPreviousFrame._data[i]) && range.event.id != -1) {
+                    // NOTE: the choice of hkbContext::GetEventQueue, written out; through that function this one does not match.
                     hkbEventQueue* const    queue = a_context.eventQueue ? a_context.eventQueue : a_context.character->eventQueue;
                     const hkbBehaviorGraph& graph = *a_context.character->behaviorGraph;
                     queue->Enqueue(range.event, graph.GetNodeClone(this));

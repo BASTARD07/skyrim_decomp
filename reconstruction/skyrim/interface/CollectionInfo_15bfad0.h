@@ -4,7 +4,6 @@
 // CollectionInfo: STANDIN GUESS(low); one collection the Creations menu shows. Declared again because the merged views of it show most members as bytes or numbers, and std/VectorElement11c980.h, which has them, has no constructor from an identifier and holds types without the constructors needed here
 // CollectionText15bfad0, Set, text, length, a_other, a_text, a_maxLength: STANDIN GUESS(low); the engine string. Declared again because BSString of bscore/BSString_60b4f0.h has no constructor from another string and writes the body of Set in place, which the image calls
 // CollectionId15bfad0: STANDIN GUESS(low); the constructor keeps the address of the text while it is made, as it does for a base class
-// CollectionTexts15bfad0, texts: STANDIN GUESS(low); only holds the vector, whose destructor the image calls
 // Function15bf9b0, a_id, title, summary, description, id, unk70, unk88, unk89, unk8A, unk8B, unk8C, unk90, unk98, baseImageId, imageId, imageIds, unkC8, unkE0: GUESS(low); the first three are named after the same members of ContentInfo in ContentInfo_15bdf90.h
 // CollectionPart: from std/VectorElement11c980.h; BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h; IdText_97f40: from unmapped/support/IdTextPair_97f40.h; BSString, FreeMemory: from bscore/BSString_60b4f0.h; labelled there
 // Adapted bodies: the string destructor does the steps of BSString::Free in bscore/BSString_60b4f0.h
@@ -49,19 +48,11 @@ public:
 };
 static_assert(sizeof(CollectionId15bfad0) == 0x10, "CollectionId15bfad0 size");
 
-// A list of texts.
-class CollectionTexts15bfad0
-{
-public:
-    CollectionTexts15bfad0() {}
-    ~CollectionTexts15bfad0();  // callee at 0x10cf70, declared only
+// noinline: the image calls the destructor of this array out of line at 0x1116f0, which is compared in unmapped/support/BSTArray_1116f0.cpp.
+extern template BSTArray_ce0cb0<CollectionPart>::~BSTArray_ce0cb0();  // callee at 0x1116f0
 
-    std::vector<std::string> texts;  // 00
-};
-static_assert(sizeof(CollectionTexts15bfad0) == 0x18, "CollectionTexts15bfad0 size");
-
-template <>
-BSTArray_ce0cb0<CollectionPart>::~BSTArray_ce0cb0();  // callee at 0x1116f0, declared only
+// noinline: the image calls the destructor of this vector out of line at 0x10cf70, where the same code is compared as the _Tidy of a vector of strings in std/Std_pqueue_std__string_10c9a0.cpp.
+extern template std::vector<std::string>::~vector();  // callee at 0x10cf70
 
 // What is known about one collection of the Creations menu.
 class CollectionInfo
@@ -88,7 +79,7 @@ public:
     std::uint64_t                   baseImageId;  // A0
     std::uint64_t                   imageId;      // A8
     BSTArray_ce0cb0<std::uint64_t>  imageIds;     // B0
-    CollectionTexts15bfad0          unkC8;        // C8
+    std::vector<std::string>        unkC8;        // C8
     BSTArray_ce0cb0<CollectionPart> unkE0;        // E0
 };
 static_assert(offsetof(CollectionInfo, id) == 0x60, "CollectionInfo::id offset");

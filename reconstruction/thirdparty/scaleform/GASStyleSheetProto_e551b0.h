@@ -4,7 +4,7 @@
 // GASStyleSheetProto: CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged GASStyleSheetProto_e54e50.h has parseCSS only
 // GASStyleSheetProto::transform: OBSERVED; the names of native functions in the tables of the image
 // g_className_1a2d5a0: OBSERVED; the class names in the image
-// StyleTransformer, StyleTransformer::StyleTransformer, StyleTransformer::~StyleTransformer, StyleTransformer::Visit, StyleTransformer::env, StyleTransformer::format, GASStyleSheetProto::kTextFormatName, a_call, a_env, a_format, a_name, a_value, a_flags: GUESS(low) STANDIN
+// StyleTransformer, StyleTransformer::StyleTransformer, StyleTransformer::~StyleTransformer, StyleTransformer::Visit, StyleTransformer::env, StyleTransformer::format, GASStyleSheetProto::kTextFormatName, a_call, a_env, a_format, a_name, a_value, a_flags, sheet, style, global, globalObject, transformer: GUESS(low) STANDIN
 // Adapted bodies: the test of the target at the start of transform follows GASStyleSheetProto::parseCSS of the merged thirdparty/scaleform/GASStyleSheetProto_e54e50.cpp (MIT).
 #pragma once
 
