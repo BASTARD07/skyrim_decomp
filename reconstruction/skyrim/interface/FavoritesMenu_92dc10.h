@@ -6,8 +6,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140040000_6_f4.cpp:89 resembles BSTArray::GetData (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:53 resembles BSTArray::operator[] (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // FavoritesMenu: EXE_RTTI STANDIN; declared again because the merged skyrim/interface/FavoritesMenu.h gives the entries another element size
-// FavoritesMenu::root, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// FavoritesMenu::Function92dc10, FavoritesMenu::entries, FavoriteEntry, item, unk08, GetSize, GetData, g_setSelectedItem1973bd8, g_unk3256400, g_unk3256408: GUESS(low)
+// FavoritesMenu::root, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// FavoritesMenu::Function92dc10, FavoritesMenu::entries, FavoriteEntry, GetSize, GetData, g_setSelectedItem1973bd8, g_unk3256400, g_unk3256408: GUESS(low)
+// item, entryData, TESForm, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FindLine, found, count: GUESS(low)
+// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled with a leading underscore there
 #pragma once
 
 #include <cstddef>
@@ -20,11 +23,14 @@ extern const char    g_setSelectedItem1973bd8[];  // data at 0x1973bd8, the movi
 extern void*         g_unk3256400;                // the form to highlight
 extern std::uint32_t g_unk3256408;                // the line it was last seen on
 
+class InventoryEntryData;
+class TESForm;
+
 // One line of the favorites list.
 struct FavoriteEntry
 {
-    void* item;   // 00
-    void* unk08;  // 08
+    TESForm*            item;       // 00
+    InventoryEntryData* entryData;  // 08
 };
 
 // The storage of an engine array.

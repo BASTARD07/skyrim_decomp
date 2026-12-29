@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // BSTempEffectSimpleDecal: EXE_RTTI
-// NiPointer, _ptr, NiPoint3, x, y, z, NiColor, red, green, blue, NiMatrix3, entry, NiPlane, normal, constant, NiFrustumPlanes, cullingPlanes, BSTriShape, BGSTextureSet, BGSDecalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code uses is declared
+// NiPointer, _ptr, NiPoint3, x, y, z, NiColor, red, green, blue, NiMatrix3, entry, NiPlane, normal, constant, BSTriShape, BGSTextureSet, BGSDecalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code uses is declared
 // BSTempEffectSimpleDecal::unk30, unk31, unk32, unk38, unk40, effect3D, unk50, permanent, unk55, unk56, textureSet, textureSet2, origin1, direction1, origin2, direction2, planes, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, decalNode, avShape, unk180, emitterRotation, unk1A8, width, height, depth, subTextureIndex, parallaxOcc, parallaxScale, parallaxPasses, alphaBlending, enableBlending, shininess, color, unk1D4, twoSided, unk1D6, unk1D8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DECAL_CREATION_DATA, origin, direction, avObj, texSet, texSet2, unk48, rotation, parentCell, angleThreshold, unkA0, unkB0, unkB4, unkB6, parallax, alphaTesting, unkBB, unkBC, unkBE, unkC0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
-// Attach, unk18, unk30, unk33, unk7C, unk8C, unk90, unkF8, unk100, unkB5, unkBD, unkBF, a_rhs, a_ptr, a_decalNode, a_lifetime, a_data: GUESS(low)
+// Attach, unk18, unk30, unk33, unkF8, unk100, unkB5, unkBD, unkBF, a_rhs, a_ptr, a_decalNode, a_lifetime, a_data: GUESS(low)
 // g_zeroPoint331c458, g_point20ced48, g_unk20b2f10, g_unk2079240, g_decalAngleCos20b2f14: GUESS(low)
+// DECAL_CREATION_DATA::unk7C, DECAL_CREATION_DATA::unk8C, DECAL_CREATION_DATA::unk90, DECAL_CREATION_DATA::width, DECAL_CREATION_DATA::height, DECAL_CREATION_DATA::depth, DECAL_CREATION_DATA::parallaxScale, DECAL_CREATION_DATA::parallaxPasses, DECAL_CREATION_DATA::shininess, DECAL_CREATION_DATA::alphaBlending: CRASHLOGGER_PDB(59818@2026.10.24)
+// DECAL_CREATION_DATA::color: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -74,11 +76,6 @@ struct NiPlane
 
     NiPoint3 normal;    // 00
     float    constant;  // 0C
-};
-
-struct NiFrustumPlanes
-{
-    NiPlane cullingPlanes[6];  // 00
 };
 
 // What a new decal is made from.
@@ -153,7 +150,9 @@ public:
     NiPoint3                direction1;       // 074
     NiPoint3                origin2;          // 080
     NiPoint3                direction2;       // 08C
-    NiFrustumPlanes         planes;           // 098
+    // The community view has a NiFrustumPlanes of 70 bytes here, but its constructor in merged units (bsshader/BSShadowLight_155c6a0.h)
+    // starts with every plane active, while the image clears the two numbers after the planes as whole 64-bit ones.
+    NiPlane                 planes[6];        // 098
     std::uint64_t           unkF8;            // 0F8
     std::uint64_t           unk100;           // 100
     std::uint64_t           unk108;           // 108
