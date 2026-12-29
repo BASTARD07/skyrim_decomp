@@ -13,7 +13,7 @@
 
 namespace
 {
-    // guess: adds nothing to the radius of the package.
+    // guess: a negative number stands for no radius beside the one of the package.
     constexpr float kNoExtraRadius = -1.0f;
     // guess: the location types below this one name a reference or a cell.
     constexpr std::int32_t kFirstOtherLocType = 2;

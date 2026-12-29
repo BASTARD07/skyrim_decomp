@@ -79,10 +79,7 @@ bool TESIdleForm::Load(TESFile* a_file)
             break;
         }
         }
-        // The bytes of the data are swapped after the switch, as in the merged loaders of books and hazards.
-        if (chunkID == kDATA && a_file->isBigEndian) {
-            ByteOrder::Swap(data.replayDelay);
-        }
+        FixByteOrder(chunkID, *a_file, data);
         if (!a_file->SeekNextSubrecord()) {
             break;
         }

@@ -1,18 +1,19 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names; merged units of this project: skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there; the pinned image listing).
 // Code origin: declarations only, from the pinned image listing and CommonLibSSE-NG (MIT) for the members of the form; the form of the loop in the .cpp is adapted as named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IDLE_DATA, IdleEventName, TESCondition: labelled in the included headers
+// TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IDLE_DATA, IdleEventName, TESCondition, BSFixedString: labelled in the included headers
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile, isBigEndian, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
 // animEventName, animFileName, parentIdle, prevIdle, replayDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/forms/TESIdleForm_3b6750.h
 // kIdleForm, unk06: from skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there
-// a_idle, a_form, a_file, a_conditions, chunkID, editorID, formIDs, name: GUESS(low)
+// FixByteOrder, a_chunkID, a_data, a_idle, a_form, a_file, a_conditions, chunkID, editorID, formIDs, name: GUESS(low)
 // kANAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kOBND, kVMAD: GUESS(low); the types of the subrecords, written as in skyrim_shared/forms/TESObjectTREE_287f60.h
 // Function1e6900, Function1e6640, Function4a6870, TESIdleManager, TESIdleManager::Function3b8480, g_idleManager21a05f0: GUESS(low); the names that merged units use for these addresses
 #pragma once
 
 #include <cstdint>
 
+#include "../../bscore/ByteOrder.h"
 #include "TESFile_262b20.h"
 #include "TESIdleForm_3b6750.h"
 
@@ -25,6 +26,15 @@ constexpr std::int32_t kEDID = 0x44494445;  // four letters, first one lowest
 constexpr std::int32_t kENAM = 0x4D414E45;  // four letters, first one lowest
 constexpr std::int32_t kOBND = 0x444E424F;  // four letters, first one lowest
 constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
+
+// Puts the numbers of a chunk in the byte order of this machine after it was read. The common reader of the data block
+// leaves them as they stand in the file; the other chunks are turned around where they are read.
+inline void FixByteOrder(std::int32_t a_chunkID, const TESFile& a_file, IDLE_DATA& a_data)
+{
+    if (a_chunkID == kDATA && a_file.isBigEndian) {
+        ByteOrder::Swap(a_data.replayDelay);
+    }
+}
 
 void Function1e6900(TESForm* a_form, TESFile* a_file);                  // callee at 0x1e6900
 void Function1e6640(TESForm* a_form, TESFile* a_file);                  // callee at 0x1e6640
