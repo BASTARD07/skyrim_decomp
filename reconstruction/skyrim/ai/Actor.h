@@ -616,7 +616,7 @@ class ExtraDataList
 {
 public:
     TESPackage* GetPackage() const;  // callee at 0x164cc0
-    void        Function162d80(const ActorHandle& a_actor);  // callee at 0x162d80
+    void        Function162d80(ActorHandle a_actor);  // callee at 0x162d80
     BSSimpleList<Crime*>* GetPlayerCrimeList() const;  // callee at 0x164df0
     ExtraFollower* GetFollowerExtra();  // callee at 0x162d00
     void        RemoveFollowerExtra();  // callee at 0x162d10

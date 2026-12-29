@@ -19,6 +19,7 @@
 // An array whose elements stand somewhere behind it: how many there are, and how many bytes it is from here to the first.
 struct RelativeArray_cbc460
 {
+    // Holds no elements.
     RelativeArray_cbc460() : size(0), offset(0) {}
 
     std::uint16_t size;    // 00

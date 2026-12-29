@@ -102,7 +102,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                         }
                         process->Function6ff500(refHandle);
                         ExtraDataList& extraList = current->extraList;
- ExtraPackage* const extra = static_cast<ExtraPackage*>(extraList.GetByType(ExtraPackage::kType));
+                        ExtraPackage* const extra = static_cast<ExtraPackage*>(extraList.GetByType(ExtraPackage::kType));
                         if (extra && extra->target == refHandle) {
                             extra->target = ObjectRefHandle();
                         }
@@ -110,7 +110,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                             current->combatController->Function5610b0(a_ref);
                         }
                         if (actor) {
-                            extraList.Function162d80(ActorHandle(actorHandle));
+                            extraList.Function162d80(actorHandle);
                         }
                         ForgetTargets(current.get(), process, a_ref);
                     }
@@ -159,7 +159,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                 }
                 process->RemoveReference(a_ref);
                 ExtraDataList& extraList = current->extraList;
- ExtraPackage* extra;
+                ExtraPackage* extra;
                 {
                     BSReadLockGuard guard(extraList.lock);
                     extra = static_cast<ExtraPackage*>(extraList.GetExtraDataUnsafe(ExtraPackage::kType));
@@ -174,7 +174,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                     current->combatController->Function5610b0(a_ref);
                 }
                 if (actor) {
-                    extraList.Function162d80(ActorHandle(actorHandle));
+                    extraList.Function162d80(actorHandle);
                 }
                 ForgetTargets(current, process, a_ref);
             }
