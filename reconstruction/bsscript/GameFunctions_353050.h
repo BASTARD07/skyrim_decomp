@@ -9,7 +9,7 @@
 // TESObjectREFR, OBJ_REFR, ScriptLocals, NiAVObject, BSFadeNode, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type of OBJ_REFR::objectReference (RE/T/TESObjectREFR.h), only forward-declared
 // TESObjectREFR::formFlags, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::Get3D2, ScriptLocals::flags, NiAVObject::AsFadeNode, BSFadeNode::unk153: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10 (RE/T/TESForm.h), data at 0x40 with objectReference first (RE/T/TESObjectREFR.h), Get3D2 in slot 0x70 (RE/T/TESObjectREFR.h), flags at 0x08 (RE/C/CommandTable.h), AsFadeNode in slot 0x05 (RE/N/NiObject.h), unk153 in the runtime data at 0x128 (RE/B/BSFadeNode.h)
-// TESObjectREFR::kDisabledBit: GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit number of CommonLibSSE-NG's TESForm::RecordFlags::kDisabled
+// TESObjectREFR::kDisabledBit: GUESS(low); the bit number of CommonLibSSE-NG's TESForm::RecordFlags::kDisabled
 // TESObjectREFR::kDisableFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm::RecordFlags::kDisableFade (RE/T/TESForm.h)
 // BSFadeNode::kFadeStateMask, BSFadeNode::kFadeOutFlags: GUESS(low); the low bits of the fade byte that the command tests and rewrites, and the value that marks a fading-out node
 // ScriptLocals::kChangedFlag: GUESS(low); the flag the command clears on the locals, its meaning is unknown

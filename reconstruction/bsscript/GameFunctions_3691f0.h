@@ -9,7 +9,7 @@
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESForm, TESObjectREFR, Actor, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, extraList at 0x70 (RE/T/TESForm.h, RE/T/TESObjectREFR.h)
-// ObjectRefHandle, ObjectRefHandle::handle, g_invalidHandle219e55c: STANDIN GUESS(low); spelled as in the merged unit bsscript/GameFunctions_3678f0.h, with a copy constructor of its own, as the compared calls expect
+// ObjectRefHandle, ObjectRefHandle::handle, g_invalidHandle219e55c: STANDIN GUESS(low); spelled as in the merged unit bsscript/GameFunctions_3678f0.h, with a copy constructor of its own, as CommonLibSSE-NG's BSPointerHandle declares one
 // ObjectRefHandle::ObjectRefHandle, a_other: GUESS(low)
 // TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/GameFunctions_3678f0.h (callee at 0x2f60c0)
 // BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member the compared code calls is declared

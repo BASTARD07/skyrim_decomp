@@ -6,7 +6,7 @@
 // ConditionFunctions::GetLastBumpDirection: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // FormType, FormType::ActorCharacter, TESForm::formType, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, currentProcess at 0xF8 (RE/T/TESForm.h, RE/A/Actor.h)
-// ActorProcess: STANDIN GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the process class as the merged unit skyrim/ai/ActorProcess_700020.h names it (CommonLibSSE-NG calls it AIProcess); only the member the compared code calls is declared
+// ActorProcess: STANDIN GUESS(low); the process class as the merged unit skyrim/ai/ActorProcess_700020.h names it (CommonLibSSE-NG calls it AIProcess); only the member the compared code calls is declared
 // ActorProcess::GetLastBumpDirection: GUESS(low); declared as in the merged unit skyrim/ai/ActorProcess_700020.h (callee at 0x701230), presumably the direction of the last bump in radians
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // g_format1839630, g_format1839650, g_format1839688, g_format18396b8: GUESS(low); the messages for the result, an actor without a process, a non-actor and a missing reference

@@ -2,10 +2,10 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverSearch, CombatTargetLocationSearch, CombatTargetLocationSearchResult: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
-// CombatCoverSearchData, SearchData: SYMBOLS(fo4-pdb) STANDIN; the names the merged unit skyrim/ai/combat/CombatCoverSearch_816100.h uses. That unit gives the type a larger size; the size here is a guess, because the constructor sets the later fields through the search itself
+// CombatCoverSearchData, SearchData: SYMBOLS(fo4-pdb) STANDIN; the names the merged unit skyrim/ai/combat/CombatCoverSearch_816100.h uses. That unit gives the type 0x70 bytes; the size of 0x60 here is a guess, because the constructor sets the later fields through the search itself
 // unk00, unk04, unk08, unk0C, unk10, unk11, unk14, unk18, unk1C, unk28, unk34, unk38, unk50, unk58, unk74, unk80, unk84: GUESS(low)
 // result, array1, array2, target, target_formid, P, r, me_r, field_68, field_6C: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout of the location search
-// searcher, unk70: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger layout calls them actor and lock
+// searcher, unk70: GUESS(low); the CrashLogger layout calls them actor and lock
 // CombatObject, BSPointerHandle, Actor, NiPoint3, g_zeroPoint331c458: from CombatPathT_8e8d90.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase: from bscore/BSTArray_73c7e0.h, labelled there
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there

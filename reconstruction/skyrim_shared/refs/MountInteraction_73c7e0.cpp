@@ -9,7 +9,6 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "MountInteraction_73c7e0.h"
 
-// The creator of MountInteraction: Create makes one on the game's heap. The CrashLogger PDB calls 0x73c7e0
-// BSScript::NativeFunction0_SpellItem_void_::Func1; the name here follows the image's run-time type information, which names this
-// virtual table as that creator's.
+// The creator of MountInteraction: Create makes one on the game's heap. The names follow the image's run-time
+// type information; the CrashLogger PDB has another name for 0x73c7e0.
 template struct BSTDerivedCreator<MountInteraction, RefrInteraction>;

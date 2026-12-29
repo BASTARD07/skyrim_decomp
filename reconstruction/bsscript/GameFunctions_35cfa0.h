@@ -10,7 +10,7 @@
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::DoTrap1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x58 of TESObjectREFR, which takes the trap data (RE/T/TESObjectREFR.h)
 // TrapData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name is the one CommonLibSSE-NG forward-declares without a layout (RE/T/TESObjectREFR.h); the layout here is a guess from what the compared code stores: a handle, six numbers and a flag, and a cleared word at 0x40
-// ObjectRefHandle: STANDIN GUESS(low) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference handle after the CommonLibSSE-NG alias of that name
+// ObjectRefHandle: STANDIN GUESS(low); a reference handle after the CommonLibSSE-NG alias of that name
 // ObjectRefHandle::ObjectRefHandle, ObjectRefHandle::native, TESObjectREFR::refCount, CreateRefHandle17e640, a_out, a_ref: GUESS(low); spelled as in the merged unit skyrim_shared/actors/Actor_68fb00.h, with the handle made from a reference, the null handle for a reference whose count is zero
 // g_invalidHandle219e55c: GUESS(low); the null handle value, typed as most merged units declare it
 // kRefCountMask: GUESS(low); the count bits of the reference count word, as the merged unit skyrim_shared/actors/Actor_68fb00.h tests them

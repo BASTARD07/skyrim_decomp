@@ -12,6 +12,6 @@
 #include "CombatCoverSearch_816350.h"
 
 // The creators of the cover search and of the target location search: each Create makes one on the game's heap.
-// The CrashLogger PDB calls 0x816350 CombatCoverSearch::Create.
+// The names follow the creator template; the CrashLogger PDB names 0x816350 without it.
 template struct BSTDerivedCreator<CombatCoverSearch, CombatObject>;
 template struct BSTDerivedCreator<CombatTargetLocationSearch, CombatObject>;

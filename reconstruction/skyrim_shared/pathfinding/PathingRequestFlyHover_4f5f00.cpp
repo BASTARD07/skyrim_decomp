@@ -8,6 +8,6 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "PathingRequestFlyHover_4f5f00.h"
 
-// The creator of PathingRequestFlyHover: Create makes one on the game's heap. The CrashLogger PDB gives 0x4f5f00
-// the name of a combat behaviour node's function; the name here follows the image's run-time type information.
+// The creator of PathingRequestFlyHover: Create makes one on the game's heap. The names follow the image's run-time
+// type information; the CrashLogger PDB has another name for 0x4f5f00.
 template struct BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>;
