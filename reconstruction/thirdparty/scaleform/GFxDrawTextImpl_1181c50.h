@@ -45,7 +45,7 @@ public:
     virtual void  Slot0B();
     virtual void  Free(void* ptr);
     virtual void  Slot0D();
-    // A block of heap memory next to the one that a_owner lies in.
+    // A block of heap memory next to the one that owner lies in.
     virtual void* AllocAutoHeap(const void* owner, std::size_t byteCount, const AllocInfo* allocInfo);  // 0E
     // The heap that a block lies on.
     virtual MemoryHeap* GetAllocHeap(const void* block);  // 0F

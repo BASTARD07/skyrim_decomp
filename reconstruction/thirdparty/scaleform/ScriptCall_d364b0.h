@@ -4,6 +4,7 @@
 // FunctionReference, FunctionValue, ScriptCallBase, ScriptCall, FunctionObject: GUESS(low) STANDIN; ScriptCall is the class whose destructor is the merged 0xcf3380
 // kFrameNotOwned, kFunctionNotOwned, function, scope, flags, ToFunction_d0df40, IsFunction, kFunction, kFunctionName, result, thisObject, environment, argCount, firstArg, Invoke, FunctionSlot06, FunctionSlot07, FunctionSlot08, FunctionSlot09: GUESS(low)
 // All parameters: GUESS(low)
+// FunctionReference and ScriptCall are BoundFunction and GASFnCall of the included header with constructors, kept apart so that the merged units that use those do not change.
 #pragma once
 
 #include <cstddef>

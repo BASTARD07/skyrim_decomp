@@ -19,12 +19,15 @@ namespace
     constexpr std::uint32_t kInvalidCharacter = 0xFFFD;  // what the decoder gives for bytes that are no UTF-8
     constexpr std::size_t   kTruncate = static_cast<std::size_t>(-1);
 
+    // The first byte of a text; a missing text counts as empty.
+    inline int FirstByte(const char* a_text) { return a_text ? *a_text : 0; }
+
     // Whether a text is not valid UTF-8, so that it must be in the local code page. Moves a_text over the part that was read.
     inline bool IsLocalText(const char*& a_text)
     {
         bool invalid = false;
         if (const char* const start = a_text) {
-            const char    lead = *start;
+            const int     lead = FirstByte(start);
             std::uint32_t character = DecodeNextCharacterd048a0(&a_text);
             // An end that the decoder reports although the byte was not zero is a broken character.
             if (character == 0 && lead != 0) {
@@ -34,7 +37,7 @@ namespace
                 if (character == kInvalidCharacter) {
                     invalid = true;
                 }
-                const int next = a_text ? *a_text : 0;
+                const int next = FirstByte(a_text);
                 character = DecodeNextCharacterd048a0(&a_text);
                 if (character == 0 && next != 0) {
                     invalid = true;

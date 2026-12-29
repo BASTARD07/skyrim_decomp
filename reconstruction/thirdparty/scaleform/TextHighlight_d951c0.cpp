@@ -24,12 +24,15 @@ namespace
 
         double ToScriptNumber() const
         {
-            const Parts* const parts = reinterpret_cast<const Parts*>(&value);
-            return static_cast<double>(parts->rgb);
+            return parts.rgb;
         }
 
     private:
-        std::uint32_t value;
+        union
+        {
+            std::uint32_t value;
+            Parts         parts;
+        };
     };
 
     // A script value that holds a string.
@@ -53,33 +56,33 @@ void TextHighlight::Return_d951c0(const GASFnCall& a_call, const TextHighlight& 
         const char* style = nullptr;
         switch (a_highlight.flags & kStyleMask) {
         case kSingle:
-            style = "single";
+            style = g_singleText_1a306e0;
             break;
         case kThick:
-            style = "thick";
+            style = g_thickText_1a306e8;
             break;
         case kDotted:
-            style = "dotted";
+            style = g_dottedText_1a306d8;
             break;
         case kDitheredSingle:
-            style = "ditheredSingle";
+            style = g_ditheredSingleText_1a306f0;
             break;
         case kDitheredThick:
-            style = "ditheredThick";
+            style = g_ditheredThickText_1a30700;
             break;
         }
         if (style) {
-            object->SetConstMember(&a_call.env->stringContext, "underlineStyle", 14, StringValue(a_call.env->stringContext.CreateConstString(style)));
+            object->SetConstMember(&a_call.env->stringContext, g_underlineStyleName_1a306c8, 14, StringValue(a_call.env->stringContext.CreateConstString(style)));
         }
     }
     if (a_highlight.flags & kHasUnderlineColor) {
-        object->SetConstMember(&a_call.env->stringContext, "underlineColor", 14, GASValue(Color(a_highlight.underlineColor).ToScriptNumber()));
+        object->SetConstMember(&a_call.env->stringContext, g_underlineColorName_1a306b8, 14, GASValue(Color(a_highlight.underlineColor).ToScriptNumber()));
     }
     if (a_highlight.flags & kHasBackgroundColor) {
-        object->SetConstMember(&a_call.env->stringContext, "backgroundColor", 15, GASValue(Color(a_highlight.backgroundColor).ToScriptNumber()));
+        object->SetConstMember(&a_call.env->stringContext, g_backgroundColorName_1a28fe0, 15, GASValue(Color(a_highlight.backgroundColor).ToScriptNumber()));
     }
     if (a_highlight.flags & kHasTextColor) {
-        object->SetConstMember(&a_call.env->stringContext, "textColor", 9, GASValue(Color(a_highlight.textColor).ToScriptNumber()));
+        object->SetConstMember(&a_call.env->stringContext, g_textColorName_1a28fd0, 9, GASValue(Color(a_highlight.textColor).ToScriptNumber()));
     }
     a_call.result->SetAsObject_d0d6d0(object);
 }

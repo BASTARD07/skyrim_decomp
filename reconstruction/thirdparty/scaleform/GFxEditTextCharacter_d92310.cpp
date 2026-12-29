@@ -34,6 +34,7 @@ void GFxEditTextCharacter::LoadFormats_d92310(TextFormat* a_text, ParagraphForma
 
     if ((definition->fontID & kIdMask) != 0) {
         const ResourceHandle resource = binding->Functiond93e90(definition->fontReference);
+        FontResource*        font = nullptr;
         if (!resource.resource) {
             if (GFxLog* const log = GetLog()) {
                 log->AddRef();
@@ -47,18 +48,18 @@ void GFxEditTextCharacter::LoadFormats_d92310(TextFormat* a_text, ParagraphForma
                 log->Release();
             }
         } else {
-            FontResource* const font = static_cast<FontResource*>(resource.resource);
-            if (font) {
-                a_text->SetFontList(font->font->GetName());
-                if (!definition->HasOwnFont()) {
-                    a_text->SetBold(font->font->IsBold());
-                    a_text->SetItalic(font->font->IsItalic());
-                    if (!definition->UsesDeviceFont() && font->font->IsUsable()) {
-                        MovieFontHandle* const handle = new (this) MovieFontHandle(font, binding->owner);
-                        a_text->SetFontHandle(handle);
-                        if (handle) {
-                            handle->Release();
-                        }
+            font = static_cast<FontResource*>(resource.resource);
+        }
+        if (font) {
+            a_text->SetFontList(font->font->GetName());
+            if (!definition->HasOwnFont()) {
+                a_text->SetBold(font->font->IsBold());
+                a_text->SetItalic(font->font->IsItalic());
+                if (!definition->UsesDeviceFont() && font->font->IsUsable()) {
+                    MovieFontHandle* const handle = new (this) MovieFontHandle(font, binding->owner);
+                    a_text->SetFontHandle(handle);
+                    if (handle) {
+                        handle->Release();
                     }
                 }
             }

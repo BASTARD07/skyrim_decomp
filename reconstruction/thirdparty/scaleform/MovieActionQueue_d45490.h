@@ -32,7 +32,6 @@ struct GFxEventId
     // The name of the script method that handles the event.
     GASString GetFunctionName(GASStringContext* a_context) const;  // callee at 0xd27890
 
-
     std::uint32_t id;     // 00
     std::uint32_t unk04;  // 04
     std::uint32_t unk08;  // 08

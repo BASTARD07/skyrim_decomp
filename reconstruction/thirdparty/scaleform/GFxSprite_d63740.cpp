@@ -20,7 +20,7 @@ namespace
         kReleaseOutside = 0x1000,
         kRollOver = 0x2000,
         kRollOut = 0x4000,
-        kDragOver = 0x10000
+        kDragOut = 0x10000
     };
 
     // From this version of the file on, the clip with the focus gets the keys.
@@ -43,19 +43,19 @@ bool GFxSprite::HandleButtonEvent(const GFxEventId& a_event)
         case kReleaseOutside:
         case kRollOut:
             if (def->buttonFrames & GFxSpriteDef::kHasUpFrame) {
-                GotoLabeledFrame_d62c30("_up", 0);
+                GotoLabeledFrame_d62c30(g_upLabel_1a2c260, 0);
             }
             break;
         case kPress:
             if (def->buttonFrames & GFxSpriteDef::kHasDownFrame) {
-                GotoLabeledFrame_d62c30("_down", 0);
+                GotoLabeledFrame_d62c30(g_downLabel_1a2c264, 0);
             }
             break;
         case kRelease:
         case kRollOver:
-        case kDragOver:
+        case kDragOut:
             if (def->buttonFrames & GFxSpriteDef::kHasOverFrame) {
-                GotoLabeledFrame_d62c30("_over", 0);
+                GotoLabeledFrame_d62c30(g_overLabel_1a2c26c, 0);
             }
             break;
         }
