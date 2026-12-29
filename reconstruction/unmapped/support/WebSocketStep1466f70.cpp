@@ -25,6 +25,7 @@ inline const std::uint8_t* GetData(const InlineVector127af60<std::uint8_t, 0x100
     return a_buffer.heap.empty() ? a_buffer.items : a_buffer.heap.data();
 }
 
+// The same for bytes that are about to change: the heap block takes the place of the items once it holds any.
 inline std::uint8_t* GetData(InlineVector127af60<std::uint8_t, 0x1000>& a_buffer)
 {
     return !a_buffer.heap.empty() ? a_buffer.heap.data() : a_buffer.items;
@@ -39,6 +40,7 @@ inline void MoveRange(std::uint8_t* a_target, const std::uint8_t* a_first, const
     }
 }
 
+// Drops all bytes and keeps the memory.
 inline void Clear(InlineVector127af60<std::uint8_t, 0x1000>& a_buffer)
 {
     if (!a_buffer.heap.empty()) {

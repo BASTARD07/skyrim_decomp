@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // WebSocketStep1466f70, IsReady, Process, owner, Session1466f70, Connection1466f70, connection, received, unk00, GetData, GetFrameSize, a_data, a_size, a_available, a_buffer: GUESS(low) STANDIN
-// MoveRange, a_target, a_first, a_last, Clear, rest, kLevel, kLengthMask, kLargestShortLength, kLength16, kLength64: GUESS(low) STANDIN; the length forms of a WebSocket frame
+// MoveRange, a_target, a_first, a_last, Clear, rest, kLevel: GUESS(low) STANDIN; the steps of ConsumeFrame
+// kLengthMask, kLargestShortLength, kLength16, kLength64: GUESS(low) STANDIN; the length forms of a WebSocket frame
 // ntohs: CRASHLOGGER_PDB(59818@2026.10.24); the socket library function, called through its import thunk. The accepted FreeFunction_1467570.h calls the same address Lookup1467570
 // ConsumeFrame, Frame1465510, data, size, a_frame, remaining, g_consumeFormat1b1d6b8: GUESS(low) STANDIN; the log line names the function
 // gLogChannel_20d5020: GUESS(low) STANDIN; the same declaration as in bssystem/SocketSendResult1468470.h
@@ -24,7 +25,7 @@ extern const char       g_consumeFormat1b1d6b8[];  // data at 0x1b1d6b8, the log
 // Changes a 16-bit number from the byte order of the network to that of the machine.
 extern "C" std::uint16_t __stdcall ntohs(std::uint16_t a_value);  // callee at 0x146e8c0
 
-// Compared in unmapped/buffers/InlineVector127af60.cpp.
+// noinline: the target calls this instantiation out of line at 0x146e500; the merged unit unmapped/buffers/InlineVector127af60.cpp compares it.
 extern template void InlineVector127af60<std::uint8_t, 0x1000>::Resize(std::size_t);  // callee at 0x146e500
 
 // A frame inside the bytes that a connection has received.
