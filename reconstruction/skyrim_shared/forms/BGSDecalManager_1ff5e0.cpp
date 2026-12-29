@@ -68,6 +68,6 @@ void BGSDecalManager::UpdateDecals()
     decalCountCurrentFrame = 0;
     skinDecalCountCurrentFrame = 0;
     Function2003a0();
-    UpdateDecalEmitters();
+    Function2005e0();
     UpdateDecalNodeA();
 }

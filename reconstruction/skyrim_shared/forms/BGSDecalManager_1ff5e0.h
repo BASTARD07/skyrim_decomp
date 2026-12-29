@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_2_o2.cpp:550 (BGSDecalManager::UpdateDecalNodeA and EraseFast)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsdecalmanager.cpp:1156 (BGSDecalManager::UpdateDecals)
-// BGSDecalManager_UpdateDecals (BGSDecalManager::UpdateDecals here), S004a03f0::BGSDecalManager_UpdateDecalEmitters (BGSDecalManager::UpdateDecalEmitters here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BGSDecalManager_UpdateDecals (BGSDecalManager::UpdateDecals here): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BGSDecalManager::UpdateDecalNodeA, EraseFast, auiIndex, auiCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSDecalManager, BGSDecalNode, BGSDecalEmitter, BSTempEffect, unk00, decalCountCurrentFrame, skinDecalCountCurrentFrame, decalCount, skinDecalCount, unk14, decals, decalEmitters, decalNodes, unk60, camera, shaderAccumulator, unk88: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, with plain pointers where the elements are not used here
+// BGSDecalManager::Function2005e0: GUESS(low); the merged BGSDecalManager_2005e0.h has a sibling name for it, which goes back to a symbol file
 // BGSDecalManager::Function2003a0: GUESS(low); as in the merged BSTempEffectGeometryDecal_4ab410.h
 // DestroyItems, a_item, a_count, kMaxNodesPerUpdate, a_array, remaining, moved, count, limit, index, done: GUESS(low)
 // BSTArray, NiPointer and the node classes: from the included headers, labelled there
@@ -31,7 +32,7 @@ class BGSDecalManager
 public:
     void UpdateDecals();         // compared: 0x1ff5e0
     void Function2003a0();       // compared callee: 0x2003a0
-    void UpdateDecalEmitters();  // compared callee: 0x2005e0
+    void Function2005e0();       // compared callee: 0x2005e0
     void UpdateDecalNodeA();     // not compared, inlined
 
     std::uint32_t                     unk00;                       // 00

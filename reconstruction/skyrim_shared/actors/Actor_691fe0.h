@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_5_f4.cpp:44 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_e_f4_mbstarray.cpp:127 resembles BSTSmartPointer::operator= (found by the origin check after the draft; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, PlayerCharacter: EXE_RTTI; partial views, declared again because the merged ones have no slot with this return type
+// Actor, TESObjectREFR, PlayerCharacter: EXE_RTTI; partial views of the parts this function uses; the merged views of these classes were not reused
 // TESObjectREFR::GetBiped1, a_firstPerson, BipedAnim, BSTSmartPointer, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function691fe0: GUESS(low); as in the merged skyrim/ai/ActorProcess_722310.h
 // Actor::Function692100, BipedAnim::refCount: GUESS(low); as in the merged Character_692100.h, which has the function on Character
@@ -217,6 +217,7 @@ public:
     void Function692100(BSTSmartPointer<BipedAnim> a_biped, bool a_on) noexcept;  // compared callee: 0x692100
 };
 
+// Partial view: the class between Actor and this one (Character) is left out, and so are the members.
 class PlayerCharacter : public Actor
 {
 };
