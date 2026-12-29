@@ -6,6 +6,7 @@
 // 0xc3aa00 hkpConvexVerticesShape::hkpConvexVerticesShape
 // CI hash: 0xc3aa00 ??0hkpConvexVerticesShape@@QEAA@PEBUhkVector4@@H0HAEBVhkAabb@@M@Z
 // Adapted bodies: none
+// Store, SetAdd, SetSub, Scale: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14033d500.cpp:11 resembles Store (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "hkpConvexVerticesShape_c3aa00.h"
 
@@ -39,6 +40,7 @@ inline void Scale(hkVector4& a_vector, const hkVector4& a_factor)
 }
 }
 
+// Keeps the pointers and works out the center and the half extents of the box.
 hkpConvexVerticesShape::hkpConvexVerticesShape(const hkVector4* a_vertices, std::int32_t a_numVertices, const hkVector4* a_planes, std::int32_t a_numPlanes, const hkAabb& a_aabb, float a_radius) :
     ConvexShape_c3aa00(kConvexVertices, a_radius),
     rotatedVertices(a_vertices, GetNumFours(a_numVertices), GetNumFours(a_numVertices)),

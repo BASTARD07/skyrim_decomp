@@ -6,7 +6,7 @@
 // aabbHalfExtents, aabbCenter, rotatedVertices, numVertices, planeEquations, connectivity: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // hkpShape::userData, hkpShape::type, hkpConvexShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferencedObject_c3aa00, Shape_c3aa00, ConvexShape_c3aa00, ArrayView_c3aa00, sizeAndReferences, unk68, unk70, data, size, capacityAndFlags, kConvexVertices, kDontDeallocate, GetNumFours, g_half19ba490, a_vertices, a_numVertices, a_planes, a_numPlanes, a_aabb, a_radius, a_type, a_data, a_size, a_capacity, a_count: GUESS(low) STANDIN
-// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the merged one holds vectors with constructors, which change the code
+// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here with the vectors of hkVector4_1081450.h: the merged hkAabb.h holds plain __m128 members, and the one of hkAabb_b6fdb0.h vectors with constructors, which change the code
 // hkVector4: from bshavok/hkVector4_1081450.h, labelled there
 #pragma once
 
@@ -85,7 +85,7 @@ public:
 
     hkVector4                            aabbHalfExtents;  // 30
     hkVector4                            aabbCenter;       // 40
-    ArrayView_c3aa00                     rotatedVertices;  // 50, the size counts groups of four points
+    ArrayView_c3aa00                     rotatedVertices;  // 50, the data are groups of three vectors, one for four points; the size counts the groups
     std::int32_t                         numVertices;      // 60
     void*                                unk68;            // 68
     void*                                unk70;            // 70

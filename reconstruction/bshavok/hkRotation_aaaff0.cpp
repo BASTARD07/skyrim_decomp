@@ -5,6 +5,7 @@
 // 0xaaaff0 hkRotation::SetInverseMul
 // CI hash: 0xaaaff0 ?SetInverseMul@hkRotation@@QEAAXAEBV1@0@Z
 // Adapted bodies: none
+// SetMul, SetRotatedInverse: GUESS(low)
 #include "hkRotation_aaaff0.h"
 
 namespace
@@ -34,6 +35,7 @@ inline void SetRotatedInverse(hkVector4& a_out, const hkRotation& a_rotation, co
 }
 }
 
+// Turns every column of the right rotation by the inverse of the left one.
 void hkRotation::SetInverseMul(const hkRotation& a_left, const hkRotation& a_right)
 {
     SetRotatedInverse(col0, a_left, a_right.col0);

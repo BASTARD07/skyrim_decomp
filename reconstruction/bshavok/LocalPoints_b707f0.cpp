@@ -5,6 +5,7 @@
 // 0xb707f0 LocalPoints_b707f0::Functionb707f0
 // CI hash: 0xb707f0 ?Functionb707f0@LocalPoints_b707f0@@QEBAXPEAX0PEBUBody_b707f0@@PEAUVelocity_b707f0@@12@Z
 // Adapted bodies: none
+// SetAdd, SetRotated, RotatedLeft, RotatedRight, SetCross: GUESS(low)
 #include "LocalPoints_b707f0.h"
 
 namespace
@@ -45,6 +46,7 @@ inline void SetCross(hkVector4& a_out, const hkVector4& a_left, const hkVector4&
 }
 }
 
+// Works out both velocities at the points, which are kept in the space of their bodies.
 void LocalPoints_b707f0::Functionb707f0(void* a_unused1, void* a_unused2, const Body_b707f0* a_bodyA, Velocity_b707f0* a_velocityA, const Body_b707f0* a_bodyB, Velocity_b707f0* a_velocityB) const
 {
     hkVector4 armA;

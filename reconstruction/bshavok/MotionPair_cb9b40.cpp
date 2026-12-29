@@ -5,6 +5,7 @@
 // 0xcb9b40 MotionPair_cb9b40::SetMul
 // CI hash: 0xcb9b40 ?SetMul@MotionPair_cb9b40@@QEAAXAEBUMotionMatrix_cb9b40@@AEBU1@@Z
 // Adapted bodies: none
+// SetRotated: GUESS(low)
 #include "MotionPair_cb9b40.h"
 
 namespace
@@ -21,6 +22,7 @@ inline void SetRotated(hkVector4& a_out, const Matrix3_cb9b40& a_matrix, const h
 }
 }
 
+// Each half takes a part from both halves of the other pair.
 void MotionPair_cb9b40::SetMul(const MotionMatrix_cb9b40& a_matrix, const MotionPair_cb9b40& a_pair)
 {
     hkVector4 products[2];

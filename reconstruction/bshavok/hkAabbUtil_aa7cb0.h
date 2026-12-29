@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkAabbUtil, CalcAabb, g_absoluteMask17f3db0, g_half19ba490, g_signBits1864da0, a_transform, a_box, a_extraRadius, a_out: GUESS(low)
 // hkTransform, rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
-// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here because the merged one holds vectors with constructors, which change the code
+// hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here with the vectors of hkVector4_1081450.h: the merged hkAabb.h holds plain __m128 members, and the one of hkAabb_b6fdb0.h vectors with constructors, which change the code
 // hkRotation: from bshavok/hkRotation_aaaff0.h, labelled there
 // hkVector4: from bshavok/hkVector4_1081450.h, labelled there
 #pragma once

@@ -5,6 +5,7 @@
 // 0x1121df0 FreeFunction_1121df0::GetSquaredDistanceToSegment
 // CI hash: 0x1121df0 ?GetSquaredDistanceToSegment@FreeFunction_1121df0@@YAMAEBUhkVector4@@00AEAU2@PEAM@Z
 // Adapted bodies: none
+// SetSub, Splat, Dot3, Negated: GUESS(low)
 #include "FreeFunction_1121df0.h"
 
 namespace
@@ -27,8 +28,15 @@ inline __m128 Dot3(const hkVector4& a_left, const hkVector4& a_right)
     const __m128 firstTwo = _mm_add_ss(_mm_shuffle_ps(products, products, _MM_SHUFFLE(1, 1, 1, 1)), products);  // the second and the first
     return Splat(_mm_add_ss(_mm_shuffle_ps(products, products, _MM_SHUFFLE(2, 2, 2, 2)), firstTwo));  // and the third
 }
+
+// The first number with the other sign, in all four places, as Dot3 gives its result.
+inline __m128 Negated(__m128 a_value)
+{
+    return Splat(_mm_sub_ps(g_zero19ba4b0.quad, a_value));  // zero less the number
+}
 }
 
+// Finds the closest place on the line, keeps it between the ends and measures from there.
 float FreeFunction_1121df0::GetSquaredDistanceToSegment(const hkVector4& a_point, const hkVector4& a_start, const hkVector4& a_end, hkVector4& a_toPoint, float* a_fraction)
 {
     hkVector4 segment = a_end;
@@ -37,7 +45,7 @@ float FreeFunction_1121df0::GetSquaredDistanceToSegment(const hkVector4& a_point
     SetSub(fromPoint, fromPoint, a_point);
 
     const __m128 squaredLength = Dot3(segment, segment);
-    const __m128 along = Splat(_mm_sub_ps(g_zero19ba4b0.quad, Dot3(segment, fromPoint)));  // how far along, times the squared length
+    const __m128 along = Negated(Dot3(segment, fromPoint));  // how far along, times the squared length
     float place;
     _mm_store_ss(&place, _mm_div_ps(along, squaredLength));  // the first number only
 

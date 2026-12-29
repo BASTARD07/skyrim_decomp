@@ -5,6 +5,7 @@
 // 0xaa7cb0 hkAabbUtil::CalcAabb
 // CI hash: 0xaa7cb0 ?CalcAabb@hkAabbUtil@@SAXAEBUhkTransform@@AEBVhkAabb@@AEBUhkVector4@@AEAV3@@Z
 // Adapted bodies: none
+// SetMul, SetAdd, SetSub, Broadcast, SetScaled: GUESS(low)
 #include "hkAabbUtil_aa7cb0.h"
 
 namespace
@@ -38,6 +39,7 @@ inline void SetScaled(hkVector4& a_out, const __m128& a_factor, const hkVector4&
 }
 }
 
+// Turns the center and the half extents of the box; the extents take the absolute columns.
 void hkAabbUtil::CalcAabb(const hkTransform& a_transform, const hkAabb& a_box, const hkVector4& a_extraRadius, hkAabb& a_out)
 {
     hkVector4 radius;
