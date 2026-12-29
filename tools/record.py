@@ -320,12 +320,12 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # A stacked PR re-confirms functions of a unit that grew; only the identical source is a repeat.
             previous = _json_or_none(review_path) if fn['status'] == 'matched' else None
             if previous and review_binds(previous.get('source_digest_method'), previous.get('source_digest'), record['source']):
-                # A carried record keeps its runs' own digest, which the standing review still binds, so the
-                # binding alone cannot tell a repeat from a record moved to edited text; only the digest the
-                # record on main already carries can.
+                # A carried review can bind the old run digest, and v2 ignores file moves. Compare
+                # the recorded digest and paths before refusing a repeat. Replacements must validate below.
                 held = (_json_or_none(root / report) or {}).get('source') or {}
-                if (held.get('digest_method'), held.get('digest')) == (record['source'].get('digest_method'),
-                                                                       record['source'].get('digest')):
+                incoming = record['source']
+                if (all(held.get(k) == incoming.get(k) for k in ('digest_method', 'digest', 'compiled'))
+                        and sorted(held.get('translation_unit') or ()) == sorted(incoming.get('translation_unit') or ())):
                     raise ValueError('already matched')
             if records is not None or author or drafter:
                 prior[root / report] = record_store.read_bytes(root / report) if record_store.is_file(root / report) else None

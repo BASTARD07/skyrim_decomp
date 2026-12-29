@@ -1590,6 +1590,26 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}),
                          {'reconstruction/c/D.cpp': [0x20]})
 
+    def test_identical_header_replacement_invalidates_named_and_indirect_consumers(self):
+        header = 'reconstruction/a/B.h'
+        direct, indirect = 'reconstruction/a/B.cpp', 'reconstruction/c/D.cpp'
+        self.write('reconstruction/a/Old.h', 'int f();\n')
+        self.write('reconstruction/a/New.h', 'int f();\n')
+        self.write(header, '#include "Old.h"\n')
+        self.accept(0x10, direct)
+        self.accept(0x20, indirect)
+        report = self.tree / self.fns[-1]['report']
+        record = json.loads(report.read_text())
+        record['source']['translation_unit'].reverse()
+        report.write_text(json.dumps(record))
+
+        def affected():
+            return self.bot.affected_accepted({direct: [0x10]}, [{'filename': header}], [0x10])
+
+        self.assertEqual(affected(), ({}, []))
+        self.write(header, '#include "New.h"\n')
+        self.assertEqual(affected(), ({indirect: [0x20]}, [0x10, 0x20]))
+
     def test_include_lookups_are_shared_only_within_one_pass(self):
         header = 'reconstruction/a/B.h'
         units = {'reconstruction/a/B.cpp': [0x10], 'reconstruction/c/D.cpp': [0x20]}

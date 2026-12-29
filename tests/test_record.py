@@ -19,7 +19,7 @@ from scoped_memo import memoized  # noqa: E402
 from check import validate  # noqa: E402
 from check import DIGEST_METHOD  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402
-from test_match_gate import CPP, GateFixture, HDR, RECORD, REVIEW  # noqa: E402
+from test_match_gate import CPP, EXTRA, GateFixture, HDR, RECORD, REVIEW, compiled_object  # noqa: E402
 
 OTHER = {'id': 'synthetic-fixture-0x3000', 'build_id': 'synthetic-fixture', 'rva': 0x3000, 'size': 8,
          'status': 'mapped', 'name': 'Other', 'name_origin': 'GUESS', 'owner': 'test',
@@ -320,6 +320,49 @@ class RecordTests(GateFixture, unittest.TestCase):
         self.assertEqual(again['refused'][self.fn['rva']], 'already matched')
         self.assertEqual((self.root / 'data/progress.json').read_bytes(), snapshot)
 
+    def replace_header(self):
+        digest = tu_digest(self.root, [CPP, HDR])
+        runs = [(host, host, self.run_comparator(compiled_object(i), source_revision=digest))
+                for i, host in enumerate(('host-a', 'host-b'), 1)]
+        self.record = self.make_record(runs)
+        self.record['source'].update(digest_method=DIGEST_METHOD, digest=digest)
+        self.save_record()
+        self.assertEqual(self.apply()['recorded'], [self.fn['rva']])
+
+        self.write(EXTRA, (self.root / HDR).read_bytes())
+        self.write(CPP, (self.root / CPP).read_text().replace(Path(HDR).name, Path(EXTRA).name))
+        self.assertEqual(tu_digest(self.root, [CPP, EXTRA]), digest)
+        self.record['source']['translation_unit'] = [CPP, EXTRA]
+
+    def offer_record(self):
+        self.write('out/' + RECORD.removeprefix('reports/'), json.dumps(self.record))
+        return self.apply(records=self.root / 'out')
+
+    def test_identical_header_at_another_path_needs_one_validated_refresh(self):
+        self.replace_header()
+        self.record['build'] = self.build_block()
+        out = self.offer_record()
+        self.assertEqual((out['recorded'], out['refused']), ([self.fn['rva']], {}))
+        validate(json.loads((self.root / 'data/progress.json').read_text()), self.target, self.root)
+        for paths in ([CPP, EXTRA], [EXTRA, CPP]):
+            self.record['source']['translation_unit'] = paths
+            self.assertEqual(self.offer_record()['refused'], {self.fn['rva']: 'already matched'})
+
+    def test_path_refresh_still_requires_exact_closure_and_build_evidence(self):
+        self.replace_header()
+        before = {name: record_store.read_bytes(self.root / name) for name in (RECORD, REVIEW, 'data/progress.json')}
+        for compiled, paths, reason in (
+                (CPP, [CPP, EXTRA], 'does not report opening exactly'),
+                (CPP, [CPP], 'omits files'),
+                (CPP, [CPP, HDR, EXTRA], 'does not include'),
+                (CPP, [CPP, EXTRA, EXTRA], 'lists a file twice'),
+                (HDR, [CPP, HDR], 'does not include')):
+            with self.subTest(compiled=compiled, paths=paths):
+                self.record['source'].update(compiled=compiled, translation_unit=paths)
+                out = self.offer_record()
+                self.assertEqual(out['recorded'], [])
+                self.assertIn(reason, out['refused'][self.fn['rva']])
+                self.assertEqual({name: record_store.read_bytes(self.root / name) for name in before}, before)
 
     def test_files_that_vanish_before_folding_are_an_error_not_a_commit_without_records(self):
         real = record_store.fold
