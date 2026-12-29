@@ -19,15 +19,15 @@ void NiSkinData::LoadBinary(NiStream& a_stream)
     bool hasWeights;
     a_stream.iStr->ReadValue(hasWeights);
 
-    if (a_stream.unk104 < 11 && a_stream.unk410 == 0 && bones != 0 &&
-        CompareNoCase(a_stream.fileName, g_mangeFile1a4c518) != 0) {
+    if (a_stream.nifMaxUserDefinedVersion < 11 && a_stream.lastError == 0 && bones != 0 &&
+        CompareNoCase(a_stream.inputFilePath, g_mangeFile1a4c518) != 0) {
         a_stream.SetError(3);
 
         char message[0x200];
         if (a_stream.unk00C[0]) {
-            sprintf_s(message, sizeof(message), g_oldSkinNamed1a4c538, a_stream.unk00C, a_stream.fileName);
+            sprintf_s(message, sizeof(message), g_oldSkinNamed1a4c538, a_stream.unk00C, a_stream.inputFilePath);
         } else {
-            sprintf_s(message, sizeof(message), g_oldSkin1a4c578, a_stream.fileName);
+            sprintf_s(message, sizeof(message), g_oldSkin1a4c578, a_stream.inputFilePath);
         }
         if (g_messageHandler20d91c0) {
             g_messageHandler20d91c0(message, g_oldVersion1a4c5b0, 0);

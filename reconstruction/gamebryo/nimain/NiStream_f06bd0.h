@@ -4,8 +4,8 @@
 // NiStream, NiBinaryStream, BSStreamHeader, NiObjectGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::iStr, ::oStr, ::header, ::SaveLinkID, ::GetLinkIDFromObject, NiBinaryStream::_absoluteCurrentPos, ::_readFn, ::_writeFn, ::binary_read, BSStreamHeader::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::GetObjectFromLinkID, ::GetNumberOfLinkIDs: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStream::LoadLinkID, ::GetGroupFromID, ::LoadFixedString, ::SetError, ::unk00C, ::unk104, ::unk410, a_error, NiBinaryStream::_unk0C, Read, Write, ReadValue, WriteValue, ReadBytes, WriteBytes: GUESS(low)
-// NiStream::fileName: GUESS(low)
+// NiStream::LoadLinkID, ::GetGroupFromID, ::LoadFixedString, ::SetError, ::unk00C, a_error, NiBinaryStream::_unk0C, Read, Write, ReadValue, WriteValue, ReadBytes, WriteBytes: GUESS(low)
+// NiStream::nifMaxUserDefinedVersion, NiStream::inputFilePath, NiStream::lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -111,15 +111,15 @@ public:
 
     BSStreamHeader  header;         // 008
     char            unk00C[0xF8];     // 00C
-    std::uint32_t   unk104;           // 104
-    char            fileName[0x104];  // 108
+    std::uint32_t   nifMaxUserDefinedVersion;           // 104
+    char            inputFilePath[0x104];  // 108
     std::uint8_t    unk20C[0x8C];     // 20C
     NiBinaryStream* iStr;             // 298
     NiBinaryStream* oStr;             // 2A0
     std::uint8_t    unk2A8[0x168];    // 2A8
-    std::uint32_t   unk410;           // 410
+    std::uint32_t   lastError;           // 410
 };
 static_assert(offsetof(NiStream, header) == 0x08, "NiStream header offset");
 static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream iStr offset");
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "NiStream oStr offset");
-static_assert(offsetof(NiStream, unk410) == 0x410, "NiStream unk410 offset");
+static_assert(offsetof(NiStream, lastError) == 0x410, "NiStream lastError offset");
