@@ -15,23 +15,23 @@ NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator() = defau
 void NiBSplineCompTransformInterpolator::CopyMembers(NiBSplineCompTransformInterpolator* dest, NiCloningProcess& cloning)
 {
     NiBSplineTransformInterpolator::CopyMembers(dest, cloning);
-    dest->compressionParameters = compressionParameters;
+    CopySplineParameters(dest->compressionParameters, compressionParameters);
 }
 
 void NiBSplineCompTransformInterpolator::LoadBinary(NiStream& stream)
 {
     NiBSplineTransformInterpolator::LoadBinary(stream);
-    compressionParameters.LoadBinary(stream);
+    ReadSplineParameters(stream, compressionParameters);
 }
 
 void NiBSplineCompTransformInterpolator::SaveBinary(NiStream& stream)
 {
     NiBSplineTransformInterpolator::SaveBinary(stream);
-    compressionParameters.SaveBinary(stream);
+    WriteSplineParameters(stream, compressionParameters);
 }
 
 bool NiBSplineCompTransformInterpolator::IsEqual(NiObject* other)
 {
     return NiBSplineTransformInterpolator::IsEqual(other) &&
-           compressionParameters == static_cast<const NiBSplineCompTransformInterpolator*>(other)->compressionParameters;
+           EqualSplineParameters(compressionParameters, static_cast<const NiBSplineCompTransformInterpolator*>(other)->compressionParameters);
 }

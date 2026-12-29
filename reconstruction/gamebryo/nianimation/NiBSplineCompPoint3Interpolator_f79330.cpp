@@ -11,36 +11,47 @@
 // 0xf79850 NiBSplineCompPoint3Interpolator::dtor
 #include "NiBSplineCompPoint3Interpolator_f79330.h"
 
+#include <limits>
+
+namespace
+{
+constexpr float invalidCompressionParameter = std::numeric_limits<float>::max();
+}
+
 void NiBSplineCompPoint3Interpolator::CopyMembers(NiBSplineCompPoint3Interpolator* dest, NiCloningProcess& cloning)
 {
     NiBSplinePoint3Interpolator::CopyMembers(dest, cloning);
-    dest->compressionParameters = compressionParameters;
+    CopySplineParameters(dest->compressionParameters, compressionParameters);
 }
 
 void NiBSplineCompPoint3Interpolator::LoadBinary(NiStream& stream)
 {
     NiBSplinePoint3Interpolator::LoadBinary(stream);
-    compressionParameters.LoadBinary(stream);
+    ReadSplineParameters(stream, compressionParameters);
 }
 
 void NiBSplineCompPoint3Interpolator::SaveBinary(NiStream& stream)
 {
     NiBSplinePoint3Interpolator::SaveBinary(stream);
-    compressionParameters.SaveBinary(stream);
+    WriteSplineParameters(stream, compressionParameters);
 }
 
 bool NiBSplineCompPoint3Interpolator::IsEqual(NiObject* other)
 {
     return NiBSplinePoint3Interpolator::IsEqual(other) &&
-           compressionParameters == static_cast<const NiBSplineCompPoint3Interpolator*>(other)->compressionParameters;
+           EqualSplineParameters(compressionParameters, static_cast<const NiBSplineCompPoint3Interpolator*>(other)->compressionParameters);
 }
 
 NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator(NiBSplineData* data, std::uint32_t handle, NiBSplineBasisData* basis) :
     NiBSplinePoint3Interpolator(data, handle, basis)
 {
+    compressionParameters[0] = invalidCompressionParameter;
+    compressionParameters[1] = invalidCompressionParameter;
 }
 
 NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator(const NiPoint3& value) :
     NiBSplinePoint3Interpolator(value)
 {
+    compressionParameters[0] = invalidCompressionParameter;
+    compressionParameters[1] = invalidCompressionParameter;
 }

@@ -11,36 +11,47 @@
 // 0xf78b30 NiBSplineCompColorInterpolator::dtor
 #include "NiBSplineCompColorInterpolator_f78640.h"
 
+#include <limits>
+
+namespace
+{
+constexpr float invalidCompressionParameter = std::numeric_limits<float>::max();
+}
+
 void NiBSplineCompColorInterpolator::CopyMembers(NiBSplineCompColorInterpolator* dest, NiCloningProcess& cloning)
 {
     NiBSplineColorInterpolator::CopyMembers(dest, cloning);
-    dest->compressionParameters = compressionParameters;
+    CopySplineParameters(dest->compressionParameters, compressionParameters);
 }
 
 void NiBSplineCompColorInterpolator::LoadBinary(NiStream& stream)
 {
     NiBSplineColorInterpolator::LoadBinary(stream);
-    compressionParameters.LoadBinary(stream);
+    ReadSplineParameters(stream, compressionParameters);
 }
 
 void NiBSplineCompColorInterpolator::SaveBinary(NiStream& stream)
 {
     NiBSplineColorInterpolator::SaveBinary(stream);
-    compressionParameters.SaveBinary(stream);
+    WriteSplineParameters(stream, compressionParameters);
 }
 
 bool NiBSplineCompColorInterpolator::IsEqual(NiObject* other)
 {
     return NiBSplineColorInterpolator::IsEqual(other) &&
-           compressionParameters == static_cast<const NiBSplineCompColorInterpolator*>(other)->compressionParameters;
+           EqualSplineParameters(compressionParameters, static_cast<const NiBSplineCompColorInterpolator*>(other)->compressionParameters);
 }
 
 NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator(NiBSplineData* data, std::uint32_t handle, NiBSplineBasisData* basis) :
     NiBSplineColorInterpolator(data, handle, basis)
 {
+    compressionParameters[0] = invalidCompressionParameter;
+    compressionParameters[1] = invalidCompressionParameter;
 }
 
 NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator(const NiColorA& value) :
     NiBSplineColorInterpolator(value)
 {
+    compressionParameters[0] = invalidCompressionParameter;
+    compressionParameters[1] = invalidCompressionParameter;
 }

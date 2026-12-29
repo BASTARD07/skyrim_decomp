@@ -7,7 +7,6 @@
 #pragma once
 
 #include "NiBSplineColorInterpolator_f77f10.h"
-#include "NiBSplineCompressionParameters.h"
 
 class NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator
 {
@@ -21,6 +20,6 @@ public:
     ~NiBSplineCompColorInterpolator() override = default;
 
 private:
-    NiBSplineCompressionParameters<2> compressionParameters{invalidCompressionParameter};
+    float compressionParameters[2];
 };
 static_assert(sizeof(NiBSplineCompColorInterpolator) == 0x50, "interpolator size");
