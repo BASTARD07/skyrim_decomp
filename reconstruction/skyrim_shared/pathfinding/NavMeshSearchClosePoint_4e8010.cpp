@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; a public sibling body and sibling sources, 2013 map names, CrashLogger PDB names and community declarations through the included merged headers skyrim_shared/pathfinding/BSNavmeshSearch_11ffbc0.h and skyrim_shared/pathfinding/PathingRequestClosePoint_4f22c0.h).
 // Code origin: adapted from the merged BSNavmeshSearch_11ffbc0.cpp (the traversal data and the loop) and corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through the included Pathing_4d7ac0.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_a_f5_mbstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:241 (BSNavmeshSearch::GetNodeConnections, by way of the merged BSNavmeshSearch_11ffbc0.cpp; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_o2.cpp:450 (declaration of NavmeshSearchTraversalData, by way of the merged BSNavmeshSearch_11ffbc0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_6_f5_mbsscraparray-bstarrayheap-bstarray-nipoint3copy.cpp:91 (declarations of the handles, by way of the same header)

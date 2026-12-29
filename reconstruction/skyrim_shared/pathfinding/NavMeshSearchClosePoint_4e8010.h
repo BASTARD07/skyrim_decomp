@@ -55,10 +55,11 @@ public:
     bool GetNodeConnections(const AStarNode* a_node, NodeConnections& a_connections) override;  // 01; compared: 0x4e8010
     bool IsGoalNode(const AStarNode* a_node) override;                                          // 02
 
-    // Gives the flat distance between the two triangles of a step as its cost and lets the filter change or refuse it. The
-    // filter reads the flags of both triangles, so a step that lacks one of them is refused before it is asked.
+    // Gives the flat distance between the two triangles of a step as its cost and lets the filter change or refuse it.
     bool GetStepCost(const NavmeshSearchTraversalData& a_step, float& a_cost) const
     {
+        // NOTE: original tests the pointers to both triangles, whose flags the filter reads, although a step over an edge
+        // always has them; the merged BSNavmeshSearch::GetNodeConnections has the same test at the same place.
         if (!unk1B8 || !a_step.pToTriangle || !a_step.pFromTriangle) {
             return false;
         }

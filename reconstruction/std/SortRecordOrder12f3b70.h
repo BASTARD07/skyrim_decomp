@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing; an explicit instantiation of the compiler's standard header template.
 // Adapted bodies: none
-// SortRecord12f3b70, SortRecordDetail12f3b70, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; the records the sort moves, members named by offset
+// SortRecord12f3b70, SortRecordDetail12f3b70, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; the records the sort moves, members named by offset; bool because one byte is moved for the member at 08 of a record
 // SortRecordOrder12f3b70, a_left, a_right: GUESS(low) STANDIN; the name of the comparison type is ours (the CI hash line carries it), the original one is not known
 // BSString: from bscore/BSString_10d710.h, labelled there
 #pragma once
