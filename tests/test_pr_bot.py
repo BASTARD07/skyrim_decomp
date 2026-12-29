@@ -2514,6 +2514,37 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertIn('record 0x10 refused (exit 1): ', log)
         self.assertIn('record 0x40 not carried (exit 1): ', log)
 
+    def test_the_lint_findings_behind_a_refused_record_reach_the_log_and_the_fault_report_censored(self):
+        header = self.tree / 'reconstruction/unmapped/support/B.h'
+        header.parent.mkdir(parents=True)
+        header.write_text('#include "C:/Users/ann/x.h"\n')
+        script = ('import sys; sys.path[:0] = sys.argv[1:3]\nimport ci_confirmation, record\n'
+                  'ci_confirmation.require(not record.lint_findings(sys.argv[3], [sys.argv[4]], "b"), "source lint failed")')
+        plain = self.fake_run
+
+        def run(argv, **kw):
+            if [str(a) for a in argv[1:3]] != ['-c', pr_bot.RECORD_CALL]:
+                return plain(argv, **kw)
+            return subprocess.run([sys.executable, '-c', script, str(ROOT / 'tools/verifier'), str(ROOT / 'tools'),
+                                   str(self.tree), header.relative_to(self.tree).as_posix()], capture_output=True)
+        self.bot.run = run
+        self.record_ok = {0x10: False}
+        failed, why, log = self.logged((0x10,))
+        self.assertEqual((failed, why), ({0x10}, {0x10: 'source lint failed'}))
+        stop = self.bot.record_fault(self.state, dict(record_why=why, record_refused=[0x10]))
+        report = self.bot.fault_report({'number': 7, 'headRefOid': HEAD}, stop)
+        for text in (log, report):
+            self.assertIn('reconstruction/unmapped/support/B.h: include name', text)
+            self.assertNotIn('ann', text)
+        self.assertIn('0x10: source lint failed', report)
+
+    def test_a_fault_report_lists_a_limited_number_of_lint_findings_once(self):
+        found = [f'reconstruction/a/B{i}.h: bad' for i in range(pr_bot.RECORD_LINT_SHOWN + 2)]
+        self.state.set('record_lint', {0x10: found, 0x20: found})
+        lines = self.bot.record_fault(self.state, dict(record_refused=[0x10, 0x20])).detail.splitlines()
+        self.assertEqual(lines[2:-1], found[:-2])
+        self.assertEqual(lines[-1], "(2 more lint findings in the bot's log)")
+
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
         plain = self.fake_run
@@ -2893,6 +2924,7 @@ class ReviewContextTests(unittest.TestCase):
         bot.tree = self.tree
         bot.run = self.fake_run
         bot.base_origin_flags = lambda units, base, tag: set()
+        bot.included_lint = lambda name, build, changed: []  # the two files above are no complete unit
         self.bot = bot
 
     def fake_run(self, argv, **kw):
