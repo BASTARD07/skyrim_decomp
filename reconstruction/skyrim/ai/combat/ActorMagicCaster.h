@@ -7,7 +7,7 @@
 // Adapted bodies: none
 // CombatBehaviorThread, g_currentThread_tls_0x6a0: from the merged header CombatBehaviorThread.h, labelled there
 // MagicCaster::State, MagicCaster::State::kNone, MagicCaster::GetCasterAsActor, MagicCaster::GetMagicNode, MagicCaster::currentSpell, MagicCaster::state, MagicCaster::castingTimer, MagicCaster::currentSpellCost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatProjectileAimController::CanFireAtTarget, CombatProjectileAimController::GetOffsetAimPosition, CombatProjectileAimController::IsClearToFire: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatProjectileAimController::CanFireAtTarget, CombatProjectileAimController::GetOffsetAimPosition, CombatProjectileAimController::GetClampedAimTrackingPosition, CombatProjectileAimController::IsClearToFire: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, MagicCaster, MagicCaster::~MagicCaster, ActorMagicCaster, CombatProjectileAimController, CombatProjectileAimController::CombatProjectileAimController, CombatBehaviorContextMagic, CombatBehaviorContextMagic::CombatBehaviorContextMagic, CombatBehaviorContextMagic::~CombatBehaviorContextMagic: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // MagicCaster::Unk001 to MagicCaster::Unk00B, MagicCaster::Unk00D: GUESS(low); virtual functions of the table that nothing here calls by name
 // Function4221c0, MagicCaster::unk08, MagicCaster::unk3C, CombatProjectileAimController::kUnk2, CombatProjectileAimController::kUnk10, CombatProjectileAimController::SetFlag, CombatProjectileAimController::unk48, CombatProjectileAimController::unk74, CombatProjectileAimController::unk80, CombatProjectileAimController::unk8C, CombatProjectileAimController::unk98, CombatProjectileAimController::unk9C, CombatProjectileAimController::unkA4, CombatBehaviorContextMagic::Function8b49e0, CombatBehaviorContextMagic::Function8b4a00, CombatBehaviorContextMagic::Function8b4b00, CombatBehaviorContextMagic::magicCaster, CombatBehaviorContextMagic::spell, CombatBehaviorContextMagic::caster, CombatBehaviorContextMagic::aimController: GUESS(low); the offsets, sizes, order and constants are from the listing
@@ -81,7 +81,8 @@ public:
 
     // Whether a shot from the origin at the location reaches the target.
     bool CanFireAtTarget(const NiPoint3& a_origin, const NiPoint3& a_location);  // compared: 0x80bdc0
-    void GetOffsetAimPosition(const NiPoint3& a_origin, float a_angle, NiPoint3& a_position);                         // callee at 0x80d060
+    void GetOffsetAimPosition(const NiPoint3& a_origin, float a_angle, NiPoint3& a_position);                         // compared: 0x80d060
+    bool GetClampedAimTrackingPosition(NiPoint3& a_offset);  // callee at 0x80d1d0; false without an offset
     bool IsClearToFire(Actor* a_shooter, Actor* a_target, const NiPoint3& a_start, const NiPoint3& a_end, const NiPoint3& a_aim);  // callee at 0x80c040
 
     std::uint32_t unk48[11];     // 48

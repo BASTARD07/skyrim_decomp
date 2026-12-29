@@ -7,12 +7,12 @@
 // ActiveEffect, ActiveEffect::effect, ActiveEffect::duration, ActiveEffect::GetMagnitude, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: STANDIN SYMBOLS(tesv-2013-map)
 // BSString::Set: SYMBOLS(tesv-2013-map)
-// BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in BSStringT, of which BSString is an alias there
+// BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of BSStringT there
 // BSString::GetLength, BSString::EndAt: GUESS(low); named as in the merged unmapped/support/BSStringT_3bacf0.h
 // BSString::Format: GUESS(low); named as in the merged bsscript/Actor_a00040.h
 // BSString::Assign, a_format, a_bit: GUESS(low)
 // EffectSetting::HasFlag: GUESS(low); written like ActorValueInfo::Is in the merged skyrim_shared/actors/ActorValueList_4453e0.h
-// BSString::operator+=, BSString::SetAt, BSString::GetBuffer, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
+// BSString::operator+=, BSString::SetAt, BSString::TextOr, BSString::GetBuffer, a_other, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
 // BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, Effect::unk00, EffectSetting::unk000, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
 #pragma once
 
@@ -43,6 +43,8 @@ public:
     // The text, or an empty one for a string without a block.
     const char* c_str() const;
     // The block of characters, for writing; null for a string without one.
+    template <class T>
+    T*    TextOr(T* a_other) const;
     char* GetBuffer();
 
     char*         text;      // 00

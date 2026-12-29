@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // ReplaceTagsWithText: SYMBOLS(tesv-2013-map); as in skyrim/magic/ActiveEffect_5bcc20.h
 // BSString, Effect: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there
-// EffectTags949e40, replacement, effect, numberOpen, numberClose, item, a_text, a_func, a_tag, a_modifier, a_value: GUESS(low)
+// EffectTags949e40, EffectTags949e40::operator(), replacement, effect, numberOpen, numberClose, item, a_text, a_func, a_tag, a_modifier, a_value: GUESS(low)
 // MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

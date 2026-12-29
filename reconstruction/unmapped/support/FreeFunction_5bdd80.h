@@ -16,6 +16,7 @@
 #include "../../bscore/ThreadScrapBlock_3280e0.h"
 #include "../../skyrim/magic/ActiveEffect_5bcc20.h"
 
+// The C runtime's; the headers a unit may include do not have <ctype.h>.
 extern "C" __declspec(dllimport) int __cdecl isupper(int a_character);  // import at 0x17c9208
 extern "C" __declspec(dllimport) int __cdecl toupper(int a_character);  // import at 0x17c9200
 
@@ -27,7 +28,8 @@ constexpr char kTagEnd = '>';
 constexpr char kModifierSign = '.';
 constexpr char kValueSign = '=';
 
-// Finds a character of a text in front of a place, null when there is none. The text can go on behind the place.
+// Finds a character of a text in front of a place, null when there is none. One that stands behind the place belongs to the text that
+// follows and does not count.
 inline char* FindBefore5bdd80(char* a_text, char a_character, const char* a_end)
 {
     char* place = strchr(a_text, a_character);
@@ -56,6 +58,9 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
             const char* text = nullptr;
             if (end) {
                 *end = 0;
+                // A dot or an equals sign counts only inside this tag; behind it, it is part of the text or of the next tag.
+                // BUG: original quirk (R36): the text is cut at the end of the tag before the two searches and not after them, so neither can run
+                // past the end any more.
                 char* modifier = FindBefore5bdd80(start, kModifierSign, end);
                 char* value = FindBefore5bdd80(start, kValueSign, end);
                 if (modifier) {
@@ -101,7 +106,7 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
                 // Only the opening bracket is passed over; what follows it is searched for the next tag.
                 *start = 0;
                 a_text += position;
-                // literal: OBSERVED; length folded
+                // literal: OBSERVED; length folded. The extern const char form was tried and did not match: the length is then counted when the game runs.
                 a_text += "<";
                 position = start + 1;
             } else {
