@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through unmapped/buffers/InlineText130c6e0.h, the sources named there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction written from the pinned image listing
-// Entry1418f10, unk00, unk48, unkA8, a_other, a_left, a_right: GUESS(low) STANDIN; the two texts and the word are read from the moves and the destructor
+// Entry1418f10, unk00, unk48, unkA8, a_other, a_left, a_right: GUESS(low) STANDIN; the two texts and the word are read from the moves
 // Compare1418f10: GUESS(low) STANDIN; an empty object passed by value to the ordering routine
 // InlineText130c6e0: from unmapped/buffers/InlineText130c6e0.h, labelled there
 // Text1270740, Text1270a00: from unmapped/buffers/InlineText130c6e0.cpp, which uses them as tags
@@ -42,7 +42,7 @@ static_assert(sizeof(Entry1418f10) == 0xB0, "Entry1418f10 size");
 struct Compare1418f10
 {
     // True when the first entry goes before the second one.
-    bool operator()(const Entry1418f10& a_left, const Entry1418f10& a_right) const;
+    bool operator()(const Entry1418f10& a_left, const Entry1418f10& a_right) const;  // external: 0x128ec60; the other steps of the sort call it
 };
 
 // noinline: own body at 0x14190f0; the image calls it out of line

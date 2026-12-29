@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function5b32e0, ObjectInterface_5b32e0, ScriptValue_5b32e0, FixedString_5b32e0, QueryName_5b32e0, ProcessName1_5b32e0, ProcessName2_5b32e0, NotifyFlag_5b32e0, UpdateA_5b32e0, UpdateB_5b32e0, g_member1_5b32e0, g_member2_5b32e0, g_member3_5b32e0, g_key_5b32e0: GUESS(low)
-// Invoke, IsNumber, kNumber, a_result, a_args, a_count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,15 +19,12 @@ struct ObjectInterface_5b32e0
     bool GetMember(void* a_data, const char* a_name, ScriptValue_5b32e0* a_val, bool a_isDisplayObject) const;  // callee at 0xcf5a40
     bool SetMember(void* a_data, const char* a_name, const ScriptValue_5b32e0& a_val, bool a_isDisplayObject);  // callee at 0xcf8350
     void ObjectRelease(ScriptValue_5b32e0* a_value, void* a_object);  // callee at 0xcf6890
-    bool Invoke(void* a_data, ScriptValue_5b32e0* a_result, const char* a_name, const ScriptValue_5b32e0* a_args, std::uint64_t a_count,
-        bool a_isDisplayObject);  // callee at 0xcf6160
 };
 
 struct ScriptValue_5b32e0
 {
     static constexpr std::uint32_t kTypeMask = 0x8F;
     static constexpr std::uint32_t kBoolean = 2;
-    static constexpr std::uint32_t kNumber = 3;
     static constexpr std::uint32_t kDisplayObject = 8;
     static constexpr std::uint32_t kManagedBit = 6;
 
@@ -61,12 +57,6 @@ struct ScriptValue_5b32e0
         return (type08 & kTypeMask) == kBoolean;
     }
 
-    // Whether the value is a number.
-    bool IsNumber() const
-    {
-        return (type08 & kTypeMask) == kNumber;
-    }
-
     bool IsDisplayObject() const
     {
         return (type08 & kTypeMask) == kDisplayObject;
@@ -80,12 +70,6 @@ struct ScriptValue_5b32e0
     bool SetMember(const char* a_name, const ScriptValue_5b32e0& a_val)
     {
         return objectInterface00->SetMember(value10, a_name, a_val, IsDisplayObject());
-    }
-
-    // Calls a function of the object that the value stands for; its answer is not wanted.
-    bool Invoke(const char* a_name, const ScriptValue_5b32e0* a_args, std::uint64_t a_count)
-    {
-        return objectInterface00->Invoke(value10, nullptr, a_name, a_args, a_count, IsDisplayObject());
     }
 
     ObjectInterface_5b32e0* objectInterface00;

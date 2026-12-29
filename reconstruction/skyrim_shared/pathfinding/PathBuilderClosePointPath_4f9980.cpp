@@ -1,14 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through FreeFunction_4f9830.h, the sources named there; through Pathing_4d7ec0.h, CrashLogger PDB names, community declarations, a sibling symbol map and names from a sibling decompilation).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through bscore/AutoMemContext.h, FO4 PDB hints and sibling sources; through FreeFunction_4f9830.h, the sources named there; through Pathing_4d7ec0.h, CrashLogger PDB names, community declarations, a sibling symbol map and names from a sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the included headers
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4f9980 PathBuilderClosePointPath::Build
 // CI hash: 0x4f9980 ?Build@PathBuilderClosePointPath@@QEAA_NAEBV?$BSTSmartPointer@VPathingRequestClosePoint@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z
 // Adapted bodies: none
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // kPathRoom, built, context, navMesh, triangle, startTriangle, search, triangles, edges, last, lastMesh, lastTriangle, corners, point, end, location, start: GUESS(low)
 // BSTSmartPointer, BSIntrusiveRefCounted, BSPathingLocation, NiPoint3, PathingRequestClosePoint, BSFastNavmeshEdgeHandle, BSFastNavmeshTriLocation, BSNavmesh, Function11b7580, Function4e7920, GetNavMeshAndTriangle, GetRandomPointInTriangle, GetTriangleVertices, NavMeshSearchClosePoint, PathStepArray, SetGoalLocation, back, flag139, kNoTriangle, kPathingMemContext, mesh, position: from skyrim_shared/pathfinding/Pathing_4d7ec0.h, labelled there
-// AddVirtualNode_4f3a10, AddNode_4f9830, SetLoadedVirtualNodeIndices_11d7bc0, niPointZero: from skyrim_shared/pathfinding/FreeFunction_4f9830.h, labelled there
+// Function4f3a10, Function4f9830, SetLoadedVirtualNodeIndices_11d7bc0, niPointZero: from skyrim_shared/pathfinding/FreeFunction_4f9830.h, labelled there
 #include "PathBuilderClosePointPath_4f9980.h"
 
+#include "bscore/AutoMemContext.h"
 #include "FreeFunction_4f9830.h"
 #include "Pathing_4d7ec0.h"
 
@@ -49,11 +51,11 @@ bool PathBuilderClosePointPath::Build(const BSTSmartPointer<PathingRequestCloseP
 
                 // A path that ends where it starts, as the merged builders for standing requests make it: its first and its last node are the same place.
                 const BSPathingLocation& start = a_request->start.location;
-                AddVirtualNode_4f3a10(a_solution.get(), start);
-                AddVirtualNode_4f3a10(a_solution.get(), start);
+                Function4f3a10(a_solution.get(), start);
+                Function4f3a10(a_solution.get(), start);
                 SetLoadedVirtualNodeIndices_11d7bc0(a_solution.get(), 0, 1);
-                AddNode_4f9830(a_solution.get(), start, niPointZero);
-                AddNode_4f9830(a_solution.get(), start, niPointZero);
+                Function4f9830(a_solution.get(), start, niPointZero);
+                Function4f9830(a_solution.get(), start, niPointZero);
                 built = true;
             }
         }
