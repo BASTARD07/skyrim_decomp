@@ -17,7 +17,7 @@ namespace
 }
 
 // Compute a three-dimensional cross product using cyclic permutations.
-static __m128 Cross(__m128 lhs, __m128 rhs)
+static inline __m128 Cross(__m128 lhs, __m128 rhs)
 {
     // The positive terms are yz, zx and xy.
     const auto forward = _mm_mul_ps(_mm_shuffle_ps(rhs, rhs, kZXY), _mm_shuffle_ps(lhs, lhs, kYZX));

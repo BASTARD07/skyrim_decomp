@@ -24,7 +24,7 @@ static inline void ReleaseActor(BSScrapArray<CombatTargetArc>& a_arcs, BSPointer
 
 
 // Wrap an endpoint to the range used for combat angles.
-static float WrapAngle(float angle)
+static inline float WrapAngle(float angle)
 {
     while (angle < 0.0f) {
         angle += kTwoPi;
