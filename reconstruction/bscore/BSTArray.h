@@ -5,7 +5,6 @@
 // BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSTArray::Clear: GUESS(low); which destructor each callee is
 // BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::unk04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArray::~BSScrapArray: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayBase::RemoveElements, a_items, a_to, a_from, a_count, a_elementSize: from BSTArray_301750.h, labelled there
 // Adapted bodies: BSTArray::~BSTArray, treated as adapted: shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT). The same BSTArray::~BSTArray body also appears in powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:451 (GPL-3.0). No code was adapted from the fork.
 #pragma once
 
@@ -29,9 +28,6 @@ class BSTArrayBase
 {
 public:
     ~BSTArrayBase();  // callee at 0xce0ca0
-
-    // Moves a_count elements from index a_from to index a_to and so closes the gap between them.
-    void RemoveElements(void* a_items, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_elementSize);  // callee at 0xce0980
 
     std::uint32_t size;   // 00
     std::uint32_t unk04;  // 04

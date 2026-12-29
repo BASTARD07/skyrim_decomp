@@ -5,6 +5,7 @@
 // GlobalPaths::DoDelete, GlobalPaths::names, GlobalPaths::rootLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GlobalPaths::MakeName, GlobalPaths::FindName, GlobalPaths::RemoveName, GlobalPaths::GetNames, GlobalPaths::DestroyNames, kNoName: GUESS(low)
 // GlobalPaths::unk10, GlobalPaths::kMaxPath, GlobalPaths::GetPrefix: GUESS(low)
+// MoveItems_ce0980, a_array, a_buffer, a_to, a_from, a_count, a_itemSize: from skyrim_shared/extradata/ExtraDataArray.h, labelled there
 // strcpy_s, strcat_s: the C runtime's secure string functions, as declared in the standard headers
 #pragma once
 
@@ -15,6 +16,9 @@
 #include "../bscore/BSFixedString.h"
 #include "../bscore/BSTArray.h"
 #include "AsyncArchiveStream_eca6c0.h"
+
+// Moves a run of elements inside the buffer; a member of the array base, which the merged header declares without it.
+void MoveItems_ce0980(BSTArrayBase& a_array, void* a_buffer, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce0980
 
 namespace BSResource
 {
@@ -111,7 +115,7 @@ namespace BSResource
         } else {
             BSFixedString& removed = GetNames(a_names)[a_index];
             DestroyNames(&removed, 1);
-            a_names.RemoveElements(a_names.data, a_index, a_index + 1, a_names.size - a_index - 1, sizeof(BSFixedString));
+            MoveItems_ce0980(a_names, a_names.data, a_index, a_index + 1, a_names.size - a_index - 1, sizeof(BSFixedString));
             a_names.size--;
         }
     }
