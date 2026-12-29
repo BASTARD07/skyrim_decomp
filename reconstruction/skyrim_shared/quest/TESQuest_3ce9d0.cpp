@@ -90,9 +90,9 @@ bool TESQuest::Load(TESFile* a_mod)
             AddObjective(objective);
             break;
         case kFNAM: {
-            // NOTE: original quirk: the number of FNAM is read and not used.
-            std::uint32_t unused = 0;
-            ReadNumber(*a_mod, unused);
+            // NOTE: original reads the flags that this subrecord holds and does not keep them.
+            std::uint32_t oldFlags = 0;
+            ReadNumber(*a_mod, oldFlags);
             break;
         }
         case kQTGL: {

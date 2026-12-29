@@ -26,7 +26,7 @@
 // TESForm: STANDIN EXE_RTTI; from skyrim_shared/forms/TESForm_262b20.h
 // LoadObjectBound, LoadScriptData, PrepareLoad, SetFormEditorID: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // LoadFullNameChunk, TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFullName_3c8410.h
-// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, objective, old, packed, seenNext, stage, target, unused, buffer, context, globalContext, textContext, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
+// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, objective, old, packed, seenNext, stage, target, oldFlags, buffer, context, globalContext, textContext, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -165,11 +165,17 @@ struct QuestTextGlobal
     };
 };
 
+// TESQuest::Load makes the aliases of a quest; their memory comes from the game heap.
+inline void* BGSRefAlias::operator new(std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
+
 class TESQuestStageItem
 {
 public:
     TESQuestStageItem();  // callee at 0x3e1aa0
-    // Items live on the game heap, whose singleton is initialised on first use.
+    // Items live on the game heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Reads the script subrecords of the entry from the file.
