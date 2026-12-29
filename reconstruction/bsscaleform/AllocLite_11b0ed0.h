@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and CrashLogger names through AllocLite_11b16f0.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and CrashLogger names through AllocLite_11b16f0.h; the accessors of Granulator_11a53f0.h, adapted from the Fallout 4 sibling).
+// Code origin: original reconstruction from the pinned image listing; the accessors are adapted from the Fallout 4 sibling, through Granulator_11a53f0.h.
 // SPDX-License-Identifier: CC0-1.0
 // AllocLite, DualTNode, RadixTree, RadixTreeMulti, AddrAccessor, AllocLite::Free: from AllocLite_11b16f0.h, labelled there
-// GetKey, GetChild, SetChild, SetParent: GUESS(low); the functions that RadixTree::Insert of AllocLite_11b16f0.h asks of its accessor
+// GetKey, GetChild, SetChild, SetParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in Granulator_11a53f0.h; the functions that RadixTree::Insert of AllocLite_11b16f0.h asks of its accessor
 // Adapted bodies: GetKey, GetChild, SetChild and SetParent have the shape of the accessors in Granulator_11a53f0.h of this project, which are adapted from the file named next.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_o2.cpp:1066 (through Granulator_11a53f0.h; not opened for this unit; CC0-1.0)
 #pragma once
