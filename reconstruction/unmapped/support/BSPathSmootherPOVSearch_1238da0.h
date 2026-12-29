@@ -2,6 +2,7 @@
 // Code origin: original clean-room reconstruction.
 // SPDX-License-Identifier: CC0-1.0
 // BSPathSmootherPOVSearch: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: from gamebryo/nimain/NiQuatTransform.h, labelled there
 // SearchScrapHeap, SearchHeapManager, g_searchHeapManager, g_searchHeapInitState, PathSmootherArray, ReleaseScrapBlock, ClearSearchData, ClearArray, ReleaseBlock, GetThreadScrapHeap, arrays, buffer2E0, buffer2E8: GUESS(low) STANDIN
 // PathSmootherEnd, PathSmootherPlacer, BSPathSmootherPOVSearch::start, BSPathSmootherPOVSearch::goal, BSPathSmootherPOVSearch::unk1CC, BSPathSmootherPOVSearch::unk1EC, BSPathSmootherPOVSearch::placer: GUESS(low)
 // BSPathSmootherPOVSearch::Function1238b90, BSPathSmootherPOVSearch::Function1238fb0, BSPathSmootherPOVSearch::Function1239d30, BSPathSmootherPOVSearch::Function123a350, BSPathSmootherPOVSearch::Function123a7f0: GUESS(low); named by address, purpose unknown
