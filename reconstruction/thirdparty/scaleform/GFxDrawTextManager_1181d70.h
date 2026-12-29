@@ -149,7 +149,7 @@ public:
     // The parts that either format sets; where both set one, the other format's is taken.
     TextFormat Merge(const TextFormat& a_other) const;  // callee at 0xdffb60
 
-    void SetFontList(const wchar_t* a_names, std::size_t a_length = static_cast<std::size_t>(-1));  // callee at 0xe005f0
+    void SetFontList(const char* a_names, std::size_t a_length = static_cast<std::size_t>(-1));  // callee at 0xe005f0
     void SetBold(bool a_bold);            // callee at 0xe00240
     void SetItalic(bool a_italic);        // callee at 0xe00740
     void SetUnderline(bool a_underline);  // callee at 0xe00970

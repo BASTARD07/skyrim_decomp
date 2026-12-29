@@ -203,7 +203,7 @@ public:
 
     // Each of these changes one part of the look of the characters from startPos up to endPos, and of new text.
     void SetColor(const std::uint32_t& color, std::size_t startPos, std::size_t endPos);       // compared: 0x1183670
-    void SetFont(const wchar_t* fontName, std::size_t startPos, std::size_t endPos);           // compared: 0x1183cf0
+    void SetFont(const char* fontName, std::size_t startPos, std::size_t endPos);              // compared: 0x1183cf0
     void SetFontSize(float fontSize, std::size_t startPos, std::size_t endPos);                // compared: 0x1183ea0
     void SetFontStyle(std::uint32_t fontStyle, std::size_t startPos, std::size_t endPos);      // compared: 0x1184070
     void SetUnderline(bool underline, std::size_t startPos, std::size_t endPos);               // compared: 0x1184bd0
