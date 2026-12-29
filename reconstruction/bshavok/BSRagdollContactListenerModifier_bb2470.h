@@ -3,7 +3,7 @@
 // BSRagdollContactListenerModifier, hkbModifier, hkpContactListener: EXE_RTTI STANDIN; only what these functions need is declared
 // contactEvent, bones, throwEvent, ragdollRigidBodies: OBSERVED; member names in the image's reflection data, as in the merged BSRagdollContactListenerModifier_bb1f50.h
 // ContactPointCallback, hkpContactPointEvent, hkContactPoint, hkpRigidBody, bodies, contactPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// GetBody, a_index, SearchArray, LastIndexOf, position, normal, distance, data, size, capacityAndFlags, a_event, a_element, unk00, unk08, unk18: GUESS(low)
+// GetBody, a_index, SearchArray, LastIndexOf, position, normal, distance, a_event, a_element, unk00, unk08, unk18: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 

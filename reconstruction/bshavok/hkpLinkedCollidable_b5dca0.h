@@ -2,6 +2,7 @@
 // Code origin: declarations follow the cited sibling, with the offsets of the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpLinkedCollidable.h:29, include/hkpCollidable.h:71, include/hkpCdBody.h:22 (CC0-1.0)
 // hkpLinkedCollidable, hkpCollidable, hkpCdBody, hkpTypedBroadPhaseHandle, BoundingVolumeData and their members with an m_ prefix: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Partial views: the classes hold what the constructor needs, with untyped pointers.
 // CollisionEntryArray, SetOwner, data, size, capacityAndFlags, unk1F, unk24, a_shape, a_motion, a_type, a_owner: GUESS(low)
 // Adapted bodies: the constructors of hkpCdBody and hkpTypedBroadPhaseHandle, from the sibling headers of the same names (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
@@ -67,7 +68,7 @@ struct CollisionEntryArray
 };
 static_assert(sizeof(CollisionEntryArray) == 0x10, "CollisionEntryArray size");
 
-// Stand-in base view of hkpCdBody.
+// Partial view of hkpCdBody.
 class hkpCdBody
 {
 public:
@@ -85,7 +86,7 @@ public:
     void*         m_parent;    // 18
 };
 
-// Stand-in base view of hkpCollidable.
+// Partial view of hkpCollidable.
 class hkpCollidable : public hkpCdBody
 {
 public:
@@ -109,7 +110,7 @@ public:
     float                           m_allowedPenetrationDepth;  // 68
 };
 
-// Stand-in view of hkpLinkedCollidable for its constructor.
+// Partial view of hkpLinkedCollidable for its constructor.
 class hkpLinkedCollidable : public hkpCollidable
 {
 public:

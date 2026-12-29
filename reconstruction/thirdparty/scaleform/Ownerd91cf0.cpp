@@ -12,7 +12,7 @@ GRefCountNTSImpl* Ownerd91cf0::Functiond91cf0()
     GRefCountNTSImpl*            result = nullptr;
     const GPtr<GRefCountNTSImpl> resolved = weak.Resolve();
     if (resolved) {
-        const GPtr<GRefCountNTSImpl> held(resolved);
+        const GPtr<GRefCountNTSImpl> held(resolved);  // guess: the original hands the object through a second pointer
         result = held.get();
     }
     return result;

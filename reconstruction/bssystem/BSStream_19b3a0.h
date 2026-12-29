@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSStream_19b3a0: STANDIN EXE_RTTI; a view of BSStream, whose class table the destructor stores
 // NiStream_19b3a0: STANDIN GUESS(low); the base class, whose destructor runs last
-// ScatterTable_19b3a0, table, unk628, unk10, entries, capacity, remaining, first, second, storage: GUESS(low); the form follows ScatterTable_fca440.h
+// ScatterTable_19b3a0, table, unk628, unk10, entries, capacity, remaining, first, second, storage: GUESS(low); the form follows ScatterTable_fca440.h, with two differences
+// Differences from that table: a longer head, and one 64-bit member of unknown meaning (unk10) where that table keeps two 32-bit counts. Two separate counts were tried here and do not match
 // Entry_fca440, DestroyPair_fca440: from ScatterTable_fca440.h, labelled there
 // NiPointer, NiRefObject: from NiPointer.h, labelled there
 // SPDX-License-Identifier: CC0-1.0
@@ -43,7 +44,7 @@ struct ScatterTable_19b3a0
 
     std::uint32_t unk00[3];   // 00
     std::uint32_t capacity;   // 0C
-    std::uint64_t unk10;      // 10, cleared with the table; what it is for is not known
+    std::uint64_t unk10;      // 10, not known; guess: the two counts of ScatterTable_fca440.h kept as one value
     std::uint64_t unk18[2];   // 18
     Entry_fca440* entries;    // 28
 };
