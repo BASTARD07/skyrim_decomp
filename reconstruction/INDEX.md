@@ -86327,7 +86327,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkpRigidBody_1066970` | `bhkCharacterController::IsHurtfulBody` (COMMUNITY) | `sse-steam-1-7-104` / `0x1066970` / 86 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1066970.json` | matched | full | - |
 | `unmapped/support/Obj10669d0` | `Function10669d0` (GUESS) | `sse-steam-1-7-104` / `0x10669d0` / 13 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10669d0.json` | matched | full | - |
 | `unmapped/support/Owner10669f0_10669f0` | `Function10669f0` (GUESS) | `sse-steam-1-7-104` / `0x10669f0` / 151 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10669f0.json` | matched | full | - |
-| - | `bhkCharacterController::ProcessHurtfulBody` (COMMUNITY) | `sse-steam-1-7-104` / `0x1066c60` / 745 | - | - | mapped | - | - |
+| `bshavok/bhkCharacterController_1066c60` | `bhkCharacterController::ProcessHurtfulBody` (COMMUNITY) | `sse-steam-1-7-104` / `0x1066c60` / 745 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1066c60.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1067bd0` | `Function1067bd0` (GUESS) | `sse-steam-1-7-104` / `0x1067bd0` / 364 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1067bd0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_10687b0` | `Function10687b0` (GUESS) | `sse-steam-1-7-104` / `0x10687b0` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10687b0.json` | matched | full | - |
 | `unmapped/leaves/TableStoreLeaf10687d0` | `TableStoreLeaf10687d0::~TableStoreLeaf10687d0` (GUESS) | `sse-steam-1-7-104` / `0x10687d0` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10687d0.json` | matched | family | open |
