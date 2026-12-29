@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and project layout at 0x115e470 using CrashLogger and Fallout 4 DB hints).
+// Source exposure: mixed (pinned image and project layout at 0x115e470, including a Fallout 4 PDB member name).
 // Code origin: revised from the project reconstruction in #5463 and the constructor at 0x115e470.
 // SPDX-License-Identifier: CC0-1.0
 // HkpObj_11605e0, FilterState_11605e0, QueryBuffer_11605e0, QueryContext_11605e0, g_defaultVec_325b880, ExecuteQuery_115e4e0: GUESS(low) STANDIN; a single-item operation with a temporary buffer
@@ -23,6 +23,8 @@ struct alignas(16) FilterState_11605e0
 };
 static_assert(sizeof(FilterState_11605e0) == 0x20, "FilterState_11605e0 is 0x20 bytes");
 
+// The constructor at 0x115e470 supplies the count offset. Its community
+// class name is uncertain here, so this partial view uses a local name.
 struct QueryBuffer_11605e0
 {
     QueryBuffer_11605e0();

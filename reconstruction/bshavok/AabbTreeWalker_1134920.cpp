@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0x1134920 AabbTreeWalker_1134920::Walk
-// Adapted bodies: none
+// Adapted bodies: Walk from project PR #5494.
 #include "AabbTreeWalker_1134920.h"
 
 // Traverses an AABB tree iteratively from the given root node using an inline stack.
@@ -23,6 +23,8 @@ void AabbTreeWalker_1134920::Walk(AabbNode_1134920* a_node)
             stack.PopBack();
         } else {
             a_node = nodes.Get(a_node->childIndex);
+            // UpdateNode (0x1135980) sets the left child's skip to the right
+            // child's index. The walk relies on that sibling when it pops.
             AabbNode_1134920* sibling =
                 (a_node->skip != 0x7FFFU) ? nodes.Get(a_node->skip) : nullptr;
             stack.PushBack(sibling);
