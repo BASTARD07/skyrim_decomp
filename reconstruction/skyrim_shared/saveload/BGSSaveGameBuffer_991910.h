@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing)
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through SaveGameListener_931940.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSSaveGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
