@@ -8,9 +8,9 @@
 
 #include "skyrim_shared/forms/TESFile_262b20.h"
 
-// Reads the numbers of the current subrecord at once; tells whether they were read.
-// NOTE: original keeps the numbers that a subrecord that is too short leaves out. Where the bytes of a file are turned
-// around, it turns the old numbers before the read as well, so that the turn after the read gives them back.
+// Reads the numbers of the current subrecord at once; tells whether they were read. A subrecord may be shorter than the
+// record, and the numbers that it leaves out keep their values. In a file whose bytes are turned around, the turn after
+// the read goes over those numbers too; so they are turned once before the read, and come out as they were.
 template <class T>
 inline bool ReadNumbers(TESFile* a_file, T& a_numbers)
 {
