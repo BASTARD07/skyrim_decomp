@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a Fallout 4 sibling body; community declarations; CrashLogger PDB names; sibling-build symbol names and run-time type information through the included headers).
+// Source exposure: mixed (the pinned image listing; a Fallout 4 sibling body; community declarations; CrashLogger PDB names; sibling-build symbol names and run-time type information through the included headers; names of the 2013 symbol map in included headers).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,6 +8,7 @@
 // EnableBloodDecalGeometry, BSShaderUtil, BSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ActorMagicCaster, EffectSetting, MagicItem, Actor, AIProcess: from the included headers, labelled there
 // GetEnchantmentShader, WeaponEnchantmentController::WeaponEnchantmentController, Function5db1a0, Function15153e0, a_caster, a_target, a_spell, a_effects, a_object, a_enable, a_fade, a_size: GUESS(low)
+// g_actor31df300: GUESS(low); as in the merged bsscript/Actor_a03560.h
 // TESEffectShader::flagsHigh, spell, costValue, effect, biped, node, unk000, unk1B4, Slot01 to Slot22: GUESS(low)
 #pragma once
 
@@ -125,3 +126,5 @@ public:
     bool                  firstPerson;  // 38
 };
 static_assert(sizeof(WeaponEnchantmentController) == 0x40, "WeaponEnchantmentController size");
+
+extern Actor* g_actor31df300;  // data at 0x31df300, the player's actor

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; run-time type information through the included headers).
+// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names; run-time type information through the included headers; names of the 2013 symbol map in included headers).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; the names of the parameters and locals were then taken from it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_8_f4.cpp:1069

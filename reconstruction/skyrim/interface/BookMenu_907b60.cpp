@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names, run-time type information and the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names, run-time type information and the sources of the included headers; names of the 2013 symbol map in included headers).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

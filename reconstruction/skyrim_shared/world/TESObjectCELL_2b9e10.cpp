@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources named in the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources named in the included headers; names of the 2013 symbol map, sibling sources and run-time type information in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -20,7 +20,7 @@ bool TESObjectCELL::UpdateFadingReference(float a_time, ReferencePtr2baf50 a_ref
                     fade->flags02Bit5 = 0;
                 }
 
-                // An int, as the unit does not match with a bool.
+                // NOTE: original; the answer is kept as an int.
                 const int    isMarker = IsMarkerReference(a_reference.get());
                 NiUpdateData update = { a_time, kUpdateFlags };
                 if (!isMarker) {

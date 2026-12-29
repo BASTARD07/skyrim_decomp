@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources named below but not opened; CrashLogger PDB names).
+// Source exposure: mixed (community headers; sibling sources named below but not opened; CrashLogger PDB names; names of the 2013 symbol map in included headers).
 // Code origin: declarations, with short members that follow the community class; one declaration for the units that share these classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT)

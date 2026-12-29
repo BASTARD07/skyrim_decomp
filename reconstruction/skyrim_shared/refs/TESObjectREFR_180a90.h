@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; symbol file names of Fallout: New Vegas; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; symbol file names of Fallout: New Vegas; names of the 2013 symbol map in included headers; the pinned image listing and its run-time type information).
 // Code origin: declarations, with short accessors named under Adapted bodies or written from the pinned image listing; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::HasRadiusOverride, from f4blk_140470000_e_f2.cpp:211; GetHandle, from f4blk_140400000_d_f4.cpp:234; LOADED_REF_DATA::HasHavok, from f4blk_140140000_3_o2.cpp:66 (all CC0-1.0). The other sibling files are where declared names come from.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the sources of the included headers; names of the 2013 symbol map in included headers).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; names and shapes taken from them afterwards are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_9_o2.cpp:52
@@ -8,7 +8,7 @@
 // BookMenu::GetIMGTagFilename, BSstristr, BSResource, BSResource::RemapTable, RemapTable::RemapChar, RemapTable::TableA: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_bookText, a_strLength, a_tagOffset, a_filename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled there with type prefixes
 // g_imagePrefix196ffa4, kImagePrefixLength, kNameOffset: GUESS(low)
-// a_char, a_string1, a_string2, a_length2, length1, nameStart, nameEnd, scan, count, i, j: GUESS(low)
+// a_char, a_string1, a_string2, a_length2, length1, count, i, j: GUESS(low)
 // SimpleAnimationGraphManagerHolder::unk08, SimpleAnimationGraphManagerHolder::unk10: GUESS(low)
 // IMenu, GPtr, GFxMovieView, BSTEventSink, IAnimationGraphManagerHolder, BSTSingletonImplicit: declared and labelled in the included headers
 // BookMenu::unk7C, BookMenu::unk97: GUESS(low); filler words, called pad there in the community headers

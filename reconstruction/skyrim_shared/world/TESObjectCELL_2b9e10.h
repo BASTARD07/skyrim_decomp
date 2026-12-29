@@ -1,13 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources named in the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the sources named in the included headers; names of the 2013 symbol map, sibling sources and run-time type information in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::UpdateFadingReference, TESBoundObject, BSFadeNode, LOADED_CELL_DATA: from TESObjectCELL_2baf50.h, labelled there
-// Main::IsRoomVisible, ShadowSceneNode::AttachObjectToList: CRASHLOGGER_PDB(59818@2026.10.24)
+// Main::IsRoomVisible: CRASHLOGGER_PDB(59818@2026.10.24)
+// ShadowSceneNode::AttachObjectToList, a_secondary: GUESS(low); as in the merged bsshader/ShadowSceneNode_Tls.cpp
 // Main, ShadowSceneNode, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the functions that are called
 // g_main3230530, g_shadowSceneNode, g_taskQueue3242650: GUESS(low); the names of several merged units
 // TaskQueueInterface::Function667a50, TaskQueueInterface::Function6676f0, Function2d55d0: GUESS(low)
 // GetChild, IsMarkerReference, HasFlagBit, kUpdateFlags, kAttachToSceneBit, kFunction2d55d0Bit, kFunction667a50Bit, kUnfadedChild: GUESS(low)
-// a_room, a_object, a_attach, a_flag, a_node, a_index, a_bit, a_data, a_reference: GUESS(low)
+// a_room, a_object, a_flag, a_node, a_index, a_bit, a_data, a_reference: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -23,7 +24,7 @@ public:
 class ShadowSceneNode
 {
 public:
-    void AttachObjectToList(NiAVObject* a_object, bool a_attach);  // callee at 0x150e780
+    void AttachObjectToList(NiAVObject* a_object, bool a_secondary);  // callee at 0x150e780
 };
 
 class TaskQueueInterface
