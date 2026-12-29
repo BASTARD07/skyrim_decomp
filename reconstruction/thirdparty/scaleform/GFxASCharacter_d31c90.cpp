@@ -11,8 +11,7 @@ GFxCharacterHandle* GFxASCharacter::GetCharacterHandle()
 {
     if (!handle) {
         GFxMovieRoot* const movie = GetMovieRoot();
-        // both base classes have a function of this name
-        if (static_cast<GASObjectInterface*>(this)->GetObjectType() == GASObjectInterface::kMovieClip && IgnoresActions()) {
+        if (GetScriptObjectType() == kMovieClip && IgnoresActions()) {
             GFxCharacterHandle* const created =
                 new (movie->heap) GFxCharacterHandle(FindEnvironment()->stringContext.globalContext->GetBuiltin(0), nullptr, nullptr);
             GFxCharacterHandle* const previous = handle;
