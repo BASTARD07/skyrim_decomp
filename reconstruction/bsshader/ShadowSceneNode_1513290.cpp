@@ -63,10 +63,10 @@ void ShadowSceneNode::AccumulateLight_se99753_ae106401(BSLight* a_light, ShadowO
                 process->GetPortalGraphEntry()->version = ver;
             }
             float nearPlane = camera->frustum.nearPlane;
-            float dz = nearPlane * camera->world.rotate.entry[6];
-            float dy = nearPlane * camera->world.rotate.entry[3];
+            float dz = nearPlane * camera->world.rotate.entry.row2[0];
+            float dy = nearPlane * camera->world.rotate.entry.row1[0];
             NiPoint3 point(
-                nearPlane * camera->world.rotate.entry[0] + camera->world.translate.x,
+                nearPlane * camera->world.rotate.entry.row0[0] + camera->world.translate.x,
                 dy + camera->world.translate.y,
                 dz + camera->world.translate.z);
             if (room) {
