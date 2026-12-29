@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and CrashLogger PDB names; merged units of this project: skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESIdleForm_3b6750.h, labelled there; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; CommonLibSSE-NG (MIT) declarations for the members of the form.
+// Code origin: declarations only, from the pinned image listing and CommonLibSSE-NG (MIT) for the members of the form; the form of the loop in the .cpp is adapted as named there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESIdleForm, TESForm, LoadData, LoadObjectBound, SetFormEditorID, TESFile, IDLE_DATA, IdleEventName, TESCondition: labelled in the included headers
 // TESIdleForm::Load: CRASHLOGGER_PDB(59818@2026.10.24)

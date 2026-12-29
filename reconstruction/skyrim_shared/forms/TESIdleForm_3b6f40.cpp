@@ -63,7 +63,7 @@ bool TESIdleForm::Load(TESFile* a_file)
             Function4a6870(&conditions, a_file);
             break;
         case kDATA:
-            LoadData(a_file, &data, sizeof(data) - sizeof(data.unk06));
+            LoadData(a_file, &data, sizeof(data) - sizeof(data.unk06));  // guess: the last member is not part of the record
             break;
         case kANAM:
         {
@@ -79,6 +79,7 @@ bool TESIdleForm::Load(TESFile* a_file)
             break;
         }
         }
+        // The bytes of the data are swapped after the switch, as in the merged TESObjectBOOK_27f870.cpp and BGSHazard_262010.cpp.
         if (chunkID == kDATA && a_file->isBigEndian) {
             ByteOrder::Swap(data.replayDelay);
         }

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names from the merged FreeFunction_e35bf0 files of this folder).
-// Code origin: original reconstruction from the pinned image listing; the token and text types come unchanged from the included header.
+// Code origin: the classes here are original, from the pinned image listing; the token and text types come unchanged from the included header; the form of the function's body in the .cpp is adapted as named there.
 // SPDX-License-Identifier: CC0-1.0
 // Functione36170, ParagraphStylee36170, ParagraphStylee36170::Alignment, ParagraphStylee36170::presentMask, StyledParagraphse36170, StyledParagraphse36170::SetAlignment: GUESS(low)
 // g_text1839ab4, g_text1a30260, g_text1839abc, g_text1a37640, a_alignment, a_index, a_paragraphs, a_tokens, i: GUESS(low)

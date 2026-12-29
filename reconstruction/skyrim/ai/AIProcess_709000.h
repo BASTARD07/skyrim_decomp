@@ -33,6 +33,7 @@
 // BSPathfindingTemporary::~BSPathfindingTemporary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState, Actor::actorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::DoSetMoveMode: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::ProcessFollow_MiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLoadFormData::flags, BGSLoadFormData::version: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkVector4: from bshavok/hkVector4_b06940.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPoint3, BSPathingLocation, PathingRequest, BSTSmartPointer, BSScrapArray: from skyrim_shared/pathfinding/BSPathingLocation.h and the header it includes; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // BSPathfindingTemporary: the class also stands in the merged skyrim/ai/AIProcess_7197d0.h, whose text it follows
@@ -287,8 +288,8 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_SLEEPING = 7
 };
 
-// The part of an actor at C0 that sets its state. The numbers of the state follow it at C8 as members of Actor: nMoveMode is
-// the one that DoSetMoveMode is asked to change.
+// The part of an actor at C0 that sets its state. The numbers of the state follow it at C8 as members of Actor.
+// guess: nMoveMode is the one that DoSetMoveMode changes.
 class ActorState
 {
 public:

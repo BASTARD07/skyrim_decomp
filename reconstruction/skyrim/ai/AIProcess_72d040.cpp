@@ -41,6 +41,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
         SetTargetForPackage(apActor);
         HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(hTarget, sptarget);
         if (sptarget) {
+            // NOTE: original writes through pMiddleHigh here and at the end without a test, like ProcessFollowOneHour_MiddleHigh.
             pMiddleHigh->lastSeenPosition = sptarget->Location;
         }
     }
@@ -78,6 +79,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
     const float fRadius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
     const NiPoint3 delta = pMiddleHigh->lastSeenPosition - sptarget->Location;
     if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath.GetFloat() * fAIMoveDistanceToRecalcFollowPath.GetFloat() || (fDistanceSq > fRadius * fRadius && apActor->IsPathingComplete())) {
+        // NOTE: original does not use the answer.
         apActor->actorState.DoSetMoveMode(static_cast<std::uint16_t>(aiMoveMode));
         TESObjectCELL* pCell = sptarget->pParentCell;
         TESWorldSpace* pWorldSpace = sptarget->GetWorldspace();
