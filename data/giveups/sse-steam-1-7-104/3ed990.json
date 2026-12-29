@@ -10,7 +10,7 @@
         "setters with a mask and an or",
         "about 20 forms of the mask"
       ],
-      "still_differs": "only the store of the priority differs: the target masks the 32-bit word, the draft clears one byte of it",
+      "still_differs": "only the store of the priority differs: the draft writes a narrower part of the word than wanted",
       "suspected_cause": "the type of the packed priority word",
       "best_similarity": 87.26,
       "similarity_basis": "aligned matching bytes of the last compare",

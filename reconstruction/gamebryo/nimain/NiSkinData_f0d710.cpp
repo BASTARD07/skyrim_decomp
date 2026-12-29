@@ -24,8 +24,8 @@ void NiSkinData::LoadBinary(NiStream& a_stream)
         a_stream.SetError(3);
 
         char message[0x200];
-        if (a_stream.unk00C[0]) {
-            sprintf_s(message, sizeof(message), g_oldSkinNamed1a4c538, a_stream.unk00C, a_stream.inputFilePath);
+        if (a_stream.header.author[0]) {
+            sprintf_s(message, sizeof(message), g_oldSkinNamed1a4c538, a_stream.header.author, a_stream.inputFilePath);
         } else {
             sprintf_s(message, sizeof(message), g_oldSkin1a4c578, a_stream.inputFilePath);
         }

@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_3_f4.cpp:152
 #include "NiPSysData_faa990.h"
 
-// Gives a clone of the particle data its own copies of every array and the numbers that go with them.
+// Gives a clone of the particle data its own arrays and the numbers that go with them. The positions start at zero and the colours
+// are left open; every other array is a copy.
 void NiPSysData::CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning)
 {
     NiObject::CopyMembers(a_dest, a_cloning);
@@ -35,6 +36,7 @@ void NiPSysData::CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning)
     float* newRadii = static_cast<float*>(NiMalloc(maxNumVertices * sizeof(float)));
     std::memcpy(newRadii, radii, floatBytes);
     a_dest->Functionf14c40(newRadii);
+    // NOTE: original: the number of vertices is set a second time.
     a_dest->numVertices = numVertices;
 
     if (rotationAngles) {

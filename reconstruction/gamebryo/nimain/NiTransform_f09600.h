@@ -27,7 +27,7 @@ public:
 
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    // Copies the three numbers one at a time.
+    // Copies the three numbers one at a time, as the assignment does.
     NiPoint3(const NiPoint3& a_src) : x(a_src.x), y(a_src.y), z(a_src.z) {}
 
     static void* operator new[](std::size_t a_size)

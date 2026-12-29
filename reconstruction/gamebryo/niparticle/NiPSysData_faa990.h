@@ -12,7 +12,8 @@
 // NiMalloc, NiFree: GUESS(low); as the merged unit gamebryo/nimain/NiKeyframeManager_f7db10.h declares them
 // NiMemObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Set, SetAspectRatio, SetSpeedToAspectAspect2, SetSpeedToAspectAspect1, SetSpeedToAspectSpeed2, ZeroBlock: GUESS(low)
-// unk*, a_size, a_block, a_center, a_radius, a_dest, a_ratio, a_value, a_rotations, a_sizes, a_radii, a_angles, a_axes, a_indices, a_offsets, a_count, NiParticleInfo::unk00: GUESS(low)
+// unk*, a_size, a_block, a_center, a_radius, a_dest, a_ratio, a_value, a_rotations, a_sizes, a_radii, a_angles, a_axes, a_indices, a_offsets, a_count: GUESS(low)
+// NiParticlesData, velocity, age, lifespan, lastUpdate, unk18, unk1A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -28,7 +29,7 @@ class NiCloningProcess;
 void* NiMalloc(std::size_t a_size);  // callee at 0xeac790
 void  NiFree(void* a_block);         // callee at 0xeaca30
 
-// Sets a block to zero.
+// Sets a block to zero; the compared code keeps the block's address as an argument of its own.
 inline void ZeroBlock(void* a_block, std::size_t a_size)
 {
     std::memset(a_block, 0, a_size);
@@ -100,16 +101,20 @@ class NiParticleInfo : public NiMemObject
 public:
     NiParticleInfo();  // callee at 0xfc1330
 
-    std::uint8_t unk00[0x20];  // 00
+    NiPoint3      velocity;    // 00
+    float         age;         // 0C
+    float         lifespan;    // 10
+    float         lastUpdate;  // 14
+    std::uint16_t unk18;       // 18
+    std::uint16_t unk1A;       // 1A
+    std::uint32_t unk1C;       // 1C
 };
 static_assert(sizeof(NiParticleInfo) == 0x20, "NiParticleInfo size");
 
-// The data of a particle system.
-class NiPSysData : public NiObject
+// The particles that a set of particles draws.
+class NiParticlesData : public NiObject
 {
 public:
-    void CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning);  // compared: 0xfaa990
-
     // Each of these takes an array in place of the one held before.
     void Functionf14ca0(void* a_rotations);                                     // callee at 0xf14ca0
     void Functionf14c70(float* a_sizes);                                        // callee at 0xf14c70
@@ -151,12 +156,22 @@ public:
     std::uint8_t    unk89;                   // 89
     std::uint16_t   unk8A;                   // 8A
     std::uint32_t   unk8C;                   // 8C
+};
+static_assert(offsetof(NiParticlesData, bound) == 0x14, "NiParticlesData::bound offset");
+static_assert(offsetof(NiParticlesData, textureIndices) == 0x80, "NiParticlesData::textureIndices offset");
+static_assert(sizeof(NiParticlesData) == 0x90, "NiParticlesData size");
+
+// The data of a particle system.
+class NiPSysData : public NiParticlesData
+{
+public:
+    void CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning);  // compared: 0xfaa990
+
     NiParticleInfo* particleInfo;            // 90
     float*          rotationSpeeds;          // 98
     std::uint16_t   addedParticleCount;      // A0
     std::uint16_t   addedParticlesBase;      // A2
     std::uint32_t   unkA4;                   // A4
 };
-static_assert(offsetof(NiPSysData, bound) == 0x14, "NiPSysData::bound offset");
-static_assert(offsetof(NiPSysData, textureIndices) == 0x80, "NiPSysData::textureIndices offset");
+static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "NiPSysData::particleInfo offset");
 static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData size");

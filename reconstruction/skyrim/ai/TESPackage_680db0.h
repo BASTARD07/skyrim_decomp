@@ -194,9 +194,9 @@ public:
 };
 static_assert(sizeof(PackageEventAction) == 0x20, "PackageEventAction size");
 
-// What an actor is told to do, where, when and at what.
 class TESUseWeaponPackageData;
 
+// What an actor is told to do, where, when and at what.
 class TESPackage : public TESForm
 {
 public:
