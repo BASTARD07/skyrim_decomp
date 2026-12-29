@@ -13,7 +13,7 @@
 // worldTranslate: GUESS(low); the translation of the community member world
 // curveValue: CRASHLOGGER_PDB(59818@2026.10.24); the PDB gives twelve raw bytes, the three floats are from the listing
 // ActiveSoundTable, capacity, freeCount, CountUsed: GUESS(low) STANDIN; a partial view of the table of active sounds, with only its two counters declared
-// NewMessage, kFlagRunning, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
+// NewMessage, kFlagRunning, kStartFailedBit, kNoAudioBit, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 // SOUND_MSG::Unk5, SOUND_MSG::Unk6, SOUND_MSG::Unk7, SOUND_MSG::Unk26, SOUND_MSG::Unk30, SOUND_MSG::Unk48, BSAudioManager::Functionccb7e0, BSAudioManager::Functionccb8b0, BSAudioManager::Functionccb900, BSAudioManager::Functionccb950, BSAudioManager::Functionccc670, BSAudioManager::Functionccc830, BSAudioManager::Functionccca50: GUESS(low)
 // BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
@@ -110,6 +110,7 @@ public:
         id = a_target;
         iData = a_number;
         pData = a_payload;
+        // The pool hands out a message whose pointer holds nothing valid, so the pointer is made here and not assigned.
         new (&spData) NiPointer<NiAVObject>(a_object);
         next = nullptr;
         prev = nullptr;
@@ -365,6 +366,8 @@ public:
     bool GetFlag(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
 
     static constexpr std::uint32_t kFlagRunning = 1;
+    static constexpr std::uint32_t kStartFailedBit = 2;  // guess: the platform did not start
+    static constexpr std::uint32_t kNoAudioBit = 5;      // the system that plays nothing is in use
     static constexpr std::uint32_t kAudioInitContext = 0x2B;
     static constexpr std::int32_t kMessagePoolSize = 256;
     static constexpr std::int32_t kThreadStackSize = 0x8000;

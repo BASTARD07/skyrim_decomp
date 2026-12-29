@@ -8,8 +8,8 @@
 #include "BSAudioManager_cca900.h"
 
 // Takes over the settings and creates the named audio system, fills the message pool and makes the audio thread.
-// Unless bit 5 of the flags is set it starts the thread and waits until the thread has handled the first message.
-// When bit 2 is set afterwards, the system that plays nothing takes the place of the other one.
+// Unless there is to be no audio it starts the thread and waits until the thread has handled the first message.
+// When that start has failed, the system that plays nothing takes the place of the other one.
 void BSAudioManager::Initialize(BSAudioInit& a_init)
 {
     AutoMemContext context(kAudioInitContext);
@@ -35,7 +35,7 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
             platformInstance = previous;
         }
     } else {
-        flags |= 0x20;
+        flags |= 1u << kNoAudioBit;
     }
     g_soundCounter3273924 = 0;
     BSSoundMessage* pooled = nullptr;
@@ -48,7 +48,7 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
     ownerThread = new BSAudioManagerThread;
     fMasterVolume = a_init.fMasterVolume;
     uiAudioHWThread = a_init.uiAudioHWThread;
-    if (!GetFlag(5)) {
+    if (!GetFlag(kNoAudioBit)) {
         InitSettings = a_init;
         if (ownerThread) {
             if (ownerThread->threadID == 0) {
@@ -65,10 +65,10 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
         }
         InitSemaphore platformInitSema;
         QueueMessage(SOUND_MSG::Init, 0, 0, &platformInitSema, NiPointer<NiAVObject>(),
-            g_pointOrigin331c458);
+            g_zeroPoint331c458);
         platformInitSema.Wait();
     }
-    if (GetFlag(2)) {
+    if (GetFlag(kStartFailedBit)) {
         BSAudio* failed = platformInstance;
         const IBSTCreator<BSAudio>* creator = AudioFactories::QInstance().GetFactory(failed->GetSystemName());
         if (creator) {
@@ -83,5 +83,5 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
         created->Init(&a_init.unk08);
     }
     SetCaching(a_init.bCacheSounds);
-    flags |= 1;
+    flags |= kFlagRunning;
 }
