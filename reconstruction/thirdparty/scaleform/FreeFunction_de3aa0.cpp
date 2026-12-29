@@ -31,11 +31,8 @@ void Functionde3aa0(const GASFnCall& a_call)
     a_call.result->SetAsObject_d0d6d0(object.get());
 
     object->filter.blurFilterParams.passes = 1;
-    // NOTE: original works the offset out after the distance and again after the angle, so the first time a new object has no angle yet.
-    object->filter.distance = 80;
-    object->filter.blurFilterParams.offset = object->filter.GetOffset();
-    object->filter.angle = 450;
-    object->filter.blurFilterParams.offset = object->filter.GetOffset();
+    object->SetDistance(80);
+    object->SetAngle(450);
 
     // NOTE: original quirk: the highlight starts out black and the shadow white.
     GColor& highlight = object->filter.blurFilterParams.color;
@@ -53,11 +50,9 @@ void Functionde3aa0(const GASFnCall& a_call)
     // Each argument that is given replaces a setting: distance, angle, color and opacity of the highlight, color and opacity of the
     // shadow, width and height of the blur, strength, passes, whether the bevel lies inside, knockout.
     if (a_call.argCount > 0) {
-        object->filter.distance = static_cast<std::uint16_t>(a_call.Arg(0).ToInt32_d0dfc0(a_call.env) * 20);
-        object->filter.blurFilterParams.offset = object->filter.GetOffset();
+        object->SetDistanceInPixels(a_call.Arg(0).ToInt32_d0dfc0(a_call.env));
         if (a_call.argCount > 1) {
-            object->filter.angle = static_cast<std::uint16_t>(a_call.Arg(1).ToInt32_d0dfc0(a_call.env) * 10);
-            object->filter.blurFilterParams.offset = object->filter.GetOffset();
+            object->SetAngleInDegrees(a_call.Arg(1).ToInt32_d0dfc0(a_call.env));
             if (a_call.argCount > 2) {
                 SetColorKeepAlpha(highlight, a_call.Arg(2).ToUInt32_d0eff0(a_call.env));
                 if (a_call.argCount > 3) {

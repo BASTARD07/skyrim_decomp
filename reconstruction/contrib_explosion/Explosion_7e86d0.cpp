@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x7e86d0 Explosion::Function7e86d0
+// CI hash: 0x7e86d0 ?Function7e86d0@Explosion@@QEAAXPEAUDamageNodeData@@PEAVNiAVObject@@M@Z
 // Adapted bodies: none.
 #include "Explosion_7e86d0.h"
 
