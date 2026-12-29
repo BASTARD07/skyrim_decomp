@@ -425,6 +425,24 @@ class DropLandedTests(unittest.TestCase):
             bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
             self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
 
+    def test_a_fetch_refused_for_a_bad_tracking_ref_deletes_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            for name in ('gone', 'also-gone'):  # the branches are not upstream and their commit is not here
+                ref = down / '.git/refs/remotes/origin' / name
+                ref.write_text('1' * 40 + '\n')
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'rev-parse', 'origin/main'), git(up, 'rev-parse', 'main'))
+            self.assertNotIn('gone', git(down, 'for-each-ref', '--format=%(refname)'))
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
