@@ -6,19 +6,15 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800 (consulted for comparison only; nothing adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780 (consulted for comparison only; nothing adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140910000_0_f2.cpp:29 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 resembles NiPoint3::operator-=, NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:44 resembles NiPoint3::operator*=, NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:23 resembles NiPoint3::operator*=, NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:71 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16762 resembles NiPoint3::Unitize, operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16762 resembles NiPoint3::Unitize (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_5_f2.cpp:248 resembles NiPoint3::Unitize (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:72 resembles operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ae0000_6_o2.cpp:852 resembles operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_1_f5_mbsfixedstring-bsscraparray-bstarray-nipoint3a-nipoint3copy-nipoint3math-nipoint3.cpp:128 resembles NiMatrix3::GetEntry (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:35965 resembles NiMatrix3::GetCol (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 resembles CFilter::GetLayer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -46,10 +42,10 @@
 // MultiplyMatrices, ComputeSinCos, Normalize2b6540, RandomFloat, RandomFloatRange, NextRandomInt, NormalizeRandomUint, GetRandomGenerator, kTwoPi, kColorScale: GUESS(low)
 // g_noAttack31e7950, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_disableHitEffectsOnActors20b6a10, g_frameTime3275608: GUESS(low)
 // Setting, NiPointer, NiObject, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, hkArray: from the included headers, labelled there
-// AddCdBodyPair, GetDecalTextureSet, GetCol, GetRow, SetEntry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// AddCdBodyPair, GetDecalTextureSet, GetCol, GetRow, SetEntry, GetEntry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ApplyPointImpulse, GetMass, GetWorld1, GetObjectByName, IsOnMount, GetWeight, GetModel, GetMaterialType, GetCell, GetEquippedLeftHand, GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WakeBody, MarkForWrite, UnmarkForWrite, GetBlockBashData, GetImpactData, GetRigidBody, GetEntry, GetCurrentAttackData, GetHandWeapon, boneName, hitEventSource: GUESS(low)
-// Unk_00 to Unk_BE, Slot_BF, Slot_C0, Slot_C1, unk00 to unkF8, a_*: GUESS(low)
+// WakeBody, MarkForWrite, UnmarkForWrite, GetBlockBashData, GetImpactData, GetRigidBody, GetCurrentAttackData, GetHandWeapon, boneName, hitEventSource: GUESS(low)
+// Unk_00 to Unk_BD, Slot_BE, Slot_BF, Slot_C0, Slot_C1, unk00 to unkF8, a_*: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -224,6 +220,7 @@ struct bhkWorld;
 struct DECAL_CREATION_DATA;
 class TESObjectWEAP;
 struct InventoryEntryData;
+struct BGSBlockBashData;
 struct BGSImpactDataSet;
 struct BGSBlockBashData;
 struct BGSMaterialType;
@@ -616,6 +613,9 @@ public:
     std::uint32_t formID;    // 14
     std::uint16_t unk18;     // 18
     std::uint8_t  formType;  // 1A
+
+    float             GetWeight();          // callee at 0x1f37b0
+    BGSBlockBashData* GetBlockBashData();   // callee at 0x1d2390
 };
 static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
@@ -766,8 +766,8 @@ struct AIProcess
 {
     BGSAttackData*&     GetCurrentAttackData();         // callee at 0x700c60
     InventoryEntryData* GetHandWeapon(bool a_left);  // callee at 0x720660
-    TESObjectWEAP*      GetEquippedLeftHand();          // callee at 0x6eb4a0
-    TESObjectWEAP*      GetEquippedRightHand();         // callee at 0x6eb4b0
+    TESForm*            GetEquippedLeftHand();          // callee at 0x6eb4a0
+    TESForm*            GetEquippedRightHand();         // callee at 0x6eb4b0
     NiPoint3*           GetLastWeaponPos(bool a_left);  // callee at 0x6f66f0
 };
 
@@ -803,7 +803,7 @@ public:
     virtual void Unk_BB();
     virtual void Unk_BC();
     virtual void Unk_BD();
-    virtual void Unk_BE();
+    virtual void Slot_BE();
     virtual void Slot_BF();
     virtual void Slot_C0();
     virtual void Slot_C1();
@@ -821,9 +821,9 @@ public:
     // The direction one weapon moved in since the last frame, as a unit vector; zero without a body or a process.
     bool GetWeaponMovement(bool a_left, NiPoint3& a_direction);
 
-    TESObjectWEAP* GetAnyEquippedWeapon()
+    TESForm* GetAnyEquippedWeapon()
     {
-        TESObjectWEAP* weapon = currentProcess->GetEquippedLeftHand();
+        TESForm* weapon = currentProcess->GetEquippedLeftHand();
         if (!weapon) {
             weapon = currentProcess->GetEquippedRightHand();
         }
@@ -910,8 +910,6 @@ public:
     std::uint8_t      unk19E[0x1F8 - 0x19E];  // 19E
     BGSImpactDataSet* impactDataSet;          // 1F8
 
-    float             GetWeight();          // callee at 0x1f37b0
-    BGSBlockBashData* GetBlockBashData();   // callee at 0x1d2390
 };
 static_assert(offsetof(TESObjectWEAP, animationType) == 0x19D, "TESObjectWEAP::animationType offset");
 static_assert(offsetof(TESObjectWEAP, impactDataSet) == 0x1F8, "TESObjectWEAP::impactDataSet offset");

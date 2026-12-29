@@ -24,7 +24,7 @@ Actor* Actor::ObjectHit()
     HitData hit;
     hit.Populate(this, nullptr, entry, false);
 
-    TESObjectWEAP* weapon = hit.weapon;
+    TESForm* weapon = hit.weapon;
     if (!weapon && hit.IsBash()) {
         weapon = GetAnyEquippedWeapon();
     }
@@ -147,9 +147,7 @@ Actor* Actor::ObjectHit()
                         BGSBlockBashData* bashData = weapon->GetBlockBashData();
                         impactSet = bashData ? bashData->blockBashImpactData : g_unarmedWeapon31df2c0->impactDataSet;
                     } else if (weapon->formType == kFormWeapon) {
-                        // NOTE: original checks weapon->formType == kFormWeapon before reading impactDataSet
-                        // (Bethesda runtime form-type guard; TESObjectWEAP inherits TESForm without C++ RTTI casts).
-                        impactSet = weapon->impactDataSet;
+                        impactSet = static_cast<TESObjectWEAP*>(weapon)->impactDataSet;
                     } else {
                         impactSet = nullptr;
                     }
@@ -273,6 +271,8 @@ Actor* Actor::ObjectHit()
                     }
 
                     if (!(cooldownFlags & 0xE) && allowEffects) {
+                        // NOTE: original re-checks hitRef->AsActor() here even inside the !result branch
+                        // (where result was already computed from hitRef->AsActor() above).
                         if (hitRef && hitRef->AsActor()) {
                             allowEffects = !g_disableHitEffectsOnActors20b6a10.data.b;
                         }
