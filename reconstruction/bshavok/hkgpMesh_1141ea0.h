@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // hkgpMesh_1141ea0: GUESS(low) STANDIN; the mesh of hkgpMesh_114cdb0.h, whose header and the one included here cannot be used together
-// Edge_1141ea0, m_triangle, m_index, unk0C, FreshVertex_1141ea0, unk00, Split, SplitAt, a_edge, a_position, a_flag, a_vertex, g_zero19ba670, fresh, vertex: GUESS(low)
+// m_triangle, m_index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Edge_1141ea0, unk0C, FreshVertex_1141ea0, unk00, Split, SplitAt, a_edge, a_position, a_flag, a_vertex, g_zero19ba670, fresh, vertex: GUESS(low)
 // m_vertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkgpAbstractMeshDefinitions, hkgpMeshBase::Vertex, hkVector4f: from hkgpAbstractMeshDefinitions_1152240.h, labelled there
 #pragma once

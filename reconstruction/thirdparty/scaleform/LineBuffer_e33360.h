@@ -75,6 +75,7 @@ static_assert(sizeof(LongLine_e33360) + 4 == Line_e33360::kLongHeader, "long hea
 class LineArray_e33360 : public Vece33ae0
 {
 public:
+    // Makes room at a_index and stores the line there.
     void Insert(std::size_t a_index, Line_e33360* const& a_line)
     {
         SetSize(size + 1);

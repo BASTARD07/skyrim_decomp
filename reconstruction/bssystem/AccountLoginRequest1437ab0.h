@@ -26,7 +26,7 @@ struct ExternalAccount1437ab0
 };
 static_assert(offsetof(ExternalAccount1437ab0, text) == 0x10, "ExternalAccount1437ab0::text offset");
 
-// Logs in with the account of another service.
+// guess: logs in with the account of another service.
 class AccountLoginRequest1437ab0 : public AccountsPostRequest145a330
 {
 public:

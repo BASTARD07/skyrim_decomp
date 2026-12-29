@@ -9,6 +9,7 @@
 
 #include <cstdint>
 
+#include "gamebryo/nimain/NiPointer_2fbd10.h"
 #include "unmapped/support/FreeFunction_ec4a40.h"
 
 // Whether one of the archive's blocks of file entries holds the address. The merged function names the directory table in
@@ -19,25 +20,11 @@ inline bool OwnsAddress_eb5c00(const Archive& a_archive, const void* a_address)
     return Functionec4a40(reinterpret_cast<const RangeTableec4a40*>(&table), reinterpret_cast<std::uintptr_t>(a_address));
 }
 
-// A reference that is counted before the pointer is stored, as Attach of NiPointer_2fbd10 in
-// bsscript/ScriptEventSourceHolder_2fbd10.h does it. That header brings a second BSTArray, so it cannot be used with the archives.
-class ArchiveReference_eb5c00 : public NiPointer<Archive>
-{
-public:
-    explicit ArchiveReference_eb5c00(Archive* a_archive)
-    {
-        if (a_archive) {
-            a_archive->IncRefCount();
-        }
-        _ptr = a_archive;
-    }
-};
-
 Archive* FindOwner_eb5c00(const void* a_address)
 {
-    Archive*                 found = nullptr;
-    const ArchiveReference_eb5c00 last(g_lastArchive33017e8.get());
-    if (last && OwnsAddress_eb5c00(*last, a_address)) {
+    Archive*                        found = nullptr;
+    const NiPointer_2fbd10<Archive> last(g_lastArchive33017e8.get());
+    if (last.get() && OwnsAddress_eb5c00(*last.get(), a_address)) {
         found = last.get();
     } else {
         if (!gArchiveArray->empty()) {

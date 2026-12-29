@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "LineBuffer_e33360.h"
 
+// Makes a line without glyphs, at the start of the text.
 inline void Clear_e33360(ShortLine_e33360& a_line)
 {
     a_line.glyphCount = 0;
@@ -16,6 +17,7 @@ inline void Clear_e33360(ShortLine_e33360& a_line)
     a_line.length = 0;
 }
 
+// The same for the other kind.
 inline void Clear_e33360(LongLine_e33360& a_line)
 {
     a_line.glyphCount = 0;
