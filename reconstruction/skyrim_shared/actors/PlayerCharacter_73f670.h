@@ -175,7 +175,8 @@ public:
 
         bool operator!=(const Entry* a_entry) const { return current != a_entry; }
 
-        // Copies the value of the entry. Without a table there is no entry, and nothing is copied.
+        // Copies the value of the entry, if there is one; the iterator of a map without a table has none. The iterators of the merged
+        // bscore/BSTHashMap_3d5c70.h and skyrim_shared/pathfinding/NavMeshInfoMap_4c4160.h have the same step.
         void GetValue(Value& a_value) const
         {
             if (current) {
@@ -924,7 +925,7 @@ public:
     // Sets the countdown back to its five seconds. guess: the value is counted down while unk1_5 is set.
     void ResetCountdown() { unk8E4 = 5.0f; }
 
-    // Forgets the warnings that others have given the player, and the line of speech in which one was given.
+    // Forgets the warnings that others have given the player. guess: the flag goes too because a warning is given in a line of speech.
     void ResetWarnings()
     {
         numberofStealWarnings = 0;
