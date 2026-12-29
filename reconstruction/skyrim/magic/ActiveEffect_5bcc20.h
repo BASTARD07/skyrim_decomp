@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_2_o2.cpp:39 resembles EffectSetting::HasFlag (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // ActiveEffect::GetDescription, ActiveEffectReplaceTagsFunc, ReplaceTagsWithText, EffectSetting::QMagicItemDescription: SYMBOLS(tesv-2013-map); the map gives GetDescription a string and two texts
-// ActiveEffect, ActiveEffect::effect, ActiveEffect::duration, ActiveEffect::GetMagnitude, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect, ActiveEffect::spell, ActiveEffect::effect, ActiveEffect::duration, ActiveEffect::GetMagnitude, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: STANDIN SYMBOLS(tesv-2013-map)
 // BSString::Set: SYMBOLS(tesv-2013-map)
 // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of BSStringT there
@@ -21,6 +21,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
+
+class MagicItem;
 
 // A string that owns its text.
 class BSString
@@ -110,11 +112,13 @@ public:
 
     void GetDescription(BSString& a_description, const char* a_numberOpen, const char* a_numberClose);  // compared: 0x5bcc20
 
-    std::uint8_t unk00[0x48];  // 00
+    std::uint8_t unk00[0x40];  // 00
+    MagicItem*   spell;        // 40
     Effect*      effect;       // 48
     std::uint8_t unk50[0x24];  // 50
     float        duration;     // 74
 };
+static_assert(offsetof(ActiveEffect, spell) == 0x40, "ActiveEffect::spell offset");
 static_assert(offsetof(ActiveEffect, effect) == 0x48, "ActiveEffect::effect offset");
 static_assert(offsetof(ActiveEffect, duration) == 0x74, "ActiveEffect::duration offset");
 

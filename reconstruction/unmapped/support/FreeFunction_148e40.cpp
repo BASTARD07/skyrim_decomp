@@ -7,5 +7,5 @@
 // CI hash: 0x148e40 ??$ReplaceTagsWithText@UDescriptionTags148b40@@@@YAXAEAVBSString@@AEAUDescriptionTags148b40@@@Z
 #include "FreeFunction_148e40.h"
 
-// Replaces the tags in the description of an effect of a spell or an item.
+// Replaces the tags in the description of an effect.
 template void ReplaceTagsWithText<DescriptionTags148b40>(BSString& a_text, DescriptionTags148b40& a_func);

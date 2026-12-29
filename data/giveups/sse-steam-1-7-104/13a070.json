@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13a070",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "calls of the merged search 0x13c390 with the text, null and zero as third argument, as external and as file-local function"
+      ],
+      "still_differs": "the register of the text pointer; the call passes nothing on purpose in the third argument",
+      "suspected_cause": "the search function was probably specialised by the compiler for a start of zero",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

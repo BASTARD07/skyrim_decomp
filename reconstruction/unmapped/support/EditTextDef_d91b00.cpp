@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd8e9e0 EditTextDef_d91b00::`scalar deleting destructor'
 // CI hash: 0xd8e9e0 ??_GEditTextDef_d91b00@@UEAAPEAXI@Z
+// 0xd8e310 EditTextDef_d91b00::~EditTextDef_d91b00
+// CI hash: 0xd8e310 ??1EditTextDef_d91b00@@UEAA@XZ
 // Adapted bodies: none in this file; the included header names those of the string
 #include "EditTextDef_d91b00.h"
 
