@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; declarations of bshavok/ClassResolver_cbd1f0.h, bshavok/ClassResolver_cbd1f0_cbb230.h, bshavok/XmlRealArrayReader_c6f280.h, bshavok/TaggedEntrycbdb30.h, bshavok/Owneraa5f90.h and bshavok/hkHalf.h; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
-// Code origin: original reconstruction from the pinned image listing; the body follows the merged ClassResolver_cbd1f0::LoadArray (bshavok/ClassResolver_cbd1f0_cbb230.cpp), the same cases with another place for the elements.
+// Code origin: adapted from the merged ClassResolver_cbd1f0::LoadArray (bshavok/ClassResolver_cbd1f0_cbb230.cpp), the same cases with another place for the elements; order, widths and places read from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xcbc460 ClassResolver_cbd1f0::LoadRelativeArray
@@ -79,7 +79,8 @@ static inline std::int32_t LoadStructAt_cbc460(ClassResolver_cbd1f0& a_resolver,
     return a_resolver.LoadStruct(to, a_array[a_index].AsObject(), a_tracker);
 }
 
-// Writes the elements of a data array behind an object, in the form the member asks for.
+// Writes the elements of a data array behind an object, in the form the member asks for. A member without a type for its elements leaves the array as it is.
+// The caller also passes the object that holds the array; nothing here reads it.
 std::int32_t ClassResolver_cbd1f0::LoadRelativeArray(RelativeArray_cbc460& a_out, const MemberInfo_cbd1f0& a_member, const ArrayView_c6f280& a_array, LoadTracker_cbb230& a_tracker,
     FreeSpace_cbc460& a_space, const void* a_object)
 {

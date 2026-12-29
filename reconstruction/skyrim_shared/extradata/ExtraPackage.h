@@ -23,3 +23,5 @@ public:
     TESPackage*     package;  // 10
     ObjectRefHandle target;   // 18
 };
+static_assert(offsetof(ExtraPackage, package) == 0x10, "ExtraPackage::package offset");
+static_assert(offsetof(ExtraPackage, target) == 0x18, "ExtraPackage::target offset");
