@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and RTTI, community declarations, CrashLogger PDB, the 2013 linker map of this game, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f4_decomp@ac7151ed and included headers).
-// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in Actor_6a1630.h
+// Code origin: original reconstruction from the pinned image listing, with adapted bodies as listed below; names and layouts as labelled in Actor_6a1630.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointerIntrusiveRefCount and BSTSmartPointer, from the merged bscore/BSTSmartPointer_739a40.h; that header has no converting constructor and an implicit copy constructor, so the class is declared here with both constructors as the 2013 map has them
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:4798 (StopCurrentDialogue, the same step of an earlier game; read after drafting, only the name RunResultScript is used here)
@@ -26,7 +26,7 @@
 // TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::GetFaceGenAnimationData, TESObjectREFR::Get3D2, TESObjectREFR::CreateRefHandle, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::actorState1, ActorState::actorState2, MagicTarget::postUpdateDispelList, MagicTarget::flags, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, BSSimpleList::_listHead, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AIProcess::ClearActionHeadtrackTarget, BSFaceGenAnimationData::Reset, BSSoundHandle::IsValid, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, a_defaultHold, a_timer, a_resetExpression, a_resetModifierAndPhoneme, a_resetCustom, a_closeEyes, a_set, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink::ProcessEvent, AIProcess::ClearActionHeadtrackTarget, BSFaceGenAnimationData::Reset, BSSoundHandle::IsValid, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, a_defaultHold, a_timer, a_resetExpression, a_resetModifierAndPhoneme, a_resetCustom, a_closeEyes, a_set, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END, DialogueItem::RunResult, AIProcess::ClearLipAnim, Actor::GetHeadingTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fAIWaitingforScriptCallback: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; the image stores the same name with this object
 // DialogueItem::NextResponse, TESTopicInfo::RunResultScript: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

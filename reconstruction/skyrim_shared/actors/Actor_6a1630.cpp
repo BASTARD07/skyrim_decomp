@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and RTTI, community declarations, CrashLogger PDB, the 2013 linker map of this game, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f4_decomp@ac7151ed and included headers).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in Actor_6a1630.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: none in this file; the header names its own
 // 0x6a1630 Actor::PauseCurrentDialogue
 // sound, info, lastInfo, extraItem, item, target, targetActor, listener, face: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
