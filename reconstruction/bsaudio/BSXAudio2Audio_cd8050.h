@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSXAudio2Audio::ReleaseMonitor: GUESS(low); as in the merged BSAudio_cd7470.h
 // AddMonitor_cd8620, a_array, a_item: GUESS(low)
-// g_monitorSlots20cc870: from BSXAudio2Audio_cd7470.h, labelled there
-// g_monitorLock3273af8: from bsaudio/BSXAudio2Audio_cd81d0.h, labelled there
+// From the included headers, labelled there: g_monitorSlots20cc870 (BSXAudio2Audio_cd7470.h); g_monitorLock3273af8 (bsaudio/BSXAudio2Audio_cd81d0.h)
 #pragma once
 
 #include <cstdint>
 
 #include "bsaudio/BSXAudio2Audio_cd7470.h"
 #include "bsaudio/BSXAudio2Audio_cd81d0.h"
+
+class BSXAudio2Audio;
 
 // Appends a monitor to an array. A merged header of bscore has this code as the Add of an array of its own element
 // type.

@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorOrbitDistant_8ace00.cpp of this folder.; the included headers bring CommonLibSSE-NG declarations (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // distance: GUESS(low)
-// BSHandleRefObject, BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); used through CombatActorLock
+// Setting::GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x8aa590 CombatBehaviorOrbit::Enter
 // CI hash: 0x8aa590 ?Enter@CombatBehaviorOrbit@@QEAAXXZ

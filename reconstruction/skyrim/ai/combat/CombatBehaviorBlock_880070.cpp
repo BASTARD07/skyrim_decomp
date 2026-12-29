@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorBlockAttack_87fad0.cpp of this folder.; the included headers bring CommonLibSSE-NG declarations (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // blocking, distanceSquared, reach: GUESS(low)
-// BSHandleRefObject, BSHandleRefObject::DecRefCount, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); used through the included headers
+// Setting::GetFloat, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x880070 CombatBehaviorBlock::Enter
 // CI hash: 0x880070 ?Enter@CombatBehaviorBlock@@QEAAXXZ
