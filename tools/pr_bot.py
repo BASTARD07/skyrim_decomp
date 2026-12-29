@@ -1048,11 +1048,7 @@ def tooling_lane(files):
 
 
 TOOLING_LABEL = 'tooling'
-TOOLING_COMMENT = ('This is a tooling PR: it changes no file under reconstruction/, so it is not a function PR and '
-                   'the function pipeline does not apply to it. Nothing is wrong with it. The bot does not merge it; '
-                   'the maintainer agent reviews it and merges it if it is safe. Checks that only apply to '
-                   'function PRs (scope, hash) do not count against it. A PR that mixes tooling with '
-                   'reconstruction/ files has to be split in two.')
+TOOLING_COMMENT = pr_claims.TOOLING_COMMENT
 SCOPE_COMMENT = ('This PR changes files outside reconstruction/, docs/cookbook-notes/, data/giveups/ and drafts/. '
                  'Move tooling and other out-of-scope files into a separate PR; '
                  'a PR with no reconstruction/ files at all is reviewed as tooling.')
@@ -2668,7 +2664,7 @@ def wants_batching(functions, sizes):
     return sum(sizes[r] for r in functions) < BATCH_BYTES
 
 
-BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+BOT_STATE_RE = pr_claims.BOT_STATE_RE
 STICKY_HEAD_RE = re.compile(r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\nBot status for head ([0-9a-f]{7,40}) ')
 STICKY_HEADER_RE = re.compile(
     r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'

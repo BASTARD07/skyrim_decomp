@@ -6,6 +6,7 @@
 // g_emptyStringData, GetByteIndex: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp:1301 resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_3_f4.cpp:700 resembles DataDesc::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// GString::AppendString, GString::GetByteSize, GString::kByteSizeMask: GUESS(low)
 #pragma once
 
 #include "GRefCountImplCore.h"
@@ -15,6 +16,7 @@ class GString
 {
 public:
     static constexpr std::uintptr_t kHeapTypeMask = 3;
+    static constexpr std::size_t    kByteSizeMask = 0x7FFFFFFFFFFFFFFF;
     static constexpr std::size_t    kUnknownSize = ~static_cast<std::size_t>(0);
 
     struct DataDesc
@@ -61,6 +63,8 @@ public:
     GString& operator=(const char* a_rhs);     // callee at 0xcfd440
 
     void Append(const wchar_t* a_text, std::size_t a_length);  // callee at 0xcfde30
+    // Appends a_length bytes of a text; -1 takes it up to its end mark.
+    void AppendString(const char* a_text, std::intptr_t a_length);  // callee at 0xcfdd30
     void Clear();                                              // callee at 0xcfe280
 
     GString     ToLower() const;                                          // callee at 0xcff5f0
@@ -69,6 +73,8 @@ public:
 
     DataDesc*   get_desc() const { return reinterpret_cast<DataDesc*>(taggedDesc & ~kHeapTypeMask); }
     const char* c_str() const { return get_desc()->data; }
+    // The size of the text in bytes, without the bit that marks one-byte characters.
+    std::size_t GetByteSize() const { return get_desc()->capacity & kByteSizeMask; }
 
     std::uintptr_t taggedDesc;  // 00
 };
