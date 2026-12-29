@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the Fallout 4 sibling, for one name).
 // Code origin: original reconstruction from the pinned image listing.
 // BSSystemFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // WriteFile, GetLastError: OBSERVED; import names
