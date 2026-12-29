@@ -18,17 +18,19 @@ BSScript::BoundScript::SimpleValue::SimpleValue(const SimpleValue& a_other)
         const std::uint32_t count = a_other.GetElementCount();
         AllocateElements1497af0(count);
         if (count) {
-            void* const copies = elements;
             if (GetType() == kObjectArray) {
+                std::uint64_t* const handles = objectHandles;
                 for (std::uint32_t i = 0; i < count; i++) {
-                    static_cast<std::uint64_t*>(copies)[i] = a_other.objectHandles[i];
+                    handles[i] = a_other.objectHandles[i];
                 }
             } else {
+                BSFixedString* const newTexts = texts;
+                ElementValue* const  newValues = elementValues;
                 for (std::uint32_t i = 0; i < count; i++) {
                     if (GetType() == kStringArray) {
-                        static_cast<BSFixedString*>(copies)[i] = a_other.texts[i];
+                        newTexts[i] = a_other.texts[i];
                     } else {
-                        static_cast<ElementValue*>(copies)[i] = a_other.elementValues[i];
+                        newValues[i] = a_other.elementValues[i];
                     }
                 }
             }

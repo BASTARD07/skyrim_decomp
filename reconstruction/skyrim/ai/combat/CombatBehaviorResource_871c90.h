@@ -10,8 +10,6 @@
 // BGSLoadGameBuffer, BGSLoadFormBuffer, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views with what the function uses
 // ThreadEntry, Last, LoadValue, kNoThread, a_array, a_buffer, a_id, a_index, a_swapSize, a_value: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
-// CombatBehaviorThread::threadID: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorResource::SaveGame, CombatBehaviorThread::unk000: GUESS(low); SaveGame writes what LoadGame reads
 #pragma once
 
 #include <cstddef>
@@ -49,14 +47,7 @@ class CombatBehaviorThread
 {
 public:
     void Resume();  // callee at 0x873130
-
-    std::uint8_t  unk000[0x154];  // 000
-    std::uint32_t threadID;       // 154
 };
-
-static_assert(offsetof(CombatBehaviorThread, threadID) == 0x154, "CombatBehaviorThread::threadID offset");
-
-class BGSSaveGameBuffer;
 
 // Runs the behaviour threads of one actor.
 class CombatBehaviorController
@@ -97,7 +88,6 @@ public:
     static constexpr std::uint32_t kNoThread = 0xFFFFFFFF;
 
     void LoadGame(BGSLoadFormBuffer* a_buffer);  // compared: 0x871c90
-    void SaveGame(BGSSaveGameBuffer* a_buffer);  // compared: 0x871b50
 
     CombatBehaviorController*                              controller;              // 10
     BSFixedString                                          name;                    // 18

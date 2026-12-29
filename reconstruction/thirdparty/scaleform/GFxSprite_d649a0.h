@@ -1,9 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxASCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite, GetScale9Grid, PropagateScale9GridExists, HasScale9GridFlag, SetScale9GridFlag, vslot_NN, gap008, gap098, gap0F0, flags96, children, childCount, kScale9GridFlag, exists, flags, hasGrid, index, count, child: GUESS(low); the scale-nine grid reading rests on the d66c10 unit, which sets this flag with the sprite's grid rectangle
-// GetBounds, CreateScale9Transform, parent, matrix, gap038, gap070, a_matrix, a_scale: GUESS(low); RectDed7a0, MatrixDed7a0, GridTransformDed7a0: from the included header, labelled there
+// GFxASCharacter::matrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header GFxASCharacter_d31c00.h
+// GetBounds, CreateScale9Transform, parent, gap038, gap070, a_matrix, a_scale: GUESS(low); RectDed7a0, MatrixDed7a0, GridTransformDed7a0: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -63,6 +64,8 @@ public:
     std::uint16_t flags96;
     std::uint8_t gap098[0x58];
 };
+static_assert(0x30 == offsetof(GFxASCharacter, parent), "character parent");
+static_assert(0x58 == offsetof(GFxASCharacter, matrix), "character matrix");
 static_assert(0x96 == offsetof(GFxASCharacter, flags96), "character flags");
 
 class GFxSprite : public GFxASCharacter

@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkgpMeshView_1148170.h"
 
-// Moves a point along a direction in a_steps steps, each one towards a distance of a_offset from the surface. Returns its last distance.
+// Moves a point along a direction in a_steps steps, each one towards a distance of a_offset from the surface. Returns the last distance found, limited to half of a_offset and negative inside the mesh.
 float hkgpMeshView::MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const
 {
     hkVector4   normal = g_zeroVector19ba670;

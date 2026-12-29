@@ -24,7 +24,7 @@ void bhkCharacterController::SetSurface(const hkpRootCdPoint_3ffbe0& a_point)
     const hkpRigidBody* const body = GetRigidBody(collidable->GetRoot());
     const hkVector4& velocity = body ? body->linearVelocity : g_zeroVector19ba670;
     // NOTE: the member is named up in the merged header; what is stored here is a velocity, so the name may be wrong
-    _mm_storeu_ps(up.quad, _mm_loadu_ps(velocity.quad));  // copies all four parts; the two headers have different vector types, so there is no assignment between them
+    _mm_store_ps(up.quad, _mm_load_ps(velocity.quad));  // copies the vector as one register, which the plain floats of this view of hkVector4 do not say by themselves
 
     if (a_point.shapeKeyB == kNoShapeKey) {
         if (collidable->shape && collidable->shape->userData) {

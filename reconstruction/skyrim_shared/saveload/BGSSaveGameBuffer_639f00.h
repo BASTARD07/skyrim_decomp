@@ -5,7 +5,6 @@
 // BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // buffer, size, bufferPosition: GUESS(low); field names from CrashLogger PDB layout
-// BGSSaveGameBuffer::SaveVariable, a_value: GUESS(low); as in BGSSaveGameBuffer_17ad80.h
 #pragma once
 
 #include <cstdint>
@@ -22,7 +21,6 @@ public:
 	virtual TESObjectREFR* GetReference();  // 02
 	virtual Actor* GetActor();        // 03
 	void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_elemSize, std::uint32_t a_flags);  // compared: 0x639f00
-	void SaveVariable(std::uint32_t a_value);  // callee at 0x639cd0
 	void Function63a070(std::uint32_t a_size);  // compared: 0x63a070
 
 	void* buffer;                // 08
