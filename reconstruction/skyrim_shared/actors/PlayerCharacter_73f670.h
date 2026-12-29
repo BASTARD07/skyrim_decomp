@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
-// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the helper that empties a list and the two setters repeat the bodies of merged units, named under Adapted bodies.
+// Source exposure: mixed (the 2013 symbol map names; the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
+// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the members and helpers named under Adapted bodies repeat bodies of merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp.
+// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp, BSTHashMap::Begin and BSTHashMap::End after the merged bscore/BSTHashMap_1200650.h, ForEachElement after the loops in the merged skyrim_shared/quest/TESQuest_3d14e0.cpp and bscore/OwnedPointerArray_2f7390.h.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -9,6 +9,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_8_f4.cpp:59 resembles NiTMapBase::NiTMapBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:86 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c10000_1_o2.cpp:611 resembles Iterator::GetValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4_mbstarrayheap-bstarray.cpp:67 resembles BSTHashMap::End (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407a0000_f_f4.cpp:143 resembles BSTHashMap::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, Character, their bases and the sinks: EXE_RTTI
 // PlayerFlags, PLAYER_TARGET_LOC, PlayerActionObject, QueuedWeapon, CrimeGoldStruct, StolenItemValueStruct, FriendshipFactionsStruct, BSSoundHandle, BSTHashMap, NiTMap, NiTMapBase, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, ScriptEventSourceHolder, TeleportPath, PlayerSkills, UI, ControlMap, ProcessLists, PlayerCamera, AIProcess, NiRefObject, kEvpBuffered, GetSingleton, AddEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -50,7 +54,19 @@
 // NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, general, unk01, movement, kShowQuestItems, kEscaping, kUnk2_0, kAIControlledToPos, kAIControlled, _size, Reallocate: GUESS(low)
 // NiAVObject, AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
+// AIProcess::GetOccupiedFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::Function7253c0, PlayerCharacter::Function75b130, a_owner, g_player3230778: GUESS(low)
+// PlayerCharacter::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTexture, MagicItem, texture, color, alpha, TintMask::type, PreTransformationData, storedSelectedSpells, storedRace, storedSelectedPower, storedLastOneHandItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::DestroyMouseSprings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::ClearMapMarkerArray: SYMBOLS(tesv-2013-map)
+// Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, ForEachElement, a_visitor, a_array, a_tint, it, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
+// PlayerCamera::Revert8fbf00, TeleportPath::Function4e6c70, PlayerSkills::Function78e930, ControlMap::Functioncefbc0, PlayerCharacter::Function748d10: GUESS(low)
+// Unk17b860Item, g_handle3244c80, g_list3244cc0, g_float20b746c, g_float3244c9c, g_flag3244a94, kInvalidFloat17f4248, Function3df5c0: GUESS(low)
+// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, SetSpeaking, ResetCountdown, ResetWarnings, ResetCrimes: GUESS(low)
+// PlayerCharacter::Revert, PlayerBase::Character::Revert, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ListNode17f760, item, BSPointerHandle: from unmapped/support/ListNode17f760.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// a_buf, a_current, a_end, a_entry, a_speaking, cursor, found, left, place: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -88,7 +104,9 @@ class MenuModeChangeEvent;
 class TESClass;
 class TESImageSpaceModifier;
 class TESQuest;
-class TintMask;
+class MagicItem;
+class TESTexture;
+class Unk17b860Item;
 class UserEventEnabledEvent;
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
@@ -140,6 +158,98 @@ public:
     // Makes an empty map whose chains end at the mark of its type.
     BSTHashMap() : capacity(0), freeCount(0), lastFree(0), sentinel(&endMark), entries(nullptr) {}
     ~BSTHashMap();
+
+    // Goes over the entries that are in use.
+    class Iterator
+    {
+    public:
+        Iterator(Entry* a_current, Entry* a_end) : current(a_current), end(a_end) {}
+
+        Iterator& operator++()
+        {
+            do {
+                ++current;
+            } while (current < end && !current->next);
+            return *this;
+        }
+
+        bool operator!=(const Entry* a_entry) const { return current != a_entry; }
+
+        // Copies the value of the entry, if there is one; the iterator of a map without a table has none. The iterators of the merged
+        // bscore/BSTHashMap_3d5c70.h and skyrim_shared/pathfinding/NavMeshInfoMap_4c4160.h have the same step.
+        void GetValue(Value& a_value) const
+        {
+            if (current) {
+                a_value = current->value;
+            }
+        }
+
+    private:
+        Entry* current;  // 00
+        Entry* end;      // 08
+    };
+
+    // A place in the table; the entry there may be unused.
+    struct Place
+    {
+        explicit operator bool() const { return entry != nullptr; }
+        Entry* operator->() const { return entry; }
+
+        Place& operator++()
+        {
+            ++entry;
+            return *this;
+        }
+
+        Entry* entry;  // 00
+    };
+
+    // The place behind the last entry; null without a table.
+    Entry* End() const { return entries ? entries + capacity : nullptr; }
+
+    // The first entry that is in use.
+    Iterator Begin() const
+    {
+        Entry* current = nullptr;
+        Entry* end = nullptr;
+        if (entries) {
+            end = entries + capacity;
+            bool found = false;
+            current = entries;
+            while (!found && current < end) {
+                if (current->next) {
+                    found = true;
+                } else {
+                    ++current;
+                }
+            }
+        }
+        return Iterator(current, end);
+    }
+
+    // Called for every entry in use before Clear gives it up. guess: a place for types that have something to end; none of the five maps here does.
+    static void DropEntry(Key& a_key, Value& a_value);  // callee at 0x76b140, 0x76b150, 0x76b160, 0x76b170 and 0x76b180, one for each type of map
+
+    // Marks every entry as unused and keeps the table.
+    void Clear()
+    {
+        Place place = { entries };
+        if (place) {
+            std::uint32_t left = capacity;
+            while (left) {
+                --left;
+                if (place->next) {
+                    DropEntry(place->key, place->value);
+                    place->next = nullptr;
+                }
+                ++place;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
 
     std::uint64_t unk00;      // 00
     std::uint32_t unk08;      // 08
@@ -216,14 +326,12 @@ public:
 // RULE-EXCEPTION: R1, the merged handle classes are declared one per unit, each with the members its own function needs.
 // The handle of a reference; empty when it is made.
 template <class T>
-class RefHandle
+class RefHandle : public BSPointerHandle<T>
 {
 public:
-    RefHandle() : handle(0) {}
+    RefHandle() { this->handle = 0; }
     // An empty handle, or the handle with the given value.
-    explicit RefHandle(std::uint32_t a_handle) : handle(a_handle) {}
-
-    std::uint32_t handle;  // 00
+    explicit RefHandle(std::uint32_t a_handle) { this->handle = a_handle; }
 };
 
 // RULE-EXCEPTION: R1, the merged sound handle header under bsaudio declares no assignment, which the three sounds take here.
@@ -413,11 +521,51 @@ struct FriendshipFactionsStruct
     std::uint16_t friendCounts[4];  // 00
 };
 
+// One tint of a face.
+class TintMask
+{
+public:
+    TESTexture*   texture;  // 00
+    std::uint32_t color;    // 08
+    float         alpha;    // 0C
+    std::uint32_t type;     // 10
+};
+static_assert(sizeof(TintMask) == 0x18, "TintMask size");
+
+extern const float kInvalidFloat17f4248;  // data at 0x17f4248, the time of something that never happened
+
+// Calls a_visitor for the elements of an array in order until it returns false, as the merged OwnedPointerArray_2f7390 does for its own.
+template <class T, class Visitor>
+inline void ForEachElement(BSTArray<T>& a_array, Visitor a_visitor)
+{
+    if (a_array.size() != 0) {
+        T*       it = a_array.begin();
+        T* const end = a_array.end();
+        for (; it != end; ++it) {
+            if (!a_visitor(*it)) {
+                break;
+            }
+        }
+    }
+}
+
 // guess: the tints and the race of a face; the player holds two.
 struct PlayerFace
 {
     // A face without tints, textures or race.
     PlayerFace() : overlayTintMasks(nullptr), complexion(nullptr), charGenRace(nullptr), race2(nullptr), unk38(-1) {}
+
+    // Deletes every tint and empties the list of them.
+    void ClearTints()
+    {
+        ForEachElement(tintMasks, [](TintMask* a_tint) {
+            delete a_tint;
+            return true;
+        });
+        tintMasks.Clear();
+    }
+
+    void Function73f430(std::uint32_t a_value);  // callee at 0x73f430
 
     BSTArray<TintMask*>  tintMasks;         // 00
     BSTArray<TintMask*>* overlayTintMasks;  // 18
@@ -433,6 +581,7 @@ class PlayerCamera
 public:
     PlayerCamera();                                 // callee at 0x8f79f0
     void SetCameraTarget(TESObjectREFR* a_target);  // callee at 0x8fb250
+    void Revert8fbf00(BGSLoadFormBuffer* a_buf);    // callee at 0x8fbf00
 
     // Makes the camera in its static storage on the first call.
     static PlayerCamera* GetSingleton()
@@ -484,6 +633,9 @@ class AIProcess
 public:
     void CreateData6f0370();            // callee at 0x6f0370
     void Function7274a0(bool a_value);  // callee at 0x7274a0
+
+    ObjectRefHandle GetOccupiedFurniture() const;  // callee at 0x725300
+    std::int32_t    Function7253c0() const;        // callee at 0x7253c0, guess: which of its markers the actor uses
 };
 
 // RULE-EXCEPTION: R1, a merged pathfinding unit declares this constructor with its own point and array headers and without an allocator for new.
@@ -491,7 +643,8 @@ public:
 class TeleportPath
 {
 public:
-    TeleportPath();  // callee at 0x4e6a50
+    TeleportPath();         // callee at 0x4e6a50
+    void Function4e6c70();  // callee at 0x4e6c70
 
     // The object is taken from the engine's memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
@@ -508,7 +661,8 @@ static_assert(sizeof(TeleportPath) == 0x48, "TeleportPath size");
 class PlayerSkills
 {
 public:
-    PlayerSkills();  // callee at 0x73b010
+    PlayerSkills();                                 // callee at 0x73b010
+    void Function78e930(BGSLoadFormBuffer* a_buf);  // callee at 0x78e930
 
     // The object is taken from the engine's memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
@@ -532,6 +686,8 @@ extern UI* g_ui219e5c0;  // data at 0x219e5c0
 class ControlMap
 {
 public:
+    void Functioncefbc0();  // callee at 0xcefbc0
+
     ControlMap* unk00;                                       // 00
     BSTEventSource<UserEventEnabledEvent> userEventEnabled;  // 08
 };
@@ -696,8 +852,30 @@ public:
     ~Character() override;  // external: 0x768770
 
     std::int32_t Function675520();  // external: 0x675520
+
+    void Revert(BGSLoadFormBuffer* a_buf) override;  // 12, callee at 0x73a8b0
 };
 }  // namespace PlayerBase
+
+class PlayerCharacter;
+extern PlayerCharacter* g_player3230778;  // data at 0x3230778, the player as most of the game reads him
+
+// guess: what the player keeps for a line that is said only once.
+struct SayOnceValue
+{
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+};
+
+// What the player had ready before he changed his shape.
+struct PreTransformationData
+{
+    MagicItem*      storedSelectedSpells[4];    // 00
+    TESRace*        storedRace;                 // 20
+    TESForm*        storedSelectedPower;        // 28
+    TESBoundObject* storedLastOneHandItems[2];  // 30
+};
+static_assert(sizeof(PreTransformationData) == 0x40, "PreTransformationData size");
 
 // The community gives the offsets of an older version; the members stand further on here, at the offsets written beside them.
 // RULE-EXCEPTION: R1, the merged headers declare partial views of the player; none has the bases and members this constructor sets.
@@ -722,11 +900,59 @@ public:
 
     PlayerCharacter();
 
+    void Revert(BGSLoadFormBuffer* a_buf) override;  // 12, compared: 0x7508a0
+
+    static PlayerCharacter* GetSingleton() { return g_player3230778; }
+
     // noexcept: the function makes one static object that keeps two pointers, so no step of it can throw; the exception data of 0x73f670
     // has no entry for this call either.
     Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body is in PlayerCharacter_76f700.cpp
     void Function778cb0();                // callee at 0x778cb0
+
+    // From now on the time counts as played.
+    void MarkPlayingTime() { lastPlayingTimeUpdate = GetTickCount(); }
+
+    // Starts the count of the playing time anew.
+    void RestartPlayingTime()
+    {
+        totalPlayingTime = 0;
+        MarkPlayingTime();
+    }
+
+    // Notes whether a line of speech runs. guess: the function that is called at the end of a line clears the flag too.
+    void SetSpeaking(bool a_speaking) { playerFlags.unk1_1 = a_speaking; }
+
+    // Sets the countdown back to its five seconds. guess: the value is counted down while unk1_5 is set.
+    void ResetCountdown() { unk8E4 = 5.0f; }
+
+    // Forgets the warnings that others have given the player. guess: the flag goes too because a warning is given in a line of speech.
+    void ResetWarnings()
+    {
+        numberofStealWarnings = 0;
+        stealWarningTimer = 0.0f;
+        numberofPickpocketWarnings = 0;
+        pickPocketWarningTimer = 0.0f;
+        warnToLeaveTimeStamp.timeStamp = kInvalidFloat17f4248;
+        // NOTE: original: Revert has already cleared this flag when it calls here. guess: the reset is complete in itself, for other callers.
+        SetSpeaking(false);
+    }
+
+    // Forgets the crimes that were counted and sets the countdown back.
+    void ResetCrimes()
+    {
+        for (std::int32_t i = 0; i < 7; ++i) {
+            crimeCounts[i] = 0;
+        }
+        vampireFeedDetection = 0;
+        // NOTE: original: Revert has already done this when it calls here. guess: the reset is complete in itself, for other callers.
+        ResetCountdown();
+    }
+
+    void Function748d10(bool a_set);      // callee at 0x748d10
+    void ClearMapMarkerArray();           // callee at 0x75b3f0
+    void DestroyMouseSprings();           // callee at 0x754110
     void Function300b60(void* a_object);  // callee at 0x300b60
+    bool Function75b130(TESForm* a_owner, std::int32_t a_value);  // callee at 0x75b130, guess: whether that owner lets the player take a thing of that value
 
     // Stores whether the game moves the player to a place; he avoids others only while the game moves him.
     // The separate copy of this function is compared in PlayerCharacter_756ba0.cpp.
@@ -800,7 +1026,7 @@ public:
     BSSimpleList<TESQuestStageItem*>                           questLog;                      // 580
     BSTArray<BGSInstancedQuestObjective>                       objectives;                    // 590
     BSTHashMap<TESQuest*, BSTArray<TESQuestTarget*>*>          questTargets;                  // 5A8
-    BSTHashMap<std::uint64_t, std::uint64_t>                   currentSayOnceInfosMap;        // 5D8
+    BSTHashMap<std::uint32_t, SayOnceValue>                    currentSayOnceInfosMap;        // 5D8
     ListNode17f760                                             droppedRefList;                // 608
     NiTMap<std::uint32_t, std::uint8_t>                        randomDoorSpaceMap;            // 618
     TESWorldSpace*                                             cachedWorldSpace;              // 638
@@ -924,3 +1150,13 @@ public:
 static_assert(sizeof(PlayerCharacter) == 0xBF0, "PlayerCharacter size");
 
 extern PlayerCharacter* g_player31df300;  // the player, once he is made
+
+extern ObjectRefHandle              g_handle3244c80;  // data at 0x3244c80
+extern BSSimpleList<Unk17b860Item*> g_list3244cc0;    // data at 0x3244cc0
+extern float                        g_float20b746c;   // data at 0x20b746c
+extern float                        g_float3244c9c;   // data at 0x3244c9c
+extern bool                         g_flag3244a94;    // data at 0x3244a94
+
+void Function3df5c0(RefHandle<TESObjectREFR>& a_handle);  // callee at 0x3df5c0
+void Function5e9ca0();                                    // callee at 0x5e9ca0
+void Function763f20(BGSLoadFormBuffer* a_buf);            // callee at 0x763f20

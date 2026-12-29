@@ -47,6 +47,7 @@
 // pBuffer, iAllocSize, iSize, refCount, GetPortalGraphEntry, SetPortalGraphEntry, ContainsPoint, IntersectsBound, UpdateLightPlanes, ClearRoomAccumList, ClearVisibility, SetPortalGraph, SetRoomRoot, FindVisibility, AddVisibilityToMap, GetAlwaysRenderCount, GetAlwaysRenderAt, alwaysRender, version, openAllowed, entranceRoom, exitRoom, edgeClass, portalSharedNode, rooms, portals, portalSharedNodes, occluderList, lights, unknown00, unknown08, unknown0C, unknown10, unknown010, unknown38, unknown045, unknown060, unknown064, unknown78, unknownAC, unknownB0, unknownC4, unknown0D1, unknownF4, unknownF8, unknown110, unknown128, unknown131, unknown138, unknown13C, unknown150, unknown168, unknown16C, unknown230, unknown3019C, unknown301A8, unk44, unk70, unk301A0: GUESS(low)
 // BSTArrayBase::MoveItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bscore/BSTArray_3c39c0.h
 // a_data, a_target, a_source, a_count: GUESS(low)
+// NiMatrix3::Rows, entry, row0, row1, row2, a_index: GUESS(low) STANDIN; row-major rotation with flat access.
 #pragma once
 
 #include <cstddef>
@@ -345,8 +346,23 @@ struct NiPoint3
 
 struct NiMatrix3
 {
-    float entry[9];
+    struct Rows
+    {
+        float row0[3];
+        float row1[3];
+        float row2[3];
+
+        // Read a component by its flat row-major index.
+        constexpr const float& operator[](std::size_t a_index) const
+        {
+            return a_index < 3 ? row0[a_index] : (a_index < 6 ? row1[a_index - 3] : row2[a_index - 6]);
+        }
+    };
+
+    Rows entry;
 };
+
+static_assert(sizeof(NiMatrix3) == 0x24, "Rotation matrix size");
 
 struct NiTransform
 {
@@ -708,6 +724,8 @@ class ShadowSceneNode : public NiNode
 {
 public:
     void AccumulateLight(BSLight* a_light, ShadowObjectArray* a_list, bool a_flag);  // compared: 0x1512540
+    // ShadowSceneNode::AccumulateLight_se99753_ae106401: CRASHLOGGER_PDB(59818@2026.10.24)
+    void AccumulateLight_se99753_ae106401(BSLight* a_light, ShadowObjectArray* a_list, bool a_flag);
     void PropagateRoomVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_process, NiFrustumPlanes* a_planes, bool a_flag, bool a_bypassCompound);
 
     std::uint8_t unknown128[0x228 - 0x128];

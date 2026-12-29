@@ -45,6 +45,8 @@
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
 // AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
 // AIProcess::GetTarget, Function6ff550, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, ActorKnowledge, a_limb, a_value, dialogueItemTarget, unk104: GUESS(low); the first and ActorKnowledge as in the merged units skyrim/ai/Actor.h and unmapped/support/ActorKnowledge_7c3eb0.h
+// AIProcess::GetBowDrawNode, AIProcess::GetTorchNode: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units ActorProcess_721400 and ActorProcess_721460; the source gives the first name to two addresses, so it is not settled
+// a_biped: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -220,6 +222,8 @@ public:
     TESForm*            GetEquippedLeftHand();                                      // callee at 0x6eb4a0
     TESForm*            GetEquippedRightHand();                                     // callee at 0x6eb4b0
     ActorKnowledge*     Function6ff550(Actor* a_actor, Actor* a_target);            // callee at 0x6ff550
+    NiAVObject*         GetBowDrawNode(const BSTSmartPointer<BipedAnim>& a_biped);  // callee at 0x721400
+    NiAVObject*         GetTorchNode(const BSTSmartPointer<BipedAnim>& a_biped);    // callee at 0x721460
     ObjectRefHandle     GetTarget();                                                // callee at 0x6e9700
     ObjectRefHandle     GetHeadtrackTarget() const;                                 // callee at 0x6ff050
     TESPackage*         GetPackageThatIsRunning();                                  // callee at 0x6e9a80
