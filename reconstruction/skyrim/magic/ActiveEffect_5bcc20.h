@@ -94,7 +94,7 @@ public:
     float         GetMagnitude() const;  // callee at 0x1488a0
     std::uint32_t GetArea() const;       // callee at 0x148900
     bool          IsHostile() const;     // callee at 0x1489c0
-    // Signed here: the compared caller at 0x94a430 converts the result as a signed number. The community header has it unsigned.
+    // Signed, as in the merged skyrim/ai/combat/CombatMagicItemData_832ed0.h; the community header has it unsigned.
     std::int32_t  GetDuration() const;   // callee at 0x148960
 
     float          magnitude;   // 00

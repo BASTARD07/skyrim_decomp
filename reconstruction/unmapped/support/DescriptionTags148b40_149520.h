@@ -1,18 +1,19 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h, skyrim/magic/ActiveEffect_5bcc20.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
 // Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DescriptionTags148b40: from FreeFunction_148e40.h, labelled there
-// BSString, Assign, c_str: from bscore/BSString_5bdd80.h, labelled there
+// BSString, Assign, Format, c_str, Effect, EffectSetting, HasFlag, baseEffect, magnitude, duration, area, primaryAV, kNoMagnitude, kNoDuration, kNoArea: from skyrim/magic/ActiveEffect_5bcc20.h, labelled there; the string's bodies stand in bscore/BSString_5bdd80.h
 // TESForm, TESGlobal, formType: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
 // ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit bsscript/ConsoleFunctions_376c10.h
-// g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, g_player3230778, Actor::ScaleDamage6892f0, kGlobalForm, kInvertedValue, kPercentValue, kPercentFactor, a_editorID, a_change, a_unk: GUESS(low)
+// g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, g_player3230778, Actor::ScaleDamage6892f0, kGlobalForm, kInvertedValue, kPercentValue, kPercentFactor, Magnitude149520, a_effect, a_editorID, a_change, a_unk: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
 #include "../../bscore/BSString_5bdd80.h"
+#include "../../skyrim/magic/ActiveEffect_5bcc20.h"
 #include "../../skyrim_shared/actors/ActorValueList_4453e0.h"
 #include "../../skyrim_shared/forms/TESGlobal_340920.h"
 #include "FreeFunction_148e40.h"
@@ -41,5 +42,11 @@ public:
     float ScaleDamage6892f0(float a_change, float a_unk);  // callee at 0x6892f0
 };
 extern Actor* g_player3230778;  // data at 0x3230778
+
+// The magnitude of an effect as Effect::GetMagnitude gives it: zero for an effect that has none.
+inline float Magnitude149520(const Effect& a_effect)
+{
+    return a_effect.baseEffect->HasFlag(EffectSetting::kNoMagnitude) ? 0.0f : a_effect.magnitude;
+}
 
 TESForm* LookupByEditorID(const char* a_editorID);  // callee at 0x1e5a30

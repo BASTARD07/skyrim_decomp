@@ -74,10 +74,8 @@ inline void BSString::EndAt(std::uint32_t a_length)
     length = ClampLength5bdd80(a_length);
 }
 
-// Ends the text in the block after a_length characters and notes the length, as EndAt does.
-// NOTE: original writes to the block itself here, while EndAt gets it from GetBuffer, which looks first whether there is one.
-// guess: the string has two members that copy a text, and only Set goes through the accessor. The result is the same, because CopyText
-// ends a text only when there is a block.
+// Ends the text after a_length characters and notes the length, for a caller that has made sure of the block. EndAt is for the others: it
+// asks GetBuffer, which looks first whether there is a block.
 inline void BSString::EndBlockAt(std::uint32_t a_length)
 {
     text[a_length] = 0;
@@ -95,7 +93,8 @@ inline void BSString::SetAt(std::uint32_t a_index, char a_char)
     }
 }
 
-// The common part of Set and Assign. End is the member that ends the text in the block and notes its length.
+// The common part of Set and Assign. End is the member that ends the text in the block and notes its length: EndAt for Set, EndBlockAt for
+// Assign. What the game calls its two setters is not known.
 // Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one; a_maxLength
 // limits the number of characters when it is not zero.
 // Returns whether count, the number of characters to copy, is not zero.

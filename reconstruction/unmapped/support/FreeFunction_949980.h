@@ -13,13 +13,13 @@
 
 extern const char g_text1978580[];  // data at 0x1978580
 
-// Cuts a text in two at a character in front of a place, and gives the second part; null when the character is not there. The text can go on
-// behind the place.
+// Cuts a text in two at a character in front of a place and gives the second part, null when there is none. A sign that stands behind the
+// end of a tag belongs to the text that follows, so it does not count.
 inline char* CutBefore949980(char* a_text, char a_character, const char* a_end)
 {
     char* place = strchr(a_text, a_character);
     if (place) {
-        // NOTE: original: never true, since ReplaceBracketTags949980 ends the text at a_end before it searches.
+        // NOTE: original tests the place against the end of the tag, although the text already ends there.
         if (place > a_end) {
             place = nullptr;
         } else {
