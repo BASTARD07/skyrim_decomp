@@ -29,16 +29,16 @@ void ContentMenu::Function572ee0()
     unkFD = false;
     unkFE = false;
     unkFF = false;
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     unk100.Set("");
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     unk110.Set("");
     unk120 = 0;
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     unk128.Set("");
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     unk138.Set("");
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     unk148.Set("");
     unk158 = 0;
     callback08 = nullptr;

@@ -23,14 +23,14 @@ void LoginMenu::Function57c860()
     g_flag3204d0b = false;
     g_flag3204d0a = false;
     g_flag3204d0c = false;
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     g_string3204d50.Set("");
     g_value3204d10 = 0;
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     g_string3204d60.Set("");
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     g_string3204d70.Set("");
-    // literal: OBSERVED; length folded
+    // literal: OBSERVED; empty string
     g_string3204d90.Set("");
     g_callback3204dd0 = nullptr;
 }

@@ -14,15 +14,15 @@ namespace BSPlatform
         // Empties the description: no texts, no kind of content and no number.
         void Download::Function1292e50()
         {
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unk08.Set("");
             Function125b000(&unk18);
             // The merged Objce80e0 is a partial view of such a number with its text; its function sets both back.
             reinterpret_cast<Objce80e0*>(&unk40)->Functionce80e0();
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unk58.Set("");
             unk68 = 0;
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unk70.Set("");
         }
     }

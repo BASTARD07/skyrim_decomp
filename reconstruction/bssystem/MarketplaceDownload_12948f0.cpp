@@ -15,11 +15,11 @@ namespace BSPlatform
         void MarketplaceDownload::Reset()
         {
             Function1292e50();
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unk80.Set("");
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unk90.Set("");
-            // literal: OBSERVED; length folded
+            // literal: OBSERVED; empty string
             unkA0.Set("");
         }
     }

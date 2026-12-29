@@ -19,6 +19,7 @@
 using String57c860 = BSStringT<char, -1, DynamicMemoryManagementPol>;
 
 // What the login menu keeps between its functions.
+// RULE-EXCEPTION: R2, the merged headers that declare some of these define LoginMenu or the string in a second way and cannot be included with the merged class used here.
 extern GFxValue       g_value3204d20;  // data at 0x3204d20; the script object of the login dialog
 extern GFxValue       g_value3204d38;  // data at 0x3204d38
 extern BSTArray<char> g_array3204db8;  // data at 0x3204db8; guess: characters, like the array that 0x572ee0 clears at the same point
