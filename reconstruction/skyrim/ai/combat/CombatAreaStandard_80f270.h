@@ -21,7 +21,8 @@
 // CombatAreaRadius::location: GUESS(low)
 // TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
 // ActorState1, actorState1, flyState, ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, unk*: GUESS(low)
+// ExtraDataList::HasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, unk*: GUESS(low)
 // g_clock324430c, g_angle19216d4, fUnk20a41d8, fUnk20a41f0, fUnk20a41c0, fUnk20a4178, fUnk20a4190, fUnk20a41a8, g_one1b5be28: GUESS(low)
 // a_other, a_type, a_form, a_duration, a_value, a_lo, a_hi, a_from, a_to, a_ref1, a_ref2, a_target, a_position: GUESS(low)
 // The types of the included headers are declared and labelled there
