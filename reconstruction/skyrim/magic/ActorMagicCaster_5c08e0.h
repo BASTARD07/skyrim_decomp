@@ -47,11 +47,11 @@ namespace BSAttachTechniques
         virtual void Clear();             // 01
 
         // Makes an object the attached one.
+        // NOTE: original makes a smart pointer from the object first and assigns that one; its separate copy does the same.
         // inline: its caller contains it; the separate copy, at 0x1f8bc0, is compared in its own unit.
         void SetAttachedArt(NiAVObject* a_object)  // callee at 0x1f8bc0
         {
-            NiPointer<NiAVObject> reference(a_object);
-            attachedArt = reference;
+            attachedArt = NiPointer<NiAVObject>(a_object);
         }
 
         NiPointer<NiNode>     current3DRoot;  // 08

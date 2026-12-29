@@ -41,7 +41,7 @@
 // BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex, iterator::operator*, iterator::operator==, a_freeMemory, a_start: GUESS(low)
+// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex, BSTArray::const_iterator, a_freeMemory, a_start, items, i: GUESS(low)
 // BSTArray::DestructItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
@@ -170,7 +170,6 @@ public:
         ~iterator() {}
 
         T* operator->() const { return pPtr; }
-        T& operator*() const { return *pPtr; }
 
         // Steps to the next element.
         iterator& operator++()
@@ -180,9 +179,28 @@ public:
         }
 
         bool operator!=(iterator aRhs) const { return pPtr != aRhs.pPtr; }
-        bool operator==(const iterator& aRhs) const { return pPtr == aRhs.pPtr; }
 
         T* pPtr;  // 00
+    };
+
+    // A place in an array whose elements are only read. It is made from a place of the other kind.
+    class const_iterator
+    {
+    public:
+        const_iterator(const iterator& aRhs) : pPtr(aRhs.pPtr) {}
+
+        const T& operator*() const { return *pPtr; }
+
+        // Steps to the next element.
+        const_iterator& operator++()
+        {
+            ++pPtr;
+            return *this;
+        }
+
+        bool operator!=(const_iterator aRhs) const { return pPtr != aRhs.pPtr; }
+
+        const T* pPtr;  // 00
     };
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
