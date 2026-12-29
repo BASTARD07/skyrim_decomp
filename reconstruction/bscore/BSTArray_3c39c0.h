@@ -105,6 +105,9 @@ public:
     bool          SetAllocSize(const IAllocatorFunctor& a_functor, std::uint32_t a_allocSize, std::uint32_t a_newSize, std::uint32_t a_itemSize);  // callee at 0xce0c10
     std::uint32_t AddUninitialized(const IAllocatorFunctor& a_functor, std::uint32_t a_allocSize, std::uint32_t a_itemSize);                 // callee at 0xce0a20
 
+    // How many elements the array holds.
+    std::uint32_t QSize() const { return _size; }
+
     std::uint32_t _size;  // 00
 };
 static_assert(sizeof(BSTArrayBase) == 0x4, "BSTArrayBase size");
@@ -115,6 +118,9 @@ class BSTArrayHeapAllocator
 public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30
+
+    // The storage.
+    void* QBuffer() const { return _data; }
 
     void Deallocate();  // callee at 0xce0ed0
 
@@ -129,6 +135,9 @@ class BSScrapArrayAllocator
 public:
     // Starts with no heap and no storage.
     BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
+
+    // The storage.
+    void* QBuffer() const { return _data; }
 
     void Deallocate();  // callee at 0xce11f0
 
@@ -192,7 +201,7 @@ public:
     // Destroys the elements and gives the storage back, when there is any.
     ~BSTArray() { Clear(true); }
 
-    T*            QBuffer() const { return static_cast<T*>(this->_data); }
+    T*            QBuffer() const { return static_cast<T*>(Allocator::QBuffer()); }
     std::uint32_t QAllocSize() const { return this->_capacity; }
 
     T&       operator[](std::uint32_t a_index) { return QBuffer()[a_index]; }
@@ -356,8 +365,13 @@ public:
     // Starts empty.
     BSScrapArray() {}
 
+    // Starts empty with room for a number of elements.
+    explicit BSScrapArray(std::uint32_t a_capacity) : BSTArray<T, BSScrapArrayAllocator>(a_capacity) {}
+
     // Starts with a number of new elements and room for more.
     BSScrapArray(std::uint32_t a_reserveSize, std::uint32_t a_initialSize) : BSTArray<T, BSScrapArrayAllocator>(a_reserveSize, a_initialSize) {}
+
+    ~BSScrapArray() {}
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
