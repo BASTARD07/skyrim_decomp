@@ -8,7 +8,7 @@
 #include "MovementAgentPathFollowerStandard_11cfab0.h"
 
 // Reads the follower back from a save: its values, its end checks and states, then picks the state it was in.
-// A path that is no longer valid is dropped through the path manager part.
+// If the path it read is no longer valid, it calls a slot of its path manager part whose purpose is not known.
 void MovementAgentPathFollowerStandard::Func12_1410BD520(BSPathingStreamRead& a_stream)
 {
     std::int32_t value;

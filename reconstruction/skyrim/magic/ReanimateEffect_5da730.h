@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_b_f4.cpp:683
 // ReanimateEffect, CommandEffect, ActiveEffect, Actor, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, IAnimationGraphManagerHolder, BSTEventSinkBase: EXE_RTTI STANDIN; partial views
 // caster, spell, commandedActor, currentProcess, boolFlags, actorState1, actorState2, GetLifeState, ACTOR_LIFE_STATE, kDead, ActorValue, kHealth, ACTOR_VALUE_MODIFIER, kDamage, Get3D, iGetUpType, kActionGetUp, DEFAULT_OBJECT, objects, objectInit, BGSDefaultObjectManager, BGSAction, FixedStrings, MagicItem, formFlags, formID, BSAnimationGraphManager, BShkbAnimationGraph, GetObject, RestoreActorValue, GetActorValueModifier, SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Dispel, a_force, FixedStrings::GetSingleton, BGSDefaultObjectManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::Start, Dispel, a_force, FixedStrings::GetSingleton, BGSDefaultObjectManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetReanimateData, AIProcess, GetAnimationGraphManagerImpl, TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // RagdollSystemUtils, HasRagdollFunctor, bHasRagdoll, ForEachAnimationGraph, QueueHavokMotionChange, QueueHavokInit, PostReanimate, IsInitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActionInput, ActionOutput, BGSActionData, TESActionData, ActionName, PooledText, Process, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, source, target, action: as in the merged skyrim_shared/actors/Actor_6d2a40.h

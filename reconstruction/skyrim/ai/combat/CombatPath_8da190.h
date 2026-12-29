@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; sibling symbol map; the pinned image listing).
 // Code origin: adapted from the cited sibling file and checked against the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -17,7 +17,10 @@
 // g_pathing31df208, g_radiusScale1b5be14, g_defaultRadius17ed6a8, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, GetRequest, Actor, a_actor, a_flag, a_buffer, a_request, a_data, a_rhs, a_lockData, apRequest: GUESS(low)
 // BSPathingRestrictions::areaCenter, BSPathingRestrictions::areaRadius: GUESS(low)
 // CombatPathingRequest::SetActor, SetActor, CombatPath::CreateRequest, CreateRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PathingLockData, BSPathingLockData, Pathing, BSPathingActorAttributes::data: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingLockData::hActor, PathingLockData::LockData, PathingLockData::bRespectMinUse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/pathfinding/PathingLockData_4e26d0.h
+// pActorBase, pKey1, pKey2, pOtherKeysA, TESKey: SYMBOLS(fo4-pdb); as in that header
+// uiOtherKeyCount: GUESS(low); as in that header
+// PathingLockData, BSPathingLockData, ActorLockData, Pathing, BSPathingActorAttributes::data: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESRace, CombatController, CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial views. CombatPath_8ecc80.h declares slot 0B without the request it returns. BSPathingRequest_11cbb10.h gives the location no
 // destructor, and BSPathingLocation.h brings a second smart pointer with it under which this function does not match.
@@ -191,6 +194,20 @@ public:
     virtual ~BSPathingLockData();  // 00
 };
 
+class TESActorBase;
+class TESKey;
+
+// What decides which locks an actor can open: the base of the actor and its keys.
+struct ActorLockData
+{
+    TESActorBase* pActorBase;       // 00
+    TESKey*       pKey1;            // 08
+    TESKey*       pKey2;            // 10
+    TESKey**      pOtherKeysA;      // 18
+    std::uint8_t  uiOtherKeyCount;  // 20
+};
+static_assert(sizeof(ActorLockData) == 0x28, "ActorLockData size");
+
 // The lock data of one actor.
 class PathingLockData : public BSPathingLockData
 {
@@ -201,8 +218,11 @@ public:
     PathingLockData(ActorHandle a_actor, bool a_flag);  // callee at 0x4e2480
     ~PathingLockData() override;                        // 00
 
-    std::uint8_t unk10[0x38];  // 10
+    ActorHandle   hActor;          // 10
+    ActorLockData LockData;        // 18
+    bool          bRespectMinUse;  // 40
 };
+static_assert(offsetof(PathingLockData, LockData) == 0x18, "PathingLockData::LockData offset");
 static_assert(sizeof(PathingLockData) == 0x48, "PathingLockData size");
 
 // The request a fighting actor makes: the plain request and the actor it is for.

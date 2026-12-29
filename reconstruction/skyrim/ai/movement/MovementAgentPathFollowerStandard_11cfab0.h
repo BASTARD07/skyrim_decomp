@@ -11,7 +11,9 @@
 // ReadInt, Read, Slot00, Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C: GUESS(low)
 // eState, activeState, spRequest, spPath, turnToAngle, previousPosition, previousMotion, pathIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged partial views of the follower
 // a_stream, a_mapper, a_value, a_pointer, a_first, a_second, a_third, functors, playIdle, followPath, keepLastDirection, parameterCheck, goalCheck, stoppedCheck, direction, motion, pending: GUESS(low); as in the merged partial views of the follower where it has them
-// unk08, unk104, unk130, unk150: GUESS(low)
+// PathFollowerStatePlayIdle::spIdleData, PathFollowerStatePlayIdle::eState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementAgentPathFollowerStandard_11cca00.h
+// type, point, angle, tolerance, speed, endReached: GUESS(low); as in the merged views of the three other states
+// unk08, unk0C, unk10, unk14, unk104, unk130, unk150: GUESS(low)
 // BSPathingRequest, BSPathingSolution, IMovementPlayIdleResult: EXE_RTTI STANDIN; partial views. skyrim_shared/pathfinding/PathingObjectPointer.h declares them too, but its array header cannot be included with bscore/BSScrapArray.h
 // BSPathingSolution::IsValid, IncRef, DecRef: GUESS(low); IsValid as in the merged headers
 // NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
@@ -105,25 +107,35 @@ struct ICheckEndReachedFunctor
 class PathFollowerStatePlayIdle : public IPathFollowerState
 {
 public:
-    std::uint64_t unk08[2];  // 08
+    void*         spIdleData;  // 08
+    std::uint32_t eState;      // 10
 };
 
 class PathFollowerStateTurnToAngle : public IPathFollowerState
 {
 public:
-    std::uint64_t unk08[3];  // 08
+    std::uint32_t type;       // 08
+    NiPoint3      point;      // 0C
+    float         angle;      // 18
+    float         tolerance;  // 1C
 };
 
 class PathFollowerStateFollowPathToParameter : public IPathFollowerState
 {
 public:
-    std::uint64_t unk08[3];  // 08
+    float                    unk08;       // 08
+    float                    unk0C;       // 0C
+    float                    unk10;       // 10
+    std::uint32_t            unk14;       // 14
+    ICheckEndReachedFunctor* endReached;  // 18
 };
 
 class PathFollowerStateKeepLastDirection : public IPathFollowerState
 {
 public:
-    std::uint64_t unk08[3];  // 08
+    NiPoint3                 direction;   // 08
+    float                    speed;       // 14
+    ICheckEndReachedFunctor* endReached;  // 18
 };
 
 struct CheckParameterReachedFunctor : public ICheckEndReachedFunctor
@@ -222,6 +234,10 @@ public:
     std::int32_t                           pathIndex;          // 15C
     std::uint32_t                          pending;            // 160
 };
+static_assert(sizeof(PathFollowerStatePlayIdle) == 0x18, "PathFollowerStatePlayIdle size");
+static_assert(sizeof(PathFollowerStateTurnToAngle) == 0x20, "PathFollowerStateTurnToAngle size");
+static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x20, "PathFollowerStateFollowPathToParameter size");
+static_assert(sizeof(PathFollowerStateKeepLastDirection) == 0x20, "PathFollowerStateKeepLastDirection size");
 static_assert(offsetof(MovementAgentPathFollowerStandard, playIdle) == 0x48, "MovementAgentPathFollowerStandard::playIdle offset");
 static_assert(offsetof(MovementAgentPathFollowerStandard, previousPosition) == 0xE8, "MovementAgentPathFollowerStandard::previousPosition offset");
 static_assert(offsetof(MovementAgentPathFollowerStandard, eState) == 0x118, "MovementAgentPathFollowerStandard::eState offset");
