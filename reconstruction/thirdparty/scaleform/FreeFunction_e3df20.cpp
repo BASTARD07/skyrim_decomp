@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names, the project's paragraph and buffer units and the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names, project units and the pinned image listing). The Fallout 4 sibling citation is a resemblance reported by the origin check only.
 // Code origin: revised from Whocares66-Dev's reconstruction in #3200 using the calls in 0xe3ca90 (#5492) and buffer helper at 0xe3df90 (#3946).
 // SPDX-License-Identifier: CC0-1.0
 // 0xe3df20 Scaleform::Render::Text::Paragraph::CreatePosition
