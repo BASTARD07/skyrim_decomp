@@ -34,7 +34,7 @@ void BGSLoadGameBuffer::Function4b4240(DECAL_CREATION_DATA& a_decalData)
         if (a_decalData.parentCell) {
             NiAVObject* geometry = a_decalData.parentCell->GetLand()->GetGeometry(quad);
             if (geometry) {
-                a_decalData.avObj = geometry->parent;
+                a_decalData.avObj = geometry->m_pkParent;
             }
         }
     } else {
