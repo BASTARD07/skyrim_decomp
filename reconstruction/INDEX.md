@@ -90803,6 +90803,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj11b39b0` | `Function11b39b0` (GUESS) | `sse-steam-1-7-104` / `0x11b39b0` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b39b0.json` | matched | full | - |
 | `unmapped/support/Obj11b39d0` | `Function11b39d0` (GUESS) | `sse-steam-1-7-104` / `0x11b39d0` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b39d0.json` | matched | full | - |
 | `skyrim/interface/MoviePlayer_11b39f0` | `Function11b39f0` (GUESS) | `sse-steam-1-7-104` / `0x11b39f0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b39f0.json` | matched | full | - |
+| `skyrim/interface/BGSMoviePlayer_11b3cd0` | `BGSMoviePlayer::Function11b3cd0` (GUESS) | `sse-steam-1-7-104` / `0x11b3cd0` / 310 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x11b3cd0.json` | matched | full | - |
 | `skyrim_shared/quest/BGSMoviePlayer_11b3e10` | `BGSMoviePlayer::Function11b3e10` (GUESS) | `sse-steam-1-7-104` / `0x11b3e10` / 100 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x11b3e10.json` | matched | full | - |
 | `skyrim_shared/quest/MoviePlayer_11b3e80` | `BGSMoviePlayer::Function11b3e80` (GUESS) | `sse-steam-1-7-104` / `0x11b3e80` / 105 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b3e80.json` | matched | full | - |
 | `unmapped/support/Obj11b3ef0` | `Function11b3ef0` (GUESS) | `sse-steam-1-7-104` / `0x11b3ef0` / 54 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11b3ef0.json` | matched | full | - |
