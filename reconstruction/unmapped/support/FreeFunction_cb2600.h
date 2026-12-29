@@ -4,6 +4,7 @@
 // GetSmallest_cb2600, left, right: GUESS(low)
 // PickSmaller_cb2600, index: GUESS(low)
 // Nurbs_cb7b90::Point, PointCoordinates_cb24a0: from the included header, labelled there
+// result: GUESS(low)
 #pragma once
 
 #include "../../bshavok/PointCoordinates_cb24a0.h"

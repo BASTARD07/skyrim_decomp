@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SetTriangleTransform1168cb0, a_points, a_lengths, a_transform, a_normal: GUESS(low)
 // hkVector4f, TriangleLengthsc93f60, TriangleTransformc94040: from FreeFunction_c94040.h and the headers it includes, labelled there
+// edge0, edge1, edge2, normal: GUESS(low)
 #pragma once
 
 #include "FreeFunction_c94040.h"

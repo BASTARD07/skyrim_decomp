@@ -5,6 +5,7 @@
 // a_points, a_lengths, a_transform, a_normal, a_out, a_in, a_factor, a_left, a_right, plus, minus: GUESS(low)
 // hkVector4f, SetCross_aaab90, SwapLanes_aaab90, kLanesYzx_aaab90, kLanesZxy_aaab90: from bshavok/hkMatrix3f_aaab90.h and the header it includes, labelled there
 // TriangleLengthsc93f60: from FreeFunction_c93f60.h, labelled there
+// edge0, edge1, edge2, normal: GUESS(low)
 #pragma once
 
 #include "FreeFunction_c93f60.h"

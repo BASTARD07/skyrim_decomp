@@ -4,6 +4,7 @@
 // SavedForms_398f10, FormIDEntry_398f10, FormEntry_398f10, SaveGame, GetFormIDs, GetForms, formIDs, forms: GUESS(low); the owner is not identified
 // unk00, unk08, unk38, unk3A, form, formID, a_buffer: GUESS(low)
 // BGSSaveGameBuffer, TESForm, BSTArray: from skyrim_shared/saveload/BGSSaveGameBuffer.h and bscore/BSTArray_73c7e0.h, labelled there
+// count, entry, i: GUESS(low)
 #pragma once
 
 #include <cstddef>

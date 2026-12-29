@@ -4,6 +4,7 @@
 // SetCross_aaab90, SwapLanes_aaab90, SumOfThree_aaab90, FirstLane_aaab90, kLanesYzx_aaab90, kLanesZxy_aaab90, g_ones19ba680: GUESS(low)
 // a_out, a_left, a_right, a_value, plus, minus, a_product, xy, sum, value, hold: GUESS(low)
 // hkMatrix3f, hkVector4f: from hkMatrix3f_aab170.h, labelled there
+// row0, row1, row2, determinant, reciprocal: GUESS(low)
 #pragma once
 
 #include "hkMatrix3f_aab170.h"
