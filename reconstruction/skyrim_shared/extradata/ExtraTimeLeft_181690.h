@@ -13,6 +13,7 @@ class ExtraTimeLeft : public BSExtraData
 public:
     bool IsNotEqual(const BSExtraData* other) const override;
 
+    // How much time is left.
     float GetTime() const { return time; }
 
 private:

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: IsLive, in the header, after the check in the merged skyrim_shared/refs/BSPointerHandleLookup.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Begin, Character, Clear, ClearTints, End, Function3df5c0, Function4e6c70, Function5e9ca0, Function73f430, Function763f20, Function78e930, Functioncefbc0, GetTickCount, GetValue, PlayerBase, PlayerCamera, PlayerCharacter, PreTransformationData, RefHandle, RemoveAllNodes, Revert8fbf00, TESQuestTarget, aiControlledFromPos, aiControlledPackage, aiControlledToPos, attemptedYieldInCurrentCombat, charGenRace, dragonRideTargetLocked, escaping, g_controlMap31a5690, g_flag3244a94, g_float20b746c, g_float3244c9c, g_handle3244c80, g_list3244cc0, g_zeroPoint331c458, goToJailQueued, hasQueuedEquipAnim, healthTutorialShown, isSungazing, kInvalidFloat17f4248, magickaTutorialShown, refCount, refObj, shouldUpdateCrosshair, singleton, staminaTutorialShown, timer, BGSLoadFormBuffer, flags, next, oldChangeFlags, SetBlendCollisionFieldVisitor, TraverseScenegraphObjects: from skyrim_shared/actors/PlayerCharacter_73f670.h, bsscript/ScriptLocals_3426b0.h and gamebryo/nimain/NiAVObject_766a90.h, labelled there
+// Begin, Character, Clear, ClearTints, End, Function3df5c0, Function4e6c70, Function5e9ca0, Function73f430, Function763f20, Function78e930, Functioncefbc0, GetValue, MarkPlayingTime, RestartPlayingTime, PlayerBase, PlayerCamera, PlayerCharacter, PreTransformationData, RefHandle, RemoveAllNodes, Revert8fbf00, TESQuestTarget, aiControlledFromPos, aiControlledPackage, aiControlledToPos, attemptedYieldInCurrentCombat, charGenRace, dragonRideTargetLocked, escaping, g_controlMap31a5690, g_flag3244a94, g_float20b746c, g_float3244c9c, g_handle3244c80, g_list3244cc0, g_zeroPoint331c458, goToJailQueued, hasQueuedEquipAnim, healthTutorialShown, isSungazing, kInvalidFloat17f4248, magickaTutorialShown, refCount, refObj, shouldUpdateCrosshair, singleton, staminaTutorialShown, timer, BGSLoadFormBuffer, flags, next, oldChangeFlags, SetBlendCollisionFieldVisitor, TraverseScenegraphObjects: from skyrim_shared/actors/PlayerCharacter_73f670.h, bsscript/ScriptLocals_3426b0.h and gamebryo/nimain/NiAVObject_766a90.h, labelled there
 // 0x7508a0 PlayerCharacter::Revert
 // CI hash: 0x7508a0 ?Revert@PlayerCharacter@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "PlayerCharacter_7508a0.h"
@@ -61,11 +61,10 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* a_buf)
     vampireFeedDetection = 0;
     // NOTE: original gives unk8E4 the same value a second time.
     unk8E4 = 5.0f;
-    totalPlayingTime = 0;
-    // NOTE: original reads the clock before and after it empties the list; only the second time is kept.
-    lastPlayingTimeUpdate = GetTickCount();
+    RestartPlayingTime();
     g_list3244cc0.RemoveAll();
-    lastPlayingTimeUpdate = GetTickCount();
+    // The time that emptying the list took does not count as played.
+    MarkPlayingTime();
     DestroyMouseSprings();
     RemoveAllNodes(droppedRefList);
     objectives.Clear();

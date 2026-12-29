@@ -84,7 +84,7 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                 Actor* const actor = static_cast<Actor*>(a_reference.get());
                 if (actor->GetSitSleepState() != 0) {
                     if (!actor->currentProcess->GetOccupiedFurniture().handle) {
-                        // NOTE: original quirk: this text is put together and never drawn.
+                        // BUG: original puts this text together and does not draw it.
                         text.Format(g_unknownFurnitureFormat, actor->currentProcess->Function7253c0());
                     } else {
                         const ObjectRefHandlePtr furniture(actor->currentProcess->GetOccupiedFurniture());

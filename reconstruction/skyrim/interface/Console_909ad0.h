@@ -12,7 +12,7 @@
 // HUDMenu::RegisterHUDComponents, HUDMenu::GetButtonFromUserEvent, HUDMenu::MyLog: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
-// Console::Function90aeb0, a_reference: GUESS(low); the class is the one of the caller, 0x90b9d0, which passes itself and tells its movie of the new selection
+// Console::Function90aeb0, a_reference: GUESS(low); the class is the one of its caller, 0x90b9d0
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
