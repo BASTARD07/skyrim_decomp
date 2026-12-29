@@ -15,6 +15,7 @@ namespace
     class TrackedStatsEventSaveFunctor
     {
     public:
+        // Starts without a failure.
         TrackedStatsEventSaveFunctor(BSStorage& a_storage, const BSScript::IHandleReaderWriter& a_handles) :
             success(true), storage(a_storage), handles(a_handles)
         {}

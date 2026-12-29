@@ -10,7 +10,8 @@
 #include "SkyrimVM_9eae70.h"
 
 // Writes how many items and how many lists the filter has, then the form ids of both.
-// The same function as the one compared at 0x9e82e0 in its own unit.
+// Part of the compared ForEachImpl below, by way of the functor. The same function as the one compared at 0x9e82e0 in its
+// own unit.
 inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
     if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||
@@ -25,7 +26,7 @@ inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 }
 
 // Writes one handle and its filter, or two empty counts when the handle has no filter.
-// The same function as the one compared at 0x9e8510 in its own unit.
+// Part of the compared ForEachImpl below. The same function as the one compared at 0x9e8510 in its own unit.
 inline BSContainer::ForEachResult SkyrimVM::InventoryEventFilterSaveFunctor::operator()(VMHandle a_handle, const BSTSmartPointer<InventoryEventFilter>& a_filter)
 {
     success = success && handles.WriteHandle(storage, a_handle);

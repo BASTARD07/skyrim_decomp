@@ -13,7 +13,7 @@
 
 namespace
 {
-    // The version of the script state that this game writes.
+    // The version number that is written behind the state of the script machine.
     constexpr std::uint16_t kSaveVersion = 5;
     constexpr std::uint32_t kScriptMemoryContext = 20;
 }

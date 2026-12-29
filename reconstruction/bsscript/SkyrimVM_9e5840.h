@@ -89,7 +89,7 @@ public:
     bool LoadUpdate(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);  // compared: 0x9e7540
 
 private:
-    bool LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version);
+    bool LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version);                                 // compared: 0x9e64c0
     bool LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // compared: 0x9e68b0
     bool LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // compared: 0x9e6a10
 

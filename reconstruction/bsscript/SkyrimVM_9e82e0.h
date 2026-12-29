@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0); nothing was adapted from it
 // BSStorage, BSStorageDefs, ErrorCode, kNone, WriteValue: from bscore/BSStorage.h, labelled there
 // VMHandle, BSScript, IHandleReaderWriter: from bsscript/IObjectHandlePolicy.h and bsscript/IHandleReaderWriter.h, labelled there
-// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEventFilter, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, InventoryEventFilter: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteFormIDToSaveFunctor, QSuccess, BSTScatterTableBase, GetOccupied, ForEach, ForEachImpl, BeginImpl, EndImpl, QSize, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
 // InventoryEventFilterSaveFunctor, InventoryEventFilter::Save, FormIDSet, FormIDTable, Entry, kStop, kContinue, items, lists, table, capacity, freeCount, entries, key, value, next, current, end, ptr, success, storage, handles, occupied, first, start, last, Functor: GUESS(low)
 // a_storage, a_formID, a_functor, a_handle, a_filter, a_start, a_end, a_current, a_other, unk00, unk08, unk0C: GUESS(low)

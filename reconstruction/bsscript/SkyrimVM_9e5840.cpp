@@ -73,7 +73,8 @@ inline bool SkyrimVM::LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderW
 }
 
 // Loads the script machine, the version and then every queue and registration that the version has. Sets a_rejected
-// when the state cannot be used; returns whether all of it was loaded and the machine had a state.
+// when the state cannot be used; returns whether all of it was loaded, the machine had a state and each saved script name
+// was restored.
 bool SkyrimVM::LoadSavedState(BSStorage& a_storage, bool* a_rejected)
 {
     logger.Log(gLoadingScriptState, 0);

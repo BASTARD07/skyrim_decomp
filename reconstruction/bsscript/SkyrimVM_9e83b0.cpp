@@ -21,13 +21,13 @@ bool SkyrimVM::InventoryEventFilter::Load(BSStorage& a_storage)
     bool success = true;
     std::uint32_t id = 0;
     for (std::uint32_t i = 0; success && i < itemCount; ++i) {
-        success = SkyrimScript::ReadFormIDFromSave(a_storage, id);
+        success = GameScript::ReadFormIDFromSaveNoRemap(a_storage, id);
         if (success) {
             items.Insert(id);
         }
     }
     for (std::uint32_t i = 0; success && i < listCount; ++i) {
-        success = SkyrimScript::ReadFormIDFromSave(a_storage, id);
+        success = GameScript::ReadFormIDFromSaveNoRemap(a_storage, id);
         if (success) {
             lists.Insert(id);
         }

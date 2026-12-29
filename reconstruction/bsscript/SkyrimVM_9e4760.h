@@ -14,7 +14,8 @@
 // BSTSetBase, BSTScatterTableBase, GetOccupied, ForEach, SetForEachShimFunctor, ForEachImpl, BeginImpl, EndImpl, QKey, QValue, QSize, QSizeImpl, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
 // SaveGame, SaveScheduledEvents, SaveUserLogMap, SaveDeferredQueues, SaveQueuedLOSChecks, SaveSleepRegistrations, SaveStatsRegistrations, SaveInventoryEventFilters, SaveDeferredQueue, SaveAdditionalState, GetCurrentVMTime, GetCurrentVMMenuModeTime, GetCurrentVMGameTime: GUESS(low)
 // SaveLoadInterface, Save, ScriptLogger, PostMessage, DeferredQueue, SaveMapState, SaveHandleState, SaveWaitState, SaveUpdateState, SaveEntry, SaveEntries, WaitQueue, UpdateQueue, UserLogMap, InventoryFilterMap, LOSCheckArray, Size, SavedHandleSection, SavedSectionB, SavedSectionC, SavedSectionD: GUESS(low)
-// g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, g_text_19925a0, g_text_19925c0, kStop, kContinue, Entry, Visitor, visit, saved, storage, handles, now, maxDelay, vm, entries, count, size, capacity, freeCount, handle, next, current, end, occupied, first, start, last, it, result, shim: GUESS(low)
+// g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, kStop, kContinue, Entry, Visitor, visit, saved, storage, handles, now, maxDelay, vm, entries, count, size, capacity, freeCount, handle, next, current, end, occupied, first, start, last, it, result, shim: GUESS(low)
+// g_text_19925a0, g_text_19925c0: GUESS(low) STANDIN
 // a_storage, a_handles, a_measureOnly, a_queue, a_text, a_severity, a_now, a_maxDelay, a_vm, a_event, a_state, a_value, a_start, a_end, a_current, a_other, a_visit, a_key, unk00, unk000, unk08, unk14, unk220, unk289, unk6B4, unk71C, unk72C, unk760, unk76C, unk7D8, unk8910, unk8924, unk8958: GUESS(low)
 #pragma once
 
@@ -248,11 +249,11 @@ protected:
     }
 
 private:
-    std::uint8_t unk00[0xC];  // 00
-    std::uint32_t capacity;
-    std::uint32_t freeCount;
-    std::uint8_t unk14[0x14];
-    Entry* entries;
+    std::uint8_t unk00[0xC];   // 00
+    std::uint32_t capacity;    // 0C
+    std::uint32_t freeCount;   // 10
+    std::uint8_t unk14[0x14];  // 14
+    Entry* entries;            // 28
 };
 
 // A set of handles: the table without a value of its own.
@@ -294,7 +295,7 @@ public:
     bool SaveGame(BSStorage* a_storage, bool a_measureOnly);                                                             // compared: 0x9e4760
     bool SaveScheduledEvents(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);        // compared: 0x9e4c90
     bool SaveUserLogMap(BSStorage* a_storage);                                                                           // compared: 0x9e4ff0
-    bool SaveDeferredQueues(BSStorage* a_storage);
+    bool SaveDeferredQueues(BSStorage* a_storage);                                                              // compared: 0x9e5110
     bool SaveQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);        // compared: 0x9e5250
     bool SaveSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);     // compared: 0x9e5370
     bool SaveStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);     // compared: 0x9e5540
@@ -352,19 +353,19 @@ private:
 // The other parts of the saved script state.
 struct SavedHandleSection
 {
-    bool Save(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);
+    bool Save(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage);  // external: 0x9af850
 };
 struct SavedSectionB
 {
-    bool Save(BSStorage* a_storage);
+    bool Save(BSStorage* a_storage);  // external: 0x9c1e60
 };
 struct SavedSectionC
 {
-    bool Save(BSStorage* a_storage);
+    bool Save(BSStorage* a_storage);  // external: 0x9c7060
 };
 struct SavedSectionD
 {
-    bool Save(BSStorage* a_storage);
+    bool Save(BSStorage* a_storage);  // external: 0x9cd610
 };
 
 extern SavedHandleSection* g_savedHandles;
@@ -372,7 +373,7 @@ extern SavedSectionB* g_savedSectionB;
 extern SavedSectionC* g_savedSectionC;
 extern SavedSectionD* g_savedSectionD;
 
-bool SaveAdditionalState(BSStorage* a_storage);
+bool SaveAdditionalState(BSStorage* a_storage);  // external: 0xa329b0
 
 extern const char g_text_19925a0[];
 extern const char g_text_19925c0[];
