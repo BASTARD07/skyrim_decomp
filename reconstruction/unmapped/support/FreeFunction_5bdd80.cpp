@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_5_o2.cpp:636 resembles ReplaceTagsWithText (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// ReplaceTagsWithText: SYMBOLS(tesv-2013-map); as in skyrim/magic/ActiveEffect_5bcc20.h
+// ReplaceTagsWithText: from FreeFunction_5bdd80.h, labelled there
 // 0x5bdd80 ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>
 // CI hash: 0x5bdd80 ??$ReplaceTagsWithText@VActiveEffectReplaceTagsFunc@@@@YAXAEAVBSString@@AEAVActiveEffectReplaceTagsFunc@@@Z
 #include "FreeFunction_5bdd80.h"
