@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing). Also community headers, through the included header.
+// Source exposure: mixed (the pinned image listing; community headers, through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xe7a9e0 Functione7a9e0
 // CI hash: 0xe7a9e0 ?Functione7a9e0@@YAXPEAUArraye7aa50@@_K@Z
