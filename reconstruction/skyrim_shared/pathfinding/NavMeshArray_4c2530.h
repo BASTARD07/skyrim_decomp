@@ -5,6 +5,7 @@
 // Adapted bodies: GetTriangleCenter and GetSquaredDistance, from BSNavmesh::center and NiPoint3::DistanceSquared in the same block of the cited file (CC0-1.0)
 // NavMeshArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindClosestNavmeshAndTriangleForPoint, NavMeshes, center: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Function4c2330: GUESS(low)
 // a_point, a_returnNavMeshPtr, a_returnTri: GUESS(low); after the parameters aPoint, aReturnNavMeshPtr and aReturnTri of the cited sibling
 // GetTriangleCenter, GetSquaredDistance, kOneThird, offset, first, second, third, a_navMesh, a_triangle, a_first, a_second: GUESS(low)
 // NavMesh, BSNavmesh, BSNavmeshTriangle, BSNavmeshVertex, NiPoint3, BSTSmartPointer, HeapArray: from skyrim_shared/pathfinding/NavMesh_4bc2b0.h, labelled there
@@ -49,6 +50,9 @@ class NavMeshArray
 public:
     // Finds the triangle closest to a point in all the meshes and hands out its mesh and its index; false when no mesh has one.
     bool FindClosestNavmeshAndTriangleForPoint(const NiPoint3& a_point, BSTSmartPointer<NavMesh>& a_returnNavMeshPtr, std::uint16_t& a_returnTri);  // compared: 0x4c2530
+
+    // Finds the first mesh that has a triangle for a point; false when no mesh has one.
+    bool Function4c2330(const NiPoint3& a_point, BSTSmartPointer<NavMesh>& a_returnNavMeshPtr);  // compared: 0x4c2330
 
     HeapArray<BSTSmartPointer<NavMesh>> NavMeshes;  // 00
 };
