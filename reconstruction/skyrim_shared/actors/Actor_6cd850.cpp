@@ -108,7 +108,7 @@ Actor* Actor::ObjectHit()
 
                     const float maxForce = g_fWeaponClutterKnockMaxWeaponMass.GetFloat();
                     const float clampedForce = maxForce < force ? maxForce : force;
-                    NiPoint3    impulse = g_fWeaponClutterKnockMult.GetFloat() * swingDir * clampedForce;
+                    NiPoint3    impulse = (swingDir * g_fWeaponClutterKnockMult.GetFloat()) * clampedForce;
 
                     float        mass = body->motion.GetMass();
                     const float& minMass = g_fWeaponClutterKnockMinClutterMass.data.f;

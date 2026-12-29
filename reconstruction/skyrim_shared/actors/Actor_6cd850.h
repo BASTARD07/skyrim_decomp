@@ -41,12 +41,17 @@
 // GetReal, ToNiPoint3, kHavokToGame, kGameToHavok: GUESS(low); as in the merged skyrim/ai/ActorProcess_723b60.h
 // GetShapeHolder, GetHitMaterial, GetCollidable, GetCollisionFilter, GetLayer, GetGroup, IsBipedLayer, kInvalidShapeKey, CollisionLayer, kLayerBiped, kLayerGround, kLayerDeadBiped, kLayerBipedNoCharacter, kLayerUnused, FormType, kFormWeapon, kFormActorCharacter: GUESS(low)
 // HitCaster, HitCasterResult, DecalQuery, HavokWorldLock, WorldWriteLock, FixedStringHolder, HitEventSource, RandomGenerator: GUESS(low) STANDIN
-// GetHitCaster, SetCollisionGroup, Cast, GetDecalQuery, CollectHits, SetCollisionEnabled, GetAVObjectFromCollidable, GetNodeFromCollidable, GetRefFromAVObject, GetFixedStringHolder, FindMountBone, GetAnyEquippedWeapon, GetWeaponEntry, GetAttackData, IsBash, kBashBit, IsObjectDestroyed, kDestroyedBit, CheckImpactCooldown, GetCurrentWeaponPos, GetLastWeaponPos: GUESS(low)
+// GetHitCaster, SetCollisionGroup, Cast, GetDecalQuery, CollectHits, SetCollisionEnabled, GetAVObjectFromCollidable, GetNodeFromCollidable, GetRefFromAVObject, GetFixedStringHolder, FindMountBone, GetAnyEquippedWeapon, GetWeaponEntry, GetAttackData, IsBash, kBashBit, IsObjectDestroyed, kDestroyedBit, CheckImpactCooldown, GetHandWeaponPos, GetLastWeaponPos: GUESS(low)
 // CanAcceptDecals, AsActor, ApplyDecal, GetLandAVObject, SpawnImpactParticle, PlayImpactSound, IsMovableMotionType, GetScriptEventSourceHolder, SendHitEvent, SendEvent: GUESS(low)
 // MultiplyMatrices, ComputeSinCos, Normalize2b6540, RandomFloat, RandomFloatRange, NextRandomInt, NormalizeRandomUint, GetRandomGenerator, kTwoPi, kColorScale: GUESS(low)
 // g_noAttack31e7950, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_disableHitEffectsOnActors20b6a10, g_frameTime3275608: GUESS(low)
 // Setting, NiPointer, NiObject, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, hkArray: from the included headers, labelled there
-// Unk_00 to Slot_C1, unk00 to unkF8, a_*: GUESS(low)
+// AddCdBodyPair, GetDecalTextureSet: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ApplyPointImpulse, GetMass, GetWorld1, GetObjectByName, IsOnMount, GetWeight, GetModel, GetMaterialType, GetCell, GetEquippedLeftHand, GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Activate, MarkForWrite, UnmarkForWrite, GetBlockBashData, GetImpactData, GetRigidBody, GetCol, GetRow, SetEntry, GetCurrentAttackData, GetHandWeapon, boneName, hitEventSource: GUESS(low)
+// Unk_00 to Unk_BF, Slot_C0, Slot_C1, unk00 to unkF8, a_*: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cmath>
@@ -79,12 +84,7 @@ struct NiPoint3
 
     NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
 
-    NiPoint3 operator*(float a_scalar) const
-    {
-        NiPoint3 result(*this);
-        result = NiPoint3(result.x * a_scalar, result.y * a_scalar, result.z * a_scalar);
-        return result;
-    }
+    NiPoint3 operator*(float a_scalar) const { return NiPoint3(x * a_scalar, y * a_scalar, z * a_scalar); }
 
     NiPoint3& operator-=(const NiPoint3& a_other)
     {
@@ -771,7 +771,7 @@ extern BGSAttackData* g_noAttack31e7950;  // data at 0x31e7950
 struct AIProcess
 {
     BGSAttackData*&     GetCurrentAttackData();         // callee at 0x700c60
-    InventoryEntryData* GetCurrentWeapon(bool a_left);  // callee at 0x720660
+    InventoryEntryData* GetHandWeapon(bool a_left);  // callee at 0x720660
     TESObjectWEAP*      GetEquippedLeftHand();          // callee at 0x6eb4a0
     TESObjectWEAP*      GetEquippedRightHand();         // callee at 0x6eb4b0
     NiPoint3*           GetLastWeaponPos(bool a_left);  // callee at 0x6f66f0
@@ -811,7 +811,7 @@ public:
     virtual void Unk_BD();
     virtual void Unk_BE();
     virtual void Unk_BF();
-    virtual void Unk_C0();
+    virtual void Slot_C0();
     virtual void Slot_C1();
     virtual void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_flag);  // C2
 
@@ -821,7 +821,7 @@ public:
     bool           IsOnMount();                                              // callee at 0x285a30
     std::uint32_t* GetCollisionFilterInfo(std::uint32_t& a_out) const;       // callee at 0x690be0
     std::uint32_t  CheckImpactCooldown(float a_time);                        // callee at 0x6a5f80
-    NiPoint3*      GetCurrentWeaponPos(bool a_left);                         // callee at 0x6c9fa0
+    NiPoint3*      GetHandWeaponPos(bool a_left);                         // callee at 0x6c9fa0
     Actor*         ObjectHit();                                              // compared: 0x6cd850
 
     // The direction one weapon moved in since the last frame, as a unit vector; zero without a body or a process.
@@ -841,7 +841,7 @@ public:
         return currentProcess ? currentProcess->GetCurrentAttackData() : g_noAttack31e7950;
     }
 
-    InventoryEntryData* GetWeaponEntry(bool a_left) { return currentProcess->GetCurrentWeapon(a_left); }
+    InventoryEntryData* GetWeaponEntry(bool a_left) { return currentProcess->GetHandWeapon(a_left); }
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
@@ -863,7 +863,7 @@ inline bool Actor::GetWeaponMovement(bool a_left, NiPoint3& a_direction)
     a_direction = g_zeroPoint331c458;
     if (Get3D1(false) && currentProcess) {
         const NiPoint3&       last = *currentProcess->GetLastWeaponPos(a_left);
-        const NiPoint3* const current = GetCurrentWeaponPos(a_left);
+        const NiPoint3* const current = GetHandWeaponPos(a_left);
         a_direction = NiPoint3(current->x - last.x, current->y - last.y, current->z - last.z);
         a_direction.Unitize();
         return true;
