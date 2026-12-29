@@ -73568,12 +73568,14 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `Functiond40920` (GUESS) | `sse-steam-1-7-104` / `0xd40920` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd40920.json` | matched | full | - |
 | `thirdparty/scaleform/ScriptCalld40980_d40980` | `Functiond40980` (GUESS) | `sse-steam-1-7-104` / `0xd40980` / 220 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40980.json` | matched | full | - |
 | `unmapped/support/Objd40a60` | `Functiond40a60` (GUESS) | `sse-steam-1-7-104` / `0xd40a60` / 159 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd40a60.json` | matched | full | - |
+| `thirdparty/scaleform/LoadTaskD40B00_d40b00` | `Functiond40b00` (GUESS) | `sse-steam-1-7-104` / `0xd40b00` / 214 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40b00.json` | matched | full | - |
 | `unmapped/support/ScriptFrame_d40be0` | `Functiond40be0` (GUESS) | `sse-steam-1-7-104` / `0xd40be0` / 248 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40be0.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerd40ce0_d40ce0` | `Functiond40ce0` (GUESS) | `sse-steam-1-7-104` / `0xd40ce0` / 113 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40ce0.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerd40d60_d40d60` | `Functiond40d60` (GUESS) | `sse-steam-1-7-104` / `0xd40d60` / 151 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40d60.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerd40d60_d40d60` | `Functiond40eb0` (GUESS) | `sse-steam-1-7-104` / `0xd40eb0` / 151 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40eb0.json` | matched | full | - |
 | `thirdparty/scaleform/Ownerd40d60_d40d60` | `Functiond40f50` (GUESS) | `sse-steam-1-7-104` / `0xd40f50` / 151 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40f50.json` | matched | full | - |
 | `thirdparty/scaleform/GFxLoadVarsTask_d40ff0` | `Functiond40ff0` (GUESS) | `sse-steam-1-7-104` / `0xd40ff0` / 233 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd40ff0.json` | matched | full | - |
+| `thirdparty/scaleform/LoadTaskD410E0_d410e0` | `Functiond410e0` (GUESS) | `sse-steam-1-7-104` / `0xd410e0` / 214 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd410e0.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `GFxMovie::Functiond411c0` (GUESS) | `sse-steam-1-7-104` / `0xd411c0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd411c0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxLoadMovieTask_d41220` | `Functiond41220` (GUESS) | `sse-steam-1-7-104` / `0xd41220` / 247 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd41220.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators1` | `GFxMovieRoot::Functiond41320` (GUESS) | `sse-steam-1-7-104` / `0xd41320` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd41320.json` | matched | full | - |
@@ -76924,6 +76926,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_e252e0` | `Functione252e0` (GUESS) | `sse-steam-1-7-104` / `0xe252e0` / 194 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xe252e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e253b0` | `Functione253b0` (GUESS) | `sse-steam-1-7-104` / `0xe253b0` / 80 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe253b0.json` | matched | full | - |
 | `unmapped/support/Obje25400` | `Functione25400` (GUESS) | `sse-steam-1-7-104` / `0xe25400` / 77 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe25400.json` | matched | full | - |
+| `thirdparty/scaleform/GFxShapeNoStyles_e25450` | `Functione25450` (GUESS) | `sse-steam-1-7-104` / `0xe25450` / 135 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xe25450.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e254e0` | `Functione254e0` (GUESS) | `sse-steam-1-7-104` / `0xe254e0` / 123 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe254e0.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators3` | `Functione25560` (GUESS) | `sse-steam-1-7-104` / `0xe25560` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe25560.json` | matched | full | - |
 | `unmapped/wrappers/HeapCleanupDeallocators3` | `Functione255c0` (GUESS) | `sse-steam-1-7-104` / `0xe255c0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe255c0.json` | matched | full | - |
