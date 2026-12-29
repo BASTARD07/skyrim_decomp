@@ -1,5 +1,5 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Source exposure: mixed (community declarations; sibling source through the merged TESObjectREFR_2f0da0.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through TESObjectREFR_2f0e20.h; sibling source through the merged TESObjectREFR_2f0da0.h; the pinned image listing).
 // Code origin: written from the pinned image listing after the merged sibling 0x2f0da0 (skyrim_shared/refs/TESObjectREFR_2f0da0.cpp)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, as the merged TESObjectREFR_2f0da0.h records; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community declarations and a sibling symbol-file name, through bscore/MemoryManager.h).
-// Code origin: written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; the two constructors 0x5865d0 and 0x586410 share the member layout.
+// Code origin: the string is adapted from the merged FreeFunction_610d20.h, the rest is written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; the two constructors 0x5865d0 and 0x586410 share the member layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5865d0 Item_5865d0::Item_5865d0
 // CI hash: 0x5865d0 ??0Item_5865d0@@QEAA@PEBX@Z
 // 0x586410 Item_5865d0::Item_5865d0
 // CI hash: 0x586410 ??0Item_5865d0@@QEAA@PEBUSource_586410@@@Z
-// Adapted bodies: none; the two constructors repeat each other, up to the last call
+// Adapted bodies: ClampLength_5865d0, FreeBuffer_5865d0, String_5865d0::AllocateBlock and String_5865d0::Set of the header, from FreeFunction_610d20.h; the two constructors repeat each other, up to the last call
 
 #include "FreeFunction_5865d0.h"
 

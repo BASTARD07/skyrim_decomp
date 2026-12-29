@@ -1,5 +1,6 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names).
-// Code origin: original declaration view.
+// Source exposure: mixed (pinned image listing; the executable's RTTI; community declarations; 2013 map names; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names).
+// Code origin: declarations written from the pinned image listing; Unlock is adapted, as below.
+// Adapted bodies: BSSpinLock::Unlock follows the community Unlock, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::UnregisterForAllEvents, UnregisterForSleepEvents, UnregisterForTrackedStatsEvents, UnregisterForAllLOSEvents, RemoveAllInventoryEventFilters, RemoveElement: SYMBOLS(tesv-2013-map)
@@ -11,6 +12,7 @@
 // registeredSleepEventsLock, registeredSleepEvents, InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateList, RemoveRegistration, HandleRemoval, removal, removed: GUESS(low)
 // UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The callees at 0x9eb820 and 0x9f6380 are compared in bsscript/SkyrimVM_9eb820.cpp and BSTSetHashPolicy_9f6380.cpp, whose headers name the same containers as other types; only calls are needed here
 // UpdateList::entries, capacityState, count: GUESS(low); as in the array of the merged bsscript/SkyrimVM_9d6580.h
 // InventoryEventFilter, allocatorState, capacity, nextFree, endMarker: GUESS(low); as in InventoryFilters of the merged bsscript/SkyrimVM_9d5760.h
 // InventoryEventFilterMap, inventoryEventFilters, ScriptRegistrationRegistry, registrationRegistry, Remove: GUESS(low)

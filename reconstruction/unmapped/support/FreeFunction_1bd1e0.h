@@ -4,6 +4,7 @@
 // LaunchData_1bd1e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::LaunchData
 // origin, contactNormal, projectileBase, shooter, combatController, weaponSource, ammoSource, angleZ, angleX, desiredTarget, parentCell, spell, castingSource, enchantItem, poison, area, power, scale, alwaysHit, noDamageOutsideCombat, autoAim, chainShatter, useOrigin, deferInitialization, forceConeOfFire: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk50, unk60, unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The merged TESWorldSpace_310ff0.h and Projectile_7f8a50.h declare the world space and the launch data too, but each with a NiPoint3 of its own, so both cannot be included here
 // Function1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown
 // Adapted bodies: none
 #pragma once

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, sibling sources and sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h. The localized half is the inline copy of the merged 0x20d920, written here from the listing of 0x20d760.
+// Code origin: the localized half is adapted from the merged 0x20d920, whose inline copy it is; the rest is an original reconstruction from the pinned image listing, using bscore/AutoMemContext.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x20d760 Function20d760
 // CI hash: 0x20d760 ?Function20d760@@YAPEBDPEBIPEAUFile_20d760@@PEAUScrapBuffer_20d760@@I@Z
-// Adapted bodies: none.
+// Adapted bodies: ResolveString_20d760, from FreeFunction_20d920.cpp.
 #include "FreeFunction_20d760.h"
 
 // The memory context that texts are read under.

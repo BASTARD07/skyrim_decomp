@@ -20,6 +20,6 @@ struct Pages_e85a70 {
     Entry_e85a70** pages;
 };
 
-void Grow_e85a70(Pages_e85a70* entries, std::uint64_t page);
+void Grow_e85a70(Pages_e85a70* entries, std::uint64_t page);  // callee at 0xe86200
 
 void Functione85a70(Pages_e85a70* entries, const Entry_e85a70* value);
