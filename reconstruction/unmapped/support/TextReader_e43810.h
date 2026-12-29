@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing, sibling decompilation via merged MarkupParser_e40fe0 and MarkupReader_e46b90)
 // Code origin: adapted from MarkupParser_e40fe0 and MarkupReader_e46b90
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_5_o2.cpp:292
-// Adapted bodies: ReadText and AppendDecoded follow the buffer logic of merged MarkupParser_e40fe0::GetNextAttributeValue and its header, from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Alloc, Realloc (buffer logic in ReadText and AppendDecoded): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted via MarkupParser_e40fe0.cpp and its header
+// Adapted bodies: ReadText follows GetNextAttributeValue for buffering. AppendDecoded follows AppendCharToBuf.
 // SPDX-License-Identifier: CC0-1.0
 // TextReader_e43810, ReadText, AppendSpace, kText, kError, kFinished, condense: GUESS(low)
 // state, iter, value, valueSz, bufSize, bufPos, bufferUsed, str, len, c: GUESS(low)

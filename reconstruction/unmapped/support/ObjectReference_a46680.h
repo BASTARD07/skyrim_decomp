@@ -8,7 +8,7 @@
 // NiAVObject, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24); declaration named as in the merged NiObject_eeae90.h
 // InteractionMarker, unk00, offset, heading, g_markerName332e3f8: GUESS(low); marker layout and key as in TESObjectREFR_2f1b80.h
-// MarkerReference, MarkerRotation, rows, kText19ab438, kText19ab460, root, marker, key, rotation, position, angle, a_vm, a_stackId, a_self, a_target, actor, isPlayer, handle, destinationHandle, functor, point: GUESS(low) STANDIN
+// MarkerReference, MarkerRotation, xRow, yRow, zRow, kText19ab438, kText19ab460, root, marker, key, rotation, position, angle, a_vm, a_stackId, a_self, a_target, actor, isPlayer, handle, destinationHandle, functor, point: GUESS(low) STANDIN
 // Adapted bodies: MoveToFunctor constructor and layout from the merged ObjectReference_a46420.h, allocator from ObjectReference_a45360.h.
 // MemoryAllocDynamic, a_bytes: GUESS(low); the allocation helper used in the merged ObjectReference_a45360.h
 // SkyrimScript::MoveToFunctor: EXE_RTTI; the vftable the compared code stores names it, in an anonymous namespace inside SkyrimScript
@@ -34,6 +34,7 @@ namespace SkyrimScript
     class MoveToFunctor : public DelayFunctor
     {
     public:
+        // Save the two handles, the offsets and the script context for the deferred move.
         MoveToFunctor(std::uint32_t a_stackID, const ObjectRefHandle& a_target, const ObjectRefHandle& a_destination, float a_x, float a_y, float a_z, const NiPoint3& a_rotation, bool a_matchRotation, bool a_unk31, VM* a_vm) :
             DelayFunctor(a_stackID), target(a_target), destination(a_destination), offsetX(a_x), offsetY(a_y), offsetZ(a_z), rotation(a_rotation), matchRotation(a_matchRotation), unk31(a_unk31), vm(a_vm)
         {}
@@ -82,12 +83,14 @@ struct MarkerRotation
     // Rotate the local offset into the axes of the world.
     NiPoint3 operator*(const NiPoint3& point) const
     {
-        return NiPoint3(rows[0].x * point.x + rows[0].y * point.y + rows[0].z * point.z,
-                        rows[1].x * point.x + rows[1].y * point.y + rows[1].z * point.z,
-                        rows[2].x * point.x + rows[2].y * point.y + rows[2].z * point.z);
+        return NiPoint3(xRow.x * point.x + xRow.y * point.y + xRow.z * point.z,
+                        yRow.x * point.x + yRow.y * point.y + yRow.z * point.z,
+                        zRow.x * point.x + zRow.y * point.y + zRow.z * point.z);
     }
 
-    NiPoint3 rows[3];
+    NiPoint3 xRow;
+    NiPoint3 yRow;
+    NiPoint3 zRow;
 };
 
 // The included TESObjectREFR omits the function returning the rotation.

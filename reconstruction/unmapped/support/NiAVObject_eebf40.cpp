@@ -7,7 +7,8 @@
 // CI hash: 0xeebf40 ?UpdateWorldData@NiAVObject@@UEAAXPEAVNiUpdateData@@@Z
 #include "NiAVObject_eebf40.h"
 
-// Save the previous transform once per frame, then update through collision or the scene graph.
+// Save the previous transform when the frame advances, the counter is zero or the caller requests it.
+// Then update through collision or the scene graph.
 void NiAVObject::UpdateWorldData(NiUpdateData* a_data)
 {
     if (lastUpdatedFrameCounter < g_accumulatedFrameCount || !g_accumulatedFrameCount || TestBit(a_data->flags, 1)) {

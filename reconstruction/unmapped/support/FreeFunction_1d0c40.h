@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// InsertAtPosition, head, item, make, context, inserted, previous, link, old, position, index: GUESS(low) STANDIN
+// InsertAtPosition, head, item, make, context, inserted, previous, link, position, index: GUESS(low) STANDIN
 #pragma once
 
 #include "ListLink1d0c40.h"

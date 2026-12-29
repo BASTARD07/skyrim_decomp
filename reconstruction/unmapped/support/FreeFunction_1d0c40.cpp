@@ -22,20 +22,7 @@ void InsertAtPosition(ListLink1d0c40* head, ListItem1d0c40* item, std::uint32_t 
             inserted = true;
         } else if (position == index) {
             if (!previous) {
-                if (head->item) {
-                    ListLink1d0c40* old;
-                    if (make) {
-                        old = make(head->item, context);
-                    } else {
-                        if (g_linkHeapState != 2) {
-                            g_linkHeap.Start(&g_linkHeapState);
-                        }
-                        old = new ListLink1d0c40(head->item);
-                    }
-                    old->next = head->next;
-                    head->next = old;
-                }
-                head->item = item;
+                head->Prepend(item, make, context);
             } else {
                 if (make) {
                     previous->next = make(item, context);
