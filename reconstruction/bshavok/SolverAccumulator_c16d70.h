@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; locations in the FNV and FO3 siblings, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; locations in the FNV, FO3 and FO4 siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4574 resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp:4451 resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports the short operator+ as similar to the two sibling files named here; they were not opened while drafting.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e52110.cpp resembles operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports the short operator+ as similar to the three sibling files named here; they were not opened while drafting.
 // type, context, deactivationClass, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24)
 // SolverAccumulator: GUESS(low) STANDIN; models hkpVelocityAccumulator from the CrashLogger PDB (which ends at 0x10) and VelocityExport_10d9270.h
 // RotationAxes, StepSums: GUESS(low); the two uses of the space at 0x40
