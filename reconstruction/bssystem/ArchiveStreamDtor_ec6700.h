@@ -13,7 +13,7 @@
 
 namespace BSResource
 {
-    // A stream over a file that lies in an archive. The image has its destructor twice, here and at 0xec70f0.
+    // A stream over a file that lies in an archive.
     class ArchiveStreamDtor_ec6700 : public Stream
     {
     public:

@@ -10,6 +10,6 @@
 // NOTE: original clears the colour here again, after the constructor of the tables has done it.
 BSGraphics::Renderer_1007b20::Renderer_1007b20()
 {
-    g_rendererData_3330188 = &data;
+    g_rendererData3330188 = &data;
     std::memset(data.clearColor, 0, sizeof(data.clearColor));
 }

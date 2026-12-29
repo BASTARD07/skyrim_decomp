@@ -12,7 +12,7 @@
 // CI hash: 0xfc0c60 ?CreateBlendInterpolator@NiPSysModifierFloatCtlr@@QEBAPEAVNiBlendInterpolator@@G_N0ME@Z
 // 0xfc1980 NiPSysModifierBoolCtlr::CreateBlendInterpolator
 // CI hash: 0xfc1980 ?CreateBlendInterpolator@NiPSysModifierBoolCtlr@@QEBAPEAVNiBlendInterpolator@@G_N0ME@Z
-// Adapted bodies: none
+// Adapted bodies: none; each body is the same statement as in the merged units NiFloatExtraDataController_f69370 and NiFloatsExtraDataPoint3Controller_f7d3b0
 #include "NiPoint3InterpController_f97d90.h"
 
 // Each controller makes the blend interpolator for the kind of value it animates. None of them uses the index or accumulates.

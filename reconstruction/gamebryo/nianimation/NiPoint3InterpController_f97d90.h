@@ -4,7 +4,9 @@
 // NiPoint3InterpController, NiFloatInterpController, NiBoolInterpController, NiPSysModifierFloatCtlr, NiPSysModifierBoolCtlr: EXE_RTTI STANDIN; the function is in slot 0x39 of their tables. Views without members, since the function reads none
 // CreateBlendInterpolator and its parameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged gamebryo/niparticle/BSProceduralLightningController_ffd910.h
 // NiBlendPoint3Interpolator, NiBlendFloatInterpolator, NiBlendBoolInterpolator: EXE_RTTI STANDIN; from the tables their constructors set. Other units have their update functions
-// value, hasValue, NiAllocated_f97d90: GUESS(low); what the matched constructors 0xf73d60, 0xf689d0 and 0xf72bc0 set after the base class
+// value, valid: as in the merged units that compare the constructors 0xf73d60, 0xf689d0 and 0xf72bc0
+// The constructors are declared (bool, float, byte), the order of the merged base constructor 0xf5cba0 and the one that matches here; the units for 0xf73d60, 0xf689d0 and 0xf72bc0 declare (bool, byte, float)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBlendInterpolator, MemoryManager: from the included header, labelled there
 #pragma once
 
@@ -13,37 +15,48 @@
 
 #include "gamebryo/nianimation/NiBlendInterpolator_f5cba0.h"
 
-// An interpolator on the engine heap; the operator is written here because the included base class has none.
-struct NiAllocated_f97d90
+// A point in space.
+struct NiPoint3
 {
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+    float x;  // 0
+    float y;  // 4
+    float z;  // 8
 };
 
-class NiBlendPoint3Interpolator : public NiBlendInterpolator, public NiAllocated_f97d90
+class NiBlendPoint3Interpolator : public NiBlendInterpolator
 {
 public:
+    // The engine heap; the included base class has no operator.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     NiBlendPoint3Interpolator(bool a_managerControlled, float a_weightThreshold, std::uint8_t a_arraySize);  // callee at 0xf73d60
 
-    float value[3];  // 48
-    bool  hasValue;  // 54
+    NiPoint3 value;  // 48
+    bool     valid;  // 54
 };
 static_assert(sizeof(NiBlendPoint3Interpolator) == 0x58, "NiBlendPoint3Interpolator size");
 
-class NiBlendFloatInterpolator : public NiBlendInterpolator, public NiAllocated_f97d90
+class NiBlendFloatInterpolator : public NiBlendInterpolator
 {
 public:
+    // The engine heap; the included base class has no operator.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     NiBlendFloatInterpolator(bool a_managerControlled, float a_weightThreshold, std::uint8_t a_arraySize);  // callee at 0xf689d0
 
     float value;  // 48
 };
 static_assert(sizeof(NiBlendFloatInterpolator) == 0x50, "NiBlendFloatInterpolator size");
 
-class NiBlendBoolInterpolator : public NiBlendInterpolator, public NiAllocated_f97d90
+class NiBlendBoolInterpolator : public NiBlendInterpolator
 {
 public:
+    // The engine heap; the included base class has no operator.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     NiBlendBoolInterpolator(bool a_managerControlled, float a_weightThreshold, std::uint8_t a_arraySize);  // callee at 0xf72bc0
 
-    std::uint8_t value;  // 48
+    bool value;  // 48
 };
 static_assert(sizeof(NiBlendBoolInterpolator) == 0x50, "NiBlendBoolInterpolator size");
 
