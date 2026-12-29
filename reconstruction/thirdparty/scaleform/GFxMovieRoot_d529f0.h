@@ -2,12 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot_d529f0, GFxValue_d529f0, StringNode_d529f0, StringManager_d529f0, StringHandle_d529f0, ScriptValue_d529f0, StringContext_d529f0, Env_d529f0, MovieClip_d529f0, Logger_d529f0, LogObj_d529f0, LogPtr_d529f0, MovieViewBase_d529f0, LogState_d529f0, g_nullPathMsg_d529f0: GUESS(low)
+// MemoryHeap_d529f0, Alloc, a_size, a_align, heap, unk40, ArrayObject_d52f60, SetAsObject, ToObject, IsObject, kObject, a_object, a_env, a_result, a_arg4, a_arg5, a_flags, a_count, GetVariable: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 extern const char g_nullPathMsg_d529f0[];
+
+class ArrayObject_d52f60;
 
 struct GFxValue_d529f0;
 
@@ -53,13 +56,24 @@ struct StringHandle_d529f0
 };
 
 // Tagged 32-byte script value with out-of-line destructor (0xd0be30).
+struct Env_d529f0;
+
 struct ScriptValue_d529f0
 {
     // Initializes an undefined script value.
     ScriptValue_d529f0() : type(0) {}
 
+    // Initializes a value that holds an object.
+    explicit ScriptValue_d529f0(ArrayObject_d52f60* a_object) : type(0) { SetAsObject(a_object); }
+
     // Releases any dynamic payload held by this value (0xd0be30).
     ~ScriptValue_d529f0();
+
+    void SetAsObject(ArrayObject_d52f60* a_object);                  // callee at 0xd0d6d0
+    ArrayObject_d52f60* ToObject(const Env_d529f0* a_env) const;     // callee at 0xd0e3b0
+    bool IsObject() const { return type == kObject; }
+
+    static constexpr std::uint8_t kObject = 6;
 
     std::uint8_t type;         // 00
     std::uint8_t unk01[0x1F];  // 01
@@ -77,6 +91,9 @@ static_assert(offsetof(StringContext_d529f0, strMgr4F8) == 0x4F8, "strMgr4F8 off
 // Execution environment providing variable assignment and string context.
 struct Env_d529f0
 {
+    // Reads a script variable by path (0xd27e80); what the three pointers and the flags select is not known.
+    bool GetVariable(const StringHandle_d529f0& a_path, ScriptValue_d529f0* a_result, void* a_arg3, void* a_arg4, void* a_arg5, std::uint32_t a_flags);
+
     // Sets a script variable by path (0xd2e740).
     bool SetVariable(const StringHandle_d529f0* a_name, const ScriptValue_d529f0* a_value, void* a_arg3, bool a_setNow);
 
@@ -177,6 +194,23 @@ public:
     virtual LogObj_d529f0* GetStateAddRef(std::uint32_t a_stateType) const;  // 18
 };
 
+// The heap that a movie takes its objects from.
+class MemoryHeap_d529f0
+{
+public:
+    virtual void  Slot00();
+    virtual void  Slot01();
+    virtual void  Slot02();
+    virtual void  Slot03();
+    virtual void  Slot04();
+    virtual void  Slot05();
+    virtual void  Slot06();
+    virtual void  Slot07();
+    virtual void  Slot08();
+    virtual void  Slot09();
+    virtual void* Alloc(std::size_t a_size, std::uint32_t a_align);  // 50
+};
+
 // Movie root assigning ActionScript variables from GFxValue inputs.
 class GFxMovieRoot_d529f0 : public MovieViewBase_d529f0, public LogState_d529f0
 {
@@ -190,7 +224,12 @@ public:
     // Sets an ActionScript variable at a_path, logging an error if a_path is null (0xd529f0).
     bool SetVariable(const char* a_path, const GFxValue_d529f0* a_value, std::uint32_t a_setType);
 
-    std::uint8_t     unk18[0x40];  // 18
+    // Gives the array at a_path the size a_count, making a new array when there is none (0xd52f60).
+    bool SetVariableArraySize(const char* a_path, std::uint32_t a_count, std::uint32_t a_setType);
+
+    std::uint8_t       unk18[0x20];  // 18
+    MemoryHeap_d529f0* heap;         // 38
+    std::uint8_t       unk40[0x18];  // 40
     MovieClip_d529f0* movie58;     // 58
 };
 static_assert(offsetof(GFxMovieRoot_d529f0, movie58) == 0x58, "movie58 offset");
