@@ -4,6 +4,8 @@
 // 0x591e90 Owner591e90::Function591e90
 // CI hash: 0x591e90 ?Function591e90@Owner591e90@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // Owner591e90::Function591e90, a_response, result: GUESS(low); placeholder names
+// CrashLogger's size for this address counts the code only. The compared size also has the jump tables behind the code: one of this
+// function and those of the handlers it contains.
 // Adapted bodies: none
 #include "Owner593320_591e90.h"
 
