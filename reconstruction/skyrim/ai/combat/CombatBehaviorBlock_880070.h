@@ -1,7 +1,6 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names and layouts; sibling decompilation code; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations; skyrim/ai/combat/CombatBehaviorBlock_880320.h and skyrim/ai/combat/Setting.h, labelled there).
-// Code origin: declarations only, written from the pinned image listing; the included headers bring CommonLibSSE-NG declarations (MIT)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; skyrim/ai/combat/CombatBehaviorBlock_880320.h and skyrim/ai/combat/Setting.h, labelled there; through them, the other sources named there).
+// Code origin: declarations only, written from the pinned image listing
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // CombatBehaviorBlock, Enter, blockTimer, bashTimer, checkDistanceTimer: from skyrim/ai/combat/CombatBehaviorBlock_880320.h, labelled there
 // fCombatAnticipateTime, fCombatBlockMaxTargetRetreatVelocity, GetFloat: from skyrim/ai/combat/Setting.h, labelled there

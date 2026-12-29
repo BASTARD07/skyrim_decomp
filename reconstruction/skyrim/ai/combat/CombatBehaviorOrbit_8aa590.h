@@ -1,12 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; CrashLogger PDB names and layouts; sibling decompilation code; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations; skyrim/ai/combat/CombatPath.h and skyrim/ai/combat/Setting.h, labelled there).
-// Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorOrbitDistant_8ace00.h of this folder; the included headers bring CommonLibSSE-NG declarations (MIT)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; skyrim/ai/combat/CombatPath.h, skyrim/ai/combat/CombatController.h, skyrim/ai/combat/CombatInventory.h, gamebryo/nimain/NiPointer.h and skyrim/ai/combat/Setting.h, labelled there; through them, the other sources named there).
+// Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorOrbitDistant_8ace00.h of this folder
+// SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // CombatBehaviorOrbit: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // CombatBehaviorOrbit::Enter: GUESS(low); as in the merged CombatBehaviorSavedData.h
 // CombatBehaviorOrbit::path, CombatBehaviorOrbit::timer, CalculateOrbitTime, a_actor: GUESS(low)
-// CombatPath, CreateOrbitPath, Start, CombatActorLock, CurrentController, GetWorldLocation, AITimer, NiPointer: from skyrim/ai/combat/CombatPath.h, labelled there
+// CombatPath, CombatPathUtilities, CreateOrbitPath, CurrentController, GetAttacker, GetTarget, Start, CombatActorLock, GetWorldLocation, AITimer, NiPointer: from skyrim/ai/combat/CombatPath.h, skyrim/ai/combat/CombatController.h, skyrim/ai/combat/CombatInventory.h and gamebryo/nimain/NiPointer.h, labelled there
 // fCombatOrbitDistance, GetFloat: from skyrim/ai/combat/Setting.h, labelled there
 #pragma once
 
