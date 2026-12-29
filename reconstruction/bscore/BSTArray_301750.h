@@ -41,7 +41,7 @@
 // BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex, iterator::operator*, a_freeMemory, a_start: GUESS(low)
+// Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex, iterator::operator*, iterator::operator==, a_freeMemory, a_start: GUESS(low)
 // BSTArray::DestructItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
@@ -179,7 +179,8 @@ public:
             return *this;
         }
 
-        bool operator!=(const iterator& aRhs) const { return pPtr != aRhs.pPtr; }
+        bool operator!=(iterator aRhs) const { return pPtr != aRhs.pPtr; }
+        bool operator==(const iterator& aRhs) const { return pPtr == aRhs.pPtr; }
 
         T* pPtr;  // 00
     };

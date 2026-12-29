@@ -12,7 +12,7 @@ bool BGSMultiTechniqueAttach::DetachPolicy::ActionPolicySlot01(AttachedObjectArr
 {
     NiNode* const     root = a_input.attachedArt->AsNode();
     NiPointer<NiNode> rootReference(root);
-    for (AttachedObjectArray::iterator item = a_objects->begin(); item != a_objects->end(); ++item) {
+    for (AttachedObjectArray::iterator item = a_objects->begin(); !(item == a_objects->end()); ++item) {
         NiPointer<NiAVObject> object(*item);
         a_input.SetAttachedArt(object.get());
         BGSAttachTechniquesUtil::DetachTechniquesFunctor detach;
