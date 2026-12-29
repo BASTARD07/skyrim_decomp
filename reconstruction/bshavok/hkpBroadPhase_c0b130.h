@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1630 (CC0-1.0); updateAxis follows the same steps
 // hkp3AxisSweep, BpInt, hkpBpMarker, hkpBpNode, hkpBpEndPoint, hkpBpAxis, UpdateAabbsUInt32, BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
 // minX, minY, minZ, maxX, maxY, maxZ, value, nodeIndex, endPoints, nodes, axis, markers, hkpBroadPhaseHandle, id, hkpBroadPhaseHandlePair: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
-// hkArray, _data: from bshavok/hkArray.h, labelled there
-// a_objects, a_aabbs, a_numObjects, a_addedPairs, a_delPairs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkArray, _data, hkVector4: from bshavok/hkVector4_b06940.h, labelled there
+// a_objects, a_aabbs, a_numObjects, a_addedPairs, a_removedPairs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkAabbUint32, min, expansionMin, expansionShift, max, expansionMax, shapeKeyByte: CRASHLOGGER_PDB(59818@2026.10.24)
 // updateAxis, minimum, maximum: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // kAxis, kAxisX, kAxisY, kAxisZ, kLastCoordinate, kGridShift, kUpperEnd, SeparationBits, kSignBits, PairArray, YZ, Difference, GetSeparation, BeginPair, EndPair, NodeAt, RoundUp, RoundDown: GUESS(low)

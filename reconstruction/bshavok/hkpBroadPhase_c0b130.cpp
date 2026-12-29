@@ -30,7 +30,7 @@ constexpr std::uint32_t kUpperEnd = 1;             // the lowest bit of a coordi
 
 // On x the y and z sides are compared together, as two halves of one number.
 template <int kAxis>
-using SeparationBits = typename std::conditional<kAxis == kAxisX, std::uint32_t, BpInt>::type;
+using SeparationBits = std::conditional_t<kAxis == kAxisX, std::uint32_t, BpInt>;
 template <int kAxis>
 constexpr SeparationBits<kAxis> kSignBits = static_cast<SeparationBits<kAxis>>(0x80008000);
 
@@ -253,7 +253,7 @@ inline std::uint32_t RoundUp(std::uint32_t a_coordinate)
 }
 
 // Moves the boxes of the given objects and lists the pairs whose overlap begins or ends by it.
-void hkp3AxisSweep::UpdateAabbsUInt32(hkpBroadPhaseHandle* a_objects[], const hkAabbUint32* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs, hkArray<hkpBroadPhaseHandlePair>& a_delPairs)
+void hkp3AxisSweep::UpdateAabbsUInt32(hkpBroadPhaseHandle* a_objects[], const hkAabbUint32* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs, hkArray<hkpBroadPhaseHandlePair>& a_removedPairs)
 {
     hkpBroadPhaseHandle** const end = a_objects + a_numObjects;
     for (hkpBroadPhaseHandle** current = a_objects; current < end; ++current, ++a_aabbs) {
@@ -272,8 +272,8 @@ void hkp3AxisSweep::UpdateAabbsUInt32(hkpBroadPhaseHandle* a_objects[], const hk
         hkpBpNode* const  allNodes = nodes._data;
         const std::size_t index = (*current)->id;
         hkpBpNode&        node = allNodes[index];
-        updateAxis<kAxisX>(markers, allNodes, axis[0], node, index, box.min[0], box.max[0], a_addedPairs, a_delPairs);
-        updateAxis<kAxisY>(markers, allNodes, axis[1], node, index, box.min[1], box.max[1], a_addedPairs, a_delPairs);
-        updateAxis<kAxisZ>(markers, allNodes, axis[2], node, index, box.min[2], box.max[2], a_addedPairs, a_delPairs);
+        updateAxis<kAxisX>(markers, allNodes, axis[0], node, index, box.min[0], box.max[0], a_addedPairs, a_removedPairs);
+        updateAxis<kAxisY>(markers, allNodes, axis[1], node, index, box.min[1], box.max[1], a_addedPairs, a_removedPairs);
+        updateAxis<kAxisZ>(markers, allNodes, axis[2], node, index, box.min[2], box.max[2], a_addedPairs, a_removedPairs);
     }
 }
