@@ -44,7 +44,6 @@
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers, Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle, a_scale, a_clearOtherActors, a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower, ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40, FindByType, TESObjectREFR::SetScale: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
-// kInteraction, GetCommandingActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // GetTeleportData, GetGoldValue, GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetWorldCoordinates, GetAliasInstanceArray, Function15ad80, Function164eb0, Function2e4800, Function300ee0, Function553030, Function6a2350, Function672750, Function6ae5c0: GUESS(low); named as the merged units of these addresses name them, or by their addresses
@@ -85,9 +84,6 @@
 // ExtraDataList::DropTextDisplayFrom: GUESS(low); the name of the merged skyrim_shared/extradata/ExtraDataList_163110.h
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
-// GetCell3D, HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); the second under BSExtraDataList
-// UpdateCommandedActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_commander: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -141,7 +137,6 @@ class TESBoundObject;
 class TESFaction;
 class TESFile;
 class TESModelTextureSwap;
-class ActiveEffect;
 class BGSMessage;
 class BGSRefAlias;
 class TESQuest;
@@ -573,9 +568,9 @@ static_assert(offsetof(TESIdleForm, animEventName) == 0x50, "TESIdleForm::animEv
 class TESModel : public BaseFormComponent
 {
 public:
-    ~TESModel() override;  // 00
+    ~TESModel() override;                                        // 00
     void InitializeDataComponent() override;                     // 01
-    void ClearDataComponent() override;  // 02
+    void ClearDataComponent() override;                          // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;       // 03
     virtual const char*          GetModel() const;               // 04
     virtual void                 SetModel(const char* a_model);  // 05
@@ -605,7 +600,6 @@ public:
     bool IsInteriorCell() const { return (cellFlags & kIsInteriorCell) != 0; }
 
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
-    NiNode* GetCell3D() const;  // callee at 0x2be360
     void GetWorldCoordinates(float& a_x, float& a_y) const;     // callee at 0x2bc6d0
 
     std::uint64_t grassCreateLock;  // 30
@@ -632,8 +626,7 @@ enum class ExtraDataType : std::uint32_t
 {
     kTimeLeft = 0x27,
     kAliasInstanceArray = 0x88,
-    kLargeRefOwnerCells = 0xA5,
-    kInteraction = 0xA9
+    kLargeRefOwnerCells = 0xA5
 };
 
 // The pieces of extra data and which kinds there are.
@@ -671,7 +664,6 @@ public:
     BSExtraData* GetAliasInstanceArray() const;  // callee at 0x1728d0
     BSExtraData* Add(BSExtraData* a_extra);  // callee at 0x17e0e0
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
-    bool HasExtraData_Unsafe(ExtraDataType a_type) const;  // callee at 0x1573e0
     BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0
 
     // The look-up under the list's lock.
@@ -708,7 +700,7 @@ static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // A placed object.
 class TESObjectREFR :
-    public TESForm,  // 00
+    public TESForm,                              // 00
     public BSHandleRefObject,                    // 20
     public BSTEventSink<BSAnimationGraphEvent>,  // 30
     public IAnimationGraphManagerHolder          // 38
@@ -849,7 +841,7 @@ enum class ACTOR_VALUE_MODIFIER : std::int32_t
 class ActorValueOwner
 {
 public:
-    virtual ~ActorValueOwner();  // 00
+    virtual ~ActorValueOwner();                         // 00
     virtual float GetActorValue(ActorValue a_akValue);  // 01
 };
 
@@ -922,10 +914,10 @@ static_assert(sizeof(ActorValueStorage) == 0x20, "ActorValueStorage size");
 
 // A placed actor.
 class Actor :
-    public TESObjectREFR,  // 00
-    public MagicTarget,  // A0
-    public ActorValueOwner,  // B8
-    public ActorState,  // C0
+    public TESObjectREFR,                              // 00
+    public MagicTarget,                                // A0
+    public ActorValueOwner,                            // B8
+    public ActorState,                                 // C0
     public BSTEventSink<BSTransformDeltaEvent>,        // D0
     public BSTEventSink<bhkCharacterMoveFinishEvent>,  // D8
     public IPostAnimationChannelUpdateFunctor          // E0
@@ -975,9 +967,7 @@ public:
 
     void EvaluatePackage(bool a_immediate, bool a_resetAI);          // callee at 0x67f7b0
     void Function69d450(TESFaction* a_faction, std::int8_t a_rank);  // callee at 0x69d450
-    ActorHandle GetCommandingActor() const;  // callee at 0x69c120
-    void UpdateCommandedActor(Actor* a_commander, ActiveEffect* a_effect);  // callee at 0x6d8890
-    bool RemoveSpell(SpellItem* a_spell);  // callee at 0x6d3f70
+    bool RemoveSpell(SpellItem* a_spell);                            // callee at 0x6d3f70
     bool CanUseMount();            // callee at 0x6acc10
     void FindHorsetoRideOnLoad();  // callee at 0x6abc90
     bool Function673b40();         // callee at 0x673b40; CanFly is another function
@@ -1021,7 +1011,7 @@ public:
 
     static constexpr std::uint32_t kIsAMount = 1 << 1;
 
-    bool IsAMount() const { return (boolFlags & kIsAMount) != 0; }  // can be ridden
+    bool IsAMount() const { return (boolFlags & kIsAMount) != 0; }                        // can be ridden
 
     // Whether the actor itself holds the modifiers of this actor value.
     static bool HasLocalModifiers(ActorValue a_akValue)
@@ -1077,7 +1067,7 @@ public:
     std::uint32_t          boolBits;                     // 0E8
     float                  updateTargetTimer;            // 0EC
     std::uint32_t          criticalStage;                // 0F0
-    std::uint32_t          unk0F4;  // 0F4
+    std::uint32_t          unk0F4;                       // 0F4
     AIProcess*             currentProcess;               // 0F8
     ObjectRefHandle        dialogueItemTarget;           // 100
     ActorHandle            currentCombatTarget;          // 104
@@ -1088,34 +1078,34 @@ public:
     std::int32_t           thiefCrimeStamp;              // 118
     std::int32_t           actionValue;                  // 11C
     float                  timerOnAction;                // 120
-    std::uint32_t          unk124;  // 124
+    std::uint32_t          unk124;                       // 124
     NiPoint3               editorLocCoord;               // 128
     float                  editorLocRot;                 // 134
     TESForm*               editorLocForm;                // 138
     BGSLocation*           editorLocation;               // 140
     ActorMover*            actorMover;                   // 148
     MovementControllerNPC* movementController;           // 150
-    TESPackage*            unk158;  // 158
+    TESPackage*            unk158;                       // 158
     CombatController*      combatController;             // 160
     TESFaction*            vendorFaction;                // 168
     AITimeStamp            calculateVendorFactionTimer;  // 170
     std::uint32_t          emotionType;                  // 174
     std::uint32_t          emotionValue;                 // 178
-    std::uint32_t          unk17C;  // 17C
-    std::uint32_t          unk180;  // 180
+    std::uint32_t          unk17C;                       // 17C
+    std::uint32_t          unk180;                       // 180
     std::uint32_t          intimidateBribeDayStamp;      // 184
-    std::uint64_t          unk188;  // 188
+    std::uint64_t          unk188;                       // 188
     std::int32_t           addedSpellsCapacity;          // 190
-    std::uint32_t          unk194;  // 194
+    std::uint32_t          unk194;                       // 194
     SpellItem**            addedSpells;                  // 198
     std::uint32_t          numAddedSpells;               // 1A0
-    std::uint32_t          unk1A4;  // 1A4
+    std::uint32_t          unk1A4;                       // 1A4
     ActorMagicCaster*      magicCasters[4];              // 1A8
     MagicItem*             selectedSpells[4];            // 1C8
     TESForm*               selectedPower;                // 1E8
-    std::uint32_t          unk1F0;  // 1F0
-    std::uint32_t          unk1F4;  // 1F4
-    TESRace*               race;  // 1F8
+    std::uint32_t          unk1F0;                       // 1F0
+    std::uint32_t          unk1F4;                       // 1F4
+    TESRace*               race;                         // 1F8
     float                  equippedWeight;               // 200
     std::uint32_t          boolFlags;                    // 204
     ActorValueStorage      avStorage;                    // 208
@@ -1126,16 +1116,16 @@ public:
     Modifiers              voicePointsModifiers;         // 254
     float                  lastUpdate;                   // 260
     std::uint32_t          lastSeenTime;                 // 264
-    BipedAnim*             biped;  // 268
+    BipedAnim*             biped;                        // 268
     float                  armorRating;                  // 270
     float                  armorBaseFactorSum;           // 274
     std::int8_t            soundCallBackSet;             // 278
-    std::uint8_t           unk279;  // 279
-    std::uint8_t           unk27A;  // 27A
-    std::uint8_t           unk27B;  // 27B
-    std::uint32_t          unk27C;  // 27C
-    std::uint64_t          unk280;  // 280
-    std::uint64_t          unk288;  // 288
+    std::uint8_t           unk279;                       // 279
+    std::uint8_t           unk27A;                       // 27A
+    std::uint8_t           unk27B;                       // 27B
+    std::uint32_t          unk27C;                       // 27C
+    std::uint64_t          unk280;                       // 280
+    std::uint64_t          unk288;                       // 288
     std::uint64_t          unk290[5];                    // 290
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
@@ -1186,9 +1176,9 @@ static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
 class TESTexture : public BaseFormComponent
 {
 public:
-    ~TESTexture() override;  // 00
+    ~TESTexture() override;                                 // 00
     void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;  // 02
+    void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
     BSFixedString textureName;  // 08
