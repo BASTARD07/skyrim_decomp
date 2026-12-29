@@ -69181,9 +69181,11 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Objc47a00` | `Functionc47a00` (GUESS) | `sse-steam-1-7-104` / `0xc47a00` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xc47a00.json` | matched | full | - |
 | `bshavok/ArrayOwner_ad6f80` | `Functionc47a10` (GUESS) | `sse-steam-1-7-104` / `0xc47a10` / 294 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xc47a10.json` | matched | full | - |
 | `bshavok/hkxAttributeGroup_c47b40` | `Functionc47b40` (GUESS) | `sse-steam-1-7-104` / `0xc47b40` / 172 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xc47b40.json` | matched | full | - |
+| `bshavok/HavokObj_c47c90` | `Functionc47c90` (GUESS) | `sse-steam-1-7-104` / `0xc47c90` / 145 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xc47c90.json` | matched | full | - |
 | `bshavok/HavokObj_c47d30` | `Functionc47d30` (GUESS) | `sse-steam-1-7-104` / `0xc47d30` / 120 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xc47d30.json` | matched | full | - |
 | `bshavok/hkbVariableValueSet_ad1ae0` | `Functionc47db0` (GUESS) | `sse-steam-1-7-104` / `0xc47db0` / 288 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xc47db0.json` | matched | full | - |
 | `bshavok/hkxSkinBinding_c479e0` | `Functionc47f70` (GUESS) | `sse-steam-1-7-104` / `0xc47f70` / 220 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xc47f70.json` | matched | full | - |
+| `bshavok/HavokObj_c48050` | `Functionc48050` (GUESS) | `sse-steam-1-7-104` / `0xc48050` / 142 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xc48050.json` | matched | full | - |
 | `bshavok/HavokObj_c480e0` | `Functionc480e0` (GUESS) | `sse-steam-1-7-104` / `0xc480e0` / 146 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xc480e0.json` | matched | full | - |
 | `leaves/HavokRouterTeardownDeallocators` | `Functionc482c0` (GUESS) | `sse-steam-1-7-104` / `0xc482c0` / 146 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xc482c0.json` | matched | full | - |
 | `leaves/HavokRouterArrayDeallocators` | `Functionc48360` (GUESS) | `sse-steam-1-7-104` / `0xc48360` / 193 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xc48360.json` | matched | full | - |
