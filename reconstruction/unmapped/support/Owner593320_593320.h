@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner593320, unk00, unk08, unk10, unk18, unk30, unk34, unk38, unk50, unk54, unk58, unk70, unk74: STANDIN GUESS(low); placeholder names, the offsets come from the compared functions
 // Owner593320::Function593320, Owner593320::Function594070, Owner593320::Function5934c0, Owner593320::Function593820, Owner593320::Function593a00, a_response: GUESS(low); placeholder names
-// BNETRequester, BNETRequester::ModRequestResponse, BNETRequester::ModListRequestResponse: STANDIN EXE_RTTI; the queue functions of the merged header allocate them, only their members are guessed
-// content, items: GUESS(low)
+// BNETRequester, BNETRequester::ModRequestResponse: STANDIN EXE_RTTI; the queue functions of the merged header allocate them, only their members are guessed
+// content: GUESS(low)
+// Owner593320::Function591e90, Owner593320::HandleContent586cf0, Owner593320::HandleContent586f30: GUESS(low); placeholder names
 // BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there
 // ContentArray593320, ArrayCount593320, ArrayCount593320::size, ArrayCount593320::unk04: STANDIN GUESS(low); declared again because the arrays of bscore/BSTArray.h, bscore/BSTArray_ce0cb0.h and BNETRequester_5f8e60.h have no append step and no step that destroys the elements and empties the array (BSTArray::Clear only frees the storage), and bscore/BSTArray_3aa130.h, which has the append step, defines BSTArrayBase differently from the array header used here
 // ContentArray593320::Clear, ContentArray593320::Empty, ContentArray593320::Function585a50, count, item, i, index, a_index, a_content: GUESS(low); Function585a50 has the name of the merged unit that matches it
@@ -27,6 +28,7 @@
 
 #include "../../bscore/BSTArray_ce0cb0.h"
 #include "BNETRequester_5f8e60.h"
+#include "Owner5936a0_5936a0.h"
 
 // The text that Function594070 looks for.
 extern const char g_text18f1f08[];
@@ -106,7 +108,8 @@ public:
     bool Empty() const { return size < 1; }
 
     // Destroys the elements in order, then gives the storage back.
-    void Clear()
+    // __forceinline: the engine clears this array in place; one file holds several of its users.
+    __forceinline void Clear()
     {
         if (data) {
             const std::uint32_t count = size;
@@ -130,13 +133,6 @@ struct BNETRequester::ModRequestResponse : BNETRequester::RequestResponse
 static_assert(offsetof(BNETRequester::ModRequestResponse, content) == 0x38, "ModRequestResponse::content offset");
 
 // The response to a request for a list of user content.
-struct BNETRequester::ModListRequestResponse : BNETRequester::RequestResponse
-{
-    ContentArray593320 items;  // 38
-};
-static_assert(offsetof(BNETRequester::ModListRequestResponse, items) == 0x38, "ModListRequestResponse::items offset");
-
-// Tells whether a result number is one of the thirteen that the handlers accept: zero and twelve others of unknown meaning.
 inline bool IsAcceptedResult593320(BSPlatform::BNetResult a_result)
 {
     switch (a_result) {
@@ -163,11 +159,14 @@ inline bool IsAcceptedResult593320(BSPlatform::BNetResult a_result)
 void Function587640(std::uint32_t a_event, const ContentArray593320& a_items, std::uint32_t a_number, bool a_flag);  // callee at 0x587640
 
 // Handles the responses to requests for user content; probably a part of the menu that lists it.
-// Its functions are in four files, because ContentArray593320::Clear is inlined only in a file with one caller. How the original
-// files were divided is unknown.
-class Owner593320
+// The handlers of the menu's requests for user content. The dispatcher and the handlers it takes over stand in one
+// file; how the original files were divided is unknown.
+class Owner593320 : public Owner5936a0
 {
 public:
+    bool Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response);              // compared: 0x591e90
+    bool HandleContent586cf0(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);
+    bool HandleContent586f30(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);
     bool Function593320(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response);  // compared: 0x593320
     bool Function594070(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response);  // compared: 0x594070
     bool Function5934c0(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x5934c0
