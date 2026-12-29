@@ -19,7 +19,7 @@
 // PathingRequest, PathingRequestFly, PathingRequestFlyAction: EXE_RTTI STANDIN; hAttackTarget as in the merged skyrim/ai/combat/CombatPathRequestFlyingAttack_8db740.h
 // PathingRequestFly::hRef, pIdle, fIdleTargetSpeed, fHeightOffsetMin, fHeightOffsetMax, bUseHeightOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the order there, the offsets of the last ones are not checked here
 // hAttackTarget: GUESS(low); as in merged units
-// BSPathingRequest::unk10, BSPathingRequest::unk48, BSPathingRequest::unk98, BSPathingRequest::unkB0: GUESS(low); the parts as in skyrim_shared/pathfinding/BSPathingRequest_46d520.h, which cannot be included here
+// BSPathingRequest::unk10, BSPathingRequest::unk48, BSPathingRequest::unk98: GUESS(low); start, goal and the rest as in skyrim_shared/pathfinding/BSPathingRequest_46d520.h, which cannot be included here
 // TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 #pragma once
 
@@ -114,8 +114,6 @@ public:
 static_assert(offsetof(NiObjectNET, name) == 0x10, "NiObjectNET::name offset");
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class NiAlphaProperty;
 class NiNode;
 class TESIdleForm;
@@ -225,8 +223,7 @@ public:
 
     std::uint64_t unk10[7];   // 10, where the path begins
     std::uint64_t unk48[10];  // 48, where it should end
-    std::uint64_t unk98[3];   // 98, where it may not go
-    std::uint64_t unkB0[10];  // B0, how it is searched, and for whom
+    std::uint64_t unk98[13];  // 98
 };
 static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
 
