@@ -21,11 +21,9 @@ void Functionde0cc0(const GASFnCall& a_call)
     }
     a_call.result->SetAsObject_d0d6d0(object.get());
 
-    // NOTE: original works out the offset twice although a glow has no distance and no angle.
-    object->filter.distance = 0;
-    object->filter.blurFilterParams.offset = object->filter.GetOffset();
-    object->filter.angle = 0;
-    object->filter.blurFilterParams.offset = object->filter.GetOffset();
+    // A glow is not moved.
+    object->SetDistance(0);
+    object->SetAngle(0);
 
     GColor& color = object->filter.blurFilterParams.color;
     color.colorData.raw = 0xFF0000;

@@ -6,6 +6,7 @@
 // GASBitmapFilterObject, a_environment, a_filterType, a_mode, filter: GUESS(low) STANDIN; the constructors of the filter objects that scripts make call it with a mode of their own
 // g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938: GUESS(low); named after the script properties whose names they hold
 // SetColorKeepAlpha, ToAlpha, SetInner, a_color, a_rgb, a_opacity, a_inner, alpha: GUESS(low)
+// SetDistance, SetAngle, SetDistanceInPixels, SetAngleInDegrees, a_distance, a_angle, a_pixels, a_degrees: GUESS(low); the units are those of the filter record and those a script uses
 // Options, kKnockout, kHideObject, SetKnockout, SetHideObject, a_knockout, a_hideObject: GUESS(low); named after the filter modes that go with them
 #pragma once
 
@@ -52,6 +53,33 @@ public:
 
     GASBitmapFilterObject(GASEnvironment* a_environment, std::uint32_t a_filterType, std::uint32_t a_mode);  // compared: 0xddd540
     ~GASBitmapFilterObject() override;
+
+    // Sets how far the effect is moved, in twentieths of a pixel. The offset follows every change of the distance or the angle.
+    // NOTE: original does so for a new object too, which has no angle yet; the functions that make a filter call SetAngle next.
+    void SetDistance(std::uint16_t a_distance)
+    {
+        filter.distance = a_distance;
+        filter.blurFilterParams.offset = filter.GetOffset();
+    }
+
+    // Sets the direction in which the effect is moved, in tenths of a degree.
+    void SetAngle(std::uint16_t a_angle)
+    {
+        filter.angle = a_angle;
+        filter.blurFilterParams.offset = filter.GetOffset();
+    }
+
+    // Sets the distance as a script gives it, in pixels.
+    void SetDistanceInPixels(std::int32_t a_pixels)
+    {
+        SetDistance(static_cast<std::uint16_t>(a_pixels * 20));
+    }
+
+    // Sets the angle as a script gives it, in degrees.
+    void SetAngleInDegrees(std::int32_t a_degrees)
+    {
+        SetAngle(static_cast<std::uint16_t>(a_degrees * 10));
+    }
 
     // Sets whether the effect lies inside the area of the object.
     void SetInner(bool a_inner)
