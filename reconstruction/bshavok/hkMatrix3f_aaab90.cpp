@@ -8,8 +8,8 @@
 
 #include <cmath>
 
-// Replaces the matrix by its inverse and returns 0. Returns 1 and changes nothing when the determinant is not larger than the
-// third power of the tolerance.
+// Replaces the matrix by its inverse and returns 0. Returns 1 and changes nothing when the absolute value of the determinant is
+// not larger than the third power of the tolerance.
 std::int32_t hkMatrix3f::invert(float a_epsilon)
 {
     hkVector4f row0;

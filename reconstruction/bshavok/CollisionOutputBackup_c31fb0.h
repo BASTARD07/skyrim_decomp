@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpProcessCollisionOutput, hkpProcessCollisionOutput::PotentialInfo, hkpProcessCollisionData, hkpProcessCollisionData::ToiInfo, hkpContactMgr, hkpProcessCdPoint: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the recorded layouts, written with the vector and contact point classes of the included header
 // hkContactPointPropertiesWithExtendedUserData16, hkpContactPointProperties, hkGskCache16, hkPadSpu, hkpConstraintOwner, hkpAgentEntry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// firstFreeContactPoint, constraintOwner, contactPoints, toi, potentialContacts, contactPoint, contactPointId, time, seperatingVelocity, gskCache, properties, storage: CRASHLOGGER_PDB(59818@2026.10.24); the spelling of seperatingVelocity is the recorded one
+// firstFreeContactPoint, constraintOwner, contactPoints, toi, potentialContacts, contactPoint, contact, contactPointId, time, seperatingVelocity, gskCache, properties, storage: CRASHLOGGER_PDB(59818@2026.10.24); the spelling of seperatingVelocity is the recorded one
 // firstFreePotentialContact, firstFreeRepresentativeContact, representativeContacts, ContactRef, agentEntry, agentData: CRASHLOGGER_PDB(59818@2026.10.24)
 // impulseApplied, internalSolverData, userData, friction, restitution, maxImpulse, flags, internalDataA, extendedUserDatas, vertices, dimA, dimB, bitFieldA, gskFlags, type: CRASHLOGGER_PDB(59818@2026.10.24)
 // CollisionOutputBackup_c31fb0, Restore, RemoveToi, a_unusedA, a_unusedB, a_output, a_contactMgr, a_constraintOwner, a_properties: GUESS(low)
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, unk0C, unk14: GUESS(low); placeholders by slot number
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07: GUESS(low); placeholders by slot number
+// unk0C, unk14: GUESS(low); placeholders by offset
 // hkVector4, hkContactPoint, hkReferencedObject: from hkpCdBody_b3fce0.h, labelled there
 #pragma once
 
@@ -19,7 +20,7 @@
 class  hkpConstraintOwner;
 struct hkpAgentEntry;
 
-// A value that the library may store wider on other machines.
+// guess: a value that the library may store wider on other machines.
 template <class T>
 struct hkPadSpu
 {
@@ -36,7 +37,7 @@ struct hkpProcessCdPoint
 };
 static_assert(sizeof(hkpProcessCdPoint) == 0x30, "hkpProcessCdPoint size");
 
-// What the distance algorithm remembers of the last closest features.
+// guess: what the distance algorithm remembers of the last closest features.
 struct hkGskCache16
 {
     std::uint16_t vertices[4];  // 00
@@ -98,7 +99,7 @@ struct hkpProcessCollisionOutput : hkpProcessCollisionData
         void*              agentData;     // 10
     };
 
-    // Points that may still be dropped when their neighbours have been seen.
+    // guess: points that may still be dropped when their neighbours have been seen.
     struct PotentialInfo
     {
         ContactRef*         firstFreePotentialContact;       // 0000

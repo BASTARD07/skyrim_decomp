@@ -29,7 +29,7 @@ inline void SetScaledc94040(hkVector4f& a_out, const hkVector4f& a_in, float a_f
     a_out.m_quad = _mm_mul_ps(a_in.m_quad, _mm_set1_ps(a_factor));  // four multiplications at once
 }
 
-// The cross product of two vectors that are held in registers.
+// The cross product of two plain four-lane values, for vectors that are not stored anywhere.
 inline __m128 Crossc94040(const __m128& a_left, const __m128& a_right)
 {
     // (y, z, x) of the left times (z, x, y) of the right

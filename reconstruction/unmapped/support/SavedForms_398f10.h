@@ -2,7 +2,7 @@
 // Code origin: reconstruction from the pinned image listing; the loops over the arrays follow the merged unit skyrim/ai/combat/CombatCoverSearch_814330.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SavedForms_398f10, FormIDEntry_398f10, FormEntry_398f10, SaveGame, GetFormIDs, GetForms, formIDs, forms: GUESS(low); the owner is not identified
-// unk00, unk04, unk08, unk38, unk3A, form, formID, a_buffer: GUESS(low)
+// unk00, unk08, unk38, unk3A, form, formID, a_buffer: GUESS(low)
 // BGSSaveGameBuffer, TESForm, BSTArray: from skyrim_shared/saveload/BGSSaveGameBuffer.h and bscore/BSTArray_73c7e0.h, labelled there
 #pragma once
 

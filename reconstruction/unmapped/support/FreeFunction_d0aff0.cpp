@@ -15,10 +15,11 @@ char* FormatNumber_d0aff0(std::uint32_t a_value, char* a_buffer, std::uint64_t a
     char* first = &a_buffer[digits];
     switch (a_radix) {
     case kRadixBinary_d0aff0: {
-        // Writes all 32 bits, but the text starts at the highest one that is set.
+        // Writes all 32 bits, or as many as fit, but the text starts at the highest one that is set.
+        // NOTE: original returns the address before the buffer when no bit is set and the size is 1
         char*         highest = nullptr;
         std::uint32_t mask = 1;
-        for (std::uint32_t i = 0; i < 32;) {
+        for (std::uint32_t i = 0; i < 32; ++i, mask = NextBit_d0aff0(mask)) {
             if (i >= digits) {
                 break;
             }
@@ -26,9 +27,6 @@ char* FormatNumber_d0aff0(std::uint32_t a_value, char* a_buffer, std::uint64_t a
             const std::uint32_t bit = mask & a_value;
             highest = bit == 0 ? highest : first;
             *first = static_cast<char>((bit != 0) + '0');
-            ++i;
-            // NOTE: original goes back to the lowest bit after the highest one, although the loop ends there
-            mask = (mask << 1) ? (mask << 1) : 1;
         }
         if (highest == nullptr) {
             first = a_buffer + (a_size - 2);
