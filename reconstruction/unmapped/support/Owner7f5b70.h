@@ -1,4 +1,5 @@
-// Source exposure: mixed (pinned image listing, CrashLogger names, project declarations, projectile references adapted from sibling material, and the earlier unpublished Owner7f5b70 draft).
+// Source exposure: mixed (pinned image listing, CrashLogger names, merged project references and the earlier unpublished Owner7f5b70 draft).
+// Sibling exposure was indirect through merged project references only. No sibling names or bodies were taken directly.
 // Code origin: rewritten against FreeFunction_7f61f0.h and the listing after adapting that draft.
 // The draft supplied the Owner7f5b70::Update name, the 0.033f interval, the recipe and the link to FreeFunction_7f61f0.
 // SPDX-License-Identifier: CC0-1.0
@@ -6,7 +7,8 @@
 // Owner7f5b70, Update: GUESS(low) STANDIN; name retained from the earlier draft
 // NiUpdateData, time, flags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; raw flags word
 // UpdateNode: GUESS(low); from PlayerCharacter_743c10.h at the same address
-// StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; free declaration of the call in Projectile_7f9e80.h
+// StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; name from skyrim_shared/refs/Projectile_7f9e80.h.
+// That header cites momusdigital/f4_decomp@ac7151ed for the static call form. Here the listing shows a single node argument.
 // PrepareNode, Configure, RefreshAttachment, state, next, previous, remaining, argument, animationTime: GUESS(low); names describe the call sequence and reference ownership
 #pragma once
 

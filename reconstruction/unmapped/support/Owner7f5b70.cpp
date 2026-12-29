@@ -1,4 +1,5 @@
-// Source exposure: mixed (pinned image listing, CrashLogger names, project declarations, projectile references adapted from sibling material, and the earlier unpublished Owner7f5b70 draft).
+// Source exposure: mixed (pinned image listing, CrashLogger names, merged project references and the earlier unpublished Owner7f5b70 draft).
+// Sibling exposure was indirect through merged project references only. See the StartAnimations attribution in Owner7f5b70.h.
 // Code origin: rewritten against FreeFunction_7f61f0.h and the listing after adapting that draft.
 // The draft supplied the Owner7f5b70::Update name, the 0.033f interval, the recipe and the link to FreeFunction_7f61f0.
 // SPDX-License-Identifier: CC0-1.0
