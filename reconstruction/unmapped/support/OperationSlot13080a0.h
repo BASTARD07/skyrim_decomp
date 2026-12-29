@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing; unmapped/support/CountedObject1307f30.h, labelled there).
 // Code origin: written from the pinned image listing; the handle and its destructor come from the merged CountedObject1307f30.h.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

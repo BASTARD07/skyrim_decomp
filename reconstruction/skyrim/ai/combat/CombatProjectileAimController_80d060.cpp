@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through CombatBehaviorThread.h, GPL-3.0 CommonLibSSE fork declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; skyrim/ai/combat/ActorMagicCaster.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Licence note: the GPL-3.0 CommonLibSSE fork declarations are only included, through CombatBehaviorThread.h, which states that licence; nothing in this file is adapted from them.
+// SPDX-License-Identifier: CC0-1.0
+// Licence note: ActorMagicCaster.h brings in GPL-3.0 CommonLibSSE fork declarations through its own includes, which state that licence; nothing in this file is adapted from them.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x80d060 CombatProjectileAimController::GetOffsetAimPosition
 // CI hash: 0x80d060 ?GetOffsetAimPosition@CombatProjectileAimController@@QEAAXAEBUNiPoint3@@MAEAU2@@Z

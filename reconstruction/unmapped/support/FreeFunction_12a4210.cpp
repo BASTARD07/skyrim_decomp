@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x12a4210 Function12a4210
+// CI hash: 0x12a4210 ?Function12a4210@@YA_KPEAUOwner_12a4210@@@Z
 // 0x1281f80 bnet::AsyncOperationProxy::~AsyncOperationProxy
 // CI hash: 0x1281f80 ??1AsyncOperationProxy@bnet@@QEAA@XZ
 // Adapted bodies: none.

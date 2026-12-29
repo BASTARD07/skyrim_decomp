@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included header; sibling sources, through the included NiPointer.h).
-// Code origin: original; written from the pinned image listing. The reference and its smart pointer come from the merged BSPointerHandleManagerInterface.h, whose community declarations the MIT line below covers.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none written here; the included NiPointer.h names those of the smart pointer.
+// Source exposure: mixed (the pinned image listing; bscore/BSPointerHandleManagerInterface.h, labelled there).
+// Code origin: original; written from the pinned image listing
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none
 // Owner9926e0, Object9926e0, unk00, unk08: GUESS(low) STANDIN; named by the address of the destructor and by offset
 // NiPointer, TESObjectREFR: from bscore/BSPointerHandleManagerInterface.h, labelled there
 #pragma once

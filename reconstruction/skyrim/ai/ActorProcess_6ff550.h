@@ -1,14 +1,15 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; the executable's run-time type information; bscore/BSReadWriteLock.h, leaves/ScopedCtx_147420.h and unmapped/represented/BSTArrayReserve.h, labelled there).
 // Code origin: declarations follow the cited sibling and the community layouts; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e40000_6_f4.cpp:528
-// BSReadWriteLock, BSWriteLockGuard: declared in bscore/BSReadWriteLock.h
-// ScopedCtx_147420: declared in leaves/ScopedCtx_147420.h
-// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: declared in unmapped/represented/BSTArrayReserve.h
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
+// ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
+// array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // ActorProcess, ActorKnowledge: EXE_RTTI
 // NiRefObject, NiRefObject::DeleteThis, NiPointer, HighProcessData, knowledgeArray, knowledgeLock, TESForm, formID, Actor, BSTTuple, first, second, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorProcess::CreateActorKnowledge, GetActorKnowledge: GUESS(low); after the cited sibling, which has the first in AIProcess
+// ActorProcess::CreateActorKnowledge, GetActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has the first in AIProcess
+// unk08, a_owner, a_target, a_size, a_object, a_other, a_first, a_second, a_functor, a_data, a_capacity, a_index, a_itemSize, a_entry, count, index, low, middle, order, slot: GUESS(low)
 // high: GUESS(low); the community header declares a member of this name and offset in AIProcess
 // kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00, unk10: GUESS(low) STANDIN
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -53,11 +54,13 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Adds a reference.
     void IncRefCount()
     {
         // the count is shared across threads
         _InterlockedIncrement(&refCount);
     }
+    // Drops a reference; the last one ends the object.
     void DecRefCount()
     {
         // the count is shared across threads
@@ -100,6 +103,7 @@ public:
     {
         ptr = Acquire(ptr);
     }
+    // Gives the reference back.
     ~NiPointer()
     {
         if (ptr)
@@ -236,7 +240,8 @@ static_assert(offsetof(HighProcessData, knowledgeLock) == 0x238, "knowledgeLock 
 class ActorProcess
 {
 public:
-    // Finds what the owner knows about the target, or starts with a new entry.
+    // Finds what the owner knows about the target, or starts with a new entry. The list may grow between the first look
+    // and the lock, so a changed size asks for a second look.
     ActorKnowledge* CreateActorKnowledge(Actor* a_owner, Actor* a_target);
 
     // The memory context of the allocations made here.
