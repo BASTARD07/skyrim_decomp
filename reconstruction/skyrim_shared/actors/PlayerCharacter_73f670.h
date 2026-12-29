@@ -47,7 +47,7 @@
 // PlayerCamera::SetCameraTarget: SIBLING(fo4-private@1b765c70, author-permission)
 // GetTickCount, _time64: OBSERVED
 // LeafForward768770::Forward, the merged unit of the function at 0x768770, is the destructor declared as PlayerBase::Character::~Character here: GUESS(low)
-// NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, first, movement, kAIControlledToPos, kAIControlled, _size, Reallocate: GUESS(low)
+// NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, general, unk01, movement, kShowQuestItems, kEscaping, kUnk2_0, kAIControlledToPos, kAIControlled, _size, Reallocate: GUESS(low)
 // AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
 // ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
@@ -248,11 +248,13 @@ extern BSSoundHandle g_noSound20cc2f0;  // data at 0x20cc2f0
 // The single bits of the player.
 struct PlayerFlags
 {
+    // The setters change a byte with a mask; the other statements name the single bit.
     union
     {
         struct
         {
-            std::uint8_t first[2];  // 0
+            std::uint8_t general;   // 0: the bits of 0:0 to 0:7 as one byte
+            std::uint8_t unk01;     // 1: the bits of 1:0 to 1:7 as one byte
             std::uint8_t movement;  // 2: the bits of 2:0 to 2:7 as one byte
         };
         struct
@@ -310,7 +312,12 @@ struct PlayerFlags
         };
     };
 
-    // The bits of movement: the game moves the player to a place, from a place or by a package.
+    // The bits of general that this unit sets or clears.
+    static constexpr std::uint8_t kShowQuestItems = 1u << 3;
+    static constexpr std::uint8_t kEscaping = 1u << 6;
+
+    // The bits of movement: one whose meaning is not known; then the game moves the player to a place, from a place or by a package.
+    static constexpr std::uint8_t kUnk2_0 = 1u << 0;
     static constexpr std::uint8_t kAIControlledToPos = 1u << 1;
     static constexpr std::uint8_t kAIControlled = 0x0E;
 };
@@ -749,9 +756,9 @@ public:
     void SetUnk2_0(bool a_set)
     {
         if (a_set) {
-            playerFlags.unk2_0 = true;
+            playerFlags.movement |= PlayerFlags::kUnk2_0;
         } else {
-            playerFlags.unk2_0 = false;
+            playerFlags.movement &= ~PlayerFlags::kUnk2_0;
         }
     }
 
@@ -759,12 +766,11 @@ public:
     void SetShowQuestItems(bool a_show)
     {
         if (a_show) {
-            playerFlags.showQuestItems = true;
+            playerFlags.general |= PlayerFlags::kShowQuestItems;
         } else {
-            playerFlags.showQuestItems = false;
+            playerFlags.general &= ~PlayerFlags::kShowQuestItems;
         }
     }
-
 
     BSSpinLock                                                 questTargetsLock;              // 3E8
     BSTHashMap<const TESFaction*, CrimeGoldStruct>             crimeGoldMap;                  // 3F0

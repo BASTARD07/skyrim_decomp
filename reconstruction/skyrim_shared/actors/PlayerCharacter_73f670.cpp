@@ -122,7 +122,7 @@ PlayerCharacter::PlayerCharacter() :
     playerFlags.unk2_6 = false;
     playerFlags.unk2_7 = false;
     SetShowQuestItems(true);
-    playerFlags.escaping = false;
+    playerFlags.general &= ~PlayerFlags::kEscaping;
     unk9A0 = 0;
     unusedSound = g_noSound20cc2f0;
     magicFailureSound = g_noSound20cc2f0;
