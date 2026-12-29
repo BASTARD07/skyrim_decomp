@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::CreateDuplicateForm, TESObjectREFR::SetParentCell, TESObjectREFR::parentCell, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::SetRefPersists, TESObjectREFR::sub_1401337A0: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetExtraDataUnsafe: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraTeleport, ExtraEnableStateParent, ExtraRandomTeleportMarker, ExtraLinkedRef, ExtraActivateRef, ExtraMultiBoundRef: EXE_RTTI STANDIN
@@ -11,6 +11,8 @@
 // TESObjectREFR::unk40, TESObjectREFR::unk68, TESObjectREFR::unk90, Slot3B to Slot97: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_d_f4.cpp:492 resembles ExtraDataList::GetExtraDataLocked (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_c_o2.cpp:427 resembles ExtraDataList::GetExtraDataLocked (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Set3D17fcd0, a_ref, a_queued: GUESS(low); as merged units declare it
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +24,7 @@
 #include "declarations/TESForm.h"
 
 struct BSAnimationGraphEvent;
+class NiAVObject;
 class TESObjectCELL;
 
 // The kinds of extra data looked up here that the shared list of kinds leaves unnamed.
@@ -106,7 +109,6 @@ public:
     virtual void SetParentCell(TESObjectCELL* a_cell);  // 98
 
     void SetRefPersists(bool a_persists);            // callee at 0x2e4b20
-    void sub_1401337A0(void* a_object, bool a_flag);  // callee at 0x17fcd0
 
     std::uint8_t   unk40[0x20];  // 40
     TESObjectCELL* parentCell;   // 60
@@ -117,3 +119,5 @@ public:
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+void Set3D17fcd0(TESObjectREFR* a_ref, NiAVObject* a_object, bool a_queued);  // callee at 0x17fcd0

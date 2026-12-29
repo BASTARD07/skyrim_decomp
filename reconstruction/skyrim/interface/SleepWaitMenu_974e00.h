@@ -8,13 +8,16 @@
 // PlaySound, Actor::AdvanceSleepWaitTick: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::InterruptSleep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PlayerCharacter::sleepSeconds, PlayerCharacter::HoursLeft: GUESS(low)
+// PlayerCharacter::HoursLeft: GUESS(low)
 // UIMessageQueue::AddMessage, UI::IsMenuOpen: CRASHLOGGER_PDB(59818@2026.10.24)
 // UIMessageQueue::HasMessage116e0d0, SleepMessageData::sleeping, UnnamedEvent, UnnamedEvent::sleeping: GUESS(low)
 // AutoMemContext: from the shared header AutoMemContext.h, labelled there
 // GetEventSource, BSTEventSource, BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // SleepMessageData, PreStep9884d0, QueueHUDSetPct, Function98dd00, Main, g_main3230530, g_player3230778, g_secondsSinceLastFrame3275608, g_fadeDuration20bb900, g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, kGetSliderValueName197f578, kModifySliderValueName197f588, kSetSleepingName197f568: GUESS(low)
 // the unk members with an offset in the name: GUESS(low)
+// PlayerCharacter::sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SleepWaitMenu::Function975470: GUESS(low)
+// GetCurrentThreadId: OBSERVED; named import of the image
 #pragma once
 
 #include <cstddef>

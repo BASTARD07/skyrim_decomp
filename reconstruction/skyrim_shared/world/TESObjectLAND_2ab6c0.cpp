@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; merged units of this project).
+// Source exposure: mixed (the pinned image listing; merged units of this project; names of the public Fallout 4 sibling).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/o2-fpfast.json
-// 0x2ab6c0 TESObjectLAND::Function2ab6c0
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// 0x2ab6c0 TESObjectLAND::AddTexturePercent
 // Adapted bodies: Function2ac140, the merged body in skyrim_shared/world/TESObjectLAND_2ac140.cpp
 #include "TESObjectLAND_2ab6c0.h"
 
@@ -63,7 +63,7 @@ inline void NormalizePercents(TESObjectLAND& a_land, std::uint8_t a_quad, std::u
 }
 
 // Paints a texture onto one point of a quadrant; painting the base texture weakens every layer instead.
-void TESObjectLAND::Function2ab6c0(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_alpha)
+void TESObjectLAND::AddTexturePercent(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_alpha)
 {
     if ((data.flags & kLoading) == 0) {
         LoadLand(false, true);

@@ -5,14 +5,20 @@
 // TESObjectLAND: EXE_RTTI STANDIN
 // TESObjectLAND::LoadLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::GetTexturePercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectLAND::Function2ab6c0, TESObjectLAND::Function2aaf70, TESObjectLAND::Function2aad90, TESObjectLAND::ReadWeight, TESObjectLAND::Refresh, TESObjectLAND::Function2ac140, ClearWeight2ac140: GUESS(low); as in the merged units of the class
+// TESObjectLAND::Function2aaf70, TESObjectLAND::Function2aad90, TESObjectLAND::ReadWeight, TESObjectLAND::Refresh, TESObjectLAND::Function2ac140, ClearWeight2ac140: GUESS(low); as in the merged units of the class
 // kLoading, kQuadrants, kQuadrantPoints, kUsableLayers, kStoredLayers, a_build3D, a_arg2, a_quad, a_vertex, a_layer, a_alpha, a_threshold, a_texture, a_loadedData, unk0000, unk2D48, unk00, unk2C: GUESS(low)
+// TESObjectLAND::AddTexturePercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESChildCell, TESChildCell::GetSaveParentCell, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: from declarations/TESForm.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../declarations/TESForm.h"
+
 class TESLandTexture;
+class TESObjectCELL;
 
 // Takes a texture out of one layer of a quadrant.
 void ClearWeight2ac140(std::uint8_t a_quad, std::uint16_t a_layer, void* a_loadedData);  // callee at 0x2b5d50
@@ -36,7 +42,14 @@ struct OBJ_LAND
 };
 
 // Partial view of a land.
-class TESObjectLAND
+// Tells which cell a form that belongs to one lies in.
+class TESChildCell
+{
+public:
+    virtual TESObjectCELL* GetSaveParentCell();  // 00
+};
+
+class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
     static constexpr std::uint32_t kLoading = 1u << 3;
@@ -53,9 +66,8 @@ public:
     void         Refresh();                                                                                            // callee at 0x2aafe0
     bool         Function2ac140(std::uint8_t a_quad, float a_threshold);                                               // own copy at 0x2ac140
 
-    void Function2ab6c0(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_alpha);  // compared: 0x2ab6c0
+    void AddTexturePercent(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_alpha);  // compared: 0x2ab6c0
 
-    std::uint8_t    unk00[0x28];  // 00
     OBJ_LAND        data;         // 28
     std::uint8_t    unk2C[0x14];  // 2C
     LoadedLandData* loadedData;   // 40

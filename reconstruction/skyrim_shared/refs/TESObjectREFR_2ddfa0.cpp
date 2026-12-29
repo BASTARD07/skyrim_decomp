@@ -63,7 +63,7 @@ TESForm* TESObjectREFR::CreateDuplicateForm(bool, void* a_arg2)
     }
 
     SetParentCell(cell);
-    duplicate->sub_1401337A0(nullptr, true);
+    Set3D17fcd0(duplicate, nullptr, true);
     duplicate->SetRefPersists(false);
     return duplicate;
 }
