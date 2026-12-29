@@ -23,6 +23,7 @@
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:129 resembles NiPoint3::Length (found by the similarity check after the draft; nothing was adapted from it; MIT)
 // TESObjectREFR::AddMasterParticleAddonNodes, DeactivateAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTPrimitiveSet, NiTPrimitiveSet::_data, NiTPrimitiveSet::_capacity, NiTPrimitiveSet::_size, sequenceArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_crc, a_easeInTime, a_easeOutTime, a_node, a_object, a_other, a_partnerSequence, a_priority, a_startOver, a_transition, a_value, a_xTurn, a_yTurn, a_zTurn: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -267,6 +268,7 @@ static_assert(offsetof(NiNode, children) == 0x110, "NiNode::children offset");
 class BSFadeNode : public NiNode
 {
 public:
+    // The compared unit gamebryo/nimain/BSFadeNode_2e63b0.cpp has it as a member; it is static here because it is called for any node.
     static bool HasAddonMarkerFlag(NiNode* a_node);  // callee at 0x2e63b0
 
     void SetFadeRange(float a_near, float a_far);  // callee at 0x14e69c0

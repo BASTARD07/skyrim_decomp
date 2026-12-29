@@ -11,9 +11,8 @@
 
 ## What differed
 
-Two things were left at 864 of 866 bytes. When the child list of a node is empty, the target goes straight to the code after
-the loop over the controllers; the draft went to the test of the loop. After that was fixed, all bytes matched, but the
-cleanup code of the name string called another destructor.
+Two things. A node without children leaves the search for a controller at once in the original, while the draft went on to
+the loop over the controllers. And the name string was of the wrong class, which only its cleanup shows.
 
 ## Spellings tried that did not help
 
@@ -22,7 +21,7 @@ cleanup code of the name string called another destructor.
 
 ## Spelling that fixed it
 
-The helper that finds the controllers returns null itself for an empty list, so that the compiler knows the result there:
+The helper that finds the controllers returns null itself for an empty list:
 
 ```cpp
 if (node) {
@@ -33,6 +32,7 @@ if (node) {
 }
 ```
 
-Testing the count for zero in place of "not above zero" gives another branch instruction. The name is a `BSFixedStringCS`:
-its destructor at 0x1c69f0 only forwards to the one of `BSFixedString`, so the body looks the same with either class, and
-only the cleanup code shows which one it is.
+The way the count is compared matters too: "not above zero" and "equal to zero" are not the same here.
+
+The name is a `BSFixedStringCS`, whose destructor at 0x1c69f0 only forwards to the one of `BSFixedString`. When everything
+matches except which string destructor the cleanup uses, try the other class.
