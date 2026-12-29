@@ -5,6 +5,7 @@
 // Function41e980, a_2, a_3, a_4, a_5: GUESS(low); as in the merged unit skyrim_shared/actors/ActorValueOwner_41e980.h, but static here: the caller at 0x3aff20 hands over an owner that can be null, and the merged FreeFunction_41ec50.h gives the callee behind it, 0x41e9b0, the owner as an argument too
 // CalculateValue, a_owner, a_weapon, a_ammo: GUESS(low); as in the merged unit unmapped/support/FreeFunction_41ec50.h
 // TESBoundObject, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// ActorValue::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -15,6 +16,7 @@ class TESObjectWEAP;
 
 enum class ActorValue : std::uint32_t
 {
+    kNone = 0xFFFFFFFF
 };
 
 // Someone who has actor values: an actor or its base form.

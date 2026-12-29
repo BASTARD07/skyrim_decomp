@@ -15,8 +15,7 @@
 // TESObjectREFR::DetachAllChildRef3D: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// TESObjectREFR::SetCurrentScene, a_scene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetCurrentScene, TESObjectREFR::SetCurrentScene, a_scene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::GetFullLODRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -9,6 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b69f40.cpp:130 resembles BSStringT::QString (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c41520.cpp:105 resembles BSStringT::Init (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // aString, apString, aiMaxLen: GUESS(low); names this file already had, their origin was not recorded
+// GetLength, EndAt, aiLength: GUESS(low); the first two are named as in the merged unmapped/support/BSStringT_3bacf0.h
 #pragma once
 
 template <class T, int N>
@@ -28,6 +29,12 @@ public:
     bool Set(const T* apString, unsigned int aiMaxLen = 0);
     const T* QString() const;
     void Init();
+    // Gives the number of characters.
+    unsigned int GetLength() const;
+    // Appends a text.
+    BSStringT& operator+=(const T* apString);
+    // Ends the text after aiLength characters and notes the length.
+    void EndAt(unsigned int aiLength);
 
     T* pString;
     unsigned short sLen;

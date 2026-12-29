@@ -5,7 +5,7 @@
 // g_shadowColorName_1a299a8, g_shadowAlphaName_1a29bc0, g_highlightColorName_1a3aec8, g_highlightAlphaName_1a3aeb8, g_typeName_19739bc: GUESS(low); named after the script properties whose names they hold
 // GetInnerName, a_call, kBevelFilter, object, highlight, shadow, type, context: GUESS(low)
 // GASBevelFilterObject, a_environment: GUESS(low) STANDIN; the filter class is the one whose global name the merged GASBevelFilterCtorFunction_de4490.h registers with this function
-// GASBitmapFilterObject, SetKnockout, SetHideObject, filter, SetColorKeepAlpha, ToAlpha, g_blurXName_1a29b68, g_blurYName_1a29b70, g_knockoutName_1a3a208, g_qualityName_1842938, g_strengthName_1a3a218: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
+// GASBitmapFilterObject, SetDistance, SetAngle, SetDistanceInPixels, SetAngleInDegrees, SetKnockout, SetHideObject, filter, SetColorKeepAlpha, ToAlpha, g_blurXName_1a29b68, g_blurYName_1a29b70, g_knockoutName_1a3a208, g_qualityName_1842938, g_strengthName_1a3a218: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
 // GFxPlaceObjectUnpackedData, GRenderer, GColor and their members: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
 // GASFnCall, GASEnvironment, GASStringContext, GASValue, ASConstString, ScriptObjectType, CollectedPtr and their members: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 #pragma once

@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the form of the merged function at 0x10ae640",
+        "a settings record that derives from the class with the called destructor, or holds it as a member"
+      ],
+      "still_differs": "the exception data has one more cleanup state, without an action, than the candidate",
+      "suspected_cause": "An inlined clean-up that the compiler removed after it had given it a state",
+      "best_similarity": 100.0,
+      "similarity_basis": "similarity of the instruction text in a local check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
