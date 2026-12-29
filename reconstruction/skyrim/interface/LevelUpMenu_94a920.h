@@ -92,6 +92,7 @@ inline void PlayMusic(BSMusicManager* a_manager, BSIMusicType* a_music)
 }
 
 class FxDelegateArgs;
+enum class ActorValue : std::int32_t;
 
 // The menu that opens when the player gains a level.
 class LevelUpMenu : public IMenu
@@ -104,6 +105,8 @@ public:
     static void AddHealth(const FxDelegateArgs& a_params);  // callee at 0x94abe0
     static void AddMagicka(const FxDelegateArgs& a_params);  // callee at 0x94ac00
     static void AddStamina(const FxDelegateArgs& a_params);  // callee at 0x94ac20
+
+    void Function94b0d0(ActorValue a_attribute);  // compared: 0x94b0d0
 
     bool unk30;  // 30
 };
