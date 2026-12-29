@@ -76,7 +76,10 @@ and function RVAs where relevant. Check for placeholder or copied target literal
 justified solely by a byte match (e.g. noinline or forced inlining), missing or conflicting
 SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. An inline noexcept helper with a
 `// noexcept:` comment citing a terminate state in the target's exception data and a GUESS(low)
-helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Check any target-instruction
+helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Nor count `noexcept` on a
+function that is only declared (#6891) when its `// noexcept:` comment shows that a cleanup is live at the call, that a
+later call must have the exception-table entry and that nothing in the callee's own code can throw. A skipped entry alone,
+a code-only difference, or a comment that says the original declared it is blocking. Check any target-instruction
 descriptions, game-derived names in drafts and unsupported claims against the allowed sources.
 A `// Update 1:` line says why a unit is Havok code and how the usual compiler, 19.00.23918, differed. Count it as blocking
 when either statement is false, unsupported or names only a register difference (docs/authorizations.md).
@@ -124,6 +127,8 @@ function: open every type the function touches and look for a field it reads or 
 for a branch, test or statement that can never matter. A type whose only data member is an array passes only where the
 function uses nothing but its size and its destructor; constructing it, copying it, indexing it or calling another
 method on it needs the real members. A function that breaks the rule is blocking.
+The null test in a shared count helper that takes only the pointer and reads the count itself is allowed, also where the
+callers pass a member. One that is also given the count, or the test written directly on a member, is blocking (#5827).
 
 {plausible}
 
