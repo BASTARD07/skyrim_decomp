@@ -1,17 +1,17 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the Fallout 4 sibling decompilation).
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fac0c0.cpp:196
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fac0c0.cpp:227
 // Adapted bodies: Explosion::Init3D, from momusdigital/f4_decomp src/f4global/f4g_140fac0c0.cpp, revision ac7151ed, CC0-1.0.
 // Explosion::Init3D, bhkWorld::AddObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Explosion, Explosion::endKeyTime, Explosion::radius, TESForm, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, OBJ_REFR, data, angle, location, TESObjectCELL, NiRTTI, NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsFadeNode, NiObjectNET, NiAVObject, NiNode, BSFadeNode, NiTransform, NiMatrix3, NiPoint3, NiTimeController, NiControllerManager, NiControllerSequence, BSTHashMap, stringMap, activeSequences, NiTimeController::next, NiControllerSequence::Activate, NiControllerSequence::Deactivate, name, controllers, local, rotate, translate, scale, flags, offset, children, bhkWorld, FixedStrings, FixedStrings::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
 // TESObjectCELL::GetbhkWorld, BSFadeNode::HasAddonMarkerFlag, NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); the names the merged units give these callees
-// NiAVObject::Function104cc30, AddMasterParticleAddonNodes, NiMatrix3::BuildFromAnglesZYX, GetControllers, NiDynamicCast, FindSequence, GetFirst, DeactivateAll, GetAt: GUESS(low)
+// NiAVObject::Function104cc30, NiMatrix3::BuildFromAnglesZYX, GetControllers, NiDynamicCast, FindSequence, GetFirst, GetAt: GUESS(low)
 // unk060, unk210, unk140, unk<offset>, a_root, a_near, a_far, a_key, a_weight: GUESS(low)
 // CRC32Calculator, CRC32Calculator::SizeOf64, NiUpdateData::time, NiObject::DeleteThis, NiTObjectArray::_capacity, NiTObjectArray::_size, NiTObjectArray::_growthSize, NiTObjectArray::_data, NiTObjectArray::_freeIdx, NiRTTI_NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTimeController::StartAnimations: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// Entry::value, NiRTTI::base, NiControllerManager::activeCapacity, NiControllerManager::activeSequenceCount, HasElements, BSFadeNode::SetFadeRange: GUESS(low)
+// Entry::value, NiRTTI::base, HasElements, BSFadeNode::SetFadeRange: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // BSFixedString, BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
@@ -21,6 +21,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:29576 resembles NiPoint3::Length (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:129 resembles NiPoint3::Length (found by the similarity check after the draft; nothing was adapted from it; MIT)
+// TESObjectREFR::AddMasterParticleAddonNodes, DeactivateAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiTPrimitiveSet, NiTPrimitiveSet::_data, NiTPrimitiveSet::_capacity, NiTPrimitiveSet::_size, sequenceArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>
@@ -164,14 +166,13 @@ public:
     std::uint16_t     flags;            // 10
     std::uint8_t      unk12[0x2E];      // 12
     NiTimeController* next;             // 40
-    std::uint8_t      unk48[0x18];      // 48
 };
 static_assert(offsetof(NiTimeController, next) == 0x40, "NiTimeController::next offset");
 
 class NiControllerSequence : public NiObject
 {
 public:
-    virtual void Deactivate(float a_easeOutTime, bool a_transition);  // 25
+    virtual bool Deactivate(float a_easeOutTime, bool a_transition);  // 25
 
     bool Activate(std::uint8_t a_priority, bool a_startOver, float a_weight, float a_easeInTime,
                   NiControllerSequence* a_partnerSequence, bool a_transition);  // callee at 0xf57d50
@@ -184,21 +185,51 @@ public:
 static_assert(offsetof(NiControllerSequence, endKeyTime) == 0x4C, "NiControllerSequence::endKeyTime offset");
 static_assert(offsetof(NiControllerSequence, offset) == 0x6C, "NiControllerSequence::offset offset");
 
+// An engine array of objects; _freeIdx is one past the last place in use.
+template <class T>
+class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();  // 00
+
+
+    // Whether the array has any element.
+    bool HasElements() const { return _freeIdx > 0; }
+
+    // The first element; the array must have one.
+    T GetFirst() const { return _data[0]; }
+
+    T*            _data;       // 08
+    std::uint16_t _capacity;   // 10
+    std::uint16_t _freeIdx;    // 12
+    std::uint16_t _size;       // 14
+    std::uint16_t _growthSize; // 16
+};
+
+// A set kept as a plain list of its members.
+template <class T>
+class NiTPrimitiveSet
+{
+public:
+    T*            _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t _size;      // 0C
+};
+
 class NiControllerManager : public NiTimeController
 {
 public:
     // Stops every sequence that is running.
     void DeactivateAll(float a_easeOutTime)
     {
-        for (std::uint32_t i = 0; i < activeSequenceCount; ++i) {
-            activeSequences[i]->Deactivate(a_easeOutTime, false);
+        for (std::uint32_t i = 0; i < activeSequences._size; ++i) {
+            activeSequences._data[i]->Deactivate(a_easeOutTime, false);
         }
     }
 
-    NiControllerSequence**                           activeSequences;      // 60
-    std::uint32_t                                    activeCapacity;       // 68
-    std::uint32_t                                    activeSequenceCount;  // 6C
-    BSTHashMap<BSFixedStringCS, NiControllerSequence*> stringMap;            // 70
+    NiTObjectArray<NiControllerSequence*>              sequenceArray;    // 48
+    NiTPrimitiveSet<NiControllerSequence*>             activeSequences;  // 60
+    BSTHashMap<BSFixedStringCS, NiControllerSequence*> stringMap;        // 70
 };
 static_assert(offsetof(NiControllerManager, activeSequences) == 0x60, "activeSequences offset");
 static_assert(offsetof(NiControllerManager, stringMap) == 0x70, "stringMap offset");
@@ -226,27 +257,6 @@ public:
 static_assert(offsetof(NiAVObject, local) == 0x48, "NiAVObject::local offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
-// An engine array of objects; _freeIdx is one past the last place in use.
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();  // 00
-
-
-    // Whether the array has any element.
-    bool HasElements() const { return _freeIdx > 0; }
-
-    // The first element; the array must have one.
-    T GetFirst() const { return _data[0]; }
-
-    T*            _data;       // 08
-    std::uint16_t _capacity;   // 10
-    std::uint16_t _freeIdx;    // 12
-    std::uint16_t _size;       // 14
-    std::uint16_t _growthSize; // 16
-};
-
 class NiNode : public NiAVObject
 {
 public:
@@ -262,7 +272,6 @@ public:
     void SetFadeRange(float a_near, float a_far);  // callee at 0x14e69c0
 };
 
-void AddMasterParticleAddonNodes(NiNode* a_node);  // callee at 0x2e5e10
 
 class bhkWorld
 {
@@ -326,6 +335,8 @@ struct OBJ_REFR
 class TESObjectREFR : public TESForm
 {
 public:
+    static void AddMasterParticleAddonNodes(NiNode* a_node);  // callee at 0x2e5e10
+
     virtual void Unk_3B(); virtual void Unk_3C(); virtual void Unk_3D(); virtual void Unk_3E(); virtual void Unk_3F(); virtual void Unk_40();
     virtual void Unk_41(); virtual void Unk_42(); virtual void Unk_43(); virtual void Unk_44(); virtual void Unk_45(); virtual void Unk_46();
     virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49(); virtual void Unk_4A(); virtual void Unk_4B(); virtual void Unk_4C();

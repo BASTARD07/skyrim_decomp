@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7e47b0 Explosion::Init3D
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fac0c0.cpp:196
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fac0c0.cpp:227
 // Adapted bodies: Explosion::Init3D, from momusdigital/f4_decomp src/f4global/f4g_140fac0c0.cpp, revision ac7151ed, CC0-1.0.
 #include "Explosion_7e47b0.h"
 
@@ -86,7 +86,7 @@ void Explosion::Init3D()
         parentCell->GetbhkWorld()->AddObjects(obj, true, true, 0, true);
     }
     if (obj->AsNode() && BSFadeNode::HasAddonMarkerFlag(obj->AsNode())) {
-        AddMasterParticleAddonNodes(obj->AsNode());
+        TESObjectREFR::AddMasterParticleAddonNodes(obj->AsNode());
     }
     for (NiTimeController* controller = GetControllers(obj); controller; controller = controller->next) {
         NiControllerManager* manager = static_cast<NiControllerManager*>(NiDynamicCast(&NiRTTI_NiControllerManager, controller));
