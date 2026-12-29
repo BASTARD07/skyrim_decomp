@@ -7,6 +7,7 @@
 #include "FreeFunction_962a90.h"
 
 constexpr char          kCarriageReturn = 13;
+constexpr std::uint32_t kMenuMemoryContext = 0x46;  // as in the merged skyrim/controls/ClickHandler_960d30.h
 constexpr std::uint32_t kMaxQueued = 20;
 constexpr std::uint32_t kTypePastFullQueue = 25;
 constexpr std::uint32_t kLastType = 30;
@@ -15,7 +16,7 @@ constexpr std::uint32_t kShowMessage = 1;
 // Queues a message box by priority unless the game or its type refuses it now. A full queue takes only one type.
 bool MessageBoxMenu_QueueMessage(MessageBoxData* a_data)
 {
-    AutoMemContext context(0x46);
+    AutoMemContext context(kMenuMemoryContext);
     bool           result = false;
     if (a_data) {
         const std::uint32_t type = a_data->unk38;

@@ -107,6 +107,8 @@ struct ICheckEndReachedFunctor
 class PathFollowerStatePlayIdle : public IPathFollowerState
 {
 public:
+    void Read(BSPathingStreamRead& a_stream, CheckEndReachedFunctorMapper& a_mapper) override;  // 03, the body at 0x1245ba0
+
     void*         spIdleData;  // 08
     std::uint32_t eState;      // 10
 };
@@ -114,6 +116,8 @@ public:
 class PathFollowerStateTurnToAngle : public IPathFollowerState
 {
 public:
+    void Read(BSPathingStreamRead& a_stream, CheckEndReachedFunctorMapper& a_mapper) override;  // 03, the body at 0x1246aa0
+
     std::uint32_t type;       // 08
     NiPoint3      point;      // 0C
     float         angle;      // 18
@@ -123,6 +127,8 @@ public:
 class PathFollowerStateFollowPathToParameter : public IPathFollowerState
 {
 public:
+    void Read(BSPathingStreamRead& a_stream, CheckEndReachedFunctorMapper& a_mapper) override;  // 03, the body at 0x1246150
+
     float                    unk08;       // 08
     float                    unk0C;       // 0C
     float                    unk10;       // 10
@@ -133,6 +139,8 @@ public:
 class PathFollowerStateKeepLastDirection : public IPathFollowerState
 {
 public:
+    void Read(BSPathingStreamRead& a_stream, CheckEndReachedFunctorMapper& a_mapper) override;  // 03, the body at 0x1246d00
+
     NiPoint3                 direction;   // 08
     float                    speed;       // 14
     ICheckEndReachedFunctor* endReached;  // 18
@@ -140,16 +148,21 @@ public:
 
 struct CheckParameterReachedFunctor : public ICheckEndReachedFunctor
 {
+    void Read(BSPathingStreamRead& a_stream) override;  // 03, the body at 0x11cc850
+
     std::uint64_t unk08;  // 08
 };
 
 struct CheckGoalReachedFunctor : public ICheckEndReachedFunctor
 {
+    void Read(BSPathingStreamRead& a_stream) override;  // 03, the body at 0x11cc960
+
     std::uint64_t unk08;  // 08
 };
 
 struct CheckStoppedMovingFunctor : public ICheckEndReachedFunctor
 {
+    void Read(BSPathingStreamRead& a_stream) override;  // 03, the body at 0x12456b0
 };
 
 // The other bases of the follower, as the run-time type information lists them.

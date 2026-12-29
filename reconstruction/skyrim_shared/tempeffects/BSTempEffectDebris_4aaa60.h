@@ -12,6 +12,8 @@
 // NiAVObject and BSTempEffectDebris are partial views: the merged NiAVObject_150ed00.h lacks Function404e40 and Function404f90,
 // and the merged BSTempEffectDebris_4aa490.h declares a NiAVObject without a transform.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140325920.cpp:286 resembles NiAVObject::SetScale (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// g_processLists219e570, g_updateTime219e5f0: GUESS(low); as in merged units
+// g_value_20a6038: GUESS(low); named after its address
 #pragma once
 
 #include <cstddef>

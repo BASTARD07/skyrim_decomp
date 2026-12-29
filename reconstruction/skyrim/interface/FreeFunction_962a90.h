@@ -143,8 +143,9 @@ public:
 static_assert(offsetof(MessageBoxData, unk38) == 0x38, "MessageBoxData::unk38 offset");
 static_assert(sizeof(MessageBoxData) == 0x50, "MessageBoxData size");
 
-// Orders two message boxes by their priority. noexcept: it only compares the two priority fields (see the merged unit
-// unmapped/support/FreeFunction_963ca0.cpp, which names the same function after its address).
+// Orders two message boxes by their priority.
+// noexcept: the exception data of 0x962a90 leaves this call out of what the lock guard protects, so the compiler knew that it
+// cannot throw; the merged body (unmapped/support/FreeFunction_963ca0.cpp) only compares the two priority fields.
 std::int32_t CompareMessageBoxes(const MessageBoxData* a_left, const MessageBoxData* a_right) noexcept;  // callee at 0x963ca0
 
 // A pooled string.
