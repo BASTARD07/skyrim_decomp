@@ -708,6 +708,8 @@ class ShadowSceneNode : public NiNode
 {
 public:
     void AccumulateLight(BSLight* a_light, ShadowObjectArray* a_list, bool a_flag);  // compared: 0x1512540
+    // ShadowSceneNode::AccumulateLight_se99753_ae106401: CRASHLOGGER_PDB(59818@2026.10.24)
+    void AccumulateLight_se99753_ae106401(BSLight* a_light, ShadowObjectArray* a_list, bool a_flag);
     void PropagateRoomVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_process, NiFrustumPlanes* a_planes, bool a_flag, bool a_bypassCompound);
 
     std::uint8_t unknown128[0x228 - 0x128];
