@@ -4,11 +4,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_8_o2.cpp:131
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_8_o2.cpp:279
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0); TestEdgeDifference follows EdgeSweep::TestEdge9 there.
+// Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0); TestEdgeDifference and TestEdge8 follow EdgeSweep::TestEdge9 there.
 // kAxis, movingValues, movingIndices, fixedValues, fixedIndices, origin, opposite: as in unmapped/support/EdgeSweep_f2a8f0.h
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf29e10 EdgeSweep_f29e10::TestEdgeDifference
 // CI hash: 0xf29e10 ?TestEdgeDifference@EdgeSweep_f29e10@@QEAA_NXZ
+// 0xf2a720 EdgeSweep_f29e10::TestEdge8
+// CI hash: 0xf2a720 ?TestEdge8@EdgeSweep_f29e10@@QEAA_NXZ
 #include "EdgeSweep_f29e10.h"
 
 // Works out the place, the speed and the length along the axis that is the difference of the first two, and tests that axis.
@@ -28,4 +30,23 @@ bool EdgeSweep_f29e10::TestEdgeDifference()
     const float opposite = origin - faceDelta;
     SortEdgeProjections(origin, opposite, opposite, movingValues, movingIndices);
     return TestInterval(kAxis, axisVelocity[2], fixedValues, fixedIndices, movingValues, movingIndices);
+}
+
+// Works out the place, the speed and the face length along the ninth axis, keeps them and tests the axis.
+bool EdgeSweep_f29e10::TestEdge8()
+{
+    constexpr std::uint32_t kAxis = 0x100;
+    float movingValues[3];
+    int movingIndices[3];
+    float fixedValues[3];
+    int fixedIndices[3];
+
+    axisOrigin[6] = axisOrigin[3] - axisOrigin[0];
+    axisVelocity[6] = axisVelocity[3] - axisVelocity[0];
+    facePlane = faceOtherDelta - faceDelta;
+    SortEdgeProjections(0.0f, edgeProjection[0], edgeProjection[0], fixedValues, fixedIndices);
+    const float origin = axisOrigin[6];
+    const float opposite = origin + facePlane;
+    SortEdgeProjections(origin, origin, opposite, movingValues, movingIndices);
+    return TestInterval(kAxis, axisVelocity[6], fixedValues, fixedIndices, movingValues, movingIndices);
 }

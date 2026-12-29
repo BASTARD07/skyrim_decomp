@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Two lookup outputs after the base call, template lookup, a class pair and alternate branch and local order."
+      ],
+      "still_differs": "Clone and source results use different registers and the final store is duplicated.",
+      "suspected_cause": "The lifetime of each lookup result may affect both allocation and the common exit.",
+      "best_similarity": 87.86,
+      "similarity_basis": "181 of 206 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

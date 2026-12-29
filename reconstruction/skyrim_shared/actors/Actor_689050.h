@@ -11,6 +11,10 @@
 // TESObjectREFRDef, PackageListDef, Visit, Actor, aiForm, aiPackList, GetProcessedDay, GetProcessedMonth, GetProcessedYear, Function172b80, Function4a2ff0, Function6af9d0, RemoveElementsce0980, RemoveAt, Find, kNotFound, objectReference, g_calendar21a05d0, kAliasInstanceArray, unk*: GUESS(low)
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:80 resembles Find (found by the origin check after drafting; not opened; CC0-1.0)
+// Actor::GetUpdateTimeSinceLastUpdate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// AIProcess::hourLastProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetTimeScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk28, GetHourLastProcessed, GetDayLastProcessed, GetMonthLastProcessed, GetYearLastProcessed: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -46,6 +50,7 @@ public:
     std::uint32_t GetMonth() const;         // callee at 0x645fa0
     std::uint32_t GetYear() const;          // callee at 0x645ef0
     std::uint32_t GetDayOfTheWeek() const;  // callee at 0x6460b0
+    float         GetTimeScale() const;     // callee at 0x646160
 };
 
 class TESPackage
@@ -137,7 +142,10 @@ public:
 
     std::uint8_t unk00[0x20];     // 00
     TESPackage*  currentPackage;  // 20
+    std::uint8_t unk28[0x20];     // 28
+    float        hourLastProcessed;  // 48
 };
+static_assert(offsetof(AIProcess, hourLastProcessed) == 0x48, "AIProcess::hourLastProcessed offset");
 static_assert(offsetof(AIProcess, currentPackage) == 0x20, "AIProcess::currentPackage offset");
 
 // Closes the gap that an element leaves, callee at 0xce0980.
@@ -174,7 +182,17 @@ inline void RemoveAt(BSScrapArray<T>& a_array, std::uint32_t a_index, std::uint3
 class Actor
 {
 public:
-    void GetMissedPacks(BSScrapArray<TESPackage*>& a_missed) const;  // compared: 0x689050
+    void  GetMissedPacks(BSScrapArray<TESPackage*>& a_missed) const;  // compared: 0x689050
+    float GetUpdateTimeSinceLastUpdate() const;                       // compared: 0x6b3c40
+
+    // The hour in which the actor was processed last, or -1 without a current process.
+    float GetHourLastProcessed() const { return currentProcess ? currentProcess->hourLastProcessed : -1.0f; }
+    // The day of the month in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetDayLastProcessed() const { return currentProcess ? currentProcess->GetProcessedDay() : -1; }
+    // The month in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetMonthLastProcessed() const { return currentProcess ? currentProcess->GetProcessedMonth() : -1; }
+    // The year in which the actor was processed last, or -1 without a current process.
+    std::uint32_t GetYearLastProcessed() const { return currentProcess ? currentProcess->GetProcessedYear() : -1; }
 
     TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword) const;  // callee at 0x302050
     void           Function6af9d0(BSScrapArray<TESPackage*>& a_all, BSScrapArray<TESPackage*>& a_missed, PackageDating a_start, const PackageDating& a_end, std::uint32_t a_dayOfTheWeek, TESObjectREFR* a_linkedRef) const;  // callee at 0x6af9d0

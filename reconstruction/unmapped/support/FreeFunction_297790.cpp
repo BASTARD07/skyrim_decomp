@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included header; merged table-walk unit; the pinned image listing).
+// Source exposure: mixed (community declarations and sibling names through BSPointerHandleLookup.h; merged table walk; pinned image listing; public Fallout 4 resemblance reported after drafting).
 // Code origin: table walk adapted from skyrim_shared/world/ReferenceEntries_2dba60.h; visitor reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

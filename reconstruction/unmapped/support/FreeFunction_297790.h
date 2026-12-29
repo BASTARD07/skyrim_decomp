@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations through the included header; merged table-walk unit; the pinned image listing).
-// Code origin: table walk adapted from skyrim_shared/world/ReferenceEntries_2dba60.h; visitor reconstructed from the pinned image listing.
+// Source exposure: mixed (community declarations and sibling names through BSPointerHandleLookup.h; merged table walk; pinned image listing; public Fallout 4 resemblance reported after drafting).
+// Code origin: Whocares66-Dev (#6332) adapted the table walk from skyrim_shared/world/ReferenceEntries_2dba60.h and reconstructed the visitor from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (origin check only, file not opened and nothing adapted from it for this note, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function297790, ForEachResult_297790, Point3_297790, FormBase_297790, Ref_297790, Entry_297790, HandleTable_297790, Visitor_297790, RefPtr_297790: GUESS(low) STANDIN
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
