@@ -2,8 +2,11 @@
 // Code origin: reconstructed from the pinned image listing except for the adapted bodies listed below. Names are labelled in the unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Partial views of the shared types, so that the unit needs no other header.
-// Adapted bodies: Unitize in the source follows NiPoint3::Unitize in gamebryo/nimain/NiPoint3_f23b90.h. The NiPoint3 members are those of gamebryo/nimain/NiPoint3_f23b90.h, which follow the sibling sources below, except operator- builds its result directly and operator+ is a free operator with the left side by value, as operator* is in skyrim_shared/pathfinding/Pathing_11bda50.h; the array classes follow bscore/BSScrapArray.h, with ConstructItems, DestructItems and the Add that uses them from bscore/BSTArray_ce0a20.h; BSFastNavmeshTriHandle::BSFastNavmeshTriHandle and the way the four handle and location types derive from each other follow f4g_1424ce600.cpp
+// Adapted bodies: Unitize in the source follows NiPoint3::Unitize in gamebryo/nimain/NiPoint3_f23b90.h. The NiPoint3 members follow gamebryo/nimain/NiPoint3_f23b90.h (which adapts NiPoint3 from momusdigital/f4_decomp@ac7151ed, CC0-1.0, and CommonLibSSE-NG@b93280e, MIT), except operator- builds its result directly and operator+ is a free operator with the left side by value, as operator* is in skyrim_shared/pathfinding/Pathing_11bda50.h; the array classes follow bscore/BSScrapArray.h, with ConstructItems, DestructItems and Add from bscore/BSTArray_ce0a20.h (adapted there from fo4-private@1b765c70, author-permission); BSFastNavmeshTriHandle::BSFastNavmeshTriHandle and the way the four handle and location types derive from each other follow f4g_1424ce600.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424ce600.cpp:63 (BSFastNavmeshTriHandle, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, BSFastNavmeshEdgeLocation; CC0-1.0)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of bscore/BSTArray_ce0a20.h; author-permission)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (BSTArray::ConstructItems, by way of bscore/BSTArray_ce0a20.h; author-permission)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447 (BSTArray::DestructItems, by way of bscore/BSTArray_ce0a20.h; author-permission)
 // Resemblance: bodies found by the origin check after drafting, not opened for this file, reached only by way of the solved headers named above: CharmedBaryon/CommonLibSSE-NG@b93280e (MIT) src/RE/N/NiPoint3.cpp:33 (NiPoint3::operator-), src/RE/N/NiPoint3.cpp:58 (NiPoint3::operator+=), src/RE/N/NiPoint3.cpp:66 (NiPoint3::operator-=), src/RE/N/NiPoint3.cpp:90 (NiPoint3::operator*=), src/RE/N/NiPoint3.cpp:43 (NiPoint3::operator*), src/RE/N/NiPoint3.cpp:134 (NiPoint3::SqrLength)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:23 resembles NiPoint3::operator*= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
@@ -38,12 +41,13 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 resembles NiPoint3::SqrLength (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z, SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator, BSTArrayBase, ScrapHeap, _allocator, _data, _capacity, _size, size, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSIntrusiveRefCounted, _refCount, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArray: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name; a class of its own here, as in bscore/BSScrapArray.h
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
-// Add, AddUninitialized, ConstructItems, DestructItems: SYMBOLS(tesv-2013-map); as in skyrim_shared/pathfinding/BSNavmesh_11df2c0.h and bscore/BSTArray_ce0a20.h (which cites fo4-private for Add and AddUninitialized)
+// Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_ce0a20.h
+// ConstructItems, DestructItems: SYMBOLS(tesv-2013-map) SIBLING(fo4-private@1b765c70, author-permission); as in bscore/BSTArray_ce0a20.h
 // The source labels the four fast navmesh types.
 // GetCenter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name, as in skyrim_shared/pathfinding/BSNavmeshRaycast.h
 // navMesh: CRASHLOGGER_PDB(59818@2026.10.24)
