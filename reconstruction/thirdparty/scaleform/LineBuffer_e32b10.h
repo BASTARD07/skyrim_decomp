@@ -20,6 +20,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:496 resembles LowerBound (found by a later review; the drafter was shown only the blocks at lines 9 and 285 of that file; comments at line 496 attribute that block to an SDK, so it is no source).
 // The source cited next has a body of the same shape as GetLeading.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_b_o2.cpp:606
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_9_o2.cpp:552 resembles Line::GetTextPos (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
 #pragma once
 
 #include <cstddef>
