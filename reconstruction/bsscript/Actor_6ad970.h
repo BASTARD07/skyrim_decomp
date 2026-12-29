@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; run-time type information; community headers; the public Fallout 4 sibling decompilation; symbol names of the 2013 map through bssystem/QueuedPromoteQuestTask_3e0a50.h).
 // Code origin: declarations follow the community headers; offsets and prototypes come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_o2.cpp:199 (declares GetTimeDelta)
@@ -25,6 +25,10 @@
 // GarbageCollector: EXE_RTTI STANDIN
 // GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::Function64df30, g_garbageCollector219e5d0, a_refr, a_unkFlag, a_object: GUESS(low); the first two as in skyrim_shared/actors/Character_678a50.h
+// BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// TESRace::GetMovementType: GUESS(low); as the merged skyrim_shared/actors/TESRace.h names it
+// AddQuestStageItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/PlayerCharacter_74a750.h
+// Function74b6a0, a_quest, a_stageItem: GUESS(low); as in the merged PlayerCharacter_74b6a0.h and PlayerCharacter_74a750.h, a_quest is a_key there
 #pragma once
 
 #include <cstddef>
@@ -37,6 +41,7 @@ struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 struct TESTrackedStatsEvent;
 class BGSListForm;
+class BGSMovementType;
 class BSSystemEvent;
 class BGSVoiceType;
 class MenuModeChangeEvent;
@@ -304,6 +309,8 @@ class TESRace :
 public:
     // Whether this is one of the two races kept in a registry.
     bool IsSpecialRace3e8a20();  // callee at 0x3e8a20
+    // The movement type that the race has for one way of moving; null when it has none.
+    BGSMovementType* GetMovementType(std::uint32_t a_index);  // callee at 0x3e64a0
 };
 
 template <class Event>
@@ -338,6 +345,9 @@ struct PreTransformationData
 };
 static_assert(sizeof(PreTransformationData) == 0x40, "PreTransformationData size");
 
+class TESQuest;
+class TESQuestStageItem;
+
 // The player (partial view, up to what is kept from before a transformation).
 class PlayerCharacter :
     public Character,                            // 000
@@ -361,6 +371,8 @@ public:
     void     Function75d0a0();                 // callee at 0x75d0a0
     void     Function75d1d0();                 // callee at 0x75d1d0
     TESRace* Function75d370();                 // callee at 0x75d370, the stored race
+    void     Function74b6a0(TESQuest* a_quest);                 // callee at 0x74b6a0; its merged unit PlayerCharacter_74b6a0 declares the parameter as a 64-bit key
+    bool     AddQuestStageItem(TESQuestStageItem* a_stageItem);  // callee at 0x74a750
 
     std::uint64_t          unk3E8[161];            // 3E8
     std::uint32_t          unk8F0;                 // 8F0

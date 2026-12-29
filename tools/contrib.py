@@ -9,6 +9,7 @@ compare locally and open a pull request. Python 3.11+ standard library only; Lin
     ./sr claim 0x<rva>      # GitHub issue as a claim (or a prefilled link)
     ./sr start 0x<rva>      # branch, unit skeleton, local pack from your exe
     ./sr decomp 0x<rva>     # private Ghidra pseudo-C hint (once background analysis is ready)
+    ./sr odl <symptom>      # query Open Decompilation Library for MSVC x64 codegen rules (words only)
     ./sr compare            # compile with the pinned MSVC and run the comparator
     ./sr bind               # resolve bindings for the most recent compiled candidate
     ./sr preflight          # shared deterministic intake checks, before or after compare
@@ -60,6 +61,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import flow_state
 import gh_reads
 import rest_fallback
 import rva_headers
@@ -321,15 +323,20 @@ def config_path(ctx):
     return ctx.private / 'config.json'
 
 
+def read_config(path):
+    # Windows can refuse an open that lands during another process's replacement.
+    return json.loads(flow_state.retry_shared(path.read_text))
+
+
 def load_config(ctx):
     try:
-        return json.loads(config_path(ctx).read_text())
+        return read_config(config_path(ctx))
     except (OSError, ValueError):
         pass
     # A worktree with a .local of its own but no config reads the main checkout's.
     for base in main_local_fallback(ctx):
         try:
-            return json.loads((base / 'contrib' / 'config.json').read_text())
+            return read_config(base / 'contrib' / 'config.json')
         except (OSError, ValueError):
             continue
     return {}
@@ -344,11 +351,14 @@ def main_local_fallback(ctx):
 
 
 def save_config(ctx, **changes):
-    cfg = load_config(ctx)
-    cfg.update(changes)
-    config_path(ctx).parent.mkdir(parents=True, exist_ok=True)
-    config_path(ctx).write_text(json.dumps(cfg, indent=2, sort_keys=True) + '\n')
-    return cfg
+    # Concurrent starts can share a config. Serialize the entire update and keep
+    # the previous complete JSON visible to readers until the replacement is ready.
+    path = config_path(ctx)
+    with flow_state.state_lock(path.parent):
+        cfg = load_config(ctx)
+        cfg.update(changes)
+        flow_state.atomic_write(path, (json.dumps(cfg, indent=2, sort_keys=True) + '\n').encode())
+        return cfg
 
 
 def sha256_file(path):
@@ -2990,7 +3000,10 @@ def cmd_release(ctx, args):
     closed = []
     try:
         me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        # The cached list can predate a new claim or its expansion into a batch.
+        build = target_manifest(ctx.repo)['build_id']
+        index = gh.open_items(refresh=True, build=build, entries=[(rva, rva + 1)])
+        for it in index.get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
@@ -3664,6 +3677,11 @@ def start(ctx, args, quiet=False):
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
             ctx.say(line)
     if not quiet:
+        retained = functions.keys() - rvas
+        if retained and not args.practice:
+            extra = ', '.join(hex(rva) for rva in sorted(retained))
+            ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
+                    'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
             ctx.say(line)
@@ -3877,6 +3895,19 @@ def eh_field_note(diag):
         return None
     ours, theirs = (v - (1 << 32) if v >= 1 << 31 else v for v in (raw['candidate'], raw['target']))
     return f'{raw.get("field")} is {ours} in the candidate and {theirs} in the target'
+
+
+def misplaced_markers(root, task):
+    """Task markers between definitions can compare locally but be missed at intake."""
+    unit = Path(root) / task['compiled']
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace')
+             for p in (unit, unit.with_suffix('.h')) if p.is_file()]
+    missing = {parse_rva(fn['rva']) for fn in task['functions']} - rva_headers.claimed_rvas(texts)
+    if not missing:
+        return []
+    marked = {int(m[1], 16) for text in texts for line in text.splitlines()
+              if (m := rva_headers.COMPARED.match(line.lstrip()))}
+    return sorted(missing & marked)
 
 
 def uncompared_claims(root, task):
@@ -4347,6 +4378,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
     for line in stale_hashes:
         say(f'  FAIL {line}')
+    if own_unit and (misplaced := misplaced_markers(root, task)):
+        say(f'  warning: {", ".join(map(hex, misplaced))} marked outside the leading comment block. '
+            'Move the function markers to the top of the unit before submitting so the bot sees them.')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
@@ -5957,6 +5991,36 @@ def cmd_lessons(ctx, args):
     return OK, {'lessons': result, 'tags': sorted(tags)}, None
 
 
+def cmd_odl(ctx, args):
+    import odl_lookup
+    url = ctx.env.get('SR_ODL_URL') or odl_lookup.DEFAULT_BASE_URL
+    try:
+        data = odl_lookup.lookup(
+            args.query,
+            search=args.search,
+            claim_id=args.claim,
+            passes=args.passes is not None,
+            pass_id=args.passes or None,
+            toolchain=args.toolchain,
+            limit=args.limit,
+            url=url,
+        )
+        rendered = odl_lookup.format_result(data, url=url)
+    except odl_lookup.OdlPrivacyError as exc:
+        raise Stop(USAGE, str(exc),
+                   next_action=f'Describe the compiler diff in abstract words only '
+                               f'(e.g. `{ctx.cli} odl register-swap`), '
+                               'never game bytes, disassembly, RVAs, or paths.')
+    except odl_lookup.OdlUsageError as exc:
+        raise Stop(USAGE, str(exc),
+                   next_action=f'Run `{ctx.cli} odl --help` for valid options.')
+    except odl_lookup.OdlNetworkError as exc:
+        raise Stop(NETWORK, str(exc),
+                   next_action='Check network access or fall back to docs/matching-cookbook.md.')
+    ctx.say(rendered)
+    return OK, data, None
+
+
 def parser():
     p = agent_advice.ArgumentParser(prog='contrib.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--json', action='store_true', help='one JSON object on stdout; never prompts')
@@ -5972,6 +6036,16 @@ def parser():
     s.add_argument('--task', help='prepared task directory')
     s.add_argument('--tag', action='append', default=[], help='additional tag from docs/lesson-tags.md; repeat as needed')
     s.add_argument('--max-chars', type=int, default=12000)
+    s = sub.add_parser('odl', help='query Open Decompilation Library (odl.hashemlabs.com) for MSVC x64 codegen rules; abstract symptoms only')
+    s.add_argument('query', nargs='*', help='abstract compiler symptom(s) or search words (never bytes, disassembly, or RVAs)')
+    s.add_argument('--toolchain', default='x64/msvc-19.16', help='ODL toolchain slug (default: x64/msvc-19.16)')
+    s.add_argument('--search', action='store_true', help='full-text search instead of symptom lookup')
+    s.add_argument('--claim', metavar='ID', help='fetch one ODL claim in full (e.g. L2162), or filter --passes')
+    s.add_argument('--passes', nargs='?', const='', metavar='PASS_ID',
+                   help='list MSVC c2.dll backend passes (optionally one pass id, e.g. regalloc-ncolor)')
+    s.add_argument('--limit', type=int, default=5, help='maximum results per section, 1..50 (default: 5)')
+    s.add_argument('--json', action='store_true', default=argparse.SUPPRESS,
+                   help='one JSON object on stdout; also accepted before odl')
     s = sub.add_parser('doctor')
     s.add_argument('--exe')
     s = sub.add_parser('facts')
@@ -6129,7 +6203,7 @@ def parser():
     return p
 
 
-COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
+COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'odl': cmd_odl, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
             'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,

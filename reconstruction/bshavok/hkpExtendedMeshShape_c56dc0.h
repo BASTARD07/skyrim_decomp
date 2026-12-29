@@ -5,9 +5,11 @@
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24)
 // type, materialIndexStridingType, materialStriding, materialIndexBase, materialIndexStriding, numMaterials, materialBase, userData, numTriangleShapes, vertexBase, numVertices, indexBase, vertexStriding, triangleOffset, indexStriding, stridingType, flipAlternateTriangles, extrusion, transform, childShapes, rotation, translation, embeddedTrianglesSubpart, padding: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // aabbHalfExtents, aabbCenter, materialClass, numBitsForSubpartIndex, trianglesSubparts, shapesSubparts, weldingInfo, weldingType, defaultCollisionFilterInfo, cachedNumChildShapes, triangleRadius: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// recalculateAabbExtents, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
+// recalculateAabbExtents, SetWeldingType, Subpart, TrianglesSubpart, ShapesSubpart, a_radius, a_numBitsForSubpartIndex, a_flag, a_rhs: GUESS(low)
 // hkTransform: declared and labelled in hkTransform_aa42b0.h
 // a_shapes, a_count, a_type, a_transform: GUESS(low)
+// addTrianglesSubpart, AddEmptyTrianglesSubpart, a_part, a_index: GUESS(low); CrashLogger names 0xc573e0 hkpExtendedMeshShape::Func13
+// CountDegenerate: GUESS(low); the name that the merged MeshShapeC589b0_c589b0.h gives the function
 #pragma once
 
 #include <cstddef>
@@ -91,6 +93,15 @@ public:
     ~hkpExtendedMeshShape() override;
 
     void recalculateAabbExtents();  // callee at 0xc58460
+
+    // Makes room for one welding entry per triangle, or for none when a_type is 6.
+    void SetWeldingType(std::int32_t a_type);  // compared: 0xc57980
+
+    // Adds one set of triangles and widens the bounds by it.
+    void addTrianglesSubpart(const TrianglesSubpart& a_part);  // compared: 0xc573e0; slot 0D of the class table
+
+    TrianglesSubpart& AddEmptyTrianglesSubpart();                                       // callee at 0xc58850
+    std::int32_t      CountDegenerate(const TrianglesSubpart& a_part, int a_index) const;  // callee at 0xc589b0
 
     TrianglesSubpart          embeddedTrianglesSubpart;    // 30
     hkVector4                 aabbHalfExtents;             // D0

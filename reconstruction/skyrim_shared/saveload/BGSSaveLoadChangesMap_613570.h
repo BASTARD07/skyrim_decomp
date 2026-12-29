@@ -4,14 +4,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:595
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_o2.cpp:248
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_8_f4.cpp:868
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:27
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140cdbd30.cpp:225 resembles BGSSaveLoadChangesMap::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // kContextSaveLoad, BGSSaveLoadBuffer::operator=, BGSSaveLoadBuffer::Free, BGSChangeFlags::bits, BGSFormChanges::savedData, ChangesMapTraits, ChangesMapTraits::KeyType, ChangesMapTraits::ValueType, ChangesMapTraits::EntryType, ChangesMapTraits::HashPolicy, ChangesMapTraits::StorageType: GUESS(low)
-// SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::operator new, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
+// SaveLoadTable, SaveLoadTable::KeyType, SaveLoadTable::ValueType, SaveLoadTable::EntryType, SaveLoadTable::Get, SaveLoadTable::Find, SaveLoadTable::Insert, SaveLoadTable::InitEmpty, SaveLoadTable::KillTable, SaveLoadTable::RemoveIf, FormChangesMap, FormChangesMap::Remove, FormChangesMap::table, BGSSaveLoadChangesMap::GetChangeFlags: GUESS(low)
 // BGSSaveLoadBuffer, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadBuffer::buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSChangeFlags, BGSFormChanges: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // BGSFormChanges::changeFlags, BGSSaveLoadChangesMap::AddChangeFlags, BGSSaveLoadChangesMap::SetChangeFlags, BGSSaveLoadChangesMap::RemoveChangeFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FormChangesMap::unk00: GUESS(low); placeholders, purpose unknown
+// BGSChangeFlags::GetUnrevertibleChanges, BGSChangeFlags::IsSet, BGSSaveLoadChangesMap::GetChangeBuffer, BGSSaveLoadChangesMap::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSUnloadedFormBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only named in declarations
+// BGSSaveLoadChangesMap::GetChanges, arChanges: GUESS(low); names chosen here; the merged FreeFunction_6132c0.h has this function as Function6132c0 on a stand-in of the class
 // BGSSaveLoadChangesMap: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BGSSaveLoadChangesMap::changes, BGSSaveLoadChangesMap::lock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling spells the name with another prefix or case
 // TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -67,6 +71,12 @@ struct BGSSaveLoadBuffer
 struct BGSChangeFlags
 {
     BGSChangeFlags() {}
+
+    // Which of the new changes cannot be taken back.
+    static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aOldFlags, BGSChangeFlags aNewFlags, std::uint32_t auiFormType, bool abReference);  // callee at 0x612e20
+
+    // Whether a flag is set, by its number.
+    bool IsSet(std::uint32_t auiBit) const;
 
     std::uint32_t bits;
 };
@@ -231,6 +241,8 @@ public:
 };
 static_assert(sizeof(FormChangesMap) == 0x30, "FormChangesMap size");
 
+class BGSUnloadedFormBuffer;
+
 // The changes of all forms, behind one lock.
 class BGSSaveLoadChangesMap
 {
@@ -245,6 +257,10 @@ public:
     bool RemoveChangeFlags(std::uint32_t auiFormID, BGSChangeFlags aFlags);  // compared: 0x613900
 
     BGSChangeFlags GetChangeFlags(std::uint32_t auiFormID);  // callee at 0x613330
+    BGSUnloadedFormBuffer GetChangeBuffer(std::uint32_t auiFormID) const;  // callee at 0x6134a0
+
+    // Copies what is known of the form to arChanges; false when the form has no changes.
+    bool GetChanges(std::uint32_t auiFormID, BGSFormChanges& arChanges);  // callee at 0x6132c0
 
     FormChangesMap changes;  // 00
     BSReadWriteLock lock;    // 30

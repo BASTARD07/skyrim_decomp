@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing; bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: written from the pinned image listing; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0; operator new as in the merged unmapped/support/BNETRequester_5f8e60.h.
+// Code origin: written from the pinned image listing, except operator new, adapted as named below; explicit instantiations of the compiler's standard header template, as in the merged std/StdVector12896b0.
+// Adapted bodies: operator new, from unmapped/support/BNETRequester_5f8e60.h.
 // BSStringT, BSString, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::set_cstr, a_str, a_len: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's template and its BSString alias reduced to what the elements need
 // StdElement1289ce0, StdElement1289e40, StdElement12f47a0, StdElement12f4850, StdElement12f4900: GUESS(low) STANDIN; the element types are unknown, the members are those that copying and destroying an element shows
 // Part1288d20, Block1288d20, Part12a1270, Block12f4850: GUESS(low) STANDIN; members of the elements
@@ -8,8 +9,9 @@
 // unk000, text008, name018, name038, name058, text078, name088, unk0A8, text0B0, text0C0, text0D0, unk0E0, list0F8, list110, unk128, list130, unk148: GUESS(low); as the copy constructor at 0x1288d20 and the destructor at 0x12893f0 treat them
 // unk00, unk08, unk10, unk18, unk1C, unk20, unk21, unk28, unk38, unk68, unk70, part, text, first, second, items, name: GUESS(low)
 // a_other, a_size: GUESS(low)
-// MemoryManager: from bscore/MemoryManager.h, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// std::vector<>::_Reallocate_exactly, std::vector<>::_Umove_if_noexcept1: the C++ standard library
+// MemoryManager, Instance, Allocate, operator new: from bscore/MemoryManager.h, labelled there, and unmapped/support/BNETRequester_5f8e60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -75,6 +77,7 @@ struct Block1288d20
 struct Part1288d20
 {
     Part1288d20(const Part1288d20& a_other);  // callee at 0x1288d20
+    Part1288d20(Part1288d20&& a_other);       // compared: 0x1288a20
     ~Part1288d20();                           // callee at 0x12893f0
 
     std::uint64_t            unk000;   // 000

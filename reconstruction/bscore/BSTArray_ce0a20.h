@@ -10,7 +10,7 @@
 // BSTArray::SetSize, BSTArray::ConstructItems, BSTArray::DestructItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
+// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::InsertCopy, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
@@ -41,6 +41,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_f_o2.cpp:1033 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_e_o2.cpp:838 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() and BSTArray::AddUnchecked after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
+// BSTArray::RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bssystem/QueuedPromoteQuestTask_3e0a50.h; the body has the steps of Remove above, without the position
+// followers: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -337,6 +339,16 @@ public:
         return ok;
     }
 
+    // The same, with the copy built by ConstructItems.
+    bool InsertCopy(std::uint32_t a_index, const T& a_item)
+    {
+        const bool ok = this->InsertUninitialized(Functor(this), QItems(), this->QAllocSize(), a_index, sizeof(T));
+        if (ok) {
+            ConstructItems(a_index, 1, a_item);
+        }
+        return ok;
+    }
+
     std::uint32_t IndexOf(Iterator a_position) const { return static_cast<std::uint32_t>(a_position.pItem - QItems()); }
 
     // Removes one element and returns the place of the element that followed it.
@@ -354,6 +366,19 @@ public:
             return End();
         }
         return Iterator(QItems() + index);
+    }
+
+    // Removes the element at a_index; the ones behind it move down.
+    void RemoveAt(std::uint32_t a_index)
+    {
+        if (this->QSize() == 1) {
+            Clear();
+        } else {
+            const std::uint32_t followers = this->QSize() - a_index - 1;
+            DestructItems(a_index, 1);
+            this->MoveItems(QItems(), a_index, a_index + 1, followers, sizeof(T));
+            --this->iSize;
+        }
     }
 
     // Removes every element equal to a_item; returns how many there were.

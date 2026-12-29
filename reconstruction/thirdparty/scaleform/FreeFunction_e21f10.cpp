@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and declarations via the included project headers).
 // Code origin: original implementation written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe21f10 AddShapePathse21f10
 // CI hash: 0xe21f10 ?AddShapePathse21f10@@YAXPEBVShapeDatae21f10@@PEAVPathSinke21f10@@M@Z

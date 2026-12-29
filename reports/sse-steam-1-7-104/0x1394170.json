@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2e2edb1cf5ba339357d32c5af8b5c1223bc13246a9dbac18f4e46ec2054f8fbc",
+        "object_sha256": "1ad65d7e6f610e4429964ac153e87cc6071ba53fb60d50c501b4ba488fb5638e",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bssystem/MemoryHooks.h",
           "reconstruction/unmapped/support/AsyncOperationProxy_12ed570.h",
+          "reconstruction/unmapped/support/DoubleBuffer_12ff170.h",
           "reconstruction/unmapped/support/Operation1394170.cpp",
           "reconstruction/unmapped/support/Operation1394170.h",
           "reconstruction/unmapped/support/QueuePair12fe260.h"
@@ -38,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "0dc1b652adad7f7ae7e076a0d97fc90a43758339",
+    "base_sha": "408a5ad407c26eb40ceebc8c331a7156ac7d1c90",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "d25208a792ec5c5d45179788373c98e8fd825925",
+    "head_sha": "cd0ed32f9df41e1d007b48a593fd2ed1ca9a37ef",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52137811728,
+    "run_id": 52477037878,
     "rva": "0x1394170",
     "schema": 2,
-    "source_sha256": "8c6bca1a10c0636d4a3cd10dab604029270a3ab3b57020b2909b11aeb1d22db1",
+    "source_sha256": "319b0b15c9e1f8782bef1ab2bd37921b73130e74550c3d30bef6c51223c448f9",
     "status": "pass",
     "symbols": [
       "?Start@Operation1394170@@QEAA?AVAsyncOperationProxy@bnet@@AEBUState1394170@@_K111@Z"
@@ -94,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "598d75d160c97684c0adc55111fdec7f23128e061f2b7c8b26a869e0fc88088f",
           "code_sections": 2,
-          "object_sha256": "2e2edb1cf5ba339357d32c5af8b5c1223bc13246a9dbac18f4e46ec2054f8fbc"
+          "object_sha256": "1ad65d7e6f610e4429964ac153e87cc6071ba53fb60d50c501b4ba488fb5638e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Operation1394170.cpp",
-          "source_revision": "8c6bca1a10c0636d4a3cd10dab604029270a3ab3b57020b2909b11aeb1d22db1"
+          "source_revision": "319b0b15c9e1f8782bef1ab2bd37921b73130e74550c3d30bef6c51223c448f9"
         },
         "symbol_map_sha256": "9ed2c33d72b403335cdd7f1baeac40a069f8451ed96d0616c786d94e368627a5",
         "target": {
@@ -200,10 +202,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Operation1394170.cpp",
-    "digest": "8c6bca1a10c0636d4a3cd10dab604029270a3ab3b57020b2909b11aeb1d22db1",
+    "digest": "319b0b15c9e1f8782bef1ab2bd37921b73130e74550c3d30bef6c51223c448f9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bssystem/MemoryHooks.h",
       "reconstruction/unmapped/support/AsyncOperationProxy_12ed570.h",
+      "reconstruction/unmapped/support/DoubleBuffer_12ff170.h",
       "reconstruction/unmapped/support/Operation1394170.cpp",
       "reconstruction/unmapped/support/Operation1394170.h",
       "reconstruction/unmapped/support/QueuePair12fe260.h"

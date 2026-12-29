@@ -4,11 +4,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:139
 // IAnimationGraphManagerHolder: EXE_RTTI
 // a_animGraph, a_animGraphMgr, a_arg1, a_arg2, a_eventName, a_in, a_nodes, a_out, BSAnimationUpdateData, BSFixedString, BSScrapArray, ConstructAnimationGraph, CreateAnimationChannels, GetAnimationGraphManagerImpl, NotifyAnimationGraph, PopulateGraphNodesToTarget, PostChangeAnimationManager, PostCreateAnimationGraphManager, SetAnimationGraphManagerImpl, SetupAnimEventSinks, Unk_06, Unk_07, Unk_09, Unk_0C, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetGraphVariableBool, IAnimationGraphManagerHolder::GetGraphVariableInt, IAnimationGraphManagerHolder::GetGraphVariableFloat, IAnimationGraphManagerHolder::GetGraphVariableNiPoint3, a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_channels, a_data, a_deltaTime, Function553bc0: GUESS(low)
 // UpdateAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphChannel, BSAnimationGraphManager, BShkbAnimationGraph, NiAVObject: EXE_RTTI
 #pragma once
+
+#include <cstdint>
 
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
@@ -18,6 +21,7 @@ class NiAVObject;
 struct BSAnimationUpdateData;
 template <class T>
 class BSScrapArray;
+struct NiPoint3;
 template <class T>
 class BSTSmartPointer;
 
@@ -42,6 +46,12 @@ public:
 
     // Hands the nodes the holder names to its graph manager; the answer is the manager's.
     bool Function553bc0();  // compared: 0x553bc0
+
+    // Read a variable of the active graph into a_out; the answer says whether that happened.
+    bool GetGraphVariableBool(const BSFixedString& a_name, bool& a_out) const;            // compared: 0x5543f0
+    bool GetGraphVariableInt(const BSFixedString& a_name, std::int32_t& a_out) const;     // compared: 0x554520
+    bool GetGraphVariableFloat(const BSFixedString& a_name, float& a_out) const;          // compared: 0x554650
+    bool GetGraphVariableNiPoint3(const BSFixedString& a_name, NiPoint3& a_out) const;    // compared: 0x553430
 
     // Updates the graphs the holder has; the answer says whether that happened.
     bool UpdateAnimationGraphManager(const BSAnimationUpdateData& a_data);

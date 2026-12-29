@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7eed617c75a61cddcc91f121fd23ef104a665c4682c2509ee1b25faae43b0705",
+        "object_sha256": "b5f05e968d7da1ced2d81351a10e076c99f5f6b09729a3bd942a969aec4fb3fd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b41e49f0f0578e0176d6d0cc45d24e0d5a39580",
+    "base_sha": "60fe2f32e71b33667aae2f9485f7c96458762d25",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "aa34954e035e4067382b55b40f5b07e025c1568c",
+    "head_sha": "5d001f280add34984b4f8e4eae3070cbdffaf710",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52142457201,
+    "run_id": 52544458234,
     "rva": "0x5f3150",
     "schema": 2,
-    "source_sha256": "fe1f06b83547d2ae40a1699663fe5003a1661c06dccf58647bd063643b6ec64d",
+    "source_sha256": "b5b417921e8cefd0dc2e1768920035a7423852f9aabf85b2b80c93183fd98d6e",
     "status": "pass",
     "symbols": [
       "??0?$ContentReply@UValue5f3150@@@@QEAA@IPEBDIAEBUValue5f3150@@@Z"
@@ -82,7 +82,7 @@
     "unit": "reconstruction/bssystem/ContentReply_5f30a0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x5f3150",
   "match_record_schema": 2,
   "matchers": [
@@ -113,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "80a829ac1b9bee713a6b001932da4a8e6b9419b0c9a2298ab6f2a938a90aa69e",
           "code_sections": 2,
-          "object_sha256": "7eed617c75a61cddcc91f121fd23ef104a665c4682c2509ee1b25faae43b0705"
+          "object_sha256": "b5f05e968d7da1ced2d81351a10e076c99f5f6b09729a3bd942a969aec4fb3fd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/ContentReply_5f30a0.cpp",
-          "source_revision": "fe1f06b83547d2ae40a1699663fe5003a1661c06dccf58647bd063643b6ec64d"
+          "source_revision": "b5b417921e8cefd0dc2e1768920035a7423852f9aabf85b2b80c93183fd98d6e"
         },
         "symbol_map_sha256": "57b35cb532bf609fc66a3d231dc327da1871bfd7c8c7c0900596f8a69d01844b",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/ContentReply_5f30a0.cpp",
-    "digest": "fe1f06b83547d2ae40a1699663fe5003a1661c06dccf58647bd063643b6ec64d",
+    "digest": "b5b417921e8cefd0dc2e1768920035a7423852f9aabf85b2b80c93183fd98d6e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",

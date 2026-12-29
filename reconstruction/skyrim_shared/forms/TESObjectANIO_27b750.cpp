@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through skyrim_shared/forms/TESObjectANIO_27b620.h, BGSMenuIcon_3230f0.h, TESFile_262b20.h, bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from this project's reconstruction of 0x25c640 (skyrim_shared/forms/BGSApparatus_25c640.cpp)
+// Source exposure: mixed (the pinned image listing; community declarations from CommonLibSSE-NG through the adapted unit of 0x25c640; community declarations and CrashLogger PDB names through skyrim_shared/forms/TESObjectANIO_27b620.h, BGSMenuIcon_3230f0.h, TESFile_262b20.h, bscore/AutoMemContext.h and bscore/AutoScrapBuffer_117f070.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: adapted from this project's reconstruction of 0x25c640 (skyrim_shared/forms/BGSApparatus_25c640.cpp), which is MIT because of its CommonLibSSE-NG declarations; this unit carries the same licence line
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x27b750 TESObjectANIO::Load
 // CI hash: 0x27b750 ?Load@TESObjectANIO@@UEAA_NPEAVTESFile@@@Z

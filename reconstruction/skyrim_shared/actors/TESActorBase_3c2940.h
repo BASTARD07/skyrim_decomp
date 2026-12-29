@@ -6,15 +6,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_5_o2.cpp:462
 // The base form of an actor, its race and its head parts, declared once for the units that use them. Partial views.
 // Adapted bodies: none
-// TESActorBase, TESNPC, TESNPC::ChangeFlags, TESNPC::ChangeFlags::ChangeFlag, TESNPC::ChangeFlags::kFullName, TESNPC::headParts, TESNPC::numHeadParts, TESNPC::ProcessEvent, TESFullName, TESFullName::SetFullName, TESFullName::fullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// TESActorBase, TESNPC, TESNPC::ChangeFlags, TESNPC::ChangeFlags::ChangeFlag, TESNPC::ChangeFlags::kFullName, TESNPC::originalRace, TESNPC::headParts, TESNPC::numHeadParts, TESNPC::ProcessEvent, TESFullName, TESFullName::SetFullName, TESFullName::fullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSHeadPart, BGSHeadPart::HeadPartType, HeadPartType::kHair, BGSHeadPart::type, BGSHeadPart::extraParts, BGSHeadPart::formEditorID, TESRace, TESRace::data, RACE_DATA, RACE_DATA::headObject, RACE_DATA::hairObject, BIPED_OBJECT, BIPED_OBJECT::kFX01, TESRace::FaceRelatedData, FaceRelatedData::headParts, TESRace::faceRelatedData, a_type, a_name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// TESActorBaseData, TESContainer, TESContainer::containerObjects, TESContainer::numContainerObjects, TESSpellList, TESSpellList::actorEffects, TESAIForm, TESAIForm::aiPackages, BGSSkinForm, BGSSkinForm::skin, BGSKeywordForm, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSAttackDataForm, BGSAttackDataForm::attackDataMap, BGSPerkRankArray, BGSPerkRankArray::perks, BGSPerkRankArray::perkCount, TESRaceForm, TESRaceForm::race, BGSOverridePackCollection, MenuOpenCloseEvent, a_event, a_eventSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// TESActorBaseData, TESActorBaseData::CopyFromTemplateForms, a_templateForms, TESContainer, TESContainer::containerObjects, TESContainer::numContainerObjects, TESSpellList, TESSpellList::actorEffects, TESAIForm, TESAIForm::aiPackages, BGSSkinForm, BGSSkinForm::skin, BGSKeywordForm, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, BGSAttackDataForm, BGSAttackDataForm::attackDataMap, BGSPerkRankArray, BGSPerkRankArray::perks, BGSPerkRankArray::perkCount, TESRaceForm, TESRaceForm::race, BGSOverridePackCollection, MenuOpenCloseEvent, a_event, a_eventSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSLocalizedString, BGSLocalizedString::SetString, apString: SIBLING(fo4-private@1b765c70, author-permission); the names through the merged skyrim_shared/forms/BGSQuestObjective_39afb0.h. The community header types the name as BSFixedString, the base of this class
 // TESNPC::IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESNPC::GetHeadPart, TESNPC::GenerateFlattenedHeadPartArray, TESNPCHelper, MergeHeadPartsFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSHeadPart::GetMustHeadPartBeUnique: SYMBOLS(tesv-2013-map)
 // TESRace::Function3e6620: GUESS(low); the name the merged TESRace_3e6620.h gives it
-// TESNPC::Function3c2940, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, a_root, a_sex, a_visitor, a_functor, a_headParts, unk08, unk190, unk020, unk068, unk088, unk00, unk134: GUESS(low)
+// TESNPC::Function3c2940, TESNPC::Function3ca2e0, BGSHeadPart::Function3ca230, HeadPartVisitor3ca230, a_root, a_sex, a_visitor, a_functor, a_headParts, unk08, unk190, unk1F0, unk020, unk068, unk088, unk00, unk134: GUESS(low)
 // BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h, labelled there
 // TESForm, TESBoundAnimObject, ActorValueOwner, BSTEventSink: from skyrim_shared/refs/TESObjectREFR_6b2000.h; BGSDestructibleObjectForm: from skyrim_shared/forms/BGSDestructibleObjectForm_1d5820.h; BSTArray, BSScrapArray, BSContainer: from bscore/BSTArray_3c39c0.h; BSFixedString: from bscore/BSFixedString.h; labelled there
 // a_ref, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,6 +29,7 @@
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
 class MenuOpenCloseEvent;
+class TESActorBase;
 class TESRace;
 struct HeadPartVisitor3ca230;
 
@@ -124,14 +125,15 @@ public:
 static_assert(offsetof(TESRace, data) == 0xE8, "TESRace::data offset");
 static_assert(offsetof(TESRace, faceRelatedData) == 0x4A8, "TESRace::faceRelatedData offset");
 
-// The settings every actor base has. Partial view: the slots after the fourth one are left out, the members are named by number.
+// The settings every actor base has. Partial view: the slots after the fifth one are left out, the members are named by number.
 class TESActorBaseData : public BaseFormComponent
 {
 public:
-    ~TESActorBaseData() override;                           // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    ~TESActorBaseData() override;                                        // 00
+    void InitializeDataComponent() override;                             // 01
+    void ClearDataComponent() override;                                  // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;               // 03
+    virtual void CopyFromTemplateForms(TESActorBase** a_templateForms);  // 04
 
     std::uint64_t unk08[10];  // 08
 };
@@ -308,8 +310,11 @@ public:
     // The actor base's own head part of one type, or null.
     BGSHeadPart* GetHeadPart(BGSHeadPart::HeadPartType a_type) const;
 
-    std::uint64_t unk190[21];    // 190
+    std::uint64_t unk190[11];    // 190
+    TESRace*      originalRace;  // 1E8
+    std::uint64_t unk1F0[9];     // 1F0
     BGSHeadPart** headParts;     // 238
     std::uint8_t  numHeadParts;  // 240
 };
+static_assert(offsetof(TESNPC, originalRace) == 0x1E8, "TESNPC::originalRace offset");
 static_assert(offsetof(TESNPC, headParts) == 0x238, "TESNPC::headParts offset");

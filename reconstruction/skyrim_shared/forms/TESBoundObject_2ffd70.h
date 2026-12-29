@@ -9,10 +9,10 @@
 // NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, TESObject, TESObject::UnClone3D, a_ref, TESBoundObject, BOUND_DATA, boundMin, boundMax, boundData, TESBoundAnimObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFullName, GetFullNameLength, GetFullName, fullName, TESModel, GetModel, SetModel, GetAsModelTextureSwap, model, textures, addons, numTextures, numAddons, TESModelTextureSwap, alternateTextures, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDestructibleObjectForm, BGSDestructibleObjectForm::data, DestructibleObjectData, BGSOpenCloseForm, BGSMenuDisplayObject, GetMenuDisplayObject, menuDispObject, BGSKeyword, BGSKeywordForm, HasKeyword, GetDefaultKeyword, ForEachKeyword, keywords, numKeywords, a_keyword, BSContainer, ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ~TESFullName, ~TESModel, ~TESModelTextureSwap, ~BGSDestructibleObjectForm, ~BGSKeywordForm, BGSKeywordForm::InitializeDataComponent, BGSKeywordForm::ClearDataComponent, BGSKeywordForm::CopyComponent, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ~TESFullName, ~TESModel, ~TESModelTextureSwap, ~BGSDestructibleObjectForm, ~BGSKeywordForm, TESFullName::InitializeDataComponent, TESFullName::ClearDataComponent, BGSKeywordForm::InitializeDataComponent, BGSKeywordForm::ClearDataComponent, BGSKeywordForm::CopyComponent, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectWEAP, FORMTYPE, flags2, animationType, firstPersonModelObject, WEAPON_TYPE, kNotUsedInNormalCombat, kBoundWeapon, kHandToHandMelee, kBow, kCrossbow: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases after the first are left out
 // TESObjectLIGH, OBJ_LIGH, time, radius, TESObjectLIGH::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases after the first are left out
-// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the members are left out
+// TESWorldSpace: from skyrim_shared/world/TESWorldSpace_30e510.h, labelled there
 // TESObjectLIGH::GenDynamic, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSModelDB, DBTraits, ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::Request, a_handle, a_file, a_args: GUESS(low)
@@ -22,18 +22,21 @@
 // Actor, NiLight, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // QueuedFile: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // ModelHandle: GUESS(low); forward-declared only
+// TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "TESForm_180a90.h"
+#include "../world/TESWorldSpace_30e510.h"
 
 class Actor;
 class ModelHandle;
 class NiLight;
 class NiNode;
 class QueuedFile;
+class TESObjectCELL;
 class TESModelTextureSwap;
 struct DestructibleObjectData;
 namespace BSModelDB
@@ -119,6 +122,8 @@ class TESFullName : public BaseFormComponent
 {
 public:
     ~TESFullName() override;  // 00
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
     virtual std::uint32_t GetFullNameLength() const;  // 04
     virtual const char* GetFullName() const;  // 05
 
@@ -289,7 +294,3 @@ public:
 };
 static_assert(offsetof(TESObjectLIGH, data) == 0xE0, "TESObjectLIGH::data offset");
 
-// Partial view of a world space: the members are left out.
-class TESWorldSpace : public TESForm, public TESFullName, public TESModel
-{
-};
