@@ -5,7 +5,7 @@
 // BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
 // unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkC8, unkD0, unkF8, unk100, unk101, unk102, unk103, unk104, unk105, unk106, unk107, unk108, unk109, unk10A, unk10B, unk10C, unk10D, unk10E, unk10F, unk110, unk111, unk112, unk114, unk118, unk120, unk130, unk140, unk148, unk150, unk170, unk178, unk180, unk188, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228, unk240, unk258: GUESS(low) STANDIN; members of BSUserContent: types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
 // fileSize, rating, ratingCount, favorites, downloads: OBSERVED; the names the image gives these values in the script entry that skyrim/interface/FreeFunction_5b1cd0.cpp makes
-// BSUserContent::GetKey, BSUserContent::GetFileSize: GUESS(low)
+// BSUserContent::GetKey, BSUserContent::GetFileSize, GetRating, GetRatingCount, GetFavorites, GetUnkF8, GetUnk101, GetUnk104 to GetUnk108, GetUnk10B, GetUnk10C, GetUnk10F, GetUnk112, GetUnk180, GetUnk188: GUESS(low)
 // BSString: from bscore/BSString_10d710.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTArray::Add, BSTArray::ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); the bodies stand in BSTArray_ce0a20.h
@@ -94,6 +94,23 @@ namespace BSPlatform
         TextPairKey GetKey() const { return unkD0; }
         // The size of the download.
         std::uint64_t GetFileSize() const { return fileSize; }
+        // Each of these returns the member it is named after.
+        float GetRating() const { return rating; }
+        std::int64_t GetRatingCount() const { return ratingCount; }
+        std::int64_t GetFavorites() const { return favorites; }
+        std::uint64_t GetUnkF8() const { return unkF8; }
+        bool GetUnk101() const { return unk101; }
+        bool GetUnk104() const { return unk104; }
+        bool GetUnk105() const { return unk105; }
+        bool GetUnk106() const { return unk106; }
+        bool GetUnk107() const { return unk107; }
+        bool GetUnk108() const { return unk108; }
+        bool GetUnk10B() const { return unk10B; }
+        bool GetUnk10C() const { return unk10C; }
+        bool GetUnk10F() const { return unk10F; }
+        bool GetUnk112() const { return unk112; }
+        std::uint64_t GetUnk180() const { return unk180; }
+        std::uint64_t GetUnk188() const { return unk188; }
 
         BSString unk08;                                                 // 008
         BSString unk18;                                                 // 018
