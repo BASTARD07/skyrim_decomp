@@ -61,6 +61,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import flow_state
 import gh_reads
 import rest_fallback
 import rva_headers
@@ -322,15 +323,20 @@ def config_path(ctx):
     return ctx.private / 'config.json'
 
 
+def read_config(path):
+    # Windows can refuse an open that lands during another process's replacement.
+    return json.loads(flow_state.retry_shared(path.read_text))
+
+
 def load_config(ctx):
     try:
-        return json.loads(config_path(ctx).read_text())
+        return read_config(config_path(ctx))
     except (OSError, ValueError):
         pass
     # A worktree with a .local of its own but no config reads the main checkout's.
     for base in main_local_fallback(ctx):
         try:
-            return json.loads((base / 'contrib' / 'config.json').read_text())
+            return read_config(base / 'contrib' / 'config.json')
         except (OSError, ValueError):
             continue
     return {}
@@ -345,11 +351,14 @@ def main_local_fallback(ctx):
 
 
 def save_config(ctx, **changes):
-    cfg = load_config(ctx)
-    cfg.update(changes)
-    config_path(ctx).parent.mkdir(parents=True, exist_ok=True)
-    config_path(ctx).write_text(json.dumps(cfg, indent=2, sort_keys=True) + '\n')
-    return cfg
+    # Concurrent starts can share a config. Serialize the entire update and keep
+    # the previous complete JSON visible to readers until the replacement is ready.
+    path = config_path(ctx)
+    with flow_state.state_lock(path.parent):
+        cfg = load_config(ctx)
+        cfg.update(changes)
+        flow_state.atomic_write(path, (json.dumps(cfg, indent=2, sort_keys=True) + '\n').encode())
+        return cfg
 
 
 def sha256_file(path):
