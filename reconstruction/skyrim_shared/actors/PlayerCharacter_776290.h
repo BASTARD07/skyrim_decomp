@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; merged units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; merged units of this project; the pinned image listing; the Fallout 4 and Fallout 3 and New Vegas siblings, by the similarity check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formType, TESObjectREFR, Actor, Actor::currentProcess, Actor::weaponState, Actor::GetHeading, TESObjectREFR::IsDead, Character, PlayerCharacter, AIProcess, CrosshairPickData, CrosshairPickData::target, CrosshairPickData::targetActor, BSInputDeviceManager, BSInputDeviceManager::IsGamepadEnabled, PlayerControls, WEAPON_STATE, kSheathed, kDrawn, NiPoint2, NiPoint3, GetDistance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

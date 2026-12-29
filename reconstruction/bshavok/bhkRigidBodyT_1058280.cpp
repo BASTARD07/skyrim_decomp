@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community, sibling symbol-file and CrashLogger declarations through the included headers).
+// Source exposure: mixed (pinned image listing; community, sibling symbol-file and CrashLogger declarations through the included headers; the Fallout 4 sibling, by the similarity check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
