@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
 // Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the two setters repeat the bodies of merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
