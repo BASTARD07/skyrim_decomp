@@ -1,6 +1,11 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (the pinned image listing; community headers; the Fallout 4 sibling decompilation).
 // TESModelTextureSwap: EXE_RTTI; class name and base from the image RTTI
-// TESModel, TESModel::QueueTextures, TESModel::QueueChildData, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numTexturesSRGB, TESModel::numAddons, TESModel::numMaterials: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; pointer and byte widths follow the pinned image listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
+// TESModel::QueueChildData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESModel::QueueTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESModel::numTexturesSRGB, TESModel::numMaterials: GUESS(low)
 // TESModel::unk24: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

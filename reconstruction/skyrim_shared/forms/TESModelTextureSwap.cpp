@@ -1,8 +1,19 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from the local instruction listing of the
-// pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// Source exposure: mixed (the pinned image listing; community headers; the Fallout 4 sibling decompilation).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
+// Adapted bodies: QueuedReference::QPriority from the cited sibling
 // 0x1ecd70 TESModelTextureSwap::InitializeDataComponent
 // 0x1eb580 TESModel::QueueChildData(QueuedReference*, unsigned int) const
+// QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// QueuedReference::QPriority, QueuedReference::iKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// QueuedReference::unk000: GUESS(low)
+// BGSAddonNode: EXE_RTTI
+// BGSAddonNode::index, BGSAddonNode::sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSAddonNode::masterParticleCap, BGSAddonNode::flags, BGSAddonNode::unk00, BGSAddonNode::modelBase: GUESS(low)
+// TESDataHandler: GUESS(low)
+// TESDataHandler::GetAddonNode, TESDataHandler::singleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_position: GUESS(low)
 #include "TESModelTextureSwap.h"
 
 void TESModelTextureSwap::InitializeDataComponent()
@@ -36,13 +47,13 @@ class BGSAddonNode
 {
 public:
     std::uint8_t       unk00[0x30];  // 00
-    TESModelTextureSwap model;       // 30
+    TESModelTextureSwap modelBase;   // 30
     std::uint32_t      index;        // 68
     void*              sound;        // 70
     std::uint16_t      masterParticleCap;  // 78
     std::uint8_t       flags;        // 7A
 };
-static_assert(offsetof(BGSAddonNode, model) == 0x30, "layout");
+static_assert(offsetof(BGSAddonNode, modelBase) == 0x30, "layout");
 static_assert(offsetof(BGSAddonNode, flags) == 0x7A, "layout");
 
 class TESDataHandler
@@ -53,8 +64,8 @@ public:
     BGSAddonNode* GetAddonNode(std::uint32_t a_position);
 };
 
-// noinline: the pinned listing keeps the 0x1eb7e0 call out of line
-__declspec(noinline) void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t) const
+// noinline: the image has a separate QueueTextures body at 0x1eb7e0; QueueChildData calls it out of line
+inline __declspec(noinline) void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t) const
 {
     if (numTextures == 0 && numTexturesSRGB == 0) {
         return;
@@ -75,17 +86,7 @@ void TESModel::QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLev
     if (numAddons != 0) {
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queuedModels(
             a_parent->QPriority(), reinterpret_cast<QueuedFile*>(a_parent));
-        struct ModelArgs
-        {
-            std::uint32_t LODmult;
-            std::uint32_t texLoadLevel;
-            bool unk8;
-            bool unk9;
-            bool unkA;
-            bool postProcess;
-        };
-        ModelArgs args;
-        args.LODmult = 1;
+        BSModelDB::DBTraits::ArgsType args(1);
         args.texLoadLevel = a_loadLevel;
         args.unk8 = true;
         args.unk9 = false;
@@ -95,9 +96,9 @@ void TESModel::QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLev
         for (std::uint32_t i = 0; i < numAddons; ++i) {
             BGSAddonNode* node = TESDataHandler::singleton->GetAddonNode(addons[i]);
             if (node && !(node->flags & 2)) {
-                TESModel* const model = &node->model;
+                TESModel* const model = &node->modelBase;
                 model->QueueTextures(queuedTextures, a_loadLevel);
-                queuedModels->AddRequest(model, *reinterpret_cast<const BSModelDB::DBTraits::ArgsType*>(&args));
+                queuedModels->AddRequest(model, args);
             }
         }
     }
