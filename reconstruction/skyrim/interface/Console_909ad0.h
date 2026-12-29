@@ -12,6 +12,7 @@
 // HUDMenu::RegisterHUDComponents, HUDMenu::GetButtonFromUserEvent, HUDMenu::MyLog: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
+// Console::Function90aeb0, a_reference: GUESS(low); the class is the one of its caller, 0x90b9d0
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -35,6 +36,9 @@ extern const char g_exitName18a7274[];  // 0x18a7274
 extern const char g_getButtonFromUserEventName19769d8[];  // 0x19769d8
 extern const char g_closeMenuName196f4b0[];  // 0x196f4b0
 
+class TESObjectREFR;
+template <class T> class NiPointer;
+
 class Console : public IMenu
 {
 public:
@@ -42,6 +46,7 @@ public:
 
     static void ExecuteCommand(const FxDelegateArgs& a_params);  // callee at 0x909e00
     static void HideComplete(const FxDelegateArgs& a_params);  // callee at 0x90a610
+    void Function90aeb0(const NiPointer<TESObjectREFR>& a_reference);  // compared: 0x90aeb0
 };
 
 class LoadingMenu : public IMenu

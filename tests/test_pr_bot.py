@@ -2426,6 +2426,51 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertTrue(sub['symbols'].startswith('reports/b/unit-symbols/'))
         self.assertEqual([c[2] for c in self.seen('wine_confirm.py')], ['--unit'])
 
+    def test_every_function_the_record_step_leaves_out_has_a_reason(self):
+        self.bind_code = 1
+        _, failed = self.build((0x10, 0x30))
+        self.assertEqual(failed, {0x10, 0x30})
+        why = pr_bot.int_keys(self.state.get('record_why'))
+        self.assertEqual(why, {0x10: "its unit's symbol map could not be bound",
+                               0x30: 'no compare task of this run holds it'})
+
+    def logged(self, rvas):
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            _, failed = self.build(rvas)
+        return failed, pr_bot.int_keys(self.state.get('record_why')), log.getvalue()
+
+    def test_a_failed_bind_logs_the_lines_that_state_the_failure(self):
+        said = b'  UNBOUND function 0x10 (F): nothing\n  UNBOUND reference a: add it\n    defined in object: x\n'
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, said, b'')
+                                           if str(argv[1]).endswith('bind.py') else plain(argv, **kw))
+        _, _, log = self.logged((0x10,))
+        self.assertIn('UNBOUND function 0x10 (F): nothing | UNBOUND reference a: add it\n', log)
+
+    def test_a_static_helper_map_that_cannot_be_frozen_is_logged(self):
+        with mock.patch.object(pr_bot.static_helper_task, 'is_internal', return_value=True), \
+                mock.patch.object(pr_bot.static_helper_task, 'freeze_map', side_effect=KeyError('gone')):
+            _, _, log = self.logged((0x10,))
+        self.assertIn("unit symbol map not bound: KeyError: 'gone'", log)
+
+    def test_the_hash_row_carry_and_refusal_paths_give_a_reason_and_log_the_exit_code(self):
+        (self.tree / 'builds').mkdir()
+        (self.tree / 'builds/target.json').write_text('{"build_id": "b"}')
+        self.fns.append({'rva': '0x30', 'size': 8, 'symbol': '?H@@YAXXZ'})
+        self.set_task('symbols.json')
+        self.record_ok = {0x10: False}
+        self.state.set('carried', {'64': 'moved'})
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, b'', b'')
+                                           if 'build_carried_record' in str(argv[2]) else plain(argv, **kw))
+        failed, why, log = self.logged((0x10, 0x30, 0x40))
+        self.assertEqual(failed, {0x10, 0x30, 0x40})
+        self.assertEqual(why, {0x10: "the record step failed; its error is in the bot's log",
+                               0x30: 'the hash run has no row for it',
+                               0x40: 'its accepted record could not be moved to the new text'})
+        self.assertIn('record 0x10 refused (exit 1): ', log)
+        self.assertIn('record 0x40 not carried (exit 1): ', log)
+
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
         plain = self.fake_run

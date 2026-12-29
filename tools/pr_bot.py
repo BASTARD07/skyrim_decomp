@@ -4320,7 +4320,7 @@ class Bot:
                     if not bad or bad[1] in removed:
                         break
                     # A remote-tracking ref whose object is gone makes git refuse every fetch (#6982). It is only a
-                    # cache of the remote, so delete it and fetch again; a branch that still exists comes back.
+                    # cache of the remote, so delete it and fetch again; a branch that still exists comes back with the next full fetch.
                     removed.add(bad[1])
                     bounded_run.run([str(argv[0]), 'update-ref', '-d', bad[1].decode()], cwd=cwd or self.root,
                                     capture_output=True, timeout=timeout, env=env)
@@ -6966,6 +6966,8 @@ class Bot:
             done = self.run([sys.executable, '-c', call, self.tree, build_id, rva, out, note], cwd=self.tree,
                             check=False, timeout=self.config['compare_timeout'])
             if done.returncode or not made.is_file():
+                print(f'{stamp()} record 0x{rva:x} not carried (exit {done.returncode}): {stderr_tail(done.stderr or b"")}',
+                      file=sys.stderr, flush=True)
                 failed.add(rva)
         return out, failed
 
@@ -7831,7 +7833,9 @@ class Bot:
             # built, and only its immutable copy has to exist for the record.
             try:
                 return static_helper_task.freeze_map(self.tree, task)
-            except (ValueError, OSError, KeyError):
+            except (ValueError, OSError, KeyError) as exc:
+                print(f'{stamp()} {task.name}: unit symbol map not bound: {type(exc).__name__}: {safe_line(exc)}',
+                      file=sys.stderr, flush=True)
                 return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
@@ -7853,6 +7857,13 @@ class Bot:
         info = json.loads((task / 'task.json').read_text())
         (task / 'task.json').write_text(json.dumps(dict(info, functions=full), indent=2) + '\n')
         if bound.returncode:
+            # bind.py prints what it could not bind on stdout; stderr comes first only when the tool itself broke.
+            said = [line.strip() for line in (bound.stdout or b'').decode(errors='replace').splitlines()
+                    if 'UNBOUND' in line or 'WARNING bind hint' in line][:8]
+            if not said or b'Traceback' in (bound.stderr or b''):
+                said = tool_error_lines(bound.stderr, bound.stdout)
+            print(f'{stamp()} {task.name}: unit symbol map not bound: {" | ".join(map(safe_line, said))}',
+                  file=sys.stderr, flush=True)
             return None
         try:
             shutil.copyfile(self.tree / str(info['symbols']), task / 'unit-map.json')
@@ -8096,6 +8107,7 @@ class Bot:
         for (task, _, wanted), info in zip(tasks, self.bind_unit_maps(tasks)):
             if info is None:
                 failed |= wanted
+                why.update(dict.fromkeys(wanted, "its unit's symbol map could not be bound"))
                 continue
             for fn in info['functions']:
                 rva = int(str(fn['rva']), 0)
@@ -8139,6 +8151,7 @@ class Bot:
             rva, dest, info = job
             made = made_at(job)
             if str(rva) not in ci['rows']:
+                why[rva] = 'the hash run has no row for it'
                 return rva, False
             if made.is_file():
                 return rva, True
@@ -8157,8 +8170,8 @@ class Bot:
                     raise Stop(f'record build did not complete (first-host confirmation exit {again.returncode})')
                 built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
-                print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
-                why[rva] = refusal_reason(built_run.stderr)
+                print(f'{stamp()} record 0x{rva:x} refused (exit {built_run.returncode}): {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
+                why[rva] = refusal_reason(built_run.stderr) or "the record step failed; its error is in the bot's log"
                 return rva, False  # the validator's refusal leaves the function drafted
             return rva, True
         for job in jobs:
@@ -8185,7 +8198,10 @@ class Bot:
             _, unmade = self.carried_records(tag, carried, target, reasons)
             built |= carried - unmade
             failed |= unmade
-        failed |= set(rvas) - built - failed
+            why.update(dict.fromkeys(unmade, 'its accepted record could not be moved to the new text'))
+        missing = set(rvas) - built - failed
+        why.update(dict.fromkeys(missing, 'no compare task of this run holds it'))
+        failed |= missing
         state.set('record_why', {r: text for r, text in why.items() if text})
         return out, failed
 
