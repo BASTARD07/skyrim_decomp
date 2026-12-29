@@ -22,7 +22,7 @@ class NiMatrix3;
 class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
-struct NiPoint3;
+class NiPoint3;
 
 // The part of a scene object its owner uses to take it out of the scene.
 class NiAVObject : public NiObject

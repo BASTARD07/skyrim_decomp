@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf7f610 NiLookAtController::Update
-// Adapted bodies: NiLookAtController::Update, NiLookAtController::GetFlip, NiLookAtController::GetAxis, NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::operator-=, NiPoint3::Dot, NiPoint3::Cross, Identity, Column0, Column1, Column2.
+// Adapted bodies: NiLookAtController::Update, NiLookAtController::GetFlip, NiLookAtController::GetAxis, NiPoint3::operator- (both forms), NiPoint3::operator+, NiPoint3::operator*, NiPoint3::operator-=, NiPoint3::Dot, NiPoint3::Cross, Identity, Column0, Column1, Column2.
 // Identity, Column0, Column1, Column2: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); free functions here, members there
 // a_matrix, a_point: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nilookatcontroller.cpp:724

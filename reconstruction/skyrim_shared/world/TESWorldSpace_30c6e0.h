@@ -7,8 +7,10 @@
 // FormType, Location, LightingMaster, TESFile, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFullName, fullName, TESModel, TESClimate, TESWaterForm, BGSLocation, BGSLightingTemplate, BGSEncounterZone, BGSMusicType, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSTerrainManager, lodTreesHidden, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk31, unk33, unk34, unk35, unk36, unk37, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unkC8 is one word more than declared there
-// CellID, x, y, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and value in BSContainer::ForEachResult
+// CellID, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasEditorID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// The adapted body of InitItemImpl: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SetInitialized: SYMBOLS(tesv-2013-map); as in skyrim_shared/forms/FreeFunction_1e60b0.h
 // InitCellItem: GUESS(low); skyrim_shared unit unmapped/support/Obj3134a0 holds the callee under a placeholder name
 // Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: GUESS(low); slot placeholders
@@ -66,7 +68,7 @@ public:
     static void AddCompileIndex(FormID& a_id, TESFile* a_file);  // callee at 0x1e6d00
     static TESForm* LookupByID(FormID a_formID);                  // callee at 0x1e5860
     void SetInitialized(bool a_set);                              // callee at 0x1e60b0
-    bool HasEditorID() const;                                     // callee at 0x2f9fe0
+    std::int32_t HasEditorID() const;                                // callee at 0x2f9fe0
 
     std::uint8_t unk08[0x8];  // 08
     std::uint32_t formFlags;  // 10

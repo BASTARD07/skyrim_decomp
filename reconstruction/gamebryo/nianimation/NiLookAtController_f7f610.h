@@ -4,7 +4,8 @@
 // NiLookAtController: EXE_RTTI
 // Update: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetFlip, GetAxis, m_pkLookAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiPoint3, x, y, z, Dot, Cross: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::operator-=, NiPoint3::Dot, NiPoint3::Cross, the adapted bodies: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); both forms of operator-
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET, NiAVObject, NiNode, NiTimeController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here
 // NiTransform, rotate, translate, scale, parent, local, world, flags, target, Start, Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

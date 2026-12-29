@@ -61,11 +61,11 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* a_event, BSTE
     if (!unk83) {
         for (InputEvent* event = *a_event; event; event = event->next) {
             bool consumed = false;
-            if (event->eventType == kDeviceConnect && event->device == kGamepadDevice) {
+            if (event->eventType == INPUT_EVENT_TYPE::kDeviceConnect && event->device == kGamepadDevice) {
                 g_menuManager219e5c0->Function116b270();
                 consumed = true;
             }
-            bool forMenus = (event->eventType != kKinect || g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
+            bool forMenus = (event->eventType != INPUT_EVENT_TYPE::kKinect || g_menuManager219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->kinectMenu)) && !consumed;
             if (forMenus && !remapMode) {
                 g_menuEventHandled32583c0 = false;
                 g_menuEvent32583b8 = event;
@@ -79,10 +79,10 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* a_event, BSTE
                         case INPUT_EVENT_TYPE::kMouseMove:
                             g_menuEventHandled32583c0 = handler->ProcessMouseMove(g_menuEvent32583b8);
                             break;
-                        case kThumbstick:
+                        case INPUT_EVENT_TYPE::kThumbstick:
                             g_menuEventHandled32583c0 = handler->ProcessThumbstick(g_menuEvent32583b8);
                             break;
-                        case kKinect:
+                        case INPUT_EVENT_TYPE::kKinect:
                             g_menuEventHandled32583c0 = handler->ProcessKinect(g_menuEvent32583b8);
                             break;
                         case kEventType6:
@@ -100,7 +100,7 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* a_event, BSTE
                     static_cast<ButtonEvent*>(event)->IsDown()) {
                     const InterfaceStrings* const strings = g_interfaceStrings21a05c8;
                     SendUIMessageString::Send(strings->topMenu, kUserEventMessage, event->QUserEvent());
-                } else if (!remapMode && event->eventType == kKinect) {
+                } else if (!remapMode && event->eventType == INPUT_EVENT_TYPE::kKinect) {
                     SendUIMessage::SendKinectUserEvent(event->QUserEvent(), static_cast<KinectEvent*>(event)->heard);
                 }
                 ProcessInputEventByType(event);

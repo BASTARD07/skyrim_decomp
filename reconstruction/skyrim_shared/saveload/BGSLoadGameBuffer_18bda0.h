@@ -7,7 +7,8 @@
 // BGSLoadGameBuffer::kHalfFloatVersion, BGSLoadGameBuffer::Function4b4240, BGSLoadGameBuffer::Function637ef0, BGSLoadGameBuffer::LoadFloats, a_decalData, a_elementSize, dest, byteCount: GUESS(low)
 // BGSLoadGameBuffer::GetVersion, BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::buffer, BGSLoadGameBuffer::unk*, BGSLoadGameBuffer::bufferPosition, a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::LoadVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSLoadGameBuffer::ReadFormID, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// a_formID: GUESS(low)
 // BGSLoadGameBuffer::ReadBlock16: GUESS(low); the name in the merged BGSLoadGameBuffer_637eb0.h
 #pragma once
 

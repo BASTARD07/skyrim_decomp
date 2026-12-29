@@ -8,7 +8,7 @@
 // EmptyString17eed0: GUESS(low); as in the merged units for these addresses
 // unk10, unk29, unk2A, unk000, begin, end, a_array: GUESS(low)
 // g_userEvents32048d0, g_menuEvent32583b8, g_menuEventHandled32583c0, g_flag95fb40: GUESS(low)
-// kThumbstick, kDeviceConnect, kKinect, kEventType6, kMouseDevice, kGamepadDevice, kUserEventMessage, kMousePressMessage, kMouseReleaseMessage: GUESS(low)
+// kEventType6, kMouseDevice, kGamepadDevice, kUserEventMessage, kMousePressMessage, kMouseReleaseMessage: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f7840.cpp:60 resembles begin (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f7840.cpp:66 resembles end (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // a_menuName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -45,9 +45,6 @@ extern bool        g_menuEventHandled32583c0;  // data at 0x32583c0
 extern std::uint8_t g_flag95fb40;               // data at 0x32583c8
 
 // The kinds of input events beside those of the included header.
-constexpr INPUT_EVENT_TYPE kThumbstick = static_cast<INPUT_EVENT_TYPE>(3);
-constexpr INPUT_EVENT_TYPE kDeviceConnect = static_cast<INPUT_EVENT_TYPE>(4);
-constexpr INPUT_EVENT_TYPE kKinect = static_cast<INPUT_EVENT_TYPE>(5);
 constexpr INPUT_EVENT_TYPE kEventType6 = static_cast<INPUT_EVENT_TYPE>(6);
 
 constexpr std::uint32_t   kMouseDevice = 1;

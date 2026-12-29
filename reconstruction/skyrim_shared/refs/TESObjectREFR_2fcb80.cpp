@@ -1,13 +1,13 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Code origin: adapted
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2fcb80 TESObjectREFR::ProcessEvent
-// Adapted bodies: none
+// Adapted bodies: TESObjectREFR::ProcessEvent.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_0_o2.cpp:402
 #include "TESObjectREFR_2fcb80.h"
 
-// The empty text that stands for the payload when a sound is stopped, made on first use.
+// An empty text used as a payload, probably where a sound is stopped; made on first use.
 inline const BSFixedString& QEmptyPayload_2fcb80()
 {
     static const BSFixedString name = QEmptyString_17eed0();

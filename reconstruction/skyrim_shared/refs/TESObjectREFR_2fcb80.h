@@ -1,5 +1,5 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; merged units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below, some from the sibling.
+// Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_0_o2.cpp:402
 // TESForm, TESObjectREFR, NiAVObject, BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
@@ -8,6 +8,7 @@
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // FixedStrings, FixedStrings::GetSingleton, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectREFR::InitChildActivates, BGSAnimSoundStateManager, BGSAnimSoundStateManager::IsAnimSoundTag, BGSAnimSoundEvent, QLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The adapted body of ProcessEvent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the branches on the four sound, activation and motion tags follow it, the rest is from the listing
 // TESObjectREFR::Get3D2, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimTagEvent_2fcb80, AnimTextEvent_2fcb80, AnimTagEvent_2fcb80::tag, source, text, BGSAnimSoundEvent::payload, BGSAnimSoundEvent::handle, ObjectRefHandle::handle: GUESS(low); the event is made in three layers, as its clean-up shows
 // CreateRefHandle17e640, TaskQueueInterface::Function6684c0, Singleton219e5c8, Singleton219e5c8::Function7d88f0, QEmptyString_17eed0, QString1f5030, QEmptyPayload_2fcb80, MakeHandle_2fcb80, HoldsText: GUESS(low)

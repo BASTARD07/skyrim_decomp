@@ -4,10 +4,10 @@
 // BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_18bda0.h, labelled there
 // DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // width, height, depth, rotation, parallaxScale, shininess, angleThreshold, colorR, colorG, colorB, parallax, alphaTesting, alphaBlending, parallaxPasses: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, NiMatrix3, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiMatrix3: from the included gamebryo/nimain headers, labelled there
 // TESForm, TESObjectREFR, TESObjectCELL, BGSTextureSet, NiAVObject, NiNode, TESObjectLAND, parent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here
-// LookupByID, GetLand, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetGeometry: CRASHLOGGER_PDB(59818@2026.10.24)
+// LookupByID, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetGeometry, GetLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk08, unk10, unk18, unk8C, unkB5, unkBF: GUESS(low)
 // a_quad: GUESS(low)
 // NiRefObject, NiPointer, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, ObjectRefHandle, ObjectRefPtr: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
@@ -18,6 +18,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "gamebryo/nimain/NiMatrix3_1d6580.h"
+#include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim_shared/saveload/BGSLoadGameBuffer_18bda0.h"
 
@@ -181,19 +183,6 @@ public:
     virtual void Unk_6E();  // 6E
     virtual void Unk_6F();  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
 };
 
 // What a decal is made from.
