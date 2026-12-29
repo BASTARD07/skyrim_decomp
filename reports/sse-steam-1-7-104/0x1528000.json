@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e49db2af8468f2e0935aed2d58fc8eaeae392058a633a8003bed630f13bb49f2",
+        "object_sha256": "cfcc92d98048ae42929d32aa0da5b5822eb8064cb119d62ed01398d1288b57d2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsshader/BSLightingShaderMaterialBase_1528000.h",
           "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.cpp",
           "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.h",
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "553e8defdd718720d6f15e04016eaaa73a38ffa1",
+    "base_sha": "22ed52f15b86f49958b7824580f9218c8cb40067",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "3ea726af156755e81b44d62749a4f365b54e7f0a",
+    "head_sha": "ef825e7a467c1e4ef078f09092fc308e8a4d1ad5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52373980081,
+    "run_id": 52414268425,
     "rva": "0x1528000",
     "schema": 2,
-    "source_sha256": "624bd683be35105b9ee5f4ef018db15a762bde19b9727f48bc8949b2ced92706",
+    "source_sha256": "feac996ceb6ebf70745bff705e7308e596c3735c989acad68cf9fff2864e0aa1",
     "status": "pass",
     "symbols": [
       "?Create@BSLightingShaderMaterialSnow@@UEAAPEAVBSShaderMaterial@@XZ"
@@ -99,9 +100,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "99af92bdcea7ab8d97a880a2362ec42fdef491f9868ea11aead08681c450098e",
+          "code_section_sha256": "7747f6152231f9775e64aff866adde1ef2ca566ca7210ef0a2430244da734d9f",
           "code_sections": 2,
-          "object_sha256": "e49db2af8468f2e0935aed2d58fc8eaeae392058a633a8003bed630f13bb49f2"
+          "object_sha256": "cfcc92d98048ae42929d32aa0da5b5822eb8064cb119d62ed01398d1288b57d2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,9 +179,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.cpp",
-          "source_revision": "624bd683be35105b9ee5f4ef018db15a762bde19b9727f48bc8949b2ced92706"
+          "source_revision": "feac996ceb6ebf70745bff705e7308e596c3735c989acad68cf9fff2864e0aa1"
         },
-        "symbol_map_sha256": "5ffc2b56e6e36f1da41d6491f805e2913d54ea5853e0cb2ec04927b4b424d5b1",
+        "symbol_map_sha256": "ad14dc727c65608761eb2f5503a8e39ae9012ae9c0232a5ceccb7caaee436d06",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -191,9 +192,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.cpp",
-    "digest": "624bd683be35105b9ee5f4ef018db15a762bde19b9727f48bc8949b2ced92706",
+    "digest": "feac996ceb6ebf70745bff705e7308e596c3735c989acad68cf9fff2864e0aa1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsshader/BSLightingShaderMaterialBase_1528000.h",
       "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.cpp",
       "reconstruction/bsshader/BSLightingShaderMaterialSnow_1528000.h",
@@ -202,8 +204,8 @@
   },
   "submitter": "unwit1",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/5ffc2b56e6e36f1da41d6491f805e2913d54ea5853e0cb2ec04927b4b424d5b1.json",
-    "sha256": "5ffc2b56e6e36f1da41d6491f805e2913d54ea5853e0cb2ec04927b4b424d5b1"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ad14dc727c65608761eb2f5503a8e39ae9012ae9c0232a5ceccb7caaee436d06.json",
+    "sha256": "ad14dc727c65608761eb2f5503a8e39ae9012ae9c0232a5ceccb7caaee436d06"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
