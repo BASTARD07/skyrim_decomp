@@ -12,8 +12,7 @@
 void Functione36170(void*, StyledParagraphse36170* a_paragraphs, const StyleTokense35bf0* a_tokens)
 {
     std::uint32_t index = 0;
-    // NOTE: original looks at the count only behind a leading token, as the merged handler of the bold flag does; a list
-    // without one is taken to hold a token.
+    // The list holds at least one token: the parser of the styles leaves before it calls a handler when there is none.
     if (a_tokens->data[0].kind == kSkippedLeadingToken) {
         ++index;
         if (a_tokens->count < 2) {

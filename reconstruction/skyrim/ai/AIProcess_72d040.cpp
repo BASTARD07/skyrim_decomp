@@ -41,7 +41,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
         SetTargetForPackage(apActor);
         HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(hTarget, sptarget);
         if (sptarget) {
-            // NOTE: original uses pMiddleHigh here and for the walk below without a test, like ProcessFollowOneHour_MiddleHigh.
+            // The caller picks this procedure because the process has its middle-high data, so pMiddleHigh is set.
             pMiddleHigh->lastSeenPosition = sptarget->Location;
         }
     }
@@ -53,13 +53,13 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
         return;
     }
 
-    // NOTE: original uses the package from here on without a test, although it tests it at the top.
+    // SetTargetForPackage leaves no target behind when no package runs, so there is a package from here on.
     if (pPackage->GetPackType() == PTYPE_FOLLOW && pPackage->pPackLoc && pPackage->pPackLoc->GetLocType() < kFirstOtherLocType &&
         pPackage->IsActorAtLocation(apActor, false, kNoExtraRadius, false)) {
         if (abInterateIndex) {
             AddToProcedureIndexRunning(apActor, 1);
             if (pPackage->GetIsCreated()) {
-                if (pMiddleHigh && pMiddleHigh->RunOncePackage.pPackage) {
+                if (GetRunOncePackage()) {
                     pMiddleHigh->RunOncePackage.Clear(*apActor);
                     SetupNewPackage();
                 } else {
@@ -67,8 +67,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
                 }
                 CheckforNewPackage(apActor, false);
             } else {
-                // NOTE: original does not use the answer here. The call is no plain read: it goes to the mover of the actor and
-                // from there to the movement controller, as in ProcessFollowOneHour_MiddleHigh.
+                // NOTE: original does not use the result of this call.
                 apActor->IsPathingComplete();
             }
         }
@@ -79,7 +78,6 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
     const float fRadius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
     const NiPoint3 delta = pMiddleHigh->lastSeenPosition - sptarget->Location;
     if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath.GetFloat() * fAIMoveDistanceToRecalcFollowPath.GetFloat() || (fDistanceSq > fRadius * fRadius && apActor->IsPathingComplete())) {
-        // NOTE: original does not use the answer.
         apActor->actorState.DoSetMoveMode(static_cast<std::uint16_t>(aiMoveMode));
         TESObjectCELL* pCell = sptarget->pParentCell;
         TESWorldSpace* pWorldSpace = sptarget->GetWorldspace();

@@ -28,7 +28,7 @@
 // RequestLOS, bAmbushing, bBlocksSleepInterrupt, bUsesCover, PTYPE_FOLLOW, DETECTION_PRIORITY_3, kFlag0, kFlag9, GetInt, fValue, iValue, pName: GUESS(low)
 // unk<offset>, Slot<number>, kActorType, g_player3230778, g_fFrameTime3275608, g_pathing31df208, g_zeroVector19ba670: GUESS(low); members and slots that the compared code does not use, or whose names are chosen here
 // TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim/ai/Actor.h
-// ToActor, aiDelta: GUESS(low); names chosen here
+// ToActor, aiDelta, GetRunOncePackage: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e50090.cpp:37 resembles TESPackage::IsWaiting (found by the origin check; CC0-1.0)
 // BSPathfindingTemporary::~BSPathfindingTemporary: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorState, Actor::actorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -701,6 +701,9 @@ public:
     bool CheckforNewPackage(Actor* apActor, bool abFlag);                            // external: 0x6e8240
     void SetupNewPackage();                                                          // external: 0x6f3ef0
     void ProcessTravel(Actor* apActor, bool abFirst, bool abSecond, std::int32_t aiProcedureIndex, bool abLast);  // external: 0x6e9fd0
+
+    // The package that a process runs once before its others; a process below the middle high level has none.
+    TESPackage* GetRunOncePackage() const { return pMiddleHigh ? pMiddleHigh->RunOncePackage.pPackage : nullptr; }
 
     // Follows the target of the package while the actor is processed at the high level; the result is always false.
     bool ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex);  // compared: 0x709000
