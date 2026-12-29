@@ -100,9 +100,10 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
                 a_text += position;
                 // literal: OBSERVED; length folded
                 a_text += "<";
-                end = start;
+                position = start + 1;
+            } else {
+                position = end + 1;
             }
-            position = end + 1;
         }
         a_text += position;
         ThreadScrapBlock::Deallocate(copy);
