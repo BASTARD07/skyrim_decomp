@@ -8,7 +8,6 @@
 // CI hash: 0xb85200 ?hkRigidMotionUtilApplyForcesAndBuildAccumulators@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAVhkpMotion@@HHPEAU1@@Z
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators, BuildAccumulators_b84620 and the helpers they share after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
-// hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
 // AddByteOffset, Broadcast, Scale, Interpolate, WriteCenterOfMass, Transpose, WriteInverseRotation, WriteRotated, WriteNoRotation, WriteFixed, WriteKeyframed: GUESS(low)
 // a_base, a_offset, a_value, a_velocity, a_factor, a_out, a_from, a_to, a_share, a_accumulator, a_state, a_x, a_y, a_z, a_rotation, a_axes, a_vector, a_motion, sphere: GUESS(low)
 #include "FreeFunction_b84620.h"

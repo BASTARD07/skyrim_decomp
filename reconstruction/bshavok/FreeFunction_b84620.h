@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations; CrashLogger PDB names and more through bshavok/SolverAccumulator_c16d70.h, labelled there).
+// Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations; CrashLogger PDB names and more through bshavok/SolverAccumulator_c16d70.h and bshavok/hkbNode.h, labelled there).
 // Code origin: written from the pinned image listing with the sibling body named below beside it; the class layouts follow the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -6,16 +6,18 @@
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators, a_info, a_motions, a_numMotions, a_motionOffset, a_accumulatorsOut: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name and parameters of the function at src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
 // GetInterpolationValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name declared in include/hkSweptTransform.h:19, the body stands expanded in the function above
 // BuildAccumulators_b84620: GUESS(low); the same work without slowing the bodies down first, except for spheres and characters
-// hkpMotion, hkpBoxMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo, hkReferencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpMotion, hkpBoxMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // transform, sweptTransform, deltaAngle, objectRadius, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal, rotation, translation, startTime, endTime, deltaTime, invDeltaTime, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal, rotation, translation, startTime, endTime, deltaTime, invDeltaTime, a_impulse, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MotionType, kMotionInvalid, kMotionDynamic, kMotionSphereInertia, kMotionBoxInertia, kMotionKeyframed, kMotionFixed, kMotionThinBoxInertia, kMotionCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumerators of hkpMotion, here outside the class
 // hkHalf, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpMotion.h
 // StepReal, StoredMotionType, storage, value, Get, a_time, a_context, a_value, a_left, a_right: GUESS(low)
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
 // accumulator, alongX, alongY, alongZ, box, center, deltaTime of the two functions, from, high, i, inverse, low, motion, one, share, to, x, y, z: GUESS(low); local names
+// Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21: GUESS(low); placeholders by slot number, as in bshavok/hkpMotion.h; the entries before belong to hkReferencedObject
 // g_one183dd50: GUESS(low); a constant in the image, named by address
+// hkReferencedObject: from bshavok/hkbNode.h, labelled there
 // SolverAccumulator, SolverVector, RotationAxes, StoredAccumulatorType, GetColumn, GetLane, GetQuad, SetCenterOfMass, SetRotation, SetZero, Store, axes, centerOfMass, columnX, columnY, columnZ, context, weight, quad, kMoving, kKeyframed, kWeightless: from bshavok/SolverAccumulator_c16d70.h, labelled there
 // One vector class serves the accumulators and the motions, because vectors are copied from one to the other.
 #pragma once
@@ -25,6 +27,7 @@
 #include <intrin.h>
 
 #include "bshavok/SolverAccumulator_c16d70.h"
+#include "bshavok/hkbNode.h"
 
 extern const __m128 g_one183dd50;  // data at 0x183dd50, one in every lane
 
@@ -145,20 +148,30 @@ public:
     std::uint8_t storage;  // 00
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();  // 00
-
-    std::uint16_t memSizeAndFlags;  // 08
-    std::int16_t  referenceCount;   // 0A
-};
-static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
-
 // How a body moves.
 class hkpMotion : public hkReferencedObject
 {
 public:
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20(const __m128* a_impulse, void* a_point);
+    virtual void Slot21(const __m128* a_impulse);
+
     const SolverVector& GetCenterOfMassInWorld() const;  // callee at 0xb86b60
     std::uint32_t       GetDeactivationClass() const;    // callee at 0xb86b80
     const hkTransform&  GetTransform() const;            // callee at 0xb86ba0
