@@ -2,9 +2,23 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xd920d0 GFxEditTextCharacter::GetCursorType
+// CI hash: 0xd920d0 ?GetCursorType@GFxEditTextCharacter@@QEBA?AW4CursorType@1@XZ
 // 0xd95db0 GFxEditTextCharacter::OnFocus
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d95db0.h"
+
+// The hand over what can be clicked, the text cursor over text that can be selected, the arrow over the rest.
+GFxEditTextCharacter::CursorType GFxEditTextCharacter::GetCursorType() const
+{
+    if (IsShowingHand()) {
+        return kHand;
+    }
+    if (IsSelectable()) {
+        return kText;
+    }
+    return kArrow;
+}
 
 // A gain of focus selects the whole text, unless the mouse moved the focus, and starts the cursor; a loss clears the highlight
 // and hides the cursor. The character then reacts as every character does.

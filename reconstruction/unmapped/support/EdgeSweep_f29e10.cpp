@@ -9,6 +9,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf29e10 EdgeSweep_f29e10::TestEdgeDifference
 // CI hash: 0xf29e10 ?TestEdgeDifference@EdgeSweep_f29e10@@QEAA_NXZ
+// 0xf2a720 EdgeSweep_f29e10::TestEdge8
+// CI hash: 0xf2a720 ?TestEdge8@EdgeSweep_f29e10@@QEAA_NXZ
 #include "EdgeSweep_f29e10.h"
 
 // Works out the place, the speed and the length along the axis that is the difference of the first two, and tests that axis.
@@ -28,4 +30,23 @@ bool EdgeSweep_f29e10::TestEdgeDifference()
     const float opposite = origin - faceDelta;
     SortEdgeProjections(origin, opposite, opposite, movingValues, movingIndices);
     return TestInterval(kAxis, axisVelocity[2], fixedValues, fixedIndices, movingValues, movingIndices);
+}
+
+// Works out the place and the speed along the ninth axis and tests it.
+bool EdgeSweep_f29e10::TestEdge8()
+{
+    constexpr std::uint32_t kAxis = 0x100;
+    float movingValues[3];
+    int movingIndices[3];
+    float fixedValues[3];
+    int fixedIndices[3];
+
+    axisOrigin[6] = axisOrigin[3] - axisOrigin[0];
+    axisVelocity[6] = axisVelocity[3] - axisVelocity[0];
+    faceDepth[1] = faceDepth[0] - faceDelta;
+    SortEdgeProjections(0.0f, edgeProjection[0], edgeProjection[0], fixedValues, fixedIndices);
+    const float origin = axisOrigin[6];
+    const float opposite = origin + faceDepth[1];
+    SortEdgeProjections(origin, origin, opposite, movingValues, movingIndices);
+    return TestInterval(kAxis, axisVelocity[6], fixedValues, fixedIndices, movingValues, movingIndices);
 }
