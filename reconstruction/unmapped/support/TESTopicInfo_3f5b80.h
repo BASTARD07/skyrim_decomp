@@ -72,7 +72,7 @@ public:
     void Grow();  // declared only
 
     // Puts a value into the table for an info, in place of the one that is there. The body is in the
-    // class as it is a member of a table template in the merged units, whose bodies are in view wherever the table is used.
+    // class, as in the merged ObjectTable_3f5a10 of unmapped/support/FreeFunction_3f5a10.h.
     // noinline: the image calls the insertion at 0x3f3da0 and does not expand it here
     __declspec(noinline) bool SetAt(TESTopicInfo* const& a_info, void* const& a_value, bool*)
     {

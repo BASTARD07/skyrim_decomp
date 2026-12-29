@@ -13,7 +13,7 @@ void TESTopicInfo::Function3f5b80(void* a_value)
     if (!a_value) {
         g_objects209df10.RemoveAt(this);
     } else {
-        bool replaced;  // the insertion takes a place for this answer but does not write it
+        bool replaced;  // for the parameter that the merged Owner3f3da0 calls a_replaced; the insertion does not write it
         g_objects209df10.SetAt(this, a_value, &replaced);
     }
 }

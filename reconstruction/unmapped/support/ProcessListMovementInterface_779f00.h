@@ -16,8 +16,8 @@
 #include "bscore/BSTSmartPointer_739a40.h"
 #include "skyrim/ai/ProcessLists_7866d0.h"
 
-// Moves one actor. Declared again because the merged headers that have it bring an Actor of their own, next to which the
-// included skyrim/ai/ProcessLists_7866d0.h cannot stand.
+// Moves one actor. Declared again because the merged skyrim/ai/Actor.h, which has it with the counted base, brings an Actor
+// of its own, next to which the included skyrim/ai/ProcessLists_7866d0.h cannot stand.
 class MovementControllerNPC : public BSIntrusiveRefCounted
 {
 public:
@@ -64,7 +64,7 @@ public:
     virtual void Slot04() = 0;                                              // 04
 };
 
-// The parameters of the slots 0x1, 0x2 and 0x4 are left out.
+// The parameters and the results of the slots 0x1, 0x2 and 0x4 are left out.
 class ProcessListMovementInterface : public IMovementFormIDManager
 {
 public:

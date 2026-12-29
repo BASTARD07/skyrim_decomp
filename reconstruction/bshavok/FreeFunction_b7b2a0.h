@@ -32,7 +32,8 @@ enum class hkpPhantomType
     kCachingShape = 2
 };
 
-// Four floats in one register.
+// Four floats in one register. Declared again, as in the merged bshavok/hkpCdBody_b3fce0.h, because that header has an
+// hkAabb and an hkReferencedObject of its own, next to which the headers included here cannot stand.
 struct hkVector4
 {
     // Leaves the lanes as they are.
@@ -50,9 +51,8 @@ static_assert(sizeof(hkVector4) == 0x10, "hkVector4 size");
 
 // Three axes and a position.
 // Declared again because no merged class of this name has setMulEq.
-class hkTransform
+struct hkTransform
 {
-public:
     // Reads all of the other transform before it writes any part of this one.
     hkTransform(const hkTransform& a_other)
     {

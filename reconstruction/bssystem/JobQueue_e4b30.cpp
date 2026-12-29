@@ -7,5 +7,5 @@
 // Adapted bodies: none.
 #include "JobQueue_e4b30.h"
 
-// The second of two job queues in this part of the image; it follows the semaphore g_jobSemaphore33187e8.
+// A job queue; it follows the semaphore g_jobSemaphore33187e8.
 JobQueue_e4b30 g_jobQueue33187f0;

@@ -28,7 +28,7 @@ public:
         return zone;
     }
 
-    // The number of targets in a zone.
+    // The number of targets in a zone. guess: the entries are of the type TargetEntry; only their link is used.
     static std::uint32_t CountTargets(const ZoneEntry* a_zone)
     {
         std::uint32_t count = 0;

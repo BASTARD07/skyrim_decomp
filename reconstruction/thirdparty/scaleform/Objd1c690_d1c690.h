@@ -33,7 +33,7 @@ inline void CopyElementsd301c0<Valued1c690>(Valued1c690* a_dest, UPInt a_count, 
 struct Valuesd1c690 : Arrayd301c0<Valued1c690>
 {
     // Takes the memory for an array from the given heap; the heap may have none.
-    static void* operator new(std::size_t a_size, GMemoryHeap* a_heap) noexcept { return a_heap->Alloc(a_size, nullptr); }  // noexcept: the function tests the result for null before it builds the array
+    static void* operator new(std::size_t a_size, GMemoryHeap* a_heap) noexcept { return a_heap->Alloc(a_size, nullptr); }  // noexcept: the heap answers null when it has no memory, which only an allocation function that does not throw may return
 };
 static_assert(sizeof(Valuesd1c690) == 0x18, "Valuesd1c690 size");
 

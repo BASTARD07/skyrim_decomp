@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb7b2a0 TransformPhantom
-// CI hash: 0xb7b2a0 ?TransformPhantom@@YAXPEAVhkpPhantom@@AEBVhkTransform@@@Z
+// CI hash: 0xb7b2a0 ?TransformPhantom@@YAXPEAVhkpPhantom@@AEBUhkTransform@@@Z
 // boxPhantom, shapePhantom, box, moved: GUESS(low)
 // Adapted bodies: hkVector4::operator= is similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT), as in the merged bshavok/hkpCdBody_b3fce0.h
 #include "FreeFunction_b7b2a0.h"

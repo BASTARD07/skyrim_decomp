@@ -19,8 +19,8 @@
 
 struct EntityTransform;
 
-// Declared again because the merged bhkRigidBody.h, which has these members, keeps its vectors as four separate floats;
-// this function works on whole vectors.
+// Declared again because the merged bhkRigidBody.h keeps its vectors as four separate floats, where this function works on
+// whole vectors, and the merged hkpRigidBody_ba7ca0.h has neither activate nor the motion.
 class hkpRigidBody : public hkReferencedObject
 {
 public:
