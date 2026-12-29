@@ -1,16 +1,19 @@
 // Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations and CrashLogger PDB names through FreeFunction_b84620.h and bshavok/SolverAccumulator_c16d70.h, labelled there).
-// Code origin: both functions are adapted from the one function that the line on adapted bodies names, with the cases and statements that this version of the library has instead read from the pinned image listing.
+// Code origin: both functions are adapted from one function of the sibling, and two of their steps from two more, all named in the line on adapted bodies, with the cases and statements that this version of the library has instead read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-od-ob1-noeh-reconstruction.json
 // 0xb84620 BuildAccumulators_b84620
 // CI hash: 0xb84620 ?BuildAccumulators_b84620@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAXHHPEAU1@@Z
 // 0xb85200 hkRigidMotionUtilApplyForcesAndBuildAccumulators
 // CI hash: 0xb85200 ?hkRigidMotionUtilApplyForcesAndBuildAccumulators@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAXHHPEAU1@@Z
-// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
+// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0); Transpose after hkVector4::_setRotatedInverseDir and Rotate after hkVector4::_setMul3 of the same file
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 hkRigidMotionUtilApplyForcesAndBuildAccumulators (CC0-1.0)
-// the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AddByteOffset, Broadcast, Scale: GUESS(low)
-// a_base, a_offset, a_value, a_velocity, a_factor, sphere: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:536 hkVector4::_setRotatedInverseDir (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:526 hkVector4::_setMul3 (CC0-1.0)
+// the bodies of BuildAccumulators_b84620, hkRigidMotionUtilApplyForcesAndBuildAccumulators, Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// the forced inline of Interpolate, Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); hkVector4 declares setInterpolate4, _setRotatedInverseDir and _setMul3 so
+// AddByteOffset, Broadcast, Scale, Interpolate, Transpose, Rotate: GUESS(low)
+// a_base, a_offset, a_value, a_velocity, a_factor, a_out, a_from, a_to, a_share, a_x, a_y, a_z, a_axes, a_vector, sphere: GUESS(low)
 #include "FreeFunction_b84620.h"
 
 namespace
@@ -31,6 +34,40 @@ inline __m128 Broadcast(const float& a_value)
 inline void Scale(SolverVector& a_velocity, const __m128& a_factor)
 {
     a_velocity.quad = _mm_mul_ps(a_factor, a_velocity.quad);  // four lanes at once
+}
+
+// The point between two others: a_from at a share of zero, a_to at a share of one.
+// forced inline: the sibling declares the same step so, hkVector4::setInterpolate4
+__forceinline void Interpolate(SolverVector& a_out, const SolverVector& a_from, const SolverVector& a_to, const SolverReal& a_share)
+{
+    const __m128 toShare = _mm_shuffle_ps(a_share.quad, a_share.quad, _MM_SHUFFLE(0, 0, 0, 0));    // lane 0 in every lane
+    const __m128 fromShare = _mm_sub_ps(g_one183dd50, toShare);                                    // four lanes at once
+    a_out.quad = _mm_add_ps(_mm_mul_ps(fromShare, a_from.quad), _mm_mul_ps(toShare, a_to.quad));  // four lanes at once
+}
+
+// Turns three columns into three rows, in place. The fourth lanes of the rows are left over and mean nothing.
+// forced inline: these lines stand in hkVector4::_setRotatedInverseDir of the sibling, which is declared so
+__forceinline void Transpose(SolverVector& a_x, SolverVector& a_y, SolverVector& a_z)
+{
+    const __m128 low = _mm_unpacklo_ps(a_x.GetQuad(), a_y.GetQuad());  // lanes 0 and 1 of the first two columns in turn
+    // lane 2 of the first two columns, then lanes 2 and 3 of the third
+    const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(a_x.GetQuad(), a_y.GetQuad()), a_z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
+    a_x.quad = _mm_movelh_ps(low, a_z.GetQuad());  // lane 0 of all three columns
+    a_y.quad = _mm_shuffle_ps(_mm_movehl_ps(a_x.GetQuad(), low), a_z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns
+    a_z.quad = high;
+}
+
+// Turns a vector: the sum of the three columns, each times one component of the vector.
+// forced inline: the sibling declares the same step so, hkVector4::_setMul3
+__forceinline void Rotate(SolverVector& a_out, const RotationAxes& a_axes, const SolverVector& a_vector)
+{
+    const __m128 allX = _mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(0, 0, 0, 0));  // x in every lane
+    const __m128 alongX = _mm_mul_ps(a_axes.GetColumn(0).quad, allX);                           // four lanes at once
+    const __m128 allY = _mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(1, 1, 1, 1));  // y in every lane
+    const __m128 alongY = _mm_mul_ps(a_axes.GetColumn(1).quad, allY);                           // four lanes at once
+    const __m128 allZ = _mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(2, 2, 2, 2));  // z in every lane
+    const __m128 alongZ = _mm_mul_ps(a_axes.GetColumn(2).quad, allZ);                           // four lanes at once
+    a_out.quad = _mm_add_ps(_mm_add_ps(alongX, alongY), alongZ);                                // four lanes at once
 }
 }
 
@@ -58,12 +95,7 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             SolverVector x = columns.columnX;
             SolverVector y = columns.columnY;
             SolverVector z = columns.columnZ;
-            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // lanes 0 and 1 of columns x and y in turn
-            // lane 2 of column x and of column y, then lanes 2 and 3 of column z
-            const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
-            x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns; the upper half of the inner result is not used
-            z.quad = high;
+            Transpose(x, y, z);
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
             inverse.columnY.quad = y.quad;
@@ -74,21 +106,14 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
-            // counts by its share; the two shares add up to one.
-            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
-            // It is written out here: to, from and toShare are those parameters.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
             const StepReal passed = { (time - swept.centerOfMass0.GetLane(3)) * swept.centerOfMass1.GetLane(3) };  // the share of the way
             const SolverReal share(passed);
-            const SolverVector& to = state.GetSweptTransform().centerOfMass1;
-            const SolverVector& from = state.GetSweptTransform().centerOfMass0;
-            const SolverReal toShare(share.quad);
-            const __m128 fromShare = _mm_sub_ps(g_one183dd50, toShare.quad);  // four lanes at once
             SolverVector center;
-            center.quad = _mm_add_ps(_mm_mul_ps(fromShare, from.quad), _mm_mul_ps(toShare.quad, to.quad));  // four lanes at once
+            Interpolate(center, state.GetSweptTransform().centerOfMass0, state.GetSweptTransform().centerOfMass1, share);
             accumulator->SetCenterOfMass(center);
 
             motion->angularVelocity.Store(&accumulator->angularVelocity);
@@ -111,21 +136,14 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             SolverAccumulator* accumulator = a_accumulatorsOut;
             motion->inertiaAndMassInv.Store(&accumulator->weight);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
-            // counts by its share; the two shares add up to one.
-            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
-            // It is written out here: to, from and toShare are those parameters.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
             const StepReal passed = { (time - swept.centerOfMass0.GetLane(3)) * swept.centerOfMass1.GetLane(3) };  // the share of the way
             const SolverReal share(passed);
-            const SolverVector& to = state.GetSweptTransform().centerOfMass1;
-            const SolverVector& from = state.GetSweptTransform().centerOfMass0;
-            const SolverReal toShare(share.quad);
-            const __m128 fromShare = _mm_sub_ps(g_one183dd50, toShare.quad);  // four lanes at once
             SolverVector center;
-            center.quad = _mm_add_ps(_mm_mul_ps(fromShare, from.quad), _mm_mul_ps(toShare.quad, to.quad));  // four lanes at once
+            Interpolate(center, state.GetSweptTransform().centerOfMass0, state.GetSweptTransform().centerOfMass1, share);
             accumulator->SetCenterOfMass(center);
 
             motion->angularVelocity.Store(&accumulator->angularVelocity);
@@ -206,12 +224,7 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             SolverVector x = columns.columnX;
             SolverVector y = columns.columnY;
             SolverVector z = columns.columnZ;
-            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // lanes 0 and 1 of columns x and y in turn
-            // lane 2 of column x and of column y, then lanes 2 and 3 of column z
-            const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
-            x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns; the upper half of the inner result is not used
-            z.quad = high;
+            Transpose(x, y, z);
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
             inverse.columnY.quad = y.quad;
@@ -222,33 +235,18 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
-            // counts by its share; the two shares add up to one.
-            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
-            // It is written out here: to, from and toShare are those parameters.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
             const StepReal passed = { (time - swept.centerOfMass0.GetLane(3)) * swept.centerOfMass1.GetLane(3) };  // the share of the way
             const SolverReal share(passed);
-            const SolverVector& to = state.GetSweptTransform().centerOfMass1;
-            const SolverVector& from = state.GetSweptTransform().centerOfMass0;
-            const SolverReal toShare(share.quad);
-            const __m128 fromShare = _mm_sub_ps(g_one183dd50, toShare.quad);  // four lanes at once
             SolverVector center;
-            center.quad = _mm_add_ps(_mm_mul_ps(fromShare, from.quad), _mm_mul_ps(toShare.quad, to.quad));  // four lanes at once
+            Interpolate(center, state.GetSweptTransform().centerOfMass0, state.GetSweptTransform().centerOfMass1, share);
             accumulator->SetCenterOfMass(center);
 
-            // The angular velocity in the axes of the body: the sum of the three columns, each times one component.
-            const SolverVector& velocity = motion->angularVelocity;
-            const RotationAxes& turn = accumulator->GetRotation();
-            const __m128 allX = _mm_shuffle_ps(velocity.quad, velocity.quad, _MM_SHUFFLE(0, 0, 0, 0));  // x in every lane
-            const __m128 alongX = _mm_mul_ps(turn.GetColumn(0).quad, allX);                             // four lanes at once
-            const __m128 allY = _mm_shuffle_ps(velocity.quad, velocity.quad, _MM_SHUFFLE(1, 1, 1, 1));  // y in every lane
-            const __m128 alongY = _mm_mul_ps(turn.GetColumn(1).quad, allY);                             // four lanes at once
-            const __m128 allZ = _mm_shuffle_ps(velocity.quad, velocity.quad, _MM_SHUFFLE(2, 2, 2, 2));  // z in every lane
-            const __m128 alongZ = _mm_mul_ps(turn.GetColumn(2).quad, allZ);                             // four lanes at once
-            accumulator->angularVelocity.quad = _mm_add_ps(_mm_add_ps(alongX, alongY), alongZ);         // four lanes at once
+            // The angular velocity in the axes of the body.
+            Rotate(accumulator->angularVelocity, accumulator->GetRotation(), motion->angularVelocity);
 
             accumulator->deactivationClass = motion->GetDeactivationClass();
             accumulator->gravityFactor = motion->gravityFactor;
@@ -271,21 +269,14 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             SolverAccumulator* accumulator = a_accumulatorsOut;
             motion->inertiaAndMassInv.Store(&accumulator->weight);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
-            // counts by its share; the two shares add up to one.
-            // guess: in the original this is a step of the vector class that takes the two places and the share as parameters.
-            // It is written out here: to, from and toShare are those parameters.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
             const StepReal passed = { (time - swept.centerOfMass0.GetLane(3)) * swept.centerOfMass1.GetLane(3) };  // the share of the way
             const SolverReal share(passed);
-            const SolverVector& to = state.GetSweptTransform().centerOfMass1;
-            const SolverVector& from = state.GetSweptTransform().centerOfMass0;
-            const SolverReal toShare(share.quad);
-            const __m128 fromShare = _mm_sub_ps(g_one183dd50, toShare.quad);  // four lanes at once
             SolverVector center;
-            center.quad = _mm_add_ps(_mm_mul_ps(fromShare, from.quad), _mm_mul_ps(toShare.quad, to.quad));  // four lanes at once
+            Interpolate(center, state.GetSweptTransform().centerOfMass0, state.GetSweptTransform().centerOfMass1, share);
             accumulator->SetCenterOfMass(center);
 
             motion->angularVelocity.Store(&accumulator->angularVelocity);

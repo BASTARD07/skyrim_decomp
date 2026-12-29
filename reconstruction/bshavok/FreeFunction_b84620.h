@@ -1,11 +1,13 @@
 // Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations; CrashLogger PDB names and more through bshavok/SolverAccumulator_c16d70.h and bshavok/hkbNode.h, labelled there).
-// Code origin: both functions are adapted from the one function that the line on adapted bodies names, with the cases and statements that this version of the library has instead read from the pinned image listing; the class layouts follow the community declarations.
+// Code origin: both functions are adapted from one function of the sibling, and two of their steps from two more, all named in the line on adapted bodies, with the cases and statements that this version of the library has instead read from the pinned image listing; the class layouts follow the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
+// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0); Transpose after hkVector4::_setRotatedInverseDir and Rotate after hkVector4::_setMul3 of the same file
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 hkRigidMotionUtilApplyForcesAndBuildAccumulators (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:536 hkVector4::_setRotatedInverseDir (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:526 hkVector4::_setMul3 (CC0-1.0)
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators, a_info, a_motions, a_numMotions, a_motionOffset, a_accumulatorsOut: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name and parameters of the function at src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
 // the meaning of the fourth lanes of centerOfMass0 and centerOfMass1: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); getBaseTime and getInvDeltaTime of include/hkSweptTransform.h
-// the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// the bodies of BuildAccumulators_b84620, hkRigidMotionUtilApplyForcesAndBuildAccumulators, Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BuildAccumulators_b84620: GUESS(low); the same work, but only sphere and character motions are slowed down, and only in the accumulator
 // hkpMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,7 +18,7 @@
 // hkHalf, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpMotion.h
 // StepReal, StoredMotionType, storage, value, Get, a_context, a_value, a_left, a_right: GUESS(low)
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
-// accumulator, allX, allY, allZ, alongX, alongY, alongZ, box, center, columns, deltaTime of the two functions, from, fromShare, high, i, inverse, low, motion, one, passed, share, state, swept, time, to, toShare, turn, velocity, x, y, z: GUESS(low); local names
+// accumulator, allX, allY, allZ, alongX, alongY, alongZ, box, center, columns, deltaTime of the two functions, fromShare, high, i, inverse, low, motion, one, passed, share, state, swept, time, toShare, x, y, z: GUESS(low); local names
 // Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21: GUESS(low); placeholders by slot number, as in bshavok/hkpMotion.h; the entries before belong to hkReferencedObject
 // g_one183dd50: GUESS(low); a constant in the image, named by address
 // hkReferencedObject: from bshavok/hkbNode.h, labelled there
