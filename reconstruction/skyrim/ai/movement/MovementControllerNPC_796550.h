@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -19,7 +19,8 @@
 // MovementControllerNPC::LoadGame, MovementControllerNPC::ForceCurrentMovementType, MovementControllerNPC::DoSetAnimationDriven, MovementControllerNPC::DoSetAnimationDrivenAllowPlannerRotation, MovementControllerNPC::DoSetAnimationDrivenAllowControlsRotation, MovementControllerNPC::DoSetMotionDrivenControls, MovementControllerNPC::DoSetMotionDrivenControlsWithTweener, MovementControllerNPC::DoSetStaticPathing, MovementControllerNPC::WarpToMessagesA, MovementControllerNPC::spIdleMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementControllerNPC::movementMessages: CRASHLOGGER_PDB(59818@2026.10.24)
 // kAnimationDriven, kMotionDrivenControls, MovementType::kUnk02, kAnimationDrivenAllowPlannerRotation, kAnimationDrivenAllowControlsRotation, kUnk06, kStaticPathing, kUnk0D: GUESS(low); named after the method that starts each kind
-// OptWarpArray, MovementMessageArray, MovementControllerNPC::SwitchHandler, Array6bd610, Array6bd610::Clear, Array6bd610::size, MovementControllerNPC::Function7984d0, MovementControllerNPC::Function798710, MovementControllerNPC::Function798820, MovementControllerNPC::Function798850, a_buffer, a_free, Unk_0A to Unk_12, Unk_14: GUESS(low)
+// OptWarpArray, MovementMessageArray, MovementControllerNPC::SwitchHandler, Array6bd610, Array6bd610::Clear, Array6bd610::size, MovementControllerNPC::Function7984d0, MovementControllerNPC::Function798710, MovementControllerNPC::Function798820, MovementControllerNPC::Function798850, a_buffer, a_free: GUESS(low)
+// MovementControllerNPC::Unk_0A to MovementControllerNPC::Unk_12, MovementControllerNPC::Unk_14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

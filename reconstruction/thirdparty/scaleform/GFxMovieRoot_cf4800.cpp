@@ -25,7 +25,6 @@ void GFxMovieRoot::CreateObject(GFxValue* a_result, const char* a_className, con
     CollectedPtr<GASObject> object;
     if (a_className) {
         // The arguments go on the stack in reverse order.
-        // NOTE: original tests the count here as well as in the loop.
         if (a_argCount) {
             for (std::int32_t i = static_cast<std::int32_t>(a_argCount) - 1; i > -1; --i) {
                 GASValue value;
@@ -36,7 +35,7 @@ void GFxMovieRoot::CreateObject(GFxValue* a_result, const char* a_className, con
 
         if (strchr(a_className, '.')) {
             CollectedPtr<GASObject> package;
-            package.Share(env->stringContext.globalContext->GetGlobalObject());
+            package.Share(env->stringContext.globalContext->globalObject);
             const char* next = a_className;
             while (next) {
                 next = strchr(a_className, '.');
@@ -53,15 +52,17 @@ void GFxMovieRoot::CreateObject(GFxValue* a_result, const char* a_className, con
                     const ASConstString     memberName(env->stringContext.CreateString(name));
                     if (!package->GetMember(&env->stringContext, memberName, &member)) {
                         a_result->SetUndefined();
+                        // BUG: the arguments stay on the stack.
                         return;
                     }
+                    // BUG: a member that is no object leaves no package to look the next part up in.
                     inner.Share(member.ToObject_d0e3b0(nullptr));
                     package.Assign(inner);
                 }
             }
             object.Adopt(env->NewObject_d2c5e0(package.get(), env->stringContext.CreateString(a_className), a_argCount));
         } else {
-            object.Adopt(env->NewObject_d2c5e0(env->stringContext.globalContext->GetGlobalObject().get(), env->stringContext.CreateString(a_className), a_argCount));
+            object.Adopt(env->NewObject_d2c5e0(env->stringContext.globalContext->globalObject.get(), env->stringContext.CreateString(a_className), a_argCount));
         }
 
         if (object.get()) {
@@ -72,7 +73,7 @@ void GFxMovieRoot::CreateObject(GFxValue* a_result, const char* a_className, con
         env->stack.PopItems(a_argCount);
     } else {
         GASGlobalContext* const context = env->stringContext.globalContext;
-        object.Adopt(env->NewObject_d2c5e0(context->GetGlobalObject().get(), context->GetBuiltin(GASGlobalContext::kObjectName)));
+        object.Adopt(env->NewObject_d2c5e0(context->globalObject.get(), context->GetBuiltin(GASGlobalContext::kObjectName)));
         ASValueToGFxValue(env, GASValue(object.get()), a_result);
     }
 }

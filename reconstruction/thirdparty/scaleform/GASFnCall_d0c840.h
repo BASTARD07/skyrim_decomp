@@ -11,7 +11,7 @@
 // Adapted bodies, all MIT and treated as adapted: GString::~GString and GString::DataDesc::Release, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:84 and src/RE/G/GString.cpp:24; CollectedPtr::~CollectedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142240000_f_f4.cpp:149 resembles GString::DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// GASEnvironment::stack, GASGlobalContext::GetGlobalObject, GASStringManager::CreateNode_d09c80, CollectedPtr::Assign, CollectedPtr::Adopt, unk050, unk18: GUESS(low); the stack type is from PagedStackcf69d0.h, labelled there
+// GASEnvironment::stack, GASStringManager::CreateNode_d09c80, CollectedPtr::Assign, CollectedPtr::Adopt, unk050, unk18: GUESS(low); the stack type is from PagedStackcf69d0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -30,8 +30,6 @@ class GASObject;
 class GASObjectInterface;
 class GASValue;
 class BoundFunction;
-template <class T>
-class CollectedPtr;
 
 // The memory heap interface; only the two members that the script functions reach are named.
 class GMemoryHeap
@@ -182,6 +180,68 @@ public:
     ASConstString CreateString(const char* a_text) { return ASConstString(CreateNode_d09c80(a_text)); }
 };
 
+// Holds one reference to a script object.
+template <class T>
+class CollectedPtr
+{
+public:
+    // Takes over the reference that a new object starts with.
+    explicit CollectedPtr(T* a_object) : object(a_object) {}
+    CollectedPtr() : object(nullptr) {}
+    CollectedPtr(const CollectedPtr&) = delete;
+    CollectedPtr& operator=(const CollectedPtr&) = delete;
+    ~CollectedPtr()
+    {
+        if (object) {
+            object->Release();
+        }
+    }
+
+    // Shares an object with its other owners.
+    void Share(T* a_object)
+    {
+        if (a_object) {
+            a_object->AddRef();
+        }
+        object = a_object;
+    }
+    void Share(const CollectedPtr& a_source)
+    {
+        if (a_source.object) {
+            a_source.object->AddRef();
+        }
+        object = a_source.object;
+    }
+
+    // Holds another object in place of the one before.
+    void Assign(const CollectedPtr& a_source)
+    {
+        if (a_source.object) {
+            a_source.object->AddRef();
+        }
+        if (object) {
+            object->Release();
+        }
+        object = a_source.object;
+    }
+
+    // Takes over the reference that a new object starts with.
+    void Adopt(T* a_object)
+    {
+        if (object) {
+            object->Release();
+        }
+        object = a_object;
+    }
+
+    T* operator->() const { return object; }
+    T* get() const { return object; }
+    operator T*() const { return object; }
+
+private:
+    T* object;  // 00
+};
+
 // The state that all script code of one movie shares.
 class GASGlobalContext
 {
@@ -203,9 +263,6 @@ public:
     // The list holds plain nodes; a string object is one node pointer, so an entry can be read as a string.
     const ASConstString& GetBuiltin(BuiltinIndex a_index) const { return reinterpret_cast<const ASConstString&>(builtins[a_index]); }
 
-    // A holder is one object pointer, so the member can be read as a holder.
-    const CollectedPtr<GASObject>& GetGlobalObject() const { return reinterpret_cast<const CollectedPtr<GASObject>&>(globalObject); }
-
     static constexpr std::uint8_t kExtensionsOn = 1;
 
     // The prototype object that new script objects of one type get.
@@ -217,7 +274,7 @@ public:
     std::uint64_t unk500[4];                 // 500
     GMemoryHeap* heap;                       // 520
     std::uint64_t unk528[5];                 // 528
-    GASObject* globalObject;                 // 550
+    CollectedPtr<GASObject> globalObject;                 // 550
     std::uint8_t extensions;                 // 558
 };
 static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "GASGlobalContext::stringManager offset");
@@ -518,67 +575,6 @@ public:
     std::uint64_t unk38[6];  // 38
 };
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
-
-// Holds one reference to a script object.
-template <class T>
-class CollectedPtr
-{
-public:
-    // Takes over the reference that a new object starts with.
-    explicit CollectedPtr(T* a_object) : object(a_object) {}
-    CollectedPtr() : object(nullptr) {}
-    CollectedPtr(const CollectedPtr&) = delete;
-    CollectedPtr& operator=(const CollectedPtr&) = delete;
-    ~CollectedPtr()
-    {
-        if (object) {
-            object->Release();
-        }
-    }
-
-    // Shares an object with its other owners.
-    void Share(T* a_object)
-    {
-        if (a_object) {
-            a_object->AddRef();
-        }
-        object = a_object;
-    }
-    void Share(const CollectedPtr& a_source)
-    {
-        if (a_source.object) {
-            a_source.object->AddRef();
-        }
-        object = a_source.object;
-    }
-
-    // Holds another object in place of the one before.
-    void Assign(const CollectedPtr& a_source)
-    {
-        if (a_source.object) {
-            a_source.object->AddRef();
-        }
-        if (object) {
-            object->Release();
-        }
-        object = a_source.object;
-    }
-
-    // Takes over the reference that a new object starts with.
-    void Adopt(T* a_object)
-    {
-        if (object) {
-            object->Release();
-        }
-        object = a_object;
-    }
-
-    T* operator->() const { return object; }
-    T* get() const { return object; }
-
-private:
-    T* object;  // 00
-};
 
 // A script function and the object with the variables of the function around it.
 class BoundFunction
