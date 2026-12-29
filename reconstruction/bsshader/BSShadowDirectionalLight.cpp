@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSShadowDirectionalLight, UpdateCamera, GetPassExtraParam, GetIsFrustumOrDirectionalLight, GetIsDirectionalLight, GetNeedsClipPlanes: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: reconstruction from the pinned image, using the sibling's cascade structure and the local BSShadowDirectionalLight.cpp for the sun blend.
+// Code origin: reconstruction from the pinned image, combining the existing BSShadowDirectionalLight functions with the sibling's cascade structure.
 // Adapted bodies: UpdateCamera follows BSShadowDirectionalLight::UpdateCamerasI in the sibling file below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1428cacc0.cpp:748
 // UpdateCamerasI: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -264,8 +264,8 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
                 farthest = j;
                 maximum[2] = projected[j].z;
             }
-            // BUG: original repeats all six cascade bounds comparisons with inclusive operators right after
-            // the strict bounds pass above (preserved per R36 rather than silently fixed).
+            // NOTE: original repeats the six cascade bounds updates with inclusive comparisons right after
+            // the strict pass above (recorded in docs/cookbook-notes/157f080-bsshadowdirectionallight-updatecamera.md; preserved per R36).
             if (minimum[0] >= x) {
                 minimum[0] = x;
             }

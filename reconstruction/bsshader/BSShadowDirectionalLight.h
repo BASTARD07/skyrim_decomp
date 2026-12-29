@@ -63,7 +63,8 @@
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag, GetObjectByName, SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // normal, constant, activePlanes, basePlaneStates, cullingPlanes, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, Dot, Unitize, UnitCross, Length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_maxShadowDistance, g_unitY, g_zeroPoint, g_shadowMapResolution, g_shadowSceneNode: GUESS(medium); inferred from the projection and lighting calculations
-// ShadowSetting, BSTArray, Point2, CullingProcess, GenerateConvexHull2D: STANDIN GUESS(medium); partial views for settings, array access and culling
+// Setting, ShadowSceneNode, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, Point2, CullingProcess, GenerateConvexHull2D, Floor, Ceil: STANDIN GUESS(medium); partial views and math wrappers
+// BSLight, BSShadowLight: STANDIN EXE_RTTI
 // HasFlag, SetPlane, QBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetCol, GetViewFrustum, GetWorldTransform: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -74,7 +75,7 @@
 // MemoryManager, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // customCullPlanes, clipPlanes, activeShadowSceneNode, renderMode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SetUpOnce, g_memoryManager, g_memoryManagerState, g_tlsMemoryContext, doCustomCullPlanes: GUESS(low)
-// bDisableShadowJumps, fSunShadowUpdateTime, fSunStaticTimeUpdateScale, fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort, g_realDeltaTime, g_sunDirectionCosThreshold: GUESS(medium); game INI settings and timing globals read by UpdateCamera and InterpolateSunDirection
+// bDisableShadowJumps, fSunShadowUpdateTime, fSunStaticTimeUpdateScale, fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort, g_realDeltaTime, g_sunDirectionCosThreshold: GUESS(medium); game INI settings and timing globals read by UpdateCamera and UpdateSunDirectionBlend
 // IMemoryHeap, GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetLight, GetColumn, GetEntry, GetWorldLocation, GetWorldTranslate, SetRotate, SetTranslate, SetPort, AllocateArray, GetCustomCullPlanes, GetSize, QSize: GUESS(medium); inline accessors matching the surrounding field layouts
 #pragma once
@@ -502,7 +503,7 @@ public:
     virtual bool GetNeedsClipPlanes();
 
     bool UpdateCamera(const NiCamera* a_camera);
-    void UpdateSunDirectionBlend(NiPoint3* a_direction, std::int32_t a_previousCameraMoved);
+    void UpdateSunDirectionBlend(NiPoint3* a_direction, std::int32_t a_previousMode);
     void BuildCascadeCameraCullingPlanes(NiFrustumPlanes& planes, const NiPoint3* corners, const std::uint32_t* hull, std::uint32_t hullN,
                                          const NiPoint3& dir, const NiPoint3& pos, std::uint32_t farthest);
 
@@ -517,28 +518,32 @@ public:
 };
 static_assert(sizeof(BSShadowDirectionalLight) == 0x5B8, "Directional light size");
 
-// Value-slot stand-in bound directly at each setting global's data address (offset +0x08 of Setting).
+// Named engine setting (vftable at 0x00, typed value at 0x08, name at 0x10).
 template <class T>
-class ShadowSetting
+class Setting
 {
 public:
     T Get() const { return value; }
     operator T() const { return Get(); }
-    T value;
+
+    void*       vftable;  // 00
+    T           value;    // 08
+    const char* name;     // 10
 };
+static_assert(sizeof(Setting<float>) == 0x18, "Setting size");
 extern float g_maxShadowDistance;
-extern ShadowSetting<bool> bDisableShadowJumps;
+extern Setting<bool> bDisableShadowJumps;
 extern float g_sunDirectionCosThreshold;
-extern ShadowSetting<float> fSunShadowUpdateTime;
-extern ShadowSetting<float> fSunStaticTimeUpdateScale;
+extern Setting<float> fSunShadowUpdateTime;
+extern Setting<float> fSunStaticTimeUpdateScale;
 extern float g_realDeltaTime;
 extern const NiPoint3 g_unitY;
 extern const NiPoint3 g_zeroPoint;
 extern std::uint32_t g_shadowMapResolution;
-extern ShadowSetting<float> fShadowDistance;
-extern ShadowSetting<float> fFirstSliceDistance;
-extern ShadowSetting<float> fSplitOverlap;
-extern ShadowSetting<bool> bDirShadowMapFullViewPort;
+extern Setting<float> fShadowDistance;
+extern Setting<float> fFirstSliceDistance;
+extern Setting<float> fSplitOverlap;
+extern Setting<bool> bDirShadowMapFullViewPort;
 extern ShadowSceneNode* g_shadowSceneNode;
 
 inline NiPoint3 operator*(float f, const NiPoint3& a) { return NiPoint3(f * a.x, f * a.y, f * a.z); }
