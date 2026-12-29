@@ -7,7 +7,8 @@
 // CFilter, CFilter::filter: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb); both allocator labels follow gamebryo/nimain/WeaponObject_107fa10.h
-// FindCollisionObjectRecursive: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the project NiAVObject.h returns a generic collision object, here assumed to be the subtype Init takes
+// NiCollisionObject, bhkCollisionObject: STANDIN EXE_RTTI; only the base relationship used by the cast, from bshavok/NiAVObject_1051e40.h at d18f989573
+// FindCollisionObjectRecursive: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the signature follows the static method in gamebryo/nimain/NiAVObject.h
 // Function107fc30, a_filter, a_object, a_parent, a_collision, a_flag, a_size, context, collision, result: GUESS(low)
 #pragma once
 
@@ -15,16 +16,22 @@
 #include "bshavok/bhkAttachmentCollisionObject_107f810.h"
 #include "generated/crashlogger_pdb/types/CFilter.h"
 
-class bhkCollisionObject;
+class NiCollisionObject : public NiObject
+{};
+
+class bhkCollisionObject : public NiCollisionObject
+{};
 
 class WeaponObject : public bhkBlendCollisionObject
 {
 public:
+    // Allocate the object from the engine heap.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
+    // Connect the new object to its scene objects and collision filter.
     WeaponObject(CFilter a_filter, NiAVObject* a_object, NiAVObject* a_parent, bhkCollisionObject* a_collision, bool a_flag)
     {
         Init(a_filter, a_object, a_parent, a_collision, a_flag);
@@ -36,5 +43,5 @@ private:
 };
 static_assert(sizeof(WeaponObject) == 0x48, "weapon collision object size");
 
-bhkCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);  // 0x1052030
+NiCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);  // 0x1052030
 WeaponObject* Function107fc30(CFilter a_filter, NiAVObject* a_object, NiAVObject* a_parent, bool a_flag);

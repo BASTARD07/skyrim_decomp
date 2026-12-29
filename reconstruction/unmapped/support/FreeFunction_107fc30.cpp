@@ -13,7 +13,8 @@ WeaponObject* Function107fc30(CFilter a_filter, NiAVObject* a_object, NiAVObject
     WeaponObject* result = nullptr;
     if (a_parent) {
         if (auto* collision = FindCollisionObjectRecursive(a_parent)) {
-            result = new WeaponObject(a_filter, a_object, a_parent, collision, a_flag);
+            // This factory assumes the parent's first collision object is a physics collision object.
+            result = new WeaponObject(a_filter, a_object, a_parent, static_cast<bhkCollisionObject*>(collision), a_flag);
         }
     }
     return result;
