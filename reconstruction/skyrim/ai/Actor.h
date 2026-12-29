@@ -128,6 +128,11 @@
 // CombatController::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
 // Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// Actor::IsTalking: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header that names the callee
+// Actor::Function687f30, Actor::Function674970: GUESS(low); named by address, purpose unknown
+// Actor::CanSpeak, Actor::kCanSpeak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function is named after the bit
+// ExtraDataList::GetTeleportName: from skyrim_shared/extradata/ExtraDataList_164ee0.cpp, labelled there
+// DoorTeleportData::GetName191910: GUESS(low); the merged FreeFunction_191910.h declares it as a free function on the handle
 // Actor::unk0D0, Actor::unk0EC, Actor::unk108, Actor::unk168, Actor::Unk0A2 to Actor::Unk0F8: GUESS(low); purpose unknown
 // Actor::Function687400, Actor::Function687590, Actor::Function7dd0f0, Actor::Function67eba0, Actor::Function691aa0, Actor::Function694720, Actor::Function6a51b0, Actor::Function69fea0, Actor::Function6790a0, Actor::Function687080, Actor::Function86b3d0, Actor::Function6c8d50, Actor::Function6746d0, Actor::Function6990f0, Actor::Function6af630, Actor::Function6a0ee0, Actor::Function690df0, Actor::Function6af250, Actor::Function6a15c0: GUESS(low); named by address or slot, purpose unknown
 // Actor::CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names a free function
@@ -163,6 +168,7 @@
 class ActorMover;
 class RefrInteraction;
 class NiAVObject;
+class BSFixedString;
 class TESFaction;
 class TESObjectCELL;
 class BGSDialogueBranch;
@@ -553,6 +559,7 @@ class ExtraDataList
 {
 public:
     TESPackage* GetPackage() const;     // callee at 0x164cc0
+    const BSFixedString& GetTeleportName() const;  // callee at 0x164ee0
     void        Function162d80(const ActorHandle& a_actor);  // callee at 0x162d80
     BSSimpleList<Crime*>* GetPlayerCrimeList() const;  // callee at 0x164df0
     ExtraFollower* GetFollowerExtra();  // callee at 0x162d00
@@ -599,6 +606,7 @@ class DoorTeleportData
 {
 public:
     const NiPoint3& Function191880() const;  // callee at 0x191880, the place of arrival
+    const BSFixedString& GetName191910() const;  // callee at 0x191910, the name of the place of arrival
 
     ObjectRefHandle linkedDoor;  // 00
 };
@@ -848,6 +856,7 @@ public:
     }
 
     void            EndAlarm(bool a_force);                    // callee at 0x6eb4f0
+    bool            IsGreetingPlayer() const;                  // callee at 0x6f5250
 
     bool            CheckCombatDelayTimer() const;             // callee at 0x6e98c0
     void            Function727c70(ActorHandle a_actor);       // callee at 0x727c70
@@ -855,7 +864,6 @@ public:
     void            SetCrimeReaction(Crime* a_crime);            // callee at 0x701320
     void            SetSkippedLastUpdate(bool a_skipped);      // callee at 0x7025e0
 
-    bool            IsGreetingPlayer() const;                  // callee at 0x6f5250
     void            SetGreetingPlayer(bool a_set);             // callee at 0x6f5270
 
     // Lets the actor say a line of the given kind to the target; callee at 0x6f45c0.
@@ -1193,6 +1201,9 @@ public:
     std::int32_t                  GetCurrentProcessType() const;                          // callee at 0x675520
     TESPackage*                   Function6a15c0();                                       // callee at 0x6a15c0
     bool                          IsAlarmed() const;                                      // callee at 0x681d60
+    bool                          IsTalking() const;                                      // callee at 0x6754b0
+    bool                          Function687f30() const;                                 // callee at 0x687f30
+    bool                          Function674970(std::uint32_t a_flag);                   // callee at 0x674970
 
     void SetInTempChangeList(bool a_set)
     {
@@ -1212,12 +1223,14 @@ public:
     bool IsSittingOrSleeping() const { return (actorState1 & kSitSleepMask) != 0; }
     ActorHandle GetCurrentCombatTarget() const { return currentCombatTarget; }
     bool IsGuard() const { return (boolBits & kGuard) != 0; }
+    bool CanSpeak() const { return (boolFlags & kCanSpeak) != 0; }
 
     static constexpr std::uint32_t kInWrongProcessLevel = 1 << 14;
     static constexpr std::uint32_t kProcessMe = 1 << 1;
     static constexpr std::uint32_t kInTempChangeList = 1 << 9;
     static constexpr std::uint32_t kPlayerTeammate = 1 << 26;
     static constexpr std::uint32_t kGuard = 1 << 30;
+    static constexpr std::uint32_t kCanSpeak = 1 << 13;
 
     static constexpr std::uint32_t kUnk1 = 1 << 1;
     static constexpr std::uint32_t kUnk20 = 1 << 20;
