@@ -8,13 +8,17 @@
 // Adapted bodies: bhkWorldObject::GetCollisionFilterInfo
 // hkpCollidable, collisionFilterInfo, hkpWorldObject, GetCollidable, collidable, bhkWorldObject, bhkNiCollisionObject, Flag, kReset, kSyncOnUpdate, body, RagDollBone, boneID, bonePos, boneRot, RagDollData, boneCount, bones, bip01Rot, flags, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCollisionFilterInfo, object, UpdateNodeFromRagDollData, collision, SetMotionType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CollisionFilterInfo24bdd0, layer, unk07, bodyPart, unk0D, a_motion, unk1A, unk1C, UpdateBones, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// CollisionFilterInfo24bdd0, layer, unk07, bodyPart, unk0D, a_motion, unk1A, unk1C, UpdateBones, RagDollData::Load, a_file, a_size, a_node, a_boneIndex, a_create, GetBhkCollisionObject, unk00, Unk_2A, Unk_2B, Unk_2C, Unk_2D, a_arg2, a_arg3, Unk_2F, Unk_30, filter: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiAVObject.h"
+
+class TESFile;
 
 // The filter of a collidable: its layer, the part of the body it is, and more.
 struct CollisionFilterInfo24bdd0
@@ -91,6 +95,15 @@ static_assert(offsetof(bhkNiCollisionObject, body) == 0x20, "bhkNiCollisionObjec
 // Where one bone of a body was left.
 struct RagDollBone
 {
+    RagDollBone()
+    {
+        bonePos = NiPoint3{ 0.0f, 0.0f, 0.0f };
+        boneRot = NiPoint3{ 0.0f, 0.0f, 0.0f };
+    }
+
+    // The engine heap.
+    static void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     std::uint8_t boneID;   // 00
     NiPoint3     bonePos;  // 04
     NiPoint3     boneRot;  // 10, the angles about the three axes
@@ -105,6 +118,9 @@ public:
 
     // Puts the nodes back to where the bones were left; false when they do not fit the data.
     bool UpdateNodeFromRagDollData(NiNode* a_node, std::uint32_t& a_boneIndex);  // compared: 0x24bfb0
+
+    // Reads the bones and the rotation from the subrecords of a file; true when one of the two was read.
+    bool Load(TESFile* a_file);  // compared: 0x24b180
 
     std::uint8_t boneCount;  // 00
     RagDollBone* bones;      // 08
