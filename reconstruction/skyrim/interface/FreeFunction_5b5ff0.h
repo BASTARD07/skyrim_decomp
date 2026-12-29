@@ -7,12 +7,19 @@
 // name, result, content, unk00, unk08, unk20, unk24, unk28: GUESS(low); name and result as in the merged unmapped/support/BNETRequester_5f8e60.h
 // BNETRequester5b5ff0: STANDIN EXE_RTTI; a declaration of BNETRequester with the two functions that are called here
 // Function5f4ee0, Function5f5fe0, g_bnetRequester5b5ff0, a_kind, a_contentId, a_flag, a_request, kContentRequest5b5ff0, kNoRequest5b5ff0: GUESS(low)
-// PrintedText5b5ff0, VPrint, Format, a_format, a_arguments, buffer, written, arguments: GUESS(low)
+// PrintedText5b5ff0, Release, VPrint, Format, a_format, a_arguments, buffer, written, arguments: GUESS(low)
 // ContentArray5b5ff0, FreeBlock, a_capacity: GUESS(low) STANDIN; an array of the merged BSTArray with a destructor
-// BSPlatform, BSUserContent, BSPlatform::ContentObject1B0, TextPairKey, Function125dfb0, Function125e450, downloads, favorites, number, second, BSString, BSTArray, BSTArrayHeapAllocator: from bscore/BSUserContent_584ba0.h, labelled there
+// BSPlatform, BSUserContent, BSPlatform::ContentObject1B0, TextPairKey, Function125dfb0, Function125e450, downloads, favorites, number, second, unk18, unk98, unkD0, unk1B0, BSString, BSTArray, BSTArrayHeapAllocator: from bscore/BSUserContent_584ba0.h, labelled there
 // BSStringT, DynamicMemoryManagementPol, FreeBlock10d710: from bscore/BSStringT_10d710.h, labelled there
 // Function116f100, g_string18f4798, g_string18f47a8: from skyrim/interface/FreeFunction_5b1cd0.h, labelled there
-// Adapted bodies: PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after BSString::VPrint and BSString::Format of the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::~PrintedText5b5ff0, after Text610c00::~Text610c00 of the merged unmapped/support/Request610c00_610c00.h; ContentArray5b5ff0::~ContentArray5b5ff0, after BSTArray_ce0cb0::~BSTArray_ce0cb0 of the merged bscore/BSTArray_ce0cb0.h
+// g_contentMenu3211220, g_modManagerMovie32111a8, g_value32111b0, g_string18eecd4, g_string18eee40, get: from skyrim/interface/FreeFunction_5b17e0.h, labelled there
+// Function5702b0, Function572cc0, Function570fa0, Function5710a0, g_string18eeed8, g_string18eef00, g_string18eef18: from skyrim/interface/ContentMenu_5741b0.h, labelled there
+// GFxValue, IsUndefined, IsArray, GetString, GetMember, SetMember, GetArraySize, ClearElements, PushBack, SetNull, Invoke: from skyrim/interface/GFxValue_9a8880.h, labelled there
+// CreateObject, CreateArray: from skyrim/interface/GFxMovieView_9a8880.h, labelled there
+// Begin, End, QItems, QSize, DestructItems, iSize: from bscore/BSTArray_ce0a20.h, labelled there
+// c_str: from bscore/BSString_10d710.h, labelled there
+// QString: from bscore/BSStringT_10d660.h, labelled there
+// Adapted bodies: PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after BSString::VPrint and BSString::Format of the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::Release, after Text610c00::~Text610c00 of the merged unmapped/support/Request610c00_610c00.h; ContentArray5b5ff0::Release, after BSTArray_ce0cb0::~BSTArray_ce0cb0 of the merged bscore/BSTArray_ce0cb0.h
 #pragma once
 
 #include <cstdarg>
@@ -80,6 +87,12 @@ public:
     // Gives the characters back.
     ~PrintedText5b5ff0()
     {
+        Release();
+    }
+
+    // Gives the characters back; the string holds none afterwards and can be set again.
+    void Release()
+    {
         if (pString) {
             FreeBlock10d710(pString);
             pString = nullptr;
@@ -120,8 +133,14 @@ public:
     // Makes room for a number of elements.
     explicit ContentArray5b5ff0(std::uint32_t a_capacity) : BSTArray<T, BSTArrayHeapAllocator>(a_capacity) {}
 
-    // Destroys the elements in order, then gives the block back.
+    // Destroys the elements and gives the block back.
     ~ContentArray5b5ff0()
+    {
+        Release();
+    }
+
+    // Destroys the elements in order, then gives the block back; the array is empty afterwards.
+    void Release()
     {
         if (this->QItems()) {
             this->DestructItems(0, this->QSize());

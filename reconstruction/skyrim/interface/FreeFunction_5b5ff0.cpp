@@ -4,11 +4,11 @@
 // 0x5b5ff0 Function5b5ff0
 // CI hash: 0x5b5ff0 ?Function5b5ff0@@YAXV?$shared_ptr@UContentResponse5b5ff0@@@std@@AEA_N@Z
 // entry, text, version, contentId, neededContent, neededNames, needed, neededId, neededEntry, request, neededDlc, neededDlcIds, id, pictureCount, images, image, textureName, i, picture: GUESS(low)
-// Adapted bodies: in the header, PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::~PrintedText5b5ff0, after the merged unmapped/support/Request610c00_610c00.h; ContentArray5b5ff0::~ContentArray5b5ff0, after the merged bscore/BSTArray_ce0cb0.h
+// Adapted bodies: in the header, PrintedText5b5ff0::VPrint and PrintedText5b5ff0::Format, after the merged bscore/BSString_60b4f0.h; PrintedText5b5ff0::Release, after the merged unmapped/support/Request610c00_610c00.h; ContentArray5b5ff0::Release, after the merged bscore/BSTArray_ce0cb0.h
 #include "FreeFunction_5b5ff0.h"
 
 // Completes the script entry of a piece of user content with what the service has answered: the long texts, the counts, the
-// names of the content it needs and its pictures. Then the script object of the menu is told about the changed entry.
+// names of the content it needs and its pictures. Then a function of the script is called with the changed entry.
 void Function5b5ff0(std::shared_ptr<ContentResponse5b5ff0> a_response, bool& a_accepted)
 {
     if (a_response->result == 0) {
