@@ -6,11 +6,7 @@
 // BGSDialogueBranch::Load, BGSDialogueBranch::flags, BGSDialogueBranch::quest, BGSDialogueBranch::startingTopic, BGSDialogueBranch::type, TESQuest, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddFormCompileIndex, a_id, a_file: GUESS(low); as the merged unit skyrim/camera/BGSCameraPath_316990.h declares it
 // ReadNumber, a_value, a_mod: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// ByteOrder: from bscore/ByteOrder.h, labelled there
-// TESFile, TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// GetChunkSize, GetCurrentSubRecordType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there; ByteOrder: from bscore/ByteOrder.h, labelled there; TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there; FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
 #pragma once
 
 #include <cstddef>
