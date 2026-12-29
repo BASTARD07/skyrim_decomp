@@ -19,6 +19,7 @@ namespace
 template <class T>
 inline T* AddByteOffset(T* a_base, int a_offset)
 {
+    // RULE-EXCEPTION: R4, R19, the offset is only known at run time, from the caller.
     return reinterpret_cast<T*>(reinterpret_cast<char*>(a_base) + a_offset);
 }
 

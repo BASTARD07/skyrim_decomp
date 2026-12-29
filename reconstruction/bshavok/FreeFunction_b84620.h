@@ -16,7 +16,7 @@
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
 // accumulator, alongX, alongY, alongZ, box, center, deltaTime of the two functions, from, high, i, inverse, low, motion, one, share, to, x, y, z: GUESS(low); local names
 // g_one183dd50: GUESS(low); a constant in the image, named by address
-// SolverAccumulator, SolverVector, RotationAxes, StoredAccumulatorType, GetColumn, GetLane, GetQuad, SetCenterOfMass, SetRotation, SetZero, Store, axes, centerOfMass, columnX, columnY, columnZ, context, weight, kMoving, kKeyframed, kWeightless: from bshavok/SolverAccumulator_c16d70.h, labelled there
+// SolverAccumulator, SolverVector, RotationAxes, StoredAccumulatorType, GetColumn, GetLane, GetQuad, SetCenterOfMass, SetRotation, SetZero, Store, axes, centerOfMass, columnX, columnY, columnZ, context, weight, quad, kMoving, kKeyframed, kWeightless: from bshavok/SolverAccumulator_c16d70.h, labelled there
 // One vector class serves the accumulators and the motions, because vectors are copied from one to the other.
 #pragma once
 
