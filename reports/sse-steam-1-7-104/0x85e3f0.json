@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2427c440322735f651b002ef9d53de9be0509acce619fcc94a551080764ac3d6",
+        "object_sha256": "e254a7a8b69434a999d2d3618f02a1fcba926f470c046183189a0f2c9eb21364",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "133d7b5b774adf7c4156c3e6c0df522d1162c1f5",
+    "base_sha": "cc7acdb7f85f1ebc29dd3fb75dcc5f56b896b8dc",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "495c5133b7a94af2c9d2d4092d92f253b0ee0c45",
+    "head_sha": "1f92359a0979c6f0f93ef2dc98316511b07302f0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52462403669,
+    "run_id": 52472076174,
     "rva": "0x85e3f0",
     "schema": 2,
-    "source_sha256": "3a332d7d7d35c1888cffc00e13367cbdf21b32cfd493d41a7983a829f823b5d1",
+    "source_sha256": "bbaaa91b396865cd272ab5c6d5d4ca2d423cae98be758b50963c9be8e7a7b174",
     "status": "pass",
     "symbols": [
       "?Create@?$BSTDerivedCreator@V?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "100e9471e3710a041820bccf340fb25fc4f447dc8349bc96daa03c075cb339ff",
           "code_sections": 1,
-          "object_sha256": "2427c440322735f651b002ef9d53de9be0509acce619fcc94a551080764ac3d6"
+          "object_sha256": "e254a7a8b69434a999d2d3618f02a1fcba926f470c046183189a0f2c9eb21364"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicyFindTargetLocation_85e140.cpp",
-          "source_revision": "3a332d7d7d35c1888cffc00e13367cbdf21b32cfd493d41a7983a829f823b5d1"
+          "source_revision": "bbaaa91b396865cd272ab5c6d5d4ca2d423cae98be758b50963c9be8e7a7b174"
         },
         "symbol_map_sha256": "af5a10646ab71acd16fa70254e3e4b0f8c77638984eb50b080e6ca97c5f68e8e",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathingGoalPolicyFindTargetLocation_85e140.cpp",
-    "digest": "3a332d7d7d35c1888cffc00e13367cbdf21b32cfd493d41a7983a829f823b5d1",
+    "digest": "bbaaa91b396865cd272ab5c6d5d4ca2d423cae98be758b50963c9be8e7a7b174",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

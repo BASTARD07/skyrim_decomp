@@ -292,6 +292,7 @@ MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlast
 # 50 s here. `checkout --force HEAD`, `merge-tree` with `read-tree`, and `commit-tree` do the same work in about 1 s.
 GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'read-tree', 'reset', 'worktree'})
 GIT_TREE_TIMEOUT = 1800
+STALE_COMMIT_GRAPH = b'in the commit graph file but not in the object database'
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
@@ -4195,6 +4196,12 @@ class Bot:
                 env = getattr(self, 'github_env', None) if name in ('gh', 'git') or writes else None
                 result = bounded_run.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
                                          capture_output=True, timeout=timeout, env=env)
+                if name == 'git' and result.returncode and STALE_COMMIT_GRAPH in (result.stderr or b''):
+                    # The commit graph lists a commit whose object is gone, and git then refuses every fetch that
+                    # meets it (#6708). Without the graph, the fetch downloads the object again.
+                    result = bounded_run.run([str(argv[0]), '-c', 'core.commitGraph=false', *map(str, argv[1:])],
+                                             cwd=cwd or self.root, input=input, capture_output=True,
+                                             timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             if name == 'gh':
                 raise GhFailure('gh timed out', 'timeout') from exc
