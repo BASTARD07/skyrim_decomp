@@ -10,13 +10,14 @@
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateInDialogue, DialogueResponse, TESTopic, TESTopicInfo, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasKeywordHelper, BGSKeyword, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetMarkerUser: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectREFR::GetMarkerUser, GetParentCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function300c30, Function300c60, a_markerIndex, a_ignoreReserved: GUESS(low)
 // GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
 // SaveHavokData, apSaveGameBuffer, Get3D, GetRadius, apActorC, abIgnoreReservations, BGSHavokSaveData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GatherHavokSaveData, SaveHavokDataForCollisionObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); prefixed with the class name there
+// FreeMultiBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetPositionBase: GUESS(low); the name of the merged unit PlayerCharacter_7dd840
 // Function2ffa60: GUESS(low); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2ffa60.cpp
 // ObjectRefHandlePtr, RefPtr17ebe0: GUESS(low); the names of the merged refs/BSPointerHandleSmartPointer.h and skyrim/ai/ActorProcess_720580.h
@@ -178,6 +179,8 @@ public:
 
     // The number that names the form.
     FormID GetFormID() const { return formID; }
+    // The cell that the reference is in.
+    TESObjectCELL* GetParentCell() const { return parentCell; }
     // The reference as an actor, if it is one.
     Actor* AsActor();
     // The 3D of the reference, which is the new clone while the thread makes one.
@@ -193,6 +196,7 @@ public:
     float           GetScale() const;                                                        // callee at 0x2e6f30
     float           GetRadius() const;                                                       // callee at 0x2ffd70
     bool            Function2ffa60() const;                                                  // callee at 0x2ffa60
+    void FreeMultiBound();  // callee at 0x301bc0
     void            GatherHavokSaveData(BGSHavokSaveData* a_saveData);                       // callee at 0x2e1700
     void            SetPositionBase(const NiPoint3& a_pos);                                  // callee at 0x2f0ef0
     void            MoveRefToNewSpace(TESObjectCELL* a_newCell, TESWorldSpace* a_newSpace);  // callee at 0x2f1e50
