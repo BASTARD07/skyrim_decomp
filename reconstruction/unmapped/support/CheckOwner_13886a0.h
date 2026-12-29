@@ -25,9 +25,9 @@ inline bool RequestCheckNow(RepeatedCheck1388610& a_check)
     return true;
 }
 
-// The part of an object that repeats a check for a target. The function stands in slot 5 of the table at 0x1afe050, which the merged
-// Owner1386b48.h has as the base at 0x178, so the offsets here count from that base. That header and Object1385f00_1386a00.h see the
-// same members with plain volatile flags; the sisters in slots 2 to 6 have views of their own.
+// The part of an object that repeats a check for a target. The function stands in slot 5 of the table at 0x1afe050, the third
+// one the merged Object1385f00_1386a00.h lists for its class: that of the base at 0x178, so the offsets here count from that base. That
+// header and Owner1386b48.h see the same members with plain volatile flags; the sisters in slots 2 to 6 have views of their own.
 class CheckOwner_13886a0
 {
 public:

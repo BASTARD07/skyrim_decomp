@@ -16,15 +16,16 @@ void BGSLoadFormBuffer::Function637590(Win32FileType* a_file)
     AutoMemContext context(kMemContext637590);
 
     const std::uint32_t unpackedSize = formData.uncompressedSize;
+    // size_t: the size that the scrap heap takes; the image hands it on in all 64 bits.
     const std::size_t   storedSize = formData.size;
-    blockSize = static_cast<std::uint32_t>(unpackedSize == 0 ? storedSize : unpackedSize);
+    blockSize = unpackedSize == 0 ? storedSize : unpackedSize;
     block.Grow(blockSize);
     void* const target = block.bytes;
 
     if (unpackedSize) {
-        BGSSaveLoadUtilities::ScrapBuffer<4096> packed(static_cast<std::uint32_t>(storedSize));
-        a_file->ReadFile(packed, static_cast<std::uint32_t>(storedSize));
-        BGSSaveLoadUtilities::DecompressBuffer(packed, static_cast<std::uint32_t>(storedSize), target, blockSize);
+        BGSSaveLoadUtilities::ScrapBuffer<4096> packed(storedSize);
+        a_file->ReadFile(packed, storedSize);
+        BGSSaveLoadUtilities::DecompressBuffer(packed, storedSize, target, blockSize);
     } else {
         a_file->ReadFile(target, blockSize);
     }

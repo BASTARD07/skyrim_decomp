@@ -6,7 +6,6 @@
 // 0x79af60 OptWarpArrayLoader::Load
 // CI hash: 0x79af60 ?Load@OptWarpArrayLoader@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTArray@UOptWarpToMessage@@VBSTArrayHeapAllocator@@@@@Z
 // Adapted bodies: OptWarpArrayLoader::Load, from StoredObjectArrayLoader_79b0c0::Load in the merged bscore/StoredObjectArrayLoader_79b0c0.cpp
-// Adapted bodies: OptWarpArrayLoader::Load, from the merged bscore/StoredObjectArrayLoader_79b0c0.cpp (this project)
 #include "OptWarpArrayLoader_79af60.h"
 
 // Reads the number of messages, makes room for them and reads each one.

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the CrashLogger map, whose name for the function was not taken; through GrowOnlyArray_deb3a0.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; the steps of ResizeNoConstruct follow the merged thirdparty/scaleform/Arraye680f0_e680f0.h, the switch of the mode those of BSEffectShaderProperty_118d9a0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ModeStack118df90, Renderer118df90, PushMode, ApplyMode, modes, a_mode, white, known: GUESS(low) STANDIN; the owner is that of the merged BSEffectShaderProperty_118d9a0.h, which has these members as plain bytes, and of Renderer1189c30
+// ModeStack118df90, Renderer118df90, PushMode, ApplyMode, modes, a_mode, white, known: GUESS(low) STANDIN; the owner is that of the merged BSEffectShaderProperty_118d9a0.h, whose array of modes has no storage policy and cannot grow, and of Renderer1189c30
 // ResizeNoConstruct, PushBack, a_heapAddr, a_newSize, a_value: GUESS(low); as GArrayDataBase and GArray of CharmedBaryon/CommonLibSSE-NG@b93280e name them
 // GrowOnlyArray, Element118f880, AutoHeapAllocator, UPInt, Renderer1189c30, g_bufferOfMode1aafc58: declared and labelled in the included headers
 // Adapted bodies: ModeStack118df90::ResizeNoConstruct is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT), through thirdparty/scaleform/Arraye680f0_e680f0.h (this project)

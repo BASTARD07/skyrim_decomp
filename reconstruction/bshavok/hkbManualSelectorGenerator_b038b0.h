@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing with its run-time type information and reflection data; through hkbGenerator.h and hkArrayResize.h, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbManualSelectorGenerator: EXE_RTTI STANDIN; declared again because none of the merged views of the class has SetGenerator, and they derive it from hkReferencedObject and not from hkbGenerator
+// hkbManualSelectorGenerator: EXE_RTTI STANDIN; declared again because none of the merged views of the class has SetGenerator; hkbManualSelectorGenerator_b032c0.h names the members by offset only, and its hkReferencedObject_af3a50.h has another hkArray than hkArray.h, which hkArrayResize.h works on
 // generators, selectedGeneratorIndex, currentGeneratorIndex: OBSERVED; names and offsets from the image's reflection data
 // SetGenerator, a_index, a_generator, size, old: GUESS(low)
 // hkbGenerator, AddReference, RemoveReference, hkArray, hkArrayResize: from the included headers, labelled there
