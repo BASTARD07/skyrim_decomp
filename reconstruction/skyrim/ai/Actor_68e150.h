@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; the 2013 linker map of this game; the image's run-time type information; the sources of the included headers).
-// Code origin: original reconstruction from the pinned image listing; the class views follow the merged unit skyrim_shared/actors/Actor_6a1630.h; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, with adapted bodies as listed below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointerIntrusiveRefCount and BSTSmartPointer, from the merged bscore/BSTSmartPointer_739a40.h; that header has no converting constructor and an implicit copy constructor, so the class is declared here with both constructors as the 2013 map has them
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404f0000_a_f4.cpp:308 (TOPIC_INFO_RESULT_SCRIPT, DialogueItem::RunResult and AIProcess::ClearLipAnim, declarations; names only)
