@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the public Fallout 4 sibling decompilation through bshavok/hkClass_ab16c0.h and the included headers; also through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the public Fallout 4 sibling decompilation through bshavok/hkClass_ab16c0.h and the included headers; also through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations; the merged bshavok/PackfileObjectBuilder_c677f0.h, which the declarations follow, names three files of the Fallout 4 sibling with text marked as taken from an SDK that were seen while it was drafted; that text is excluded and nothing was taken from it).
 // Code origin: the function is original, from the pinned image listing; the declarations of the builder are adapted from the merged bshavok/PackfileObjectBuilder_c677f0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -22,7 +22,7 @@ void PackfileObjectBuilder_c677f0::finishObjects(const hkTypeInfoRegistry& a_reg
         // The header of an object holds its count in 16 bits.
         const std::int16_t referenceCount = static_cast<std::int16_t>(record.references);
         if (referenceCount > 0) {
-            object->memSizeAndFlags = record.size > kUnknownSize ? static_cast<std::uint16_t>(record.size) : static_cast<std::uint16_t>(type->getObjectSize());
+            object->memSizeAndFlags = record.size > kCountedObject ? static_cast<std::uint16_t>(record.size) : static_cast<std::uint16_t>(type->getObjectSize());
             object->referenceCount = referenceCount;
         }
 

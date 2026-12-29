@@ -5,6 +5,7 @@
 // CallbackTable_d2d5c0, CallbackEntry_d2d5c0, CallbackTableData_d2d5c0, NamedCallback_d2d5c0: STANDIN GUESS(low); the names of the game are not known
 // CallbackTable_d2d5c0::Remove, RemoveCaseSensitive, RemoveCaseInsensitive, NamedCallback_d2d5c0::name, function, localFrame, flags, entries, callback, kEmpty, kEndOfChain: GUESS(low)
 // index, entry, naturalIndex, prevIndex, second, key, a_key, a_name, a_caseSensitive, a_source, K: GUESS(low)
+// GCNode: GUESS(low) STANDIN; as in GASRefCountCollector.h, only named here
 // GASString, GASStringNode, NoCaseKey, HashOf, IsEqual: from GASStringNode_d0aa20.h and WatchTable_d13860.h, labelled there
 // Adapted bodies: the functions of CallbackTable_d2d5c0 and the small ones of its entry follow WatchTable_d13860.h, whose RemoveAlt follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h (MIT).
 #pragma once

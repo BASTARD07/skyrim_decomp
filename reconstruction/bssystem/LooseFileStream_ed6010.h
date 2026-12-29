@@ -2,11 +2,11 @@
 // Code origin: DoRead is written from the pinned image listing; the asynchronous read follows LooseFileSBTraits::Read and the last step the merged unit 0xed6490, both named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: LooseFileSBTraits::Read from bssystem/LooseFileSBTraits_ed6c60.cpp (MIT); Func1 at 0xed6490 from unmapped/support/AutoRegisterCreator_MovementMessageFreezeDirection_BSTSmartPointerPathingFactoryManager_MovementMessage_64_ed6490.cpp (CC0-1.0).
-// LooseFileStream_ed6010, LooseFileStreamBase_ed6010, Stream_ed6010: EXE_RTTI STANDIN; views of the BSResource classes without the suffix, the merged views in LooseFileStream_ed5d20.h and LooseFileStream_ed5b40.h leave the position and the window unnamed, and the others have less
+// LooseFileStream_ed6010, LooseFileStreamBase_ed6010, Stream_ed6010: EXE_RTTI STANDIN; views of the BSResource classes without the suffix, the merged views in bssystem/LooseFileStream_ed5d20.h and unmapped/support/LooseFileStream_ed5b40.h leave the position and the window unnamed, and the one in bssystem/LooseFileStream_ed62b0.h declares only DoSetEndOfStream, with an error type of its own, and leaves the window unnamed
 // prefix, dirName, fileName, file, totalSize, flags, DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, a_buffer, a_toRead, a_read, a_info, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LooseFileWindow_ed6010, ReadAt, LooseFile_ed6010, GetResult: STANDIN GUESS(low); the merged window and file with one more function each
 // location, position, window, a_position, a_bytes, functor, pageBytes, result, newPosition, Traits: GUESS(low)
-// LooseFileWindow_ed66d0, LooseFileSBTraits, BSSystemFile_ed5730, BSTSmartPointer: from the included headers, labelled there
+// LooseFileWindow_ed66d0, LooseFileSBTraits, BSSystemFile_ed5730, BSTSmartPointer, ErrorCode, Info, Stream, Location: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

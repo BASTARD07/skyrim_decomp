@@ -17,8 +17,8 @@
 
 extern const wchar_t kEmptyWideText1a273a8[];  // data at 0x1a273a8
 
-// A character with text that the user can edit. Declared again because the merged GFxIMEManager_dd35a0.h gives the slots
-// used here neither parameters nor results, and stops at slot 0x65; GFxEditTextCharacter_d89370.h ends at slot 0x61.
+// A character with text that the user can edit. Declared again because the merged GFxIMEManager_dd35a0.h gives slots
+// 0x5E, 0x60, 0x61 and 0x64 neither parameters nor results, and stops at slot 0x65; GFxEditTextCharacter_d89370.h ends at slot 0x61.
 class GFxEditTextCharacter : public GFxASCharacter
 {
 public:

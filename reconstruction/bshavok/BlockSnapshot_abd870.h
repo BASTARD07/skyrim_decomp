@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BlockSnapshot_abd870: GUESS(low) STANDIN; the object that the merged unmapped/support/Objabd820.h builds and unmapped/support/Ownerabda70.h destroys, declared again because those two do not name the elements
-// CallTree_abd870: GUESS(low) STANDIN; declared again because unmapped/support/CallTree_ab28b0.h brings the arrays of bshavok/hkpWorld_b5a190.h, which cannot stand next to the ones used here
+// CallTree_abd870: GUESS(low) STANDIN; declared again because unmapped/support/CallTree_ab28b0.h brings the hkReferencedObject and the allocators of bshavok/hkpWorld_b5a190.h, which cannot stand next to the ones used here
 // Node, value, parent, firstChild, nextChild, usageCount, nodes, allocator, rootNode, firstFreeNode: GUESS(low); after unmapped/support/CallTree_ab28b0.h
 // ranges, allocations, callTree, ownsCallTree, a_other: GUESS(low); two lists of memory and the call stacks that asked for it
 // Allocation, RangeEntry_abd180, hkArray, hkMemoryAllocator: from the included headers, labelled there

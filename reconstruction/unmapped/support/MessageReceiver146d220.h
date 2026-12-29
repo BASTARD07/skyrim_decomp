@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing over the merged Connection146b780.h, ReplyResult145f980.h and FixedVector1281c90.h of unmapped/support.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none in this file
-// MessageReceiver146d220, MessageSource146d220, MessageCallback146d220, MessageResponse146d220: GUESS(low) STANDIN; the classes are not identified. The merged FreeFunction_1466690.h has the first two as Host1466690 and Inner1466690, without the members used here
+// MessageReceiver146d220, MessageSource146d220, MessageCallback146d220, MessageResponse146d220: GUESS(low) STANDIN; the classes are not identified. The merged unmapped/wrappers/FreeFunction_1466690.h has the first two as Host1466690 and Inner1466690, without the members used here
 // FinishMessage, SetResponse, Data, kBufferTooSmall, Text_1b1d698: GUESS(low)
 // source, buffer, capacity, queue, callback, received, isReceiving, bytes, size, unk10, text, unk00, unk000, unk2220: GUESS(low)
 // a_response, a_bytes, a_size: GUESS(low)

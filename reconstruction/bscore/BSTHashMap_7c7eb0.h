@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:763
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_a_f4_mbsscraparray-bstarray.cpp:177 resembles iterator::operator++ (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402d0000_b_f4.cpp:159 resembles BSTScatterTableBase::end (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Declared again because no merged map has a body for a copy: the table of BGSSaveLoadManager_626c70.h cannot be walked and is bound to one end mark, that of BSTHashMap_3dad50.h cannot be built from a count, the map of bsscript/ObjectBindPolicy_9bd620.h lives in a scratch buffer, and CombatPathingGoalPolicy.h only declares the copy of its table.
+// Declared again because no merged map has a body for a copy: the table of skyrim_shared/saveload/BGSSaveLoadManager_626c70.h cannot be walked and is bound to one end mark, that of BSTHashMap_3dad50.h cannot be built from a count, the map of bsscript/ObjectBindPolicy_9bd620.h lives in a scratch buffer, and CombatPathingGoalPolicy.h only declares the copy of its table.
 // BSTScatterTable, BSTHashMap, _capacity, _free, _good, _sentinel, _entries, next, a_count: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header spreads the table members over the table, its entry and its allocator, and its BSTHashMap is another name for the table
 // BSTScatterTableBase: STANDIN SYMBOLS(tesv-2013-map); the name as in reconstruction/bsscript/BSTScatterTableBase_9bb380.h
 // SetAtImpl, NoOpPreviousValueFunctor: STANDIN SYMBOLS(fo4-pdb); as in the merged bscore/BSTScatterTable.h

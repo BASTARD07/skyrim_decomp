@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the public Fallout 4 sibling decompilation through bshavok/hkClass_ab16c0.h and the included headers; also through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the public Fallout 4 sibling decompilation through bshavok/hkClass_ab16c0.h and the included headers; also through the included headers, sibling bodies from momusdigital/fnv_decomp@2b07cb3e and CommonLibSSE-NG declarations; the merged bshavok/PackfileObjectBuilder_c677f0.h, which the declarations follow, names three files of the Fallout 4 sibling with text marked as taken from an SDK that were seen while it was drafted; that text is excluded and nothing was taken from it).
 // Code origin: the function is original, from the pinned image listing; the declarations of the builder are adapted from the merged bshavok/PackfileObjectBuilder_c677f0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141500000_5_o2.cpp:365 (name getName, taken over from bshavok/hkClass_ab16c0.h)
 // PackfileObjectBuilder_c677f0: GUESS(low) STANDIN; declared again because the merged bshavok/PackfileObjectBuilder_c677f0.h does not declare finishObjects and its hkClass has only getName
-// ObjectRecord, variant, references, size, RecordMap, waiting, pointerPatches, records, inProgress, finished, unk68, data, unk78: GUESS(low) STANDIN; as in bshavok/PackfileObjectBuilder_c677f0.h, from which the record is repeated together with the builder
+// ObjectRecord, variant, references, size, RecordMap, waiting, pointerPatches, records, inProgress, finished, data, kCountedObject, unk78: GUESS(low) STANDIN; as in bshavok/PackfileObjectBuilder_c677f0.h, from which the record is repeated together with the builder
+// names: GUESS(low) STANDIN; as in unmapped/support/ResourceLoader_c681d0.h, a view of the same object that calls this function Finish
 // hkPackfileData_c677f0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in that header, only named here
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because no merged header has these four functions together
 // getName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkClass_ab16c0.h
@@ -11,7 +12,7 @@
 // getObjectSize, getAttribute: GUESS(low); by what the merged callers use them for
 // hkTypeInfoRegistry: EXE_RTTI STANDIN; declared again because the only merged header with slot 04 as it is called here, bshavok/hkbNode_adbdd0.h, brings the arrays and allocators of bshavok/hkpCdBody_b3fce0.h, which cannot stand next to the ones used here
 // Unk03, FinishLoadedObject, a_object, a_typeName: GUESS(low); as in bshavok/hkbNode_adbdd0.h
-// finishObjects, a_registry, a_name, kUnknownSize, record, type, object, i: GUESS(low)
+// finishObjects, a_registry, a_name, record, type, object, i: GUESS(low)
 // hkVariant, HandleKey, HandleKeyOperations, hkMapBase, hkSerializeMultiMap_c674f0, ContainerArray, hkArrayOps, hkBool, hkReferencedObject, g_postFinishText_c67780: from the included headers, labelled there
 #pragma once
 
@@ -60,7 +61,7 @@ static_assert(sizeof(ObjectRecord) == 0x18, "ObjectRecord size");
 class PackfileObjectBuilder_c677f0
 {
 public:
-    static constexpr std::int32_t kUnknownSize = -1;
+    static constexpr std::int32_t kCountedObject = -1;  // stands for the size of a counted object, which its class knows
 
     using RecordMap = hkMapBase<HandleKey, ObjectRecord, HandleKeyOperations>;
 
@@ -71,7 +72,7 @@ public:
     RecordMap                  records;         // 38
     ContainerArray<HandleKey>  inProgress;      // 48
     ContainerArray<hkVariant>  finished;        // 58, here: objects whose class names a function to run at the end
-    void*                      unk68;           // 68
+    hkReferencedObject*        names;           // 68
     hkPackfileData_c677f0*     data;            // 70
     std::int32_t               unk78;           // 78
 };
