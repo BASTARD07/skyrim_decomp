@@ -109,6 +109,7 @@ bool BShkbAnimationGraph::Functionbd0690(IAnimationStreamWrite& arWriteTo, bool 
             waiting.Dequeue(event);
             if (event.id > 0 && static_cast<std::uint32_t>(event.id) < project->eventNames.QSize()) {
                 saved.name = project->eventNames[event.id];
+                // literal: OBSERVED; empty string
                 saved.payload = NonNullText((event.payload ? static_cast<const hkbStringEventPayload*>(event.payload)->data : hkStringPtr("")).Text());
                 events.Add(saved);
             }
