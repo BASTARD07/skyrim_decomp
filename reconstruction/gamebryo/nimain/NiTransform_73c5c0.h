@@ -15,6 +15,7 @@
 // NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius, a_x, a_y, a_z, a_rhs, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMatrix3::SetEulerAnglesZXY: GUESS(medium); the name of the merged unit gamebryo/nimain/NiMatrix3_ede280.cpp
 // NiQuaternion, NiQuaternion::w, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FromEulerAnglesXYZ, a_xAngle, a_yAngle, a_zAngle: GUESS(low); as in the merged unit gamebryo/nimain/NiQuaternion_ef9110
 // ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through the merged unit gamebryo/nimain/NiQuaternion_2fbdf0
 // NiBound::radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the merged gamebryo/nimain/NiNode_ee1330.h uses the same name
 #pragma once
@@ -83,6 +84,8 @@ static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 class NiQuaternion
 {
 public:
+    // Builds the rotation from its angles about the three axes.
+    void FromEulerAnglesXYZ(float a_xAngle, float a_yAngle, float a_zAngle);  // callee at 0xef9110
     // Writes the rotation as a matrix.
     void ToRotation(NiMatrix3& a_rotation) const;  // callee at 0x2fbdf0
 
