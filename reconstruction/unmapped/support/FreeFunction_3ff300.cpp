@@ -13,6 +13,7 @@ constexpr std::uint32_t kQueryContext_3ff300 = 0x5A;
 // Group numbers have 16 bits. After the last one the count starts again behind the numbers that are kept free.
 constexpr std::uint32_t kFirstFreeGroup_3ff300 = 10;
 
+// The filter that hands out the group numbers.
 inline bhkCollisionFilter* GetCollisionFilter_3ff300() { return g_collisionFilter21a3e00; }
 
 // Takes the next collision group of the filter.

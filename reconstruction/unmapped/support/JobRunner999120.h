@@ -1,10 +1,10 @@
-// Source exposure: mixed (this project's unit for 0x194cb0; the pinned image listing; community declarations).
+// Source exposure: mixed (this project's unit for 0x194cb0; the pinned image listing; community declarations; a sibling name through the merged header that is named below).
 // Code origin: original, from the pinned image listing; the form follows that unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // JobQueue995970, JobRunner999120: GUESS(low) STANDIN
 // BGSLocalizedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BGSLocalizedString::SetString: GUESS(low); as in the merged skyrim_shared/actors/TESActorBase_3c2940.h
-// BGSLocalizedString::GetLength, name, a_name, a_unk1C: GUESS(low)
+// BGSLocalizedString::SetString, apString: SIBLING(fo4-private@1b765c70, author-permission); as in the merged skyrim_shared/actors/TESActorBase_3c2940.h
+// BGSLocalizedString::GetLength, JobQueue995970::unk10, name, a_name, a_unk1C: GUESS(low)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // a_size, MemoryManager, Instance, Allocate, unk00, a_id, a_unk3, queue, id, unk18, unk1C, unk20, unk28, unk30, AutoMemContext, context, a_other, unk08, unk11, unk12, a_queue: GUESS(low)
 #pragma once
@@ -39,7 +39,7 @@ public:
     BGSLocalizedString();   // callee at 0x20d030
     ~BGSLocalizedString();  // callee at 0xeb1100
 
-    void          SetString(const char* a_text);  // callee at 0x20d150
+    void          SetString(const char* apString);  // callee at 0x20d150
     std::uint32_t GetLength() const;              // callee at 0x20d280
 };
 static_assert(sizeof(BGSLocalizedString) == 0x8, "BGSLocalizedString size");

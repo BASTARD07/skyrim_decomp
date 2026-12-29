@@ -10,7 +10,8 @@
 #include <utility>
 
 // Takes over the operation of the other proxy. The merged bssystem/BSAsyncRequestBase12b2020.h and
-// bssystem/BSUploadRequest_12b21b0.h declare this constructor under the stand-in name RequestResult12b3440.
+// bssystem/BSUploadRequest_12b21b0.h declare this constructor under the stand-in name RequestResult12b3440,
+// unmapped/support/Owner_13977f0.h in a view of its own of this class.
 bnet::AsyncOperationProxy::AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept :
     AsyncOperation(std::move(a_other)),
     link(std::move(a_other.link))

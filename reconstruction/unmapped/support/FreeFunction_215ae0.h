@@ -15,7 +15,7 @@
 
 extern TES* g_tes32303b8;  // data at 0x32303b8
 
-extern std::uint32_t g_fixedBudget2079d68;   // data at 0x2079d68; ten megabytes at the start
+extern std::uint32_t g_fixedBudget2079d68;   // data at 0x2079d68
 extern std::uint32_t g_budget2079d20;        // data at 0x2079d20
 extern std::uint32_t g_worldShare2079d50;    // data at 0x2079d50
 extern std::uint32_t g_tamrielShare2079d38;  // data at 0x2079d38

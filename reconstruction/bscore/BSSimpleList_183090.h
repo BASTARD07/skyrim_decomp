@@ -43,7 +43,7 @@ public:
 
     T&                  GetItem() { return item; }
     const T&            GetItem() const { return item; }
-    T                   GetItemValue() const { return item; }  // a copy of the item, not a reference to it
+    T                   GetItemValue() const { return item; }  // for lists of pointers: a copy, which stays good when the list changes
     BSSimpleList*       GetNext() { return next; }
     const BSSimpleList* GetNext() const { return next; }
 

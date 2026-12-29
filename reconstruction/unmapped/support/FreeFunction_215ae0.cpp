@@ -25,7 +25,7 @@ namespace
         return budget;
     }
 
-    // The budget in bytes.
+    // The budget in bytes. Signed and wide, because the unsigned numbers do not all fit in a signed 32-bit one.
     inline std::int64_t GetBudget(bool a_fixed)
     {
         return a_fixed ? static_cast<std::int64_t>(g_fixedBudget2079d68) : static_cast<std::int64_t>(GetWorldBudget());
