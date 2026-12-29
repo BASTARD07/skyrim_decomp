@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SupportFinder1167ba0, GetFarthest, GetSupport1167ab0, SupportPoint1167ba0, first, second, third, unk30, a_direction, a_origin, a_support, opposite, ahead, fromOrigin, toAhead, toBehind, forward, backward, result, difference: GUESS(low) STANDIN; the owner class is not known
 // SupportShape1167ab0, secondInFirst, unk40, SupportFinder1167ba0::first, SupportFinder1167ba0::second: GUESS(low) STANDIN
-// hkVector4, hkSimdReal, Dot3, g_signMask: from bshavok/ConvexHullView_10f3d30.h, labelled there
+// hkVector4, hkTransform, hkSimdReal, Dot3, g_signMask: from bshavok/ConvexHullView_10f3d30.h, labelled there
 // Adapted bodies: none.
 #pragma once
 

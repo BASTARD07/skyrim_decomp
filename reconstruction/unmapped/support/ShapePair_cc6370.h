@@ -5,6 +5,7 @@
 // SupportShape_cc6280, GetSupport, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D: GUESS(low) STANDIN; only the used virtual function of the shapes is known
 // secondInFirst, unk40, first, second, a_direction, a_out, opposite, localDirection, inFirst: GUESS(low)
 // FindSupport_cc6280, Vertexcc6520: from FreeFunction_cc6370.h, labelled there
+// hkVector4, hkTransform: from bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once
 
 #include <cstddef>
