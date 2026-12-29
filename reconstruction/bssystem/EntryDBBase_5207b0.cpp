@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; run-time type information; the pinned image listing; through the included EntryDBBase_20bd20.h also one community source file, names of the 2013 linker map, CrashLogger PDB names, none taken, and Fallout 4 sibling bodies seen only as scan results).
 // Code origin: the body is adapted from this project's units named in the header; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

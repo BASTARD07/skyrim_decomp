@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; run-time type information; the pinned image listing; through the included EntryDBBase_20bd20.h also one community source file, names of the 2013 linker map, CrashLogger PDB names, none taken, and Fallout 4 sibling bodies seen only as scan results).
 // Code origin: the bodies named under Adapted bodies are adapted from this project's units; the rest is an original reconstruction from the pinned image listing.
 // Adapted bodies: EntryDBBase::BeginLoad follows the merged bssystem/EntryDBBase_20cc50.h; ExchangeInPlace follows BSResource::TryExchange and Assign follows BSTSmartPointer::operator= of the merged bssystem/EntryDBBase_20bd20.h.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
