@@ -10,6 +10,10 @@
 // Adapted bodies: none
 #include "StoredObjectArrayLoader_79b0c0.h"
 
+// The loaders of single objects are compiled in unmapped/support/StoredObjectLoader_79adb0.cpp; here they are only called.
+extern template struct StoredObjectLoader_79adb0<StoredObject79adb0>;
+extern template struct StoredObjectLoader_79adb0<StoredObject11eb040>;
+
 namespace
 {
     // Makes empty pointers.

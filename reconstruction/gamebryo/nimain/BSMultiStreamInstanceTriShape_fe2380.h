@@ -64,7 +64,7 @@ public:
         _InterlockedDecrement(&ms_totalObjects);
     }
 
-    static long ms_totalObjects;
+    static volatile long ms_totalObjects;
 
     std::uint8_t unk08[0x8];  // 08
 };
