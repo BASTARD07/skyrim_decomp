@@ -42,7 +42,7 @@
 // Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, RemoveAllNodes, PlayerBase, Function675520, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
-// BGSActorCellEvent, PerkRankData, TESQuestStageItem, TESQuestTarget, BGSNote, BGSPerk, BGSTextureSet, BGSQuestObjective, Projectile, ImageSpaceModifierInstanceForm, ImageSpaceModifierInstanceTemp, BSSystemEvent, CombatGroup, DialoguePackage, ImageSpaceModifierInstanceDOF, MenuModeChangeEvent, TESClass, TESImageSpaceModifier, TESQuest, TintMask, UserEventEnabledEvent, BSTArray, BSTSmallArray, BSTEventSink, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSActorCellEvent, PerkRankData, TESQuestStageItem, TESQuestTarget, BGSPerk, BGSTextureSet, BGSQuestObjective, Projectile, ImageSpaceModifierInstanceForm, ImageSpaceModifierInstanceTemp, BSSystemEvent, CombatGroup, DialoguePackage, ImageSpaceModifierInstanceDOF, MenuModeChangeEvent, TESClass, TESImageSpaceModifier, TESQuest, TintMask, UserEventEnabledEvent, BSTArray, BSTSmallArray, BSTEventSink, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::SetCameraTarget: SIBLING(fo4-private@1b765c70, author-permission)
 // GetTickCount, _time64: OBSERVED
@@ -72,7 +72,6 @@ struct PerkRankData;
 struct TESQuestStageItem;
 struct TESQuestTarget;
 struct TESTrackedStatsEvent;
-class BGSNote;
 class BGSPerk;
 class BGSTextureSet;
 class BGSQuestObjective;
@@ -687,7 +686,7 @@ inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
 // guess: an object there is one of, made for the player.
 struct Singleton76f700;
 
-// RULE-EXCEPTION: R1, the merged name Character::~Character is bound to 0x670e20, the destructor of Actor. Character has a constructor at 0x739180 and a destructor of its own at 0x768770, which does nothing but go on to the one of Actor. The base class of the player needs these two, so it cannot be the merged declaration.
+// RULE-EXCEPTION: R1, the merged name Character::~Character stands for the destructor of Actor, 0x670e20. The base class of the player needs the constructor of Character, 0x739180, and the destructor of Character, 0x768770, so it cannot be the merged declaration.
 namespace PlayerBase
 {
 class Character : public Actor
