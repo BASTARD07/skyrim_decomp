@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Functionde0cc0: GUESS(low); the name that the merged thirdparty/scaleform/GASGlowFilterCtorFunction_de1380.h has for it, there without its parameter
 // GASGlowFilterObject, a_environment: GUESS(low) STANDIN; the filter class is the one whose global name the merged GASGlowFilterCtorFunction_de1380.h registers with this function
-// GASBitmapFilterObject, filter, SetKnockout, SetHideObject, SetInner, g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938, SetColorKeepAlpha, ToAlpha: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
+// GASBitmapFilterObject, filter, SetDistance, SetAngle, SetKnockout, SetHideObject, SetInner, g_blurXName_1a29b68, g_blurYName_1a29b70, g_strengthName_1a3a218, g_knockoutName_1a3a208, g_qualityName_1842938, SetColorKeepAlpha, ToAlpha: from thirdparty/scaleform/GASBitmapFilterObject_ddd540.h, labelled there
 // kGlowFilter, object, context, a_call: GUESS(low)
 // g_colorName_18429f4, g_alphaName_1a29d1c, g_innerName_1a3a1fc: from thirdparty/scaleform/FreeFunction_ddef10.h, labelled there
 // GFxPlaceObjectUnpackedData, GRenderer, GColor, FilterType, GetOffset, kGlow, kShadow, alpha, angle, blurFilterParams, blurX, blurY, channels, colorData, distance, offset, passes, raw, strength, color: from thirdparty/scaleform/FilterArrayd30970_d30970.h, labelled there
