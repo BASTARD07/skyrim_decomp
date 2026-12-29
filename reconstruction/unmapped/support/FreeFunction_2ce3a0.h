@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image; one F4 sibling body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles Iterator::operator++ (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Function2ce3a0: GUESS(low)
 #pragma once
 

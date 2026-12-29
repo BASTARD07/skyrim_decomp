@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b18cf9ce9d209df11aeb7999c2e5595163819428d0e4b634b708bd7197de7054",
+        "object_sha256": "bcbe0c68f0c79b0558077b8711a49f3f1c8fd9bae3c6b480b109b7ed334369ba",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTSmartPointer.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "99cd0d4cd03c90fe2ace4e9f21653338e3b517a8",
+    "base_sha": "928e6f525ccf96122a148fdf25bb8c79c5da3979",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0e925ae72ac2ffae65b0453b763cd58d7a59465a",
+    "head_sha": "b5ba20d0250c5d5975a07dec2235bdc1e04cdc97",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52137535409,
+    "run_id": 52394969033,
     "rva": "0x8af2b0",
     "schema": 2,
-    "source_sha256": "49918028bc503f7029705b7649baab1f6617037cac51d2744662048eb3c19900",
+    "source_sha256": "79a6e0efc2a8024c8d84913f665a5b6af540c9dc22f83549c042c9083544f335",
     "status": "pass",
     "symbols": [
       "??1CombatBehaviorLand_8af2b0@@QEAA@XZ"
@@ -86,12 +86,18 @@
     "unit": "reconstruction/skyrim/ai/combat/CombatBehaviorLand_8af2b0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "drafter_model": "claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x8af2b0",
   "match_record_schema": 2,
   "matchers": [
     {
       "handle": "schmuck176"
+    },
+    {
+      "handle": "david581"
+    },
+    {
+      "handle": "pondturtle"
     },
     {
       "handle": "unwit1"
@@ -114,7 +120,7 @@
         "candidate": {
           "code_section_sha256": "b5e646bf83e00e8d6841195fd6670ada79283e3563e6b6c3f9d44f697ea91cc6",
           "code_sections": 1,
-          "object_sha256": "b18cf9ce9d209df11aeb7999c2e5595163819428d0e4b634b708bd7197de7054"
+          "object_sha256": "bcbe0c68f0c79b0558077b8711a49f3f1c8fd9bae3c6b480b109b7ed334369ba"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorLand_8af2b0.cpp",
-          "source_revision": "49918028bc503f7029705b7649baab1f6617037cac51d2744662048eb3c19900"
+          "source_revision": "79a6e0efc2a8024c8d84913f665a5b6af540c9dc22f83549c042c9083544f335"
         },
         "symbol_map_sha256": "7b124a8079554ac0666e20083dfd04e1f199016e7c24095ccfe8253442c79b78",
         "target": {
@@ -206,7 +212,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorLand_8af2b0.cpp",
-    "digest": "49918028bc503f7029705b7649baab1f6617037cac51d2744662048eb3c19900",
+    "digest": "79a6e0efc2a8024c8d84913f665a5b6af540c9dc22f83549c042c9083544f335",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTSmartPointer.h",

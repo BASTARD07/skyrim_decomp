@@ -9,6 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_3_f4.cpp:328 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_5_o2.cpp:304 resembles BSTScatterTableIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_d_o2_mbstarray.cpp:167 resembles BSTHashMap::SetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NavMesh::operator new: from unmapped/support/ObstacleTaskData_4d5d20.h, labelled there
 // NavMesh, BSNavmesh, TESChildCell, BSNavmeshObstacleData, BSNavmeshObstacleUndoData: EXE_RTTI STANDIN; partial views
 // CopyNavMeshDataTo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSTScatterTableIterator, entry, last: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -23,8 +24,11 @@
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObstacleDataPointer, ObstacleUndoDataPointer: GUESS(low); CommonLibSSE-NG holds both kinds in a NiPointer, which counts the same way
 // FindRandomPointWithinRadius, MoveAwayFromEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSPathingLocation.h
+// Function11e31d0, Function11e3850, a_triangle, a_inside, a_height: GUESS(low); the first as in the merged Pathing_4d7ac0.h
 // FindTriangleForLocationFilter: EXE_RTTI STANDIN
 // BSNavmesh::kNoTriangle, Function11e2ed0, a_center, a_radius, a_result, a_point, a_filter, a_distance: GUESS(low); the second as in the merged unit BSNavmesh_11e2ed0
+// BSNavmesh::AddObstacle, BSNavmesh::RemoveObstacle, BSNavmesh::AddClosedDoor, BSNavmesh::RemoveClosedDoor, NavMeshCuts_4d5d20, ObstacleOwner_4d5d20, a_obstacle, a_cuts, a_door, a_doorID, a_size: GUESS(low)
 // BSTArray, BSTScatterTable and its parts: from the merged headers; TESForm, NiPoint3, BSTSmartPointer, BSIntrusiveRefCounted: from bsscript/Actor_6c5220.h; BSPathingCell, BSPathingDoor: from PathingDoor_4e1950.h; labelled there
 // Other units that need a navigation mesh include this header.
 // unk00C, unk0A, unk0C, unk24, unk7: GUESS(low); unknown members, named by their offsets
@@ -36,10 +40,10 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../bscore/BSTArray_ce0a20.h"
-#include "../../bscore/BSTScatterTable.h"
-#include "../../bsscript/Actor_6c5220.h"
-#include "PathingDoor_4e1950.h"
+#include "bscore/BSTArray_ce0a20.h"
+#include "bscore/BSTScatterTable.h"
+#include "bsscript/Actor_6c5220.h"
+#include "skyrim_shared/pathfinding/PathingDoor_4e1950.h"
 
 class NiRefObject
 {
@@ -69,6 +73,8 @@ public:
 
 class bhkRigidBody;
 struct FindTriangleForLocationFilter;
+struct NavMeshCuts_4d5d20;
+struct ObstacleOwner_4d5d20;
 
 // What an obstacle on the navigation meshes is made from.
 class BSNavmeshObstacleData : public NiRefObject
@@ -77,7 +83,7 @@ public:
     BSNavmeshObstacleData();            // callee at 0x11f2630
     ~BSNavmeshObstacleData() override;  // callee at 0x11f26f0
 
-    std::uint64_t                          unk10;      // 10
+    const ObstacleOwner_4d5d20*            unk10;      // 10
     NiPointer<bhkRigidBody>                rigidBody;  // 18
     std::uint64_t                          unk20;      // 20
     std::uint32_t                          unk28[28];  // 28
@@ -281,6 +287,20 @@ public:
 
     std::uint16_t Function11e2ed0(const NiPoint3& a_point, const FindTriangleForLocationFilter& a_filter);  // callee at 0x11e2ed0
     NiPoint3      MoveAwayFromEdge(const NiPoint3& a_point, float a_distance);                              // callee at 0x11e45d0
+    // Tells whether a search with the default filter finds a triangle for a point.
+    bool Function11e3850(const NiPoint3& a_point);  // callee at 0x11e3850
+    // guess: finds the triangle for a point with the default filter and tells whether the point lies inside it; false when there is none.
+    bool Function11e31d0(const NiPoint3& a_point, std::uint16_t& a_triangle, bool& a_inside);  // callee at 0x11e31d0
+    // Gives the height of a triangle at a point; false when it has none there.
+    bool ComputeTriangleZForLocation(std::uint16_t a_triangle, const NiPoint3& a_point, float& a_height) const;  // callee at 0x11e3a50
+
+    // Put an obstacle or a closed door into the mesh or take it out again; each says whether that was done.
+    // guess: putting an obstacle in records the edges it changes in the two lists of a_cuts.
+    bool AddObstacle(const ObstacleDataPointer& a_obstacle, NavMeshCuts_4d5d20& a_cuts);                      // callee at 0x11e5ef0
+    // guess: taking it out records in the same lists the edges it gives back.
+    bool RemoveObstacle(const ObstacleDataPointer& a_obstacle, NavMeshCuts_4d5d20& a_cuts);                   // callee at 0x11e5fa0
+    bool AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& a_door, const ObstacleDataPointer& a_obstacle);  // callee at 0x11e68e0
+    bool RemoveClosedDoor(std::uint32_t a_doorID);                                                            // callee at 0x11e6bc0
 
     std::uint32_t                                                          unk00C;                 // 00C
     HeapArray<BSNavmeshVertex>                                             vertices;               // 010
@@ -309,6 +329,14 @@ public:
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 public:
+    NavMesh();                                        // callee at 0x4b8f60
+    ~NavMesh() override;                              // 00
+    std::uint32_t  QNavmeshID() override;             // 01 of BSNavmesh
+    TESObjectCELL* GetSaveParentCell() override;      // 01 of TESChildCell
+
+    // The engine heap; defined in unmapped/support/ObstacleTaskData_4d5d20.h.
+    static void* operator new(std::size_t a_size);
+
     void CopyNavMeshDataTo(BSTSmartPointer<NavMesh>& a_copy) const;  // compared: 0x4bc2b0
     void Function4bc1c0(BSTSmartPointer<NavMesh>& a_copy) const;     // compared: 0x4bc1c0
 };

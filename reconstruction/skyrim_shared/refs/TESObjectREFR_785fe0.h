@@ -6,15 +6,20 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:340
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_2_f5.cpp:326
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14081ce90.cpp:109 resembles IAnimationGraphManagerHolder::GetAnimationGraphManager (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BGSArtObject, BSAnimationGraphManager, MagicCaster, NiAVObject, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BipedAnim, DoorTeleportData, REFR_LOCK, BSTSmartPointer, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::GetAnimationGraphManager, TESObjectREFR::kLockExtra, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::ApplyArtObject, TESObjectREFR::GetScale, TESObjectREFR::GetWaterHeight, TESObjectREFR::CreateRefHandle, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, a_eventName, a_out, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential, a_artObject, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, a_transform, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSArtObject, BSAnimationGraphManager, MagicCaster, NiAVObject, TESEffectShader, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BipedAnim, DoorTeleportData, REFR_LOCK, BSTSmartPointer, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::GetAnimationGraphManager, TESObjectREFR::kLockExtra, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::ApplyArtObject, TESObjectREFR::ApplyEffectShader, TESObjectREFR::GetScale, TESObjectREFR::GetWaterHeight, TESObjectREFR::CreateRefHandle, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, a_eventName, a_out, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential, a_artObject, a_duration, a_facingRef, a_attachToCamera, a_attachNode, a_interfaceEffect, a_transform, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL, IAnimationGraphManagerHolder, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSAnimationGraphEvent, LOADED_REF_DATA, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, TESObjectREFR::SlotA*, TESObjectREFR::SetPositionBase, TESObjectREFR::HasSyncSprint, TESObjectREFR::AsActor, TESObjectREFR::unk*, a_inheritRotation, a_matrix, a_newCell, a_newSpace: GUESS(low)
-// TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IAnimationGraphManagerHolder::Slot*, TESObjectREFR::Slot*, TESObjectREFR::SlotA*, TESObjectREFR::SetPositionBase, TESObjectREFR::HasSyncSprint, TESObjectREFR::unk*, a_inheritRotation, a_matrix, a_newCell, a_newSpace: GUESS(low)
+// TESObjectREFR::AsActor, TESObjectREFR::AddLockChange, TESObjectREFR::GetMyLock, TESObjectREFR::GetObjectReference, TESObjectREFR::GetHandle, TESObjectREFR::DetachFromParentRef3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::DetachAllChildRef3D: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::GetItemCount, TESObjectREFR::GetRotationMatrix, TESObjectREFR::GetTransform, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::GetFullLODRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::Function2e49c0: GUESS(low); as in the merged TESObjectREFR.cpp
 #pragma once
 
 #include <cstddef>
@@ -27,10 +32,12 @@
 #include "BSPointerHandle_4792c0.h"
 
 class BGSArtObject;
+class BGSScene;
 class BSAnimationGraphManager;
 class BipedAnim;
 class MagicCaster;
 class NiAVObject;
+class TESEffectShader;
 class TESObjectCELL;
 class TESWorldSpace;
 struct BSAnimationGraphEvent;
@@ -109,14 +116,14 @@ public:
     virtual void Slot40();  // 40
     virtual void Slot41();  // 41
     virtual void Slot42();  // 42
-    virtual void Slot43();  // 43
+    virtual bool GetFullLODRef() const;  // 43
     virtual void Slot44();  // 44
     virtual void Slot45();  // 45
     virtual void Slot46();  // 46
     virtual void Slot47();  // 47
     virtual void Slot48();  // 48
     virtual void Slot49();  // 49
-    virtual void Slot4A();  // 4A
+    virtual BGSScene* GetCurrentScene() const;  // 4A
     virtual void Slot4B();  // 4B
     virtual void Slot4C();  // 4C
     virtual void Slot4D();  // 4D
@@ -209,6 +216,8 @@ public:
     void DetachAllChildRef3D();   // compared: 0x3038c0
     void ApplyArtObject(BGSArtObject* a_artObject, float a_duration, TESObjectREFR* a_facingRef, bool a_attachToCamera, bool a_inheritRotation,
         NiAVObject* a_attachNode, bool a_interfaceEffect);  // compared: 0x36d190
+    void ApplyEffectShader(TESEffectShader* a_effectShader, float a_duration, TESObjectREFR* a_facingRef, bool a_attachToCamera, bool a_inheritRotation,
+        NiAVObject* a_attachNode, bool a_interfaceEffect);  // compared: 0x2f7420
 
     float             GetScale() const;                                                        // callee at 0x2e6f30
     std::int32_t      GetItemCount(TESBoundObject* a_object);                                  // callee at 0x2e8630; a member of PlayerCharacter in the merged unit of that address
@@ -218,6 +227,8 @@ public:
     void              MoveRefToNewSpace(TESObjectCELL* a_newCell, TESWorldSpace* a_newSpace);  // callee at 0x2f1e50
     TESWorldSpace*    GetWorldSpace() const;                                                   // callee at 0x2f3e00
     float             GetWaterHeight() const;                                                  // callee at 0x2f5860
+    NiAVObject*       GetNiNode();                                                             // callee at 0x2ebce0
+    bool              Function2e49c0() const;                                                  // callee at 0x2e49c0; guess: whether it or its object is seen from afar
     ObjectRefHandle   CreateRefHandle();                                                       // callee at 0x2f60c0
     DoorTeleportData* GetTeleportData() const;                                                 // callee at 0x301090
     REFR_LOCK*        GetMyLock() const;                                                       // callee at 0x301410

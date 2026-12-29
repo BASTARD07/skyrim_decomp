@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dc6f3462623db2490a61d6667d00567d8dc633d436b95703901ffa6b8830abd8",
+        "object_sha256": "03394dc4b71ba0b7705f31599babc83dcc334c79f503a92643e9d9e5e682b14e",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bssystem/Owner128c340.h",
+          "reconstruction/bssystem/Win32FileType_6141c0.h",
           "reconstruction/leaves/RecordUpdates.h",
           "reconstruction/unmapped/support/Allocator3356368.h",
           "reconstruction/unmapped/support/Callback.h",
@@ -37,6 +39,10 @@
           "reconstruction/unmapped/support/CreateCollectionRequest_134e620.h",
           "reconstruction/unmapped/support/Element13f6cf0.h",
           "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+          "reconstruction/unmapped/support/FixedString_1349f30.h",
+          "reconstruction/unmapped/support/FreeFunction_128c1a0.h",
+          "reconstruction/unmapped/support/FreeFunction_128c360.h",
+          "reconstruction/unmapped/support/FreeFunction_128c380.h",
           "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
           "reconstruction/unmapped/support/FreeFunction_1400a60.h",
           "reconstruction/unmapped/support/FreeFunction_14261c0.h",
@@ -46,10 +52,14 @@
           "reconstruction/unmapped/support/GrowingText.h",
           "reconstruction/unmapped/support/GrowthAllocator.h",
           "reconstruction/unmapped/support/JsonText.h",
+          "reconstruction/unmapped/support/Obj12586a0.h",
+          "reconstruction/unmapped/support/Obj12586e0.h",
           "reconstruction/unmapped/support/Obj1331110.h",
           "reconstruction/unmapped/support/Obj134d980_134d980.h",
           "reconstruction/unmapped/support/Obj134ddb0_134ddb0.h",
           "reconstruction/unmapped/support/Obj13e0e90.h",
+          "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+          "reconstruction/unmapped/support/RecordText1364860.h",
           "reconstruction/unmapped/support/ReplyRequest.h",
           "reconstruction/unmapped/support/ServiceRequest.h",
           "reconstruction/unmapped/support/ServiceResponse.h",
@@ -62,7 +72,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c44fdc00be55325ae90aa716dce37f93e51a3ba8",
+    "base_sha": "5069d0f6d090ba69f077289d25cfe04db6336d7e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -73,7 +83,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "528a5275246aa175d830e1e386b9aa23f78f8d51",
+    "head_sha": "ab2db5e114674e84d0a0c1195a35c0b64913c936",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -86,10 +96,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52117162499,
+    "run_id": 52420077962,
     "rva": "0x1357a20",
     "schema": 2,
-    "source_sha256": "166da243df7543be2779704081d2597e1d9e6ee0419a9ebaa63e83f9e4de3e47",
+    "source_sha256": "61e3d5e9b15c71fa97d10bb058a9edb648ea87ff41ad1d7267e34a43abc44330",
     "status": "pass",
     "symbols": [
       "?Read@GetContentRequest_1357a20@@UEAA?AV?$ObjectOwner@VBaseCallback@bnet@@@@AEAVServiceReply@@@Z"
@@ -125,7 +135,7 @@
         "candidate": {
           "code_section_sha256": "a2ad4fcb7aa5e9f93e26a4f944a6797cbe5b5825c17bc98e33daaaca3a382524",
           "code_sections": 6,
-          "object_sha256": "dc6f3462623db2490a61d6667d00567d8dc633d436b95703901ffa6b8830abd8"
+          "object_sha256": "03394dc4b71ba0b7705f31599babc83dcc334c79f503a92643e9d9e5e682b14e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -228,7 +238,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/GetContentRequest_1357a20.cpp",
-          "source_revision": "166da243df7543be2779704081d2597e1d9e6ee0419a9ebaa63e83f9e4de3e47"
+          "source_revision": "61e3d5e9b15c71fa97d10bb058a9edb648ea87ff41ad1d7267e34a43abc44330"
         },
         "symbol_map_sha256": "f8f42faa5253934e6e2804b47e71e0e20e5af1758e5e204f092e11ea5ec2ccc0",
         "target": {
@@ -241,9 +251,11 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/GetContentRequest_1357a20.cpp",
-    "digest": "166da243df7543be2779704081d2597e1d9e6ee0419a9ebaa63e83f9e4de3e47",
+    "digest": "61e3d5e9b15c71fa97d10bb058a9edb648ea87ff41ad1d7267e34a43abc44330",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bssystem/Owner128c340.h",
+      "reconstruction/bssystem/Win32FileType_6141c0.h",
       "reconstruction/leaves/RecordUpdates.h",
       "reconstruction/unmapped/support/Allocator3356368.h",
       "reconstruction/unmapped/support/Callback.h",
@@ -252,6 +264,10 @@
       "reconstruction/unmapped/support/CreateCollectionRequest_134e620.h",
       "reconstruction/unmapped/support/Element13f6cf0.h",
       "reconstruction/unmapped/support/FixedBuffer13a06d0.h",
+      "reconstruction/unmapped/support/FixedString_1349f30.h",
+      "reconstruction/unmapped/support/FreeFunction_128c1a0.h",
+      "reconstruction/unmapped/support/FreeFunction_128c360.h",
+      "reconstruction/unmapped/support/FreeFunction_128c380.h",
       "reconstruction/unmapped/support/FreeFunction_13e05f0.h",
       "reconstruction/unmapped/support/FreeFunction_1400a60.h",
       "reconstruction/unmapped/support/FreeFunction_14261c0.h",
@@ -261,10 +277,14 @@
       "reconstruction/unmapped/support/GrowingText.h",
       "reconstruction/unmapped/support/GrowthAllocator.h",
       "reconstruction/unmapped/support/JsonText.h",
+      "reconstruction/unmapped/support/Obj12586a0.h",
+      "reconstruction/unmapped/support/Obj12586e0.h",
       "reconstruction/unmapped/support/Obj1331110.h",
       "reconstruction/unmapped/support/Obj134d980_134d980.h",
       "reconstruction/unmapped/support/Obj134ddb0_134ddb0.h",
       "reconstruction/unmapped/support/Obj13e0e90.h",
+      "reconstruction/unmapped/support/OptionalText13e7bc0.h",
+      "reconstruction/unmapped/support/RecordText1364860.h",
       "reconstruction/unmapped/support/ReplyRequest.h",
       "reconstruction/unmapped/support/ServiceRequest.h",
       "reconstruction/unmapped/support/ServiceResponse.h",
