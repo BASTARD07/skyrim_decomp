@@ -2,7 +2,6 @@
 // Code origin: the body of InitItem is adapted from the cited sibling and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: PackageTarget::InitItem, from src/f4staging/f4blk_140720000_9_o2.cpp (0x140729a00) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_9_o2.cpp:1175
 // EnterRefHandle, a_ref: GUESS(low)
 // PackageTarget, PTT_REFERENCE, PTT_OBJECT, PTT_LINKEDREF, PTT_INTERRUPT_DATA, GetRefHandle, CreateRefHandle17e640, targType, target, handle, objType, object: from unmapped/support/PackageTarget_4a64c0.h, labelled there
 // TESForm, AddCompileIndex, GetFile, GetFormType, FormType, HasEditorID, LookupByID, TESObjectREFR, ObjectRefHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
