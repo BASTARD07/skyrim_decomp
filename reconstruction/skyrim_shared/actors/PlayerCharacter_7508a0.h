@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // kScaleBit, kRevertOnlyBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers of the bits that kScale and kRevertOnly stand for there
 // TestBit, IsLive, ActorPointer, a_buf, i, visitor, targets, a_bit, a_flags, a_handle, handle, age, index, entry, it: GUESS(low)
+// RefHandle, refCount: from skyrim_shared/actors/PlayerCharacter_73f670.h, labelled there
 // kIndexMask, kAgeMask, kInUseBit, HandleEntry, g_handleTable, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
