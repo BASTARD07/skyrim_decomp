@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ObjectSet14c8ec0, ObjectSetNode14c8ec0, ObjectSplit14c8ec0, ObjectHandle14c8ec0, InsertResult14c8ec0, IgnorePrevious14c8ec0, ScriptObject14c8ec0, Insert, InsertInto, NewNode, AllocateNode, IncRef, keys, children, keyCount, count, capacity, root, freeNodes, allocator, previous, added, key, right, object, hasSplit, wasAdded, kNodeKeys14c8ec0, a_key, a_node, a_hasSplit, a_split, a_value, a_result, a_replace, a_size, unk70: GUESS(low) STANDIN; the original class is not known, and what the members mean is read from the code
-// ReleaseObject385410, old, next, ObjectHandle14c8ec0 from an object, ObjectHandle14c8ec0::operator=: GUESS(low); 0x385410 stands in the merged bsscript/VirtualMachine_14b2600.h as BSTSmartPointer<BSScript::Object>::TryRelease, the same function under the class of its owner
+// ReleaseObject385410, a_object, a_other, old, next, ObjectHandle14c8ec0 from an object, ObjectHandle14c8ec0::operator=: GUESS(low); 0x385410 stands in the merged bsscript/VirtualMachine_14b2600.h as BSTSmartPointer<BSScript::Object>::TryRelease, the same function under the class of its owner
 #pragma once
 
 #include <cstddef>
