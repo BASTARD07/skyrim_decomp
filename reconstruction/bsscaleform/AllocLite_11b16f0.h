@@ -7,7 +7,7 @@
 // pullBest, InitSegment, PullBestGrEq, FindBestGrEq, FindGrEq, Remove, alignmentIsOK: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pPrev, pNext, Parent, Child, AddrParent, AddrChild, ParentSeg, Size, Tree, Root, MinShift, MinSize, MinMask, SizeTree, AddrTree, FreeBlocks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetMinSize, kMinHeadSize, FindLeEq, RadixTreeMulti::Insert, Free: GUESS(low)
+// GetMinSize, kMinHeadSize: GUESS(low)
 // Adapted bodies: PullBestGrEq, FindBestGrEq, alignmentIsOK and the short pullBest follow the source above, Insert the source below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_o2.cpp:1066
 #pragma once
@@ -33,10 +33,7 @@ public:
     void Remove(T* a_node);  // callee at 0x11b1340
 
     // Finds the smallest key that is at least as large as the given one.
-    const T* FindGrEq(std::size_t a_key) const;  // callee at 0x11b0d60; at 0x11b0cb0 for the address tree
-
-    // Finds the largest key that is at most as large as the given one.
-    const T* FindLeEq(std::size_t a_key) const;  // callee at 0x11b0e20
+    const T* FindGrEq(std::size_t a_key) const;  // callee at 0x11b0d60
 
     // Adds a node; hands out the node that already has its key, or null.
     T* Insert(T* a_node)
@@ -79,7 +76,6 @@ class RadixTreeMulti
 {
 public:
     void Remove(T* a_node);  // callee at 0x11b1470
-    void Insert(T* a_node);  // callee at 0x11b1100
 
     const T* FindBestGrEq(std::size_t a_key) const { return Tree.FindGrEq(a_key); }
 
@@ -125,9 +121,6 @@ public:
 
     // Makes a new segment one free run.
     void InitSegment(TreeSeg* a_segment);  // callee at 0x11b1060
-
-    // Gives a run back and joins it with the free runs before and after it in its segment.
-    void Free(TreeSeg* a_segment, void* a_start, std::size_t a_size, std::size_t a_alignSize);  // compared: 0x11b0ed0
 
 private:
     // A gap in front of an aligned block stays free only when it is at least this large.

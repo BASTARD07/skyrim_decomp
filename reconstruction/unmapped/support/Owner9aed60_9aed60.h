@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; FO4 sibling names, community headers and sibling sources through SaveEntriesFunctor_9c9710.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner9aed60, Item9adfc0, Save, formID, table, Function9adfc0, a_context, a_storage, SaveItems, ok, context, storage, a_item, items: GUESS(low) STANDIN
+// Owner9aed60, Item9adfc0, Save, unk00, formID, unk1C, table, Function9adfc0, a_context, a_storage, SaveItems, ok, context, storage, a_item, items: GUESS(low) STANDIN
 // SavedTable, BSContainer, GameScript::WriteFormIDToSave, BSStorage, BSStorage::WriteValue: from SaveEntriesFunctor_9c9710.h, BSStorage_9b0ce0.h and the headers they include, labelled there
 #pragma once
 
