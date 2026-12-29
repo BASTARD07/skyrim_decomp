@@ -562,5 +562,74 @@ class SwitchTableTest(unittest.TestCase):
                 h.target_section(data[:at] + blob + data[at + len(blob):], rva)
 
 
+class ParallelCompileRequestsTest(unittest.TestCase):
+    def test_parallel_unique_unit_compiles_preserve_order_out_dirs_and_error_isolation(self):
+        import threading
+        inputs = fx.inputs()
+        _sym, sec = compare.find_function(CoffObject(inputs['object_bytes']), fx.FUNCTION)
+        target_row = dict(rva=0x1000, size=len(sec.data), extraction='linked-reference-inference',
+                          **h.section_hash(sec))
+        target_row2 = dict(target_row, rva=0x2000)
+        recipe_rel = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            work = Path(tmp) / 'work'
+            for name in ('reconstruction/a/One.cpp', 'reconstruction/a/Two.cpp', 'reconstruction/a/Bad.cpp'):
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('int f() { return 0; }\n', encoding='utf-8')
+            recipe_path = root / recipe_rel
+            recipe_path.parent.mkdir(parents=True, exist_ok=True)
+            recipe_bytes = json.dumps({'sdk': '10.0.17763.0', 'flags': ['/O2']}).encode()
+            recipe_path.write_bytes(recipe_bytes)
+            bindir = root / 'vc/VC/Tools/MSVC/14.16/bin/Hostx64/x64'
+            bindir.mkdir(parents=True, exist_ok=True)
+            sdk_inc = root / 'vc/Windows Kits/10/Include/10.0.17763.0/ucrt'
+            sdk_inc.mkdir(parents=True, exist_ok=True)
+
+            manifest = {
+                'recipe_sha256': {recipe_rel: h.digest(recipe_bytes)},
+                'functions': [target_row, target_row2],
+            }
+            refs = [
+                {'unit': 'reconstruction/a/One.cpp', 'rva': 0x1000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                {'unit': 'reconstruction/a/Two.cpp', 'rva': 0x2000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                {'unit': 'reconstruction/a/Bad.cpp', 'rva': 0x1000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+                # Duplicate unit/recipe reuses the first compile without invoking the compiler twice.
+                {'unit': 'reconstruction/a/One.cpp', 'rva': 0x2000, 'symbol': fx.FUNCTION, 'recipe': recipe_rel},
+            ]
+
+            barrier = threading.Barrier(3, timeout=5)
+            seen = {}
+            lock = threading.Lock()
+
+            def fake_compile(_ctx, _tree, unit, _recipe, out_dir, _tool):
+                out_dir.mkdir(parents=True, exist_ok=True)
+                with lock:
+                    seen[unit] = out_dir.name
+                barrier.wait()
+                if unit.endswith('Bad.cpp'):
+                    raise ci.contrib.Stop(ci.contrib.COMPILE, 'failed')
+                obj = out_dir / 'candidate.obj'
+                obj.write_bytes(inputs['object_bytes'])
+                return {'object': obj}
+
+            with patch.object(ci.contrib, 'sdk_include_dirs', return_value=(sdk_inc.parents[2], [sdk_inc])), \
+                    patch.object(ci.contrib, 'compile_unit', side_effect=fake_compile):
+                rows = ci.compile_requests(root, root, refs, bindir, work, manifest, jobs=3)
+
+            self.assertEqual(seen, {
+                'reconstruction/a/One.cpp': '0',
+                'reconstruction/a/Two.cpp': '1',
+                'reconstruction/a/Bad.cpp': '2',
+            })
+            self.assertEqual([(r['unit'], r['rva'], r['result']) for r in rows], [
+                ('reconstruction/a/One.cpp', '0x1000', 'hash-match'),
+                ('reconstruction/a/Two.cpp', '0x2000', 'hash-match'),
+                ('reconstruction/a/Bad.cpp', '0x1000', 'mismatch'),
+                ('reconstruction/a/One.cpp', '0x2000', 'hash-match'),
+            ])
+
+
 if __name__ == '__main__':
     unittest.main()
