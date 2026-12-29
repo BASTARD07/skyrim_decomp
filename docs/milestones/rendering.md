@@ -151,10 +151,10 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 519 | 498 | 96.0% | 5 | 0 | 16 | 0 | 7048 |
 | B: Shaders and materials | 561 | 529 | 94.3% | 14 | 0 | 18 | 0 | 21841 |
-| C: Batching, passes, camera, culling | 379 | 361 | 95.3% | 9 | 1 | 8 | 0 | 5076 |
+| C: Batching, passes, camera, culling | 379 | 361 | 95.3% | 9 | 1 | 8 | 0 | 5906 |
 | D: Image space, sky, water system | 872 | 839 | 96.2% | 13 | 0 | 20 | 0 | 31654 |
 | E: Shadows | 137 | 124 | 90.5% | 10 | 0 | 3 | 0 | 5614 |
-| **Total A-E** | 2468 | 2351 | 95.3% | 51 | 1 | 65 | 0 | 71233 |
+| **Total A-E** | 2468 | 2351 | 95.3% | 51 | 1 | 65 | 0 | 72063 |
 | Adjacent, not assigned | 1375 | 1310 | 95.3% | 30 | 0 | 35 | 0 | 47922 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -231,18 +231,18 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 143 | 136 | 6 | 0 | 1 | 0 | absent from the ready queue (1) | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 236 | 225 | 3 | 1 | 7 | 0 | absent from the ready queue (6) | gamebryo |
+| C1 Render passes, batch renderer, accumulators | 143 | 136 | 5 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
+| C2 Camera, frustum, culling, occlusion and portals | 236 | 225 | 4 | 1 | 6 | 0 | absent from the ready queue (5) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BSShaderAccumulator | C1 | 49 | 48 | 1 | 0 | 0 | 0 | 145 |
-| BSBatchRenderer | C1 | 40 | 36 | 4 | 0 | 0 | 0 | 0 |
+| BSBatchRenderer | C1 | 40 | 36 | 3 | 0 | 1 | 0 | 0 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
 | CullJob_SetupDeferredAppend | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiCamera | C2 | 36 | 32 | 0 | 0 | 4 | 0 | 36 |
+| NiCamera | C2 | 36 | 32 | 1 | 0 | 3 | 0 | 36 |
 | BSCullingProcess | C2 | 31 | 30 | 0 | 0 | 1 | 0 | 0 |
 | BSCompoundFrustum | C2 | 29 | 25 | 2 | 1 | 1 | 0 | 0 |
 | BSPortalGraphEntry | C2 | 12 | 11 | 1 | 0 | 0 | 0 | 19 |
