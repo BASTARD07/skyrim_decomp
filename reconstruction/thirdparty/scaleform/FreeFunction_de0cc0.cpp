@@ -21,7 +21,7 @@ void Functionde0cc0(const GASFnCall& a_call)
     }
     a_call.result->SetAsObject_d0d6d0(object.get());
 
-    // A glow is not moved.
+    // A glow is not moved. NOTE: original works out its offset twice, once for each of the two values.
     object->SetDistance(0);
     object->SetAngle(0);
 

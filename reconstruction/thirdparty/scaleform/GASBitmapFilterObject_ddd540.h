@@ -56,6 +56,7 @@ public:
 
     // Sets how far the effect is moved, in twentieths of a pixel. The offset follows every change of the distance or the angle.
     // NOTE: original does so for a new object too, which has no angle yet; the functions that make a filter call SetAngle next.
+    // inline: 0xddef10, 0xde0cc0 and 0xde3aa0, compared functions that contain it, are its only users.
     void SetDistance(std::uint16_t a_distance)
     {
         filter.distance = a_distance;
@@ -63,6 +64,7 @@ public:
     }
 
     // Sets the direction in which the effect is moved, in tenths of a degree.
+    // inline: 0xddef10, 0xde0cc0 and 0xde3aa0, compared functions that contain it, are its only users.
     void SetAngle(std::uint16_t a_angle)
     {
         filter.angle = a_angle;
@@ -70,12 +72,14 @@ public:
     }
 
     // Sets the distance as a script gives it, in pixels.
+    // inline: 0xddef10 and 0xde3aa0, compared functions that contain it, are its only users.
     void SetDistanceInPixels(std::int32_t a_pixels)
     {
         SetDistance(static_cast<std::uint16_t>(a_pixels * 20));
     }
 
     // Sets the angle as a script gives it, in degrees.
+    // inline: 0xddef10 and 0xde3aa0, compared functions that contain it, are its only users.
     void SetAngleInDegrees(std::int32_t a_degrees)
     {
         SetAngle(static_cast<std::uint16_t>(a_degrees * 10));
