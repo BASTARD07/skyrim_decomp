@@ -36,6 +36,7 @@ void AllocLite::Free(TreeSeg* a_segment, void* a_start, std::size_t a_size, std:
 
     DualTNode* node = static_cast<DualTNode*>(a_start);
     std::size_t blocks = a_size >> MinShift;
+    // The run is made a node of its own first; joining it to a neighbour writes the pair again below.
     node->Size = blocks;
     node->ParentSeg = a_segment;
     if (before) {

@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; FO4 sibling names, community headers and sibling sources through SaveEntriesFunctor_9c9710.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9aed60 Owner9aed60::Save
 // CI hash: 0x9aed60 ?Save@Owner9aed60@@QEAA_NPEAXAEAVBSStorage@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -29,7 +29,7 @@ bool Owner9aed60::Save(void* a_context, BSStorage& a_storage)
     if (!GameScript::WriteFormIDToSave(a_storage, formID)) {
         return false;
     }
-    if (WriteValue_9b0ce0(a_storage, table.Count()) != 0) {
+    if (a_storage.WriteValue(table.Count()) != BSStorageDefs::ErrorCode::kNone) {
         return false;
     }
     SaveItems items{ true, a_context, &a_storage };
