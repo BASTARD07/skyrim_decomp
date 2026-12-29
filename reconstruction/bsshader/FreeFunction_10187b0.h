@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the Fallout 4 decompilation; types, offsets, the mask of dynamic attributes and the order of the calls are from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_7_o2.cpp:310
-// BSGraphics, Utility, CreateDynamicLineShape, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSGraphics, Utility, CreateDynamicLineShape, CreateDynamicTriShape, PackVertexData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // DynamicLineShape, Renderer, LockDynamicData, UnlockDynamicData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the lock functions belong to BSDynamicLines there
 // BSDynamicLines_10187b0, BSGeometry_10187b0: EXE_RTTI STANDIN; the image's BSDynamicLines and BSGeometry
 // ScrapHeap, Allocate, Deallocate, GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -38,6 +38,12 @@ namespace BSGraphics
     public:
         // Creates the vertex and index buffers of a line list. Callee at 0x100d270.
         DynamicLineShape* CreateDynamicLineShape(const void* a_vertexData, std::uint32_t a_vertexDataSize,
+            std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount, const std::uint16_t* a_indices,
+            std::uint32_t a_indexCount);
+
+        // Creates the vertex and index buffers of a triangle list; the geometry keeps them in the same member as those of
+        // a line list. Callee at 0x100c2f0.
+        DynamicLineShape* CreateDynamicTriShape(const void* a_vertexData, std::uint32_t a_vertexDataSize,
             std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount, const std::uint16_t* a_indices,
             std::uint32_t a_indexCount);
     };
