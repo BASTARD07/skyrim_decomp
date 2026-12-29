@@ -5,6 +5,7 @@
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxCharacterHandle::GFxCharacterHandle, GetMovieRoot: GUESS(low)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
+// HasClipEventHandler, a_event: GUESS(low)
 // displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
 // GASFnCall: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // The two character classes declare every slot, most of them without a known purpose.
@@ -200,6 +201,7 @@ public:
 
     GFxCharacterHandle* GetCharacterHandle();  // compared: 0xd31c90
 
+    bool HasClipEventHandler(const GFxEventId& a_event);  // callee at 0xd359f0
     void GetAbsolutePath(GString* a_path);        // callee at 0xd33400
     void Functiond38130(const GASString& a_name);  // compared: 0xd38130
 
