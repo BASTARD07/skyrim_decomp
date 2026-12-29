@@ -67,7 +67,7 @@
 // normal, constant, activePlanes, basePlaneStates, cullingPlanes, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, Dot, Unitize, UnitCross, Length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_maxShadowDistance, g_unitY, g_zeroPoint, g_shadowMapResolution, g_shadowSceneNode: GUESS(medium); inferred from the projection and lighting calculations
 // ShadowSetting, BSTArray, Point2, CullingProcess, GenerateConvexHull2D: STANDIN GUESS(medium); partial views for settings, array access and culling
-// HasFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// HasFlag, SetPlane: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // viewFrustum, minNearPlaneDist, maxFarNearRatio, port, lodAdjust: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // light, shadowMapCount, shadowMapDataList, ShadowMapData, projection, camera, shaderAccumulator, unitsPerTexel, shadowMapRect, cullingProcess, sunVector, lastSunVector, fullFrustumCamera, fullFrustumCullingProcessArray, sunUpdate, sunUpdateMode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // InterpolateSunDirection, BuildCascadeCameraCullingPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -77,7 +77,7 @@
 // SetUpOnce, g_memoryManager, g_memoryManagerState, g_tlsMemoryContext, doCustomCullPlanes: GUESS(low)
 // bDisableShadowJumps, fSunShadowUpdateTime, fSunStaticTimeUpdateScale, fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort, g_realDeltaTime, g_sunDirectionCosThreshold: GUESS(medium); game INI settings and timing globals read by UpdateCamera and InterpolateSunDirection
 // IMemoryHeap, GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetLight, GetColumn, GetEntry, GetWorldLocation, GetWorldTranslate, SetRotate, SetTranslate, SetPort, SetPlane, AllocateArray, GetCustomCullPlanes: GUESS(medium); inline accessors matching the surrounding field layouts
+// GetLight, GetColumn, GetEntry, GetWorldLocation, GetWorldTranslate, SetRotate, SetTranslate, SetPort, AllocateArray, GetCustomCullPlanes: GUESS(medium); inline accessors matching the surrounding field layouts
 #ifndef BSSHADOWDIRECTIONALLIGHT_1581A80_H
 #define BSSHADOWDIRECTIONALLIGHT_1581A80_H
 
