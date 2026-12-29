@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h and skyrim/magic/ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; through bscore/BSString_149520.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
 // Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DescriptionTags148b40: from FreeFunction_148e40.h, labelled there
-// TESForm, TESGlobal: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
-// ActorValueInfo, ActorValueList, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
+// BSString, Assign: from bscore/BSString_149520.h, labelled there
+// TESForm, TESGlobal, formType, value: from skyrim_shared/forms/TESGlobal_340920.h, labelled there
+// ActorValueInfo, ActorValueList, actorValues, Is, g_list219dec8: from skyrim_shared/actors/ActorValueList_4453e0.h, labelled there
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unit bsscript/ConsoleFunctions_376c10.h
 // g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, g_player3230778, Actor::ScaleDamage6892f0, kGlobalForm, kInvertedValue, kPercentValue, kPercentFactor, a_editorID, a_change, a_unk: GUESS(low)
