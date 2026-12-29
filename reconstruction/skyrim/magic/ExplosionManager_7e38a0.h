@@ -85,7 +85,8 @@ public:
     using value_type = Explosion;
 
     // Points the output at the explosion. The merged unmapped/support/Explosion_5ddca0.h takes the handle without const, because the function
-    // clears a stale one; the smart pointer of the included BSPointerHandleLookup.h hands it over as const, so this has const too.
+    // clears a stale one; the smart pointer of the included BSPointerHandleLookup.h hands it over as const, so this has const too
+    // and does not clear it.
     // noinline: own body at 0x5ddca0; the image calls it out of line
     __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<Explosion>& a_handle, NiPointer<Explosion>& a_out)
     {

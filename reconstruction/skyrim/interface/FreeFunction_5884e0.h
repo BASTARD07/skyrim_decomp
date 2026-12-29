@@ -46,6 +46,7 @@ static_assert(sizeof(CollectionInfo5884e0) == 0xF8, "CollectionInfo5884e0 size")
 
 // The two steps that find the listed collection with a key and that list a new one. Named as in unmapped/support/FreeFunction_58c8b0.h,
 // whose views of the key and of the collection have another string class.
+// The merged unmapped/support/FreeFunction_586b50.h returns the base class MarketplaceContent here and tests for a collection itself.
 MarketplaceContentCollection* Function5869a0(const BSPlatform::TextPair& a_key);                     // callee at 0x5869a0
 MarketplaceContentCollection* Function58c8b0(const BSPlatform::BSUserContentCollection& a_content);  // callee at 0x58c8b0
 

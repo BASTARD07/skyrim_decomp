@@ -164,6 +164,7 @@ static_assert(sizeof(CombatBlackboard) == 0x48, "CombatBlackboard size");
 
 // The area an actor is kept in while it fights. Only the slots up to the one called are declared; declared again because
 // the merged headers with this class, such as CombatController_5631b0.h, leave that slot without its parameters.
+// Declared without the base class that merged headers give it, of which nothing is used here.
 class CombatArea
 {
 public:

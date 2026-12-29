@@ -12,7 +12,8 @@
 #include "Owneraa5f90.h"
 
 // Connects to a server, given as a numeric address or as a host name, and opens the socket first when there is none.
-// Returns 0 on success and also while the connection is still being made; any other error closes the socket and returns 1.
+// Returns 0 on success and also while the connection is still being made; any other error returns 1, and closes the socket when it was
+// the connection that failed.
 std::int32_t hkBsdSocket_abac00::Slot07(const char* a_serverName, std::int32_t a_portNumber)
 {
     SocketAddress target;

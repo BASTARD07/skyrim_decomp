@@ -13,7 +13,7 @@
 // Character::IsParalyzed: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/AIProcess_704750.h
 // FLY_STATE, FLY_STATE::kPerching, Character::GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::ReadProcess: GUESS(low)
-// CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TestBit, g_byte_20b3ef8, kProcessMeBit, kParalyzedBit, kFlyStateShift, kFlyStateMask, unkNN, a_ref, a_flags, a_bit, handle, cached, ref, attacker, subject, active: GUESS(low)
+// CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, TestBit, g_byte_20b3ef8, kParalyzedBit, kFlyStateShift, kFlyStateMask, unkNN, a_ref, a_flags, a_bit, handle, cached, ref, attacker, subject, active: GUESS(low)
 // Actor, AIProcess, ActorHandle, NiPointer, BSPointerHandleManagerInterface: from skyrim/ai/Actor.h and the headers it includes, labelled there
 #pragma once
 
@@ -47,7 +47,6 @@ public:
 class Character : public Actor
 {
 public:
-    static constexpr std::uint32_t kProcessMeBit = 1;
     static constexpr std::uint32_t kParalyzedBit = 31;
     static constexpr std::uint32_t kFlyStateShift = 18;
     static constexpr std::uint32_t kFlyStateMask = 7;

@@ -13,6 +13,6 @@
 constexpr std::uint32_t kBodyPartShift = 8;
 constexpr std::uint32_t kBodyPartMask = 0x1F;
 
-extern const float g_bodyPartFactors209e330[32];  // data at 0x209e330; one factor for each body part
+extern const float g_bodyPartFactors209e330[32];  // data at 0x209e330; one factor for each body part. guess: constant, and as long as the mask allows
 
 float GetBodyPartFactor405090(const hkpRigidBody* a_body);  // compared: 0x405090

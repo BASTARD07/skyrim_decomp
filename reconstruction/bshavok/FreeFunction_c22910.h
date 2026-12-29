@@ -19,7 +19,7 @@ struct AngularDrivec22910
     float     unk10;  // 10
     float     unk14;  // 14
     float     unk18;  // 18
-    float     tau;    // 1C, the caller at 0xb78b10 sets a half
+    float     tau;    // 1C
 };
 static_assert(offsetof(AngularDrivec22910, tau) == 0x1C, "AngularDrivec22910::tau offset");
 

@@ -56,6 +56,7 @@ public:
     CombatAnimation_55d960(Actor* a_subject, Index a_animation);  // callee at 0x80df60
 
     bool Function80e1a0();                                                // callee at 0x80e1a0; guess: whether the action can be done
+    // The merged CombatCasterData_8b4520.h takes the characters of the name instead; one of the two views is wrong.
     bool Function80e1d0(const BSFixedString& a_eventName, float& a_time);  // callee at 0x80e1d0; guess: finds the time of an event in the clips
 
     ClipArray55ec90 clips;  // 60

@@ -18,7 +18,7 @@ bool CombatController_5606e0::CanUpdate() const
         active = false;
     } else if (unk41 || inactive) {
         active = false;
-    } else if (!TestBit(subject->boolBits, Character::kProcessMeBit)) {
+    } else if (!subject->IsProcessMe()) {
         active = false;
     } else if (!subject->loadedData && subject->Function6af250() == 0) {
         active = false;

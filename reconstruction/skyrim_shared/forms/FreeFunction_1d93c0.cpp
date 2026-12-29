@@ -7,8 +7,8 @@
 // Adapted bodies: none
 #include "FreeFunction_1d93c0.h"
 
-// Tells whether forms of a type have a part that opens and closes.
-inline bool HasOpenCloseForm(std::uint32_t a_formType)
+// Tells whether forms of a type are taken for something that opens and closes.
+inline bool IsOpenCloseKind(std::uint32_t a_formType)
 {
     switch (a_formType) {
     case kActivator:
@@ -32,7 +32,7 @@ BGSOpenCloseForm* GetOpenCloseForm1d93c0(TESForm* a_form)
     BGSOpenCloseForm* result = nullptr;
     if (a_form) {
         const std::uint32_t type = static_cast<std::uint32_t>(a_form->formType);
-        if (HasOpenCloseForm(type)) {
+        if (IsOpenCloseKind(type)) {
             switch (type) {
             case kActivator:
                 result = static_cast<TESObjectACTI*>(a_form);

@@ -38,7 +38,8 @@ template <class T, class Handle = BSUntypedPointerHandle<20, 6>>
 class BSPointerHandle : public Handle
 {};
 
-// A counted entry that belongs to a key.
+// An entry of a list that belongs to a key. Its constructor assigns the members in its body, where the merged TargetEntry_3f6c90.h
+// initialises two of them.
 template <class Key>
 class bhkTTNode
 {
@@ -108,7 +109,7 @@ struct WatchStart
 class TrapTargetEntry : public TargetEntry
 {
 public:
-    // guess: watches the target from the moment everything else is set.
+    // NOTE: original starts the watch twice, one time right after the other.
     TrapTargetEntry(const BSPointerHandle<TESObjectREFR>& a_target, void* a_owner) :
         TargetEntry(a_target, a_owner)
     {

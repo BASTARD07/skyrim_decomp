@@ -8,6 +8,7 @@
 #include "BSTArray_ce0a20.h"
 #include "../skyrim_shared/pathfinding/BSNavmeshRaycast.h"
 
-// The places where a line crosses the triangles of navmeshes, in scrap memory.
+// guess: the places where a line crosses the triangles of navmeshes, in scrap memory. The element is a guess too, from its size and the way
+// it is copied.
 using EdgeLocationArray1244110 = BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>;
 static_assert(sizeof(EdgeLocationArray1244110) == 0x20, "EdgeLocationArray1244110 size");
