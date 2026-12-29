@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:144 resembles BSBTreeFile::PGFSEDL::MoveRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_6_f4.cpp:371 resembles BSBTreeFile::PGFSEDL::MoveToNode (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSBTreeFile::PGFSEDL::BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount and SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
+// Adapted bodies: BSBTreeFile::PGFSEDL::BalancedInsert, MoveToNode, MoveRight, MoveLeft and ShiftRight here, QActiveCount and SetActiveCount in PGFSEDL_20f130.h, all from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0); the other sibling files named above hold similar bodies, which were not used
 // Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and unmapped/support/FreeFunction_10c240.h, labelled there
 // bytes, distance, leftCount, rightCount, done, kept, moved, rightPosition, rest: GUESS(low)
 // 0x20f130 BSBTreeFile::PGFSEDL<Entry20f130,unsigned __int64,1024>::BalancedInsert

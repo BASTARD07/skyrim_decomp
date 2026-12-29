@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:144 resembles BSBTreeFile::PGFSEDL::MoveRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_6_f4.cpp:371 resembles BSBTreeFile::PGFSEDL::MoveToNode (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_4_f4.cpp:162 resembles BSBTreeFile::PGFSEDL::ShiftRight (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSBTreeFile::PGFSEDL::QActiveCount and BSBTreeFile::PGFSEDL::SetActiveCount from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0)
+// Adapted bodies: BSBTreeFile::PGFSEDL::QActiveCount and SetActiveCount here, BalancedInsert, MoveToNode, MoveRight, MoveLeft and ShiftRight in PGFSEDL_20f130.cpp, all from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_9_o2.cpp (CC0-1.0); the other sibling files named above hold similar bodies, which were not used
 // PGFSEDL, Entry, Key, LeafNode, BalancedInsert, MoveToNode, MoveRight, MoveLeft, ShiftRight, QActiveCount, SetActiveCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSBTreeFile, PageBasics, InteriorNode, BSFixedString: from bssystem/PageBasics_ecbdb0.h and bscore/BSFixedString.h, labelled there
 // Size, kKeyCapacity, keys, pages, count: GUESS(medium); named as in the merged bssystem/PageBasics_ecbdb0.h
@@ -58,7 +58,7 @@ static_assert(sizeof(Entry20ed40) == 0x10, "Entry20ed40 size");
 
 namespace BSBTreeFile
 {
-    // Pages with 64-bit keys hold 63 of them; the merged template has the capacity for BSResource::ID written in.
+    // Pages with 64-bit keys hold 63 of them; the merged template has the capacity for a larger key written in.
     template <>
     struct PageBasics<std::uint64_t, 1024>
     {
