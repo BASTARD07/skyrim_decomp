@@ -39,6 +39,8 @@
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"
 
+extern const __m128 g_zeroVector19ba670;
+
 class TESObjectCELL;
 class bhkPickData;
 class MagicTarget;
@@ -234,7 +236,7 @@ public:
     virtual void   unk0a();
     virtual void   unk0b();
     virtual Actor* GetCasterAsActor() const;  // 0C
-    virtual void   unk0d();
+    virtual TESObjectREFR* GetCasterObjectReference(Actor** a_outCaster) const;
     virtual NiNode* GetMagicNode();  // 0E
     virtual void   unk0f();
     virtual void   SetCurrentSpellImpl(MagicItem* a_spell);  // 10, compared: 0x5cd260
@@ -257,6 +259,7 @@ public:
     void         PlayReleaseSound(MagicItem* a_item);
     void         FinishCast();
     MagicTarget* ContinueFindPickTarget(bool a_hostile, float a_range, NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);
+    MagicTarget* FindTarget(float a_range);
 
     BSTArray<BSSoundHandle> sounds;            // 0x08
     std::uint8_t            unk20[0x08];       // 0x20
