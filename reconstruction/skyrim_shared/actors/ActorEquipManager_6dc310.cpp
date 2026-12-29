@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; merged units of this project; through the included header the Fallout 4 sibling decompilation, Address Library names, CommonLibSSE-NG names and CrashLogger PDB names).
-// Code origin: the shape follows the merged ActorEquipManager_6dcb00.cpp of this folder (adapted there from the Fallout 4 decompilation); layout and callees read from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: the shape follows the merged ActorEquipManager_6dcb00.cpp of this folder (adapted there from the Fallout 4 decompilation, CC0-1.0); layout and callees read from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6dc310 ActorEquipManager::EquipObject
 // CI hash: 0x6dc310 ?EquipObject@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z

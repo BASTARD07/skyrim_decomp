@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "BSXAudio2Audio_cd8050.h"
 
-// Moves a monitor that is in use into the list of those to be shut down and leaves its slot empty.
+// Moves a monitor that is in use into the second list and leaves its slot empty.
 void BSXAudio2Audio::ReleaseMonitor(std::uint32_t a_monitor)
 {
     BSAutoLock<BSSpinLock> guard(g_monitorLock3273af8);
