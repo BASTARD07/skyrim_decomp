@@ -14,6 +14,7 @@
 // i, j, possible, result, agent, stream, controllerNames, descriptionNames: GUESS(low)
 // Function1216eb0, Function1216100, Function12160e0: GUESS(low); named as in the merged unmapped/support/FreeFunction_1216eb0.h, FreeFunction_1216100.h and FreeFunction_12160e0.h
 // GetIndex, ActivateArbiter, ActivateAgent: GUESS(low); 0x1217010, 0x12167b0 and 0x12167a0, whose bodies are merged on stand-in classes in unmapped/leaves/Unk1217010_1217010.cpp, unmapped/support/Obj12167b0.cpp and unmapped/support/Obj12167a0.cpp
+// g_tab19b6958, g_lineEnd1b580c4: GUESS(low); the texts are one tab and one line end, the second named as in the merged unmapped/support/MessageLog_197c80.h
 // BSFixedString, value: from bscore/BSFixedString.h, labelled there
 // BSTArray, BSScrapArrayAllocator, BSTSmallArray, AppendTo, _size: from bscore/BSTArray_3c39c0.h, labelled there
 // BSIntrusiveRefCounted, BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h, labelled there
@@ -28,6 +29,10 @@
 #include "../../../bscore/BSTArray_3c39c0.h"
 #include "../../../bscore/BSTSmartPointer_73cb60.h"
 #include "../../../unmapped/support/Obj1216ea0.h"
+
+// What stands before and after each name in a text of names.
+extern const char g_tab19b6958[];      // address 0x19b6958
+extern const char g_lineEnd1b580c4[];  // address 0x1b580c4
 
 // Reads pathing data from a block of memory.
 class BSPathingStreamSimpleBufferRead
@@ -137,14 +142,14 @@ struct MovementControllerActiveSetDescription
     {
         a_text[0] = 0;
         for (std::uint32_t i = 0; i < arbiters._size; ++i) {
-            strcat_s(a_text, "\t");
+            strcat_s(a_text, g_tab19b6958);
             strcat_s(a_text, arbiters[i].name.value);
-            strcat_s(a_text, "\n");
+            strcat_s(a_text, g_lineEnd1b580c4);
         }
         for (std::uint32_t i = 0; i < agents._size; ++i) {
-            strcat_s(a_text, "\t");
+            strcat_s(a_text, g_tab19b6958);
             strcat_s(a_text, agents[i].name.value);
-            strcat_s(a_text, "\n");
+            strcat_s(a_text, g_lineEnd1b580c4);
         }
     }
 
@@ -217,14 +222,14 @@ public:
     {
         a_text[0] = 0;
         for (std::uint32_t i = 0; i < arbiters._size; ++i) {
-            strcat_s(a_text, "\t");
+            strcat_s(a_text, g_tab19b6958);
             strcat_s(a_text, arbiters[i].get()->GetName().value);
-            strcat_s(a_text, "\n");
+            strcat_s(a_text, g_lineEnd1b580c4);
         }
         for (std::uint32_t i = 0; i < agents._size; ++i) {
-            strcat_s(a_text, "\t");
+            strcat_s(a_text, g_tab19b6958);
             strcat_s(a_text, agents[i].get()->GetName().value);
-            strcat_s(a_text, "\n");
+            strcat_s(a_text, g_lineEnd1b580c4);
         }
     }
 
