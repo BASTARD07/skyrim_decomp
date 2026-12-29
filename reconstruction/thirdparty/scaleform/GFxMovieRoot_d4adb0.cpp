@@ -25,8 +25,11 @@ bool GFxMovieRoot::InvokeAlias_d4adb0(GFxASCharacter* a_character, const char* a
     }
 
     bool         succeeded;
-    InvokeAlias* alias;
-    if (invokeAliases && (alias = FindInvokeAlias_d50f80(a_methodName)) != nullptr) {
+    InvokeAlias* alias = nullptr;
+    if (invokeAliases) {
+        alias = FindInvokeAlias_d50f80(a_methodName);
+    }
+    if (alias) {
         if (timeline) {
             CollectedPtr<GASObject> thisObject;
             thisObject.Share(alias->thisObject);

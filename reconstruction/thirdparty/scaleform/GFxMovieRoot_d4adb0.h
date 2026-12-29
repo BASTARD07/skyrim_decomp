@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// FunctionValue, Invoke_d26750, ResolveHandle, a_function, a_result, a_thisObject, a_environment, a_argCount, a_firstArg, a_methodName: GUESS(low)
+// FunctionValue, Invoke_d26750, a_function, a_result, a_thisObject, a_environment, a_argCount, a_firstArg, a_methodName: GUESS(low)
 #pragma once
 
 #include "ObjectInterface_cf3ba0.h"

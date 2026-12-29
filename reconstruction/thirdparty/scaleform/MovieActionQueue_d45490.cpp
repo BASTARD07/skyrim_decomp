@@ -119,6 +119,7 @@ void GFxMovieRoot::RunActions()
 // Takes over a new viewport. The Stage object hears of it when the visible part changes, or when the scale mode lets scripts see the new size.
 void GFxMovieRoot::SetViewport(const GViewport& a_viewport)
 {
+    // What the movie shows until the new viewport is stored below.
     const GViewport&   current = viewport;
     const std::int32_t oldLeft = current.left;
     const std::int32_t oldTop = current.top;

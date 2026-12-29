@@ -16,8 +16,9 @@ inline bool operator==(const ClassNode& a_node, const GASString& a_name) { retur
 
 namespace
 {
-    // The node of a class; null when the table does not have the name.
-    ClassNode* FindNode(ClassTable& a_classes, const GASString& a_name)
+    // The node of a class; null when the table does not have the name. ClassTable::FindValue goes straight to the value
+    // instead, and does not fit this function.
+    inline ClassNode* FindNode(ClassTable& a_classes, const GASString& a_name)
     {
         if (a_classes.hash.table) {
             const SPInt index = a_classes.hash.FindIndexCore(a_name, GASString::HashF()(a_name) & a_classes.hash.table->sizeMask);
@@ -29,7 +30,7 @@ namespace
     }
 
     // What the table keeps for a class, or null.
-    ClassEntry* FindClass(ClassTable& a_classes, const GASString& a_name)
+    inline ClassEntry* FindClass(ClassTable& a_classes, const GASString& a_name)
     {
         ClassNode* const node = FindNode(a_classes, a_name);
         return node ? &node->second : nullptr;

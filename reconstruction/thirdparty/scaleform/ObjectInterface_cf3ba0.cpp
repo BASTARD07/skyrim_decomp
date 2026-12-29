@@ -22,6 +22,7 @@ bool ObjectInterface_cf3ba0::AttachMovie(void* a_data, GFxValue* a_movieClip, co
     BoundResource bound;
     bool          missing;
     {
+        // The copy of the name is only needed for the search.
         const TextArgument name(a_symbolName);
         missing = !_movieRoot->FindExportedResource_d47d20(sprite->GetMovieDef17(), &bound, name);
     }

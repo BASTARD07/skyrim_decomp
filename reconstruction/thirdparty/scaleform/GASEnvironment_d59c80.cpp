@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd59c80 GASEnvironment::GASEnvironment
 // CI hash: 0xd59c80 ??0GASEnvironment@@QEAA@XZ
-// Adapted bodies: none
+// Adapted bodies: named in the header
 #include "GASEnvironment_d59c80.h"
 
 // Starts with empty stacks and without a clip to work on.

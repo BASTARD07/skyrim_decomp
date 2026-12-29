@@ -1,9 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: ReserveFirst is adapted from the cited CommonLibSSE-NG body; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASEnvironment, GFxLogBase, IsVerboseActionErrors: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other merged views of GASEnvironment leave out most of what the constructor sets
 // globalContext, version: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxLogConstants, PointerList, ThrownValue, stack, registers, target, callStack, thrown, value, unk0D0, unk140, unk148, unk180, unk184, flags, unk188, kFlagsInUse, kNotSet, ReserveFirst, a_pages, kStatId, kFirstPageCount, kGranularity, kCapacity: GUESS(low)
+// Adapted bodies: ReserveFirst follows the growing part of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +16,7 @@
 class GASGlobalContext;
 class GFxASCharacter;
 
-// Makes room for the first pages, before anything is in the list.
+// The growing step of the list with a fixed count: makes room for the first pages.
 template <class PAGE>
 inline void ReserveFirst(PageArraycf69d0<PAGE>& a_pages)
 {

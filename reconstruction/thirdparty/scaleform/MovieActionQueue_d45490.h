@@ -10,7 +10,8 @@
 // lastAdded, last, AddAction, FreeAction, Clear, lists, freeActions, currentId, freeCount, heap, GFxCharacterWeakProxy, Release: GUESS(low)
 // refCount, GFxCharacterWeakPtr, Get, proxy, kMaxControllers, RunActions, GetFocusedCharacter, actionQueue: GUESS(low)
 // GViewport, bufferWidth, bufferHeight, left, top, width, height, scale, aspectRatio, SetViewport, kNoScale, kShowAll, kExactFit, kNoBorder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GRectF, right, bottom, ScaleMode, viewport: GUESS(low)
+// GRectF: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// right, bottom, ScaleMode, viewport: GUESS(low)
 // SetNativeCall, a_character, a_function, MovieLevel, level, sprite, levels, levelCount, GetLevelMovie, a_level, kViewportChanged, scaleMode, visibleRect, dirtyFlags, a_source, NotifyStageResize_db1060, UpdateViewport_d54c00: GUESS(low)
 // GFxMovieRoot names only the members that the units use.
 #pragma once
@@ -258,7 +259,7 @@ public:
     };
 
     void RunActions();                              // compared: 0xd46b60
-    void SetViewport(const GViewport& a_viewport);  // compared: 0xd53280
+    void SetViewport(const GViewport& a_viewport);  // compared: 0xd53280; virtual in the community interface
     void UpdateViewport_d54c00();                   // works out the visible part again
 
     // The clip that plays at a level, or null.
