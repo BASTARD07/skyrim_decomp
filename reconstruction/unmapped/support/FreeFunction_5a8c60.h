@@ -4,9 +4,9 @@
 // Function5a8c60, Function5a8d30, Reply5a8c60, ContentName5a8c60, SetFlag: GUESS(low) STANDIN; the two functions differ in the flag only
 // ReplyKind5a8c60, kDone, kUnanswered02, kUnanswered31, kUnanswered4B: GUESS(low) STANDIN; what the kinds mean is not known
 // unk00, unk04, name, unk10, kind, unk08, text, a_name, a_flag, a_reply, content: GUESS(low)
-// Function5a9060, Content5a9060, Function588ff0, FindContent5869a0, contents, kFailedEvent, kFailedResult: GUESS(low) STANDIN; what the flag of the content stands for is not known
+// Function5a9060, Content5a9060, Function588ff0, FindContent5869a0, contents, kContentEvent, kFailedResult: GUESS(low) STANDIN; what the flag of the content stands for is not known
 // Function15bb460, a_kind, a_contents, a_result: GUESS(low) STANDIN; named in unmapped/support/FreeFunction_15bb460.h, declared again because that header has the last parameter without a sign and this caller passes a negative number
-// Function5a9220, Platform5a9220, Function12552b0, Function1255380, kSetRequest, kClearRequest: GUESS(low) STANDIN; the flag chooses between the two requests, whose methods the merged Obj12552b0.h and Obj1255380.h have on views of their own
+// Function5a9220, Platform5a9220, Function12552b0, Function1255380, kRequestCF, kRequestD0: GUESS(low) STANDIN; the flag chooses between the two requests, which are named by their numbers and whose methods the merged Obj12552b0.h and Obj1255380.h have on views of their own
 // BNETRequester: EXE_RTTI STANDIN; as in unmapped/support/BNETRequester_5f8e60.h, declared again because that header replaces operator new, which the list of contents here does not use
 // instance_32049c0: GUESS(low); as in that header
 // BSStringT_5f8e60: from BSStringT_5f8e60.h; Function5f4380, Manager_5f4380, Platform_5f4380, PlatformMethod_5f4380, RequestData_5f4380, AuthCallback_5f4380: from FreeFunction_5f4380.h, labelled there
@@ -54,7 +54,7 @@ public:
 };
 static_assert(sizeof(ContentName5a8c60) == 0x28, "ContentName size");
 
-// The piece of content that a name stands for. Function5a9060 only passes its address on.
+// The piece of content that a name stands for. Function5a9060 and Function5a9220 only pass its address on.
 class Content5a9060;
 
 void           Function588ff0(ContentName5a8c60& a_name, bool a_flag);  // callee at 0x588ff0; looks the content up and passes the flag to it

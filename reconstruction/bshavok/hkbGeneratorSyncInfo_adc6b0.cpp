@@ -23,7 +23,8 @@ void hkbGeneratorSyncInfo::FindSpanOfIds(float a_time, const std::int32_t* a_ids
         ids.Add(a_ids[i]);
     }
 
-    // The same cycle with the common markers only; the members that the search does not read stay unset.
+    // The same cycle with the common markers only; localTime, isMirrored and isAdditive stay unset, and
+    // playbackSpeed is copied although the search does not use it.
     hkbGeneratorSyncInfo common;
     common.baseFrequency = baseFrequency;
     common.playbackSpeed = playbackSpeed;

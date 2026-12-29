@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through the included headers: CrashLogger PDB names and sibling symbol names).
 // Code origin: DoRead is written from the pinned image listing; the asynchronous read follows LooseFileSBTraits::Read and the last step the merged unit 0xed6490, both named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: LooseFileSBTraits::Read from bssystem/LooseFileSBTraits_ed6c60.cpp (MIT); Func1 at 0xed6490 from unmapped/support (CC0-1.0).
+// Adapted bodies: LooseFileSBTraits::Read from bssystem/LooseFileSBTraits_ed6c60.cpp (MIT); Func1 at 0xed6490 from unmapped/support/AutoRegisterCreator_MovementMessageFreezeDirection_BSTSmartPointerPathingFactoryManager_MovementMessage_64_ed6490.cpp (CC0-1.0).
 // LooseFileStream_ed6010, LooseFileStreamBase_ed6010, Stream_ed6010: EXE_RTTI STANDIN; views of the BSResource classes without the suffix, the merged views in LooseFileStream_ed5d20.h and LooseFileStream_ed5b40.h leave the position and the window unnamed, and the others have less
 // prefix, dirName, fileName, file, totalSize, flags, DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, a_buffer, a_toRead, a_read, a_info, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LooseFileWindow_ed6010, ReadAt, LooseFile_ed6010, GetResult: STANDIN GUESS(low); the merged window and file with one more function each

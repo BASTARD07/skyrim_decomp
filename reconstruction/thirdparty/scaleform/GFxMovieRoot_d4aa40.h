@@ -67,7 +67,7 @@ struct KeyEntry
     std::uint8_t  KeyboardIndex;  // 08
 };
 
-// The merged view of the movie, with the function compared here.
+// The merged view of the movie, with the functions compared here.
 class GFxMovieRoot : public GFxMovieRoot_d47b50
 {
 public:

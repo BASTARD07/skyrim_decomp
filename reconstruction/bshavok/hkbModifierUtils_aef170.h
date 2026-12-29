@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbModifierUtils: GUESS(low); declared again because the hkbModifier of the merged bshavok/hkbModifier_aef0f0.h, which the class there comes with, has no parameters for slot 05
 // hkbModifierUtils::Activate, hkbModifierUtils::Deactivate, ModifierState: GUESS(low); as in bshavok/hkbModifier_aef0f0.h
-// hkbModifierUtils::Update: GUESS(low); by its place between those two and what it calls
+// hkbModifierUtils::Update: GUESS(low); by what it calls: the slot Update of the modifier, between the steps that activate and deactivate it
 // hkbBindable, hkbNode, hkbModifier: EXE_RTTI STANDIN; declared again because bshavok/hkbGenerator_bb1150.h, which has the same slots, has a plain bool for enable, and the merged headers with Havok's own boolean there do not declare Update
 // hkbContext, Unk_03, Activate, Update, id, cloneState, a_context, a_timestep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbVariableBindingSet: EXE_RTTI
 // variableBindingSet, cachedBindables, areBindablesCached, userData, name, enable, indexOfActivationBinding, needsValueAtActivation: CRASHLOGGER_PDB(59818@2026.10.24)
 // activateAndSyncVariableBindings: CRASHLOGGER_PDB(59818@2026.10.24); there a member of hkbGenerator without parameters; here it is called on a modifier, with the context and a flag, and answers whether there is something to copy back
 // CachedBindable, bindable, a_fromMembers, a_modifier, a_state, wasEnabled, hasValuesToReturn: GUESS(low)
-// g_timerModifierUpdate19e36f8, g_timerCopyToMembers19e3710, g_timerActivate19e3730, g_timerUpdate19e3748, g_timerCopyFromMembers19e3760, g_timerDeactivate19e3780, g_timerEndList19ba240: GUESS(low); timer names in the image, bound by address
+// g_timerModifierUpdate19e36f8, g_timerCopyToMembers19e3710, g_timerActivate19e3730, g_timerUpdate19e3748, g_timerCopyFromMembers19e3760, g_timerDeactivate19e3780: GUESS(low); timer names in the image, bound by address
+// g_timerEndList_afe840: GUESS(low) STANDIN; the name that havok/Stepper_afe840.h has for it
 // hkArray, hkBool, hkReferencedObject, hkTimerCommandAdd, hkTimerBeginList_ad9bf0: from the included headers, labelled there
 #pragma once
 
@@ -33,7 +34,7 @@ extern const char g_timerActivate19e3730[];
 extern const char g_timerUpdate19e3748[];
 extern const char g_timerCopyFromMembers19e3760[];
 extern const char g_timerDeactivate19e3780[];
-extern const char g_timerEndList19ba240[];
+extern const char g_timerEndList_afe840[];
 
 // Something with members that variables of the graph can drive.
 class hkbBindable : public hkReferencedObject

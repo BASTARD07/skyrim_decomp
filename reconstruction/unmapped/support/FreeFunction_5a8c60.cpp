@@ -15,13 +15,13 @@
 
 namespace
 {
-// The listeners that hear about a request that failed, and the result they get.
-constexpr std::uint32_t kFailedEvent = 3;
+constexpr std::uint32_t kContentEvent = 3;  // guess: the kind of the listeners for a piece of content
+// What they are told about a request that failed.
 constexpr std::int32_t  kFailedResult = -8;
 
-// The kinds of the two requests that Function5a9220 sends.
-constexpr std::uint32_t kSetRequest = 0xCF;
-constexpr std::uint32_t kClearRequest = 0xD0;
+// The kinds of the two requests that Function5a9220 sends; what they ask for is not known.
+constexpr std::uint32_t kRequestCF = 0xCF;
+constexpr std::uint32_t kRequestD0 = 0xD0;
 }  // namespace
 
 // Handles the reply to a request about a piece of content: sets the flag of the content when the request is done.
@@ -76,7 +76,7 @@ bool Function5a9060(std::shared_ptr<Reply5a8c60> a_reply, bool a_flag)
         std::vector<Content5a9060*> contents;
         ContentName5a8c60           name(a_reply->name ? a_reply->name : BSStringT_5f8e60::EMPTY);
         contents.push_back(FindContent5869a0(name));
-        Function15bb460(kFailedEvent, contents, kFailedResult);
+        Function15bb460(kContentEvent, contents, kFailedResult);
     }
     return true;
 }
@@ -96,12 +96,12 @@ bool Function5a9220(std::shared_ptr<Reply5a8c60> a_reply, bool a_flag)
         ContentName5a8c60 name(a_reply->name ? a_reply->name : BSStringT_5f8e60::EMPTY);
         if (a_flag)
         {
-            Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), kSetRequest, name.text.c_str(),
+            Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), kRequestCF, name.text.c_str(),
                 static_cast<PlatformMethod_5f4380>(&Platform5a9220::Function12552b0));
         }
         else
         {
-            Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), kClearRequest, name.text.c_str(),
+            Function5f4380(reinterpret_cast<Manager_5f4380*>(BNETRequester::instance_32049c0), kRequestD0, name.text.c_str(),
                 static_cast<PlatformMethod_5f4380>(&Platform5a9220::Function1255380));
         }
     }
@@ -110,7 +110,7 @@ bool Function5a9220(std::shared_ptr<Reply5a8c60> a_reply, bool a_flag)
         std::vector<Content5a9060*> contents;
         ContentName5a8c60           name(a_reply->name ? a_reply->name : BSStringT_5f8e60::EMPTY);
         contents.push_back(FindContent5869a0(name));
-        Function15bb460(kFailedEvent, contents, kFailedResult);
+        Function15bb460(kContentEvent, contents, kFailedResult);
     }
     return true;
 }

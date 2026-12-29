@@ -156,6 +156,7 @@ public:
     template <class Callback>
     bnet::AsyncOperationProxy Send(const BufferSpan_146d810& a_bytes, const CallbackQueue1435cf0& a_queue, Callback&& a_callback)
     {
+        // guess: an assertion whose condition a release build still works out, as SecureSocketHandle1480100.h explains.
         ReleaseCheck1480100(IsReady());
         bnet::UniquePtr<SecureSend1480730> operation(
             MakeOperationJob_146d810<SecureSend1480730>(socket, session.get(), context, sizes, a_bytes, a_queue,

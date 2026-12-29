@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation through bshavok/Reader_c6dc30.h; through bshavok/TextMap_ac4750.h, CommonLibSSE-NG declarations and names from the 2013 symbol map).
 // Code origin: the destructor is original, from the pinned image listing; the members of Reader are adapted from the merged bshavok/Reader_c6dc30.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: OwnedTextTable_c6ddc0::~OwnedTextTable_c6ddc0 has the steps of FreeKeys_ac4750 in the merged bshavok/TextMap_ac4750.cpp (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417e0000_c_o2.cpp:639 (names m_parser and m_depth, taken over from bshavok/Reader_c6dc30.h)
 // Reader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there in an unnamed namespace; declared again because the merged bshavok/Reader_c6dc30.h does not declare the destructor and gives the members types that release nothing
 // m_parser, m_depth: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/Reader_c6dc30.h
@@ -10,7 +11,7 @@
 // buffer10, array28, array38, lexAnalyzer48, arrayA0, lastTokenB0: GUESS(low); as in bshavok/hkXmlStreamParser_cc0c90.h
 // hkDataObject, hkDataWorld, hkDataObjectImpl: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkDataObject is declared again because the merged headers with its destructor include bshavok/hkpCdBody_b3fce0.h, which has a hkReferencedObject of its own
 // ReferenceInfo_c6ddc0, firstValues, secondValues: GUESS(low) STANDIN; declared again because the merged unmapped/support/ValueReaderc6d970.h has the lists without the destructor
-// LexInput_c6ddc0, vtable, unk30, unk38, input: GUESS(low) STANDIN; after the members that bshavok/Container_c6e0e0.h releases
+// LexInput_c6ddc0, unk30, unk38, input: GUESS(low) STANDIN; after the members that bshavok/Container_c6e0e0.h releases
 // ReferenceValue_c6ddc0, unk00, unk08, impl, TextTable_c6ddc0, unk10, GetValue, OwnedTextTable_c6ddc0, a_iterator, a_ptr, a_size, text, it: GUESS(low) STANDIN
 // TextMap_ac4750, hkArray, hkMemoryRouter, hkReferencedObject: from the included header, labelled there
 #pragma once
@@ -88,7 +89,8 @@ public:
 // Where the splitter below takes its characters from.
 struct LexInput_c6ddc0
 {
-    const void*         vtable;    // 00
+    virtual ~LexInput_c6ddc0();  // 00
+
     std::uint64_t       unk08[3];  // 08
     hkArray<char>       text;      // 20
     hkReferencedObject* unk30;     // 30

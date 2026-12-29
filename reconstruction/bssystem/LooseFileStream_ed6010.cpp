@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through the included headers: CrashLogger PDB names and sibling symbol names).
 // Code origin: DoRead is written from the pinned image listing; the asynchronous read follows LooseFileSBTraits::Read and the last step the merged unit 0xed6490, both named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: LooseFileSBTraits::Read from bssystem/LooseFileSBTraits_ed6c60.cpp (MIT); Func1 at 0xed6490 from unmapped/support (CC0-1.0).
+// Adapted bodies: LooseFileSBTraits::Read from bssystem/LooseFileSBTraits_ed6c60.cpp (MIT); Func1 at 0xed6490 from unmapped/support/AutoRegisterCreator_MovementMessageFreezeDirection_BSTSmartPointerPathingFactoryManager_MovementMessage_64_ed6490.cpp (CC0-1.0).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xed6010 LooseFileStream_ed6010::DoRead
 // CI hash: 0xed6010 ?DoRead@LooseFileStream_ed6010@@UEBA?AW4ErrorCode@BSResource@@PEAX_KAEA_K@Z

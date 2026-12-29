@@ -32,5 +32,5 @@ void hkbModifierUtils::Update(const hkbContext& a_context, hkbModifier* a_modifi
             a_modifier->activateAndSyncVariableBindings(a_context, true);
         }
     }
-    hkTimerCommandAdd(g_timerEndList19ba240);
+    hkTimerCommandAdd(g_timerEndList_afe840);
 }

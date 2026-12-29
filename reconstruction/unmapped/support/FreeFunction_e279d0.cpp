@@ -16,6 +16,12 @@ inline void ConstructStyles_e279d0(LineStyle_e279d0* a_style, std::uint64_t a_co
     }
 }
 
+// Lets the next read of the file start at a whole byte.
+inline void AlignStream_e279d0(Loader_e277e0* a_loader)
+{
+    a_loader->GetStream()->Align();
+}
+
 // Reads the line styles of a shape and adds them to a_styles. Returns the place in the file of the first one.
 std::int32_t Functione279d0(LineStyles_e279d0* a_styles, Loader_e277e0* a_loader, std::int32_t a_tagType)
 {
@@ -36,8 +42,7 @@ std::int32_t Functione279d0(LineStyles_e279d0* a_styles, Loader_e277e0* a_loader
             ConstructStyles_e279d0(a_styles->data + oldSize, newSize - oldSize);
         }
         for (std::uint32_t i = 0; i < count; ++i) {
-            // Written out, because a third call of GetStream is not expanded in place here.
-            (a_loader->stream == nullptr ? &a_loader->ownStream : a_loader->stream)->Align();
+            AlignStream_e279d0(a_loader);
             ReadLineStyle_e05f90(&a_styles->data[base + i], a_loader, a_tagType);
         }
     } else if (count != 0) {

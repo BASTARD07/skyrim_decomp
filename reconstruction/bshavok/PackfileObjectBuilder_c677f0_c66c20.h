@@ -7,7 +7,7 @@
 // hkPackfileData_c677f0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in that header, only named here
 // hkClass: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because no merged header has these four functions together
 // getName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkClass_ab16c0.h
-// hasVtable: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkObjectSerialize_1159930.h
+// hasVtable: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkClass.h, with the result type of bshavok/hkObjectSerialize_1159930.h
 // getObjectSize, getAttribute: GUESS(low); by what the merged callers use them for
 // hkTypeInfoRegistry: EXE_RTTI STANDIN; declared again because the only merged header with slot 04 as it is called here, bshavok/hkbNode_adbdd0.h, brings the arrays and allocators of bshavok/hkpCdBody_b3fce0.h, which cannot stand next to the ones used here
 // Unk03, FinishLoadedObject, a_object, a_typeName: GUESS(low); as in bshavok/hkbNode_adbdd0.h

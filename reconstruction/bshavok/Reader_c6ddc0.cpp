@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc6ddc0 Reader::~Reader
 // CI hash: 0xc6ddc0 ??1Reader@@QEAA@XZ
-// Adapted bodies: none; the members of Reader are from bshavok/Reader_c6dc30.h.
+// Adapted bodies: none in this file; the header names the one of OwnedTextTable_c6ddc0. The members of Reader are from bshavok/Reader_c6dc30.h.
 #include "Reader_c6ddc0.h"
 
 // Deletes the lists of values that were kept for each name; the members then free their own storage.
