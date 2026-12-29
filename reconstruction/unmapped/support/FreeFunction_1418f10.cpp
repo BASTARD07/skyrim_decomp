@@ -12,5 +12,5 @@ void Function1418f10(Range1418f10* a_range)
     Entry1418f10* first = a_range->first == a_range->limit ? a_range->local : a_range->first;
     // NOTE: The empty comparator carries no state.
     Compare1418f10 compare;
-    Order1418f10(first, end, end - first, compare);
+    std::sort(first, end, compare);
 }
