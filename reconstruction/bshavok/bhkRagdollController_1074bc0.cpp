@@ -14,6 +14,7 @@ void bhkRagdollController::SetDynamic_1074bc0(bool a_dynamic)
     isDynamic = a_dynamic;
     unk010 = a_dynamic ? 0 : 2;
     const HavokMotionType motionType = a_dynamic ? HavokMotionType::kDynamic : HavokMotionType::kKeyframed;
+    // the scene has its own enum for the same numbers, of which the merged header names only one
     NiAVObject::SetMotionType(root, static_cast<MotionType>(motionType), true, true, true);
     for (std::int32_t i = 0; i < ragdoll->GetBoneCount(); ++i) {
         if (hkpRigidBody_1073500* const body = ragdoll->GetBodyOfBone(i)) {

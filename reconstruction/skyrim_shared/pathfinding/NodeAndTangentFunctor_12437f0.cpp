@@ -8,8 +8,20 @@
 // 0x12438f0 NodeAndTangentFunctor<WaterNodeAndTangentModifyFunctor>::operator()
 // CI hash: 0x12438f0 ??R?$NodeAndTangentFunctor@VWaterNodeAndTangentModifyFunctor@@@@QEAA_NAEBUAngleSinCos@@W4ANGLE_DIRECTION@@AEBUBSPathSmootherPOV@@AEBUBSNavmeshEdgeLocation@@@Z
 // Adapted bodies: none; GetLast and RemoveLast are the merged helpers of WaterPathPathingNodeGenerator_1241da0.h
-// kTangentScale, location, tangent, kept: GUESS(low)
+// CopyLocation, copy, kTangentScale, location, tangent, kept: GUESS(low)
 #include "NodeAndTangentFunctor_12437f0.h"
+
+// Returns a copy of a location. guess: the original's types copy themselves member by member, without the gaps between the members;
+// the merged declarations used here have no copy operation of their own.
+inline BSNavmeshEdgeLocation CopyLocation(const BSNavmeshEdgeLocation& a_location)
+{
+    BSNavmeshEdgeLocation copy;
+    copy.edge.triangle.navMesh = a_location.edge.triangle.navMesh;
+    copy.edge.triangle.triangle = a_location.edge.triangle.triangle;
+    copy.edge.edge = a_location.edge.edge;
+    copy.location = a_location.location;
+    return copy;
+}
 
 // Adds a node at a_location. Its tangent is at a right angle to the direction of the angle, points the way the arc turns, and is
 // three times as long as the radius. The node is taken off again when the other functor refuses it; the answer tells whether it stayed.
@@ -18,12 +30,7 @@ bool NodeAndTangentFunctor<ModifyFunctor>::operator()(const AngleSinCos& a_angle
 {
     constexpr float kTangentScale = 3.0f;
 
-    // Copied member by member, as the location's assignment in the merged Pathing_11b9af0.h does.
-    BSNavmeshEdgeLocation location;
-    location.edge.triangle.navMesh = a_location.edge.triangle.navMesh;
-    location.edge.triangle.triangle = a_location.edge.triangle.triangle;
-    location.edge.edge = a_location.edge.edge;
-    location.location = a_location.location;
+    const BSNavmeshEdgeLocation location = CopyLocation(a_location);
 
     NiPoint3 tangent(niPointZero);
     if (a_direction == Counterclockwise) {

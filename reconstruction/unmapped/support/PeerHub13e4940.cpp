@@ -7,6 +7,7 @@
 #include "PeerHub13e4940.h"
 
 // Returns the connection of the peer in use for a_which. Logs a message when a_thread is not the owner of the peers.
+// NOTE: original quirk, the owner is read without a test whether there is one.
 Pair_13d2d70* PeerHub13e4940::Unk01(Key_13477c0 a_thread, std::int32_t a_which)
 {
     if (!(a_thread == GetOwnerThread().GetValue())) {

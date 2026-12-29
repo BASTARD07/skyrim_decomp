@@ -11,7 +11,7 @@
 // hkpCollisionEntry: GUESS(low) STANDIN; the type CollisionEntry nested in the collidable, named as in bhkCharRigidBodyController_109b640.h
 // agentEntry, partner, currentTime, currentPsiTime, physicsDeltaTime, simulateUntilTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpWorld::stepInfo, UpdateToi, a_oldTime, a_newTime, a_context, a_timeShift, a_world, a_stepInfo, resetTime, unk00, unk10, unk11, unk14, unk30, unk010, unk0A0, unk0FE, unk018, unk050, unk0D0: GUESS(low); offsets are from the listing
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low); virtual slots whose names are unknown
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low); virtual slots; the first two are GetClassType and CalcContentStatistics of hkReferencedObject, which the included header does not declare as virtual, the names of the others are unknown
 // hkMotionState, hkSweptTransform: from hkMotionState_b4f6a0.h; hkReferencedObject, hkArray, hkVector4, hkpCollidable: from hkpCdBody_b3fce0.h; labelled there
 // Bases left out: hkpDefaultWorldMaintenanceMgr (hkpWorldMaintenanceMgr); hkpSimulationIsland (hkpConstraintOwner); hkpEntity (hkpWorldObject)
 #pragma once

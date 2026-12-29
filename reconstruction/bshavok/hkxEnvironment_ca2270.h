@@ -28,7 +28,7 @@ public:
     static constexpr std::int32_t kDone = 0;
     static constexpr std::int32_t kFailed = 1;
 
-    std::int32_t Functionca28e0(const char* a_name);                    // callee at 0xca28e0, gives the index of a variable or -1
+    std::int32_t Functionca28e0(const char* a_name);                    // merged as Ownerca28e0::Functionca28e0; gives the index of a variable or -1
     std::int32_t SetVariable(const char* a_name, const char* a_value);  // compared: 0xca2270
 
     hkArray<Variable> variables;  // 10

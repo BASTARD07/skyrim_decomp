@@ -41,5 +41,6 @@ enum : std::uint8_t
 // Copies the contacts of a collidable. The merged FreeFunction_c03870.h declares it with another view of the entries.
 void CopyCollisionEntries(const hkpLinkedCollidable& a_collidable, hkArray<hkpCollisionEntry>& a_entries);  // callee at 0xc03870
 
-// Adds the agents of a body to a list. a_bodyStates has one state for each body, by its storageIndex.
+// Adds the agents of a body to a list. The CrashLogger name list has this address as a member of hkpRigidBody without a name of its own
+// (sub_140E2ED30); it is a free function here because it only reads the body, as an entity. a_bodyStates has one state for each body, by its storageIndex.
 void CollectAgents_10d95f0(const hkpEntity* a_entity, std::int32_t a_minQuality, float a_time, hkArray<std::uint8_t>& a_bodyStates, hkArray<hkpAgentNnEntry*>& a_agents);  // compared: 0x10d95f0

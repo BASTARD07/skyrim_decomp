@@ -65,7 +65,7 @@ enum SnapshotFlags_b98100 : std::uint32_t
 
 // Writes an object as a packfile; answers 0 when it worked.
 std::int32_t Functionc2b360(const void* a_object, const hkClass* a_class, hkStreamWriter* a_writer, const PackfileOptions_b98100& a_options,
-    void* a_listener, Flags_b98100 a_flags);  // callee at 0xc2b360
+    hkpHavokSnapshot::ConvertListener* a_listener, Flags_b98100 a_flags);  // callee at 0xc2b360
 
 // Writes an object and answers whether that worked. a_unk28 is not read.
 hkBool Functionb98100(void* a_object, const hkClass* a_class, hkStreamWriter* a_writer, Flags_b98100 a_flags, const void* a_unk28,

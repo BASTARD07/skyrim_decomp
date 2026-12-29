@@ -59,7 +59,8 @@ public:
 static_assert(offsetof(hkaRagdollInstance, boneToRigidBodyMap) == 0x30, "hkaRagdollInstance::boneToRigidBodyMap offset");
 static_assert(offsetof(hkaRagdollInstance, skeleton) == 0x40, "hkaRagdollInstance::skeleton offset");
 
-// Moves the ragdoll of a character. Partial view: bhkRagdollController1074980.h does not have the members from the root on.
+// Moves the ragdoll of a character. Partial view: bhkRagdollController1074980.h has neither the root nor the marks that are used here; what it
+// names at 350 and 358 lies in unk32C.
 class bhkRagdollController
 {
 public:

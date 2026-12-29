@@ -47,5 +47,6 @@ void SetMulInverse_aaaeb0(hkRotation& a_result, const hkRotation& a_left, const 
 {
     hkVector4 rows[3];
     SetTranspose(rows, a_right);
+    // the three columns lie one after the other, so the result is a run of three vectors
     RotateVectors(a_left, &rows[0].quad, 3, &a_result.col0.quad);
 }

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the entry's later members follow the merged unmapped/support/FreeFunction_15e3c30.h
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// RequestPicture15e3b50, a_address, a_kind: GUESS(low); named as in the merged unmapped/support/ContentInfo15bd4e0_15bd4e0.h
+// RequestPicture15e3b50, a_address, a_kind: GUESS(low); named as in the merged unmapped/support/ContentInfo15bd4e0_15bd4e0.h, which declares it with a const address and gives the result a picture type; it is the kept text
 // g_cacheMap_15e3c30, Function1274b0: GUESS(low); as in the merged units FreeFunction_15e3c30 and FreeFunction_1274b0
 // PictureEntry15e3b50, PictureMap15e3b50, id, kind, unk0C, picture, state, lastUsed, a_id, a_size, a_ptr: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -45,6 +45,7 @@ using PictureMap15e3b50 = std::map<std::uint64_t, PictureEntry15e3b50*>;
 // noinline: the image calls this instantiation out of line, at 0x128470
 extern template PictureEntry15e3b50*& PictureMap15e3b50::operator[](const std::uint64_t&);
 
+// The merged FreeFunction_15e3c30.h declares the same map with its own entry type.
 extern PictureMap15e3b50* g_cacheMap_15e3c30;  // data at 0x369b048
 
 const char* RequestPicture15e3b50(char* a_address, std::uint32_t a_kind);  // compared: 0x15e3b50

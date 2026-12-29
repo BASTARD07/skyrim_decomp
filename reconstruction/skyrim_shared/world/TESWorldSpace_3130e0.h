@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: HashKey, from unmapped/support/ScatterTableTraits_bd6030.h (this project, MIT)
 // TESWorldSpace, NiPoint2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, TESWorldSpace declared again because no merged view of it gives the map at 0x1D0 its key and value types
-// TESFile, GetLastParent: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/forms/TESFile_1ce8b0.h
+// TESFile, GetLastParent: from skyrim_shared/forms/TESFile_1ce8b0.h, labelled there
 // OFFSET_DATA, minCoords, maxCoords: CRASHLOGGER_PDB(59818@2026.10.24); the record is 0x18 bytes long in that file and 0x20 here
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // offsetDataMap: GUESS(low); CommonLibSSE-NG calls the member unk1D0 and asks in a comment whether it is a map of this name and these types
@@ -20,13 +20,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTHashMap_3d90a0.h"
 #include "bscore/MemoryManager.h"
-
-// A plugin file; it can have a parent. No data members are declared.
-class TESFile
-{
-public:
-    TESFile* GetLastParent();  // callee at 0x1ce8b0
-};
+#include "skyrim_shared/forms/TESFile_1ce8b0.h"
 
 // Hashes the address of the file.
 inline void HashKey(std::uint32_t& arCRC, TESFile* const& arKey)
@@ -34,7 +28,8 @@ inline void HashKey(std::uint32_t& arCRC, TESFile* const& arKey)
     CRC32Calculator::SizeOf64(arCRC, reinterpret_cast<const std::uint64_t&>(arKey));
 }
 
-// A place in the plane.
+// A place in the plane, which starts with both numbers unset, as in the merged skyrim_shared/pathfinding/NavMeshSearchClosePoint_4e84b0.h.
+// Declared again because that header brings another BSTHashMap.
 struct NiPoint2
 {
     NiPoint2() {}

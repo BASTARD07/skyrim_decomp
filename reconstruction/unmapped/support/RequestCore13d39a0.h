@@ -2,11 +2,11 @@
 // Code origin: the parts and their constructors are those of the merged FreeFunction_13d3800.h, the other constructor of this class; member names follow the merged ReplyRequest.h and ServiceRequestBase_13d41d0.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the constructor, from Object_13d3800::Object_13d3800 in unmapped/support/FreeFunction_13d3800.cpp (this project, CC0-1.0)
-// RequestCore13d39a0, method, RequestService13d39a0, service, value, hasValue, unk00010, port, name, services, RequestNotice13d39a0, notice, connection, url, headerList, headerRoom, isSecure, timeout, sampling, canRetry, mark, hiddenFields, hiddenLists, unk21BC8, unk21DB0, unk21F98, playerId, secondPlayerId, outputPlayerId: GUESS(low) STANDIN; most names are those of the merged views of the class
+// RequestCore13d39a0, method, RequestService13d39a0, service, value, hasValue, unk00010, port, name, services, RequestNotice13d39a0, notice, connection, url, headerList, headerRoom, isSecure, timeout, sampling, hidesHeaders, mark, hiddenFields, hiddenLists, unk21BC8, unk21DB0, unk21F98, playerId, secondPlayerId, outputPlayerId: GUESS(low) STANDIN; most names are those of the merged views of the class
 // GetUnk23038, Unk_02, Unk_03, Unk_04, GetResponseText, SetResponseText, GetResponseUnk78, SetResponseUnk78, GetBody, GetBodyLength, GetBody2, GetBodyLength2, Unk_0D, GetUnk3B8, Unk_0F, SetUnk23038: GUESS(low); the slots are those of ServiceRequest.h
 // RequestMark13d39a0, RequestNames13d39a0, unk00, length, text, count, room: GUESS(low) STANDIN
 // RequestClient13d39a0, RequestClientBase13d39a0, ClientSlot00, FindServices13d39a0, client: GUESS(low) STANDIN; that the services are the second base of the client is read from the pointer that is null for no client and lies 8 bytes on for any other
-// a_service, a_path, a_method, a_isSecure, a_canRetry, a_text, a_value: GUESS(low); the first five as in the merged WebRequest_1353b50.h
+// a_service, a_path, a_method, a_isSecure, a_hidesHeaders, a_text, a_value: GUESS(low)
 // Sub08_13d3800, SubA_13d3800, Sub1378_13d3800, Sub217A0_13d3800, Sub217B0_13d3800, GetGlobal_13d3800, holder1A70, innerB488, svc180, OnInit, Link13e4820, WideText13d6510, Services13d6510, MakeAddress13d6510: declared and labelled in the included headers
 #pragma once
 
@@ -51,7 +51,9 @@ struct RequestService13d39a0
 static_assert(sizeof(RequestService13d39a0) == 0x08, "RequestService13d39a0 size");
 
 // Tells the service at 180 that a request is being made; its value is not set. guess: a member of its own, because both constructors
-// of the request make the call right after the member before it, and nothing else is written at its place.
+// of the request make the call right after the member before it, and nothing else is written at its place. The merged Sub178_13d3800 makes the
+// call in the constructor of the next member. That one cannot be used here: the next member is Link13e4820, whose merged constructor at 0x13d2cc0
+// does not make the call.
 struct RequestNotice13d39a0
 {
     RequestNotice13d39a0() { GetGlobal_13d3800()->holder1A70->innerB488->svc180.OnInit(); }
@@ -89,7 +91,7 @@ static_assert(sizeof(RequestNames13d39a0) == 0x1E8, "RequestNames13d39a0 size");
 class RequestCore13d39a0
 {
 public:
-    RequestCore13d39a0(std::uint32_t a_service, const char* a_path, std::uint32_t a_method, bool a_isSecure, bool a_canRetry);  // compared: 0x13d39a0
+    RequestCore13d39a0(std::uint32_t a_service, const char* a_path, std::uint32_t a_method, bool a_isSecure, bool a_hidesHeaders);  // compared: 0x13d39a0
 
     virtual ~RequestCore13d39a0();                                      // 00
     virtual std::uint64_t  GetUnk23038() const;                         // 01
@@ -123,7 +125,7 @@ public:
     bool                  isSecure;          // 21798
     Sub217A0_13d3800      timeout;           // 217A0
     Sub217B0_13d3800      sampling;          // 217B0
-    bool                  canRetry;          // 217C0
+    bool                  hidesHeaders;      // 217C0
     RequestMark13d39a0    mark;              // 217C8
     RequestNames13d39a0   hiddenFields;      // 217F8
     RequestNames13d39a0   hiddenLists;       // 219E0
@@ -146,7 +148,7 @@ static_assert(offsetof(RequestCore13d39a0, headerList) == 0x1378, "RequestCore13
 static_assert(offsetof(RequestCore13d39a0, isSecure) == 0x21798, "RequestCore13d39a0::isSecure offset");
 static_assert(offsetof(RequestCore13d39a0, timeout) == 0x217A0, "RequestCore13d39a0::timeout offset");
 static_assert(offsetof(RequestCore13d39a0, sampling) == 0x217B0, "RequestCore13d39a0::sampling offset");
-static_assert(offsetof(RequestCore13d39a0, canRetry) == 0x217C0, "RequestCore13d39a0::canRetry offset");
+static_assert(offsetof(RequestCore13d39a0, hidesHeaders) == 0x217C0, "RequestCore13d39a0::hidesHeaders offset");
 static_assert(offsetof(RequestCore13d39a0, mark) == 0x217C8, "RequestCore13d39a0::mark offset");
 static_assert(offsetof(RequestCore13d39a0, hiddenFields) == 0x217F8, "RequestCore13d39a0::hiddenFields offset");
 static_assert(offsetof(RequestCore13d39a0, hiddenLists) == 0x219E0, "RequestCore13d39a0::hiddenLists offset");

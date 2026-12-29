@@ -6,14 +6,14 @@
 #include "RequestCore13d39a0.h"
 
 // Prepares a request to one of the services: the address is that of the service with a_path behind it, and everything else starts empty.
-RequestCore13d39a0::RequestCore13d39a0(std::uint32_t a_service, const char* a_path, std::uint32_t a_method, bool a_isSecure, bool a_canRetry) :
+RequestCore13d39a0::RequestCore13d39a0(std::uint32_t a_service, const char* a_path, std::uint32_t a_method, bool a_isSecure, bool a_hidesHeaders) :
     service(a_service),
     port(0),
     services(FindServices13d39a0()),
     method(a_method),
     url(MakeAddress13d6510(FindServices13d39a0(), a_service, a_path)),
     isSecure(a_isSecure),
-    canRetry(a_canRetry),
+    hidesHeaders(a_hidesHeaders),
     unk21F98(false),
     playerId(0),
     secondPlayerId(0),

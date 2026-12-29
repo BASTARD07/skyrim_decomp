@@ -1,15 +1,15 @@
 // Source exposure: mixed (community headers; names from the sibling momusdigital/f4_decomp@ac7151ed and CrashLogger PDB names, through merged units; the pinned image listing).
 // Code origin: written from the pinned image listing after the merged unmapped/support/FreeFunction_e0af10, the loader of a similar tag.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxLoadProcess, GFxLoadStates, GFxStream, GFxLogBase, GFxMovieDataDef, LoadTaskData, GFxState, GFile, GFxJpegTables, ScaleformHeape43af0, GRefCountImplCore: from thirdparty/scaleform/GFxLoadProcess_df6fd0.h and its includes, labelled there
+// GFxLoadProcess, GFxLoadStates, GFxStream, GPtr, GFxLogBase, GFxMovieDataDef, LoadTaskData, GFxState, GFile, GFxJpegTables, ScaleformHeape43af0, GRefCountImplCore: from thirdparty/scaleform/GFxLoadProcess_df6fd0.h and its includes, labelled there
 // GFxJpegSupportBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header only names it, the order of its functions is from the listing
 // GImage, GRefCountNTSImpl, GRefCountNTSImpl::Release: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot03, ReadJpeg, ReadJpegWithTables, ReadJpegWithOwnTables, a_file, a_heap, a_tables: GUESS(low); the second and third function as in the merged unmapped/support/FreeFunction_e0af10.h
-// ImagePtr_e0b0c0, ImagePtr_e0b0c0::ImagePtr_e0b0c0, ImagePtr_e0b0c0::~ImagePtr_e0b0c0, image, ResourceId_e0b0c0, ResourceId_e0b0c0::ResourceId_e0b0c0, id, a_id, a_other: GUESS(low) STANDIN; as in the merged unmapped/support/FreeFunction_e0af10.h
+// ResourceId_e0b0c0, ResourceId_e0b0c0::ResourceId_e0b0c0, id, a_id, a_other: GUESS(low) STANDIN; as in the merged unmapped/support/FreeFunction_e0af10.h
 // GFxTagInfo: GUESS(low); as in thirdparty/scaleform/FreeFunction_d918c0.h
 // ReadU16_d4faa0, LogParse_d2b8b0, LogWarning_e0ebb0, GetImageCreator_df9620, GetImageHeap_d80510, SyncFile_d79d80, AddImageResource_df8400: GUESS(low); members in the game, declared as functions because the included header does not have them
 // GetStream_e0b0c0, Tell_e0b0c0, TakeFile_e0b0c0, GetLoadImageHeap_e0b0c0, AddImage_e0b0c0, Functione0b0c0, g_text1a3cf18, g_text1a3cf50, a_process, a_stream, a_states, a_loadFlags, a_data, a_log, a_format, a_image: GUESS(low)
-// Adapted bodies: GetStream_e0b0c0, TakeFile_e0b0c0, GetLoadImageHeap_e0b0c0, AddImage_e0b0c0, ImagePtr_e0b0c0 and ResourceId_e0b0c0 follow the merged unmapped/support/FreeFunction_e0af10.h (CC0-1.0)
+// Adapted bodies: GetStream_e0b0c0, TakeFile_e0b0c0, GetLoadImageHeap_e0b0c0, AddImage_e0b0c0 and ResourceId_e0b0c0 follow the merged unmapped/support/FreeFunction_e0af10.h (CC0-1.0)
 #pragma once
 
 #include "../../thirdparty/scaleform/GFxLoadProcess_df6fd0.h"
@@ -41,22 +41,6 @@ public:
     virtual void    Slot03();                                                                // 03
     virtual GImage* ReadJpegWithOwnTables(GFile* a_file, ScaleformHeape43af0* a_heap);        // 04; guess, from the tag that uses it: the file has the tables of the picture in front of it
     virtual GImage* ReadJpegWithTables(GFxJpegTables* a_tables, ScaleformHeape43af0* a_heap);  // 05
-};
-
-// Holds the reference to the picture that the reader hands out.
-struct ImagePtr_e0b0c0
-{
-    // Holds nothing yet.
-    ImagePtr_e0b0c0() : image(nullptr) {}
-    // Gives the reference back.
-    ~ImagePtr_e0b0c0()
-    {
-        if (image) {
-            image->Release();
-        }
-    }
-
-    GImage* image;  // 00
 };
 
 // The number that the file gives a resource.

@@ -91,6 +91,7 @@ public:
 };
 static_assert(sizeof(ResourceData_e0e210) == 0x10, "ResourceData_e0e210 size");
 
+// Declared again because the merged Handler_df9560.h takes any object and gives a pair without a destructor.
 ResourceData_e0e210 Wrap_df9560(SubImageInfo_e0e210* a_info);  // callee at 0xdf9560
 
 // The loader with the one member that the included view does not declare; the merged LoadProcess_df81c0 is another view of it.

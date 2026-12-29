@@ -16,6 +16,7 @@
 // The part of the screen that the interface uses. The game starts it and the table below at multiples of sixteen bytes.
 extern alignas(16) GViewport g_viewport20db890;    // data at 0x20db890
 extern alignas(16) GViewport g_viewports20db6f0[];  // data at 0x20db6f0; the text renderer starts with the entry that the index names
+// The merged FreeFunction_15d3370.h declares the table as const, with a type of its own; this function writes to it.
 extern int                   g_styleIndex369acb4;   // data at 0x369acb4
 
 void Function15ef5b0();  // callee at 0x15ef5b0; works on the root object of the interface, not looked at further

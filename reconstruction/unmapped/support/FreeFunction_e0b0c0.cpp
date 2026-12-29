@@ -16,14 +16,14 @@ void Functione0b0c0(GFxLoadProcess* a_process, const GFxTagInfo&)
     const GFxStream* const tagStream = GetStream_e0b0c0(a_process);
     LogParse_d2b8b0(a_process, g_text1a3cf18, characterId, Tell_e0b0c0(tagStream));
 
-    ImagePtr_e0b0c0           picture;
+    GPtr<GImage>              picture;
     GFxJpegSupportBase* const jpegSupport = static_cast<GFxJpegSupportBase*>(a_process->loadStates->jpegSupport.pObject);
     if (!jpegSupport) {
         LogWarning_e0ebb0(a_process, g_text1a3cf50);
     } else {
         ScaleformHeape43af0* const heap = GetLoadImageHeap_e0b0c0(a_process);
         GFile* const               file = TakeFile_e0b0c0(GetStream_e0b0c0(a_process));
-        picture.image = jpegSupport->ReadJpegWithOwnTables(file, heap);
+        picture.pObject = jpegSupport->ReadJpegWithOwnTables(file, heap);
     }
-    AddImage_e0b0c0(a_process, characterId, picture.image);
+    AddImage_e0b0c0(a_process, characterId, picture.pObject);
 }

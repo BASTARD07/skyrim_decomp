@@ -27,7 +27,7 @@ bool GetUpStartHandler::Handle(Actor& a_actor, const BSFixedStringCI&)
     const NiQuaternion halfTurn = { std::cos(halfAngle), 0.0f, 0.0f, std::sin(halfAngle) };
     hkQuaternion       rotation;
     ToHkQuaternion(halfTurn, rotation);
-    controller->Function1066290(rotation);
+    controller->TurnTo(rotation);
     controller->SetPosition(a_actor.data.location);
 
     controller->calculatePitchTimer = g_value20d1988;

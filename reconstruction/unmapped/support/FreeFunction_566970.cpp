@@ -38,7 +38,8 @@ void CombatMathUtilities::CreateCapsule(Actor_566ce0* apActor, Capsule_566ce0& a
     SetCapsule(arCapsule, start, vector, capsuleRadius);
 }
 
-// Makes the same capsule for an actor that is thought to stand at another place.
+// Makes the same capsule for an actor that is thought to stand at another place. The image has the whole body twice, and the
+// compiler does not expand a helper that both functions share.
 void CombatMathUtilities::CreateCapsule(Actor_566ce0* apActor, const NiPoint3& arLocation, Capsule_566ce0& arCapsule)
 {
     const float radius = apActor->GetBodyRadius685900();

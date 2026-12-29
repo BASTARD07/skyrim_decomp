@@ -8,12 +8,13 @@
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // IHandlerFunctor, BSIntrusiveRefCounted, BSFixedString, FixedStrings, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GetUpEndHandler_7cec80.h
 // TESObjectREFR, OBJ_REFR, BSHandleRefObject, IAnimationGraphManagerHolder, Actor, MagicTarget, ActorValueOwner, ActorState, ActorState1, ActorState2, TESObjectCELL, NiPoint3, NiQuaternion, hkQuaternion, hkpCharacterStateType, KNOCK_STATE_ENUM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because no merged header has an actor with both the graph variables and StopCombat beside a controller with the pitch timer
-// bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the closest merged view, bshavok/bhkCharacterController_67f7b0.h, lacks the angles and the pitch timer
+// bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the closest merged view, bshavok/bhkCharacterController_675110.h, has the members but neither the slot that sets the position nor TurnTo and SetWorld
 // BSAnimationGraphEvent, BSFixedStringCI, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings::GetSingleton, iGetUpType, TaskQueueInterface::GetSingleton, GetGraphVariableImpl2, GetGraphVariableInt, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, StopCombat, GetCharController, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // wantState, calculatePitchTimer, pitchAngle, rollAngle, kInAir, kSwimming, objectReference, angle, location, parentCell, actorState1, actorState2, knockState, reanimating, kGetUp, vec, w, x, y, z, TESObjectREFR::data, a_variableName, a_out, a_parameter, a_target, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::SetWorld, bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bshavok/bhkCharacterController_67f7b0.h
-// Function1066290, Function668e60, ToHkQuaternion, kWorldToHavok, singleton: GUESS(low); as in the merged units for them
+// TurnTo: GUESS(low); as in the merged bshavok/bhkCharacterController_1066290.h, which takes the four numbers as a vector
+// Function668e60, ToHkQuaternion, kWorldToHavok, singleton: GUESS(low); as in the merged units for them
 // g_value20d1988: GUESS(low); guess: the seconds until the controller works out its pitch again
 // kGetUpReanimated, kGetUpPlain, kGetUpSwimming: GUESS(low); named after what the function does for each number
 // a_actor, a_object, a_world, a_rotation, a_position, Handler, Parameter, strings, getUpType, world, controller, current, halfAngle, halfTurn, rotation, scaled, refCount, unk*, Slot*: GUESS(low)
@@ -114,7 +115,7 @@ public:
         SetPositionImpl(scaled, true, false);
     }
 
-    void Function1066290(const hkQuaternion& a_rotation);  // callee at 0x1066290
+    void TurnTo(const hkQuaternion& a_rotation);           // callee at 0x1066290
     void SetWorld(bhkWorld* a_world);                      // callee at 0x1064570
 
     std::uint32_t         unk010[131];          // 010

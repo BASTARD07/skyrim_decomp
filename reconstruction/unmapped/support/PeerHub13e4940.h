@@ -2,6 +2,7 @@
 // Code origin: the class follows PeerHub_13e4aa0 of the merged unmapped/support/PeerHub_13e4aa0.h, the logging block WarnNoCallback13a56d0 of the merged unmapped/support/BatchOperation_13a56d0.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: PeerInUse, from PeerHub_13e4aa0 in unmapped/support/PeerHub_13e4aa0.h; LogThreadCheck13e4940, from WarnNoCallback13a56d0 in unmapped/support/BatchOperation_13a56d0.h (both this project, CC0-1.0)
+// GetPeer, Function13e4a60, Reconnect, a_number: GUESS(low); as in PeerHub_13e4aa0.h
 // PeerHub13e4940, Unk01, PeerInUse, GetOwnerThread, peers, current, unk82C8, ownerThread, a_thread, a_which: GUESS(low) STANDIN; that the numbers name threads is a guess from the message
 // LogThreadCheck13e4940, kErrorLevel13e4940, gLogChannel_20d5020, g_text1b0d480: GUESS(low)
 // PeerList13e4aa0, Peer13e4aa0, Pair_13d2d70, connection, Key_13477c0, Optional_13477c0, GetValue, Function128c360, Function128c380, Function128c1a0, Owner128c340, Obj12f8170, Obj12f81e0: GUESS(low) STANDIN; declared and labelled in the included headers
@@ -44,6 +45,9 @@ class PeerHub13e4940
 public:
     virtual ~PeerHub13e4940();                                                // 00
     virtual Pair_13d2d70* Unk01(Key_13477c0 a_thread, std::int32_t a_which);  // 01, compared: 0x13e4940
+    virtual Peer13e4aa0*  GetPeer(std::int32_t a_which);                      // 02
+    virtual const char*   Function13e4a60() const;                            // 03
+    virtual void          Reconnect(std::int32_t a_number, std::int32_t a_which);  // 04, the merged 0x13e4aa0
 
     PeerList13e4aa0  peers;        // 0008
     std::size_t      current[20];  // 8228; guess: one for each peer
