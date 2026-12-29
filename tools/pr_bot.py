@@ -293,6 +293,7 @@ MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlast
 GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'read-tree', 'reset', 'worktree'})
 GIT_TREE_TIMEOUT = 1800
 STALE_COMMIT_GRAPH = b'in the commit graph file but not in the object database'
+BAD_TRACKING_REF = re.compile(rb'fatal: bad object (refs/remotes/\S+)')
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
@@ -4313,6 +4314,18 @@ class Bot:
                     result = bounded_run.run([str(argv[0]), '-c', 'core.commitGraph=false', *map(str, argv[1:])],
                                              cwd=cwd or self.root, input=input, capture_output=True,
                                              timeout=timeout, env=env)
+                removed = set()
+                while name == 'git' and 'fetch' in argv and result.returncode:
+                    bad = BAD_TRACKING_REF.search(result.stderr or b'')
+                    if not bad or bad[1] in removed:
+                        break
+                    # A remote-tracking ref whose object is gone makes git refuse every fetch (#6982). It is only a
+                    # cache of the remote, so delete it and fetch again; a branch that still exists comes back.
+                    removed.add(bad[1])
+                    bounded_run.run([str(argv[0]), 'update-ref', '-d', bad[1].decode()], cwd=cwd or self.root,
+                                    capture_output=True, timeout=timeout, env=env)
+                    result = bounded_run.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
+                                             capture_output=True, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             self.note_failed_command(argv, f'timed out after {timeout}s', exc.stderr, exc.stdout)
             if name == 'gh':
