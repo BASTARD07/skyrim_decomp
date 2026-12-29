@@ -1,33 +1,38 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// 0x9e8510 InventoryFilterSaveVisitor::Visit
-// Adapted bodies: none
+// Adapted bodies: none.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// 0x9e8510 SkyrimVM::InventoryEventFilterSaveFunctor::operator()
+// CI hash: 0x9e8510 ??RInventoryEventFilterSaveFunctor@SkyrimVM@@QEAA?AW4ForEachResult@BSContainer@@_KAEBV?$BSTSmartPointer@VInventoryEventFilter@SkyrimVM@@@@@Z
+// Labels: SkyrimVM_9e82e0.h.
+// writer: GUESS(low)
 #include "SkyrimVM_9e8510.h"
 
-
-// Writes both set sizes, then every form ID of both sets.
-inline bool SkyrimVM::InventoryEventFilter::SaveFilter(BSStorage& a_storage)
+// Writes how many items and how many lists the filter has, then the form ids of both.
+// The function itself stands in bsscript/SkyrimVM_9e82e0.cpp (0x9e82e0); the functor has it folded in.
+inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
-    if (a_storage.WriteValue(items.Size()) != BSStorageDefs::ErrorCode::kNone ||
-        a_storage.WriteValue(lists.Size()) != BSStorageDefs::ErrorCode::kNone) {
+    if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||
+        a_storage.WriteValue(lists.QSize()) != BSStorageDefs::ErrorCode::kNone) {
         return false;
     }
 
-    FilterWriter writer{a_storage, true};
+    WriteFormIDToSaveFunctor writer(a_storage);
     items.ForEach(writer);
     lists.ForEach(writer);
-    return writer.success;
+    return writer.QSuccess();
 }
 
-// Writes one handle and its inventory filter, or two empty counts when the handle has no filter.
-std::uint32_t InventoryFilterSaveVisitor::Visit(const std::uint64_t& a_handle, SkyrimVM::InventoryEventFilter* const& a_filter)
+// Writes one handle and its filter, or two empty counts when the handle has no filter.
+BSContainer::ForEachResult SkyrimVM::InventoryEventFilterSaveFunctor::operator()(VMHandle a_handle, const BSTSmartPointer<InventoryEventFilter>& a_filter)
 {
-    success = success && header->SaveHandle(*storage, a_handle);
+    success = success && handles.WriteHandle(storage, a_handle);
     if (a_filter) {
-        success = success && a_filter->SaveFilter(*storage);
+        success = success && a_filter->Save(storage);
     } else {
-        success = success && storage->WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
-        success = success && storage->WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
+        success = success && storage.WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
+        success = success && storage.WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
     }
-    return success;
+    return success ? BSContainer::ForEachResult::kContinue : BSContainer::ForEachResult::kStop;
 }

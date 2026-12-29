@@ -1,31 +1,35 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; 2013 map names; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// SkyrimVM, SkyrimVM::InventoryEventFilter: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSContainer::ForEachResult, BSTSet::ForEach, BSTScatterTableBase, QSize: SYMBOLS(tesv-2013-map); BSStorage::Write<T>
-// WriteFormIDToSaveFunctor, operator(), QSuccess: SYMBOLS(tesv-2013-map); its constructor
-// VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)
-// Save, FilterSet, FilterTable, items, lists, capacity, freeCount, storage, success, kStop, kContinue: GUESS(low); unknown fields
+// Adapted bodies: none.
+// BSStorage, BSStorageDefs, WriteValue: from bscore/BSStorage.h, labelled there
+// VMHandle, BSScript, IHandleReaderWriter, WriteHandle: from bsscript/IHandleReaderWriter.h, labelled there
+// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
+// InventoryEventFilter, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WriteFormIDToSaveFunctor, QSuccess, BSTScatterTableBase, GetOccupied, ForEach, ForEachImpl, BeginImpl, EndImpl, QSize, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
+// InventoryEventFilterSaveFunctor, InventoryEventFilter::Save, FormIDSet, FormIDTable, Entry, kStop, kContinue, items, lists, table, capacity, freeCount, entries, key, value, next, current, end, ptr, success, storage, handles, occupied, first, start, last, Functor: GUESS(low)
+// a_storage, a_formID, a_functor, a_handle, a_filter, a_start, a_end, a_current, a_other, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstdint>
 
 #include "bscore/BSStorage.h"
+#include "bsscript/IHandleReaderWriter.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
+    enum class ForEachResult : unsigned int
     {
-        kStop = 0,
-        kContinue = 1
+        kStop,
+        kContinue
     };
 }
 
-// Writes each form id of a filter set and remembers whether every write succeeded.
+// Writes each form id of a set and remembers whether every write succeeded.
 class WriteFormIDToSaveFunctor
 {
 public:
     explicit WriteFormIDToSaveFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
-
     BSContainer::ForEachResult operator()(std::uint32_t a_formID);
     bool QSuccess() const { return success; }
 
@@ -34,44 +38,133 @@ private:
     bool success;        // 08
 };
 
-// The table part of a filter set.
-class FilterTable
+// The table part of a set of form ids.
+class FormIDTable
 {
 public:
     std::uint32_t QSize() const { return capacity - freeCount; }
 
 private:
-    std::uint32_t unknown00;  // 00
-    std::uint32_t capacity;   // 04
-    std::uint32_t freeCount;  // 08
-    std::uint8_t unknown0C[0x1C];
+    std::uint32_t unk00;       // 00
+    std::uint32_t capacity;    // 04
+    std::uint32_t freeCount;   // 08
+    std::uint8_t unk0C[0x1C];  // 0C
 };
 
-// A set of form ids.
-class FilterSet
+class FormIDSet
 {
 public:
     std::uint32_t QSize() const { return table.QSize(); }
-
     template <class Functor>
-    void ForEach(Functor& a_functor) const;
+    void ForEach(Functor& a_functor) const;  // callee at 0x9eab50
 
 private:
-    std::uint64_t unknown00;  // 00
-    FilterTable table;        // 08
+    std::uint64_t unk00;  // 00
+    FormIDTable table;    // 08
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    explicit operator bool() const { return ptr != nullptr; }
+    T* operator->() const { return ptr; }
+
+private:
+    T* ptr;  // 00
 };
 
 class SkyrimVM
 {
 public:
+    // The items and item lists one script wants to hear about.
     class InventoryEventFilter
     {
     public:
-        bool Save(BSStorage& a_storage);
+        bool Save(BSStorage& a_storage) const;  // compared: 0x9e82e0
 
     private:
-        std::uint8_t unknown00[8];
-        FilterSet items;  // 08
-        FilterSet lists;  // 38
+        std::uint8_t unk00[0x8];  // 00
+        FormIDSet items;          // 08
+        FormIDSet lists;          // 38
     };
+
+    // Saves the filter of each handle in turn.
+    class InventoryEventFilterSaveFunctor
+    {
+    public:
+        BSContainer::ForEachResult operator()(VMHandle a_handle, const BSTSmartPointer<InventoryEventFilter>& a_filter);  // compared: 0x9e8510
+
+    private:
+        bool success;                                  // 00
+        BSStorage& storage;                            // 08
+        const BSScript::IHandleReaderWriter& handles;  // 10
+    };
+};
+
+// The table of the filters by handle. An entry is in use while its next is set.
+class BSTScatterTableBase
+{
+public:
+    template <class Functor>
+    BSContainer::ForEachResult ForEachImpl(Functor& a_functor) const;  // compared: 0x9eae70
+
+private:
+    struct Entry
+    {
+        VMHandle key;                                            // 00
+        BSTSmartPointer<SkyrimVM::InventoryEventFilter> value;  // 08
+        Entry* next;                                             // 10
+    };
+    static Entry* GetOccupied(Entry* a_start, const Entry* a_end)
+    {
+        bool occupied = false;
+        Entry* current = a_start;
+        while (!occupied && current < a_end) {
+            if (current->next) {
+                occupied = true;
+            } else {
+                ++current;
+            }
+        }
+        return current;
+    }
+    struct ConstIterator
+    {
+        ConstIterator() : current(nullptr), end(nullptr) {}
+        ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
+        bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
+        const Entry& operator*() const { return *current; }
+        const ConstIterator& operator++()
+        {
+            do {
+                ++current;
+            } while (current < end && !current->next);
+            return *this;
+        }
+        Entry* current;
+        const Entry* end;
+    };
+    ConstIterator BeginImpl() const
+    {
+        ConstIterator first;
+        Entry* start = entries;
+        if (start) {
+            const Entry* last = start + capacity;
+            first = ConstIterator(GetOccupied(start, last), last);
+        }
+        return first;
+    }
+    ConstIterator EndImpl() const
+    {
+        if (Entry* start = entries) {
+            Entry* last = start + capacity;
+            return ConstIterator(last, last);
+        }
+        return ConstIterator();
+    }
+    std::uint32_t unk00;       // 00
+    std::uint32_t capacity;    // 04
+    std::uint8_t unk08[0x18];  // 08
+    Entry* entries;            // 20
 };

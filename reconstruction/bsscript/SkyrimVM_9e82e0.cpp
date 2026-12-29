@@ -1,12 +1,16 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; 2013 map names; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e82e0 SkyrimVM::InventoryEventFilter::Save
-// Adapted bodies: none
+// CI hash: 0x9e82e0 ?Save@InventoryEventFilter@SkyrimVM@@QEBA_NAEAVBSStorage@@@Z
+// Labels: SkyrimVM_9e82e0.h.
+// writer: GUESS(low)
 #include "SkyrimVM_9e82e0.h"
 
-// Writes the two set sizes, then the form ids of both sets. The pinned compiler inlines the first
-// Write call and keeps the second as a call to the template's out-of-line copy, as the image does.
-bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage)
+// Writes how many items and how many lists the filter has, then the form ids of both.
+bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
     if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||
         a_storage.WriteValue(lists.QSize()) != BSStorageDefs::ErrorCode::kNone) {
