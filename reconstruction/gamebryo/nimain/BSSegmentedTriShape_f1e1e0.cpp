@@ -14,6 +14,7 @@ void BSSegmentedTriShape::RecomputeSegmentData()
         return;
     }
 
+    // NOTE: original: a shape without segments is not checked for
     SegmentEntry&      last = segmentData[numSegments - 1];
     const std::uint8_t drawn = last.DrawAlone();
     last.unknown10 = drawn;

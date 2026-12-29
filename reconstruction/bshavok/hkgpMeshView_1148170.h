@@ -2,13 +2,26 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_zeroVector19ba670, Clamp, SumFirstThree, a_value, a_low, a_high, a_lanes: GUESS(low)
-// hkgpMeshView, GetClosestPoint, MoveToOffset, hkVector4: from the included header, labelled there
+// hkgpMeshView, GetClosestPoint: GUESS(low) STANDIN; as in the merged header bshavok/hkgpMeshView_1143300.h, whose hkVector4 has its own copy functions; here a vector is copied as plain data
+// MoveToOffset, a_offset, a_direction, a_point, a_steps, a_normal, a_isInside: GUESS(low)
+// hkVector4: from the included header, labelled there
 #pragma once
 
 #include <cmath>
-#include <cstring>
+#include <cstdint>
 
-#include "bshavok/hkgpMeshView_1143300.h"
+#include <intrin.h>
+
+#include "bshavok/hkVector4.h"
+
+// A mesh that can find the point of its surface next to another point.
+class hkgpMeshView
+{
+public:
+    // Finds the closest point of the surface. This unit reads the result as a squared distance and a_normal as a direction; the merged unit calls them a distance and a point.
+    float GetClosestPoint(const hkVector4& a_point, hkVector4& a_normal, bool* a_isInside) const;  // callee at 0x1143300
+    float MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const;  // compared: 0x1148170
+};
 
 extern const hkVector4 g_zeroVector19ba670;  // data at 0x19ba670
 

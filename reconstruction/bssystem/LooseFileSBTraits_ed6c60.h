@@ -24,7 +24,7 @@ namespace BSResource
         };
         static_assert(sizeof(AsyncFunctor) == 0x40, "AsyncFunctor size");
 
-        // Reads without a buffer take whole pages.
+        // Reads of an asynchronous file take whole pages.
         static constexpr std::uint64_t kPageSize = 0x1000;
 
         static ErrorCode ToErrorCode(std::int32_t a_error)
@@ -32,7 +32,7 @@ namespace BSResource
             switch (a_error) {
             case BSSystemFile_ed5730::kResultNone:
                 return ErrorCode::kNone;
-            case BSSystemFile_ed5730::kResultOther:
+            case BSSystemFile_ed5730::kResultOther:  // listed for a complete mapping; unknown results get the same code
                 return ErrorCode::kFileError;
             case BSSystemFile_ed5730::kResultNotFound:
                 return ErrorCode::kNotExist;

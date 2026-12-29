@@ -29,7 +29,7 @@ inline void SaveElement(BGSSaveGameBuffer& a_buffer, const CombatBehaviorResourc
     SaveElement(a_buffer, a_entry.second);
 }
 
-// Writes the number of elements and then each element; no array counts as an empty one, as in the merged CombatBehaviorSpawnParallel_8709c0.h.
+// Writes the number of elements and then each element; a_size is the counter of a_array and is read only when there is an array; no array counts as an empty one, as in the merged CombatBehaviorSpawnParallel_8709c0.h.
 template <class T>
 inline void SaveArray(BGSSaveGameBuffer& a_buffer, BSTArray<T, BSTArrayHeapAllocator>* a_array, const std::uint32_t& a_size)
 {

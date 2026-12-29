@@ -77,7 +77,7 @@ namespace BSScript
             // The value as a pooled string.
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
 
-            // guess: two halves of one 32-bit word; the copy function reads the type as part of a word
+            // guess: the type and a second half of unknown use share one 32-bit word
             std::uint32_t type : 16;   // 00
             std::uint32_t unk02 : 16;  // 02
             std::uint64_t value;  // 08; a number, a handle or a pooled string; an element count for the types 0B to 0F

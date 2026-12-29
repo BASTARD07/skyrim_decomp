@@ -35,7 +35,7 @@ public:
 
     MatrixDed7a0(const MatrixDed7a0& a_other) { *this = a_other; }
     // Applies another transform.
-    void Append(const MatrixDed7a0& a_other);  // callee at 0xd034f0
+    MatrixDed7a0& Append(const MatrixDed7a0& a_other);  // callee at 0xd034f0
 
     // Copy the two rows in order.
     MatrixDed7a0& operator=(const MatrixDed7a0& a_other)

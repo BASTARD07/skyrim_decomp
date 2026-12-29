@@ -8,12 +8,9 @@
 #include "hkgpMeshView_1148170.h"
 
 // Moves a point along a direction in a_steps steps, each one towards a distance of a_offset from the surface. Returns its last distance.
-// The merged unit of 0x1143300 calls the second argument of GetClosestPoint a point; here it is used as a direction, and the result as a squared distance.
 float hkgpMeshView::MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const
 {
-    hkVector4 normal;
-    // RULE-EXCEPTION: law 2 (what a programmer would type is an assignment), the bytes copy the zero vector as raw memory, not as one aligned vector
-    std::memcpy(&normal, &g_zeroVector19ba670, sizeof(normal));
+    hkVector4   normal = g_zeroVector19ba670;
     bool        isInside = false;
     const float maxStep = a_offset * 0.5f;
     float       distance = 0.0f;
@@ -23,9 +20,9 @@ float hkgpMeshView::MoveToOffset(float a_offset, const hkVector4& a_direction, h
         if (isInside) {
             distance = -distance;
         }
-        const __m128 step = _mm_mul_ps(_mm_set1_ps(a_offset - distance), normal.quad);  // the missing distance along the normal
-        const __m128 alongDirection = SumFirstThree(_mm_mul_ps(step, a_direction.quad));  // its part along the direction
-        a_point.quad = _mm_add_ps(a_point.quad, _mm_mul_ps(alongDirection, a_direction.quad));  // moves the point by that part
+        const __m128 step = _mm_mul_ps(_mm_set1_ps(a_offset - distance), _mm_load_ps(normal.quad));  // the missing distance along the normal
+        const __m128 alongDirection = SumFirstThree(_mm_mul_ps(step, _mm_load_ps(a_direction.quad)));  // its part along the direction
+        _mm_store_ps(a_point.quad, _mm_add_ps(_mm_load_ps(a_point.quad), _mm_mul_ps(alongDirection, _mm_load_ps(a_direction.quad))));  // moves the point by that part
     }
     return distance;
 }
