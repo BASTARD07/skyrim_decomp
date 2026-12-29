@@ -723,7 +723,14 @@ def host_notes(decision, rva):
 
 
 class Stop(Exception):
-    """Infrastructure did not complete; nothing is cached and the next tick retries."""
+    """Infrastructure did not complete; nothing is cached and the next tick retries.
+
+    `detail` is text for `Bot.fault_report` that the message leaves out, because it differs from run to run or
+    is too long for the failure's signature."""
+
+    def __init__(self, *args, detail=None):
+        super().__init__(*args)
+        self.detail = detail
 
 
 class Waiting(Stop):
@@ -3034,7 +3041,9 @@ def budget_unbound(decision):
         if not notes:
             continue
         if notes not in seen:
-            cost = len(UNBOUND_FIX) + 100 + sum(len(n) + 5 for n in notes)  # a new group repeats its reason line
+            why = decision.get('host_why') or {}
+            hosts = 1 + ((why.get(r) or why.get(str(r)) or {}).get('host1') == 'unbound')
+            cost = len(UNBOUND_FIX) * hosts + 100 + sum(len(n) + 5 for n in notes)  # a new group repeats its reason line
             if used + cost > UNBOUND_BUDGET:
                 left += 1
                 continue
@@ -4144,6 +4153,7 @@ class Bot:
     def step(self, number, head, stage):
         """Show and time `stage`, a step without a count, as what this PR is doing now. A PR that showed no step so far
         (a notes PR, for one) still shows none: it would get a status comment for it."""
+        self.stage_now = stage
         if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None and progress.entry is not None:
             progress.begin(stage, 1)
 
@@ -4304,11 +4314,14 @@ class Bot:
                                              cwd=cwd or self.root, input=input, capture_output=True,
                                              timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
+            self.note_failed_command(argv, f'timed out after {timeout}s', exc.stderr, exc.stdout)
             if name == 'gh':
                 raise GhFailure('gh timed out', 'timeout') from exc
             if name == 'git':
                 raise Stop(f'git timed out ({" ".join(map(str, argv[1:3]))})') from exc
             raise
+        if result.returncode:
+            self.note_failed_command(argv, f'exit {result.returncode}', result.stderr, result.stdout)
         if check and result.returncode:
             # A bare "git failed" hid which command broke; keep the last stderr line and the subcommand.
             lines = result.stderr.decode(errors='replace').strip().splitlines() if name == 'git' else []
@@ -6099,6 +6112,115 @@ class Bot:
         text = tool_error_text(stderr, stdout, self.tree, folders=(self.work, self.root),
                                private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
         return text or 'the tool wrote no error text'
+
+    def note_failed_command(self, argv, how, stderr, stdout):
+        """Keep the last commands of this try that did not succeed, for `fault_report`, which may end up in a public
+        issue. Only git and gh keep their arguments and output. A reviewer CLI keeps nothing but its name and exit:
+        it echoes the prompt and the output of what it ran. Any other program (compiler and listing tools) keeps its
+        name and its own `tool: message` error lines from stderr, never stdout."""
+        failed = getattr(self, 'failed_commands', None)
+        if failed is None:
+            return
+        program = Path(str(argv[0])).stem.lower()
+        if program in ('git', 'gh'):
+            failed.append((' '.join(str(a) for a in argv), how, stderr or b'', stdout or b''))
+            return
+        shown = Path(str(argv[0])).name
+        if len(argv) > 1 and str(argv[1]).endswith('.py'):
+            shown += f' {Path(str(argv[1])).name}'
+        errors = b''
+        if program not in ('codex', 'agy', 'claude', Path(AGY_BIN).stem.lower()):
+            errors = '\n'.join(line for line in tool_error_lines(stderr)
+                               if TOOL_ERROR_LINE.match(line)).encode()
+        failed.append((shown, how, errors, b''))
+
+    def censored_block(self, text, private):
+        """`text` with every line kept and censored on its own, as `tool_error_text` censors its lines."""
+        out = []
+        roots = [str(self.tree).rstrip('\\/'), Path(self.tree).as_posix().rstrip('/')]
+        for line in text.splitlines():
+            for root in roots:
+                line = line.replace(root + '/', '').replace(root + '\\', '')
+            line = DATA_SYMBOL.sub(lambda m: '<string-literal>' if m[1] == '??_C@' else '<constant>', line)
+            line = hide_local(line, (self.work, self.root))
+            line = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', line).replace('`', "'")
+            line = leakgrep.censor_line(line, private)
+            if len(line) > REPORT_LINE:
+                line = leakgrep.censor_line(line[:REPORT_LINE], private)
+            out.append(line)
+        return out
+
+    def fault_report(self, pr, exc):
+        """What a fault must say to explain itself: stage, PR, full error, where it was raised and the output of the
+        commands that failed in this try. Censored and short enough for an issue; the newest lines are kept."""
+        number, head = pr['number'], pr['headRefOid']
+        progress = self.progress_of(f'{number}-{head[:8]}')
+        entry = getattr(progress, 'entry', None)
+        stage = entry['stage'] if entry else getattr(self, 'stage_now', None)
+        private = leakgrep.load_private(Path(self.root) / '.local/leakgrep-private.txt')
+
+        def censored(value):
+            if isinstance(value, bytes):
+                value = value.decode(errors='replace')
+            return self.censored_block(str(value or ''), private)
+
+        def earlier(dropped):
+            return [f'({dropped} earlier lines left out)'] if dropped > 0 else []
+
+        def block(value, keep):
+            lines = censored(value)
+            return [*earlier(len(lines) - keep), *lines[-keep:]]
+
+        def size(lines):
+            return sum(len(line) + 1 for line in lines)
+
+        frames = [f for f in traceback.extract_tb(exc.__traceback__) if Path(f.filename).name == 'pr_bot.py']
+        raised = ' > '.join(f'{f.name}:{f.lineno}' for f in frames[-6:])
+        out = [f'Stage: {stage or "not recorded"}', f'PR: #{number} at {head[:12]}',
+               *block(f'Error: {type(exc).__name__}: {exc}', 30), f'Raised at: {raised or "unknown"}']
+        cause = exc.__cause__ or exc.__context__
+        while cause is not None:
+            out += block(f'Caused by: {type(cause).__name__}: {cause}', 10)
+            cause = cause.__cause__ or cause.__context__
+        if not isinstance(exc, Stop):
+            out += block(''.join(traceback.format_exception(type(exc), exc, exc.__traceback__)), 60)
+        if getattr(exc, 'detail', None):
+            out += block(exc.detail, 60)
+        if getattr(exc, 'error', None):
+            out += block(f'Tool error: {exc.error}', 10)
+        header = 'Commands that did not succeed in this try, oldest first (some may be expected):'
+        older = '(older failed commands left out)'
+        # The last command keeps a third of the report, however long the text above it is.
+        room = max(REPORT_LIMIT - size(out), REPORT_LIMIT // 3) - size([header, older])
+        commands = []
+        for argv, how, stderr, stdout in reversed(list(getattr(self, 'failed_commands', None) or ())):
+            start = [*block(f'$ {" ".join(argv.split())}', 3), f'-> {how}']
+            streams = []  # [label, lines, lines dropped]
+            for label, raw in (('stderr', stderr), ('stdout', stdout)):
+                if raw.strip():
+                    lines = censored(raw)
+                    streams.append([label, lines[-40:], max(len(lines) - 40, 0)])
+
+            def render():
+                return [*start, *(line for label, lines, dropped in streams
+                                  for line in (f'{label}:', *earlier(dropped), *lines))]
+            # The command that failed last is never left out: it loses its oldest lines, the longer stream first.
+            while not commands and size(render()) > room and any(lines for _, lines, _ in streams):
+                longest = max(streams, key=lambda stream: size(stream[1]))
+                longest[1].pop(0)
+                longest[2] += 1
+            part = render()
+            if size(part) + size(commands) > room and commands:
+                commands.insert(0, older)
+                break
+            commands[:0] = part
+        if commands:
+            commands.insert(0, header)
+        text = '\n'.join(out)
+        limit = REPORT_LIMIT - size(commands)
+        if len(text) > limit:
+            text = text[:text.rfind('\n', 0, limit - len('(cut here)\n'))] + '\n(cut here)'
+        return '\n'.join([text, *commands])
 
     def header_problems(self, base, head):
         """The compact-header problems of the units the PR adds or changes (tools/header_check.py).
@@ -8287,12 +8409,20 @@ class Bot:
             if (ledger and ledger.get('next', 0) > (now if now is not None else time.time())
                     and not self.answered(pr, ledger)):
                 return None
+            self.failed_commands, self.stage_now = collections.deque(maxlen=4), None
+
+            def report_fault(state, exc):
+                report = self.fault_report(pr, exc)
+                state.set('fault_report', report)
+                print(f'{stamp()} pr {number}: fault report\n{report}', file=sys.stderr, flush=True)
             try:
                 result = self.process(pr)
             except (GhFailure, WouldSpend, pr_claims.ClaimError):
                 raise
             except Stop as exc:
                 state = State(directory, number, head)  # process may have rewritten it
+                if not isinstance(exc, Waiting):
+                    report_fault(state, exc)
                 previous = state.get('failure')
                 at = now if now is not None else time.time()
                 record = failure_record(previous, failure_signature(exc), at, waiting=isinstance(exc, Waiting))
@@ -8365,6 +8495,7 @@ class Bot:
                 state = State(directory, number, head)
                 if (state.get('failure') or {}).get('waiting'):
                     state.drop('failure')  # an old wait must not hide this error, nor lend it its count
+                report_fault(state, exc)
                 if self.count_error(pr, state, exc):
                     return None
                 raise
@@ -8372,6 +8503,7 @@ class Bot:
             state.drop('failure')
             state.drop('bot_error')
             state.drop('blocked')
+            state.drop('fault_report')
             return result
 
     def tell_rejection(self, pr, text, reason=None):
@@ -10238,7 +10370,11 @@ class Bot:
             # Not done: the next tick runs the record step again. Raising makes `attempt` count the error, so
             # the same refusal on this head three times opens the circuit breaker instead of looping.
             state.drop('done')  # a head left done by an older run is looked at again
-            raise Stop('record could not be written for accepted functions; merge blocked, retrying')
+            why = decision.get('record_why') or {}
+            detail = [f'0x{int(r):x}: {why.get(r) or why.get(str(r)) or "the record step gave no reason"}'
+                      for r in decision.get('record_refused') or ()]
+            raise Stop('record could not be written for accepted functions; merge blocked, retrying',
+                       detail='\n'.join(detail))
         self.mark_done(state)
         return summary
 
@@ -10958,13 +11094,14 @@ class Bot:
         refresh = state.get('stale') or state.get('companions')
         read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
-        def fallback(why):
+        def fallback(why, detail=None):
             # `why` goes into the public fault issue: fixed words, function addresses and `publishable_error` only.
+            # `detail` is censored by `fault_report`.
             if refresh:
                 print(f'{stamp()} pr {number}: not landed with its records: {why}', file=sys.stderr, flush=True)
                 state.drop('done')
                 raise Stop(f'could not land refreshed acceptance records with the source ({why}), '
-                           'blocking merge for retry')
+                           'blocking merge for retry', detail=detail)
             return False
 
         number, head = pr['number'], pr['headRefOid']
@@ -10972,8 +11109,11 @@ class Bot:
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
             why = 'no records or review file for this head'
-            self.refuse_unread_main(number, head, state, read, why)
-            return fallback(why)
+            have = {'records folder': records and Path(records).is_dir(), 'review file': review.is_file(),
+                    'base commit': base}
+            detail = 'Missing: ' + ', '.join(name for name, there in have.items() if not there)
+            self.refuse_unread_main(number, head, state, read, why, detail)
+            return fallback(why, detail)
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
         if live.get('headRefOid') != head or live.get('state') != 'OPEN':
             return fallback('the PR changed')
@@ -11077,7 +11217,7 @@ class Bot:
                 if pushed.returncode == 0:
                     return True
                 said = [line.strip() for line in (pushed.stderr or b'').decode(errors='replace').splitlines()
-                        if line.strip()]
+                        if line.strip() and line.strip() != 'remote:']
                 print(f'{stamp()} pr {number}: push to main refused: {safe_line(" | ".join(said), 1000)}',
                       file=sys.stderr, flush=True)
                 # Lost the race to another push. The finished commit only moves onto a main whose new files the records
@@ -11102,7 +11242,7 @@ class Bot:
         self.refuse_unread_main(number, head, state, read, lost)
         return fallback(lost)
 
-    def refuse_unread_main(self, number, head, state, read, why):
+    def refuse_unread_main(self, number, head, state, read, why, detail=None):
         """Before GitHub's own squash: raise when main moved past `read` and this PR can make records stale.
 
         That squash lands on whatever main is by then, with no scan. Only a change to a file under reconstruction/
@@ -11116,7 +11256,7 @@ class Bot:
         if done.returncode or done.stdout.strip():
             self.forget_compare(state)
             raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again '
-                       f'({why})')
+                       f'({why})', detail=detail)
 
     @staticmethod
     def forget_compare(state):
@@ -11656,7 +11796,10 @@ FAULT_HOLD = 1800
 WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
-FAULT_ISSUE_TITLE = 'PR bot stuck: no other PR starts'
+FAULT_ISSUE_TITLE = 'PR bot stuck on a PR'
+# A fault report in an issue, in characters (GitHub takes 65536 for the whole body), and each line of it.
+REPORT_LIMIT = 30000
+REPORT_LINE = 1000
 FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}. For 30 minutes from the first fault at this head it starts no
 other PR, except while it retries that one; after that the others go on.
 
@@ -11665,7 +11808,7 @@ other PR, except while it retries that one; after that the others go on.
 - Other PRs ready to start: {held} ({named}{more})
 
 The hold ends when a retry works, new bot code gets past the fault, the author pushes to the PR, the PR closes or
-another maintainer takes it. Its operator finds the full error in the bot's log. Please close this issue once that is done."""
+another maintainer takes it. Please close this issue once that is done.{report}"""
 # A PR handed to a worker straight from this tick's listing is not read again; one that waited longer for a free
 # slot is, so a head that moved meanwhile is not verified and reviewed for nothing.
 LISTING_FRESH = 20
@@ -12020,7 +12163,8 @@ def announce_fault(bot, pr, state, fault, held):
     in its work folder): a later PR stuck the same way is added to it, and a closed one is reopened. Where this
     account may not reopen it, a new one names it."""
     count = max((state.get(key) or {}).get('count', 0) for key in ('bot_error', 'failure'))
-    if (bot.dry_run or state.get('fault_issue') or not held
+    report = state.get('fault_report')
+    if (bot.dry_run or state.get('fault_issue') and (state.get('fault_reported') or not report) or not held
             or count < FAILURE_THRESHOLD and state.get('blocked') != 'bot-error'):
         return False
     number = pr['number']
@@ -12036,7 +12180,8 @@ def announce_fault(bot, pr, state, fault, held):
     record = records.get(key) or {}
     url, earlier = record.get('url'), record.get('prs', [])
     known = bool(url) and open_fault_issue(bot, url)
-    if not known or number not in earlier:
+    # An issue filed without a report (an older bot) gets one.
+    if not known or number not in earlier or report and not record.get('reported'):
         others = [n for n in earlier if n != number]
         also = ''
         if others:
@@ -12051,7 +12196,8 @@ def announce_fault(bot, pr, state, fault, held):
         body = FAULT_ISSUE.format(
             login=bot.login, number=number, head=pr['headRefOid'], error=bot.publishable_error(said), also=also,
             count=count, code=(bot.code_sha or 'unknown')[:10], held=len(held), named=named,
-            more=' and more' if len(held) > CAP_LINE_NUMBERS else '')
+            more=' and more' if len(held) > CAP_LINE_NUMBERS else '',
+            report=f'\n\n### Fault report\n\n```text\n{report}\n```' if report else '')
         if known:
             bot.run(['gh', 'issue', 'edit', url, '-R', REPOSITORY, '--body', body])
         else:
@@ -12060,8 +12206,12 @@ def announce_fault(bot, pr, state, fault, held):
         print(f'{stamp()} poll: PR #{number}: put on {url or "an issue"} about the fault', flush=True)
     if url:
         records[key] = dict(url=url, prs=[*(n for n in earlier if n != number), number])
+        if report or record.get('reported'):
+            records[key]['reported'] = True
         write_json_atomic(path, records)
     state.set('fault_issue', url or 'filed')
+    if report:
+        state.set('fault_reported', True)
     return True
 
 
@@ -12816,15 +12966,17 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 holding = fault_holders(bot, faults, prs, now, held_since, directory, inflight)
                 for number in sorted(was_holding - holding):
                     if number in faults and said_faults.get(number) == faults[number]:
-                        print(f'{stamp()} poll: PR #{number} still fails after {FAULT_HOLD // 60} minutes; other PRs '
-                              'start again', file=sys.stderr, flush=True)
+                        others = 'another fault still holds other PRs' if holding else 'other PRs start again'
+                        print(f'{stamp()} poll: PR #{number} still fails after {FAULT_HOLD // 60} minutes; {others}',
+                              file=sys.stderr, flush=True)
                 was_holding = holding
                 if faults != said_faults:
                     for number, fault in faults.items():
                         if said_faults.get(number) != fault:
                             effect = (f'no other PR starts until it is retried or gets past this, for '
                                       f'{FAULT_HOLD // 60} minutes at most' if number in holding else
-                                      f'its {FAULT_HOLD // 60} minutes of holding other PRs are over, so they still start')
+                                      f'its {FAULT_HOLD // 60} minutes of holding other PRs are over, '
+                                      + ('but another fault still holds them' if holding else 'so they still start'))
                             print(f'{stamp()} poll: PR #{number} failed: {fault}; {effect}', file=sys.stderr,
                                   flush=True)
                     said_faults = faults
