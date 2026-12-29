@@ -34,7 +34,7 @@ inline const char* GetLockLevelName(const REFR_LOCK* a_lock, TESObjectREFR* a_re
 // stands for, its time left, its lock and where its door leads. The lines the last call left below are drawn over with nothing.
 void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
 {
-    // NOTE: original asks for the object that draws before every line, and for the owner, the count, the lock and the door once to test and again to use them.
+    // NOTE: original keeps nothing that a getter returns: it asks for the drawing object before every line, and for the owner, the count, the lock and the door again after the test.
     const std::int32_t lineHeight = static_cast<std::int32_t>(DebugText::GetLineHeight());
     const std::int32_t top = g_debugTextTop;
     std::int32_t       line = top + kFirstLineOffset;

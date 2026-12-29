@@ -63,7 +63,7 @@
 // Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, TintCursor, TintCursor::it, TintCursor::end, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
 // PlayerCamera::Revert8fbf00, TeleportPath::Function4e6c70, PlayerSkills::Function78e930, ControlMap::Functioncefbc0, PlayerCharacter::Function748d10: GUESS(low)
 // Unk17b860Item, g_handle3244c80, g_list3244cc0, g_float20b746c, g_float3244c9c, g_flag3244a94, kInvalidFloat17f4248, Function3df5c0: GUESS(low)
-// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime: GUESS(low)
+// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, EndSpeech, ResetCountdown: GUESS(low)
 // PlayerCharacter::Revert, PlayerBase::Character::Revert, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ListNode17f760, item, BSPointerHandle: from unmapped/support/ListNode17f760.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // a_buf, a_current, a_end, a_entry, cursor, found, left, place: GUESS(low)
@@ -910,6 +910,12 @@ public:
         totalPlayingTime = 0;
         MarkPlayingTime();
     }
+
+    // The player's line is over. guess: the function that is called when a line has ended clears the same flag.
+    void EndSpeech() { playerFlags.unk1_1 = false; }
+
+    // Puts back the five seconds that are counted down while unk1_5 is set.
+    void ResetCountdown() { unk8E4 = 5.0f; }
 
     void Function748d10(bool a_set);      // callee at 0x748d10
     void ClearMapMarkerArray();           // callee at 0x75b3f0
