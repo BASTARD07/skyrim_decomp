@@ -7,7 +7,7 @@
 // Adapted bodies: BGSCameraShot::Load follows the record loop of the merged unmapped/support/TESEyes.cpp (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402d0000_1_f4.cpp:455, CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402d0000_1_f4.cpp:455
 // BGSCameraShot::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); record loop only. BGSCameraShot.h credits the method name.
-// a_mod, type, formID, editorID: GUESS(low)
+// type, formID, editorID: GUESS(low)
 #include "BGSCameraShot_318ca0.h"
 
 #include <cstring>
@@ -34,6 +34,7 @@ bool BGSCameraShot::Load(TESFile* a_mod)
             Function1e6640(this, a_mod);
             break;
         case 'ATAD':
+            // An older record is shorter; what it lacks stays zero.
             std::memset(&data, 0, sizeof(data));
             a_mod->ReadData(&data, sizeof(data));
             if (a_mod->isBigEndian) {

@@ -16,7 +16,7 @@ constexpr std::int32_t kVMAD = 0x44414D56;  // four letters, first one lowest
 // The form type of relationships.
 constexpr std::uint32_t kRelationshipForm = 121;
 
-// Reads the relationship subrecords: bounds, editor ID, scripts, and the two actors, rank and association type.
+// Reads the relationship subrecords: bounds, editor ID, scripts, and the two actors with the level, the flags and the association type.
 bool BGSRelationship::Load(TESFile* a_mod)
 {
     AutoMemContext loadContext(kFormTextContext);

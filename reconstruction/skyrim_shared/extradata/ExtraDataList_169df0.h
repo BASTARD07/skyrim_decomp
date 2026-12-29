@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // ExtraMagicLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // kType, ExtraDataList_169df0, Function169df0, a_data: GUESS(low)
-// ExtraDataList, ExtraLight, REFR_LIGHT, lightData, ExtraDataType, kMagicLight: from ExtraDataList_15f7f0.h and ExtraDataListBase.h, labelled there
+// ExtraDataList, ExtraLight, REFR_LIGHT, lightData, ExtraDataType, kMagicLight, kExtraDataMemoryContext, lock, Find, Add: from ExtraDataList_15f7f0.h and ExtraDataListBase.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -18,6 +18,7 @@ class ExtraMagicLight : public ExtraLight
 public:
     static constexpr ExtraDataType kType = ExtraDataType::kMagicLight;
 
+    // A new record that holds the given light data.
     explicit ExtraMagicLight(REFR_LIGHT* a_data) :
         ExtraLight(a_data)
     {
