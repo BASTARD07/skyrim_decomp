@@ -42,8 +42,8 @@ public:
     std::uint64_t unk08;  // 08; guess: zero while the picture has not arrived
 };
 
-// The answer to a request for one piece of user content. BNETRequester::ModRequestResponse of main is the same class; the
-// label line above says why it is declared again.
+// RULE-EXCEPTION: R1, the merged unmapped/support/BNETRequester_5f92a0.h that has this class brings another BSUserContent.
+// The answer to a request for one piece of user content.
 struct ContentResponse5b5ff0
 {
     std::uint32_t             unk00;    // 00
@@ -57,6 +57,7 @@ struct ContentResponse5b5ff0
 static_assert(offsetof(ContentResponse5b5ff0, result) == 0x18, "ContentResponse5b5ff0::result offset");
 static_assert(offsetof(ContentResponse5b5ff0, content) == 0x38, "ContentResponse5b5ff0::content offset");
 
+// RULE-EXCEPTION: R1, each merged header with this class brings another BSUserContent or another GFxValue.
 // Sends requests to the online service; only the functions called here are declared.
 class BNETRequester5b5ff0
 {
@@ -71,6 +72,7 @@ constexpr std::uint32_t kContentRequest5b5ff0 = 12;
 // What the requester returns when it could not send a request.
 constexpr std::int64_t kNoRequest5b5ff0 = -1;
 
+// RULE-EXCEPTION: R1, the merged bscore/BSString_60b4f0.h that has this string brings another BSString.
 // The engine's owning string with the functions that print into it. The merged BSStringT declares neither them nor a destructor.
 class PrintedText5b5ff0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
@@ -109,7 +111,8 @@ static_assert(sizeof(PrintedText5b5ff0) == 0x10, "PrintedText5b5ff0 size");
 // Gives the block of an array back.
 void FreeBlock(BSTArrayHeapAllocator* a_array);  // callee at 0xce0ed0
 
-// An array that destroys its elements and gives its block back. The merged BSTArray has no destructor.
+// RULE-EXCEPTION: R1, the merged BSTArray of bscore/BSTArray_ce0a20.h does not destroy its elements.
+// An array that destroys its elements and gives its block back.
 template <class T>
 class ContentArray5b5ff0 : public BSTArray<T, BSTArrayHeapAllocator>
 {
