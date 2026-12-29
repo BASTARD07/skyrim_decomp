@@ -5,7 +5,8 @@
 // CombatBehaviorBlock::Enter, CombatBehaviorBlock::timer00, CombatBehaviorBlock::timer08, CombatBehaviorBlock::timer10: GUESS(low); as in the merged CombatBehaviorContextMelee.h
 // Character, Character::IsWieldingMeleeOrUnarmed: GUESS(low); a view of the actor, the accepted callee is a member of this class in skyrim_shared/actors
 // a_actor, a_position, a_attacker, a_target: GUESS(low)
-// From the included headers, labelled there: CombatAnimation, CurrentController, Execute, FailCurrentBehavior, GetAttacker, GetTarget, Start (skyrim/ai/combat/CombatPath.h); GetFloat, fCombatAnticipateTime, fCombatBlockMaxTargetRetreatVelocity (skyrim/ai/combat/Setting.h)
+// CombatAnimation, CurrentController, Execute, FailCurrentBehavior, GetAttacker, GetTarget, Start: from skyrim/ai/combat/CombatPath.h, labelled there
+// fCombatAnticipateTime, fCombatBlockMaxTargetRetreatVelocity: from skyrim/ai/combat/Setting.h, labelled there
 // CalculateRelativeVelocity, CalculateWeaponReach, CalculateBlockTime: GUESS(low)
 // Setting::GetFloat, CombatController::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

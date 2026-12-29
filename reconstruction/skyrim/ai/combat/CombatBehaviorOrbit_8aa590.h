@@ -2,7 +2,10 @@
 // Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorOrbitDistant_8ace00.cpp of this folder.; the included headers bring CommonLibSSE-NG declarations (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorOrbit: EXE_RTTI STANDIN; declared in CombatBehaviorSavedData.h, labelled there
-// From the included headers, labelled there: BGSWorldLocation (the included headers); Character, Character::Function8f22d0 (skyrim_shared/actors/Character_8f22d0.h); Actor, CombatActorLock, GetAttackerRef, GetTargetRef, actor (skyrim/ai/combat/CombatActorLock.h); CombatPathing8d8da0, GetCombatController, Start (skyrim/ai/combat/CombatBehaviorSavedData.h); GetFloat, fCombatOrbitDistance (skyrim/ai/combat/Setting.h)
+// Actor, BGSWorldLocation, CombatActorLock, GetAttackerRef, GetTargetRef, actor: from skyrim/ai/combat/CombatActorLock.h, labelled there
+// CombatPathing8d8da0, GetCombatController, Start: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
+// fCombatOrbitDistance: from skyrim/ai/combat/Setting.h, labelled there
+// Character, Character::Function8f22d0: from skyrim_shared/actors/Character_8f22d0.h, labelled there
 // TESObjectREFR::GetWorldLocation, StartCombatPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged combat headers label them
 // CreateOrbitPath, a_path, a_actor, a_location, a_radius, a_flags: GUESS(low)
 // Setting::GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
