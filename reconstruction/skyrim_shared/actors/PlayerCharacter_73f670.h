@@ -43,8 +43,9 @@
 // g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
 // userEventEnabled, storage, unk00: GUESS(low)
 // NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer: GUESS(low)
-// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, Character, Crime, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject: from bsscript/Actor_6c5220.h, labelled there
-// BSSimpleList: from bscore/BSSimpleList.h, labelled there; _capacity: from bscore/BSTSmallArray_670c60.h, labelled there; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there; ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
+// AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, Character, Crime, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// ListNode17f760, item: from unmapped/support/ListNode17f760.h, labelled there
 #pragma once
 
 #include <cfloat>
