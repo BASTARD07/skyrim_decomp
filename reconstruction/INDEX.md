@@ -21526,6 +21526,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/ThunkLeaf20ed10` | `ThunkLeaf20ed10::Forward` (GUESS) | `sse-steam-1-7-104` / `0x20ed10` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x20ed10.json` | matched | full | - |
 | `unmapped/support/Obj20ed20` | `Function20ed20` (GUESS) | `sse-steam-1-7-104` / `0x20ed20` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x20ed20.json` | matched | full | - |
 | `unmapped/support/Obj20ed30` | `Function20ed30` (GUESS) | `sse-steam-1-7-104` / `0x20ed30` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x20ed30.json` | matched | full | - |
+| `bssystem/PGFSEDL_20f130` | `Function20ed40` (GUESS) | `sse-steam-1-7-104` / `0x20ed40` / 996 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x20ed40.json` | matched | full | - |
+| `bssystem/PGFSEDL_20f130` | `Function20f130` (GUESS) | `sse-steam-1-7-104` / `0x20f130` / 1010 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x20f130.json` | matched | full | - |
 | `unmapped/support/Unit20f530` | `Function20f530` (GUESS) | `sse-steam-1-7-104` / `0x20f530` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x20f530.json` | matched | full | - |
 | `unmapped/support/FreeFunction_210220` | `Function210220` (GUESS) | `sse-steam-1-7-104` / `0x210220` / 119 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x210220.json` | matched | full | - |
 | `unmapped/support/FreeFunction_2102a0` | `Function2102a0` (GUESS) | `sse-steam-1-7-104` / `0x2102a0` / 272 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2102a0.json` | matched | full | - |
