@@ -1,14 +1,15 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and the sources named in the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
-// GFxMovieRoot::CreateInstanceName, GFxMovieRoot::heap, GFxMovieRoot::unk00: GUESS(low)
-// GFxASCharacter, GFxCharacterHandle, GASString, GASGlobalContext, GMemoryHeap: from GFxCharacter.h and GASValue.h, labelled there
+// GFxMovieRoot, GFxMovieRoot::heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
+// GFxMovieRoot::CreateInstanceName, GFxMovieRoot::unk00: GUESS(low)
+// GFxASCharacter, GFxCharacterHandle, GASString, GASGlobalContext, GMemoryHeap: from GFxCharacter.h and GASValue.h, labelled there; GFxSprite: from GFxASCharacter_d38130.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "GFxASCharacter_d38130.h"
 #include "GFxCharacter.h"
 
 // The movie that a character is part of.
