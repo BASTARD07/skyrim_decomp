@@ -17,7 +17,8 @@ bool Array1801e0<T>::Resize(std::uint32_t a_size)
     if (a_size == 0) {
         DestroyAll();
     } else if (a_size == size) {
-        success = true;  // nothing to construct or destroy
+        // NOTE: original sets the flag again; there is nothing to construct or destroy
+        success = true;
     } else if (a_size > capacity) {
         if (capacity == 0) {
             success = ArrayAllocate_ce0cd0(this, a_size, sizeof(T));

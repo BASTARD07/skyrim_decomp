@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; names from the 2013 Skyrim map; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; names from the 2013 Skyrim map; CrashLogger PDB names; sibling sources and sibling symbol-file names, through AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x108faa0 (reconstruction/bshavok/bhkLimitedHingeConstraint_108faa0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkWorld, bhkWorld::Unk_2E, bhkWorld::Unk_2F, bhkWorld::GetWorld1, hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

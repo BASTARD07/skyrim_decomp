@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; community declarations, sibling-build symbol names, and CrashLogger PDB names through the included CellReferenceTable_2ceac0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community declarations, sibling-build symbol names, permitted sibling game code, and CrashLogger PDB names through the included CellReferenceTable_2ceac0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table walk follows CellReferenceTable::ForEachImpl in CellReferenceTable_2ceac0.h (MIT).
 // Function2cec80, Cell_2cec80, PathingLocation_2cec80, LocationTester_2cec80, ActorLocationVisitor_2cec80, CellRefTable_2cec80, GetPathingLocation_2cec80, AsActor_2cec80: GUESS(low) STANDIN
 // BSContainer, CellReferenceTable, NiPointer, TESObjectREFR, FormType: declared and labelled in the included header

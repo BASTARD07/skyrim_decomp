@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and the executable's run-time type information, through FutBinaryFileC_427820.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, the executable's run-time type information and the public Fallout 4 sibling decompilation, through FutBinaryFileC_427820.h).
 // Code origin: original reconstruction from the pinned image listing; the base class comes from the included header.
 // SPDX-License-Identifier: CC0-1.0
 // Obj4277e0, Owned4277e0, unk50: GUESS(low) STANDIN; the class and the object it owns are not identified

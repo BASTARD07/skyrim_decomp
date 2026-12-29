@@ -6,12 +6,11 @@
 // Adapted bodies: none.
 #include "Objac8f70.h"
 
-// Passes the key on when the table at 0x88 knows it.
 void Objac8f70::Functionac8f70(std::uint64_t a_arg1)
 {
     if (unk88 != nullptr)
     {
-        const auto result = Calleeacad50(unk88, a_arg1);
+        const auto result = Calleeacad50(unk88);
         if (result != 0xFFFFFFFF)
         {
             Calleeaa6a60(&unk70, &g_unkac8f70_0, a_arg1, 1);

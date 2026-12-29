@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation, named by the origin check only; the pinned image listing; merged units of this project).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources and sibling symbol-file names, through AutoMemContext.h; the public Fallout 4 sibling decompilation, named by the origin check only; the pinned image listing; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; the constructor of InventoryChanges follows the merged unit for 0x22b760.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

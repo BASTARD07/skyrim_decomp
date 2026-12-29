@@ -38,7 +38,8 @@ struct Node_258b50 {
 struct Walk_258b50 {
     explicit Walk_258b50(Node_258b50* head) : previous(nullptr), current(head) {}
 
-    // Goes to the node that holds the value; there is no current node when the chain ends first.
+    // Goes to the node that holds the value. The chain must hold it: the walk reads one node ahead.
+    // NOTE: original tests for the end here and in SwapWithNext all the same.
     void Find(const void* wanted)
     {
         next = current->next;

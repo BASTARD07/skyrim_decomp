@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Functiona48140, Entrya48140, prefix, data, Lookupa48140, FindTargeta48140, a_data, Applya48140, Notifya48140, g_ownera48140: GUESS(low)
+// Functiona48140, Entrya48140, EntryDataa48140, unk00, prefix, data, Lookupa48140, FindTargeta48140, a_data, Applya48140, Notifya48140, g_ownera48140: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
+// The part of an entry that the target is looked up in; only its place is known.
+struct EntryDataa48140 {
+    std::uint8_t unk00;
+};
+
 struct Entrya48140 {
     std::uint8_t prefix[0x70];
-    std::uint8_t data;
+    EntryDataa48140 data;
 };
 
 extern "C" {
@@ -19,7 +24,7 @@ extern "C" {
 }
 
 // Looks the target up in a_data; there is none without data.
-inline void* FindTargeta48140(void* a_data, unsigned kind)
+inline void* FindTargeta48140(EntryDataa48140* a_data, unsigned kind)
 {
     return a_data ? Lookupa48140(a_data, kind) : nullptr;
 }

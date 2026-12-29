@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Function20d760, ScrapBuffer_20d760, FixedString_20d760, File_20d760, Table_20d760, TableMgr_20d760, FindTable_2102a0, ReadEntry_211980, g_tableMgr_20d760, g_tableArg_20d760, g_tableFlag_20d760, g_prefix_20d760: GUESS(low) STANDIN
-// IsLocalized, ReadData, data, unk00, name58, subrecordSize2A0, a_size, a_align, a_text, a_out, a_mgr, a_name, a_arg, a_flag, a_table, a_id, a_buffer, a_bufSize, a_file: GUESS(low)
+// IsLocalized, ReadData, data, unk00, name58, unk15C, kPrefixCompared, kPrefixLength, subrecordSize2A0, a_size, a_align, a_text, a_out, a_mgr, a_name, a_arg, a_flag, a_table, a_id, a_buffer, a_bufSize, a_file: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,7 +37,8 @@ struct File_20d760
     void ReadData(void* a_out);     // callee: 0x1cdf30
 
     std::uint64_t unk00[11];         // 00
-    char          name58[0x248];     // 58
+    char          name58[0x104];     // 58, guess: the length
+    std::uint8_t  unk15C[0x144];     // 15C
     std::uint32_t subrecordSize2A0;  // 2A0
 };
 static_assert(offsetof(File_20d760, name58) == 0x58, "File_20d760::name58 offset");

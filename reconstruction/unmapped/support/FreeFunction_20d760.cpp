@@ -6,6 +6,10 @@
 // Adapted bodies: none.
 #include "FreeFunction_20d760.h"
 
+// How much of the prefix is compared, and how much of the text it takes up (guess: the rest is not checked).
+constexpr std::size_t kPrefixCompared = 4;
+constexpr std::size_t kPrefixLength = 13;
+
 // Reads a localized or inline string from a_file into a_buffer and returns the text pointer.
 const char* Function20d760(const std::uint32_t* a_id, File_20d760* a_file, ScrapBuffer_20d760* a_buffer, std::uint32_t a_bufSize)
 {
@@ -44,8 +48,8 @@ const char* Function20d760(const std::uint32_t* a_id, File_20d760* a_file, Scrap
     }
 
     const char* result = a_buffer->data;
-    if (result != nullptr && std::strncmp(result, g_prefix_20d760, 4u) == 0) {
-        result += 13;
+    if (result != nullptr && std::strncmp(result, g_prefix_20d760, kPrefixCompared) == 0) {
+        result += kPrefixLength;
     }
     return result;
 }
