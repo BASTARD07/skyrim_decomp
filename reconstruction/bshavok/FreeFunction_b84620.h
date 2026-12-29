@@ -1,11 +1,10 @@
 // Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations; CrashLogger PDB names and more through bshavok/SolverAccumulator_c16d70.h and bshavok/hkbNode.h, labelled there).
-// Code origin: the bodies named under Adapted bodies are adapted from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0); the rest is written from the pinned image listing; the class layouts follow the community declarations.
+// Code origin: both functions are adapted from the one function that the line on adapted bodies names, with the cases and statements that this version of the library has instead read from the pinned image listing; the class layouts follow the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators, BuildAccumulators_b84620 and hkSweptTransform::GetInterpolationValue after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
+// Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators, a_info, a_motions, a_numMotions, a_motionOffset, a_accumulatorsOut: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name and parameters of the function at src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
-// GetInterpolationValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name declared in include/hkSweptTransform.h:19, the body stands expanded in the function above
-// the bodies of BuildAccumulators_b84620, of hkRigidMotionUtilApplyForcesAndBuildAccumulators and of hkSweptTransform::GetInterpolationValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// the meaning of the fourth lanes of centerOfMass0 and centerOfMass1: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); getBaseTime and getInvDeltaTime of include/hkSweptTransform.h
+// the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BuildAccumulators_b84620: GUESS(low); the same work without slowing the bodies down first, except for spheres and characters
 // hkpMotion, hkpBoxMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,13 +13,13 @@
 // MotionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumeration of hkpMotion, here outside the class
 // kMotionInvalid, kMotionDynamic, kMotionSphereInertia, kMotionBoxInertia, kMotionKeyframed, kMotionFixed, kMotionThinBoxInertia, kMotionCharacter: GUESS(low); the enumerators of that enumeration under longer names
 // hkHalf, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpMotion.h
-// StepReal, StoredMotionType, storage, value, Get, a_time, a_context, a_value, a_left, a_right: GUESS(low)
+// StepReal, StoredMotionType, storage, value, Get, a_context, a_value, a_left, a_right: GUESS(low)
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
-// accumulator, alongX, alongY, alongZ, box, center, deltaTime of the two functions, from, high, i, inverse, low, motion, one, share, to, x, y, z: GUESS(low); local names
+// accumulator, allX, allY, allZ, alongX, alongY, alongZ, box, center, columns, deltaTime of the two functions, from, fromShare, high, i, inverse, low, motion, one, passed, share, state, swept, time, to, toShare, turn, velocity, x, y, z: GUESS(low); local names
 // Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21: GUESS(low); placeholders by slot number, as in bshavok/hkpMotion.h; the entries before belong to hkReferencedObject
 // g_one183dd50: GUESS(low); a constant in the image, named by address
 // hkReferencedObject: from bshavok/hkbNode.h, labelled there
-// SolverAccumulator, SolverVector, RotationAxes, StoredAccumulatorType, GetColumn, GetLane, GetQuad, SetCenterOfMass, SetRotation, SetZero, Store, axes, centerOfMass, columnX, columnY, columnZ, context, weight, quad, kMoving, kKeyframed, kWeightless: from bshavok/SolverAccumulator_c16d70.h, labelled there
+// SolverAccumulator, SolverReal, SolverVector, RotationAxes, StoredAccumulatorType, GetColumn, GetLane, GetQuad, SetCenterOfMass, SetRotation, SetZero, Store, axes, centerOfMass, columnX, columnY, columnZ, context, weight, quad, kMoving, kKeyframed, kWeightless: from bshavok/SolverAccumulator_c16d70.h, labelled there
 // One vector class serves the accumulators and the motions, because vectors are copied from one to the other.
 #pragma once
 
@@ -92,14 +91,6 @@ static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
 class hkSweptTransform
 {
 public:
-    // The share of the step that has passed at the given time.
-    // forced inline: hot path: runs in every physics step for each body that is neither fixed nor keyframed
-    __forceinline float GetInterpolationValue(float a_time) const
-    {
-        const float share = (a_time - centerOfMass0.GetLane(3)) * centerOfMass1.GetLane(3);
-        return share;
-    }
-
     SolverVector centerOfMass0;      // 00, the fourth lane holds the time of the start
     SolverVector centerOfMass1;      // 10, the fourth lane holds one divided by the length of the step
     SolverVector rotation0;          // 20
@@ -196,17 +187,17 @@ static_assert(offsetof(hkpMotion, inertiaAndMassInv) == 0xD0, "inertiaAndMassInv
 static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
 
-// The motion of a body whose inertia differs from axis to axis.
+// The motion of a body whose inertia differs from axis to axis; it adds no data.
 class hkpBoxMotion : public hkpMotion
 {
 };
 
-// Fills one accumulator for each motion and returns the place behind the last one. An entry of a_motions leads to a motion:
-// the motion stands a_motionOffset bytes behind the place that the entry points to, at that place itself when the offset is zero.
-SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, hkpMotion* const* a_motions, int a_numMotions, int a_motionOffset,
+// Fills one accumulator for each motion and returns the place behind the last one. An entry of a_motions points to the object
+// that holds a motion, a body for example; the motion starts a_motionOffset bytes behind the start of that object.
+SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions, int a_motionOffset,
     SolverAccumulator* a_accumulatorsOut);  // compared: 0xb84620
 
 // The same, after the damping has slowed the motions down; the angular velocity of a box motion is turned to the axes of
 // its body.
-SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& a_info, hkpMotion* const* a_motions, int a_numMotions,
+SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions,
     int a_motionOffset, SolverAccumulator* a_accumulatorsOut);  // compared: 0xb85200
