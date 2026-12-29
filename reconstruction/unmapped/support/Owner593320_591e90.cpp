@@ -1,12 +1,10 @@
-// Source exposure: mixed (the pinned image listing; unmapped/support/Owner593320_593320.h and unmapped/support/Owner593320_591e90.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling game code).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Owner593320_593320.h and unmapped/support/FreeFunction_5fa930.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling game code).
 // Code origin: written from the pinned image listing; the handlers that the function contains stand in the header, which names the merged units they follow.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x591e90 Owner593320::Function591e90
 // CI hash: 0x591e90 ?Function591e90@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // handled: GUESS(low)
-// Owner593320, Function594070, Function593a00, Function593c60, Function594480, a_response: from unmapped/support/Owner593320_593320.h, labelled there
-// Handle586cf0, Handle586f30, Handle593320, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, Function5829a0, Function5860a0, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
-// BNETRequester, RequestResponse: from the headers that those two include, labelled there
+// Owner593320, Function594070, Function593a00, Function593c60, Function594480: from unmapped/support/Owner593320_593320.h, labelled there
 // Adapted bodies: none
 #include "Owner593320_591e90.h"
 
