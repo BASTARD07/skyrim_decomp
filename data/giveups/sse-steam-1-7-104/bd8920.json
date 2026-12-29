@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Array template and direct loop plus 113 private variants."
+      ],
+      "still_differs": "Source loads occur in a different order and the candidate lacks an exception state without a cleanup action.",
+      "suspected_cause": "The lifetime of a temporary string slot may affect both ordering and unwind state.",
+      "best_similarity": 97.83,
+      "similarity_basis": "135 of 138 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
