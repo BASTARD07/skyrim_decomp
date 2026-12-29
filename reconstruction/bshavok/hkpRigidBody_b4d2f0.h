@@ -14,8 +14,9 @@
 
 #include "bshavok/hkpWorld_b54b70.h"
 
-// A rigid body. The merged hkpRigidBody classes do not declare this function, and none of them stands on the hkpEntity and
-// hkpWorld used here, which have the number of the entity, its motion and the solver information.
+// A rigid body. Declared again because none of the merged hkpRigidBody classes stands on the hkpEntity and hkpWorld used here,
+// which have the number of the entity, its motion and the solver information. Two of them declare this function under another name,
+// see the labels.
 class hkpRigidBody_b4d2f0 : public hkpEntity
 {
 public:
