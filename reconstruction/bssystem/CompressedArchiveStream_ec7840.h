@@ -1,0 +1,70 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included headers).
+// Code origin: original; written from the pinned image listing. The MIT line covers the community declarations of the included headers.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: StreamPointer_ec6be0::operator= from this project's matched 0xeca460 (unmapped/support/FreeFunction_eca460.cpp)
+// CompressedArchiveStream_ec7840: GUESS(low) STANDIN; EXE_RTTI names the class BSResource::CompressedArchiveStream
+// DoClone: the name the merged ArchiveStream_ec6be0.h gives this slot of the base class
+// GetFlags, SetFlagBits, kCopiedFlags, kStreamMemory, unk30, unk38, a_bits, a_stream, a_other, a_out, expected, previous: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+
+#include "../bscore/AutoMemContext.h"
+#include "ArchiveStream_ec6be0.h"
+
+// Lets go of the stream held so far and holds another one. The included header only declares this member. The body stands
+// here because a declaration alone would count as a call that can throw, and this one only counts and deletes.
+// noinline: own body at 0xeca460, compared in unmapped/support/FreeFunction_eca460.cpp; the image calls it out of line
+__declspec(noinline) inline StreamPointer_ec6be0& StreamPointer_ec6be0::operator=(BSResource::Stream* a_stream)
+{
+    BSResource::Stream* const previous = ptr;
+    if (a_stream != previous) {
+        if (a_stream) {
+            a_stream->IncRef();
+        }
+        ptr = a_stream;
+        if (previous && previous->DecRef() == 0) {
+            delete previous;
+        }
+    }
+    return *this;
+}
+
+// The kind of memory a stream takes.
+constexpr std::uint32_t kStreamMemory = 9;
+
+// BSResource::CompressedArchiveStream, a stream over an archive entry that is stored compressed; no merged header declares it.
+class CompressedArchiveStream_ec7840 : public ArchiveStream_ec6be0
+{
+public:
+    // The flags of a stream that its copy takes over.
+    static constexpr long kCopiedFlags = 0xFF0;
+
+    // Copies the stream without the pointer of the other one.
+    CompressedArchiveStream_ec7840(const CompressedArchiveStream_ec7840& a_other) :
+        ArchiveStream_ec6be0(a_other), unk30(nullptr)
+    {
+        SetFlagBits(a_other.GetFlags() & kCopiedFlags);
+    }
+
+    void DoClone(StreamPointer_ec6be0& a_out) const;  // compared: 0xec7840
+
+    // Returns the flags as they stand now; other threads can change them.
+    long GetFlags() const { return flags; }
+
+    // Sets bits of the flags.
+    void SetFlagBits(long a_bits)
+    {
+        long expected;
+        do {
+            expected = GetFlags();
+            // Interlocked update: streams are shared between threads.
+        } while (_InterlockedCompareExchange(&flags, a_bits | expected, expected) != expected);
+    }
+
+    void*         unk30;  // 30
+    std::uint64_t unk38;  // 38
+};
+static_assert(sizeof(CompressedArchiveStream_ec7840) == 0x40, "the size the function requests");
