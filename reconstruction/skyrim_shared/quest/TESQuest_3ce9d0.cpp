@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; through the included skyrim_shared/quest/TESQuest_3ce9d0.h and what it includes, labelled there).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; through the included skyrim_shared/quest/TESQuest_3ce9d0.h and what it includes, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names follow CommonLibSSE-NG where it has them.
 // Adapted bodies: none.
