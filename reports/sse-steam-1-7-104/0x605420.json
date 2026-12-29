@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f2bffcde087d4df42a33bd048e39769708a440afb6a3f1513e600e92d43cbe15",
+        "object_sha256": "a247a35a592f44eb2222556cc5675113ae47ced4cb61d9418437e09002d9fe4e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a5e33552384c90b61b93707e0b7ae8c29d87def1",
+    "base_sha": "60fe2f32e71b33667aae2f9485f7c96458762d25",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "958d2a3320161e1cd6119590e2eacee9aa75b556",
+    "head_sha": "5d001f280add34984b4f8e4eae3070cbdffaf710",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52412666231,
+    "run_id": 52544458234,
     "rva": "0x605420",
     "schema": 2,
-    "source_sha256": "147d41b83d648d3cbe07e440eaad3b07839b212e5602cae1bb6a4cb5c2bf5f94",
+    "source_sha256": "cc7604c7b925382133501a131b3883537d1e2eb58122b04f7ed8cfeed0307122",
     "status": "pass",
     "symbols": [
       "?_Copy@?$_Func_impl_no_alloc@ULambdaff9fd72b@@XW4BNetResult@BSPlatform@@_KVBSContentId@3@@std@@EEBAPEAV?$_Func_base@XW4BNetResult@BSPlatform@@_KVBSContentId@2@@2@PEAX@Z"
@@ -88,6 +88,14 @@
   "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x605420",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -105,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "3a87727efa5d7f9ab06a737d8239384a93480a13ee93fa50827d6cd2ebd913e9",
           "code_sections": 3,
-          "object_sha256": "f2bffcde087d4df42a33bd048e39769708a440afb6a3f1513e600e92d43cbe15"
+          "object_sha256": "a247a35a592f44eb2222556cc5675113ae47ced4cb61d9418437e09002d9fe4e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/std/Lambdaff9fd72b_605420.cpp",
-          "source_revision": "147d41b83d648d3cbe07e440eaad3b07839b212e5602cae1bb6a4cb5c2bf5f94"
+          "source_revision": "cc7604c7b925382133501a131b3883537d1e2eb58122b04f7ed8cfeed0307122"
         },
         "symbol_map_sha256": "e877eb9b1eab635de2f1847ec556c123145faa35fbe02377238c99b30f1a7399",
         "target": {
@@ -199,7 +207,7 @@
   ],
   "source": {
     "compiled": "reconstruction/std/Lambdaff9fd72b_605420.cpp",
-    "digest": "147d41b83d648d3cbe07e440eaad3b07839b212e5602cae1bb6a4cb5c2bf5f94",
+    "digest": "cc7604c7b925382133501a131b3883537d1e2eb58122b04f7ed8cfeed0307122",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -212,7 +220,7 @@
       "reconstruction/unmapped/support/BSUserContent.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/e877eb9b1eab635de2f1847ec556c123145faa35fbe02377238c99b30f1a7399.json",
     "sha256": "e877eb9b1eab635de2f1847ec556c123145faa35fbe02377238c99b30f1a7399"
