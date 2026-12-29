@@ -150,11 +150,11 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 520 | 499 | 96.0% | 4 | 0 | 17 | 0 | 7587 |
-| B: Shaders and materials | 561 | 536 | 95.5% | 8 | 0 | 17 | 0 | 21487 |
+| B: Shaders and materials | 561 | 536 | 95.5% | 9 | 0 | 16 | 0 | 21107 |
 | C: Batching, passes, camera, culling | 379 | 362 | 95.5% | 8 | 1 | 8 | 0 | 5885 |
 | D: Image space, sky, water system | 872 | 840 | 96.3% | 14 | 0 | 18 | 0 | 29427 |
 | E: Shadows | 137 | 124 | 90.5% | 10 | 0 | 3 | 0 | 5614 |
-| **Total A-E** | 2469 | 2361 | 95.6% | 44 | 1 | 63 | 0 | 70000 |
+| **Total A-E** | 2469 | 2361 | 95.6% | 45 | 1 | 62 | 0 | 69620 |
 | Adjacent, not assigned | 1381 | 1320 | 95.6% | 30 | 0 | 31 | 0 | 45420 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -195,7 +195,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 76 | 73 | 1 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| B2 Shader properties and their controllers | 241 | 227 | 3 | 0 | 11 | 0 | absent from the ready queue (11) | bsshader |
+| B2 Shader properties and their controllers | 241 | 227 | 4 | 0 | 10 | 0 | absent from the ready queue (10) | bsshader |
 | B3 Shader materials and texture sets | 183 | 177 | 3 | 0 | 3 | 0 | absent from the ready queue (2) | bsshader |
 | B4 Sky and water shaders, properties and materials | 61 | 59 | 1 | 0 | 1 | 0 | absent from the ready queue (1) | bsshader |
 
@@ -206,7 +206,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShader | B1 | 20 | 19 | 0 | 0 | 1 | 0 | 70 |
 | BSComputeShader | B1 | 7 | 6 | 1 | 0 | 0 | 0 | 5 |
 | GetLightingShaderDefines | B1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| BSEffectShaderProperty | B2 | 66 | 55 | 1 | 0 | 10 | 0 | 55 |
+| BSEffectShaderProperty | B2 | 66 | 55 | 2 | 0 | 9 | 0 | 55 |
 | BSLightingShaderProperty | B2 | 39 | 38 | 0 | 0 | 1 | 0 | 97 |
 | BSGrassShaderProperty | B2 | 15 | 14 | 1 | 0 | 0 | 0 | 23 |
 | OnLoadTextureSet | B2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
