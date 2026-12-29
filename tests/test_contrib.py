@@ -2319,6 +2319,24 @@ class FollowUpTests(Base):
         self.assertEqual(gh.closed, [3])
         self.assertNotIn(f'0x{MAPPED:x}', contrib.local_claims(self.ctx()))
 
+    def test_release_checks_live_claims_when_the_cache_predates_creation(self):
+        gh = FakeGitHub(after_create={MAPPED: [item('me', 0, 99)]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        _, data, _ = contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [99])
+        self.assertEqual(data['closed'], ['https://github.com/x/y/issues/99'])
+
+    def test_release_leaves_a_single_claim_that_has_since_become_a_batch_open(self):
+        old = item('me', 0, 99)
+        batch = dict(old, entries=[(MAPPED, MAPPED + 2)])
+        gh = FakeGitHub({MAPPED: [old]}, after_create={MAPPED: [batch]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [])
+        self.assertTrue(any('claim --trim 99' in line for line in ctx.log))
+
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
         import export_pack

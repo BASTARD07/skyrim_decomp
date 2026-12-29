@@ -3000,7 +3000,10 @@ def cmd_release(ctx, args):
     closed = []
     try:
         me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        # The cached list can predate a new claim or its expansion into a batch.
+        build = target_manifest(ctx.repo)['build_id']
+        index = gh.open_items(refresh=True, build=build, entries=[(rva, rva + 1)])
+        for it in index.get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
