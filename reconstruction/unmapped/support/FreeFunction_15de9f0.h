@@ -57,6 +57,7 @@ class Item15de9f0
 public:
     ~Item15de9f0()
     {
+        // The entry gives its resource up before the members are destroyed.
         resource = nullptr;
         unk08 = 0;
     }

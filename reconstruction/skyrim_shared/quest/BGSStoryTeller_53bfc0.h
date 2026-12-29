@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryTeller: declared in BGSStoryTeller_53baf0.h
 // TESQuest, TESQuest::branchedDialogue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESQuest::kBranchKinds, TESQuest::Function53bfc0, BranchMap_53bfc0, BranchRequest_53bfc0, Function53c990, ForEach, kDialogueMemoryContext, kind, target, quest, collect, unk*, a_branches, a_request, a_kind, a_array, a_functor: GUESS(low)
+// TESQuest::kBranchKinds, TESQuest::Function53bfc0, BranchMap_53bfc0, BranchEntry_53bfc0, BranchTarget_53bfc0, branch, next, capacity, freeCount, freeIndex, sentinel, entries, BranchRequest_53bfc0, Function53c990, ForEach, kDialogueMemoryContext, kind, target, quest, collect, unk*, a_branches, a_request, a_kind, a_array, a_functor: GUESS(low)
 // BranchMap_53bfc0 is Table_53c990 and BranchRequest_53bfc0 is Request_53c990 of the merged unmapped/support/FreeFunction_53c990.h, whose array header cannot stand beside the one of the story teller
 #pragma once
 
@@ -13,11 +13,32 @@
 #include "bscore/AutoMemContext.h"
 #include "skyrim_shared/quest/BGSStoryTeller_53baf0.h"
 
+class BranchTarget_53bfc0;
+
+// One entry of the table; next is null while the entry is free.
+struct BranchEntry_53bfc0
+{
+    BranchTarget_53bfc0* branch;  // 00
+    std::uint64_t        unk08;   // 08
+    BranchEntry_53bfc0*  next;    // 10
+};
+static_assert(sizeof(BranchEntry_53bfc0) == 0x18, "BranchEntry_53bfc0 size");
+
 // The dialogue branches of a quest; a hash table.
 struct BranchMap_53bfc0
 {
-    std::uint8_t unk00[0x30];  // 00
+    std::uint32_t         unk00;      // 00
+    std::uint32_t         capacity;   // 04
+    std::uint32_t         freeCount;  // 08
+    std::uint32_t         freeIndex;  // 0C
+    const void*           sentinel;   // 10
+    std::uint64_t         unk18;      // 18
+    BranchEntry_53bfc0*   entries;    // 20
+    std::uint64_t         unk28;      // 28
 };
+static_assert(offsetof(BranchMap_53bfc0, capacity) == 0x4, "BranchMap_53bfc0::capacity offset");
+static_assert(offsetof(BranchMap_53bfc0, entries) == 0x20, "BranchMap_53bfc0::entries offset");
+static_assert(sizeof(BranchMap_53bfc0) == 0x30, "BranchMap_53bfc0 size");
 
 // Which branches are looked for.
 struct BranchRequest_53bfc0

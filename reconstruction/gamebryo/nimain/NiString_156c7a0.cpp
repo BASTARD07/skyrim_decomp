@@ -13,11 +13,7 @@ void NiString::MakeReversed()
     if (static_cast<std::uint32_t>(Length()) < 2) {
         return;
     }
-    if (m_kHandle && Header(m_kHandle)->refCount > 1) {
-        char* shared = m_kHandle;
-        m_kHandle = Function156e570(shared);
-        Release(shared);
-    }
+    CopyOnWrite();
     std::uint32_t last = static_cast<std::uint32_t>(Length()) - 1;
     std::uint32_t first = 0;
     while (first < last) {

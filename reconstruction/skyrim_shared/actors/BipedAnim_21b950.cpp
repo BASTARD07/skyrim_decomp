@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (sibling symbol map; community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -29,7 +29,7 @@ BIPOBJECT* BipedAnim::GetShieldObject()
     return nullptr;
 }
 
-// Passes the slot on for the scene object that the owner's base shares, when that base is a person.
+// Hides the parts of the slot in the scene object that the owner's base has, when that base is a person.
 void BipedAnim::Function21de50(std::uint32_t a_slot)
 {
     const RefPtr17ebe0 owner(actorRef);
