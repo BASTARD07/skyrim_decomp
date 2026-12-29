@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through Element1376860_13762f0.h).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing, except WriteRequestWarning, which is adapted (see Adapted bodies).
 // SPDX-License-Identifier: CC0-1.0
 // ServiceRequestBase_13d41d0, WriteLog: GUESS(low) STANDIN; declared in the included header
 // RequestLogLine, HiddenHeaderLine, HeaderValueStart, BodyText13d5910, AppendPiece, Compare, WriteRequestWarning, Replace, Format, Get: GUESS(low) STANDIN; the pieces of the log text
@@ -7,7 +7,7 @@
 // g_contentTypeName, g_jsonType, g_binaryType, g_bnetKeyName, g_sessionTokenName, g_firstPartyTokenName, g_clientApiKeyName, g_accessTokenName, g_serverApiKeyName, g_serverPrivateKeyName, g_serverKeyName, g_authorizationName: GUESS(low); by the header names and types they hold
 // Strstr_128eea0: GUESS(low) STANDIN; as in FreeFunction_13dfd20.h; Wcsncmp_128ede0: GUESS(low) STANDIN; by its use
 // Text133e1b0: GUESS(low) STANDIN; as in unmapped/buffers/InlineText130c6e0.cpp; gLogChannel_20d5020: GUESS(low) STANDIN; as in FreeFunction_1258680.h
-// Adapted bodies: WriteRequestWarning follows WRITE_WARNING_LOG in WarningLog12586a0.h (this project, CC0-1.0).
+// Adapted bodies: WriteRequestWarning, from unmapped/support/WarningLog12586a0.h (this project, CC0-1.0)
 #pragma once
 
 // Declares ServiceRequestBase_13d41d0::WriteLog, compared: 0x13d5910.
