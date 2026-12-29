@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// BSFixedString, BSFixedString::value: from bscore/BSFixedString.h, labelled there
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
-// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
-// HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
+// BSFixedString, BSFixedString::value: from bscore/BSFixedString.h; BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h; HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
 // SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
 // SkyrimVM, SkyrimVM::impl, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateDataEvent, updateType, timeToSendEvent, updateTime, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
