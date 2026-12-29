@@ -22,6 +22,7 @@
 
 #include "../../bscore/BSStringT_10d710.h"
 #include "../../bscore/BSUserContent_584ba0.h"
+#include "ContentMenu_5741b0.h"
 #include "FreeFunction_5b1cd0.h"
 
 extern const char g_string18f48f0[];  // external: 0x18f48f0
