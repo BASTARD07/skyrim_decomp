@@ -882,7 +882,8 @@ inline std::uint32_t AllocateBlock93eb0(std::uint32_t a_size, char*& a_block)
     return a_block ? a_size : 0;
 }
 
-// Copies characters into a block, which the text may overlap.
+// Copies characters into a block. Function10c1d0 takes a text that starts before the block and reaches up to it.
+// BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240.
 inline void CopyFrom93eb0(char* a_block, std::uint16_t a_room, const char* a_text, std::uint32_t a_length)
 {
     if (a_block > a_text && a_block <= a_text + a_length) {
@@ -892,10 +893,8 @@ inline void CopyFrom93eb0(char* a_block, std::uint16_t a_room, const char* a_tex
     }
 }
 
-// Copies a text of known length: the work of Set (0x10d710) without the search for the end of the text.
-// NOTE: original constructs each of these strings through Set, whose last step gives the old block of the string back. A new
-// string has none, so the step does nothing here. It is kept because the target has the terminate state of its noexcept
-// call in every one of the eight strings.
+// Copies a text of known length. The steps are those of Set (0x10d710), through which the original makes these strings;
+// only the search for the end of the text is left out.
 template <std::size_t Size>
 inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
     _data(nullptr),
@@ -905,14 +904,17 @@ inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
     std::uint32_t length = a_text.length;
     std::uint32_t size = a_text.length + 1;
     char* const   old = _data;
+    // NOTE: original: always true, since a new string has no room yet.
     if (size > _capacity) {
         _capacity = ClampLength10d710(AllocateBlock93eb0(size, _data));
         size = MinOf93eb0<std::uint32_t>(_capacity, size);
     }
+    // NOTE: original: only true when there was no memory, and then the length is not used.
     if (size <= length) {
         length = size - 1;
     }
     if (_data) {
+        // NOTE: original: always true, since the block has room for at least one character.
         if (_capacity >= 1) {
             CopyFrom93eb0(_data, _capacity, a_text.text, length);
             _data[length] = 0;
@@ -920,6 +922,7 @@ inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
         } else {
             _size = 0;
         }
+        // NOTE: original: never true, since a new string has no old block.
         if (old) {
             FreeBlock10d710(old);
         }
