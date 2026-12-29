@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp:1730
 // ActorMagicCaster, castingArtData, cloneTask, ActorMagicCaster::actor, magicNode, light, interruptHandler, InterruptHandler_t, castingArt, weaponEnchantmentController, costCharged, castingSource, ActorMagicCaster::flags, ActorMagicCaster::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SimpleAnimationGraphManagerHolder, animationGraphManager, loadingTask, SimpleAnimationGraphManagerLoadingTask, a_out, a_in: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, see the class
-// BSAttachTechniques, AttachTechniqueInput, AttachTechniqueInput::Clear, current3DRoot, attachedArt, attachPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAttachTechniques, AttachTechniqueInput, AttachTechniqueInput::Clear, current3DRoot, attachedArt, attachPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); attachedArt is a node there and any scene object here, as in the merged skyrim_shared/tempeffects/ConcreteTempEffectFactory_5d6660.h
 // RefAttachTechniqueInput, RefAttachTechniqueInput::actor, actorRace, physicsWorld, collisionFilter, nodeName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiLight, BGSArtObject, BGSArtObjectCloneTask, ReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCasterAsActor, GetMagicNode, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, ConstructAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared first in the included base classes
@@ -16,6 +16,7 @@
 // ActorMagicCaster::AttachLight: SYMBOLS(fo4-pdb); guess: that this step is the function of that name
 // RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE: GUESS(low); the names merged units give these callees, as skyrim/magic/ActorMagicCaster_5c0700.h does with Function5c0cd0
 // ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
+// AttachTechniqueInput::SetAttachedArt, reference: GUESS(low); the merged unmapped/support/ObjectHolder1f8bc0.h has the function as ObjectHolder1f8bc0::SetObject, a member of a class that stands in for this one
 // unk1C, unk3C, unkD8: GUESS(low); neutral names
 #pragma once
 
@@ -45,10 +46,18 @@ namespace BSAttachTechniques
         virtual ~AttachTechniqueInput();  // 00
         virtual void Clear();             // 01
 
-        NiPointer<NiNode> current3DRoot;  // 08
-        NiPointer<NiNode> attachedArt;    // 10
-        std::uint32_t     attachPoint;    // 18
-        std::uint32_t     unk1C;          // 1C
+        // Makes an object the attached one.
+        // NOTE: original makes a smart pointer from the object first and assigns that one; its separate copy does the same.
+        // inline: its caller contains it; the separate copy, at 0x1f8bc0, is compared in its own unit.
+        void SetAttachedArt(NiAVObject* a_object)  // callee at 0x1f8bc0
+        {
+            attachedArt = NiPointer<NiAVObject>(a_object);
+        }
+
+        NiPointer<NiNode>     current3DRoot;  // 08
+        NiPointer<NiAVObject> attachedArt;    // 10
+        std::uint32_t         attachPoint;    // 18
+        std::uint32_t         unk1C;          // 1C
     };
     static_assert(sizeof(AttachTechniqueInput) == 0x20, "AttachTechniqueInput size");
 }
