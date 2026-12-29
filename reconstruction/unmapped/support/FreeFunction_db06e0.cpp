@@ -7,7 +7,7 @@
 #include "FreeFunction_db06e0.h"
 
 // Compare the interned names case insensitively for old movie versions.
-static bool SameStageName(const ASConstString& key, const ASConstString& name, std::uint8_t version)
+static inline bool SameStageName(const ASConstString& key, const ASConstString& name, std::uint8_t version)
 {
     if (version > ConversionEnvironmentdb5180::kLastCaseInsensitive) {
         return key.node == name.node;

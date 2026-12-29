@@ -4,6 +4,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator: EXE_RTTI
 // HeapText10dd10: GUESS(low) STANDIN
 // Clear, DestructItems: SYMBOLS(tesv-2013-map); through BSTArray_ce0a20.h
+// BSTArray::Clear: SIBLING(fo4-private@1b765c70, author-permission); destruction loop only, via BSTArray::DestructItems in bscore/BSTArray_ce0a20.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:49 resembles BSTArray::Clear (not opened while drafting, nothing adapted from it, CC0-1.0)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447 via bscore/BSTArray_ce0a20.h
 // Adapted bodies: Clear follows the merged BSTArray_ce0a20.h destruction loop for all live strings (fo4-private@1b765c70, author-permission).

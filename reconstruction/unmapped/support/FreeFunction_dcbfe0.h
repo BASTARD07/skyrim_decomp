@@ -27,8 +27,10 @@ struct GcNode_dcbfe0
 
     void Release();  // callee at 0xcf6c80
 
-    // A ring link occupies the same storage as the registration slot.
+    // Check whether the collector has registered this node in its slot array.
     bool IsRegistered() const { return (flags >> 31) & 1; }
+
+    // Check whether a ring link already occupies the node's slot storage.
     bool InRing() const { return (flags >> 27) & 1; }
 };
 
@@ -78,7 +80,10 @@ struct Table_dcbfe0;
 
 struct TableConstIter_dcbfe0
 {
+    // Represent the end of a walk over an unallocated table.
     TableConstIter_dcbfe0() : table(nullptr), index(0) {}
+
+    // Start the walk at the supplied bucket index.
     TableConstIter_dcbfe0(const Table_dcbfe0* a_table, std::int64_t a_index) : table(a_table), index(a_index) {}
 
     bool IsEnd() const;
@@ -91,7 +96,10 @@ static_assert(sizeof(TableConstIter_dcbfe0) == 0x10, "TableConstIter_dcbfe0 size
 
 struct TableIter_dcbfe0 : TableConstIter_dcbfe0
 {
+    // Use the base iterator's end position for an empty walk.
     TableIter_dcbfe0() = default;
+
+    // Preserve the bucket position found by the const lookup.
     TableIter_dcbfe0(const TableConstIter_dcbfe0& a_other) : TableConstIter_dcbfe0(a_other) {}
 };
 static_assert(sizeof(TableIter_dcbfe0) == 0x10, "TableIter_dcbfe0 size");

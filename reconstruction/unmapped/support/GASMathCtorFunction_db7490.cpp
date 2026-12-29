@@ -8,7 +8,7 @@
 
 // Intern the property name before handing the numeric value to the script object.
 template <std::size_t length>
-static void SetMathConstant(GASObjectInterface* object, GASStringContext* a_context, const char (&name)[length], const GASValue& value)
+static inline void SetMathConstant(GASObjectInterface* object, GASStringContext* a_context, const char (&name)[length], const GASValue& value)
 {
     object->SetMember0A(a_context, a_context->globalContext->stringManager->Intern(name), value);
 }

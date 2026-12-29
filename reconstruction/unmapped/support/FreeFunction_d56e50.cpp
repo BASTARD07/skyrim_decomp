@@ -7,7 +7,7 @@
 #include "FreeFunction_d56e50.h"
 
 // Assign one numeric edge using its built-in script name.
-static void SetEdge(GASObject* object, GASStringContext* context, unsigned index, const GASValue& value)
+static inline void SetEdge(GASObject* object, GASStringContext* context, unsigned index, const GASValue& value)
 {
     object->SetMember(context, context->GetBuiltin(static_cast<GASGlobalContext::BuiltinIndex>(index)), value);
 }

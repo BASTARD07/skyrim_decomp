@@ -10,7 +10,7 @@
 constexpr unsigned none = 0xFFFFFFFF;
 
 // Find the first command for a device, key and set of modifiers.
-static unsigned FindBinding(const Button& button, unsigned modifiers)
+static inline unsigned FindBinding(const Button& button, unsigned modifiers)
 {
     const unsigned id = button.key;
     const unsigned count = g_count90df60;

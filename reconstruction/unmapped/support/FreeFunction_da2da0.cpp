@@ -7,7 +7,7 @@
 #include "FreeFunction_da2da0.h"
 
 // Hold the property name only for the lookup.
-static bool ReadComponent(GASObjectInterface& object, GASStringContext* context, const char* name, std::size_t length, GASValue* value)
+static inline bool ReadComponent(GASObjectInterface& object, GASStringContext* context, const char* name, std::size_t length, GASValue* value)
 {
     return object.GetMember(context, context->CreateConstString(name, length), value);
 }
