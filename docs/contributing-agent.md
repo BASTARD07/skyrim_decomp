@@ -179,7 +179,9 @@ headers by reconstruction path, like their 19.16 twins), plus the same shapes as
 (`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
 unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). `msvc-19.16.27054-o2-gs-noeh*` is
 `-o2-gs*` without `/EHsc`, for a function with a stack cookie check and no exception states; no retry tries it, so the
-unit names it on its `Recipe:` line. A different flag set needs its own recipe file and manifest entry.
+unit names it on its `Recipe:` line. `msvc-19.00.23918-od-ob1-noeh*` is `-o2-noeh*` with `/Od /Ob1 /GF` in place of `/O2`,
+for the Havok functions that were built without the optimizer but with their inline helpers expanded; a unit names it the
+same way. A different flag set needs its own recipe file and manifest entry.
 
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for two kinds of code (`docs/authorizations.md`):
 
