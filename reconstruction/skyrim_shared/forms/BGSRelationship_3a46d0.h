@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; merged units of this project: the included headers; merged units of this project: skyrim_shared/forms/TESFileNumbers.h; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
+// Source exposure: mixed (community declarations; the image's run-time type information; merged units of this project: the included headers; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/FormIDStorage.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; merged units of this project: the included headers and skyrim_shared/forms/BGSDualCastData_146db0.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, unmapped/support/ChunkReader.h, labelled there).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; merged units of this project: the included headers; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, unmapped/support/ChunkReader.h, labelled there).
 // Code origin: declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
