@@ -75,7 +75,7 @@ public:
     }
 
     // Moves a callable into a wrapper in the storage, or on the heap when the storage is too small; the second case is logged.
-    // The storage above is large enough for both callables here. The image also has this as a function for each of them, at 0x138c280
+    // The storage of this class is large enough for both callables here. The image also has this as a function for each of them, at 0x138c280
     // and 0x141c480.
     template <class Callable>
     static bnet::UniquePtr<Interface> PlaceMoved(Callable&& a_callable, void* a_storage, std::size_t a_size)

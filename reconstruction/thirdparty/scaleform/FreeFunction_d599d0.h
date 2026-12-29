@@ -4,7 +4,7 @@
 // GFxSprite, GFxASCharacter, GFxMovieRoot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged GFxSprite.h does not derive the sprite from the character that the two list steps take
 // GFxSprite::movieRoot, GFxSprite::unk148: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxEventId, GFxEventId::GFxEventId, a_id, id, unk04, unk08, unk0C, unk0D: GUESS(low) STANDIN; as in the merged MovieActionQueue_d45490.h, whose movie class has no member for the character at 0x24E0
-// PlayListStep, kLeaveList, kKeepList, kJoinList, GetPlayListStep, a_inList, stopped, HasEventHandler, kFrameEvent, Functiond599d0, a_sprite, a_movie: GUESS(low)
+// PlayListStep, kLeaveList, kKeepList, kJoinList, GetPlayListStep, a_inList, stopped, HasEventHandler, kFrameEvent, Functiond599d0, a_sprite, a_movie, a_event: GUESS(low)
 // GFxASCharacter::Functiond36b00, AddToPlayList, a_movieRoot, state, flags, kUnloading, kInPlayList, kStopped, IsLoaded, IsInPlayList, IsStopped, unk0000, focused, unk000, unk098, unk0EC: GUESS(low)
 // GFxSprite::unk0F0, GFxSprite::unk120: GUESS(low); only fill the space between the named members, not the members of the community class
 #pragma once

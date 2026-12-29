@@ -9,8 +9,11 @@
 // Initialize, Process, Reinitialize, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, currentPCGamePadDelegate, dInputDevice, notInitialized, reinitializeLock, backgroundMouse, prevState, curState, capsLockOn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Shutdown, GetButtonNameFromID, GetMappingKey, GetKeyCodeFromID, IsEnabled, ClearInputState: CRASHLOGGER_PDB(59818@2026.10.24)
 // diObjData, dInputPrevState, dInputNextState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain numbers here, structures of DirectInput there
+// device_raw: CRASHLOGGER_PDB(59818@2026.10.24)
+// deviceButtons, buttonNameIDMap, _capacity, _free, _good, _sentinel, _entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BSMouseDevice_e12f90.h
+// InputDeviceTable, unk00, unk20: GUESS(low) STANDIN; the hash map of that header, whose constructor is not needed here
 // kVirtualKeyboard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there it has the value 3, the compared switch creates the virtual keyboard for 5
-// kInputMemoryContext, a_elapsed, a_button, a_name, a_code, a_size, unk08, device: GUESS(low)
+// kInputMemoryContext, a_elapsed, a_button, a_name, a_code, a_size, device: GUESS(low)
 #pragma once
 
 #include "bscore/BSSpinLock.h"
@@ -51,14 +54,32 @@ public:
 };
 static_assert(sizeof(BSIInputDevice) == 0x8, "BSIInputDevice size");
 
+// A table that a device looks its buttons up in. The merged BSMouseDevice_e12f90.h has it as BSTHashMap.
+struct InputDeviceTable
+{
+    ~InputDeviceTable();
+
+    std::uint8_t  unk00[0xC];  // 00
+    std::uint32_t _capacity;   // 0C
+    std::uint32_t _free;       // 10
+    std::uint32_t _good;       // 14
+    void*         _sentinel;   // 18
+    std::uint8_t  unk20[0x8];  // 20
+    void*         _entries;    // 28
+};
+static_assert(sizeof(InputDeviceTable) == 0x30, "InputDeviceTable size");
+
 // A device with buttons.
 class BSInputDevice : public BSIInputDevice
 {
 public:
     ~BSInputDevice() override;
 
-    std::uint64_t unk08[0xD];  // 08
+    std::uint32_t    device_raw;       // 08
+    InputDeviceTable deviceButtons;    // 10
+    InputDeviceTable buttonNameIDMap;  // 40
 };
+static_assert(offsetof(BSInputDevice, deviceButtons) == 0x10, "BSInputDevice::deviceButtons offset");
 static_assert(sizeof(BSInputDevice) == 0x70, "BSInputDevice size");
 
 class BSKeyboardDevice : public BSInputDevice

@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: Allocator11940b0::Function11940b0, from unmapped/support/FreeFunction_11940b0.cpp; Function1193d90, from unmapped/support/FreeFunction_1193d90.cpp.
 // AllocEngine_1194210: STANDIN GUESS(low); the class of the merged Allocator11940b0, which declares neither this function nor an inline body
-// Realloc, ReallocInSegment, FindSegment, a_segment, a_ptr, a_newSize, a_address, lvl1, lvl2, lvl3, lvl4, oldSize, alignedSize, kind, curSize, alignShift, newPtr, resized: GUESS(low)
+// Realloc, ReallocInSegment, MoveBlock, FindSegment, a_segment, a_ptr, a_newSize, a_oldSize, a_size, a_alignShift, a_address, lvl1, lvl2, lvl3, lvl4, oldSize, alignedSize, kind, newPtr, resized: GUESS(low)
 // Allocator11940b0, Segment11940b0: from FreeFunction_11940b0.h; Root1193d90, g_root33408b0: from FreeFunction_1193d90.h; labelled there
 #pragma once
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -31,6 +32,18 @@ public:
     void* Realloc(void* a_ptr, std::size_t a_newSize);  // compared: 0x1194210
 
 private:
+    // Moves a block to a new one with the given alignment, copies as much as both have room for, and frees the old one.
+    // hot path: every reallocation that has to move a block comes through here; the image has the step in place for both kinds of segment
+    __forceinline void* MoveBlock(Segment11940b0* a_segment, void* a_ptr, std::size_t a_oldSize, std::size_t a_size, std::size_t a_alignShift)
+    {
+        void* const newPtr = Alloc1193770(a_size, static_cast<std::size_t>(1) << a_alignShift);
+        if (newPtr) {
+            std::memcpy(newPtr, a_ptr, std::min(a_size, a_oldSize));
+            Free1193bd0(a_segment, a_ptr);
+        }
+        return newPtr;
+    }
+
     // Reallocates a block of a known segment; the merged Function11940b0 is the same step out of line.
     void* ReallocInSegment(Segment11940b0* a_segment, void* a_ptr, std::size_t a_newSize)
     {
@@ -42,18 +55,11 @@ private:
 
         const std::uint32_t kind = a_segment->kind;
         if (kind <= kMaxTinyKind_11940b0) {
-            const std::size_t curSize = static_cast<std::uint32_t>((kind + 1) << shift);
-            oldSize = curSize;
-            if (alignedSize <= curSize) {
+            oldSize = static_cast<std::uint32_t>((kind + 1) << shift);
+            if (alignedSize <= oldSize) {
                 return a_ptr;
             }
-            const std::size_t alignShift = static_cast<std::size_t>(g_alignShiftTable_1ab79e0_11940b0[kind]) + shift;
-            void* const       newPtr = Alloc1193770(alignedSize, static_cast<std::size_t>(1) << alignShift);
-            if (newPtr) {
-                std::memcpy(newPtr, a_ptr, (curSize < alignedSize) ? curSize : alignedSize);
-                Free1193bd0(a_segment, a_ptr);
-            }
-            return newPtr;
+            return MoveBlock(a_segment, a_ptr, oldSize, alignedSize, static_cast<std::size_t>(g_alignShiftTable_1ab79e0_11940b0[kind]) + shift);
         }
 
         if (kind == kLargeKind_11940b0) {
@@ -61,14 +67,7 @@ private:
             if (resized) {
                 return resized;
             }
-            const std::size_t alignShift = GetAlignShift11a63d0(&largeAlloc, a_segment, a_ptr, oldSize);
-            const std::size_t curSize = oldSize;
-            void* const       newPtr = Alloc1193770(alignedSize, static_cast<std::size_t>(1) << alignShift);
-            if (newPtr) {
-                std::memcpy(newPtr, a_ptr, (curSize < alignedSize) ? curSize : alignedSize);
-                Free1193bd0(a_segment, a_ptr);
-            }
-            return newPtr;
+            return MoveBlock(a_segment, a_ptr, oldSize, alignedSize, GetAlignShift11a63d0(&largeAlloc, a_segment, a_ptr, oldSize));
         }
 
         return FallbackRealloc11955e0(a_segment, a_ptr, alignedSize);

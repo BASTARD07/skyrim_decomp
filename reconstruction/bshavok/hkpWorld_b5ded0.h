@@ -9,11 +9,11 @@
 // hkLocalArray: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the name and what it does, through hkpCharacterProxy_b9f720.h
 // hkHeapOwnedArray: GUESS(low) STANDIN; the merged hkArray in hkVector4_b06940.h does not free its storage
 // TlsGetValue: OBSERVED; imported by name
-// g_hkMemoryRouterTlsSlot, AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, ReturnBlock, localMemory, localCapacity, kDontDeallocate, kCapacityMask, a, b, removePairs, Functionb5ded0, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, unk50, unk018, unk090, unk0A8, unk41C: GUESS(low)
+// g_hkMemoryRouterTlsSlot, AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, localMemory, localCapacity, kDontDeallocate, kCapacityMask, a, b, removePairs, Functionb5ded0, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, unk50, unk018, unk090, unk0A8, unk41C: GUESS(low)
 // a_ptr, a_numBytes, a_block, a_count, a_capacity, a_entity, a_entities, a_numEntities, a_world, a_mode, a_pairs, a_numPairs, next, block, aligned: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: the hkLocalArray constructor, ReturnBlock, the hkHeapOwnedArray destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the two merged headers named above.
+// Adapted bodies: the hkLocalArray constructor and destructor, the hkHeapOwnedArray destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the two merged headers named above.
 #pragma once
 
 #include <cstddef>
@@ -126,9 +126,9 @@ public:
         localMemory = this->_data;
     }
 
-    // NOTE: the merged headers do these steps in the destructor of hkLocalArray. This compiler calls such a destructor here, where the image has the steps in place.
-    // Gives the block back; an array that never outgrew it is emptied first. To be called when the array is no longer needed.
-    void ReturnBlock()
+    // Gives the block back; an array that never outgrew it is emptied first.
+    // hot path: Havok inlines the release of its arrays into the code that owns them, as in the merged hkReferencedObject_af3a50.h
+    __forceinline ~hkLocalArray()
     {
         if (localMemory == this->_data) {
             this->_size = 0;

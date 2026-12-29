@@ -7,7 +7,7 @@
 // endedPairs, collidable: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: the hkLocalArray constructor, ReturnBlock, the hkHeapOwnedArray destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the two merged headers named above.
+// Adapted bodies: the hkLocalArray constructor and destructor, the hkHeapOwnedArray destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the two merged headers named above.
 #include "hkpWorld_b5ded0.h"
 
 // Takes an entity that has a shape out of the broad phase, and hands on the pairs that end with it.
@@ -21,6 +21,5 @@ void hkpWorld::Functionb5ded0(hkpEntity* a_entity)
         if (endedPairs._size > 0) {
             broadPhaseDispatcher->removePairs(endedPairs._data, endedPairs._size);
         }
-        endedPairs.ReturnBlock();
     }
 }

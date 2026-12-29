@@ -3,7 +3,7 @@
 // Adapted bodies: ActionDatad2d340::Read follows Functiond2d260 of the merged unmapped/support/FreeFunction_d2d260.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DoActiond2d340, Read, SetActions, actions, a_process, a_actions, stream, end, size: GUESS(low) STANDIN; the tag that the merged FreeFunction_d270d0.h calls DoAction_d270d0, declared again because its process has no reader of the file
-// ActionDatad2d340, unk1C, unk20, data, a_stream, a_size, kExtraDataBit, nextPc, pc, action, length, log: GUESS(low) STANDIN; a counted view of ActionBufferd2d260 in FreeFunction_d2d260.h, which has no virtual table
+// ActionDatad2d340, unk1C, unk20, data, a_stream, a_size, kExtraDataBit, nextPc, pc, action, code, length, log: GUESS(low) STANDIN; a counted view of ActionBufferd2d260 in FreeFunction_d2d260.h, which has no virtual table
 // ActionStreamd2d340, Get, Functiond782b0, LogActiond2b8f0, Readd78110, GetPosition, a_format: GUESS(low) STANDIN; the reader of FreeFunction_e0b8d0.h with four more functions
 // GetTagEndPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // kDisassemblyMessage, g_text1a2935c: GUESS(low); a kind of message and a text of the image, declared by address

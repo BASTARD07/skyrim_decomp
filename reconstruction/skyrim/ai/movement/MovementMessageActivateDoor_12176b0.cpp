@@ -13,6 +13,7 @@
 // request; otherwise asks for speed zero. Always returns true.
 bool MovementMessageActivateDoor::Prepare(const PathFollowerStateUpdateData& a_update, PathFollowerActionPrepareData& a_data)
 {
+    // NOTE: original keeps the two tests apart, each with a step of its own that sets speed zero.
     if (door.ptr) {
         if (door.ptr->GetDelay() > 0.0f) {
             IMovementMessageInterface* const receiver =

@@ -14,6 +14,7 @@ RectF_dd8510 ButtonCharacter_dd8510::GetChildBounds(const Matrix2D_dd8510& a_mat
     bounds.Clear();
     bool hasBounds = false;
     for (std::uint32_t i = 0; i < definition->recordCount30; ++i) {
+        // NOTE: original makes the matrix, an identity, for every record, also for one without a child.
         Matrix2D_dd8510 matrix;
         if (children[i]) {
             matrix = a_matrix;

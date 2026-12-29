@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CollectionInfo: STANDIN GUESS(low); one collection the Creations menu shows. Declared again because the merged views of it show most members as bytes or numbers, and std/VectorElement11c980.h, which has them, has no constructor from an identifier and holds types without the constructors needed here
 // CollectionText15bfad0, Set, text, length, a_other, a_text, a_maxLength: STANDIN GUESS(low); the engine string. Declared again because BSString of bscore/BSString_60b4f0.h has no constructor from another string and writes the body of Set in place, which the image calls
-// CollectionId15bfad0: STANDIN GUESS(low); the constructor keeps the address of the text while it is made, as it does for a base class
+// CollectionId15bfad0: STANDIN GUESS(low); guess: that identifiers have a type of their own over the string, which the exception data of the constructor at 0x15bfca0 supports
 // Function15bf9b0, a_id, title, summary, description, id, unk70, unk88, unk89, unk8A, unk8B, unk8C, unk90, unk98, baseImageId, imageId, imageIds, unkC8, unkE0: GUESS(low); the first three are named after the same members of ContentInfo in ContentInfo_15bdf90.h
 // CollectionPart: from std/VectorElement11c980.h; BSTArray_ce0cb0: from bscore/BSTArray_ce0cb0.h; IdText_97f40: from unmapped/support/IdTextPair_97f40.h; BSString, FreeMemory: from bscore/BSString_60b4f0.h; labelled there
 // Adapted bodies: the string destructor does the steps of BSString::Free in bscore/BSString_60b4f0.h

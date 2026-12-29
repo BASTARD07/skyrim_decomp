@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerCachedHashMapLayoutHandler: EXE_RTTI STANDIN; declared again because the merged hkTrackerCachedHashMapLayoutHandler_ac6580.h derives it from hkReferencedObject and does not have CreateLayout
 // hkTrackerTypeLayout: EXE_RTTI STANDIN; declared again because the merged hkTrackerTypeLayout.h has one 16-bit member at 0x3C, of which this function sets the second byte alone
-// hkTrackerLayoutHandler: EXE_RTTI STANDIN; as in the merged hkTrackerTypeLayout.h, which cannot be included because of hkTrackerTypeLayout
+// hkTrackerLayoutHandler: EXE_RTTI STANDIN; as in the merged hkTrackerTypeLayout.h, which cannot be included because of hkTrackerTypeLayout; the view stops before slot 04, AppendBlocks, which is not used here
 // hkTrackerLayoutCalculator, hkTrackerTypeTreeCache: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views as in the merged hkTrackerTypeLayout.h, with the functions that are called here
 // getLayout, TYPE_CLASS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged hkTrackerTypeLayout.h
 // hkReferencedObject_ac63a0: STANDIN GUESS(low); hkReferencedObject with the inline constructor and the release that the shared header leaves out
