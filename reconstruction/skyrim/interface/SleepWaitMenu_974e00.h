@@ -1,11 +1,12 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations; a name from the Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SleepWaitMenu, SleepWaitMenu::~SleepWaitMenu, SleepWaitMenu::Accept, SleepWaitMenu::ProcessMessage, SleepWaitMenu::root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SleepWaitMenu, SleepWaitMenu::ProcessMessage, SleepWaitMenu::root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepWaitMenu::unk50, SleepWaitMenu::unk51: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu, GFxValue: from the shared headers IMenu.h and GFxValue.h, labelled there
 // UIMessage, BSFixedString, UI_MESSAGE_TYPE, IUIMessageData, UIMessageQueue, UI, InterfaceStrings, Main::threadID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlaySound, Actor::AdvanceSleepWaitTick: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, Actor::AdvanceSleepWaitTick: from unmapped/support/Actor_749560.h, labelled there
+// PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::InterruptSleep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter::HoursLeft: GUESS(low)
@@ -27,6 +28,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bsscaleform/GFxValue.h"
 #include "skyrim/interface/IMenu.h"
+#include "unmapped/support/Actor_749560.h"
 
 struct BSFixedString
 {
@@ -87,14 +89,6 @@ struct InterfaceStrings
     BSFixedString unk200;        // 200
 };
 static_assert(offsetof(InterfaceStrings, unk200) == 0x200, "InterfaceStrings::unk200 offset");
-
-class Actor
-{
-public:
-    void AdvanceSleepWaitTick();  // callee at 0x749560
-
-    std::uint8_t unk00[0x2B8];  // 00
-};
 
 class PlayerCharacter : public Actor
 {

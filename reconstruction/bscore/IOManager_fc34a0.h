@@ -6,15 +6,14 @@
 // SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEventNotifyControl, kContinue, kStop, locker, wasNotifying, it, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, kNotFound: from skyrim/controls/MessageHandler_fdca20.h, labelled there
-// BSSpinLock, BSSpinLockGuard, BSTEventSink: from the included headers, labelled there
+// BSSpinLock, BSSpinLockGuard, BSTEventSink, BSTaskThread: from the included headers, labelled there
 // QEmpty, Clear: SYMBOLS(fo4-pdb)
 // BSTArrayIterator: SYMBOLS(tesv-2013-map); the name as merged units label it
 // SinkArray, Element, QData, Add, ConstructItems, items, a_element, a_first, a_count, current, a_current, a_other, begin, end, itEnd, result, sink, index: GUESS(low) STANDIN
 // BSTaskManagerWaitAction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTaskThread: SYMBOLS(fo4-pdb)
 // Sleep, SetEvent, WaitForSingleObject, kNoTimeLimit: OBSERVED; the kernel32 imports
 // g_cellUnloading: GUESS(low); as in skyrim/controls/TESDataHandler_1bbc80.h
-// PauseThreads, kWaitForPause, taskEvent, pauseSemaphore, threads, pausedCount, pauseRequests, threadCount, unk00: GUESS(low)
+// PauseThreads, kWaitForPause, threads, pausedCount, pauseRequests, threadCount, unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:315 (BSTArrayIterator::operator*, by way of bscore/BSTEventSource_cf2b60.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 (BSTArrayIterator::operator++, by way of bscore/BSTEventSource_cf2b60.h; CC0-1.0)
 // Adapted bodies: BSTEventSource::SendEvent, BSTArrayIterator and SinkArray from bscore/BSTEventSource_cf2b60.h (its operator* and operator++ are credited there to the sibling lines above).
@@ -26,6 +25,7 @@
 #include <new>
 
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSTaskThread.h"
 #include "declarations/BSTEventSink.h"
 #include "skyrim/controls/MessageHandler_fdca20.h"
 
@@ -99,7 +99,8 @@ public:
     }
 };
 
-// Passes events of one kind to the sinks that registered for it.
+// Passes events of one kind to the sinks that registered for it. The header bscore/BSTEventSource_cf2b60.h is not included because it
+// defines the lock guard in full, while this function calls the constructor of the guard.
 template <class Event>
 class BSTEventSource
 {
@@ -160,15 +161,6 @@ enum class BSTaskManagerWaitAction : std::uint32_t
 {
     kWaitForPause = 2
 };
-
-// One of the manager's task threads (partial view).
-struct BSTaskThread
-{
-    std::uint8_t unk00[0x50];     // 00
-    void*        taskEvent;       // 50
-    void*        pauseSemaphore;  // 58
-};
-static_assert(offsetof(BSTaskThread, pauseSemaphore) == 0x58, "BSTaskThread::pauseSemaphore offset");
 
 extern bool g_cellUnloading;  // data at 0x331f56c
 

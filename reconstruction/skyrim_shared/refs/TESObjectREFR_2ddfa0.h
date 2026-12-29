@@ -7,7 +7,7 @@
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetExtraDataUnsafe: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraTeleport, ExtraEnableStateParent, ExtraRandomTeleportMarker, ExtraLinkedRef, ExtraActivateRef, ExtraMultiBoundRef: EXE_RTTI STANDIN
-// ExtraDataList::GetExtraDataLocked, kExtraTeleport, kExtraRandomTeleportMarker, kExtraMultiBoundRef, a_type, a_cell, a_persists, a_object, a_flag, a_createEditorID, a_arg2: GUESS(low)
+// ExtraDataList::GetExtraDataLocked, kExtraTeleport, kExtraRandomTeleportMarker, kExtraMultiBoundRef, a_type, a_cell, a_persists, a_object, a_createEditorID, a_arg2: GUESS(low)
 // TESObjectREFR::unk40, TESObjectREFR::unk68, TESObjectREFR::unk90, Slot3B to Slot97: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_d_f4.cpp:492 resembles ExtraDataList::GetExtraDataLocked (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_c_o2.cpp:427 resembles ExtraDataList::GetExtraDataLocked (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
