@@ -1,11 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_5b32e0.h, declarations labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x5b43b0 Function5b43b0
 // CI hash: 0x5b43b0 ?Function5b43b0@@YAXPEAUScriptValue_5b32e0@@@Z
 // Adapted bodies: none
-// Function5b43b0, subscribed, syncing, name, installed, queued, text, version, empty: GUESS(low)
+// subscribed, syncing, name, installed, queued, text, version, empty: GUESS(low)
 #include "FreeFunction_5b43b0.h"
 
 // When the root is not subscribed yet and no subscription is being worked on, marks the entry as not downloaded and not

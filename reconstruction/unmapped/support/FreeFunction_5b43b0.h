@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_5b32e0.h, declarations labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function5b43b0, State5b43b0, busy00, unk01, g_state321131d, List5b43b0, List5b43b0::Function571af0, g_list3211220, g_target32111b0: GUESS(low)

@@ -1,7 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; through the included header, community declarations, a sibling symbol map and names from a sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4f9980 PathBuilderClosePointPath::Build
 // CI hash: 0x4f9980 ?Build@PathBuilderClosePointPath@@QEAA_NAEBV?$BSTSmartPointer@VPathingRequestClosePoint@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z
