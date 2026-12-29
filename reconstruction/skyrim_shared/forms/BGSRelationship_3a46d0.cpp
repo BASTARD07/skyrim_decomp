@@ -5,7 +5,7 @@
 // 0x3a46d0 BGSRelationship::Load
 // CI hash: 0x3a46d0 ?Load@BGSRelationship@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
-// kDATA, kEDID, kOBND, kVMAD, kRelationshipForm, chunkID, buffer, context, loadContext, editorID, record, a_mod: GUESS(low)
+// kDATA, kEDID, kOBND, kVMAD, kRelationshipForm, chunkID, buffer, context, loadContext, editorID, record: GUESS(low)
 #include "BGSRelationship_3a46d0.h"
 
 constexpr std::int32_t kDATA = 0x41544144;  // four letters, first one lowest

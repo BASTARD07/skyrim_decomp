@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; merged units of this project: the included headers and skyrim_shared/forms/BGSMaterialType_3222c0.cpp; CrashLogger PDB names through the included headers, labelled there; the pinned image listing).
-// Code origin: the form of the subrecord loop and the editor ID case adapted from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (MIT); the other cases are original, from the pinned image listing.
+// Source exposure: mixed (community declarations; merged units of this project: the included headers, skyrim_shared/forms/BGSMaterialType_3222c0.cpp and unmapped/support/FreeFunction_393780.cpp; CrashLogger PDB names through the included headers, labelled there; the pinned image listing).
+// Code origin: the form of the subrecord loop and the editor ID case adapted from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (MIT), the reading of the speeds from unmapped/support/FreeFunction_393780.cpp (CC0-1.0); the other cases are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3934a0 BGSMovementType::Load
 // CI hash: 0x3934a0 ?Load@BGSMovementType@@UEAA_NPEAVTESFile@@@Z
-// Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (BGSMaterialType::Load)
+// Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSMaterialType_3222c0.cpp (BGSMaterialType::Load); ReadMaxSpeeds of the included header, after Function393780 of unmapped/support/FreeFunction_393780.cpp (this project, CC0-1.0)
 // kNameLimit, kEDID, kINAM, kMNAM, kOBND, kSPED, kVMAD, chunkID, buffer, context, editorID, loadContext, name: GUESS(low)
 #include "BGSMovementType_3934a0.h"
 

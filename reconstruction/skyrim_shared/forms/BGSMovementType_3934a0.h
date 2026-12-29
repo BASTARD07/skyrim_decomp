@@ -1,12 +1,12 @@
-// Source exposure: mixed (community declarations; merged units of this project: the included headers; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFile_3934a0.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
-// Code origin: declarations and small steps, written from the pinned image listing
+// Source exposure: mixed (community declarations; merged units of this project: the included headers and unmapped/support/FreeFunction_393780.cpp; the New Vegas sibling source through bscore/ByteOrder.h; the pinned image listing; the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESFile_3934a0.h, skyrim_shared/forms/TESForm_262b20.h, labelled there).
+// Code origin: declarations and small steps, written from the pinned image listing, except ReadMaxSpeeds, which has the body named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
-// BGSMovementType, BGSMovementType::Load, BGSMovementType::movementTypeData, SPEED_DIRECTIONS, SPEED_DIRECTION, kLeft, kRight, kForward, kBack, kRotations, kTotal, MaxSpeeds, kWalk, kRun, speeds, rotateWhileMovingRun, typeName, defaultData, directional, movementSpeed, rotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: ReadMaxSpeeds, after Function393780 of unmapped/support/FreeFunction_393780.cpp (this project, CC0-1.0), on the types of this header
+// BGSMovementType, BGSMovementType::Load, a_mod, BGSMovementType::movementTypeData, SPEED_DIRECTIONS, SPEED_DIRECTION, kLeft, kRight, kForward, kBack, kRotations, kTotal, MaxSpeeds, kWalk, kRun, speeds, rotateWhileMovingRun, typeName, defaultData, directional, movementSpeed, rotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Movement::TypeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because skyrim/ai/ActorProcess_700020.h has filler in place of its first members; as there, the last three numbers are one member
 // MovementSpeeds: STANDIN GUESS(low); as skyrim/ai/ActorProcess_700020.h has it, with the step that turns its numbers around
-// currentSpeeds, SwapBytes, ReadMaxSpeeds, kLastVersionWithoutTurning, a_file, a_speeds, a_mod: GUESS(low)
-// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSFixedString, ByteOrder, TESForm, TESFile, formVersion, GetChunkSize, GetCurrentSubRecordType, ReadData, ReadFloats, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext, ReadNumbers: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESFile_3934a0.h, labelled there
+// currentSpeeds, SwapBytes, ReadMaxSpeeds, kLastVersionWithoutTurning, a_file, a_speeds: GUESS(low)
+// AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, BSFixedString, ByteOrder, TESForm, PrepareLoad, LoadScriptData, LoadObjectBound, SetFormEditorID, TESFile, formVersion, GetChunkSize, GetCurrentSubRecordType, ReadData, ReadFloats, SeekNextSubrecord, kEditorIDReadLimit, kFormTextContext, ReadNumbers: from bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSFixedString.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESFile_3934a0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -78,8 +78,11 @@ namespace Movement
 // The last form version whose speeds end before the turning speed of a moving runner.
 constexpr std::uint16_t kLastVersionWithoutTurning = 27;
 
-// Reads the speeds of the current subrecord. A runner of an old file turns as fast while moving as while standing.
-// inline: the compared BGSMovementType::Load contains it; the separate copy, at 0x393780, is compared in its own unit.
+// Reads the speeds of the current subrecord. An old file has no turning speed for a moving runner; the speed at which a
+// runner turns stands in for it. This step is shared: the function at 0x3e3da0 calls it as well, and it accepts that
+// there is no file.
+// inline: the compared BGSMovementType::Load contains it; the separate copy, at 0x393780, is compared in
+// unmapped/support/FreeFunction_393780.cpp, which has the same test of the file.
 inline void ReadMaxSpeeds(TESFile* a_file, Movement::MaxSpeeds* a_speeds)
 {
     if (a_file) {
