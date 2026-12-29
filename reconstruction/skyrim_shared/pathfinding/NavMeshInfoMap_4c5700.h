@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmartPointer, after CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT), with the assignment in the order of NiPointer::operator= in the merged gamebryo/nimain/NiPointer.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:746 (DeleteNavMeshInfo; name only, read after the code was written; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_f_f4.cpp:555 (RemoveNavMeshInfo; name only, read after the code was written; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_e_f4.cpp:159 resembles NavMesh::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_e_f4.cpp:161 resembles NavMesh::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140db0000_8_f4.cpp:639 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,7 +11,7 @@
 // TESFile, BSTSmartPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_info, a_results, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetAltered, a_set, a_id, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DeleteNavMeshInfo, RemoveNavMeshInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// DeleteNavMeshInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavmeshInfoArray: GUESS(low); declared only
 // IncRefCount, DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); NavMesh takes them from its base NiRefObject there; names only
 // NavMeshInfo, NavMeshInfo::~NavMeshInfo: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -28,7 +27,7 @@
 // TESFile::IsESM: CRASHLOGGER_PDB(59818@2026.10.24)
 // NavMeshInfoTable, NavMeshInfoScatterTable, NavMeshInfoTraits, KeyType, ValueType, EntryType, HashPolicy, StorageType, Find, GetAt, RemoveAt, table, extract, entry, hash: GUESS(low); a hash map around the table of the included bscore/BSTScatterTable.h
 // NavMeshCellTable, capacity, free, size: GUESS(low); partial view
-// RemoveFromCell, kNavMeshInfoMemContext, a_key, a_value, old: GUESS(low)
+// DetachNavMeshInfo, RemoveFromCell, kNavMeshInfoMemContext, a_key, a_value, old: GUESS(low)
 // unk00, unk08, unk14, unk1B, unk1C, unk28, unk43: GUESS(low)
 // AutoMemContext, BSFixedString, BSReadWriteLock, BSWriteLockGuard, BSTScatterTable, BaseFormComponent, TESChildCell: from the included headers, labelled there
 #pragma once
@@ -358,7 +357,7 @@ public:
     void           BuildListOfConnectedInfos(const BSNavmeshInfo* a_info, NavmeshInfoArray& a_results) override;  // 04
     void           ForEach(IVisitor* a_visitor) override;                                                          // 05
 
-    void RemoveNavMeshInfo(std::uint32_t a_id);  // compared: 0x4c5700
+    void DetachNavMeshInfo(std::uint32_t a_id);  // compared: 0x4c5700
     void DeleteNavMeshInfo(std::uint32_t a_id);  // compared: 0x4c5810
     void RemoveFromCell(NavMeshInfo* a_info);    // callee at 0x4c6f30
 
