@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "the deleting destructor in the merged font cache class, several loop shapes"
+      ],
+      "still_differs": "two memory operands with base and index swapped",
+      "suspected_cause": "the order in which the compiler takes base and index of the bucket address",
+      "best_similarity": 98.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "Instantiated the cache deleter against the shared cache manager header and compared several recipes."
       ],
       "still_differs": "An earlier register save and alignment difference remain in the deleting destructor.",
