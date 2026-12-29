@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; this project's merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; this project's merged units, and through them the sibling sources; the pinned image listing).
 // Code origin: adapted in part from the merged unit unmapped/support/FreeFunction_1171ed0; the rest written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -23,7 +23,7 @@ bool BSScaleformManager::IsValidName(const char* a_name)
             if (character == kMalformedd048a0) {
                 malformed = true;
             }
-            const int next = check ? *check : 0;
+            const int next = CurrentByte(check);
             character = DecodeNextCharacterd048a0(&check);
             if (character == 0 && next != 0) {
                 malformed = true;

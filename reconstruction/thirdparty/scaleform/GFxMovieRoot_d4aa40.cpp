@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: adapted in part from the Fallout 4 sibling; offsets and the rest come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json
@@ -28,7 +28,7 @@ void GFxMovieRoot::InitFocusKeyInfo(ProcessFocusKeyInfo* a_info, const KeyEntry&
 
     GFxMovieRoot_d47b50FocusGroup* group = a_info->pFocusGroup;
     if (a_inclFocusEnabled && (group->flags & (GFxMovieRoot_d47b50FocusGroup::TabableArrayValid | GFxMovieRoot_d47b50FocusGroup::TabableArrayWithFocusEnabled)) == GFxMovieRoot_d47b50FocusGroup::TabableArrayValid) {
-        reinterpret_cast<Entryd50b60*>(group)->Release();
+        group->ClearTabOrder();
     }
     if (!(group->flags & GFxMovieRoot_d47b50FocusGroup::TabableArrayValid)) {
         TabArray&         tabables = group->tabables;

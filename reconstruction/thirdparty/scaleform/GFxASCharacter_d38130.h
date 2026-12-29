@@ -1,10 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxASCharacter, GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // parentClip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GStringd38130: STANDIN GUESS(low); the merged GString lacks the two functions
-// AppendString, GetByteSize, kByteSizeMask, kStatId, GFxCharacterHandlePtr, ptr, Functiond38130, ChangeName, AssignString: GUESS(low)
+// kStatId, GFxCharacterHandlePtr, ptr, Functiond38130, ChangeName, AssignString: GUESS(low)
 // refCount, unk04, character, name, namePath, originalName, unk00, unk38, handle, unk0D8, flags, kNameNotSet: GUESS(low)
 // GetAbsolutePath, operator new, Release, Adopt, g_pathSeparator, a_name, a_parent, a_character, a_path: GUESS(low)
 #pragma once
@@ -15,20 +14,6 @@
 #include "GASStringNode_d0aa20.h"
 
 class GFxASCharacter;
-
-// The shared string with the appending member that this unit calls.
-class GStringd38130 : public GString
-{
-public:
-    // Appends a_length bytes of a_text; -1 takes the text up to its end mark.
-    void AppendString(const char* a_text, std::intptr_t a_length);  // callee at 0xcfdd30
-
-    // The size of the text in bytes; the top bit of the stored size is a flag.
-    std::size_t GetByteSize() const { return get_desc()->capacity & kByteSizeMask; }
-
-    static constexpr std::size_t kByteSizeMask = 0x7FFFFFFFFFFFFFFF;
-};
-static_assert(sizeof(GStringd38130) == 0x8, "GStringd38130 size");
 
 // Names a character of the movie, so that it can be found again after it was unloaded.
 class GFxCharacterHandle : public GNewOverrideBase

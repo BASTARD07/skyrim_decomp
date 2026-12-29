@@ -8,7 +8,7 @@
 // Partial views: GFxMovieRoot_d47b50
 // levels, levelCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // LevelInfo, level, sprite: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk04, a_root, TabableArrayWithFocusEnabled: GUESS(low)
+// unk04, a_root, TabableArrayWithFocusEnabled, ClearTabOrder: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,11 +29,17 @@ struct GFxMovieRoot_d47b50WeakRef : GFxMovieRoot_d51eb0WeakRef
 class GFxMovieRoot;
 class InteractiveObject;
 
+// The character that a handle stands for, or null; the lookup of GFxMovieRoot_d51eb0.h for this view of the movie.
+GFxMovieRoot_d51eb0Character* ResolveCharacter_d37030(GFxMovieRoot_d51eb0Handle* a_handle, GFxMovieRoot* a_root);  // callee at 0xd37030
+
 // The merged focus group, with the rectangle of the last focus declared as well.
 struct GFxMovieRoot_d47b50FocusGroup
 {
     static constexpr std::uint8_t TabableArrayValid = 1;
     static constexpr std::uint8_t TabableArrayWithFocusEnabled = 2;
+
+    // Empties the tab order when it is in date; merged as Entryd50b60::Release in GFxMovieRoot_d50b60.h.
+    void ClearTabOrder();  // callee at 0xd50b60
 
     // The character of the modal clip, or an empty reference; in GFxMovieRoot_d4aa40.h.
     inline GFxMovieRoot_d51eb0Ref<GFxMovieRoot_d51eb0Character> GetModalClip(GFxMovieRoot* a_root) const;

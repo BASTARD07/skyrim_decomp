@@ -6,18 +6,15 @@
 // ReadingOrderLess_d3bec0, QuickSortSliced: GUESS(low); the names of the merged ReadingOrderLess_d3bec0.h
 // array, unk00, unk04, unk0A, unk0B, TabArray, g_tabIndexLess32765e7, g_readingOrderLess32765e8, a_info, a_keyEntry, a_inclFocusEnabled, a_focusGroup, a_root, a_params, a_array, a_left, a_right, a_start, a_end, a_less: GUESS(low)
 // ProcessFocusKeyInfo, LevelInfo, the focus group and the fields of the movie: from GFxMovieRoot_d47b50.h, labelled there
-// GFxValue, GFxValue::ObjectInterface, ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included GFxASCharacter_d37030.h, the lookup that the modal clip handle is passed to
-// Entryd50b60: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:837 FocusGroupDescr::GetModalClip (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:810 InteractiveObject::FillTabableParams::FillTabableParams (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:869 MovieImpl::FillTabableArray (CC0-1.0)
-// Partial views: Entryd50b60, InteractiveObject
+// Partial view: InteractiveObject
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "thirdparty/scaleform/GFxASCharacter_d37030.h"
 #include "thirdparty/scaleform/GFxMovieRoot_d47b50.h"
 
 struct FillTabableParams;
@@ -127,12 +124,6 @@ extern const ReadingOrderLess_d3bec0 g_readingOrderLess32765e8;  // data at 0x32
 template <class Array, class Less>
 void QuickSortSliced(Array& a_array, std::size_t a_start, std::size_t a_end, Less a_less);
 
-// Releases the tab order of a group; the merged unit of 0xd50b60 declares the class.
-struct Entryd50b60
-{
-    void Release();  // callee at 0xd50b60
-};
-
 // The key that moves the focus, as far as it is read here.
 struct KeyEntry
 {
@@ -154,5 +145,5 @@ public:
 inline GFxMovieRoot_d51eb0Ref<GFxMovieRoot_d51eb0Character> GFxMovieRoot_d47b50FocusGroup::GetModalClip(GFxMovieRoot* a_root) const
 {
     return GFxMovieRoot_d51eb0Ref<GFxMovieRoot_d51eb0Character>(
-        modalClip ? static_cast<GFxMovieRoot_d51eb0Character*>(reinterpret_cast<GFxValue::ObjectInterface*>(modalClip)->ResolveCharacter(a_root)) : nullptr);
+        modalClip ? ResolveCharacter_d37030(modalClip, a_root) : nullptr);
 }

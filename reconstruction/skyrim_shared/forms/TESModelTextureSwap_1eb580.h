@@ -43,7 +43,7 @@ namespace BSTextureDB
     static_assert(sizeof(QueuedHandles) == 0x88, "QueuedHandles size");
 }
 
-// The part of a form that names its model. Partial view: the slots after the destructor are left out.
+// The part of a form that names its model. Partial view: the slots after 03 are left out.
 class TESModel : public BaseFormComponent
 {
 public:

@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd38130 GFxASCharacter::Functiond38130
 // Adapted bodies: none
@@ -19,7 +19,7 @@ inline void AssignString(GASString& a_target, const GASString& a_source)
 inline void GFxCharacterHandle::ChangeName(const GASString& a_name, GFxASCharacter* a_parent)
 {
     AssignString(name, a_name);
-    GStringd38130 path;
+    GString path;
     if (a_parent) {
         a_parent->GetAbsolutePath(&path);
         path.AppendString(g_pathSeparator, -1);
