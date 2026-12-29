@@ -7,6 +7,7 @@
 // 0xb85200 hkRigidMotionUtilApplyForcesAndBuildAccumulators
 // CI hash: 0xb85200 ?hkRigidMotionUtilApplyForcesAndBuildAccumulators@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAXHHPEAU1@@Z
 // Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators and BuildAccumulators_b84620 after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 hkRigidMotionUtilApplyForcesAndBuildAccumulators (CC0-1.0)
 // the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AddByteOffset, Broadcast, Scale: GUESS(low)
 // a_base, a_offset, a_value, a_velocity, a_factor, sphere: GUESS(low)
