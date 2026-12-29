@@ -8,20 +8,20 @@
 
 #include <cstring>
 
-// Has the database of the action, if it has one, take an entry for the event name.
-inline void AddEntry1f3b80(ActionData6dff90* a_action)
+// Files a copy of the action with the sequencer of its source, if there is one, under the name of the event.
+inline void AddToSequencer1f3b80(ActionData6dff90* a_action)
 {
-    if (ActionDatabase1f3b80* const database = a_action->GetDatabase()) {
+    if (BGSAnimationSequencer* const sequencer = a_action->GetSourceSequencer()) {
         a_action->result = 1;
-        void* const entry = a_action->GetEntry();
+        void* const clone = a_action->Clone();
         NoOpPreviousValueFunctor_1f4020 previous;
-        database->events.SetAtImpl(a_action->animEvent, entry, previous);
-        ++database->count;
+        sequencer->actions.SetAtImpl(a_action->animEvent, clone, previous);
+        ++sequencer->numSequences;
     }
 }
 
 // Gives the action its first result. With a sequence, the result asks for a second run when the event name starts with the
-// skipped prefix; otherwise it is one when the action has a database, which then takes an entry for the name.
+// skipped prefix; otherwise it is one when the source has a sequencer, which then takes a copy of the action.
 // True when the result is above zero.
 bool Prepare1f3b80(ActionData6dff90* a_action)
 {
@@ -31,7 +31,7 @@ bool Prepare1f3b80(ActionData6dff90* a_action)
         if (_strnicmp(a_action->animEvent.pData, g_skippedPrefix17fc0f8, 3) == 0) {
             result = ActionData6dff90::kRepeat;
         } else {
-            AddEntry1f3b80(a_action);
+            AddToSequencer1f3b80(a_action);
         }
     }
     return result > 0;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // __security_init_cookie: CRASHLOGGER_PDB(59818@2026.10.24)
 // __security_cookie, __security_cookie_complement, _LARGE_INTEGER, kDefaultCookie, a_time, a_count: GUESS(low)
-// _FILETIME, _FILETIME::dwLowDateTime, _FILETIME::dwHighDateTime, GetSystemTimeAsFileTime, GetCurrentThreadId, GetCurrentProcessId, QueryPerformanceCounter: OBSERVED; plain Win32 structures and imports, declared here to avoid the SDK headers
+// _LARGE_INTEGER::u, _LARGE_INTEGER::LowPart, _LARGE_INTEGER::HighPart, _LARGE_INTEGER::QuadPart, _FILETIME, _FILETIME::dwLowDateTime, _FILETIME::dwHighDateTime, GetSystemTimeAsFileTime, GetCurrentThreadId, GetCurrentProcessId, QueryPerformanceCounter: OBSERVED; plain Win32 structures and imports, declared here to avoid the SDK headers
 #pragma once
 
 #include <cstdint>
