@@ -9,7 +9,8 @@
 // owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, listeners, flags, detectionQueuedTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiPointer, HighProcessData, knowledgeArray, knowledgeLock, TESForm, formID, Actor, BSTTuple, first, second, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorProcess::CreateActorKnowledge, GetActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has the first in AIProcess
+// ActorProcess::CreateActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has it in AIProcess
+// ActorProcess::GetActorKnowledge: GUESS(low)
 // unk08, a_owner, a_target, a_size, a_object, a_other, a_first, a_second, a_functor, a_data, a_capacity, a_index, a_itemSize, a_entry, count, index, low, middle, order, slot: GUESS(low)
 // high: GUESS(low); the community header declares a member of this name and offset in AIProcess
 // kMemoryContext70, KnowledgeEntry6ff550, KnowledgeArray6ff550, HeapFunctor6ff550, Compare, Insert, Items, refCount, ptr, unk000, unk00: GUESS(low) STANDIN
@@ -81,7 +82,7 @@ class ActorKnowledge : public NiRefObject
 public:
     ActorKnowledge(Actor* a_owner, Actor* a_target);  // callee at 0x7c3b20
 
-    // The class has no operator delete of its own; the cleanup after a failed constructor uses the global one.
+    // The class has no operator delete of its own.
     static void* operator new(std::size_t a_size);               // callee at 0x10b9f0
 
     std::uint32_t owner;                        // 10, a handle
