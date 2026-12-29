@@ -6,7 +6,7 @@
 // FillContentInfo, FreeBlock, IsReady, Clear, a_content, a_info, Function15bcd00, Function15bcd20, Function15bd4e0, Function15bd560, Function15bd590, Function15bd630, Function15bd790, Function15bd7a0, Function15bd7b0, Function15bd7c0, Function15bd7d0, Function15bd840, Function15bd860, Function15bd870, Function15bd8a0, Function15bd8b0, Function15bd8c0, Function15bd8d0, Function15bd8e0, Function15bd8f0, Function15bd900, Function15bd910, Function15bd940, Function15bd950, Function15bd960, Function15bd9c0, Function15bd9d0, Function15bd9e0, Function15bd9f0, Function15bda00, Function15bda30, Function15bda60, Function58a840, Function604670, Function125d8d0, Function125df30, Function15c0520, Function15c0870, Functionce8260, Functiona68d70, Functiona68f30, Functiona69070, Functiona691e0, g_object21a36f8, g_installedContentSingleton, Function6081b0, g_workInProgress18f1628, key, text, a_array, a_favorites, a_id, a_isInstalled, a_isNewer, a_isWorkInProgress, a_kind, a_left, a_needed, a_other, a_owner, a_path, a_rating, a_ratingCount, a_result, a_right, a_size, a_source, a_tag, a_tags, a_text, a_value, banner, dependencies, i, installed, isOwned, it, items, needed, path, pictures, plain, preview, size, tags, title: GUESS(low)
 // BSString, c_str: from bscore/BSString_10d710.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, Begin, End, QItems, QSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
-// BSPlatform, BSUserContent, GetFavorites, GetFileSize, GetKey, GetRating, GetRatingCount, GetUnk101, GetUnk104, GetUnk105, GetUnk106, GetUnk107, GetUnk108, GetUnk10B, GetUnk10C, GetUnk10F, GetUnk112, GetUnk180, GetUnk188, GetUnkF8, NumberedText, TextPair: from bscore/BSUserContent_584ba0.h, labelled there
+// BSPlatform, BSUserContent, GetFavorites, GetFileSize, GetKey, GetRating, GetRatingCount, GetUnk101, GetUnk104, GetUnk105, GetUnk106, GetUnk107, GetUnk108, GetUnk10B, GetUnk10C, GetUnk10F, GetUnk112, GetUnk180, GetUnk188, GetUnkF8, NumberedText, TextPair, TextPairKey: from bscore/BSUserContent_584ba0.h, labelled there
 // ContentInfo15bda90: from unmapped/support/ContentInfo15bda90_15bda90.h, labelled there
 #pragma once
 #include <cstdint>
@@ -18,7 +18,8 @@
 #include "bscore/BSUserContent_584ba0.h"
 #include "unmapped/support/ContentInfo15bda90_15bda90.h"
 
-// Copies the id of a piece of content. The included header only declares this constructor (0x584b00).
+// Copies the id of a piece of content.
+// inline: the included header only declares it; FillContentInfo contains it, and its separate copy is at 0x584b00.
 inline BSPlatform::TextPairKey::TextPairKey(const TextPairKey& a_other) : TextPair(a_other) {}
 
 // The version of one piece of content.

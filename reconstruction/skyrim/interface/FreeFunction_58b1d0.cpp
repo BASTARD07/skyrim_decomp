@@ -100,8 +100,7 @@ void FillContentInfo(const BSPlatform::BSUserContent& a_content, ContentView58b1
         isOwned = Function604670(a_content.GetKey(), a_content.GetUnkF8());
     }
     a_info.unk0E5 = isOwned;
-    // The number at 0C8 has four bytes; the merged class has eight there.
-    if (isOwned && !a_info.unk0DB && static_cast<std::uint32_t>(a_info.unk0C8) == 0) {
+    if (isOwned && !a_info.unk0DB && a_info.unk0C8 == 0) {
         a_info.Function15bd8d0(true);
     }
 }
