@@ -31,9 +31,9 @@ namespace
         }
 
     private:
-        bool success;                                  // 00
-        BSStorage& storage;                            // 08
-        const BSScript::IHandleReaderWriter& handles;  // 10
+        bool success;
+        BSStorage& storage;
+        const BSScript::IHandleReaderWriter& handles;
     };
 }
 

@@ -59,6 +59,7 @@ public:
 class HandleSet
 {
 public:
+    // Puts a handle into the set; an entry has the handle as its key and as its value.
     bool AddElement(const std::uint64_t& a_handle)
     {
         NoOpPreviousValueFunctor previous;
