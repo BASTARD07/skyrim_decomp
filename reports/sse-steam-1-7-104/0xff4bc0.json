@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c457859169153af259fef8a6d738bbfb6fdd33a0076eb8c12f443bb9abd57087",
+        "object_sha256": "6d917dfa7ac61276b752f919768787291e820bbc6e05b714f6b1e01aef32f6c4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSSceneGraph_ff4bc0.cpp",
@@ -39,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3424c07c7a17557ea44f7286a4c7fe1c1d959060",
+    "base_sha": "99373c13d615ca7337991b487db013e763f3e0d3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "0d09bf173496eb08a72bec13b9c35596d0e147c0",
+    "head_sha": "b61b14b344758e4cd344128803683e32ce4cc6ac",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52373140482,
+    "run_id": 52457731787,
     "rva": "0xff4bc0",
     "schema": 2,
-    "source_sha256": "18f34b0ad36d8a994df267fb1ef9539b8007d993bebb0c035524dc5d3b3e382f",
+    "source_sha256": "65b155101b54f4ff913e99b23ea54cfa64a38e4651b2ddc66c6e10ec46a2da94",
     "status": "pass",
     "symbols": [
       "?SetViewDistanceBasedOnFrameRate@BSSceneGraph@@UEAAXM@Z"
@@ -95,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "cf6b111efbc0edf8b3b95a5246f1dde0c01e942c78519857f20b8d22685a3304",
           "code_sections": 2,
-          "object_sha256": "c457859169153af259fef8a6d738bbfb6fdd33a0076eb8c12f443bb9abd57087"
+          "object_sha256": "6d917dfa7ac61276b752f919768787291e820bbc6e05b714f6b1e01aef32f6c4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSSceneGraph_ff4bc0.cpp",
-          "source_revision": "18f34b0ad36d8a994df267fb1ef9539b8007d993bebb0c035524dc5d3b3e382f"
+          "source_revision": "65b155101b54f4ff913e99b23ea54cfa64a38e4651b2ddc66c6e10ec46a2da94"
         },
         "symbol_map_sha256": "9bd1be0dd9ede94aaa2c7cc34406be44b60afa7fbc52da214c61fc5d9061ee76",
         "target": {
@@ -194,7 +194,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSSceneGraph_ff4bc0.cpp",
-    "digest": "18f34b0ad36d8a994df267fb1ef9539b8007d993bebb0c035524dc5d3b3e382f",
+    "digest": "65b155101b54f4ff913e99b23ea54cfa64a38e4651b2ddc66c6e10ec46a2da94",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSSceneGraph_ff4bc0.cpp",

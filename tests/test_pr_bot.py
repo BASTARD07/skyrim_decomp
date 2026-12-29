@@ -2162,6 +2162,26 @@ class Host1Tests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'left no result'):
             self.host1()
 
+    def test_the_stop_quotes_the_error_the_hash_job_annotated(self):
+        self.bot.probe_hash_run = lambda number, head, force=False: True
+        self.bot.approve_pending = lambda head: None
+        self.bot.gh_json = mock.Mock(return_value=[
+            dict(title='Node', message='deprecated'),
+            dict(title=pr_bot.HASH_ERROR_TITLE, message='ValueError: `A.h` is ambiguous')])
+        self.assertEqual(self.bot.hash_error(dict(id=1)), "ValueError: 'A.h' is ambiguous")
+        self.bot.gh_json = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
+        self.assertEqual(self.bot.hash_error(dict(id=1)), '')
+
+    def test_a_job_that_wrote_only_its_report_stops_with_that_error(self):
+        self.bot.gh_json = mock.Mock(return_value=dict(artifacts=[dict(name='hash-result')]))
+
+        def download(argv, **kw):
+            (Path(argv[-1]) / 'target-result.json').write_text('{"error": "ValueError: A.h is ambiguous"}')
+        self.bot.run = download
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                pr_bot.Stop, 'left no result: ValueError: A.h is ambiguous'):
+            self.bot.download_hash_result('1', Path(tmp) / 'run')
+
     def test_a_run_cancelled_by_the_probe_is_waited_past_not_a_stop(self):
         self.bot.probe_hash_run = lambda number, head, force=False: True
         self.bot.approve_pending = lambda head: None
