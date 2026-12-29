@@ -5,7 +5,7 @@
 // 0xca7300 ConvertLocalToModelPoseca7300
 // CI hash: 0xca7300 ?ConvertLocalToModelPoseca7300@@YAXPEAUQsTransformca7300@@PEBU1@PEBFH1@Z
 // Adapted bodies: none.
-// Dot3Broadcast, Cross3, RotateDirByQuat, MulQuat, kShuffleX, kShuffleY, kShuffleZ, kShuffleW, kShuffleYzx, kShuffleZxy, kShuffleXyzwMerge: GUESS(low)
+// SimdReal, HorizontalSum3, BroadcastScalar, GetComponentW, Dot3Broadcast, Cross3, RotateDirByQuat, MulQuat, kShuffleX, kShuffleY, kShuffleZ, kShuffleW, kShuffleYzx, kShuffleZxy, kShuffleXyzwMerge: GUESS(low)
 #include "FreeFunction_ca7300.h"
 
 namespace
@@ -18,25 +18,48 @@ namespace
     constexpr int kShuffleZxy = _MM_SHUFFLE(3, 1, 0, 2);
     constexpr int kShuffleXyzwMerge = _MM_SHUFFLE(3, 0, 1, 0);
 
-    // Hot three-lane dot product broadcast across all four float lanes.
-    __forceinline __m128 Dot3Broadcast(const __m128& a_left, const __m128& a_right)
+    // Scalar float whose value lives in lane 0 of an SSE register (upper lanes unspecified).
+    struct SimdReal
     {
-        // element-wise product of vector lanes
-        const __m128 prod = _mm_mul_ps(a_left, a_right);
-        // broadcast Y lane for scalar sum with X
-        const __m128 y = _mm_shuffle_ps(prod, prod, kShuffleY);
-        // add X and Y in scalar lane 0
-        const __m128 xy = _mm_add_ss(y, prod);
-        // broadcast Z lane for scalar sum with X+Y
-        const __m128 z = _mm_shuffle_ps(prod, prod, kShuffleZ);
-        // add Z into running dot product
-        const __m128 xyz = _mm_add_ss(z, xy);
-        // splat final scalar dot product to all four lanes
-        return _mm_shuffle_ps(xyz, xyz, kShuffleX);
+        __m128 m_real;
+    };
+
+    // Broadcast lane 0 of a SimdReal scalar across all four packed vector lanes.
+    inline __m128 BroadcastScalar(const SimdReal& a_scalar)
+    {
+        // splat lane 0 of the scalar wrapper to all four float lanes
+        return _mm_shuffle_ps(a_scalar.m_real, a_scalar.m_real, kShuffleX);
     }
 
-    // Hot three-lane cross product using paired 3D swizzles.
-    __forceinline __m128 Cross3(const __m128& a_left, const __m128& a_right)
+    // Extract the W component of a vector into lane 0 of a SimdReal scalar wrapper.
+    inline SimdReal GetComponentW(const __m128& a_vec)
+    {
+        // move lane 3 into lane 0 of the scalar wrapper
+        return { _mm_shuffle_ps(a_vec, a_vec, kShuffleW) };
+    }
+
+    // Sum the X, Y, and Z lanes of a vector into lane 0 of a SimdReal scalar.
+    inline SimdReal HorizontalSum3(const __m128& a_vec)
+    {
+        // extract Y lane for scalar addition with X
+        const __m128 y = _mm_shuffle_ps(a_vec, a_vec, kShuffleY);
+        // add X and Y in scalar lane 0
+        const __m128 xy = _mm_add_ss(y, a_vec);
+        // extract Z lane for scalar addition with X+Y
+        const __m128 z = _mm_shuffle_ps(a_vec, a_vec, kShuffleZ);
+        // accumulate Z into lane 0
+        return { _mm_add_ss(z, xy) };
+    }
+
+    // Three-lane dot product broadcast across all four float lanes.
+    inline __m128 Dot3Broadcast(const __m128& a_left, const __m128& a_right)
+    {
+        // element-wise product of vector lanes summed and broadcast
+        return BroadcastScalar(HorizontalSum3(_mm_mul_ps(a_left, a_right)));
+    }
+
+    // Three-lane cross product using paired 3D swizzles.
+    inline __m128 Cross3(const __m128& a_left, const __m128& a_right)
     {
         // swizzle left vector to (y, z, x, w)
         const __m128 leftYzx = _mm_shuffle_ps(a_left, a_left, kShuffleYzx);
@@ -54,8 +77,8 @@ namespace
         return _mm_sub_ps(pos, neg);
     }
 
-    // Hot single-vector rotation by a unit quaternion.
-    __forceinline __m128 RotateDirByQuat(const __m128& a_quat, const __m128& a_vec)
+    // Single-vector rotation by a unit quaternion.
+    inline __m128 RotateDirByQuat(const __m128& a_quat, const __m128& a_vec)
     {
         // compute cross(q.xyz, v.xyz)
         const __m128 cross = Cross3(a_quat, a_vec);
@@ -77,17 +100,15 @@ namespace
         return _mm_add_ps(ret, ret);
     }
 
-    // Hot single-quaternion Hamilton product.
-    __forceinline __m128 MulQuat(const __m128& a_left, const __m128& a_right)
+    // Single-quaternion Hamilton product.
+    inline __m128 MulQuat(const __m128& a_left, const __m128& a_right)
     {
-        // extract left quaternion real W lane
-        const __m128 leftW = _mm_shuffle_ps(a_left, a_left, kShuffleW);
-        // broadcast left quaternion W across all lanes
-        const __m128 leftWBcast = _mm_shuffle_ps(leftW, leftW, kShuffleX);
-        // extract right quaternion real W lane
-        const __m128 rightW = _mm_shuffle_ps(a_right, a_right, kShuffleW);
-        // broadcast right quaternion W across all lanes
-        const __m128 rightWBcast = _mm_shuffle_ps(rightW, rightW, kShuffleX);
+        // extract scalar real W components into SimdReal wrappers
+        const SimdReal leftW = GetComponentW(a_left);
+        const SimdReal rightW = GetComponentW(a_right);
+        // broadcast scalar real parts to packed four-lane vectors for scaling
+        const __m128 leftWBcast = BroadcastScalar(leftW);
+        const __m128 rightWBcast = BroadcastScalar(rightW);
 
         // imaginary part: cross(left, right) + left.w * right + right.w * left
         __m128 xyz = Cross3(a_left, a_right);
@@ -98,16 +119,8 @@ namespace
 
         // element-wise product holding left.w * right.w in lane 3
         const __m128 prod = _mm_mul_ps(a_left, a_right);
-        // broadcast Y lane of product
-        const __m128 py = _mm_shuffle_ps(prod, prod, kShuffleY);
-        // sum X and Y in scalar lane 0
-        const __m128 pxy = _mm_add_ss(py, prod);
-        // broadcast Z lane of product
-        const __m128 pz = _mm_shuffle_ps(prod, prod, kShuffleZ);
-        // sum X+Y+Z in scalar lane 0
-        const __m128 dot3 = _mm_add_ss(pz, pxy);
-        // broadcast three-lane dot product
-        const __m128 dotBcast = _mm_shuffle_ps(dot3, dot3, kShuffleX);
+        // sum XYZ product lanes and broadcast the three-lane dot product
+        const __m128 dotBcast = BroadcastScalar(HorizontalSum3(prod));
         // compute real lane left.w * right.w - dot3 in lane 3
         const __m128 wLane = _mm_sub_ps(prod, dotBcast);
 
