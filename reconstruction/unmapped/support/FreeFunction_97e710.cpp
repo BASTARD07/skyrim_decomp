@@ -20,9 +20,11 @@ std::uint32_t FreeFunction_97e710::GetShownPerkCount(const StatsMenu_9794f0* a_m
 {
     std::uint32_t result = 0;
     if (g_beastMode_3258650) {
-        const Form_97e710*   race = g_player3230778->race;
-        const Global_97e710* earned = static_cast<const Global_97e710*>(
-            race == GetDefaultObject(kBeastRace) ? GetDefaultObject(kFirstPerkGlobal) : GetDefaultObject(kSecondPerkGlobal));
+        const TESForm*       race = g_player3230778->race;
+        const Global_97e710* earned = reinterpret_cast<const Global_97e710*>(
+            race == BGSDefaultObjectManager::GetDefaultObject(kBeastRace)
+                ? BGSDefaultObjectManager::GetDefaultObject(kFirstPerkGlobal)
+                : BGSDefaultObjectManager::GetDefaultObject(kSecondPerkGlobal));
         void* const        perkTree = LookupActorValue_4432f0(a_menu->GetSkillAt(a_menu->selectedIndex1C0))->perkTree118;
         PerkCounter_97e710 counter;
         CountPerks(perkTree, counter);

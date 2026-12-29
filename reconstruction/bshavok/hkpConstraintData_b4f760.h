@@ -6,7 +6,6 @@
 // kBridge, kSetLocalTransforms, kSetLocalTranslations, kSetLocalRotations, kBallSocket, kLin, kLinSoft, kLinLimit, kLinFriction, kLinMotor, k2DAng, kAng, kAngLimit, kTwistLimit, kConeLimit, kAngFriction, kAngMotor, kRagdollMotor, kSetupStabilization, kStabilized, kOld, kZeroWhenVectorsAligned, kZeroWhenVectorsPerpendicular: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // init: CRASHLOGGER_PDB(59818@2026.10.24)
 // LocalTranslationsAtom, LocalRotationsAtom, BridgeAtom, LinearAtom, LinearLimitAtom, LinearSoftAtom, LinearMotorAtom, LinearFrictionAtom, AngularAtom, translationA, translationB, rotationA, rotationB, axisIndex, min, max, tau, damping, isEnabled, previousTargetPositionOffset, targetPosition, frictionAxis, maxFrictionForce, firstConstrainedAxis, numConstrainedAxes, buildJacobianFunc, constraintData: GUESS(medium); named as in bshavok/hkpConstraintAtom.h, for the role in the atom
-// IsOk, a_tolerance: GUESS(low); as in bshavok/hkpCdBody_b3fce0.h
 // getIdentity, setMulInverseMul, a_a, a_b, setIdentity, kLargestImpulse, a_type, a_value, a_owner: GUESS(low)
 // Adapted bodies: none.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp:236 resembles hkTransform::setIdentity (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -48,9 +47,6 @@ struct hkRotation : hkMatrix3
 struct hkTransform
 {
     void setMulInverseMul(const hkTransform& a_a, const hkTransform& a_b);  // callee at 0xaa4460
-
-    // Whether the axes are unit length and at right angles, within a tolerance.
-    hkBool IsOk(float a_tolerance) const;  // callee at 0xaa4010
 
     void setIdentity()
     {

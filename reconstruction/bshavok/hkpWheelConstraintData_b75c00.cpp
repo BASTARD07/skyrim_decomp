@@ -12,8 +12,13 @@ hkBool hkpWheelConstraintData::IsValid() const
 {
     constexpr float kTolerance = 0.001f;
 
-    const SteeringFrame_b75c00 frameA(atoms.steering.rotationA);
-    const SteeringFrame_b75c00 frameB(atoms.steering.rotationB);
-    return atoms.suspensionBase.transformA.IsOk(kTolerance) && atoms.suspensionBase.transformB.IsOk(kTolerance) &&
-           frameA.IsOk(kTolerance) && frameB.IsOk(kTolerance) && atoms.suspensionLimit.max >= atoms.suspensionLimit.min;
+    // The steering frames have no place of their own.
+    hkTransform frameA;
+    frameA.rotation = steeringA;
+    frameA.translation = g_zeroVector;
+    hkTransform frameB;
+    frameB.rotation = steeringB;
+    frameB.translation = g_zeroVector;
+    return transformA.IsOk(kTolerance) && transformB.IsOk(kTolerance) && frameA.IsOk(kTolerance) && frameB.IsOk(kTolerance) &&
+           suspensionMax >= suspensionMin;
 }

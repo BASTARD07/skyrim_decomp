@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Node115ba30, Point115ba30, Collector115ba30: from FreeFunction_115ba10.h, labelled there
-// Function115ba30, Hit115ba30, position, distance, extraInfo, keys, root, unk00, key, unk10, parent, hits, nextHit, capacity, count, fixedRoot, kEndOfKeys, a_node, a_point, a_collector, hit, candidate, top, node, depth: GUESS(low) STANDIN
+// Function115ba30, Hit115ba30, position, distance, extraInfo, keys, unk18, root, unk00, key, unk10, parent, hits, nextHit, capacity, count, fixedRoot, kEndOfKeys, a_node, a_point, a_collector, hit, candidate, top, node, depth: GUESS(low) STANDIN
 // hkVector4: from bshavok/hkpCdBody_b3fce0.h, labelled there
 #pragma once
 

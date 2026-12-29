@@ -22,6 +22,7 @@ void Function115ba30(const Node115ba30* a_node, const Point115ba30* a_point, Col
         hit = a_collector->hits;
         Hit115ba30* candidate = hit + 1;
         for (std::int32_t i = 1; i < a_collector->count; ++i) {
+            // Both tests are negated: with a distance that is not a number, this one moves on and the next one drops the result.
             if (!(hit->distance >= candidate->distance)) {
                 hit = candidate;
             }

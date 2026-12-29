@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the pinned image listing; community declarations through the included shared headers, and names of the Fallout 4 sibling through them).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NameList_6109e0, g_nameList3220e70, AddMissing, AddMissingToList, IsKnown, Add, items, text, callback, timer, unk00, unk74, duration, a_names, a_name, kSecondsPerMillisecond, kExtraTime: GUESS(low) STANDIN; the merged headers Owner610100.h and FreeFunction_610d20.h have other views of the same object
@@ -25,6 +25,7 @@ public:
     // The same for the one list there is.
     static void AddMissingToList(const BSTArrayRange<const char*>& a_names);  // compared: 0x6109e0
 
+    // Whether the one list there is has the name.
     static bool IsKnown(const char* a_name);
 
     void Add(const char* a_name);  // callee at 0x610ea0
@@ -41,6 +42,7 @@ static_assert(offsetof(NameList_6109e0, items) == 0x08, "NameList_6109e0::items 
 static_assert(offsetof(NameList_6109e0, timer) == 0x70, "NameList_6109e0::timer offset");
 static_assert(offsetof(NameList_6109e0, duration) == 0x98, "NameList_6109e0::duration offset");
 
+// Merged headers declare the same pointer under other names and with their own views of the object.
 extern NameList_6109e0* g_nameList3220e70;  // external: 0x3220e70
 
 inline bool NameList_6109e0::IsKnown(const char* a_name)

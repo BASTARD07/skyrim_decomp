@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_a_o2.cpp:887 resembles DisplayInfo::IsFlagSet (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // GMatrix2D, Scaleform::Render::Text::DocView, Scaleform::Render::Text::DocView::GetViewRect: CRASHLOGGER_PDB(59818@2026.10.24)
 // DisplayInfo, DisplayInfo::Flag, DisplayInfo::kX, DisplayInfo::kY, DisplayInfo::GetX, DisplayInfo::GetY, DisplayInfo::IsFlagSet, GMatrix2D::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetGeometryd9e080, GetGeomData, StoreGeometry, textFlags, unk120, a_geometry, a_always: GUESS(low)
+// GetGeomData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in thirdparty/scaleform/DisplayObjectBase_d33ab0.h
+// GetGeometryd9e080, StoreGeometry, textFlags, unk120, a_geometry, a_always: GUESS(low)
 // GFxEditTextCharacter, Functiond9df60, PointF, RectF, left, top, right, bottom, GeometryRecord, newX, newY, result, point, info, flag, kTwipsPerPixel, kTwipsPerPixelF, position, returned, corner, viewRect, Functiond03ee0, Functiond03e90, varsSet, matrix, geometry, document, x, y, unk10, unk000, unk070, unk0E0: GUESS(low)
 #pragma once
 
@@ -99,7 +100,7 @@ public:
     GeometryRecord& GetGeometryd9e080(GeometryRecord& a_geometry, bool a_always);  // compared: 0xd9e080
 
     // The merged DisplayObjectBase_d33ab0.h has it as a member of its own class.
-    GeometryRecord& GetGeomData(GeometryRecord& a_geometry);  // callee at 0xd33ab0
+    GeometryRecord& GetGeomData(GeometryRecord& a_geometry) const;  // callee at 0xd33ab0
 
     // The merged GFxASCharacter_d375c0.h has it as GFxASCharacter::StoreGeometryd375c0.
     void StoreGeometry(const GeometryRecord& a_geometry);  // callee at 0xd375c0
