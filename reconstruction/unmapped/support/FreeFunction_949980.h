@@ -19,6 +19,7 @@ inline char* CutBefore949980(char* a_text, char a_character, const char* a_end)
 {
     char* place = strchr(a_text, a_character);
     if (place) {
+        // NOTE: original: never true, since ReplaceBracketTags949980 ends the text at a_end before it searches.
         if (place > a_end) {
             place = nullptr;
         } else {
