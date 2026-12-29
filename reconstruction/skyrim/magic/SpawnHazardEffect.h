@@ -1,5 +1,5 @@
 // Source exposure: mixed (fo4 sibling; f3 sibling resemblance; the pinned image listing; community declarations).
-// Adapted bodies: BSHandleRefObject::DecRefCount and BSPointerHandleSmartPointer follow the merged bscore/BSPointerHandleManagerInterface (0x18ff80) and skyrim/ai/BSPointerHandleManagerInterface.h; GetSmartPointer is declared with __declspec(noalias) because it only writes through its two parameters. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: none; the handle, smart-pointer and counted-reference declarations come from the included skyrim_shared/refs/BSPointerHandleLookup.h, labelled there. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Origin: independently decoded target, anonymous sibling hint, and public declarations.
@@ -11,9 +11,8 @@
 #pragma once
 #include <cstdint>
 #include <cstddef>
-#include <intrin.h>
 
-#include "../../gamebryo/nimain/NiPointer.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class ActiveEffect;
 struct Point3 { float x, y, z; };
@@ -38,51 +37,9 @@ public:
     unsigned castingSource;
 };
 
-// SpawnHazardEffect::Function666c00, spActorCause, hHazard, Hazard, Hazard::Function7edef0, Hazard_5c8c10, HazardManager, HazardPtr: GUESS(low)
-// Hazard::formFlags, BSHandleRefObject, BSPointerHandle, BSPointerHandleManager, BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandleSmartPointer is named as in skyrim/ai/BSPointerHandleManagerInterface.h.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {  // atomic reference count release
-            DeleteThis();
-        }
-    }
-
-    long refCount;        // 08
-    std::uint32_t unk0C;  // 0C
-};
-
-template <class T>
-struct BSPointerHandle {
-    std::uint32_t native_handle;  // 00
-};
-
-struct BSPointerHandleManager;
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    using value_type = T;
-
-    // The lookup only writes through its two parameters and does not modify global state.
-    __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& a_handle, NiPointer<T>& a_out);
-};
-
-// Holds the object a handle names for as long as it lives.
-template <class Manager>
-class BSPointerHandleSmartPointer : public NiPointer<typename Manager::value_type> {
-public:
-    explicit BSPointerHandleSmartPointer(BSPointerHandle<typename Manager::value_type>& a_handle)
-    {
-        Manager::GetSmartPointer(a_handle, *this);
-    }
-};
-
+// SpawnHazardEffect::Function666c00, spActorCause, hHazard, Hazard, Hazard::Function7edef0, Hazard_5c8c10, HazardManager, HazardPtr, unk08, unk1B, unk1C: GUESS(low)
+// TESForm, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the included skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 class TESForm {
 public:
     virtual ~TESForm();
@@ -104,7 +61,7 @@ public:
 class Hazard_5c8c10 : public Hazard {
 };
 
-using HazardManager = BSPointerHandleManagerInterface<Hazard_5c8c10, BSPointerHandleManager>;
+using HazardManager = BSPointerHandleManagerInterface<Hazard_5c8c10>;
 using HazardPtr = BSPointerHandleSmartPointer<HazardManager>;
 
 class SpawnHazardEffect : public ActiveEffect {

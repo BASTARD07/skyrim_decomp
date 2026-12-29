@@ -8,7 +8,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "BGSStoryManagerEventNode_535ce0.h"
 
-// Resolve the loaded event form id to its registered story event, then mark the form initialized.
+// Runs the base initialization, looks up the loaded event form id, registers the resolved event and sets the form flag.
 void BGSStoryManagerEventNode::InitItemImpl()
 {
     if (TestBit(formFlags, 3)) {

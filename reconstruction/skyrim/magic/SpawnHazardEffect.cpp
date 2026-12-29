@@ -18,7 +18,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 void SpawnHazardEffect::HandleQueuedStart() { if (!((unsigned char)(flags >> 18) & 1)) SpawnHazard(); }
 
-// While the effect is still running, requests the end of the live hazard it spawned.
+// While the effect is active, calls the hazard handler when the bound hazard exists and its form is not marked deleted.
 void SpawnHazardEffect::Function666c00()
 {
     if (duration > elapsedSeconds) {
