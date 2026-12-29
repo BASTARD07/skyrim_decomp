@@ -165,8 +165,8 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                     extra = static_cast<ExtraPackage*>(extraList.GetExtraDataUnsafe(ExtraPackage::kType));
                 }
                 if (extra) {
-                    const ObjectRefPtr target(extra->target);
-                    if (target.get() == a_ref) {
+                    const ObjectRefPtr object(extra->target);
+                    if (object.get() == a_ref) {
                         extra->target = ObjectRefHandle();
                     }
                 }
