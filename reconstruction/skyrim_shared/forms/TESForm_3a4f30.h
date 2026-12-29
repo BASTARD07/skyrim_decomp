@@ -15,7 +15,7 @@
 // EnchantmentItem, TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; the names of the type descriptors the casts use, read from the image RTTI
 // BGSSaveGameBuffer, BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveFormBuffer::unk18: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; SaveDataEndian takes more parameters than NG declares
-// BGSSaveFormBuffer::IsChanged, a_bit, BGSSaveFormBuffer::changeFlags, BGSSaveFormBuffer::unk1F, BGSSaveGameBuffer::SaveForm: GUESS(low); the change flags at 0x1B, whose bit 1 SaveGame tests; NG declares the region only as unk18
+// BGSSaveFormBuffer::IsChanged, a_bit, BGSSaveFormBuffer::changeFlags, BGSSaveFormBuffer::unk1F, BGSSaveGameBuffer::SaveForm, a_form, a_flag: GUESS(low); changeFlags says which parts of the form have changed; NG declares the region only as unk18
 // BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
