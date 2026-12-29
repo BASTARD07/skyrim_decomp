@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSBethesdaPlatform: EXE_RTTI; the table the constructor at 0x1251f60 stores is that of BSPlatform::BSBethesdaPlatform
-// BSBethesdaPlatform::Create, BSBethesdaPlatform::instance, BSBethesdaPlatform::unk08, a_unk0B, g_platformStorage3351210, Function12b42f0: GUESS(low)
+// BSBethesdaPlatform::Create, BSBethesdaPlatform::instance, BSBethesdaPlatform::unk08, a_unk0B, g_platformStorage3351210, Function12b42f0, BSBethesdaPlatform::Function1256c10, a_key: GUESS(low)
+// TextPairKey: from bscore/BSUserContent_584ba0.h, labelled there; only named here
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,8 @@
 
 namespace BSPlatform
 {
+    struct TextPairKey;
+
     class BSBethesdaPlatform
     {
     public:
@@ -18,6 +21,8 @@ namespace BSPlatform
         virtual ~BSBethesdaPlatform();              // 00
 
         static void Create(bool a_unk0B);
+
+        bool Function1256c10(TextPairKey a_key);  // callee at 0x1256c10
 
         static BSBethesdaPlatform* instance;  // global: 0x31e0138
 
