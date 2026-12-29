@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; skyrim/ai/combat/ActorMagicCaster.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; skyrim/ai/combat/ActorMagicCaster.h, skyrim/ai/combat/CombatController.h and skyrim/ai/combat/CombatPath.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Licence note: ActorMagicCaster.h brings in GPL-3.0 CommonLibSSE fork declarations through its own includes, which state that licence; nothing in this file is adapted from them.

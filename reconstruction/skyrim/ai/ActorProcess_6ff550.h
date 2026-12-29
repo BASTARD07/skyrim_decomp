@@ -6,6 +6,7 @@
 // ScopedCtx_147420: from leaves/ScopedCtx_147420.h, labelled there
 // array_reserve::BSTArrayAllocatorFunctor, array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // ActorProcess, ActorKnowledge: EXE_RTTI
+// owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, listeners, flags, detectionQueuedTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiRefObject::DeleteThis, NiPointer, HighProcessData, knowledgeArray, knowledgeLock, TESForm, formID, Actor, BSTTuple, first, second, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IncRefCount, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorProcess::CreateActorKnowledge, GetActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has the first in AIProcess
@@ -82,7 +83,14 @@ public:
 
     static void* operator new(std::size_t a_size);               // callee at 0x10b9f0
 
-    std::uint8_t unk10[0x38];  // 10
+    std::uint32_t owner;                        // 10, a handle
+    std::uint32_t target;                       // 14, a handle
+    std::uint32_t factionFightReaction;         // 18
+    float         shouldAttackTargetTimeStamp;  // 1C
+    void*         detectionState;               // 20, a counted pointer
+    void*         listeners[3];                 // 28, an array of counted pointers
+    std::uint32_t flags;                        // 40
+    float         detectionQueuedTimeStamp;     // 44
 };
 static_assert(sizeof(ActorKnowledge) == 0x48, "ActorKnowledge size");
 

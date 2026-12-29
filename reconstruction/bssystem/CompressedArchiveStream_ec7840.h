@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the executable; community declarations; bscore/AutoMemContext.h and bssystem/ArchiveStream_ec6be0.h, labelled there).
-// Code origin: original; written from the pinned image listing. The MIT line covers the community declarations of the included headers.
+// Source exposure: mixed (the pinned image listing; the run-time type information of the executable; community declarations; bscore/AutoMemContext.h, bssystem/ArchiveStream_ec6be0.h and bssystem/AsyncArchiveStream_eca6c0.h, labelled there).
+// Code origin: written from the pinned image listing; the assignment of the stream pointer is adapted from this project's reconstruction of 0xeca460 (unmapped/support/FreeFunction_eca460.cpp). The MIT line covers the community name DoClone.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: StreamPointer_ec6be0::operator= from this project's matched 0xeca460 (unmapped/support/FreeFunction_eca460.cpp)
+// Adapted bodies: StreamPointer_ec6be0::operator= in the header, from this project's reconstruction of 0xeca460 (unmapped/support/FreeFunction_eca460.cpp)
 // CompressedArchiveStream_ec7840: EXE_RTTI STANDIN; the class is BSResource::CompressedArchiveStream there
 // DoClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// ArchiveStream_ec6be0, StreamPointer_ec6be0: from bssystem/ArchiveStream_ec6be0.h, labelled there
+// ArchiveStream_ec6be0, StreamPointer_ec6be0, ptr: from bssystem/ArchiveStream_ec6be0.h, labelled there
+// BSResource::Stream, IncRef, DecRef, flags: from bssystem/AsyncArchiveStream_eca6c0.h, labelled there
 // GetFlags, SetFlagBits, kCopiedFlags, kStreamMemory, unk30, unk38, a_bits, a_stream, a_other, a_out, expected, previous: GUESS(low)
 #pragma once
 
@@ -17,7 +18,7 @@
 #include "ArchiveStream_ec6be0.h"
 
 // Lets go of the stream held so far and holds another one. The included header only declares this member. The body stands
-// here because a declaration alone would count as a call that can throw, and this one only counts and deletes.
+// here because the exception data of 0xec7840 has no entry for this call: the compiler had seen that it cannot throw.
 // noinline: own body at 0xeca460, compared in a unit of its own; the image calls it out of line
 __declspec(noinline) inline StreamPointer_ec6be0& StreamPointer_ec6be0::operator=(BSResource::Stream* a_stream)
 {
