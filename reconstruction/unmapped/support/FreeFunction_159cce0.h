@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community declarations, CrashLogger PDB names, sibling game-code names and bodies, 2013 map names and the public siblings named there).
+// Source exposure: mixed (the pinned image listing; through the included headers bscore/BSStringT_630bb0.h, bscore/BSTArray_3c39c0.h and bscore/MemoryManager.h, community declarations, CrashLogger PDB names, sibling game-code names and bodies, 2013 map names and the public siblings named there).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructor and the destructor of Text159cce0, after Texta6f1c0 of the merged unmapped/support/ContentStorea6cb10_a6f1c0.h; TextList159cce0::Add, after BSTArray::Add of the merged bscore/BSTArray_90d080.h
 // Text159cce0: GUESS(low) STANDIN; the merged BSStringT with a constructor, a copy constructor and a destructor
 // TextList159cce0: GUESS(low) STANDIN; the merged BSScrapArray with the append that takes a finished text, as TextList15bcd20 of skyrim/interface/CreationTexts15bcd20_15bcd20.h has it for the other storage
 // SplitText159cce0, FreeBlock159cce0, a_text, a_separators, a_parts, a_keepEmpty, a_other, a_item, a_block, index: GUESS(low)
-// BSStringT, DynamicMemoryManagementPol, Set, pString: from bscore/BSStringT_630bb0.h; BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, QAllocSize, QBuffer, Clear: from bscore/BSTArray_3c39c0.h; labelled there
+// BSStringT, DynamicMemoryManagementPol, Set, pString: from bscore/BSStringT_630bb0.h, labelled there
+// BSScrapArray, BSScrapArrayAllocator, BSTArrayAllocatorFunctor, AddUninitialized, QAllocSize, QBuffer, Clear: from bscore/BSTArray_3c39c0.h, labelled there
 // MemoryManager, Instance, Deallocate: from bscore/MemoryManager.h, labelled there
 #pragma once
 
