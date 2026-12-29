@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles BNETRequester::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 // BSStringT_5f8e60, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection: declared in the included BSUserContent.h, labelled there
 // BSPlatform::Vccs::BundlePreviewInfo: EXE_RTTI; the name comes from a std::function table
