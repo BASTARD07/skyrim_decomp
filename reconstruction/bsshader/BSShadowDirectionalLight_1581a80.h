@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_2_o2.cpp:802
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_6_o2.cpp:791
 // Adapted bodies: NiPoint3::NiPoint3, operator[], operator+, operator-, operator*, operator*=, Dot, Cross and Length follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:9 and src/RE/N/NiPoint3.cpp:6,27,32,42,52,89,102,110,128 (MIT).
-// Adapted bodies: NiPoint3::operator/, NiPoint3::UnitCross and BSTArray::operator[] over QBuffer follow the sibling files below (CC0-1.0).
+// Adapted bodies: NiPoint3::operator/, NiPoint3::UnitCross (name from CommonLibSSE-NG MIT, body adapted from sibling) and BSTArray::operator[] over QBuffer follow the sibling files below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:64
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/BSTArray.h:37
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysgravitymodifier.cpp:555 resembles NiPoint3::operator- (CC0-1.0, similarity only)
@@ -72,6 +72,10 @@
 // light, shadowMapCount, shadowMapDataList, ShadowMapData, projection, camera, shaderAccumulator, unitsPerTexel, shadowMapRect, cullingProcess, sunVector, lastSunVector, fullFrustumCamera, fullFrustumCullingProcessArray, sunUpdate, sunUpdateMode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // InterpolateSunDirection, BuildCascadeCameraCullingPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
 // startSplitDistances, endSplitDistances, SetCustomCullPlanes, MemoryContextScope, ScreenPoint: GUESS(medium); based on the calculations and the objects updated
+// MemoryManager, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// customCullPlanes, clipPlanes, activeShadowSceneNode, renderMode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// SetUpOnce, g_memoryManager, g_memoryManagerState, g_tlsMemoryContext, doCustomCullPlanes: GUESS(low)
+// bDisableShadowJumps, fSunShadowUpdateTime, fSunStaticTimeUpdateScale, fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort, g_realDeltaTime, g_sunDirectionCosThreshold: GUESS(medium); game INI settings and timing globals read by UpdateCamera and InterpolateSunDirection
 #ifndef BSSHADOWDIRECTIONALLIGHT_1581A80_H
 #define BSSHADOWDIRECTIONALLIGHT_1581A80_H
 

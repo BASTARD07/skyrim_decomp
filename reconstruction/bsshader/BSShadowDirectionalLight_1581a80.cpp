@@ -106,6 +106,8 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
     float maximum[3];
     ScrapHeap* fullHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
     Point2* fullPoints = fullHeap->AllocateArray<Point2>(8);
+    // NOTE: original initializes and tracks all three components of the running maximum
+    // across the full-frustum corners even though only the z-component farthest index is read.
     fullMaximum[0] = -FLT_MAX;
     fullMaximum[1] = -FLT_MAX;
     fullMaximum[2] = -FLT_MAX;
@@ -250,6 +252,8 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
                 farthest = j;
                 maximum[2] = projected[j].z;
             }
+            // NOTE: original repeats all six bounds updates with inclusive comparisons,
+            // overwriting ties with the current corner after the strict min/max pass above.
             if (minimum[0] >= x) {
                 minimum[0] = x;
             }
@@ -305,6 +309,8 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
                 shadowMapDataList[i].unitsPerTexel = Floor(resolution / extent);
                 scaleUp = true;
             }
+            // NOTE: original casts unitsPerTexel directly to integer even when the branch above
+            // set it to a reciprocal below 1.0f, which truncates to zero before the division below.
             const std::uint32_t whole = static_cast<std::uint32_t>(shadowMapDataList[i].unitsPerTexel);
             float cells;
             if (scaleUp) {
@@ -424,24 +430,25 @@ void BSShadowDirectionalLight::InterpolateSunDirection(NiPoint3* a_direction, st
 void BSShadowDirectionalLight::BuildCascadeCameraCullingPlanes(NiFrustumPlanes& planes, const NiPoint3* corners, const std::uint32_t* hull,
     std::uint32_t hullN, const NiPoint3& dir, const NiPoint3& pos, std::uint32_t farthest)
 {
-    float lengths[5];
+    constexpr std::uint32_t kMaxEdgePlanes = 5;
+    float lengths[kMaxEdgePlanes];
     planes.activePlanes = 0;
     std::uint32_t shortest = 0;
     std::uint32_t i = 0;
     for (; i < hullN; ++i) {
         std::uint32_t slot = i;
         const float length = (corners[hull[i]] - corners[hull[(i + 1) % hullN]]).Length();
-        if (i > 4 && length > lengths[shortest]) {
+        if (i > kMaxEdgePlanes - 1 && length > lengths[shortest]) {
             slot = shortest;
             lengths[shortest] = length;
             shortest = 0;
-            for (std::uint32_t j = 1; j < i && j < 5; ++j) {
+            for (std::uint32_t j = 1; j < i && j < kMaxEdgePlanes; ++j) {
                 if (lengths[j] < lengths[shortest]) {
                     shortest = j;
                 }
             }
         }
-        if (slot < 5) {
+        if (slot < kMaxEdgePlanes) {
             lengths[slot] = length;
             if (length < lengths[shortest]) {
                 shortest = slot;
@@ -450,7 +457,7 @@ void BSShadowDirectionalLight::BuildCascadeCameraCullingPlanes(NiFrustumPlanes& 
             planes.activePlanes |= 1 << slot;
         }
     }
-    const std::uint32_t last = i < 5 ? i : 5;
+    const std::uint32_t last = i < kMaxEdgePlanes ? i : kMaxEdgePlanes;
     planes.cullingPlanes[last] = NiPlane(-dir, corners[farthest] + pos);
     planes.activePlanes |= 1 << last;
 }
