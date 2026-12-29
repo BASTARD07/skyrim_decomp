@@ -116,8 +116,9 @@ static_assert(offsetof(hkpWorldCinfo, unk88) == 0x88, "hkpWorldCinfo::unk88 offs
 static_assert(offsetof(hkpWorldCinfo, unkF8) == 0xF8, "hkpWorldCinfo::unkF8 offset");
 static_assert(sizeof(hkpWorldCinfo) == 0x100, "hkpWorldCinfo size");
 
-struct bhkWorldCinfo : public hkpWorldCinfo, public bhkCinfo
+class bhkWorldCinfo : public hkpWorldCinfo, public bhkCinfo
 {
+public:
     // Builds a record in storage the caller already has.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }
 

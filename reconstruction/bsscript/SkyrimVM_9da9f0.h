@@ -13,6 +13,7 @@
 // UpdateList, RemoveRegistration, HandleRemoval, removal, removed: GUESS(low)
 // UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateList::entries, capacityState, count: GUESS(low); as in the array of the merged bsscript/SkyrimVM_9d6580.h
+// InventoryEventFilter, allocatorState, capacity, nextFree, endMarker: GUESS(low); as in InventoryFilters of the merged bsscript/SkyrimVM_9d5760.h
 // InventoryEventFilterMap, inventoryEventFilters, ScriptRegistrationRegistry, registrationRegistry, Remove: GUESS(low)
 #pragma once
 
@@ -214,11 +215,25 @@ private:
 };
 static_assert(sizeof(UpdateList) == 0x18, "UpdateList size");
 
+struct InventoryEventFilter;
+
+// The item filters of each registered handle, in a scatter table.
 class InventoryEventFilterMap
 {
 public:
     bool Remove(const VMHandle& handle);
+
+private:
+    std::uint64_t         allocatorState;  // 00
+    std::uint32_t         unknown08;       // 08
+    std::uint32_t         capacity;        // 0C
+    std::uint32_t         freeCount;       // 10
+    std::uint32_t         nextFree;        // 14
+    const void*           endMarker;       // 18
+    std::uint64_t         unknown20;       // 20
+    InventoryEventFilter* entries;         // 28
 };
+static_assert(sizeof(InventoryEventFilterMap) == 0x30, "InventoryEventFilterMap size");
 
 class ScriptRegistrationRegistry
 {

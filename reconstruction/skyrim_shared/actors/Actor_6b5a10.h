@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through skyrim/ai/combat/CombatController.h, community headers, CrashLogger PDB names, type information of the image and names of sibling decompilations).
+// Source exposure: mixed (the pinned image listing; through skyrim/ai/combat/CombatController.h, community headers, CrashLogger PDB names, type information of the image and sibling decompilation code).
 // Code origin: original, from the pinned image listing; the classes come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor_6b5a10: GUESS(low) STANDIN; Actor, whose merged declaration does not declare this override. The image has the function in slot 0x0D of the ActorState table of Actor, Character and PlayerCharacter

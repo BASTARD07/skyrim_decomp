@@ -2,6 +2,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations, sibling-build symbol names, permitted sibling game code, and CrashLogger PDB names through the included CellReferenceTable_2ceac0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table and its walk come from CellReferenceTable_2ceac0.h, and only the visitor is written here.
 // Cell_2cec80, PathingLocation_2cec80, LocationTester_2cec80, ActorLocationVisitor_2cec80, GetPathingLocation_2cec80, AsActor_2cec80, kActorType_2cec80: GUESS(low) STANDIN
+// Main compares the callee at 0x2be800 as TESObjectCELL::IsOnLockList2be800; the class is declared differently in that header, so a view is used here
 // BSContainer, CellReferenceTable, NiPointer, TESObjectREFR, FormType: declared and labelled in the included header
 #pragma once
 
@@ -59,7 +60,7 @@ inline TESObjectREFR* AsActor_2cec80(TESObjectREFR* a_ref)
     return a_ref->formType == kActorType_2cec80 ? a_ref : nullptr;
 }
 
-// Checks where each actor stands, and stops the walk at the first one that is in the way (a guess).
+// Checks where each actor stands that is not the ignored one and that the cell accepts; a failed check stops the walk.
 struct ActorLocationVisitor_2cec80
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> a_ref) const

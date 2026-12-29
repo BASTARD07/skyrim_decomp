@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, sibling sources and sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h.
+// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h. The localized half takes the same steps as the merged 0x20d920; nothing was adapted from it.
 // SPDX-License-Identifier: CC0-1.0
 // 0x20d760 Function20d760
 // CI hash: 0x20d760 ?Function20d760@@YAPEBDPEBIPEAUFile_20d760@@PEAUScrapBuffer_20d760@@I@Z

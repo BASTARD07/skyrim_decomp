@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB name for 0xce0980; the pinned image listing and its exception data).
+// Source exposure: mixed (CrashLogger PDB name for 0xce0980; sibling source f4_decomp, cited for a resemblance only; the pinned image listing and its exception data).
 // Code origin: the iterator and array helpers are adapted from the merged FreeFunction_125dbc0.h (CC0-1.0); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function125e0d0, Entry_125e0d0, FixedString_125e0d0, ArrayBase_125e0d0, EntryArray_125e0d0, Owner_125e0d0: GUESS(low) STANDIN
