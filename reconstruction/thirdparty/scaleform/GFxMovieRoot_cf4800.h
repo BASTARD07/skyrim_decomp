@@ -54,7 +54,7 @@ public:
     virtual GASEnvironment* GetEnvironment();  // 1C
 };
 
-// A running movie.
+// A running movie. Partial view without the virtual functions; CreateObject is one of them.
 class GFxMovieRoot
 {
 public:

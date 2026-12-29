@@ -25,6 +25,7 @@ void GFxMovieRoot::CreateObject(GFxValue* a_result, const char* a_className, con
     CollectedPtr<GASObject> object;
     if (a_className) {
         // The arguments go on the stack in reverse order.
+        // NOTE: original tests the count here as well as in the loop.
         if (a_argCount) {
             for (std::int32_t i = static_cast<std::int32_t>(a_argCount) - 1; i > -1; --i) {
                 GASValue value;

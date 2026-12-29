@@ -19,7 +19,7 @@
 // MovementControllerNPC::LoadGame, MovementControllerNPC::ForceCurrentMovementType, MovementControllerNPC::DoSetAnimationDriven, MovementControllerNPC::DoSetAnimationDrivenAllowPlannerRotation, MovementControllerNPC::DoSetAnimationDrivenAllowControlsRotation, MovementControllerNPC::DoSetMotionDrivenControls, MovementControllerNPC::DoSetMotionDrivenControlsWithTweener, MovementControllerNPC::DoSetStaticPathing, MovementControllerNPC::WarpToMessagesA, MovementControllerNPC::spIdleMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementControllerNPC::movementMessages: CRASHLOGGER_PDB(59818@2026.10.24)
 // kAnimationDriven, kMotionDrivenControls, MovementType::kUnk02, kAnimationDrivenAllowPlannerRotation, kAnimationDrivenAllowControlsRotation, kUnk06, kStaticPathing, kUnk0D: GUESS(low); named after the method that starts each kind
-// OptWarpArray, Array6bd610, Array6bd610::Clear, Array6bd610::size, MovementControllerNPC::Function7984d0, MovementControllerNPC::Function798710, MovementControllerNPC::Function798820, MovementControllerNPC::Function798850, a_buffer, a_free, Unk_0A to Unk_12, Unk_14: GUESS(low)
+// OptWarpArray, MovementMessageArray, MovementControllerNPC::SwitchHandler, Array6bd610, Array6bd610::Clear, Array6bd610::size, MovementControllerNPC::Function7984d0, MovementControllerNPC::Function798710, MovementControllerNPC::Function798820, MovementControllerNPC::Function798850, a_buffer, a_free, Unk_0A to Unk_12, Unk_14: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,6 +45,14 @@ extern const MovementControllerActiveSetDescription* g_smallSet3242340;
 
 // An engine array that is only handed on here.
 struct OptWarpArray
+{
+    void*         unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+};
+
+// The messages that wait for the controller; only handed on here.
+struct MovementMessageArray
 {
     void*         unk00;  // 00
     std::uint64_t unk08;  // 08
@@ -234,24 +242,29 @@ public:
         }
     }
 
-    // Hands control to the planner when its set can be activated; first switches the handler on or off by whether the
-    // agent is blocked, unless the state is already 0E.
+    // Switches the handler on or off by whether the agent is blocked, unless the state is 0E.
+    void SwitchHandler()
+    {
+        const bool blocked = GetAgent()->IsBlocked();
+        if (movementType != MovementType::kUnk0E) {
+            MovementHandler3350f88* const handler = static_cast<MovementHandler3350f88*>(FindRegistrant(g_handlerKey3350f88));
+            if (handler) {
+                handler->SetEnabled(blocked ? 0 : 1);
+            }
+        }
+    }
+
+    // Hands control to the planner when its set can be activated; first switches the handler.
     void DoSetPlannerDirectControl()
     {
         if (ActivateSet(*g_plannerDirectControlSet3242370)) {
-            const bool blocked = GetAgent()->IsBlocked();
-            if (movementType != MovementType::kUnk0E) {
-                MovementHandler3350f88* const handler = static_cast<MovementHandler3350f88*>(FindRegistrant(g_handlerKey3350f88));
-                if (handler) {
-                    handler->SetEnabled(blocked ? 0 : 1);
-                }
-            }
+            SwitchHandler();
             movementType = MovementType::kPlannerDirectControl;
         }
     }
 
     mutable BSSpinLock unk150;            // 150
-    OptWarpArray       movementMessages;  // 158
+    MovementMessageArray movementMessages;  // 158
     OptWarpArray       WarpToMessagesA;   // 170
     Array6bd610        unk188;            // 188
     mutable BSSpinLock unk1A0;            // 1A0

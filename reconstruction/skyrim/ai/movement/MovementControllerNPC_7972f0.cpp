@@ -127,12 +127,6 @@ void MovementControllerNPC::LoadGame(BGSLoadFormBuffer* a_buffer)
     }
     if (movementType == MovementType::kUnk02 || movementType == MovementType::kPlannerDirectControl ||
         (movementType >= MovementType::kStaticPathing && movementType <= MovementType::kUnk0D)) {
-        const bool blocked = GetAgent()->IsBlocked();
-        if (movementType != MovementType::kUnk0E) {
-            MovementHandler3350f88* const handler = static_cast<MovementHandler3350f88*>(FindRegistrant(g_handlerKey3350f88));
-            if (handler) {
-                handler->SetEnabled(blocked ? 0 : 1);
-            }
-        }
+        SwitchHandler();
     }
 }

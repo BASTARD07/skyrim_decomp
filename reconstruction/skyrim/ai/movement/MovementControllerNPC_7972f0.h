@@ -5,8 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_a_o2.cpp:1085 (MovementControllerNPC::ForceCurrentMovementType)
 // The adapted body of MovementControllerNPC::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // The adapted body of MovementControllerNPC::ForceCurrentMovementType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LoadArbiter, LoadArbiter::pController, LoadAgent, LoadAgent::pController, MovementMessagePlayIdle, a_type: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadArbiter, LoadArbiter::pController, LoadAgent, LoadAgent::pController, a_type: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathingStreamLoadGame, BSPathingStreamRead: EXE_RTTI STANDIN
+// MovementMessage, MovementMessagePlayIdle: EXE_RTTI STANDIN
+// MovementMessage::Read, MovementMessagePlayIdle::name, MovementMessagePlayIdle::unk18, MovementMessagePlayIdle::unkA0, BGSLoadFormBuffer::LoadScriptObject: GUESS(low); the members as in MovementMessagePlayIdle_121a590.h
 // BSPathingStreamRead::ReadUInt32, BSPathingStreamRead::ReadBool: GUESS(low)
 // OptWarpArrayLoader, OptWarpArrayLoader::Load, StoredObjectArrayLoader_79b0c0, Function7999d0, Function799760, MovementRegistrant3350a38, g_handlerKey3350a38: GUESS(low)
 // every member and virtual named unkNN, Unk_NN or SlotNN: GUESS(low)
@@ -14,11 +16,13 @@
 // PathingStreamLoadGame::GetDynamicDataVersionNumber, BGSLoadFormBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementControllerNPC and its bases, MovementRegistrant, OptWarpArray, BSSpinLock: from MovementControllerNPC_796550.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_9_f4.cpp:59 resembles MovementMessagePlayIdle::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_0_f4.cpp:524 resembles MovementMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../../unmapped/support/Obj1218830.h"
 #include "MovementControllerNPC_796550.h"
 
 // The buffer a form is loaded from. Partial view.
@@ -65,10 +69,10 @@ struct OptWarpArrayLoader
     static bool Load(BSPathingStreamRead& a_stream, OptWarpArray& a_array);  // callee at 0x79af60
 };
 
-// Reads an array of stored objects.
+// Reads an array of stored objects; the merged bscore/StoredObjectArrayLoader_79b0c0.h has it as a template over its own stream and array.
 struct StoredObjectArrayLoader_79b0c0
 {
-    static bool Load(BSPathingStreamRead& a_stream, OptWarpArray& a_array);  // callee at 0x79b0c0
+    static bool Load(BSPathingStreamRead& a_stream, MovementMessageArray& a_array);  // callee at 0x79b0c0
 };
 
 // What stands under the name g_handlerKey3350a38.
@@ -81,23 +85,32 @@ public:
 
 extern const BSFixedString g_handlerKey3350a38;  // data at 0x3350a38
 
-// The message that plays an idle. Partial view: the merged MovementMessagePlayIdle_121a590.h takes the constructor in,
-// while this function calls it.
-class MovementMessagePlayIdle : public BSIntrusiveRefCounted
+// A message to the movement of an actor. Partial view, as in the merged MovementMessagePlayIdle_121a590.h, on the counted base that this
+// header includes.
+class MovementMessage : public BSIntrusiveRefCounted
 {
 public:
-    MovementMessagePlayIdle();  // callee at 0x121a790
-
     // The engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    virtual ~MovementMessagePlayIdle();                // 00
+    virtual ~MovementMessage();                        // 00
     virtual void Slot01();                             // 01
     virtual void Slot02();                             // 02
     virtual void Read(BSPathingStreamRead& a_stream);  // 03
-
-    std::uint8_t unk10[0x98];  // 10
 };
+
+// The message that plays an idle. The merged header takes the constructor in, while this function calls it.
+class MovementMessagePlayIdle : public MovementMessage
+{
+public:
+    MovementMessagePlayIdle();            // callee at 0x121a790
+    ~MovementMessagePlayIdle() override;  // 00
+
+    BSFixedString name;   // 10
+    Obj1218830    unk18;  // 18
+    void*         unkA0;  // A0
+};
+static_assert(offsetof(MovementMessagePlayIdle, unk18) == 0x18, "MovementMessagePlayIdle::unk18 offset");
 static_assert(sizeof(MovementMessagePlayIdle) == 0xA8, "MovementMessagePlayIdle size");
 
 // Hands the controller to the reader of one of its lists.
