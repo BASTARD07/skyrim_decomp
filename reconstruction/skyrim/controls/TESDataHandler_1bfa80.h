@@ -32,9 +32,9 @@ inline void AddUnique(BSScrapArray<TESFile*>& a_files, TESFile* a_file)
 }
 
 // Appends a master unless the array has it. No file and a file of the other kind are left out.
-// NOTE: original asks whether there is a file at all, here and in AddPlugin, although the walks that use the two steps give them files only.
 inline void AddMaster(BSScrapArray<TESFile*>& a_files, TESFile* a_file)
 {
+    // NOTE: original: always a file here, since both walks that use this step stop at an empty entry or hold none.
     if (a_file && a_file->IsESM()) {
         AddUnique(a_files, a_file);
     }
@@ -43,6 +43,7 @@ inline void AddMaster(BSScrapArray<TESFile*>& a_files, TESFile* a_file)
 // Appends a file that is no master unless the array has it. No file and a master are left out.
 inline void AddPlugin(BSScrapArray<TESFile*>& a_files, TESFile* a_file)
 {
+    // NOTE: original: always a file here, since both walks that use this step stop at an empty entry or hold none.
     if (a_file && !a_file->IsESM()) {
         AddUnique(a_files, a_file);
     }
