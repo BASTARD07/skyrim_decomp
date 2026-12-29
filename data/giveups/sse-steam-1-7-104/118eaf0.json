@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Zero-size clear, general resize, explicit lock boundaries and a separate empty path."
+      ],
+      "still_differs": "Alignment differs where control paths join after reserve.",
+      "suspected_cause": "The branch arrangement around the empty path and reserve may affect alignment.",
+      "best_similarity": 86.6,
+      "similarity_basis": "181 of 209 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
