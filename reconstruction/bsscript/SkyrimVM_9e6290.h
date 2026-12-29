@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::persistentNamesLock, LoadPersistentScriptNames, RestorePersistentScript, ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment, unkNN: GUESS(low); NN is the offset
 #pragma once
@@ -34,12 +34,10 @@ public:
     explicit RetainedScriptName(const ScriptName& a_name);
     ~RetainedScriptName() { Release(); }
 
-// noexcept: non-throwing operation matching the target signature
 
-    // noexcept: non-throwing operation matching the target signature
+    // noexcept: the destructor calls it.
     void Release() noexcept;
 
-// noexcept: non-throwing operation matching the target signature
 
     RetainedScriptName& operator=(const RetainedScriptName& a_other);
 

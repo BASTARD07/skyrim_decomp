@@ -1,9 +1,12 @@
-// Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
-// Code origin: original reconstruction; declaration views and names as labelled.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9ea950 WaitQueue::WriteSave
 // CI hash: 0x9ea950 ?WriteSave@WaitQueue@@QEBA?AW4VisitResult@@AEAUWaitSave@@@Z
-// Adapted bodies: none
+// Labels: WaitQueue_9ea950.h.
+// result, end, it: GUESS(low)
 #include "WaitQueue_9ea950.h"
 
 // Passes each queued wait call to the save functor until it asks to stop; returns the last result.

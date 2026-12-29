@@ -1,9 +1,12 @@
-// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names; CommonLibSSE-NG declarations and lock release).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7bb0 StackCallbackArchive::SaveCallbacks
 // CI hash: 0x9e7bb0 ?SaveCallbacks@StackCallbackArchive@@QEAA_NAEAVBSStorage@@AEAVCallbackList@@@Z
-// Adapted bodies: none in this file; the header's CallbackList::Unlock is an adapted body (see the header).
+// Labels: StackCallbackArchive_9e7bb0.h.
+// counter, result, saver: GUESS(low)
 #include "StackCallbackArchive_9e7bb0.h"
 
 // Writes the number of queued callbacks, then saves each callback under the queue lock.

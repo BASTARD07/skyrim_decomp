@@ -1,9 +1,12 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names; CommonLibSSE-NG declarations; sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7540 SkyrimVM::LoadUpdate
 // CI hash: 0x9e7540 ?LoadUpdate@SkyrimVM@@QEAA_NPEAVSaveFileHandleReaderWriter@SkyrimScript@@PEAVBSStorage@@IIAEAVUpdateQueue@@@Z
-// Adapted bodies: none
+// Labels: SkyrimVM_9e7540.h.
+// offset, interval, policy, handle, single, ok, name, message, entry: GUESS(low)
 #include "SkyrimVM_9e7540.h"
 
 // Loads one saved update event (single-shot flag, time offset, interval and handle), clamps an offset beyond the

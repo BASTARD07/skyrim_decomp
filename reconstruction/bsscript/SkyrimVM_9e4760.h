@@ -4,9 +4,9 @@
 // Adapted bodies: none.
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSStorage, BSStorageDefs, WriteValue: from bscore/BSStorage.h, labelled there
-// SaveFileHandleReaderWriter: from bsscript/SaveFileHandleReaderWriter_9bab70.h, labelled there
-// BSScript, IHandleReaderWriter, WriteHandle: from bsscript/IHandleReaderWriter.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
+// BSScript, IHandleReaderWriter: from bsscript/IHandleReaderWriter.h, labelled there
 // SkyrimVM, SkyrimVM::logger, SkyrimVM::saveLoadInterface, SkyrimVM::impl, SkyrimVM::queuedWaitEventLock, SkyrimVM::queuedWaitCalls, SkyrimVM::queuedWaitMenuModeCalls, SkyrimVM::queuedWaitGameCalls, SkyrimVM::queuedLOSEventCheckLock, SkyrimVM::queuedLOSEventChecks, SkyrimVM::queuedOnUpdateEventLock, SkyrimVM::queuedOnUpdateEvents, SkyrimVM::queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // IVirtualMachine, UpdateDataEvent, SkyrimVM::registeredSleepEventsLock, SkyrimVM::registeredSleepEvents, SkyrimVM::renderSafeQueueLock, SkyrimVM::renderSafeQueueToReadFrom, SkyrimVM::renderSafeQueueToWriteTo, SkyrimVM::postRenderQueueLock, SkyrimVM::postRenderQueueToReadFrom, SkyrimVM::postRenderQueueToWriteTo, SkyrimVM::userLogMapLock, SkyrimVM::userLogMap, SkyrimVM::InventoryEventFilterMapLock, SkyrimVM::InventoryEventFilterMap, SkyrimVM::registeredStatsEventsLock, SkyrimVM::registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSetBase, BSTScatterTableBase, GetOccupied, ForEach, SetForEachShimFunctor, ForEachImpl, BeginImpl, EndImpl, QKey, QValue, QSize, QSizeImpl, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)

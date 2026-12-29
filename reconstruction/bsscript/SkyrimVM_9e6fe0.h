@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
 // SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, LoadWait, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unkNN: GUESS(low); NN is the offset
 #pragma once
@@ -16,7 +16,7 @@
 class ScriptVM
 {
 public:
-    // noexcept: non-throwing operation matching the target signature
+    // noexcept: the destructor of a call uses it.
     virtual void Destroy(std::uint32_t a_flags) noexcept;
     virtual void Slot01();
     virtual void Slot02();
