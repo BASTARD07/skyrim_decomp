@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSSystemFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ReadFile, GetLastError: OBSERVED; import names
-// DoRead, flags, unk04, handle: GUESS(medium); as in the merged bssystem/StreamBuffer_ed7360.h
+// DoRead: GUESS(medium); named after DoWrite in the merged bssystem/StreamBuffer_ed7360.h
+// flags, unk04, handle: GUESS(medium); as in that header
 // Functionec4de0, a_error, a_file, a_buffer, a_bytes, a_done, a_overlapped: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

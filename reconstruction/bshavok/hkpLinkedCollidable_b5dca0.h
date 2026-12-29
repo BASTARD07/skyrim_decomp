@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation; CrashLogger PDB layout hints).
 // Code origin: declarations follow the cited sibling, with the offsets of the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpLinkedCollidable.h:29, include/hkpCollidable.h:71, include/hkpCdBody.h:22 (CC0-1.0)
-// hkpLinkedCollidable, hkpCollidable, hkpCdBody, hkpTypedBroadPhaseHandle, BoundingVolumeData and their members with an m_ prefix: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// hkpLinkedCollidable, hkpCollidable, hkpCdBody, hkpTypedBroadPhaseHandle, BoundingVolumeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// m_shape, m_shapeKey, m_motion, m_parent, m_ownerOffset, m_forceCollideOntoPpu, m_shapeSizeOnSpu, m_broadPhaseHandle, m_boundingVolumeData, m_allowedPenetrationDepth, m_collisionEntries, m_id, m_type, m_objectQualityType, m_collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// m_min, m_expansionMin, m_expansionShift, m_max, m_expansionMax, m_numChildShapeAabbs, m_capacityChildShapeAabbs, m_childShapeAabbs, m_childShapeKeys: CRASHLOGGER_PDB(59818@2026.10.24)
 // Partial views: the classes hold what the constructor needs, with untyped pointers.
 // CollisionEntryArray, SetOwner, data, size, capacityAndFlags, unk1F, unk24, a_shape, a_motion, a_type, a_owner: GUESS(low)
 // Adapted bodies: the constructors of hkpCdBody and hkpTypedBroadPhaseHandle, from the sibling headers of the same names (CC0-1.0)

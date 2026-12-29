@@ -3,7 +3,7 @@
 // BSStream_19b3a0: STANDIN EXE_RTTI; a view of BSStream, whose class table the destructor stores
 // NiStream_19b3a0: STANDIN GUESS(low); the base class, whose destructor runs last
 // ScatterTable_19b3a0, table, unk628, unk10, entries, capacity, remaining, first, second, storage: GUESS(low); the form follows ScatterTable_fca440.h, with two differences
-// Differences from that table: a longer head, and one 64-bit member of unknown meaning (unk10) where that table keeps two 32-bit counts. Two separate counts were tried here and do not match
+// Differences from that table: a longer head, and one 64-bit member of unknown meaning (unk10) where that table keeps two 32-bit counts.
 // Entry_fca440, DestroyPair_fca440: from ScatterTable_fca440.h, labelled there
 // NiPointer, NiRefObject: from NiPointer.h, labelled there
 // SPDX-License-Identifier: CC0-1.0

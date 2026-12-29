@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // NiCloningProcess: GUESS(low) STANDIN; from bshavok/bhkAngularDashpotAction_10bc980.h, labelled there; only the scale is declared here
-// NiCloningProcess::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiCloningProcess::scale: GUESS(low)
 // bhkDashpotActionSettings, bhkCinfo, userData, bodyA, bodyB, unk18, unk20, unk30: GUESS(low); the layout is that of the record in the merged unit of Unk_2F of this class
 // ScalableVector, GetSettings, a_object, a_factor, unk00: GUESS(low)
 // bhkDashpotAction and its bases: from bshavok/bhkAngularDashpotAction_10bc980.h, labelled there
