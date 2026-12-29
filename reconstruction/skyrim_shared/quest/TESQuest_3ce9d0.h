@@ -12,15 +12,19 @@
 // delayTime: GUESS(low)
 // OldQuestData, PackedQuestData, QuestTextGlobal, QuestTextGlobal::global, SwapByteOrder, QUEST_DATA::Set, TESQuestStage::LoadStage, TESQuestStageItem::LoadScript, TESQuestStageItem::LoadLogEntry, TESQuestTarget::LoadTarget, TESQuestStageItem::unk14, TESQuestTarget::unk00: GUESS(low)
 // TESCondition::LoadConditions, BGSQuestObjective::LoadObjective, BGSQuestObjective::AddTarget, TESQuest::AddObjective, SetInitialized, ReadQuestData, ReadNumber, a_data, a_number, a_flags, a_priority, a_delay, a_type, a_global, a_target, a_objective, a_form, a_set, a_index, a_quest, a_aliasID: GUESS(low)
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
-// AddTail, BSSimpleList: from bscore/BSSimpleList_3df0e0.h, labelled there
-// ByteOrder: from bscore/ByteOrder.h, labelled there
-// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// BGSBaseAlias, BGSRefAlias: from skyrim_shared/forms/BGSRefAlias_39ef00.h, labelled there
-// GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
-// TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
-// LoadFullNameChunk, TESFullName: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h
+// AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24); from bscore/AutoScrapBuffer_117f070.h
+// QPtr: SYMBOLS(fo4-pdb); from bscore/AutoScrapBuffer_117f070.h
+// kScratchAlignment: GUESS(low); from bscore/AutoScrapBuffer_117f070.h
+// AddTail, BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission); from bscore/BSSimpleList_3df0e0.h
+// ByteOrder: GUESS(low) STANDIN; from bscore/ByteOrder.h
+// Allocate, MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from bscore/MemoryManager.h
+// Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h
+// BGSBaseAlias, BGSRefAlias: EXE_RTTI; from skyrim_shared/forms/BGSRefAlias_39ef00.h
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, ReadData, SeekNextSubrecord, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFile_262b20.h
+// IsBigEndian, kEditorIDReadLimit, kFormTextContext: GUESS(low); from skyrim_shared/forms/TESFile_262b20.h
+// TESForm: STANDIN EXE_RTTI; from skyrim_shared/forms/TESForm_262b20.h
+// LoadFullNameChunk, TESFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESFullName_3c8410.h
 // a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, number, objective, old, packed, seenNext, stage, target, unused, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
 #pragma once
 
