@@ -6,7 +6,7 @@
 // NiAVObject::CollectAllHavokObjects, hkpWorld::removeEntity: CRASHLOGGER_PDB(59818@2026.10.24)
 // RigidBodyArray, StackRigidBodyArray, WriteLock, Kind, kWrite, kReleased, LockForWrite, UnlockForWrite, FreeElements, GetRagdoll, getRagdoll, getWorld, IndexOf, ragdollDriver, userData: GUESS(low) STANDIN
 // data, size, capacityAndFlags, localMemory, localCapacity, kDontDeallocFlag, kCapacityMask, kNumLocalBodies, GetCapacity, GetBlockSize, kNotFound, world, kind, unk members: GUESS(low)
-// bodies, ragdoll, body, lock, i, count, a_world, a_body, a_bodies, a_capacity, a_numBytes, a_allocator, a_elements, a_count, allocator, FreeBlock: GUESS(low)
+// bodies, ragdoll, body, lock, i, count, a_world, a_body, a_bodies, a_capacity, a_allocator, a_elements, a_count, allocator, FreeBlock: GUESS(low)
 // hkBool, hkLifoAllocator, hkMemoryAllocator, hkContainerHeapAllocator, hkReferencedObject: from the included headers, labelled there
 #pragma once
 

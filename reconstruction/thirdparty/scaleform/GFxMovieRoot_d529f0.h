@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot_d529f0, GFxValue_d529f0, StringNode_d529f0, StringManager_d529f0, StringHandle_d529f0, ScriptValue_d529f0, StringContext_d529f0, Env_d529f0, MovieClip_d529f0, Logger_d529f0, LogObj_d529f0, LogPtr_d529f0, MovieViewBase_d529f0, LogState_d529f0, g_nullPathMsg_d529f0: GUESS(low)
+// SetVariableArraySize: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryHeap_d529f0, Alloc, a_size, a_align, heap, unk40, ArrayObject_d52f60, SetAsObject, ToObject, IsObject, kObject, a_object, a_env, a_result, a_arg4, a_arg5, a_flags, a_count, GetVariable: GUESS(low)
 #pragma once
 
@@ -55,9 +56,9 @@ struct StringHandle_d529f0
     StringNode_d529f0* node;  // 00
 };
 
-// Tagged 32-byte script value with out-of-line destructor (0xd0be30).
 struct Env_d529f0;
 
+// Tagged 32-byte script value with out-of-line destructor (0xd0be30).
 struct ScriptValue_d529f0
 {
     // Initializes an undefined script value.
@@ -70,7 +71,7 @@ struct ScriptValue_d529f0
     ~ScriptValue_d529f0();
 
     void SetAsObject(ArrayObject_d52f60* a_object);                  // callee at 0xd0d6d0
-    ArrayObject_d52f60* ToObject(const Env_d529f0* a_env) const;     // callee at 0xd0e3b0
+    ArrayObject_d52f60* ToObject(const Env_d529f0* a_env) const;     // callee at 0xd0e3b0; any script object, whose type the caller tests
     bool IsObject() const { return type == kObject; }
 
     static constexpr std::uint8_t kObject = 6;

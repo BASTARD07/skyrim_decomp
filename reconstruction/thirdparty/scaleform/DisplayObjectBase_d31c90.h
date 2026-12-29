@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DisplayObjectBase, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CharacterHandle_d31c90, StringNode_d31c90, StringRef_d31c90, MemoryHeap_d31c90, MovieRoot_d31c90, ObjectInterface_d31c90, CharacterDef_d31c90, CharacterName_d31c90, HandlePtr_d31c90: GUESS(low) STANDIN
-// g_globalHeap3275ae0, Alloc, Free, ReleaseNode, CreateInstanceName, GetMovieRoot, GetObjectType, GetCharacterDef, IsNamedByDefinition, kObjectSprite, kMovieClip: GUESS(low)
-// refCount, character, name, namePath, originalName, heap, nameInfo, parent, script, handle, namedByDefinition, node, created, movie, previous, flag: GUESS(low)
-// a_size, a_align, a_ptr, a_heap, a_name, a_parent, a_character, a_handle, unk members, Slot00 to Slot1A: GUESS(low)
+// CharacterHandle_d31c90, StringNode_d31c90, StringRef_d31c90, MemoryHeap_d31c90, MovieRoot_d31c90, ObjectInterface_d31c90, CharacterDef_d31c90, CharacterName_d31c90: GUESS(low) STANDIN
+// g_globalHeap3275ae0, Alloc, Free, ReleaseNode, CreateInstanceName, GetMovieRoot, GetObjectType, GetCharacterDef, IsNamedByDefinition, kMovieClip: GUESS(low)
+// refCount, character, name, namePath, originalName, heap, nameInfo, parent, script, handle, namedByDefinition, node, created, movie, previous: GUESS(low)
+// a_size, a_align, a_ptr, a_heap, a_name, a_parent, a_character, unk members, Slot00 to Slot1A: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -139,11 +139,7 @@ public:
     virtual void Slot1A();
     virtual CharacterDef_d31c90* GetCharacterDef();  // 1B
 
-    bool IsNamedByDefinition() const
-    {
-        const bool flag = namedByDefinition;
-        return flag;
-    }
+    bool IsNamedByDefinition() const { return namedByDefinition; }
 
     std::uint8_t            unk08[0x28];            // 08
     CharacterHandle_d31c90* parent;                 // 30

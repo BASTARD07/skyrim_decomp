@@ -15,7 +15,7 @@ inline void QueueUpdate(JobList* a_list, NiAVObject* a_object)
 {
     if (a_object) {
         BSFadeNode* const fade = a_object->AsFadeNode();
-        if (fade && !fade->IsAppCulled() && g_fadeEnabled20d663c && fade->currentFade <= 0.0f && !(fade->fadeFlags & kKeepUpdating)) {
+        if (fade && !fade->IgnoresFade() && g_fadeEnabled20d663c && fade->currentFade <= 0.0f && !(fade->fadeFlags & kKeepUpdating)) {
             return;
         }
         a_object->IncRefCount();

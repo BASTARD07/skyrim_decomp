@@ -2,14 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatThreat: EXE_RTTI STANDIN; partial view
-// CombatThreatMap, GetAverageThreatLevel, RegisterThreatsInView, GetHeading, CalculateAnticipatedLocation: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has GetAverageThreatLevel and RegisterThreatsInView as members of CombatMagicCasterWard, but the only caller passes the threat map of the combat manager as the object
-// CombatUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/CombatUtilities_869020.h
+// CombatThreatMap, GetAverageThreatLevel, RegisterThreatsInView, GetHeading: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has GetAverageThreatLevel and RegisterThreatsInView as members of CombatMagicCasterWard, but the only caller passes the threat map of the combat manager as the object
+// CombatUtilities, CalculateAnticipatedLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/CombatUtilities_869020.h
 // CombatMathUtilities, Shape, LineSegment, Capsule, Start, Vector, fSquaredLength, Segment, fRadius, mShape, Translation: SYMBOLS(fo4-pdb); through the merged skyrim/ai/SweptShape_56b580.h
 // SweptShape: SYMBOLS(tesv-2013-map)
 // ActorValue::kHealth (ActorValueOwner::kHealth here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, ActorValueOwner, GetActorValue, NiPoint3, x, y, z, NiPointer, NiRefObject, DeleteThis, ActorHandle, GetPosition: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiType, g_type32049a4, g_type32049b4, g_zeroPoint331c458, GetSweptShape566ce0, CreateHandle687400, ThreatTable, ThreatsInView, ThreatList, threatLevel, refCount: GUESS(low)
-// actor, handle, shape, time, threats, heading, position, location, movement, total, value, i, object, a_actor, a_time, a_threats, a_shape, a_position, a_location, a_movement, a_view, a_rhs, a_x, a_y, a_z, a_value, allocator, data, capacity, size, freeCount, table, unk members, Slot00, last: GUESS(low)
+// actor, handle, shape, time, threats, heading, position, location, movement, total, value, i, object, a_actor, a_time, a_threats, a_shape, a_location, a_movement, a_view, a_rhs, a_x, a_y, a_z, a_value, allocator, data, capacity, size, freeCount, table, unk members, Slot00, last: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; nothing was adapted from it; CC0-1.0)

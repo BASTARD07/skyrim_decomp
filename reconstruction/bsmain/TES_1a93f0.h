@@ -4,7 +4,7 @@
 // TES, JobList: CRASHLOGGER_PDB(59818@2026.10.24)
 // JobList::~JobList, kStartupMemoryContext, kJobListFlags, kJobListSize, g_jobList219e7d8, g_jobList219e7e0, g_idleManagerStorage21a2780: GUESS(low); the job list globals as in the merged bsmain/TES_1a9660.h
 // JobList::JobList, a_name, a_flags, a_requested, a_jobCount, a_extra, a_level, a_unk, a_owner, a_preferWorkers, a_size, unk00: GUESS(low); after the merged bssystem/JobList_e8640.h
-// TESIdleManager::TESIdleManager: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESIdleManager: CRASHLOGGER_PDB(59818@2026.10.24); guess: that the callee is its constructor
 // TES::InitSDM, BSFaceGenAnimationData, BSFaceGenAnimationData::InitSDM, BSFaceGenModelExtraData, BSFaceGenModelExtraData::InitSDM, BSFaceGenBaseMorphExtraData, BSFaceGenBaseMorphExtraData::InitSDM, BSSplatterExtraData, BSSplatterExtraData::InitSDM: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the sibling function calls the same four in this order
 // BGSAddonNodeSoundHandleExtra, BGSAddonNodeSoundHandleExtra::InitSDM: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); assigned by its place in the order of the calls only
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:652 TES_InitSDM (names and the order of the first calls; the rest of the body has no counterpart there; CC0-1.0)

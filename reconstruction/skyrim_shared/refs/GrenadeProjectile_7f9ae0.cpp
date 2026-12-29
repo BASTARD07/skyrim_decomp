@@ -12,7 +12,7 @@ constexpr std::uint32_t kMemContext = 0x6D;
 constexpr std::uint8_t  kActorForm = 0x3E;
 
 // The handle of a_object; an object that nothing counts yet has the invalid one.
-RefHandle<TESObjectREFR> GetHandle(TESObjectREFR* a_object)
+inline RefHandle<TESObjectREFR> GetHandle(TESObjectREFR* a_object)
 {
     if (a_object && (a_object->refCount & kRefCountMask) == 0) {
         return RefHandle<TESObjectREFR>(g_invalidHandle219e55c);

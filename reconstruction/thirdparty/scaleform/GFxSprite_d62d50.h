@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // GFxSprite_d62d50, HasEventHandler, HasClipEventHandler, GetEnvironment, Slot00, object0A8, environment, movieClip318: GUESS(low) STANDIN
 // StringNode_d62d50, refCount, size, Release, ReleaseNode, StringRef_d62d50, node, StringContext_d62d50, Environment_d62d50, GetContext, stringContext: GUESS(low) STANDIN
 // GlobalContext_d62d50, StringManager_d62d50, strings, CreateConstString, a_text, a_length, a_hashFlags, context, unk08, kUndefined, kUnset, IsUndefined, ToBool, a_env: GUESS(low) STANDIN
-// displayList, displayListSize, tabChildren, unk138, unk320, FillTabableArray, a_params, FillTabableParams_d5f1e0, InteractiveObject_d5f1e0: GUESS(low) STANDIN
+// displayList, displayListSize, tabChildren, unk138, unk320, a_params, FillTabableParams_d5f1e0, InteractiveObject_d5f1e0: GUESS(low) STANDIN
+// FillTabableArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // EventId_d62d50, GetFunctionName, Value_d62d50, type, ObjectInterface_d62d50, GetMember, Object_d62d50, iface: GUESS(low) STANDIN
 #pragma once
 

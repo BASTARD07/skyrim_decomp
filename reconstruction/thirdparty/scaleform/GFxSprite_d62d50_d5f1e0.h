@@ -6,8 +6,8 @@
 // FillTabableArray, FillTabableParams, Array, TabIndexed, InclFocusEnabled, IsTabable, IsFocusEnabled, IsTabIndexed, IsInteractiveObject, GetVisible, MakeEmpty, PushBack, count, index, child, obj: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names from the sibling body
 // RefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the reference count base class
 // GFxSprite_d62d50: STANDIN GUESS(low); the class is declared in the included header
-// InteractiveObject_d5f1e0, FillTabableParams_d5f1e0, TabableArray_d5f1e0, ObjectRef_d5f1e0, TabChildren_d5f1e0, kNotSet, kEnabled, kDisabled, TabChildren, g_tabChildrenName, Resize, AddRef, Increment, a_count, Release, tabIndex, interactive, pointer, data, size, capacity, heap: GUESS(low)
-// a_heap, a_size, a_object, a_params, value, flag, entries, object, context, found, unk members, Slot00 to Slot56: GUESS(low)
+// InteractiveObject_d5f1e0, FillTabableParams_d5f1e0, TabableArray_d5f1e0, ObjectRef_d5f1e0, TabChildren_d5f1e0, kNotSet, kEnabled, kDisabled, TabChildren, g_tabChildrenName, Resize, AddRef, Release, tabIndex, interactive, pointer, data, size, capacity, heap: GUESS(low)
+// a_heap, a_size, a_object, a_params, value, entries, object, context, found, unk members, Slot00 to Slot38: GUESS(low)
 #pragma once
 
 #include "GFxSprite_d62d50.h"
@@ -84,17 +84,10 @@ struct InteractiveObject_d5f1e0
     virtual void Slot38();
     virtual void FillTabableArray(FillTabableParams_d5f1e0* a_params);  // 39
 
-    // Inferred: the count is raised in two steps, a read and a write, as for a count that a helper is given.
-    // volatile: the member that is passed here is volatile in CommonLibSSE-NG (b93280e, MIT).
-    static void Increment(volatile std::int32_t& a_count) { a_count = a_count + 1; }
-    void        AddRef() { Increment(RefCount); }
+    void AddRef() { ++RefCount; }
     void Release();  // callee at 0xcf3270
 
-    bool IsInteractiveObject() const
-    {
-        const bool flag = interactive;
-        return flag;
-    }
+    bool IsInteractiveObject() const { return interactive; }
     bool IsTabIndexed() const { return tabIndex > 0; }
 
     // volatile: CommonLibSSE-NG (b93280e, MIT) declares the count of the reference count base class volatile.
@@ -111,11 +104,12 @@ static_assert(offsetof(InteractiveObject_d5f1e0, tabIndex) == 0xEC, "Interactive
 // Holds an object for as long as it is looked at.
 struct ObjectRef_d5f1e0
 {
-    explicit ObjectRef_d5f1e0(InteractiveObject_d5f1e0* a_object) : pointer(a_object)
+    explicit ObjectRef_d5f1e0(InteractiveObject_d5f1e0* a_object)
     {
-        if (pointer) {
-            pointer->AddRef();
+        if (a_object) {
+            a_object->AddRef();
         }
+        pointer = a_object;
     }
     ~ObjectRef_d5f1e0()
     {

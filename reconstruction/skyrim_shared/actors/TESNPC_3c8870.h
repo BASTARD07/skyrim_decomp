@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; run-time type information and sibling decompilation code through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the array methods come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESNPC, TESNPC::race, TESNPC::tintLayers, Layer, tintColor, tintIndex, preset, interpolationValue, TESRace, faceRelatedData, FaceRelatedData, tintMasks, TintAsset, TintLayer, index, skinTone, file, presetDefault, BGSColorForm, color, TESTexture, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESNPC, TESNPC::race, TESNPC::tintLayers, Layer, tintColor, tintIndex, preset, interpolationValue, TESRace, faceRelatedData, FaceRelatedData, tintMasks, TintAsset, index, skinTone, file, presetDefault, BGSColorForm, color, TESTexture, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TintMask, TintMask::texture, TintMask::color, TintMask::alpha, TintMask::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsFemale: CRASHLOGGER_PDB(59818@2026.10.24)
+// IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged TESNPC.h
 // Function3c8870, HasTintAsset, GetTintAsset, FindLayer, GetDefaultColor, GetDefaultAlpha, kNoColor, kPercent, a_masks, a_index, a_asset, a_size, asset, mask, layer, layers, found, owner, face, i, unk members: GUESS(low)
 // BSTArray, MemoryManager: from the included headers, labelled there
 #pragma once
@@ -85,9 +85,9 @@ public:
     struct Layer
     {
         std::uint32_t tintColor;           // 00
-        std::int16_t  tintIndex;           // 04
+        std::uint16_t tintIndex;           // 04
         std::uint16_t preset;              // 06
-        std::int8_t   interpolationValue;  // 08; per cent
+        std::int8_t   interpolationValue;  // 08; per cent; the community header has a wider number here
     };
 
     void Function3c8870(BSTArray<TintMask*>& a_masks);  // compared: 0x3c8870
@@ -118,7 +118,9 @@ public:
         const BSTArray<Layer*>* layers = tintLayers;
         if (layers) {
             for (std::uint32_t i = 0; !found && i < layers->size(); ++i) {
-                found = (*layers)[i]->tintIndex == static_cast<std::int16_t>(a_asset->index) ? (*layers)[i] : found;
+                if ((*layers)[i]->tintIndex == a_asset->index) {
+                    found = (*layers)[i];
+                }
             }
         }
         return found;

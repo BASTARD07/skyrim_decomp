@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14207d3d0.cpp:26 resembles operator new (found by the origin check; nothing was adapted from it; CC0-1.0)
 // GFxMovieRoot::SetVariableArraySize: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieRoot_d529f0: STANDIN GUESS(low); the class is declared in the included header
-// ArrayObject_d52f60, ObjectInterface_d52f60, ArrayPtr_d52f60, GetObjectType, kArrayObject, Resize, AddRef, Release, ReleaseInternal, Reset, SetCounted, Assign: GUESS(low)
+// ArrayObject_d52f60, ObjectInterface_d52f60, ArrayPtr_d52f60, GetObjectType, kArrayObject, Resize, AddRef, Release, ReleaseInternal, SetCounted, Assign: GUESS(low)
 // refCount, script, size, object, unk00, unk14, unk28, unk80, a_env, a_count, a_object, a_heap, kKeptByAddRef, kCountMask: GUESS(low)
 // a_path, a_setType, env, path, current, found, array, value, ok: GUESS(low)
 #pragma once
