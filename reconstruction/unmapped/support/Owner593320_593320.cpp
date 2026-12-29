@@ -5,11 +5,11 @@
 // 0x593320 Owner593320::Function593320
 // 0x594070 Owner593320::Function594070
 // CI hash: 0x591e90 ?Function591e90@Owner591e90@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
-// CI hash: 0x593320 ?Function593320@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
-// CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
+// CI hash: 0x593320 ?Function593320@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
+// CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // accepted, items, content, kept, i, kEvent29: GUESS(low)
 // Owner591e90::Function591e90, a_response, handled: GUESS(low); placeholder names
-// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, Function5829a0, Function5860a0, Function593c60, Function594480, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
+// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, ResponseAs, Function5829a0, Function5860a0, Function593c60, Function594480, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
 // CrashLogger's size for 0x591e90 counts the code only. The compared size also has the jump tables behind the code: one of the function itself
 // and those of the handlers it contains.
 // TextOrEmpty593320, a_text: GUESS(low)
@@ -40,17 +40,17 @@ bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Handle586f30(a_response);
         break;
     case 2:
-        handled = Function593320(a_response);
+        handled = Function593320(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
         break;
     case 3:
         handled = Function594480(0x28, a_response, true);
         break;
     case 4:
-        handled = Function594070(a_response);
+        handled = Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
         break;
     case 5:
         handled = Handle594300(a_response);
-        handled |= Function594070(a_response);
+        handled |= Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
         break;
     case 17:
         handled = Handle5934c0(a_response);
@@ -65,7 +65,7 @@ bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Function594480(0x27, a_response, true);
         break;
     case 8:
-        handled = Function593a00(a_response);
+        handled = Function593a00(ResponseAs<BNETRequester::ModRequestResponse>(a_response));
         break;
     case 9:
         handled = Function594480(0x2C, a_response, true);
@@ -115,11 +115,11 @@ bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
 }
 
 // Reports the listed content as event 0x25 when the request went well. Returns whether the result is an accepted one.
-bool Owner593320::Function593320(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+bool Owner593320::Function593320(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response)
 {
     const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
     if (a_response->result == kResultOk593320) {
-        const ContentArray593320& items = static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items;
+        const ContentArray593320& items = a_response->items;
         if (items.Empty()) {
             // NOTE: original reports an empty list with the same call as any other and returns at once; one call for both does not match
             Function587640(kEvent25, items, a_response->details.unk04, false);
@@ -132,11 +132,11 @@ bool Owner593320::Function593320(std::shared_ptr<BNETRequester::RequestResponse>
 
 // Reports, as event 0x29, the listed content whose text unk38 equals one fixed text of the game, when the request
 // went well. Returns whether the result is an accepted one.
-bool Owner593320::Function594070(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+bool Owner593320::Function594070(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response)
 {
     const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
     if (a_response->result == kResultOk593320) {
-        ContentArray593320& items = static_cast<BNETRequester::ModListRequestResponse&>(*a_response).items;
+        ContentArray593320& items = a_response->items;
         ContentArray593320  kept;
         for (std::uint32_t i = 0; i < items.size; ++i) {
             const BSPlatform::BSUserContent& content = items[i];

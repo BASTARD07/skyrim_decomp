@@ -1,13 +1,13 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Owner593320_593320.h and unmapped/support/FreeFunction_5fa930.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling game code).
 // Code origin: written from the pinned image listing; the steps of five handlers follow the merged units named below (same contributor, same licence line).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner591e90: STANDIN GUESS(low); the merged Owner593320 of Owner593320_593320.h with the function that hands the responses out. A class of its own, because the merged declarations of three handlers (0x5934c0, 0x593820, 0x593a00) take a response by a pointer type of its own, and the compared function hands them the pointer it was given.
+// Owner591e90: STANDIN GUESS(low); the merged Owner593320 of Owner593320_593320.h with the function that hands the responses out. A class of its own, so that the merged declarations stay as they are.
 // Function591e90, Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, accepted, a_response, a_event, a_flag, a_items, a_number, a_content: GUESS(low); placeholder names
 // Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600: the steps of the functions at these addresses, compared in Owner593320_5934c0.cpp, Owner593320_593820.cpp and Owner5936a0_5936a0.cpp
-// Function593a00, Function593c60, Function594480, Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
+// Function593c60, Function594480, Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
 // Function586f30, Function5a8470, Function596cf0: GUESS(low); placeholder names
-// kEvent26, kEvent2A: GUESS(low)
-// Owner593320, Function593320, Function594070, ContentArray593320, Clear, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
+// kEvent26, kEvent2A, ResponseAs, Response: GUESS(low)
+// Owner593320, ContentArray593320, Clear, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
 // CollectionListRequestResponse, CopiedList_5fa200, values: from unmapped/support/FreeFunction_5fa930.h, labelled there
 // BNETRequester, RequestResponse, BSPlatform, result, details: from the headers those two include, labelled there
 #pragma once
@@ -33,13 +33,21 @@ bool Function5829a0(std::shared_ptr<BNETRequester::RequestResponse> a_response);
 constexpr std::uint32_t kEvent26 = 0x26;
 constexpr std::uint32_t kEvent2A = 0x2A;
 
+// The same response, seen as the kind that answers its request. Three merged handlers name that kind in their parameters;
+// the function that hands the responses out only has the common base.
+// NOTE: original copies the very pointer it was given for each handler, so the handle is looked at, not converted.
+template <class Response>
+inline const std::shared_ptr<Response>& ResponseAs(const std::shared_ptr<BNETRequester::RequestResponse>& a_response)
+{
+    return reinterpret_cast<const std::shared_ptr<Response>&>(a_response);
+}
+
 // Hands the responses to requests for user content to their handlers.
 class Owner591e90 : public Owner593320
 {
 public:
     bool Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // compared: 0x591e90
 
-    bool Function593a00(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x593a00
     bool Function593c60(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x593c60
     bool Function594480(std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response, bool a_flag);  // callee at 0x594480
 
