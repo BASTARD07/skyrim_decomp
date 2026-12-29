@@ -12,7 +12,7 @@
 // hkbContext, hkbCharacter, hkbBehaviorGraph, character, behaviorGraph, activeNodes, activeNodeTemplateToIndexMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BSiStateTaggingGenerator_bb5830.h has them on the node classes of hkbNode.h, which cannot stand beside those used here
 // GetNodeClone: GUESS(low); as in hkbEventQueue.h
 // Functionacdfe0: GUESS(low); CrashLogger has only a placeholder name of hkbBehaviorGraph for it
-// GetWithDefault: GUESS(low); as in hkbDetectCloseToGroundModifier_b07940.h
+// GetWithDefault: GUESS(low); as in hkPointerMap_acaf10.h
 // SyncPoint_b04bb0, NodeIndexMap_b04bb0, ChildInternalState: STANDIN GUESS(low)
 // Reset, Resolve, GetNodeInfo, kCloneStateClone, kModePlay, id, time, elements, numElements, hashMod, syncInfo, sharedIndex, isShared, index, nodes, graph, unk00, unk48, unk50, unk6C, unk8A, a_context, a_nodeInfo, a_info, a_node, a_default, a_generator, a_localTime, a_playbackSpeed: GUESS(low)
 #pragma once

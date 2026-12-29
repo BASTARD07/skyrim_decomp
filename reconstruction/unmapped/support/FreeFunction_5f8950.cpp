@@ -37,6 +37,7 @@ inline void CopyDetails(BNETRequester::Details& a_target, const BNETRequester::D
 }  // namespace
 
 // Replaces the text. The block grows when the new text does not fit, and the old block is released afterwards.
+// NOTE: the merged header has this as the callee at 0x10d710; here the image has the body in place.
 inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)
 {
     std::uint32_t       count = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0u;

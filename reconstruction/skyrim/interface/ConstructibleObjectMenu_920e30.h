@@ -11,7 +11,7 @@
 // IMessageBoxCallback, MessageBoxData: EXE_RTTI STANDIN; declared again because the merged MessageBoxData_575b30.h and unmapped/support/MessageBoxData_5821b0.h cannot be filled: they declare no way to set the text, to add a button or to assign the callback
 // IMessageBoxCallback::unk0C, BSString, bodyText, buttonText, callback, MessageBoxData::unk08, MessageBoxData::unk48, MessageBoxData::unk4C, FxDelegateArgs, GFxValue, _objectInterface, _type, _value, GetNumber, _responseID, _handler, _movieView, _args, _numArgs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetNumber without the type check of that library; GFxValue, FxDelegateArgs and BSString are declared again as partial views with only the parts this function uses
 // IMessageBoxCallback::IMessageBoxCallback, CreationConfirmCallback::CreationConfirmCallback, a_menu, a_object, a_size, a_length, a_text, GetEntries, MessageBoxData::type, MessageBoxData::cancelId, ConstructibleObjectMenu::unk010, ItemEntry::unk0C, BSString::Set, BSString::_data, BSString::_size, BSString::_capacity, BSString::unk0C: GUESS(low)
-// MessageBoxCallbackPtr920e30, MessageBoxCallbackPtr920e30::operator=: GUESS(low) STANDIN; the merged BSTSmartPointer declares this assignment without saying that it cannot throw
+// ConstructibleObjectMenu::Function920e30 is a static member here; ConstructibleObjectMenu_91de10.h, which has no such class, declares it as a free function
 // BSStringArray920e30, AddText: GUESS(low) STANDIN; as BSStringArray_1447d0 of unmapped/support/BSStringArray_1447d0.h, which has an array class of its own
 // QueueMessageBox962a90, a_data, ConstructibleObjectMenu::Function920e30, a_params, Function5e9ae0, g_confirmText20afad0, g_buttonText20abc90, g_buttonText20abca8, g_missingItemsText20afab8, kMessageBoxType, kMessageBoxUnk48: GUESS(low)
 // FxDelegateHandler, CallbackProcessor, AddRef: from skyrim/interface/IMenu.h, labelled there
@@ -99,13 +99,8 @@ public:
 };
 static_assert(sizeof(BSStringArray920e30) == 0x18, "BSStringArray920e30 size");
 
-// The pointer to the callback, with its assignment as the function that the image calls.
-struct MessageBoxCallbackPtr920e30 : public BSTSmartPointer<IMessageBoxCallback>
-{
-    // Shares a_object and lets go of the object held before.
-    // noexcept: the target's exception data still has the state of the callback's construction at this call, although that has ended; only a call that cannot throw leaves it so.
-    MessageBoxCallbackPtr920e30& operator=(IMessageBoxCallback* a_object) noexcept;  // callee at 0x91c770
-};
+// noinline: own body at 0x91c770, compared in the merged unmapped/support/Function_91c770.cpp; the image calls it out of line from the function here
+template __declspec(noinline) BSTSmartPointer<IMessageBoxCallback>& BSTSmartPointer<IMessageBoxCallback>::operator=(IMessageBoxCallback* a_rhs);  // callee at 0x91c770
 
 // A message box that is to be shown.
 class MessageBoxData
@@ -122,7 +117,7 @@ public:
     BSStringArray920e30                  buttonText;  // 20
     std::uint32_t                        type;        // 38
     std::int32_t                         cancelId;    // 3C
-    MessageBoxCallbackPtr920e30          callback;    // 40
+    BSTSmartPointer<IMessageBoxCallback> callback;    // 40
     std::uint32_t                        unk48;       // 48
     std::uint32_t                        unk4C;       // 4C
 };

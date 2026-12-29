@@ -7,7 +7,6 @@
 // eCorrectionType, Correction, IdleData, DynamicAnimationFilename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195 uses these names; taken over through that merged header
 // PathFollowerTargetLookup, a_lookup: GUESS(low) STANDIN; only declared, the name is that of the merged PathFollowerStateFollowPathToParameter_1246150.h, whose class uses this argument in the same slot
-// PathIdleDataPtr_1245ba0, PathIdleDataPtr_1245ba0::operator=: GUESS(low) STANDIN; the merged BSTSmartPointer declares this assignment without saying that it cannot throw
 // NoName1245ba0, name, Read1245ba0, ReadName1245ba0, ReadState1245ba0, a_state, parameters, times, a_name, ReadString, ReadUInt32, ReadBool, a_stream, a_size, a_rhs, a_text, a_value, present, text, stateValue: GUESS(low)
 // unk00, unk0C, unk18, unk24, unk30, unk3C, unk48, unk4C, unk50, unk60, unk8C, Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low); members and virtual slots whose names are unknown
 // BSFixedString: from bscore/BSFixedString.h; BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h; labelled there
@@ -121,13 +120,8 @@ static_assert(offsetof(PathIdleData, Correction) == 0x4, "PathIdleData::Correcti
 static_assert(offsetof(PathIdleData, IdleData) == 0x90, "PathIdleData::IdleData offset");
 static_assert(sizeof(PathIdleData) == 0xF8, "PathIdleData size");
 
-// The pointer to the idle data, with its assignment as the function that the image calls.
-struct PathIdleDataPtr_1245ba0 : public BSTSmartPointer<PathIdleData>
-{
-    // Takes the new object before it drops the old one.
-    // noexcept: the target's exception data still has the state of the new object's memory at this call, although the construction has ended; only a call that cannot throw leaves it so.
-    PathIdleDataPtr_1245ba0& operator=(PathIdleData* a_rhs) noexcept;  // callee at 0x11d28e0
-};
+// noinline: own body at 0x11d28e0, compared in the merged unmapped/support/FreeFunction_11d28e0.cpp; the image calls it out of line from the function here
+template __declspec(noinline) BSTSmartPointer<PathIdleData>& BSTSmartPointer<PathIdleData>::operator=(PathIdleData* a_rhs);  // callee at 0x11d28e0
 
 // One of the states of an agent that follows a path.
 class IPathFollowerState
@@ -145,8 +139,8 @@ class PathFollowerStatePlayIdle_1245ba0 : public IPathFollowerState
 public:
     void Read1245ba0(BSPathingStreamRead& a_stream, PathFollowerTargetLookup& a_lookup) override;  // 03, compared: 0x1245ba0
 
-    PathIdleDataPtr_1245ba0 spIdleData;  // 08
-    std::uint32_t           eState;      // 10
+    BSTSmartPointer<PathIdleData> spIdleData;  // 08
+    std::uint32_t                 eState;      // 10
 };
 static_assert(offsetof(PathFollowerStatePlayIdle_1245ba0, spIdleData) == 0x8, "PathFollowerStatePlayIdle_1245ba0::spIdleData offset");
 static_assert(sizeof(PathFollowerStatePlayIdle_1245ba0) == 0x18, "PathFollowerStatePlayIdle_1245ba0 size");

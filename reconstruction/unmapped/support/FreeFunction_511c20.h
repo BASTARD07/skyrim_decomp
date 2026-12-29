@@ -4,7 +4,7 @@
 // Adapted bodies: AddOrRemoveLODWater, HasFinishedEntry, Hold and TerrainHandle511c20, from TerrainTable::ForEach511fd0, HasFinishedEntry, Hold and TerrainHandle511fd0 (unmapped/support/TerrainTable_511fd0.cpp and .h)
 // AddOrRemoveLODWater: CRASHLOGGER_PDB(59818@2026.10.24); declared in FreeFunction_5115e0.h
 // BGSTerrainManager, BGSTerrainNode, NiAVObject, NiNode: STANDIN EXE_RTTI; declared again as partial views with only the parts this function uses
-// BSTriShape, TESWorldSpace: STANDIN EXE_RTTI; declared again without members, as this function only passes them on or compares them
+// BSTriShape, TESWorldSpace: STANDIN EXE_RTTI; declared again without members, as this function only passes them on
 // BGSTerrainChunk: STANDIN GUESS(low); declared again because the merged BGSTerrainChunk_5110c0.h has it without the state of the water at 0x22
 // TESWaterSystem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged TESWaterSystem.h has it without AddLODWater52d0d0, which TESWaterSystem_52d0d0.h compares as a member of its own stand-in
 // NiRTTI, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiTriStrips, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
