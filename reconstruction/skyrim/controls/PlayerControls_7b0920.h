@@ -7,7 +7,7 @@
 // ActivateHandler::heldButtonActionSuccess, ActivateHandler::disabled, TogglePOVHandler::pressRegistered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LookHandler::kNoTarget, LookHandler::lookTarget: GUESS(low); as in the merged PlayerControls_7adfc0.h
 // LookHandler::unk*, ActivateHandler::unk*, ShoutHandler::unk*, SixaxisEvent::unk*: GUESS(low)
-// PlayerControls, PlayerInputHandler, HeldStateHandler, AttackBlockHandler, IDEvent, InputEvent: from the included headers, labelled there
+// PlayerControls, PlayerInputHandler, CanProcess, a_event, HeldStateHandler, AttackBlockHandler, IDEvent, InputEvent, NiPoint3: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,6 +15,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "AttackBlockHandler_7b42a0.h"
+#include "PlayerControls_761490.h"
 
 // The state of a motion controller. Declared again on the events of AttackBlockHandler_7b42a0.h, because the merged
 // bsinput/SixaxisEvent_7b1380.h brings events of its own.
