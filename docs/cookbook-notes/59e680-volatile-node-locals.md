@@ -22,7 +22,8 @@ between all uses. In 0x59e4c0, which calls this function inline, one store of th
 
 ## Spelling that fixed it
 
-Declare the two node locals as pointers that are themselves volatile (`Node* volatile first`). For 0x59e4c0, let the outer function clear the value
+Give the two node locals a small pointer class whose member is volatile, with a conversion to the plain pointer. A plain local declared `volatile` gives
+the same code, but code rule R17 refuses it. The real class is not known. For 0x59e4c0, let the outer function clear the value
 again when nothing was found.
 
 A lead for the three open functions: clearing a smart pointer inside the loop with a temporary (`value = T()`) reserves a stack slot for the
