@@ -7,8 +7,6 @@
 // saved, shape, owner, refr, inTerrain, quad, a_buffer: GUESS(low)
 #include "BSTempEffectSimpleDecal_4b3e60.h"
 
-#include <intrin.h>
-
 // Saves the decal. It is tied to the reference that owns the shape it is drawn on, or else to the cell and the
 // terrain quad of that shape. Returns false, with nothing written, when neither is found.
 bool BSTempEffectSimpleDecal::Function4b3e60(BGSSaveGameBuffer* a_buffer)

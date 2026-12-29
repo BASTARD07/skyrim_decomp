@@ -9,11 +9,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiPoint3::operator- also resembles src/RE/N/NiPoint3.cpp:33 of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), and NiPoint3::SqrLength src/RE/N/NiPoint3.cpp:134 there; nothing was adapted from them.
-// SummonCreatureEffect, SummonCreatureEffect::Start, ActiveEffect, TESForm, TESObjectREFR, Actor, MagicTarget, ActorHandle, location, rotation, commandedActor, summonPlacementEffect, target, currentCombatTarget, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// SummonCreatureEffect, SummonCreatureEffect::Start, ActiveEffect, TESForm, TESObjectREFR, Actor, MagicTarget, ActorHandle, location, rotation, commandedActor, summonPlacementEffect, target, currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // SummonCreatureEffect::GetBestSummonLocation, fSummonDistanceCheckThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceEffect, ReferenceEffectController, ActiveEffectReferenceEffectController, hitEffectController, GetHitEffectArt, SummonPlacementEffect, SummonPlacementEffect::Init, artObject, artObject3D, loadedDataSubBuffer, BGSLoadGameSubBuffer, cloneTask, animationComplete, BGSArtObject, BGSArtObjectCloneTask, BSTSmartPointer, persistentSound, windPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // SimpleAnimationGraphManagerHolder, NiRefObject, NiObject, BSTempEffect, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// ProcessLists, Function784ad0: from bsmain/TaskQueueInterface_65b1f0.h; SettingT, Setting: from bsmain/SettingT.h; labelled there
+// ProcessLists, Function784ad0: from bsmain/TaskQueueInterface_65b1f0.h; SettingT, Setting: from bsmain/SettingT.h; BSTEventSink: from bscore/BSEventNotifyControl.h; labelled there
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // NiPoint3, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -34,6 +34,8 @@
 // IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is this unit's own
 // g_zeroPoint331c458: GUESS(low)
 // GameSettingCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SummonPlacementEffect::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_event, a_eventSource: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,6 +43,7 @@
 
 #include "bsmain/SettingT.h"
 #include "bscore/AutoMemContext.h"
+#include "bscore/BSEventNotifyControl.h"
 #include "bscore/MemoryManager_63b950.h"
 #include "bsmain/TaskQueueInterface_65b1f0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -260,14 +263,6 @@ static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimatio
 
 struct BSAnimationGraphEvent;
 
-// Receives events of one type.
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}  // 00
-};
-
 // The loaded part of an effect's saved data.
 struct BGSLoadGameSubBuffer
 {
@@ -302,6 +297,8 @@ public:
     {
         artObject = a_controller->GetHitEffectArt();
     }
+
+    BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01 of the event sink
 
     BGSArtObject*                 artObject;            // 68
     NiPoint3                      location;             // 70
