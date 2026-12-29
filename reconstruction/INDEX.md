@@ -60286,6 +60286,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obja25a40` | `Functiona25a40` (GUESS) | `sse-steam-1-7-104` / `0xa25a40` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa25a40.json` | matched | full | - |
 | `unmapped/support/Obja25a50` | `Functiona25a50` (GUESS) | `sse-steam-1-7-104` / `0xa25a50` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa25a50.json` | matched | full | - |
 | `unmapped/support/Obja25a60` | `Functiona25a60` (GUESS) | `sse-steam-1-7-104` / `0xa25a60` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa25a60.json` | matched | full | - |
+| `unmapped/support/FreeFunction_a25a70` | `Functiona25a70` (GUESS) | `sse-steam-1-7-104` / `0xa25a70` / 12990 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xa25a70.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeafa28d30` | `ReturnLeafa28d30::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xa28d30` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa28d30.json` | matched | family | open |
 | `unmapped/leaves/Leafa28d40` | `Leafa28d40::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xa28d40` / 6 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa28d40.json` | matched | family | open |
 | `bshavok/AddRemoveConstraintFunctor_a28d50` | `Functiona28d50` (GUESS) | `sse-steam-1-7-104` / `0xa28d50` / 108 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xa28d50.json` | matched | full | - |
