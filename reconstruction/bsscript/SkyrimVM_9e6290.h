@@ -1,11 +1,11 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG lock release).
-// Code origin: The compared method was reconstructed from the pinned image listing; the lock release helper is credited below.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
-// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24); SkyrimVM and labelled members
-// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
-// LoadStorage, SpinLockGuard, ScriptName, RetainedScriptName: GUESS(low); Persistent name members and methods, ScratchText and their declarations
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM::persistentNamesLock, LoadPersistentScriptNames, RestorePersistentScript, ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstdint>
@@ -60,7 +60,7 @@ struct ScratchText
 class SkyrimVM
 {
 public:
-    bool LoadPersistentScriptNames(BSStorage* a_storage, bool& a_resolvedAll);
+    bool LoadPersistentScriptNames(BSStorage* a_storage, bool& a_resolvedAll);  // compared: 0x9e6290
     bool RestorePersistentScript(const RetainedScriptName& a_name);
 
     char unk0000[0x8908];               // 0000

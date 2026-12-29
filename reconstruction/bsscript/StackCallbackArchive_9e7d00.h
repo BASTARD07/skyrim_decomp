@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// VMStorage, Slot01, Slot02, Slot03, Read, Write, WriteCount, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor: GUESS(low)
-// StackCallbackArchive, LoadCallbacks, LoadCallback, StackCallback, refCount, CallbackPtr, callback, CallbackReceiver, Add: GUESS(low)
+// Adapted bodies: none.
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// StackCallbackArchive, LoadCallbacks, LoadCallback, StackCallback, refCount, CallbackPtr, callback, released, CallbackReceiver, Add, a_storage, a_version, a_receiver, a_callback: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -45,5 +47,5 @@ bool LoadCallback(BSStorage& a_storage, std::uint32_t a_version, CallbackPtr& a_
 class StackCallbackArchive
 {
 public:
-    bool LoadCallbacks(BSStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver);
+    bool LoadCallbacks(BSStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver);  // compared: 0x9e7d00
 };

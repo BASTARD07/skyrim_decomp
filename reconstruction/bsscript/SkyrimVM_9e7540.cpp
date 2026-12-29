@@ -1,12 +1,14 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names; CommonLibSSE-NG declarations; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7540 SkyrimVM::LoadUpdate
+// CI hash: 0x9e7540 ?LoadUpdate@SkyrimVM@@QEAA_NPEAVSaveFileHandleReaderWriter@SkyrimScript@@PEAVBSStorage@@IIAEAVUpdateQueue@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e7540.h"
 
 // Loads one saved update event (single-shot flag, time offset, interval and handle), clamps an offset beyond the
 // limit or before the current time with a warning, queues the event and keeps its handle alive.
-bool SkyrimVM::LoadUpdate(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue)
+bool SkyrimVM::LoadUpdate(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue)
 {
     std::int32_t offset = 0;
     std::uint32_t interval = 0;

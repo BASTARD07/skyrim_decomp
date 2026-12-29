@@ -1,6 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7d00 StackCallbackArchive::LoadCallbacks
+// CI hash: 0x9e7d00 ?LoadCallbacks@StackCallbackArchive@@QEAA_NAEAVBSStorage@@GAEAVCallbackReceiver@@@Z
 // Adapted bodies: none
 #include "StackCallbackArchive_9e7d00.h"
 

@@ -1,12 +1,17 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names; CommonLibSSE-NG declarations; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24); SkyrimVM and labelled members
-// impl, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); UpdateDataEvent and event members, array allocator virtual signatures
-// MoveUp, Push, Add: SYMBOLS(tesv-2013-map); AddUninitialized (array and binary-heap helper names)
-// LoadUpdate, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, ArrayLength, RegistrationArray: GUESS(low)
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// HandlePolicy: from bsscript/HandlePolicy.h, labelled there
+// SaveFileHandleReaderWriter: from bsscript/SaveFileHandleReaderWriter_9bab70.h, labelled there
+// SkyrimVM, SkyrimVM::impl, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateDataEvent, updateType, timeToSendEvent, updateTime, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MoveUp, Push, Add, AddUninitialized: SYMBOLS(tesv-2013-map)
+// LoadUpdate, FormatDiagnostic, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, Allocate, Reallocate, Deallocate, ArrayLength, Append, RegistrationPtr, RegistrationArray, ScriptVM, Slot01, Slot02, Post, g_updateLimitWarning, g_updateUnderflowWarning, handle, array, count, ptr, entries, capacity, length, allocator, index, data, added, UpdateDataEvent::operator new: GUESS(low)
+// a_buffer, a_size, a_format, a_capacity, a_elementSize, a_front, a_shift, a_back, a_array, a_allocator, a_ptr, a_other, a_entry, a_message, a_level, a_deadline, a_interval, a_handle, a_single, a_index, a_handles, a_storage, a_now, a_limit, a_queue, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cmath>
@@ -17,23 +22,12 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/BSStorage.h"
+#include "bscore/MemoryManager.h"
 #include "bsscript/HandlePolicy.h"
-#include "bsscript/IHandleReaderWriter.h"
-
-class SaveFileHandleReaderWriter : public BSScript::IHandleReaderWriter
-{};
+#include "bsscript/SaveFileHandleReaderWriter_9bab70.h"
 
 int FormatDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);
-struct ScriptLoadHeap
-{
-    void Initialize(long& a_state);
-    void* Allocate(std::size_t a_size, std::uint32_t a_alignment, bool a_special);
-};
 
-extern ScriptLoadHeap g_scriptLoadHeap;
-extern long g_scriptLoadHeapState;
-// noexcept: non-throwing operation matching the target signature
-void FreeScriptLoadBlock(void* a_block, std::size_t a_size) noexcept;
 class ScriptLoadArrayAllocator
 {
 public:
@@ -135,15 +129,8 @@ public:
 
 struct UpdateDataEvent
 {
-    static void* operator new(std::size_t a_size) throw()
-    {
-        if (g_scriptLoadHeapState != 2) {
-            g_scriptLoadHeap.Initialize(g_scriptLoadHeapState);
-        }
-        return g_scriptLoadHeap.Allocate(a_size, 0, false);
-    }
-
-    static void operator delete(void* a_block, std::size_t a_size) noexcept { FreeScriptLoadBlock(a_block, a_size); }
+    // operator new: takes the memory from the heap of the game.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     UpdateDataEvent(std::uint32_t a_deadline, std::uint32_t a_interval, VMHandle a_handle, bool a_single) :
         refCount(0), updateType(a_single)
@@ -182,7 +169,7 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadUpdate(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);
+    bool LoadUpdate(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);  // compared: 0x9e7540
 
     char unk000[0x210];         // 000
     ScriptVM* impl;             // 210

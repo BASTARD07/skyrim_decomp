@@ -1,12 +1,10 @@
-// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names; CommonLibSSE-NG lock release).
-// Code origin: The compared method was reconstructed from the pinned image listing; the callback-list release follows the reference below.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CallbackList::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: CallbackList::Unlock's release is similar to BSSpinLock::Unlock in CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
-// BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map); BSStorage::Write<T>
-// VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)
-// StackCallbackArchive, SaveCallbacks, StackCallback, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head: GUESS(low)
-// SaveCallbacksFunctor, storage, success, count, kStop, kContinue: GUESS(low); unknown fields
+// Code origin: original reconstruction from the pinned image listing; the release of the list follows the community code named below.
+// Adapted bodies: CallbackList::Unlock is similar to BSSpinLock::Unlock in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// BSContainer, ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
+// StackCallbackArchive, SaveCallbacks, StackCallback, Slot01, Slot02, Slot03, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head, acquired, node, SaveCallbacksFunctor, storage, success, count, kStop, kContinue, Functor, a_functor, a_storage, a_callback, a_callbacks, unknownNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstdint>
@@ -111,5 +109,5 @@ struct SaveCallbacksFunctor
 class StackCallbackArchive
 {
 public:
-    bool SaveCallbacks(BSStorage& a_storage, CallbackList& a_callbacks);
+    bool SaveCallbacks(BSStorage& a_storage, CallbackList& a_callbacks);  // compared: 0x9e7bb0
 };

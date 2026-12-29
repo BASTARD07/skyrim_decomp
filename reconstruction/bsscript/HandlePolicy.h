@@ -1,3 +1,10 @@
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// VMHandle, VMTypeID, BSFixedString, IObjectHandlePolicy and its functions: from bsscript/IObjectHandlePolicy.h, labelled there
+// SkyrimScript, HandlePolicy: SYMBOLS(tesv-2013-map); as in the merged bsscript/HandlePolicy_9ba480.h, declared whole here because a member needs every function
+// a_type, a_handle, a_object, a_result: GUESS(low)
 #pragma once
 
 #include "bsscript/IObjectHandlePolicy.h"

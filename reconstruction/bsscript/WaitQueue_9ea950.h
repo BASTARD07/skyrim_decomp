@@ -1,13 +1,12 @@
-// Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
-// Code origin: original reconstruction; declaration views and names as labelled.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSStorage, BSStorage::Write, BSStorage::swapBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite: GUESS(low)
-// BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map); BSStorage::Write<T> by value
-// ConstIterator, current: GUESS(low)
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// g_waitOffsetWarning: from bsscript/SkyrimVMGlobals.h, labelled there
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WaitSave, WaitQueue, WriteSave, entries, size, ok, storage, clock, maxOffset, log, WaitLog, Log, FormatWarning, g_waitOffsetWarning: GUESS(low)
-// VisitResult: GUESS(low)
+// Begin, End: SYMBOLS(tesv-2013-map)
+// WaitQueue, WriteSave, WaitSave, WaitLog, Slot00, Slot01, Slot02, Log, FormatWarning, VisitResult, Stop, Continue, ConstIterator, current, entries, size, ok, storage, clock, maxOffset, log, offset, warning, a_call, a_save, a_text, a_severity, a_buffer, a_size, a_format, a_current, a_other, unknownNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cmath>
@@ -65,7 +64,7 @@ struct WaitSave
 class WaitQueue
 {
 public:
-    VisitResult WriteSave(WaitSave& a_save) const;
+    VisitResult WriteSave(WaitSave& a_save) const;  // compared: 0x9ea950
 
 private:
     class ConstIterator

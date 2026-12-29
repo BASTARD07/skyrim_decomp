@@ -1,6 +1,8 @@
 // Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names; CommonLibSSE-NG declarations and lock release).
 // Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7bb0 StackCallbackArchive::SaveCallbacks
+// CI hash: 0x9e7bb0 ?SaveCallbacks@StackCallbackArchive@@QEAA_NAEAVBSStorage@@AEAVCallbackList@@@Z
 // Adapted bodies: none in this file; the header's CallbackList::Unlock is an adapted body (see the header).
 #include "StackCallbackArchive_9e7bb0.h"
 

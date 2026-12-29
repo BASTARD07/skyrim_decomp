@@ -1,8 +1,10 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
-// SkyrimVM, impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadWait, LoadStorage, WaitQueue, WaitCall, ScriptVM, FormatDiagnostic: GUESS(low); and other names
+// Adapted bodies: none.
+// BSStorage, BSStorageDefs, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
+// SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, LoadWait, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstddef>
@@ -60,7 +62,7 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);
+    bool LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);  // compared: 0x9e6fe0
 
     char unk000[0x210];  // 000
     ScriptVM* impl;      // 210
