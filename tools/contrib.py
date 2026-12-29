@@ -3000,7 +3000,10 @@ def cmd_release(ctx, args):
     closed = []
     try:
         me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        # The cached list can predate a new claim or its expansion into a batch.
+        build = target_manifest(ctx.repo)['build_id']
+        index = gh.open_items(refresh=True, build=build, entries=[(rva, rva + 1)])
+        for it in index.get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
@@ -3674,6 +3677,11 @@ def start(ctx, args, quiet=False):
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
             ctx.say(line)
     if not quiet:
+        retained = functions.keys() - rvas
+        if retained and not args.practice:
+            extra = ', '.join(hex(rva) for rva in sorted(retained))
+            ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
+                    'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
             ctx.say(line)
