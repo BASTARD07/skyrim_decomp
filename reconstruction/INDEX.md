@@ -62748,6 +62748,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/HavokObj_abd180` | `Functionabd180` (GUESS) | `sse-steam-1-7-104` / `0xabd180` / 92 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xabd180.json` | matched | full | - |
 | `unmapped/support/Objabd1f0` | `Functionabd1f0` (GUESS) | `sse-steam-1-7-104` / `0xabd1f0` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xabd1f0.json` | matched | full | - |
 | `bshavok/Tracker_abd370` | `Functionabd370` (GUESS) | `sse-steam-1-7-104` / `0xabd370` / 194 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xabd370.json` | matched | full | - |
+| `unmapped/support/FreeFunction_abd440` | `Functionabd440` (GUESS) | `sse-steam-1-7-104` / `0xabd440` / 179 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xabd440.json` | matched | full | - |
 | `bshavok/AllocationTable_abd7b0` | `Functionabd7b0` (GUESS) | `sse-steam-1-7-104` / `0xabd7b0` / 103 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xabd7b0.json` | matched | full | - |
 | `unmapped/support/Objabd820` | `Functionabd820` (GUESS) | `sse-steam-1-7-104` / `0xabd820` / 62 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xabd820.json` | matched | full | - |
 | `unmapped/support/Ownerabda70` | `Functionabda70` (GUESS) | `sse-steam-1-7-104` / `0xabda70` / 158 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xabda70.json` | matched | full | - |
