@@ -1,14 +1,14 @@
 // Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there; through MemoryManager.h, community headers and FO4 PDB symbol names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, except what is named under Adapted bodies.
-// Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, MakeRoom93eb0, PutText93eb0 and CopyFrom93eb0, from the Set of the string (the sibling of 0x10d710) and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
-// KnownText_93eb0, Known93eb0, MinOf93eb0, ReadKey93eb0: GUESS(low)
+// Adapted bodies: BSStringT_5f8e60::Set, BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, MakeRoom93eb0, PutText93eb0 and CopyFrom93eb0, from the Set of the string (the sibling of 0x10d710) and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
+// CountedText_93eb0, KnownText_93eb0, Known93eb0, MinOf93eb0, ReadKey93eb0: GUESS(low)
 // MakeRoom93eb0, PutText93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); two steps of the Set there, under names of this unit
 // CopyFrom93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CopyFrom there, with the suffix of this unit
-// T, Size, FileSize, TitleSize, text, length, size, key, a_string, a_text, a_old, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
+// T, Text, Size, FileSize, TitleSize, text, length, size, old, key, a_string, a_text, a_old, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
 // LocalizedText_1792af0, g_localizedTexts3211bb0, unk00, unk28, unk50, unk78, unk88, a_file, a_title, a_key0, a_key3, a_key6: GUESS(low); from unmapped/support/LocalizedText_1792af0.h, labelled there
 // TextTarget_125ac30: GUESS(low) STANDIN; from unmapped/support/TextTarget_125ac30.h, labelled there
-// BSStringT_5f8e60, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
+// BSStringT_5f8e60, Set, EMPTY, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClampLength10d710, FreeBlock10d710: GUESS(low); from bscore/BSStringT_10d710.h, labelled there
 // MemoryManager, Allocate: from bscore/MemoryManager.h, labelled there
 // Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h, labelled there
@@ -22,6 +22,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "../../bscore/BSStringT_10d710.h"
 #include "../../bscore/MemoryManager.h"
@@ -848,6 +849,18 @@ extern const char kText_19047d0[];
 extern const char kText_19047e0[];
 extern const char kText_19047f0[];
 
+// A text and its length, which is counted here. A null text has no characters.
+struct CountedText_93eb0
+{
+    explicit CountedText_93eb0(const char* a_text) :
+        text(a_text),
+        length(a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0)
+    {}
+
+    const char*   text;
+    std::uint32_t length;
+};
+
 // A text and its length, which the size of its array gives. The length is as wide as the one a string stores.
 template <std::size_t Size>
 struct KnownText_93eb0
@@ -856,6 +869,8 @@ struct KnownText_93eb0
         text(a_text),
         length(Size - 1)
     {}
+
+    static_assert(Size <= 0x10000, "a string notes its length in 16 bits");
 
     const char*   text;
     std::uint16_t length;
@@ -888,7 +903,8 @@ inline void MakeRoom93eb0(std::uint32_t& a_size, char*& a_block, std::uint16_t& 
 }
 
 // Copies characters into a block. Function10c1d0 takes a text that starts before the block and reaches up to it.
-// BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240.
+// BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240, which is meant for
+// two blocks that do not overlap.
 inline void CopyFrom93eb0(char* a_block, std::uint16_t a_room, const char* a_text, std::uint32_t a_length)
 {
     if (a_block > a_text && a_block <= a_text + a_length) {
@@ -900,10 +916,9 @@ inline void CopyFrom93eb0(char* a_block, std::uint16_t a_room, const char* a_tex
 
 // Writes the first a_length characters of a text and an end sign into the block of a string; a block without room makes the
 // string an empty one. Then the block that the string had before goes back to the heap, not earlier, because the text may
-// stand in it. a_old is null for a string that had none.
-template <std::size_t Size>
-inline void PutText93eb0(BSStringT_5f8e60& a_string, const KnownText_93eb0<Size>& a_text, std::uint32_t a_length,
-    char* a_old)
+// stand in it. a_old is null when the string keeps its block or had none.
+template <class Text>
+inline void PutText93eb0(BSStringT_5f8e60& a_string, const Text& a_text, std::uint32_t a_length, char* a_old)
 {
     if (a_string._capacity >= 1) {
         CopyFrom93eb0(a_string._data, a_string._capacity, a_text.text, a_length);
@@ -917,8 +932,30 @@ inline void PutText93eb0(BSStringT_5f8e60& a_string, const KnownText_93eb0<Size>
     }
 }
 
-// Copies a text of known length. The steps are those of Set (0x10d710), through which the original makes these strings;
-// only the search for the end of the text is left out.
+// Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one;
+// a_length limits the number of characters when it is not zero. Returns whether length, the number of characters to copy, is
+// not zero.
+// BUG: original does not handle a failed allocation: the old block is not given back, and length wraps around, so that the
+// result is true.
+// BUG: original does not handle an a_length of 0xFFFFFFFF: size wraps around to zero, and length to 0xFFFFFFFF.
+inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)
+{
+    const CountedText_93eb0 text(a_text ? a_text : EMPTY);
+    std::uint32_t           length = text.length;
+    std::uint32_t           size = (a_length ? a_length : length) + 1;
+    char* const             old = _data;
+    MakeRoom93eb0(size, _data, _capacity);
+    // With less room than asked for, the text loses its end.
+    if (size <= length) {
+        length = size - 1;
+    }
+    if (_data) {
+        PutText93eb0(*this, text, length, old != _data ? old : nullptr);
+    }
+    return length != 0;
+}
+
+// The same as Set for a new string, which has no old block, and a text of known length.
 template <std::size_t Size>
 inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
     _data(nullptr),
@@ -928,7 +965,6 @@ inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
     std::uint32_t length = a_text.length;
     std::uint32_t size = a_text.length + 1;
     MakeRoom93eb0(size, _data, _capacity);
-    // With less room than asked for, the text loses its end.
     if (size <= length) {
         length = size - 1;
     }

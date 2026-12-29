@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // BSStringT_5f8e60, BSStringT_5f8e60::_data, BSStringT_5f8e60::_size, BSStringT_5f8e60::_capacity, BSStringT_5f8e60::EMPTY, BSStringT_5f8e60::c_str: STANDIN GUESS(low); after BSStringT of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // BSStringT_5f8e60::Set: GUESS(low); the name merged headers give the callee at 0x10d710
+// BSStringT_5f8e60::BSStringT_5f8e60: GUESS(low) STANDIN; the constructors are of this project, as the comment at the class says; the one for a KnownText_93eb0 is a template of the unit that has that text
 // a_text, a_other, a_length, unk0C: GUESS(low)
 // KnownText_93eb0, Size: from LocalizedText_1792af0_93eb0.h, labelled there
 #pragma once
