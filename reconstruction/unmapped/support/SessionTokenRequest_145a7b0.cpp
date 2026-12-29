@@ -55,7 +55,7 @@ FinishedResponse SessionTokenRequest_145a7b0::Read(ServiceReply& a_reply)
     JsonFieldExtractors1JsonErrorState state;
     JsonMessage message;
     if (result == kNoContentResult_145a7b0) {
-        Function1430270(HttpResponse_GetData(a_reply.AsHttpResponse()), value.data, &state, message.Get());
+        ReadAuthResult_1430270(HttpResponse_GetData(a_reply.AsHttpResponse()), value.data, &state, message.Get());
     } else {
         ConvertInternalAuthResult_142fb20(json, value.data, &state, message.Get());
         if (state.code != 0) {

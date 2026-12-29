@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; the request classes are those of ReplyRequest.h and the value is the one of FreeFunction_142fb20.h.
 // SPDX-License-Identifier: CC0-1.0
 // SessionTokenRequest_145a7b0: OBSERVED; the message that the function logs names the request SessionTokenRequest
-// Function145ad10, Function1430270, unk23040, unk23041, Text_1b1aa90, kNoContentResult_145a7b0, kRefusedResult_145a7b0, kReportedResult_145a7b0, a_json, a_value, a_state, a_message, a_format, a_reply, json, message, result, state, value, Text_1b06fe8: GUESS(low) STANDIN
+// Function145ad10, ReadAuthResult_1430270, unk23040, unk23041, Text_1b1aa90, kNoContentResult_145a7b0, kRefusedResult_145a7b0, kReportedResult_145a7b0, a_json, a_value, a_state, a_message, a_format, a_reply, json, message, result, state, value, Text_1b06fe8: GUESS(low) STANDIN
 // Adapted bodies: none.
 // ConvertInternalAuthResult_142fb20, InternalAuthResult_142fb20: from unmapped/support/FreeFunction_142fb20.h, labelled there
 // AsHttpResponse, FinishedResponse, Function13401a0, Get, IsError, JsonMessage, LogError, MakeOwned, ObjectOwner, ReplyRequest, ServiceReply, Text_1af2d60, Text_1af2d78, bodyLength, data, text: from unmapped/support/ReplyRequest.h, labelled there
@@ -21,9 +21,9 @@ constexpr std::uint64_t kNoContentResult_145a7b0 = 0x4000000000018;
 constexpr std::uint64_t kRefusedResult_145a7b0 = 0x2000000000005;
 constexpr std::uint64_t kReportedResult_145a7b0 = 0x4000000000005;
 
-// Fills a_value in from the reply body. A merged header of unmapped/support declares the same function (0x1430270) with
-// two parameters; it does not use the other two.
-void Function1430270(void* a_json, InternalAuthResult_142fb20* a_value, JsonErrorState* a_state, JsonErrorText* a_message);
+// Fills a_value in from the data of a reply without a JSON answer; the same four values go in as into
+// ConvertInternalAuthResult_142fb20, which reads a JSON answer. Callee at 0x1430270.
+void ReadAuthResult_1430270(void* a_json, InternalAuthResult_142fb20* a_value, JsonErrorState* a_state, JsonErrorText* a_message);
 
 extern "C" {
 extern const char Text_1b1aa90[];  // the error line for a reply without the answer

@@ -12,7 +12,7 @@
 FinishedResponse TitleStorageGetRequest_137fe60::Read(ServiceReply& a_reply)
 {
     Function1380680(a_reply);
-    const std::uint64_t result = Function1340070(a_reply.unk0C, a_reply.unk10, a_reply.bodyLength);
+    const std::uint64_t result = GetReplyResult_1340070(a_reply.unk0C, a_reply.unk10, a_reply.bodyLength);
     if (a_reply.IsError()) {
         return Fail(result);
     }
