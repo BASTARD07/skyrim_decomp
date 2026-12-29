@@ -1,7 +1,7 @@
 // Source exposure: mixed (the 2013 symbol map names; the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
-// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the helper that empties a list and the two setters repeat the bodies of merged units, named under Adapted bodies.
+// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the members and helpers named under Adapted bodies repeat bodies of merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp, BSTHashMap::Begin and BSTHashMap::End after the merged bscore/BSTHashMap_1200650.h, PlayerFace::ClearTints after the merged skyrim_shared/quest/TESQuest_3d14e0.cpp.
+// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp, BSTHashMap::Begin and BSTHashMap::End after the merged bscore/BSTHashMap_1200650.h, ForEachElement after the loops in the merged skyrim_shared/quest/TESQuest_3d14e0.cpp and bscore/OwnedPointerArray_2f7390.h.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -63,10 +63,10 @@
 // Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, ForEachElement, a_visitor, a_array, a_tint, it, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
 // PlayerCamera::Revert8fbf00, TeleportPath::Function4e6c70, PlayerSkills::Function78e930, ControlMap::Functioncefbc0, PlayerCharacter::Function748d10: GUESS(low)
 // Unk17b860Item, g_handle3244c80, g_list3244cc0, g_float20b746c, g_float3244c9c, g_flag3244a94, kInvalidFloat17f4248, Function3df5c0: GUESS(low)
-// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, ResetWarnings, ResetCrimes: GUESS(low)
+// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, SetSpeaking, ResetCountdown, ResetWarnings, ResetCrimes: GUESS(low)
 // PlayerCharacter::Revert, PlayerBase::Character::Revert, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ListNode17f760, item, BSPointerHandle: from unmapped/support/ListNode17f760.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// a_buf, a_current, a_end, a_entry, cursor, found, left, place: GUESS(low)
+// a_buf, a_current, a_end, a_entry, a_speaking, cursor, found, left, place: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -226,7 +226,7 @@ public:
         return Iterator(current, end);
     }
 
-    // Called for every entry in use before Clear gives it up; the five functions of the game are empty.
+    // Called for every entry in use before Clear gives it up. guess: a place for types that have something to end; none of the five maps here does.
     static void DropEntry(Key& a_key, Value& a_value);  // callee at 0x76b140, 0x76b150, 0x76b160, 0x76b170 and 0x76b180, one for each type of map
 
     // Marks every entry as unused and keeps the table.
@@ -918,8 +918,13 @@ public:
         MarkPlayingTime();
     }
 
-    // Forgets the warnings that others have given the player. guess: the flag says that such a line is being spoken; the function that is
-    // called at the end of a line clears it too.
+    // Notes whether a line of speech runs. guess: the function that is called at the end of a line clears the flag too.
+    void SetSpeaking(bool a_speaking) { playerFlags.unk1_1 = a_speaking; }
+
+    // Sets the countdown back to its five seconds. guess: the value is counted down while unk1_5 is set.
+    void ResetCountdown() { unk8E4 = 5.0f; }
+
+    // Forgets the warnings that others have given the player, and the line of speech in which one was given.
     void ResetWarnings()
     {
         numberofStealWarnings = 0;
@@ -927,17 +932,19 @@ public:
         numberofPickpocketWarnings = 0;
         pickPocketWarningTimer = 0.0f;
         warnToLeaveTimeStamp.timeStamp = kInvalidFloat17f4248;
-        playerFlags.unk1_1 = false;
+        // NOTE: original: Revert has already cleared this flag when it calls here. guess: the reset is complete in itself, for other callers.
+        SetSpeaking(false);
     }
 
-    // Forgets the crimes that were counted. guess: the last value is what is left of a countdown that begins with five seconds.
+    // Forgets the crimes that were counted and sets the countdown back.
     void ResetCrimes()
     {
         for (std::int32_t i = 0; i < 7; ++i) {
             crimeCounts[i] = 0;
         }
         vampireFeedDetection = 0;
-        unk8E4 = 5.0f;
+        // NOTE: original: Revert has already done this when it calls here. guess: the reset is complete in itself, for other callers.
+        ResetCountdown();
     }
 
     void Function748d10(bool a_set);      // callee at 0x748d10

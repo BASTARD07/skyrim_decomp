@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; through the included headers bsmain/Setting_116fda0.h, skyrim_shared/actors/PlayerCharacter_73f670.h and skyrim/interface/Console_909ad0.h, labelled there: community declarations and CrashLogger PDB names).
 // Code origin: original declarations from the pinned image listing; names as labelled below
-// DebugText: EXE_RTTI STANDIN; the object that 0x11784f0 gives out installs the table of this class, whose virtual functions are not declared here
+// DebugText: EXE_RTTI STANDIN; the class of the object that 0x11784f0 gives out; its virtual functions are not declared here
 // GetSingleton, GetLineHeight, Clear, Draw, kAlignCenter, a_create, a_text, a_x, a_y, a_align, a_color, a_arg6, a_arg7, a_arg8: GUESS(low)
 // g_debugTextTop, g_debugTextEnd, g_showReferenceText, g_screenWidth, g_lockLevelNames: GUESS(low); from the way the values are used
 // g_currentFurnitureFormat, g_ownerFormat, g_friendOfFactionFormat, g_countFormat, g_timeLeftFormat, g_unknownFurnitureFormat, g_furnitureFormat, g_orientationFormat, g_unlockedText, g_lockedText, g_lockFormat, g_keyFormat, g_unknownText, g_persistentText, g_teleportFormat, g_actionFlagsText, g_useDefaultText, g_activateText, g_openText, g_openByDefaultText: GUESS(low); named after the texts

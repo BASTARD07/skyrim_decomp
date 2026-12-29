@@ -877,7 +877,7 @@ class ActorState : public IMovementState
 public:
     ACTOR_LIFE_STATE GetLifeState() const { return static_cast<ACTOR_LIFE_STATE>((actorState1 >> 21) & 0xF); }
     FLY_STATE        GetFlyState() const { return static_cast<FLY_STATE>((actorState1 >> 18) & 7); }
-    std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // 0: neither sits nor sleeps
+    std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // guess: 0 stands for neither sitting nor sleeping
 
     void Function6e1ab0(bool a_switch1);  // callee at 0x6e1ab0
 
