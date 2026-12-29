@@ -78,10 +78,10 @@ inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpN
 
 // Tells that two boxes begin to overlap. Only on x can the other box be a marker.
 template <int kAxis>
-inline void BeginPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_added)
+inline void BeginPair(const hkp3AxisSweep& a_sweep, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_added)
 {
     if (kAxis == kAxisX) {
-        hkp3AxisSweep::BeginOverlapCheckMarker(a_markers, a_node, a_index, a_other, a_added);
+        hkp3AxisSweep::BeginOverlapCheckMarker(a_sweep.markers, a_node, a_index, a_other, a_added);
     } else {
         hkp3AxisSweep::BeginOverlap(a_node, a_other, a_added);
     }
@@ -89,10 +89,10 @@ inline void BeginPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_
 
 // Tells that two boxes no longer overlap.
 template <int kAxis>
-inline void EndPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_removed)
+inline void EndPair(const hkp3AxisSweep& a_sweep, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_removed)
 {
     if (kAxis == kAxisX) {
-        hkp3AxisSweep::EndOverlapCheckMarker(a_markers, a_node, a_index, a_other, a_removed);
+        hkp3AxisSweep::EndOverlapCheckMarker(a_sweep.markers, a_node, a_index, a_other, a_removed);
     } else {
         hkp3AxisSweep::EndOverlap(a_node, a_other, a_removed);
     }
@@ -107,9 +107,9 @@ inline hkpBpNode& NodeAt(hkpBpNode* a_nodes, std::uint32_t a_index)
 // Moves the two ends of a box to their new places on one axis. The end points are sorted by value, then by node.
 // First the box grows, which can only begin pairs, then it shrinks, which can only end them; on the upper side both are done in one go.
 template <int kAxis>
-// force-inline, as the sibling declares its function for one axis: the sweep does the same work for each axis without a call.
-__forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node,
-                              std::uint32_t a_index, std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
+// forced inline: hot path: runs for every moved body in every step, once for each axis; the cited sibling declares its copy so
+__forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node, std::uint32_t a_index,
+                              std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
 {
     // The lower end moves down.
     {
@@ -124,7 +124,7 @@ __forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpB
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 maximum<kAxis>(*other) = static_cast<BpInt>(position);
                 if (!(separation & kSignBits<kAxis>)) {
-                    BeginPair<kAxis>(a_markers, a_node, a_index, *other, a_added);
+                    BeginPair<kAxis>(a_sweep, a_node, a_index, *other, a_added);
                 }
             } else {
                 minimum<kAxis>(*other) = static_cast<BpInt>(position);
@@ -157,7 +157,7 @@ __forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpB
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 --minimum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
-                    BeginPair<kAxis>(a_markers, a_node, a_index, *other, a_added);
+                    BeginPair<kAxis>(a_sweep, a_node, a_index, *other, a_added);
                 }
             } else {
                 --maximum<kAxis>(*other);
@@ -185,7 +185,7 @@ __forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpB
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 ++minimum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
-                    EndPair<kAxis>(a_markers, a_node, a_index, *other, a_removed);
+                    EndPair<kAxis>(a_sweep, a_node, a_index, *other, a_removed);
                 }
             } else {
                 ++maximum<kAxis>(*other);
@@ -217,7 +217,7 @@ __forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpB
                 const auto separation = GetSeparation<kAxis>(a_node, *other);
                 --maximum<kAxis>(*other);
                 if (!(separation & kSignBits<kAxis>)) {
-                    EndPair<kAxis>(a_markers, a_node, a_index, *other, a_removed);
+                    EndPair<kAxis>(a_sweep, a_node, a_index, *other, a_removed);
                 }
             } else {
                 --minimum<kAxis>(*other);
@@ -273,8 +273,8 @@ void hkp3AxisSweep::UpdateAabbsUInt32(hkpBroadPhaseHandle* a_objects[], const hk
         hkpBpNode* const  allNodes = nodes._data;
         const std::size_t index = (*current)->id;
         hkpBpNode&        node = allNodes[index];
-        updateAxis<kAxisX>(markers, allNodes, axis[0], node, index, box.min[0], box.max[0], a_addedPairs, a_removedPairs);
-        updateAxis<kAxisY>(markers, allNodes, axis[1], node, index, box.min[1], box.max[1], a_addedPairs, a_removedPairs);
-        updateAxis<kAxisZ>(markers, allNodes, axis[2], node, index, box.min[2], box.max[2], a_addedPairs, a_removedPairs);
+        updateAxis<kAxisX>(*this, allNodes, axis[0], node, index, box.min[0], box.max[0], a_addedPairs, a_removedPairs);
+        updateAxis<kAxisY>(*this, allNodes, axis[1], node, index, box.min[1], box.max[1], a_addedPairs, a_removedPairs);
+        updateAxis<kAxisZ>(*this, allNodes, axis[2], node, index, box.min[2], box.max[2], a_addedPairs, a_removedPairs);
     }
 }
