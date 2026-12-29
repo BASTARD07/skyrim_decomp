@@ -1296,6 +1296,27 @@ class TaskRoutingTests(Base):
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual((task['compiled'], [f['rva'] for f in task['functions']]), (self.large, ['0x33']))
 
+    def test_start_reports_only_the_extra_functions_retained_from_an_earlier_task(self):
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        functions = [{'id': f'toy-{rva}', 'build_id': 'toy', 'rva': rva, 'size': 1,
+                      'name': name, 'status': 'mapped'}
+                     for rva, name in [(0x22, 'Owner::Large'), (0x33, 'Owner::Other')]]
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': functions}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})):
+            for rva in ('0x22', '0x22', '0x33'):
+                args = contrib.parser().parse_args(['start', rva, '--unit', self.large, '--compare-only'])
+                _, result, _ = contrib.start(self.ctx_, args)
+        notices = [line for line in self.ctx_.log if 'retained from an earlier start' in line]
+        self.assertEqual(len(notices), 1)
+        self.assertIn('0x22', notices[0])
+        self.assertNotIn('0x33', notices[0])
+        task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
+        self.assertEqual([f['rva'] for f in task['functions']], ['0x22', '0x33'])
+
     def test_start_compare_only_refuses_a_unit_that_is_not_written(self):
         fn = {'id': 'toy-new', 'build_id': 'toy', 'rva': 0x44, 'size': 1, 'name': 'Widget::Spin', 'status': 'mapped'}
         args = contrib.parser().parse_args(['start', '0x44', '--no-branch', '--compare-only', '--area', 'skyrim/ai'])
@@ -2297,6 +2318,24 @@ class FollowUpTests(Base):
         code, data, _ = contrib.cmd_release(self.ctx(github=gh), contrib.parser().parse_args(['release', f'0x{MAPPED:x}']))
         self.assertEqual(gh.closed, [3])
         self.assertNotIn(f'0x{MAPPED:x}', contrib.local_claims(self.ctx()))
+
+    def test_release_checks_live_claims_when_the_cache_predates_creation(self):
+        gh = FakeGitHub(after_create={MAPPED: [item('me', 0, 99)]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        _, data, _ = contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [99])
+        self.assertEqual(data['closed'], ['https://github.com/x/y/issues/99'])
+
+    def test_release_leaves_a_single_claim_that_has_since_become_a_batch_open(self):
+        old = item('me', 0, 99)
+        batch = dict(old, entries=[(MAPPED, MAPPED + 2)])
+        gh = FakeGitHub({MAPPED: [old]}, after_create={MAPPED: [batch]})
+        gh.create_issue('new claim', '')
+        ctx = self.ctx(github=gh)
+        contrib.cmd_release(ctx, contrib.parser().parse_args(['release', hex(MAPPED)]))
+        self.assertEqual(gh.closed, [])
+        self.assertTrue(any('claim --trim 99' in line for line in ctx.log))
 
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
