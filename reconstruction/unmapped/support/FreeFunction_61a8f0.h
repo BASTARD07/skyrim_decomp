@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included header BSTBTreePolicy_61ae10.h, labelled there, 2013 map symbol names).
+// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included headers unmapped/support/BSTBTreePolicy_61ae10.h and unmapped/support/FreeFunction_10c240.h, labelled there, 2013 map symbol names).
 // Code origin: InsertEntry61a8f0 is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0); the rest is written from the pinned image listing.
 // Adapted bodies: InsertEntry61a8f0, from the function at 0x1403d0890 in src/f4staging/f4blk_1403d0000_0_o2.cpp of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // SPDX-License-Identifier: CC0-1.0
 // the body of InsertEntry61a8f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTBTreePolicy61ae10, Entry61ae10, Node, entries, children, entryCount, unk00, unk08: from BSTBTreePolicy_61ae10.h, labelled there
+// BSTBTreePolicy61ae10, Entry61ae10, Node, kMaxEntries, entries, children, entryCount, unk00, unk08: from unmapped/support/BSTBTreePolicy_61ae10.h, labelled there
+// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // InsertEntry61a8f0, EntrySplit61a8f0, InsertResult61a8f0, IgnorePrevious61a8f0, entry, right, previous, added, kHalf61a8f0, CopyFirstEntries61a8f0: GUESS(low)
 // MakeRoom61b730, TakeEntry61b270, NewNode61b380, CopyEntries61b2e0: GUESS(low); the merged TreeNodeInsert_61b730.h, FreeFunction_61b270.h, Obj61b380.h and FreeFunction_61b2e0.h have these four functions with views of the same node and the same tree
 // a_tree, a_node, a_hasSplit, a_split, a_key, a_value, a_result, a_onlyNew, a_begin, a_end, a_index, a_to, a_toIndex, a_from, a_fromIndex, a_count, entryBytes, childBytes: GUESS(low)
@@ -20,6 +21,7 @@ constexpr std::uint32_t kHalf61a8f0 = BSTBTreePolicy61ae10::Node::kMaxEntries / 
 // The middle entry and the right half of a node that was too full.
 struct EntrySplit61a8f0
 {
+    // Starts with an entry of zeros and without a right half.
     EntrySplit61a8f0() : entry{ 0, 0 }, right(nullptr) {}
 
     Entry61ae10                 entry;  // 00

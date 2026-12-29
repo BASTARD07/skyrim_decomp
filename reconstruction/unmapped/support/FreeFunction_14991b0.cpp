@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included header BSTBTreePolicy_1499650.h, labelled there, 2013 map symbol names and community declarations).
+// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included headers unmapped/support/BSTBTreePolicy_1499650.h and unmapped/support/FreeFunction_10c240.h, labelled there, 2013 map symbol names and community declarations).
 // Code origin: InsertEntry14991b0 is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140060000_3_o2.cpp:715
 // Adapted bodies: InsertEntry14991b0, from InsertEntry in src/f4staging/f4blk_140060000_3_o2.cpp (0x140063740) of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // the body of InsertEntry14991b0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Node, entryCount, low, place, middle, child, split, inserted, right, copied: GUESS(low)
+// filled, low, place, middle, child, split, inserted, upper, copied: GUESS(low)
 #include "FreeFunction_14991b0.h"
 
 #include <new>
@@ -18,10 +18,10 @@ bool InsertEntry14991b0(BSTBTreePolicy1499650& a_tree, BSTBTreePolicy1499650::No
     const BSFixedString& a_key, const BSFixedString& a_value, InsertResult14991b0& a_result, bool a_onlyNew)
 {
     using Node = BSTBTreePolicy1499650::Node;
-    const std::uint32_t entryCount = a_node->entryCount;
+    const std::uint32_t filled = a_node->entryCount;
     std::uint32_t       low = 0;
-    std::uint32_t       place = entryCount;
-    if (entryCount > 0) {
+    std::uint32_t       place = filled;
+    if (filled > 0) {
         while (low < place) {
             const std::uint32_t middle = (low + place) / 2;
             if (a_key.value <= a_node->entries[middle].key.value) {
@@ -30,7 +30,7 @@ bool InsertEntry14991b0(BSTBTreePolicy1499650& a_tree, BSTBTreePolicy1499650::No
                 low = middle + 1;
             }
         }
-        if (place < entryCount && a_node->entries[place].key.value == a_key.value) {
+        if (place < filled && a_node->entries[place].key.value == a_key.value) {
             if (!a_onlyNew) {
                 a_result.added = 0;
                 return true;
@@ -50,41 +50,41 @@ bool InsertEntry14991b0(BSTBTreePolicy1499650& a_tree, BSTBTreePolicy1499650::No
         a_hasSplit = 1;
     }
     if (a_hasSplit) {
-        if (entryCount < Node::kMaxEntries) {
-            MakeRoom1499be0(a_node, place, entryCount);
+        if (filled < Node::kMaxEntries) {
+            MakeRoom1499be0(a_node, place, filled);
             new (&a_node->entries[place]) BSTScrapSet<BSFixedString>::Entry{ split.GetKey() };
             a_node->children[place + 1] = split.right;
-            a_node->entryCount = entryCount + 1;
+            a_node->entryCount = filled + 1;
             a_hasSplit = 0;
         } else {
-            Node* const right = NewNode1499b90(&a_tree);
+            Node* const upper = NewNode1499b90(&a_tree);
             if (place < kHalf14991b0) {
                 TakeEntry14997e0(&a_split, a_node, kHalf14991b0 - 1);
                 MakeRoom1499be0(a_node, place, kHalf14991b0 - 1);
                 new (&a_node->entries[place]) BSTScrapSet<BSFixedString>::Entry{ split.GetKey() };
                 a_node->children[place + 1] = split.right;
-                CopyFirstEntries14991b0(right, a_node, kHalf14991b0, kHalf14991b0);
+                CopyFirstEntries14991b0(upper, a_node, kHalf14991b0, kHalf14991b0);
             } else {
                 std::uint32_t copied = 0;
                 place -= kHalf14991b0;
                 if (place) {
                     TakeEntry14997e0(&a_split, a_node, kHalf14991b0);
-                    CopyFirstEntries14991b0(right, a_node, kHalf14991b0 + 1, place - 1);
-                    new (&right->entries[place - 1]) BSTScrapSet<BSFixedString>::Entry{ split.GetKey() };
-                    right->children[place] = split.right;
+                    CopyFirstEntries14991b0(upper, a_node, kHalf14991b0 + 1, place - 1);
+                    new (&upper->entries[place - 1]) BSTScrapSet<BSFixedString>::Entry{ split.GetKey() };
+                    upper->children[place] = split.right;
                     copied = place;
                 } else {
                     a_split.entry = split.entry;
                     a_split.right = split.right;
                 }
                 if (copied < kHalf14991b0) {
-                    CopyEntries1499b10(right, copied, a_node, copied + kHalf14991b0, kHalf14991b0 - copied);
+                    CopyEntries1499b10(upper, copied, a_node, copied + kHalf14991b0, kHalf14991b0 - copied);
                 }
             }
             a_node->entryCount = kHalf14991b0;
-            right->entryCount = kHalf14991b0;
-            right->children[0] = a_split.right;
-            a_split.right = right;
+            upper->entryCount = kHalf14991b0;
+            upper->children[0] = a_split.right;
+            a_split.right = upper;
         }
         inserted = true;
     }

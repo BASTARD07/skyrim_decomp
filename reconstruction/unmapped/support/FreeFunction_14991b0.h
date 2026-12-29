@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included header BSTBTreePolicy_1499650.h, labelled there, 2013 map symbol names and community declarations).
+// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; through the included headers unmapped/support/BSTBTreePolicy_1499650.h and unmapped/support/FreeFunction_10c240.h, labelled there, 2013 map symbol names and community declarations).
 // Code origin: InsertEntry14991b0 is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0); the rest is written from the pinned image listing.
 // Adapted bodies: InsertEntry14991b0, from InsertEntry in src/f4staging/f4blk_140060000_3_o2.cpp (0x140063740) of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // the body of InsertEntry14991b0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTBTreePolicy1499650, Node, entries, children, entryCount, BSTScrapSet, BSTScrapSet::Entry, key, BSFixedString, value: from BSTBTreePolicy_1499650.h, labelled there or in the headers it includes
+// BSTBTreePolicy1499650, Node, kMaxEntries, entries, children, entryCount, BSTScrapSet, BSTScrapSet::Entry, key, BSFixedString, value: from unmapped/support/BSTBTreePolicy_1499650.h, labelled there or in the headers it includes
+// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // GetEmptyString: GUESS(low); as in the merged bscore/NonNullFixedString_bda0f0.h
 // InsertEntry14991b0, StringSplit14991b0, InsertResult14991b0, IgnorePrevious14991b0, GetKey, entry, right, previous, added, kHalf14991b0, CopyFirstEntries14991b0: GUESS(low)
 // MakeRoom1499be0, TakeEntry14997e0, NewNode1499b90, CopyEntries1499b10: GUESS(low); the merged FreeFunction_1499be0.h, FreeFunction_14997e0.h, Obj1499b90.h and Owner1499b10_1499b10.h have these four functions with views of the same node and the same tree

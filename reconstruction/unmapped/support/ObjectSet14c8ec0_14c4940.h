@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; the included header ObjectSet14c8ec0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names and a body from the sibling momusdigital/f4_decomp@ac7151ed; the included headers unmapped/support/ObjectSet14c8ec0.h and unmapped/support/FreeFunction_10c240.h, labelled there).
 // Code origin: ObjectSet14c8ec0::InsertInto is adapted from momusdigital/f4_decomp@ac7151ed (CC0-1.0); the rest is written from the pinned image listing.
 // Adapted bodies: ObjectSet14c8ec0::InsertInto, from InsertEntry in src/f4staging/f4blk_140060000_3_o2.cpp (0x140063740) of momusdigital/f4_decomp@ac7151ed, CC0-1.0
 // SPDX-License-Identifier: CC0-1.0
 // the body of ObjectSet14c8ec0::InsertInto: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ObjectSet14c8ec0, InsertInto, ObjectSetNode14c8ec0, ObjectSplit14c8ec0, ObjectHandle14c8ec0, InsertResult14c8ec0, ScriptObject14c8ec0, keys, children, keyCount, key, right, object, added, a_node, a_hasSplit, a_split, a_key, a_value, a_result: from ObjectSet14c8ec0.h, labelled there
+// ObjectSet14c8ec0, InsertInto, ObjectSetNode14c8ec0, ObjectSplit14c8ec0, ObjectHandle14c8ec0, InsertResult14c8ec0, ScriptObject14c8ec0, keys, children, keyCount, key, right, object, added, a_node, a_hasSplit, a_split, a_key, a_value, a_result, kNodeKeys14c8ec0: from unmapped/support/ObjectSet14c8ec0.h, labelled there
+// Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
 // MakeRoom14cd7e0, TakeKey14c97c0, NewNode14ca890, CopyKeys14ca7c0, a_begin, a_end, a_index, a_set, a_to, a_toIndex, a_from, a_fromIndex, a_count, bytes: GUESS(low); the merged FreeFunction_14cd7e0.h, FreeFunction_14c97c0.h, Obj14ca890.h and Owner14ca7c0_14ca7c0.h have these four functions with views of the same node and the same set
 // CopyFirstKeys, kHalf14c4940: GUESS(low)
 #pragma once
