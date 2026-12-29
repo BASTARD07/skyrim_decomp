@@ -8,7 +8,8 @@
 #include "ReferenceProcessor_205410.h"
 
 // Takes one from the count. When none is left, every task that is not queued yet goes to the manager of the load tasks,
-// under the lock of the list.
+// under the lock of the list. The loop is written out again because QueueWaitingTasks, which has it too, has its body in
+// the .cpp of the merged ReferenceProcessor_205510.
 void ReferenceProcessor_205410::EndHold()
 {
     // atomic: the count is shared across threads

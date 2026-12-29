@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling source; the image's run-time type information; community declarations; CrashLogger PDB names and layouts; Skyrim LE symbol map; the pinned image listing; the sources the included headers name).
 // Code origin: written from the pinned image listing; the function follows Function3f5a10 and the insertion Owner3f3da0::Function3f3da0, both merged.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TESTopicInfo::Function3f5b80, from Function3f5a10 in unmapped/support/FreeFunction_3f5a10.cpp (MIT); InfoValueTable3f5b80::SetAt and SetEntry, from Owner3f3da0 in gamebryo/nimain/Owner3f3da0.cpp and Owner3f3da0.h (CC0-1.0); InfoValueTable3f5b80::RemoveAt, from BSTMapTable_3154f0::ConditionalRemoveAt in bscore/BSTMapBase_3154f0.h (MIT), without the functor that agrees to the removal
+// Adapted bodies: TESTopicInfo::Function3f5b80, from Function3f5a10 in unmapped/support/FreeFunction_3f5a10.cpp (MIT); InfoValueTable3f5b80::SetAt and SetEntry, from Owner3f3da0 in gamebryo/nimain/Owner3f3da0.cpp and Owner3f3da0.h (CC0-1.0); InfoValueTable3f5b80::HashOf, from HashKey in bscore/BSTHashMap4b6800.h (MIT); InfoValueTable3f5b80::RemoveAt, from BSTMapTable_3154f0::ConditionalRemoveAt in bscore/BSTMapBase_3154f0.h (MIT), without the functor that agrees to the removal
 // InfoValueTable3f5b80: STANDIN GUESS(low); the merged Owner3f3da0 is the same table
 // InfoValueTable3f5b80::HashOf, RemoveAt, SetAt, SetEntry, Grow, g_objects209df10, a_info, a_value, a_slot, a_next, hash, entries, bucket, cursor, freeSlot, home, previous, next, entry, found, replaced: GUESS(low)
 // TESTopicInfo, Function3f5b80, CRC32Calculator, BSTMapTable_3154f0, GetNewEntry: from the included headers and the headers they include, labelled there
@@ -27,7 +27,8 @@ public:
         return hash;
     }
 
-    // Takes an info out of the table, if it is there: the next entry of the chain moves into its place.
+    // Takes an info out of the table, if it is there: the next entry of the chain moves into its place. The inherited
+    // ConditionalRemoveAt asks a functor before it removes an entry; this removal asks nothing.
     void RemoveAt(TESTopicInfo* a_info)
     {
         const std::uint32_t hash = HashOf(a_info);
@@ -70,7 +71,8 @@ public:
 
     void Grow();  // declared only
 
-    // Puts a value into the table for an info, in place of the one that is there. The body is here because the compared function was compiled with it in view.
+    // Puts a value into the table for an info, in place of the one that is there. The body is in the
+    // class as it is a member of a table template in the merged units, whose bodies are in view wherever the table is used.
     // noinline: the image calls the insertion at 0x3f3da0 and does not expand it here
     __declspec(noinline) bool SetAt(TESTopicInfo* const& a_info, void* const& a_value, bool*)
     {

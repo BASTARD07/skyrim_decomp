@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1f3eb0 NamedObjects_1f3eb0::Take
 // CI hash: 0x1f3eb0 ?Take@NamedObjects_1f3eb0@@QEAAPEAUNamedObject_1f3eb0@@AEBVFixedStrCI_1f3c40@@@Z
-// Adapted bodies: none
+// Adapted bodies: HashKey is treated as adapted; the HashKey of the included bscore/BSTHashMap4b6800.h has the same shape
 #include "NamedObjects_1f3eb0.h"
 
 // The object that is taken out loses both of its names.

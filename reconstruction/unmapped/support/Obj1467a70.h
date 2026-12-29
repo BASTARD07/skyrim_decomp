@@ -11,6 +11,9 @@
 
 #include "../buffers/InlineVector127af60.h"
 
+// noinline: the image calls this instantiation out of line, at 0x146e500
+extern template void InlineVector127af60<std::uint8_t, 0x1000>::Resize(std::size_t);
+
 // A part of a buffer.
 struct ByteRange1467a70
 {

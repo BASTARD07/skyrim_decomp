@@ -16,8 +16,8 @@
 
 char* DuplicateString(const char* a_text);  // callee at 0xaa5e80, declared only
 
-// Adds a copy of an element at the end. The merged pushBackCopy builds the element directly
-// instead of through copyConstruct.
+// Adds a copy of an element at the end. It copies through copyConstruct, as the array does for a run of elements; the
+// merged pushBackCopy builds the one element directly.
 template <class T>
 inline void AppendCopy(hkArray<T>& a_array, const T& a_element)
 {

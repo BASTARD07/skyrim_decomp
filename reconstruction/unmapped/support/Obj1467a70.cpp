@@ -6,9 +6,6 @@
 // Adapted bodies: none
 #include "Obj1467a70.h"
 
-// noinline: the image calls this instantiation out of line, at 0x146e500
-extern template void InlineVector127af60<std::uint8_t, 0x1000>::Resize(std::size_t);
-
 // Lengthens the buffer and returns the part that was added.
 ByteRange1467a70 Obj1467a70::Function1467a70(std::size_t a_size)
 {

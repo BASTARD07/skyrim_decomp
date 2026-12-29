@@ -16,14 +16,16 @@
 #include "bscore/BSTSmartPointer_739a40.h"
 #include "skyrim/ai/ProcessLists_7866d0.h"
 
-// Moves one actor.
+// Moves one actor. Declared again because the merged headers that have it bring an Actor of their own, next to which the
+// included skyrim/ai/ProcessLists_7866d0.h cannot stand.
 class MovementControllerNPC : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementControllerNPC();  // 00
 };
 
-// The slot of the actor that holds its movement controller. A function here because the merged class Actor does not declare it.
+// The slot of the actor that holds its movement controller. A function here because the class Actor
+// of the included skyrim/ai/ProcessLists_7866d0.h does not declare it.
 const BSTSmartPointer<MovementControllerNPC>& Function6a51b0(const Actor* a_actor);  // callee at 0x6a51b0
 
 // Something to do with a movement controller, as the caller of the interface hands it in.
@@ -51,7 +53,7 @@ static_assert(offsetof(MovementControllerAIAdapter, functor) == 0x08, "MovementC
 static_assert(sizeof(MovementControllerAIAdapter) == 0x10, "MovementControllerAIAdapter size");
 
 // guess: gives the movement system access to actors by their form ID. Declared again because the merged
-// unmapped/support/IMovementFormIDManager_179d870.h has only the destructor of this class and of the next one.
+// unmapped/support/IMovementFormIDManager_179d870.h has only the destructor of this class and the constructor of the next one.
 class IMovementFormIDManager
 {
 public:

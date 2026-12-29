@@ -83,7 +83,7 @@ struct Lambdab7cf2f50
 {
     // When the request went well and one of the entitlements is in the table of ids, adds the fixed text to the list of names,
     // unless the list has it already.
-    // noexcept: the exception data of the call slot ends the program when the lambda throws.
+    // noexcept: the target's exception data has a terminate state that covers the body of the lambda.
     void operator()(BSPlatform::BNetResult a_result, std::uint64_t, const EntitlementList_6111b0& a_entitlements) const noexcept
     {
         if (a_result != 0) {

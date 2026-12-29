@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Function133f110, a_ticks, a_seconds, a_microseconds: GUESS(low); the units are read from the three constants
-// TimeSpan133f110, CastTime133f110, Ticks133f110, Microseconds133f110, Seconds133f110, UnitsPerSecond, To, From, Fine, Coarse, count, a_count, a_time, a_left, a_right: GUESS(low) STANDIN
+// TimeSpan133f110, CastTime133f110, Ticks133f110, Seconds133f110, UnitsPerSecond, To, From, Fine, Coarse, count, a_count, a_time, a_left, a_right: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -19,7 +19,6 @@ struct TimeSpan133f110
 };
 
 using Ticks133f110 = TimeSpan133f110<10000000>;  // units of 100 nanoseconds
-using Microseconds133f110 = TimeSpan133f110<1000000>;
 using Seconds133f110 = TimeSpan133f110<1>;
 
 // Converts between units, to finer or to coarser ones; coarser units round towards zero.

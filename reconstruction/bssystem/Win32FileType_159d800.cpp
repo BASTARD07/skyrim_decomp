@@ -15,6 +15,7 @@ std::uint32_t Win32FileType_159d800::Read(void* a_destination, std::uint32_t a_c
     const std::size_t remaining = Remaining();
     if (remaining != 0) {
         count = a_count < static_cast<std::uint32_t>(remaining) ? a_count : static_cast<std::uint32_t>(remaining);
+        // NOTE: original passes the number of bytes left in the file as the size of the destination
         Function10c240(a_destination, remaining, buffer + position, count);
         position += static_cast<std::int32_t>(count);
         unk170 = position;

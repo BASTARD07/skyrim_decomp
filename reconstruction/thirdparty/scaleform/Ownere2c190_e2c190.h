@@ -48,6 +48,9 @@ struct CountedPtre2c190
         object = a_object;
     }
 
+    // Drops the reference.
+    ~CountedPtre2c190();  // declared only
+
     GRefCountImpl* object;  // 00
 };
 

@@ -12,7 +12,8 @@
 // hkpAabbPhantom: EXE_RTTI STANDIN; only the box is declared
 // aabb, hkpAabbPhantom::setAabb, a_aabb: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpShapePhantom: EXE_RTTI STANDIN; only the transform is declared, the first part of its motion state
-// hkpShapePhantom::SetTransform, transform: GUESS(low); declared as in the merged bshavok/hkpWorld_b65e30.h
+// hkpShapePhantom::SetTransform: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpShapePhantom::transform: GUESS(low); as in the merged bshavok/hkpWorld_b65e30.h
 // hkpPhantom: from bshavok/hkpPhantom_b6f4f0.h; hkAabb: from bshavok/hkAabb.h; labelled there
 #pragma once
 

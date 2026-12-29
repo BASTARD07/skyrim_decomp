@@ -65,6 +65,7 @@ public:
     // Has nothing to do, but the image registers it to run at exit.
     ~JobQueue_e4b30() {}
 
+    // Only first is known to need a type of its own; what the original declares the other two positions as is open.
     JobEntry_e4b30 entries[kEntryCount];  // 0000
     JobIndex_e4b30 first;                 // 2000
     std::uint64_t  end;                   // 2008
