@@ -18,7 +18,7 @@ class Character : public TESObjectREFR
 public:
     bool Function6761e0(std::uint32_t a_arg, bool a_flag);  // callee at 0x6761e0
     bool Function2e5b20();                                  // callee at 0x2e5b20
-    void Function678a50(std::int32_t a_arg);                // callee at 0x678a50
+    bool Function678a50(std::int32_t a_arg);                // callee at 0x678a50
 
     std::uint8_t  unk60[0x204];  // 60
     std::uint32_t unk264;        // 264

@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 4 sibling source; the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Source exposure: mixed (Fallout 4 sibling source, cited for a resemblance only; the pinned image listing; the image's RTTI; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles BNETRequester::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

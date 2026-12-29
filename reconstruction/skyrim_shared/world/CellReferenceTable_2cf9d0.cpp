@@ -18,6 +18,7 @@ inline BSContainer::ForEachResult ReferenceResetter2cf9d0::operator()(NiPointer<
             break;
         case kFormTypeNPC:
             if (a_ref->IsPersistent() || a_ref->Function2e3c90()) {
+                // NOTE: original does not test the result, which is null for a reference that is no character
                 Character* const character = AsCharacter(a_ref.get());
                 if ((character->unk264 == 0 || character->Function6761e0(unk00, true)) && !character->Function2e5b20()) {
                     character->Function678a50(-1);

@@ -21,7 +21,8 @@
 // unk08, unk14, unk42, unk70, unkB8, unk0C, unk30, unk00, unk10, unk18, unk80, unk28, unk38, unk3C, unk40, unk41: GUESS(low)
 // Function2cc620, Function2c04e0, Function65e440, Function2c2730: GUESS(low)
 // TESObjectCELL_2c04e0::AttachReference: CRASHLOGGER_PDB(59818@2026.10.24)
-// Slot1E to Slot43, angle, CellRef_2c04e0::position, parentCell, HasRecordFlag, a_bit: GUESS(low)
+// parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot1E to Slot43, angle, CellRef_2c04e0::position, HasRecordFlag, a_bit: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once

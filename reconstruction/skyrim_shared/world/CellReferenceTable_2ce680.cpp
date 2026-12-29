@@ -11,7 +11,7 @@ inline BSContainer::ForEachResult CharacterCollector2ce680::operator()(NiPointer
 {
     if (a_ref) {
         const TESBoundObject* const base = a_ref->data.objectReference;
-        if (base != g_multiBoundBase31df250 && base != g_multiBoundBase31df240 && base != g_base31df258) {
+        if (base != g_multiBoundBase31df250 && base != g_multiBoundBase31df240 && base != g_static31df258) {
             if (AsCharacter(a_ref.get())) {
                 characters.push_back(a_ref);
             } else {
@@ -23,7 +23,7 @@ inline BSContainer::ForEachResult CharacterCollector2ce680::operator()(NiPointer
             }
             if (a_ref->GetVisibleDistant() && a_ref->Get3D2()) {
                 if (BSFadeNode* const node = a_ref->Get3D2()->AsFadeNode()) {
-                    node->unk130 = 0;
+                    node->currentFade = 0.0f;
                     node->flags &= ~kNodeFlag4000;
                     node->unk144 = 0;
                 }

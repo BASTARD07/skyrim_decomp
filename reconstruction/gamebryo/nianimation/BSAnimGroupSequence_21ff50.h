@@ -10,7 +10,8 @@
 // NiExtraData, NiTextKeyExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the members are left out
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiAVObject, NiCloningProcess and NiPointer: from the included shared headers, labelled there
-// SequenceOwner_220120, SequenceOwner_220120::Functionf55750, SequenceOwner_220120::Function220120, a_sequence, a_copy, a_size: GUESS(low); placeholder names
+// SequenceSource, Functionf55750, a_source, a_index, a_out: GUESS(low); as in the merged gamebryo/nianimation/NiControllerManager_f4ff80.h
+// SequenceSource::Function220120, a_copy, a_size: GUESS(low); placeholder names
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
 // NiControllerSequence::Activate, NiControllerSequence::kInactive, a_easeInTime, a_partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -112,11 +113,14 @@ public:
 };
 static_assert(sizeof(BSAnimGroupSequence) == 0xC0, "BSAnimGroupSequence size");
 
-// Something that keeps sequences by name; no caller was found, so its class and members are unknown.
-class SequenceOwner_220120
+class SequenceSource;
+
+// guess: reads a sequence by its index out of a source.
+void Functionf55750(SequenceSource* a_source, std::uint32_t a_index, NiPointer<NiControllerSequence>* a_out);  // callee at 0xf55750, declared only
+
+// What sequences are read from. The merged NiControllerManager_f4ff80.h passes it on in the same way; its members are unknown.
+class SequenceSource
 {
 public:
-    void Functionf55750(const BSFixedString& a_name, NiPointer<NiControllerSequence>& a_sequence);  // callee at 0xf55750, declared only; guess: looks a sequence up
-
-    void Function220120(const BSFixedString& a_name, NiPointer<NiControllerSequence>& a_copy);  // compared: 0x220120
+    void Function220120(std::uint32_t a_index, NiPointer<NiControllerSequence>& a_copy);  // compared: 0x220120
 };
