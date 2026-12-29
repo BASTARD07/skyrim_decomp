@@ -6,7 +6,6 @@
 // Console, TESObjectREFR, BSString, Format, c_str, g_emptyText1b58020, Function7253c0, Function75b130, GetOccupiedFurniture, PlayerCharacter, angle, key, ExtraTimeLeft, GetTime, DoorTeleportData, flags, GetLockDifficultyRank, REFR_LOCK, kLocked: from skyrim/interface/Console_909ad0.h, bscore/BSString_60b4f0.h, skyrim_shared/actors/PlayerCharacter_73f670.h, skyrim_shared/extradata/ExtraTimeLeft_181690.h, skyrim_shared/pathfinding/PathingDoor_4e1950.h and skyrim_shared/refs/REFR_LOCK.h, labelled there
 // 0x90aeb0 Console::Function90aeb0
 // CI hash: 0x90aeb0 ?Function90aeb0@Console@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z
-#include "Console_909ad0.h"
 #include "Console_90aeb0.h"
 
 #include <string.h>
