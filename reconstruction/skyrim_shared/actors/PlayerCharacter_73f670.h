@@ -126,6 +126,7 @@ public:
         Entry* next;
     };
 
+    // Makes an empty map whose chains end at the mark of its type.
     BSTHashMap() : capacity(0), freeCount(0), lastFree(0), sentinel(&endMark), entries(nullptr) {}
     ~BSTHashMap();
 
@@ -149,7 +150,9 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Counts one more owner; owners on several threads share the count.
     void IncRefCount() { _InterlockedIncrement(&refCount); }
+    // Counts one owner less and deletes the object after the last one; the count is shared between threads.
     void DecRefCount()
     {
         if (_InterlockedDecrement(&refCount) == 0) {
@@ -205,6 +208,7 @@ class RefHandle
 {
 public:
     RefHandle() : handle(0) {}
+    // An empty handle, or the handle with the given value.
     explicit RefHandle(std::uint32_t a_handle) : handle(a_handle) {}
 
     std::uint32_t handle;  // 00
@@ -214,6 +218,7 @@ public:
 // A sound that is not being played.
 struct BSSoundHandle
 {
+    // No sound: an invalid ID in the state of a sound that was never played.
     BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)), assumeSuccess(false), state(0) {}
 
     BSSoundHandle& operator=(const BSSoundHandle& a_rhs)
@@ -328,6 +333,7 @@ struct PLAYER_TARGET_LOC
 // What the player did last to an object, one for each kind of action.
 struct PlayerActionObject
 {
+    // No action: the timer is not running and no reference is named.
     PlayerActionObject() : timer(-1.0f), refObj(g_invalidHandle219e55c), next(0x10) {}
 
     float           timer;   // 00
@@ -357,7 +363,7 @@ struct CachedVelocity
     AITimeStamp time;      // 0C
 };
 
-// RULE-EXCEPTION: R1, the merged PlayerCharacter_758e70.h declares it inside the unit of one function and types the gold as whole numbers.
+// RULE-EXCEPTION: R1, the merged unit of the function at 0x758e70 declares it inside the unit of one function and types the gold as whole numbers.
 // The gold a faction asks for.
 struct CrimeGoldStruct
 {
@@ -382,6 +388,7 @@ struct FriendshipFactionsStruct
 // guess: the tints and the race of a face; the player holds two.
 struct PlayerFace
 {
+    // A face without tints, textures or race.
     PlayerFace() : overlayTintMasks(nullptr), complexion(nullptr), charGenRace(nullptr), race2(nullptr), unk38(-1) {}
 
     BSTArray<TintMask*>  tintMasks;         // 00
@@ -399,6 +406,7 @@ public:
     PlayerCamera();                                 // callee at 0x8f79f0
     void SetCameraTarget(TESObjectREFR* a_target);  // callee at 0x8fb250
 
+    // Makes the camera in its static storage on the first call.
     static PlayerCamera* GetSingleton()
     {
         if (!singleton) {
@@ -416,6 +424,7 @@ class Singleton409c30
 public:
     Singleton409c30();  // callee at 0x409c30
 
+    // Makes the object in its static storage on the first call.
     static Singleton409c30* GetSingleton()
     {
         if (!singleton) {
@@ -439,7 +448,7 @@ public:
     static ProcessLists* singleton;  // data at 0x219e570
 };
 
-// RULE-EXCEPTION: R1, CreateData6f0370 is declared in unmapped/support/AIProcess_6f0370.h, a view of the class that lacks Function7274a0.
+// RULE-EXCEPTION: R1, the merged unit that compares CreateData6f0370 declares a view of the class that lacks Function7274a0.
 // Only what the constructor calls.
 class AIProcess
 {
@@ -448,13 +457,14 @@ public:
     void Function7274a0(bool a_value);  // callee at 0x7274a0
 };
 
-// RULE-EXCEPTION: R1, skyrim_shared/pathfinding/Pathing_4d98d0.h declares this constructor in a unit with its own point and array headers, and no allocator for new.
+// RULE-EXCEPTION: R1, a merged pathfinding unit declares this constructor with its own point and array headers and without an allocator for new.
 // guess: a path the player's map marker follows.
 class TeleportPath
 {
 public:
     TeleportPath();  // callee at 0x4e6a50
 
+    // The object is taken from the engine's memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     BSTArray<void*> unk00;  // 00
@@ -465,12 +475,13 @@ public:
 };
 static_assert(sizeof(TeleportPath) == 0x48, "TeleportPath size");
 
-// RULE-EXCEPTION: R1, the merged class of skyrim/ai/PlayerSkills_78e0a0.h declares the data of the skills, not the constructor called here.
+// RULE-EXCEPTION: R1, the merged class under skyrim/ai declares the data of the skills, not the constructor called here.
 class PlayerSkills
 {
 public:
     PlayerSkills();  // callee at 0x73b010
 
+    // The object is taken from the engine's memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     void* data;  // 00
@@ -596,7 +607,7 @@ ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
 void SetInitialized(TESForm* a_form, bool a_set);  // callee at 0x1e60b0
 
-// RULE-EXCEPTION: R1, the merged skyrim_shared/refs/RefHandleCreator_17e640.h declares it over another handle header.
+// RULE-EXCEPTION: R1, the merged unit of the function at 0x17e640 declares it over another handle header.
 template <class T>
 class RefHandleCreator
 {
