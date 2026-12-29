@@ -11,7 +11,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1412fc050.cpp:83 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bdbe40.cpp:278 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14053db60.cpp:91 resembles BSTSmartPointer::operator= (found by the origin check; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f99d0.cpp:492 resembles BSPathManager::QInstance (found by the origin check; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSIntrusiveRefCounted: EXE_RTTI
 // BSIntrusiveRefCounted::_refCount, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::get, BSTSmartPointerIntrusiveRefCount, Acquire, Release, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefManager, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bscore/BSTSmartPointer_194880.h
@@ -25,7 +24,7 @@
 // BSPathingSolution, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused, BSVirtualPathingNode, BSPathingNode: CRASHLOGGER_PDB(59818@2026.10.24); as in the solved unit Pathing_11be0f0.h
 // kVirtualNodeStorage, unk04, a_size: GUESS(low)
 // BSPathManager, BSPathManager::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the solved unit BSPathManager_1207e10.h
-// PathingTaskScheduler11f44d0, PathingSchedulerState, kPathingSchedulerRunning, scheduler, finishedLock, finishedTasks, state, activeLock, activeTasks, failWhenStopped, unk00, unk08, unk09, unk2C, instance, TryBeginTask, EndTask, QueueFinished, running, guard: GUESS(low)
+// PathingTaskScheduler11f44d0, PathingSchedulerState, kPathingSchedulerRunning, scheduler, finishedLock, finishedTasks, state, activeLock, activeTasks, failWhenStopped, unk00, unk08, unk09, unk2C, TryBeginTask, EndTask, QueueFinished, running, guard: GUESS(low)
 // FinishedPathingTask11f44d0, PathingResult11f44d0, PathingResultQueue11f44d0, PathingTaskStatus, kPathingTaskSucceeded, kPathingTaskFailed, status, task, Push, results, a_status, a_task, a_result, a_other: GUESS(low)
 // kMemContext4E, runAgain, unknown10, unknown18, unknown20, RunSearch: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSTSmallArrayHeapAllocator: from bscore/BSTArray_ce0a20.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; MemoryManager: from bscore/MemoryManager.h; labelled there
@@ -270,16 +269,9 @@ static_assert(offsetof(PathingTaskScheduler11f44d0, failWhenStopped) == 0x3C, "P
 class BSPathManager
 {
 public:
-    // Initializes the manager with no scheduler yet.
-    BSPathManager() : scheduler(nullptr), unk09(false) {}
-    ~BSPathManager();  // callee at 0x11f2db0
-
-    // Makes the manager on the first call.
-    static BSPathManager* QInstance()  // callee at 0x4d45c0
-    {
-        static BSPathManager instance;
-        return &instance;
-    }
+    // Returns the shared path manager instance.
+    // noexcept: the target's exception data has no unwind state for this call (0x4d45c0).
+    static BSPathManager* QInstance() noexcept;  // callee at 0x4d45c0
 
     PathingTaskScheduler11f44d0* scheduler;  // 00
     std::uint8_t                 unk08;      // 08
