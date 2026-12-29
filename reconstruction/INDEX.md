@@ -23336,6 +23336,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/DtorBaseLeaf276980` | `Function276980` (GUESS) | `sse-steam-1-7-104` / `0x276980` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x276980.json` | matched | full | - |
 | `skyrim_shared/actors/TESNPC_276cc0` | `TESNPC::sub_140221670` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x276cc0` / 17 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x276cc0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_276ce0` | `Function276ce0` (GUESS) | `sse-steam-1-7-104` / `0x276ce0` / 237 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x276ce0.json` | matched | full | - |
+| `gamebryo/nimain/NiAVObject_276de0` | `NiAVObject::Function276de0` (GUESS) | `sse-steam-1-7-104` / `0x276de0` / 3098 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x276de0.json` | matched | full | - |
 | `skyrim_shared/actors/TESNPC_276cc0` | `TESNPC::sub_140221FF0` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x277a00` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x277a00.json` | matched | full | - |
 | `skyrim_shared/actors/TESNPC_276cc0` | `TESNPC::sub_140222030` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x277a40` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x277a40.json` | matched | full | - |
 | `skyrim_shared/forms/TESBoundObject_277a80` | `TESObjectSTAT::Function277a80` (GUESS) | `sse-steam-1-7-104` / `0x277a80` / 69 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x277a80.json` | matched | full | - |
