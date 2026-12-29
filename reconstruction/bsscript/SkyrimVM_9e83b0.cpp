@@ -1,6 +1,5 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, the other sources named there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; a Fallout 4 sibling name; through the included headers, the other sources named there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e83b0 SkyrimVM::InventoryEventFilter::Load

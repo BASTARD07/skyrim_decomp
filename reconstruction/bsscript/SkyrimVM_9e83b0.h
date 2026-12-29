@@ -1,6 +1,5 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; a Fallout 4 sibling name, as in a merged unit; bsscript/SkyrimVM_9e82e0.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; a Fallout 4 sibling name; through the included headers, the other sources named there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none.
 // Load, items, lists, Insert: from bsscript/SkyrimVM_9e82e0.h, labelled there
 // BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bscore/BSStorage.h, labelled there
