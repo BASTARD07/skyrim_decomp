@@ -90818,7 +90818,9 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/GMemoryHeapPT_117c0e0` | `Function117df50` (GUESS) | `sse-steam-1-7-104` / `0x117df50` / 134 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0x117df50.json` | matched | full | - |
 | `unmapped/support/Obj117dfe0` | `Function117dfe0` (GUESS) | `sse-steam-1-7-104` / `0x117dfe0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x117dfe0.json` | matched | full | - |
 | `thirdparty/scaleform/GMemoryHeapPT` | `Function117dff0` (GUESS) | `sse-steam-1-7-104` / `0x117dff0` / 168 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x117dff0.json` | matched | full | - |
+| `unmapped/support/GSysAllocPaged_117e0a0` | `Function117e0a0` (GUESS) | `sse-steam-1-7-104` / `0x117e0a0` / 191 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x117e0a0.json` | matched | full | - |
 | `thirdparty/scaleform/GMemoryHeapPT` | `Function117e160` (GUESS) | `sse-steam-1-7-104` / `0x117e160` / 133 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x117e160.json` | matched | full | - |
+| `unmapped/support/GSysAllocPaged_117e1f0` | `Function117e1f0` (GUESS) | `sse-steam-1-7-104` / `0x117e1f0` / 335 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x117e1f0.json` | matched | full | - |
 | `unmapped/support/Obj117e340` | `Function117e340` (GUESS) | `sse-steam-1-7-104` / `0x117e340` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x117e340.json` | matched | full | - |
 | `unmapped/support/Obj117e350` | `Function117e350` (GUESS) | `sse-steam-1-7-104` / `0x117e350` / 48 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x117e350.json` | matched | full | - |
 | `unmapped/support/FreeFunction_117e380` | `Function117e380` (GUESS) | `sse-steam-1-7-104` / `0x117e380` / 44 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x117e380.json` | matched | full | - |
