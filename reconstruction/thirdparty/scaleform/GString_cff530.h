@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // GString, DataDesc, Release, capacity, refCount, data, get_desc, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, Clear, Users, number, a_number, LeavesNone, RemoveUser: GUESS(low)
+// kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, Clear, UserCount, number, bits, before, RemoveUser: GUESS(low)
 // g_emptyStringData, GetByteIndex: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp:1301 resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_3_f4.cpp:700 resembles DataDesc::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -22,25 +22,25 @@ public:
         // The top bit of the capacity says that every character is one byte long.
         bool HasOneByteCharacters() const { return static_cast<std::int64_t>(capacity) < 0; }
 
-        // How many references there were before one was given back.
-        class Users
+        // A count, and the same count as the interlocked operations take it.
+        union UserCount
         {
-        public:
-            explicit Users(long a_number) : number(a_number) {}
-
-            // Tells whether no reference is left.
-            bool LeavesNone() const { return number - 1 == 0; }
-
-        private:
-            long number;
+            std::int32_t number;
+            long         bits;
         };
 
-        // Gives one reference back. Strings are shared between threads, so the count changes with a locked instruction.
-        Users RemoveUser() { return Users(_InterlockedExchangeAdd(&refCount, -1)); }
+        // Gives one reference back and returns how many there were before.
+        std::int32_t RemoveUser()
+        {
+            UserCount before;
+            // Strings are shared between threads, so the count changes with a locked instruction.
+            before.bits = _InterlockedExchangeAdd(&refCount, -1);
+            return before.number;
+        }
 
         void Release()
         {
-            if (RemoveUser().LeavesNone()) {
+            if (RemoveUser() == 1) {
                 g_globalHeap->Free(this);
             }
         }
