@@ -32377,7 +32377,7 @@
 {"id":"sse-steam-1-7-104-0x1058e40","build_id":"sse-steam-1-7-104","rva":17141312,"size":200,"status":"matched","name":"bhkRigidBody::SetAngularVelocity","name_origin":"COMMUNITY","name_source":"@75eb46f6","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1058e40.json","report":"reports/sse-steam-1-7-104/0x1058e40.json"},
 {"id":"sse-steam-1-7-104-0x1058f10","build_id":"sse-steam-1-7-104","rva":17141520,"size":152,"status":"matched","name":"bhkRigidBody::SetLinearImpulse","name_origin":"COMMUNITY","name_source":"@1f6afe62","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1058f10.json","report":"reports/sse-steam-1-7-104/0x1058f10.json"},
 {"id":"sse-steam-1-7-104-0x1058fb0","build_id":"sse-steam-1-7-104","rva":17141680,"size":152,"status":"matched","name":"bhkRigidBody::SetAngularImpulse","name_origin":"COMMUNITY","name_source":"@6c4c5aa9","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1058fb0.json","report":"reports/sse-steam-1-7-104/0x1058fb0.json"},
-{"id":"sse-steam-1-7-104-0x10629a0","build_id":"sse-steam-1-7-104","rva":17181088,"size":3568,"status":"mapped","name":"bhkCharacterControllerCinfo::Function10629a0","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x10629a0","build_id":"sse-steam-1-7-104","rva":17181088,"size":3568,"status":"matched","name":"bhkCharacterControllerCinfo::Function10629a0","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x10629a0.json","report":"reports/sse-steam-1-7-104/0x10629a0.json"},
 {"id":"sse-steam-1-7-104-0x1063880","build_id":"sse-steam-1-7-104","rva":17184896,"size":903,"status":"mapped","name":"Function1063880","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x1063e80","build_id":"sse-steam-1-7-104","rva":17186432,"size":1770,"status":"mapped","name":"bhkCharacterController::Function1063e80","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x1064690","build_id":"sse-steam-1-7-104","rva":17188496,"size":55,"status":"matched","name":"bhkCharacterController::Function1064690","name_origin":"GUESS","name_source":"@0012571d","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1064690.json","report":"reports/sse-steam-1-7-104/0x1064690.json"},
@@ -123894,7 +123894,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T13:55:07Z",
+  "updated_at": "2026-12-29T13:57:52Z",
   "work_items": [
     {
       "id": "pin-target",
