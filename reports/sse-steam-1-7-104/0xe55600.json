@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cfbe4fb1eb284ba18310ff698c4bf6516d5a3079cc23582361297e69b59720ea",
+        "object_sha256": "4ccf3354d3af666ff92f127dfa8f17de1a381a07f3655b3075ab8bbd1f2f90e0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASMouseObject_e55600.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b76550d62b5ebe385c53bbcc2111842c555079d9",
+    "base_sha": "b0ba75dbe1b6366c4e8a12e02eba9f30d9df8aa4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fb112b0e556ef1741cb2c5ffd1d7b42dea72f9c3",
+    "head_sha": "4e0706ec2515ddfa5b3236a9df528b8e8f8cb22b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52474241232,
+    "run_id": 52500726170,
     "rva": "0xe55600",
     "schema": 2,
-    "source_sha256": "da8d36c3453ced35f295b03421f37d94fbf538017347c3b9ef1323d0a7b5d7e0",
+    "source_sha256": "349ae63da32c408404610e26472e82109e63dc8199368db1c2a68c35f26d89f1",
     "status": "pass",
     "symbols": [
       "??0GASMouseObject@@QEAA@PEAVGASEnvironment@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "62aafbbe2e55844cb1442ead5684cf33df820a4a09c3f130650c9134a52d7289",
           "code_sections": 1,
-          "object_sha256": "cfbe4fb1eb284ba18310ff698c4bf6516d5a3079cc23582361297e69b59720ea"
+          "object_sha256": "4ccf3354d3af666ff92f127dfa8f17de1a381a07f3655b3075ab8bbd1f2f90e0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASMouseObject_e55600.cpp",
-          "source_revision": "da8d36c3453ced35f295b03421f37d94fbf538017347c3b9ef1323d0a7b5d7e0"
+          "source_revision": "349ae63da32c408404610e26472e82109e63dc8199368db1c2a68c35f26d89f1"
         },
         "symbol_map_sha256": "b2ac53908946b8fea9f50f3419071484aadc943f74d0eb545d637dd870a46626",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASMouseObject_e55600.cpp",
-    "digest": "da8d36c3453ced35f295b03421f37d94fbf538017347c3b9ef1323d0a7b5d7e0",
+    "digest": "349ae63da32c408404610e26472e82109e63dc8199368db1c2a68c35f26d89f1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASMouseObject_e55600.cpp",
