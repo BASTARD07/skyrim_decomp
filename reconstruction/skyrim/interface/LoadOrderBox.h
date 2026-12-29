@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // LoadOrderBox: EXE_RTTI
-// Reset, Draw, Tick, HitTest, Select, MoveDown, SelectNext, MoveUp, SelectPrevious, a_index, Entry, entries, selected, unk5C: GUESS(low)
+// Reset, Draw, Tick, HitTest, Select, a_index, Entry, entries, selected, unk5C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,11 +22,6 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
 
     LoadOrderEntry* Select(std::uint32_t a_index);
-
-    void MoveDown();        // callee at 0x1602ad0, guess: swaps the marked line with the next one
-    void MoveUp();          // callee at 0x1602c20, guess: swaps the marked line with the one before
-    void SelectNext();      // callee at 0x1602d50
-    void SelectPrevious();  // callee at 0x1602f10
 
     LoadOrderEntry* Entry(std::uint32_t a_index) const
     {

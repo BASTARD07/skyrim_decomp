@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
 // Code origin: written from the pinned image listing; OfflineLoadOrder has the members of the merged skyrim/interface/OfflineLoadOrder.h
 // SPDX-License-Identifier: CC0-1.0
-// OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4. Declared again: the merged OfflineLoadOrder.h ends before the panel at 0x90 and calls the flag at 0x74 isMoving; the merged headers of LoadOrder, LoadOrder_1330c0.h and LoadOrder_15f7a00.h, have no slot 0x4 and leave the members read here untyped
+// OfflineLoadOrder, LoadOrder: EXE_RTTI STANDIN; the classes whose tables hold the two functions, in slot 0x4. Declared again: the merged OfflineLoadOrder.h ends before the panel at 0x90 and has a plain number at 0x74; the merged headers of LoadOrder, LoadOrder_1330c0.h and LoadOrder_15f7a00.h, have no slot 0x4 and leave the members read here untyped
 // OfflineLoadOrder::HitTest, list, focus, unk78, description: GUESS(low); as in the merged OfflineLoadOrder.h
 // LoadOrder::HitTest, usesOtherPanel, unk75, unk88, otherPanel, unk70, unk89, sidePanel, unkA0, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
 // Function1602a20, a_list, a_point, a_hit: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either

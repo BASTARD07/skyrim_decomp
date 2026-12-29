@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DescriptionBox: EXE_RTTI
-// kFaint, kFadeTime, kEndSpace, kScrollTime, Reset, Draw, Tick, HitTest, ScrollDown, ScrollUp, ScrollOn, ScrollBack, ScrollEnd, height, text, extra, SetFocus, a_focus, fade, unk58, scroll, step, line, canScroll: GUESS(low)
+// kFaint, kFadeTime, kEndSpace, kScrollTime, Reset, Draw, Tick, HitTest, ScrollDown, ScrollOn, ScrollBack, ScrollEnd, height, text, extra, SetFocus, a_focus, fade, unk58, scroll, step, line, canScroll: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +29,6 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
 
     void ScrollDown();
-    void ScrollUp();    // callee at 0x15ea740, compared in ScrollList_15ea740.cpp as a step of a list
     void ScrollOn();    // callee at 0x15ea7d0
     void ScrollBack();  // callee at 0x15ea900
 
