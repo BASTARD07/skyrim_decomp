@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none in this header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SwapBytes, a_data: GUESS(low) STANDIN; inferred from the member accesses
+// SwapBytes, a_data: GUESS(low)
 // a_mod, TESModel, TESImageSpaceModifier, LoadSubrecord, CAMERA_SHOT_DATA, data, cameraAction, location, target, flags, playerTimeMult, targetTimeMult, globalTimeMult, maxTime, minTime, targetPercentBetweenActors, nearTargetDistance, BGSCameraShot, AutoScrapBuffer, Function1e6640, Function1e6900, GetCurrentSubRecordType, GetFormType, ReadData, ReadNumber, SeekNextSubrecord, TESFile, actualChunkSize, isBigEndian, ByteOrder, FormIDStorage: from skyrim/camera/BGSCameraShot.h, skyrim_shared/forms/TESSound_388640.h and skyrim_shared/forms/FormIDStorage.h, labelled there
 // kEditorID, kScripts, kObjectBounds: from skyrim_shared/forms/TESSound_388640.h, labelled there
 #pragma once
