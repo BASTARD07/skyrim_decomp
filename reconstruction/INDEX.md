@@ -42786,6 +42786,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Character_68cbc0` | `Character::Function68cbc0` (GUESS) | `sse-steam-1-7-104` / `0x68cbc0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x68cbc0.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_68cbe0` | `Function68cbe0` (GUESS) | `sse-steam-1-7-104` / `0x68cbe0` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x68cbe0.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_68cc00` | `Actor::Function68cc00` (GUESS) | `sse-steam-1-7-104` / `0x68cc00` / 2185 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x68cc00.json` | matched | full | - |
+| `skyrim/ai/Actor_68e150` | `Actor::Function68e150` (GUESS) | `sse-steam-1-7-104` / `0x68e150` / 2644 | `o2-fpfast-reconstruction` | `reports/sse-steam-1-7-104/0x68e150.json` | matched | full | - |
 | `skyrim_shared/actors/Character_68ebb0` | `Character::Function68ebb0` (GUESS) | `sse-steam-1-7-104` / `0x68ebb0` / 160 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x68ebb0.json` | matched | full | - |
 | `skyrim_shared/actors/Character_68ec60` | `Character::Function68ec60` (GUESS) | `sse-steam-1-7-104` / `0x68ec60` / 35 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x68ec60.json` | matched | full | - |
 | `skyrim_shared/actors/Character_68ec90` | `Character::Function68ec90` (GUESS) | `sse-steam-1-7-104` / `0x68ec90` / 95 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x68ec90.json` | matched | full | - |
@@ -42955,6 +42956,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Actor_674b70` | `Actor::Function6a15c0` (GUESS) | `sse-steam-1-7-104` / `0x6a15c0` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6a15c0.json` | matched | full | - |
 | `skyrim_shared/actors/ActorPass` | `P2061::Actor::unk_IsInDialogue` (GUESS) | `sse-steam-1-7-104` / `0x6a15e0` / 46 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x6a15e0.json` | matched | full | - |
 | `unmapped/support/Obj6a1620` | `Function6a1620` (GUESS) | `sse-steam-1-7-104` / `0x6a1620` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6a1620.json` | matched | full | - |
+| `skyrim_shared/actors/Actor_6a1630` | `Actor::Function6a1630` (GUESS) | `sse-steam-1-7-104` / `0x6a1630` / 1423 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6a1630.json` | matched | full | - |
 | `unmapped/leaves/Leaf6a1bd0` | `Leaf6a1bd0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x6a1bd0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6a1bd0.json` | matched | family | open |
 | `skyrim_shared/actors/Actor_6a1be0` | `Actor::Function6a1be0` (GUESS) | `sse-steam-1-7-104` / `0x6a1be0` / 195 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6a1be0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6a1cb0` | `Function6a1cb0` (GUESS) | `sse-steam-1-7-104` / `0x6a1cb0` / 178 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6a1cb0.json` | matched | full | - |
@@ -87184,7 +87186,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj1097230` | `Function1097230` (GUESS) | `sse-steam-1-7-104` / `0x1097230` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1097230.json` | matched | full | - |
 | `skyrim/magic/Owner1097250` | `Function1097250` (GUESS) | `sse-steam-1-7-104` / `0x1097250` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1097250.json` | matched | full | - |
 | `bshavok/bhkCharProxyController_1097260` | `Function1097260` (GUESS) | `sse-steam-1-7-104` / `0x1097260` / 458 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1097260.json` | matched | full | - |
-| - | `bhkCharProxyController::ProcessConstraintsCallback` (COMMUNITY) | `sse-steam-1-7-104` / `0x10976a0` / 2540 | - | - | mapped | - | - |
+| `bshavok/bhkCharProxyController_10976a0` | `bhkCharProxyController::ProcessConstraintsCallback` (COMMUNITY) | `sse-steam-1-7-104` / `0x10976a0` / 2540 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x10976a0.json` | matched | full | - |
 | `bshavok/bhkCharProxyController_10980a0` | `bhkCharProxyController::ContactPointAddedCallback` (COMMUNITY) | `sse-steam-1-7-104` / `0x10980a0` / 144 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x10980a0.json` | matched | full | - |
 | `bshavok/bhkCharProxyController` | `bhkCharProxyController::ContactPointRemovedCallback` (COMMUNITY) | `sse-steam-1-7-104` / `0x1098140` / 57 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1098140.json` | matched | full | - |
 | `unmapped/support/Obj1098180` | `bhkCharProxyController::ObjectInteractionCallback` (COMMUNITY) | `sse-steam-1-7-104` / `0x1098180` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1098180.json` | matched | full | - |
