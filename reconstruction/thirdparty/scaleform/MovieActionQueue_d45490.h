@@ -13,6 +13,7 @@
 // GRectF: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // right, bottom, ScaleMode, viewport: GUESS(low)
 // SetNativeCall, a_character, a_function, MovieLevel, level, sprite, levels, levelCount, GetLevelMovie, a_level, kViewportChanged, scaleMode, visibleRect, dirtyFlags, a_source, NotifyStageResize_db1060, UpdateViewport_d54c00: GUESS(low)
+// GetController, kControllerShift, GetFunctionName, SetEvent, a_context: GUESS(low)
 // GFxMovieRoot names only the members that the units use.
 #pragma once
 
@@ -21,7 +22,16 @@
 // What happened to a clip, with the key and the mouse button that belong to it.
 struct GFxEventId
 {
+    static constexpr std::int32_t kControllerShift = 24;
+
     explicit GFxEventId(std::uint32_t a_id) : id(a_id), unk04(0), unk08(0xFF000000), unk0C(0) {}
+
+    // The controller that the event comes from; -1 for none.
+    std::int32_t GetController() const { return static_cast<std::int32_t>(unk08) >> kControllerShift; }
+
+    // The name of the script method that handles the event.
+    GASString GetFunctionName(GASStringContext* a_context) const;  // callee at 0xd27890
+
 
     std::uint32_t id;     // 00
     std::uint32_t unk04;  // 04
@@ -75,6 +85,15 @@ struct QueuedAction : public GNewOverrideBase
         type = kNone;
         script = nullptr;
         queueId = 0;
+    }
+
+    // Makes the action an event of a character.
+    void SetEvent(GFxASCharacter* a_character, GFxEventId a_event)
+    {
+        type = kEvent;
+        character = a_character;
+        script = nullptr;
+        event = a_event;
     }
 
     // Makes the action a call of a C++ function for a character.

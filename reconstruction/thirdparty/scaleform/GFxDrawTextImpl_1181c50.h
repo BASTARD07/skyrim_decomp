@@ -13,10 +13,20 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 resembles RefPtr::~RefPtr (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Origin note: RefPtr::~RefPtr resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:20098 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:1015 resembles RefPtr::~RefPtr (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// MemoryHeap::GetAllocHeap, MemoryHeap::Slot0D, MemoryHeap::AllocAutoHeap, AllocInfo, statId, owner, block, ParagraphFormat::operator=: GUESS(low)
+// Alignment and its values, SetAlignment, SetLeftMargin, SetRightMargin, SetIndent, SetLeading, kAlignmentPresent, kAlignmentShift, kAlignmentBits, value: GUESS(low)
+// kIndentPresent, kLeadingPresent, kLeftMarginPresent, kRightMarginPresent: GUESS(low)
+// ParagraphFormat::InitByDefaultValues: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Says what a block of memory is for.
+struct AllocInfo
+{
+    std::uint32_t statId;  // 00
+};
 
 class MemoryHeap
 {
@@ -34,6 +44,11 @@ public:
     virtual void* Alloc(std::size_t byteCount, void* allocInfo);
     virtual void  Slot0B();
     virtual void  Free(void* ptr);
+    virtual void  Slot0D();
+    // A block of heap memory next to the one that a_owner lies in.
+    virtual void* AllocAutoHeap(const void* owner, std::size_t byteCount, const AllocInfo* allocInfo);  // 0E
+    // The heap that a block lies on.
+    virtual MemoryHeap* GetAllocHeap(const void* block);  // 0F
 };
 
 extern MemoryHeap* g_globalHeap;
@@ -98,6 +113,23 @@ namespace Text {
 class ParagraphFormat
 {
 public:
+    enum Alignment : std::uint16_t
+    {
+        kLeft = 0,
+        kRight = 1,
+        kJustify = 2,
+        kCenter = 3
+    };
+
+    // Bits of presentMask, which also holds the alignment.
+    static constexpr std::uint16_t kAlignmentPresent = 0x0001;
+    static constexpr std::uint16_t kIndentPresent = 0x0004;
+    static constexpr std::uint16_t kLeadingPresent = 0x0008;
+    static constexpr std::uint16_t kLeftMarginPresent = 0x0010;
+    static constexpr std::uint16_t kRightMarginPresent = 0x0020;
+    static constexpr std::uint16_t kAlignmentShift = 9;
+    static constexpr std::uint16_t kAlignmentBits = 0x0600;
+
     ParagraphFormat()
         : refCount(1)
         , tabStops(nullptr)
@@ -113,6 +145,34 @@ public:
     ~ParagraphFormat()
     {
         FreeTabStops();
+    }
+
+    void            operator=(const ParagraphFormat& other);  // callee at 0xdfd750
+    void            InitByDefaultValues();                    // callee at 0xdff170
+    void SetAlignment(Alignment value)
+    {
+        presentMask = (presentMask & ~kAlignmentBits) | (value << kAlignmentShift);
+        presentMask |= kAlignmentPresent;
+    }
+    void SetLeftMargin(std::uint32_t value)
+    {
+        leftMargin = static_cast<std::uint16_t>(value);
+        presentMask |= kLeftMarginPresent;
+    }
+    void SetRightMargin(std::uint32_t value)
+    {
+        rightMargin = static_cast<std::uint16_t>(value);
+        presentMask |= kRightMarginPresent;
+    }
+    void SetIndent(std::int32_t value)
+    {
+        indent = static_cast<std::int16_t>(value);
+        presentMask |= kIndentPresent;
+    }
+    void SetLeading(std::int32_t value)
+    {
+        leading = static_cast<std::int16_t>(value);
+        presentMask |= kLeadingPresent;
     }
 
     void            FreeTabStops();

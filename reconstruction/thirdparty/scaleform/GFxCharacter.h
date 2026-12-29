@@ -4,6 +4,7 @@
 // GFxCharacter, GetEnvironment, resourceID, createdFrame, parentClip, colorTransform, matrix, GFxASCharacter, movieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
+// GetMovieRoot, HasClipEventHandler, a_event: GUESS(low)
 // displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
 // GASFnCall: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // The two character classes declare every slot, most of them without a known purpose.
@@ -93,7 +94,7 @@ public:
     virtual void            Unk_12(void);           // 12
     virtual void            Unk_13(void);           // 13
     virtual void            Unk_14(void);           // 14
-    virtual void            Unk_15(void);           // 15
+    virtual GFxMovieRoot*   GetMovieRoot();         // 15
     virtual void            Unk_16(void);           // 16
     virtual void            Unk_17(void);           // 17
     virtual void            Unk_18(void);           // 18
@@ -197,6 +198,7 @@ public:
 
     GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90
 
+    bool HasClipEventHandler(const GFxEventId& a_event);  // callee at 0xd359f0
     void GetAbsolutePath(GString* a_path);        // callee at 0xd33400
     void Functiond38130(const GASString& a_name);  // compared: 0xd38130
 
