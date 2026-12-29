@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the executable's run-time type information; community declarations, CrashLogger PDB names and sibling declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information; through bscore/BSIntrusiveRefCounted.h, bscore/MemoryManager.h, skyrim/interface/ContentMenu_5736c0.h, skyrim/interface/InventoryUpdateData_98d0d0.h, unmapped/support/ContentCallback_573950.h, unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there: community declarations, CrashLogger PDB names, names of sibling symbol files and sibling declarations; sibling bodies named below by the origin check only).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, BSString::MakeBlock, ClampLength5727a0 and AllocateBlock5727a0, after the merged bscore/BSStringT_10d710.h, with its two bounded copies as calls; BSTSmartPointer::operator=, IMessageBoxCallback::AddRef and IMessageBoxCallback::Release, after CallbackPtr_5b5470 in the merged unmapped/support/FreeFunction_5b5470.h; BSTArray::Add and BSTArrayAllocatorFunctor, after the merged bscore/BSTArray_675110.h
@@ -8,11 +8,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operator new (operatornew) (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bcb230.cpp:103 resembles BSString::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00660000_o2.cpp:22045 resembles BSString::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// ContentMenu::errorCallback, IMessageBoxCallback, BSTArrayAllocatorFunctor: EXE_RTTI
+// ContentMenu::errorCallback, errorCallback, IMessageBoxCallback, BSTArrayAllocatorFunctor: EXE_RTTI
 // Run, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/interface/IMessageBoxCallback_5b7b80.h
+// BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h, labelled there
+// MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
+// FilterResult, FinishUpdate, IsHandled, Refresh, ResultName, ResultText_573950, c_str, refresh: from unmapped/support/ContentCallback_573950.h, labelled there
 // Function10c1d0, Function10c240, BufferRelease_5865d0: from unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
-// BSString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmartPointer, IAllocatorFunctor, Set, MakeBlock, Add, AddUninitialized, Allocate, Reallocate, Deallocate, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_maxLength, a_newCount, a_object, a_oldCount, a_size, a_text, a_value: from skyrim/interface/InventoryUpdateData_98d0d0.h, labelled there
-// ContentMenu, MessageBoxData, a_resultCode: from skyrim/interface/ContentMenu_5736c0.h, labelled there
+// BSString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmartPointer, IAllocatorFunctor, Free, bodyText, buttonText, callback, Set, MakeBlock, Add, AddUninitialized, Allocate, Reallocate, Deallocate, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_maxLength, a_newCount, a_object, a_oldCount, a_size, a_text, a_value: from skyrim/interface/InventoryUpdateData_98d0d0.h, labelled there
+// ContentMenu, GFxValue, MessageBoxData, a_resultCode: from skyrim/interface/ContentMenu_5736c0.h, labelled there
 // AddRef, Release, menu, a_menu, a_message, a_data, ClampLength5727a0, AllocateBlock5727a0, a_length, a_block, allocator, textLength, limit, size, count, old, oldSize, block, room, release, index, kMessageBoxType5727a0, g_string18eed98, g_string18eede8: GUESS(low)
 // QueueMessageBox962a90: GUESS(low); named as in the merged skyrim/interface/ConstructibleObjectMenu_920e30.h
 #pragma once
