@@ -46,6 +46,7 @@
 // Partial views: the merged skyrim/ai/BGSProcedurePatrol_47ac50.h brings bsscript/Actor_6c5220.h, which lacks the actor methods used here and is at the size limit for a file;
 // skyrim/ai/AIProcess_6ed650.h brings a handle header that clashes with the one whose out-of-line lookups these functions call.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_6_f4.cpp:53 resembles BSTSmartPointer::Reset (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// CreateExecState, IsAtRequestGoal, BGSProcedurePatrol::GetBoolParam: GUESS(low); helpers of the units
 // BSTSmartPointer::Acquire, BSTSmartPointer::Release: GUESS(low); the community header has them on the policy class of the pointer
 #pragma once
 

@@ -61,7 +61,9 @@ bool Actor::InitializeChairBedQuickAnim(TESObjectREFR& arFurniture, std::uint32_
         const ObjectRefHandle furniture = GetHandle(&arFurniture);
         const TESFurniture* base = static_cast<TESFurniture*>(arFurniture.GetBaseObject());
         const bool sleeps = base && base->CanSleep();
-        // The process keeps the number of the marker in one byte.
+        // NOTE: original: the number of the marker is cut to one byte here and passed on as a 32-bit value. Marker numbers are bytes
+        // elsewhere too: cCurrentTargetMarker in the merged skyrim/ai/BGSProcedureSandboxExecState.h, and a_markerID, which
+        // the merged skyrim/ai/BGSProcessContext.h declares for the function that calls this one.
         const std::uint8_t marker = static_cast<std::uint8_t>(auiIndex);
         currentProcess->Function7246a0(this, sleeps ? SIT_SLEEP_STATE::kWantToSleep : SIT_SLEEP_STATE::kWantToSit, furniture, marker);
 
