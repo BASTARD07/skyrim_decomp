@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterRigidBody_10df370::Unk_2B: CRASHLOGGER_PDB(59818@2026.10.24); there bhkCharacterRigidBody::Unk_2B
 // bhkCharacterRigidBodyCinfo: EXE_RTTI
-// hkpCharacterRigidBodyCinfo_10df370, hkpCharacterControllerCinfo_10df370: EXE_RTTI STANDIN; the image's names without the suffix
+// hkpCharacterRigidBodyCinfo_10df370, hkpCharacterControllerCinfo_10df370, hkSerializableCinfo_10df370: EXE_RTTI STANDIN; the image's names without the suffix
 // bhkCharacterRigidBody_10df370, a_free, unk10 to unk78: GUESS(low)
 #pragma once
 
@@ -43,8 +43,14 @@ public:
 static_assert(offsetof(hkpCharacterRigidBodyCinfo_10df370, unk78) == 0x78, "hkpCharacterRigidBodyCinfo_10df370 unk78 offset");
 static_assert(sizeof(hkpCharacterRigidBodyCinfo_10df370) == 0x80, "hkpCharacterRigidBodyCinfo_10df370 size");
 
-// The game's settings for a character body; the empty base comes last.
-struct bhkCharacterRigidBodyCinfo : hkpCharacterRigidBodyCinfo_10df370, bhkCinfo
+// The empty base that bhkSerializable::cinfo points to; the merged bhkRigidBody.h calls it bhkCinfo there. Other merged
+// headers give it a pointer member, but here it starts where the 0x80 bytes of the object end, so it has no room for one.
+class hkSerializableCinfo_10df370
+{
+};
+
+// The game's settings for a character body; the empty base comes last. The merged bhkCharacterRigidBody_10df200.h is built on this header.
+struct bhkCharacterRigidBodyCinfo : hkpCharacterRigidBodyCinfo_10df370, hkSerializableCinfo_10df370
 {
 };
 static_assert(sizeof(bhkCharacterRigidBodyCinfo) == 0x80, "bhkCharacterRigidBodyCinfo size");

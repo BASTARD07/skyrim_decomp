@@ -5,7 +5,7 @@
 // CI hash: 0x5865d0 ??0Item_5865d0@@QEAA@PEBX@Z
 // 0x586410 Item_5865d0::Item_5865d0
 // CI hash: 0x586410 ??0Item_5865d0@@QEAA@PEBUSource_586410@@@Z
-// Adapted bodies: ClampLength_5865d0, FreeBuffer_5865d0, String_5865d0::AllocateBlock and String_5865d0::Set of the header, from FreeFunction_610d20.h; the two constructors repeat each other, up to the last call
+// Adapted bodies: ClampLength_5865d0, String_5865d0::AllocateBlock and String_5865d0::Set of the header, from FreeFunction_610d20.h; the two constructors repeat each other, up to the last call
 
 #include "FreeFunction_5865d0.h"
 

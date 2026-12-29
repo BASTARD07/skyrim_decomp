@@ -60,7 +60,7 @@ inline TESObjectREFR* AsActor_2cec80(TESObjectREFR* a_ref)
     return a_ref->formType == kActorType_2cec80 ? a_ref : nullptr;
 }
 
-// Checks where each actor stands that is not the ignored one and that is on the lock list of the cell; a failed check stops the walk.
+// Checks where each actor stands that is not the ignored one and that is on the lock list of the cell; one without a known place, or whose place passes the test, stops the walk.
 struct ActorLocationVisitor_2cec80
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> a_ref) const

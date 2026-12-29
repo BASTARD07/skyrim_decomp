@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the fields of the launch data follow the community declaration named in the header.
-// Adapted bodies: none
+// Code origin: reconstruction from the pinned image listing, with one adapted constructor; the fields of the launch data follow the community declaration named in the header.
+// Adapted bodies: the constructor of LaunchData_1bd1e0 in the header, from LaunchData of skyrim_shared/refs/GrenadeProjectile_7f9ae0.h
 // 0x1bd1e0 Function1bd1e0
 // CI hash: 0x1bd1e0 ?Function1bd1e0@@YAPEAUHandle_1bd1e0@@PEAXPEAU1@PEAUForm_1bd1e0@@PEBUVec3_1bd1e0@@3PEAUCell_1bd1e0@@PEBUWorldSpace_1bd1e0@@@Z
 

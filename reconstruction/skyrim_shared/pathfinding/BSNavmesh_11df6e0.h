@@ -10,7 +10,7 @@
 
 struct BSNavmeshTriangle
 {
-    // Writes the vertex numbers at both ends of an edge; edge 2 ends at vertex 0. False without a triangle.
+    // Writes the vertex numbers at both ends of an edge; edge 2 ends at vertex 0. False without a triangle, as for number 0 of a navmesh that has none.
     static bool GetEdge(const BSNavmeshTriangle* face, std::uint32_t edge, std::uint16_t& first, std::uint16_t& second)
     {
         if (face) {
