@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (BSAudioManager::Initialize; CC0-1.0)
-// The adapted body of Initialize and the constructor of BSAudioManagerThread: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:176 (the constructor of BSAudioManagerThread; CC0-1.0)
+// The adapted bodies of Initialize and of the constructor of BSAudioManagerThread: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24); partial view with the constructor taken in
 // AudioFactories, AudioFactories::QInstance, AudioFactories::GetFactory, Wait: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAudioManagerThread::ThreadProc, unk60, unk61: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSAudioManagerThread::unk50, BSAudioManagerThread::unk58: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CloseHandle, WaitForSingleObject, ReleaseSemaphore: Windows functions
-// InitSemaphore, SetPriority, StartWithName, SetHardwareThread, SetName, Functioneaed40, QNullImplName, g_threadName1a20498, unk50, unk58, unk64, a_name, a_object, a_stackSize, a_thread, a_priority, a_threadId, a_size, a_handle, a_milliseconds, a_releaseCount, a_previousCount: GUESS(low)
+// InitSemaphore, SetPriority, StartWithName, SetHardwareThread, SetName, Functioneaed40, QNullImplName, g_threadName1a20498, unk64, a_name, a_object, a_stackSize, a_thread, a_priority, a_threadId, a_size, a_handle, a_milliseconds, a_releaseCount, a_previousCount: GUESS(low)
 // IBSTCreator: from bssystem/AutoRegisterFactory.h, labelled there
 // BSAudioManager, BSAudioInit, BSSoundMessage and the types beside them: from BSAudioManager_ccb540.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:173 resembles BSAudioManagerThread::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)

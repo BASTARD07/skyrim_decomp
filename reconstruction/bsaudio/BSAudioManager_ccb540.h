@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; community declarations; the Fallout 4 sibling; sibling sources through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the adapted bodies named below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAudioManager, BSAudioManager::KillAll, BSAudioManager::SetListenerPosition, BSAudioManager::SetListenerOrientation, BSAudioManager::ComposeMessage, frontQueue, messageQueues, activeSounds, flags, BSSoundMessage, message, id, iData, pData, spData, next, prev, SoundMessageList, SoundMessageList::AddTail: CRASHLOGGER_PDB(59818@2026.10.24)
 // SOUND_MSG, SOUND_MSG::Init, SOUND_MSG::Shutdown, SOUND_MSG::Play, SOUND_MSG::PlayAfter, SOUND_MSG::FadeIn, SOUND_MSG::SetVolume, SOUND_MSG::SetFrequency, SOUND_MSG::VolumeChanged, SOUND_MSG::SetPosition, SOUND_MSG::SetStaticAttenuation, SOUND_MSG::LoadForPlayback, SOUND_MSG::KillAll, SOUND_MSG::ReleaseSound, SOUND_MSG::RegisterMovingSound, SOUND_MSG::StopMovingSoundOnTarget, SOUND_MSG::SetListenerPosition, SOUND_MSG::SetListenerFrontOrientation, SOUND_MSG::SetListenerTopOrientation, SOUND_MSG::SetOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -19,7 +19,7 @@
 // BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
 // BSAudioManager::Initialize, BSAudioManager::StartAudioThread, BSAudioManager::AcquireMessage, BSAudioInit, BSAudioCallbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, uiAudioHWThread, fMasterVolume, bUseNullImpl, bCacheSounds, SystemName, Callbacks, InitSettings, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // freeMessages, processedMessages, SoundMessageStack, size, bottomless, top: CRASHLOGGER_PDB(59818@2026.10.24)
-// audioThreadID, SoundMessageStack::Push, BSSoundMessage::BSSoundMessage, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
+// audioThreadID, SoundMessageStack::Push, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
 // Adapted bodies: BSSoundMessage::BSSoundMessage and AcquireMessage from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103 and :225 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:100 resembles BSSoundMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -363,7 +363,7 @@ public:
 
     static constexpr std::uint32_t kFlagRunning = 1;
     static constexpr std::uint32_t kStartFailedBit = 2;  // guess: the platform did not start
-    static constexpr std::uint32_t kNoAudioBit = 5;      // the system that plays nothing is in use
+    static constexpr std::uint32_t kNoAudioBit = 5;      // set when the system that plays nothing was chosen at the start
     static constexpr std::uint32_t kAudioInitContext = 0x2B;
     static constexpr std::int32_t kMessagePoolSize = 256;
     static constexpr std::int32_t kThreadStackSize = 0x8000;

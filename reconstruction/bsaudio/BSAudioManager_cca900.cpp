@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; public sibling source; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the Fallout 4 and New Vegas siblings; the pinned image listing).
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xcca900 BSAudioManager::Initialize
-// Adapted bodies: BSAudioManager::Initialize and the start of the thread, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (CC0-1.0)
+// Adapted bodies: BSAudioManager::Initialize, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager.cpp:1102 has a body of StartAudioThread of the same shape (read after the match; nothing was adapted from it; CC0-1.0)
 #include "BSAudioManager_cca900.h"
 
 // Starts the audio thread unless it runs, and lets it go on when it waits.
