@@ -100,6 +100,7 @@ import header_check  # noqa: E402
 import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
+from contrib_dependents import RENAMED_SYMBOLS  # noqa: E402
 from contrib_publication import MAX_FUNCTIONS, PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
@@ -1139,7 +1140,8 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
     """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
 
     `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only `class`/`struct` keyword
-    changes, plain return type corrections and added trailing parameters (`_is_allowed_symbol_change`) are permitted, and each
+    changes, plain return type corrections, added trailing parameters and the two renames listed in
+    `contrib_dependents.RENAMED_SYMBOLS` (`_is_allowed_symbol_change`) are permitted, and each
     re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
     or new symbol).
     """
@@ -1153,7 +1155,7 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
         if rva in seen or not old_symbol or not new_symbol or old_symbol == new_symbol:
             continue
         seen.add(rva)
-        if not _is_allowed_symbol_change(old_symbol, new_symbol):
+        if not _is_allowed_symbol_change(old_symbol, new_symbol, rva):
             problems.append(dict(rva=rva, kind='non-mangling-change',
                                  old_symbol=old_symbol, new_symbol=new_symbol))
             continue
@@ -8929,7 +8931,8 @@ class Bot:
                           file=sys.stderr, flush=True)
                 state.set('decision', decision)
             state.set('records', str(records))
-            accepted_rerecord = sorted((set(extra) | set(stale)) & set(matched))
+            # A function whose old unit the PR deletes is not in `stale`; a listed rename (#6334) is checked even so.
+            accepted_rerecord = sorted((set(extra) | set(stale) | set(RENAMED_SYMBOLS)) & set(matched))
             if decision['merge'] and accepted_rerecord:
                 sym_changes, sym_names = self.companion_symbol_changes(records, accepted_rerecord)
                 if sym_changes:
