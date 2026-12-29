@@ -44915,6 +44915,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_6f49f0` | `Function6f49f0` (GUESS) | `sse-steam-1-7-104` / `0x6f49f0` / 328 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6f49f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6f4b40` | `Function6f4b40` (GUESS) | `sse-steam-1-7-104` / `0x6f4b40` / 121 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6f4b40.json` | matched | full | - |
 | `unmapped/support/Obj6f4bc0` | `Function6f4bc0` (GUESS) | `sse-steam-1-7-104` / `0x6f4bc0` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6f4bc0.json` | matched | full | - |
+| `skyrim/ai/AIProcess_6f4be0` | `Function6f4be0` (GUESS) | `sse-steam-1-7-104` / `0x6f4be0` / 285 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6f4be0.json` | matched | full | - |
 | `skyrim/ai/AIProcess_6f4d10` | `Function6f4d10` (GUESS) | `sse-steam-1-7-104` / `0x6f4d10` / 985 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x6f4d10.json` | matched | full | - |
 | `leaves/StateQueries` | `Function6f50f0` (GUESS) | `sse-steam-1-7-104` / `0x6f50f0` / 40 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6f50f0.json` | matched | full | - |
 | `skyrim/ai/ActorProcess_6f5120` | `ActorProcess::IsDoingFavor_14064F850` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x6f5120` / 24 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6f5120.json` | matched | full | - |
@@ -52187,6 +52188,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Owner8540a0` | `Function8540a0` (GUESS) | `sse-steam-1-7-104` / `0x8540a0` / 109 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8540a0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_854120` | `Function854120` (GUESS) | `sse-steam-1-7-104` / `0x854120` / 200 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x854120.json` | matched | full | - |
 | `gamebryo/nimain/NiTPrimitiveArray_CombatGroup___8541f0` | `Function8541f0` (GUESS) | `sse-steam-1-7-104` / `0x8541f0` / 45 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8541f0.json` | matched | full | - |
+| `skyrim/ai/combat/CombatGroupManager854230_854300` | `Function854300` (GUESS) | `sse-steam-1-7-104` / `0x854300` / 375 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x854300.json` | matched | full | - |
 | `leaves/MemoryManagerFactories_01` | `Function854480` (GUESS) | `sse-steam-1-7-104` / `0x854480` / 76 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x854480.json` | matched | full | - |
 | `skyrim/ai/combat/FreeFunction_8544e0` | `Function8544e0` (GUESS) | `sse-steam-1-7-104` / `0x8544e0` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8544e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_854550` | `Function854550` (GUESS) | `sse-steam-1-7-104` / `0x854550` / 251 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x854550.json` | matched | full | - |
@@ -56794,6 +56796,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/HUDChargeMeter_938200` | `HUDChargeMeter::Function938200` (GUESS) | `sse-steam-1-7-104` / `0x938200` / 781 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x938200.json` | matched | full | - |
 | `skyrim/interface/HUDChargeMeter_938520` | `HUDChargeMeter::Function938520` (GUESS) | `sse-steam-1-7-104` / `0x938520` / 136 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x938520.json` | matched | full | - |
 | `unmapped/support/Compass_9388c0` | `Function9388c0` (GUESS) | `sse-steam-1-7-104` / `0x9388c0` / 316 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9388c0.json` | matched | full | - |
+| `skyrim/interface/EnemyHealth_9390e0` | `Function9390e0` (GUESS) | `sse-steam-1-7-104` / `0x9390e0` / 390 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9390e0.json` | matched | full | - |
 | `unmapped/support/Obj939270` | `Function939270` (GUESS) | `sse-steam-1-7-104` / `0x939270` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x939270.json` | matched | full | - |
 | `unmapped/support/Obj9392b0` | `Function9392b0` (GUESS) | `sse-steam-1-7-104` / `0x9392b0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9392b0.json` | matched | full | - |
 | `unmapped/support/EnemyHealth_939320` | `Function939320` (GUESS) | `sse-steam-1-7-104` / `0x939320` / 335 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x939320.json` | matched | full | - |
