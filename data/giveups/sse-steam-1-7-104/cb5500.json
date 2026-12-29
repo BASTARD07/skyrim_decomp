@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcb5500",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Forward floating-point scan with a fixed initial element, a running index and different floating-point settings."
+      ],
+      "still_differs": "The comparisons and loop induction differ. Fast floating point removed the self-comparison.",
+      "suspected_cause": "The intended behavior for unordered values and the comparison source are uncertain.",
+      "best_similarity": 21.09,
+      "similarity_basis": "27 of 128 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
