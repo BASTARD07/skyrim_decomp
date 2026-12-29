@@ -15,7 +15,7 @@ BSAudio& BSAudioManager::QPlatformInstance() { return *platformInstance; }
 // Reports whether both singletons have been created.
 bool BSAudioManager::QInitialized()
 {
-    return audioManagerInstance != nullptr && platformInstance != nullptr;
+    return g_audioManager3273930 != nullptr && platformInstance != nullptr;
 }
 
 void BSAudioManager::Functionccb0a0(std::uint32_t a_value)
