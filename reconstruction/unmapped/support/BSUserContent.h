@@ -27,6 +27,7 @@ enum BNetResult : int;
 // A number and a text.
 struct NumberedText
 {
+    NumberedText(const NumberedText& a_other);  // callee at 0xce7ac0, declared only
     std::uint32_t number;   // 00
     BSStringT_5f8e60 text;  // 08
     ~NumberedText();  // callee at 0xce7b10
@@ -187,4 +188,13 @@ static_assert(offsetof(BSUserContentCollection, unkD8) == 0xD8, "BSUserContentCo
 static_assert(offsetof(BSUserContentCollection, unk100) == 0x100, "BSUserContentCollection::unk100 offset");
 static_assert(offsetof(BSUserContentCollection, unk120) == 0x120, "BSUserContentCollection::unk120 offset");
 static_assert(offsetof(BSUserContentCollection, unk180) == 0x180, "BSUserContentCollection::unk180 offset");
+
+// One entry of the two lists: what identifies a piece of content, a value and a text.
+struct BSUserContentCollection::Entry
+{
+    TextPair unk00;          // 00
+    std::uint64_t unk28;     // 28
+    BSStringT_5f8e60 unk30;  // 30
+};
+static_assert(sizeof(BSUserContentCollection::Entry) == 0x40, "BSUserContentCollection::Entry size");
 }  // namespace BSPlatform
