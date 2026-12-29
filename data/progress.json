@@ -15437,7 +15437,7 @@
 {"id":"sse-steam-1-7-104-0xffc480","build_id":"sse-steam-1-7-104","rva":16761984,"size":8,"status":"matched","named":false,"name":"BSMasterParticleSystem::GetRTTI","name_origin":"COMMUNITY","name_source":"@3449fa3b","owner":"awarebayes","evidence":"findings/p92-unit-supply-selection.md","report":"reports/sse-steam-1-7-104/0xffc480.json"},
 {"id":"sse-steam-1-7-104-0xffc810","build_id":"sse-steam-1-7-104","rva":16762896,"size":99,"status":"matched","named":false,"name":"BSProceduralLightningController::LoadBinary","name_origin":"COMMUNITY","name_source":"@8c926cac","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xffc810.json","report":"reports/sse-steam-1-7-104/0xffc810.json"},
 {"id":"sse-steam-1-7-104-0xffc920","build_id":"sse-steam-1-7-104","rva":16763168,"size":142,"status":"matched","named":false,"name":"BSProceduralLightningController::RegisterStreamables","name_origin":"COMMUNITY","name_source":"@aae0ea23","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xffc920.json","report":"reports/sse-steam-1-7-104/0xffc920.json"},
-{"id":"sse-steam-1-7-104-0xffca50","build_id":"sse-steam-1-7-104","rva":16763472,"size":345,"status":"mapped","name":"BSProceduralLightningController::IsEqual","name_origin":"COMMUNITY","name_source":"@c50b7e1c","owner":"awarebayes","evidence":"findings/queue-normal-selection.md"},
+{"id":"sse-steam-1-7-104-0xffca50","build_id":"sse-steam-1-7-104","rva":16763472,"size":345,"status":"matched","name":"BSProceduralLightningController::IsEqual","name_origin":"COMMUNITY","name_source":"@c50b7e1c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xffca50.json","report":"reports/sse-steam-1-7-104/0xffca50.json"},
 {"id":"sse-steam-1-7-104-0xffd780","build_id":"sse-steam-1-7-104","rva":16766848,"size":8,"status":"matched","named":false,"name":"LeafAddressffd780::Address","name_origin":"GUESS","name_source":"@a2d28f99","owner":"awarebayes","evidence":"findings/ghidra-import.md","report":"reports/sse-steam-1-7-104/0xffd780.json"},
 {"id":"sse-steam-1-7-104-0xffd790","build_id":"sse-steam-1-7-104","rva":16766864,"size":38,"status":"matched","name":"BSProceduralLightningController::TargetIsRequiredType","name_origin":"COMMUNITY","name_source":"@127f206a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xffd790.json","report":"reports/sse-steam-1-7-104/0xffd790.json"},
 {"id":"sse-steam-1-7-104-0xffd7c0","build_id":"sse-steam-1-7-104","rva":16766912,"size":6,"status":"matched","named":false,"name":"BSProceduralLightningController::GetInterpolatorCount","name_origin":"COMMUNITY","name_source":"@3fab1ef7","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xffd7c0.json","report":"reports/sse-steam-1-7-104/0xffd7c0.json"},
@@ -123234,7 +123234,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T07:04:25Z",
+  "updated_at": "2026-12-29T07:06:26Z",
   "work_items": [
     {
       "id": "pin-target",
