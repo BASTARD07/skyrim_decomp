@@ -22,6 +22,7 @@ struct Persistent63fa50
 {
     void Restore(Buffer63fa50* buffer, bool alternate);
 
+    // Add the restored form and its count to the selected group.
     void Store(Form63fa50* form, unsigned count, bool alternate)
     {
         if (alternate) {

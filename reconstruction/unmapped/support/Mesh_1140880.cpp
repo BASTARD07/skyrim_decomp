@@ -6,6 +6,7 @@
 // CI hash: 0x1140880 ?LabelGroups_1140880@@YAHPEAUMesh_1140880@@@Z
 #include "Mesh_1140880.h"
 
+// Label and count connected sets of faces within each group.
 int LabelGroups_1140880(Mesh_1140880* mesh)
 {
     int components = 0;

@@ -7,6 +7,7 @@
 // CI hash: 0xcc25c0 ?Test@Convex_cc25c0@@QEAAXAEBUhkpCdBody@@0AEBUhkpCollisionInput@@AEAUCollector@1@@Z
 #include "Convex_cc25c0.h"
 
+// Update the separating axis and report the pair on penetration or solver failure.
 void Convex_cc25c0::Test(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput&, Collector& collector)
 {
     hkTimerBeginList(g_convexList1a1eec8, g_first1a1eed0);

@@ -50,6 +50,7 @@ struct Effects63fa50 : Storage63fa50, Length63fa50
 {
     void Resize(unsigned);  // callee at 0x6417f0
 
+    // Destroy the loaded effects and release their storage.
     ~Effects63fa50()
     {
         auto* base = items;
@@ -63,6 +64,7 @@ struct Effects63fa50 : Storage63fa50, Length63fa50
         }
     }
 
+    // Remove one effect and close the gap without shrinking the allocation.
     void Remove(unsigned i)
     {
         if (size == 1) {
@@ -154,11 +156,13 @@ struct Form63fa50
 
     virtual void SetID(unsigned, bool);  // 38
 
+    // Return the indexed effect, or null past the end of the list.
     Effect63fa50* EffectAt(unsigned i) const
     {
         return i < count ? effects[i] : nullptr;
     }
 
+    // Compare the number, order and contents of the effects.
     bool SameEffects(Effects63fa50& items) const
     {
         if (items.size != count) {

@@ -6,6 +6,7 @@
 // CI hash: 0x1140590 ?LabelComponents_1140590@@YAHPEAUMesh_1140590@@@Z
 #include "Mesh_1140590.h"
 
+// Label and count the connected components of the mesh.
 int LabelComponents_1140590(Mesh_1140590* mesh)
 {
     int components = 0;

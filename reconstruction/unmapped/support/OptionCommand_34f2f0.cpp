@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "OptionCommand_34f2f0.h"
 
+// Look up a setting in the available collections and convert the supplied text to its value type.
 bool OptionCommand_34f2f0::ChangeOption(const SCRIPT_PARAMETER* params, ScriptData* data, TESObjectREFR* subject, TESObjectREFR* container,
                           Script* script, ScriptLocals* locals, double&, std::uint32_t& offset)
 {

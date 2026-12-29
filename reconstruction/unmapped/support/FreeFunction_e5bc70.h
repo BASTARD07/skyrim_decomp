@@ -16,6 +16,7 @@ struct Namee5bc70 : GString
 {
     Namee5bc70();  // callee at 0xcfd1b0
 
+    // Read the string length without the high flag bit.
     bool Empty() const
     {
         const auto* header = reinterpret_cast<const GStringData*>(bits & ~std::uintptr_t(3));
@@ -25,6 +26,7 @@ struct Namee5bc70 : GString
 
 struct Nodee5bc70 : GRefCountImpl
 {
+    // Start a branch with the source tag and no accumulated value.
     explicit Nodee5bc70(unsigned id) : value(0), present(false), expanded(false), tag(id) {}
 
     Namee5bc70                     name;

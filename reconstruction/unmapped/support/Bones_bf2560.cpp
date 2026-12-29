@@ -7,6 +7,7 @@
 // CI hash: 0xbf2560 ?FindBonePath_bf2560@@YA?AUhkBool@@AEBUBones_bf2560@@FFAEAV?$hkArray@F@@@Z
 #include "Bones_bf2560.h"
 
+// Trace parent indices from the selected bone and write the path in forward order.
 hkBool FindBonePath_bf2560(const Bones_bf2560& skeleton, short start, short bone, hkArray<short>& output)
 {
     hkLocalArray<short> chain(skeleton.bones._size);

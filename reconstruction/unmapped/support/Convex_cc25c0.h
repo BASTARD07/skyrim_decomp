@@ -50,6 +50,7 @@ struct Convex_cc25c0
         __m128 entriesA[12];
         __m128 entriesB[10];
 
+        // Load the cached vertex sets of both shapes into the solver.
         void Initialize(const Shape& first, const Shape& second, const Cache& cache, int flag)
         {
             countB = cache.countB;
@@ -66,6 +67,7 @@ struct Convex_cc25c0
         void Update(Cache&);  // callee at 0xc980d0
     };
 
+    // Express the local direction in the transformed coordinate frame.
     static __m128 Rotate(const hkTransform& transform, const __m128& v)
     {
         const auto x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), transform.rotation[0]);  // X component along first axis.

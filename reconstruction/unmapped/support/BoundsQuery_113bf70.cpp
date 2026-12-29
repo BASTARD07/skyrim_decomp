@@ -6,6 +6,7 @@
 // CI hash: 0x113bf70 ?Query@BoundsQuery_113bf70@@QEAAHAEBUBounds@1@PEAUVisitor@1@PEAULeafBuffer@1@PEAPEAPEAXH@Z
 #include "BoundsQuery_113bf70.h"
 
+// Visit or collect the leaves whose bounds overlap the query box.
 int BoundsQuery_113bf70::Query(const Bounds& box, Visitor* visitor, LeafBuffer* results, void*** cursor, int limit)
 {
     Node* node = root;
@@ -47,6 +48,7 @@ int BoundsQuery_113bf70::Query(const Bounds& box, Visitor* visitor, LeafBuffer* 
                     node = nodes.Get(node->firstChild);
                     continue;
                 }
+                // The cursor writes before checking the limit, even at zero. The count excludes the write that stops the walk.
                 *(*cursor)++ = node->leafObject;
                 if (count >= limit) {
                     break;

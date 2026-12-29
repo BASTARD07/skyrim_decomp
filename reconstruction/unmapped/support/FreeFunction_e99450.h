@@ -16,6 +16,7 @@ struct PagedData_e99450
     std::size_t capacity;
     Element** pages;
 
+    // Release occupied pages in reverse order, then discard the page table.
     void Clear()
     {
         if (count) {
@@ -37,6 +38,7 @@ struct IndexData_e99450
     std::size_t size;
     std::size_t capacity;
 
+    // Free the index buffer and reset its size and capacity.
     void Clear()
     {
         g_globalHeap_e9ecd0->Free12(indices);

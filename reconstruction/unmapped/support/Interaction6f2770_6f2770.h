@@ -22,6 +22,7 @@ struct InteractionHeap6f2770
 extern InteractionHeap6f2770 g_interactionHeap;   // data at 0x369a810
 extern unsigned g_interactionHeapState;           // data at 0x369ac98
 
+// Initialize the engine heap if needed and allocate the interaction callback.
 inline void* operator new(std::size_t bytes)
 {
     if (g_interactionHeapState != 2) {

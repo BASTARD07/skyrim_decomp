@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "OptionCommand_34edc0.h"
 
+// Parse a setting name and value, then apply the value using the setting's type.
 bool OptionCommand_34edc0::ChangeOption(const SCRIPT_PARAMETER* params, ScriptData* data, TESObjectREFR* subject, TESObjectREFR* container,
                           Script* script, ScriptLocals* locals, double&, std::uint32_t& offset)
 {

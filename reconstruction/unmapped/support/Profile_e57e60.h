@@ -36,6 +36,7 @@ struct Tree : GRefCountImpl
     struct Index* names = nullptr;
 };
 
+// Allocate a collection on the owner's heap and transfer its initial reference.
 template<class T>
 inline void Create(GPtr<T>& destination, const void* owner)
 {

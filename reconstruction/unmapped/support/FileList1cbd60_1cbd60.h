@@ -36,13 +36,16 @@ int Format1cbd60(char*, std::size_t, const char*, ...);  // callee at 0x118990
 template <class T>
 struct Node1cbd60
 {
+    // Create a node with no successor.
     explicit Node1cbd60(T* value = nullptr) : item(value), next(nullptr) {}
 
+    // Allocate list nodes from the engine heap.
     static void* operator new(std::size_t bytes)
     {
         return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
 
+    // Fill an empty tail or link a new node after the last item.
     void Append(T* value)
     {
         auto* tail = this;

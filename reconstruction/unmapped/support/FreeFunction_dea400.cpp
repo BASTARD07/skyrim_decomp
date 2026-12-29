@@ -10,6 +10,7 @@
 
 using namespace Metrics_dea400;
 
+// Accumulate the tree and table metrics while holding the session lock.
 static inline void Collect(Session* session, MetricCounters_de9a10* counters)
 {
     Locker_de9a10 guard(&session->lock);
@@ -27,6 +28,7 @@ static inline void Collect(Session* session, MetricCounters_de9a10* counters)
     }
 }
 
+// Release the metric table and reset the list of root nodes.
 static inline void Clear(Session* session)
 {
     Locker_de9a10 guard(&session->lock);
@@ -45,6 +47,7 @@ static inline void Clear(Session* session)
     session->count = 0;
 }
 
+// Collect counters and clear session data according to the two independent requests.
 void Functiondea400(Session* session, const void* collect, bool clear)
 {
     if (collect) {

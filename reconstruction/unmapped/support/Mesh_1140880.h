@@ -34,13 +34,16 @@ struct Edge_1140880
     Face_1140880* face;
     int index;
 
+    // Construct an edge in a slot already reserved by the frontier.
     static void* operator new(std::size_t, void* address) { return address; }
 
+    // Remove the edge index from the packed link to recover the adjoining face.
     Face_1140880* Neighbor() const
     {
         return reinterpret_cast<Face_1140880*>(face->neighbors[index] & ~std::uintptr_t(3));
     }
 
+    // Check whether crossing this edge would leave the current group.
     bool ChangesGroup() const
     {
         const auto* other = Neighbor();
@@ -57,6 +60,7 @@ struct EdgeFrontier_1140880
     int count = 0;
     int capacityAndFlags = 0x80000000;
 
+    // Release the edge buffer if the frontier owns it.
     ~EdgeFrontier_1140880()
     {
         count = 0;
@@ -66,6 +70,7 @@ struct EdgeFrontier_1140880
         }
     }
 
+    // Save an edge for traversal, growing the buffer when it fills.
     void Push(const Edge_1140880& edge)
     {
         if (count == (capacityAndFlags & 0x3fffffff)) {
@@ -75,6 +80,7 @@ struct EdgeFrontier_1140880
         ++count;
     }
 
+    // Return the most recently saved edge without removing it.
     const Edge_1140880& Back() const
     {
         return (data + count)[-1];
