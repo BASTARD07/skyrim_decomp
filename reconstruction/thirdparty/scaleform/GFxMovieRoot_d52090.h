@@ -1,11 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling code through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot, GFxSprite, timeline, movieDef, GFxMovieRoot::flags, GFxMovieDef::Release, GFxStateBagImpl_d52090::Release: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// GFxMovieRoot, GFxSprite, timeline, movieDef, GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// GFxMovieDef::Release, GFxStateBagImpl_d52090::Release: CRASHLOGGER_PDB(59818@2026.10.24); there functions of the bases GFxResource and GRefCountImpl
+// GFxStateBagImpl_d52090, stateBagImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a partial view, and in GFxMovieDef the member belongs to the derived GFxMovieDefImpl there
 // GFxMovieDef, GetVersion, GetLoadingFrame, GetWidth, GetHeight, GetFrameCount, GetFrameRate, GetFrameRect, GetSWFFlags, GetFileURL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // levels: CRASHLOGGER_PDB(59818@2026.10.24); there a plain pointer and a count, here one array
-// PlaceClipOnLevel, UseMainClip, GetSourceMovie, StoreLevel, Resize, InsertAt, CountedPtr_d52090, LevelEntry_d52090, LevelArray_d52090, GFxStateBagImpl_d52090, MovieListener_d52090, Functiondeba60: GUESS(low); after what the functions do
-// GFxStateBagImpl_d52090::AddRef, nextBag, stateBag, stateBagImpl, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kHasViewport, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, unk members, Slot01 to Slot5D: GUESS(low)
+// PlaceClipOnLevel, UseMainClip, GetSourceMovie, StoreLevel, Resize, InsertAt, CountedPtr_d52090, LevelEntry_d52090, LevelArray_d52090, MovieListener_d52090, Functiondeba60: GUESS(low); after what the functions do
+// GFxStateBagImpl_d52090::AddRef, nextBag, stateBag, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kHasViewport, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, unk members, Slot01 to Slot5D: GUESS(low)
 // GFxMovieView, GViewport, GRectF, GFxResource, GRefCountNTSImpl: from the included headers, labelled there
 #pragma once
 
@@ -248,7 +250,7 @@ public:
     bool PlaceClipOnLevel(std::int32_t a_level, GFxSprite* a_sprite);  // compared: 0xd52090
 
     // Takes over the movie file, the states and the frame time of the clip on level 0.
-    __forceinline void UseMainClip(GFxSprite* a_sprite)
+    void UseMainClip(GFxSprite* a_sprite)
     {
         timeline = a_sprite;
         movieDef = a_sprite->GetSourceMovie();

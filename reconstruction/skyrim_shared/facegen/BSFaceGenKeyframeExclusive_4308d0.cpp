@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; run-time type information; merged units; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; Fallout 4 symbol names through bscore/AutoMemContext.h and bscore/MemoryManager.h; run-time type information; merged units; the pinned image listing).
 // Code origin: drafted from the pinned image listing; the outline and SetTime follow the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

@@ -5,9 +5,9 @@
 // ExtraUsedMarkers, ExtraReservedMarkers, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // actorinMarker, expiration: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetMarkerUser, GetMarkerReserver, auiIndex, CalculateFirstFreeMarkerFunctor, pActorC, rFurRef, uiMarkerid, pReservedMarkerExtraData, ForEachEnabledMarkerIndex, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ForEachResult, kStop, kContinue, GetMarkerEnabled, GetMarkerActorMustHaveKeyword, auiMarkerIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetMarkerEnabled, GetMarkerActorMustHaveKeyword, auiMarkerIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk*, kMaxMarkers: GUESS(low)
-// Actor, ActorHandle, BSExtraData, BSReadWriteLock, BSTArray, TESBoundObject, TESObjectREFR: from the included headers, labelled there
+// Actor, ActorHandle, BSExtraData, BSReadWriteLock, BSTArray, TESBoundObject, TESObjectREFR, BSContainer::ForEachResult: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -53,15 +53,8 @@ static_assert(sizeof(ExtraReservedMarkers) == 0x30, "ExtraReservedMarkers size")
 class CalculateFirstFreeMarkerFunctor
 {
 public:
-    // What a callback answers about going on.
-    enum class ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-
     // Judges one enabled marker.
-    ForEachResult operator()(std::uint32_t auiMarkerIndex);
+    BSContainer::ForEachResult operator()(std::uint32_t auiMarkerIndex);
 
     const Actor*          pActorC;                   // 00
     TESObjectREFR*        rFurRef;                   // 08

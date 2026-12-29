@@ -1,6 +1,7 @@
 // Source exposure: mixed (names of the 2013 symbol map; community headers; sibling sources and CrashLogger PDB names through the shared headers; merged units; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_6_f4.cpp:393 resembles TESWorldSpace::LoadAllSkyCellIDs (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SkyCellID, world, cellID, SkyCellIDArray, entries, savedCount, entry, worldID, count, skyCell: GUESS(low)
 // gBGSSaveLoadGame: GUESS(low); the name in the merged quest/BGSStoryTeller_53bcf0.h
 // TESWorldSpace and its member functions come from TESWorldSpace_30e510.h, the other classes from the included headers; labelled there

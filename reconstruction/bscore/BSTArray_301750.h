@@ -43,7 +43,7 @@
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::SetSize, BSTArray::ConstructDefaultItems, BSTArray::DestructItems, aiNewSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bscore/BSTArray_3ac6e0.h, whose bodies they follow
-// item, i, result, a_num, a_frontCount, a_shiftCount, a_backCount: GUESS(low)
+// item, i, result, a_frontCount, a_shiftCount, a_backCount: GUESS(low)
 // Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex: GUESS(low)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once

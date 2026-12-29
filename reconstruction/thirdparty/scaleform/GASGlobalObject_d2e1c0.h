@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASGlobalObject: EXE_RTTI STANDIN
-// GFxMovieRoot, GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// GetMovieRoot, SetFlagBit, Slot00 to Slot14, unk0000, flags: GUESS(low); GetMovieRoot is the name of the merged GFxASCharacter_d37060.h
+// GFxMovieRoot, GFxMovieRoot::flags, GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GetMovieRoot, SetFlagBit, Slot00 to Slot14, unk0000: GUESS(low); GetMovieRoot is the name of the merged GFxASCharacter_d37060.h
 // kGfxExtensions, kNoInvisibleAdvance, kContinueAnimation, kNoInvisibleAdvanceBit, kContinueAnimationBit: OBSERVED; after the built-in names at these places of the table that the merged GASStringBuiltinManager_d77bb0.cpp reads
 // kExtensionsOn, kExtensionsOff, kVersionNameLength, kVersionTextLength, globalContext, g_versionName1a291b8, g_versionText1a291b0: GUESS(low)
 // a_env, a_name, a_value, a_flags, a_bit, a_set, names, version, value, root: GUESS(low)

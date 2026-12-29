@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3119e0 TESWorldSpace::LoadAllSkyCellIDs
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_6_f4.cpp:393 resembles TESWorldSpace::LoadAllSkyCellIDs (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESWorldSpace_3119e0.h"
 
 // Reads which form ID the sky cell of each world space had and gives the cells those IDs again.

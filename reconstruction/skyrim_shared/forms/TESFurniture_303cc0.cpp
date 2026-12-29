@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; merged units; the pinned image listing; the executable's run-time type information).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; merged units; names of the 2013 symbol map in included headers; the pinned image listing; the executable's run-time type information).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -25,15 +25,16 @@ inline ActorHandle TESObjectREFR::GetMarkerUser(std::uint32_t a_markerIndex, boo
     return user;
 }
 
+// Not compared: inlined into the function below.
 // Stops at the marker the actor uses, has reserved or has the keyword for; remembers the first free marker that needs no keyword.
-CalculateFirstFreeMarkerFunctor::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(std::uint32_t auiMarkerIndex)
+inline BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(std::uint32_t auiMarkerIndex)
 {
-    ForEachResult     result = ForEachResult::kContinue;
-    const ActorRefPtr user(rFurRef->GetMarkerUser(auiMarkerIndex, true));
+    BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
+    const ActorRefPtr          user(rFurRef->GetMarkerUser(auiMarkerIndex, true));
     if (user) {
         if (user.get() == pActorC) {
             uiMarkerid = auiMarkerIndex;
-            result = ForEachResult::kStop;
+            result = BSContainer::ForEachResult::kStop;
         }
     } else {
         bool isReserved = false;
@@ -43,7 +44,7 @@ CalculateFirstFreeMarkerFunctor::ForEachResult CalculateFirstFreeMarkerFunctor::
                 isReserved = true;
                 if (reserver.get() == pActorC) {
                     uiMarkerid = auiMarkerIndex;
-                    result = ForEachResult::kStop;
+                    result = BSContainer::ForEachResult::kStop;
                 }
             }
         }
@@ -54,14 +55,14 @@ CalculateFirstFreeMarkerFunctor::ForEachResult CalculateFirstFreeMarkerFunctor::
                 if (keyword) {
                     if (pActorC->HasKeywordHelper(keyword)) {
                         uiMarkerid = auiMarkerIndex;
-                        result = ForEachResult::kStop;
+                        result = BSContainer::ForEachResult::kStop;
                     }
                 } else if (uiMarkerid == kNoMarker) {
                     uiMarkerid = auiMarkerIndex;
                 }
             } else {
                 uiMarkerid = auiMarkerIndex;
-                result = ForEachResult::kStop;
+                result = BSContainer::ForEachResult::kStop;
             }
         }
     }
@@ -71,8 +72,8 @@ CalculateFirstFreeMarkerFunctor::ForEachResult CalculateFirstFreeMarkerFunctor::
 // Hands every enabled marker to the functor until it asks to stop.
 void TESFurniture::ForEachEnabledMarkerIndex(CalculateFirstFreeMarkerFunctor& arFunctor)
 {
-    CalculateFirstFreeMarkerFunctor::ForEachResult result = CalculateFirstFreeMarkerFunctor::ForEachResult::kContinue;
-    for (std::uint32_t index = 0; result == CalculateFirstFreeMarkerFunctor::ForEachResult::kContinue && index < kMaxMarkers; ++index) {
+    BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
+    for (std::uint32_t index = 0; result == BSContainer::ForEachResult::kContinue && index < kMaxMarkers; ++index) {
         if (GetMarkerEnabled(index)) {
             result = arFunctor(index);
         }

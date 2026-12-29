@@ -6,6 +6,13 @@
 // Adapted bodies: none
 #include "TESTopic_3edf40.h"
 
+// Goes to a place in the file and returns the ID of the form there.
+inline FormID GetFormIDAt(TESFile* a_file, std::uint32_t a_offset)
+{
+    a_file->Seek(a_offset);
+    return a_file->currentform.formID;
+}
+
 // Loads the infos of this topic from one of its files.
 void TESTopic::LoadTopicInfos(TESFile* a_mod)
 {
@@ -16,7 +23,7 @@ void TESTopic::LoadTopicInfos(TESFile* a_mod)
 
         TESFile* file = a_mod->Duplicate();
         if (file && (file->HasActiveTarget() || file->OpenTES(0, false))) {
-            if ((a_mod == GetFile(0) && (file->Seek(firstFileOffset), file->currentform.formID == formID)) || file->SeekForm(this)) {
+            if ((a_mod == GetFile(0) && GetFormIDAt(file, firstFileOffset) == formID) || file->SeekForm(this)) {
                 if (file->SeekNextForm(true, false) && file->currentform.form == g_groupRecordType2078250 && file->currentform.formID == kTopicChildren &&
                     file->SeekNextForm(true, false)) {
                     bool inGroup = true;

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the sources of the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)
 // CombatThreat, formid, handle: CRASHLOGGER_PDB(59818@2026.10.24); the merged unmapped/support/CombatThreat_863620.h has the same view
 // UpdateCachedLinearVelocity, cachedLinearVelocity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the function and has no body for it
 // Projectile, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, shooter, hkpRigidBody, linearVelocity, bhkWorldObject, bhkCollisionObject, sceneObject, flags, body, GetCollisionObject, NiObject, GetRTTI, NiRTTI, baseRTTI, name, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
