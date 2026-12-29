@@ -8,7 +8,7 @@
       "tried": [
         "variants with the fourth lane cleared first, through an integer, a union and a constructor"
       ],
-      "still_differs": "the clearing store comes after the save of a register, not before it",
+      "still_differs": "the order of two neighbouring stores",
       "suspected_cause": "the place of the store that clears the fourth lane of a vector",
       "best_similarity": 98.0,
       "similarity_basis": "share of equal instructions in a local variant checker",
