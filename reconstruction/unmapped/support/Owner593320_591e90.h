@@ -71,7 +71,7 @@ public:
         if (a_response->result == kResultOk593320) {
             const ContentArray593320& items = static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items;
             if (items.Empty()) {
-                // NOTE: original gives an empty list a branch of its own, here and in the merged function at 0x593320. The branch reports the
+                // NOTE: original gives an empty list a branch of its own, as the merged function with these steps does. The branch reports the
                 // list by the same call and leaves; presumably a message about the empty list was left out of this build.
                 Function587640(kEvent25, items, a_response->details.unk04, false);
                 return true;
