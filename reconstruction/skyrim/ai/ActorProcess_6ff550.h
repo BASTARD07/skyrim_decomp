@@ -78,7 +78,6 @@ public:
     ActorKnowledge(Actor* a_owner, Actor* a_target);  // callee at 0x7c3b20
 
     static void* operator new(std::size_t a_size);               // callee at 0x10b9f0
-    static void  operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
     std::uint8_t unk10[0x38];  // 10
 };
