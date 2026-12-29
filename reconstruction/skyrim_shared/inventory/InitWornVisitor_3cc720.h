@@ -4,7 +4,7 @@
 // Adapted bodies: InitWornVisitor::ShouldVisit, the slot test follows the unnamed counterpart in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140420000_b_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InitWornVisitor: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the class lives in an unnamed namespace in the game, this function is slot 02 of its vtable
-// InitWornVisitor::ShouldVisit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) for the body, GUESS(medium) for the name; the override of the visitor slot below
+// InitWornVisitor::ShouldVisit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(medium); the body is from the sibling and the name is a guess; the override of the visitor slot below
 // InventoryChanges, InventoryChanges::IItemChangeVisitor, IItemChangeVisitor::Visit, IItemChangeVisitor::ShouldVisit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 01 and 02 of the visitor
 // InventoryEntryData, NiNode, TESBoundObject, TESObjectWEAP, BSTSmartPointer, BipedAnim, BIPOBJECT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // FormType, FormType::Weapon, TESBoundObject::formType, WEAPON_TYPE, WEAPON_TYPE::kStaff, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::Data::animationType, BIPOBJECT::item, BipedAnim::root, BipedAnim::objects, BSTSmartPointer::_ptr, a_entryData, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
