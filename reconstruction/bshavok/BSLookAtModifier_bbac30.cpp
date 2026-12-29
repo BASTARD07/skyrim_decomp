@@ -8,7 +8,7 @@
 // Labels: in the header of this unit.
 #include "BSLookAtModifier_bbac30.h"
 
-// Not compared: defines the vftable of this class.
+// Not compared: defined so that the compiler emits the vftable and, beside it, the destructor.
 BSLookAtModifier::BSLookAtModifier()
 {
 }

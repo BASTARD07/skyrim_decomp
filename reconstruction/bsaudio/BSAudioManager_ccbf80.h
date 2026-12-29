@@ -4,7 +4,7 @@
 // BSAudioManager::Functionccbf80, BSAudioManager::Functionccc6c0: GUESS(low); named by address
 // a_soundID, a_value, a_callback: GUESS(low)
 // BSAudioManager, BSAudioManager::ComposeMessage, SOUND_MSG, SOUND_MSG::Unk15, SOUND_MSG::Unk43, Unk15, Unk43: from bsaudio/BSAudioManager_ccb540.h, labelled there
-// g_zeroPoint331c458: from gamebryo/nimain/NiQuatTransform.h, labelled there
+// NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiQuatTransform.h, labelled there
 #pragma once
 
 #include "BSAudioManager_ccb540.h"

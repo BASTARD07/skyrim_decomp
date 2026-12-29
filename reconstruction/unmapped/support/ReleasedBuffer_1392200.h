@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ReleasedBuffer_1392200, ReleasedBufferBase_1392200, Kind1392200, Kind1392690, Kind1482170, Kind14824a0, Kind, data, release, unk08, unk38: GUESS(low)
+// ReleasedBuffer_1392200, ReleasedBufferBase_1392200, Kind1392200, Kind1392690, Kind1482170, Kind14824a0, Kind, data, release, Reset, unk08, unk38: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,6 +16,7 @@ struct Kind14824a0;
 class ReleasedBufferBase_1392200
 {
 public:
+    // Does nothing of its own.
     virtual ~ReleasedBufferBase_1392200() {}  // 00
 };
 
@@ -24,7 +25,11 @@ template <class Kind>
 class ReleasedBuffer_1392200 : public ReleasedBufferBase_1392200
 {
 public:
-    ~ReleasedBuffer_1392200() override
+    // NOTE: original clears the block pointer although the object is going away.
+    ~ReleasedBuffer_1392200() override { Reset(); }
+
+    // Gives the block back and leaves the object ready for use again.
+    void Reset()
     {
         if (release) {
             release(data);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations and sibling sources through the included headers bscore/ScrapHeapAllocator1d04c0.h, unmapped/support/BSPathSmootherPOVSearch_1238da0.h and gamebryo/nimain/NiPoint3_331c458.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations and sibling sources through the included headers bscore/ScrapHeapAllocator1d04c0.h, unmapped/support/BSPathSmootherPOVSearch_1238da0.h and gamebryo/nimain/NiQuatTransform.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -10,6 +10,7 @@
 // Makes the two ends of the search, asks the placer about each and runs the four steps of the search.
 void BSPathSmootherPOVSearch::Function1238b90()
 {
+    // NOTE: original writes the members of each end without a test of its own after the new expression.
     buffer2E0 = new PathSmootherEnd();
     buffer2E0->state = 2;
     buffer2E0->position = start;

@@ -22,7 +22,7 @@ static_assert(sizeof(Elementbbac30) == 0x40, "the size the arrays give back for 
 class BSLookAtModifier : public hkbModifier_bb2a90
 {
 public:
-    // Not compared: defines the vftable of this class.
+    // Not compared: defined so that the compiler emits the vftable and, beside it, the destructor.
     BSLookAtModifier();
     // Destroys the two arrays and the target, then the base.
     ~BSLookAtModifier() override = default;  // compared: 0xbbac30

@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../gamebryo/nimain/NiPoint3_331c458.h"
+#include "../../gamebryo/nimain/NiQuatTransform.h"
 
 struct SearchScrapHeap
 {

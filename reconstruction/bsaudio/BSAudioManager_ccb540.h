@@ -220,7 +220,7 @@ public:
     // Sends message 23 with two values in thousandths. The second has to be positive and differ from the first.
     void Functionccc330(std::uint32_t a_soundID, float a_first, float a_second);  // compared: 0xccc330
 
-    // Sends message 15 with a switch.
+    // Sends message 15 with a bool value.
     void Functionccbf80(std::uint32_t a_soundID, bool a_value);  // compared: 0xccbf80
 
     // Sends message 43 with a callback and its value.

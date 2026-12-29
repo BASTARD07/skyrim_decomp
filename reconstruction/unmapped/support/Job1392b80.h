@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image and CrashLogger PDB names through the included headers unmapped/leaves/DeletingLeaf13826f0.h, unmapped/support/Buffer1390b30.h and unmapped/support/Object130a390.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: the destructor body is adapted from the accepted unit unmapped/support/SocketConnect1479e40.cpp; the class and its members are original reconstruction from the pinned image listing.
-// Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, handle, close, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
+// Job1392b80, ClosedHandle1392b80, ClearedFlag1392b80, Close, Disarm, handle, close, flag, socket, buffer1, buffer2, armed, buffer3, peer, event, unk60, unkA8, unk110, unk320: GUESS(low) STANDIN; the class is not identified
 // DeletingLeaf13826f0: from unmapped/leaves/DeletingLeaf13826f0.h, labelled there
 // InnerBuffer_1390b30, Buffer1390b30: from unmapped/support/Buffer1390b30.h, labelled there
 // Node130a390, Detach: from unmapped/support/Object130a390.h, labelled there
@@ -18,8 +18,11 @@
 // Holds a handle with the function that closes it. guess: an event object.
 struct ClosedHandle1392b80
 {
-    // Passes the handle to the function when there is one, then clears the handle.
-    ~ClosedHandle1392b80()
+    // NOTE: original clears the handle although the object is going away.
+    ~ClosedHandle1392b80() { Close(); }
+
+    // Passes the handle to the function when there is one and leaves the object ready for use again.
+    void Close()
     {
         if (close) {
             close(handle);
@@ -34,8 +37,11 @@ struct ClosedHandle1392b80
 // A flag that is put down when its holder goes away.
 struct ClearedFlag1392b80
 {
-    // Puts the flag down when it is up.
-    ~ClearedFlag1392b80()
+    // NOTE: original clears the flag although the object is going away.
+    ~ClearedFlag1392b80() { Disarm(); }
+
+    // Puts the flag down when it is up, which leaves the object ready for use again.
+    void Disarm()
     {
         if (armed) {
             armed = false;
@@ -45,11 +51,11 @@ struct ClearedFlag1392b80
     bool armed;  // 00
 };
 
-// An operation of the job family that also detaches itself from its peer. Tables: 0x1b004c0 and 0x1b004f8.
+// guess: an operation of the job family that also detaches itself from its peer.
 class Job1392b80 : public DeletingLeaf13826f0, public Node130a390
 {
 public:
-    // Detaches from the object that waits first, so that it cannot reach the members while they are destroyed.
+    // Detaches from the object that waits first; guess: so that it cannot reach the members while they are destroyed.
     ~Job1392b80() override;  // compared with its deallocation: 0x1392b80
 
     std::uint64_t        socket;       // 040

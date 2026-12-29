@@ -8,7 +8,7 @@
 // Labels: Job1392b80.h.
 #include "Job1392b80.h"
 
-// Detaches from the object that waits first, so that it cannot reach the members while they are destroyed.
+// Detaches from the object that waits first; guess: so that it cannot reach the members while they are destroyed.
 Job1392b80::~Job1392b80()
 {
     Detach();

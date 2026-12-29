@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations and sibling sources through the included headers bscore/ScrapHeapAllocator1d04c0.h, unmapped/support/BSPathSmootherPOVSearch_1238da0.h and gamebryo/nimain/NiPoint3_331c458.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations and sibling sources through the included headers bscore/ScrapHeapAllocator1d04c0.h, unmapped/support/BSPathSmootherPOVSearch_1238da0.h and gamebryo/nimain/NiQuatTransform.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1238b90 BSPathSmootherPOVSearch::Function1238b90
@@ -6,7 +6,7 @@
 // Allocate, CurrentScrapHeap: from bscore/ScrapHeapAllocator1d04c0.h, labelled there
 // BSPathSmootherPOVSearch, PathSmootherEnd, PathSmootherPlacer, Function1238fb0, Function1239d30, Function123a350, Function123a7f0: from unmapped/support/BSPathSmootherPOVSearch_1238da0.h, labelled there
 // a_position, a_size: GUESS(low)
-// NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiQuatTransform.h, labelled there
 // Adapted bodies: none
 #pragma once
 
@@ -22,8 +22,7 @@ struct PathSmootherEnd
     // Starts at the zero point with no state yet.
     PathSmootherEnd() : state(-1), position(g_zeroPoint331c458), unk10(0), unk30(1.0f), unk34(-1), unk38(-1), unk40(nullptr) {}
 
-    // noexcept: like the nothrow operator new of the standard header <new>, this may hand back null and throws
-    // nothing, so the object is built only in a block that was given. It is spelled throw().
+    // The specification is throw() because the function tests the result before it constructs.
     static void* operator new(std::size_t a_size) throw()
     {
         return CurrentScrapHeap()->Allocate(a_size, 8);

@@ -17,7 +17,6 @@ template <class Kind>
 class WeakHolder_1392270
 {
 public:
-    WeakHolder_1392270() {}
     virtual ~WeakHolder_1392270() = default;  // 00
 
     std::weak_ptr<Kind> held;  // 08
