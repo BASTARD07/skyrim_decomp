@@ -10,6 +10,7 @@
 // Owner is ActorState, the base at 0xc0 inside Actor, not the file's class: the listing
 // subtracts 0xc0 from this to reach the Actor, which is why the call passes the adjusted pointer.
 // Returns a float (the PDB prototype says void), because the listing leaves the product in XMM0.
+// Scales the owner's height by 0.75.
 float ActorState::Function6b5a10()
 {
     // this always points into a live Actor, so the downcast needs no null test

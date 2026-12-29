@@ -123754,7 +123754,15 @@
 {"id":"sse-steam-1-7-104-0x761170","build_id":"sse-steam-1-7-104","rva":7737712,"size":697,"status":"matched","name":"PlayerCharacter::Function761170","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x761170.json","report":"reports/sse-steam-1-7-104/0x761170.json"},
 {"id":"sse-steam-1-7-104-0x99ea50","build_id":"sse-steam-1-7-104","rva":10086992,"size":530,"status":"matched","name":"MapMenu::Function99ea50","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x99ea50.json","report":"reports/sse-steam-1-7-104/0x99ea50.json"},
 {"id":"sse-steam-1-7-104-0x9cf350","build_id":"sse-steam-1-7-104","rva":10285904,"size":430,"status":"matched","name":"SaveStorageWrapper::Function9cf350","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9cf350.json","report":"reports/sse-steam-1-7-104/0x9cf350.json"},
-{"id":"sse-steam-1-7-104-0xd80f70","build_id":"sse-steam-1-7-104","rva":14159728,"size":350,"status":"matched","name":"LoadTaskData::Functiond80f70","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd80f70.json","report":"reports/sse-steam-1-7-104/0xd80f70.json"}
+{"id":"sse-steam-1-7-104-0xd80f70","build_id":"sse-steam-1-7-104","rva":14159728,"size":350,"status":"matched","name":"LoadTaskData::Functiond80f70","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd80f70.json","report":"reports/sse-steam-1-7-104/0xd80f70.json"},
+{"id":"sse-steam-1-7-104-0x17bd90","build_id":"sse-steam-1-7-104","rva":1555856,"size":48,"status":"matched","name":"Function17bd90","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x17bd90.json","report":"reports/sse-steam-1-7-104/0x17bd90.json"},
+{"id":"sse-steam-1-7-104-0x29e060","build_id":"sse-steam-1-7-104","rva":2744416,"size":183,"status":"matched","name":"Function29e060","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x29e060.json","report":"reports/sse-steam-1-7-104/0x29e060.json"},
+{"id":"sse-steam-1-7-104-0x3b0860","build_id":"sse-steam-1-7-104","rva":3868768,"size":188,"status":"matched","name":"Function3b0860","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3b0860.json","report":"reports/sse-steam-1-7-104/0x3b0860.json"},
+{"id":"sse-steam-1-7-104-0x3b2430","build_id":"sse-steam-1-7-104","rva":3875888,"size":223,"status":"matched","name":"Function3b2430","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3b2430.json","report":"reports/sse-steam-1-7-104/0x3b2430.json"},
+{"id":"sse-steam-1-7-104-0x735240","build_id":"sse-steam-1-7-104","rva":7557696,"size":48,"status":"matched","name":"Function735240","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x735240.json","report":"reports/sse-steam-1-7-104/0x735240.json"},
+{"id":"sse-steam-1-7-104-0xd498e0","build_id":"sse-steam-1-7-104","rva":13932768,"size":20,"status":"matched","name":"Functiond498e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd498e0.json","report":"reports/sse-steam-1-7-104/0xd498e0.json"},
+{"id":"sse-steam-1-7-104-0x1180a10","build_id":"sse-steam-1-7-104","rva":18352656,"size":9,"status":"matched","name":"BSScaleformMovieLoadTask::Function1180a10","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1180a10.json","report":"reports/sse-steam-1-7-104/0x1180a10.json"},
+{"id":"sse-steam-1-7-104-0xa6f1c0","build_id":"sse-steam-1-7-104","rva":10940864,"size":2692,"status":"matched","name":"Functiona6f1c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xa6f1c0.json","report":"reports/sse-steam-1-7-104/0xa6f1c0.json"}
   ],
   "milestones": [
     {
@@ -123796,7 +123804,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T12:03:07Z",
+  "updated_at": "2026-12-29T12:22:12Z",
   "work_items": [
     {
       "id": "pin-target",
