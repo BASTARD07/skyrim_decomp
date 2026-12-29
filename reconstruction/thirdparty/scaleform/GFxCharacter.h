@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; the display objects of a movie for the Scaleform units in this folder
 // GFxCharacter, GetEnvironment, resourceID, createdFrame, parentClip, colorTransform, matrix, GFxASCharacter, movieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxCharacterHandle::GFxCharacterHandle, GetMovieRoot: GUESS(low)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
 // GetMovieRoot, HasClipEventHandler, a_event: GUESS(low)
 // displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
@@ -34,7 +35,9 @@ public:
 
     GFxCharacterHandle(const GASString& a_name, GFxASCharacter* a_parent, GFxASCharacter* a_character);  // callee at 0xd30470
 
-    // A handle comes from the heap that its character is in.
+    // A handle comes from the heap that its character is in, or from a heap that the caller names.
+    using GNewOverrideBase::operator new;
+    using GNewOverrideBase::operator delete;
     static void* operator new(std::size_t a_size, const void* a_owner) noexcept
     {
         GAllocDebugInfo info = { kStatId };
@@ -196,7 +199,7 @@ public:
     virtual void CallNativeFunction(NativeFunction a_function, const GASValueArray* a_arguments);  // 56
     virtual void Unk_57(void);                                                    // 57
 
-    GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90
+    GFxCharacterHandle* GetCharacterHandle();  // compared: 0xd31c90
 
     bool HasClipEventHandler(const GFxEventId& a_event);  // callee at 0xd359f0
     void GetAbsolutePath(GString* a_path);        // callee at 0xd33400
