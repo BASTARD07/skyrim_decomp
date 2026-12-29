@@ -21,6 +21,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "adapted the accepted 0x1533cc0 body and tested an entry call with an incorrect no-argument stand-in",
+        "reversed both minimum argument orders",
+        "changed the shared limit from constexpr to const",
+        "read the emitter count through an inline accessor",
+        "forwarded the accepted two-argument base UpdateDownwardPass prototype"
+      ],
+      "still_differs": "One volatile register-renaming class remains in the shared clamp value",
+      "suspected_cause": "Unknown; invisible IL priority or creation order may affect the register assignment",
+      "best_distance": 0.5,
+      "model": "mistral-5-0-flash",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1533bf0.cpp"
+      }
     }
   ]
 }
