@@ -7,6 +7,7 @@
 #pragma once
 
 #include "NiBSplinePoint3Interpolator_f7ab50.h"
+#include "NiBSplineCompressionParameters.h"
 
 class NiBSplineCompPoint3Interpolator : public NiBSplinePoint3Interpolator
 {
@@ -20,6 +21,6 @@ public:
     ~NiBSplineCompPoint3Interpolator() override = default;
 
 private:
-    float compressionParameters[2];
+    NiBSplineCompressionParameters<2> compressionParameters{invalidCompressionParameter};
 };
 static_assert(sizeof(NiBSplineCompPoint3Interpolator) == 0x48, "interpolator size");

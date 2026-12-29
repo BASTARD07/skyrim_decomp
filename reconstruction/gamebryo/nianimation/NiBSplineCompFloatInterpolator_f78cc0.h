@@ -7,6 +7,7 @@
 #pragma once
 
 #include "NiBSplineInterpolator.h"
+#include "NiBSplineCompressionParameters.h"
 
 // NiBSplineFloatInterpolator: STANDIN EXE_RTTI
 class NiBSplineFloatInterpolator : public NiBSplineInterpolator
@@ -37,6 +38,6 @@ public:
     ~NiBSplineCompFloatInterpolator() override = default;
 
 private:
-    float compressionParameters[2];
+    NiBSplineCompressionParameters<2> compressionParameters{invalidCompressionParameter};
 };
 static_assert(sizeof(NiBSplineCompFloatInterpolator) == 0x40, "interpolator size");

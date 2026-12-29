@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSParabolicCullingProcess, backHemisphereAccumulator, equatorialPlane, lightPosition, lightRadius, normal, constant: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSParabolicCullingProcess::GetHemisphereMask: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiBound, center, radius, NiPlane: GUESS(low); the offsets are read from the pinned listing
+// NiBound, center, radius: GUESS(low); the offsets are read from the pinned listing
+// NiPlane.h credits the names NiPoint3 and NiPlane. Their use for these fields is inferred from the layout.
 // BSCullingProcess: GUESS(low)
 #pragma once
 

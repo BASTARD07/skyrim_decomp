@@ -7,7 +7,7 @@
 // NiBSplineCompColorInterpolator_f78640: GUESS(low); the included header is named after the twin 0xf78640, and its names and folder are inherited from the matched twin only
 #pragma once
 #include "NiBSplineCompColorInterpolator_f78640.h"
-#include <limits>
+#include "NiBSplineCompressionParameters.h"
 
 class Ownerfeb410 : public NiBSplineColorInterpolator
 {
@@ -21,6 +21,6 @@ public:
     ~Ownerfeb410() override = default;
 
 private:
-    float compressionParameters[2];
+    NiBSplineCompressionParameters<2> compressionParameters{invalidCompressionParameter};
 };
 static_assert(sizeof(Ownerfeb410) == 0x50, "interpolator size");
