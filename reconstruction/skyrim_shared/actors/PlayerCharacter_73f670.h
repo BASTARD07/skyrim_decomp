@@ -3,6 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
 // The community gives the offsets of an older version; every member stands 0x10 bytes further on here.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_141bb0000_8_f4.cpp:59 resembles NiTMapBase::NiTMapBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, its bases and the sinks: EXE_RTTI
 // PlayerFlags, PLAYER_TARGET_LOC, PlayerActionObject, QueuedWeapon, CrimeGoldStruct, StolenItemValueStruct, FriendshipFactionsStruct, BSSoundHandle, BSTHashMap, NiTMap, NiTMapBase, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, ScriptEventSourceHolder, TeleportPath, PlayerSkills, UI, ControlMap, ProcessLists, PlayerCamera, AIProcess, NiRefObject, kEvpBuffered, GetSingleton, AddEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
