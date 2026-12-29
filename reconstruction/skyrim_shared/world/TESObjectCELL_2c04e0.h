@@ -531,7 +531,7 @@ struct CellRefGridCollector_2c2730
     std::int32_t*            y;     // 18
 };
 
-// noinline: the target calls this instantiation out of line at 0x2cdb80; the unit skyrim_shared/world/TESObjectCELL_2cdb80.cpp compares it.
+// noinline: the target calls this instantiation out of line at 0x2cdb80; the unit skyrim_shared/world/CellRefGridCollector_2c2730.cpp compares it.
 extern template ForEachResult CellRefTable_2c04e0::ForEachImpl<CellRefTable_2c04e0::Shim<CellRefGridCollector_2c2730>>(
     CellRefTable_2c04e0::Shim<CellRefGridCollector_2c2730>& a_visit) const;  // callee at 0x2cdb80
 
