@@ -1,20 +1,20 @@
-// Source exposure: mixed (the pinned image listing; community declarations and bodies through GHashSetBase_de8370.h).
-// Code origin: original reconstruction from the pinned image listing, except the compared Clear, which GHashSetBase_de8370.h adapts from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 (MIT).
+// Source exposure: mixed (the pinned image listing; community headers).
+// Code origin: adapted (HandleTable::Clear, GetEntry, HandleEntry::IsEmpty and HandleEntry::Clear) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h and GHashsetEntry.h; the rest is reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleOwnerd07300, HandleOwnerdb4bb0, HandleOwnerde7d80, HandleOwnerde7e60, HandleOwnere5a3a0: GUESS(low) STANDIN; what each object is for is not known
-// HandlePaird7bcc0, HandlePairde7450, HandlePaire346b0, HandlePaire34980, HandlePaire5b230, hash, key, value: GUESS(low) STANDIN; what each table stores is not known, only the size of an entry
-// GHashSetBase, Clear, Free, GMemory, GMemory::pGlobalHeap: from thirdparty/scaleform/GHashSetBase_de8370.h, labelled there
-// StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore: GUESS(low) STANDIN
-// handleBits, kFlagMask, size, refCount, handle, a_object: GUESS(low)
-// unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data: GUESS(low)
-// Adapted bodies: GHashSetBase::Clear, through GHashSetBase_de8370.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 (MIT).
+// HandleKeyd7bcc0, HandleValued7bcc0, HandleKeyde7450, HandleValuede7450, HandleKeye346b0, HandleValuee346b0, HandleKeye34980, HandleValuee34980, HandleKeye5b230, HandleValuee5b230: GUESS(low) STANDIN; the two halves of each table's entries
+// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in GMemoryHeap.h
+// StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, HandleTable: GUESS(low) STANDIN
+// HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty, Clear, kEmpty, next, entryCount, sizeMask, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: HandleTable::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); HandleTable::HandleEntry::IsEmpty and Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT).
+// handle, kFlagMask, size, refCount, hash, key, value, handleBits, a_object, a_index, i, entry: GUESS(low)
+// unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data, more: GUESS(low)
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-#include "GHashSetBase_de8370.h"
 
 struct StringData
 {
@@ -35,7 +35,7 @@ public:
         StringData* data = GetData();
         // the count is shared between threads; the last owner frees the data
         if (_InterlockedExchangeAdd(&data->refCount, -1) == 1) {
-            GMemory::pGlobalHeap->Free(data);  // the heap is at 0x3275ae0
+            g_globalHeap->Free(data);  // the heap is at 0x3275ae0
         }
     }
 
@@ -52,7 +52,7 @@ public:
     virtual ~LargeOwnerCore();  // callee at 0xd116d0
 
     // The object came from the global heap.
-    static void operator delete(void* a_object) { GMemory::pGlobalHeap->Free(a_object); }
+    static void operator delete(void* a_object) { g_globalHeap->Free(a_object); }
 };
 
 class OwnerCore
@@ -61,7 +61,7 @@ public:
     virtual ~OwnerCore();  // callee at 0xcf3100
 
     // The object came from the global heap.
-    static void operator delete(void* a_object) { GMemory::pGlobalHeap->Free(a_object); }
+    static void operator delete(void* a_object) { g_globalHeap->Free(a_object); }
 };
 
 class HandleOwnerd07300 : public OwnerCore
@@ -135,38 +135,109 @@ public:
 static_assert(sizeof(HandleOwnere5a3a0) == 0x28, "the size the deleting destructor gives");
 
 // A closed hash table in one block of the heap.
-// What one place of each table holds beside the chain link: the hash, the key and the value.
-struct HandlePaird7bcc0
+template <class Key, class Value>
+class HandleTable
 {
-    std::size_t  hash;    // 00
-    void*        key;     // 08
-    StringHandle value;   // 10
+public:
+    // Destroys the entries in use and frees the block.
+    void Clear();
+
+private:
+    struct HandleEntry
+    {
+        static constexpr std::ptrdiff_t kEmpty = -2;
+
+        bool IsEmpty() const { return next == kEmpty; }
+
+        void Clear()
+        {
+            key.~Key();
+            value.~Value();
+            next = kEmpty;
+        }
+
+        std::ptrdiff_t next;   // 00, the next entry of the chain
+        std::size_t    hash;   // 08
+        Key            key;    // 10
+        Value          value;  // 18
+    };
+
+    struct Table
+    {
+        std::size_t entryCount;  // 00
+        std::size_t sizeMask;    // 08
+    };
+
+    // The entries follow the table.
+    HandleEntry& GetEntry(std::size_t a_index) { return reinterpret_cast<HandleEntry*>(table + 1)[a_index]; }
+
+    Table* table;  // 00
 };
 
-struct HandlePairde7450
+template <class Key, class Value>
+void HandleTable<Key, Value>::Clear()
 {
-    std::size_t  hash;    // 00
-    void*        key;     // 08
-    StringHandle value;   // 10
+    if (table) {
+        const std::size_t sizeMask = table->sizeMask;
+        for (std::size_t i = 0; i <= sizeMask; ++i) {
+            HandleEntry* entry = &GetEntry(i);
+            if (!entry->IsEmpty()) {
+                entry->Clear();
+            }
+        }
+        g_globalHeap->Free(table);
+        table = nullptr;
+    }
+}
+
+struct HandleKeyd7bcc0
+{
+    void* data;  // 00
 };
 
-struct HandlePaire346b0
+struct HandleValued7bcc0
 {
-    std::size_t  hash;    // 00
-    StringHandle key;     // 08
-    void*        value[2];  // 10
+    StringHandle handle;  // 00
 };
 
-struct HandlePaire34980
+struct HandleKeyde7450
 {
-    std::size_t  hash;    // 00
-    StringHandle key;     // 08
-    void*        value[2];  // 10
+    void* data;  // 00
 };
 
-struct HandlePaire5b230
+struct HandleValuede7450
 {
-    std::size_t  hash;    // 00
-    void*        key;     // 08
-    StringHandle value;   // 10
+    StringHandle handle;  // 00
+};
+
+struct HandleKeye346b0
+{
+    StringHandle handle;  // 00
+};
+
+struct HandleValuee346b0
+{
+    void* data;  // 00
+    void* more;  // 08
+};
+
+struct HandleKeye34980
+{
+    StringHandle handle;  // 00
+};
+
+struct HandleValuee34980
+{
+    void* data;  // 00
+    void* more;  // 08
+};
+
+struct HandleKeye5b230
+{
+    void* data;  // 00
+};
+
+struct HandleValuee5b230
+{
+    StringHandle handle;  // 00
 };
