@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbc3680 ArrayGroupbc3680::ArrayGroupbc3680
 // 0xbd7050 PlainArraybd7050::PlainArraybd7050
+// CI hash: 0xbd7050 ??0PlainArraybd7050@@QEAA@AEBV0@@Z
 // Adapted bodies: none
 #include "ScrapArray_bc3680.h"
 

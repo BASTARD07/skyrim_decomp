@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations and 2013 symbol map names through BSSpinLockGuard_14b8dd0.h and CellReferenceTable_2ceac0.h).
+// Source exposure: mixed (the pinned image listing; community declarations and 2013 symbol map names through BSSpinLockGuard_14b8dd0.h and CellReferenceTable_2ceac0.h; public Fallout 4 sibling resemblances reported after drafting).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2cfda0 Function2cfda0

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, bscore/BSNonReentrantSpinLock.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
+// Source exposure: mixed (community declarations; the pinned image listing; names of the 2013 symbol map in included headers; the executable's run-time type information; the included skyrim_shared/quest/BGSScene_3a7de0.h, skyrim_shared/refs/TESObjectREFR_785fe0.h, bscore/BSNonReentrantSpinLock.h and unmapped/support/Obj1b5300.h; through them skyrim_shared/refs/BSPointerHandle_4792c0.h and skyrim_shared/forms/TESForm_6b3a20.h; CrashLogger PDB names; names compared with skyrim_shared/quest/BGSScene.h and skyrim_shared/actors/Actor_785fe0.h). The F4 sibling resemblance was identified by the origin check.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Adapted bodies: none known
@@ -8,7 +8,7 @@
 // GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/TESObjectREFR_785fe0.h, labelled there
 // ObjectRefHandle, ObjectRefHandlePtr: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared again because skyrim_shared/actors/Actor_785fe0.h leaves slot D8 unnamed and has a point where this function takes a lock
-// AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the functions called here are declared
+// AIProcess, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // g_sceneFloat: GUESS(low); the global float skyrim_shared/quest/BGSScene.h gives this name
 // g_flag31e02a8, g_float3275608, g_float209f950, kText_18594d0, kText_18594f8: GUESS(low); named after their place in the image
 // ReportOtherScene, a_first, a_second, first, second, allActors, aliasID, ref, actor, secondLocked: GUESS(low); names chosen here
@@ -20,6 +20,8 @@
 // Obj1b5300, Function1b5300: GUESS(low) STANDIN; from unmapped/support/Obj1b5300.h, labelled there
 // 0x3a8540 BGSScene::Function3a8540
 // PackageLocation, Actor::InitiateDialogue, Actor::currentProcess, a_target, a_loc1, a_loc2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest::QRunning, TESQuest::SetEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESQuest::flags, TESQuest::HasFlagBit, TESQuest::promoteTask, unk000, unk0DE, a_bit, a_set: GUESS(low); as in the merged TESQuest_1c85c0.h and TESQuest.h
 // TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SlotA*, Actor::SlotB*, Actor::SlotC*, Actor::SlotD*, Actor::unkA0, Actor::unk100: GUESS(low); slots and gaps that are not used here
 // Actor::lock280: GUESS(low); the lock of one actor, held by one thread at a time
@@ -122,6 +124,17 @@ class TESQuest
 {
 public:
     ObjectRefHandle CreateRefHandleByAliasID(std::uint32_t a_aliasID);  // callee at 0x3d8590
+    void            SetEnabled(bool a_set);                             // callee at 0x3d0390
+
+    // Whether the quest is under way: neither stopping nor waiting for its start.
+    bool QRunning() const { return HasFlagBit(0) && !HasFlagBit(7) && !promoteTask; }
+    // Tests one bit of the flags word.
+    bool HasFlagBit(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
+
+    std::uint8_t  unk000[0xDC];   // 000
+    std::uint16_t flags;          // 0DC
+    std::uint8_t  unk0DE[0x16A];  // 0DE
+    void*         promoteTask;    // 248
 };
 
 extern float      g_sceneFloat;  // at 0x31e0310
