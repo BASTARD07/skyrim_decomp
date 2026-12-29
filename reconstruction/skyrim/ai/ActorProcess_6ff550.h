@@ -81,14 +81,15 @@ class ActorKnowledge : public NiRefObject
 public:
     ActorKnowledge(Actor* a_owner, Actor* a_target);  // callee at 0x7c3b20
 
+    // The class has no operator delete of its own; the cleanup after a failed constructor uses the global one.
     static void* operator new(std::size_t a_size);               // callee at 0x10b9f0
 
     std::uint32_t owner;                        // 10, a handle
     std::uint32_t target;                       // 14, a handle
     std::uint32_t factionFightReaction;         // 18
     float         shouldAttackTargetTimeStamp;  // 1C
-    void*         detectionState;               // 20, a counted pointer
-    void*         listeners[3];                 // 28, an array of counted pointers
+    void*         detectionState;               // 20, a counted pointer in the community header
+    void*         listeners[3];                 // 28, an array of counted pointers in the community header
     std::uint32_t flags;                        // 40
     float         detectionQueuedTimeStamp;     // 44
 };

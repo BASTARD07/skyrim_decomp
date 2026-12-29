@@ -9,7 +9,7 @@
 // lastHour, hour, processedDay, processedMonth, processedYear, day, month, elapsed: GUESS(low)
 #include "Actor_6b3c40.h"
 
-// Returns how long ago the actor was processed, or zero when that was in another month.
+// Returns how long ago the actor was processed, or zero when that was in another month or year.
 // guess: the result counts hundredths of a minute of real time; the calendar gives hours of the game, which the time scale turns back.
 float Actor::GetUpdateTimeSinceLastUpdate() const
 {
