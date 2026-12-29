@@ -106,8 +106,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 630,
-      "matched_bytes": 98403
+      "verified_matches": 640,
+      "matched_bytes": 103935
     },
     "df4l": {
       "handle": "df4l",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 324,
-      "matched_bytes": 314813
+      "verified_matches": 330,
+      "matched_bytes": 330618
     },
     "unwit1": {
       "handle": "unwit1",
