@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; merged units of this folder).
+// Source exposure: mixed (the pinned image listing; community headers; merged units of this folder; CrashLogger PDB names through the included headers).
 // Code origin: adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // nextInChain, entryCount, sizeMask, RemoveAlt, IsEmpty, IsEndOfChain, Clear, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GASObject_d12240.h

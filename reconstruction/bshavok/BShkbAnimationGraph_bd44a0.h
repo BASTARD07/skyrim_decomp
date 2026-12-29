@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the sources named in the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the sources named in the included headers; 2013 map names and a sibling through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the block of the thread comes from the included allocator header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody, hkpWorld, bhkWorld, hkaRagdollInstance, hkbRagdollDriver, BShkbAnimationGraph, NiAVObject: EXE_RTTI STANDIN; partial views

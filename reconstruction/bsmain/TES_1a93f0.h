@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; a New Vegas sibling body; CrashLogger PDB names; community declarations and an FO4 PDB name through the included headers).
+// Source exposure: mixed (the pinned image listing; a New Vegas sibling body; CrashLogger PDB names; community declarations and an FO4 PDB name through the included headers; run-time type information through an included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, JobList: CRASHLOGGER_PDB(59818@2026.10.24)
