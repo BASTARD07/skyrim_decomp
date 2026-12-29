@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers bscore/AutoScrapBuffer_117f070.h, bscore/BSStringT_630bb0.h, bscore/BSTArray_3c39c0.h and bscore/MemoryManager.h, community declarations, CrashLogger PDB names, Fallout 4 PDB names, sibling game-code names and bodies, 2013 map names and the public siblings named there).
+// Source exposure: mixed (the pinned image listing; through the included headers bscore/AutoScrapBuffer_117f070.h, bscore/BSStringT_630bb0.h, bscore/BSTArray_3c39c0.h and bscore/MemoryManager.h, community declarations, CrashLogger PDB names, FO4 PDB names, sibling game-code names and bodies, 2013 map names and the public siblings named there).
 // Code origin: written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
