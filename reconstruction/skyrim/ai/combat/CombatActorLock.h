@@ -12,7 +12,6 @@
 // Actor::SetRotationZ, Pathing, Pathing::BuildFollowPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, kPi, kTwoPi, TESForm::~TESForm, TESForm::unk08, TESObjectREFR::unk30, Actor::Function691a10, Actor::Function6a42f0, Actor::Function6a4e10, Actor::Function679590, Actor::Function6cba30, Actor::Function6d9250, Actor::Function86aa30, Actor::Function6a56b0, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandleManagerInterface::kIndexMask, BSPointerHandleManagerInterface::kAgeMask, BSPointerHandleManagerInterface::kInUseBit, BSPointerHandleManagerInterface::kIndexShift, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, MakeCombatActorRef, GetAttackerRef, GetTargetRef, CombatActorLock, CombatActorLock::CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, Function80e4c0, g_pathing31df208, LoadForm: GUESS(low); the offsets, sizes, order and constants are from the listing
-// TESObjectREFR::GetWorldLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/combat/CombatController.h
 #pragma once
 
 #include "CombatBehaviorTreeNodeObjectBase_879640.h"
@@ -70,13 +69,9 @@ class TESShout : public TESForm {};
 class AlchemyItem : public TESForm {};
 
 // A form placed in the world. Its members are left out.
-class BGSWorldLocation;
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    BGSWorldLocation GetWorldLocation() const;  // callee at 0x2f0b70
-
     std::uint8_t unk30[0x70];  // 30
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
