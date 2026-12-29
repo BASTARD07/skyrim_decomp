@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // HeaderList13772d0: GUESS(low) STANDIN; declared again because the one in Settings1378360.h has three pointers where the copy constructor copies a vector, and because its items have no constructor. The merged FixedVector1281c90 (TextPair1293bc0.h), FixedVector_1404890.h and FreeFunction_13f2020.h have containers of the same kind, the first with an item of the same size; none has this copy constructor, and the first holds the vector as a member, which gives the constructor other exception data
-// HeaderHeap13772d0, count, inPlace, kInPlaceCount, InPlace, Clear137a2a0, CopyFrom, a_other: GUESS(low)
+// HeaderHeap13772d0, count, inPlace, kInPlaceCount, InPlace, Clear137a2a0, CopyFrom, begin, end, a_other: GUESS(low)
 // Of the vector functions that are called here, 0x1377e20 and 0x13764f0 are merged for Element12ea460 and Header13764f0, two other views of Element1376860; the destructor at 0x1293d00 is only declared on main
 // Element1376860, Construct13762f0, GrowthAllocator: declared and labelled in the included headers
 #pragma once
@@ -39,6 +39,10 @@ public:
     // The headers in place, of which the first count exist while the vector is empty.
     Element1376860*       InPlace() { return reinterpret_cast<Element1376860*>(inPlace); }
     const Element1376860* InPlace() const { return reinterpret_cast<const Element1376860*>(inPlace); }
+
+    // The first header and the place after the last one, in the vector or in place.
+    const Element1376860* begin() const { return !HeaderHeap13772d0::empty() ? data() : InPlace(); }
+    const Element1376860* end() const { return !HeaderHeap13772d0::empty() ? data() + count : InPlace() + count; }
 
     std::size_t                                                             count;                   // 00018
     std::aligned_storage_t<sizeof(Element1376860), alignof(Element1376860)> inPlace[kInPlaceCount];  // 00020
