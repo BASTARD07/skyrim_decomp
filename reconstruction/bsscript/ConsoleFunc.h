@@ -13,7 +13,6 @@
 // 0x37d910 ConsoleFunc::handler::ToggleLC
 // 0x37d970 ConsoleFunc::handler::TogglePNCS
 // ConsoleFunc, ConsoleFunc::handler, the handler members named above: CRASHLOGGER_PDB(59818@2026.10.24)
-// ConsoleFunc::handler::ToggleWireframe: CRASHLOGGER_PDB(59818@2026.10.24)
 // handler: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ToggleState08, ToggleState10, ToggleState18, ToggleState30, ToggleState40: GUESS(low); the flag offsets the bodies spell
 // DisplaySettings: GUESS(low); only the pointer table at 0x168 is observed
@@ -100,6 +99,5 @@ public:
         bool ToggleIBEPF();
         bool ToggleLC();
         bool TogglePNCS();
-        bool ToggleWireframe();  // compared: 0x36e7d0
     };
 };
