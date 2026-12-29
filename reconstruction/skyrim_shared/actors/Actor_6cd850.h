@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; sibling sources; the pinned image listing).
 // Code origin: Actor::ObjectHit and Actor::GetWeaponMovement are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::ObjectHit and Actor::GetWeaponMovement, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp (CC0-1.0); GetReal and ToNiPoint3, from the merged skyrim/ai/ActorProcess_723b60.h; bhkWorldObject::GetCollisionFilter and GetShapeHolder, from the merged unmapped/support/FreeFunction_404540.h. The origin check reports NiPoint3::operator-, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), and free operator* as similar to powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:155 (GPL-3.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: Actor::ObjectHit and Actor::GetWeaponMovement, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp (CC0-1.0); GetReal and ToNiPoint3, from the merged skyrim/ai/ActorProcess_723b60.h; bhkWorldObject::GetCollisionFilter and GetShapeHolder, from the merged unmapped/support/FreeFunction_404540.h. The origin check reports NiPoint3::operator*, NiPoint3::operator-=, NiPoint3::operator*=, NiPoint3::Dot, and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e060a0.cpp:1
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:135800 (consulted for comparison only; nothing adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:87780 (consulted for comparison only; nothing adapted from it; CC0-1.0)
@@ -46,10 +46,10 @@
 // MultiplyMatrices, ComputeSinCos, Normalize2b6540, RandomFloat, RandomFloatRange, NextRandomInt, NormalizeRandomUint, GetRandomGenerator, kTwoPi, kColorScale: GUESS(low)
 // g_noAttack31e7950, g_tes32303b8, g_unarmedWeapon31df2c0, g_player31df300, g_playerSingleton3230778, g_collisionFilter21a3e00, g_zeroPoint331c458, g_identityMatrix20ced98, g_nullHandle219e55c, g_impactManager31dfd70, g_iObjectHitWeaponReach, g_fObjectHitTwoHandReach, g_fObjectHitOneHandReach, g_fObjectHitH2HReach, g_fWeaponClutterKnockMaxWeaponMass, g_fWeaponClutterKnockMult, g_fWeaponClutterKnockMinClutterMass, g_fWeaponClutterKnockBipedScale, g_disableHitEffectsOnActors20b6a10, g_frameTime3275608: GUESS(low)
 // Setting, NiPointer, NiObject, BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, hkArray: from the included headers, labelled there
-// AddCdBodyPair, GetDecalTextureSet: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// AddCdBodyPair, GetDecalTextureSet, GetCol, GetRow, SetEntry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ApplyPointImpulse, GetMass, GetWorld1, GetObjectByName, IsOnMount, GetWeight, GetModel, GetMaterialType, GetCell, GetEquippedLeftHand, GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Activate, MarkForWrite, UnmarkForWrite, GetBlockBashData, GetImpactData, GetRigidBody, GetCol, GetRow, SetEntry, GetCurrentAttackData, GetHandWeapon, boneName, hitEventSource: GUESS(low)
-// Unk_00 to Unk_BF, Slot_C0, Slot_C1, unk00 to unkF8, a_*: GUESS(low)
+// WakeBody, MarkForWrite, UnmarkForWrite, GetBlockBashData, GetImpactData, GetRigidBody, GetEntry, GetCurrentAttackData, GetHandWeapon, boneName, hitEventSource: GUESS(low)
+// Unk_00 to Unk_BE, Slot_BF, Slot_C0, Slot_C1, unk00 to unkF8, a_*: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -81,8 +81,6 @@ struct NiPoint3
         z = a_other.z;
         return *this;
     }
-
-    NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
 
     NiPoint3 operator*(float a_scalar) const { return NiPoint3(x * a_scalar, y * a_scalar, z * a_scalar); }
 
@@ -125,10 +123,6 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-inline NiPoint3 operator*(float a_scalar, const NiPoint3& a_point)
-{
-    return NiPoint3(a_scalar * a_point.x, a_scalar * a_point.y, a_scalar * a_point.z);
-}
 
 extern NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
@@ -431,7 +425,7 @@ struct hkpRigidBody : hkpWorldObject
     std::uint8_t unk50[0x150 - 0x50];  // 50
     hkpMotion    motion;               // 150
 
-    void Activate();  // callee at 0xb4aff0
+    void WakeBody();  // callee at 0xb4aff0
 };
 static_assert(offsetof(hkpRigidBody, motion) == 0x150, "hkpRigidBody::motion offset");
 
@@ -810,7 +804,7 @@ public:
     virtual void Unk_BC();
     virtual void Unk_BD();
     virtual void Unk_BE();
-    virtual void Unk_BF();
+    virtual void Slot_BF();
     virtual void Slot_C0();
     virtual void Slot_C1();
     virtual void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_flag);  // C2

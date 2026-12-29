@@ -129,7 +129,7 @@ Actor* Actor::ObjectHit()
                     {
                         HavokWorldLock   lock(world);
                         const hkVector4& hitPoint = caster->hit->position;
-                        body->Activate();
+                        body->WakeBody();
                         body->motion.ApplyPointImpulse(havokImpulse, hitPoint);
                     }
 
@@ -147,6 +147,8 @@ Actor* Actor::ObjectHit()
                         BGSBlockBashData* bashData = weapon->GetBlockBashData();
                         impactSet = bashData ? bashData->blockBashImpactData : g_unarmedWeapon31df2c0->impactDataSet;
                     } else if (weapon->formType == kFormWeapon) {
+                        // NOTE: original checks weapon->formType == kFormWeapon before reading impactDataSet
+                        // (Bethesda runtime form-type guard; TESObjectWEAP inherits TESForm without C++ RTTI casts).
                         impactSet = weapon->impactDataSet;
                     } else {
                         impactSet = nullptr;
