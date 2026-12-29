@@ -31,11 +31,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f1d8a0.cpp:54 resembles ExtraDataList::HasType (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // kPerching, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNotFlying: GUESS(low)
-// IsAMount, IsBeingRidden: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
+// IsAMount, IsBeingRidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:763 (Actor::IsBeingRidden, MIT); the body here is the same as that one
 // CombatUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatState::lastAttackedTimeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled fLastAttackedTimeStamp there, as here in the merged CombatController.h
 // TESObjectREFR::GetReferencePositionInSpace: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h
+// MakeRef: GUESS(low)
 #pragma once
 
 #include <cfloat>
