@@ -17,6 +17,8 @@ template <class Kind>
 class WeakHolder_1392270
 {
 public:
+    // Not compared: defined so that the compiler emits the vftable and, beside it, the destructor.
+    WeakHolder_1392270() {}
     virtual ~WeakHolder_1392270() = default;  // 00
 
     std::weak_ptr<Kind> held;  // 08
