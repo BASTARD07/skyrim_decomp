@@ -60,7 +60,7 @@
 // BSTArrayHeapAllocator::QBuffer: SYMBOLS(tesv-2013-map); as in bscore/BSTArray_10da30.h
 // BSTArrayBase::kNotFound, BSTArrayBase::QSize, BSScrapArrayAllocator::QBuffer, a_rhs, functor, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
 // BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, a_count, a_capacity, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddAsRun, BSTArray::MakeRoom: GUESS(low)
+// BSTArray::AddAsRun, BSTArray::MakeRoom, BSScrapArray::Function2cdac0: GUESS(low)
 // BSTArray::ConstructItems: SYMBOLS(tesv-2013-map); as in the merged BSTArray_3def40.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e10000_e_o2.cpp:524 resembles BSTArray::ConstructItems (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_2_f4_mbstarray.cpp:99 resembles BSTArray::AppendTo (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -411,6 +411,9 @@ public:
 
     // The elements and the storage go in the destructor of BSTArray.
     ~BSScrapArray() {}
+
+    // Appends an element.
+    void Function2cdac0(T a_value);  // callee at 0x2cdac0
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
