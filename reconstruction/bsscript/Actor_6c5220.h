@@ -95,6 +95,8 @@
 // BSTSingletonImplicit::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Character::Function6a6dd0, Character::Function6ae740, a_speeds: GUESS(low); the number is an address
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// Actor::GetHandle, Character::Function675520: GUESS(low); declared only, the number is an address
 #pragma once
 
 #include <cmath>
@@ -892,7 +894,9 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // E0
 {
 public:
-    virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SlotA5(); virtual void SlotA6();
+    ActorHandle GetHandle();  // callee at 0x687400
+
+    virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SetAvoidanceDisabled(bool a_set); virtual void SlotA6();
     virtual void SlotA7(); virtual void SlotA8(); virtual void SlotA9(); virtual void SlotAA(); virtual void SlotAB();
     virtual void SlotAC(); virtual void SlotAD(); virtual void SlotAE(); virtual void SlotAF(); virtual void SlotB0();
     virtual void SlotB1(); virtual void SlotB2(); virtual void SlotB3(); virtual void SlotB4(); virtual void SlotB5();
@@ -928,7 +932,7 @@ public:
     virtual void InitValues();  // 118
     virtual void Slot119(); virtual void Slot11A(); virtual void Slot11B(); virtual void Slot11C(); virtual void Slot11D();
     virtual void Slot11E(); virtual void Slot11F(); virtual void Slot120(); virtual void Slot121(); virtual void Slot122();
-    virtual void Slot123(); virtual void Slot124(); virtual void Slot125(); virtual void Slot126();
+    virtual void Slot123(); virtual void CreateActorMover(); virtual void Slot125(); virtual void Slot126();
     virtual float CheckClampDamageModifier(ActorValue a_av, float a_delta);  // 127
 
     void SwitchRace(TESRace* a_race, bool a_player);  // compared: 0x6ad970
@@ -1096,6 +1100,10 @@ static_assert(sizeof(Actor) == 0x2B8, "Actor size");
 class Character : public Actor
 {
 public:
+    Character();  // callee at 0x739180
+
+    std::int32_t Function675520();  // callee at 0x675520
+
     bool Function3b92f0(const TESIdleForm* a_idle, NiPoint3& a_translation, NiPoint3& a_rotation, float& a_endTime, std::uint32_t a_mode);  // compared: 0x3b92f0
     void Function6b5240();  // compared: 0x6b5240
     std::uint32_t Function6a6dd0() const;  // callee at 0x6a6dd0, the place of the movement type for the way the character moves

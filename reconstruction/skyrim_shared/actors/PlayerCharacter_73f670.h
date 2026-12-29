@@ -1,0 +1,822 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units).
+// Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the two setters repeat the bodies of merged units, named under Adapted bodies.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
+// The community gives the offsets of an older version; every member stands 0x10 bytes further on here.
+// PlayerCharacter, its bases and the sinks: EXE_RTTI
+// PlayerFlags, PLAYER_TARGET_LOC, PlayerActionObject, QueuedWeapon, CrimeGoldStruct, StolenItemValueStruct, FriendshipFactionsStruct, BSSoundHandle, BSTHashMap, NiTMap, NiTMapBase, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock, ScriptEventSourceHolder, TeleportPath, PlayerSkills, UI, ControlMap, ProcessLists, PlayerCamera, AIProcess, NiRefObject, kEvpBuffered, GetSingleton, AddEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// questTargetsLock, crimeGoldMap, stolenItemValueMap, commandWaitMarker, factionOwnerFriendsMap, lastKnownGoodPosition, bulletAutoAim, cachedVelocity, addedPerks, perks, standingStonePerks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// currentMapMarkers, velocityArray, runesCast, imageSpaceModifierAnims1, imageSpaceModifierAnims2, questLog, objectives, questTargets, currentSayOnceInfosMap, droppedRefList, randomDoorSpaceMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// cachedWorldSpace, exteriorPosition, queuedTargetLoc, unusedSound, magicFailureSound, shoutFailureSound, closestConversation, aiConversationRunning, numberofStealWarnings, stealWarningTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// numberofPickpocketWarnings, pickPocketWarningTimer, warnToLeaveTimeStamp, ironsightsDOFInstance, vatsDOFInstance, dynamicDOFInstance, dynamicDOFFocusTime, dynamicDOFFocused, dynamicDOFLastAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// dynamicDOFLastPosition, currentPrisonFaction, jailSentence, queuedWeaponAttachs, vampireFeedDetection, mapMarkerIterator, forceActivateRef, playerActionObjects, mostRecentAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// actorDoingPlayerCommand, grabSpring, grabbedObject, grabObjectWeight, grabDistance, sleepSeconds, largeBiped, firstPerson3D, eyeHeight, greetTimer, encumberedTimer, powerAttackTimer, hoursToSleep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// amountStolenSold, valueStolen, lastRiddenMount, lightTarget, sortActorDistanceTimer, sitHeadingDelta, playerMapMarker, playerMarkerPath, skillTrainingsThisLevel, defaultClass, crimeCounts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// pendingPoison, lastPlayingTimeUpdate, totalPlayingTime, characterSeed, lastKnownGoodLocation, firstPersonLight, thirdPersonLight, dropAngleMod, lastDropAngleMod, skills, autoAimActor, targeted3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// combatGroup, actorsToDisplayOnTheHUDArray, advanceObject, lastOneHandItems, teammateCount, combatTimer, yieldTimer, chaseTimer, drawSheatheSafetyTimer, currentLocation, cachedVelocityTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// telekinesisDistance, commandTimer, sunGazeTimer, sunGazeImageModifierSpace, advanceSkill, advanceAction, animationObjectAction, grabType, difficulty, assumedIdentity, murder, perkCount, byCharGenFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// resistArrestCrime, preTransformationData, playerFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// travelUseDoor, fastTraveling, overAutoAimTarget, showQuestItems, unk0_4, hasQueuedEquipAnim, escaping, forceQuestTargetRepath, unk1_0, unk1_1, sleeping, unk1_3, unk1_4, unk1_5, greetingPlayer, unk1_7: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk2_0, aiControlledToPos, aiControlledFromPos, aiControlledPackage, returnToLastKnownGoodPosition, isBeingChased, unk2_6, unk2_7, isInThirdPersonMode, unk3_1, unk3_2, unk3_3, target3DDistant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// isInCombat, attemptedYieldInCurrentCombat, unk3_7, isLoading, shouldUpdateCrosshair, unk4_2, healthTutorialShown, magickaTutorialShown, staminaTutorialShown, goToJailQueued, unk4_7, isSprinting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// isSungazing, dragonRideTargetLocked, everModded, servingJailTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// soundID, assumeSuccess, state, world, interior, location, angle, arrivalFunc, arrivalFuncData, furnitureRef, fastTravelMarker, resetWeather, allowAutoSave, isValid, timer, refObj, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// rightHandWeapon, leftHandWeapon, violentCur, nonViolentCur, nonViolentInfamy, violentInfamy, unwitnessed, witnessed, friendCounts, tintMasks, overlayTintMasks, complexion, charGenRace, race2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _owningThread, _lockCount, sinks, pendingRegisters, pendingUnregisters, lock, notifying, hashSize, hashTable, count, refCount, DeleteThis, IncRefCount, DecRefCount, BGSInstancedQuestObjective: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objective, instanceID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSEventProcessedEvent, TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCellReadyToApplyDecalsEvent, TESCombatEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESQuestStageItemDoneEvent, TESQuestStartStopEvent, TESResetEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESResolveNPCTemplatesEvent, TESSceneEvent, TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESPlayerBowShotEvent, TESTopicInfoEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESTrackedStatsEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk4B0, unk6C8, unk6CC, unk738, unk8E4, unk8E8, unk8EC, unk8F0, unk944, unk950, unk974, unk994, unk9A0, unk9A4, unk9CC, unk9D0, unkA2C, unkA30, unkAD0, unkAD4, unkB14, unkB20, unkB60, unkBA0, unkBA8: GUESS(low)
+// unkBB0, StandingStonePerk, CachedVelocity, velocity, time, PlayerFace, PlayerFace::unk38, Singleton409c30, Singleton76f700, g_player31df300, Function756ba0, Function756c10, Function76f700: GUESS(low)
+// Function778cb0, Function300b60, CreateData6f0370, Function7274a0, Function77a940, SetUnk2_0, SetShowQuestItems, SetPointerCount, bytes, updated, endMark, RefHandle, RefHandleCreator: GUESS(low)
+// g_zeroPoint331c458, g_point20ced88, g_noSound20cc2f0, g_difficulty20b7278, g_value20a0730, g_imageSpaceModifiers20b72c0, g_object31a5728, g_ui219e5c0, g_controlMap31a5690, openClose, modeChange: GUESS(low)
+// userEventEnabled, storage, unk00: GUESS(low)
+#pragma once
+
+#include <cfloat>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+#include "../../bsscript/Actor_6c5220.h"
+#include "../../bscore/BSSimpleList.h"
+#include "../../bscore/BSTSmallArray_670c60.h"
+#include "../../bscore/MemoryManager.h"
+#include "../../unmapped/support/ListNode17f760.h"
+
+struct BGSActorCellEvent;
+struct BGSActorDeathEvent;
+struct PerkRankData;
+struct TESQuestStageItem;
+struct TESQuestTarget;
+struct TESTrackedStatsEvent;
+class BGSNote;
+class BGSPerk;
+class BGSTextureSet;
+class BGSQuestObjective;
+class Projectile;
+class bhkMouseSpringAction;
+class ImageSpaceModifierInstanceForm;
+class ImageSpaceModifierInstanceTemp;
+class StandingStonePerk;
+class BSSystemEvent;
+class CombatGroup;
+class DialoguePackage;
+class ImageSpaceModifierInstanceDOF;
+class MenuModeChangeEvent;
+class TESClass;
+class TESImageSpaceModifier;
+class TESQuest;
+class TintMask;
+class UserEventEnabledEvent;
+
+extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
+extern const NiPoint3 g_point20ced88;      // data at 0x20ced88
+
+// The engine's spin lock; it starts out free.
+class BSSpinLock
+{
+public:
+    BSSpinLock() : _owningThread(0), _lockCount(0) {}
+
+    std::uint32_t _owningThread;  // 0
+    std::uint32_t _lockCount;     // 4
+};
+
+// Tells the registered sinks about an event. The array is the shared one of bscore/BSTArray_3def40.h.
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTEventSource() : notifying(false) {}
+
+    void AddEventSink(BSTEventSink<Event>* a_sink);
+
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
+};
+
+// A hash map without entries. Every map type has an end mark of its own.
+template <class Key, class Value>
+class BSTHashMap
+{
+public:
+    struct Entry
+    {
+        Key    key;    // 00
+        Value  value;
+        Entry* next;
+    };
+
+    BSTHashMap() : capacity(0), freeCount(0), lastFree(0), sentinel(&endMark), entries(nullptr) {}
+    ~BSTHashMap();
+
+    std::uint64_t unk00;      // 00
+    std::uint32_t unk08;      // 08
+    std::uint32_t capacity;   // 0C
+    std::uint32_t freeCount;  // 10
+    std::uint32_t lastFree;   // 14
+    Entry*        sentinel;   // 18
+    std::uint64_t unk20;      // 20
+    Entry*        entries;    // 28
+
+    static Entry endMark;
+};
+
+// An object that counts its owners.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();     // 00
+    virtual void DeleteThis();  // 01
+
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    // volatile: the interlocked intrinsics take a volatile long pointer
+    volatile long refCount;  // 08
+};
+static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
+
+// A light. Its own members are not declared here.
+class BSLight : public NiRefObject
+{
+};
+
+void* NiMallocFunctioneac790(std::size_t a_size);  // callee at 0xeac790
+
+// A hash table with one chain for each bucket.
+template <class Key, class Value>
+class NiTMapBase
+{
+public:
+    explicit NiTMapBase(std::uint32_t a_hashSize) :
+        hashSize(a_hashSize),
+        count(0)
+    {
+        hashTable = static_cast<void**>(NiMallocFunctioneac790(sizeof(void*) * a_hashSize));
+        std::memset(hashTable, 0, sizeof(void*) * hashSize);
+    }
+    virtual ~NiTMapBase();  // 00
+
+    std::uint32_t hashSize;   // 08
+    void**        hashTable;  // 10
+    std::uint32_t count;      // 18
+};
+
+template <class Key, class Value>
+class NiTMap : public NiTMapBase<Key, Value>
+{
+public:
+    explicit NiTMap(std::uint32_t a_hashSize) : NiTMapBase<Key, Value>(a_hashSize) {}
+    virtual ~NiTMap();  // 00
+};
+
+// The handle of a reference; empty when it is made.
+template <class T>
+class RefHandle
+{
+public:
+    RefHandle() : handle(0) {}
+    explicit RefHandle(std::uint32_t a_handle) : handle(a_handle) {}
+
+    std::uint32_t handle;  // 00
+};
+
+// A sound that is not being played.
+struct BSSoundHandle
+{
+    BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)), assumeSuccess(false), state(0) {}
+
+    BSSoundHandle& operator=(const BSSoundHandle& a_rhs)
+    {
+        soundID = a_rhs.soundID;
+        assumeSuccess = a_rhs.assumeSuccess;
+        state = a_rhs.state;
+        return *this;
+    }
+
+    std::uint32_t soundID;        // 00
+    bool          assumeSuccess;  // 04
+    std::int32_t  state;          // 08
+};
+
+extern BSSoundHandle g_noSound20cc2f0;  // data at 0x20cc2f0
+
+// The single bits of the player.
+struct PlayerFlags
+{
+    union
+    {
+        std::uint8_t bytes[6];  // 0
+        struct
+        {
+            bool travelUseDoor : 1;                  // 0:0
+            bool fastTraveling : 1;                  // 0:1
+            bool overAutoAimTarget : 1;              // 0:2
+            bool showQuestItems : 1;                 // 0:3
+            bool unk0_4 : 1;                         // 0:4
+            bool hasQueuedEquipAnim : 1;             // 0:5
+            bool escaping : 1;                       // 0:6
+            bool forceQuestTargetRepath : 1;         // 0:7
+
+            bool unk1_0 : 1;                         // 1:0
+            bool unk1_1 : 1;                         // 1:1
+            bool sleeping : 1;                       // 1:2
+            bool unk1_3 : 1;                         // 1:3
+            bool unk1_4 : 1;                         // 1:4
+            bool unk1_5 : 1;                         // 1:5
+            bool greetingPlayer : 1;                 // 1:6
+            bool unk1_7 : 1;                         // 1:7
+
+            bool unk2_0 : 1;                         // 2:0
+            bool aiControlledToPos : 1;              // 2:1
+            bool aiControlledFromPos : 1;            // 2:2
+            bool aiControlledPackage : 1;            // 2:3
+            bool returnToLastKnownGoodPosition : 1;  // 2:4
+            bool isBeingChased : 1;                  // 2:5
+            bool unk2_6 : 1;                         // 2:6
+            bool unk2_7 : 1;                         // 2:7
+
+            bool isInThirdPersonMode : 1;            // 3:0
+            bool unk3_1 : 1;                         // 3:1
+            bool unk3_2 : 1;                         // 3:2
+            bool unk3_3 : 1;                         // 3:3
+            bool target3DDistant : 1;                // 3:4
+            bool isInCombat : 1;                     // 3:5
+            bool attemptedYieldInCurrentCombat : 1;  // 3:6
+            bool unk3_7 : 1;                         // 3:7
+
+            bool isLoading : 1;                      // 4:0
+            bool shouldUpdateCrosshair : 1;          // 4:1
+            bool unk4_2 : 1;                         // 4:2
+            bool healthTutorialShown : 1;            // 4:3
+            bool magickaTutorialShown : 1;           // 4:4
+            bool staminaTutorialShown : 1;           // 4:5
+            bool goToJailQueued : 1;                 // 4:6
+            bool unk4_7 : 1;                         // 4:7
+
+            bool isSprinting : 1;                    // 5:0
+            bool isSungazing : 1;                    // 5:1
+            bool dragonRideTargetLocked : 1;         // 5:2
+            bool everModded : 1;                     // 5:3
+            bool servingJailTime : 1;                // 5:4
+        };
+    };
+};
+
+// Where the player goes when he is moved.
+struct PLAYER_TARGET_LOC
+{
+    PLAYER_TARGET_LOC() :
+        world(nullptr),
+        interior(nullptr),
+        location(g_zeroPoint331c458),
+        angle(g_zeroPoint331c458),
+        arrivalFunc(nullptr),
+        arrivalFuncData(nullptr),
+        furnitureRef(g_invalidHandle219e55c),
+        fastTravelMarker(g_invalidHandle219e55c),
+        resetWeather(false),
+        allowAutoSave(true),
+        isValid(true)
+    {}
+
+    TESWorldSpace*  world;                        // 00
+    TESObjectCELL*  interior;                     // 08
+    NiPoint3        location;                     // 10
+    NiPoint3        angle;                        // 1C
+    void (*arrivalFunc)(std::int64_t a_data);     // 28
+    void*           arrivalFuncData;              // 30
+    RefHandle<TESObjectREFR> furnitureRef;                 // 38
+    RefHandle<TESObjectREFR> fastTravelMarker;             // 3C
+    bool            resetWeather;                 // 40
+    bool            allowAutoSave;                // 41
+    bool            isValid;                      // 42
+};
+
+// What the player did last to an object, one for each kind of action.
+struct PlayerActionObject
+{
+    PlayerActionObject() : timer(-1.0f), refObj(g_invalidHandle219e55c), next(0x10) {}
+
+    float           timer;   // 00
+    RefHandle<TESObjectREFR> refObj;  // 04
+    std::uint32_t   next;    // 08
+};
+
+struct QueuedWeapon
+{
+    void* rightHandWeapon;  // 00
+    void* leftHandWeapon;   // 08
+};
+
+// An objective of one instance of a quest.
+struct BGSInstancedQuestObjective
+{
+    BGSQuestObjective* objective;   // 00
+    std::uint32_t      instanceID;  // 08
+    std::uint32_t      state;       // 0C
+};
+
+// A speed the player had, and when.
+struct CachedVelocity
+{
+    NiPoint3    velocity;  // 00
+    AITimeStamp time;      // 0C
+};
+
+// The gold a faction asks for.
+struct CrimeGoldStruct
+{
+    float violentCur;        // 00
+    float nonViolentCur;     // 04
+    float nonViolentInfamy;  // 08
+    float violentInfamy;     // 0C
+};
+
+struct StolenItemValueStruct
+{
+    std::int32_t unwitnessed;  // 00
+    std::int32_t witnessed;    // 04
+};
+
+struct FriendshipFactionsStruct
+{
+    std::uint16_t friendCounts[4];  // 00
+};
+
+// guess: the tints and the race of a face; the player holds two.
+struct PlayerFace
+{
+    PlayerFace() : overlayTintMasks(nullptr), complexion(nullptr), charGenRace(nullptr), race2(nullptr), unk38(-1) {}
+
+    BSTArray<TintMask*>  tintMasks;         // 00
+    BSTArray<TintMask*>* overlayTintMasks;  // 18
+    BGSTextureSet*       complexion;        // 20
+    TESRace*             charGenRace;       // 28
+    TESRace*             race2;             // 30
+    std::int32_t         unk38;             // 38
+};
+
+class PlayerCamera
+{
+public:
+    PlayerCamera();                                 // callee at 0x8f79f0
+    void SetCameraTarget(TESObjectREFR* a_target);  // callee at 0x8fb250
+
+    static PlayerCamera* GetSingleton()
+    {
+        if (!singleton) {
+            singleton = new (storage) PlayerCamera();
+        }
+        return singleton;
+    }
+
+    static PlayerCamera* singleton;  // data at 0x31a5478
+    static std::uint8_t  storage[];  // data at 0x3245380
+};
+
+class Singleton409c30
+{
+public:
+    Singleton409c30();  // callee at 0x409c30
+
+    static Singleton409c30* GetSingleton()
+    {
+        if (!singleton) {
+            singleton = new (storage) Singleton409c30();
+        }
+        return singleton;
+    }
+
+    static Singleton409c30* singleton;  // data at 0x31e0b70
+    static std::uint8_t     storage[];  // data at 0x3245340
+};
+
+class ProcessLists
+{
+public:
+    static ProcessLists* GetSingleton() { return singleton; }
+
+    void Function77a940(const ActorHandle& a_handle, std::int32_t a_level);  // callee at 0x77a940
+
+    static ProcessLists* singleton;  // data at 0x219e570
+};
+
+// Only what the constructor calls.
+class AIProcess
+{
+public:
+    void CreateData6f0370();            // callee at 0x6f0370
+    void Function7274a0(bool a_value);  // callee at 0x7274a0
+};
+
+// guess: a path the player's map marker follows.
+class TeleportPath
+{
+public:
+    TeleportPath();  // callee at 0x4e6a50
+
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    BSTArray<void*> unk00;  // 00
+    BSTArray<void*> unk18;  // 18
+    std::uint64_t   unk30;  // 30
+    std::uint64_t   unk38;  // 38
+    std::uint64_t   unk40;  // 40
+};
+static_assert(sizeof(TeleportPath) == 0x48, "TeleportPath size");
+
+class PlayerSkills
+{
+public:
+    PlayerSkills();  // callee at 0x73b010
+
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    void* data;  // 00
+};
+static_assert(sizeof(PlayerSkills) == 0x8, "PlayerSkills size");
+
+class UI
+{
+public:
+    virtual ~UI();  // 00
+
+    BSTEventSource<MenuOpenCloseEvent>  openClose;   // 08
+    BSTEventSource<MenuModeChangeEvent> modeChange;  // 60
+};
+extern UI* g_ui219e5c0;  // data at 0x219e5c0
+
+class ControlMap
+{
+public:
+    ControlMap* unk00;                                       // 00
+    BSTEventSource<UserEventEnabledEvent> userEventEnabled;  // 08
+};
+extern ControlMap* g_controlMap31a5690;  // data at 0x31a5690
+
+struct BGSEventProcessedEvent;
+struct TESActivateEvent;
+struct TESActiveEffectApplyRemoveEvent;
+struct TESActorLocationChangeEvent;
+struct TESBookReadEvent;
+struct TESCellAttachDetachEvent;
+struct TESCellFullyLoadedEvent;
+struct TESCellReadyToApplyDecalsEvent;
+struct TESCombatEvent;
+struct TESContainerChangedEvent;
+struct TESDeathEvent;
+struct TESDestructionStageChangedEvent;
+struct TESEnterBleedoutEvent;
+struct TESEquipEvent;
+struct TESFormDeleteEvent;
+struct TESFurnitureEvent;
+struct TESGrabReleaseEvent;
+struct TESHitEvent;
+struct TESInitScriptEvent;
+struct TESLoadGameEvent;
+struct TESLockChangedEvent;
+struct TESMagicEffectApplyEvent;
+struct TESMagicWardHitEvent;
+struct TESMoveAttachDetachEvent;
+struct TESObjectLoadedEvent;
+struct TESObjectREFRTranslationEvent;
+struct TESOpenCloseEvent;
+struct TESPackageEvent;
+struct TESPerkEntryRunEvent;
+struct TESPlayerBowShotEvent;
+struct TESQuestInitEvent;
+struct TESQuestStageEvent;
+struct TESQuestStageItemDoneEvent;
+struct TESQuestStartStopEvent;
+struct TESResetEvent;
+struct TESResolveNPCTemplatesEvent;
+struct TESSceneActionEvent;
+struct TESSceneEvent;
+struct TESScenePhaseEvent;
+struct TESSellEvent;
+struct TESSleepStartEvent;
+struct TESSleepStopEvent;
+struct TESSpellCastEvent;
+struct TESTopicInfoEvent;
+
+// Holds one source for each kind of script event. The sources behind the tracked statistics are not declared here.
+class ScriptEventSourceHolder :
+    public BSTEventSource<BGSEventProcessedEvent>,
+    public BSTEventSource<TESActivateEvent>,
+    public BSTEventSource<TESActiveEffectApplyRemoveEvent>,
+    public BSTEventSource<TESActorLocationChangeEvent>,
+    public BSTEventSource<TESBookReadEvent>,
+    public BSTEventSource<TESCellAttachDetachEvent>,
+    public BSTEventSource<TESCellFullyLoadedEvent>,
+    public BSTEventSource<TESCellReadyToApplyDecalsEvent>,
+    public BSTEventSource<TESCombatEvent>,
+    public BSTEventSource<TESContainerChangedEvent>,
+    public BSTEventSource<TESDeathEvent>,
+    public BSTEventSource<TESDestructionStageChangedEvent>,
+    public BSTEventSource<TESEnterBleedoutEvent>,
+    public BSTEventSource<TESEquipEvent>,
+    public BSTEventSource<TESFormDeleteEvent>,
+    public BSTEventSource<TESFurnitureEvent>,
+    public BSTEventSource<TESGrabReleaseEvent>,
+    public BSTEventSource<TESHitEvent>,
+    public BSTEventSource<TESInitScriptEvent>,
+    public BSTEventSource<TESLoadGameEvent>,
+    public BSTEventSource<TESLockChangedEvent>,
+    public BSTEventSource<TESMagicEffectApplyEvent>,
+    public BSTEventSource<TESMagicWardHitEvent>,
+    public BSTEventSource<TESMoveAttachDetachEvent>,
+    public BSTEventSource<TESObjectLoadedEvent>,
+    public BSTEventSource<TESObjectREFRTranslationEvent>,
+    public BSTEventSource<TESOpenCloseEvent>,
+    public BSTEventSource<TESPackageEvent>,
+    public BSTEventSource<TESPerkEntryRunEvent>,
+    public BSTEventSource<TESQuestInitEvent>,
+    public BSTEventSource<TESQuestStageEvent>,
+    public BSTEventSource<TESQuestStageItemDoneEvent>,
+    public BSTEventSource<TESQuestStartStopEvent>,
+    public BSTEventSource<TESResetEvent>,
+    public BSTEventSource<TESResolveNPCTemplatesEvent>,
+    public BSTEventSource<TESSceneEvent>,
+    public BSTEventSource<TESSceneActionEvent>,
+    public BSTEventSource<TESScenePhaseEvent>,
+    public BSTEventSource<TESSellEvent>,
+    public BSTEventSource<TESSleepStartEvent>,
+    public BSTEventSource<TESSleepStopEvent>,
+    public BSTEventSource<TESSpellCastEvent>,
+    public BSTEventSource<TESPlayerBowShotEvent>,
+    public BSTEventSource<TESTopicInfoEvent>,
+    public BSTEventSource<TESTrackedStatsEvent>  // F20
+{
+};
+ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
+
+void SetInitialized(TESForm* a_form, bool a_set);  // callee at 0x1e60b0
+
+template <class T>
+class RefHandleCreator
+{
+public:
+    static RefHandle<T> Create(T* a_ref);  // callee at 0x17e640
+};
+
+extern std::int32_t g_difficulty20b7278;           // data at 0x20b7278
+extern float        g_value20a0730;                // data at 0x20a0730
+extern std::int32_t g_imageSpaceModifiers20b72c0;  // data at 0x20b72c0
+extern void*        g_object31a5728;               // data at 0x31a5728
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+extern "C" __declspec(dllimport) __int64 __cdecl _time64(__int64* a_timer);
+
+// Changes the number of pointers in an array; new places are left as they are.
+template <class T>
+inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
+{
+    if (a_count != 0 && a_count != a_array._size) {
+        if (a_count > a_array._capacity) {
+            if (a_array._capacity == 0) {
+                if (!a_array.Allocate(a_count, sizeof(T*))) {
+                    return;
+                }
+            } else if (!a_array.Reallocate(a_count, a_array._size, 0, 0, sizeof(T*))) {
+                return;
+            }
+        }
+    }
+    a_array._size = a_count;
+}
+
+// guess: an object there is one of, made for the player.
+struct Singleton76f700;
+
+class PlayerCharacter :
+    public Character,                             // 000
+    public BSTEventSource<BGSActorCellEvent>,     // 2E0
+    public BSTEventSource<BGSActorDeathEvent>,    // 338
+    public BSTEventSource<PositionPlayerEvent>,   // 390
+    public BSTEventSink<MenuOpenCloseEvent>,      // 2B8
+    public BSTEventSink<MenuModeChangeEvent>,     // 2C0
+    public BSTEventSink<UserEventEnabledEvent>,   // 2C8
+    public BSTEventSink<TESTrackedStatsEvent>,    // 2D0
+    public BSTEventSink<BSSystemEvent>            // 2D8
+{
+public:
+    // guess: the bit of boolBits for an evaluation of the package that waits.
+    static constexpr std::uint32_t kEvpBuffered = 1u << 16;
+
+    PlayerCharacter();
+
+    Singleton76f700* Function76f700() noexcept;  // callee at 0x76f700; its body in PlayerCharacter_76f700.cpp throws nothing
+    void Function778cb0();                // callee at 0x778cb0
+    void Function300b60(void* a_object);  // callee at 0x300b60
+
+    // Stores whether the game moves the player to a place; he avoids others only while the game moves him.
+    // The separate copy of this function is compared in PlayerCharacter_756ba0.cpp.
+    void Function756ba0(bool a_set)
+    {
+        if (a_set) {
+            boolBits &= ~kEvpBuffered;
+        }
+        const std::uint8_t updated = static_cast<std::uint8_t>((playerFlags.bytes[2] & ~0x02u) | (static_cast<std::uint8_t>(a_set) << 1));
+        playerFlags.bytes[2] = updated;
+        if ((updated & 0x0Eu) != 0) {
+            SetAvoidanceDisabled(false);
+        } else {
+            SetAvoidanceDisabled(true);
+        }
+    }
+
+    // The same for being moved from a place.
+    // The separate copy of this function is compared in PlayerCharacter_756c10.cpp.
+    void Function756c10(bool a_set)
+    {
+        playerFlags.aiControlledFromPos = a_set;
+        if (a_set) {
+            boolBits &= ~kEvpBuffered;
+        }
+        if (playerFlags.aiControlledToPos || playerFlags.aiControlledFromPos || playerFlags.aiControlledPackage) {
+            SetAvoidanceDisabled(false);
+        } else {
+            SetAvoidanceDisabled(true);
+        }
+    }
+
+    // Sets or clears the first bit of the third byte.
+    void SetUnk2_0(bool a_set)
+    {
+        if (a_set) {
+            playerFlags.unk2_0 = true;
+        } else {
+            playerFlags.unk2_0 = false;
+        }
+    }
+
+    // Sets whether quest items are shown.
+    void SetShowQuestItems(bool a_show)
+    {
+        if (a_show) {
+            playerFlags.showQuestItems = true;
+        } else {
+            playerFlags.showQuestItems = false;
+        }
+    }
+
+
+    BSSpinLock                                                 questTargetsLock;              // 3E8
+    BSTHashMap<const TESFaction*, CrimeGoldStruct>             crimeGoldMap;                  // 3F0
+    BSTHashMap<const TESFaction*, StolenItemValueStruct>       stolenItemValueMap;            // 420
+    RefHandle<TESObjectREFR>                                   commandWaitMarker;             // 450
+    BSTHashMap<const TESFaction*, FriendshipFactionsStruct>    factionOwnerFriendsMap;        // 458
+    NiPoint3                                                   lastKnownGoodPosition;         // 488
+    NiPoint3                                                   bulletAutoAim;                 // 494
+    NiPoint3                                                   cachedVelocity;                // 4A0
+    BSSimpleList<void*>                                        unk4B0;                        // 4B0
+    BSTArray<PerkRankData*>                                    addedPerks;                    // 4C0
+    BSTArray<BGSPerk*>                                         perks;                         // 4D8
+    BSTArray<StandingStonePerk*>                               standingStonePerks;            // 4F0
+    BSTArray<ObjectRefHandle>                                  currentMapMarkers;             // 508
+    BSTArray<CachedVelocity>                                   velocityArray;                 // 520
+    BSTArray<RefHandle<Projectile>>                            runesCast;                     // 538
+    BSTArray<ImageSpaceModifierInstanceForm*>                  imageSpaceModifierAnims1;      // 550
+    BSTArray<ImageSpaceModifierInstanceTemp*>                  imageSpaceModifierAnims2;      // 568
+    BSSimpleList<TESQuestStageItem*>                           questLog;                      // 580
+    BSTArray<BGSInstancedQuestObjective>                       objectives;                    // 590
+    BSTHashMap<TESQuest*, BSTArray<TESQuestTarget*>*>          questTargets;                  // 5A8
+    BSTHashMap<std::uint64_t, std::uint64_t>                   currentSayOnceInfosMap;        // 5D8
+    ListNode17f760                                             droppedRefList;                // 608
+    NiTMap<std::uint32_t, std::uint8_t>                        randomDoorSpaceMap;            // 618
+    TESWorldSpace*                                             cachedWorldSpace;              // 638
+    NiPoint3                                                   exteriorPosition;              // 640
+    PLAYER_TARGET_LOC                                          queuedTargetLoc;               // 650
+    BSSoundHandle                                              unusedSound;                   // 698
+    BSSoundHandle                                              magicFailureSound;             // 6A4
+    BSSoundHandle                                              shoutFailureSound;             // 6B0
+    DialoguePackage*                                           closestConversation;           // 6C0
+    std::uint32_t                                              unk6C8;                        // 6C8
+    std::uint32_t                                              unk6CC;                        // 6CC
+    DialoguePackage*                                           aiConversationRunning;         // 6D0
+    std::int32_t                                               numberofStealWarnings;         // 6D8
+    float                                                      stealWarningTimer;             // 6DC
+    std::int32_t                                               numberofPickpocketWarnings;    // 6E0
+    float                                                      pickPocketWarningTimer;        // 6E4
+    AITimeStamp                                                warnToLeaveTimeStamp;          // 6E8
+    ImageSpaceModifierInstanceDOF*                             ironsightsDOFInstance;         // 6F0
+    ImageSpaceModifierInstanceDOF*                             vatsDOFInstance;               // 6F8
+    ImageSpaceModifierInstanceDOF*                             dynamicDOFInstance;            // 700
+    float                                                      dynamicDOFFocusTime;           // 708
+    bool                                                       dynamicDOFFocused;             // 70C
+    NiPoint3                                                   dynamicDOFLastAngle;           // 710
+    NiPoint3                                                   dynamicDOFLastPosition;        // 71C
+    TESFaction*                                                currentPrisonFaction;          // 728
+    std::int32_t                                               jailSentence;                  // 730
+    NiPointer<NiRefObject>                                     unk738;                        // 738
+    QueuedWeapon                                               queuedWeaponAttachs[10];       // 740
+    std::int32_t                                               vampireFeedDetection;          // 7E0
+    std::uint32_t                                              mapMarkerIterator;             // 7E4
+    RefHandle<TESObjectREFR>                                   forceActivateRef;              // 7E8
+    PlayerActionObject                                         playerActionObjects[15];       // 7EC
+    std::uint32_t                                              mostRecentAction;              // 8A0
+    RefHandle<Actor>                                           actorDoingPlayerCommand;       // 8A4
+    BSTSmallArray<bhkMouseSpringAction*, 4>                    grabSpring;                    // 8A8
+    RefHandle<TESObjectREFR>                                   grabbedObject;                 // 8D8
+    float                                                      grabObjectWeight;              // 8DC
+    float                                                      grabDistance;                  // 8E0
+    float                                                      unk8E4;                        // 8E4
+    std::uint32_t                                              unk8E8;                        // 8E8
+    std::uint32_t                                              unk8EC;                        // 8EC
+    std::uint32_t                                              unk8F0;                        // 8F0
+    std::uint32_t                                              sleepSeconds;                  // 8F4
+    BSTSmartPointer<BSIntrusiveRefCounted>                     largeBiped;                    // 8F8
+    NiPointer<NiRefObject>                                     firstPerson3D;                 // 900
+    float                                                      eyeHeight;                     // 908
+    float                                                      greetTimer;                    // 90C
+    float                                                      encumberedTimer;               // 910
+    float                                                      powerAttackTimer;              // 914
+    std::int32_t                                               hoursToSleep;                  // 918
+    std::int32_t                                               amountStolenSold;              // 91C
+    std::uint32_t                                              valueStolen;                   // 920
+    RefHandle<Actor>                                           lastRiddenMount;               // 924
+    RefHandle<Actor>                                           lightTarget;                   // 928
+    float                                                      sortActorDistanceTimer;        // 92C
+    float                                                      sitHeadingDelta;               // 930
+    RefHandle<TESObjectREFR>                                   playerMapMarker;               // 934
+    TeleportPath*                                              playerMarkerPath;              // 938
+    std::uint32_t                                              skillTrainingsThisLevel;       // 940
+    std::uint32_t                                              unk944;                        // 944
+    TESClass*                                                  defaultClass;                  // 948
+    void*                                                      unk950;                        // 950
+    std::uint32_t                                              crimeCounts[7];                // 958
+    std::uint32_t                                              unk974;                        // 974
+    void*                                                      pendingPoison;                 // 978
+    std::int64_t                                               lastPlayingTimeUpdate;         // 980
+    std::int64_t                                               totalPlayingTime;              // 988
+    std::int32_t                                               characterSeed;                 // 990
+    std::uint32_t                                              unk994;                        // 994
+    TESForm*                                                   lastKnownGoodLocation;         // 998
+    std::uint32_t                                              unk9A0;                        // 9A0
+    std::uint32_t                                              unk9A4;                        // 9A4
+    NiPointer<BSLight>                                         firstPersonLight;              // 9A8
+    NiPointer<BSLight>                                         thirdPersonLight;              // 9B0
+    float                                                      dropAngleMod;                  // 9B8
+    float                                                      lastDropAngleMod;              // 9BC
+    PlayerSkills*                                              skills;                        // 9C0
+    RefHandle<Actor>                                           autoAimActor;                  // 9C8
+    RefHandle<TESObjectREFR>                                   unk9CC;                        // 9CC
+    void*                                                      unk9D0;                        // 9D0
+    NiPointer<NiRefObject>                                     targeted3D;                    // 9D8
+    CombatGroup*                                               combatGroup;                   // 9E0
+    BSTArray<ActorHandle>                                      actorsToDisplayOnTheHUDArray;  // 9E8
+    TESForm*                                                   advanceObject;                 // A00
+    void*                                                      lastOneHandItems[2];           // A08
+    std::uint32_t                                              teammateCount;                 // A18
+    float                                                      combatTimer;                   // A1C
+    float                                                      yieldTimer;                    // A20
+    float                                                      chaseTimer;                    // A24
+    float                                                      drawSheatheSafetyTimer;        // A28
+    std::uint32_t                                              unkA2C;                        // A2C
+    void*                                                      unkA30[20];                    // A30
+    std::uint32_t                                              unkAD0;                        // AD0
+    std::uint32_t                                              unkAD4;                        // AD4
+    BGSLocation*                                               currentLocation;               // AD8
+    AITimeStamp                                                cachedVelocityTimeStamp;       // AE0
+    float                                                      telekinesisDistance;           // AE4
+    float                                                      commandTimer;                  // AE8
+    float                                                      sunGazeTimer;                  // AEC
+    TESImageSpaceModifier*                                     sunGazeImageModifierSpace;     // AF0
+    std::int32_t                                               advanceSkill;                  // AF8
+    std::uint32_t                                              advanceAction;                 // AFC
+    std::int32_t                                               animationObjectAction;         // B00
+    std::uint32_t                                              grabType;                      // B04
+    std::int32_t                                               difficulty;                    // B08
+    RefHandle<Actor>                                           assumedIdentity;               // B0C
+    std::int8_t                                                murder;                        // B10
+    std::int8_t                                                perkCount;                     // B11
+    std::uint8_t                                               byCharGenFlag;                 // B12
+    std::uint32_t                                              unkB14;                        // B14
+    Crime*                                                     resistArrestCrime;             // B18
+    PlayerFace                                                 unkB20;                        // B20
+    PlayerFace                                                 unkB60;                        // B60
+    void*                                                      unkBA0;                        // BA0
+    TESBoundObject*                                            unkBA8;                        // BA8
+    BSTSmallArray<void*, 4>                                    unkBB0;                        // BB0
+    void*                                                      preTransformationData;         // BE0
+    PlayerFlags                                                playerFlags;                   // BE8
+};
+static_assert(sizeof(PlayerCharacter) == 0xBF0, "PlayerCharacter size");
+
+extern PlayerCharacter* g_player31df300;  // the player, once he is made
