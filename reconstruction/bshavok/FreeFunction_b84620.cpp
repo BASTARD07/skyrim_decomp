@@ -34,8 +34,8 @@ inline void Scale(SolverVector& a_velocity, const __m128& a_factor)
 }
 }
 
-// Fills one accumulator for each motion and returns the place behind the last one. Only spheres and characters are slowed
-// down by the damping here, and only in the accumulator.
+// Fills one accumulator for each motion and returns the place behind the last one. Only sphere and character motions are
+// slowed down by the damping here, and only in the accumulator. A motion without a valid type counts as a box motion.
 SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions, int a_motionOffset,
     SolverAccumulator* a_accumulatorsOut)
 {
@@ -70,7 +70,7 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);
+            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);  // this case takes every motion for one
             box->inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
@@ -174,8 +174,8 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
     return a_accumulatorsOut;
 }
 
-// Slows the motions with an inertia down by their damping, then fills one accumulator for each motion and returns the place
-// behind the last one. A fixed or keyframed motion is not slowed.
+// Slows box, sphere and character motions down by their damping, then fills one accumulator for each motion and returns the
+// place behind the last one. A motion without a valid type counts as a box motion.
 SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions,
     int a_motionOffset, SolverAccumulator* a_accumulatorsOut)
 {
@@ -214,7 +214,7 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);
+            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);  // this case takes every motion for one
             box->inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 

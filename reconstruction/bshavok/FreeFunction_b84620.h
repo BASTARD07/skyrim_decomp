@@ -198,7 +198,7 @@ class hkpBoxMotion : public hkpMotion
 SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions, int a_motionOffset,
     SolverAccumulator* a_accumulatorsOut);  // compared: 0xb84620
 
-// The same, after the damping has slowed every motion that is neither fixed nor keyframed; the angular velocity of a box
-// motion is turned to the axes of its body.
+// The same, after the damping has slowed the box, sphere and character motions down; the angular velocity of a box motion is
+// turned to the axes of its body.
 SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions,
     int a_motionOffset, SolverAccumulator* a_accumulatorsOut);  // compared: 0xb85200
