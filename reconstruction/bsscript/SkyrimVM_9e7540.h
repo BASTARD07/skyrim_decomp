@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling symbol-file names; through the included header, the other sources named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // BSFixedString, BSFixedString::value: from bscore/BSFixedString.h; MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
 // SkyrimVM, LoadUpdate, impl, handlePolicy, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue, SkyrimScript, HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString, SaveFileHandleReaderWriter, ReadHandle, VMHandle: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
 // UpdateDataEvent, updateType, timeToSendEvent, updateTime, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveUp, Push, Add, AddUninitialized: SYMBOLS(tesv-2013-map)
 // FormatDiagnostic, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, Allocate, Reallocate, Deallocate, ArrayLength, Append, RegistrationPtr, RegistrationArray, ScriptVM, Slot01, Slot02, Post, g_updateLimitWarning, g_updateUnderflowWarning, handle, array, count, ptr, entries, capacity, length, allocator, index, data, added, UpdateDataEvent::operator new: GUESS(low)
-// a_buffer, a_size, a_format, a_capacity, a_elementSize, a_front, a_shift, a_back, a_array, a_allocator, a_ptr, a_other, a_entry, a_message, a_level, a_deadline, a_interval, a_handle, a_single, a_index, a_handles, a_storage, a_now, a_limit, a_queue, unkNN: GUESS(low); NN is the offset
+// a_buffer, a_size, a_format, a_capacity, a_elementSize, a_front, a_shift, a_back, a_array, a_allocator, a_ptr, a_other, a_entry, a_message, a_level, a_deadline, a_interval, a_handle, a_single, a_index, a_handles, a_storage, a_now, a_limit, a_queue, unk0C: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -28,7 +28,8 @@ public:
     virtual bool Allocate(std::uint32_t a_capacity, std::uint32_t a_elementSize) = 0;
     virtual bool Reallocate(std::uint32_t a_capacity, std::uint32_t a_front, std::uint32_t a_shift,
         std::uint32_t a_back, std::uint32_t a_elementSize) = 0;
-    virtual void Deallocate() noexcept = 0;
+    virtual void Deallocate() = 0;
+    // Has nothing of its own to free.
     virtual ~ScriptLoadArrayAllocator() {}
 };
 
@@ -39,7 +40,7 @@ public:
     bool Allocate(std::uint32_t a_capacity, std::uint32_t a_elementSize) override;
     bool Reallocate(std::uint32_t a_capacity, std::uint32_t a_front, std::uint32_t a_shift,
         std::uint32_t a_back, std::uint32_t a_elementSize) override;
-    void Deallocate() noexcept override;
+    void Deallocate() override;
 
     void* array;  // 08
 };
@@ -63,6 +64,7 @@ public:
         }
     }
 
+    // Shares the object.
     RegistrationPtr(const RegistrationPtr& a_other) : ptr(a_other.ptr)
     {
         if (a_other.ptr) {
@@ -71,6 +73,7 @@ public:
         }
     }
 
+    // Lets the object go; the last holder deletes it.
     ~RegistrationPtr()
     {
         // The final atomic release owns destruction.
@@ -79,6 +82,7 @@ public:
         }
     }
 
+    // The object held.
     T* operator->() const { return ptr; }
 
     T* ptr;  // 00
@@ -93,6 +97,7 @@ public:
         return length.Append(allocator, capacity, sizeof(T*));
     }
 
+    // Adds the entry at the end and gives back its index.
     std::uint32_t Add(const RegistrationPtr<T>& a_entry)
     {
         const std::uint32_t index = AddUninitialized();
@@ -149,6 +154,7 @@ public:
     // This models the call contract, not a proven spelling of the original declaration.
     std::uint32_t MoveUp(std::uint32_t a_index) noexcept;
 
+    // Adds the event and moves it up to its place by time.
     bool Push(const RegistrationPtr<UpdateDataEvent>& a_entry)
     {
         const std::uint32_t index = Add(a_entry);

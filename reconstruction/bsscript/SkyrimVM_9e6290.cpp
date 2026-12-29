@@ -1,11 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; through the included header, the other sources named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the MIT line is for declarations of CommonLibSSE-NG in the included headers.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e6290 SkyrimVM::LoadPersistentScriptNames
 // CI hash: 0x9e6290 ?LoadPersistentScriptNames@SkyrimVM@@QEAA_NAEAVBSStorage@@AEA_N@Z
-// Labels: SkyrimVM_9e6290.h.
 // guard, count, ok, name, i, error, restored, length, bufferSize, text, bytes, copy: GUESS(low)
 #include "SkyrimVM_9e6290.h"
 

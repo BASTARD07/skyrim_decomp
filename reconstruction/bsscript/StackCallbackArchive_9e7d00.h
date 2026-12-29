@@ -1,5 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; sibling bodies named below).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141450000_a_f4.cpp:111 resembles CallbackPtr::~CallbackPtr (CC0-1.0); nothing was adapted from it
@@ -23,6 +22,7 @@ class CallbackPtr
 {
 public:
     CallbackPtr() = default;
+    // Lets the callback go; the last holder frees it.
     ~CallbackPtr()
     {
         auto* released = callback;

@@ -1,12 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included header, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e6fe0 SkyrimVM::LoadWait
 // CI hash: 0x9e6fe0 ?LoadWait@SkyrimVM@@QEAA_NAEAVBSStorage@@IIAEAVWaitQueue@@@Z
-// Labels: SkyrimVM_9e6fe0.h.
-// offset, stackID, read, message, wait: GUESS(low)
+// offset, read, message, wait: GUESS(low)
 #include "SkyrimVM_9e6fe0.h"
 
 #include <cmath>

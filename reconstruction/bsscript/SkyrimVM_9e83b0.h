@@ -1,5 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the 2013 linker map; through the included header, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // SkyrimVM, InventoryEventFilter, Load, items, lists, FormIDSet, Insert, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bsscript/SkyrimVM_9e82e0.h and the headers it includes, labelled there

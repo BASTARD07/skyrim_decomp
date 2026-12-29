@@ -1,17 +1,16 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling symbol-file names; sibling bodies named below; through the included header, the other sources named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140530000_f_o2.cpp:1220 resembles BSTScatterTableBase::ForEachImpl (CC0-1.0); nothing was adapted from it
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9eae70 BSTScatterTableBase::ForEachImpl<SkyrimVM::InventoryEventFilterSaveFunctor>
 // CI hash: 0x9eae70 ??$ForEachImpl@VInventoryEventFilterSaveFunctor@SkyrimVM@@@BSTScatterTableBase@@QEBA?AW4ForEachResult@BSContainer@@AEAVInventoryEventFilterSaveFunctor@SkyrimVM@@@Z
-// Labels: SkyrimVM_9e82e0.h.
 // writer, it, end, result: GUESS(low)
 #include "SkyrimVM_9eae70.h"
 
 // Writes how many items and how many lists the filter has, then the form ids of both.
-// The function itself stands in bsscript/SkyrimVM_9e82e0.cpp (0x9e82e0); the walk has it folded in.
+// The same function as the one compared at 0x9e82e0 in its own unit.
 inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
     if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||
@@ -26,7 +25,7 @@ inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 }
 
 // Writes one handle and its filter, or two empty counts when the handle has no filter.
-// The function itself stands in bsscript/SkyrimVM_9e8510.cpp (0x9e8510); the walk has it folded in.
+// The same function as the one compared at 0x9e8510 in its own unit.
 inline BSContainer::ForEachResult SkyrimVM::InventoryEventFilterSaveFunctor::operator()(VMHandle a_handle, const BSTSmartPointer<InventoryEventFilter>& a_filter)
 {
     success = success && handles.WriteHandle(storage, a_handle);

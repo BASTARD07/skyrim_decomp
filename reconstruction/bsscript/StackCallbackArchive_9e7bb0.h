@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the release of the list follows the community code named below.
 // Adapted bodies: CallbackList::Unlock is similar to BSSpinLock::Unlock in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
 // BSContainer, ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
-// StackCallbackArchive, SaveCallbacks, StackCallback, Slot01, Slot02, Slot03, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head, acquired, node, SaveCallbacksFunctor, storage, success, count, kStop, kContinue, Functor, a_functor, a_storage, a_callback, a_callbacks, unknownNN: GUESS(low); NN is the offset
+// StackCallbackArchive, SaveCallbacks, StackCallback, Slot01, Slot02, Slot03, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head, acquired, node, SaveCallbacksFunctor, storage, success, count, kStop, kContinue, Functor, a_functor, a_storage, a_callback, a_callbacks, unknown00, unknown0C: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -40,7 +40,7 @@ namespace BSContainer
 class CallbackList
 {
 public:
-    void Lock() const noexcept
+    void Lock() const
     {
         bool acquired;
         do {
@@ -48,11 +48,13 @@ public:
         } while (!acquired);
         _mm_mfence();  // Order list reads after taking the lock.
     }
-    bool TryLock() const noexcept
+    // Takes the list if it is free.
+    bool TryLock() const
     {
         return _InterlockedCompareExchange(&locked, 1, 0) == 0;  // Take the free lock atomically.
     }
-    void Unlock() const noexcept
+    // Frees the list.
+    void Unlock() const
     {
         _mm_mfence();  // Publish list reads before releasing.
         _InterlockedCompareExchange(&locked, 0, 1);  // Release the held lock atomically.
@@ -80,8 +82,10 @@ public:
 // Counts the queued callbacks.
 struct ForEachCounter
 {
+    // Starts at none.
     ForEachCounter() : count(0) {}
 
+    // Saves one callback; a failure ends the walk.
     BSContainer::ForEachResult operator()(StackCallback* const&)
     {
         ++count;
@@ -94,8 +98,10 @@ struct ForEachCounter
 // Saves each queued callback while every save so far succeeded; stops at the first failure.
 struct SaveCallbacksFunctor
 {
+    // Starts without a failure.
     explicit SaveCallbacksFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
 
+    // Saves one callback; a failure ends the walk.
     BSContainer::ForEachResult operator()(StackCallback* const& a_callback)
     {
         success = success && a_callback->Save(storage);

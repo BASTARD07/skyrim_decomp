@@ -1,11 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the MIT line is for declarations of CommonLibSSE-NG in the included headers.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e7bb0 StackCallbackArchive::SaveCallbacks
 // CI hash: 0x9e7bb0 ?SaveCallbacks@StackCallbackArchive@@QEAA_NAEAVBSStorage@@AEAVCallbackList@@@Z
-// Labels: StackCallbackArchive_9e7bb0.h.
 // counter, result, saver: GUESS(low)
 #include "StackCallbackArchive_9e7bb0.h"
 

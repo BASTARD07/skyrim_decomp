@@ -1,12 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e4760 SkyrimVM::SaveGame
 // CI hash: 0x9e4760 ?SaveGame@SkyrimVM@@QEAA_NPEAVBSStorage@@_N@Z
-// Labels: SkyrimVM_9e4760.h.
-// kSaveVersion, kScriptMemoryContext, handles, savedVM, context, guard, saved, state: GUESS(low)
+// kSaveVersion, kScriptMemoryContext, savedVM, context, guard, state: GUESS(low)
 #include "SkyrimVM_9e4760.h"
 
 namespace
@@ -17,7 +16,7 @@ namespace
 }
 
 // Saves the names of the user logs under their lock: the number, then each entry.
-// The function itself stands in bsscript/SkyrimVM_9e4ff0.cpp (0x9e4ff0); SaveGame has it folded in.
+// The same function as the one compared at 0x9e4ff0 in its own unit.
 inline bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 {
     BSSpinLockGuard guard(userLogMapLock);
@@ -31,7 +30,7 @@ inline bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 }
 
 // Saves both render-safe queues under their lock, then both post-render queues under theirs.
-// The function itself stands in bsscript/SkyrimVM_9e5110.cpp (0x9e5110); SaveGame has it folded in.
+// The same function as the one compared at 0x9e5110 in its own unit.
 inline bool SkyrimVM::SaveDeferredQueues(BSStorage* a_storage)
 {
     bool saved;
@@ -48,7 +47,7 @@ inline bool SkyrimVM::SaveDeferredQueues(BSStorage* a_storage)
 }
 
 // Saves the queued line-of-sight checks under their lock: the number, then each entry.
-// The function itself stands in bsscript/SkyrimVM_9e5250.cpp (0x9e5250); SaveGame has it folded in.
+// The same function as the one compared at 0x9e5250 in its own unit.
 inline bool SkyrimVM::SaveQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(queuedLOSEventCheckLock);
@@ -62,7 +61,7 @@ inline bool SkyrimVM::SaveQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWrit
 }
 
 // Saves the inventory event filters under their lock: the number, then each entry.
-// The function itself stands in bsscript/SkyrimVM_9e5710.cpp (0x9e5710); SaveGame has it folded in.
+// The same function as the one compared at 0x9e5710 in its own unit.
 inline bool SkyrimVM::SaveInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(InventoryEventFilterMapLock);

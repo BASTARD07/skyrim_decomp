@@ -1,11 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; names from the 2013 linker map; through the included header, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e83b0 SkyrimVM::InventoryEventFilter::Load
 // CI hash: 0x9e83b0 ?Load@InventoryEventFilter@SkyrimVM@@QEAA_NAEAVBSStorage@@@Z
-// Labels: SkyrimVM_9e83b0.h.
 // itemCount, listCount, success, id, i: GUESS(low)
 #include "SkyrimVM_9e83b0.h"
 

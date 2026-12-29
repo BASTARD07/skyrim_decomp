@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; community declarations; names from the 2013 linker map; sibling symbol-file names; sibling bodies named below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_5_f4_mbstarrayheap-bstarray.cpp:179 resembles ConstIterator::operator++ (CC0-1.0); nothing was adapted from it
@@ -8,7 +8,7 @@
 // g_waitOffsetWarning: from bsscript/SkyrimVMGlobals.h, labelled there
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End: SYMBOLS(tesv-2013-map)
-// WaitQueue, WriteSave, WaitSave, WaitLog, Slot00, Slot01, Slot02, Log, FormatWarning, VisitResult, Stop, Continue, ConstIterator, current, entries, size, ok, storage, clock, maxOffset, log, offset, warning, a_call, a_save, a_text, a_severity, a_buffer, a_size, a_format, a_current, a_other, unknownNN: GUESS(low); NN is the offset
+// WaitQueue, WriteSave, WaitSave, WaitLog, Slot00, Slot01, Slot02, Log, FormatWarning, VisitResult, Stop, Continue, ConstIterator, current, entries, size, ok, storage, clock, maxOffset, log, offset, warning, a_call, a_save, a_text, a_severity, a_buffer, a_size, a_format, a_current, a_other, unknown08: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -40,6 +40,7 @@ int FormatWarning(char* a_buffer, std::size_t a_size, const char* a_format, ...)
 
 struct WaitSave
 {
+    // Writes one wait call as its offset from the clock and its stack id; a failed write ends the walk.
     VisitResult operator()(const WaitCall& a_call)
     {
         if (ok) {
@@ -74,7 +75,9 @@ private:
     public:
         explicit ConstIterator(const WaitCall* a_current) : current(a_current) {}
 
+        // The entry it stands on.
         const WaitCall& operator*() const { return *current; }
+        // Goes on to the next entry.
         ConstIterator& operator++()
         {
             ++current;
@@ -86,7 +89,9 @@ private:
         const WaitCall* current;  // 00
     };
 
+    // Stands on the first entry.
     ConstIterator Begin() const { return ConstIterator(size != 0 ? entries : nullptr); }
+    // Stands behind the last entry.
     ConstIterator End() const { return ConstIterator(size != 0 ? entries + size : nullptr); }
 
     WaitCall* entries;     // 00

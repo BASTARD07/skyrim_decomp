@@ -1,9 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; through the included header, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // SkyrimVM, LoadWait, impl, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
-// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unkNN: GUESS(low); NN is the offset
+// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,6 +34,7 @@ struct WaitCall
         }
     }
 
+    // Lets the machine go; the last holder destroys it.
     ~WaitCall()
     {
         if (auto* object = vm) {

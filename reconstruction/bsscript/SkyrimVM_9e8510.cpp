@@ -1,16 +1,15 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, sibling bodies named there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; through the included header, the other sources named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e8510 SkyrimVM::InventoryEventFilterSaveFunctor::operator()
 // CI hash: 0x9e8510 ??RInventoryEventFilterSaveFunctor@SkyrimVM@@QEAA?AW4ForEachResult@BSContainer@@_KAEBV?$BSTSmartPointer@VInventoryEventFilter@SkyrimVM@@@@@Z
-// Labels: SkyrimVM_9e82e0.h.
 // writer: GUESS(low)
 #include "SkyrimVM_9e8510.h"
 
 // Writes how many items and how many lists the filter has, then the form ids of both.
-// The function itself stands in bsscript/SkyrimVM_9e82e0.cpp (0x9e82e0); the functor has it folded in.
+// The same function as the one compared at 0x9e82e0 in its own unit.
 inline bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage) const
 {
     if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||

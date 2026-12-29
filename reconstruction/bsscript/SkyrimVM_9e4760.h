@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0); nothing was adapted from it
@@ -16,7 +16,7 @@
 // SaveGame, SaveScheduledEvents, SaveUserLogMap, SaveDeferredQueues, SaveQueuedLOSChecks, SaveSleepRegistrations, SaveStatsRegistrations, SaveInventoryEventFilters, SaveDeferredQueue, SaveAdditionalState, GetCurrentVMTime, GetCurrentVMMenuModeTime, GetCurrentVMGameTime: GUESS(low)
 // SaveLoadInterface, Save, ScriptLogger, PostMessage, DeferredQueue, SaveMapState, SaveHandleState, SaveWaitState, SaveUpdateState, SaveEntry, SaveEntries, WaitQueue, UpdateQueue, UserLogMap, InventoryFilterMap, LOSCheckArray, Size, SavedHandleSection, SavedSectionB, SavedSectionC, SavedSectionD: GUESS(low)
 // g_savedHandles, g_savedSectionB, g_savedSectionC, g_savedSectionD, g_text_19925a0, g_text_19925c0, kStop, kContinue, Entry, Visitor, visit, saved, storage, handles, now, maxDelay, vm, entries, count, size, capacity, freeCount, handle, next, current, end, occupied, first, start, last, it, result, shim: GUESS(low)
-// a_storage, a_handles, a_measureOnly, a_queue, a_text, a_severity, a_now, a_maxDelay, a_vm, a_event, a_state, a_value, a_start, a_end, a_current, a_other, a_visit, a_key, unkNN: GUESS(low); NN is the offset
+// a_storage, a_handles, a_measureOnly, a_queue, a_text, a_severity, a_now, a_maxDelay, a_vm, a_event, a_state, a_value, a_start, a_end, a_current, a_other, a_visit, a_key, unk00, unk000, unk08, unk14, unk220, unk289, unk6B4, unk71C, unk72C, unk760, unk76C, unk7D8, unk8910, unk8924, unk8958: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -128,6 +128,7 @@ public:
 struct UserLogMap
 {
     void SaveEntries(SaveMapState& a_state);  // callee at 0x9eb170
+    // The number of entries.
     std::uint32_t Size() const { return capacity - freeCount; }
 
     std::uint32_t unk00;      // 00
@@ -138,6 +139,7 @@ struct UserLogMap
 struct InventoryFilterMap
 {
     void SaveEntries(SaveHandleState& a_state);  // callee at 0x9eae70
+    // The number of entries.
     std::uint32_t Size() const { return capacity - freeCount; }
 
     std::uint32_t unk00;      // 00
@@ -159,13 +161,16 @@ class BSTScatterTableBase
 protected:
     struct Entry
     {
+        // The key of the entry.
         const VMHandle& QKey() const { return handle; }
+        // The value of the entry.
         const VMHandle& QValue() const { return handle; }
 
         VMHandle handle;
         Entry* next;
     };
 
+    // The first entry in use from the given one on, or the end.
     static Entry* GetOccupied(Entry* a_start, const Entry* a_end)
     {
         bool occupied = false;
@@ -182,11 +187,15 @@ protected:
 
     struct ConstIterator
     {
+        // Stands on an entry, or at the end.
         ConstIterator() : current(nullptr), end(nullptr) {}
+        // Stands on an entry, or at the end.
         ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
 
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
+        // The entry it stands on.
         const Entry& operator*() const { return *current; }
+        // Goes on to the next entry.
         const ConstIterator& operator++()
         {
             do {
@@ -199,8 +208,10 @@ protected:
         const Entry* end;
     };
 
+    // The number of entries in use.
     std::uint32_t QSizeImpl() const { return capacity - freeCount; }
 
+    // Stands on the first entry in use.
     ConstIterator BeginImpl() const
     {
         ConstIterator first;
@@ -212,6 +223,7 @@ protected:
         return first;
     }
 
+    // Stands behind the last entry.
     ConstIterator EndImpl() const
     {
         if (Entry* start = entries) {
@@ -221,6 +233,7 @@ protected:
         return ConstIterator();
     }
 
+    // Passes each entry in use to the functor until it says stop.
     template <class Visitor>
     void ForEachImpl(Visitor& a_visit) const
     {
@@ -250,6 +263,7 @@ class BSTSetBase : private BSTScatterTableBase
     public:
         explicit SetForEachShimFunctor(Visitor& a_visit) : visit(a_visit) {}
 
+        // Passes the key on to the functor of the set.
         BSContainer::ForEachResult operator()(const VMHandle& a_key, const VMHandle&)
         {
             return visit(a_key);
@@ -262,6 +276,7 @@ class BSTSetBase : private BSTScatterTableBase
 public:
     std::uint32_t QSize() const { return QSizeImpl(); }
 
+    // Passes each element to the functor until it says stop.
     template <class Visitor>
     void ForEach(Visitor& a_visit) const
     {
@@ -284,10 +299,9 @@ public:
 
 private:
     bool SaveDeferredQueue(BSStorage* a_storage, DeferredQueue* a_queue);  // callee at 0x9e7bb0
-    // noexcept: the unwind tables of the caller have no entry for the three calls.
-    std::uint32_t GetCurrentVMTime() noexcept;
-    std::uint32_t GetCurrentVMMenuModeTime() noexcept;
-    std::uint32_t GetCurrentVMGameTime() noexcept;
+    std::uint32_t GetCurrentVMTime();
+    std::uint32_t GetCurrentVMMenuModeTime();
+    std::uint32_t GetCurrentVMGameTime();
 
     std::uint8_t unk000[0x210];                  // 000
     IVirtualMachine* impl;                       // 210

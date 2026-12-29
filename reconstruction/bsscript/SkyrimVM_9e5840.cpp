@@ -1,11 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9e5840 SkyrimVM::LoadSavedState
 // CI hash: 0x9e5840 ?LoadSavedState@SkyrimVM@@QEAA_NAEAVBSStorage@@PEA_N@Z
-// Labels: SkyrimVM_9e5840.h.
 // kSaveVersion, kInvalidVersion, kStatsVersion, kInventoryFilterVersion, kScriptMemoryContext, handles, hasScriptState, invalidSave, ok, version, context, message, guard, count, handle, i: GUESS(low)
 #include "SkyrimVM_9e5840.h"
 
@@ -21,7 +20,7 @@ namespace
 }
 
 // Loads both render-safe queues under their lock, then both post-render queues under theirs.
-// The function itself stands in bsscript/SkyrimVM_9e64c0.cpp (0x9e64c0); LoadSavedState has it folded in.
+// The same function as the one compared at 0x9e64c0 in its own unit.
 inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version)
 {
     bool ok;
@@ -35,7 +34,7 @@ inline bool SkyrimVM::LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_v
 }
 
 // Loads the handles that registered for sleep events under their lock and holds each of them.
-// The function itself stands in bsscript/SkyrimVM_9e68b0.cpp (0x9e68b0); LoadSavedState has it folded in.
+// The same function as the one compared at 0x9e68b0 in its own unit.
 inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredSleepEventsLock);
@@ -53,7 +52,7 @@ inline bool SkyrimVM::LoadSleepRegistrations(SkyrimScript::SaveFileHandleReaderW
 }
 
 // Loads the handles that registered for tracked statistics under their lock and holds each of them.
-// The function itself stands in bsscript/SkyrimVM_9e6a10.cpp (0x9e6a10); LoadSavedState has it folded in.
+// The same function as the one compared at 0x9e6a10 in its own unit.
 inline bool SkyrimVM::LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage)
 {
     BSSpinLockGuard guard(registeredStatsEventsLock);

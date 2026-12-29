@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling bodies named below).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map; sibling symbol-file names; sibling bodies named below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0); nothing was adapted from it
@@ -10,7 +10,7 @@
 // InventoryEventFilter, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteFormIDToSaveFunctor, QSuccess, BSTScatterTableBase, GetOccupied, ForEach, ForEachImpl, BeginImpl, EndImpl, QSize, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
 // InventoryEventFilterSaveFunctor, InventoryEventFilter::Save, FormIDSet, FormIDTable, Entry, kStop, kContinue, items, lists, table, capacity, freeCount, entries, key, value, next, current, end, ptr, success, storage, handles, occupied, first, start, last, Functor: GUESS(low)
-// a_storage, a_formID, a_functor, a_handle, a_filter, a_start, a_end, a_current, a_other, unkNN: GUESS(low); NN is the offset
+// a_storage, a_formID, a_functor, a_handle, a_filter, a_start, a_end, a_current, a_other, unk00, unk08, unk0C: GUESS(low)
 // Load, Insert, inserted, a_key, a_value, a_inserted: GUESS(low)
 #pragma once
 
@@ -34,6 +34,7 @@ class WriteFormIDToSaveFunctor
 public:
     explicit WriteFormIDToSaveFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
     BSContainer::ForEachResult operator()(std::uint32_t a_formID);
+    // Whether every write has succeeded.
     bool QSuccess() const { return success; }
 
 private:
@@ -78,6 +79,7 @@ class BSTSmartPointer
 {
 public:
     explicit operator bool() const { return ptr != nullptr; }
+    // The object held.
     T* operator->() const { return ptr; }
 
 private:
@@ -127,6 +129,7 @@ private:
         BSTSmartPointer<SkyrimVM::InventoryEventFilter> value;  // 08
         Entry* next;                                             // 10
     };
+    // The first entry in use from the given one on, or the end.
     static Entry* GetOccupied(Entry* a_start, const Entry* a_end)
     {
         bool occupied = false;
@@ -142,10 +145,14 @@ private:
     }
     struct ConstIterator
     {
+        // Stands on an entry, or at the end.
         ConstIterator() : current(nullptr), end(nullptr) {}
+        // Stands on an entry, or at the end.
         ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
+        // The entry it stands on.
         const Entry& operator*() const { return *current; }
+        // Goes on to the next entry.
         const ConstIterator& operator++()
         {
             do {
@@ -156,6 +163,7 @@ private:
         Entry* current;
         const Entry* end;
     };
+    // Stands on the first entry in use.
     ConstIterator BeginImpl() const
     {
         ConstIterator first;
@@ -166,6 +174,7 @@ private:
         }
         return first;
     }
+    // Stands behind the last entry.
     ConstIterator EndImpl() const
     {
         if (Entry* start = entries) {

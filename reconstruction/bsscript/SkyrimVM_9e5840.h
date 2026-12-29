@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; names from the 2013 linker map; sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; names of CommonLibSSE-NG where the labels say so.
 // Adapted bodies: none.
 // AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
 // BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h; HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
@@ -11,7 +11,7 @@
 // sprintf_s: OBSERVED; a function of the C runtime
 // gLoadingScriptState, gUnsupportedScriptVersion, gInvalidScriptSave, FragmentStateReader, RegistrationReader, Section, BeginReadingRegistrations, gFragmentStateReader, gFirstRegistrationReader, gSecondRegistrationReader, gThirdRegistrationReader, SaveLoadInterface, ScriptLogger, ObjectBindPolicy, HandleSet, Slot00, Slot01, Load, Log, Clear, previous: GUESS(low)
 // RetainedScriptName, ScriptVM, UpdateQueue, WaitQueue, LoadWait, LoadUpdate, RestorePersistentScript, persistentNamesLock, LoadSavedState, LoadDeferredQueues, LoadSleepRegistrations, LoadStatsRegistrations, LoadQueuedCallbacks, LoadPersistentScriptNames, LoadQueuedLOSChecks, LoadInventoryEventFilters, LoadDeferredQueue: GUESS(low)
-// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unkNN: GUESS(low); NN is the offset
+// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unk000, unk220, unk289, unk340, unk3A9, unk76C, unk779, unk7A8, unk7B1: GUESS(low)
 #pragma once
 
 #include <cstdint>

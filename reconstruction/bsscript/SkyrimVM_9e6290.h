@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and lock release; through the included header, the other sources named there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the MIT line is for declarations of CommonLibSSE-NG in the included headers.
 // Adapted bodies: none.
 // SkyrimVM, LoadPersistentScriptNames, RestorePersistentScript, persistentNamesLock, BSSpinLock, BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
 // ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment: GUESS(low)
@@ -29,6 +29,7 @@ class RetainedScriptName
 {
 public:
     explicit RetainedScriptName(const ScriptName& a_name);
+    // Gives the name back.
     ~RetainedScriptName() { Release(); }
 
     // noexcept: the destructor calls it.
