@@ -3,12 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: ClassResolver_cbd1f0::LoadRelativeArray, after ClassResolver_cbd1f0::LoadArray of bshavok/ClassResolver_cbd1f0_cbb230.cpp (merged).
 // RelativeArray_cbc460, size, offset, FreeSpace_cbc460, As, Skip, next, a_numBytes, ReadNumber_cbc460, LoadNumbers_cbc460, LoadVectors_cbc460, LoadStructAt_cbc460, a_element, a_space, a_numElements, a_elemSize, a_resolver, a_class, a_index, a_object, empty, numElements, elemSize, elemClass, object, owned, status, type, to: GUESS(low) STANDIN; how a short array stands behind the object that holds it
-// ClassResolver_cbd1f0, MemberInfo_cbd1f0, ClassInfo_cbd1f0, Node_cbd1f0, LoadRelativeArray, LoadArray, LoadStruct, LoadValue, ResolveClass, GetObjectSize, m_flags, m_subtype, a_out, a_member, a_array, a_tracker, kNotOwned, kVoid, kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kUlong, kReal, kHalf, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kStruct, kPointer, kVariant, kCString, kStringPtr: from bshavok/ClassResolver_cbd1f0.h, labelled there
-// LoadTracker_cbb230, entries, Matrix3_cbb230, Matrix4_cbb230: from bshavok/ClassResolver_cbd1f0_cbb230.h, labelled there
-// ArrayView_c6f280, ElemHandle_c6f280, GetCount, AsInt, AsInt64, AsReal, AsReals, AsObject: from bshavok/XmlRealArrayReader_c6f280.h, labelled there
-// TaggedEntrycbdb30, AddPlain, AddMarked: from bshavok/TaggedEntrycbdb30.h, labelled there
-// Owneraa5f90, Functionaa5f90: from bshavok/Owneraa5f90.h, labelled there
-// hkHalf: from bshavok/hkHalf.h, labelled there
+// ClassResolver_cbd1f0, MemberInfo_cbd1f0, ClassInfo_cbd1f0, Node_cbd1f0, LoadRelativeArray, LoadArray, LoadStruct, LoadValue, ResolveClass, GetObjectSize, m_flags, m_subtype, a_out, a_member, a_array, a_tracker, kNotOwned, kVoid, kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kUlong, kReal, kHalf, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kStruct, kPointer, kVariant, kCString, kStringPtr, LoadTracker_cbb230, entries, Matrix3_cbb230, Matrix4_cbb230, ArrayView_c6f280, ElemHandle_c6f280, GetCount, AsInt, AsInt64, AsReal, AsReals, AsObject, TaggedEntrycbdb30, AddPlain, AddMarked, Owneraa5f90, Functionaa5f90, hkHalf: from bshavok/ClassResolver_cbd1f0.h, bshavok/ClassResolver_cbd1f0_cbb230.h, bshavok/XmlRealArrayReader_c6f280.h, bshavok/TaggedEntrycbdb30.h, bshavok/Owneraa5f90.h, bshavok/hkHalf.h, labelled there
 #pragma once
 
 #include <cstddef>
