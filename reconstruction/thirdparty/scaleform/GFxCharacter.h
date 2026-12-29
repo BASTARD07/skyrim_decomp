@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; the display objects of a movie for the Scaleform units in this folder
 // GFxCharacter, GetEnvironment, resourceID, createdFrame, parentClip, colorTransform, matrix, GFxASCharacter, movieDef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxCharacterHandle, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxCharacterHandle::GFxCharacterHandle, a_name, a_parent, a_character, character, namePath, originalName, GetMovieRoot: GUESS(low)
 // refCount, name, kTextField, kIgnoresActions, kScriptable, FindEnvironment, GetObjectType, IsScriptable, IgnoresActions, depth: GUESS(low)
 // displayFlags, kHasButtonEvents, RunScript, RunEvent, CallFunction, CallNativeFunction, NativeFunction, GetName, handle, buttonFlags: GUESS(low)
 // GASFnCall: CRASHLOGGER_PDB(59818@2026.10.24); declared only
@@ -21,15 +22,21 @@ struct GASFnCall;
 // A C++ function that scripts can call.
 using NativeFunction = void (*)(const GASFnCall& a_call);
 
+class GFxASCharacter;
+
 // Finds a character again after its clip was rebuilt, and keeps its name.
 class GFxCharacterHandle : public GNewOverrideBase
 {
 public:
-    std::int32_t refCount;  // 00
-    void*        unk08;     // 08
-    GASString    name;      // 10
+    GFxCharacterHandle(const GASString& a_name, GFxSprite* a_parent, GFxASCharacter* a_character);  // callee at 0xd30470
+
+    std::int32_t    refCount;      // 00
+    GFxASCharacter* character;     // 08
+    GASString       name;          // 10
+    GASString       namePath;      // 18
+    GASString       originalName;  // 20
 };
-static_assert(sizeof(GFxCharacterHandle) == 0x18, "GFxCharacterHandle size");
+static_assert(sizeof(GFxCharacterHandle) == 0x28, "GFxCharacterHandle size");
 
 // Anything that a movie clip can hold.
 class GFxCharacter : public GRefCountNTSImpl
@@ -62,7 +69,7 @@ public:
     virtual void            Unk_12(void);           // 12
     virtual void            Unk_13(void);           // 13
     virtual void            Unk_14(void);           // 14
-    virtual void            Unk_15(void);           // 15
+    virtual GFxMovieRoot*   GetMovieRoot();         // 15
     virtual void            Unk_16(void);           // 16
     virtual void            Unk_17(void);           // 17
     virtual void            Unk_18(void);           // 18
@@ -162,7 +169,7 @@ public:
     virtual void CallNativeFunction(NativeFunction a_function, const GASValueArray* a_arguments);  // 56
     virtual void Unk_57(void);                                                    // 57
 
-    GFxCharacterHandle* GetCharacterHandle();  // callee at 0xd31c90
+    GFxCharacterHandle* GetCharacterHandle();  // compared: 0xd31c90
 
     // The name; a character without one has the name of the movie's empty string.
     const GASString& GetName()

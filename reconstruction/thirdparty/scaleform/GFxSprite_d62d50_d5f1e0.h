@@ -7,7 +7,7 @@
 // RefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the reference count base class
 // GFxSprite_d62d50: STANDIN GUESS(low); the class is declared in the included header
 // InteractiveObject_d5f1e0, FillTabableParams_d5f1e0, TabableArray_d5f1e0, ObjectRef_d5f1e0, TabChildren_d5f1e0, kNotSet, kEnabled, kDisabled, TabChildren, g_tabChildrenName, Resize, AddRef, Release, tabIndex, interactive, pointer, data, size, capacity, heap: GUESS(low)
-// a_heap, a_size, a_object, a_params, value, entries, object, context, found, unk members, Slot00 to Slot38: GUESS(low)
+// a_heap, a_size, a_object, a_params, value, last, object, context, found, unk members, Slot00 to Slot38: GUESS(low)
 #pragma once
 
 #include "GFxSprite_d62d50.h"
@@ -131,9 +131,9 @@ struct TabableArray_d5f1e0
     void PushBack(const ObjectRef_d5f1e0& a_object)
     {
         Resize(heap, size + 1);
-        InteractiveObject_d5f1e0** const entries = data + size;
+        InteractiveObject_d5f1e0*& last = data[size - 1];
         a_object->AddRef();
-        entries[-1] = a_object.pointer;
+        last = a_object.pointer;
     }
 
     InteractiveObject_d5f1e0** data;      // 00

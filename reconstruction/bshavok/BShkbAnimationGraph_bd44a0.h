@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the sources named in the included headers; 2013 map names and a sibling through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the block of the thread comes from the included allocator header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpRigidBody, hkpWorld, bhkWorld, hkaRagdollInstance, hkbRagdollDriver, BShkbAnimationGraph, NiAVObject: EXE_RTTI STANDIN; partial views
+// hkpRigidBody, hkpWorld, bhkWorld, hkaRagdollInstance, hkbRagdollDriver, BShkbAnimationGraph, NiAVObject, BSFadeNode: EXE_RTTI STANDIN; partial views
 // BShkbAnimationGraph::Unk_09, BShkbAnimationGraph::rootNode, hkaRagdollInstance::rigidBodies: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDontDeallocFlag, kCapacityMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/bhkCharRigidBodyController_109b640.h
 // NiAVObject::CollectAllHavokObjects, hkpWorld::removeEntity: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -51,6 +51,11 @@ class NiAVObject
 public:
     // Adds the rigid bodies of this object and of the objects below it. Works for a null object too.
     void CollectAllHavokObjects(RigidBodyArray& a_bodies);  // callee at 0x1053330
+};
+
+// The root of a model; the nodes between it and NiAVObject are left out.
+class BSFadeNode : public NiAVObject
+{
 };
 
 // Gives the storage of an array back.
@@ -200,7 +205,7 @@ public:
     std::uint8_t      unk008[0xE8];   // 008
     hkbRagdollDriver* ragdollDriver;  // 0F0
     std::uint8_t      unk0F8[0x120];  // 0F8
-    NiAVObject*       rootNode;       // 218
+    BSFadeNode*       rootNode;       // 218
 };
 static_assert(offsetof(BShkbAnimationGraph, ragdollDriver) == 0xF0, "BShkbAnimationGraph::ragdollDriver offset");
 static_assert(offsetof(BShkbAnimationGraph, rootNode) == 0x218, "BShkbAnimationGraph::rootNode offset");

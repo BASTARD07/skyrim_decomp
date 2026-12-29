@@ -4,8 +4,8 @@
 // NiRefObject, NiObject, NiAVObject, NiNode, BSFadeNode: EXE_RTTI STANDIN; partial views
 // NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer::get, NiNode::children, AsNode, AsFadeNode, NiPointer, currentFade, flags, DeleteThis, NodeArray_66c6a0::freeIndex (_freeIdx there): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateCellNode, JobList, JobList::QueueJob: CRASHLOGGER_PDB(59818@2026.10.24)
-// NodeSet_66c6a0, Entry, Iterator, begin, end, ForEach, NodeUpdater, NodeUpdater::operator(), NodeArray_66c6a0, At, IgnoresFade, kKeepUpdating, fadeFlags, QueueUpdate, QueueUpdate66cbc0, QueueNode, g_fadeEnabled20d663c: GUESS(low)
-// refCount, data, capacity, entry, last, key, next, current, child, object, fade, list, i, stop, found, entries, a_list, a_updater, a_object, a_node, a_job, a_data, a_flags, a_index, a_entry, a_last, a_rhs, unk members, Slot02, Slot04: GUESS(low)
+// NodeSet_66c6a0, Entry, Iterator, begin, end, ForEach, NodeUpdater, NodeUpdater::operator(), NodeArray_66c6a0, At, IgnoresFade, kIgnoreFadeBit, a_name, kKeepUpdating, fadeFlags, QueueUpdate, QueueUpdate66cbc0, QueueNode, g_fadeEnabled20d663c: GUESS(low)
+// refCount, data, capacity, entry, last, key, next, current, child, object, fade, list, i, stop, found, entries, a_list, a_updater, a_object, a_node, a_job, a_data, a_index, a_entry, a_last, a_rhs, unk members, Slot02, Slot04: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -79,7 +79,9 @@ private:
 class NiAVObject : public NiObject
 {
 public:
-    bool IgnoresFade() const { return flags >> 15 & 1; }
+    static constexpr std::uint32_t kIgnoreFadeBit = 15;
+
+    bool IgnoresFade() const { return (flags >> kIgnoreFadeBit) & 1; }
 
     std::uint8_t  unk010[0xE4];  // 010
     std::uint32_t flags;         // 0F4
@@ -124,7 +126,7 @@ static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFa
 class JobList
 {
 public:
-    void QueueJob(void (*a_job)(NiAVObject*), NiAVObject* a_data, std::uint32_t a_flags);  // callee at 0xebb070
+    void QueueJob(void (*a_job)(NiAVObject*), NiAVObject* a_data, const char* a_name);  // callee at 0xebb070
 };
 
 extern bool g_fadeEnabled20d663c;  // data at 0x20d663c

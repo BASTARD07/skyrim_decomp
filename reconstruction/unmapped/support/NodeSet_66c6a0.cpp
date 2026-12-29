@@ -19,7 +19,7 @@ inline void QueueUpdate(JobList* a_list, NiAVObject* a_object)
             return;
         }
         a_object->IncRefCount();
-        a_list->QueueJob(UpdateCellNode, a_object, 0);
+        a_list->QueueJob(UpdateCellNode, a_object, nullptr);
     }
 }
 

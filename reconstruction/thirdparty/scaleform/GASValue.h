@@ -12,6 +12,7 @@
 // kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
+// GASObjectInterface::GetObjectType, kMovieClip: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"
@@ -157,9 +158,12 @@ struct GASPropFlags
 class GASObjectInterface
 {
 public:
+    // What GetObjectType returns for a movie clip.
+    static constexpr std::int32_t kMovieClip = 2;
+
     virtual ~GASObjectInterface();                                                                                                 // 00
     virtual void GASObjectInterface_01(void);                                                                                      // 01
-    virtual void GASObjectInterface_02(void);                                                                                      // 02
+    virtual std::int32_t GetObjectType();                                                                                          // 02
     virtual bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags);  // 03
     virtual void GASObjectInterface_04(void);                                                                                      // 04
     virtual void GASObjectInterface_05(void);                                                                                      // 05
