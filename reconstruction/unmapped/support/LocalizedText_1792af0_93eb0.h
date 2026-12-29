@@ -940,7 +940,7 @@ inline void PutText93eb0(BSStringT_5f8e60& a_string, const Text& a_text, std::ui
 // BUG: original does not handle a failed allocation: the old block is not given back, and length wraps around, so that the
 // result is true.
 // BUG: original does not handle an a_length of 0xFFFFFFFF: size wraps around to zero, and length to 0xFFFFFFFF.
-inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)  // separate copy at 0x10d710, matched in BSStringT_10d710
+inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)  // separate copy at 0x10d710, compared in its own unit
 {
     const CountedText_93eb0 text(a_text ? a_text : EMPTY);
     std::uint32_t           length = text.length;
