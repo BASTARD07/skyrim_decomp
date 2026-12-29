@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The classes of this file were part of bshavok/hkbEventQueue.h, which includes it; the names that are not listed here are labelled there.
-// SetSymbolIdMap, TranslateBack, Dequeue, IsEmpty, Functionafdba0, a_other, a_map, a_takesLocalIds: GUESS(low); what the compared code does
+// SetSymbolIdMap, TranslateBack, Dequeue, IsEmpty, Functionafdba0, a_other, a_map, a_takesLocalIds: GUESS(low); what the code does
 #pragma once
 
 #include <cstddef>

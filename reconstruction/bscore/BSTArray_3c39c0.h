@@ -56,7 +56,8 @@
 // BSTArrayAllocatorFunctor: EXE_RTTI; as in the merged bscore/BSTArray_3aa130.h
 // CrashLogger calls the function of BSTArrayBase::MoveItems BSTArray::RemoveElements.
 // BSTArrayIterator, BSTArrayIterator::pCurrent, a_current: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bsshader/ShadowSceneNode.h
-// BSTArrayBase::kNotFound, BSTArrayBase::QSize, BSTArrayHeapAllocator::QBuffer, BSScrapArrayAllocator::QBuffer, a_rhs, functor, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
+// BSTArrayHeapAllocator::QBuffer: SYMBOLS(tesv-2013-map); as in bscore/BSTArray_10da30.h
+// BSTArrayBase::kNotFound, BSTArrayBase::QSize, BSScrapArrayAllocator::QBuffer, a_rhs, functor, BSTArrayAllocatorFunctor::_owner, BSTSmallArrayHeapAllocator::_heap, BSTSmallArrayHeapAllocator::QBuffer, a_functor, a_itemSize, a_allocSize, a_data, a_target, a_source, a_owner, a_item, a_index, a_freeMemory: GUESS(low)
 // BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, a_count, a_capacity, a_start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::AddAsRun: GUESS(low)
 // BSTArray::ConstructItems: SYMBOLS(tesv-2013-map); as in the merged BSTArray_3def40.h

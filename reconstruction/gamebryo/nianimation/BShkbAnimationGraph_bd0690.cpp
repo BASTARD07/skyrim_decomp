@@ -29,7 +29,8 @@ bool BShkbAnimationGraph::Functionbd0690(IAnimationStreamWrite& arWriteTo, bool 
         VariableWriter variables = { graph, &arWriteTo };
         WriteChangedVariables(projectDBData->variableIndices, variables);
     }
-    writer.WriteName(g_variablesEnd);
+    // This text follows the last variable.
+    writer.WriteName(Obj17b0710::g_unk326fb48);
 
     writer.WriteArray(state.unk060);
 

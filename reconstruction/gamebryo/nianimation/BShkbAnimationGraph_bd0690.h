@@ -1,14 +1,14 @@
 // Source exposure: mixed (the pinned image listing; community declarations; through the included headers, sibling sources, CrashLogger PDB names and run-time type information).
 // Code origin: original reconstruction from the pinned image listing. Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbBehaviorGraph, hkbBehaviorGraphData, data, variableInitialValues, variableValueSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members this file reads
-// hkbEventPayload, hkbStringEventPayload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the member this file reads
+// hkbBehaviorGraph, hkbBehaviorGraphData, data, variableInitialValues, variableValueSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this file reads
+// hkbEventPayload, hkbStringEventPayload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member this file reads
 // AnimationGraphSaveData, NodeRecord, StateRecord, FloatRecord, FlagRecord, ClipRecord, PointsRecord, MotionRecord, BlendedMotionRecord, SequenceRecord, SavedPoint, SavedTransform, SavedEvent: GUESS(low); what a save keeps of the nodes
-// NonNullText, GetEmptyString, GetCharacters, StreamWriter, VariableWriter, GatherSaveData, WriteChangedVariables, FreeQueueItems, WriteName, WriteCount, WriteText, WriteUInt, WritePoint, WriteArray, g_variablesEnd, HasVariables, GetName, CopyTo: GUESS(low)
+// NonNullText, GetEmptyString, GetCharacters, StreamWriter, VariableWriter, GatherSaveData, WriteChangedVariables, FreeQueueItems, WriteName, WriteCount, WriteText, WriteUInt, WritePoint, WriteArray, HasVariables, GetName, CopyTo: GUESS(low)
 // payload, name, value, stream, graph, text, capacity, state, writer, variables, queue, events, waiting, project, saved, event, transform, count08, count28, a_character, a_count, a_data, a_items, a_name, a_out, a_point, a_saveClipInfo, a_stream, a_text, a_value, a_values, a_variables, a_writer: GUESS(low)
 // unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1A, unk1C, unk20, unk22, unk24, unk26, unk27, unk28, unk38, unk3C, unk68, unk90, unk98, unk9C, unk9D, unk000, unk020, unk040, unk060, unk080, unk0A0, unk0C0, unk0E0, unk100, unk120, unk140, unk160, a_unk000, a_unk020, a_unk040, a_unk060, a_unk080, a_unk0A0, a_unk0C0, a_unk0E0, a_unk100, a_unk120, a_unk140, a_unk160: GUESS(low); numbered by offset
 // BShkbAnimationGraph, hkbCharacter: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h; BShkbHkxDB::ProjectDBData: from gamebryo/nianimation/ProjectDBData_bd3040.h; IAnimationStreamWrite: from gamebryo/nianimation/IAnimationStreamWrite.h; labelled there
-// BSScrapArray, BSTArray: from bscore/BSTArray_3c39c0.h; hkbEventQueue, hkQueue, hkbEvent: from bshavok/hkbEventQueueStorage.h; hkStringPtr: from bshavok/hkStringPtr_aa7850.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSFixedString: from bscore/BSFixedString_95fb80.h; GetThreadHeapc467a0, BlockFree: from bshavok/hkMemoryRouter_c467a0.h; hkQsTransform, hkVector4: from bshavok/hkQsTransform.h and bshavok/hkVector4.h; labelled there
+// BSScrapArray, BSTArray: from bscore/BSTArray_3c39c0.h; hkbEventQueue, hkQueue, hkbEvent: from bshavok/hkbEventQueueStorage.h; hkStringPtr: from bshavok/hkStringPtr_aa7850.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSFixedString: from bscore/BSFixedString_95fb80.h; GetThreadHeapc467a0, BlockFree: from bshavok/hkMemoryRouter_c467a0.h; hkQsTransform, hkVector4: from bshavok/hkQsTransform.h and bshavok/hkVector4.h; Obj17b0710, g_unk326fb48: from unmapped/support/Obj17b0710.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@
 #include "bshavok/hkbEventQueueStorage.h"
 #include "gamebryo/nianimation/IAnimationStreamWrite.h"
 #include "gamebryo/nianimation/ProjectDBData_bd3040.h"
+#include "unmapped/support/Obj17b0710.h"
 
 const BSFixedString& GetEmptyString();  // callee at 0x17eed0
 
@@ -204,6 +205,7 @@ static_assert(sizeof(AnimationGraphSaveData) == 0x180, "AnimationGraphSaveData s
 void GatherSaveData(const hkbCharacter& a_character, bool a_saveClipInfo, AnimationGraphSaveData& a_data);  // callee at 0xc3d8c0
 
 // The data that comes with an event.
+// RULE-EXCEPTION: R1, the other declarations of these two build the string payload straight on hkReferencedObject, and an event's payload cannot be cast to it.
 class hkbEventPayload : public hkReferencedObject
 {};
 
@@ -223,6 +225,7 @@ public:
 };
 static_assert(offsetof(hkbBehaviorGraphData, variableInitialValues) == 0x70, "hkbBehaviorGraphData::variableInitialValues offset");
 
+// RULE-EXCEPTION: R1, the other declarations of hkbBehaviorGraph stand in headers that define hkbCharacter or hkbVariableValueSet again and cannot be included here.
 class hkbBehaviorGraph
 {
 public:
@@ -246,9 +249,6 @@ struct VariableWriter
 
 // Writes the name and the value of every variable that differs from the value it started with.
 void WriteChangedVariables(const BSTScatterTable<BSFixedString, std::int32_t>& a_variables, VariableWriter& a_writer);  // callee at 0xbd5300
-
-// The text that follows the last variable.
-extern const BSFixedString g_variablesEnd;  // data at 0x326fb48
 
 // Gives the storage back to the heap of the calling thread.
 template <class T>
