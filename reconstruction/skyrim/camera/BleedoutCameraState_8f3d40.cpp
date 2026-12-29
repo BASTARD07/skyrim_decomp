@@ -7,13 +7,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_2_o2.cpp:480
 #include "BleedoutCameraState_8f3d40.h"
 
-// Picks up the bone to follow when asked, then turns the camera round the target until a place for it is found.
+// Picks up the pelvis as the bone to follow when asked, then turns the camera round the target until a place for it is found.
 void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState>&)
 {
     if (unkDE) {
         g_player3230778->CallPlayer748d10(false);
         PlayerCharacter* const player = g_player3230778;
-        const BSFixedString& boneName = FixedStrings::GetSingleton()->name018;
+        const BSFixedString& boneName = FixedStrings::GetSingleton()->npcPelvis_Pelv;
         NiAVObject* const root = player->Get3D1(false);
         animatedBone = NiAVObject::GetBoneFromName(root, boneName, true);
         unkDE = false;
