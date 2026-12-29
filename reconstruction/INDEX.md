@@ -56668,6 +56668,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/interface/GiftMenu_930040` | `GiftMenu::Function930040` (GUESS) | `sse-steam-1-7-104` / `0x930040` / 182 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x930040.json` | matched | full | - |
 | `skyrim/interface/GiftMenu_930100` | `GiftMenu::Function930100` (GUESS) | `sse-steam-1-7-104` / `0x930100` / 381 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x930100.json` | matched | full | - |
 | `skyrim/interface/GiftMenu_930290` | `GiftMenu::Function930290` (GUESS) | `sse-steam-1-7-104` / `0x930290` / 242 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x930290.json` | matched | full | - |
+| `skyrim/interface/GiftMenu_930390` | `GiftMenu::Function930390` (GUESS) | `sse-steam-1-7-104` / `0x930390` / 1188 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x930390.json` | matched | full | - |
 | `skyrim/interface/GiftMenu_930840` | `GiftMenu::Function930840` (GUESS) | `sse-steam-1-7-104` / `0x930840` / 136 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x930840.json` | matched | full | - |
 | `skyrim/interface/GiftMenu_9308d0` | `GiftMenu::Function9308d0` (GUESS) | `sse-steam-1-7-104` / `0x9308d0` / 273 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x9308d0.json` | matched | full | - |
 | `unmapped/support/Obj9309f0` | `Function9309f0` (GUESS) | `sse-steam-1-7-104` / `0x9309f0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x9309f0.json` | matched | full | - |
