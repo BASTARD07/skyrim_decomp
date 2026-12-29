@@ -6,22 +6,25 @@
 // Adapted bodies: none
 #include "DebugTextData_1179e80.h"
 
-// Makes an empty line; what its members allocate is charged to the context of debug text.
+inline void DebugTextData::Clear()
+{
+    AutoMemContext context(kDebugTextContext);
+
+    x = 0.0f;
+    y = 0.0f;
+    unk08 = 0;
+    unk10 = nullptr;
+    text.Set(nullptr, 0);
+    unk28 = -1.0f;
+    unk40 = nullptr;
+}
+
+// Makes an empty line.
 DebugTextData::DebugTextData() :
     unk2C(0),
     unk30(0),
     unk34(0),
     unk38(0)
 {
-    const std::uint32_t kDebugTextContext = 6;
-    AutoMemContext      context(kDebugTextContext);
-
-    x = 0.0f;
-    y = 0.0f;
-    unk08 = 0;
-    // NOTE: original: the member is empty already; the body sets it like the others.
-    unk10 = nullptr;
-    text.Set(nullptr, 0);
-    unk28 = -1.0f;
-    unk40 = nullptr;
+    Clear();
 }
