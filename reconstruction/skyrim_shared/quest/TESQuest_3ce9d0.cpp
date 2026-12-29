@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; through the included skyrim_shared/quest/TESQuest_3ce9d0.h and what it includes, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names follow CommonLibSSE-NG where it has them.
+// Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ce9d0 TESQuest::Load
 // CI hash: 0x3ce9d0 ?Load@TESQuest@@UEAA_NPEAVTESFile@@@Z
@@ -84,7 +85,7 @@ bool TESQuest::Load(TESFile* a_mod)
             break;
         case kQOBJ:
             objective = new BGSQuestObjective;
-            objective->Load(a_mod);
+            objective->LoadObjective(a_mod);
             objective->ownerQuest = this;
             AddObjective(objective);
             break;
@@ -102,19 +103,21 @@ bool TESQuest::Load(TESFile* a_mod)
                 if (!textGlobals) {
                     textGlobals = new BSTArray<QuestTextGlobal>;
                 }
-                textGlobals->PushBack(reinterpret_cast<TESGlobal*>(static_cast<std::uintptr_t>(formID)));
+                // The array holds the number until the forms are resolved.
+                const std::uintptr_t number = formID;
+                textGlobals->PushBack(reinterpret_cast<TESGlobal*>(number));
             }
             break;
         }
         case kCTDA:
             if (item) {
-                item->objConditions.Load(a_mod);
+                item->objConditions.LoadConditions(a_mod);
             } else if (target) {
-                target->conditions.Load(a_mod);
+                target->conditions.LoadConditions(a_mod);
             } else if (seenNext) {
-                storyManagerConditions.Load(a_mod);
+                storyManagerConditions.LoadConditions(a_mod);
             } else {
-                QConditions()->Load(a_mod);
+                QConditions()->LoadConditions(a_mod);
             }
             break;
         case kQSTA:
@@ -122,7 +125,7 @@ bool TESQuest::Load(TESFile* a_mod)
             stage = nullptr;
             item = nullptr;
             target = new TESQuestTarget;
-            target->Load(a_mod);
+            target->LoadTarget(a_mod);
             if (!objective) {
                 objective = new BGSQuestObjective;
                 objective->ownerQuest = this;
@@ -135,7 +138,7 @@ bool TESQuest::Load(TESFile* a_mod)
             break;
         case kINDX:
             stage = new TESQuestStage;
-            stage->Load(a_mod);
+            stage->LoadStage(a_mod);
             executedStages.AddTail(stage, nullptr, nullptr);
             entryIndex = 0;
             break;
@@ -143,7 +146,7 @@ bool TESQuest::Load(TESFile* a_mod)
             // BUG: original: without a stage the subrecord is not passed over, so the loop meets it again and again.
             if (stage) {
                 item = new TESQuestStageItem;
-                item->Load(a_mod);
+                item->LoadScript(a_mod);
                 item->index = entryIndex++;
                 stage->items.AddTail(item, nullptr, nullptr);
             }
@@ -157,7 +160,7 @@ bool TESQuest::Load(TESFile* a_mod)
         case kSCVR:
         case kSLSD:
             if (item) {
-                item->Load(a_mod);
+                item->LoadScript(a_mod);
                 continue;
             }
             break;

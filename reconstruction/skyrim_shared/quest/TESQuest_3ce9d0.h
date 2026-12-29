@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the run-time type information; community declarations; through the included skyrim_shared/forms/BGSRefAlias_39ef00.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList_3df0e0.h, bscore/BSTArray_3def40.h, bscore/ByteOrder.h, bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names follow CommonLibSSE-NG where it has them.
+// Adapted bodies: none.
 // TESQuest, TESQuest::Load, TESQuest::aliases, TESQuest::data, TESQuest::eventID, TESQuest::executedStages, TESQuest::storyManagerConditions, TESQuest::textGlobals, TESGlobal, a_mod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::GetChild, BGSStoryManagerTreeForm::QChildCount, BGSStoryManagerTreeForm::QConditions, TESCondition, TESCondition::head, FormType, Quest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, QUEST_DATA::type, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, TESQuestStage, TESQuestStage::data, TESQuestStage::items: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,8 +9,19 @@
 // BGSQuestObjective, BGSQuestObjective::displayText, BGSQuestObjective::ownerQuest, BGSQuestObjective::targets, BGSQuestObjective::numTargets, BGSQuestObjective::index, BGSQuestObjective::initialized, BGSQuestObjective::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocAlias, BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias, BGSLocAlias::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::unk38, TESQuest::unk70, TESQuest::unkF8, TESQuest::unk118, TESQuestTarget::unk10, BGSStoryManagerTreeForm::unk20, QUEST_STAGE_DATA::unk03, a_size: GUESS(low)
-// OldQuestData, PackedQuestData, QuestTextGlobal, QuestTextGlobal::global, SwapByteOrder, QUEST_DATA::Set, TESQuestStageItem::flags, TESQuestStage::Load, TESQuestStageItem::Load, TESQuestStageItem::LoadLogEntry, TESQuestTarget::Load, TESQuestTarget::flags: GUESS(low)
-// TESCondition::Load, BGSQuestObjective::Load, BGSQuestObjective::AddTarget, TESQuest::AddObjective, SetInitialized, ReadQuestData, ReadNumber, a_data, a_number, a_flags, a_priority, a_delay, a_type, a_global, a_target, a_objective, a_form, a_set, a_index, a_quest, a_aliasID: GUESS(low)
+// delayTime: GUESS(low)
+// OldQuestData, PackedQuestData, QuestTextGlobal, QuestTextGlobal::global, SwapByteOrder, QUEST_DATA::Set, TESQuestStage::LoadStage, TESQuestStageItem::LoadScript, TESQuestStageItem::LoadLogEntry, TESQuestTarget::LoadTarget, TESQuestStageItem::unk14, TESQuestTarget::unk00: GUESS(low)
+// TESCondition::LoadConditions, BGSQuestObjective::LoadObjective, BGSQuestObjective::AddTarget, TESQuest::AddObjective, SetInitialized, ReadQuestData, ReadNumber, a_data, a_number, a_flags, a_priority, a_delay, a_type, a_global, a_target, a_objective, a_form, a_set, a_index, a_quest, a_aliasID: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there
+// AddTail, BSSimpleList: from bscore/BSSimpleList_3df0e0.h, labelled there
+// ByteOrder: from bscore/ByteOrder.h, labelled there
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// BGSBaseAlias, BGSRefAlias: from skyrim_shared/forms/BGSRefAlias_39ef00.h, labelled there
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there
+// TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
+// LoadFullNameChunk, TESFullName: from skyrim_shared/forms/TESFullName_3c8410.h, labelled there
+// a_create, a_item, alias, aliasID, chunk, editorID, entryIndex, formID, item, number, objective, old, packed, seenNext, stage, target, unused, kALLS, kALST, kCNAM, kCTDA, kDATA, kDNAM, kEDID, kENAM, kFNAM, kFULL, kINDX, kNEXT, kOBND, kQNAM, kQOBJ, kQSDT, kQSTA, kQTGL, kSCDA, kSCHR, kSCRO, kSCRV, kSCTX, kSCVR, kSLSD, kVMAD: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -70,7 +82,7 @@ class TESCondition
 {
 public:
     // Reads the conditions that start at the current subrecord and appends them.
-    void Load(TESFile* a_mod);  // callee at 0x4a6870
+    void LoadConditions(TESFile* a_mod);  // callee at 0x4a6870
 
     void* head;  // 00
 };
@@ -152,14 +164,14 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     // Reads the script subrecords of the entry from the file.
-    void Load(TESFile* a_mod);  // callee at 0x3e1b10
+    void LoadScript(TESFile* a_mod);  // callee at 0x3e1b10
     // Reads the log text of the entry.
     void LoadLogEntry(TESFile* a_mod);  // callee at 0x3e1bc0
 
     TESCondition   objConditions;  // 00
     TESQuest*      nextQuest;      // 08
     std::uint32_t  logEntry;       // 10
-    std::uint8_t   flags;          // 14
+    std::uint8_t   unk14;          // 14
     std::uint8_t   index;          // 15
     bool           hasLogEntry;    // 16
     TESQuest*      owner;          // 18
@@ -173,7 +185,7 @@ public:
     TESQuestStage();  // callee at 0x3e1540
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
     // Reads the index of the stage.
-    void Load(TESFile* a_mod);  // callee at 0x3e1640
+    void LoadStage(TESFile* a_mod);  // callee at 0x3e1640
 
     QUEST_STAGE_DATA                 data;   // 00
     BSSimpleList<TESQuestStageItem*> items;  // 08
@@ -186,9 +198,9 @@ public:
     TESQuestTarget();  // callee at 0x3e2a00
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
     // Reads the target from the file.
-    void Load(TESFile* a_mod);  // callee at 0x3e2a80
+    void LoadTarget(TESFile* a_mod);  // callee at 0x3e2a80
 
-    std::uint8_t  flags;              // 00
+    std::uint8_t  unk00;              // 00
     TESCondition  conditions;         // 08
     std::uint8_t  unk10[0x50];        // 10
 };
@@ -200,7 +212,7 @@ public:
     BGSQuestObjective();  // callee at 0x39ae80
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
     // Reads the objective from the file.
-    void Load(TESFile* a_mod);  // callee at 0x39b130
+    void LoadObjective(TESFile* a_mod);  // callee at 0x39b130
     // Appends one target.
     void AddTarget(TESQuestTarget* a_target);  // callee at 0x39b240
 
