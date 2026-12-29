@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI; community headers; CrashLogger PDB names; sibling game code through a merged unit).
+// Source exposure: mixed (the pinned image listing; the image's RTTI; community headers; CrashLogger PDB names; sibling game code through a merged unit; bscore/BSTArray_ce0cb0.h and unmapped/support/BNETRequester_5f8e60.h, labelled there).
 // Code origin: written from the pinned image listing; the array steps follow the merged bscore/BSTArray_ce0cb0.h (element loop, release) and bscore/BSTArray_3aa130.h (append step and its functor).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner593320, unk00, unk08, unk10, unk18, unk30, unk34, unk38, unk50, unk54, unk58, unk70, unk74: STANDIN GUESS(low); placeholder names, the offsets come from the compared functions
