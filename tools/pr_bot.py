@@ -367,9 +367,11 @@ identifiers, extensions, path parts, format specifiers) whose characters or leng
 (`// literal: OBSERVED; <reason>`). Reject (hygiene, leak copied-text) an added literal that is dialogue, book, quest,
 UI or other prose, script or shader source, part of a string table or bulk list, a placeholder, or spelled in
 character or integer constants, `\\x` escapes or split strings. Reject (hygiene) one the code uses only by address:
-that is an `extern const char`.
-A function has at most 8 distinct literals of game text. By a recorded exception (#5173) 0x3803a0 and 0x9cfa60 may have
-9; the other limits and grounds hold for them. No other function has the exception.
+that is an `extern const char`. A short functional text passed to a `strcmp` call the compiler makes because it knows
+the length is not used only by address: its reason is `comparison selected by length` (#6888).
+A function has at most 8 distinct literals of game text. By recorded exceptions 0x3803a0 and 0x9cfa60 may have 9 (#5173),
+0xddfc30 and 0xddeb20 11, 0xde4850 13 and 0xde3650 14 (#6888); the other limits and grounds hold for them. No other
+function has an exception.
 A table that a function fills (#5173): entries that are only references (`extern` texts and tables, addresses of other
 declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
 length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
