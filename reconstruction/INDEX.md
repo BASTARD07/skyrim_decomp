@@ -67219,6 +67219,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Constraintb832a0` | `Functionb832a0` (GUESS) | `sse-steam-1-7-104` / `0xb832a0` / 46 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xb832a0.json` | matched | full | - |
 | `bshavok/hkpConstraintInstance_b832e0` | `Functionb832e0` (GUESS) | `sse-steam-1-7-104` / `0xb832e0` / 70 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb832e0.json` | matched | full | - |
 | `unmapped/support/Objb83330` | `Functionb83330` (GUESS) | `sse-steam-1-7-104` / `0xb83330` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb83330.json` | matched | full | - |
+| `bshavok/FreeFunction_b84620` | `Functionb84620` (GUESS) | `sse-steam-1-7-104` / `0xb84620` / 3032 | `msvc-19.00.23918-od-ob1-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb84620.json` | matched | full | - |
+| `bshavok/FreeFunction_b84620` | `Functionb85200` (GUESS) | `sse-steam-1-7-104` / `0xb85200` / 3808 | `msvc-19.00.23918-od-ob1-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb85200.json` | matched | full | - |
 | `bshavok/FreeFunction_b869c0` | `Functionb869c0` (GUESS) | `sse-steam-1-7-104` / `0xb869c0` / 243 | `msvc-19.00.23918-o2-root-includes` | `reports/sse-steam-1-7-104/0xb869c0.json` | matched | full | - |
 | `unmapped/leaves/LeafAddressb86ac0` | `LeafAddressb86ac0::Address` (GUESS) | `sse-steam-1-7-104` / `0xb86ac0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb86ac0.json` | matched | family | open |
 | `unmapped/leaves/LeafAddressb86ad0` | `LeafAddressb86ad0::Address` (GUESS) | `sse-steam-1-7-104` / `0xb86ad0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb86ad0.json` | matched | family | open |

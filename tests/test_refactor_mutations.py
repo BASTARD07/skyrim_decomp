@@ -1,6 +1,7 @@
 """Compile valid but incorrect rename proposals and check which guards catch them."""
 from copy import deepcopy
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -87,6 +88,66 @@ class RenameMutations(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'differs from binding check'):
                     rename_pair.replay(self.sources, broken)
 
+    def init_repo(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
+        isolated = patch.dict(os.environ, env, clear=True)
+        isolated.start()
+        self.addCleanup(isolated.stop)
+
+        def git(*args):
+            return subprocess.check_output(['git', '-c', 'user.name=fixture', '-c', 'user.email=test@example.org',
+                                            *args], cwd=self.root, text=True).strip()
+
+        git('init', '-q')
+        return git
+
+    def test_consumer_check_pins_pair_and_commit(self):
+        git = self.init_repo()
+        for name, raw in self.sources.items():
+            (self.root / name).write_bytes(raw)
+        git('add', '--', 'reconstruction')
+        git('commit', '-qm', 'pair')
+        base = git('rev-parse', 'HEAD')
+        cli = [sys.executable, rename_pair.__file__, HEADER, '--at', str(DECL.index(b'count')),
+               '--to', 'amount', '--check-consumers', 'HEAD']
+        checked = json.loads(subprocess.check_output(cli, cwd=self.root))
+        self.assertEqual(checked, dict(self.proposal, sole_consumer_at=base))
+        self.assertEqual(git('status', '--short', '--', 'reconstruction'), '')
+        options = dict(check_consumers='HEAD', repo=self.root)
+        self.assertEqual(rename_pair.replay(self.sources, checked, **options),
+                         rename_pair.replay(self.sources, self.proposal))
+        for proposal in (self.proposal, dict(checked, sole_consumer_at=base[:8])):
+            with self.assertRaisesRegex(ValueError, 'stale or missing consumer check'):
+                rename_pair.replay(self.sources, proposal, **options)
+        with self.assertRaisesRegex(ValueError, 'missing consumer check'):
+            rename_pair.replay(self.sources, checked)
+        for name in self.sources:
+            with self.subTest(path=name), self.assertRaisesRegex(ValueError, 'stale input'):
+                rename_pair.preview({**self.sources, name: self.sources[name] + b' '},
+                                    HEADER, DECL.index(b'count'), 'amount', **options)
+
+        # Advance HEAD between the include query and the binding check.
+        original = refactor_impact.consumers
+
+        def moving_ref(*args):
+            result = original(*args)
+            git('commit', '--allow-empty', '-qm', 'next')
+            return result
+
+        with patch.object(refactor_impact, 'consumers', moving_ref), self.assertRaisesRegex(ValueError, 'stale'):
+            rename_pair.replay(self.sources, checked, **options)
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            rename_pair.replay(self.sources, checked, **options)
+
+        (self.root / 'reconstruction/Other.cpp').write_text('#include "missing.h"\n')
+        git('add', '--', 'reconstruction')
+        git('commit', '-qm', 'broken dependency')
+        failure = subprocess.run(cli, cwd=self.root, capture_output=True)
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertIn(b'unresolved', failure.stderr)
+        self.assertEqual(failure.stdout, b'')
+
     def test_impact_includes_unedited_consumer_with_changed_binding(self):
         # An inherited field captures a global in another translation unit.
         consumer = 'reconstruction/View.cpp'
@@ -96,23 +157,24 @@ class RenameMutations(unittest.TestCase):
                        b'struct View : Row { constexpr int value() const { return amount; } };\n'),
             'reconstruction/Other.cpp': b'constexpr int amount = 7;\n',
         }
-        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
-        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
-
-        def git(*args):
-            return subprocess.check_output(['git', *args], cwd=self.root, text=True).strip()
+        git = self.init_repo()
 
         def snapshot(pair, expected):
             assertion = 'static_assert(View{{3, 5}}.value() == %d);\n' % expected
             self.compile_check({**pair, **extra}, consumer, assertion.encode())
             git('add', '--', 'reconstruction')
-            git('-c', 'user.name=fixture', '-c', 'user.email=test@example.org', 'commit', '-qm', 'fixture')
+            git('commit', '-qm', 'fixture')
             return git('rev-parse', 'HEAD')
 
         candidate, _ = rename_pair.replay(self.sources, self.proposal)
-        with patch.dict(os.environ, env, clear=True):
-            git('init', '-q')
-            base = snapshot(self.sources, 7)
-            head = snapshot(candidate, 5)
-            result = refactor_impact.impact(self.root, base, head)
+        base = snapshot(self.sources, 7)
+        with self.assertRaisesRegex(ValueError, 'unverified consumer ' + consumer):
+            rename_pair.preview(self.sources, HEADER, DECL.index(b'count'), 'amount',
+                                check_consumers='HEAD', repo=self.root)
+        head = snapshot(candidate, 5)
+        result = refactor_impact.impact(self.root, base, head)
         self.assertEqual(result['units'], [UNIT, consumer])
+        # A forged commit field cannot turn pair-only replay into a consumer check.
+        with self.assertRaisesRegex(ValueError, 'unverified consumer ' + consumer):
+            rename_pair.replay(self.sources, dict(self.proposal, sole_consumer_at=base),
+                               check_consumers=base, repo=self.root)
