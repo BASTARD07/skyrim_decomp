@@ -19,9 +19,9 @@
 // Wcsncmp_128ede0: GUESS(low) STANDIN; by its use
 // Text133e1b0: GUESS(low) STANDIN; as in unmapped/buffers/InlineText130c6e0.cpp
 // gLogChannel_20d5020: GUESS(low) STANDIN; as in FreeFunction_1258680.h
-// CountWideCharacters_128ebf0: GUESS(low) STANDIN; declared in leaves/RecordUpdates.h
-// LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, Text_1acd380: GUESS(low) STANDIN; declared in unmapped/wrappers/NullCheckedLogForwarders.h
-// data, length: GUESS(low) STANDIN; declared in unmapped/support/FixedBuffer13d7100.h
+// CountWideCharacters_128ebf0: GUESS(low) STANDIN; from leaves/RecordUpdates.h
+// LogConsoleEn_128c380, LogFilter_128c360, LogSinkEn_128c1a0, LogVerbosity_128c340, Text_1acd380: GUESS(low) STANDIN; from unmapped/wrappers/NullCheckedLogForwarders.h
+// data, length: GUESS(low) STANDIN; from unmapped/support/FixedBuffer13d7100.h
 // Capacity, Parts, a_message, a_out, a_piece, a_text, a_other, a_start, a_count, a_with, a_format, a_haystack, a_needle, a_first, a_second: GUESS(low); by their use
 // Adapted bodies: WriteRequestWarning, from unmapped/support/WarningLog12586a0.h (this project, CC0-1.0)
 #pragma once
