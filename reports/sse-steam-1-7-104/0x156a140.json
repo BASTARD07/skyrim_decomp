@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "da4c89da844259dea68c488d8ec35569ba084915edd11c35ef9577ce18df0b73",
+        "object_sha256": "6e201767500f0a064e2ad794b2698fe441b7103b698fd29a54ebcd9f5bfe0e98",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AllocationInterface.h",
@@ -50,18 +50,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4392a7c7d89b57ed6703fde9b7a1143d745d51b",
+    "base_sha": "c5d3ae7e4a8384d58529b20d2dd184f735e77155",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "9b37e5a3644dbef78536789e424b05c802a173b9",
+    "head_sha": "7838d362910d2d223f725f36e2ae3362a99e7003",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52197495019,
+    "run_id": 52441085405,
     "rva": "0x156a140",
     "schema": 2,
-    "source_sha256": "7c8138cf9a74910f2737389aa12de37faf33ce385a56dbab9bd86b39b3c1d73b",
+    "source_sha256": "178dd91798a7cadff21b711ddc5927570a20c0498b8e535e479d022798bea778",
     "status": "pass",
     "symbols": [
       "?Setup@ImageSpaceEffectWorldMap@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z"
@@ -106,14 +106,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "04a6564c39d017161d19e2b24da7b510c07d53abfa851980e43e97dbe517f176",
           "code_sections": 3,
-          "object_sha256": "da4c89da844259dea68c488d8ec35569ba084915edd11c35ef9577ce18df0b73"
+          "object_sha256": "6e201767500f0a064e2ad794b2698fe441b7103b698fd29a54ebcd9f5bfe0e98"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/ImageSpaceEffectWorldMap_156a140.cpp",
-          "source_revision": "7c8138cf9a74910f2737389aa12de37faf33ce385a56dbab9bd86b39b3c1d73b"
+          "source_revision": "178dd91798a7cadff21b711ddc5927570a20c0498b8e535e479d022798bea778"
         },
         "symbol_map_sha256": "77bdbd21eb179c4e4b6e68fe67ee6ac5ba91e0d430f37edd76e9b4ab407c8d7a",
         "target": {
@@ -220,7 +220,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/ImageSpaceEffectWorldMap_156a140.cpp",
-    "digest": "7c8138cf9a74910f2737389aa12de37faf33ce385a56dbab9bd86b39b3c1d73b",
+    "digest": "178dd91798a7cadff21b711ddc5927570a20c0498b8e535e479d022798bea778",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AllocationInterface.h",
