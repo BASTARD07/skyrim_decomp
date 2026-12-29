@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // ExtraMagicLight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// ExtraMagicLight::kType, kType, ExtraDataList_169df0, Function169df0, a_data: GUESS(low)
+// ExtraMagicLight::kType, ExtraDataList_169df0, Function169df0, a_data: GUESS(low)
 // ExtraDataList, ExtraLight, REFR_LIGHT, lightData, ExtraDataType, kMagicLight: from ExtraDataList_15f7f0.h and ExtraDataListBase.h, labelled there
 #pragma once
 
