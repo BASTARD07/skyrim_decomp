@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the public Fallout 4 sibling; CrashLogger PDB names; the pinned image listing; the sources named in bscore/OwningArray5b6ed0.h and skyrim_shared/forms/TESForm_262b20.h).
+// Source exposure: mixed (community declarations; the public Fallout 4 sibling; CrashLogger PDB names; the pinned image listing; the sources named in bscore/OwningArray5b6ed0.h and skyrim_shared/forms/TESForm_262b20.h; names of the 2013 symbol map and run-time type information in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401f69c0.cpp:107 resembles FormIterator::operator* (found by the origin check; nothing was adapted from it; CC0-1.0)
