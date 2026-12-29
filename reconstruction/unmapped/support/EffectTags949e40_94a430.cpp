@@ -1,20 +1,15 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h and skyrim/magic/ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; through DescriptionTags148b40_149520.h, community names labelled there).
+// Source exposure: mixed (the pinned image listing; through bscore/BSString_5bdd80.h and skyrim/magic/ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; through DescriptionTags148b40_149520.h, community names and CrashLogger PDB names labelled there).
 // Code origin: written from the pinned image listing; the licence line is for the community names of the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
 // 0x94a430 EffectTags949e40::operator()
 // CI hash: 0x94a430 ??REffectTags949e40@@QEAAPEBDPEBD00@Z
-// kSpellMagnitude, kSpellDuration, setting, magnitude, value, duration, form: GUESS(low)
-#include "FreeFunction_949e40.h"
+// kSpellMagnitude, kSpellDuration, HandleEntryPoint38cff0: from EffectTags949e40_94a430.h, labelled there
+// setting, magnitude, value, duration, form: GUESS(low)
+#include "EffectTags949e40_94a430.h"
 
 #include <string.h>
-
-#include "DescriptionTags148b40_149520.h"
-
-// The entry points of the perks that change a spell's magnitude and duration.
-constexpr std::uint32_t kSpellMagnitude = 29;
-constexpr std::uint32_t kSpellDuration = 30;
 
 // Gives the number that a tag asks for, between the two texts that stand around numbers. The player's perks count. a_modifier is not looked at.
 const char* EffectTags949e40::operator()(const char* a_tag, const char* a_modifier, const char* a_value)
