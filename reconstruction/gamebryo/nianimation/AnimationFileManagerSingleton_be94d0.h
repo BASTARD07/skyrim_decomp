@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationFileManagerSingleton, currentAnimation, AnimationFileInfo, crc32Filename, crc32Path, LoadedAnimation, fileInfo, counter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // extension: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community member is four characters, read here as one word
-// packed, assign: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionbe94d0, QueuedAnimation, queuedAnimations, loadedAnimations, unk00, handle: GUESS(low)
+// QueuedAnimation, queuedAnimations, loadedAnimations, unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functionbe94d0, packed, assign, handle: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
 
