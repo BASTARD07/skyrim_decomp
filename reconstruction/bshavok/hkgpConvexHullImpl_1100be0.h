@@ -4,30 +4,35 @@
 // hkgpConvexHullImpl: EXE_RTTI STANDIN; only what this function needs is declared
 // HullMesh, Unk01, Unk02, removeAll, unk00, unk08, mesh, unk18, vertices, planes, unk70, unk80, unk90, inputBounds, hullBounds, unkE0, unkF0, unk100, unk110, unk120, transform, unk170, massMatrix, volume, area, unk1B8, unk1BC, unk1C0, hasMassProperties, unk1C5, hasIndices, clear, a_keepF0, g_identityTransform325a850: GUESS(low)
 // hkArray, hkMatrix3, hkTransform, hkVector4, hkAabb, hkBaseObject, g_vector19ba670: from bshavok/hkpConstraintData_b4f760.h and the headers it includes, labelled there
-// SetEmpty, a_box: GUESS(low)
+// SetEmpty, a_box, small, large, HullMesh::unk30: GUESS(low)
+// Pool10f9c20Small, Pool10f9c20: from unmapped/support/Owner10f9c20_10f9c20.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkpConstraintData_b4f760.h"
+#include "unmapped/support/Owner10f9c20_10f9c20.h"
 
 extern const hkTransform g_identityTransform325a850;  // data at 0x325a850
 
-// The mesh of the hull as far as this function needs it.
+// The mesh of the hull: it owns two pools. The merged hkgpAbstractMesh_10f9d70.h has it as a template instance without the fourth virtual
+// function, beside another hkgpConvexHullImpl.
 struct HullMesh : public hkBaseObject
 {
     virtual void Unk01();
     virtual void Unk02();
     virtual void removeAll();  // 03
 
-    std::uint8_t unk08[0x38];  // 08
+    std::uint64_t    unk08;     // 08
+    Pool10f9c20Small small;     // 10
+    Pool10f9c20      large;     // 28
+    std::uint64_t    unk30[2];  // 30, the rest of the large pool, which its merged type leaves out
 };
 
 // The working data of a convex hull.
-class hkgpConvexHullImpl
+struct hkgpConvexHullImpl
 {
-public:
     void clear(bool a_keepF0);  // compared: 0x1100be0
 
     std::uint8_t       unk00[0x10];        // 000
