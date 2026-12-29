@@ -22,7 +22,8 @@ public:
         // The top bit of the capacity says that every character is one byte long.
         bool HasOneByteCharacters() const { return static_cast<std::int64_t>(capacity) < 0; }
 
-        // A count, and the same count as the interlocked operations take it.
+        // A count, and the same count as the interlocked operations take it. guess: the library has one atomic helper for every
+        // four-byte type, which hands the bits of the value over as a long.
         union UserCount
         {
             std::int32_t number;

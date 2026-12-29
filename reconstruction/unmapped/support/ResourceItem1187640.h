@@ -124,7 +124,8 @@ public:
     int Get() const { return value; }
 
 private:
-    // The number as the interlocked operations take it.
+    // The number as the interlocked operations take it. guess: the library has one atomic helper for every four-byte type, which
+    // hands the bits of the value over as a long.
     union Bits
     {
         int  number;

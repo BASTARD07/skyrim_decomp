@@ -1,8 +1,11 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// StringData_d91b00, Users, number, a_number, LeavesNone, RemoveUser, size, refCount, taggedData, kHeapTypeMask, GetData, Resource_d91b00, ResourceHandle_d91b00, kPointer, type, bindIndex, resource, font20, Free, Release, g_globalHeap: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// StringData_d91b00, size, refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GString::DataDesc there
+// Release, GetData of the string: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted bodies, the same as in thirdparty/scaleform/GFxDrawTextManager_1181d70.h
+// Users, number, a_number, LeavesNone, RemoveUser, taggedData, kHeapTypeMask, Resource_d91b00, ResourceHandle_d91b00, kPointer, type, bindIndex, resource, font20, Free, g_globalHeap: GUESS(low)
 // Functiond91b00, Heap_d91b00, String_d91b00, RectF_d91b00, ResourceId_d91b00, ResourceBase_d91b00, CharacterDefBase_d91b00, EditTextDef_d91b00, Logger_d91b00, LoadData_d91b00, LoadProcess_d91b00, TagInfo_d91b00, g_logFmt_d91b00, ReadU16_d91b00, LogTag_d91b00, ReadEditText_d91b00, AddResource_d91b00, ReleaseResource_d91b00: GUESS(low)
+// Adapted bodies: StringData_d91b00::Release and String_d91b00::GetData from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:24 and :272 (MIT).
 #pragma once
 
 #include <cstddef>

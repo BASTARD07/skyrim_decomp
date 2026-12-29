@@ -2,35 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Scaleform::GFx::LoadProcess, Scaleform::GFx::ImportData, Scaleform::GFx::LoadData: STANDIN GUESS(low)
 // Scaleform::GFx::LoadProcess::AddImportData: CRASHLOGGER_PDB(59818@2026.10.24)
-// ImportNames, ImportNames::data, ImportNames::size, ImportNames::capacity, ImportData::names, ImportData::sourceUrl, ImportData::unk20: GUESS(low)
-// GString: from GString_cff530.h, labelled there
-// ImportData::index, ImportData::unk28, ImportData::pNext, LoadData::unk00, LoadData::pFirstImport, LoadData::pLastImport, LoadProcess::unk00, LoadProcess::pLoadData, LoadProcess::importIndex, LoadProcess::importCount, LoadProcess::pFirstImport, unk40, unk348, unk354: GUESS(low)
+// ImportData::unk00, ImportData::index, ImportData::unk28, ImportData::pNext, LoadData::unk00, LoadData::pFirstImport, LoadData::pLastImport, LoadProcess::unk00, LoadProcess::pLoadData, LoadProcess::importIndex, LoadProcess::importCount, LoadProcess::pFirstImport, unk40, unk348, unk354: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GString_cff530.h"
-
 namespace Scaleform {
 namespace GFx {
 
-// The names that a movie imports from another file.
-struct ImportNames
-{
-    ~ImportNames();  // callee at 0xd7bbb0
-
-    void*       data;      // 00
-    std::size_t size;      // 08
-    std::size_t capacity;  // 10
-};
-
 struct ImportData
 {
-    ImportNames   names;      // 00
-    GString       sourceUrl;  // 18
-    std::uint32_t unk20;
+    std::uint8_t  unk00[0x24];
     std::uint32_t index;
     ImportData*   pNext;
 };
