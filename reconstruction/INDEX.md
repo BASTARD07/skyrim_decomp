@@ -111067,7 +111067,9 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_15ab678` | `Function15ab678` (GUESS) | `sse-steam-1-7-104` / `0x15ab678` / 78 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab678.json` | matched | full | - |
 | `unmapped/support/StdioScanWideText_15ab61c` | `Function15ab6c8` (GUESS) | `sse-steam-1-7-104` / `0x15ab6c8` / 90 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab6c8.json` | matched | full | - |
 | `unmapped/support/StdioScanWideText_15ab61c` | `Function15ab724` (GUESS) | `sse-steam-1-7-104` / `0x15ab724` / 94 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab724.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15ab784` | `Function15ab784` (GUESS) | `sse-steam-1-7-104` / `0x15ab784` / 74 | `o2-os-noeh` | `reports/sse-steam-1-7-104/0x15ab784.json` | matched | full | - |
 | `unmapped/support/FreeFunction_15ab7d0` | `Function15ab7d0` (GUESS) | `sse-steam-1-7-104` / `0x15ab7d0` / 74 | `o2-os-noeh` | `reports/sse-steam-1-7-104/0x15ab7d0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15ab81c` | `Function15ab81c` (GUESS) | `sse-steam-1-7-104` / `0x15ab81c` / 78 | `o2-os-noeh` | `reports/sse-steam-1-7-104/0x15ab81c.json` | matched | full | - |
 | `unmapped/support/StdioScanWideText_15ab61c` | `Function15ab86c` (GUESS) | `sse-steam-1-7-104` / `0x15ab86c` / 76 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab86c.json` | matched | full | - |
 | `unmapped/support/FreeFunction_15ab8b8` | `Function15ab8b8` (GUESS) | `sse-steam-1-7-104` / `0x15ab8b8` / 74 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab8b8.json` | matched | full | - |
 | `unmapped/support/StdioScanWideText_15ab61c` | `Function15ab904` (GUESS) | `sse-steam-1-7-104` / `0x15ab904` / 80 | `o2-os` | `reports/sse-steam-1-7-104/0x15ab904.json` | matched | full | - |
@@ -111138,6 +111140,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_15aceb4` | `Function15aceb4` (GUESS) | `sse-steam-1-7-104` / `0x15aceb4` / 74 | `o2-os` | `reports/sse-steam-1-7-104/0x15aceb4.json` | matched | full | - |
 | `unmapped/support/StdioScanNarrowText_15acf00` | `Function15acf00` (GUESS) | `sse-steam-1-7-104` / `0x15acf00` / 90 | `o2-os` | `reports/sse-steam-1-7-104/0x15acf00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_15acf5c` | `Function15acf5c` (GUESS) | `sse-steam-1-7-104` / `0x15acf5c` / 78 | `o2-os` | `reports/sse-steam-1-7-104/0x15acf5c.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15acfac` | `Function15acfac` (GUESS) | `sse-steam-1-7-104` / `0x15acfac` / 74 | `o2-os-noeh` | `reports/sse-steam-1-7-104/0x15acfac.json` | matched | full | - |
+| `unmapped/support/FreeFunction_15acff8` | `Function15acff8` (GUESS) | `sse-steam-1-7-104` / `0x15acff8` / 78 | `o2-os-noeh` | `reports/sse-steam-1-7-104/0x15acff8.json` | matched | full | - |
 | `unmapped/support/StdioScanNarrowTextCounted_15ad048` | `Function15ad048` (GUESS) | `sse-steam-1-7-104` / `0x15ad048` / 76 | `o2-os` | `reports/sse-steam-1-7-104/0x15ad048.json` | matched | full | - |
 | `unmapped/support/StdioScanNarrowTextCounted_15ad048` | `Function15ad094` (GUESS) | `sse-steam-1-7-104` / `0x15ad094` / 74 | `o2-os` | `reports/sse-steam-1-7-104/0x15ad094.json` | matched | full | - |
 | `unmapped/support/StdioScanNarrowTextCounted_15ad048` | `Function15ad0e0` (GUESS) | `sse-steam-1-7-104` / `0x15ad0e0` / 80 | `o2-os` | `reports/sse-steam-1-7-104/0x15ad0e0.json` | matched | full | - |
