@@ -32492,7 +32492,7 @@
 {"id":"sse-steam-1-7-104-0x1575d20","build_id":"sse-steam-1-7-104","rva":22502688,"size":452,"status":"matched","name":"BSLight::Function1575d20","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1575d20.json","report":"reports/sse-steam-1-7-104/0x1575d20.json"},
 {"id":"sse-steam-1-7-104-0x157e490","build_id":"sse-steam-1-7-104","rva":22537360,"size":1114,"status":"mapped","name":"Function157e490","name_origin":"GUESS","name_source":"@88bb60d5","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
 {"id":"sse-steam-1-7-104-0x157ebb0","build_id":"sse-steam-1-7-104","rva":22539184,"size":335,"status":"matched","name":"BSShadowDirectionalLight::Render","name_origin":"COMMUNITY","name_source":"@9e074c9d","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x157ebb0.json","report":"reports/sse-steam-1-7-104/0x157ebb0.json"},
-{"id":"sse-steam-1-7-104-0x157f080","build_id":"sse-steam-1-7-104","rva":22540416,"size":9883,"status":"mapped","name":"BSShadowDirectionalLight::UpdateCamera","name_origin":"COMMUNITY","name_source":"@c4f0225a","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
+{"id":"sse-steam-1-7-104-0x157f080","build_id":"sse-steam-1-7-104","rva":22540416,"size":9883,"status":"matched","name":"BSShadowDirectionalLight::UpdateCamera","name_origin":"COMMUNITY","name_source":"@c4f0225a","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x157f080.json","report":"reports/sse-steam-1-7-104/0x157f080.json"},
 {"id":"sse-steam-1-7-104-0x1581730","build_id":"sse-steam-1-7-104","rva":22550320,"size":639,"status":"matched","name":"BSShadowDirectionalLight::InterpolateSunDirection","name_origin":"CRASHLOGGER_PDB","name_source":"@beda47bd","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x1581730.json","report":"reports/sse-steam-1-7-104/0x1581730.json"},
 {"id":"sse-steam-1-7-104-0x15872e0","build_id":"sse-steam-1-7-104","rva":22573792,"size":824,"status":"matched","name":"BSShadowLight::Function15872e0","name_origin":"GUESS","name_source":"@0bc9553e","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0x15872e0.json","report":"reports/sse-steam-1-7-104/0x15872e0.json"},
 {"id":"sse-steam-1-7-104-0x1587bc0","build_id":"sse-steam-1-7-104","rva":22576064,"size":805,"status":"mapped","name":"BSShadowFrustumLight::UpdateCamera","name_origin":"COMMUNITY","name_source":"@c4f0225a","owner":"awarebayes","evidence":"findings/movement-unit-supply-selection.md"},
@@ -123894,7 +123894,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T13:57:52Z",
+  "updated_at": "2026-12-29T14:12:49Z",
   "work_items": [
     {
       "id": "pin-target",
