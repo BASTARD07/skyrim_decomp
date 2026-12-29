@@ -27,7 +27,7 @@ static inline void ForgetDialogueTarget(Actor* a_actor, AIProcess* a_process, co
         a_actor->dialogueItemTarget = ObjectRefHandle();
         if (a_process) {
             a_process->SetGreetingPlayer(false);
-            a_process->ClearMovementStopped_140651490();
+            a_process->ClearMovementStopped();
         }
     }
 }
@@ -149,7 +149,7 @@ void ProcessLists::ForgetReference(TESObjectREFR* a_ref)
                         (process->GetRunOncePackage() && process->GetRunOncePackage()->packTarg && ObjectRefPtr(process->GetRunOncePackage()->packTarg->GetTargReference()).get() == a_ref)) {
                         if (current->IsInDialogue()) {
                             current->Unk0DA();
-                        } else if (current->Function6a15c0()->GetIsCreated()) {
+                        } else if (current->Function6a15c0()->GetIsCreated()) {  // NOTE: original does not test the package here, as the loop above does
                             current->Function687080(false);
                         } else {
                             process->ClearCurrentPackage(current);

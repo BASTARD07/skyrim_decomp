@@ -60,7 +60,7 @@
 // TESPackage::packFlags, TESPackage::packType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; there they are members of its packData
 // PackageTarget, TESPackage::packTarg, ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESPackage::GetIsCreated, TESPackage::SetPackageTarget, TESPackage::GetLocationReference, TESPackage::SetPackageLocation, PackageTarget::GetTargReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AIProcess::ClearMovementStopped_140651490: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// AIProcess::ClearMovementStopped: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); without the address its name ends with
 // BSExtraData: EXE_RTTI
 // PackageLocation, AIProcess::RemoveReference, AIProcess::Function6ff500, Actor::Function67f510, Actor::Function67f680, TESPackage::unk28: GUESS(low)
 // TESActorBaseData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
@@ -859,7 +859,7 @@ public:
     void Function6fee40(TESForm* a_form);  // callee at 0x6fee40
     void ClearRunOncePackage(Actor* a_actor);  // callee at 0x722000
     TESPackage* GetRunOncePackage() const;  // callee at 0x721f50
-    void ClearMovementStopped_140651490();  // callee at 0x6f6dc0
+    void ClearMovementStopped();  // callee at 0x6f6dc0
     void ClearTarget();  // callee at 0x6e97b0
     void RemoveReference(TESObjectREFR* a_ref);  // callee at 0x6ea540
     void Function6ff500(ObjectRefHandle a_ref);  // callee at 0x6ff500

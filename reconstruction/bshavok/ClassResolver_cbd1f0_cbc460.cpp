@@ -43,7 +43,7 @@ inline float ReadNumber_cbc460<float>(const ElemHandle_c6f280& a_element)
     return a_element.AsReal();
 }
 
-// The same for a float of which the upper half is kept.
+// The same for a float of which hkHalf keeps the upper sixteen bits.
 template <>
 inline hkHalf ReadNumber_cbc460<hkHalf>(const ElemHandle_c6f280& a_element)
 {
