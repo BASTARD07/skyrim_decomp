@@ -31053,6 +31053,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/nimain/NiAVObject_4050e0` | `NiAVObject::Function4050e0` (GUESS) | `sse-steam-1-7-104` / `0x4050e0` / 250 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4050e0.json` | matched | full | - |
 | `gamebryo/nimain/NiAVObject_4052b0` | `NiAVObject::Function4052b0` (GUESS) | `sse-steam-1-7-104` / `0x4052b0` / 83 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4052b0.json` | matched | full | - |
 | `gamebryo/nimain/TESHavokUtilities_405310` | `NiAVObject::Function405310` (GUESS) | `sse-steam-1-7-104` / `0x405310` / 100 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x405310.json` | matched | full | - |
+| `gamebryo/nimain/NiAVObject_405380` | `NiAVObject::Function405380` (GUESS) | `sse-steam-1-7-104` / `0x405380` / 1376 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x405380.json` | matched | full | - |
 | `gamebryo/nimain/NiAVObject_4058f0` | `NiAVObject::Function4058f0` (GUESS) | `sse-steam-1-7-104` / `0x4058f0` / 194 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4058f0.json` | matched | full | - |
 | `skyrim_shared/refs/TESObjectREFR_4059c0` | `TESObjectREFR::Function4059c0` (GUESS) | `sse-steam-1-7-104` / `0x4059c0` / 135 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4059c0.json` | matched | full | - |
 | `gamebryo/nimain/NiAVObject` | `NiAVObject::GetCollisionObject` (COMMUNITY) | `sse-steam-1-7-104` / `0x405a50` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x405a50.json` | matched | full | open |
