@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; community declarations; F3 (f3_decomp), F4 (f4_decomp), FNV (fnv_decomp) and fo4-pdb names through the merged AutoMemContext; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing, except for the adaptations in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: in the header only, AutoMemContext follows the merged bsmain/Main_1539f10.h; Dot3 and InverseLength follow the merged bshavok/bhkCharacterStateOnGround_10c82d0.h
+// Adapted bodies: in the header only, AutoMemContext follows the merged bsmain/Main_1539f10.h; Dot3 and InverseLength follow the merged bshavok/bhkCharacterStateOnGround_10c82d0.h; hkVector4::operator= follows bshavok/hkpLinearParametricCurve_b73210.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 resembles AutoMemContext::AutoMemContext (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:26311 resembles AutoMemContext::~AutoMemContext (found by the origin check; not opened for this file; CC0-1.0)
@@ -23,7 +23,7 @@
 // AutoMemContext::~AutoMemContext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SimdReal, real, IsPositive, InverseRoot, InverseLength, Dot3, Sum3, GetReal, GetZ, GetDistanceSquared, Min, Scaled, a_factor, a_quad, a_other, guess, better, correction, halfGuess, isZero, negated, offset, sum, xy: GUESS(low)
 // MotionType, HasFlag, SetFlag, ClearFlag, GetPrimaryShape, GetType, GetRaisedCentre, GetRigidBody, IsSensorLayer, GetCharacterController, GetState, TransformPoint_aa71c0, IsMovingMotion105a590, saved, AddByteOffset, a_object, a_distance, height: GUESS(low)
-// Function1065ed0, SetSupportBody1066110, Function1066f50, RecordSurface1067d50, TryStep1067e90, AddSupportPoint, InteractionListener, OnInteraction, onlySteepSupport, phantom, all kXxx constants outside the enumerations, all g_* objects and all unk* members: GUESS(low)
+// Function1065ed0, SetSupportBody1066110, Function1066f50, RecordSurface1067d50, TryStep1067e90, AddSupportPoint, InteractionListener, OnInteraction, onlySteepSupport, phantom, radius, type, id, shape, shapeKey, motion, parent, Unk_01, Unk_02, all kXxx constants outside the enumerations, all g_* objects, all unk* members, and inline helper parameters/locals without a label above: GUESS(low)
 // Bases left out: hkpRigidBody (hkpEntity), hkpSimpleShapePhantom (hkpShapePhantom and hkpPhantom), bhkCharacterController (BSTEventSource<bhkCharacterMoveFinishEvent>); hkpListShape (hkpShapeCollection); hkpCharacterContext (hkReferencedObject). The later slots of hkpCharacterProxyListener and bhkCharacterController are not declared.
 #pragma once
 
@@ -517,9 +517,8 @@ class hkpCharacterProxyListener
 public:
     virtual ~hkpCharacterProxyListener();                                                                                                                    // 00
     virtual void ProcessConstraintsCallback(const hkpCharacterProxy* a_proxy, const hkArray<hkpRootCdPoint>& a_manifold, hkpSimplexSolverInput& a_input);  // 01
-
-    std::uint64_t unk08;  // 08; keeps the next base on a boundary of sixteen bytes
 };
+static_assert(sizeof(hkpCharacterProxyListener) == 0x8, "hkpCharacterProxyListener size");
 
 // A character controller that drives a proxy of the physics library.
 class bhkCharProxyController : public hkpCharacterProxyListener, public bhkCharacterController

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x10976a0 bhkCharProxyController::ProcessConstraintsCallback
 // CI hash: 0x10976a0 ?ProcessConstraintsCallback@bhkCharProxyController@@UEAAXPEBVhkpCharacterProxy@@AEBU?$hkArray@UhkpRootCdPoint@@@@AEAUhkpSimplexSolverInput@@@Z
-// Adapted bodies: in the header only, AutoMemContext follows the merged bsmain/Main_1539f10.h; Dot3 and InverseLength follow the merged bshavok/bhkCharacterStateOnGround_10c82d0.h
+// Adapted bodies: in the header only, AutoMemContext follows the merged bsmain/Main_1539f10.h; Dot3 and InverseLength follow the merged bshavok/bhkCharacterStateOnGround_10c82d0.h; hkVector4::operator= follows bshavok/hkpLinearParametricCurve_b73210.h
 // memoryContext, numWalls, numSteep, hasSupportNorm, firstFoot, secondFoot, footRadiusSquared, footRadius, hasFeet, body, shape, list, first, second, capsule, numContacts, touchesAnimStatic, constraint, point, filterInfo, layer, isWall, slope, normal, other, type, isSteep, wall, sum, lengthSquared: GUESS(low)
 #include "bhkCharProxyController_10976a0.h"
 
