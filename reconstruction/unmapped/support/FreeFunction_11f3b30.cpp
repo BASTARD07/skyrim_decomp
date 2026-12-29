@@ -20,6 +20,7 @@ inline void RequestStop11f3b30(UpdateTarget11f3a00& a_target)
     }
 }
 
+// Takes one user off the object; the last one stops it and waits until it is idle.
 bool ReleaseAndWait11f3b30(UpdateTarget11f3a00* const& a_target)
 {
     constexpr std::uint32_t kContext = 0x4E;

@@ -12,7 +12,7 @@
 // Scaleform, Render, Text: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_line, a_offsetY, a_index, a_lineBuffer, a_pos, a_yOffset, a_other, a_point: GUESS(low) STANDIN; parameter names
 // kShortLine, kStaticTextFlag, count, top, unk18: GUESS(low) STANDIN
-// kLongLine, kMemSizeMask, kLineHeaderSize8, kLineHeaderSize32, Line::IsShort, Line::Init8, Line::Init32, Line::SetTextPos, Line::SetOffsets, Line::SetGlyphsCount, LineArraye32b10::Resize, LineArraye32b10::InsertAt, LineBuffer::InsertLine, HeapOwner, unk89, a_memSize, a_offsetX, a_glyphsCount, a_formatsCount, a_isLong, a_size: GUESS(low) STANDIN; written for 0xe33360 from the pinned image listing
+// kLongLine, kMemSizeMask, kLineHeaderSize8, kLineHeaderSize32, Line::Init8, Line::Init32, Line::SetTextPos, Line::SetOffsets, Line::SetGlyphsCount, LineArraye32b10::Resize, LineArraye32b10::InsertAt, LineBuffer::InsertLine, HeapOwner, unk89, a_memSize, a_offsetX, a_glyphsCount, a_formatsCount, a_isLong, a_size: GUESS(low) STANDIN; written for 0xe33360 from the pinned image listing
 // Vece33ae0: from unmapped/support/Vece33ae0.h, labelled there
 // Adapted bodies: the accessors of Line and LineArraye32b10, LineYOffsetComparator, LowerBound, the constructors of Iterator and IsStaticText follow momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1423e0000_a_o2.cpp:9 (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14228b630.cpp:278 resembles IsData8 (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute that text to an SDK).
@@ -126,9 +126,6 @@ public:
         // Returns the top edge of the line.
         int GetOffsetY() const { return IsData8() ? Data8.OffsetY : Data32.OffsetY; }
 
-        // The highest bit of the size as a number: 1 for a line in the narrow format.
-        std::uint8_t IsShort() const { return static_cast<std::uint8_t>(MemSize >> 31); }
-
         // Starts an empty line in the narrow format.
         void Init8(std::uint32_t a_memSize)
         {
@@ -146,7 +143,7 @@ public:
         // Sets where the text of the line starts. In the narrow format this also clears the text length.
         void SetTextPos(std::uint32_t a_pos)
         {
-            if (IsShort())
+            if (IsData8())
             {
                 Data8.TextPosAndLength = a_pos;
             }
@@ -159,7 +156,7 @@ public:
         // Sets the left and the top edge of the line.
         void SetOffsets(std::int32_t a_offsetX, std::int32_t a_offsetY)
         {
-            if (IsShort())
+            if (IsData8())
             {
                 Data8.OffsetX = a_offsetX;
                 Data8.OffsetY = a_offsetY;
@@ -174,7 +171,7 @@ public:
         // Sets the number of glyphs.
         void SetGlyphsCount(std::uint32_t a_glyphsCount)
         {
-            if (IsShort())
+            if (IsData8())
             {
                 Data8.GlyphsCount = static_cast<std::uint8_t>(a_glyphsCount);
             }

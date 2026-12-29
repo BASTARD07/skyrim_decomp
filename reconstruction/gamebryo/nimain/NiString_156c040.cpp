@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "NiString_156c040.h"
 
+// Gives the first characters of the text as a string of its own.
 NiString NiString::Left(std::uint32_t a_count) const
 {
     std::uint32_t count = a_count;

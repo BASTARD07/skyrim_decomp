@@ -23,6 +23,7 @@ inline T* hkgpAbstractMeshDefinitions::List<T>::Allocate(const T& a_value)
     return item;
 }
 
+// Splits an edge at a new corner. guess: from the arguments passed on.
 Edge_1141ea0 hkgpMesh_1141ea0::Split(const Edge_1141ea0& a_edge, const hkVector4f& a_position, bool a_flag)
 {
     const FreshVertex_1141ea0   fresh;

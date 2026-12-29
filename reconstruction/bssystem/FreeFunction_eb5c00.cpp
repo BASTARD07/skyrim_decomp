@@ -20,6 +20,7 @@ inline bool OwnsAddress_eb5c00(const Archive& a_archive, const void* a_address)
     return Functionec4a40(reinterpret_cast<const RangeTableec4a40*>(&table), reinterpret_cast<std::uintptr_t>(a_address));
 }
 
+// Finds the archive whose file entries hold the address, or null; tries the archive of the last answer first.
 Archive* FindOwner_eb5c00(const void* a_address)
 {
     Archive*                        found = nullptr;

@@ -18,6 +18,7 @@ extern const char g_name1afaa60[];  // external: 0x1afaa60, the name of a value
 extern const char g_name1a398c0[];  // external: 0x1a398c0, the name of a value
 
 // An account of another service. guess: the text proves who the player is, because it is kept out of logs.
+// The members are those of ServiceToken1436220 in RetrieveAccountRequest1436220.h, which is built on another text type.
 struct ExternalAccount1437ab0
 {
     std::uint64_t     unk00;    // 00

@@ -29,6 +29,7 @@ inline LineBuffer::Line* CreateLine_e33360(void* a_memory, std::uint32_t a_memSi
     return line;
 }
 
+// Makes an empty line with room for its glyphs and formats and puts it into the list.
 LineBuffer::Line* LineBuffer::InsertLine(std::uint32_t a_index, std::uint32_t a_glyphsCount, std::uint32_t a_formatsCount, std::uint32_t a_isLong)
 {
     // Glyphs and formats take eight bytes each and start at a multiple of eight.

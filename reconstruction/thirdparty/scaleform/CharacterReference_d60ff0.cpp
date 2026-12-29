@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "CharacterReference_d60ff0.h"
 
+// Gives the bounds of the other character in the space that it is placed in, or the own bounds.
 Rect_d53e20 CharacterReference_d60ff0::GetBounds() const
 {
     DisplayCharacter_d60ff0* const character = GetCharacter();
