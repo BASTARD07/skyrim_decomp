@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the executable's RTTI; the pinned image listing).
 // Code origin: written from the pinned image listing; declarations and inline array bodies follow the cited reconstruction units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTArrayConstIterator, BSTArrayIterator and BSTArray from reconstruction/skyrim/interface/BGSListForm_9a7b90.h (MIT), which adapts them from reconstruction/skyrim_shared/forms/BGSListForm_3202f0.h (MIT).
@@ -15,11 +15,13 @@
 // BGSListForm, BGSListForm::forms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; layout follows reconstruction/skyrim/interface/BGSListForm_9a7b90.h
 // MagicFavorites, MagicFavorites::spells, MagicFavorites::hotkeys: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; layout follows reconstruction/skyrim_shared/magic/MagicFavorites_951260.h
 // MagicFavorites::unk08: GUESS(low); unknown storage before the arrays
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayConstIterator, BSTArrayIterator: STANDIN GUESS(low); adapted from reconstruction/skyrim/interface/BGSListForm_9a7b90.h (MIT)
+// BSTArray, BSTArrayBase, BSTArrayBase::QSize, BSTArrayHeapAllocator, BSTArrayHeapAllocator::QBuffer, BSTArrayConstIterator, BSTArrayIterator, BSTArray::Begin, BSTArray::End: SYMBOLS(tesv-2013-map)
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayConstIterator, BSTArrayIterator: STANDIN GUESS(low); fields and shapes adapted from reconstruction/skyrim/interface/BGSListForm_9a7b90.h (MIT)
 // BSContainer::ForEachResult, BSContainer::ForEachResult::kStop, BSContainer::ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxMovieView, IMenu, MenuEventHandler: from the included shared headers, labelled there
 // GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::GetMember, GFxValue::ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24); declarations come from the included FxResponseArgs.h
-// GetDefaultObject, g_instance3223e50, g_memberName1975238, g_memberName196f628, g_methodName1975260, g_methodName1975270, g_methodName1975278, kDefaultObject15B: GUESS(low)
+// GetDefaultObject: GUESS(low); the free-function form follows reconstruction/skyrim/interface/FavoritesMenu_92c660.h; class-qualified alternatives are not applied without binding evidence
+// g_instance3223e50, g_memberName1975238, g_memberName196f628, g_methodName1975260, g_methodName1975270, g_methodName1975278, kDefaultObject15B: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -192,7 +194,7 @@ static_assert(sizeof(FavoritesMenu) == 0x78, "FavoritesMenu size");
 
 void* GetDefaultObject(std::uint32_t a_object);  // callee at 0x154440, declared only
 
-extern MagicFavorites* g_instance3223e50;
+extern void*           g_instance3223e50;
 extern const char      g_memberName1975238[];
 extern const char      g_memberName196f628[];
 extern const char      g_methodName1975260[];

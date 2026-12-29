@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the executable's RTTI; the pinned image listing).
 // Code origin: written from the pinned image listing; declarations and inline array bodies follow the cited reconstruction units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -34,7 +34,7 @@ bool FavoritesMenu::Function92d920()
         } else {
             Function92d3d0(&entryList);
             FavoriteCollector collector{ &uiMovie, &entries, &entryList };
-            MagicFavorites* const favorites = g_instance3223e50;
+            MagicFavorites* const favorites = static_cast<MagicFavorites*>(g_instance3223e50);
             for (auto place = favorites->spells.Begin(), last = favorites->spells.End(); place != last; ++place) {
                 if (collector.Function92e3e0(*place) != BSContainer::ForEachResult::kContinue) {
                     break;
