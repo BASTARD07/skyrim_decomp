@@ -32,7 +32,7 @@ bool EdgeSweep_f29e10::TestEdgeDifference()
     return TestInterval(kAxis, axisVelocity[2], fixedValues, fixedIndices, movingValues, movingIndices);
 }
 
-// Works out the place and the speed along the ninth axis and tests it.
+// Works out the place, the speed and the face length along the ninth axis, keeps them and tests the axis.
 bool EdgeSweep_f29e10::TestEdge8()
 {
     constexpr std::uint32_t kAxis = 0x100;
@@ -43,10 +43,10 @@ bool EdgeSweep_f29e10::TestEdge8()
 
     axisOrigin[6] = axisOrigin[3] - axisOrigin[0];
     axisVelocity[6] = axisVelocity[3] - axisVelocity[0];
-    faceDepth[1] = faceDepth[0] - faceDelta;
+    facePlane = faceOtherDelta - faceDelta;
     SortEdgeProjections(0.0f, edgeProjection[0], edgeProjection[0], fixedValues, fixedIndices);
     const float origin = axisOrigin[6];
-    const float opposite = origin + faceDepth[1];
+    const float opposite = origin + facePlane;
     SortEdgeProjections(origin, origin, opposite, movingValues, movingIndices);
     return TestInterval(kAxis, axisVelocity[6], fixedValues, fixedIndices, movingValues, movingIndices);
 }

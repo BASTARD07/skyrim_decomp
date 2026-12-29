@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd920d0 GFxEditTextCharacter::GetCursorType
-// CI hash: 0xd920d0 ?GetCursorType@GFxEditTextCharacter@@QEBA?AW4CursorType@1@XZ
+// CI hash: 0xd920d0 ?GetCursorType@GFxEditTextCharacter@@UEBA?AW4CursorType@1@XZ
 // 0xd95db0 GFxEditTextCharacter::OnFocus
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d95db0.h"

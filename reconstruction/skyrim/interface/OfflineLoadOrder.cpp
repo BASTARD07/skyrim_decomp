@@ -59,6 +59,7 @@ void OfflineLoadOrder::ListDown()
 {
     focus = kFocus_List;
     if (isMoving) {
+        // NOTE: original calls this although the focus was just set, so it changes nothing here
         FocusList(this);
         list->MoveDown();
     } else {
@@ -72,6 +73,7 @@ void OfflineLoadOrder::ListUp()
 {
     focus = kFocus_List;
     if (isMoving) {
+        // NOTE: original calls this although the focus was just set, so it changes nothing here
         FocusList(this);
         list->MoveUp();
     } else {
@@ -86,6 +88,7 @@ void OfflineLoadOrder::StepDown()
     if (focus == kFocus_Description) {
         description->ScrollDown();
     } else if (isMoving) {
+        // NOTE: original calls this although the description has not the focus here, so it changes nothing
         FocusList(this);
         list->MoveDown();
     } else if (focus == kFocus_List) {
@@ -100,6 +103,7 @@ void OfflineLoadOrder::StepUp()
     if (focus == kFocus_Description) {
         description->ScrollUp();
     } else if (isMoving) {
+        // NOTE: original calls this although the description has not the focus here, so it changes nothing
         FocusList(this);
         list->MoveUp();
     } else if (focus == kFocus_List) {
@@ -108,7 +112,7 @@ void OfflineLoadOrder::StepUp()
     }
 }
 
-// The same with the smaller scroll step; a moving list goes first.
+// Moves the marked line if the list is moving; otherwise goes on in the part that has the focus. guess: used while the direction is held.
 void OfflineLoadOrder::HoldDown()
 {
     if (isMoving) {
@@ -122,7 +126,7 @@ void OfflineLoadOrder::HoldDown()
     }
 }
 
-// The same with the smaller scroll step; a moving list goes first.
+// The same towards the previous line.
 void OfflineLoadOrder::HoldUp()
 {
     if (isMoving) {
