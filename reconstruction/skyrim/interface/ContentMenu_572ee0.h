@@ -2,6 +2,7 @@
 // Code origin: original; only the includes
 // SPDX-License-Identifier: CC0-1.0
 // ContentMenu: EXE_RTTI; declared in skyrim/interface/ContentMenu_91f70.h
+// Set: from bscore/BSStringT_630bb0.h, labelled there
 #pragma once
 
 #include "bscore/BSStringT_630bb0.h"
