@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling sources through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the message queue declarations follow skyrim/interface/KinectMenu_5b83f0.h (same contributor, MIT); names as labelled below
+// Code origin: original reconstruction from the pinned image listing; the message queue declarations follow the merged skyrim/interface/KinectMenu_5b83f0.h (MIT); names as labelled below
 // Adapted bodies: UIMessage::UIMessage, UIMessage::Set and UIMessageQueue::AddMessage, after skyrim/interface/KinectMenu_5b83f0.h (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)

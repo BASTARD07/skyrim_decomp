@@ -153,7 +153,7 @@ struct FollowerPosition
 };
 static_assert(sizeof(FollowerPosition) == 0x18, "FollowerPosition size");
 
-// Whether the first follower sorts after the second.
+// The order the sort is given. Partial view: its call operator is in unmapped/support/FreeFunction_41e000.h, on a stand-in element.
 struct After41e000
 {
 };

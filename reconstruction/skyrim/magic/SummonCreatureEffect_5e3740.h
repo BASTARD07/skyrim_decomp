@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation; the pinned image listing).
 // Code origin: declarations follow the community headers and the sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonCreatureEffect, SummonCreatureEffect::commandedActor, SummonCreatureEffect::summonPlacementEffect, SummonPlacementEffect, NiNode, NiAVObject, NiUpdateData, children, AIProcess, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged SummonCreatureEffect_5e3a50.h holds the visual by a plain pointer

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_2_f2.cpp:197
 // 0x32c330 BGSStandardSoundDef::DoResolve
-// Adapted bodies: BGSStandardSoundDef::DoResolve
+// Adapted bodies: BGSStandardSoundDef::DoResolve; in the header AppendRequest (append there), BSAudioMonitor::Request::Request, BSAudioMonitor::clamp, FileID::fileID and FileID::setFileID
 #include "BGSStandardSoundDef_32c330.h"
 
 // Picks one of the sound files, not the one picked last time, and describes it; fails without files or when the conditions
