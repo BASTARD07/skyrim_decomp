@@ -26,7 +26,7 @@ struct Teardownf00b30
 class BSBoneMap : public NiExtraData
 {
 public:
-    ~BSBoneMap() override;  // 00, compared: 0xff3f80, the deleting destructor
+    ~BSBoneMap() override;  // 00, compared: 0xff3a80, and 0xff3f80, the deleting destructor
 
     std::uint64_t                                                     unk18;  // 18
     ScatterTable_9ba710<BSFixedString, std::uint64_t> bones;  // 20

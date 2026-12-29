@@ -180,7 +180,7 @@ public:
         textRect34.Clear();
     }
 
-    ~EditTextDef_d91b00() override;  // 0x00, compared: 0xd8e9e0, as the deleting destructor
+    ~EditTextDef_d91b00() override;  // 0x00, compared: 0xd8e310, and 0xd8e9e0 as the deleting destructor
 
     ResourceHandle_d91b00 font20;  // 0x20
     std::uint32_t unk30;  // 0x30
