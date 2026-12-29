@@ -136,6 +136,7 @@ static_assert(sizeof(TextFieldObject) == 0x78, "TextFieldObject size");
 class TextFieldPrototype : public TextFieldObject, public GASPrototypeBase
 {
 public:
+    TextFieldPrototype(GASStringContext* a_context, GASObject* a_prototype, const FunctionRef& a_constructor);  // callee at 0xd8c8e0
     ~TextFieldPrototype() override;
 };
 static_assert(sizeof(TextFieldPrototype) == 0xB8, "TextFieldPrototype size");

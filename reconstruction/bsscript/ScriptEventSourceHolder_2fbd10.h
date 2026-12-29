@@ -2,13 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_7_f4.cpp:65
-// Adapted bodies: NiPointer_2fbd10::NiPointer_2fbd10, NiPointer_2fbd10::Attach and NiPointer_2fbd10::~NiPointer_2fbd10, after ObjectRef in the sibling file cited above (CC0-1.0)
+// Adapted bodies: none here; those of NiPointer_2fbd10 are in gamebryo/nimain/NiPointer_2fbd10.h, after ObjectRef in the sibling file cited above
 // ScriptEventSourceHolder: EXE_RTTI
 // ScriptEventSourceHolder size: CRASHLOGGER_PDB(59818@2026.10.24); 0x1290 bytes, 0x58 bytes for each event source
 // BSTEventSource, BSTEventSource::SendEvent, TESLockChangedEvent, TESLockChangedEvent::lockedObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptEventSourceHolder::lockChangedSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the 21st base class there, which is the source at 0x6E0
-// NiPointer_2fbd10: STANDIN GUESS(low); NiPointer in the community header
-// ScriptEventSourceHolder::SendLockChangedEvent, NiPointer_2fbd10::ptr, NiPointer_2fbd10::Attach, a_event, a_lockedObject, a_rhs, a_object: GUESS(low)
+// NiPointer_2fbd10: from gamebryo/nimain/NiPointer_2fbd10.h, labelled there
+// ScriptEventSourceHolder::SendLockChangedEvent, a_event, a_lockedObject: GUESS(low)
 // TESForm, BSHandleRefObject: from the included headers, labelled there
 // BSTEventSink, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSSpinLock: from the included headers, labelled there
@@ -22,36 +22,11 @@
 #include "bscore/BSSpinLock.h"
 #include "bscore/BSTArray.h"
 #include "declarations/TESForm.h"
+#include "gamebryo/nimain/NiPointer_2fbd10.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// A counted pointer that can be copied. The merged NiPointer of BSPointerHandleLookup.h has no copy constructor that
-// takes a reference of its own.
-template <class T>
-class NiPointer_2fbd10
-{
-public:
-    NiPointer_2fbd10(const NiPointer_2fbd10& a_rhs) : ptr(a_rhs.ptr) { Attach(a_rhs.ptr); }
-    ~NiPointer_2fbd10()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-private:
-    void Attach(T* a_object)
-    {
-        if (a_object) {
-            a_object->IncRefCount();
-        }
-        ptr = a_object;
-    }
-
-    T* ptr;  // 00
 };
 
 // Tells that the lock of a reference has changed.
