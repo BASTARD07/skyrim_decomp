@@ -5,6 +5,7 @@
 // Handle593320, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600: the steps of the functions at these addresses, compared in Owner593320_593320.cpp (0x593320), Owner593320_5934c0.cpp (0x5934c0), Owner593320_593820.cpp (0x593820) and Owner5936a0_5936a0.cpp (0x5936a0, 0x594300, 0x594600)
 // Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
 // Function586f30, Function5a8470, Function596cf0: GUESS(low); placeholder names
+// Handle594070, Handle593a00, Handle593c60, Handle594480, a_flag: GUESS(low); placeholder names; the merged header of the owner declares the first two as members that take the kind of response each one reads
 // kEvent26, kEvent2A: GUESS(low)
 // Owner593320, ContentArray593320, Clear, Empty, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
 // CollectionListRequestResponse, CopiedList_5fa200, values: from unmapped/support/FreeFunction_5fa930.h, labelled there
@@ -20,6 +21,12 @@
 void Function586cf0(const BSPlatform::BSUserContent& a_content);  // callee at 0x586cf0
 void Function586f30(const BSPlatform::BSUserContent& a_content);  // callee at 0x586f30
 void Function587e10(std::uint32_t a_event, const CopiedList_5fa200<BSPlatform::BSUserContentCollection>& a_items, std::uint32_t a_number);  // callee at 0x587e10
+
+// The handlers that are called. Each gets the owner and the response as the class that all kinds share.
+bool Handle594070(Owner593320& a_owner, std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x594070
+bool Handle593a00(Owner593320& a_owner, std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x593a00
+bool Handle593c60(Owner593320& a_owner, std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x593c60
+bool Handle594480(Owner593320& a_owner, std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response, bool a_flag);  // callee at 0x594480
 
 // The receivers of a response that no handler takes; each returns true when the next one is to see it as well.
 bool Function5a8470(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x5a8470

@@ -4,7 +4,7 @@
 // 0x591e90 Owner593320::Function591e90
 // CI hash: 0x591e90 ?Function591e90@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // handled: GUESS(low)
-// Owner593320, Function594070, Function593a00, Function593c60, Function594480: from unmapped/support/Owner593320_593320.h, labelled there
+// Owner593320: from unmapped/support/Owner593320_593320.h, labelled there
 // Adapted bodies: none
 #include "Owner593320_591e90.h"
 
@@ -24,15 +24,15 @@ bool Owner593320::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Handle593320(a_response);
         break;
     case 3:
-        handled = Function594480(0x28, a_response, true);
+        handled = Handle594480(*this, 0x28, a_response, true);
         break;
     case 4:
-        handled = Function594070(a_response);
+        handled = Handle594070(*this, a_response);
         break;
     case 5:
         // Two handlers take this kind; the answer is true when either of them says so.
         handled = Handle594300(a_response);
-        handled |= Function594070(a_response);
+        handled |= Handle594070(*this, a_response);
         break;
     case 17:
         handled = Handle5934c0(*this, a_response);
@@ -44,40 +44,40 @@ bool Owner593320::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Handle593820(*this, a_response);
         break;
     case 7:
-        handled = Function594480(0x27, a_response, true);
+        handled = Handle594480(*this, 0x27, a_response, true);
         break;
     case 8:
-        handled = Function593a00(a_response);
+        handled = Handle593a00(*this, a_response);
         break;
     case 9:
-        handled = Function594480(0x2C, a_response, true);
+        handled = Handle594480(*this, 0x2C, a_response, true);
         break;
     case 11:
-        handled = Function594480(0x2E, a_response, true);
+        handled = Handle594480(*this, 0x2E, a_response, true);
         break;
     case 10:
-        handled = Function594480(0x2D, a_response, true);
+        handled = Handle594480(*this, 0x2D, a_response, true);
         break;
     case 12:
         handled = Handle594600(0x37, a_response);
         break;
     case 13:
-        handled = Function594480(0x2F, a_response, true);
+        handled = Handle594480(*this, 0x2F, a_response, true);
         break;
     case 14:
-        handled = Function594480(0x30, a_response, true);
+        handled = Handle594480(*this, 0x30, a_response, true);
         break;
     case 15:
-        handled = Function594480(0x31, a_response, true);
+        handled = Handle594480(*this, 0x31, a_response, true);
         break;
     case 19:
-        handled = Function594480(0x33, a_response, false);
+        handled = Handle594480(*this, 0x33, a_response, false);
         break;
     case 20:
-        handled = Function593c60(a_response);
+        handled = Handle593c60(*this, a_response);
         break;
     default:
-        // NOTE: original compares each answer with true.
+        // The next receiver is asked only when the answer of the one before it was true.
         handled = Function5a8470(a_response);
         if (handled == true) {
             handled = Function596cf0(a_response);
