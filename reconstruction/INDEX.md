@@ -86529,7 +86529,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | - | `Function1063880` (GUESS) | `sse-steam-1-7-104` / `0x1063880` / 903 | - | - | mapped | - | - |
 | `bshavok/bhkCharacterController_1063c10` | `Function1063c10` (GUESS) | `sse-steam-1-7-104` / `0x1063c10` / 455 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x1063c10.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1063de0` | `Function1063de0` (GUESS) | `sse-steam-1-7-104` / `0x1063de0` / 144 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1063de0.json` | matched | full | - |
-| - | `bhkCharacterController::Function1063e80` (GUESS) | `sse-steam-1-7-104` / `0x1063e80` / 1770 | - | - | mapped | - | - |
+| `bshavok/bhkCharacterController_1063e80` | `bhkCharacterController::Function1063e80` (GUESS) | `sse-steam-1-7-104` / `0x1063e80` / 1770 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1063e80.json` | matched | full | - |
 | `unmapped/support/Obj1064570` | `Function1064570` (GUESS) | `sse-steam-1-7-104` / `0x1064570` / 105 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1064570.json` | matched | full | - |
 | `bshavok/bhkCharacterController` | `bhkCharacterController::Function10645e0` (GUESS) | `sse-steam-1-7-104` / `0x10645e0` / 27 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x10645e0.json` | matched | full | - |
 | `unmapped/support/bhkCharacterController_1064610` | `Function1064610` (GUESS) | `sse-steam-1-7-104` / `0x1064610` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1064610.json` | matched | full | - |
