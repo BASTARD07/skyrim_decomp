@@ -45472,6 +45472,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/interface/Owner73e720` | `Function73e720` (GUESS) | `sse-steam-1-7-104` / `0x73e720` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x73e720.json` | matched | full | - |
 | `leaves/BSTArrayMemberCtors_02` | `Function73e750` (GUESS) | `sse-steam-1-7-104` / `0x73e750` / 77 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x73e750.json` | matched | full | - |
 | `leaves/ValueChecks` | `Function73f650` (GUESS) | `sse-steam-1-7-104` / `0x73f650` / 15 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x73f650.json` | matched | full | - |
+| `skyrim_shared/actors/PlayerCharacter_73f670` | `Function73f670` (GUESS) | `sse-steam-1-7-104` / `0x73f670` / 4114 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x73f670.json` | matched | full | - |
 | - | `Function740690` (GUESS) | `sse-steam-1-7-104` / `0x740690` / 3255 | - | - | mapped | - | - |
 | `skyrim_shared/actors/PlayerCharacter_69f950` | `PlayerCharacter::Function741350` (GUESS) | `sse-steam-1-7-104` / `0x741350` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x741350.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_741370` | `PlayerCharacter::Function741370` (GUESS) | `sse-steam-1-7-104` / `0x741370` / 316 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x741370.json` | matched | full | - |
