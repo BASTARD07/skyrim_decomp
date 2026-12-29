@@ -94,7 +94,9 @@ corrected between plain types (`void`, `bool`, integers, floats), for example `v
 missing trailing parameters added after the existing ones (plain types, pointers or references), which
 do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
 function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
-stay blocked.
+stay blocked. Two renames are the only exception ([#6334](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6334)),
+each to exactly this symbol: `0xa6de20` to `??4FileSortRecord@@QEAAAEAU0@AEBU0@@Z` and `0xa6e040` to
+`?GetFile@FileSortRecord@@QEBAPEBDXZ`. They too are named in the PR description and compared on both hosts.
 If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
 function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
 restores accepted definitions in such a file to main's copy.
