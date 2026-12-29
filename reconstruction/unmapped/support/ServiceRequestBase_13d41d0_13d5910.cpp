@@ -61,6 +61,8 @@ void ServiceRequestBase_13d41d0::WriteLog(FixedText13d4ab0& a_out)
             isBinary = header.text80 == g_binaryType;
         }
 
+        // A log that shows everything has every value in full. Any other log cuts off the values of nine headers.
+        // NOTE: original writes the full line in two places, one for each of these cases
         const auto name = header.text00;
         if (showsAll && !hidesHeaders) {
             AppendPiece(a_out, RequestLogLine().Format(g_headerFormat, name.Text(), header.text80.Text()));

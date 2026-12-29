@@ -14,7 +14,7 @@
 // WRITE_WARNING_LOG, WarningLog12586a0, kLevel: GUESS(low) STANDIN; from unmapped/support/WarningLog12586a0.h, labelled there
 // RequestLogLine, HiddenHeaderLine, HeaderValueStart, BodyText13d5910, AppendPiece, Compare, WriteRequestWarning, Replace, Format, Get: GUESS(low) STANDIN; the pieces of the log text
 // g_invalidIdText, g_replaceWarning, g_threePlayersFormat, g_secondPlayerFormat, g_outputPlayerFormat, g_onePlayerFormat, g_noPlayerFormat, g_headerFormat, g_binaryFormat, g_bodyFormat, g_dots: GUESS(low); by what the texts say
-// g_contentTypeName, g_jsonType, g_binaryType, g_bnetKeyName, g_sessionTokenName, g_firstPartyTokenName, g_clientApiKeyName, g_accessTokenName, g_serverApiKeyName, g_serverPrivateKeyName, g_serverKeyName, g_authorizationName: GUESS(low); by the header names and types they hold
+// g_contentTypeName, g_jsonType, g_binaryType, g_bnetKeyName, g_sessionTokenName, g_firstPartyTokenName, g_clientApiKeyName, g_accessTokenName, g_serverApiKeyName, g_serverPrivateKeyName, g_serverKeyName, g_authorizationName: GUESS(low); by the header names and types they hold; the merged FreeFunction_13d3fc0.h calls g_bnetKeyName g_secondKey_13d3fc0
 // Strstr_128eea0: GUESS(low) STANDIN; as in FreeFunction_13dfd20.h
 // Wcsncmp_128ede0: GUESS(low) STANDIN; by its use
 // Text133e1b0: GUESS(low) STANDIN; as in unmapped/buffers/InlineText130c6e0.cpp
