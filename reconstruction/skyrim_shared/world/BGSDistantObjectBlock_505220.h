@@ -6,9 +6,9 @@
 // BGSDistantObjectBlock::BGSDistantObjectBlock, BGSDistantObjectBlock::pNode, BGSDistantObjectBlock::spNode, BGSDistantObjectBlock::bDoneLoading, BGSDistantObjectBlock::bAttached, BGSDistantObjectBlock::bPrepared, BGSDistantObjectBlock::Detach, BGSTerrainNode, BSStream, apNode, arLoadedStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsSwitchNode, NiObject::AsFadeNode, NiObject::AsMultiBoundNode, NiRTTI, NiNode, BSMultiBoundNode, NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize, BSStream::topObjects, TESForm, BGSMaterialObject, kSnowLODMaterial, kSnowLODMaterialHD, kAshLODMaterial, kAshLODMaterialHD, DefaultObjectID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the numbers of the default objects are those the pinned image asks for
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; AutoMemContext: from bscore/AutoMemContext.h; Function154440: from unmapped/support/FreeFunction_154440.h; labelled there
-// NiNode::DetachChild2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the argument is any scene object there
+// NiNode::DetachChild2, a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the argument is any scene object there
 // g_object3203540: GUESS(low); a smart pointer to a node named and typed as in the merged BGSTerrainManager_516c90.h; the merged unmapped/support/Owner5055f0_5055f0.h has another view
-// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, kSnowLODName18e16a8, kSnowLODNameHD18e16b8, kAshLODName18e16d0, kAshLODNameHD18e16e0, name, material, context, kDistantObjectContext, Slot07 to Slot37, a_child, unk members: GUESS(low)
+// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, kSnowLODName18e16a8, kSnowLODNameHD18e16b8, kAshLODName18e16d0, kAshLODNameHD18e16e0, name, material, context, kDistantObjectContext, Slot07 to Slot37, unk members: GUESS(low)
 #pragma once
 
 #include <cstddef>
