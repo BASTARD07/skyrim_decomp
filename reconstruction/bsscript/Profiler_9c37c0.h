@@ -97,6 +97,7 @@ struct ProfiledForm
 };
 static_assert(sizeof(ProfiledForm) == 0x18, "ProfiledForm size");
 
+// The same function as HashPointer, for a number as the key.
 void HashForm(std::uint32_t* a_hash, std::uint64_t a_key);  // compared callee: 0xce25f0
 
 // The hash table of the logs, by script handle.
@@ -140,7 +141,7 @@ class ProfiledFormMap
 public:
     bool Remove(const std::uint64_t& a_key);  // compared callee: 0x9c6150
 
-    // Keeps a log under a number. Whether it took the place of another log is not passed on.
+    // Keeps a log under a number. guess: the flag is meant to tell whether another log was replaced; it is not used.
     bool SetAt(const std::uint64_t& a_key, BSLog* const& a_log)
     {
         bool replaced;

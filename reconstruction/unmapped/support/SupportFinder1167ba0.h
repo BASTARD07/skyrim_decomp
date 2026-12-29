@@ -38,3 +38,4 @@ public:
     const SupportShape1167ab0* first;          // 58
     const SupportShape1167ab0* second;         // 60
 };
+static_assert(offsetof(SupportFinder1167ba0, first) == 0x58, "SupportFinder1167ba0::first offset");

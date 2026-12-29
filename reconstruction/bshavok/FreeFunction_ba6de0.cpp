@@ -13,7 +13,7 @@ inline void SetScaled(hkVector4& a_out, float a_factor, const hkVector4& a_vecto
     a_out.quad = _mm_mul_ps(_mm_set1_ps(a_factor), a_vector.quad);  // multiplies all lanes at once
 }
 
-// The length of the first three lanes.
+// The length of the first three lanes. Like the library's own helpers, each step passes on a number in all four lanes.
 inline float GetLength(const hkVector4& a_vector)
 {
     hkSimdReal length;
