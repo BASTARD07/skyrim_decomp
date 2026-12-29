@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names; the pinned image listing; the executable's RTTI).
-// Code origin: original, from the pinned image listing; the classes come from the included reconstruction/bsmain/GameSettingCollection_147ca0.h.
+// Code origin: adapted from the merged WriteAllSettings of 0x147ca0 (bsmain/GameSettingCollection_147ca0), and checked against the pinned image listing; the classes come from its header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x147dc0 SettingCollectionMap::ReadAllSettings
 // CI hash: 0x147dc0 ?ReadAllSettings@SettingCollectionMap@@UEAA_NXZ
-// Adapted bodies: GetFirstPos and GetNext are those of the included header; the walk follows GameSettingCollection::WriteAllSettings in reconstruction/bsmain/GameSettingCollection_147ca0.cpp.
+// Adapted bodies: SettingCollectionMap::ReadAllSettings, from GameSettingCollection::WriteAllSettings in bsmain/GameSettingCollection_147ca0.cpp; GetFirstPos and GetNext are those of the included header
 #include "SettingCollectionMap_147dc0.h"
 
 namespace

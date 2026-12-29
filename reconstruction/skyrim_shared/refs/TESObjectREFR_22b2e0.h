@@ -10,6 +10,7 @@
 // ExtraDataList::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::AddInventoryChanges: GUESS(low); the callee at 0x161520, which the merged leaves/ExtraDataListMore_02.h calls Op_161520
 // kInventoryContext, kFormTypeActor, kUnknownWeight, InvalidateWeight, AsActor, a_owner, a_reference, unk200: GUESS(low); as in the merged InventoryChanges_22b760.h where it has them
+// CanKeepItems, a_list: GUESS(low)
 // unk00, unk08, unk1A, unk1B, unk20: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB name for 0xce0980; the pinned image listing and its exception data).
-// Code origin: original reconstruction from the pinned image listing; iterator and array helpers follow FreeFunction_125dbc0.h (CC0-1.0).
+// Code origin: the iterator and array helpers are adapted from the merged FreeFunction_125dbc0.h (CC0-1.0); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function125e0d0, Entry_125e0d0, FixedString_125e0d0, ArrayBase_125e0d0, EntryArray_125e0d0, Owner_125e0d0: GUESS(low) STANDIN
 // ArrayBase_125e0d0::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); BSTArray::RemoveElements at 0xce0980
