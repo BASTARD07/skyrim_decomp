@@ -8,9 +8,8 @@
 
 // The table of 74 file names and titles with their keys, filled at start-up. LocalizedText_1792af0.cpp compares the
 // teardown of the same table and names it without the entries.
-// NOTE: original gives all 74 entries to the constructor at 0x604de0, which is expanded in the first four with the lengths
-// of their file names and titles as constants. The texts are only references here, so these four entries take the lengths
-// from the declared sizes.
+// NOTE: original has the lengths of the file name and the title ready only for the first four entries; for the others the
+// constructor at 0x604de0 counts them. Both constructors fill an entry in the same way.
 LocalizedText_1792af0 g_localizedTexts3211bb0[74] = {
     LocalizedText_1792af0(Known93eb0(kText_1900f50), Known93eb0(kText_1900f40), kText_1900f30, kText_1900f20,
         kText_1900f10, kText_1900f00, kText_1900ef0, kText_1900ee0, kText_1900eb0, kText_1900ea0, kText_1900e90),

@@ -5,10 +5,12 @@
 // CountedText_93eb0, KnownText_93eb0, Known93eb0, MinOf93eb0, ReadKey93eb0: GUESS(low)
 // MakeRoom93eb0, PutText93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); two steps of the Set there, under names of this unit
 // CopyFrom93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CopyFrom there, with the suffix of this unit
+// BSStringT_5f8e60::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); Set there, for the class of unmapped/support/BSStringT_5f8e60.h
+// BSStringT_5f8e60::BSStringT_5f8e60: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low) STANDIN; Set there, for a new string and a text of known length
 // T, Text, Size, FileSize, TitleSize, text, length, size, old, key, a_string, a_text, a_old, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
 // LocalizedText_1792af0, g_localizedTexts3211bb0, unk00, unk28, unk50, unk78, unk88, a_file, a_title, a_key0, a_key3, a_key6: GUESS(low); from unmapped/support/LocalizedText_1792af0.h, labelled there
 // TextTarget_125ac30: GUESS(low) STANDIN; from unmapped/support/TextTarget_125ac30.h, labelled there
-// BSStringT_5f8e60, Set, EMPTY, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
+// BSStringT_5f8e60, EMPTY, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClampLength10d710, FreeBlock10d710: GUESS(low); from bscore/BSStringT_10d710.h, labelled there
 // MemoryManager, Allocate: from bscore/MemoryManager.h, labelled there
 // Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h, labelled there
@@ -934,11 +936,11 @@ inline void PutText93eb0(BSStringT_5f8e60& a_string, const Text& a_text, std::ui
 
 // Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one;
 // a_length limits the number of characters when it is not zero. Returns whether length, the number of characters to copy, is
-// not zero.
+// not zero. ReadKey93eb0 comes here through operator= when it copies the texts of a key.
 // BUG: original does not handle a failed allocation: the old block is not given back, and length wraps around, so that the
 // result is true.
 // BUG: original does not handle an a_length of 0xFFFFFFFF: size wraps around to zero, and length to 0xFFFFFFFF.
-inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)
+inline bool BSStringT_5f8e60::Set(const char* a_text, std::uint32_t a_length)  // separate copy at 0x10d710, matched in BSStringT_10d710
 {
     const CountedText_93eb0 text(a_text ? a_text : EMPTY);
     std::uint32_t           length = text.length;

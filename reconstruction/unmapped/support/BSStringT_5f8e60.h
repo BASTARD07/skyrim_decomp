@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the Fallout 4 sibling source of two bodies that stand in LocalizedText_1792af0_93eb0.h).
 // Code origin: declarations written from the pinned image listing, moved here unchanged from BSUserContent.h, so that a header can use the string without the array classes.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: none in this file; Set and the constructor for a KnownText_93eb0 have theirs in LocalizedText_1792af0_93eb0.h, named there
 // BSStringT_5f8e60, BSStringT_5f8e60::_data, BSStringT_5f8e60::_size, BSStringT_5f8e60::_capacity, BSStringT_5f8e60::EMPTY, BSStringT_5f8e60::c_str: STANDIN GUESS(low); after BSStringT of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
-// BSStringT_5f8e60::Set: GUESS(low); the name merged headers give the callee at 0x10d710
-// BSStringT_5f8e60::BSStringT_5f8e60: GUESS(low) STANDIN; the constructors are of this project, as the comment at the class says; the one for a KnownText_93eb0 is a template of the unit that has that text
+// BSStringT_5f8e60::Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); the name merged headers give the callee at 0x10d710, and the one in the sibling source
+// BSStringT_5f8e60::BSStringT_5f8e60: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low) STANDIN; the one for a KnownText_93eb0 follows the Set of the sibling source; the others are of this project, as the comment at the class says
 // a_text, a_other, a_length, unk0C: GUESS(low)
 // KnownText_93eb0, Size: from LocalizedText_1792af0_93eb0.h, labelled there
 #pragma once
