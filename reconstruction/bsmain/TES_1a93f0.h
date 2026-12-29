@@ -4,7 +4,7 @@
 // TES, JobList: CRASHLOGGER_PDB(59818@2026.10.24)
 // JobList::~JobList, kStartupMemoryContext, kJobListFlags, kJobListSize, g_jobList219e7d8, g_jobList219e7e0, g_idleManagerStorage21a2780: GUESS(low); the job list globals as in the merged bsmain/TES_1a9660.h
 // JobList::JobList, a_name, a_flags, a_requested, a_jobCount, a_extra, a_level, a_unk, a_owner, a_preferWorkers, a_size, unk00: GUESS(low); after the merged bssystem/JobList_e8640.h
-// TESIdleManager: CRASHLOGGER_PDB(59818@2026.10.24); guess: that the callee is its constructor
+// TESIdleManager, g_idleManager3b8390: from the merged skyrim_shared/forms/TESIdleManager_3b8390.h, labelled there
 // TES::InitSDM, BSFaceGenAnimationData, BSFaceGenAnimationData::InitSDM, BSFaceGenModelExtraData, BSFaceGenModelExtraData::InitSDM, BSFaceGenBaseMorphExtraData, BSFaceGenBaseMorphExtraData::InitSDM, BSSplatterExtraData, BSSplatterExtraData::InitSDM: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the sibling function calls the same four in this order
 // BGSAddonNodeSoundHandleExtra, BGSAddonNodeSoundHandleExtra::InitSDM: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); assigned by its place in the order of the calls only
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:652 TES_InitSDM (names and the order of the first calls; the rest of the body has no counterpart there; CC0-1.0)
@@ -18,6 +18,7 @@
 #include <memory>
 
 #include "Setting_86b5d0.h"
+#include "skyrim_shared/forms/TESIdleManager_3b8390.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
@@ -28,6 +29,7 @@ class JobList
 public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
+    // The merged bssystem/JobList_e8640.h takes the second argument for a bool; the value passed here has several bits set, so it is a number.
     JobList(const BSFixedString& a_name, std::uint8_t a_flags, std::uint32_t a_requested, std::uint32_t a_jobCount, std::uint32_t a_extra,
             std::uint32_t a_level, bool a_unk, void* a_owner, bool a_preferWorkers);  // callee at 0xebac00
     ~JobList();                                                                       // callee at 0xebae20
@@ -36,16 +38,8 @@ public:
 };
 static_assert(sizeof(JobList) == 0x8, "JobList size");
 
-// Keeps the idle animations; the member functions and the data are left out, since the object is only made here.
-class TESIdleManager
-{
-public:
-    TESIdleManager();  // callee at 0x3b8390
-};
-
 extern std::unique_ptr<JobList> g_jobList219e7d8;                // data at 0x219e7d8
 extern std::unique_ptr<JobList> g_jobList219e7e0;                // data at 0x219e7e0
-extern TESIdleManager*          g_idleManager3b8390;             // data at 0x21a05f0
 extern std::uint8_t             g_idleManagerStorage21a2780[];   // data at 0x21a2780
 extern const char               g_cellAnimations17f4200[];       // text at 0x17f4200
 extern const char               g_updateAnimatedRefs17f4218[];   // text at 0x17f4218

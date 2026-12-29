@@ -174,12 +174,12 @@ struct GFxSprite_d62d50
 
     bool HasClipEventHandler(const EventId_d62d50& a_event);  // callee at 0xd359f0, declared only
     bool HasEventHandler(const EventId_d62d50& a_event);  // compared: 0xd62d50
-    void FillTabableArray(FillTabableParams_d5f1e0* a_params);  // compared: 0xd5f1e0; the slot is not known here
+    void FillTabableArray(FillTabableParams_d5f1e0* a_params);  // compared: 0xd5f1e0; virtual in the engine, at slot 39 of the interactive objects
 
     std::uint8_t unk008[0xA0];
     Object_d62d50* object0A8;  // 0A8
     std::uint8_t unk0B0[0x78];
-    InteractiveObject_d5f1e0** displayList;  // 128; the objects on show, by depth
+    InteractiveObject_d5f1e0** displayList;  // 128; the objects on show
     std::size_t displayListSize;  // 130
     std::uint8_t unk138[0x30];
     Environment_d62d50 environment;  // 168

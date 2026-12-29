@@ -3,11 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GrenadeProjectile, LaunchData, Projectile_7f9ae0: EXE_RTTI STANDIN; Projectile_7f9ae0 is a view of Projectile, which an included header declares without members
 // LaunchData::origin, LaunchData::contactNormal, LaunchData::projectileBase, LaunchData::shooter, LaunchData::combatController, LaunchData::weaponSource, LaunchData::ammoSource, LaunchData::angleZ, LaunchData::angleX, LaunchData::unk50, LaunchData::desiredTarget, LaunchData::unk60, LaunchData::unk64, LaunchData::parentCell, LaunchData::spell, LaunchData::castingSource, LaunchData::enchantItem, LaunchData::poison, LaunchData::area, LaunchData::power, LaunchData::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LaunchData::alwaysHit, LaunchData::noDamageOutsideCombat, LaunchData::autoAim, LaunchData::chainShatter, LaunchData::useOrigin, LaunchData::deferInitialization, LaunchData::forceConeOfFire, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, SetActorCause, ActorCause, Actor, BGSProjectile, kGrenade, desiredTarget, explosionTimer, flags, Manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Launch, AddProjectile, QueueModelLoads, GetHandle, IsQueued, kUnk400, kQueued, kTypeMask, kActorForm, kMemContext, flagsAndTypes, g_projectileManager21a36d0, g_explosionTimer20a6548, g_zeroPoint331c458: GUESS(low)
+// LaunchData::alwaysHit, LaunchData::noDamageOutsideCombat, LaunchData::autoAim, LaunchData::chainShatter, LaunchData::useOrigin, LaunchData::deferInitialization, LaunchData::forceConeOfFire, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, SetActorCause, ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, Actor, BGSProjectile, kGrenade, desiredTarget, explosionTimer, flags, Manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Launch, AddProjectile, QueueModelLoads, GetHandle, IsQueued, kUnk400, kQueued, kTypeMask, kActorForm, kMemContext, kNoCastingSource, flagsAndTypes, g_projectileManager21a36d0, g_explosionTimer20a6548, g_zeroPoint331c458: GUESS(low)
 // a_base, a_shooter, a_target, a_weapon, a_data, a_size, a_cause, a_subject, a_projectile, a_object, a_rhs, context, projectile, launch, actor, unk members, Slot01 to Slot4F: GUESS(low)
 // TESForm, TESObjectREFR, RefHandle, RefHandleCreator, AutoMemContext, MemoryManager: from the included headers, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_o2.cpp:58 resembles GetHandle (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_o2.cpp:58 resembles GetHandle (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -63,8 +62,12 @@ public:
 
     explicit ActorCause(Actor* a_subject);  // callee at 0x441cb0
 
-    std::uint8_t unk00[0x18];  // 00
+    RefHandle<Actor> actor;         // 00
+    NiPoint3         origin;        // 04
+    std::uint32_t    actorCauseID;  // 10
+    std::int32_t     refCount;      // 14
 };
+static_assert(offsetof(ActorCause, origin) == 0x4, "ActorCause::origin offset");
 static_assert(sizeof(ActorCause) == 0x18, "ActorCause size");
 
 // The base form of a projectile.
@@ -83,10 +86,13 @@ static_assert(offsetof(BGSProjectile, flagsAndTypes) == 0x80, "BGSProjectile::fl
 class LaunchData
 {
 public:
+    // guess: the value after the four casting sources, for a launch without a spell.
+    static constexpr std::uint32_t kNoCastingSource = 4;
+
     LaunchData() :
         contactNormal(g_zeroPoint331c458), projectileBase(nullptr), shooter(nullptr), combatController(nullptr), weaponSource(nullptr),
         ammoSource(nullptr), angleZ(0.0f), angleX(0.0f), unk50(nullptr), desiredTarget(nullptr), unk60(0.0f), unk64(0.0f), parentCell(nullptr),
-        spell(nullptr), castingSource(4), enchantItem(nullptr), poison(nullptr), area(0), power(1.0f), scale(1.0f), alwaysHit(false),
+        spell(nullptr), castingSource(kNoCastingSource), enchantItem(nullptr), poison(nullptr), area(0), power(1.0f), scale(1.0f), alwaysHit(false),
         noDamageOutsideCombat(false), autoAim(true), chainShatter(false), useOrigin(false), deferInitialization(false), forceConeOfFire(false)
     {
     }
