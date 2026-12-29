@@ -170,8 +170,8 @@ void Function587640(std::uint32_t a_event, const ContentArray593320& a_items, st
 class Owner593320
 {
 public:
-    bool Function593320(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response);  // compared: 0x593320
-    bool Function594070(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response);  // compared: 0x594070
+    bool Function593320(std::shared_ptr<BNETRequester::RequestResponse> a_response);     // compared: 0x593320
+    bool Function594070(std::shared_ptr<BNETRequester::RequestResponse> a_response);     // compared: 0x594070
     bool Function5934c0(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x5934c0
     bool Function593820(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x593820
     bool Function593a00(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x593a00
