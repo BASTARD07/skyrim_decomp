@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling names; merged units of this project; the pinned image listing).
-// Code origin: written from the pinned image listing; SendLocationChange follows the merged unit skyrim_shared/world/TESWorldSpace_311270 and the copy constructor of NiPointer follows bsscript/ScriptEventSourceHolder_1da980.h (CC0-1.0).
+// Code origin: adapted in part: ScriptEventSourceHolder::SendLocationChange from the merged skyrim_shared/world/TESWorldSpace_311270.h and the copy constructor of NiPointer from the merged bsscript/ScriptEventSourceHolder_1da980.h (this project; names there under MIT); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESObjectREFR, TESObjectREFR::angle, TESObjectREFR::location, TESObjectREFR::parentCell, TESObjectREFR::extraList, Actor, Actor::currentProcess, TESObjectCELL, TESObjectCELL::cellFlags, TESWorldSpace, BGSLocation, PlayerCharacter, TES, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Actor::SetPosition, TESObjectREFR::GetCurrentLocation, TESActorLocationChangeEvent, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +10,7 @@
 // TESObjectREFR::SetRotationZ: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // MovementInterface677370: STANDIN GUESS(low)
 // Actor::Function677370, Actor::Function6d2f90, Actor::Function6776e0, ActorProcess::Function723ff0, ActorProcess::CheckforNewPackage, TESObjectREFR::Function6abb90, TES::Function1a2200, ExtraDataList::Function169a90, TaskQueueInterface::QueueMoveTo, ScriptEventSourceHolder::SendLocationChange, TESForm::HasFormFlag13, QueryInterface: GUESS(low)
-// ScriptEventSourceHolder::actorLocationChange, oldLocation, newLocation, unk284, unkBE8_1, unkBEC_0, g_tes32303b8, g_player3230778, g_taskQueue3242650, g_movementInterfaceName3350b10: GUESS(low)
+// oldLocation, newLocation, unk284, unkBE8_1, unkBEC_0, g_tes32303b8, g_player3230778, g_taskQueue3242650, g_movementInterfaceName3350b10: GUESS(low)
 // SlotNN: GUESS(low)
 // a_position, a_angleZ, a_angleX, a_cell, a_worldSpace, a_stop, a_actor, a_flag, a_quick, a_name, a_event, a_location, a_oldLocation, a_newLocation, a_player, a_updateCharController, a_heading, a_keepRunOnceDialogue, a_object, a_rhs, the unkNN members: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -25,6 +25,8 @@
 // ActorMagicCaster, ActorMover, BGSDialogueBranch, BipedAnim, CombatController, MagicItem, SpellItem, TESFaction, TESPackage, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the slots up to the one called
 // addedSpellsCapacity, numAddedSpells: GUESS(low); as in the merged bsscript/Actor_6c5220.h
+// BSExtraData, BaseExtraList, data, presence, PresenceBitfield, _extraData, _lock, sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTEventSink, BGSEventProcessedEvent, TESActivateEvent, TESActiveEffectApplyRemoveEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSReadWriteLock, BSSpinLock: from the included headers, labelled there
 // Partial views of its own: bsscript/Actor_6c5220.h lacks nine of the methods called here and is at the size limit for a file; the other merged actor headers lack more.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_o2.cpp:220 resembles Actor::GetSitSleepState (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -35,9 +37,13 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/BSReadWriteLock.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSTArray_ce0a20.h"
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 
+template <class T>
+class BSTEventSink;
 class ActorMagicCaster;
 class ActorMover;
 class BGSDialogueBranch;
@@ -195,12 +201,28 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class BSExtraData;
+
+// The pieces of extra data and which kinds there are.
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+
+// The extra data of a placed object with its lock.
 class ExtraDataList
 {
 public:
     void Function169a90();  // callee at 0x169a90
 
-    std::uint64_t unk00[3];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -325,7 +347,7 @@ public:
     TESObjectCELL* parentCell;   // 60
     void*          loadedData;   // 68
     ExtraDataList  extraList;    // 70
-    std::uint64_t  unk88[2];      // 88
+    std::uint64_t  unk90;         // 90
     std::uint16_t  refScale;      // 98
     std::int8_t    modelState;    // 9A
     bool           preDestroyed;  // 9B
@@ -512,21 +534,32 @@ struct TESActorLocationChangeEvent
     BGSLocation*             newLocation;  // 10
 };
 
+// Those who listen for one kind of event.
 template <class T>
 class BSTEventSource
 {
 public:
     void SendEvent(const T* a_event);  // callee at 0x2fabd0
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> sinks;               // 00
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pendingUnregisters;  // 30
+    BSSpinLock                                        lock;                // 48
+    bool                                              notifying;           // 50
 };
 
-class ScriptEventSourceHolder
+struct BGSEventProcessedEvent;
+struct TESActivateEvent;
+struct TESActiveEffectApplyRemoveEvent;
+
+// The listeners for the game's events. Partial view: only the sources up to the one used here are declared.
+class ScriptEventSourceHolder :
+    public BSTEventSource<BGSEventProcessedEvent>,           // 000
+    public BSTEventSource<TESActivateEvent>,                 // 058
+    public BSTEventSource<TESActiveEffectApplyRemoveEvent>,  // 0B0
+    public BSTEventSource<TESActorLocationChangeEvent>       // 108
 {
 public:
-    std::uint8_t                                unk00[0x108];  // 000
-    BSTEventSource<TESActorLocationChangeEvent> actorLocationChange;  // 108
-
     // Tells the listeners about the new location of an actor.
     static void SendLocationChange(const NiPointer<TESObjectREFR>& a_actor, BGSLocation* a_oldLocation, BGSLocation* a_newLocation);
 };
@@ -538,7 +571,8 @@ inline void ScriptEventSourceHolder::SendLocationChange(const NiPointer<TESObjec
 {
     ScriptEventSourceHolder* const    holder = GetScriptEventSourceHolder();
     const TESActorLocationChangeEvent event{ a_actor, a_oldLocation, a_newLocation };
-    holder->actorLocationChange.SendEvent(&event);
+    BSTEventSource<TESActorLocationChangeEvent>& source = *holder;
+    source.SendEvent(&event);
 }
 
 extern TES*                g_tes32303b8;                       // data at 0x32303b8

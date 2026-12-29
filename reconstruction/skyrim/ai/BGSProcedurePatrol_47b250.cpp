@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_f_f2_mnipoint3ops.cpp:241
 // 0x47b250 BGSProcedurePatrol::TravelingToNextRefLow
-// Adapted bodies: BGSProcedurePatrol::TravelingToNextRefLow
+// Adapted bodies: BGSProcedurePatrol::TravelingToNextRefLow, from src/f4staging/f4blk_1406e0000_f_f2_mnipoint3ops.cpp of the Fallout 4 sibling (CC0-1.0)
 #include "BGSProcedurePatrol_47b250.h"
 
 #include <cfloat>

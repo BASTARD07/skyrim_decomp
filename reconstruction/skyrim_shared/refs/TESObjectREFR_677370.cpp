@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling names; merged units of this project; the pinned image listing).
-// Code origin: written from the pinned image listing; SendLocationChange follows the merged unit skyrim_shared/world/TESWorldSpace_311270 and the copy constructor of NiPointer follows bsscript/ScriptEventSourceHolder_1da980.h (CC0-1.0).
+// Code origin: adapted in part: ScriptEventSourceHolder::SendLocationChange from the merged skyrim_shared/world/TESWorldSpace_311270.h and the copy constructor of NiPointer from the merged bsscript/ScriptEventSourceHolder_1da980.h (this project; names there under MIT); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x677370 Actor::Function677370
-// Adapted bodies: none
+// Adapted bodies: ScriptEventSourceHolder::SendLocationChange, NiPointer::NiPointer (in the header; from the merged headers named above)
 #include "TESObjectREFR_677370.h"
 
 // Ends what holds the actor in place, sets its position and angles, moves it to the new cell or world space, tells of a
