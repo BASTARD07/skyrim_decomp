@@ -16,7 +16,7 @@
 #include "../../bscore/ThreadScrapBlock_3280e0.h"
 #include "../../skyrim/magic/ActiveEffect_5bcc20.h"
 
-// The C runtime's; the headers a unit may include do not have <ctype.h>.
+// The C runtime's, declared as in its own <ctype.h>, which is not among the headers a unit may include. Both are imported from its library.
 extern "C" __declspec(dllimport) int __cdecl isupper(int a_character);  // import at 0x17c9208
 extern "C" __declspec(dllimport) int __cdecl toupper(int a_character);  // import at 0x17c9200
 
@@ -28,11 +28,12 @@ constexpr char kTagEnd = '>';
 constexpr char kModifierSign = '.';
 constexpr char kValueSign = '=';
 
-// Finds a character of a text in front of a place, null when there is none. One that stands behind the place belongs to the text that
-// follows and does not count.
+// Finds a character of a text in front of a place, null when there is none. A sign that stands behind the end of a tag belongs to the text
+// that follows, so it does not count.
 inline char* FindBefore5bdd80(char* a_text, char a_character, const char* a_end)
 {
     char* place = strchr(a_text, a_character);
+    // NOTE: original: never true, since ReplaceTagsWithText ends the text at a_end before it searches.
     if (place && place > a_end) {
         place = nullptr;
     }
@@ -58,9 +59,6 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
             const char* text = nullptr;
             if (end) {
                 *end = 0;
-                // A dot or an equals sign counts only inside this tag; behind it, it is part of the text or of the next tag.
-                // BUG: original quirk (R36): the text is cut at the end of the tag before the two searches and not after them, so neither can run
-                // past the end any more.
                 char* modifier = FindBefore5bdd80(start, kModifierSign, end);
                 char* value = FindBefore5bdd80(start, kValueSign, end);
                 if (modifier) {
