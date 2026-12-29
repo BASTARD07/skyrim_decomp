@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6b0f82ce7faa59cbc949a937036e0ee1b2ca6383bd25f69fe703867b0924044a",
+        "object_sha256": "be8e03f282446998945b12ca7bf7768bbb95c0e0ff9b3e7aa77988423280da2b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "133d7b5b774adf7c4156c3e6c0df522d1162c1f5",
+    "base_sha": "cc7acdb7f85f1ebc29dd3fb75dcc5f56b896b8dc",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "495c5133b7a94af2c9d2d4092d92f253b0ee0c45",
+    "head_sha": "1f92359a0979c6f0f93ef2dc98316511b07302f0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52462403669,
+    "run_id": 52472076174,
     "rva": "0x809ba0",
     "schema": 2,
-    "source_sha256": "8c84ed64651ac390b0c08064ee756e76c567a3fafc80a0df4edbb895a2b02bb4",
+    "source_sha256": "89bab0db8750f3704ed6c4820578c60cb59131ae11c7df024e48f246c271db06",
     "status": "pass",
     "symbols": [
       "?Create@?$BSTDerivedCreator@VCombatProjectileAimController@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "a8850775310a92388b4ae7add92d91bed5a292ff72c4b9b8790cbc2b3b00fcaa",
           "code_sections": 1,
-          "object_sha256": "6b0f82ce7faa59cbc949a937036e0ee1b2ca6383bd25f69fe703867b0924044a"
+          "object_sha256": "be8e03f282446998945b12ca7bf7768bbb95c0e0ff9b3e7aa77988423280da2b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatAimController_809780.cpp",
-          "source_revision": "8c84ed64651ac390b0c08064ee756e76c567a3fafc80a0df4edbb895a2b02bb4"
+          "source_revision": "89bab0db8750f3704ed6c4820578c60cb59131ae11c7df024e48f246c271db06"
         },
         "symbol_map_sha256": "01420c60e852e38c7470bfb447021f52a4ee5cd6e28e6d2c37835dfae2817667",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatAimController_809780.cpp",
-    "digest": "8c84ed64651ac390b0c08064ee756e76c567a3fafc80a0df4edbb895a2b02bb4",
+    "digest": "89bab0db8750f3704ed6c4820578c60cb59131ae11c7df024e48f246c271db06",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
