@@ -18,8 +18,8 @@ public:
 
     BSStringT_5f8e60() : _data(nullptr), _size(0), _capacity(0) {}
     BSStringT_5f8e60(const char* a_text) : _data(nullptr), _size(0), _capacity(0) { Set(a_text); }
-    BSStringT_5f8e60(const BSStringT_5f8e60& a_other);  // declared only, so that a copy is not a plain pointer copy
-    ~BSStringT_5f8e60();                                // callee at 0x10d6a0
+    BSStringT_5f8e60(const BSStringT_5f8e60& a_other) : _data(nullptr), _size(0), _capacity(0) { Set(a_other.c_str()); }
+    ~BSStringT_5f8e60();  // callee at 0x10d6a0
 
     BSStringT_5f8e60& operator=(const BSStringT_5f8e60& a_other)
     {

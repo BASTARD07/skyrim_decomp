@@ -24,6 +24,9 @@
 // DoorTeleportData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, OBJ_REFR::unk08, g_door31df298: GUESS(low); virtual slots whose names are unknown here, members without a known use, and a door object that the door walk leaves out
 // BSTArray, push_back, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the callee at 0x2d3d80 is declared; declared again because no merged header declares that callee
+// TESObjectREFR::GetVisibleDistant, TESObjectREFR::InitFromLeveledItemBase: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/refs/TESObjectREFR_180a90.h
+// TESObjectREFR::ResetInventory, a_leveledOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/GameFunctions_364b00.h
+// TESObjectREFR::Function2e3c90, TESObjectREFR::Function2f3830, TESObjectREFR::Function2ee6d0, TESObjectREFR::Slot71 to TESObjectREFR::Slot89: GUESS(low); the first two as in the merged skyrim_shared/actors/Actor_676210.h
 // TESObjectREFR::Function17fcd0, TESObjectREFR::GetNiNode, a_arg1, a_arg2: GUESS(low); two callees, at 0x17fcd0 and 0x2ebce0
 // LoadedReferenceCollector, LinkedDoorCollector, RemovableReferenceFilter, RemovableReferenceCollector, list, removed, accepted, result, filter, pending, a_ref, a_accepted: GUESS(low) STANDIN; the visitors have no names in any source
 // BSSimpleList, m_item, m_pkNext, AddHead, a_item: STANDIN SIBLING(fo4-private@1b765c70, author-permission); declared again because the merged bscore/BSSimpleList_2409f0.h, whose AddHead this one follows without the node factory, allocates through C functions, and the exception data of 0x2ceac0 and 0x2cf380 shows that the allocation may throw
@@ -204,10 +207,23 @@ public:
     virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C();
     virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F();
     virtual NiAVObject* Get3D2() const;  // 70
+    virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74();
+    virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78();
+    virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();
+    virtual void Slot7D(); virtual void Slot7E(); virtual void Slot7F(); virtual void Slot80();
+    virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84();
+    virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88();
+    virtual void Slot89();
+    virtual void ResetInventory(bool a_leveledOnly);  // 8A
 
     bool              IsPersistent() const;                             // callee at 0x2e4ac0
     DoorTeleportData* GetTeleportData();                                // callee at 0x301090
     NiAVObject*       GetNiNode();                                      // callee at 0x2ebce0
+    bool              GetVisibleDistant() const;                        // callee at 0x2e49c0
+    void              InitFromLeveledItemBase();                        // callee at 0x301750
+    bool              Function2e3c90() const;                           // callee at 0x2e3c90; guess: whether an actor starts out dead
+    bool              Function2f3830() const;                           // callee at 0x2f3830; guess: whether it comes back after a reset
+    void              Function2ee6d0();                                 // callee at 0x2ee6d0
     void              Function17fcd0(std::uint32_t a_arg1, bool a_arg2);  // callee at 0x17fcd0
 
     std::uint8_t unk30[0x10];  // 30

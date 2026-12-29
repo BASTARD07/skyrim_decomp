@@ -10,6 +10,8 @@
 // NiExtraData, NiTextKeyExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the members are left out
 // BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiAVObject, NiCloningProcess and NiPointer: from the included shared headers, labelled there
+// SequenceOwner_220120, SequenceOwner_220120::Functionf55750, SequenceOwner_220120::Function220120, a_sequence, a_copy, a_size: GUESS(low); placeholder names
+// MemoryManager: from bscore/MemoryManager.h, labelled there
 // Functionf59170, a_group, a_source, cloning, a_dest, a_name, a_slots, a_growBy, animGroup, unk34, unk5C, unk7C: GUESS(low)
 // NiControllerSequence::Activate, NiControllerSequence::kInactive, a_easeInTime, a_partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_priority, a_startOver, a_weight: GUESS(low); the parameters of NiControllerSequence::Activate, other names in the community header
@@ -21,6 +23,7 @@
 #include "../nimain/NiAVObject_193770.h"
 #include "../nimain/NiCloningProcess_21ff50.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/refs/BSPointerHandle_2e7400.h"
 
 class NiControllerManager;
@@ -98,6 +101,9 @@ static_assert(sizeof(NiControllerSequence) == 0xB8, "NiControllerSequence size")
 class BSAnimGroupSequence : public NiControllerSequence
 {
 public:
+    // The engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     BSAnimGroupSequence(NiRefObject* a_group, NiControllerSequence* a_source);  // compared: 0x21ff50
     ~BSAnimGroupSequence() override;  // 00
     bool Deactivate(float a_easeOutTime, bool a_transition) override;  // 25
@@ -105,3 +111,12 @@ public:
     NiPointer<NiRefObject> animGroup;  // B8
 };
 static_assert(sizeof(BSAnimGroupSequence) == 0xC0, "BSAnimGroupSequence size");
+
+// Something that keeps sequences by name; no caller was found, so its class and members are unknown.
+class SequenceOwner_220120
+{
+public:
+    void Functionf55750(const BSFixedString& a_name, NiPointer<NiControllerSequence>& a_sequence);  // callee at 0xf55750, declared only; guess: looks a sequence up
+
+    void Function220120(const BSFixedString& a_name, NiPointer<NiControllerSequence>& a_copy);  // compared: 0x220120
+};
