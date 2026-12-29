@@ -4,7 +4,8 @@
 // GMemoryHeap, CreateArena, DestroyArena, ArenaIsEmpty, CreateHeap, SetLimitHandler, SetLimit, AddRef, Release, Alloc, Realloc, Free, a_size, a_align, a_ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots up to the last one the units call, most signatures left out. The merged bsscaleform/GMemoryHeap.h declares slot 0A without its parameters, so its view cannot be used for the units that allocate
 // GMemoryHeap::Slot09: GUESS(low); the one-argument Alloc of the community header, renamed so that the two do not overload
 // g_globalHeap3275ae0: GUESS(low); the name most merged units give the heap that GMemoryHeap.h calls g_globalHeap
-// GMemoryHeap::Slot0D, AllocAutoHeap, GAllocInfo, statId, a_owner, a_info: GUESS(low); as in thirdparty/scaleform/GFxEditTextCharacter_d93fc0.h
+// GMemoryHeap::AllocAutoHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GMemoryHeap::Slot0D, GAllocInfo, statId, a_owner, a_info: GUESS(low); as in thirdparty/scaleform/GFxEditTextCharacter_d93fc0.h
 #pragma once
 
 #include <cstddef>

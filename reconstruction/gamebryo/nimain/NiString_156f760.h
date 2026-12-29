@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; merged units of this project; names and layouts of the included shared headers, labelled there).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CommonLibSSE-NG names through the included shared headers; merged units of this project; names and layouts of the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // _strnicmp_eacda0, ParseBool, kWordLength, a_left, a_right, a_count, a_value, character, isBlank, value: GUESS(low)

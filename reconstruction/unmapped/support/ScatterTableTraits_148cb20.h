@@ -1,7 +1,7 @@
 // Source exposure: mixed (compared functions from the pinned image; CrashLogger PDB names; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in BSTScatterTable.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScatterTableTraits_148cb20, Key_148cb20, text, SimpleValue::type, SimpleValue::unk02, SimpleValue::value, SimpleValue::elements: GUESS(low); stand-ins, the original key type is not known
+// ScatterTableTraits_148cb20, Key_148cb20, text, SimpleValue::type, SimpleValue::unk02, SimpleValue::value, SimpleValue::elements, SimpleValue::ElementValue, objectHandles, texts, elementValues, handle, number, real, flag: GUESS(low); stand-ins, the original key type is not known
 // BSScript::BoundScript::SimpleValue: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names functions of the class, not the two copy functions here
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 // SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, a_count: GUESS(low)
@@ -48,6 +48,15 @@ namespace BSScript
                 kLastArray = 15
             };
 
+            // One element of an array of plain values; the type of the array tells which member is in use.
+            union ElementValue
+            {
+                std::uint64_t handle;
+                std::int32_t  number;
+                float         real;
+                bool          flag;
+            };
+
             SimpleValue(const SimpleValue& a_other);             // compared: 0x1497140, in SimpleValue_1497140.cpp
             SimpleValue& operator=(const SimpleValue& a_other);  // callee at 0x1497290, declared only
 
@@ -66,14 +75,19 @@ namespace BSScript
             }
 
             // The value as a pooled string.
-            BSFixedString&       GetText() { return reinterpret_cast<BSFixedString&>(value); }
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
 
             // guess: two halves of one 32-bit word; the copy function reads the type as part of a word
             std::uint32_t type : 16;   // 00
             std::uint32_t unk02 : 16;  // 02
             std::uint64_t value;  // 08; a number, a handle or a pooled string; an element count for the types 0B to 0F
-            void* elements;       // 10; the elements of the types 0B to 0F
+            union
+            {
+                void*          elements;       // no elements, or their untyped start
+                std::uint64_t* objectHandles;  // type 0B: the handles of the objects
+                BSFixedString* texts;          // type 0C
+                ElementValue*  elementValues;  // types 0D to 0F
+            };  // 10
         };
         static_assert(sizeof(SimpleValue) == 0x18, "SimpleValue size");
     }

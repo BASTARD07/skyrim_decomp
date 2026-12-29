@@ -7,11 +7,12 @@
 // Adapted bodies: none
 #include "hkgpMeshView_1148170.h"
 
-// Moves a point along a direction, step by step, until it lies a_offset away from the surface. Returns its last distance.
+// Moves a point along a direction in a_steps steps, each one towards a distance of a_offset from the surface. Returns its last distance.
+// The merged unit of 0x1143300 calls the second argument of GetClosestPoint a point; here it is used as a direction, and the result as a squared distance.
 float hkgpMeshView::MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const
 {
     hkVector4 normal;
-    // RULE-EXCEPTION: a plain copy of the vector, the bytes copy the zero vector as raw memory and not through the assignment of the type
+    // RULE-EXCEPTION: law 2 (what a programmer would type is an assignment), the bytes copy the zero vector as raw memory, not as one aligned vector
     std::memcpy(&normal, &g_zeroVector19ba670, sizeof(normal));
     bool        isInside = false;
     const float maxStep = a_offset * 0.5f;

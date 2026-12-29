@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterController, surfaceMaterial, up, flags, hkpRootCdPoint_3ffbe0, rootCollidableB, shapeKeyB, hkVector4: from the included header, labelled there
 // BhkShape, materialID, referencedObject: from the included header, labelled there
-// hkpCollidable, shape, shapeKey, motion, parent, ownerOffset, type, collisionFilterInfo, hkpShape, userData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in the merged header bshavok/hkpCdBody_b3fce0.h, which has another hkVector4 than the header of the controller
+// hkpCollidable, shape, shapeKey, motion, parent, ownerOffset, type, hkpShape, userData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, as in the merged header bshavok/hkpCdBody_b3fce0.h, which has another hkVector4 than the header of the controller
 // hkpRigidBody, linearVelocity: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the velocity is a member of the motion
-// GetRoot, GetRigidBody, HasMaterial10542b0, GetShape1051b10, kRigidBodyType, kShapeWithChildren, kNoShapeKey, kLayerMask, kSkippedLayer, kMaterialFlag, g_zeroVector19ba670, a_point, a_body, a_material, a_collidable: GUESS(low)
+// collisionFilterInfo, GetRoot, GetRigidBody, HasMaterial10542b0, GetShape1051b10, kRigidBodyType, kShapeWithChildren, kNoShapeKey, kLayerMask, kSkippedLayer, kMaterialFlag, g_zeroVector19ba670, a_point, a_body, a_material, a_collidable: GUESS(low)
 #pragma once
 
 #include "bshavok/bhkCharProxyController_1097260.h"

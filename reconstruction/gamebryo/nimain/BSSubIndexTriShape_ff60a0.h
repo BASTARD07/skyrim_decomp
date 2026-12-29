@@ -118,7 +118,7 @@ public:
     // Gives a copy its members.
     void CopyMembers(BSSubIndexTriShape* a_dest, NiCloningProcess& a_cloning);  // compared: 0xff5f20
 
-    // Joins hidden segments with the ones before them and counts the segments that draw.
+    // Joins neighbouring segments that are drawn and counts the draws that are left.
     void RecomputeSegmentData();  // compared: 0xff6850
 
     SegmentEntry& Segment(std::uint32_t a_index) { return segmentData[a_index]; }

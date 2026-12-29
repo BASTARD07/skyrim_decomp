@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "BSSegmentedTriShape_f1e1e0.h"
 
-// Works out what each segment draws. A hidden segment hands its triangles to the segment before it.
+// Works out what each segment draws. A segment that is shown or empty takes over the next one when that one is drawn, so that both draw at once.
 void BSSegmentedTriShape::RecomputeSegmentData()
 {
     if (!segmentsChanged) {
