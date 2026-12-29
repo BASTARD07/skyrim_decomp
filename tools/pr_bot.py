@@ -6728,8 +6728,8 @@ class Bot:
     def affected_accepted(self, units, files, functions):
         """Return unnamed stale companions by unit and all stale RVAs, including those the PR names.
 
-        A matched function's record binds the digest of its unit's include closure, so any change to
-        that closure leaves the record stale, whether or not the PR lists the function. The unit is
+        A matched function's record binds the paths and digest of its unit's include closure, so a
+        change to either makes it stale, whether or not the PR lists the function. The unit is
         known from the record, which also covers a changed header shared by several units.
         """
         from check_source_digest import fresh_closure as include_closure
@@ -6745,8 +6745,12 @@ class Bot:
             unit = source['compiled']
             key = (unit, source.get('digest_method'))
             if key not in current:
-                current[key] = tu_digest(tree, include_closure(tree, unit), key[1]) if (tree / unit).is_file() else None
-            if current[key] is not None and current[key] != source.get('digest'):
+                if not (tree / unit).is_file():
+                    continue
+                closure = include_closure(tree, unit)
+                current[key] = tu_digest(tree, closure, key[1]), closure
+            # The v2 digest survives a header move, but the recorded list of files opened does not.
+            if current[key] != (source.get('digest'), sorted(source.get('translation_unit') or ())):
                 stale.add(fn['rva'])
                 if fn['rva'] not in named:
                     out.setdefault(unit, []).append(fn['rva'])
