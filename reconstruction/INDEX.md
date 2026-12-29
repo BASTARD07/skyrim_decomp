@@ -103924,6 +103924,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/OperationTable_1425170` | `Function1425170` (GUESS) | `sse-steam-1-7-104` / `0x1425170` / 67 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1425170.json` | matched | full | - |
 | `unmapped/support/FreeFunction_14251c0` | `Function14251c0` (GUESS) | `sse-steam-1-7-104` / `0x14251c0` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14251c0.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy1425230` | `CheckedCopy1425230::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1425230` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1425230.json` | matched | family | open |
+| `unmapped/support/MovedCallback14252e0` | `Function14252e0` (GUESS) | `sse-steam-1-7-104` / `0x14252e0` / 296 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x14252e0.json` | matched | full | - |
 | `unmapped/support/RequestJob_1425410` | `Function1425410` (GUESS) | `sse-steam-1-7-104` / `0x1425410` / 351 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1425410.json` | matched | full | - |
 | `unmapped/support/Obj1425570` | `Function1425570` (GUESS) | `sse-steam-1-7-104` / `0x1425570` / 129 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1425570.json` | matched | full | - |
 | `unmapped/support/Job1425600` | `Function1425600` (GUESS) | `sse-steam-1-7-104` / `0x1425600` / 164 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1425600.json` | matched | full | - |
