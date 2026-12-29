@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; sibling source f3_decomp and f4_decomp, cited for resemblances only; a source file of CommonLibSSE-NG, cited for a resemblance only).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; community declarations; sibling source f3_decomp and f4_decomp, cited for resemblances only; a source file of CommonLibSSE-NG, cited for a resemblance only).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x8feb00 ThirdPersonState::HandleLookInput
 // CI hash: 0x8feb00 ?HandleLookInput@ThirdPersonState@@UEAAXAEBUNiPoint2@@@Z

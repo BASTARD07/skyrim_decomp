@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling source f4_decomp, cited for a resemblance only; a source file of CommonLibSSE-NG, cited for resemblances only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0x1195520 freeSegmentTiny
 // CI hash: 0x1195520 ?freeSegmentTiny@@YAXPEAUFunction1195520Engine@@PEAUFunction1195520Seg@@@Z
