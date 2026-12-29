@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public siblings momusdigital/f4_decomp and momusdigital/f3_decomp and momusdigital/fnv_decomp and the sibling fo4-private, by way of the solved headers named below, one momusdigital/f4_decomp file read directly; community declarations; CrashLogger PDB names; run-time type information; symbol file tesv-2013-map, for four names).
+// Source exposure: mixed (the pinned image listing; the public siblings momusdigital/f4_decomp and momusdigital/f3_decomp and momusdigital/fnv_decomp and the sibling fo4-private, by way of the solved headers named below, one momusdigital/f4_decomp file read directly; community declarations; CrashLogger PDB names; run-time type information; symbol file tesv-2013-map, for two names).
 // Code origin: reconstructed from the pinned image listing except for the adapted bodies listed below. Names are labelled in the unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
