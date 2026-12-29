@@ -127,7 +127,7 @@ class Actor : public TESObjectREFR, public ActorState
 public:
     ActorMover* GetActorMover();   // callee at 0x6a5540
     bool        Function673d40();  // compared: 0x673d40
-    bool        Function6a6920();  // callee at 0x6a6920; the state that the mover asks for
+    bool        Function6a6920();  // callee at 0x6a6920; the state that the mover asks for. The merged unit of 0x6a6920 returns nothing; the callers here use a result
     float       Function6af0d0() const;  // callee at 0x6af0d0; the current movement speed
 
     std::uint64_t          unk0D0[15];          // 0D0

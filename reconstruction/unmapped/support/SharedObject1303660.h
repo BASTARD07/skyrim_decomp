@@ -1,6 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; the constructor of the object is the one the merged FreeFunction_1303a90.cpp (0x1303a90) has out of line, and the function itself is the compiler's standard header template.
+// Source exposure: mixed (the pinned image listing; sibling code through the merged std/HookAllocator_12bba10.h).
+// Code origin: written from the pinned image listing, except HookAllocator1303660::allocate (see Adapted bodies); the constructor of the object is the one the merged FreeFunction_1303a90.cpp (0x1303a90) has out of line, and the function itself is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_6_o2.cpp:861 HookAllocator1303660::allocate, by way of the merged std/HookAllocator_12bba10.h (CC0-1.0)
+// Adapted bodies: HookAllocator1303660::allocate, see the sibling line above; the constructor of SharedObject1303660, from the merged FreeFunction_1303a90.cpp
 // SharedObject1303660 and its members, Lock1303660, FixedText1303660 and its members, HookAllocator1303660, kInitialState, g_timeout20d5e40, Milliseconds1303660, count, kNanosecondsPerMillisecond, now, span: GUESS(low) STANDIN; the original owner is unknown
 // After, a_span, allocate, deallocate, value_type, a_count, a_memory, a_other: GUESS(low); value_type, allocate and deallocate are what the standard library asks of an allocator
 // SteadyNanoseconds: from TransferTimes_140bef0.h, labelled there

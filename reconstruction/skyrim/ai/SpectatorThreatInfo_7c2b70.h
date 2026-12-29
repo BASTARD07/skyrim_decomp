@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_b_o2.cpp:413
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_8_o2.cpp:735
 // SpectatorThreatInfo, THREAT_LEVEL, hSource, hTarget, eThreatLevel, iLastPerceivedTime, fRadius, LastKnownPosSource, LastKnownPosTarget, bHasSource, bHasTarget, spDebugGeometry, BSTArray::ConstructDefaultItems, aiStartIndex, aiCount, next: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorHandle, NiAVObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an alias of a class template there
+// NiAVObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorHandle::handle, i, unk0C, unk04: GUESS(low)
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there; NiPoint3, g_zeroPoint331c458: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 #pragma once
@@ -46,6 +47,7 @@ public:
         bHasSource(false),
         bHasTarget(false)
     {
+        // The exception data of the compared function shows that something follows the members' own setup here.
         spDebugGeometry = nullptr;
     }
 

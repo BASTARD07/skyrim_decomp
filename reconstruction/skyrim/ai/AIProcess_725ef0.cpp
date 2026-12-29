@@ -41,7 +41,7 @@ void AIProcess::Function725ef0(Actor* a_actor, float a_delta)
         }
         if (middleHigh->moves) {
             middleHigh->resetTimer -= a_delta;
-            if (middleHigh->IsResetTimerDone()) {
+            if (middleHigh->resetTimer <= 0.0f) {
                 Reset703bf0();
             }
         }

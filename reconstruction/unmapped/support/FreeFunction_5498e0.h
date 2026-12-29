@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name; community headers and sibling sources in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationClipDataSingleton, BGSGamebryoSequenceGeneratorHolderSingleton, IGamebryoSequenceGeneratorHolderSingleton, BSSpeedSamplerDBManager, BSISpeedSamplerDB: EXE_RTTI; partial views; the merged BGSGamebryoSequenceGeneratorHolderSingleton_54c7e0.h has the second class under a name with its address

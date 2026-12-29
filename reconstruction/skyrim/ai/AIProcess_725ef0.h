@@ -6,7 +6,7 @@
 // IMovementState::DoGetRotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::StopCurrentIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectArray734e10: from bscore/Pair734e10.h, labelled there; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// AIProcess::Function725ef0, AIProcess::Reset703bf0, Actor::Function6a6920, Actor::Function6af0d0, StateLists725ef0, StateLists725ef0::objects, StateLists725ef0::pending, StateLists725ef0::pendingCount, SharedObject725ef0, SharedObject725ef0::refCount, MiddleHighProcessData::IsResetTimerDone, clearTimer, resetTimer, held, lists, cleared, moves, kIdleEvent1922920, idleEvent, kFastMovement, kSlowTurn, fast, turns, a_delta, a_arg2, a_rhs, ptr, unk members: GUESS(low)
+// AIProcess::Function725ef0, AIProcess::Reset703bf0, Actor::Function6a6920, Actor::Function6af0d0, StateLists725ef0, StateLists725ef0::objects, StateLists725ef0::pending, StateLists725ef0::pendingCount, SharedObject725ef0, SharedObject725ef0::refCount, clearTimer, resetTimer, held, lists, cleared, moves, kIdleEvent1922920, idleEvent, kFastMovement, kSlowTurn, fast, turns, a_delta, a_arg2, a_rhs, ptr, unk members: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -48,7 +48,7 @@ public:
     T* ptr;  // 00
 };
 
-// Partial view of what the data points at; the merged unmapped/support/Owner703bf0_703bf0.h knows only its first list.
+// Partial view of what the data points at, where the community header has an array instead; the merged unmapped/support/Owner703bf0_703bf0.h knows only its first list.
 struct StateLists725ef0
 {
     std::uint64_t     unk00[13];     // 00
@@ -62,9 +62,6 @@ static_assert(offsetof(StateLists725ef0, pendingCount) == 0x98, "StateLists725ef
 // Partial view.
 struct MiddleHighProcessData
 {
-    // Whether the reset timer has run down.
-    bool IsResetTimerDone() const { return resetTimer <= 0.0f; }
-
     std::uint64_t                       unk000[55];  // 000
     StateLists725ef0*                   lists;       // 1B8
     std::uint64_t                       unk1C0[2];   // 1C0

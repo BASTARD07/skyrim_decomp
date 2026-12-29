@@ -1,4 +1,4 @@
-// Source exposure: mixed (the Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (the Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing; the sources the included headers name; run-time type information in included headers).
 // Code origin: written from the pinned image listing with the cited sibling body at hand; the first steps agree, the detaching and the four materials are not in it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407a0000_7_f4_mbstarray.cpp:124
@@ -6,8 +6,9 @@
 // BGSDistantObjectBlock::BGSDistantObjectBlock, BGSDistantObjectBlock::pNode, BGSDistantObjectBlock::spNode, BGSDistantObjectBlock::bDoneLoading, BGSDistantObjectBlock::bAttached, BGSDistantObjectBlock::bPrepared, BGSDistantObjectBlock::Detach, BGSTerrainNode, BSStream, apNode, arLoadedStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsSwitchNode, NiObject::AsFadeNode, NiObject::AsMultiBoundNode, NiRTTI, NiNode, BSMultiBoundNode, NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize, BSStream::topObjects, TESForm, BGSMaterialObject, kSnowLODMaterial, kSnowLODMaterialHD, kAshLODMaterial, kAshLODMaterialHD, DefaultObjectID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the numbers of the default objects are those the pinned image asks for
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; AutoMemContext: from bscore/AutoMemContext.h; Function154440: from unmapped/support/FreeFunction_154440.h; labelled there
-// Manager3203540, Manager3203540::ReleaseHandle, g_manager3203540: GUESS(low); as in the merged unmapped/support/Owner5055f0_5055f0.h
-// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, kSnowLODName18e16a8, kSnowLODNameHD18e16b8, kAshLODName18e16d0, kAshLODNameHD18e16e0, name, material, context, kDistantObjectContext, Slot00 to Slot37, a_object, unk members: GUESS(low)
+// NiNode::DetachChild2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the argument is any scene object there
+// g_object3203540: GUESS(low); a smart pointer to a node named and typed as in the merged BGSTerrainManager_516c90.h; the merged unmapped/support/Owner5055f0_5055f0.h has another view
+// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, kSnowLODName18e16a8, kSnowLODNameHD18e16b8, kAshLODName18e16d0, kAshLODNameHD18e16e0, name, material, context, kDistantObjectContext, Slot07 to Slot37, a_child, unk members: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,42 +45,7 @@ public:
 
 class NiNode : public NiObject
 {
-};
-
-template <class T>
-class NiTLargeArray
-{
 public:
-    virtual ~NiTLargeArray();
-
-    T*            _data;        // 08
-    std::uint32_t _capacity;    // 10
-    std::uint32_t _freeIdx;     // 14
-    std::uint32_t _size;        // 18
-    std::uint32_t _growthSize;  // 1C
-};
-static_assert(sizeof(NiTLargeArray<void*>) == 0x20, "NiTLargeArray size");
-
-// A loaded object file.
-class BSStream
-{
-public:
-    std::uint64_t                      unk000[0x4B];  // 000
-    NiTLargeArray<NiPointer<NiObject>> topObjects;    // 258
-};
-static_assert(offsetof(BSStream, topObjects) == 0x258, "BSStream object list offset");
-
-// guess: the scene node that shows the distant objects.
-class Manager3203540
-{
-public:
-    virtual void Slot00();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
     virtual void Slot07();  // 07
     virtual void Slot08();  // 08
     virtual void Slot09();  // 09
@@ -129,10 +95,34 @@ public:
     virtual void Slot35();  // 35
     virtual void Slot36();  // 36
     virtual void Slot37();  // 37
-    virtual void ReleaseHandle(void* a_handle);  // 38
+    virtual void DetachChild2(NiNode* a_child);  // 38
 };
 
-extern Manager3203540* g_manager3203540;
+template <class T>
+class NiTLargeArray
+{
+public:
+    virtual ~NiTLargeArray();
+
+    T*            _data;        // 08
+    std::uint32_t _capacity;    // 10
+    std::uint32_t _freeIdx;     // 14
+    std::uint32_t _size;        // 18
+    std::uint32_t _growthSize;  // 1C
+};
+static_assert(sizeof(NiTLargeArray<void*>) == 0x20, "NiTLargeArray size");
+
+// A loaded object file.
+class BSStream
+{
+public:
+    std::uint64_t                      unk000[0x4B];  // 000
+    NiTLargeArray<NiPointer<NiObject>> topObjects;    // 258
+};
+static_assert(offsetof(BSStream, topObjects) == 0x258, "BSStream object list offset");
+
+// The scene node that shows the distant objects.
+extern NiPointer<NiNode> g_object3203540;
 
 // The default objects this function asks for.
 enum DefaultObjectID
@@ -167,8 +157,8 @@ public:
     {
         if (spNode) {
             AutoMemContext context(kDistantObjectContext);
-            if (g_manager3203540) {
-                g_manager3203540->ReleaseHandle(spNode.get());
+            if (g_object3203540) {
+                g_object3203540->DetachChild2(spNode.get());
             }
         }
         bAttached = false;
