@@ -11,82 +11,9 @@
 // VisitResult, key, value, next, current, end, buckets, freeCount, kSuccess, pointer: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
-#include <cstring>
 
-#include "../bscore/BSStorageWord.h"
-
-struct WriteBuffer
-{
-    std::uint8_t* start;       // 00
-    std::size_t capacity;      // 08
-    std::uint8_t* cursor;      // 10
-};
-
-class BSStorage
-{
-public:
-    enum class ErrorCode : int
-    {
-        kSuccess
-    };
-
-    virtual ~BSStorage();  // 00
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual ErrorCode Write(std::size_t a_size, const void* a_bytes) = 0;  // 05
-
-    ErrorCode ReserveWrite(std::size_t a_size);
-
-    // Writes one value, through the reserved buffer when one is attached.
-    template <class T>
-    ErrorCode Write(T a_value)
-    {
-        if (swapBytes) {
-            BSStorageWord::SwapBytes(a_value);
-        }
-        if (buffered && buffer) {
-            const auto result = ReserveWrite(sizeof(T));
-            if (result != ErrorCode::kSuccess) {
-                return result;
-            }
-            auto* const target = buffer;
-            std::memcpy(target->cursor, &a_value, sizeof(T));
-            target->cursor += sizeof(T);
-            return ErrorCode::kSuccess;
-        }
-        return Write(sizeof(T), &a_value);
-    }
-
-    // Writes a count held by the caller; the word is converted in place.
-    bool WriteWord(std::uint32_t& a_value)
-    {
-        if (swapBytes) {
-            BSStorageWord::SwapBytes(a_value);
-        }
-        if (buffered && buffer) {
-            if (ReserveWrite(sizeof(a_value)) != ErrorCode::kSuccess) {
-                return false;
-            }
-            auto* activeBuffer = buffer;
-            std::memcpy(activeBuffer->cursor, &a_value, sizeof(a_value));
-            activeBuffer->cursor += sizeof(a_value);
-            return true;
-        }
-        if (Write(sizeof(a_value), &a_value) != ErrorCode::kSuccess) {
-            return false;
-        }
-        return true;
-    }
-
-    std::uint8_t unknown08[4];  // 08
-    bool swapBytes;        // 0C
-    WriteBuffer* buffer;   // 10
-    bool buffered;         // 18
-};
+#include "bscore/BSStorage.h"
 
 template <class T>
 class BSTSmartPointer
@@ -134,6 +61,7 @@ class FormIDSet
 {
 public:
     VisitResult WriteEntries(FormIDWriter& a_writer) const;
+    std::uint32_t Size() const { return capacity - freeCount; }
     std::uint8_t unknown00[0xC];   // 00
     std::uint32_t capacity;    // 0C
     std::uint32_t freeCount;   // 10
@@ -224,14 +152,11 @@ private:
 
 inline bool InventoryEventFilterLists::Save(BSStorage& a_storage) const
 {
-    auto itemCount = itemsForFiltering.capacity - itemsForFiltering.freeCount;
-    if (!a_storage.WriteWord(itemCount)) {
+    if (a_storage.WriteValue(itemsForFiltering.Size()) != BSStorageDefs::ErrorCode::kNone ||
+        a_storage.WriteValue(itemListsForFiltering.Size()) != BSStorageDefs::ErrorCode::kNone) {
         return false;
     }
-    auto listCount = itemListsForFiltering.capacity - itemListsForFiltering.freeCount;
-    if (!a_storage.WriteWord(listCount)) {
-        return false;
-    }
+
     FormIDWriter writer{ &a_storage, true };
     itemsForFiltering.WriteEntries(writer);
     itemListsForFiltering.WriteEntries(writer);
@@ -244,8 +169,8 @@ inline VisitResult SkyrimVM::InventoryFilterSaveFunctor::operator()(std::uint64_
     if (a_filters) {
         ok = ok && a_filters->Save(*storage);
     } else {
-        ok = ok && storage->Write(static_cast<std::uint32_t>(0)) == BSStorage::ErrorCode::kSuccess;
-        ok = ok && storage->Write(static_cast<std::uint32_t>(0)) == BSStorage::ErrorCode::kSuccess;
+        ok = ok && storage->WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
+        ok = ok && storage->WriteValue(std::uint32_t{ 0 }) == BSStorageDefs::ErrorCode::kNone;
     }
-    return ok ? VisitResult::Continue : VisitResult::Stop;
+    return static_cast<VisitResult>(ok);
 }

@@ -9,37 +9,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../bscore/BSStorageWord.h"
-
-class LoadStorage
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual int Read(std::size_t a_size, void* a_destination) const;
-
-    // Reads one value and converts it to the destination byte order in place.
-    template <class Word>
-    int ReadWord(Word& a_value) const
-    {
-        Word encoded;
-        const int error = Read(sizeof(encoded), &encoded);
-        if (error == 0) {
-            a_value = encoded;
-            if (swapBytes) {
-                BSStorageWord::SwapBytes(a_value);
-            }
-        }
-        return error;
-    }
-
-    bool ReadFormID(std::uint32_t& a_value);
-
-    char unk08[4];  // 08
-    bool swapBytes; // 0C
-};
+#include "bscore/BSStorage.h"
 
 class ScriptVM
 {
@@ -90,7 +60,7 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadWait(const LoadStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);
+    bool LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);
 
     char unk000[0x210];  // 000
     ScriptVM* impl;      // 210

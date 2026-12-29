@@ -7,34 +7,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../bscore/BSStorageWord.h"
-
-class VMStorage
-{
-public:
-    virtual ~VMStorage();
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual int Read(std::uint32_t a_size, void* a_data) = 0;
-    virtual int Write(std::uint32_t a_size, const void* a_data) = 0;
-
-    int Reserve(std::uint32_t a_bytes);
-    int WriteCount(std::uint32_t a_count);
-    bool ReadFormID(std::uint32_t& a_id);
-
-    struct Buffer
-    {
-        std::uint8_t unk00[0x10];
-        std::uint8_t* cursor;  // 10
-    };
-
-    std::uint8_t unk08[4];
-    bool swapEndian;               // 0C
-    std::uint8_t unk0D[3];
-    Buffer* buffer;                // 10
-    bool buffered;                 // 18
-};
+#include "bscore/BSStorage.h"
 
 class StackCallback
 {
@@ -67,10 +40,10 @@ public:
     virtual void Add(const CallbackPtr& a_callback) = 0;
 };
 
-bool LoadCallback(VMStorage& a_storage, std::uint32_t a_version, CallbackPtr& a_callback);
+bool LoadCallback(BSStorage& a_storage, std::uint32_t a_version, CallbackPtr& a_callback);
 
 class StackCallbackArchive
 {
 public:
-    bool LoadCallbacks(VMStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver);
+    bool LoadCallbacks(BSStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver);
 };

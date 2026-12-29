@@ -8,11 +8,12 @@
 
 // Loads one saved wait call (time offset and stack id), clamps an offset beyond the limit or before the current
 // time with a warning, and queues the call relative to a_now.
-bool SkyrimVM::LoadWait(const LoadStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue)
+bool SkyrimVM::LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue)
 {
     std::int32_t offset = 0;
     std::uint32_t stackID = 0;
-    const bool read = a_storage.ReadWord(offset) == 0 && a_storage.ReadWord(stackID) == 0;
+    const bool read = a_storage.ReadValue(offset) == BSStorageDefs::ErrorCode::kNone &&
+        a_storage.ReadValue(stackID) == BSStorageDefs::ErrorCode::kNone;
     if (read) {
         if (a_limit && static_cast<std::uint32_t>(std::abs(offset)) > a_limit) {
             char message[1024];

@@ -6,13 +6,10 @@
 
 // Writes the two set sizes, then the form ids of both sets. The pinned compiler inlines the first
 // Write call and keeps the second as a call to the template's out-of-line copy, as the image does.
-bool SkyrimVM::InventoryEventFilter::Save(VMStorage& a_storage)
+bool SkyrimVM::InventoryEventFilter::Save(BSStorage& a_storage)
 {
-    int status = a_storage.Write(items.QSize());
-    if (status == 0) {
-        status = a_storage.Write(lists.QSize());
-    }
-    if (status != 0) {
+    if (a_storage.WriteValue(items.QSize()) != BSStorageDefs::ErrorCode::kNone ||
+        a_storage.WriteValue(lists.QSize()) != BSStorageDefs::ErrorCode::kNone) {
         return false;
     }
 

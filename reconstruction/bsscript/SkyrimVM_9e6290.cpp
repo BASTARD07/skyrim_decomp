@@ -6,30 +6,27 @@
 
 // guess: loads a counted list of saved names under a lock and passes each to a restore step; a_resolvedAll is
 // cleared when any restore fails. What the names select is not established.
-bool SkyrimVM::LoadPersistentScriptNames(LoadStorage* a_storage, bool& a_resolvedAll)
+bool SkyrimVM::LoadPersistentScriptNames(BSStorage* a_storage, bool& a_resolvedAll)
 {
-    SpinLockGuard guard(persistentNamesLock);
+    BSSpinLockGuard guard(persistentNamesLock);
     std::uint32_t count = 0;
-    bool ok = a_storage->ReadWord(count) == 0;
+    bool ok = a_storage->ReadValue(count) == BSStorageDefs::ErrorCode::kNone;
     RetainedScriptName name(EmptyScriptName());
 
-    for (std::uint32_t i = 0; i < count; ++i) {
-        if (!ok) {
-            break;
-        }
-        int error;
+    for (std::uint32_t i = 0; i < count && ok; ++i) {
+        BSStorageDefs::ErrorCode error;
         {
             ScriptName restored{};
             std::uint32_t length = 0;
-            error = a_storage->ReadWord(length);
+            error = a_storage->ReadValue(length);
             if (length == UINT32_MAX) {
-                error = 1;
-            } else if (error == 0) {
+                error = BSStorageDefs::ErrorCode::kFailed;
+            } else if (error == BSStorageDefs::ErrorCode::kNone) {
                 if (length != 0) {
                     const auto bufferSize = length + 1;
                     ScratchText text(bufferSize, 8);
                     auto* const bytes = text.data;
-                    error = a_storage->Read(length, bytes);
+                    error = a_storage->Read(length, reinterpret_cast<std::uint8_t*>(bytes));
                     bytes[length] = 0;
                     restored = ScriptName(bytes);
                 } else {
@@ -40,7 +37,7 @@ bool SkyrimVM::LoadPersistentScriptNames(LoadStorage* a_storage, bool& a_resolve
             const RetainedScriptName copy(restored);
             name = copy;
         }
-        ok = error == 0;
+        ok = error == BSStorageDefs::ErrorCode::kNone;
         if (ok) {
             a_resolvedAll = RestorePersistentScript(name) && a_resolvedAll;
         }

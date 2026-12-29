@@ -6,30 +6,30 @@
 
 // Loads one saved update event (single-shot flag, time offset, interval and handle), clamps an offset beyond the
 // limit or before the current time with a warning, queues the event and keeps its handle alive.
-bool SkyrimVM::LoadUpdate(HandleReader* a_handles, LoadStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue)
+bool SkyrimVM::LoadUpdate(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue)
 {
     std::int32_t offset = 0;
     std::uint32_t interval = 0;
     auto& policy = handlePolicy;
     VMHandle handle = policy.EmptyHandle();
-    std::uint8_t single;
-    const bool ok = a_storage->Read(1, &single) == 0 &&
-        a_storage->ReadWord(offset) == 0 &&
-        a_storage->ReadWord(interval) == 0 &&
-        a_handles->ReadHandle(a_storage, handle);
+    std::uint8_t single = 0;
+    const bool ok = a_storage->ReadValue(single) == BSStorageDefs::ErrorCode::kNone &&
+        a_storage->ReadValue(offset) == BSStorageDefs::ErrorCode::kNone &&
+        a_storage->ReadValue(interval) == BSStorageDefs::ErrorCode::kNone &&
+        a_handles->ReadHandle(*a_storage, handle);
     if (ok) {
         if (a_limit && static_cast<std::uint32_t>(std::abs(offset)) > a_limit) {
-            HandleName name;
+            BSFixedString name;
             policy.ConvertHandleToString(handle, name);
             char message[1024];
-            FormatDiagnostic(message, sizeof(message), g_updateLimitWarning, name.text, offset, a_now);
+            FormatDiagnostic(message, sizeof(message), g_updateLimitWarning, name.value, offset, a_now);
             impl->Post(message, 1);
             offset = 1000;
         } else if (offset < 0 && 0u - static_cast<std::uint32_t>(offset) > a_now) {
-            HandleName name;
+            BSFixedString name;
             policy.ConvertHandleToString(handle, name);
             char message[1024];
-            FormatDiagnostic(message, sizeof(message), g_updateUnderflowWarning, name.text, offset, a_now);
+            FormatDiagnostic(message, sizeof(message), g_updateUnderflowWarning, name.value, offset, a_now);
             impl->Post(message, 1);
             offset = 1000;
         }

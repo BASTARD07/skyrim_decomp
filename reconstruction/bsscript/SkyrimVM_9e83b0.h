@@ -7,32 +7,13 @@
 
 #include <cstdint>
 
-class VMStorage
+#include "bscore/BSStorage.h"
+
+namespace SkyrimScript
 {
-public:
-    virtual ~VMStorage();
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual int Read(std::uint32_t a_size, void* a_data) = 0;
-    virtual int Write(std::uint32_t a_size, const void* a_data) = 0;
-
-    int Reserve(std::uint32_t a_bytes);
-    int WriteCount(std::uint32_t a_count);
-    bool ReadFormID(std::uint32_t& a_id);
-
-    struct Buffer
-    {
-        std::uint8_t unk00[0x10];
-        std::uint8_t* cursor;  // 10
-    };
-
-    std::uint8_t unk08[4];
-    bool swapEndian;               // 0C
-    std::uint8_t unk0D[3];
-    Buffer* buffer;                // 10
-    bool buffered;                 // 18
-};
+    // Reads the number of a form as the save file has it and turns it into the one of this game.
+    bool ReadFormIDFromSave(const BSStorage& a_storage, std::uint32_t& a_formID);
+}
 
 class FilterEntries
 {
@@ -46,7 +27,7 @@ public:
     class InventoryEventFilter
     {
     public:
-        bool Load(VMStorage& a_storage);
+        bool Load(BSStorage& a_storage);
 
     private:
         std::uint8_t unk00[0x10];

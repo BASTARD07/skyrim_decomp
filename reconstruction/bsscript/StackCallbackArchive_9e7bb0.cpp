@@ -5,11 +5,11 @@
 #include "StackCallbackArchive_9e7bb0.h"
 
 // Writes the number of queued callbacks, then saves each callback under the queue lock.
-bool StackCallbackArchive::SaveCallbacks(VMStorage& a_storage, CallbackList& a_callbacks)
+bool StackCallbackArchive::SaveCallbacks(BSStorage& a_storage, CallbackList& a_callbacks)
 {
     ForEachCounter counter;
     a_callbacks.ForEach(counter);
-    bool result = a_storage.Write(counter.count) == 0;
+    bool result = a_storage.WriteValue(counter.count) == BSStorageDefs::ErrorCode::kNone;
     if (result) {
         SaveCallbacksFunctor saver(a_storage);
         a_callbacks.ForEach(saver);

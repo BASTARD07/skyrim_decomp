@@ -8,56 +8,8 @@
 #pragma once
 
 #include <cstdint>
-#include <cstring>
 
-#include "../bscore/BSStorageWord.h"
-
-class VMStorage
-{
-public:
-    virtual ~VMStorage();
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual int Read(std::uint32_t a_size, void* a_data) = 0;
-    virtual int Write(std::uint32_t a_size, const void* a_data) = 0;
-
-    // Writes one value in the destination's byte order, buffered when a buffer is attached.
-    template <class T>
-    int Write(T a_value)
-    {
-        int status;
-        if (swapEndian) {
-            BSStorageWord::SwapBytes(a_value);
-        }
-        if (buffered && buffer) {
-            status = Reserve(sizeof(a_value));
-            if (status == 0) {
-                auto* destination = buffer;
-                std::memcpy(destination->cursor, &a_value, sizeof(a_value));
-                destination->cursor += sizeof(a_value);
-            }
-        } else {
-            status = Write(sizeof(a_value), &a_value);
-        }
-        return status;
-    }
-
-    int Reserve(std::uint32_t a_bytes);
-    bool ReadFormID(std::uint32_t& a_id);
-
-    struct Buffer
-    {
-        std::uint8_t unknown00[0x10];
-        std::uint8_t* cursor;  // 10
-    };
-
-    std::uint8_t unknown08[4];
-    bool swapEndian;               // 0C
-    std::uint8_t unknown0D[3];
-    Buffer* buffer;                // 10
-    bool buffered;                 // 18
-};
+#include "bscore/BSStorage.h"
 
 namespace BSContainer
 {
@@ -72,13 +24,13 @@ namespace BSContainer
 class WriteFormIDToSaveFunctor
 {
 public:
-    explicit WriteFormIDToSaveFunctor(VMStorage& a_storage) : storage(a_storage), success(true) {}
+    explicit WriteFormIDToSaveFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
 
     BSContainer::ForEachResult operator()(std::uint32_t a_formID);
     bool QSuccess() const { return success; }
 
 private:
-    VMStorage& storage;  // 00
+    BSStorage& storage;  // 00
     bool success;        // 08
 };
 
@@ -115,7 +67,7 @@ public:
     class InventoryEventFilter
     {
     public:
-        bool Save(VMStorage& a_storage);
+        bool Save(BSStorage& a_storage);
 
     private:
         std::uint8_t unknown00[8];

@@ -10,60 +10,12 @@
 // VisitResult: GUESS(low)
 #pragma once
 
-
-#include "SkyrimVMGlobals.h"
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cmath>
-#include <cstring>
 
-#include "../bscore/BSStorageWord.h"
-
-struct WriteBuffer
-{
-    std::uint8_t* start;       // 00
-    std::size_t capacity;      // 08
-    std::uint8_t* cursor;      // 10
-};
-
-class BSStorage
-{
-public:
-    virtual ~BSStorage();  // 00
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual int Write(std::size_t a_size, const void* a_bytes) = 0;  // 05
-
-    int ReserveWrite(std::size_t a_size);
-
-    // Writes one value in the destination's byte order, buffered when a buffer is attached.
-    template <class T>
-    int Write(T a_value)
-    {
-        int status;
-        if (swapBytes) {
-            BSStorageWord::SwapBytes(a_value);
-        }
-        if (buffered && buffer) {
-            status = ReserveWrite(sizeof(a_value));
-            if (status == 0) {
-                auto* activeBuffer = buffer;
-                std::memcpy(activeBuffer->cursor, &a_value, sizeof(a_value));
-                activeBuffer->cursor += sizeof(a_value);
-            }
-        } else {
-            status = Write(sizeof(a_value), &a_value);
-        }
-        return status;
-    }
-
-    std::uint8_t unknown08[4];  // 08
-    bool swapBytes;        // 0C
-    WriteBuffer* buffer;   // 10
-    bool buffered;         // 18
-};
+#include "bscore/BSStorage.h"
+#include "bsscript/SkyrimVMGlobals.h"
 
 struct WaitCall
 {
@@ -97,8 +49,8 @@ struct WaitSave
                 log->Log(warning, 1);
                 offset = 1000;
             }
-            ok = storage->Write(offset) == 0;
-            ok = ok && storage->Write(a_call.stackID) == 0;
+            ok = storage->WriteValue(offset) == BSStorageDefs::ErrorCode::kNone;
+            ok = ok && storage->WriteValue(a_call.stackID) == BSStorageDefs::ErrorCode::kNone;
         }
         return ok ? VisitResult::Continue : VisitResult::Stop;
     }

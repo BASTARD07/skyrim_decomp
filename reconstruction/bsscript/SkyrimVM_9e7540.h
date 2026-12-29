@@ -9,81 +9,19 @@
 // LoadUpdate, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, ArrayLength, RegistrationArray: GUESS(low)
 #pragma once
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
-#include <cstddef>
-#include <cmath>
+#include <intrin.h>
 #include <new>
 
-#include <intrin.h>
+#include "bscore/BSFixedString.h"
+#include "bscore/BSStorage.h"
+#include "bsscript/HandlePolicy.h"
+#include "bsscript/IHandleReaderWriter.h"
 
-#include "../bscore/BSStorageWord.h"
-
-class LoadStorage
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual int Read(std::size_t a_size, void* a_destination) const;
-
-    // Reads one value and converts it to the destination byte order in place.
-    template <class Word>
-    int ReadWord(Word& a_value) const
-    {
-        Word encoded;
-        const int error = Read(sizeof(encoded), &encoded);
-        if (error == 0) {
-            a_value = encoded;
-            if (swapBytes) {
-                BSStorageWord::SwapBytes(a_value);
-            }
-        }
-        return error;
-    }
-
-    bool ReadFormID(std::uint32_t& a_value);
-
-    char unk08[4];  // 08
-    bool swapBytes; // 0C
-};
-using VMHandle = std::uint64_t;
-
-class LoadStorage;
-struct HandleName;
-
-class HandleReader
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual bool ReadHandle(LoadStorage* a_storage, VMHandle& a_handle);
-};
-
-class HandlePolicy
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual VMHandle EmptyHandle();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void PersistHandle(VMHandle a_handle);
-    virtual void Slot0A();
-    virtual void ConvertHandleToString(VMHandle a_handle, HandleName& a_name);
-};
-struct HandleName
-{
-    const char* text{};  // 00
-    ~HandleName();
-};
+class SaveFileHandleReaderWriter : public BSScript::IHandleReaderWriter
+{};
 
 int FormatDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);
 struct ScriptLoadHeap
@@ -244,10 +182,10 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadUpdate(HandleReader* a_handles, LoadStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);
+    bool LoadUpdate(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);
 
     char unk000[0x210];         // 000
     ScriptVM* impl;             // 210
     char unk218[0x120];         // 218
-    HandlePolicy handlePolicy; // 338
+    SkyrimScript::HandlePolicy handlePolicy; // 338
 };

@@ -9,59 +9,10 @@
 // SaveCallbacksFunctor, storage, success, count, kStop, kContinue: GUESS(low); unknown fields
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
-#include <cstring>
 #include <intrin.h>
 
-#include "../bscore/BSStorageWord.h"
-
-class VMStorage
-{
-public:
-    virtual ~VMStorage();
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual int Read(std::uint32_t a_size, void* a_data) = 0;
-    virtual int Write(std::size_t a_size, const void* a_data) = 0;
-
-    // Writes one value in the destination's byte order, buffered when a buffer is attached.
-    template <class T>
-    int Write(T a_value)
-    {
-        int status;
-        if (swapEndian) {
-            BSStorageWord::SwapBytes(a_value);
-        }
-        if (buffered && buffer) {
-            status = Reserve(sizeof(a_value));
-            if (status == 0) {
-                auto* destination = buffer;
-                std::memcpy(destination->cursor, &a_value, sizeof(a_value));
-                destination->cursor += sizeof(a_value);
-            }
-        } else {
-            status = Write(sizeof(a_value), &a_value);
-        }
-        return status;
-    }
-
-    int Reserve(std::size_t a_bytes);
-    bool ReadFormID(std::uint32_t& a_id);
-
-    struct Buffer
-    {
-        std::uint8_t unknown00[0x10];
-        std::uint8_t* cursor;  // 10
-    };
-
-    std::uint8_t unknown08[4];
-    bool swapEndian;               // 0C
-    std::uint8_t unknown0D[3];
-    Buffer* buffer;                // 10
-    bool buffered;                 // 18
-};
+#include "bscore/BSStorage.h"
 
 class StackCallback
 {
@@ -70,7 +21,7 @@ public:
     virtual void Slot01() = 0;
     virtual void Slot02() = 0;
     virtual void Slot03() = 0;
-    virtual bool Save(VMStorage& a_storage) = 0;
+    virtual bool Save(BSStorage& a_storage) = 0;
 };
 
 struct CallbackNode
@@ -145,7 +96,7 @@ struct ForEachCounter
 // Saves each queued callback while every save so far succeeded; stops at the first failure.
 struct SaveCallbacksFunctor
 {
-    explicit SaveCallbacksFunctor(VMStorage& a_storage) : storage(a_storage), success(true) {}
+    explicit SaveCallbacksFunctor(BSStorage& a_storage) : storage(a_storage), success(true) {}
 
     BSContainer::ForEachResult operator()(StackCallback* const& a_callback)
     {
@@ -153,12 +104,12 @@ struct SaveCallbacksFunctor
         return success ? BSContainer::kContinue : BSContainer::kStop;
     }
 
-    VMStorage& storage;
+    BSStorage& storage;
     bool success;
 };
 
 class StackCallbackArchive
 {
 public:
-    bool SaveCallbacks(VMStorage& a_storage, CallbackList& a_callbacks);
+    bool SaveCallbacks(BSStorage& a_storage, CallbackList& a_callbacks);
 };

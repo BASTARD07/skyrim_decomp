@@ -10,85 +10,8 @@
 
 #include <cstdint>
 
-#include <intrin.h>
-
-#include "../bscore/BSStorageWord.h"
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-class BSSpinLock
-{
-public:
-    // noexcept: non-throwing operation matching the target signature
-    void Lock(std::uint32_t a_pauseAttempts) noexcept;
-
-// noexcept: non-throwing operation matching the target signature
-
-    void Unlock()
-    {
-        // Load fence orders the lock state reads.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Full fence publishes the released owner.
-                _mm_mfence();
-                // Atomic exchange releases the lock word.
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // The atomic release updates the shared count.
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
-};
-
-class SpinLockGuard
-{
-public:
-    explicit SpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
-    ~SpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-    SpinLockGuard(const SpinLockGuard&) = delete;
-    SpinLockGuard& operator=(const SpinLockGuard&) = delete;
-
-private:
-    BSSpinLock* lock;  // 00
-};
-class LoadStorage
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual int Read(std::uint32_t a_size, void* a_destination);
-
-    int ReadWord(std::uint32_t& a_value)
-    {
-        std::uint32_t raw;
-        const int error = Read(sizeof(raw), &raw);
-        if (error == 0) {
-            a_value = raw;
-            if (swapBytes) {
-                BSStorageWord::SwapBytes(a_value);
-            }
-        }
-        return error;
-    }
-
-    bool ReadFormID(std::uint32_t& a_value);
-
-    char unk08[4];  // 08
-    bool swapBytes; // 0C
-};
+#include "bscore/BSSpinLockGuard_14b8dd0.h"
+#include "bscore/BSStorage.h"
 
 class ScriptName
 {
@@ -137,7 +60,7 @@ struct ScratchText
 class SkyrimVM
 {
 public:
-    bool LoadPersistentScriptNames(LoadStorage* a_storage, bool& a_resolvedAll);
+    bool LoadPersistentScriptNames(BSStorage* a_storage, bool& a_resolvedAll);
     bool RestorePersistentScript(const RetainedScriptName& a_name);
 
     char unk0000[0x8908];               // 0000

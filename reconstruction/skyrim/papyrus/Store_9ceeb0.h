@@ -44,7 +44,7 @@ namespace SkyrimScript
         std::size_t GetSize() const override;                                                           // 01
         std::size_t GetPosition() const override;                                                       // 02
         BSStorageDefs::ErrorCode Seek(std::int32_t a_offset, SeekMode a_seekMode) const override;       // 03, compared: 0x9ceeb0
-        BSStorageDefs::ErrorCode Read(std::size_t a_numBytes, std::uint8_t* a_bytes) const override;    // 04
+        BSStorageDefs::ErrorCode Read(std::uint32_t a_numBytes, std::uint8_t* a_bytes) const override;  // 04
         bool Open(const char* a_fileName) override;                                                     // 06
         void Close() override;                                                                          // 07
         const BSFixedString& GetRelPath() override;                                                     // 08

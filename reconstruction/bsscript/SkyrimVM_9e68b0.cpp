@@ -5,18 +5,15 @@
 #include "SkyrimVM_9e68b0.h"
 
 // Restore the sleep event registrations and retain their handles.
-bool SkyrimVM::LoadSleepRegistrations(HandleReader* a_handles, LoadStorage* a_storage)
+bool SkyrimVM::LoadSleepRegistrations(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
-    SpinLockGuard guard(registeredSleepEventsLock);
+    BSSpinLockGuard guard(registeredSleepEventsLock);
     std::uint32_t count = 0;
-    bool ok = a_storage->ReadWord(count) == 0;
+    bool ok = a_storage->ReadValue(count) == BSStorageDefs::ErrorCode::kNone;
     VMHandle handle = handlePolicy.EmptyHandle();
 
-    for (std::uint32_t i = 0; i < count; ++i) {
-        if (!ok) {
-            break;
-        }
-        ok = a_handles->ReadHandle(a_storage, handle);
+    for (std::uint32_t i = 0; i < count && ok; ++i) {
+        ok = a_handles->ReadHandle(*a_storage, handle);
         if (ok) {
             bool inserted;
             sleepEventHandles.Insert(handle, handle, inserted);
