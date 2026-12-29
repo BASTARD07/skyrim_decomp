@@ -5,7 +5,8 @@
 // BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
 // unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkC8, unkD0, unkF8, unk100, unk101, unk102, unk103, unk104, unk105, unk106, unk107, unk108, unk109, unk10A, unk10B, unk10C, unk10D, unk10E, unk10F, unk110, unk111, unk112, unk114, unk118, unk120, unk130, unk140, unk148, unk150, unk170, unk178, unk180, unk188, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228, unk240, unk258: GUESS(low) STANDIN; members of BSUserContent: types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
 // fileSize, rating, ratingCount, favorites, downloads: OBSERVED; the names the image gives these values in the script entry that skyrim/interface/FreeFunction_5b1cd0.cpp makes
-// BSUserContent::GetKey, BSUserContent::GetFileSize, GetRating, GetRatingCount, GetFavorites, GetUnkF8, GetUnk101, GetUnk104 to GetUnk108, GetUnk10B, GetUnk10C, GetUnk10F, GetUnk112, GetUnk180, GetUnk188: GUESS(low)
+// BSUserContent::GetKey, BSUserContent::GetFileSize, BSUserContent::Function125e450, BSUserContent::Function125dfb0, a_index: GUESS(low)
+// BSUserContent::GetRating, BSUserContent::GetRatingCount, BSUserContent::GetFavorites, BSUserContent::GetUnkF8, BSUserContent::GetUnk101, BSUserContent::GetUnk104, BSUserContent::GetUnk105, BSUserContent::GetUnk106, BSUserContent::GetUnk107, BSUserContent::GetUnk108, BSUserContent::GetUnk10B, BSUserContent::GetUnk10C, BSUserContent::GetUnk10F, BSUserContent::GetUnk112, BSUserContent::GetUnk180, BSUserContent::GetUnk188: GUESS(low)
 // BSString: from bscore/BSString_10d710.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTArray::Add, BSTArray::ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); the bodies stand in BSTArray_ce0a20.h
@@ -92,6 +93,10 @@ namespace BSPlatform
 
         // A copy of the pair of texts that identifies the content.
         TextPairKey GetKey() const { return unkD0; }
+        // The text of the release note with this index; an empty text when there is none.
+        const char* Function125e450(std::uint32_t a_index) const;  // callee at 0x125e450, declared only
+        // The picture with this index, or null.
+        std::shared_ptr<ContentObject1B0> Function125dfb0(std::uint32_t a_index) const;  // callee at 0x125dfb0, declared only
         // The size of the download.
         std::uint64_t GetFileSize() const { return fileSize; }
         // Each of these returns the member it is named after.
