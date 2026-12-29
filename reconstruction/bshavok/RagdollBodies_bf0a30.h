@@ -1,12 +1,15 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkBool: from hkBool.h, labelled there; guess: the type of the last argument of SetKeyframed and SetDynamic
 // hkVector4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Constraint, unk00, body, RigidBody, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, GetMotionType, unk08, unkCC, g_zeroVector, SetKeyframed, SetVelocity, SetDynamic, BoneMap, numBones, RagdollBodies, Activate, Deactivate, constraints, unk28, boneToBody, unk38, bones, GetConstraint: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "hkBool.h"
 
 struct Constraint
 {
@@ -34,9 +37,9 @@ public:
 };
 struct hkVector4;
 extern const hkVector4 g_zeroVector;
-void SetKeyframed(RigidBody* a_body, Constraint* a_constraint, bool a_enable);  // callee at 0xb65880
+void SetKeyframed(RigidBody* a_body, Constraint* a_constraint, hkBool a_enable);  // callee at 0xb65880
 void SetVelocity(RigidBody* a_body, const hkVector4& a_velocity);               // callee at 0xb657a0
-void SetDynamic(RigidBody* a_body, Constraint* a_constraint, bool a_enable);    // callee at 0xb64c60
+void SetDynamic(RigidBody* a_body, Constraint* a_constraint, hkBool a_enable);    // callee at 0xb64c60
 struct BoneMap
 {
     std::uint8_t unk00[0x30];  // 00
@@ -45,8 +48,8 @@ struct BoneMap
 class RagdollBodies
 {
 public:
-    void Activate();
-    void Deactivate();
+    void Activate();    // compared: 0xbf0a30
+    void Deactivate();  // compared: 0xbf0b00
 
     std::uint8_t  unk00[0x20];  // 00
     Constraint**  constraints;  // 20
