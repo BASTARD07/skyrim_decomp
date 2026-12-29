@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "652d6491edd93e378e85532875d7242098b0c9300dd47198df9406212720d979",
+        "object_sha256": "ec03b4ee834a3cac872aef6f31e94ceffd7a8cba60f65060d500ffadafc6cf25",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSAudioManager_ccbc20.h",
@@ -58,7 +58,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b845fd435a74edda1a5e06d12eec2e26df2d6d06",
+    "base_sha": "b59ce8f7717312a619adcb2fdab27c2c03c3d3a3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -69,7 +69,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "38b521a021bfe1727f9f234c946094620cae9a56",
+    "head_sha": "cb7d86fc008151b8c63272fd1f03815aabd91cd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -82,10 +82,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52481042472,
+    "run_id": 52487810949,
     "rva": "0xcca190",
     "schema": 2,
-    "source_sha256": "044e454b67039978527c2322d9ae8cbdcb69074f19df34e785c56bc3b7ef0709",
+    "source_sha256": "8ee6a187957b13cd01d4c23ce4973aebbacc3df9aaa31c96447043388075e224",
     "status": "pass",
     "symbols": [
       "?UpdateSoundState@@YAHPEAXAEBIPEAVBSGameSound@@@Z"
@@ -121,7 +121,7 @@
         "candidate": {
           "code_section_sha256": "24099d036854864c4bb935cedb11fca5f1ea4c4e2ceeca506d3b0ebb8b355e4a",
           "code_sections": 1,
-          "object_sha256": "652d6491edd93e378e85532875d7242098b0c9300dd47198df9406212720d979"
+          "object_sha256": "ec03b4ee834a3cac872aef6f31e94ceffd7a8cba60f65060d500ffadafc6cf25"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsaudio/FreeFunction_cca190.cpp",
-          "source_revision": "044e454b67039978527c2322d9ae8cbdcb69074f19df34e785c56bc3b7ef0709"
+          "source_revision": "8ee6a187957b13cd01d4c23ce4973aebbacc3df9aaa31c96447043388075e224"
         },
         "symbol_map_sha256": "de801aee63180871b2705812d310d98448dd09f529aee88bf7d49208d630cc9d",
         "target": {
@@ -199,7 +199,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsaudio/FreeFunction_cca190.cpp",
-    "digest": "044e454b67039978527c2322d9ae8cbdcb69074f19df34e785c56bc3b7ef0709",
+    "digest": "8ee6a187957b13cd01d4c23ce4973aebbacc3df9aaa31c96447043388075e224",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSAudioManager_ccbc20.h",

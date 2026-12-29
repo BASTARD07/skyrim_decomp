@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "687c7c52c5d9eb749bad9a8aed22df29e40db4883cdf8494aec889e937bd3823",
+        "object_sha256": "aa8ed6a81113934600c60c6f3a7000b0f64a9dd47980328245bb6b371fcff6d1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -58,7 +58,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b845fd435a74edda1a5e06d12eec2e26df2d6d06",
+    "base_sha": "b59ce8f7717312a619adcb2fdab27c2c03c3d3a3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -69,7 +69,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "38b521a021bfe1727f9f234c946094620cae9a56",
+    "head_sha": "cb7d86fc008151b8c63272fd1f03815aabd91cd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -82,10 +82,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52481042472,
+    "run_id": 52487810949,
     "rva": "0x796550",
     "schema": 2,
-    "source_sha256": "c843586c010dff8f34b766d116c6fc29951be43cd52294bc4f9b733c840eab85",
+    "source_sha256": "933652c4531873e86670a0cdb536b3acf3e13a13e06cd98f720914b9bc48f6b1",
     "status": "pass",
     "symbols": [
       "?SetMotionDriven@MovementControllerNPC@@UEAAXXZ"
@@ -121,7 +121,7 @@
         "candidate": {
           "code_section_sha256": "403eaecfd4b90808ac17d9284d208c1c5da485941bac5d3b8b6095bfe7a12a20",
           "code_sections": 2,
-          "object_sha256": "687c7c52c5d9eb749bad9a8aed22df29e40db4883cdf8494aec889e937bd3823"
+          "object_sha256": "aa8ed6a81113934600c60c6f3a7000b0f64a9dd47980328245bb6b371fcff6d1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementControllerNPC_796550.cpp",
-          "source_revision": "c843586c010dff8f34b766d116c6fc29951be43cd52294bc4f9b733c840eab85"
+          "source_revision": "933652c4531873e86670a0cdb536b3acf3e13a13e06cd98f720914b9bc48f6b1"
         },
         "symbol_map_sha256": "ec0103c19266d854bce846ef15122b6252214b2eeca7362996c7f46a985e394d",
         "target": {
@@ -211,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementControllerNPC_796550.cpp",
-    "digest": "c843586c010dff8f34b766d116c6fc29951be43cd52294bc4f9b733c840eab85",
+    "digest": "933652c4531873e86670a0cdb536b3acf3e13a13e06cd98f720914b9bc48f6b1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

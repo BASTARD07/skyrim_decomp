@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0679bb5984448ca1f529b04ba783156d387b041780004ba109083a17a9fd7198",
+        "object_sha256": "6121b78197cb64847856e54bcf8c21fa372eae7ad1d78fa81babf07afd4507fe",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -50,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b845fd435a74edda1a5e06d12eec2e26df2d6d06",
+    "base_sha": "b59ce8f7717312a619adcb2fdab27c2c03c3d3a3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +61,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "38b521a021bfe1727f9f234c946094620cae9a56",
+    "head_sha": "cb7d86fc008151b8c63272fd1f03815aabd91cd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52481042472,
+    "run_id": 52487810949,
     "rva": "0x5c5d70",
     "schema": 2,
-    "source_sha256": "76fec618480f4bb71884ba68da54035a2ee227ae30c46ae1ca9d84f38615f3ee",
+    "source_sha256": "279b7310e6af2c017bc49f2d9a2195d8300da70419e930bfc5fa85170910c3d3",
     "status": "pass",
     "symbols": [
       "?InitiateDetectionCheck@DisguiseEffect@@QEAAXXZ"
@@ -113,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "96d47ee0bf9bfee80f42567bf73bab2b431e93d4b30601af9b67964959d2fa6d",
           "code_sections": 6,
-          "object_sha256": "0679bb5984448ca1f529b04ba783156d387b041780004ba109083a17a9fd7198"
+          "object_sha256": "6121b78197cb64847856e54bcf8c21fa372eae7ad1d78fa81babf07afd4507fe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -218,7 +218,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/DisguiseEffect_5c5d70.cpp",
-          "source_revision": "76fec618480f4bb71884ba68da54035a2ee227ae30c46ae1ca9d84f38615f3ee"
+          "source_revision": "279b7310e6af2c017bc49f2d9a2195d8300da70419e930bfc5fa85170910c3d3"
         },
         "symbol_map_sha256": "de1aee6bc6fc8130978c2efa8cb0401fe329425b09756f4cbe77a5d53f5df4ca",
         "target": {
@@ -231,7 +231,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/DisguiseEffect_5c5d70.cpp",
-    "digest": "76fec618480f4bb71884ba68da54035a2ee227ae30c46ae1ca9d84f38615f3ee",
+    "digest": "279b7310e6af2c017bc49f2d9a2195d8300da70419e930bfc5fa85170910c3d3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
