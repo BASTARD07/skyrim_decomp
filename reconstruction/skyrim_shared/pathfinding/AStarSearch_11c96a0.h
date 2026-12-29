@@ -128,7 +128,7 @@ struct CopyConstructNodeHelper
     const std::uint64_t& rNodeData;  // 08
 };
 
-// Looks for the cheapest way through a net of places. Partial view: its table and count are part of unk00.
+// Looks for the cheapest way through a net of places. Partial view.
 class AStarSearch
 {
 public:
@@ -138,6 +138,7 @@ public:
     template <class Helper>
     CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(std::uint64_t a_key, float a_cost, const Helper& a_helper, AStarNode*& a_node)
     {
+        // NOTE: guess: the image keeps a second copy of the key for the insertion; the cited sibling passes a_key itself.
         const std::uint64_t key = a_key;
         if (NodeMap.GetAt(a_key, a_node)) {
             if (a_cost >= a_node->fCost) {

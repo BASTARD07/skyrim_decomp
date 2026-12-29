@@ -87,7 +87,9 @@ public:
         std::uint32_t       found = kNotFound;
         const std::uint32_t count = used;
         for (std::uint32_t i = 0; i < count && found == kNotFound; ++i) {
-            found = a_name._data != Entries()[i].name._data ? kNotFound : i;
+            if (a_name._data == Entries()[i].name._data) {
+                found = i;
+            }
         }
         return found;
     }

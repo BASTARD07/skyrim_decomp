@@ -7,8 +7,8 @@
 #include "Sky_418ae0.h"
 
 // Queues the path of a texture that has a name.
-// __forceinline: guess: a small helper that the engine expands wherever the sky queues a texture; the merged Clouds_40d030.cpp and
-// Moon_40e8b0.cpp have the same lines in place.
+// __forceinline: guess: a small helper that the engine expands wherever the sky queues a texture; the merged Clouds_40d030.cpp has
+// it as a plain inline function, which would stay a call here.
 __forceinline void QueueTexturePath(const TESTexture* a_texture, TextureQueue& a_textures)
 {
     if (a_texture && a_texture->textureName.HasValue()) {

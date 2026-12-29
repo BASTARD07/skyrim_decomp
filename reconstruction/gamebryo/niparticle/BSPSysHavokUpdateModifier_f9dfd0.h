@@ -60,8 +60,8 @@ public:
     void SetSize(std::uint32_t a_size);  // callee at 0x2d6180
 
     // Stores a_element at a_index and keeps the end of the array and the count of the slots that are not empty current.
-    // noinline: a function of its own at 0xee3840, which the image also calls out of line from other units
-    __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element)
+    // A function of its own at 0xee3840.
+    void SetAt(std::uint32_t a_index, const T& a_element)
     {
         static const T empty(nullptr);
         if (a_index >= size) {
