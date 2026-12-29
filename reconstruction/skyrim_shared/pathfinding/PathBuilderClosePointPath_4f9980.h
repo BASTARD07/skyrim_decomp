@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // PathBuilderClosePointPath: STANDIN EXE_RTTI; only Build is declared
 // PathBuilderClosePointPath::Build, a_request, a_solution: GUESS(low); the builders' Build is named after BSPathBuilder::Build
-// BSTSmartPointer, BSPathingSolution, PathingRequestClosePoint: STANDIN GUESS(low); only named here, the units that use them include their headers
+// BSPathingSolution: STANDIN GUESS(low); only named here
+// BSTSmartPointer, PathingRequestClosePoint: from skyrim_shared/pathfinding/Pathing_4d7ec0.h, labelled there; only named here
 #pragma once
 
 template <class T>
