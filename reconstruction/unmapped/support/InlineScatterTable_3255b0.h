@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (the pinned image listing; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers, all labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in bscore/BSTScatterTable.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // InlineScatterTable_3255b0, InlineTableTraits, T, N, Value3255b0, Value32cac0, Value4e09a0, Value4e20a0, Value4e2d70, Value4e3640, Value4f3bd0, Value6c1f70, Value73de90, Value792f10, Value7a6ed0, Value80dd40, Value11dcc00: GUESS(low) STANDIN
 // BSTScatterTable, Rehash, KeyType, ValueType, EntryType, HashPolicy, StorageType, ScatterTableEntry, ScatterTableCRCHash, ScatterTableFixedStorage: from bscore/BSTScatterTable.h, labelled there
 #pragma once

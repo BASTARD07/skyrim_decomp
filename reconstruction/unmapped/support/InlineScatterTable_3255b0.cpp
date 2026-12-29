@@ -1,6 +1,6 @@
-// Source exposure: mixed (compared functions from the pinned image; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Source exposure: mixed (compared functions from the pinned image; through bscore/BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers, all labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in bscore/BSTScatterTable.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x3255b0 BSTScatterTable<InlineTableTraits<Value3255b0, 8>>::Rehash
 // CI hash: 0x3255b0 ?Rehash@?$BSTScatterTable@U?$InlineTableTraits@UValue3255b0@@$07@@@@QEAAXXZ
@@ -32,8 +32,8 @@
 // Labels: in the header of this unit.
 #include "InlineScatterTable_3255b0.h"
 
-// Each gives its table the entries inside it as its block, with all of them free. NOTE: on a table already in use it would
-// free every entry before it looks at the old ones, because the block is the same.
+// Each gives its table the entries inside it as its block, with all of them free.
+// NOTE: original hands out the same block again, so on a table already in use it would free every entry before it looks at the old ones.
 template void BSTScatterTable<InlineTableTraits<Value3255b0, 8>>::Rehash();
 template void BSTScatterTable<InlineTableTraits<Value32cac0, 8>>::Rehash();
 template void BSTScatterTable<InlineTableTraits<Value4e09a0, 64>>::Rehash();

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmartPointer, BSIntrusiveRefCounted, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSTSmartPointer.h
 // Assign follows the shape of BSTSmartPointer::reset, TryAttach and TryDetach from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
-// BSTScatterTableKernel, Key, Value, pNext, uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in bscore/BSTScatterTableKernel_12b7770.h
+// Key, Value, pNext, uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared in bscore/BSTScatterTableKernel_12b7770.h
 // EntryType, HashOf, pSentinel, kStorage, pTable: from bscore/BSTScatterTable.h, labelled there
 // StoredObjectLoader_79adb0, Load, LoadStream, ReadId, ObjectCreator, Create, CreatorTable, CreatorRegistry, GetSingleton, CreateObject, Assign, endOfChain, StoredObject79adb0, StoredObject7acbf0, StoredObject11b8ac0, StoredObject11cc2b0, StoredObject11eb040, StoredObject12304c0: GUESS(low) STANDIN; the classes are not identified
 // unk*, Vfunc*, a_stream, a_object, a_holder, a_id, id, object, held, found, entry, registry, table: GUESS(low)
