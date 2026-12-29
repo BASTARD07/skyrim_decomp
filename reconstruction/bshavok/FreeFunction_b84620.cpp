@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations and CrashLogger PDB names through FreeFunction_b84620.h and bshavok/SolverAccumulator_c16d70.h, labelled there).
-// Code origin: written from the pinned image listing with the sibling body named below beside it.
+// Code origin: the bodies named under Adapted bodies are adapted from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-od-ob1-noeh-reconstruction.json
 // 0xb84620 BuildAccumulators_b84620
@@ -8,6 +8,7 @@
 // CI hash: 0xb85200 ?hkRigidMotionUtilApplyForcesAndBuildAccumulators@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAVhkpMotion@@HHPEAU1@@Z
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators, BuildAccumulators_b84620 and the helpers they share after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
+// the bodies of BuildAccumulators_b84620, of hkRigidMotionUtilApplyForcesAndBuildAccumulators and of the helpers they share: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AddByteOffset, Broadcast, Scale, Interpolate, WriteCenterOfMass, Transpose, WriteInverseRotation, WriteRotated, WriteNoRotation, WriteFixed, WriteKeyframed: GUESS(low)
 // a_base, a_offset, a_value, a_velocity, a_factor, a_out, a_from, a_to, a_share, a_accumulator, a_state, a_x, a_y, a_z, a_rotation, a_axes, a_vector, a_motion, sphere: GUESS(low)
 #include "FreeFunction_b84620.h"
@@ -22,10 +23,10 @@ inline T* AddByteOffset(T* a_base, int a_offset)
     return reinterpret_cast<T*>(reinterpret_cast<std::intptr_t>(a_base) + a_offset);
 }
 
-// Repeats a number in all four lanes. It is taken by reference, so that a number in memory is loaded from there.
+// Repeats a number in all four lanes.
 inline __m128 Broadcast(const float& a_value)
 {
-    return _mm_set1_ps(a_value);  // one load for four lanes
+    return _mm_set1_ps(a_value);  // the same number four times
 }
 
 // Multiplies a velocity by a number that stands in all four lanes.
@@ -35,7 +36,7 @@ inline void Scale(SolverVector& a_velocity, const __m128& a_factor)
 }
 
 // The point between two others: the first one at a share of zero, the second one at one.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body that is neither fixed nor keyframed
 __forceinline void Interpolate(SolverVector& a_out, const SolverVector& a_from, const SolverVector& a_to, const __m128& a_share)
 {
     const __m128 to = _mm_shuffle_ps(a_share, a_share, _MM_SHUFFLE(0, 0, 0, 0));             // lane 0 in all lanes
@@ -44,7 +45,7 @@ __forceinline void Interpolate(SolverVector& a_out, const SolverVector& a_from, 
 }
 
 // Gives the accumulator the centre of mass at the start of the step.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body that is neither fixed nor keyframed
 __forceinline void WriteCenterOfMass(SolverAccumulator* a_accumulator, const hkMotionState& a_state, const hkStepInfo& a_info)
 {
     SolverVector center;
@@ -54,7 +55,7 @@ __forceinline void WriteCenterOfMass(SolverAccumulator* a_accumulator, const hkM
 }
 
 // Turns three columns into three rows; the fourth lanes are left with other numbers.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body with the inertia of a box
 __forceinline void Transpose(SolverVector& a_x, SolverVector& a_y, SolverVector& a_z)
 {
     const __m128 low = _mm_unpacklo_ps(a_x.GetQuad(), a_y.GetQuad());  // x and y of the first two columns in turn
@@ -66,7 +67,7 @@ __forceinline void Transpose(SolverVector& a_x, SolverVector& a_y, SolverVector&
 }
 
 // Gives the accumulator the rotation from the world to the body, the opposite of the body's own.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body with the inertia of a box
 __forceinline void WriteInverseRotation(SolverAccumulator* a_accumulator, const RotationAxes& a_rotation)
 {
     SolverVector x = a_rotation.columnX;
@@ -82,7 +83,7 @@ __forceinline void WriteInverseRotation(SolverAccumulator* a_accumulator, const 
 }
 
 // Turns a vector: the sum of the three columns, each times one component.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body with the inertia of a box
 __forceinline void WriteRotated(SolverVector& a_out, const RotationAxes& a_axes, const SolverVector& a_vector)
 {
     const __m128 x = _mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(0, 0, 0, 0));  // x in every lane
@@ -95,7 +96,7 @@ __forceinline void WriteRotated(SolverVector& a_out, const RotationAxes& a_axes,
 }
 
 // Gives the accumulator the axes of the world.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each body but those with the inertia of a box
 __forceinline void WriteNoRotation(SolverAccumulator* a_accumulator)
 {
     GetUnitX().Store(&a_accumulator->axes.columnX);
@@ -104,7 +105,7 @@ __forceinline void WriteNoRotation(SolverAccumulator* a_accumulator)
 }
 
 // A body that never moves: no velocity, no weight.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each fixed body
 __forceinline void WriteFixed(SolverAccumulator* a_accumulator)
 {
     StoreContext(&a_accumulator->context, 0);
@@ -118,7 +119,7 @@ __forceinline void WriteFixed(SolverAccumulator* a_accumulator)
 }
 
 // A body that keeps its velocity whatever it meets.
-// forced inline: hot path: runs for every body in every physics step
+// forced inline: hot path: runs in every physics step for each keyframed body
 __forceinline void WriteKeyframed(SolverAccumulator* a_accumulator, const hkpMotion* a_motion)
 {
     a_accumulator->type = kKeyframed;

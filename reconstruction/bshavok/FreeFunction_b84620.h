@@ -1,16 +1,18 @@
 // Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations; CrashLogger PDB names and more through bshavok/SolverAccumulator_c16d70.h and bshavok/hkbNode.h, labelled there).
-// Code origin: written from the pinned image listing with the sibling body named below beside it; the class layouts follow the community declarations.
+// Code origin: the bodies named under Adapted bodies are adapted from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0); the rest is written from the pinned image listing; the class layouts follow the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators, BuildAccumulators_b84620 and hkSweptTransform::GetInterpolationValue after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators, a_info, a_motions, a_numMotions, a_motionOffset, a_accumulatorsOut: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name and parameters of the function at src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
 // GetInterpolationValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name declared in include/hkSweptTransform.h:19, the body stands expanded in the function above
+// the bodies of BuildAccumulators_b84620, of hkRigidMotionUtilApplyForcesAndBuildAccumulators and of hkSweptTransform::GetInterpolationValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BuildAccumulators_b84620: GUESS(low); the same work without slowing the bodies down first, except for spheres and characters
 // hkpMotion, hkpBoxMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // transform, sweptTransform, deltaAngle, objectRadius, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal, rotation, translation, startTime, endTime, deltaTime, invDeltaTime, a_impulse, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MotionType, kMotionInvalid, kMotionDynamic, kMotionSphereInertia, kMotionBoxInertia, kMotionKeyframed, kMotionFixed, kMotionThinBoxInertia, kMotionCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumerators of hkpMotion, here outside the class
+// MotionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enumeration of hkpMotion, here outside the class
+// kMotionInvalid, kMotionDynamic, kMotionSphereInertia, kMotionBoxInertia, kMotionKeyframed, kMotionFixed, kMotionThinBoxInertia, kMotionCharacter: GUESS(low); the enumerators of that enumeration under longer names
 // hkHalf, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpMotion.h
 // StepReal, StoredMotionType, storage, value, Get, a_time, a_context, a_value, a_left, a_right: GUESS(low)
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
@@ -63,11 +65,11 @@ public:
 };
 static_assert(sizeof(hkStepInfo) == 0x10, "hkStepInfo size");
 
-// The upper half of a float.
+// A float kept in two bytes.
 class hkHalf
 {
 public:
-    // Widens the kept half to a whole float.
+    // Gives the float back.
     operator float() const;  // callee at 0xb86b30
 
     std::int16_t value;  // 00
@@ -91,7 +93,7 @@ class hkSweptTransform
 {
 public:
     // The share of the step that has passed at the given time.
-    // forced inline: hot path: runs for every body in every physics step
+    // forced inline: hot path: runs in every physics step for each body that is neither fixed nor keyframed
     __forceinline float GetInterpolationValue(float a_time) const
     {
         const float share = (a_time - centerOfMass0.GetLane(3)) * centerOfMass1.GetLane(3);
@@ -199,8 +201,8 @@ class hkpBoxMotion : public hkpMotion
 {
 };
 
-// Fills one accumulator for each motion and returns the place behind the last one. The entries of a_motions are the owners
-// of the motions; a motion stands a_motionOffset bytes further on.
+// Fills one accumulator for each motion and returns the place behind the last one. An entry of a_motions leads to a motion:
+// the motion stands a_motionOffset bytes behind the place that the entry points to, at that place itself when the offset is zero.
 SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, hkpMotion* const* a_motions, int a_numMotions, int a_motionOffset,
     SolverAccumulator* a_accumulatorsOut);  // compared: 0xb84620
 
