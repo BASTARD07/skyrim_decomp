@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through FreeFunction_5bdd80.h, names of the 2013 linker map, community declarations, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there).
-// Code origin: original, from the pinned image listing; names as labelled in the header; the licence line is for the community name MagicItem
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original, from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_5bdd80.h and are credited there
 // 0x949e40 ReplaceTagsWithText<EffectTags949e40>

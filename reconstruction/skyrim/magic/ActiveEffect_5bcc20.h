@@ -3,7 +3,7 @@
 // Adapted bodies: none here; AutoMemContext is that of the merged bscore/AutoMemContext.h, credited there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect::GetDescription, ActiveEffectReplaceTagsFunc, ReplaceTagsWithText, EffectSetting::QMagicItemDescription: SYMBOLS(tesv-2013-map); the map gives GetDescription a string and two texts
-// ActiveEffect, ActiveEffect::effect, Effect, Effect::baseEffect, EffectSetting, EffectSetting::magicItemDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect, ActiveEffect::spell, ActiveEffect::effect, MagicItem, Effect, Effect::baseEffect, EffectSetting, EffectSetting::magicItemDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: STANDIN SYMBOLS(tesv-2013-map)
 // BSString::Set: SYMBOLS(tesv-2013-map)
 // BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of BSStringT there
@@ -17,6 +17,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
+
+class MagicItem;
 
 // A string that owns its text.
 class BSString
@@ -71,9 +73,11 @@ class ActiveEffect
 public:
     void GetDescription(BSString& a_description, const char* a_numberOpen, const char* a_numberClose);  // compared: 0x5bcc20
 
-    std::uint8_t unk00[0x48];  // 00
+    std::uint8_t unk00[0x40];  // 00
+    MagicItem*   spell;        // 40
     Effect*      effect;       // 48
 };
+static_assert(offsetof(ActiveEffect, spell) == 0x40, "ActiveEffect::spell offset");
 static_assert(offsetof(ActiveEffect, effect) == 0x48, "ActiveEffect::effect offset");
 
 // Gives the text that stands for a tag in the description of a running effect.
