@@ -2,7 +2,7 @@
 // Code origin: Kyle's #5401 adaptation of the sibling routine, checked against DirectXTex/DirectXTexDDS.cpp.
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // LoadFromDDSMemory: COMMUNITY(microsoft/DirectXTex@8fe9c87d, MIT)
-// LoadFromDDSMemory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ScratchImage, TexMetadata: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted implementation from the sibling cited below
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1022030 DirectX::LoadFromDDSMemory
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_8_o2.cpp:692

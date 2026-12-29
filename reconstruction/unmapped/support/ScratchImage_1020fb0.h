@@ -2,7 +2,7 @@
 // Code origin: DirectXTex/DirectXTexImage.cpp declarations adapted from Kyle's #5401 unit using the shared texture types.
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // _DetermineImageArray, metadata, cpFlags, nImages, pixelSize: COMMUNITY(microsoft/DirectXTex@8fe9c87d, MIT)
-// _DetermineImageArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TexMetadata: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declaration shapes from the sibling cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_f_o2.cpp:191
 // AllocateAlignedPixels: GUESS(low) STANDIN; inferred from the use of its result as pixel storage
 #pragma once

@@ -2,7 +2,7 @@
 // Code origin: Kyle's #5401 declarations checked against DirectXTex/DirectXTexDDS.cpp, using the shared DDS types.
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // LoadFromDDSMemory, _DecodeDDSHeader, pSource, size, flags, metadata, image, convFlags: COMMUNITY(microsoft/DirectXTex@8fe9c87d, MIT)
-// LoadFromDDSMemory, _DecodeDDSHeader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ScratchImage, TexMetadata: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declaration shapes from the sibling cited below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_8_o2.cpp:692
 #pragma once
 
