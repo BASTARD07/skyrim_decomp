@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling game-code names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; the array and the search have the form of the merged unmapped/support/EntryList12b8300; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x12b83c0 NameList_1256c80::Contains12b83c0

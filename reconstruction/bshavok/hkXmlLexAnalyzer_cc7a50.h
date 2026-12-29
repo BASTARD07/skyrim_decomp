@@ -38,8 +38,8 @@ public:
 
     int Functioncc7a50();  // compared: 0xcc7a50
 
-    // Presumably reports a fault in the text and returns the token for it. The merged leaf Leafcc8030::Invoke is this
-    // function without its parameters, since its body reads neither; the call here passes the object and a text.
+    // Returns the token for a fault in the text. The merged leaf Leafcc8030::Invoke is this function without its parameters,
+    // since its body reads neither; the call here passes the object and a text. guess: other builds report the text.
     int Functioncc8030(const char* a_message);  // callee at 0xcc8030
 
     hkParserBuffer buffer;   // 10

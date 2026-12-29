@@ -8,18 +8,17 @@
 // InsertFront, a_ring, a_object, node, context, object: GUESS(low)
 #include "bhkEntityListener_1081b50.h"
 
-// Puts a new reference right behind the sentinel; does nothing when memory runs out. ObjectRing::PushFront does the same for an object that
-// may be null. Here the object is never null, and
-// its reference is counted without a test; the constructor of NiPointer always has that test.
-inline void InsertFront(ObjectRing& a_ring, NiRefObject* a_object)
+// Puts a new reference right behind the sentinel; does nothing when memory runs out. ObjectRing::PushFront does the same with a pointer
+// that may be null; this one takes a reference, because its caller has made sure that there is an object.
+inline void InsertFront(ObjectRing& a_ring, NiRefObject& a_object)
 {
     if (!a_ring.EnsureSentinel()) {
         return;
     }
     ObjectRing::Node* node = ObjectRing::NewNode();
     if (node) {
-        node->held._ptr = a_object;
-        a_object->IncRefCount();
+        node->held._ptr = &a_object;
+        a_object.IncRefCount();
         node->previousNode = a_ring.sentinel;
         node->nextNode = a_ring.sentinel->nextNode;
         a_ring.sentinel->nextNode->previousNode = node;
@@ -33,6 +32,6 @@ void bhkEntityListener::EntityAddedCallback(hkpEntity* a_entity)
     NiRefObject* object = GetListedObject(a_entity);
     if (object) {
         AutoMemContext context(kListenerMemoryContext);
-        InsertFront(objects, object);
+        InsertFront(objects, *object);
     }
 }

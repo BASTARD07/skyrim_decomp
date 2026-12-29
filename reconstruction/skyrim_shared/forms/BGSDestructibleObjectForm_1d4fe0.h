@@ -18,10 +18,14 @@
 // Where a walk over the children of a node is.
 struct ChildWalk_1d4fe0
 {
+    // Starts at the first child.
     explicit ChildWalk_1d4fe0(const ChildArray& a_children) : index(0), children(a_children) {}
 
+    // Tells whether there is a child left.
     bool HasMore() const { return index < children.firstFree; }
+    // The child at this place; may be null.
     NiAVObject* Current() const { return children[index]; }
+    // Goes to the next child.
     void Next() { ++index; }
 
     std::uint32_t     index;     // 00

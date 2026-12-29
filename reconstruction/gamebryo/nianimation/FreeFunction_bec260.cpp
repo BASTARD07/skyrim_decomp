@@ -12,22 +12,25 @@
 // Adapted bodies: none known
 #include "FreeFunction_bec260.h"
 
-// Copies a stored word out as an integer.
-inline void ReadVariable(const hkbVariableValue& a_variable, std::int32_t& a_out)
+// Copies a stored word out as an integer. Always succeeds; the result is like that of AskGraph.
+inline bool ReadVariable(const hkbVariableValue& a_variable, std::int32_t& a_out)
 {
     a_out = a_variable.i;
+    return true;
 }
 
-// Copies a stored word out as a number.
-inline void ReadVariable(const hkbVariableValue& a_variable, float& a_out)
+// Copies a stored word out as a number. Always succeeds.
+inline bool ReadVariable(const hkbVariableValue& a_variable, float& a_out)
 {
     a_out = a_variable.f;
+    return true;
 }
 
-// Gives out whether a stored word is set.
-inline void ReadVariable(const hkbVariableValue& a_variable, bool& a_out)
+// Gives out whether a stored word is set. Always succeeds.
+inline bool ReadVariable(const hkbVariableValue& a_variable, bool& a_out)
 {
     a_out = a_variable.i != 0;
+    return true;
 }
 
 // Asks the graph for an integer variable.
@@ -49,8 +52,8 @@ inline bool AskGraph(const BShkbAnimationGraph& a_graph, const BSFixedString& a_
 }
 
 // Reads a variable of the graph through the cache, and adds the variable to the cache when there is room. The graph itself is asked
-// when the setting turns the cache off, the cache has no memory, or a new variable finds the cache full.
-// False without a graph, or for a variable that is known to be missing.
+// when the setting turns the cache off, or when a new variable finds the cache full.
+// False without a graph, for a variable that is known to be missing, and when the cache is on but has no memory.
 template <class T>
 bool Functionbec260(const BSFixedString& a_name, T& a_out, VariableCachebec260& a_cache, const BSTSmartPointer<BShkbAnimationGraph>& a_graph, BSSpinLock& a_lock)
 {
@@ -69,9 +72,8 @@ bool Functionbec260(const BSFixedString& a_name, T& a_out, VariableCachebec260& 
             }
             askGraph = !entry;
             if (entry && entry->variable) {
-                ReadVariable(*entry->variable, a_out);
-                result = true;
-                askGraph = false;  // NOTE: original clears the flag again, although an entry has already cleared it
+                result = ReadVariable(*entry->variable, a_out);
+                askGraph = !result;
             }
         }
         if (askGraph) {

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling game-code names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; the array and the search have the form of the merged unmapped/support/EntryList12b8300; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NameList_1256c80, Contains12b83c0, a_name: GUESS(low) STANDIN; named as in the merged unmapped/support/FreeFunction_1256c80.h, which calls this function. Declared again because that header has the class without its data members
 // NameText12b83c0, NameArray12b83c0, NamePlace12b83c0, unk00, entries, names, place, a_place, a_other, data, unk08, size, begin, end, name: GUESS(low) STANDIN
@@ -22,6 +22,7 @@ public:
     // Starts at a name, or at nothing.
     explicit NamePlace12b83c0(const NameText12b83c0* a_place) : place(a_place) {}
 
+    // The name at this place.
     const NameText12b83c0& operator*() const { return *place; }
 
     // Goes to the next name.
@@ -31,6 +32,7 @@ public:
         return *this;
     }
 
+    // Tells whether two places differ.
     bool operator!=(const NamePlace12b83c0& a_other) const { return place != a_other.place; }
 
 private:

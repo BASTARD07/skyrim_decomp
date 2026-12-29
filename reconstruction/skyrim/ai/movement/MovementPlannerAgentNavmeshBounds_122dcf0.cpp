@@ -3,16 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x122dcf0 MovementPlannerAgentNavmeshBounds::SaveGame
-// CI hash: 0x122dcf0 ?SaveGame@MovementPlannerAgentNavmeshBounds@@UEAAXPEAVMovementSaveStream@@@Z
+// CI hash: 0x122dcf0 ?SaveGame@MovementPlannerAgentNavmeshBounds@@UEAAXAEAVBSPathingStreamWrite@@@Z
 // Adapted bodies: none
 #include "MovementPlannerAgentNavmeshBounds_122dcf0.h"
 
 // Writes the state, two floats, the polygons with their number in front, and last the path.
-void MovementPlannerAgentNavmeshBounds::SaveGame(MovementSaveStream* a_stream)
+void MovementPlannerAgentNavmeshBounds::SaveGame(BSPathingStreamWrite& a_stream)
 {
-    a_stream->Unk_04(eState);
-    a_stream->Unk_01(unk44);
-    a_stream->Unk_01(fTimeSinceLastRequest);
-    WritePolygons(*a_stream, polygons);
-    a_stream->WritePath(path);
+    a_stream.Unk_04(eState);
+    a_stream.Unk_01(unk44);
+    a_stream.Unk_01(fTimeSinceLastRequest);
+    WritePolygons(a_stream, polygons);
+    a_stream.WritePath(path);
 }

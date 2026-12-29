@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; community declarations; the pinned image listing; the sources of the included header, sibling sources among them; sibling sources through the origin check).
 // Code origin: original reconstruction from the pinned image listing; the declarations follow the merged skyrim_shared/world/GarbageCollection_64fe10.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CollectionArray_64f600::RemoveUnordered and CollectionArray_64f600::Shrink, from the merged skyrim_shared/world/GarbageCollection_64fe10.h (MIT)
+// Adapted bodies: CollectionArray_64f600::RemoveUnordered, CollectionArray_64f600::Shrink, NiPointer::~NiPointer and NiRefObject::DecRef, from the merged skyrim_shared/world/GarbageCollection_64fe10.h (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_f_f4.cpp:25 resembles NiRefObject::DecRef (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:540 resembles NiPointer::~NiPointer (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (found by the origin check, not opened for it; nothing was adapted from it; CC0-1.0)

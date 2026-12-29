@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkXmlLexAnalyzer_cc7a50.h"
 
-// Skips the text up to and including the mark that ends a comment. Reports a fault when the stream ends first.
+// Skips the text up to and including the mark that ends a comment. Returns the token for a fault when the stream ends first.
 int hkXmlLexAnalyzer::Functioncc7a50()
 {
     constexpr int kMarkLength = 3;

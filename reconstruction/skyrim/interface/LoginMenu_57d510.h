@@ -15,7 +15,7 @@
 extern const char         g_defaultEmailName18eeca0[];  // data at 0x18eeca0
 extern GPtr<GFxMovieView> g_movie3204d18;               // data at 0x3204d18; the current login movie
 extern GFxValue           g_value3204d20;               // data at 0x3204d20; the script object of the login dialog
-// RULE-EXCEPTION: R2, the merged LoginMenu_57c860.h has this string as a BSStringT; the class used here is the one whose Set is declared.
+// RULE-EXCEPTION: R2, the merged LoginMenu_57c860.h has this string as a BSStringT, which has no constructor from a text; this function makes such a string first.
 extern BSString           g_string3204d90;              // data at 0x3204d90
 
 // Makes a_value a string of the movie; a text that is not valid UTF-8 is converted first.

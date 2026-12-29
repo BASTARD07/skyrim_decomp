@@ -20,6 +20,7 @@ namespace
 
 // Takes a body out of the Havok world, or notes it for later while removals are held back.
 // NOTE: original also returns true, and does nothing, for a body without a wrapper or with one that is on its way out.
+// The two cases test the wrapper separately, where RemovePhantom tests it once for both.
 bool bhkWorld::RemoveEntity(hkpEntity* a_entity)
 {
     bool            result = false;

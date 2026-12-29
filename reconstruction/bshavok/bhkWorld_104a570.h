@@ -207,7 +207,7 @@ public:
     bool HasFlag(std::uint8_t a_mask) const { return (flags & a_mask) != 0; }
 
     std::uint64_t unk20;  // 20
-    std::uint8_t  flags;  // 28
+    std::uint8_t  flags;  // 28; the merged bhkSimpleShapePhantom_1087940.h has a bool here, but this function tests and sets single bits
 };
 static_assert(offsetof(bhkPhantom, flags) == 0x28, "bhkPhantom::flags offset");
 
