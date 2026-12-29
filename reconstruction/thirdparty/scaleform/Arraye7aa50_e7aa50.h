@@ -4,7 +4,7 @@
 // GArrayDataBase::a_heapAddr, GArrayDataBase::a_newSize, GArrayDataBase::oldSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names used there in GArrayDataBase::ResizeNoConstruct, which Arraye7aa50::Resize follows
 // GArrayDataBase, AllocInfo, GMemory, UPInt: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Arraye7aa50, Arraye7aa50::DestroyArray, Elemente7aa50, AutoHeapAllocator103, AutoHeapAllocator103::Alloc, unk08: GUESS(low) STANDIN; of the elements only the size and the virtual destructor are known
-// Arraye7aa50::Resize, a_elements, a_count, a_size, element, info: GUESS(low)
+// Arraye7aa50::Resize, Elemente7aa50::Elemente7aa50, a_elements, a_count, a_size, element, info: GUESS(low)
 // Adapted bodies: Arraye7aa50::Resize follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT), and DestroyArray stands for the allocator call there. Reserve comes from GArrayDataBase_e5f480.h, which states its origin.
 #pragma once
 
@@ -16,6 +16,7 @@
 class Elemente7aa50
 {
 public:
+    Elemente7aa50();           // callee at 0xe03a20
     virtual ~Elemente7aa50();  // slot 0x0
 
     std::uint64_t unk08[3];  // 08

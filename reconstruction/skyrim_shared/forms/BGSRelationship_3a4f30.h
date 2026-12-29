@@ -12,12 +12,14 @@ class BGSRelationship : public TESForm
 {
 public:
     // SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    void SaveGame(BGSSaveFormBuffer*) override;
+    void SaveGame(BGSSaveFormBuffer* a_buf) override;  // compared: 0x3a4f30
     virtual void InitializeData();  // compared: 0x3a46b0
 
-    // unk20, unk28, unk30, unk38: GUESS(low)
-    void*         unk20;  // 20
-    void*         unk28;  // 28
-    void*         unk30;  // 30
-    std::uint32_t unk38;  // 38
+    // The bit of the change flags under which the level of the relationship is saved.
+    static constexpr std::uint32_t kRelationshipDataBit = 1;
+
+    TESForm*      npc1;       // 20
+    TESForm*      npc2;       // 28
+    TESForm*      assocType;  // 30
+    std::uint32_t level;      // 38
 };

@@ -2,17 +2,20 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xe7a9e0 Functione7a9e0
+// CI hash: 0xe7a9e0 ?Functione7a9e0@@YAXPEAUArraye7aa50@@_K@Z
 // Adapted bodies: none.
 #include "FreeFunction_e7a9e0.h"
 
-// Resize the array and initialize each newly added item.
-void Functione7a9e0(Arraye7a9e0* array, std::size_t size)
+// Resize the array and construct each newly added element.
+void Functione7a9e0(Arraye7aa50* a_array, std::size_t a_size)
 {
-    const auto oldSize = array->count;
-    resizee7a9e0(array, array, size);
-    if (size > oldSize) {
-        auto* next = array->items + oldSize;
-        for (auto remaining = size - oldSize; remaining; --remaining)
-            constructe7a9e0(next++);
+    const auto oldSize = a_array->size;
+    a_array->Resize(a_array, a_size);
+    if (a_size > oldSize) {
+        auto* next = a_array->data + oldSize;
+        for (auto remaining = a_size - oldSize; remaining; --remaining) {
+            ::new (next) Elemente7aa50;
+            ++next;
+        }
     }
 }

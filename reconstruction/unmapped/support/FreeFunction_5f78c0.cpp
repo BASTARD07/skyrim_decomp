@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x5f78c0 Function5f78c0
+// CI hash: 0x5f78c0 ?Function5f78c0@@YA_NPEAUContext5f78c0@@IPEAX@Z
 // Adapted bodies: none.
 #include "FreeFunction_5f78c0.h"
 
@@ -10,7 +11,7 @@ bool Function5f78c0(Context5f78c0* context, unsigned id, void* data)
 {
     bool result;
     {
-        Guard5f78c0 guard(&context->lock);
+        BSAutoLock<BSCriticalSection> guard(context->lock);
         result = process5f78c0(id, context, data, &context->state);
     }
     context->pending = 0;

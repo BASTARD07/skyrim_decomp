@@ -8,20 +8,15 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "BGSRelationship_3a4f30.h"
 
-bool RelationshipFlagged(void*);
-
-void SaveHandle(void*, void*, bool);
-
-static bool TestBit(std::uint32_t word, unsigned bit) { return (word >> bit) & 1; }
-
-void BGSRelationship::SaveGame(BGSSaveFormBuffer* buf)
+void BGSRelationship::SaveGame(BGSSaveFormBuffer* a_buf)
 {
-    TESForm::SaveGame(buf);
-    if (RelationshipFlagged(this)) {
-        SaveHandle(buf, unk20, false);
-        SaveHandle(buf, unk28, false);
-        SaveHandle(buf, unk30, false);
+    TESForm::SaveGame(a_buf);
+    if (IsTemporaryFormID()) {
+        a_buf->SaveForm(npc1, false);
+        a_buf->SaveForm(npc2, false);
+        a_buf->SaveForm(assocType, false);
     }
-    const auto flags = *reinterpret_cast<const std::uint32_t*>(reinterpret_cast<const std::uint8_t*>(buf) + 0x1b);
-    if (TestBit(flags, 1)) buf->SaveDataEndian(&unk38, 4, 4, 0);
+    if (a_buf->IsChanged(kRelationshipDataBit)) {
+        a_buf->SaveDataEndian(&level, 4, 4, 0);
+    }
 }

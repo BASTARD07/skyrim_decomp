@@ -1,36 +1,19 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function5f78c0, Context5f78c0, Lock5f78c0, Guard5f78c0, storage, reserved, state, lock, pending, process5f78c0, EnterCriticalSection, LeaveCriticalSection: GUESS(low)
+// Function5f78c0, Context5f78c0, reserved, state, lock, pending, process5f78c0, context, id, data, result, guard: GUESS(low)
+// BSCriticalSection, BSAutoLock: from the included header, labelled there
 #pragma once
 
 #include <cstdint>
 
-struct Lock5f78c0 {
-    std::uint64_t storage[5];
-};
-
-extern "C" __declspec(dllimport) void EnterCriticalSection(Lock5f78c0*);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(Lock5f78c0*);
-
-struct Guard5f78c0 {
-    Lock5f78c0* lock;
-
-    explicit Guard5f78c0(Lock5f78c0* value) : lock(value) {
-        EnterCriticalSection(lock);
-    }
-
-    ~Guard5f78c0() {
-        if (lock)
-            LeaveCriticalSection(lock);
-    }
-};
+#include "../../bscore/BSCriticalSection_5eec80.h"
 
 struct Context5f78c0 {
     void* reserved;
     void* state;
-    Lock5f78c0 lock;
-    unsigned pending;
+    BSCriticalSection lock;
+    std::uint32_t pending;
 };
 
 bool process5f78c0(unsigned, Context5f78c0*, void*, void**);
