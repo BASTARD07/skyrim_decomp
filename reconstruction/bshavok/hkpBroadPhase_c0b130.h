@@ -19,8 +19,9 @@
 
 #include "bshavok/hkpBroadPhase_c0cfe0.h"
 
-// A box on the broad phase's integer grid, aligned like the box of floats it is made from.
-// The same members as in bshavok/hkpCollidableMediator_1160d80.h, which has an hkpBroadPhase of its own and cannot be included here.
+// A box on the broad phase's integer grid, with the members it has in bshavok/hkpCollidableMediator_1160d80.h. That header has an
+// hkpBroadPhase of its own and cannot be included here; it declares the box without an alignment.
+// guess: aligned like the box of floats it is converted from.
 struct alignas(hkVector4) hkAabbUint32
 {
     std::uint32_t min[3];           // 00
