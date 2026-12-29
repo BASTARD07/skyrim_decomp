@@ -19,8 +19,8 @@ namespace
 template <class T>
 inline T* AddByteOffset(T* a_base, int a_offset)
 {
-    // RULE-EXCEPTION: R4, R19, the offset is only known at run time, from the caller.
-    return reinterpret_cast<T*>(reinterpret_cast<char*>(a_base) + a_offset);
+    // RULE-EXCEPTION: R19, the offset is only known at run time, from the caller, so the step is taken on the address.
+    return reinterpret_cast<T*>(reinterpret_cast<std::intptr_t>(a_base) + a_offset);
 }
 
 // Repeats a number in all four lanes. It is taken by reference, so that a number in memory is loaded from there.
