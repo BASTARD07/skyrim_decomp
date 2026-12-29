@@ -21,7 +21,7 @@ constexpr char kBracketStart = '[';
 constexpr char kBracketEnd = ']';
 constexpr char kTextSign = '=';
 
-// Replaces the tags in square brackets. The text of the tag that is named at 0x1978580 takes the tag's place if Function9924d0 returns true;
+// Replaces the tags in square brackets. The text of the tag that is named at 0x1978580 takes the tag's place when Function9924d0 says yes;
 // every other tag is left out.
 void ReplaceBracketTags949980(BSString& a_text)
 {
