@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; symbol file names; community declarations, sibling names confirmed by label checks and sibling sources through included headers. Origin comparisons cite momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed).
-// Code origin: original reconstruction from the pinned image listing; one step of Init is adapted from the sibling body named below.
+// Code origin: original reconstruction from the pinned image listing; the steps of Init listed under "Adapted bodies" are adapted from the sibling body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10629a0 bhkCharacterControllerCinfo::Init
 // CI hash: 0x10629a0 ?Init@bhkCharacterControllerCinfo@@QEAAXXZ
-// Adapted bodies: bhkCharacterControllerCinfo::Init, only the order in which each path sets the middle and the first capsule end, from the sibling file below (CC0-1.0).
+// Adapted bodies: bhkCharacterControllerCinfo::Init, only the zero initialization of the capsule ends, the order in which each path sets the middle and the first capsule end, and the horizontal path's copy of the middle into the first end with its height cleared, from the sibling file below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d90000_6_f5_mbsscraparray-bstarray-nipoint3a-nipoint3ops-nipoint3.cpp:274
 // The origin check reports NiPoint3::operator[] (src/RE/N/NiPoint3.cpp:6), hkVector4::Dot3 (src/RE/H/hkVector4.cpp:47), hkpWorldObject::GetCollidable (src/RE/H/hkpWorldObject.cpp:8) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 #include "bhkCharacterControllerCinfo_10629a0.h"
@@ -63,7 +63,6 @@ void bhkCharacterControllerCinfo::Init()
     } else {
         const float defaultExtent = scale * 25.0f;
         NiPoint3 middle;
-        // Zero-initialize both capsule endpoints before computing the character bounds.
         NiPoint3A ends[2] = { g_zeroPoint331c458, g_zeroPoint331c458 };
         NiPoint3 extents(defaultExtent, defaultExtent, defaultExtent);
         bhkRigidBody* bumper = collector.bumper;
@@ -102,7 +101,9 @@ void bhkCharacterControllerCinfo::Init()
         float capsuleRadius;
         float length;
         if (IsFlagSet(kHorizontal)) {
-            ends[0] = NiPoint3(middle.x, middle.y, 0.0f);
+            // The capsule lies along the longer horizontal axis, level with the origin.
+            ends[0] = middle;
+            ends[0].z = 0.0f;
             std::uint32_t longAxis = 1;
             std::uint32_t shortAxis = 0;
             if (extents.x > extents.y) {

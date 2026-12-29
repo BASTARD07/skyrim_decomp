@@ -1,6 +1,22 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names; symbol file names; community declarations, sibling names confirmed by label checks and sibling sources through included headers. Origin comparisons cite momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed).
-// Code origin: original reconstruction from the pinned image listing; the step of Init adapted from a sibling is named in the .cpp.
+// Code origin: original reconstruction from the pinned image listing; the steps of Init adapted from a sibling are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: none in this header. The origin check reports NiPoint3::operator[] (src/RE/N/NiPoint3.cpp:6), hkVector4::Dot3 (src/RE/H/hkVector4.cpp:47), hkpWorldObject::GetCollidable (src/RE/H/hkpWorldObject.cpp:8) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (searched for its constructor and constants after operator= was written; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:21439 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_6_f2.cpp:32 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_2_o2.cpp:959 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_c_f4.cpp:511 resembles NiPoint3A::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:25431 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:16 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_od.cpp:1482 resembles hkpWorldObject::GetCollidable (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d90000_6_f5_mbsscraparray-bstarray-nipoint3a-nipoint3ops-nipoint3.cpp:225 resembles bhkCharacterControllerCinfo::SetFlag (opened only after SetFlag was written; SetFlag was not adapted from it; CC0-1.0)
 // bhkShape, bhkRigidBody, bhkCapsuleShape, bhkListShape, BSBound, NiAVObject, BSFadeNode, hkpShape, hkpWorldObject: EXE_RTTI STANDIN; partial views
 // bhkCharacterControllerCinfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged bhkCharacterControllerCinfo_10628a0.h leaves 0x08..0x38 and 0x50..0x90 as opaque bytes
 // bhkCharacterControllerCinfo::Init: SYMBOLS(tesv-2013-map); one of the names the map gives the class, matched to this function by guess
@@ -15,22 +31,6 @@
 // Scale, GetHalfExtents, GetCenter, Larger, Smaller, Reserve, GetShape, GetShapeIndex, GetStepHeight, GetShrinkConvex, GetKeepDistance, GetStepScale, SetFlag, IsFlagSet, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low)
 // w, bodies, bumper, shapes, filters, object, stepHeight, scale, shapeIndex, actorHeight, height, initialRadius, initialHeight, flags, initialized, useDefaultShape, hasBumper, keepScaled, shrinkConvex, kHorizontal, kListShape, kBumper: GUESS(low)
 // bhkCharacterControllerCinfo::radius, CharacterCollisionCollector::unk28, unk00, unk08, unk10, unk18, unk20, unk29, unk40, unk48, unk5C, unk78, unkA1: GUESS(low)
-// Adapted bodies: none in this header. The origin check reports NiPoint3::operator[] (src/RE/N/NiPoint3.cpp:6), hkVector4::Dot3 (src/RE/H/hkVector4.cpp:47), hkpWorldObject::GetCollidable (src/RE/H/hkpWorldObject.cpp:8) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:21439 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_6_f2.cpp:32 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_2_o2.cpp:959 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_c_f4.cpp:511 resembles NiPoint3A::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:25431 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:16 resembles Smaller (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_od.cpp:1482 resembles hkpWorldObject::GetCollidable (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d90000_6_f5_mbsscraparray-bstarray-nipoint3a-nipoint3ops-nipoint3.cpp:225 resembles bhkCharacterControllerCinfo::SetFlag (opened only after SetFlag was written; SetFlag was not adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -48,10 +48,12 @@ class hkpShape;
 
 struct NiPoint3
 {
+    // Leaves the parts unset.
     NiPoint3() {}
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
     NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
 
+    // Copies the three parts.
     NiPoint3& operator=(const NiPoint3& a_rhs)
     {
         x = a_rhs.x;
@@ -60,8 +62,10 @@ struct NiPoint3
         return *this;
     }
 
+    // Scales all three parts.
     friend NiPoint3 operator*(float a_scale, const NiPoint3& a_point) { return NiPoint3(a_scale * a_point.x, a_scale * a_point.y, a_scale * a_point.z); }
 
+    // The part along one axis: 0 is x, 1 is y, 2 is z.
     float& operator[](std::uint32_t a_axis) { return (&x)[a_axis]; }
 
     float x;  // 00
@@ -75,10 +79,12 @@ extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 class alignas(16) NiPoint3A : public NiPoint3
 {
 public:
+    // Leaves the parts unset.
     NiPoint3A() {}
     NiPoint3A(float a_x, float a_y, float a_z) : NiPoint3(a_x, a_y, a_z) {}
     NiPoint3A(const NiPoint3& a_rhs) : NiPoint3(a_rhs) {}
 
+    // Copies the three parts of a plain point.
     NiPoint3A& operator=(const NiPoint3& a_rhs)
     {
         NiPoint3::operator=(a_rhs);
@@ -104,6 +110,7 @@ struct hkVector4
     void Add(const hkVector4& a_lhs, const hkVector4& a_rhs) { quad = _mm_add_ps(a_lhs.quad, a_rhs.quad); }
     // packed: scales all four parts at once
     void Scale(float a_scale) { quad = _mm_mul_ps(quad, _mm_set1_ps(a_scale)); }
+    // One of the four parts.
     const float& operator[](int a_part) const { return quad.m128_f32[a_part]; }
 
     // The dot product of the first three parts.
@@ -126,6 +133,7 @@ struct hkVector4
 // Four packed parts without the alignment of hkVector4.
 struct ShapeCenter
 {
+    // Copies all four parts.
     ShapeCenter& operator=(const hkVector4& a_rhs)
     {
         // packed: unaligned store, the member may not be aligned
@@ -139,8 +147,9 @@ struct ShapeCenter
     float w;  // 0C
 };
 
-// The larger and the smaller of two numbers.
+// The larger of two numbers.
 inline float Larger(float a_lhs, float a_rhs) { return a_lhs > a_rhs ? a_lhs : a_rhs; }
+// The smaller of two numbers.
 inline float Smaller(float a_lhs, float a_rhs) { return a_lhs < a_rhs ? a_lhs : a_rhs; }
 
 struct hkAabb
@@ -196,6 +205,7 @@ class hkpWorldObject
 public:
     virtual ~hkpWorldObject();
 
+    // The part of the object that holds its shape.
     const hkpCollidable* GetCollidable() const { return &collidable; }
 
     std::uint8_t  unk08[0x18];  // 08
@@ -218,6 +228,7 @@ public:
 class bhkShape : public NiRefObject
 {
 public:
+    // Shapes come from the game's own memory manager.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     hkpShape*     referencedObject;  // 10
@@ -236,6 +247,7 @@ public:
 template <class T>
 struct ShapeArray : hkArray<T>
 {
+    // Starts empty; the flag marks storage the array does not own.
     ShapeArray()
     {
         this->_data = nullptr;
@@ -246,6 +258,7 @@ struct ShapeArray : hkArray<T>
 
 struct bhkListShapeCinfo
 {
+    // Starts with no shapes.
     bhkListShapeCinfo() : unk00(0) {}
     ~bhkListShapeCinfo();  // callee at 0x1069160
 
@@ -293,6 +306,7 @@ template <class T>
 class CollectedArray : public BSScrapArray<T>
 {
 public:
+    // Asks for room for a number of elements.
     void Reserve(std::uint32_t a_room)
     {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
@@ -303,6 +317,7 @@ public:
 // Gathers the collision bodies below an object, and the bumper body apart from them.
 struct CharacterCollisionCollector
 {
+    // Starts with nothing found and room for 15 bodies.
     CharacterCollisionCollector() : bumper(nullptr), unk28(false), unk29(false) { bodies.Reserve(15); }
 
     CollectedArray<NiPointer<bhkRigidBody>> bodies;  // 00
@@ -344,12 +359,16 @@ public:
             flags &= ~a_flag;
         }
     }
+    // Whether a flag is set.
     bool IsFlagSet(std::uint32_t a_flag) const { return (flags & a_flag) != 0; }
 
     // Returns shape index 0 when unk40 is non-null, otherwise shapeIndex.
     std::int32_t GetShapeIndex() const { return unk40 ? 0 : shapeIndex; }
+    // The height the character can step up.
     float GetStepHeight() const { return stepHeight; }
+    // The shrink option handed to CreateCharacterShape.
     bool GetShrinkConvex() const { return shrinkConvex; }
+    // The shape at the current shape index.
     bhkShape* GetShape() const { return shapes[GetShapeIndex()]; }
 
     std::uint64_t       unk08;             // 08
