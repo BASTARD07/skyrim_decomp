@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GPtr, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adopt, a_src, a_object, T: GUESS(low)
-// Split off from GPtr.h, which includes this file.
+// The constructor from a plain pointer takes over a count; the community class adds one there.
 #pragma once
 
 // A pointer that owns one count of its object.

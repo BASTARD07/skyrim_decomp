@@ -22,7 +22,7 @@ inline void GFxCharacterHandle::ChangeName(const GASString& a_name, GFxASCharact
     GString path;
     if (a_parent) {
         a_parent->GetAbsolutePath(&path);
-        path.AppendString(g_pathSeparator, -1);
+        path.AppendString(g_nameSeparator17f5da0, -1);
     }
     path.AppendString(name.c_str(), -1);
     GASStringManager* const manager = a_name.node->GetManager();
@@ -33,11 +33,11 @@ inline void GFxCharacterHandle::ChangeName(const GASString& a_name, GFxASCharact
 void GFxASCharacter::Functiond38130(const GASString& a_name)
 {
     if (a_name.node->size != 0) {
-        flags &= ~kNameNotSet;
+        buttonFlags &= ~kNameNotSet;
     }
-    if (handle.ptr) {
-        handle.ptr->ChangeName(a_name, parentClip);
+    if (handle) {
+        handle->ChangeName(a_name, parentClip);
     } else {
-        handle.Adopt(new (this) GFxCharacterHandle(a_name, parentClip, this));
+        AdoptHandle(new (this) GFxCharacterHandle(a_name, parentClip, this));
     }
 }
