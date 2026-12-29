@@ -14,6 +14,7 @@
 // hkHalf, gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpMotion.h
 // StepReal, StoredMotionType, storage, value, Get, a_time, a_context, a_value, a_left, a_right: GUESS(low)
 // GetSweptTransform, GetTransform, GetRotation, GetCenterOfMassInWorld, GetDeactivationClass, GetUnitX, GetUnitY, GetUnitZ, Maximum, StoreContext: GUESS(low)
+// accumulator, alongX, alongY, alongZ, box, center, deltaTime of the two functions, from, high, i, inverse, low, motion, one, share, to, x, y, z: GUESS(low); local names
 // g_one183dd50: GUESS(low); a constant in the image, named by address
 // SolverAccumulator, SolverVector, RotationAxes: from SolverAccumulator_c16d70.h, labelled there; one vector class serves the accumulators and the motions, which are copied into each other
 #pragma once
@@ -38,8 +39,11 @@ void StoreContext(std::uint8_t* a_context, std::uint8_t a_value);  // callee at 
 class StepReal
 {
 public:
+    // Reads the number.
     float Get() const { return storage; }
-    operator float() const { return Get(); }  // the number itself
+
+    // Reads the number where one is expected.
+    operator float() const { return Get(); }
 
     float storage;  // 00
 };
@@ -59,6 +63,7 @@ static_assert(sizeof(hkStepInfo) == 0x10, "hkStepInfo size");
 class hkHalf
 {
 public:
+    // Widens the kept half to a whole float.
     operator float() const;  // callee at 0xb86b30
 
     std::int16_t value;  // 00
@@ -69,6 +74,7 @@ static_assert(sizeof(hkHalf) == 0x2, "hkHalf size");
 class hkTransform
 {
 public:
+    // The rotation without the position.
     const RotationAxes& GetRotation() const { return rotation; }
 
     RotationAxes rotation;     // 00
@@ -132,6 +138,7 @@ enum MotionType
 class StoredMotionType
 {
 public:
+    // Reads the byte as one of the types.
     operator MotionType() const;  // callee at 0xb86b20
 
     std::uint8_t storage;  // 00
