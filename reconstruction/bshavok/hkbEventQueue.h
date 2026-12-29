@@ -26,7 +26,7 @@
 #include "hkArray.h"
 #include "hkRefPtr.h"
 #include "hkbSymbolIdMap.h"
-#include "hkbEventQueueStorage.h"
+#include "hkbEventQueue_bd0690.h"
 
 class hkbNode;
 class hkbFootIkDriver;

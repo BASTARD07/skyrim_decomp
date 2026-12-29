@@ -5,10 +5,20 @@
 // hkbEventPayload, hkbStringEventPayload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member this file reads
 // AnimationGraphSaveData, NodeRecord, StateRecord, FloatRecord, FlagRecord, ClipRecord, PointsRecord, MotionRecord, BlendedMotionRecord, SequenceRecord, SavedPoint, SavedTransform, SavedEvent: GUESS(low); what a save keeps of the nodes
 // NonNullText, GetEmptyString, GetCharacters, StreamWriter, VariableWriter, GatherSaveData, WriteChangedVariables, FreeQueueItems, WriteName, WriteCount, WriteText, WriteUInt, WritePoint, WriteArray, HasVariables, GetName, CopyTo: GUESS(low)
-// payload, name, value, stream, graph, text, capacity, state, writer, variables, queue, events, waiting, project, saved, event, transform, count08, count28, a_character, a_count, a_data, a_items, a_name, a_out, a_point, a_saveClipInfo, a_stream, a_text, a_value, a_values, a_variables, a_writer: GUESS(low)
+// payload, name, value, stream, graph, text, capacity, state, writer, variables, queue, events, waiting, project, saved, event, transform, count08, count28, a_character, a_count, a_data, a_items, a_name, a_out, a_point, a_saveClipInfo, a_stream, a_text, a_value, a_values, a_variables, a_writer, abSaveClipInfo, arWriteTo, i, j: GUESS(low)
 // unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1A, unk1C, unk20, unk22, unk24, unk26, unk27, unk28, unk38, unk3C, unk68, unk90, unk98, unk9C, unk9D, unk000, unk020, unk040, unk060, unk080, unk0A0, unk0C0, unk0E0, unk100, unk120, unk140, unk160, a_unk000, a_unk020, a_unk040, a_unk060, a_unk080, a_unk0A0, a_unk0C0, a_unk0E0, a_unk100, a_unk120, a_unk140, a_unk160: GUESS(low); numbered by offset
-// BShkbAnimationGraph, hkbCharacter: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h; BShkbHkxDB::ProjectDBData: from gamebryo/nianimation/ProjectDBData_bd3040.h; IAnimationStreamWrite: from gamebryo/nianimation/IAnimationStreamWrite.h; labelled there
-// BSScrapArray, BSTArray: from bscore/BSTArray_3c39c0.h; hkbEventQueue, hkQueue, hkbEvent: from bshavok/hkbEventQueueStorage.h; hkStringPtr: from bshavok/hkStringPtr_aa7850.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; BSFixedString: from bscore/BSFixedString_95fb80.h; GetThreadHeapc467a0, BlockFree: from bshavok/hkMemoryRouter_c467a0.h; hkQsTransform, hkVector4: from bshavok/hkQsTransform.h and bshavok/hkVector4.h; Obj17b0710, g_unk326fb48: from unmapped/support/Obj17b0710.h; labelled there
+// BShkbAnimationGraph, hkbCharacter: from gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h, labelled there
+// BShkbHkxDB, ProjectDBData, eventNames, hkbVariableValueSet, variableIndices: from gamebryo/nianimation/ProjectDBData_bd3040.h, labelled there
+// IAnimationStreamWrite, WriteVector, hkQsTransform, hkVector4: from gamebryo/nianimation/IAnimationStreamWrite.h, labelled there
+// BSScrapArray, BSTArray, QSize: from bscore/BSTArray_3c39c0.h, labelled there
+// Dequeue, Functionafdba0, IsEmpty, hkQueue, hkbEvent, hkbEventQueue, id: from bshavok/hkbEventQueue_bd0690.h, labelled there
+// Text, hkStringPtr: from bshavok/hkStringPtr_aa7850.h, labelled there
+// BSTScatterTable: from bscore/BSTHashMap_3dad50.h, labelled there
+// BSFixedString: from bscore/BSFixedString_95fb80.h, labelled there
+// GetThreadHeapc467a0, BlockFree: from bshavok/hkMemoryRouter_c467a0.h, labelled there
+// hkQsTransform: from bshavok/hkQsTransform.h, labelled there
+// hkVector4: from bshavok/hkVector4.h, labelled there
+// Obj17b0710, g_unk326fb48: from unmapped/support/Obj17b0710.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,7 +30,8 @@
 #include "bshavok/hkQsTransform.h"
 #include "bshavok/hkStringPtr_aa7850.h"
 #include "bshavok/hkVector4.h"
-#include "bshavok/hkbEventQueueStorage.h"
+#include "bshavok/hkbEventQueue_bd0690.h"
+#include "gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h"
 #include "gamebryo/nianimation/IAnimationStreamWrite.h"
 #include "gamebryo/nianimation/ProjectDBData_bd3040.h"
 #include "unmapped/support/Obj17b0710.h"
@@ -28,10 +39,11 @@
 const BSFixedString& GetEmptyString();  // callee at 0x17eed0
 
 // A string that is never null: a missing text becomes the empty string.
-// RULE-EXCEPTION: R1, bscore/NonNullFixedString_bda0f0.h builds the same on another declaration of BSFixedString and cannot be included here.
+// RULE-EXCEPTION: R1, main's class that does the same is built on another declaration of BSFixedString and cannot be included here.
 class NonNullText : public BSFixedString
 {
 public:
+    // Starts as the empty string.
     NonNullText() : BSFixedString(GetEmptyString()) {}
 
     NonNullText(const char* a_text) : BSFixedString(a_text)
@@ -64,6 +76,7 @@ static_assert(sizeof(SavedPoint) == 0x10, "SavedPoint size");
 // A transform without the alignment of its vectors.
 struct SavedTransform
 {
+    // Fills a transform with the same three vectors.
     void CopyTo(hkQsTransform& a_out) const { memcpy_s(&a_out, sizeof(a_out), this, sizeof(*this)); }
 
     SavedPoint unk00;  // 00
@@ -75,6 +88,7 @@ static_assert(sizeof(SavedTransform) == 0x30, "SavedTransform size");
 // What a save keeps of a node begins with the node's name.
 struct NodeRecord
 {
+    // The name of the node.
     const BSFixedString& GetName() const { return name; }
 
     BSFixedString name;  // 00
@@ -216,7 +230,7 @@ public:
 };
 static_assert(offsetof(hkbStringEventPayload, data) == 0x10, "hkbStringEventPayload::data offset");
 
-// RULE-EXCEPTION: R1, bshavok/hkbBehaviorGraph.h and gamebryo/nianimation/ProjectDBData_bd3040.h cannot be included together, both define hkbVariableValueSet.
+// RULE-EXCEPTION: R1, the header of the whole class defines hkbVariableValueSet again and cannot be included here.
 class hkbBehaviorGraphData
 {
 public:
@@ -257,6 +271,7 @@ inline void FreeQueueItems(T* a_items, std::int32_t a_count)
     GetThreadHeapc467a0().BlockFree(a_items, a_count * sizeof(T));
 }
 
+// Gives the storage back, when there is any.
 template <class T>
 inline hkQueue<T>::~hkQueue()
 {
@@ -272,23 +287,34 @@ class StreamWriter
 public:
     explicit StreamWriter(IAnimationStreamWrite& a_stream) : stream(a_stream) {}
 
+    // A pooled string, as text.
     void WriteName(const BSFixedString& a_name)
     {
         const char* const text = GetCharacters(a_name);
         stream.Unk_0B(text);
     }
 
+    // The number of records that follow.
     void WriteCount(std::uint32_t a_count) { stream.Unk_0A(a_count); }
 
+    // Characters as they are.
     void WriteText(const char* const& a_text) { stream.Unk_0B(a_text); }
+    // One real number.
     void WriteFloat(const float& a_value) { stream.WriteFloat(a_value); }
+    // One flag.
     void WriteFlag(const bool& a_value) { stream.WriteFlag(a_value); }
+    // A signed 16-bit number.
     void WriteShort(const std::int16_t& a_value) { stream.WriteShort(a_value); }
+    // An unsigned 16-bit number.
     void WriteUShort(const std::uint16_t& a_value) { stream.WriteUShort(a_value); }
+    // A signed 32-bit number.
     void WriteInt(const std::int32_t& a_value) { stream.WriteInt(a_value); }
+    // An unsigned 32-bit number.
     void WriteUInt(const std::uint32_t& a_value) { stream.Unk_0A(a_value); }
+    // A transform.
     void WriteTransform(const hkQsTransform& a_value) { stream.WriteTransform(a_value); }
 
+    // Four floats, as a vector.
     void WritePoint(const SavedPoint& a_point)
     {
         hkVector4 value;
@@ -306,6 +332,7 @@ public:
         }
     }
 
+    // The number of flags, then the flags.
     void WriteArray(const BSScrapArray<FlagRecord>& a_values)
     {
         WriteCount(a_values.QSize());

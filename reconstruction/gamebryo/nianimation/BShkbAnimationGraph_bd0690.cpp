@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbd0690 BShkbAnimationGraph::Functionbd0690
+// CI hash: 0xbd0690 ?Functionbd0690@BShkbAnimationGraph@@QEBA_NAEAVIAnimationStreamWrite@@_N@Z
 #include "BShkbAnimationGraph_bd0690.h"
 
 // Writes what a saved game keeps of the graph: the values of its nodes, the variables that changed and the events that wait. Always returns true.
