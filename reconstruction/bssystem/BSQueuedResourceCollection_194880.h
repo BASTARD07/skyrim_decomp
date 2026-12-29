@@ -27,7 +27,6 @@
 // BSResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot02, unk55, count: GUESS(low)
 // BSTArrayBase, BSTSmallArrayHeapAllocator, MemoryManager: from the included headers, labelled there
-// a_texLoadLevel: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -160,7 +159,6 @@ namespace BSModelDB
         struct ArgsType
         {
             // The usual way for a model with the given kind of level-of-detail fade.
-            ArgsType(std::uint32_t a_LODmult, std::uint32_t a_texLoadLevel) : LODmult(a_LODmult), texLoadLevel(a_texLoadLevel), unk8(true), unk9(false), unkA(true), postProcess(true) {}
             explicit ArgsType(std::uint32_t a_LODmult) : LODmult(a_LODmult), texLoadLevel(3), unk8(true), unk9(false), unkA(true), postProcess(true) {}
 
             std::uint32_t LODmult;       // 0

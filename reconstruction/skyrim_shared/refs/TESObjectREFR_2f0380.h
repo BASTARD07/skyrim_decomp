@@ -1,14 +1,17 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 symbol map names and sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPrimitive, MakeMultiBoundShape, PRIMITIVE_TYPE: SYMBOLS(tesv-2013-map); as in the merged unit skyrim_shared/forms/BGSPrimitivePlane_212f90.h
-// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSOcclusionShape, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, GetWithinPoint, SetCenter, center, size, rotation, data, translation, updateFacesOrVertices: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, GetWithinPoint, SetCenter, center, size, rotation, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSOcclusionShape, BSOcclusionShape::translation, BSOcclusionShape::rotation, BSOcclusionShape::updateFacesOrVertices: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// kTurnedBox: GUESS(low)
 // kSphere: GUESS(low); as in skyrim_shared/forms/BGSPrimitivePlane_212f90.h
 // NiObject: EXE_RTTI STANDIN; only its slots
 // BSMultiBound::operator new: GUESS(low)
 // Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, unk14, unk18, unk38: GUESS(low)
 // NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; TESObjectREFR, AsActor, data, angle, location, extraList, ExtraDataList, NiPoint3, NiPointer: from bsscript/Actor_6c5220.h and the headers it includes; NiMatrix3: from gamebryo/nimain/NiMatrix3_1d6580.h; labelled there
-// GetRotationMatrix, SetTranslation, SetRotation, type, unk10, unk28, unk40, a_angle, a_center, a_out, a_translation, a_rotation, a_size, Slot01, Slot02, Slot03: GUESS(low)
+// MakeRotation, SetTranslation, SetRotation, type, unk10, unk28, unk40, a_angle, a_center, a_out, a_translation, a_rotation, a_size, Slot01, Slot02, Slot03: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,6 +39,9 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 class BSMultiBoundShape : public NiObject
 {
 public:
+    // The kind of a box turned any way.
+    static constexpr std::uint32_t kTurnedBox = 2;
+
     virtual std::uint32_t GetType();                      // 25
     virtual float         GetLength();                    // 26
     virtual bool          Unk_27();                       // 27
@@ -126,7 +132,7 @@ public:
 static_assert(offsetof(BGSPrimitive, type) == 0x08, "BGSPrimitive::type offset");
 
 // The rotation of the reference; an actor only turns around the upright axis.
-inline void TESObjectREFR::GetRotationMatrix(NiMatrix3& a_out)
+inline void TESObjectREFR::MakeRotation(NiMatrix3& a_out)
 {
     if (AsActor()) {
         a_out.SetEulerAnglesXYZ(0.0f, 0.0f, data.angle.z);

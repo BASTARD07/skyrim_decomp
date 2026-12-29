@@ -30,7 +30,7 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext& a_context) const
 
     const RefrPointer destination(state.pPatrolData->Function7bc520());
     if (destination) {
-        AIProcess_479550* const    process = reinterpret_cast<AIProcess_479550*>(actor->currentProcess);
+        const AIProcess* const     process = actor->currentProcess;
         const TESObjectCELL* const cell = actor->parentCell;
         const bool                 skyCell = actor->CanFly() && cell ? HasFlag13(cell) : false;
         const bool                 inFurniture = actor->CanFly() && process ? IsHandleLive(process->GetOccupiedFurniture()) : false;
@@ -43,8 +43,8 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext& a_context) const
             const std::int32_t marker = ref->SetFirstFreeMarkerUsed(actor, true);
             if (marker != -1) {
                 state.pSitSleepState->Function45ab50();
-                const TESFurniture_479550* const furniture =
-                    reinterpret_cast<const TESFurniture_479550*>(ref->data.objectReference);
+                const TESFurniture* const furniture =
+                    static_cast<const TESFurniture*>(ref->data.objectReference);
                 ExecStateFactory* const factory = ExecStateFactories::Get45adc0()->Find45d070(g_execStateKind31ec960);
                 state.pSitSleepState = factory ? factory->Create() : nullptr;
                 PackageTarget* const target = state.furniture.pTarget;

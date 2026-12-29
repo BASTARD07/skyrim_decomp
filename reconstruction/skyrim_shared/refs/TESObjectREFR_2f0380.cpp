@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 symbol map names and sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2f0380 TESObjectREFR::Function2f0380
@@ -15,12 +16,13 @@ void TESObjectREFR::Function2f0380()
 
         BSMultiBoundShape* shape = primitive->MakeMultiBoundShape(data.angle);
         shape->SetCenter(data.location);
-        if (shape->GetType() == 2) {
+        if (shape->GetType() == BSMultiBoundShape::kTurnedBox) {
             NiMatrix3 rotation;
-            GetRotationMatrix(rotation);
+            MakeRotation(rotation);
             static_cast<BSMultiBoundOBB*>(shape)->rotation = rotation;
         }
 
+        // the multibound was just taken away, so that this makes a new one
         NiPointer<BSMultiBound> multiBound(extraList.GetMultibound());
         if (!multiBound) {
             multiBound = new BSMultiBound();
@@ -32,7 +34,7 @@ void TESObjectREFR::Function2f0380()
     if (BSOcclusionShape* occlusion = extraList.GetOcclusionShape()) {
         occlusion->SetTranslation(data.location);
         NiMatrix3 rotation;
-        GetRotationMatrix(rotation);
+        MakeRotation(rotation);
         occlusion->SetRotation(rotation);
     }
 }

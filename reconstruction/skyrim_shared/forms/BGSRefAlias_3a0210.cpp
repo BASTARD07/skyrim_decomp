@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3a0210 BGSRefAlias::RemoveFromRef
 // Adapted bodies: BGSRefAlias::RemoveFromRef
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_b_f4.cpp:617
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140570000_b_f4.cpp:617 (BGSRefAlias::RemoveFromRef; CC0-1.0)
 #include "BGSRefAlias_3a0210.h"
 
 // Takes the reference a handle names out of the alias: an actor loses the factions and spells the alias gave it, and the

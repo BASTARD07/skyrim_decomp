@@ -97,10 +97,11 @@
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ExtraDataList::GetPrimitive, ExtraDataList::GetMultibound: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::SetMultiBound: SYMBOLS(tesv-2013-map); as in skyrim_shared/extradata/ExtraDataList_16a8a0.h
-// ExtraDataList::DropTextDisplayFrom, TESObjectREFR::IsFurniture, TESObjectREFR::SetFirstFreeMarkerUsed, Actor::CanUseMount, Actor::FindHorsetoRideOnLoad, Actor::PutActorInChairBedQuick: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::EvaluatePackage, Actor::CanFly, Actor::IsPathing, TESObjectREFR::GetRotationMatrix: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::DropTextDisplayFrom: GUESS(low); the name of the merged skyrim_shared/extradata/ExtraDataList_163110.h
+// TESObjectREFR::IsFurniture, TESObjectREFR::SetFirstFreeMarkerUsed, Actor::CanUseMount, Actor::FindHorsetoRideOnLoad, Actor::PutActorInChairBedQuick: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Actor::EvaluatePackage, Actor::CanFly, Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::RemoveSpell, BGSMessage, SpellItem, BGSRefAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, Actor::Function69d450: GUESS(low)
+// ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -768,7 +769,7 @@ public:
     Actor* AsActor();
 
     // The next four have their bodies beside the classes they need.
-    void            GetRotationMatrix(NiMatrix3& a_out);  // an actor only turns around the upright axis; in refs/TESObjectREFR_2f0380.h
+    void            MakeRotation(NiMatrix3& a_out);  // an actor only turns around the upright axis; in refs/TESObjectREFR_2f0380.h
     NiAVObject*     GetCurrent3D() const;         // the 3D the running thread works on, else the loaded one; in refs/TESObjectREFR_2efe20.h
     ObjectRefHandle GetLinkedDoorHandle();        // the door this one leads to, or no reference; in pathfinding/PathingDoor_4e1950.h
     bool            GetMinUseDoor() const;        // a door that is meant to be used as little as possible; in pathfinding/PathingLockData_4e26d0.h
