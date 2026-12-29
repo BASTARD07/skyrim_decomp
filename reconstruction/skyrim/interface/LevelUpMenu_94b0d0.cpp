@@ -20,7 +20,7 @@ void LevelUpMenu::Function94b0d0(ActorValue a_attribute)
         ButtonTexts94b0d0 buttons(2);
         buttons.AddText(g_okText20abc78);
         buttons.AddText(g_cancelText20abcc0);
-        CreateMessageBox962940(message, BSTSmartPointer<IMessageBoxCallback>(new ConfirmLevelUpAttributeCallback(this, a_attribute)), 0,
+        MessageBoxMenu_Create(message, BSTSmartPointer<IMessageBoxCallback>(new ConfirmLevelUpAttributeCallback(this, a_attribute)), 0,
             kMessageBoxType94b0d0, kMessageBoxUnk94b0d0, &buttons);
         unk30 = true;
     }

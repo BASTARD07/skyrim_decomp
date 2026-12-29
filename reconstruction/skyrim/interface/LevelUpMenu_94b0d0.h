@@ -5,7 +5,10 @@
 // LevelUpMenu, LevelUpMenu::Function94b0d0, LevelUpMenu::unk30: from LevelUpMenu_94a920.h, labelled there
 // ConfirmLevelUpAttributeCallback, IMessageBoxCallback: EXE_RTTI STANDIN; declared again because the merged ConfirmLevelUpAttributeCallback_94ad60.h has a menu class of its own and no count that starts at zero, and the header of ConstructibleObjectMenu_920e30.h has another array class
 // IMessageBoxCallback::Run, Message, a_msg, IMessageBoxCallback::unk0C, levelUpMenu, attribute: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Text94b0d0, ButtonTexts94b0d0, AddText, CreateMessageBox962940, kMessageBoxType94b0d0, kMessageBoxUnk94b0d0, g_confirmText20af0b0, g_okText20abc78, g_cancelText20abcc0: GUESS(low)
+// MessageBoxMenu_Create: CRASHLOGGER_PDB(59818@2026.10.24)
+// Text94b0d0: GUESS(low) STANDIN; the merged BSStringT with a constructor and a destructor
+// ButtonTexts94b0d0: GUESS(low) STANDIN; the merged BSTArray with an append that makes the text in its place
+// AddText, kMessageBoxType94b0d0, kMessageBoxUnk94b0d0, g_confirmText20af0b0, g_okText20abc78, g_cancelText20abcc0: GUESS(low)
 // Smaller94b0d0, ClampLength94b0d0, AllocateBlock94b0d0, FreeBlock94b0d0, a_first, a_second, a_length, a_size, a_block, a_text, a_menu, a_attribute, a_capacity, a_callback, a_unk3, a_type, a_unk5, a_buttons, length, limit, size, old, release, index: GUESS(low)
 // ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -123,7 +126,7 @@ public:
     Text94b0d0(const Text94b0d0&) = delete;
     Text94b0d0& operator=(const Text94b0d0&) = delete;
 
-    // Gives the characters back.
+    // Gives the characters back; the string is empty afterwards.
     ~Text94b0d0()
     {
         if (pString) {
@@ -183,8 +186,8 @@ public:
 static_assert(offsetof(ConfirmLevelUpAttributeCallback, attribute) == 0x18, "ConfirmLevelUpAttributeCallback::attribute offset");
 static_assert(sizeof(ConfirmLevelUpAttributeCallback) == 0x20, "ConfirmLevelUpAttributeCallback size");
 
-// Shows a message box with any number of buttons; the callback is told which one was pressed. CrashLogger calls it MessageBoxMenu::Create.
-void CreateMessageBox962940(const BSStringT<char, -1, DynamicMemoryManagementPol>& a_text, const BSTSmartPointer<IMessageBoxCallback>& a_callback, std::uint32_t a_unk3,
+// Shows a message box with any number of buttons; the callback is told which one was pressed.
+void MessageBoxMenu_Create(const BSStringT<char, -1, DynamicMemoryManagementPol>& a_text, const BSTSmartPointer<IMessageBoxCallback>& a_callback, std::uint32_t a_unk3,
     std::uint32_t a_type, std::uint32_t a_unk5, const BSTArray<Text94b0d0>* a_buttons);  // callee at 0x962940, declared only
 
 // What the menu hands over with the message box; what the two numbers stand for is unknown.

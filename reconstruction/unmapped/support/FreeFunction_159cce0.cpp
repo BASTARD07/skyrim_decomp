@@ -22,7 +22,8 @@ void SplitText159cce0(const char* a_text, const char* a_separators, TextList159c
     a_parts.Clear(true);
 
     // A separator in front: an empty part before it.
-    // BUG: original compares only with the first of the separators here, at the end of the text with all of them.
+    // BUG: original compares only with the first of the separators here, at the end of the text with all of them, and only here does
+    // it allow for a null a_separators.
     if (a_keepEmpty && size > 1 && a_separators && a_text[0] == a_separators[0]) {
         // literal: OBSERVED; empty string
         a_parts.Add(Text159cce0(""));
@@ -32,13 +33,9 @@ void SplitText159cce0(const char* a_text, const char* a_separators, TextList159c
     char* part = strtok_s(copy, a_separators, &next);
     while (part) {
         a_parts.Add(Text159cce0(part));
-        if (a_keepEmpty && next) {
-            // Each further separator ends an empty part, which strtok_s would skip.
-            while (*next && strchr(a_separators, *next)) {
-                *next = 0;
-                a_parts.Add(Text159cce0(next));
-                ++next;
-            }
+        if (a_keepEmpty) {
+            // strtok_s would take all separators up to the next part together.
+            AddEmptyParts159cce0(a_parts, a_separators, next);
         }
         part = strtok_s(nullptr, a_separators, &next);
     }
