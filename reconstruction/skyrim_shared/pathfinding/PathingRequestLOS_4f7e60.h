@@ -2,7 +2,7 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operatornew (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// PathingRequestLOS: EXE_RTTI STANDIN; the class named by the type descriptor of the creator whose vftable holds 0x4f7e60. The CrashLogger PDB has another name for that function, which this descriptor contradicts
+// PathingRequestLOS: EXE_RTTI STANDIN; the class named by the type descriptor of the creator whose vftable holds 0x4f7e60
 // BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the bases the type descriptors list. The constructor of PathingRequest is a callee here, while the merged unit PathingRequest_4e3100.h inlines it, so the class is declared again
 // PathingRequest::PathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
