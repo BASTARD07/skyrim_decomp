@@ -8,6 +8,7 @@
 // MessageSink, MessageSink::Push, BSTSingletonSDM::unk00, MessageDataFactoryManager::GetSingleton, MessageDataFactoryManager::Create, MessageDataFactoryManager::map, GetEmptyMenuName, TextOf, kMessageMemoryContext, kConsoleBufferLimit, g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0, g_emptyText1b58020, g_newline1b580c4, a_menu, a_type, a_data, a_name, a_text, a_length, a_size: GUESS(low)
 // UIMessage::unk0C, UIMessage::unk19, MessageSink::unk0C, MessageSink::lock, MessageSink::queueBuffer, MessageSink::numEntries, MessageSink::pushIdx, MessageSink::popIdx, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::pool, unkNN, a_hashOut, a_key: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// UIMessage::kNoMessage: GUESS(low)
 #pragma once
 
 #include <cstdarg>
@@ -73,8 +74,11 @@ inline const BSFixedString& GetEmptyMenuName()
 class UIMessage
 {
 public:
+    // What a message starts with; one past the last type that the community header lists.
+    static constexpr std::uint32_t kNoMessage = 14;
+
     // Starts a message for no menu.
-    UIMessage() : menu(GetEmptyMenuName()), type(14), data(nullptr), isPooled(true) {}
+    UIMessage() : menu(GetEmptyMenuName()), type(kNoMessage), data(nullptr), isPooled(true) {}
 
     // Takes the block from the engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }

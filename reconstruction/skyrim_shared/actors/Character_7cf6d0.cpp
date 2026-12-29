@@ -9,17 +9,19 @@
 
 // While the actor's pathing request is a fly action with a loaded target, ties the named node of its 3D to a node of the target,
 // either at once or through the task queue. With the flag set, a target actor is killed first and a group constraint is noted in the
-// extra data; without it, that extra data is removed. Always returns true.
+// extra data; without it, that extra data is removed. The extra data changes only when the work is done at once and succeeds. Always
+// returns true.
 bool Character::Function7cf6d0(const BSFixedString& a_nodeName, bool a_ragdoll)
 {
     BSTSmartPointer<BSPathingRequest> request{};
     GetPathingRequest6a5bc0(request);
     if (request.ptr && request.ptr->GetType() == PathingRequestFlyActionType_4f5b00()) {
-        const BSPathingRequest* const flyRequest = request.ptr;
-        const ObjectRefPtr            target(flyRequest->targetHandle);
+        const PathingRequestFlyAction* const flyRequest = static_cast<PathingRequestFlyAction*>(request.ptr);
+        const ObjectRefPtr                   target(flyRequest->hAttackTarget);
         if (target) {
             NiAVObject* const object = Get3D2();
             NiAVObject* const targetObject = target->Get3D2();
+            // NOTE: original: the look-up gets a copy of the name.
             NiAVObject* const node = object ? object->GetObjectByName(BSFixedString(a_nodeName)) : nullptr;
 
             bhkNiCollisionObject* const collision = node ? node->GetCollisionObject() : nullptr;
@@ -47,8 +49,8 @@ bool Character::Function7cf6d0(const BSFixedString& a_nodeName, bool a_ragdoll)
                     targetActor->Kill_impl2(this, 0.0f, true, true);
                 }
 
-                NiPoint3 offsetA = g_zeroPoint331c458;
-                NiPoint3 offsetB = g_zeroPoint331c458;
+                NiPoint3 offsetA = g_pointOrigin331c458;
+                NiPoint3 offsetB = g_pointOrigin331c458;
                 GetGraphVariableNiPoint3(FixedStrings::GetSingleton()->constraintOffset, offsetA);
 
                 if (IsTaskPoolRequired()) {

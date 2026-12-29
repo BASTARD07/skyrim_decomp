@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling symbol map; names of merged units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling names; CrashLogger PDB names; sibling symbol map; names of merged units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -11,11 +11,17 @@
 // Actor::EndDeferredKill: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraDataList::AddGroupConstraint: SYMBOLS(tesv-2013-map)
 // Actor::Kill_impl2, ExtraDataList::RemoveExtraDataByTypeUnsafe, NiAVObject::FindCollisionObjectRecursive, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
-// kConstraintNodeIndex, kDraggedMassScale, kReleasedMassScale, kConstraintChangeFlag, BSPathingRequest::GetCollisionGroup, Character::Function7cf6d0, a_nodeName, a_ragdoll: GUESS(low)
+// kConstraintNodeIndex, kDraggedMassScale, kReleasedMassScale, kConstraintChangeFlag, PathingRequestFlyAction::GetCollisionGroup, Character::Function7cf6d0, a_nodeName, a_ragdoll: GUESS(low)
 // Actor::GetPathingRequest6a5bc0, Actor::Function671b40, Character::Function6cc970, NiAVObject::Function1053300, TaskQueueInterface::Function6687c0, PathingRequestFlyActionType_4f5b00, Function1053d20, g_taskQueueInterface3242650, g_zeroPoint331c458: GUESS(low)
-// BSPathingRequest::targetHandle, BSPathingRequest::unk10, BSPathingRequest::unk130, BSPathingRequest::collisionGroup, SlotNN, unkNN, a_type, a_attacker, a_damage, a_sendEvent, a_ragdollInstant, a_out, a_script, a_index, a_scale, a_value, a_data, a_func, a_property, a_needsUpdate, a_flag, a_name, a_object, a_entityB, a_nameA, a_nameB, a_offsetA, a_offsetB, a_collisionGroup, a_massScale, a_request, a_target, a_node, a_targetNode, a_world: GUESS(low)
+// PathingRequestFlyAction::collisionGroup, SlotNN, unkNN, a_type, a_attacker, a_damage, a_sendEvent, a_ragdollInstant, a_out, a_script, a_index, a_scale, a_value, a_data, a_func, a_property, a_needsUpdate, a_flag, a_name, a_object, a_entityB, a_nameA, a_nameB, a_offsetA, a_offsetB, a_collisionGroup, a_massScale, a_request, a_target, a_node, a_targetNode, a_world: GUESS(low)
 // NiTransform, rotate, translate, scale, parent, parentIndex, collisionObject, local, world, previousWorld, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // worldBoundCenter, worldBoundRadius: GUESS(low); the two parts of worldBound there
+// PathingRequest, PathingRequestFly, PathingRequestFlyAction: EXE_RTTI STANDIN; hAttackTarget as in the merged skyrim/ai/combat/CombatPathRequestFlyingAttack_8db740.h
+// PathingRequestFly::hRef, pIdle, fIdleTargetSpeed, fHeightOffsetMin, fHeightOffsetMax, bUseHeightOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the order there, the offsets of the last ones are not checked here
+// BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, navMeshInfoArray, pathingCell, triangle, BSPathingLocation::flags, clientData, BSPathingStart, BSPathingGoal, BSPathingRestrictions, BSPathingSearchParameters, BSPathingActorAttributes, tangent, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, avoidNodeArray, radius, height, lockData, start, restrictions, actorAttributes, BSPathingRequest::goal, BSPathingActorAttributes::data, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// searchParameters, preferredCostFactor, tangentSmoothingFactor, retryCount, BSPathingSearchParameters::flags: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// hAttackTarget, areaCenter, areaRadius: GUESS(low); as in merged units
+// TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 #pragma once
 
 #include <cstddef>
@@ -109,8 +115,11 @@ public:
 static_assert(offsetof(NiObjectNET, name) == 0x10, "NiObjectNET::name offset");
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class NiAlphaProperty;
 class NiNode;
+class TESIdleForm;
 class TESObjectREFR;
 class NiUpdateData;
 class PerformOpFunc;
@@ -208,25 +217,123 @@ public:
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 
-// What an actor is told to do by a path of a special kind.
+// A place on a navigation mesh.
+class BSPathingLocation
+{
+public:
+    NiPoint3       location;          // 00
+    std::uint32_t  unk0C;             // 0C
+    BSNavmeshInfo* navMeshInfo;       // 10
+    void*          navMeshInfoArray;  // 18
+    BSPathingCell* pathingCell;       // 20
+    std::uint16_t  triangle;          // 28
+    std::uint8_t   flags;             // 2A
+    std::uint8_t   clientData;        // 2B
+    std::uint32_t  unk2C;             // 2C
+};
+static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
+
+// Where a path should end.
+struct BSPathingGoal
+{
+    NiPoint3          targetPoint;           // 00
+    float             targetAngleTolerance;  // 0C
+    BSPathingLocation location;              // 10
+    float             zDelta;                // 40
+    float             goalRadius;            // 44
+    float             normalizeSpeedAtGoal;  // 48
+    std::uint32_t     unk4C;                 // 4C
+};
+static_assert(sizeof(BSPathingGoal) == 0x50, "BSPathingGoal size");
+
+// Where a path begins.
+struct BSPathingStart
+{
+    BSPathingLocation location;  // 00
+    float             tangent;   // 30
+    std::uint32_t     unk34;     // 34
+};
+static_assert(sizeof(BSPathingStart) == 0x38, "BSPathingStart size");
+
+// Where a path may not go.
+struct BSPathingRestrictions
+{
+    void*    avoidNodeArray;  // 00; a counted pointer
+    NiPoint3 areaCenter;      // 08
+    float    areaRadius;      // 14
+};
+static_assert(sizeof(BSPathingRestrictions) == 0x18, "BSPathingRestrictions size");
+
+// How a path is searched.
+struct BSPathingSearchParameters
+{
+    float         preferredCostFactor;     // 00
+    float         tangentSmoothingFactor;  // 04
+    std::uint16_t retryCount;              // 08
+    std::uint16_t flags;                   // 0A
+};
+static_assert(sizeof(BSPathingSearchParameters) == 0xC, "BSPathingSearchParameters size");
+
+// What the search has to know about the one who walks.
+struct BSPathingActorAttributes
+{
+    float         radius;    // 00
+    float         height;    // 04
+    void*         lockData;  // 08; a counted pointer
+    std::uint32_t data;      // 10
+};
+static_assert(sizeof(BSPathingActorAttributes) == 0x18, "BSPathingActorAttributes size");
+
+// What a path search is asked for.
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
-    virtual ~BSPathingRequest();               // 00
-    virtual std::uint32_t GetType() const;     // 01
+    virtual ~BSPathingRequest();            // 00
+    virtual std::uint32_t GetType() const;  // 01
 
+    BSPathingStart            start;             // 10
+    BSPathingGoal             goal;              // 48
+    BSPathingRestrictions     restrictions;      // 98
+    BSPathingSearchParameters searchParameters;  // B0
+    BSPathingActorAttributes  actorAttributes;   // C0
+    std::uint64_t             unkD8[5];          // D8
+};
+static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
+
+class PathingRequest : public BSPathingRequest
+{
+};
+
+// A request to fly.
+class PathingRequestFly : public PathingRequest
+{
+public:
+    ActorHandle        hRef;              // 100; the actor that flies
+    std::uint32_t      unk104;            // 104
+    const TESIdleForm* pIdle;             // 108
+    float              fIdleTargetSpeed;  // 110
+    float              fHeightOffsetMin;  // 114
+    float              fHeightOffsetMax;  // 118
+    bool               bUseHeightOffset;  // 11C
+    std::uint64_t      unk120;            // 120
+};
+static_assert(sizeof(PathingRequestFly) == 0x128, "PathingRequestFly size");
+
+// A request to fly and do something with a target on the way.
+class PathingRequestFlyAction : public PathingRequestFly
+{
+public:
     // Gives the collision group the request asks the constraint to keep.
     std::uint32_t GetCollisionGroup() const { return collisionGroup; }
 
-    std::uint64_t   unk10[0x23];     // 10
     std::uint32_t   unk128;          // 128
-    ObjectRefHandle targetHandle;    // 12C
-    std::uint64_t   unk130[0x5];     // 130
+    ObjectRefHandle hAttackTarget;   // 12C
+    std::uint64_t   unk130[5];       // 130
     std::uint32_t   unk158;          // 158
     std::uint32_t   collisionGroup;  // 15C
 };
-static_assert(offsetof(BSPathingRequest, targetHandle) == 0x12C, "BSPathingRequest::targetHandle offset");
-static_assert(offsetof(BSPathingRequest, collisionGroup) == 0x15C, "BSPathingRequest::collisionGroup offset");
+static_assert(offsetof(PathingRequestFlyAction, hAttackTarget) == 0x12C, "PathingRequestFlyAction::hAttackTarget offset");
+static_assert(offsetof(PathingRequestFlyAction, collisionGroup) == 0x15C, "PathingRequestFlyAction::collisionGroup offset");
 
 std::uint32_t PathingRequestFlyActionType_4f5b00();  // callee at 0x4f5b00; the type number of the class
 
@@ -271,4 +378,3 @@ bool Function1053d20(std::uint32_t a_value, NiAVObject* a_object, NiAVObject* a_
     const NiPoint3& a_offsetA, const NiPoint3& a_offsetB, bhkWorld* a_world, bool a_flag);  // callee at 0x1053d20
 
 extern TaskQueueInterface* g_taskQueueInterface3242650;  // data at 0x3242650
-extern const NiPoint3      g_zeroPoint331c458;           // data at 0x331c458
