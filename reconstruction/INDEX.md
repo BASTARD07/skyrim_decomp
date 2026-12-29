@@ -39292,6 +39292,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/magic/ActorMagicCaster_5c0700` | `ActorMagicCaster::Function5cdc00` (GUESS) | `sse-steam-1-7-104` / `0x5cdc00` / 56 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cdc00.json` | matched | full | - |
 | `skyrim/magic/ActorMagicCaster_5cdea0` | `ActorMagicCaster::Function5cdea0` (GUESS) | `sse-steam-1-7-104` / `0x5cdea0` / 163 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cdea0.json` | matched | full | - |
 | `skyrim/magic/MagicCaster` | `MagicCaster::PlayReleaseSound` (COMMUNITY) | `sse-steam-1-7-104` / `0x5cdf50` / 165 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x5cdf50.json` | matched | full | - |
+| `skyrim/magic/MagicCaster` | `MagicCaster::Function5ce000` (GUESS) | `sse-steam-1-7-104` / `0x5ce000` / 347 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x5ce000.json` | matched | full | - |
 | `unmapped/support/FreeFunction_5cee30` | `Function5cee30` (GUESS) | `sse-steam-1-7-104` / `0x5cee30` / 71 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cee30.json` | matched | full | - |
 | `skyrim/magic/MagicCaster_5cd1b0` | `MagicCaster::Func28_140550CD0` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x5cee80` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5cee80.json` | matched | full | - |
 | `skyrim/magic/MagicCaster_5ceea0` | `MagicCaster::Function5ceea0` (GUESS) | `sse-steam-1-7-104` / `0x5ceea0` / 101 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5ceea0.json` | matched | full | - |
