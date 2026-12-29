@@ -6,7 +6,7 @@
 // SpectatorPackage: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; declared again because the merged SpectatorPackage_7c08a0.h, SpectatorPackage_7c1f40.h and SpectatorPackage_7c2210.h bring a TESPackage, NiPoint3, NiPointer or handle class that differs from the one of skyrim/ai/Actor.h
 // SpectatorThreatInfo, MakeCombatComment, GetTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastPathRequestTime, timer, conversationTimer, eventRadius, completed, eventCenter, threatInfoList, debugGeometry: GUESS(low); the names of the merged SpectatorPackage_7c08a0.h
-// source, target, unk08, unk28: GUESS(low); Fallout 4 has hSource and hTarget
+// source, target, unk08, unk48: GUESS(low); Fallout 4 has hSource and hTarget
 // DIALOGUE_TYPE, kMiscellaneous: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the value used here
 // DIALOGUE_SUBTYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kObserveCombat: CRASHLOGGER_PDB(59818@2026.10.24); only the value used here
@@ -58,7 +58,7 @@ class SpectatorPackage : public TESPackage
 public:
     void MakeCombatComment(Actor* a_actor, bool a_flag);  // compared: 0x7c1200
 
-    std::uint32_t                                        unk28[46];            // 28, the rest of TESPackage
+    std::uint32_t                                        unk48[38];            // 48, the rest of TESPackage
     std::uint32_t                                        lastPathRequestTime;  // E0
     float                                                timer;                // E4
     float                                                conversationTimer;    // E8
