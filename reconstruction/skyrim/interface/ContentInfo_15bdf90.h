@@ -7,7 +7,7 @@
 // Set: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, which merged headers give to the callee at 0x10d710
 // ContentInfo: STANDIN GUESS(low); declared again because none of the merged views has all members with their types
 // FreeMemory, a_memory, a_text, a_length, a_other: GUESS(low)
-// title, summary, description, unk060, unk080, unk090, unk0A8, unk0D0, unk0D4, baseImageId, imageId, pictures, unk128, texts, moreTexts, Function15bda90, a_unk080: GUESS(low)
+// title, summary, description, unk060, unk080, unk090, unk0A8, unk0D0, unk0D4, baseImageId, imageId, pictures, Picture15bda90, unk128, texts, moreTexts, Function15bda90, a_unk080: GUESS(low)
 // IdText_97f40, BSTArray, MemoryManager: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:263 resembles FreeMemory (found by the origin check after drafting; not opened; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 resembles BSString::BSString (found by the origin check after drafting; not opened; CC0-1.0)
@@ -71,6 +71,8 @@ public:
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 
+struct Picture15bda90;
+
 // What is known about one piece of content the Creations menu shows.
 class ContentInfo
 {
@@ -81,21 +83,21 @@ public:
     // Forgets everything that was read about the content.
     void Function15bda90();  // callee at 0x15bda90
 
-    std::string                title;          // 000
-    std::string                summary;        // 020
-    std::string                description;    // 040
-    std::string                unk060;         // 060
-    BSString                   unk080;         // 080
-    IdText_97f40               unk090;         // 090
-    std::uint64_t              unk0A8[5];      // 0A8
-    std::uint32_t              unk0D0 = 0;     // 0D0
-    std::uint8_t               unk0D4[0x2C];   // 0D4
-    std::uint64_t              baseImageId;    // 100
-    std::uint64_t              imageId;        // 108
-    std::vector<void*>         pictures;       // 110; named as in the merged ContentInfo15bda90_15bda90.h
-    std::vector<void*>         unk128;         // 128; the type of the elements is not known
-    BSTArray<BSString>         texts;          // 140; strings, as in the merged CreationTexts15bcd20_15bcd20.h
-    BSTArray<void*>            moreTexts;      // 158; the type of the elements is not known
+    std::string                  title;         // 000
+    std::string                  summary;       // 020
+    std::string                  description;   // 040
+    std::string                  unk060;        // 060
+    BSString                     unk080;        // 080
+    IdText_97f40                 unk090;        // 090
+    std::uint64_t                unk0A8[5];     // 0A8
+    std::uint32_t                unk0D0 = 0;    // 0D0
+    std::uint8_t                 unk0D4[0x2C];  // 0D4
+    std::uint64_t                baseImageId;   // 100
+    std::uint64_t                imageId;       // 108
+    std::vector<Picture15bda90*> pictures;      // 110; named as in the merged ContentInfo15bda90_15bda90.h
+    std::vector<void*>           unk128;        // 128; the type of the elements is not known
+    BSTArray<BSString>           texts;         // 140; strings, as in the merged CreationTexts15bcd20_15bcd20.h
+    BSTArray<void*>              moreTexts;     // 158; the type of the elements is not known
 };
 static_assert(offsetof(ContentInfo, unk080) == 0x80, "ContentInfo::unk080 offset");
 static_assert(offsetof(ContentInfo, unk0D0) == 0xD0, "ContentInfo::unk0D0 offset");
