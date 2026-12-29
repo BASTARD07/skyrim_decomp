@@ -5,7 +5,7 @@
 // EndBatch: from unmapped/support/UIRenderer_15d31c0.h, labelled there
 // Obj15d3ac0, Obj15d3ac0::Function15d3ac0: GUESS(low) STANDIN; the owner is unknown and the function does not read the object
 // SetViewport_15d3ac0, a_viewport, aspect, kLayoutWidth, kWideAspect, kWidestAspect, Function15ef5b0: GUESS(low)
-// g_viewport20db890, g_viewports20db6f0: GUESS(low); the merged FreeFunction_15d3370.h and UI_element_15e7620.h know the same data by other types, whose places and sizes agree with a viewport
+// g_viewport20db890, g_viewports20db6f0: GUESS(low); the merged FreeFunction_15d3370.h, UI_element_15e7620.h and skyrim/interface/UI_bar_1607070.h know the same data by other types
 // g_styleIndex369acb4: GUESS(low); the name in the merged FreeFunction_15d3370.h
 // Adapted bodies: none
 #pragma once

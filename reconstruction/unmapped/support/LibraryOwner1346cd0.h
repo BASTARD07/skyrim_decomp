@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// LibraryOwner1346cd0, LibraryLoader1346cd0, SharedLibrary1346cd0: GUESS(low) STANDIN; the classes are not identified. The merged Owner_13477c0 and Owner_13486a0 are other partial views of the owner
+// LibraryOwner1346cd0, LibraryLoader1346cd0, SharedLibrary1346cd0: GUESS(low) STANDIN; the classes are not identified. The merged Owner_13477c0 may be another partial view of the owner
 // GetSecurityFunctions, Load, LoadLibrary1347cd0, owner, library, securityFunctions, loadLock, unk0000, unkB694: GUESS(low)
 // HINSTANCE__, _SECURITY_FUNCTION_TABLE_A, bnet::impl::MemoryDeleter, StdSharedPtr1345380, StdSharedPtr13453e0, ScopedLock_13486a0, CriticalSection: declared and labelled in the included headers
 #pragma once

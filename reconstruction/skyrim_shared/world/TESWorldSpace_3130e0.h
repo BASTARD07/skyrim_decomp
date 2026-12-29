@@ -9,7 +9,7 @@
 // offsetDataMap: GUESS(low); CommonLibSSE-NG calls the member unk1D0 and asks in a comment whether it is a map of this name and these types
 // cellOffsets: GUESS(low); as in the merged TESWorldSpace_30cef0.h
 // fileOffset: GUESS(low); as in the merged TESWorldSpace_310ff0.h
-// GetOrCreateOffsetData, OFFSET_DATA::Clear, HashKey, arCRC, arKey, unk000, file, data, context: GUESS(low)
+// GetOrCreateOffsetData, OFFSET_DATA::Clear, HashKey, arCRC, arKey, a_size, unk000, file, data, context: GUESS(low)
 // AutoMemContext, BSTHashMap, PointerMapTable, GetValue, SetAt, CRC32Calculator, SizeOf64, MemoryManager: from the included headers, labelled there
 #pragma once
 
@@ -30,8 +30,9 @@ inline void HashKey(std::uint32_t& arCRC, TESFile* const& arKey)
 
 // A place in the plane, which starts with both numbers unset, as in the merged skyrim_shared/pathfinding/NavMeshSearchClosePoint_4e84b0.h.
 // Declared again because that header brings another BSTHashMap.
-struct NiPoint2
+class NiPoint2
 {
+public:
     NiPoint2() {}
 
     float x;  // 00

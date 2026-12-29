@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the pinned image listing; through hkMotionState_b4f6a0.h, the sources named there).
+// Source exposure: mixed (FNV sibling names, through hkpSimulation_b6cee0.h; the executable's run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the pinned image listing; through hkMotionState_b4f6a0.h, the sources named there).
 // Code origin: written from the pinned image listing; the class view follows hkpDefaultWorldMaintenanceMgr_b80a80.h and the views of the world follow hkpContinuousSimulation_b6e800.h (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpDefaultWorldMaintenanceMgr, hkpWorld, hkpSimulation, hkpSimulationIsland, hkpEntity, hkpMotion: EXE_RTTI STANDIN; only what this function and the one in FreeFunction_10d95f0.h need is declared
@@ -11,7 +11,9 @@
 // hkpCollisionEntry: GUESS(low) STANDIN; the type CollisionEntry nested in the collidable, named as in bhkCharRigidBodyController_109b640.h
 // agentEntry, partner, currentTime, currentPsiTime, physicsDeltaTime, simulateUntilTime: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpWorld::stepInfo, UpdateToi, a_oldTime, a_newTime, a_context, a_timeShift, a_world, a_stepInfo, resetTime, unk00, unk10, unk11, unk14, unk30, unk010, unk0A0, unk0FE, unk018, unk050, unk0D0: GUESS(low); offsets are from the listing
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low); virtual slots; the first two are GetClassType and CalcContentStatistics of hkReferencedObject, which the included header does not declare as virtual, the names of the others are unknown
+// stepDeltaTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged bshavok/hkpSimulation_b6cee0.h, hkpSimulation_stepDeltaTime in the sibling, declared only
+// Integrate, Collide, AdvanceTime, a_deltaTime: GUESS(low); as in that header
+// Slot01, Slot02, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12: GUESS(low); virtual slots; the first two are GetClassType and CalcContentStatistics of hkReferencedObject, which the included header does not declare as virtual, the names of the others are unknown
 // hkMotionState, hkSweptTransform: from hkMotionState_b4f6a0.h; hkReferencedObject, hkArray, hkVector4, hkpCollidable: from hkpCdBody_b3fce0.h; labelled there
 // Bases left out: hkpDefaultWorldMaintenanceMgr (hkpWorldMaintenanceMgr); hkpSimulationIsland (hkpConstraintOwner); hkpEntity (hkpWorldObject)
 #pragma once
@@ -21,8 +23,9 @@
 
 #include "hkMotionState_b4f6a0.h"
 
-// The types of the world stand here once more, because no merged header has all the members used here. The closest one,
-// hkpContinuousSimulation_b6e800.h, has neither the simulation nor the bodies of an island with their motion.
+// The types of the world stand here once more, because no merged header has all the members used here. The closest ones are
+// hkpContinuousSimulation_b6e800.h, which has neither the simulation nor the bodies of an island with their motion, and
+// bhkUnaryAction_1090df0.h, which does not have the time step of the world.
 
 // The two ends of a time step, its length and one over its length.
 class hkStepInfo
@@ -106,10 +109,10 @@ class hkpSimulation : public hkReferencedObject
 public:
     virtual void Slot01();                   // 01
     virtual void Slot02();                   // 02
-    virtual void Slot03();                   // 03
-    virtual void Slot04();                   // 04
-    virtual void Slot05();                   // 05
-    virtual void Slot06();                   // 06
+    virtual std::uint32_t stepDeltaTime(float a_deltaTime);  // 03
+    virtual void          Integrate(float a_deltaTime);      // 04
+    virtual std::uint32_t Collide();                         // 05
+    virtual void          AdvanceTime();                     // 06
     virtual void Slot07();                   // 07
     virtual void Slot08();                   // 08
     virtual void Slot09();                   // 09
@@ -133,7 +136,6 @@ public:
 static_assert(offsetof(hkpSimulation, simulateUntilTime) == 0x30, "hkpSimulation::simulateUntilTime offset");
 
 // The physics world.
-// Declared again because hkpContinuousSimulation_b6e800.h, the closest merged view, does not have the simulation.
 class hkpWorld : public hkReferencedObject
 {
 public:

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PackfileOptions_b98100, userTag, layoutRules, unk08, unk09, contentsVersion: GUESS(low) STANDIN; the record of the merged PackfileOptions_c768d0.h
-// Flags_b98100, storage, any, a_bits, a_mask, kText, kPackfile, Functionc2b360, Functionb98100, a_object, a_class, a_writer, a_options, a_flags, a_unk28, a_listener, ownListener, listener, flags, options, result: GUESS(low)
+// SnapshotFlags_b98100, Flags_b98100, storage, any, a_bits, a_mask, kText, kPackfile, Functionc2b360, Functionb98100, a_object, a_class, a_writer, a_options, a_flags, a_unk28, a_listener, ownListener, listener, flags, options, result: GUESS(low)
 // hkClass, hkStreamWriter: CRASHLOGGER_PDB(59818@2026.10.24); declared only. hkBool, hkpHavokSnapshot, ConvertListener, Objb2f430, Functionb2f430, ExportNativeWorld_c2b500: from the included headers, labelled there
 #pragma once
 
@@ -18,7 +18,7 @@ class hkClass;
 class hkStreamWriter;
 
 // What the caller chooses for a packfile. Declared again because PackfileOptions_c768d0.h has one number where the callee at
-// 0xc2b360 changes a single byte, and because that header has no constructor.
+// 0xc2b360 changes a single byte in its copy of the options, and because that header has no constructor.
 struct PackfileOptions_b98100
 {
     // Starts with the layout Objb2f430 gives and both switches off.

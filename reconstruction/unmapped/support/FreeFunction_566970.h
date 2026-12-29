@@ -6,7 +6,7 @@
 // Adapted bodies: both functions of CombatMathUtilities::CreateCapsule from CreateMovingCapsule of the merged unit unmapped/support/FreeFunction_566ce0.h (CC0-1.0, itself after the cited sibling bodies)
 // SetLineSegment does what the merged constructor of LineSegment_566ce0 does, on a line that exists already, as LineSegment::Set of the merged skyrim/ai/combat/CombatAreaRadius_80e900.h
 // CombatMathUtilities, CreateCapsule, apActor, arCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling name of the first half of CreateMovingCapsule, as the merged unit says
-// SetLineSegment, SetCapsule, a_segment, a_start, a_vector, a_capsule, a_radius, arLocation: GUESS(low)
+// SetLineSegment, SetCapsule, a_segment, a_start, a_vector, a_capsule, a_radius, arLocation, radius, height, start, vector, capsuleRadius, heading, forward, halfLength: GUESS(low)
 // g_value32049a4: GUESS(low); as in the merged unit; guess: the number of the kind capsule
 #pragma once
 
@@ -22,7 +22,7 @@ inline void SetLineSegment(LineSegment_566ce0& a_segment, const NiPoint3& a_star
     a_segment.fSquaredLength = a_segment.Vector.SqrLength();
 }
 
-// Makes a capsule from the line in its middle and its radius. The caller gives a volume of any kind, so the kind is stored too.
+// Makes a capsule from the line in its middle and its radius. The kind is stored again, as the merged CreateMovingCapsule does when it builds a new capsule.
 inline void SetCapsule(Capsule_566ce0& a_capsule, const NiPoint3& a_start, const NiPoint3& a_vector, float a_radius)
 {
     a_capsule.kind = g_value32049a4;

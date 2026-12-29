@@ -18,7 +18,7 @@
 #include "FreeFunction_13e4820.h"
 #include "WideText13d6510.h"
 
-// The first base of the client; only its size is known.
+// The first base of the client: a table of functions and nothing else that is known.
 class RequestClientBase13d39a0
 {
 public:

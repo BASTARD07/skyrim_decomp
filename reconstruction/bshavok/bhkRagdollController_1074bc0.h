@@ -37,7 +37,7 @@ public:
 static_assert(offsetof(hkaSkeleton, bones) == 0x28, "hkaSkeleton::bones offset");
 
 // The bodies of a character that falls, and the skeleton they belong to.
-// Declared again because NiAVObject_107a150.h, the closest merged view, brings a rigid body without its quality.
+// Declared again because NiAVObject_107a150.h, the closest merged view, brings a rigid body without SetMotionType.
 class hkaRagdollInstance : public hkReferencedObject
 {
 public:

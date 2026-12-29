@@ -23,7 +23,7 @@ void Functione0b0c0(GFxLoadProcess* a_process, const GFxTagInfo&)
     } else {
         ScaleformHeape43af0* const heap = GetLoadImageHeap_e0b0c0(a_process);
         GFile* const               file = TakeFile_e0b0c0(GetStream_e0b0c0(a_process));
-        picture.pObject = jpegSupport->ReadJpegWithOwnTables(file, heap);
+        picture.Reset(jpegSupport->ReadJpegWithOwnTables(file, heap));
     }
     AddImage_e0b0c0(a_process, characterId, picture.pObject);
 }

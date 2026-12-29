@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through JsonFieldReader_1447b10.h).
 // Code origin: original reconstruction from the pinned image listing; the report of an error follows the merged unit unmapped/support/JsonFieldReader_1447b10.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the logging macro, from JSON_LOG_ERROR of reconstruction/unmapped/support/JsonFieldReader_1447b10.cpp (this repository, CC0-1.0).
+// Adapted bodies: the logging macro, in the .cpp, from JSON_LOG_ERROR of reconstruction/unmapped/support/JsonFieldReader_1447b10.cpp (this repository, CC0-1.0).
 // ItemFlagReader143a0c0, ReadItemState, reader, error, message: GUESS(low) STANDIN; the class is not identified
 // ItemState143a0c0, kNotYetValid, kValid, kExpired: GUESS(low); the names follow what the callers pass as the two fields
 // OptionalItemState143a0c0, value, hasValue: GUESS(low) STANDIN; the merged OptionalInt_14776f0 has the same layout for a plain number
@@ -11,7 +11,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <new>
 
 #include "JsonFieldReader_1447b10.h"
 

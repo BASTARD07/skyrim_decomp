@@ -15,6 +15,7 @@ inline GFxState::~GFxState() {}
 // under its number, but only while the kind of the current timeline is zero.
 void Functione0b3e0(GFxLoadProcess* a_process, const GFxTagInfo& a_tag)
 {
+    // the part of the loader that takes messages
     const GFxLogBase<GFxLoadProcess>& log = *a_process;
     const std::uint16_t               characterId = ReadU16_d4faa0(a_process);
     LogParse_d2b8b0(&log, g_text1a3d060, characterId);
@@ -23,6 +24,7 @@ void Functione0b3e0(GFxLoadProcess* a_process, const GFxTagInfo& a_tag)
     const std::uint32_t                   bytesLeft = a_tag.dataOffset + a_tag.dataLength - Tell_e0b0c0(GetStream_e0b0c0(a_process));
     ReadShape_e2a4b0(&def->shape, a_process, a_tag.tagType, bytesLeft, true);
 
+    // guess: the state at 40 is the one for this work, because its two numbers go to it
     const GFxPreprocessParams* const params = static_cast<GFxPreprocessParams*>(a_process->loadStates->movieBindStates->unk40.pObject);
     if (params) {
         constexpr std::uint32_t kAll = 0xFFFFFFFF;  // guess: no kind of vertex and no ability of a renderer is left out

@@ -14,6 +14,7 @@
 bool GetUpStartHandler::Handle(Actor& a_actor, const BSFixedStringCI&)
 {
     FixedStrings* const strings = FixedStrings::GetSingleton();
+    // NOTE: original quirk, the kind has no start value and nothing tests whether the graphs gave one.
     std::int32_t        getUpType;
     a_actor.GetGraphVariableInt(strings->iGetUpType, getUpType);
 

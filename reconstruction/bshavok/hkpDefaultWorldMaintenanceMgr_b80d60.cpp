@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the pinned image listing; through hkMotionState_b4f6a0.h, the sources named there).
+// Source exposure: mixed (FNV sibling names, through hkpSimulation_b6cee0.h; the executable's run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the pinned image listing; through hkMotionState_b4f6a0.h, the sources named there).
 // Code origin: written from the pinned image listing; the class view follows hkpDefaultWorldMaintenanceMgr_b80a80.h and the views of the world follow hkpContinuousSimulation_b6e800.h (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // kNoTimeLimit, deltaTime, worldStep, timeShift, untilTime, island: GUESS(low)

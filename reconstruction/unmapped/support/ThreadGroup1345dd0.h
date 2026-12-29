@@ -84,7 +84,7 @@ static_assert(sizeof(ThreadStarter1345dd0) == 0x88, "ThreadStarter1345dd0 size")
 class StartedThreads1345dd0
 {
 public:
-    // Keeps a copy of the starter and has it start a_count threads.
+    // Keeps a copy of the starter and has it start a_count threads. The merged view also ends them in its destructor, which nothing here calls.
     StartedThreads1345dd0(const ThreadStarter1345dd0& a_starter, std::size_t a_count) :
         starter(a_starter),
         count(a_count),

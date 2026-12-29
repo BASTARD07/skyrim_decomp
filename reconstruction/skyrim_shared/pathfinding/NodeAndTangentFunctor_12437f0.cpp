@@ -30,6 +30,7 @@ bool NodeAndTangentFunctor<ModifyFunctor>::operator()(const AngleSinCos& a_angle
 {
     constexpr float kTangentScale = 3.0f;
 
+    // The original keeps a location of its own from the start and builds the node from that one.
     const BSNavmeshEdgeLocation location = CopyLocation(a_location);
 
     NiPoint3 tangent(niPointZero);

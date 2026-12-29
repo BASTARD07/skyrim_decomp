@@ -21,7 +21,7 @@ inline void AddMacro(ShaderMacro_158d770* a_macros, std::uint32_t& a_count, cons
 }
 
 // Techniques 1 and 2 have one macro each and technique 3 has both of them; 4 and 5 share their first macro and differ in
-// the second. Any other technique gives an empty list. The cases stand in the order in which the image has their code.
+// the second. Any other technique gives an empty list.
 ShaderMacro_158d770* BSParticleShaderMacros::Function1593fc0(std::uint32_t a_technique, ShaderMacro_158d770* a_macros)
 {
     std::uint32_t count = 0;
