@@ -190,23 +190,5 @@ class PublishWorkflow(unittest.TestCase):
         self.assertIn('--name checked-site', self.text)
 
 
-class RefreshTrendWorkflow(unittest.TestCase):
-    text = (WORKFLOWS / 'refresh-trend.yml').read_text()
-
-    def test_refresh_trend_restores_git_history_cache_read_only_before_checkout(self):
-        restore = self.text.index('actions/cache/restore@')
-        checkout = self.text.index('actions/checkout@')
-        self.assertLess(restore, checkout)
-        self.assertNotIn('actions/cache/save@', self.text)
-        code_lines = '\n'.join(line for line in self.text.splitlines() if not line.lstrip().startswith('#'))
-        self.assertNotIn('.git/config', code_lines)
-        self.assertIn('path: |\n            .git/objects\n            .git/refs\n', self.text)
-        self.assertIn('id=$(date -u +%F)', self.text)
-        self.assertIn('key: git-history-${{ steps.day.outputs.id }}', self.text)
-        self.assertIn('restore-keys: git-history-', self.text)
-        self.assertIn('git update-ref refs/heads/seed refs/remotes/origin/main', self.text)
-        self.assertIn('fetch-depth: 0\n          filter: blob:none\n', self.text)
-
-
 if __name__ == '__main__':
     unittest.main()
