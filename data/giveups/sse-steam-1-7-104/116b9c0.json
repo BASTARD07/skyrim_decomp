@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Single and repeated null checks, a named reference and a reset helper while retaining the creator."
+      ],
+      "still_differs": "Registers and the null check during release differ.",
+      "suspected_cause": "The lifetime of the old instance and the ownership helper may affect release.",
+      "best_similarity": 60.26,
+      "similarity_basis": "91 of 151 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

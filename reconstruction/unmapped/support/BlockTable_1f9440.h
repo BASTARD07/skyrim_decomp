@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; public Fallout 4 sibling, named by the origin check only; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
-// Code origin: written from the pinned image listing; the steps follow CellTable::AddAt of the merged unmapped/support/CellTable_1f8e80.cpp.
+// Code origin: written from the pinned image listing; the steps follow CellTable::AddAt and CellTable::AddCell of the merged unmapped/support/CellTable_1f8e80.cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: BlockTable::AddAt, from CellTable::AddAt (unmapped/support/CellTable_1f8e80.cpp)
-// BlockTable, BlockCells, AddAt, AddCellForm, CellKey1f9440, PackGridKey8_2b9730: GUESS(low); the callee at 0x2b9730 is matched as TESObjectCELL::PackGridKey8, a class that the included FormTable1f8e80.h declares without it; BlockTable shares only the name with the class of bshavok/BlockTable_ac23b0.h
-// a_unused, a_x, a_y, a_form, a_a, a_b, blockKey, block, cell: GUESS(low)
+// Adapted bodies: BlockTable::AddAt, from CellTable::AddAt, and BlockCells::AddCellObject, from CellTable::AddCell (unmapped/support/CellTable_1f8e80.cpp)
+// BlockTable, BlockCells, AddAt, AddCell, AddCellForm, AddCellObject, CellKey1f9440, PackGridKey8_2b9730: GUESS(low); the callee at 0x2b9730 is matched as TESObjectCELL::PackGridKey8, a class that the included FormTable1f8e80.h declares without it; BlockTable shares only the name with the class of bshavok/BlockTable_ac23b0.h
+// a_cell, key, x, y, a_unused, a_x, a_y, a_form, a_a, a_b, blockKey, block, cell: GUESS(low)
 // CellTable, CellForms, FormTable1f8e80, Heap1f8e80, TESForm: from CellTable_1f8e80.h and FormTable1f8e80.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_d_o2.cpp:632 resembles CellKey, the model of CellKey1f9440 (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -35,6 +35,33 @@ public:
         }
         cell->Add(a_form, a_a, a_b);
     }
+
+    // Finds or makes the entry of the cell and adds the form to it; for the cell itself only flags are set.
+    // The steps of CellTable::AddCell again: the original has them inside its caller here, and the merged AddCell is compiled in its own unit.
+    void AddCellObject(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b)
+    {
+        std::uint32_t key;
+        if (a_cell->IsInteriorCell()) {
+            key = a_cell->formID;
+        } else {
+            std::int32_t x;
+            std::int32_t y;
+            a_cell->GetCoordinates(x, y);
+            key = CellKey1f9440(static_cast<std::int16_t>(x), static_cast<std::int16_t>(y));
+        }
+
+        CellForms* cell;
+        if (!GetAt(key, cell)) {
+            cell = new CellForms;
+            SetAt(key, cell);
+        }
+
+        if (a_cell == a_form) {
+            cell->flags |= a_b | 1;
+        } else {
+            cell->Add(a_form, a_a, a_b);
+        }
+    }
 };
 static_assert(sizeof(BlockCells) == 0x30, "BlockCells size");
 
@@ -42,6 +69,8 @@ static_assert(sizeof(BlockCells) == 0x30, "BlockCells size");
 class BlockTable : public FormTable1f8e80<std::uint32_t, BlockCells*>
 {
 public:
+    // Adds a form to the entry of a cell, in the block the cell lies in.
+    void AddCell(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);  // compared: 0x1f9210
     // Adds a form to the entry of the exterior cell at the coordinates, in the block the cell lies in. The first parameter is not used.
     void AddAt(void* a_unused, std::int32_t a_x, std::int32_t a_y, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b);  // compared: 0x1f9440
 };
