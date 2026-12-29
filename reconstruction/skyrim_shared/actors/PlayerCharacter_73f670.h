@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units, with a CrashLogger PDB name and a Fallout 4 sibling name that stand in them; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
 // Code origin: original declarations from the pinned image listing; member names and types from the community header named below; the helper that empties a list and the two setters repeat the bodies of merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp; NiPoint3, NiPointer and the arrays stand in the included headers.
+// Adapted bodies: RemoveAllNodes after the merged ListNode17f760.cpp, PlayerCharacter::Function756ba0 after the merged PlayerCharacter_756ba0.cpp, PlayerCharacter::Function756c10 after the merged PlayerCharacter_756c10.cpp.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -46,7 +46,7 @@
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::SetCameraTarget: SIBLING(fo4-private@1b765c70, author-permission)
 // GetTickCount, _time64: OBSERVED
-// PlayerBase::Character::~Character: GUESS(low); the merged unit of the function at 0x768770 calls it LeafForward768770::Forward
+// PlayerBase::Character::~Character: GUESS(low); the function at 0x768770, which its merged unit names LeafForward768770::Forward
 // NiMallocFunctioneac790, unk08, capacity, freeCount, lastFree, sentinel, unk20, entries, Entry, key, value, BSLight, handle, singleton, unk18, unk30, unk40, data, a_list, a_array, a_count, a_sink, a_hashSize, a_handle, a_rhs, a_target, a_level, a_value, a_size, a_ref, a_object, a_set, a_show, a_form, a_timer, a_data, Event, Key, Value, T, i, BGSActorDeathEvent, bhkMouseSpringAction, SetInitialized, Create, general, unk01, movement, kShowQuestItems, kEscaping, kUnk2_0, kAIControlledToPos, kAIControlled, _size, Reallocate: GUESS(low)
 // NiAVObject, AITimeStamp, Actor, ActorHandle, BGSLocation, BSIntrusiveRefCounted, BSTSmartPointer, CreateActorMover, Crime, GetHandle, SetAvoidanceDisabled, boolBits, boolFlags, currentProcess, formFlags, reset, MenuOpenCloseEvent, NiPoint3, ObjectRefHandle, PositionPlayerEvent, TESBoundObject, TESFaction, TESForm, TESObjectCELL, TESObjectREFR, TESRace, TESWorldSpace, g_invalidHandle219e55c, timeStamp: from bsscript/Actor_6c5220.h, labelled there
 // Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -687,7 +687,7 @@ inline void SetPointerCount(BSTArray<T*>& a_array, std::uint32_t a_count)
 // guess: an object there is one of, made for the player.
 struct Singleton76f700;
 
-// RULE-EXCEPTION: R1, merged units bind the name Character::~Character to 0x670e20, the destructor of Actor that it jumps to. This constructor calls Character's own at 0x768770, so its base class cannot be the merged declaration of that name.
+// RULE-EXCEPTION: R1, the merged name Character::~Character is bound to 0x670e20, the destructor of Actor. Character has a constructor at 0x739180 and a destructor of its own at 0x768770, which does nothing but go on to the one of Actor. The base class of the player needs these two, so it cannot be the merged declaration.
 namespace PlayerBase
 {
 class Character : public Actor
