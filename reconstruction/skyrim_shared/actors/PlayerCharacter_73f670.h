@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_8_f4.cpp:59 resembles NiTMapBase::NiTMapBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// PlayerCharacter, its bases and the sinks: EXE_RTTI
+// PlayerCharacter, Character, their bases and the sinks: EXE_RTTI
 // PlayerFlags, PLAYER_TARGET_LOC, PlayerActionObject, QueuedWeapon, CrimeGoldStruct, StolenItemValueStruct, FriendshipFactionsStruct, BSSoundHandle, BSTHashMap, NiTMap, NiTMapBase, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, ScriptEventSourceHolder, TeleportPath, PlayerSkills, UI, ControlMap, ProcessLists, PlayerCamera, AIProcess, NiRefObject, kEvpBuffered, GetSingleton, AddEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // questTargetsLock, crimeGoldMap, stolenItemValueMap, commandWaitMarker, factionOwnerFriendsMap, lastKnownGoodPosition, bulletAutoAim, cachedVelocity, addedPerks, perks, standingStonePerks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
