@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; symbol file names of Fallout: New Vegas; the pinned image listing and its run-time type information).
+// Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; symbol file names of Fallout: New Vegas; names of the 2013 symbol map in included headers; the pinned image listing and its run-time type information).
 // Code origin: declarations, with short accessors named under Adapted bodies or written from the pinned image listing; one declaration for the units that share this class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::HasRadiusOverride, from f4blk_140470000_e_f2.cpp:211; GetHandle, from f4blk_140400000_d_f4.cpp:234; LOADED_REF_DATA::HasHavok, from f4blk_140140000_3_o2.cpp:66 (all CC0-1.0). The other sibling files are where declared names come from.
@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4.cpp:1171
 // The base list is that of the image's run-time type information.
 // TESObjectREFR, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, currentWaterType, relevantWaterHeight, cachedRadius, LOADED_REF_DATA::flags, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESWaterForm, BSAnimationGraphEvent, MagicCaster, MagicSystem, CastingSource, kLeftHand, kRightHand, kOther: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
+// GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, AsProjectile, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
 // PopulateGraphProjectsToLoad, apRoot3D, arProjects, BSStaticStringT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
 // CanBeMoved, ActivateRef, a_activator, a_arg2, a_defaultProcessingOnly, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInventoryChanges, GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged TESObjectREFR_22b2c0.h gives the first an unused form type, which the callers here do not pass
@@ -29,7 +29,7 @@
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
 // Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
-// BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// BGSRefAlias, InventoryChanges, NiAVObject, Projectile, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
 // Function2e7310, Function290e50: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -63,6 +63,7 @@ class BGSScene;
 class InventoryChanges;
 class MagicCaster;
 class NiAVObject;
+class Projectile;
 class NiControllerManager;
 class NiControllerSequence;
 class TESContainer;
@@ -215,7 +216,7 @@ public:
     virtual void Unk8C();  // 8C
     virtual void Unk8D();  // 8D
     virtual void Unk8E();  // 8E
-    virtual void Unk8F();  // 8F
+    virtual Projectile* AsProjectile();  // 8F
     virtual void Unk90();  // 90
     virtual void Unk91();  // 91
     virtual void Unk92();  // 92

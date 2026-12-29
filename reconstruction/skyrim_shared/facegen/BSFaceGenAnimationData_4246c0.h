@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names through bscore/AutoMemContext.h and bscore/MemoryManager.h; run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names through bscore/AutoMemContext.h and bscore/MemoryManager.h; run-time type information; names of the 2013 symbol map in included headers; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:919
@@ -33,7 +33,7 @@ class BSFaceGenKeyframeMultiple : public BSFaceGenKeyframe
 public:
     BSFaceGenKeyframeMultiple(std::uint32_t a_kind, std::uint32_t a_number, const float* a_values);  // callee at 0x431080
     ~BSFaceGenKeyframeMultiple() override;                                                          // 00
-    void Unk_01() override;                                                                         // 01
+    bool AddTo(KeyframeList& a_list) override;                                                                         // 01
     bool BlendWith(BSFaceGenKeyframe* a_first, BSFaceGenKeyframe* a_second, float a_blend) override;  // 02
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04

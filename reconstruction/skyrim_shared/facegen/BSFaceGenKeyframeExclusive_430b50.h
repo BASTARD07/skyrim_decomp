@@ -1,10 +1,13 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenkeyframe.cpp:307
-// BSFaceGenKeyframe, BSFaceGenKeyframe::type, Unk_01, Unk_03 to Unk_0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSFaceGenKeyframe, BSFaceGenKeyframe::type, Unk_03 to Unk_0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframe::timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFaceGenKeyframeExclusive: EXE_RTTI
+// BSFaceGenKeyframe::AddTo, BSFaceGenKeyframeExclusive::AddTo: SYMBOLS(tesv-2013-map); that map has the name on BSFaceGenKeyframeMultiple, whose merged unit BSFaceGenKeyframeMultiple_431520.h has it at slot 01
+// KeyframeList, a_list, a_time: GUESS(low)
+// BSFaceGenKeyframe::SetTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFaceGenKeyframe::SetType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFaceGenKeyframe::BlendWith, BSFaceGenKeyframeExclusive::BlendWith: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declared on BSFaceGenKeyframeMultiple there
 // BSFaceGenKeyframe::GetType, BSFaceGenKeyframeExclusive::kNoEntry, BSFaceGenKeyframeExclusive::unk11, a_first, a_second, a_blend, a_type, a_entry, a_value, kHalf: GUESS(low)
@@ -14,11 +17,18 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
+
+class KeyframeList;
+
 class BSFaceGenKeyframe
 {
 public:
+    // Starts a keyframe of the given kind at time zero.
+    explicit BSFaceGenKeyframe(std::uint32_t a_type) : type(a_type), timer(0.0f) {}
+
     virtual ~BSFaceGenKeyframe();  // 00
-    virtual void         Unk_01() = 0;  // 01
+    virtual bool         AddTo(KeyframeList& a_list) = 0;  // 01
     virtual bool         BlendWith(BSFaceGenKeyframe* a_first, BSFaceGenKeyframe* a_second, float a_blend) = 0;  // 02
     virtual void         Unk_03() = 0;  // 03
     virtual void         Unk_04() = 0;  // 04
@@ -45,6 +55,16 @@ public:
         return false;
     }
 
+    // Moves the keyframe in time and tells whether it was at another one.
+    bool SetTime(float a_time)
+    {
+        if (a_time != timer) {
+            timer = a_time;
+            return true;
+        }
+        return false;
+    }
+
     std::uint32_t type;   // 08
     float         timer;  // 0C
 };
@@ -57,8 +77,14 @@ public:
     // guess: the number that stands for no entry
     static constexpr std::int8_t kNoEntry = -1;
 
+    // Leaves the entry and its strength to the caller.
+    explicit BSFaceGenKeyframeExclusive(std::uint32_t a_type) : BSFaceGenKeyframe(a_type) {}
+
+    // Keyframes live on the game heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     ~BSFaceGenKeyframeExclusive() override;  // 00
-    void Unk_01() override;                  // 01
+    bool AddTo(KeyframeList& a_list) override;  // 01, compared: 0x4308d0
     bool BlendWith(BSFaceGenKeyframe* a_first, BSFaceGenKeyframe* a_second, float a_blend) override;  // 02, compared: 0x430b50
     void Unk_03() override;                  // 03
     void Unk_04() override;                  // 04

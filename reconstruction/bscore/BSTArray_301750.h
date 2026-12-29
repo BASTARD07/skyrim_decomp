@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling sources; sibling symbol map; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: declarations follow CommonLibSSE-NG; one declaration of the array classes for the units that share them. The merged bscore/BSTArray_ce0a20.h has the same classes without the inline release of a scratch array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
+// Adapted bodies: SetSize, ConstructDefaultItems and DestructItems, from the merged bscore/BSTArray_3ac6e0.h; the capacity constructor, the destructor and operator[], from f4g_1400fc840.cpp:33 and f4g_140ea4240.cpp:119; PushBack, from f4blk_140810000_d_f4.cpp:260; Find, from f4blk_1405d0000_6_f4.cpp:102; iterator, begin, end, Clear, Remove and Erase, from f4blk_1400c0000_c_f4.cpp:616 (all CC0-1.0); Add, from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) by way of the merged bscore/BSTArray_3aa130.h, with the same steps in the sibling file f4blk_140810000_d_f4.cpp:50
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea4240.cpp:119
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260
@@ -28,6 +28,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1213 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_6_o2.cpp:1214 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_e_f4.cpp:60 resembles BSTArray::Remove (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_6_o2_mbstarrayheap.cpp:117 (SetSize, ConstructDefaultItems and DestructItems, through the merged bscore/BSTArray_3ac6e0.h)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:303 resembles BSTArray::ConstructDefaultItems (found by the origin check; not opened; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:294 resembles BSTArray::DestructItems (found by the origin check; not opened; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_c_o2.cpp:829 resembles BSTArray::SetSize (found by the origin check; not opened; CC0-1.0)
 // a_elementSize: GUESS(low)
 // BSTArray, BSScrapArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTSmallArrayHeapAllocator::Data, _allocator, _data, _capacity, _size, _local, heap, local, size, data, operator[], a_num, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI
@@ -38,6 +42,8 @@
 // BSTArray::iterator, pPtr, apPtr, aRhs, begin, end, Clear, Remove, Erase, auiIndex, auiCount, aIter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray::PushBack, BSTArray::Add, BSTArray::Find, BSTArray::ForEach, arItem, arFunctor, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_capacity, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::SetSize, BSTArray::ConstructDefaultItems, BSTArray::DestructItems, aiNewSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bscore/BSTArray_3ac6e0.h, whose bodies they follow
+// item, i, result, a_num, a_frontCount, a_shiftCount, a_backCount: GUESS(low)
 // Functor, found, allocator, a_allocator, a_allocSize, a_index, kNoIndex: GUESS(low)
 // ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
@@ -105,6 +111,9 @@ public:
     // Starts without storage.
     BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
 
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elementSize);  // callee at 0xce1010
+    bool Reallocate(std::uint32_t a_num, std::uint32_t a_frontCount, std::uint32_t a_shiftCount, std::uint32_t a_backCount,
+                    std::uint32_t a_elementSize);  // callee at 0xce10a0
     void Deallocate();  // callee at 0xce11f0
     // The elements.
     void* data() const { return _data; }
@@ -212,6 +221,54 @@ public:
         if (this->data()) {
             this->_size = 0;
         }
+    }
+
+    // Builds a number of new elements, starting at an index.
+    void ConstructDefaultItems(std::uint32_t auiIndex, std::uint32_t auiCount)
+    {
+        T* item = static_cast<T*>(this->data()) + auiIndex;
+        for (std::uint32_t i = 0; i < auiCount; ++i) {
+            new (item) T;
+            ++item;
+        }
+    }
+
+    // Destroys a number of elements, starting at an index.
+    void DestructItems(std::uint32_t auiIndex, std::uint32_t auiCount)
+    {
+        T* item = static_cast<T*>(this->data()) + auiIndex;
+        for (std::uint32_t i = 0; i < auiCount; ++i) {
+            item->~T();
+            ++item;
+        }
+    }
+
+    // Gives the array a new size, for elements that have nothing of their own to release; false when it cannot grow.
+    bool SetSize(std::uint32_t aiNewSize)
+    {
+        bool result = true;
+        if (aiNewSize == 0) {
+            Clear();
+        } else if (aiNewSize != this->_size) {
+            if (aiNewSize > this->_capacity) {
+                if (this->_capacity == 0) {
+                    result = Allocator::Allocate(aiNewSize, sizeof(T));
+                } else {
+                    result = Allocator::Reallocate(aiNewSize, this->_size, 0, 0, sizeof(T));
+                }
+                if (result) {
+                    ConstructDefaultItems(this->_size, aiNewSize - this->_size);
+                }
+            } else if (aiNewSize < this->_size) {
+                DestructItems(aiNewSize, this->_size - aiNewSize);
+            } else {
+                ConstructDefaultItems(this->_size, aiNewSize - this->_size);
+            }
+        }
+        if (result) {
+            this->_size = aiNewSize;
+        }
+        return result;
     }
 
     // Takes a number of elements out, starting at an index.
