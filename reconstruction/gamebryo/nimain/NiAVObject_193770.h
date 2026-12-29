@@ -9,14 +9,14 @@
 // NiAVObject::~NiAVObject, NiAVObject::GetRTTI, NiAVObject::LoadBinary, NiAVObject::LinkObject, NiAVObject::RegisterStreamables, NiAVObject::SaveBinary, NiAVObject::IsEqual, NiAVObject::ProcessClone, NiAVObject::UpdateControllers, NiAVObject::PerformOp, NiAVObject::AttachProperty, NiAVObject::SetMaterialNeedsUpdate, NiAVObject::SetDefaultMaterialNeedsUpdateFlag, NiAVObject::GetObjectByName, NiAVObject::SetSelectiveUpdateFlags, NiAVObject::UpdateDownwardPass, NiAVObject::UpdateSelectedDownwardPass, NiAVObject::UpdateRigidDownwardPass, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, NiAVObject::UpdateTransformAndBounds, NiAVObject::PreAttachUpdate, NiAVObject::PostAttachUpdate, NiAVObject::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::~NiNode, NiNode::GetRTTI, NiNode::AsNode, NiNode::CreateClone, NiNode::LoadBinary, NiNode::LinkObject, NiNode::RegisterStreamables, NiNode::SaveBinary, NiNode::IsEqual, NiNode::ProcessClone, NiNode::UpdateControllers, NiNode::PerformOp, NiNode::AttachProperty, NiNode::GetObjectByName, NiNode::SetSelectiveUpdateFlags, NiNode::UpdateDownwardPass, NiNode::UpdateSelectedDownwardPass, NiNode::UpdateRigidDownwardPass, NiNode::UpdateWorldBound, NiNode::UpdateTransformAndBounds, NiNode::OnVisible, NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2, NiNode::UpdateUpwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The virtual functions of NiObject and NiObjectNET that no other line here names, as in declarations/NiObject.h and declarations/NiObjectNET.h, labelled there
-// a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::local, NiAVObject::flags, NiAVObject::Flag, kHidden, NiAVObject::unk10A, a_data, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_child, a_childOut, NiAVObject::parent, NiAVObject::parentIndex, NiAVObject::local, NiAVObject::world, NiAVObject::flags, NiAVObject::Flag, kHidden, NiAVObject::unk10A, a_data, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiNode::children, NiTArray::~NiTArray, NiTArray::_data, NiTArray::_capacity, NiTArray::_freeIdx, NiTArray::_size, NiTArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it Update
 // NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
 // a_out: GUESS(low)
 // NiAVObject::UpdateCollisionObject, a_update: GUESS(low); the name the merged units give this callee
 // flags02Bit0to3, flags02Bit4, flags02High: GUESS(low); the flags02 byte of the CrashLogger type, split into its bits
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only, the units bring the definition
-// NiRefObject::unk0C, unk3C, unk40, unk7C, unkF8, unk10C, count: GUESS(low)
+// NiRefObject::unk0C, unk3C, unk40, unkB0, unkF8, unk10C, count: GUESS(low)
 // AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_arg2, a_cloning, a_firstAvail, a_flag, a_func, a_group, a_idx, a_name, a_needsUpdate, a_object, a_parent, a_process, a_property, a_rigid, a_selectiveUpdate, a_selectiveUpdateTransforms, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, BSDynamicTriShape, BSFadeNode, BSFixedString, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAlphaProperty, NiCloningProcess, NiControllerManager, NiCullingProcess, NiGeometry, NiObjectGroup, NiParticles, NiRTTI, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -242,7 +242,8 @@ public:
     std::uint32_t unk3C;         // 3C
     void*         unk40;         // 40
     NiTransform   local;         // 48
-    std::uint8_t  unk7C[0x78];   // 7C
+    NiTransform   world;         // 7C
+    std::uint8_t  unkB0[0x44];   // B0
     std::uint32_t flags;         // F4
     std::uint8_t  unkF8[0x11];   // F8
     std::uint8_t  flags02Bit0to3 : 4;  // 109

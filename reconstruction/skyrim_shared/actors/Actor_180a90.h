@@ -35,7 +35,7 @@
 // CallPlayer748d10, a_flag: GUESS(low); as in the merged unit skyrim/camera/FirstPersonState_8f46d0.h
 // PlayerCharacter::Function776a80, GetSkills, GetHandWeapon, IsDrawingBow, handle: GUESS(low)
 // Actor::GetCurrentPackageTarget: CRASHLOGGER_PDB(59818@2026.10.24); body after the merged unit skyrim_shared/actors/Character_67f580.cpp, which writes the handle through a parameter; a similar accessor with the same test is in f4blk_140d80000_1_o2.cpp:178
-// ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
+// ActorState::Unk14, IMovementState::Unk01 to IMovementState::Unk13, IPostAnimationChannelUpdateFunctor::Unk01, UnkA2 to UnkA5, UnkA7 to UnkB3, UnkB5 to UnkDE, UnkE0 to Unk117, a_position, unk00, unk000, MagicTarget::unk11, unk10, unk12, unk14, unk038, unk0E8, unk100, unk170, unk1E8, unk200, unk2B8, unk5A8: GUESS(low)
 // a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of TESObjectREFR::GetMagicCaster there
 // BGSInstancedQuestObjective: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -45,6 +45,8 @@
 // IsTryingToEnterFurniture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same test in its actor.cpp
 // AdvanceProcedureIndex, delta: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
 // AIProcess::GetTarget, Function6ff550, Function6eab20, Function6f2730, Function6f2750, Function6f72a0, ActorKnowledge, a_limb, a_value, dialogueItemTarget, unk104: GUESS(low); the first and ActorKnowledge as in the merged units skyrim/ai/Actor.h and unmapped/support/ActorKnowledge_7c3eb0.h
+// AIProcess::GetBowDrawNode, AIProcess::GetTorchNode: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units ActorProcess_721400 and ActorProcess_721460
+// a_biped: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -220,6 +222,8 @@ public:
     TESForm*            GetEquippedLeftHand();                                      // callee at 0x6eb4a0
     TESForm*            GetEquippedRightHand();                                     // callee at 0x6eb4b0
     ActorKnowledge*     Function6ff550(Actor* a_actor, Actor* a_target);            // callee at 0x6ff550
+    NiAVObject*         GetBowDrawNode(const BSTSmartPointer<BipedAnim>& a_biped);  // callee at 0x721400
+    NiAVObject*         GetTorchNode(const BSTSmartPointer<BipedAnim>& a_biped);    // callee at 0x721460
     ObjectRefHandle     GetTarget();                                                // callee at 0x6e9700
     ObjectRefHandle     GetHeadtrackTarget() const;                                 // callee at 0x6ff050
     TESPackage*         GetPackageThatIsRunning();                                  // callee at 0x6e9a80
@@ -315,6 +319,62 @@ public:
     virtual void UnkDD();  // DD
     virtual void UnkDE();  // DE
     virtual void PutCreatedPackage(TESPackage* a_package, bool a_tempPackage, bool a_createdPackage);  // DF
+    virtual void UnkE0();  // E0
+    virtual void UnkE1();  // E1
+    virtual void UnkE2();  // E2
+    virtual void UnkE3();  // E3
+    virtual void UnkE4();  // E4
+    virtual void UnkE5();  // E5
+    virtual void UnkE6();  // E6
+    virtual void UnkE7();  // E7
+    virtual void UnkE8();  // E8
+    virtual void UnkE9();  // E9
+    virtual void UnkEA();  // EA
+    virtual void UnkEB();  // EB
+    virtual void UnkEC();  // EC
+    virtual void UnkED();  // ED
+    virtual void UnkEE();  // EE
+    virtual void UnkEF();  // EF
+    virtual void UnkF0();  // F0
+    virtual void UnkF1();  // F1
+    virtual void UnkF2();  // F2
+    virtual void UnkF3();  // F3
+    virtual void UnkF4();  // F4
+    virtual void UnkF5();  // F5
+    virtual void UnkF6();  // F6
+    virtual void UnkF7();  // F7
+    virtual void UnkF8();  // F8
+    virtual void UnkF9();  // F9
+    virtual void UnkFA();  // FA
+    virtual void UnkFB();  // FB
+    virtual void UnkFC();  // FC
+    virtual void UnkFD();  // FD
+    virtual void UnkFE();  // FE
+    virtual void UnkFF();  // FF
+    virtual void Unk100();  // 100
+    virtual void Unk101();  // 101
+    virtual void Unk102();  // 102
+    virtual void Unk103();  // 103
+    virtual void Unk104();  // 104
+    virtual void Unk105();  // 105
+    virtual void Unk106();  // 106
+    virtual void Unk107();  // 107
+    virtual void Unk108();  // 108
+    virtual void Unk109();  // 109
+    virtual void Unk10A();  // 10A
+    virtual void Unk10B();  // 10B
+    virtual void Unk10C();  // 10C
+    virtual void Unk10D();  // 10D
+    virtual void Unk10E();  // 10E
+    virtual void Unk10F();  // 10F
+    virtual void Unk110();  // 110
+    virtual void Unk111();  // 111
+    virtual void Unk112();  // 112
+    virtual void Unk113();  // 113
+    virtual void Unk114();  // 114
+    virtual void Unk115();  // 115
+    virtual void Unk116();  // 116
+    virtual void Unk117(NiPoint3& a_position);  // 117; the community has no parameter, the caller at 0x5ce000 passes a position
 
     // Whether the actor's shop deals in the object.
     bool CalculateSellsBuysObject(

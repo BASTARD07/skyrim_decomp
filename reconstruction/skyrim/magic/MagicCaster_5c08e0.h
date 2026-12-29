@@ -6,6 +6,9 @@
 // a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor, a_depleteEnergy, a_doCast, a_arg2, a_dualCast, a_effectStrength, a_reason, a_useBaseValueForCost, a_outCaster, a_set, a_buf, a_sound, a_activeEffect, a_power, a_arg3, a_refund: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sounds, desiredTarget, currentSpell, MagicCaster::state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, BSSoundHandle, CannotCastReason, SoundID, BGSSaveGameBuffer, BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::HasSpell, unk24: GUESS(low)
+// a_targetLocation, a_targetCell, a_pickData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget, TESObjectCELL, bhkPickData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// ContinueFindPickTarget, Function5ce000, a_hostile, a_range: GUESS(low); the first as in the merged skyrim/magic/MagicCaster.h
 #pragma once
 
 #include <cstddef>
@@ -20,7 +23,10 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class BSSoundHandle;
 class MagicItem;
+class MagicTarget;
 class NiNode;
+class TESObjectCELL;
+struct bhkPickData;
 
 namespace MagicSystem
 {
@@ -63,6 +69,10 @@ public:
     virtual void AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3);  // 1C
 
     void InterruptCast(bool a_refund);  // callee at 0x5caae0
+
+    // guess: looks for a target within a range.
+    MagicTarget* Function5ce000(float a_range);  // 0x5ce000
+    MagicTarget* ContinueFindPickTarget(bool a_hostile, float a_range, NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);  // callee at 0x5cefc0
 
     // True while a spell is set.
     bool HasSpell() const { return currentSpell != nullptr; }
