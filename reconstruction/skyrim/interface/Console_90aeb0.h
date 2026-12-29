@@ -5,7 +5,7 @@
 // g_debugTextTop, g_debugTextEnd, g_showReferenceText, g_screenWidth, g_lockLevelNames: GUESS(low); from the way the values are used
 // g_currentFurnitureFormat, g_ownerFormat, g_friendOfFactionFormat, g_countFormat, g_timeLeftFormat, g_unknownFurnitureFormat, g_furnitureFormat, g_orientationFormat, g_unlockedText, g_lockedText, g_lockFormat, g_keyFormat, g_unknownText, g_persistentText, g_teleportFormat, g_actionFlagsText, g_useDefaultText, g_activateText, g_openText, g_openByDefaultText: GUESS(low); named after the texts
 // Setting: from bsmain/Setting_116fda0.h, labelled there
-// GetLockLevelName, ObjectRefHandlePtr, a_handle, a_lock, a_reference, actionFlags, actor, buffer, cell, cellName, door, doorName, end, formID, furniture, index, kFirstLineOffset, kRadiansToDegrees, line, lineHeight, linkedDoor, lock, locked, owner, sitter, teleport, text, timeLeft, top, x: GUESS(low)
+// GetLockLevelName, DrawLine, ObjectRefHandlePtr, a_handle, a_line, a_lineHeight, a_lock, a_reference, actionFlags, actor, buffer, cell, cellName, door, doorName, end, formID, furniture, index, kFirstLineOffset, kRadiansToDegrees, line, lineHeight, linkedDoor, lock, locked, owner, sitter, teleport, text, timeLeft, top, x: GUESS(low)
 // data, s: from bsmain/Setting_116fda0.h, labelled there
 // Function1918a0: GUESS(low)
 #pragma once

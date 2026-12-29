@@ -60,10 +60,10 @@
 // TESTexture, MagicItem, texture, color, alpha, TintMask::type, PreTransformationData, storedSelectedSpells, storedRace, storedSelectedPower, storedLastOneHandItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::DestroyMouseSprings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::ClearMapMarkerArray: SYMBOLS(tesv-2013-map)
-// Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, TintCursor, TintCursor::it, TintCursor::end, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
+// Iterator, Place, Begin, End, DropEntry, Clear, GetValue, current, end, entry, ForEachElement, a_visitor, a_array, a_tint, it, ClearTints, SayOnceValue, PlayerFace::Function73f430: GUESS(low)
 // PlayerCamera::Revert8fbf00, TeleportPath::Function4e6c70, PlayerSkills::Function78e930, ControlMap::Functioncefbc0, PlayerCharacter::Function748d10: GUESS(low)
 // Unk17b860Item, g_handle3244c80, g_list3244cc0, g_float20b746c, g_float3244c9c, g_flag3244a94, kInvalidFloat17f4248, Function3df5c0: GUESS(low)
-// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, EndSpeech, ResetCountdown: GUESS(low)
+// Function5e9ca0, Function763f20, MarkPlayingTime, RestartPlayingTime, ResetWarnings, ResetCrimes: GUESS(low)
 // PlayerCharacter::Revert, PlayerBase::Character::Revert, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ListNode17f760, item, BSPointerHandle: from unmapped/support/ListNode17f760.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // a_buf, a_current, a_end, a_entry, cursor, found, left, place: GUESS(low)
@@ -531,12 +531,22 @@ public:
 };
 static_assert(sizeof(TintMask) == 0x18, "TintMask size");
 
-// guess: a place in the tints of a face and their end.
-struct TintCursor
+extern const float kInvalidFloat17f4248;  // data at 0x17f4248, the time of something that never happened
+
+// Calls a_visitor for the elements of an array in order until it returns false, as the merged OwnedPointerArray_2f7390 does for its own.
+template <class T, class Visitor>
+inline void ForEachElement(BSTArray<T>& a_array, Visitor a_visitor)
 {
-    TintMask** it;   // 00
-    TintMask** end;  // 08
-};
+    if (a_array.size() != 0) {
+        T*       it = a_array.begin();
+        T* const end = a_array.end();
+        for (; it != end; ++it) {
+            if (!a_visitor(*it)) {
+                break;
+            }
+        }
+    }
+}
 
 // guess: the tints and the race of a face; the player holds two.
 struct PlayerFace
@@ -547,13 +557,10 @@ struct PlayerFace
     // Deletes every tint and empties the list of them.
     void ClearTints()
     {
-        if (tintMasks.size() != 0) {
-            TintCursor cursor{ tintMasks.begin(), tintMasks.end() };
-            while (cursor.it != cursor.end) {
-                delete *cursor.it;
-                ++cursor.it;
-            }
-        }
+        ForEachElement(tintMasks, [](TintMask* a_tint) {
+            delete a_tint;
+            return true;
+        });
         tintMasks.Clear();
     }
 
@@ -911,11 +918,27 @@ public:
         MarkPlayingTime();
     }
 
-    // The player's line is over. guess: the function that is called when a line has ended clears the same flag.
-    void EndSpeech() { playerFlags.unk1_1 = false; }
+    // Forgets the warnings that others have given the player. guess: the flag says that such a line is being spoken; the function that is
+    // called at the end of a line clears it too.
+    void ResetWarnings()
+    {
+        numberofStealWarnings = 0;
+        stealWarningTimer = 0.0f;
+        numberofPickpocketWarnings = 0;
+        pickPocketWarningTimer = 0.0f;
+        warnToLeaveTimeStamp.timeStamp = kInvalidFloat17f4248;
+        playerFlags.unk1_1 = false;
+    }
 
-    // Puts back the five seconds that are counted down while unk1_5 is set.
-    void ResetCountdown() { unk8E4 = 5.0f; }
+    // Forgets the crimes that were counted. guess: the last value is what is left of a countdown that begins with five seconds.
+    void ResetCrimes()
+    {
+        for (std::int32_t i = 0; i < 7; ++i) {
+            crimeCounts[i] = 0;
+        }
+        vampireFeedDetection = 0;
+        unk8E4 = 5.0f;
+    }
 
     void Function748d10(bool a_set);      // callee at 0x748d10
     void ClearMapMarkerArray();           // callee at 0x75b3f0
@@ -1125,7 +1148,6 @@ extern BSSimpleList<Unk17b860Item*> g_list3244cc0;    // data at 0x3244cc0
 extern float                        g_float20b746c;   // data at 0x20b746c
 extern float                        g_float3244c9c;   // data at 0x3244c9c
 extern bool                         g_flag3244a94;    // data at 0x3244a94
-extern const float                  kInvalidFloat17f4248;  // data at 0x17f4248
 
 void Function3df5c0(RefHandle<TESObjectREFR>& a_handle);  // callee at 0x3df5c0
 void Function5e9ca0();                                    // callee at 0x5e9ca0

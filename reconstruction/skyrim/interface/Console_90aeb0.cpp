@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Console, TESObjectREFR, BSString, Format, c_str, g_emptyText1b58020, Function7253c0, Function75b130, GetOccupiedFurniture, PlayerCharacter, angle, key, ExtraTimeLeft, GetTime, DoorTeleportData, flags, GetLockDifficultyRank, REFR_LOCK, kLocked: from skyrim/interface/Console_909ad0.h, bscore/BSString_60b4f0.h, skyrim_shared/actors/PlayerCharacter_73f670.h, skyrim_shared/extradata/ExtraTimeLeft_181690.h, skyrim_shared/pathfinding/PathingDoor_4e1950.h and skyrim_shared/refs/REFR_LOCK.h, labelled there
+// Console, TESObjectREFR, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSString, Format, c_str, g_emptyText1b58020, Function7253c0, Function75b130, GetOccupiedFurniture, PlayerCharacter, angle, key, ExtraTimeLeft, GetTime, DoorTeleportData, flags, GetLockDifficultyRank, REFR_LOCK, kLocked: from skyrim/interface/Console_909ad0.h, bscore/BSString_60b4f0.h, skyrim_shared/actors/PlayerCharacter_73f670.h, skyrim_shared/extradata/ExtraTimeLeft_181690.h, skyrim_shared/pathfinding/PathingDoor_4e1950.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/REFR_LOCK.h, labelled there
 // 0x90aeb0 Console::Function90aeb0
 // CI hash: 0x90aeb0 ?Function90aeb0@Console@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z
 #include "Console_90aeb0.h"
@@ -30,11 +30,17 @@ inline const char* GetLockLevelName(const REFR_LOCK* a_lock, TESObjectREFR* a_re
     return g_lockLevelNames[GetLockDifficultyRank(a_lock, a_reference)]->data.s;
 }
 
+// Draws one line of the page and goes on to the next. The object that draws is made when it is asked for first.
+inline void DrawLine(const BSString& a_text, float a_x, std::int32_t& a_line, std::int32_t a_lineHeight)
+{
+    DebugText::GetSingleton(true)->Draw(a_text.c_str(), a_x, static_cast<float>(a_line));
+    a_line += a_lineHeight;
+}
+
 // Writes for developers what is known of the reference that was picked in the console: who uses it, who owns it, how many it
 // stands for, its time left, its lock and where its door leads. The lines the last call left below are drawn over with nothing.
 void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
 {
-    // NOTE: original keeps nothing that a getter returns: it asks for the drawing object before every line, and for the owner, the count, the lock and the door again after the test.
     const std::int32_t lineHeight = static_cast<std::int32_t>(DebugText::GetLineHeight());
     const std::int32_t top = g_debugTextTop;
     std::int32_t       line = top + kFirstLineOffset;
@@ -53,32 +59,27 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                     text.Format(g_currentFurnitureFormat, furniture->GetFormEditorID(), furniture->GetFormID());
                 }
                 // NOTE: original draws this line also when the furniture is not found, then without a text.
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
             if (a_reference->GetOwner()) {
                 TESForm* const owner = a_reference->GetOwner();
                 text.Format(g_ownerFormat, owner->GetFormEditorID(), owner->GetFormID());
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
                 if (owner->formType == FormType::Faction) {
                     if (PlayerCharacter::GetSingleton()->Function75b130(owner, a_reference->GetBaseObject()->GetGoldValue())) {
                         text.Format(g_friendOfFactionFormat, owner->GetFormEditorID(), owner->GetFormID());
-                        DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                        line += lineHeight;
+                        DrawLine(text, x, line, lineHeight);
                     }
                 }
             }
             if (a_reference->extraList.GetCount() != 1) {
                 text.Format(g_countFormat, a_reference->extraList.GetCount());
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
             const ExtraTimeLeft* const timeLeft = static_cast<const ExtraTimeLeft*>(a_reference->extraList.FindByType(ExtraDataType::kTimeLeft));
             if (timeLeft) {
                 text.Format(g_timeLeftFormat, timeLeft->GetTime());
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
             if (a_reference->AsActor()) {
                 Actor* const actor = static_cast<Actor*>(a_reference.get());
@@ -92,27 +93,23 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                             const std::uint32_t formID = furniture->GetFormID();
                             const std::int32_t  index = actor->currentProcess->Function7253c0();
                             text.Format(g_furnitureFormat, furniture->GetFormEditorID(), formID, index);
-                            DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                            line += lineHeight;
+                            DrawLine(text, x, line, lineHeight);
                         }
                     }
                 }
             }
             if (a_reference->IsFurniture()) {
                 text.Format(g_orientationFormat, static_cast<std::int32_t>(a_reference->data.angle.z * kRadiansToDegrees));
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
             if (a_reference->GetLock()) {
                 const REFR_LOCK* const lock = a_reference->GetLock();
                 const bool             locked = (lock->flags & REFR_LOCK::kLocked) != 0;
                 text.Format(g_lockFormat, GetLockLevelName(lock, a_reference.get()), locked ? g_lockedText : g_unlockedText);
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
                 if (lock->key) {
                     text.Format(g_keyFormat, lock->key->GetFullName());
-                    DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                    line += lineHeight;
+                    DrawLine(text, x, line, lineHeight);
                 }
             }
             if (a_reference->GetTeleportData()) {
@@ -131,8 +128,7 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                     doorName = door->GetReferenceName();
                 }
                 text.Format(g_teleportFormat, cellName, doorName);
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
             if (const std::uint32_t actionFlags = a_reference->GetAction()) {
                 char buffer[0x100];
@@ -151,8 +147,7 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
                 }
                 // NOTE: original passes the finished text as the format.
                 text.Format(buffer);
-                DebugText::GetSingleton(true)->Draw(text.c_str(), x, static_cast<float>(line));
-                line += lineHeight;
+                DrawLine(text, x, line, lineHeight);
             }
         }
     } else {
