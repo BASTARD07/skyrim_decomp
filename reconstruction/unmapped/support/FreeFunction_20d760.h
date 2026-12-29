@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, sibling sources and sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h.
+// Code origin: declarations written from the pinned image listing; the .cpp says which half of the body is adapted.
 // SPDX-License-Identifier: CC0-1.0
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Function20d760, ScrapBuffer_20d760, FixedString_20d760, File_20d760, Table_20d760, TableMgr_20d760, FindTable_2102a0, ReadEntry_211980, g_tableMgr_20d760, g_tableArg_20d760, g_tableFlag_20d760, g_prefix_20d760: GUESS(low) STANDIN

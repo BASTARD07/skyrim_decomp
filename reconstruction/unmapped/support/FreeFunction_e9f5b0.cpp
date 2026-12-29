@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xe9f5b0 Functione9f5b0
 // CI hash: 0xe9f5b0 ?Functione9f5b0@@YAXPEAUSelector_e9f5b0@@@Z
-// Adapted bodies: none
+// Adapted bodies: none; written together with FreeFunction_e9f5f0.cpp, which takes the same step from other arguments
 // Functione9f5b0, SlotTarget_e9f5b0, SlotEntry_e9f5b0, TableOwner_e9f5b0, Selector_e9f5b0, target_00, width_00, height_04, GetEntries, owner_08, index_10, vfn_00, vfn_01, vfn_02: GUESS(low) STANDIN
 #include "FreeFunction_e9f5b0.h"
 

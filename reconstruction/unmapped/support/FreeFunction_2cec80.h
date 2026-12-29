@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; the table and its walk come from CellReferenceTable_2ceac0.h, and only the visitor is written here.
 // Cell_2cec80, PathingLocation_2cec80, LocationTester_2cec80, ActorLocationVisitor_2cec80, GetPathingLocation_2cec80, AsActor_2cec80, kActorType_2cec80: GUESS(low) STANDIN
 // Main compares the callee at 0x2be800 as TESObjectCELL::IsOnLockList2be800; the class is declared differently in that header, so a view is used here
+// PathingLocation_2cec80 is the BSPathingLocation of the merged skyrim_shared/pathfinding/BSPathingLocation.h, a view with what is used here
 // BSContainer, CellReferenceTable, NiPointer, TESObjectREFR, FormType: declared and labelled in the included header
 #pragma once
 
@@ -21,7 +22,7 @@ struct PathingLocation_2cec80
     PathingLocation_2cec80();   // external: 0x11b65c0
     ~PathingLocation_2cec80();  // external: 0x11b6ab0
 
-    void* GetNavData();  // external: 0x11b7070
+    const void* GetPathingCell() const;  // external: 0x11b7070
 
     float         x00;      // 00
     float         y04;      // 04
@@ -47,7 +48,7 @@ struct LocationTester_2cec80
     virtual void VFunc07();                  // 38
     virtual void VFunc08();                  // 40
     virtual void VFunc09();                  // 48
-    virtual bool TestLocation(void* a_nav);  // 50
+    virtual bool TestLocation(const void* a_cell);  // 50
 };
 
 bool GetPathingLocation_2cec80(TESObjectREFR* a_actor, PathingLocation_2cec80* a_outLoc);  // external: 0x6a7020
@@ -73,7 +74,7 @@ struct ActorLocationVisitor_2cec80
                     canProceed18 = false;
                 } else {
                     LocationTester_2cec80* const tester = tester10;
-                    if (tester->TestLocation(loc.GetNavData())) {
+                    if (tester->TestLocation(loc.GetPathingCell())) {
                         canProceed18 = false;
                     }
                 }

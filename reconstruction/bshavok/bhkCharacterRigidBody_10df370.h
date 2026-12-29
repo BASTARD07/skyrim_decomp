@@ -49,7 +49,8 @@ class hkSerializableCinfo_10df370
 {
 };
 
-// The game's settings for a character body; the empty base comes last. The merged bhkCharacterRigidBody_10df200.h is built on this header.
+// The game's settings for a character body; the empty base comes last. The merged bhkCharacterRigidBody_10df430.h
+// is built on this header; bhkCharacterRigidBody_10df200.h declares the settings again.
 struct bhkCharacterRigidBodyCinfo : hkpCharacterRigidBodyCinfo_10df370, hkSerializableCinfo_10df370
 {
 };

@@ -17,7 +17,7 @@ Handle_1bd1e0* Function1bd1e0(
     Cell_1bd1e0* a_cell,
     const WorldSpace_1bd1e0* a_world) {
     *a_out = g_nullHandle_1bd1e0;
-    if (a_form && a_form->formType1A == 0x32u) {
+    if (a_form && a_form->formType1A == kProjectileFormType_1bd1e0) {
         Cell_1bd1e0* cell;
         if (a_world) {
             const std::int32_t cellX =

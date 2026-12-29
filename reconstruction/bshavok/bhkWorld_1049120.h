@@ -5,7 +5,7 @@
 // The merged bshavok/bhkWorldCinfo_1048aa0.h declares both settings classes for their constructor, without the second base that this function converts to; so it is not included
 // bhkWorldCinfo: SYMBOLS(tesv-2013-map); the class with 0x100 bytes of members this function builds, taken for the settings record of the world
 // MemoryManager, ScrapHeap, ScrapHeap::Allocate, a_size, a_alignment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit bshavok/bhkRigidBody_10568d0.h
-// bhkCinfo, GetThreadScrapHeap, GetWorldCinfo_b547d0, kWorldMemoryContext, kCinfoAlignment, a_created, a_cinfo, a_manager, a_reserved, a_storage, a_world: GUESS(low)
+// bhkCinfo, GetThreadScrapHeap, hkpWorld::getCinfo, kWorldMemoryContext, kCinfoAlignment, a_created, a_cinfo, a_manager, a_reserved, a_storage, a_world: GUESS(low)
 // hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorldCinfo: CRASHLOGGER_PDB(59818@2026.10.24); the offsets and types of its members, with the types of the three pointers and of the enumerations simplified
 // unk10 to unkF8: GUESS(low); the settings themselves, named by offset. The generated layout names them; the names are left out on purpose, since this function uses none of them
@@ -136,8 +136,13 @@ public:
 
 ScrapHeap* GetThreadScrapHeap(MemoryManager* a_manager, std::uint32_t a_reserved);  // callee at 0xcdd7e0
 
-// Writes the settings of a running world into a record.
-void GetWorldCinfo_b547d0(hkpWorld* a_world, hkpWorldCinfo* a_cinfo);  // callee at 0xb547d0
+// Only the function that this unit calls, as in the merged hkpCollisionCallbackUtil_b5c5c0.h.
+class hkpWorld
+{
+public:
+    // Writes the settings of a running world into a record.
+    void getCinfo(hkpWorldCinfo* a_cinfo) const;  // callee at 0xb547d0
+};
 
 class bhkWorld : public bhkSerializable_1082510
 {

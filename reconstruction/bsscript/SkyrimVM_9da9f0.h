@@ -12,10 +12,10 @@
 // registeredSleepEventsLock, registeredSleepEvents, InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateList, RemoveRegistration, HandleRemoval, removal, removed: GUESS(low)
 // UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// The callees at 0x9eb820 and 0x9f6380 are compared in bsscript/SkyrimVM_9eb820.cpp and BSTSetHashPolicy_9f6380.cpp, whose headers name the same containers as other types; only calls are needed here
+// The callees at 0x9eb820, 0x9f6380 and 0x9af7c0 are compared in bsscript/SkyrimVM_9eb820.cpp, BSTSetHashPolicy_9f6380.cpp and unmapped/support/FreeFunction_9af7c0.cpp, whose headers name the same containers as other types; only calls are needed here
 // UpdateList::entries, capacityState, count: GUESS(low); as in the array of the merged bsscript/SkyrimVM_9d6580.h
 // InventoryEventFilter, allocatorState, capacity, nextFree, endMarker: GUESS(low); as in InventoryFilters of the merged bsscript/SkyrimVM_9d5760.h
-// InventoryEventFilterMap, inventoryEventFilters, ScriptRegistrationRegistry, registrationRegistry, Remove: GUESS(low)
+// InventoryEventFilterMap, inventoryEventFilters, HandleQueue, handleQueue, Append, lock, reserved, Remove: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -204,14 +204,21 @@ private:
 };
 static_assert(sizeof(InventoryEventFilterMap) == 0x30, "InventoryEventFilterMap size");
 
-// Only used through a pointer; its members are not known.
-class ScriptRegistrationRegistry
+// Keeps a list of handles behind a lock; laid out as Object_9af7c0 of the merged unmapped/support/FreeFunction_9af7c0.h.
+class HandleQueue
 {
 public:
-    void Remove(VMHandle handle);  // callee at 0x9af7c0
+    // Puts a handle at the end of the list.
+    void Append(VMHandle handle);  // callee at 0x9af7c0
+
+private:
+    std::uint8_t unknown00[0x10];  // 00
+    BSSpinLock   lock;             // 10
+    void*        reserved;         // 18
+    void*        entries;          // 20
 };
 
-extern ScriptRegistrationRegistry* registrationRegistry;
+extern HandleQueue* handleQueue;
 
 class SkyrimVM
 {

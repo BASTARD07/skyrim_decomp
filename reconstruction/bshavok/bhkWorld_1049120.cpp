@@ -24,7 +24,7 @@ bhkCinfo* bhkWorld::Unk_2F(bool& a_created)
         if (referencedObject) {
             bhkWorldCinfo* worldCinfo = static_cast<bhkWorldCinfo*>(cinfo);
             if (hkpWorld* world = GetWorld1()) {
-                GetWorldCinfo_b547d0(world, worldCinfo);
+                world->getCinfo(worldCinfo);
             }
         }
     }

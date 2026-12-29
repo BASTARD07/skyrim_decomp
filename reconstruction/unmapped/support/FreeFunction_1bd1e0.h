@@ -5,12 +5,16 @@
 // origin, contactNormal, projectileBase, shooter, combatController, weaponSource, ammoSource, angleZ, angleX, desiredTarget, parentCell, spell, castingSource, enchantItem, poison, area, power, scale, alwaysHit, noDamageOutsideCombat, autoAim, chainShatter, useOrigin, deferInitialization, forceConeOfFire: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk50, unk60, unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The merged TESWorldSpace_310ff0.h and Projectile_7f8a50.h declare the world space and the launch data too, but each with a NiPoint3 of its own, so both cannot be included here
-// Function1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown
+// Function1bd1e0, kProjectileFormType_1bd1e0, kNoCastingSource_1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown
 // Adapted bodies: the constructor of LaunchData_1bd1e0, from LaunchData of the merged skyrim_shared/refs/GrenadeProjectile_7f9ae0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// The form type of a projectile, and the number that stands for no casting source.
+constexpr std::uint8_t  kProjectileFormType_1bd1e0 = 0x32;
+constexpr std::uint32_t kNoCastingSource_1bd1e0 = 4;
 
 struct Handle_1bd1e0 {
     std::uint32_t value;
@@ -72,7 +76,7 @@ struct LaunchData_1bd1e0 {
         , unk64(0.0f)
         , parentCell(nullptr)
         , spell(nullptr)
-        , castingSource(4u)
+        , castingSource(kNoCastingSource_1bd1e0)
         , enchantItem(nullptr)
         , poison(nullptr)
         , area(0)

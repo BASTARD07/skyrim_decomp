@@ -50,7 +50,7 @@ inline void SkyrimVM::RemoveAllInventoryEventFilters(VMHandle handle)
     inventoryEventFilters.Remove(handle);
 }
 
-// Removes every script event registration and filter held for a handle.
+// Removes the event registrations and filters that the script system holds for a handle, then puts the handle on a list.
 void SkyrimVM::UnregisterForAllEvents(VMHandle handle)
 {
     {
@@ -78,5 +78,5 @@ void SkyrimVM::UnregisterForAllEvents(VMHandle handle)
     UnregisterForTrackedStatsEvents(handle);
     RemoveAllInventoryEventFilters(handle);
 
-    registrationRegistry->Remove(handle);
+    handleQueue->Append(handle);
 }
