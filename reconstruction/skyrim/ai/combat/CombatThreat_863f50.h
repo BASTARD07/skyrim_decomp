@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the sources of the included headers; names of the 2013 symbol map and run-time type information in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)

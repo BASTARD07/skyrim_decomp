@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; the sources of the included headers; CrashLogger PDB names in included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASGlobalObject: EXE_RTTI STANDIN
