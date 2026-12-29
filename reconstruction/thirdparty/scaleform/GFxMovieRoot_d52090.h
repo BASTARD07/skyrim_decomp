@@ -4,8 +4,8 @@
 // GFxMovieRoot, GFxSprite, timeline, movieDef, GFxMovieRoot::flags, GFxMovieDef::Release, GFxStateBagImpl_d52090::Release: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // GFxMovieDef, GetVersion, GetLoadingFrame, GetWidth, GetHeight, GetFrameCount, GetFrameRate, GetFrameRect, GetSWFFlags, GetFileURL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // levels: CRASHLOGGER_PDB(59818@2026.10.24); there a plain pointer and a count, here one array
-// SetLevelMovie, SetMainMovie, GetResourceMovieDef, SetLevel, Resize, InsertAt, CountedPtr_d52090, LevelInfo_d52090, LevelArray_d52090, GFxStateBagImpl_d52090, MovieListener_d52090, Functiondeba60: GUESS(low); after what the functions do
-// GFxStateBagImpl_d52090::AddRef, delegate, stateBag, stateBagImpl, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kViewportSet, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, unk members, Slot01 to Slot5D: GUESS(low)
+// PlaceClipOnLevel, UseMainClip, GetSourceMovie, StoreLevel, Resize, InsertAt, CountedPtr_d52090, LevelEntry_d52090, LevelArray_d52090, GFxStateBagImpl_d52090, MovieListener_d52090, Functiondeba60: GUESS(low); after what the functions do
+// GFxStateBagImpl_d52090::AddRef, nextBag, stateBag, stateBagImpl, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kHasViewport, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, unk members, Slot01 to Slot5D: GUESS(low)
 // GFxMovieView, GViewport, GRectF, GFxResource, GRefCountNTSImpl: from the included headers, labelled there
 #pragma once
 
@@ -73,9 +73,9 @@ public:
     void Release();  // callee at 0xcf3250
 
     std::uint8_t                              unk00[0x28];  // 00
-    CountedPtr_d52090<GFxStateBagImpl_d52090> delegate;     // 28
+    CountedPtr_d52090<GFxStateBagImpl_d52090> nextBag;     // 28
 };
-static_assert(offsetof(GFxStateBagImpl_d52090, delegate) == 0x28, "GFxStateBagImpl_d52090::delegate offset");
+static_assert(offsetof(GFxStateBagImpl_d52090, nextBag) == 0x28, "GFxStateBagImpl_d52090::nextBag offset");
 
 // A loaded movie file. Partial view: the slots after the last one are left out.
 class GFxMovieDef : public GFxResource
@@ -124,7 +124,7 @@ public:
     virtual void Slot14();  // 14
     virtual void Slot15();  // 15
     virtual void Slot16();  // 16
-    virtual GFxMovieDef* GetResourceMovieDef() const;  // 17
+    virtual GFxMovieDef* GetSourceMovie() const;  // 17
     virtual void Slot18();  // 18
     virtual void Slot19();  // 19
     virtual void Slot1A();  // 1A
@@ -195,19 +195,19 @@ public:
     virtual void Slot5B();  // 5B
     virtual void Slot5C();  // 5C
     virtual void Slot5D();  // 5D
-    virtual void SetLevel(std::int32_t a_level);  // 5E
+    virtual void StoreLevel(std::int32_t a_level);  // 5E
 };
 
 // One level of a movie: its number and the movie clip shown there.
-struct LevelInfo_d52090
+struct LevelEntry_d52090
 {
-    LevelInfo_d52090(std::int32_t a_level, GFxSprite* a_sprite) : level(a_level), sprite(a_sprite) {}
-    LevelInfo_d52090(const LevelInfo_d52090& a_source) : level(a_source.level), sprite(a_source.sprite) {}
+    LevelEntry_d52090(std::int32_t a_level, GFxSprite* a_sprite) : level(a_level), sprite(a_sprite) {}
+    LevelEntry_d52090(const LevelEntry_d52090& a_source) : level(a_source.level), sprite(a_source.sprite) {}
 
     std::int32_t                 level;   // 00
     CountedPtr_d52090<GFxSprite> sprite;  // 08
 };
-static_assert(sizeof(LevelInfo_d52090) == 0x10, "LevelInfo_d52090 size");
+static_assert(sizeof(LevelEntry_d52090) == 0x10, "LevelEntry_d52090 size");
 
 // The levels of a movie, lowest number first.
 struct LevelArray_d52090
@@ -215,16 +215,16 @@ struct LevelArray_d52090
     void Resize(std::size_t a_size);  // callee at 0xd50df0
 
     // Makes room at an index and puts a copy of the level there.
-    void InsertAt(std::size_t a_index, const LevelInfo_d52090& a_level)
+    void InsertAt(std::size_t a_index, const LevelEntry_d52090& a_level)
     {
         Resize(size + 1);
         if (a_index < size - 1) {
-            std::memmove(data + a_index + 1, data + a_index, (size - a_index - 1) * sizeof(LevelInfo_d52090));
+            std::memmove(data + a_index + 1, data + a_index, (size - a_index - 1) * sizeof(LevelEntry_d52090));
         }
-        new (static_cast<void*>(data + a_index)) LevelInfo_d52090(a_level);
+        new (static_cast<void*>(data + a_index)) LevelEntry_d52090(a_level);
     }
 
-    LevelInfo_d52090* data;      // 00
+    LevelEntry_d52090* data;      // 00
     std::size_t       size;      // 08
     std::size_t       capacity;  // 10
 };
@@ -240,27 +240,27 @@ public:
 class GFxMovieRoot : public GFxMovieView
 {
 public:
-    static constexpr std::uint32_t kViewportSet = 1 << 0;
+    static constexpr std::uint32_t kHasViewport = 1 << 0;
     static constexpr std::uint32_t kUnkFlag80 = 1 << 7;
     static constexpr std::uint32_t kLevelsChanged = 1 << 8;
 
     // Puts a movie clip on a level that is still free; the clip of level 0 becomes the main one.
-    bool SetLevelMovie(std::int32_t a_level, GFxSprite* a_sprite);  // compared: 0xd52090
+    bool PlaceClipOnLevel(std::int32_t a_level, GFxSprite* a_sprite);  // compared: 0xd52090
 
     // Takes over the movie file, the states and the frame time of the clip on level 0.
-    __forceinline void SetMainMovie(GFxSprite* a_sprite)
+    __forceinline void UseMainClip(GFxSprite* a_sprite)
     {
         timeline = a_sprite;
-        movieDef = a_sprite->GetResourceMovieDef();
+        movieDef = a_sprite->GetSourceMovie();
         if (movieDef) {
             if (MovieListener_d52090* const target = listener) {
                 target->Functiondeba60(movieDef->GetFileURL());
             }
         }
-        stateBagImpl->delegate = movieDef->stateBagImpl;
+        stateBagImpl->nextBag = movieDef->stateBagImpl;
         frameTime = 1.0f / movieDef->GetFrameRate();
-        if ((flags & kViewportSet) == 0) {
-            const GFxMovieDef* const def = a_sprite->GetResourceMovieDef();
+        if ((flags & kHasViewport) == 0) {
+            const GFxMovieDef* const def = a_sprite->GetSourceMovie();
             const GViewport viewport(static_cast<std::int32_t>(def->GetWidth()), static_cast<std::int32_t>(def->GetHeight()), 0, 0,
                 static_cast<std::int32_t>(def->GetWidth()), static_cast<std::int32_t>(def->GetHeight()));
             SetViewport(viewport);
