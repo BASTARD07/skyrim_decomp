@@ -76,7 +76,7 @@ inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpN
                                               Difference(a_other.maxY, a_node.minY) | Difference(a_node.maxY, a_other.minY));
 }
 
-// Tells that two boxes begin to overlap. Markers, which cover a range of x, are only looked at on x.
+// Tells that two boxes begin to overlap. Only on x can the other box be a marker.
 template <int kAxis>
 inline void BeginPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_added)
 {
@@ -166,7 +166,7 @@ __forceinline void updateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpB
         }
         while (a_high == point[1].value) {
             const std::uint32_t otherIndex = point[1].nodeIndex;
-            // Node 0 stands for both ends of the grid and stays the last.
+            // guess: node 0 owns the end points that close the axis, and they stay the last ones.
             if (a_index <= otherIndex || otherIndex == 0) {
                 break;
             }
