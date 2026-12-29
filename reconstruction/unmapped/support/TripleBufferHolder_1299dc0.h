@@ -21,7 +21,7 @@ struct Block_1299dc0
 };
 static_assert(sizeof(Block_1299dc0) == 0x40, "Block_1299dc0 size");
 
-// Owns two buffers at all times, a third one that may be missing, and a number that may be missing.
+// Owns two buffers, a third one that may be missing, and a number that may be missing.
 struct TripleBufferHolder_1299dc0
 {
     ~TripleBufferHolder_1299dc0();  // compared: 0x1299dc0

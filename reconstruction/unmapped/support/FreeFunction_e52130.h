@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// StyleEntry_e52130, Highlight_e52130, HighlightMgr_e52130, LineBuf_e52130, Doc_e52130, Editor_e52130, SetCursorPos_e52130, NextId_e52130, GetLineBuf_e52130, Functione52130: GUESS(low)
+// StyleEntry_e52130, Highlight_e52130, HighlightMgr_e52130, LineBuf_e52130, Doc_e52130, Editor_e52130, SetCursorPos_e52130, NextId_e52130, GetLineBuf_e52130, Functione52130, ClearHighlights: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -69,6 +69,7 @@ struct Editor_e52130
     std::uint8_t      count;
 
     void Functione52130(std::size_t a_pos, std::size_t a_len, std::int32_t a_styleIdx);  // compared: 0xe52130
+    void ClearHighlights();  // compared: 0xe512f0
 };
 static_assert(offsetof(Editor_e52130, doc) == 0x18, "Editor_e52130::doc");
 static_assert(offsetof(Editor_e52130, baseOffset) == 0x60, "Editor_e52130::baseOffset");

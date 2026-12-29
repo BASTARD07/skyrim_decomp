@@ -19,7 +19,7 @@ void hkpProjectileGun_ba8e10::removeDestroyedProjectiles()
         hkpGunProjectile_ba8e10* projectile = projectiles._data[i];
         if (projectile->flags & kDestroyed) {
             projectile->removeReference_aa2770();
-            RemoveAt_ba8e80(projectiles, i);
+            projectiles.RemoveAt(i);
             // Look at this place again: another projectile may have moved there.
             --count;
             --i;

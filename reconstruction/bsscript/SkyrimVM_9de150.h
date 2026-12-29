@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations and Fallout 4 sibling source).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations; Fallout 4 sibling source only as resemblances found by the origin check).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: BSFixedString::~BSFixedString is similar to CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:14 resembles BSFixedString::~BSFixedString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

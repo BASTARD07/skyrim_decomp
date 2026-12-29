@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations and Fallout 4 sibling source).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations; Fallout 4 sibling source only as resemblances found by the origin check).
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9de150 SkyrimVM::ProcessEvent
 // 0x9ed350 PerkFragmentArguments::~PerkFragmentArguments

@@ -12,7 +12,7 @@
 #include <cstdint>
 
 #include "../skyrim_shared/refs/hknpGunProjectile_ba87b0.h"
-#include "hkArray.h"
+#include "ContainerArray.h"
 
 class hkpWorld;
 
@@ -52,7 +52,7 @@ public:
     std::uint64_t                     unk30;        // 30
     std::uint64_t                     unk38;        // 38
     std::uint64_t                     unk40;        // 40
-    hkArray<hkpGunProjectile_ba8e10*> projectiles;  // 48
+    ContainerArray<hkpGunProjectile_ba8e10*> projectiles;  // 48
     hkpWorld*                         world;        // 58
 };
 static_assert(offsetof(hkpProjectileGun_ba8e10, projectiles) == 0x48, "hkpProjectileGun_ba8e10::projectiles offset");
