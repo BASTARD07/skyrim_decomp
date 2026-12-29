@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling decompilation code; CrashLogger PDB layouts; community declarations and the sources named in the included headers).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code; CrashLogger PDB layouts; community declarations, CrashLogger PDB names and layouts and sibling decompilation code through bshavok/hkpBroadPhase_c0cfe0.h).
 // Code origin: adapted from the sibling decompilation's function of the same name, with layouts, widths and the order of the steps read from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
@@ -54,6 +54,12 @@ inline BpInt& maximum(hkpBpNode& a_node)
     return kAxis == kAxisX ? a_node.maxX : kAxis == kAxisY ? a_node.maxY : a_node.maxZ;
 }
 
+// How far one coordinate stands above another one; below zero the top bit is set.
+inline BpInt Difference(BpInt a_upper, BpInt a_lower)
+{
+    return static_cast<BpInt>(a_upper - a_lower);
+}
+
 // Has a sign bit set when two boxes lie apart on one of the other two axes.
 template <int kAxis>
 inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpNode& a_other)
@@ -62,11 +68,11 @@ inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpN
         return static_cast<SeparationBits<kAxis>>((YZ(a_node.maxY) - YZ(a_other.minY)) | (YZ(a_other.maxY) - YZ(a_node.minY)));
     }
     if (kAxis == kAxisY) {
-        return static_cast<SeparationBits<kAxis>>(static_cast<BpInt>(a_other.maxZ - a_node.minZ) | static_cast<BpInt>(a_node.maxZ - a_other.minZ) |
-                                                  static_cast<BpInt>(a_node.maxX - a_other.minX) | static_cast<BpInt>(a_other.maxX - a_node.minX));
+        return static_cast<SeparationBits<kAxis>>(Difference(a_other.maxZ, a_node.minZ) | Difference(a_node.maxZ, a_other.minZ) |
+                                                  Difference(a_node.maxX, a_other.minX) | Difference(a_other.maxX, a_node.minX));
     }
-    return static_cast<SeparationBits<kAxis>>(static_cast<BpInt>(a_other.maxX - a_node.minX) | static_cast<BpInt>(a_node.maxX - a_other.minX) |
-                                              static_cast<BpInt>(a_other.maxY - a_node.minY) | static_cast<BpInt>(a_node.maxY - a_other.minY));
+    return static_cast<SeparationBits<kAxis>>(Difference(a_other.maxX, a_node.minX) | Difference(a_node.maxX, a_other.minX) |
+                                              Difference(a_other.maxY, a_node.minY) | Difference(a_node.maxY, a_other.minY));
 }
 
 // Tells that two boxes begin to overlap. Markers, which cover a range of x, are only looked at on x.
