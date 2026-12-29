@@ -10,6 +10,7 @@
 // a_matrix: GUESS(low)
 // GFxValue::SetUndefined, GFxValue::IsManagedValue, GFxValue::kManagedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::CleanManaged: GUESS(low); as in ManagedValue_cf6e60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_c_f4.cpp:31 resembles GFxValue::IsManagedValue (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
