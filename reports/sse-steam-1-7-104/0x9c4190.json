@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4de123b7bbda280992489b64719f4d4e3b2276eb1ab999f3c4fa808c37602414",
+        "object_sha256": "3295e50b63a41626a6409b6395b6a6c96965e801f224b3cb5820e03dd3b311b9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "700f597949f57891bd74778055c8941b6451db92",
+    "base_sha": "ea94097692474a05b19fdbd8dd9fd8215c9921ac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c78dc7d2136cd5094dcea92188f54484149d332e",
+    "head_sha": "6aa4352d714ddee18fbbff0d6c7a890a7762d364",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52395949933,
+    "run_id": 52425045152,
     "rva": "0x9c4190",
     "schema": 2,
-    "source_sha256": "588a2be002c1d7627a41e72caf04115792f0284f7814aa4bf00477ded7296bc2",
+    "source_sha256": "9515f9ef2e4639e0edd495cda846825b880df6b594bb09f65b8dcc71ee2d9247",
     "status": "pass",
     "symbols": [
       "?StackFramePushed@Profiler@SkyrimScript@@UEAAXIIAEBVVariable@BSScript@@AEBVPooledString@@11@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "721c8391617bfd5eee627ee012d08ea76e47c02f3744ec60471e87bd8a8ad697",
           "code_sections": 6,
-          "object_sha256": "4de123b7bbda280992489b64719f4d4e3b2276eb1ab999f3c4fa808c37602414"
+          "object_sha256": "3295e50b63a41626a6409b6395b6a6c96965e801f224b3cb5820e03dd3b311b9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -210,7 +210,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/Profiler_9c4190.cpp",
-          "source_revision": "588a2be002c1d7627a41e72caf04115792f0284f7814aa4bf00477ded7296bc2"
+          "source_revision": "9515f9ef2e4639e0edd495cda846825b880df6b594bb09f65b8dcc71ee2d9247"
         },
         "symbol_map_sha256": "b03d89ef20f69bef83e608216e4da5748c3c3d3127e9e2f914be6df89c371b1e",
         "target": {
@@ -223,7 +223,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/Profiler_9c4190.cpp",
-    "digest": "588a2be002c1d7627a41e72caf04115792f0284f7814aa4bf00477ded7296bc2",
+    "digest": "9515f9ef2e4639e0edd495cda846825b880df6b594bb09f65b8dcc71ee2d9247",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
