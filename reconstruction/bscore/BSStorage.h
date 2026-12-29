@@ -49,10 +49,10 @@ public:
     virtual std::size_t GetPosition() const = 0;                                                         // 02
     virtual BSStorageDefs::ErrorCode Seek(std::int32_t a_offset, SeekMode a_seekMode) const = 0;         // 03
     virtual BSStorageDefs::ErrorCode Read(std::uint32_t a_numBytes, std::uint8_t* a_bytes) const = 0;    // 04
-    virtual BSStorageDefs::ErrorCode Write(std::size_t a_numBytes, const std::uint8_t* a_bytes) = 0;     // 05
+    virtual BSStorageDefs::ErrorCode Write(std::uint32_t a_numBytes, const std::uint8_t* a_bytes) = 0;    // 05
 
     // guess: makes room in the buffer.
-    BSStorageDefs::ErrorCode Reserve(std::uint32_t a_size);  // callee at 0x2fec00
+    BSStorageDefs::ErrorCode Reserve(std::size_t a_size);  // callee at 0x2fec00
 
     // Reads one value in the byte order of the storage.
     template <class T>
