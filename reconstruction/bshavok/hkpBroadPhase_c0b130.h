@@ -8,7 +8,8 @@
 // minX, minY, minZ, maxX, maxY, maxZ, minYZ, maxYZ, value, nodeIndex, endPoints, nodes, axis, markers, hkpBroadPhaseHandle, id, hkpBroadPhaseHandlePair: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
 // hkArray, _data, hkVector4: from bshavok/hkVector4_b06940.h, labelled there
 // a_objects, a_aabbs, a_numObjects, a_addedPairs, a_removedPairs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkAabbUint32, min, expansionMin, expansionShift, max, expansionMax, shapeKeyByte: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkAabbUint32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); the name as in hkpBroadPhase_c0cfe0.h, which declares it without its members
+// min, expansionMin, expansionShift, max, expansionMax, shapeKeyByte: CRASHLOGGER_PDB(59818@2026.10.24)
 // updateAxis, minimum, maximum: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // kAxis, kAxisX, kAxisY, kAxisZ, kLastCoordinate, kGridShift, kUpperEnd, SeparationBits, kSignBits, PairArray, Difference, GetSeparation, BeginPair, EndPair, NodeAt, RoundUp, RoundDown: GUESS(low)
 // a_upper, a_lower, a_sweep, a_nodes, a_axis, a_node, a_other, a_index, a_low, a_high, a_added, a_removed, a_coordinate, coordinate, position, point, other, otherIndex, separation, current, end, box, allNodes, index, node: GUESS(low)

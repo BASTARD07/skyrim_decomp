@@ -102,7 +102,7 @@ inline hkpBpNode& NodeAt(hkpBpNode* a_nodes, std::uint32_t a_index)
 // Moves the two ends of a box to their new places on one axis. The end points are sorted by value, then by node.
 // First the box grows, which can only begin pairs, then it shrinks, which can only end them; on the upper side both are done in one go.
 template <int kAxis>
-// forced inline: hot path: runs for every moved body in every step, once for each axis; the image has it expanded for all three in its one caller
+// forced inline: hot path: runs for every moved body in every step, once for each axis
 __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node, std::uint32_t a_index,
                               std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
 {
@@ -232,7 +232,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
     }
 }
 
-// The even coordinate at or below the given one.
+// The even coordinate at or below the given one, which is already on the grid; the grid has 16 bits for a coordinate.
 inline std::uint32_t RoundDown(std::uint32_t a_coordinate)
 {
     return a_coordinate & kLastCoordinate & ~kUpperEnd;
