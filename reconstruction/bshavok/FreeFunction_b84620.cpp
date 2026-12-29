@@ -42,6 +42,7 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
     for (int i = a_numMotions - 1; i >= 0; a_motions++, a_accumulatorsOut++, i--)
     {
         hkpMotion* motion = static_cast<hkpMotion*>(AddByteOffset(a_motions[0], a_motionOffset));
+        // NOTE: original has no case for kMotionDynamic; the accumulator of such a motion is left as it is.
         switch (motion->type)
         {
         case kMotionInvalid:
@@ -173,13 +174,15 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
     return a_accumulatorsOut;
 }
 
-// Slows each motion down by its damping, then fills one accumulator for each and returns the place behind the last one.
+// Slows the motions with an inertia down by their damping, then fills one accumulator for each motion and returns the place
+// behind the last one. A fixed or keyframed motion is not slowed.
 SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStepInfo& a_info, void* const* a_motions, int a_numMotions,
     int a_motionOffset, SolverAccumulator* a_accumulatorsOut)
 {
     for (int i = a_numMotions - 1; i >= 0; a_motions++, a_accumulatorsOut++, i--)
     {
         hkpMotion* motion = static_cast<hkpMotion*>(AddByteOffset(a_motions[0], a_motionOffset));
+        // NOTE: original has no case for kMotionDynamic; the accumulator of such a motion is left as it is.
         switch (motion->type)
         {
         case kMotionInvalid:
