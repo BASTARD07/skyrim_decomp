@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 874 | 843 | 96.5% | 12 | 0 | 19 | 0 | 30454 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
 | **Total A-E** | 2473 | 2369 | 95.8% | 39 | 1 | 64 | 0 | 68153 |
-| Adjacent, not assigned | 1383 | 1324 | 95.7% | 27 | 0 | 32 | 0 | 46349 |
+| Adjacent, not assigned | 1385 | 1326 | 95.7% | 27 | 0 | 32 | 0 | 46349 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -304,17 +304,17 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 834 | 820 | 10 | 0 | 4 | 0 | give-up record, register-schedule (2) | gamebryo |
+| X1 Particle systems and emitters | 835 | 821 | 10 | 0 | 4 | 0 | give-up record, register-schedule (2) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 2 | 0 | 4 | 0 | absent from the ready queue (4) | thirdparty |
 | X3 Game cameras and camera states | 190 | 176 | 2 | 0 | 12 | 0 | absent from the ready queue (9) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 310 | 285 | 13 | 0 | 12 | 0 | absent from the ready queue (10) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 311 | 286 | 13 | 0 | 12 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | NiPSysEmitterCtlr | X1 | 28 | 26 | 2 | 0 | 0 | 0 | 30 |
-| BSParticleSystemManager | X1 | 24 | 20 | 3 | 0 | 1 | 0 | 0 |
+| BSParticleSystemManager | X1 | 25 | 21 | 3 | 0 | 1 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 16 | 14 | 2 | 0 | 0 | 0 | 33 |
 | BSPSysInheritVelocityModifier | X1 | 14 | 13 | 0 | 0 | 1 | 0 | 0 |
 | BSPSysMultiTargetEmitterCtlr | X1 | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
