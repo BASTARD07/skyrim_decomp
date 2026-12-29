@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI, community headers, CrashLogger PDB names and sibling game code through the merged headers).
+// Source exposure: mixed (the pinned image listing; the image's RTTI, community headers, CrashLogger PDB names and sibling game code through the headers that Owner593320_591e90.h names).
 // Code origin: written from the pinned image listing; the handlers it contains stand in the header, which names the merged units they follow.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x591e90 Owner591e90::Function591e90

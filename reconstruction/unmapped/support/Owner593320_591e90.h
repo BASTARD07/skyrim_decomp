@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI, community headers, CrashLogger PDB names and sibling game code through the merged headers).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Owner593320_593320.h and unmapped/support/FreeFunction_5fa930.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling game code).
 // Code origin: written from the pinned image listing; the steps of six handlers follow the merged units named below (same contributor, same licence line).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner591e90: STANDIN GUESS(low); the merged Owner593320 of Owner593320_593320.h with the function that hands the responses out. A class of its own, because the merged declarations of the handlers take
@@ -8,8 +8,9 @@
 // Function594070, Function593a00, Function593c60, Function594480, Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
 // Function586f30, Function5a8470, Function596cf0: GUESS(low); placeholder names
 // kEvent26, kEvent2A: GUESS(low)
-// Owner593320, ContentArray593320, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, unk38, unk50, unk58, unk70: from Owner593320_593320.h, labelled there
-// BNETRequester, BSPlatform, CopiedList_5fa200, values, items, content, result, details: from the included headers, labelled there
+// Owner593320, ContentArray593320, Clear, Empty, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
+// CollectionListRequestResponse, CopiedList_5fa200, values: from unmapped/support/FreeFunction_5fa930.h, labelled there
+// BNETRequester, RequestResponse, BSPlatform, result, details: from the headers those two include, labelled there
 #pragma once
 
 #include <cstdint>
