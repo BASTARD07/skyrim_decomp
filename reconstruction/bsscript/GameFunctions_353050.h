@@ -21,7 +21,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check on the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR::Slot00..Slot6F, TESObjectREFR::unk08, TESObjectREFR::unk14, ScriptLocals::unk00, NiAVObject::Slot00..Slot04, BSFadeNode::unk000, a_flags, a_bit, fadeIn, parent, node, fadeNode, fadeState: GUESS(low)
-// kChangedFlag, kDisableFade, kDisabledBit, kFadeOutFlags, kFadeStateMask: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
