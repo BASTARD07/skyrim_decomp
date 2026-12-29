@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image; names from the 2013 linker map; CommonLibSSE-NG declarations through the included merged headers).
+// Source exposure: mixed (the listing of the pinned image; names from the 2013 linker map; CommonLibSSE-NG declarations and sibling names through the included merged headers).
 // Code origin: original; declarations written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included merged header

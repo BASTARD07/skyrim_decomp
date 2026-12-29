@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject10481e0, SetProperty10481e0, hasProperty, AddProperty, kDefaultPropertyKey, a_key, a_value, a_object: GUESS(low)
 // removeProperty: as in bshavok/hkpWorldObject_b5d770.h, labelled there
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp:669 resembles hkpWorldObject10481e0::hasProperty (found by the self-review; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// hasProperty: the search of HasProperty in bshavok/FreeFunction_1048140.h, whose headers define hkpProperty a second time and cannot be included here
 // hkpWorldObject10668a0, hkpProperty, hkpPropertyValue, WorldLock, WorldLockMode, ahkpWorld: from bshavok/hkpWorldObject10668a0.h and the headers it includes, labelled there
 #pragma once
 

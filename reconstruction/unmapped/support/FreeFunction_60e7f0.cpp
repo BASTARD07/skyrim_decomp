@@ -5,7 +5,7 @@
 // 0x60e7f0 ShutDownJobLists60e7f0
 #include "FreeFunction_60e7f0.h"
 
-// Waits until every job list of a frame has run; the merged function at 0x60ebd0 has the same steps and the same signed index.
+// Has a step taken with every job list of a frame before they go; the merged function at 0x60ebd0 has the same steps and the same signed index.
 inline void WaitForJobLists60e7f0()
 {
     Helper6e4c10();

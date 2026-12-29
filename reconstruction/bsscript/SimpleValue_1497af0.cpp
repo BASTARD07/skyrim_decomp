@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers, CrashLogger PDB names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -18,6 +18,7 @@ void BSScript::BoundScript::SimpleValue::AllocateElements1497af0(std::uint32_t a
             std::memset(handles, 0, a_count * sizeof(std::uint64_t));
             objectHandles = handles;
         } else {
+            // One allocation serves the plain values and the texts; both are eight bytes long.
             ElementValue* values = new ElementValue[a_count];
             if (type == kStringArray) {
                 for (std::uint32_t i = 0; i < a_count; ++i) {
