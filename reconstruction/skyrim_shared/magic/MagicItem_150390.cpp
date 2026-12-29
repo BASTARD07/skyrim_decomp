@@ -23,10 +23,7 @@ inline void MagicItem::LoadEffectChunk(TESFile* a_mod, const char* a_name)
     case kEFID:
     {
         std::uint32_t formID;
-        a_mod->ReadData(&formID, sizeof(formID));
-        if (a_mod->isBigEndian) {
-            SwapEndian(formID);
-        }
+        a_mod->ReadValue(formID);
         AddCompileIndexTo(formID, a_mod);
         EffectSetting* setting = dynamic_cast<EffectSetting*>(LookupFormByID(formID));
         if (setting) {

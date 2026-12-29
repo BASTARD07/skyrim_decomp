@@ -4,11 +4,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The adapted body of Function3123c0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetMaxHeightAtPoint, GetCellCoord: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESWorldSpace, NiPoint3, x, y, z, maxHeightData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// x, y, z, maxHeightData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // persistentCell, terrainManager, climate, parentWorld, lightingTemplate, worldWater, lodWater, lodWaterHeight, musicType, defaultLandHeight, defaultWaterHeight, distantLODMult, encounterZone, location, northRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEncounterZone, BGSLightingTemplate, BGSLocation, BGSMusicType, BGSTerrainManager, TESClimate, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// The NiPoint3 declaration: STANDIN GUESS(low); a three float point that extends the merged NiPoint2
-// TESWorldSpace::Function3123c0, TESWorldSpace::Function1b4b50, WorldMaxHeightData, CellQuadHeights, minCellX, minCellY: GUESS(low)
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); it extends the NiPoint2 of TESObjectCELL_2c02b0.h, because the cell method declared there takes one
+// TESWorldSpace::Function3123c0, TESWorldSpace::Function1b4b50, GetMaxHeightCells, WorldMaxHeightData, CellQuadHeights, minCellX, minCellY: GUESS(low)
 // maxCellX, maxCellY, cells, heights, unk000, unk0A0, unk17C, unk1C0, unk230, a_point, a_radius, a_maxHeight, a_x, a_y, a_coordinate: GUESS(low)
 // g_cellLength18215d4, g_halfCellLength18215d8, g_maxHeightBias207bdc0: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2_mnipoint3.cpp:144
@@ -90,6 +91,7 @@ public:
         }
         const WorldMaxHeightData* header = maxHeightData;
         const CellQuadHeights* cells = GetMaxHeightCells();
+        // NOTE: original: both pointers are tested although one table gives both; the Fallout 4 function tests both as well.
         if (!header || !cells) {
             return false;
         }

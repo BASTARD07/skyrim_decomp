@@ -22,9 +22,10 @@ bool TESWorldSpace::Function3123c0(const NiPoint3& a_point, float a_radius, floa
     const int minY = y - radius;
     const int maxY = y + radius;
     NiPoint3 point(static_cast<float>(minX), static_cast<float>(minY), 0.0f);
-    while (!(point.y > static_cast<float>(maxY))) {
-        while (!(point.x > static_cast<float>(maxX))) {
+    while (point.y <= static_cast<float>(maxY)) {
+        while (point.x <= static_cast<float>(maxX)) {
             float height;
+            // NOTE: original: outside the range of the coarse table the call succeeds without setting the height.
             if (GetMaxHeightAtPoint(point, height)) {
                 if (height > a_maxHeight) {
                     a_maxHeight = height;

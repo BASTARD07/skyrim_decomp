@@ -17,8 +17,9 @@
 // g_secondsSinceLastFrame3275608, g_player3230778, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // RandomGenerator::GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
 // RandomGenerator, BSRandom::Float, kAllNumbers, first, state, RandomGenerator::index, flag, a_min, a_max: GUESS(low); as in the merged skyrim_shared/forms/BGSDebris_25ed00.h
-// phases, actors, actorFlags, actorProgressionFlags, actions, BGSScenePhase, BGSSceneAction::index, kHeadTrackPlayer, unk15, unk16, unk1C, angle, location, parentCell, loadedData, LOADED_REF_DATA, TESObjectCELL, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// status, loopingTimer, kUnk14, kRunning, unk100, unk30, unk38, unk70, unk9C, baseObject, a_topic, a_target, a_outHandle, a_ref, HeadTracksPlayer, a_abNotEssential, a_flag, a_limit: GUESS(low)
+// phases, actors, actorFlags, actorProgressionFlags, actions, BGSScenePhase, BGSSceneAction::index, kHeadTrackPlayer, unk15, unk16, unk1C, angle, location, parentCell, loadedData, LOADED_REF_DATA, TESObjectCELL, refScale, modelState, preDestroyed, dialogueItemTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, kDeleted, kDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsDeletedOrDisabled, status, loopingTimer, kUnk14, kRunning, unk30, unk38, unk70, unk9C, baseObject, a_topic, a_target, a_outHandle, a_ref, HeadTracksPlayer, GetActorHandle, a_actor, a_abNotEssential, a_flag, a_limit: GUESS(low)
 // From the included header, labelled there: BSHandleRefObject, BSPointerHandle, ActorHandle, ObjectRefHandle, ObjectRefPtr
 #pragma once
 
@@ -61,7 +62,13 @@ public:
     virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
     virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
 
-    std::uint8_t  unk08[0x8];  // 08
+    // Whether the form is marked as deleted or switched off.
+    bool IsDeletedOrDisabled() const { return (formFlags & (kDeleted | kDisabled)) != 0; }
+
+    static constexpr std::uint32_t kDeleted = 1 << 5;
+    static constexpr std::uint32_t kDisabled = 1 << 11;
+
+    void*         sourceFiles; // 08
     std::uint32_t formFlags;   // 10
     std::uint32_t formID;      // 14
     std::uint16_t unk18;       // 18
@@ -152,7 +159,7 @@ public:
 
     std::uint8_t unkD0[0x28];     // D0
     ActorProcess* currentProcess;  // F8
-    std::uint32_t unk100;          // 100
+    ObjectRefHandle dialogueItemTarget;  // 100
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
