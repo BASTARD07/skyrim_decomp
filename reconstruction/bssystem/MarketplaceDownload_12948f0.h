@@ -2,7 +2,7 @@
 // Code origin: original; only the includes
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceDownload: EXE_RTTI; declared in bssystem/MarketplaceDownload_1293b10.h, capitalised as there
-// Set: from bssystem/Download_1292e50.h, labelled there
+// Set, BSPlatform, BSBNETFile, Function1292e50, Reset, unk80, unk90, unkA0: from bssystem/Download_1292e50.h and bssystem/MarketplaceDownload_1293b10.h, labelled there
 #pragma once
 
 #include "bssystem/Download_1292e50.h"
