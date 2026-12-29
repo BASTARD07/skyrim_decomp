@@ -2,7 +2,7 @@
 // Code origin: reconstructed from the pinned image listing; the list bodies and UpdateShotsPerSecond are adapted as named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // object: GUESS(low)
-// Adapted bodies: none in this file; MiddleHighProcessData::UpdateShotsPerSecond and BSSimpleList::~BSSimpleList, RemoveAll, RemoveHead, IsEmpty and Remove are in ActorProcess_726820.h, which names their sources
+// Adapted bodies: none in this file; MiddleHighProcessData::UpdateShotsPerSecond and BSSimpleList::~BSSimpleList, GetItem, RemoveAll, RemoveHead, IsEmpty and Remove are in ActorProcess_726820.h, which names their sources
 // 0x726820 ActorProcess::ResetPackageState726820
 #include "ActorProcess_726820.h"
 

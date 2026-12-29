@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layout; community declarations; sibling sources momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed; merged units of this project).
 // Code origin: reconstructed from the pinned image listing; the list bodies and UpdateShotsPerSecond are adapted as named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: MiddleHighProcessData::UpdateShotsPerSecond, from the first sibling source; BSSimpleList::~BSSimpleList, RemoveAll, RemoveHead, IsEmpty and Remove, through the merged headers leaves/SimpleListDeletingDtor.h and bscore/BSSimpleList_3033e0.h
+// Adapted bodies: MiddleHighProcessData::UpdateShotsPerSecond, from the first sibling source; BSSimpleList::~BSSimpleList, GetItem, RemoveAll, RemoveHead, IsEmpty and Remove, through the merged headers leaves/SimpleListDeletingDtor.h and bscore/BSSimpleList_3033e0.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/middlehighprocess.cpp:6668
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:81
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561 (BSSimpleList::GetItem; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 (BSSimpleList::RemoveHead resembles it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e42980.cpp:702 (the member name bDoneClothesChange)
@@ -25,7 +25,7 @@
 // ObjectstoAcquire: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hRef, pObject, bSteal, bKill: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f13b0.h
 // StopCurrentIdle, ClearTarget, ClearFurniture, ClearMovementStopped_140651490: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESObjectREFR, TESIdleForm, MagicItem, sitSleepState, Actor::GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; Actor has only the members used here
+// Actor, TESBoundObject, TESObjectREFR, TESIdleForm, MagicItem, sitSleepState, Actor::GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; Actor has only the members used here
 // SetCurrentActionComplete, SetTargetActivated, SetPackageDone, Function71a600, reference118, iAmount: GUESS(low); the names merged units give them
 // ObjectRefHandle, ObjectRefHandle::handle: STANDIN GUESS(low)
 // g_invalidHandle219e55c: STANDIN GUESS(low); the merged skyrim/ai/ActorProcess_720580.h uses the same name
@@ -58,7 +58,7 @@ public:
     T GetItem() const { return item; }
 
     // Drops every element; the other nodes go to the callback, or are deleted when there is none.
-    void RemoveAll(DestroyCallback a_destroy, void* a_context)  // compared callee: 0x17f6b0
+    void RemoveAll(DestroyCallback a_destroy, void* a_context)  // out-of-line copy: 0x17f6b0
     {
         while (next) {
             BSSimpleList* const after = next->next;
