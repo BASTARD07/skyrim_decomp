@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "79dc400729fd09164c9561530a9fda4a9ee1accbd1eecb2e198c605fa0a65d57",
+        "object_sha256": "9293050db6fac36e41f3fc9031ea060e0cc2ae519d43dec604a146492a5e1f7f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b845fd435a74edda1a5e06d12eec2e26df2d6d06",
+    "base_sha": "b59ce8f7717312a619adcb2fdab27c2c03c3d3a3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "38b521a021bfe1727f9f234c946094620cae9a56",
+    "head_sha": "cb7d86fc008151b8c63272fd1f03815aabd91cd2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52481042472,
+    "run_id": 52487810949,
     "rva": "0x4eb4a0",
     "schema": 2,
-    "source_sha256": "39cccbf0d8b4bfc412790846c8a7b1c7a818fd45233f184bc0f4736f35402884",
+    "source_sha256": "28082744b86bfea60173276e03e1f50c1753a855ffaa03170f3d30dff7ea49a8",
     "status": "pass",
     "symbols": [
       "??$GetPathToNode@VBSTArrayHeapAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@@PEAX@@AEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@PEAXVBSTArrayHeapAllocator@@@@@Z"
@@ -89,10 +89,13 @@
     "unit": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4eb4a0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x4eb4a0",
   "match_record_schema": 2,
   "matchers": [
+    {
+      "handle": "fullclogdestroyer"
+    },
     {
       "handle": "schmuck176"
     },
@@ -123,7 +126,7 @@
         "candidate": {
           "code_section_sha256": "6588802efa359d09c30da228a58f80154b15a1fa77294bff5ab318ffd2936910",
           "code_sections": 5,
-          "object_sha256": "79dc400729fd09164c9561530a9fda4a9ee1accbd1eecb2e198c605fa0a65d57"
+          "object_sha256": "9293050db6fac36e41f3fc9031ea060e0cc2ae519d43dec604a146492a5e1f7f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -212,7 +215,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4eb4a0.cpp",
-          "source_revision": "39cccbf0d8b4bfc412790846c8a7b1c7a818fd45233f184bc0f4736f35402884"
+          "source_revision": "28082744b86bfea60173276e03e1f50c1753a855ffaa03170f3d30dff7ea49a8"
         },
         "symbol_map_sha256": "b242f9ec0a420569e5713815549b928c11de1484ee0c726a95e804e4aa8821f6",
         "target": {
@@ -225,7 +228,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4eb4a0.cpp",
-    "digest": "39cccbf0d8b4bfc412790846c8a7b1c7a818fd45233f184bc0f4736f35402884",
+    "digest": "28082744b86bfea60173276e03e1f50c1753a855ffaa03170f3d30dff7ea49a8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -241,7 +244,7 @@
       "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "schmuck176",
+  "submitter": "fullclogdestroyer",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/b242f9ec0a420569e5713815549b928c11de1484ee0c726a95e804e4aa8821f6.json",
     "sha256": "b242f9ec0a420569e5713815549b928c11de1484ee0c726a95e804e4aa8821f6"
