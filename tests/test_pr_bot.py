@@ -3266,6 +3266,13 @@ class MappingLaneTests(unittest.TestCase):
         self.assertIn('// noexcept:', brief)
         self.assertIn('GUESS(low)', brief)
         self.assertIn('noinline or forced inlining', brief)
+        # The reviewer and the self-review judge a declaration-only noexcept and a count helper by the same rulings.
+        for text in (pr_bot.runbook_checklist(ROOT), brief):
+            self.assertIn('later call must have the exception-table entry', ' '.join(text.split()))
+            self.assertIn('takes only the pointer and reads the count itself', ' '.join(text.split()))
+            self.assertIn('getter that only returns the address of a member', ' '.join(text.split()))
+        self.assertIn('a comment that says the original declared it is blocking', ' '.join(brief.split()))
+        self.assertIn('under the conditions of checklist item 1', pr_bot.PREAMBLE)
 
     def test_review_answers_are_parsed_strictly(self):
         self.assertEqual(pr_bot.parse_mapping_review(MappingBot.APPROVE), ('no', 'approve', ['ok']))
