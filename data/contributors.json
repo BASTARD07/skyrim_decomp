@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6822,
-      "matched_bytes": 1616161
+      "verified_matches": 6824,
+      "matched_bytes": 1616410
     },
     "brekembe": {
       "handle": "brekembe",
@@ -466,8 +466,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 330,
-      "matched_bytes": 330618
+      "verified_matches": 332,
+      "matched_bytes": 336448
     },
     "unwit1": {
       "handle": "unwit1",
