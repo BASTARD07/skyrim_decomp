@@ -353,15 +353,9 @@ struct NiMatrix3
         float row2[3];
 
         // Read a component by its flat row-major index.
-        inline float operator[](std::size_t a_index) const
+        constexpr const float& operator[](std::size_t a_index) const
         {
-            if (a_index < 3) {
-                return row0[a_index];
-            }
-            if (a_index < 6) {
-                return row1[a_index - 3];
-            }
-            return row2[a_index - 6];
+            return a_index < 3 ? row0[a_index] : (a_index < 6 ? row1[a_index - 3] : row2[a_index - 6]);
         }
     };
 
