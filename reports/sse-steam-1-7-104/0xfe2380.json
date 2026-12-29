@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "aac336813e179c844628e8c11bbf7d91222ebaab902d1b98e9c7ed06a63d26b8",
+        "object_sha256": "10686b68b640b6264800f26702e5041bf920f27cfb07714af5c5b8fee96857db",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.cpp",
@@ -36,18 +36,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3424c07c7a17557ea44f7286a4c7fe1c1d959060",
+    "base_sha": "62e26d3d9513e6071149e5c9bfd9b4847d050935",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "cd64738d723f7597430151a11fb0d4b857e5b47c",
+    "head_sha": "bc61ed75b22c9029c084f82d4911f42616dc502d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +60,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52370646879,
+    "run_id": 52544226358,
     "rva": "0xfe2380",
     "schema": 2,
-    "source_sha256": "19f6ba7b911ee8fefef3e9b5455b878957404f6c36bbaae926a56e4c04933eef",
+    "source_sha256": "552a50149814fa30ec5ddb7ce18551122f2331a834fcc9c75d30fc0aac73a605",
     "status": "pass",
     "symbols": [
       "??0BSMultiStreamInstanceTriShape@@QEAA@XZ"
@@ -91,14 +91,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a9cd296a2fa61a1a53bbac57cbbe13c4b51b0f071e6f83a006a2a9ab912a01a0",
           "code_sections": 3,
-          "object_sha256": "aac336813e179c844628e8c11bbf7d91222ebaab902d1b98e9c7ed06a63d26b8"
+          "object_sha256": "10686b68b640b6264800f26702e5041bf920f27cfb07714af5c5b8fee96857db"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,9 +179,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.cpp",
-          "source_revision": "19f6ba7b911ee8fefef3e9b5455b878957404f6c36bbaae926a56e4c04933eef"
+          "source_revision": "552a50149814fa30ec5ddb7ce18551122f2331a834fcc9c75d30fc0aac73a605"
         },
-        "symbol_map_sha256": "8599aac1c628beb096de84f9863ffdc8c3ecd89ca631896e2848ca9282d113f6",
+        "symbol_map_sha256": "7c048eb9ec159087f8466d296752e5921dbd7a8e59952ba7e8b6c9ef0a42afbf",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -192,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.cpp",
-    "digest": "19f6ba7b911ee8fefef3e9b5455b878957404f6c36bbaae926a56e4c04933eef",
+    "digest": "552a50149814fa30ec5ddb7ce18551122f2331a834fcc9c75d30fc0aac73a605",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSMultiStreamInstanceTriShape_fe2380.cpp",
@@ -201,8 +201,8 @@
   },
   "submitter": "nathanhikarov",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/8599aac1c628beb096de84f9863ffdc8c3ecd89ca631896e2848ca9282d113f6.json",
-    "sha256": "8599aac1c628beb096de84f9863ffdc8c3ecd89ca631896e2848ca9282d113f6"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7c048eb9ec159087f8466d296752e5921dbd7a8e59952ba7e8b6c9ef0a42afbf.json",
+    "sha256": "7c048eb9ec159087f8466d296752e5921dbd7a8e59952ba7e8b6c9ef0a42afbf"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

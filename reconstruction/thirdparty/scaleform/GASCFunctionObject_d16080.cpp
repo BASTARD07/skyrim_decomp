@@ -6,7 +6,8 @@
 // Adapted bodies: GASCFunctionObject constructor from GASCFunctionObject_d16170 in thirdparty/scaleform/GASFunctionCtorFunction.h (17cf439e90, CC0-1.0).
 #include "GASCFunctionObject_d16080.h"
 
-// Store the native callback and attach the Function prototype from the script context.
+// The CrashLogger prototype omits both arguments. The constructor stores the native
+// callback and uses the script context to look up and attach the Function prototype.
 GASCFunctionObject::GASCFunctionObject(GASStringContext* a_context, void (*a_function)()) :
     GASObject(a_context),
     unk68(reinterpret_cast<std::uintptr_t>(a_function))

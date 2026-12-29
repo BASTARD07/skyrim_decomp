@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "087a5c58e77c7390e51e1b4cc8e4d105b7704c964462c6343359bd230e84715e",
+        "object_sha256": "8da7576d7063530b313bbb7a6eda6813ff7ba9b78f0b5caa0a010b4ec2add80f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/EdgeSweep_f29e10.cpp",
@@ -37,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c1528e885f5f81ed89e111ed9659d8e0c0764e26",
+    "base_sha": "4c21a89c5671730b0b41283bb61f73162ba6ee1d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "89cba5b04497ce622eeec41174f2799282dd2366",
+    "head_sha": "a90eac47f9a46811266b85f676c6c00ae8cdfd6d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52469284672,
+    "run_id": 52571023492,
     "rva": "0xf29e10",
     "schema": 2,
-    "source_sha256": "4306e3efbe44f2e32e6f41e5660dfdfb328048b2ebf879f246227b7aceec87d3",
+    "source_sha256": "4e42601ab514a9e7a1556253449c61187bc7cacf02f583e4eb4f4e85f3fa2e17",
     "status": "pass",
     "symbols": [
       "?TestEdgeDifference@EdgeSweep_f29e10@@QEAA_NXZ"
@@ -93,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3db198aeb4ca3ff5bee94c49deadc4c427d76fde907118bbdaa728dc1bb3cdb2",
           "code_sections": 1,
-          "object_sha256": "087a5c58e77c7390e51e1b4cc8e4d105b7704c964462c6343359bd230e84715e"
+          "object_sha256": "8da7576d7063530b313bbb7a6eda6813ff7ba9b78f0b5caa0a010b4ec2add80f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +163,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/EdgeSweep_f29e10.cpp",
-          "source_revision": "4306e3efbe44f2e32e6f41e5660dfdfb328048b2ebf879f246227b7aceec87d3"
+          "source_revision": "4e42601ab514a9e7a1556253449c61187bc7cacf02f583e4eb4f4e85f3fa2e17"
         },
-        "symbol_map_sha256": "8bbc618193024c2c323bba84ee8c8e7a3ae4e1951cd109bd40ecb4506c0560e1",
+        "symbol_map_sha256": "0e276d4015c201c8c3d201895d23e6e7850195cc9a2173f14ceaad6215b42f5f",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/EdgeSweep_f29e10.cpp",
-    "digest": "4306e3efbe44f2e32e6f41e5660dfdfb328048b2ebf879f246227b7aceec87d3",
+    "digest": "4e42601ab514a9e7a1556253449c61187bc7cacf02f583e4eb4f4e85f3fa2e17",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/EdgeSweep_f29e10.cpp",
@@ -186,8 +186,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/8bbc618193024c2c323bba84ee8c8e7a3ae4e1951cd109bd40ecb4506c0560e1.json",
-    "sha256": "8bbc618193024c2c323bba84ee8c8e7a3ae4e1951cd109bd40ecb4506c0560e1"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0e276d4015c201c8c3d201895d23e6e7850195cc9a2173f14ceaad6215b42f5f.json",
+    "sha256": "0e276d4015c201c8c3d201895d23e6e7850195cc9a2173f14ceaad6215b42f5f"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

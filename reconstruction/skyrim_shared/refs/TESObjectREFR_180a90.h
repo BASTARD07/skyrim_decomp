@@ -28,7 +28,7 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk71, Unk73 to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, Projectile, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
 // Function2e7310, Function290e50: GUESS(low)
@@ -45,6 +45,8 @@
 // LOADED_REF_DATA::handleList: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6709c0.h
 // LOADED_REF_DATA::unk2C: GUESS(low)
 // NiControllerManager, NiControllerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// Is3rdPersonVisible, GetBiped1, a_firstPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BipedAnim, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 #pragma once
 
 #include <cstddef>
@@ -58,6 +60,7 @@
 
 class Actor;
 class BGSLocation;
+class BipedAnim;
 class BGSRefAlias;
 class BGSScene;
 class InventoryChanges;
@@ -71,6 +74,8 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESWaterForm;
 class TESWorldSpace;
+template <class T>
+class BSTSmartPointer;
 struct BSAnimationGraphEvent;
 template <std::uint32_t N>
 class BSStaticStringT;
@@ -186,7 +191,7 @@ public:
     virtual void Unk6E();  // 6E
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
-    virtual void Unk71();  // 71
+    virtual bool Is3rdPersonVisible() const;  // 71
     virtual bool PopulateGraphProjectsToLoad(const NiAVObject* apRoot3D, BSScrapArray<BSStaticStringT<260>>& arProjects) const;  // 72
     virtual void Unk73();  // 73
     virtual void Unk74();  // 74
@@ -199,7 +204,7 @@ public:
     virtual void Unk7B();  // 7B
     virtual void Unk7C();  // 7C
     virtual void Unk7D();  // 7D
-    virtual void Unk7E();  // 7E
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const;  // 7E
     virtual void Unk7F();  // 7F
     virtual void Unk80();  // 80
     virtual void Unk81();  // 81
