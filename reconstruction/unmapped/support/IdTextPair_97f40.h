@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the parts are views on the classes of the merged Obj603ce0.h and FreeFunction_ce7ac0.h.
 // SPDX-License-Identifier: CC0-1.0
 // IdTextPair, IdTextPair::key, IdTextPair::value, IdText_97f40, IdText_97f40::id, IdText_97f40::text, a_key, a_value, a_id: GUESS(low)
-// IdText_97f40::Functionce80e0: GUESS(low); the merged unmapped/support/Objce80e0.h has the function in a class of its own
+// IdText_97f40::Functionce80e0: GUESS(low); this class is the owner that the merged unmapped/support/Objce80e0.h calls not identified: a number and, behind it, a text
 // Adapted bodies: none.
 #pragma once
 
