@@ -8,6 +8,7 @@
 // GetNodeConnections, IsGoalNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
 // request, startTriangle, searchRadius, unk18C, unk198, unk1A4, unk1B0, unk1B8, isRestricted: GUESS(low); as in the merged Pathing_4d7ec0.h
 // NavmeshSearchFilter4ea290, NavmeshSearchFilter4ea290::Function4ea290, a_data, a_inOutCost, a_triangle, a_node, a_connections: GUESS(low)
+// SetToTriangle, GetStepCost, CrossEdge, a_step, a_cost: GUESS(low); the search does these three things for each edge
 // IsPreferredTriangle: GUESS(low); the bit has this meaning in skyrim_shared/pathfinding/BSNavmeshRaycast_120c9e0.h, labelled there
 // g_float20d40d8: GUESS(low); as in the merged BSNavmeshSearch_11ff670.h
 // RandomGenerator, AStarSearch, AStarNode, NodeConnections, NavmeshSearchTraversalData, BSFastNavmeshTriLocation, BSNavmeshTriangle, PathingRequestClosePoint, NiPoint3: from the included headers, labelled there
@@ -31,6 +32,13 @@ inline bool IsPreferredTriangle(const BSNavmeshTriangle& a_triangle)
     return (a_triangle.triangleFlags & (1u << 6)) != 0;
 }
 
+// Fills in the triangle that a step leads to, as SetFromNode does for the one it starts from.
+inline void SetToTriangle(NavmeshSearchTraversalData& a_step)
+{
+    a_step.pToTriangle = &a_step.hToTri.pNavMesh->triangles[a_step.hToTri.usTriangle];
+    a_step.ToNodeCenter = a_step.hToTri.pNavMesh->GetTriangleCenter(a_step.hToTri.usTriangle);
+}
+
 // The object that says which edges the search may cross.
 class NavmeshSearchFilter4ea290
 {
@@ -46,6 +54,30 @@ public:
     ~NavMeshSearchClosePoint() override;                                                        // 00
     bool GetNodeConnections(const AStarNode* a_node, NodeConnections& a_connections) override;  // 01; compared: 0x4e8010
     bool IsGoalNode(const AStarNode* a_node) override;                                          // 02
+
+    // Gives the flat distance between the two triangles of a step as its cost and lets the filter change or refuse it. The
+    // filter reads the flags of both triangles, so a step that lacks one of them is refused before it is asked.
+    bool GetStepCost(const NavmeshSearchTraversalData& a_step, float& a_cost) const
+    {
+        if (!unk1B8 || !a_step.pToTriangle || !a_step.pFromTriangle) {
+            return false;
+        }
+
+        const NiPoint3 offset = GetOffset(a_step.FromNodeCenter, a_step.ToNodeCenter);
+        a_cost = std::sqrt(offset.x * offset.x + offset.y * offset.y);
+        return unk1B8->Function4ea290(a_step, a_cost);
+    }
+
+    // Takes a step over its edge and gives its cost; false if the edge has no neighbour or the step is refused.
+    bool CrossEdge(NavmeshSearchTraversalData& a_step, float& a_cost) const
+    {
+        if (!GetNeighborTriangle_11dfcc0(a_step.hFromTriAndEdge, a_step.hToTri)) {
+            return false;
+        }
+
+        SetToTriangle(a_step);
+        return GetStepCost(a_step, a_cost);
+    }
 
     PathingRequestClosePoint*  request;        // 160, a counted pointer
     BSFastNavmeshTriLocation   startTriangle;  // 168

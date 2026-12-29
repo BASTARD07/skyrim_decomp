@@ -28,20 +28,8 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const AStarNode* a_node, NodeCo
     const std::int32_t stride = (pick & 1) + 1;
     for (std::int32_t i = 0; i < 3; ++i, edge = (edge + stride) % 3) {
         step.hFromTriAndEdge.iEdge = edge;
-        if (!GetNeighborTriangle_11dfcc0(step.hFromTriAndEdge, step.hToTri)) {
-            continue;
-        }
-
-        step.pToTriangle = &step.hToTri.pNavMesh->triangles[step.hToTri.usTriangle];
-        step.ToNodeCenter = step.hToTri.pNavMesh->GetTriangleCenter(step.hToTri.usTriangle);
-        // NOTE: original tests the triangles only after their use, as the merged BSNavmeshSearch::GetNodeConnections does.
-        if (!unk1B8 || !step.pToTriangle || !step.pFromTriangle) {
-            continue;
-        }
-
-        const NiPoint3 offset = GetOffset(step.FromNodeCenter, step.ToNodeCenter);
-        float          cost = std::sqrt(offset.x * offset.x + offset.y * offset.y);
-        if (!unk1B8->Function4ea290(step, cost)) {
+        float cost;
+        if (!CrossEdge(step, cost)) {
             continue;
         }
         cost += a_node->fCost;
