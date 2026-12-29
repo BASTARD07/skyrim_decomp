@@ -10,11 +10,12 @@
 void Functione7a9e0(Arraye7aa50* a_array, std::size_t a_size)
 {
     const auto oldSize = a_array->size;
+    // The array gives its own address as well: the heap that it lies in is the one that its data comes from.
     a_array->Resize(a_array, a_size);
     if (a_size > oldSize) {
         auto* next = a_array->data + oldSize;
         for (auto remaining = a_size - oldSize; remaining; --remaining) {
-            ::new (next) Elemente7aa50;
+            ::new (next) Obje03a20;
             ++next;
         }
     }

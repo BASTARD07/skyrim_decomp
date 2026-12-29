@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names through bsscript/ConsoleFunc.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ToggleWireframe: CRASHLOGGER_PDB(59818@2026.10.24); ConsoleFunc::handler::ToggleWireframe
+// ConsoleFunc::handler::ToggleWireframe: from bsscript/ConsoleFunc.h, labelled there
 // RendererState36e7d0, ConsoleLog36e7d0: STANDIN GUESS(low)
 // Print, g_rendererState36e7d0, g_consoleLog36e7d0, g_consoleShowOutput36e7d0, g_strModeB36e7d0, g_strOn36e7d0, g_strOff36e7d0, g_fmt36e7d0, unk00, wireframeA, wireframeB, fmt: GUESS(low)
 // Adapted bodies: none
@@ -8,6 +8,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bsscript/ConsoleFunc.h"
 
 struct RendererState36e7d0
 {
@@ -30,6 +32,3 @@ extern const char              g_strModeB36e7d0[];
 extern const char              g_strOn36e7d0[];
 extern const char              g_strOff36e7d0[];
 extern const char              g_fmt36e7d0[];
-
-// Cycles the renderer wireframe mode across three states and logs the new mode when console output is active.
-bool ToggleWireframe();  // compared: 0x36e7d0

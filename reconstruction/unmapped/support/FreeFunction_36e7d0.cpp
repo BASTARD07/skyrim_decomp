@@ -1,13 +1,13 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names through bsscript/ConsoleFunc.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// 0x36e7d0 ToggleWireframe
-// CI hash: 0x36e7d0 ?ToggleWireframe@@YA_NXZ
+// 0x36e7d0 ConsoleFunc::handler::ToggleWireframe
+// CI hash: 0x36e7d0 ?ToggleWireframe@handler@ConsoleFunc@@QEAA_NXZ
 // Adapted bodies: none
 // state, prevB, prevA, nextB, both, label: GUESS(low)
 #include "FreeFunction_36e7d0.h"
 
 // Cycles the renderer wireframe mode across three states and logs the new mode when console output is active.
-bool ToggleWireframe()
+bool ConsoleFunc::handler::ToggleWireframe()
 {
     RendererState36e7d0* state = g_rendererState36e7d0;
     const bool           prevB = state->wireframeB;
