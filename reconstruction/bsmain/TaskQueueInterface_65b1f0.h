@@ -12,6 +12,7 @@
 // g_secondsSinceLastFrame3275608, g_updateTime219e5f0: GUESS(low); as in the merged units skyrim/ai/DialoguePackage_7b91d0.h and gamebryo/nimain/NiAVObject_2d67d0.h
 // Function6670d0, Function667070, Function667130, Function77eb20, a_package, a_effect: GUESS(low)
 // BSTempEffect, Character, TESObjectREFR, TESPackage, TESWorldSpace, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// PackedTaskQueue, mainQueue, otherQueue, activeQueue: GUESS(low); activeQueue is the taskQueue of the merged unit bscore/TaskQueueInterface_66bfc0.h
 #pragma once
 
 class BSTempEffect;
@@ -21,17 +22,23 @@ class TESPackage;
 class TESWorldSpace;
 struct NiPoint3;
 
+class PackedTaskQueue;
+
 // The work that waits for the main thread.
 class TaskQueueInterface
 {
 public:
     void Function6670d0();  // callee at 0x6670d0; guess: takes the queue for this thread
-    void Function667130();  // callee at 0x667130
+    void Function667130();  // compared: 0x667130, in unmapped/support/TaskQueueInterface_667130.cpp
     void Function667070();  // callee at 0x667070; guess: gives the queue back
 
     void Function6683b0(Character* a_queued);                                              // callee at 0x6683b0
     void Function6686c0(Character* a_queued);                                              // callee at 0x6686c0
     void Function669410(Character* a_queued, void* a_object, TESWorldSpace* a_argument);  // callee at 0x669410
+
+    PackedTaskQueue* mainQueue;    // 00, the tasks that the main thread carries out
+    PackedTaskQueue* otherQueue;   // 08
+    PackedTaskQueue* activeQueue;  // 10, takes the new tasks
 };
 
 // The loaded world. Partial view: its bases and members are left out.

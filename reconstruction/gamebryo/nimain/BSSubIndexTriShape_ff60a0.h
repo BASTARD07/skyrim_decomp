@@ -7,6 +7,7 @@
 // SegmentEntry, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, startIndex, numPrimitives, unknown08, unknown0C, unknown10, unknown15A, unknown170, unknown171: GUESS(low) STANDIN
 // NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // BSTriShape::CopyMembers, BSSubIndexTriShape::CopyMembers, BSSubIndexTriShape::Segment, a_dest, a_cloning, a_index: GUESS(low); CopyMembers as in the merged header bsshader/BSSubIndexLandTriShape_158dd30.h
+// BSSubIndexTriShape::RecomputeSegmentData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -98,6 +99,9 @@ public:
 
     // Gives a copy its members.
     void CopyMembers(BSSubIndexTriShape* a_dest, NiCloningProcess& a_cloning);  // compared: 0xff5f20
+
+    // Joins hidden segments with the ones before them and counts the segments that draw.
+    void RecomputeSegmentData();  // compared: 0xff6850
 
     SegmentEntry& Segment(std::uint32_t a_index) { return segmentData[a_index]; }
 

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSegmentedTriShape, NiTriShape: STANDIN EXE_RTTI; partial views, the storage of the bases is left as bytes
 // SegmentEntry, NiCloningProcess: from BSSubIndexTriShape_ff60a0.h, labelled there
-// segmentData, numSegments, segmentsChanged, unk08, unk144, unk149, NiTriShape::CopyMembers, BSSegmentedTriShape::CopyMembers, BSSegmentedTriShape::Segment, a_dest, a_cloning, a_index: GUESS(low); the first two as in BSSubIndexTriShape, segmentsChanged as in the merged BSSegmentedTriShape_f1e0c0.h
+// segmentData, numSegments, segmentsChanged, unk08, drawnSegments, unk149, NiTriShape::CopyMembers, BSSegmentedTriShape::CopyMembers, BSSegmentedTriShape::Segment, a_dest, a_cloning, a_index: GUESS(low); the first two as in BSSubIndexTriShape, segmentsChanged as in the merged BSSegmentedTriShape_f1e0c0.h
+// BSSegmentedTriShape::RecomputeSegmentData: GUESS(low); named after the twin at 0xff6850
 #pragma once
 
 #include <cstddef>
@@ -29,11 +30,14 @@ public:
     // Gives a copy its members.
     void CopyMembers(BSSegmentedTriShape* a_dest, NiCloningProcess& a_cloning);  // compared: 0xf1d900
 
+    // Joins hidden segments with the ones before them and counts the segments that draw.
+    void RecomputeSegmentData();  // compared: 0xf1e1e0
+
     SegmentEntry& Segment(std::uint32_t a_index) { return segmentData[a_index]; }
 
     SegmentEntry* segmentData;      // 138
     std::uint32_t numSegments;      // 140
-    std::uint32_t unk144;           // 144
+    std::uint32_t drawnSegments;          // 144
     bool          segmentsChanged;  // 148
     std::uint8_t  unk149[7];        // 149
 };

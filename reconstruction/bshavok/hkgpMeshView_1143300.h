@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ClosestQuery, point, unk10, unk20, unk30, distance, isInside, unk45, hkgpMeshView, GetClosestPoint, Query: GUESS(low); offsets and sizes are from the listing
+// MoveToOffset, a_offset, a_direction, a_point, a_steps: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,5 +25,6 @@ class hkgpMeshView
 {
 public:
     float GetClosestPoint(const hkVector4& a_point, hkVector4& a_out, bool* a_isInside) const;
+    float MoveToOffset(float a_offset, const hkVector4& a_direction, hkVector4& a_point, std::int32_t a_steps) const;  // compared: 0x1148170
     void  Query(const hkVector4& a_point, ClosestQuery& a_query, bool a_unk3) const;  // callee at 0x1142d30
 };

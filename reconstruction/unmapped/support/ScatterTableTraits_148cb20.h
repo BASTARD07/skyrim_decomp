@@ -4,6 +4,7 @@
 // ScatterTableTraits_148cb20, Key_148cb20, text, SimpleValue::type, SimpleValue::unk02, SimpleValue::value, SimpleValue::elements: GUESS(low); stand-ins, the original key type is not known
 // BSScript::BoundScript::SimpleValue: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names functions of the class, not the two copy functions here
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
+// SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, a_count: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
@@ -38,11 +39,38 @@ namespace BSScript
         class SimpleValue
         {
         public:
-            SimpleValue(const SimpleValue& a_other);             // callee at 0x1497140, declared only
+            // The types of value that this class treats in a special way.
+            enum Type : std::uint32_t
+            {
+                kString = 2,
+                kObjectArray = 11,
+                kStringArray = 12,
+                kLastArray = 15
+            };
+
+            SimpleValue(const SimpleValue& a_other);             // compared: 0x1497140, in SimpleValue_1497140.cpp
             SimpleValue& operator=(const SimpleValue& a_other);  // callee at 0x1497290, declared only
 
-            std::uint16_t type;   // 00
-            std::uint16_t unk02;  // 02
+            // Makes room for a_count elements and stores the count.
+            void AllocateElements1497af0(std::uint32_t a_count);  // callee at 0x1497af0
+
+            std::uint32_t GetType() const { return type; }
+            bool          IsArray() const { return GetType() - kObjectArray <= kLastArray - kObjectArray; }
+            std::uint32_t GetElementCount() const
+            {
+                std::uint32_t count = 0;
+                if (IsArray()) {
+                    count = static_cast<std::uint32_t>(value);
+                }
+                return count;
+            }
+
+            // The value as a pooled string.
+            BSFixedString&       GetText() { return reinterpret_cast<BSFixedString&>(value); }
+            const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
+
+            std::uint32_t type : 16;   // 00
+            std::uint32_t unk02 : 16;  // 02
             std::uint64_t value;  // 08; a number, a handle or a pooled string; an element count for the types 0B to 0F
             void* elements;       // 10; the elements of the types 0B to 0F
         };

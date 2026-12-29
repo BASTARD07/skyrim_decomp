@@ -3,10 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // GFxASCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite, GetScale9Grid, PropagateScale9GridExists, HasScale9GridFlag, SetScale9GridFlag, vslot_NN, gap008, gap098, gap0F0, flags96, children, childCount, kScale9GridFlag, exists, flags, hasGrid, index, count, child: GUESS(low); the scale-nine grid reading rests on the d66c10 unit, which sets this flag with the sprite's grid rectangle
+// GetBounds, CreateScale9Transform, parent, matrix, gap038, gap070, a_matrix, a_scale: GUESS(low); RectDed7a0, MatrixDed7a0, GridTransformDed7a0: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../unmapped/support/GridTransformDed7a0.h"
 
 class GFxASCharacter
 {
@@ -29,11 +32,12 @@ public:
     virtual void vslot_0D();
     virtual void vslot_0E();
     virtual void vslot_0F();
-    virtual void vslot_10();
+    // Slot 0x10: the limits of this character's shape under a matrix.
+    virtual RectDed7a0 GetBounds(const MatrixDed7a0& a_matrix) const;
     virtual void vslot_11();
     virtual void vslot_12();
     // Slot 0x13: this character's scale-nine grid, or null.
-    virtual void* GetScale9Grid();
+    virtual RectDed7a0* GetScale9Grid() const;
     // Slot 0x14: recomputes the scale-nine grid flag of the children.
     virtual void PropagateScale9GridExists();
 
@@ -45,7 +49,16 @@ public:
         flags96 = exists ? static_cast<std::uint16_t>(flags | kScale9GridFlag) : static_cast<std::uint16_t>(flags & ~kScale9GridFlag);
     }
 
-    std::uint8_t gap008[0x8E];
+    // The transform of the nearest parent with a scale-nine grid, or null without one.
+    GridTransformDed7a0* CreateScale9Transform(float a_scale);  // compared: 0xd31ec0
+
+    std::uint8_t gap008[0x28];
+    // 30
+    GFxASCharacter* parent;
+    std::uint8_t gap038[0x20];
+    // 58
+    MatrixDed7a0 matrix;
+    std::uint8_t gap070[0x26];
     // 96
     std::uint16_t flags96;
     std::uint8_t gap098[0x58];
