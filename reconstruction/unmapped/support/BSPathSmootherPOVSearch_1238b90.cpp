@@ -14,7 +14,7 @@ void BSPathSmootherPOVSearch::Function1238b90()
     buffer2E0 = new PathSmootherEnd();
     buffer2E0->state = 2;
     buffer2E0->position = start;
-    buffer2E0->unk10 = 0;
+    buffer2E0->unk10 = 0;  // NOTE: original sets this again, although the constructor just did
     if (placer) {
         placer->Function01(buffer2E0->position);
     }
@@ -23,7 +23,7 @@ void BSPathSmootherPOVSearch::Function1238b90()
     buffer2E8 = new PathSmootherEnd();
     buffer2E8->state = 3;
     buffer2E8->position = goal;
-    buffer2E8->unk10 = 0;
+    buffer2E8->unk10 = 0;  // NOTE: original sets this again, although the constructor just did
     if (placer) {
         placer->Function01(buffer2E8->position);
     }

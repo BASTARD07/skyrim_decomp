@@ -11,7 +11,7 @@
 #include "BSAudioManager_ccbf80.h"
 
 // 0xccbf80
-// Sends message 15 with a bool value.
+// Sends message 15 with a value of one byte, presumably a flag.
 void BSAudioManager::Functionccbf80(std::uint32_t a_soundID, bool a_value)
 {
     ComposeMessage(SOUND_MSG::Unk15, a_soundID, a_value, nullptr, nullptr, g_zeroPoint331c458);

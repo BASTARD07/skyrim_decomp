@@ -22,8 +22,8 @@ struct PathSmootherEnd
     // Starts at the zero point with no state yet.
     PathSmootherEnd() : state(-1), position(g_zeroPoint331c458), unk10(0), unk30(1.0f), unk34(-1), unk38(-1), unk40(nullptr) {}
 
-    // The specification is throw() because the function tests the result before it constructs.
-    static void* operator new(std::size_t a_size) throw()
+    // The ends come from the scrap heap of the running thread.
+    static void* operator new(std::size_t a_size)
     {
         return CurrentScrapHeap()->Allocate(a_size, 8);
     }
@@ -39,7 +39,7 @@ struct PathSmootherEnd
 };
 static_assert(sizeof(PathSmootherEnd) == 0x48, "PathSmootherEnd size");
 
-// Fills in what it knows about the place of an end of the search.
+// Presumably fills in what it knows about the place of an end of the search.
 class PathSmootherPlacer
 {
 public:
