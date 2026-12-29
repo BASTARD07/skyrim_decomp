@@ -2,7 +2,8 @@
 // Code origin: adapted in part from the Fallout 4 sibling; offsets and the rest come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot, GFxMovieRoot::InitFocusKeyInfo: CRASHLOGGER_PDB(59818@2026.10.24)
-// InteractiveObject, FillTabableArray, FillTabableParams, TabIndexed, InclFocusEnabled, TabIndexSortFunctor, KeyEntry, KeyboardIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// InteractiveObject: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// FillTabableArray, FillTabableParams, TabIndexed, InclFocusEnabled, TabIndexSortFunctor, KeyEntry, KeyboardIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReadingOrderLess_d3bec0, QuickSortSliced: GUESS(low); the names of the merged ReadingOrderLess_d3bec0.h
 // array, unk00, unk04, unk0A, unk0B, TabArray, g_tabIndexLess32765e7, g_readingOrderLess32765e8, a_info, a_keyEntry, a_inclFocusEnabled, a_focusGroup, a_root, a_params, a_array, a_left, a_right, a_start, a_end, a_less: GUESS(low)
 // ProcessFocusKeyInfo, LevelInfo, the focus group and the fields of the movie: from GFxMovieRoot_d47b50.h, labelled there
@@ -10,6 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:810 InteractiveObject::FillTabableParams::FillTabableParams (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_f_o2.cpp:869 MovieImpl::FillTabableArray (CC0-1.0)
 // Partial view: InteractiveObject
+// every virtual named SlotNN: GUESS(low)
 #pragma once
 
 #include <cstddef>

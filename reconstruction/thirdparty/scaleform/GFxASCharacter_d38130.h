@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; this project's merged units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxASCharacter, GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxASCharacter, GFxCharacterHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, the handle in GFxCharacter.h is shorter
 // parentClip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kStatId, GFxCharacterHandlePtr, ptr, Functiond38130, ChangeName, AssignString: GUESS(low)
 // refCount, unk04, character, name, namePath, originalName, unk00, unk38, handle, unk0D8, flags, kNameNotSet: GUESS(low)
