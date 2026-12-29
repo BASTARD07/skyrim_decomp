@@ -5,17 +5,20 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:1044
 // BGSScene::SetSceneActive, BGSScene::ForceSceneStart, AddorRemoveSceneOnActors, TESObjectREFR_Events::SendScene, TESSceneEvent::BeginScene, TESSceneEvent::EndScene, BGSScenePhase::Revert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESSceneEvent, BSTEventSource, ScriptEventSourceHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI STANDIN; partial views
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/ScriptEventSourceHolder_1da8f0.h
 // SceneActorVisitor, SceneActorVisitor::Visit, SceneActorVisitor::scene, SceneActorVisitor::flag, a_actorID: GUESS(low); as in the merged skyrim_shared/quest/BGSScene.h
 // ChangeFlags, ChangeFlags::kActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BGSScene::ChangeFlags::ChangeFlag there
-// TESSceneEvent::callback, TESSceneEvent::sceneID, TESSceneEvent::type, TESSceneEvent::Type, ScriptEventSourceHolder::unk000, ScriptEventSourceHolder::scene, BSTEventSource::unk00, kContinue, a_event, a_type, a_callback, a_scene, a_add, holder, visitor, previous: GUESS(low)
-// BGSScene, TESObjectREFR, TESQuest, ObjectRefHandlePtr, SceneResultsCallBack, IEventCallback, BSTSmartPointer: from the included headers, labelled there
+// TESSceneEvent::callback, TESSceneEvent::sceneID, TESSceneEvent::type, TESSceneEvent::Type, ScriptEventSourceHolder::unk000, ScriptEventSourceHolder::scene, kContinue, a_event, a_type, a_callback, a_scene, a_add, holder, visitor, previous: GUESS(low)
+// BSTArray, BSTEventSink, BSSpinLock, BGSScene, TESObjectREFR, TESQuest, ObjectRefHandlePtr, SceneResultsCallBack, IEventCallback, BSTSmartPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSSpinLock.h"
 #include "../../bsscript/ConcreteEventCallbackFactory_3a5e40.h"
+#include "../../declarations/BSTEventSink.h"
 #include "BGSScene_3a7de0.h"
 #include "BGSScene_3a8540.h"
 
@@ -41,8 +44,13 @@ class BSTEventSource
 public:
     void SendEvent(const Event* a_event);  // callee at 0x3aa810 for TESSceneEvent
 
-    std::uint8_t unk00[0x58];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
+static_assert(sizeof(BSTEventSource<TESSceneEvent>) == 0x58, "BSTEventSource size");
 
 // The event sources that scripts listen to; only the one for scenes is shown.
 class ScriptEventSourceHolder

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; the image's run-time type information).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling sources; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
 // Code origin: drafted from the pinned image listing before the cited sibling bodies were read; names and shapes taken from them afterwards are labelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_9_o2.cpp:52
@@ -17,7 +17,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_8_f4.cpp:1069
 // BSScaleformExternalTexture, BSScaleformExternalTexture::LoadPNG, BSScaleformExternalTexture::SetTexture, gamebryoTexture, renderTarget, filePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScaleformExternalTexture::BSScaleformExternalTexture, NiTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BookTextureArray, BookTextureArray::Add, BookTextureArray::AddUninitialized, kNoRoom, index, item, a_index, a_allocator, a_path, a_texture, BSScaleformExternalTexture::unk0C: GUESS(low); the array template of the engine, written out for one element type
+// BookTextureArray::Add, BookTextureArray::AddUninitialized: GUESS(low); the bodies follow the array template in bscore/BSTArray_3aa130.h, labelled there
+// BookTextureArray, kNoRoom, index, item, a_index, a_allocator, a_path, a_texture, BSScaleformExternalTexture::unk0C: GUESS(low); the array template of the engine, written out for one element type
 #pragma once
 
 #include <cstddef>

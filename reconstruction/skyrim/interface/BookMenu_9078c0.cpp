@@ -26,16 +26,15 @@ void BookMenu::PrepareBookText(char* a_bookText, std::uint32_t a_strLength)
                 NiPointer<NiTexture> texture;
                 GetIMGTagFilename(a_bookText, a_strLength, i, texturePath);
                 if (texturePath[0]) {
-                    BookTextureArray&   textures = bookTextures;
-                    const std::uint32_t index = textures.Add();
+                    const std::uint32_t index = bookTextures.Add();
                     const BSFixedString path(texturePath);
                     if (path.HasValue() > kExtensionLength && _stricmp(g_pngExtension196ffa0, texturePath + (path.HasValue() - kExtensionLength)) == 0) {
-                        textures[index].LoadPNG(path);
+                        bookTextures[index].LoadPNG(path);
                     } else if (LoadTexture(texturePath, texture, true, false, kTextureKind, false, false) == 0 && texture) {
                         if (texture->name.HasValue() == 0) {
                             texture->name.Copy(path);
                         }
-                        textures[index].SetTexture(texture.get());
+                        bookTextures[index].SetTexture(texture.get());
                     }
                 }
             }
@@ -46,7 +45,6 @@ void BookMenu::PrepareBookText(char* a_bookText, std::uint32_t a_strLength)
                 inTag = false;
             } else if (a_bookText[i] == '"') {
                 a_bookText[i] = '\'';
-                continue;
             }
         }
         if (a_bookText[i] == '\r') {

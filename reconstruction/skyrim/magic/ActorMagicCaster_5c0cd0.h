@@ -8,7 +8,7 @@
 // EnableBloodDecalGeometry, BSShaderUtil, BSFadeNode: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ActorMagicCaster, EffectSetting, MagicItem, Actor, AIProcess: from the included headers, labelled there
 // GetEnchantmentShader, WeaponEnchantmentController::WeaponEnchantmentController, Function5db1a0, Function15153e0, a_caster, a_target, a_spell, a_effects, a_object, a_enable, a_fade, a_size: GUESS(low)
-// TESEffectShader::flagsHigh, spell, costValue, effect, biped, node, unk000, unk1B4, Slot01 to Slot2C: GUESS(low)
+// TESEffectShader::flagsHigh, spell, costValue, effect, biped, node, unk000, unk1B4, Slot01 to Slot22: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -87,16 +87,6 @@ public:
     virtual void Slot20();  // 20
     virtual void Slot21();  // 21
     virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
 
     void Function5db1a0(void* a_effects);  // callee at 0x5db1a0; guess: puts the effects on and lists them when asked to
 };

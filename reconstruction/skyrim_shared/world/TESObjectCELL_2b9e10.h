@@ -6,7 +6,7 @@
 // Main, ShadowSceneNode, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the functions that are called
 // g_main3230530, g_shadowSceneNode, g_taskQueue3242650: GUESS(low); the names of several merged units
 // TaskQueueInterface::Function667a50, TaskQueueInterface::Function6676f0, Function2d55d0: GUESS(low)
-// GetChild, IsMarkerReference, HasFlagBit, NodeUpdate2b9e10, kUpdateFlags, kAttachToSceneBit, kFunction2d55d0Bit, kFunction667a50Bit, kUnfadedChild: GUESS(low)
+// GetChild, IsMarkerReference, HasFlagBit, kUpdateFlags, kAttachToSceneBit, kFunction2d55d0Bit, kFunction667a50Bit, kUnfadedChild: GUESS(low)
 // a_room, a_object, a_attach, a_flag, a_node, a_index, a_bit, a_data, a_reference: GUESS(low)
 #pragma once
 
