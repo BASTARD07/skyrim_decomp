@@ -56175,6 +56175,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_92ce80` | `Function92ce80` (GUESS) | `sse-steam-1-7-104` / `0x92ce80` / 106 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x92ce80.json` | matched | full | - |
 | `unmapped/support/FreeFunction_92cef0` | `Function92cef0` (GUESS) | `sse-steam-1-7-104` / `0x92cef0` / 465 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92cef0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_92d7a0` | `Function92d7a0` (GUESS) | `sse-steam-1-7-104` / `0x92d7a0` / 368 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x92d7a0.json` | matched | full | - |
+| `skyrim/interface/FavoritesMenu_92d920` | `FavoritesMenu::Function92d920` (GUESS) | `sse-steam-1-7-104` / `0x92d920` / 740 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x92d920.json` | matched | full | - |
 | `skyrim/interface/FavoritesMenu_92dc10` | `FavoritesMenu::Function92dc10` (GUESS) | `sse-steam-1-7-104` / `0x92dc10` / 833 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x92dc10.json` | matched | full | - |
 | `unmapped/support/FreeFunction_92df60` | `Function92df60` (GUESS) | `sse-steam-1-7-104` / `0x92df60` / 423 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x92df60.json` | matched | full | - |
 | `unmapped/support/FreeFunction_92e110` | `Function92e110` (GUESS) | `sse-steam-1-7-104` / `0x92e110` / 364 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x92e110.json` | matched | full | - |
