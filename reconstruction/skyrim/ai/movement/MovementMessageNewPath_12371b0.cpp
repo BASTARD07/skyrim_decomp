@@ -19,7 +19,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "MovementMessageNewPath_12371b0.h"
 
-// The explicit instances emit the creators' vftables and their functions.
+// The creators that build new objects of their classes for their callers.
 template struct BSTDerivedCreator<MovementMessageNewPath, MovementMessage>;
 template struct BSTDerivedCreator<MovementMessagePathComplete, MovementMessage>;
 template struct BSTDerivedCreator<MovementMessagePathFailed, MovementMessage>;

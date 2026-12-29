@@ -13,7 +13,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "BGSProcedureDialogueExecState_4597c0.h"
 
-// The explicit instances emit the creators' vftables and their functions.
+// The creators that build new objects of their classes for their callers.
 template struct BSTDerivedCreator<BGSProcedureDialogueExecState, IProcedureTreeExecState>;
 template struct BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>;
 template struct BSTDerivedCreator<BGSProcedureTreeRandomExecState, IProcedureTreeExecState>;

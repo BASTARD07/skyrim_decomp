@@ -10,6 +10,6 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathingGoalPolicyExitWater_8bdb40.h"
 
-// The explicit instances emit the creators' vftables and their functions.
+// The creators that build new objects of their classes for their callers.
 template struct BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>, BSPathingRequest>;
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObject>;

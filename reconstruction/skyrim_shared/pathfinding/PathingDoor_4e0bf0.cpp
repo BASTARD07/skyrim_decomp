@@ -9,5 +9,5 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "PathingDoor_4e0bf0.h"
 
-// The explicit instance emits the creator's vftable and its functions.
+// The creator that builds new objects of its class for its callers.
 template struct BSTDerivedCreator<PathingDoor, BSPathingDoor>;

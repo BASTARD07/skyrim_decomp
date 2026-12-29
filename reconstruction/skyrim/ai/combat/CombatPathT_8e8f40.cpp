@@ -21,7 +21,7 @@
 // Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
 #include "CombatPathT_8e8f40.h"
 
-// The explicit instances emit the creator's vftable and its functions.
+// The creator that builds new objects of its class for its callers.
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationLocations>, CombatObject>;
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestMultiGoal, CombatPathDestinationRefs>, CombatObject>;
 template struct BSTDerivedCreator<CombatPathT<CombatPathRequestWeightedMultiGoal, CombatPathDestinationLocations>, CombatObject>;
