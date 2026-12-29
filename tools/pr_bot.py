@@ -100,6 +100,7 @@ import header_check  # noqa: E402
 import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
+from contrib_dependents import RENAMED_SYMBOLS  # noqa: E402
 from contrib_publication import MAX_FUNCTIONS, PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
@@ -1139,7 +1140,8 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
     """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
 
     `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only `class`/`struct` keyword
-    changes, plain return type corrections and added trailing parameters (`_is_allowed_symbol_change`) are permitted, and each
+    changes, plain return type corrections, added trailing parameters and the two renames listed in
+    `contrib_dependents.RENAMED_SYMBOLS` (`_is_allowed_symbol_change`) are permitted, and each
     re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
     or new symbol).
     """
@@ -1153,7 +1155,7 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
         if rva in seen or not old_symbol or not new_symbol or old_symbol == new_symbol:
             continue
         seen.add(rva)
-        if not _is_allowed_symbol_change(old_symbol, new_symbol):
+        if not _is_allowed_symbol_change(old_symbol, new_symbol, rva):
             problems.append(dict(rva=rva, kind='non-mangling-change',
                                  old_symbol=old_symbol, new_symbol=new_symbol))
             continue
@@ -3962,6 +3964,8 @@ def _progress_report_rows(inventory):
 
 
 class Bot:
+    backlog = None  # shared by the poller's slots when the status board is enabled
+
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
         self.work = Path(work or self.root / '.local/pr-bot')
@@ -4183,6 +4187,17 @@ class Bot:
         state.set('done_code', self.code_sha)
         state.set('answered_at', time.time())
         state.set('done', True)
+        self.note_completion(state)
+
+    def note_completion(self, state=None):
+        """A new rejection (no state here), a merge or a final answer. A repair only finishes the old head."""
+        if self.backlog is None or self.dry_run:
+            return
+        try:
+            if state is None or finished_pr(state):
+                self.backlog.finished()
+        except Exception as exc:  # reporting cannot change a completed result
+            print(f'{stamp()} board: completion: {type(exc).__name__}', file=sys.stderr, flush=True)
 
     def for_slot(self, slot):
         """A copy of this bot with its own scratch tree, sharing the locks, so two PRs never share a checkout."""
@@ -5974,6 +5989,7 @@ class Bot:
         if self.dry_run:
             return self.for_slot(0)  # a dry run refuses the clone; it reads the trees that exist
         other = self.for_slot('maint')
+        other.backlog = None  # retrying the comment on an old merge is not a new completion
         with self.root_lock:
             other._ensure_clone()
             other._link_local()
@@ -8545,6 +8561,7 @@ class Bot:
                     code=(self.code_sha if self.code_sha != 'unknown' else None))
         self.say(number, sticky_body(head, text, meta=meta))
         state.set('rejection', text)
+        self.note_completion()
 
     def _process(self, pr, base=None):
         number, head = pr['number'], pr['headRefOid']
@@ -8914,7 +8931,8 @@ class Bot:
                           file=sys.stderr, flush=True)
                 state.set('decision', decision)
             state.set('records', str(records))
-            accepted_rerecord = sorted((set(extra) | set(stale)) & set(matched))
+            # A function whose old unit the PR deletes is not in `stale`; a listed rename (#6334) is checked even so.
+            accepted_rerecord = sorted((set(extra) | set(stale) | set(RENAMED_SYMBOLS)) & set(matched))
             if decision['merge'] and accepted_rerecord:
                 sym_changes, sym_names = self.companion_symbol_changes(records, accepted_rerecord)
                 if sym_changes:
@@ -12093,6 +12111,32 @@ def left_to_others(bot, pr, state, now):
     return now - since < LARGE_PR_WAIT
 
 
+def finished_pr(state):
+    """Whether the head just marked done finished this bot's work on the PR."""
+    summary = state.get('summary') or {}
+    if 'autofix' in summary or 'main_merged' in summary:
+        return False
+    if summary.get('blocked') == 'conflict':
+        return state.get('conflict_merge_error') is False
+    return bool(state.get('merged')) or not bot_side_verdicts(state.get('decision') or summary)
+
+
+def work_waiting(bot, deferred, now):
+    """Capacity and fault holds can precede the peer and size checks. Never start a size timer just to report."""
+    limit = pr_file_limit(bot.config)
+    for pr, state in deferred:
+        if holds_claim(bot, pr):
+            return True
+        if any(pr_claims.login(who) in bot.maintainers for who in pr.get('assignees') or []):
+            continue
+        if limit and (pr.get('changedFiles') or 0) > limit and not is_priority(pr):
+            since = state.get('too_large_since')
+            if since is None or now - since < LARGE_PR_WAIT:
+                continue
+        return True
+    return False
+
+
 def on_fault(state):
     """What this bot itself failed on with this head, or None: a failed step or a bot error it has not got past yet.
 
@@ -12761,6 +12805,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     board_job = None
     reported, listings = time.time(), 0
     gh = gh or GhBackoff()
+    bot.backlog = getattr(board, 'backlog', None)
     slots = queue.Queue()
     for index in range(workers):
         slots.put(bot.for_slot(index))
@@ -13041,12 +13086,17 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     return False
                 return True
 
+            # Watch actual deferrals, not every open PR or every retry queued for a later tick.
+            deferred = {}
+
             def admit(rows, refill=False):
                 nonlocal at_claim_limit
                 audits = 0
                 rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
                 for pr in rows:
                     try:
+                        if refill:
+                            deferred.pop(pr['number'], None)
                         state = State(directory, pr['number'], pr['headRefOid'])
                         # Not while a worker has the PR, perhaps on an earlier head: it would write over the repair.
                         if not refill and audits < NOTICE_AUDITS_PER_TICK and pr['number'] not in inflight:
@@ -13082,6 +13132,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             if behind(number, faults):
                                 held_up.append(number)
                             if behind(number, holding):
+                                deferred[number] = pr, state
                                 continue
                             running = {n for n in inflight
                                        if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool, priority_pool)}
@@ -13089,9 +13140,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                     and len(running | waiting_prs) >= at_once + WAITING_PRS
                                     and not merge_ready(state, pr, bot.maintainers)):
                                 queued.append(pr)
+                                deferred[number] = pr, state
                                 continue
                         if at_claim_limit and not holds_claim(bot, pr):  # priority PRs sort first, before any refusal
                             waiting_for_claim.append(number)
+                            deferred[number] = pr, state
                             continue
                         # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
                         if not priority and not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
@@ -13099,6 +13152,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         if (at_once is not None and not priority and len(running) >= at_once
                                 and not merge_ready(state, pr, bot.maintainers)):
                             queued.append(pr)
+                            deferred[number] = pr, state
                             if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
                                 bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                             continue
@@ -13112,10 +13166,12 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             executor, lane = pool, slots
                         else:
                             queued.append(pr)
+                            deferred[number] = pr, state
                             if not no_claim_left or holds_claim(bot, pr):
                                 bot.demand[0] += 1
                             continue
                         if executor in fast_lanes.values():
+                            deferred[number] = pr, state
                             continue
                     except Exception as exc:
                         print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
@@ -13123,6 +13179,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         continue
                     try:
                         if not can_start(refill) or (refill and now_fn() >= cutoff):
+                            if refill:
+                                deferred[number] = pr, state
                             break
                         other_assignee = any(
                             pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
@@ -13136,6 +13194,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 and bot.adopt_peer_sticky(pr, state)):
                             continue
                         if refill and (now_fn() >= cutoff or not can_start(refill)):
+                            deferred[number] = pr, state
                             break
                         over = {'over_cap': True} if priority else {}
                         if bot.pr_claims is None:
@@ -13151,11 +13210,14 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         else:
                             acquired = bot.pr_claims.take(number, **over)
                         if not can_start(refill):
+                            if refill:
+                                deferred[number] = pr, state
                             break
                         inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
                     except pr_claims.ClaimLimit as exc:
                         at_claim_limit = exc
                         waiting_for_claim.append(number)
+                        deferred[number] = pr, state
                         continue
                     except pr_claims.ClaimError as exc:
                         if isinstance(exc, pr_claims.ClaimHeld):
@@ -13166,6 +13228,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         delay = gh.failed(exc)
                         print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
                               file=sys.stderr, flush=True)
+                        if refill:
+                            deferred[number] = pr, state
                         break
                     except Exception as exc:
                         print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
@@ -13177,6 +13241,13 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         on_pool.add(number)
                     else:
                         fast_lanes[number] = executor
+                if bot.backlog is not None:
+                    try:
+                        active = [n for n, job in inflight.items()
+                                  if fast_lanes.get(n) not in (recheck_pool, early_pool) and not job.done()]
+                        bot.backlog.observe(work_waiting(bot, deferred.values(), now), active)
+                    except Exception as exc:  # reporting cannot affect admission or retries
+                        print(f'{stamp()} board: queue: {type(exc).__name__}', file=sys.stderr, flush=True)
 
             queued = []
             admit(candidates)
