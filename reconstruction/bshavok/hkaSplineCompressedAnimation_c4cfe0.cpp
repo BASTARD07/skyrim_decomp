@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations and sibling-build symbol names through bshavok/hkaAnimation_bfba70.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through bshavok/hkaAnimation_bfba70.h and unmapped/support/FreeFunction_c52bd0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc4cfe0 hkaSplineCompressedAnimation_c4cfe0::SampleIndividualFloatTracks
 // CI hash: 0xc4cfe0 ?SampleIndividualFloatTracks@hkaSplineCompressedAnimation_c4cfe0@@UEBAXMPEBGIPEAM@Z
 // Adapted bodies: none.
+// numIntervals, scaled, maxFrame, frame, delta, rawBlock, nonNegBlock, lastBlock, block, localTime, quantized, quantizedTime, i, rawTrack, track, cursor, maskPtr, maskByte: GUESS(low)
 #include "hkaSplineCompressedAnimation_c4cfe0.h"
 
 // Samples a requested subset of compressed float tracks at the given animation time.
