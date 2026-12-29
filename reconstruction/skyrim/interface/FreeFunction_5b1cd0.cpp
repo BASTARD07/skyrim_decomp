@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; a sibling body; through the included headers, sibling decompilation code and symbol names).
 // Code origin: written from the pinned image listing, except BSstristr of the header, which follows the cited sibling body; names as labelled in the header
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_7_o2.cpp:155
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x5b1cd0 Function5b1cd0
 // CI hash: 0x5b1cd0 ?Function5b1cd0@@YAXAEBVBSUserContent@BSPlatform@@@Z
 // BSstristr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

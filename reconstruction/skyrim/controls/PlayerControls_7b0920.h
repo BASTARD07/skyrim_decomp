@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; sibling sources through the included headers).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through the included bscore/AutoMemContext.h, skyrim/controls/AttackBlockHandler_7b42a0.h and skyrim/controls/PlayerControls_761490.h, sibling sources too).
 // Code origin: written from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SixaxisEvent: STANDIN EXE_RTTI; the members are those of the merged bsinput/SixaxisEvent_7b1380.h
@@ -6,8 +6,11 @@
 // MovementHandler, LookHandler, SprintHandler, ReadyWeaponHandler, AutoMoveHandler, ToggleRunHandler, ActivateHandler, JumpHandler, ShoutHandler, RunHandler, SneakHandler, TogglePOVHandler: STANDIN EXE_RTTI
 // ActivateHandler::heldButtonActionSuccess, ActivateHandler::disabled, TogglePOVHandler::pressRegistered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LookHandler::kNoTarget, LookHandler::lookTarget: GUESS(low); as in the merged PlayerControls_7adfc0.h
-// LookHandler::unk*, ActivateHandler::unk*, ShoutHandler::unk*, SixaxisEvent::unk*: GUESS(low)
-// PlayerControls, PlayerInputHandler, CanProcess, a_event, HeldStateHandler, AttackBlockHandler, IDEvent, InputEvent, NiPoint3: from the included headers, labelled there
+// unk10, unk11, unk18, unk19, unk28, unk30, unk38, unk44, unk50, unk5C, unk68, unk74, unkA8, unkB4: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// PlayerInputHandler, HeldStateHandler, AttackBlockHandler, CanProcess, a_event, IDEvent, InputEvent: from skyrim/controls/AttackBlockHandler_7b42a0.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_7ab700.h, labelled there
+// PlayerControls: from skyrim/controls/PlayerControls_761490.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,8 +20,8 @@
 #include "AttackBlockHandler_7b42a0.h"
 #include "PlayerControls_761490.h"
 
-// The state of a motion controller. Declared again on the events of AttackBlockHandler_7b42a0.h, because the merged
-// bsinput/SixaxisEvent_7b1380.h brings events of its own.
+// The state of a motion controller. Declared again on the input events of the included headers: the merged class in
+// bsinput, with its constructor at 0x7b1380, brings events of its own.
 class SixaxisEvent : public IDEvent
 {
 public:
@@ -37,8 +40,8 @@ public:
 };
 static_assert(sizeof(SixaxisEvent) == 0x90, "SixaxisEvent size");
 
-// The handlers below are declared again on the bases of AttackBlockHandler_7b42a0.h, because the merged headers that show
-// one of them each bring bases of their own.
+// The handlers below are declared again on the bases of the included headers: the merged headers that show one of them
+// each bring bases of their own.
 
 // Walking and running.
 class MovementHandler : public PlayerInputHandler
