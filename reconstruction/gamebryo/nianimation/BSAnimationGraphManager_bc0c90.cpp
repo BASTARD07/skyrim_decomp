@@ -7,7 +7,9 @@
 // Adapted bodies: none
 #include "BSAnimationGraphManager_bc0c90.h"
 
-// Count the graphs that handle the request and forward it after releasing the lock.
+// The CrashLogger prototype lists void and no explicit arguments. This method passes
+// the request to each graph, forwards it after releasing the lock and returns the
+// number of graphs that handled it.
 std::uint32_t BSAnimationGraphManager_bc0c90::NotifyAnimationGraph(const BSFixedString& request)
 {
     std::uint32_t handled = 0;
