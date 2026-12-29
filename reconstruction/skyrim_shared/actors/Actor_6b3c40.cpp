@@ -6,7 +6,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6b3c40 Actor::GetUpdateTimeSinceLastUpdate
 // CI hash: 0x6b3c40 ?GetUpdateTimeSinceLastUpdate@Actor@@QEBAMXZ
-// Actor::GetUpdateTimeSinceLastUpdate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastHour, hour, processedDay, processedMonth, processedYear, day, month, elapsed: GUESS(low)
 #include "Actor_6b3c40.h"
 
