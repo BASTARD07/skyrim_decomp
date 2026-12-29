@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Project count declaration and matched body, two compilers and 113 private variants."
+      ],
+      "still_differs": "The output pointer is retained differently across the count call.",
+      "suspected_cause": "The available definition of the counting helper may affect register preservation.",
+      "best_similarity": 98.14,
+      "similarity_basis": "158 of 161 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
