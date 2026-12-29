@@ -5,9 +5,10 @@
 // BSCompoundFrustum, BSCompoundFrustum::Process, planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, type, onPass, onFail, BSTArray, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24); declared again as in the merged BSCompoundFrustum_ff79c0.h, which has no Process
 // NiAVObject, worldBound, NiBound, center, radius, NiPlane, normal, constant, NiPoint3, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the object is reduced to the bound this function reads
-// NiBound::radiusAsInt: GUESS(low); the FO4 sibling calls it m_iRadiusAsInt
+// NiBound::radiusAsInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there m_iRadiusAsInt
 // BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OverlapsActivePlanes, planeIndex, passed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSCompoundFrustumOperator::planeIndex: GUESS(low); as in the merged BSCompoundFrustum_ff79c0.h
 // bit, plane, distance, currentOp, GetDistance, IsNotInside, a_plane, a_point, a_bound, a_planes, a_target, unk0C, unk14, unk000: GUESS(low)
 #pragma once
 
@@ -58,9 +59,13 @@ static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
 // planes instead of an operation.
 struct BSCompoundFrustumOperator
 {
-    BSCompoundFrustumOperatorType type;    // 00
-    std::uint32_t                 onPass;  // 04
-    std::uint32_t                 onFail;  // 08
+    union
+    {
+        BSCompoundFrustumOperatorType type;
+        std::uint32_t                 planeIndex;
+    };                     // 00
+    std::uint32_t onPass;  // 04
+    std::uint32_t onFail;  // 08
 };
 static_assert(sizeof(BSCompoundFrustumOperator) == 0xC, "BSCompoundFrustumOperator size");
 

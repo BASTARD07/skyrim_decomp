@@ -78,10 +78,10 @@ bool BSCompoundFrustum::Process(const NiAVObject& a_target)
                 bool passed = false;
                 switch (functionOperators.data[currentOp].type) {
                 case BSCompoundFrustumOperatorType::kTestIntersects:
-                    passed = OverlapsActivePlanes(a_target.worldBound, planes.data[static_cast<std::uint32_t>(functionOperators.data[currentOp + 1].type)]);
+                    passed = OverlapsActivePlanes(a_target.worldBound, planes.data[functionOperators.data[currentOp + 1].planeIndex]);
                     break;
                 case BSCompoundFrustumOperatorType::kTestInside:
-                    passed = IsNotInside(a_target.worldBound, planes.data[static_cast<std::uint32_t>(functionOperators.data[currentOp + 1].type)]);
+                    passed = IsNotInside(a_target.worldBound, planes.data[functionOperators.data[currentOp + 1].planeIndex]);
                     break;
                 }
                 currentOp = passed ? functionOperators.data[currentOp].onPass : functionOperators.data[currentOp].onFail;
