@@ -6,7 +6,6 @@
 // PackageTarget, PTT_REFERENCE, PTT_OBJECT, PTT_LINKEDREF, PTT_INTERRUPT_DATA, GetRefHandle, CreateRefHandle17e640, targType, target, handle, objType, object: from unmapped/support/PackageTarget_4a64c0.h, labelled there
 // TESForm, AddCompileIndex, GetFile, GetFormType, FormType, HasEditorID, LookupByID, TESObjectREFR, ObjectRefHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 // BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
-// TESPackage, GetInterruptOverrideType: from unmapped/support/TESPackage_499cf0.h, labelled there
 #pragma once
 
 #include "PackageTarget_4a64c0.h"
