@@ -123728,7 +123728,8 @@
 {"id":"sse-steam-1-7-104-0x536570","build_id":"sse-steam-1-7-104","rva":5465456,"size":625,"status":"matched","name":"Function536570","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x536570.json","report":"reports/sse-steam-1-7-104/0x536570.json"},
 {"id":"sse-steam-1-7-104-0x5ea150","build_id":"sse-steam-1-7-104","rva":6201680,"size":382,"status":"matched","name":"Function5ea150","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x5ea150.json","report":"reports/sse-steam-1-7-104/0x5ea150.json"},
 {"id":"sse-steam-1-7-104-0x7e18f0","build_id":"sse-steam-1-7-104","rva":8263920,"size":608,"status":"matched","name":"ConeProjectile::Function7e18f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x7e18f0.json","report":"reports/sse-steam-1-7-104/0x7e18f0.json"},
-{"id":"sse-steam-1-7-104-0xe3b390","build_id":"sse-steam-1-7-104","rva":14922640,"size":501,"status":"matched","name":"Functione3b390","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xe3b390.json","report":"reports/sse-steam-1-7-104/0xe3b390.json"}
+{"id":"sse-steam-1-7-104-0xe3b390","build_id":"sse-steam-1-7-104","rva":14922640,"size":501,"status":"matched","name":"Functione3b390","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xe3b390.json","report":"reports/sse-steam-1-7-104/0xe3b390.json"},
+{"id":"sse-steam-1-7-104-0xde2560","build_id":"sse-steam-1-7-104","rva":14558560,"size":675,"status":"matched","name":"Functionde2560","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xde2560.json","report":"reports/sse-steam-1-7-104/0xde2560.json"}
   ],
   "milestones": [
     {
@@ -123770,7 +123771,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-29T11:47:41Z",
+  "updated_at": "2026-12-29T11:52:17Z",
   "work_items": [
     {
       "id": "pin-target",
