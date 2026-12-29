@@ -38,6 +38,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "inline, noexcept and plain class operator delete (longer code)",
+        "destructor defined in the class",
+        "visible destructors of the members"
+      ],
+      "still_differs": "all 243 code bytes match; the target stays in the terminate state until the final delete, ours leaves it before",
+      "suspected_cause": "a form that frees the object inside the noexcept region",
+      "best_similarity": 51.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
