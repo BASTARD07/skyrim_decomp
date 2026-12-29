@@ -11,6 +11,8 @@
 // IMenu, BSMusicManager, BGSDefaultObjectManager, TESForm: from skyrim/interface/IMenu_929240.h, bsaudio/BSMusicManager_11b46e0.h and skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
 // LevelUpMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LevelUpMenu::AddHealth, LevelUpMenu::AddMagicka, LevelUpMenu::AddStamina: GUESS(low); named after the text each callback is registered under
+// LevelUpMenu::Function94b0d0, a_attribute: GUESS(low)
+// ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>

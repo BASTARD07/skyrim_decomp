@@ -10,8 +10,9 @@
 // ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorValueList, a_actorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged skyrim_shared/actors/ActorValueList.h and the header of the menu both define BaseFormComponent
-// BSStringT, DynamicMemoryManagementPol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, AddUninitialized, QAllocSize, QBuffer, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h and bscore/BSTSmartPointer_73cb60.h, labelled there
+// BSStringT, DynamicMemoryManagementPol, Pol, Set, Init, pString, sLen, sMaxLen, apString, aiMaxLen, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, AddUninitialized, QAllocSize, QBuffer, kNotFound, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSStringT_10d660.h, bscore/BSTArray_3c39c0.h and bscore/BSTSmartPointer_73cb60.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate, Function10c240, BufferRelease_5865d0: from bscore/MemoryManager.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
+// IMessageBoxCallback::operator new: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community class takes its memory from the game heap in the same way
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operatornew (found by the origin check; not opened for this file; CC0-1.0)
 #pragma once
 
