@@ -1,6 +1,9 @@
-// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names, community declarations and Fallout 4 sibling source).
 // Code origin: original declaration view; name sources are labelled below.
 // Adapted bodies: BSFixedString::~BSFixedString is similar to CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:14 resembles BSFixedString::~BSFixedString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_8_o2.cpp:415 resembles ObjectPtr::Retain (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPerkEntryRunEvent, IVirtualMachine, VMHandle, Actor, TESForm, BSHandleRefObject, formType, BSFixedString, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchMethodCall2, IStackCallbackFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
