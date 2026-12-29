@@ -23,8 +23,8 @@ public:
 
     LoadOrderEntry* Select(std::uint32_t a_index);
 
-    void MoveDown();        // callee at 0x1602ad0, swaps the marked line with the next one
-    void MoveUp();          // callee at 0x1602c20, swaps the marked line with the one before
+    void MoveDown();        // callee at 0x1602ad0, guess: swaps the marked line with the next one
+    void MoveUp();          // callee at 0x1602c20, guess: swaps the marked line with the one before
     void SelectNext();      // callee at 0x1602d50
     void SelectPrevious();  // callee at 0x1602f10
 

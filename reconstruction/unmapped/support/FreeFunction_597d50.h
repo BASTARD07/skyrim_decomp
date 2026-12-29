@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, on the declarations of the merged FreeFunction_5985d0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none here; BSStringT::Set is in the included header, declared there
-// g_handle20b43b8, g_lastPercent3210fb8: GUESS(low) STANDIN; as in the merged unmapped/support/ProgressReport598230.h
+// g_handle20b43b8, g_lastPercent3210fb8: GUESS(low) STANDIN; as in the merged unmapped/support/ProgressReport598230.h, which declares the handle as a pointer; a number here, as its counterpart in FreeFunction_5985d0.h
 // Function597d50, g_text3210f18, g_unk3210f28: GUESS(low); the counterparts of the objects FreeFunction_5985d0.h names
 #pragma once
 

@@ -14,7 +14,7 @@
 // Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38: GUESS(low)
 // Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot45, Slot46, Slot47: GUESS(low)
 // Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55: GUESS(low)
-// Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D: GUESS(low)
+// Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5F, Slot60: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -200,6 +200,14 @@ public:
 class GFxEditTextCharacter : public GFxASCharacterd95db0
 {
 public:
+    // The cursors that the movie shows over a character.
+    enum CursorType : std::uint32_t
+    {
+        kArrow = 0,
+        kHand = 1,
+        kText = 2
+    };
+
     // The slots that a text field adds; those after the last one used are left out.
     virtual void Slot4F();  // 4F
     virtual void Slot50();  // 50
@@ -217,20 +225,14 @@ public:
     virtual void Slot5C();  // 5C
     virtual void Slot5D();  // 5D
     virtual void SetSelection(std::size_t a_start, std::size_t a_end);  // 5E
-
-    // The cursors that the movie shows over a character.
-    enum CursorType : std::uint32_t
-    {
-        kArrow = 0,
-        kHand = 1,
-        kText = 2
-    };
+    virtual void Slot5F();  // 5F
+    virtual void Slot60();  // 60
+    virtual CursorType GetCursorType() const;  // 61, compared: 0xd920d0
 
     static constexpr std::int32_t  kNoController = -1;
     static constexpr std::uint16_t kWantsUpdate = 0x4000;
 
     void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType) override;  // 44, compared: 0xd95db0
-    CursorType GetCursorType() const;  // compared: 0xd920d0
     void UpdateList(GFxMovieRoot* a_root);  // callee at 0xd8be70
 
     // Whether the text can not be changed: as the editor kit says, without one as the file says.
