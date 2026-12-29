@@ -102,3 +102,6 @@ void ReplaceTagsWithText(BSString& a_text, T& a_func)
         ThreadScrapBlock::Deallocate(copy);
     }
 }
+
+// noinline: own body at 0x5bdd80; the image calls it out of line
+extern template void ReplaceTagsWithText(BSString& a_text, ActiveEffectReplaceTagsFunc& a_func);  // compared: 0x5bdd80
