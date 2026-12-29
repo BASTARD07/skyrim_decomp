@@ -94,6 +94,7 @@ struct String_5865d0
                 length = 0u;
             }
             if (oldData != data && oldData) {
+                // NOTE: original frees the old block at the end of a scope of its own
                 BufferRelease_5865d0 release(oldData);
             }
         }

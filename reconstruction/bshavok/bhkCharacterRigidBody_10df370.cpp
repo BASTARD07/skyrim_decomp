@@ -19,7 +19,7 @@ void bhkCharacterRigidBody_10df370::Unk_2B(bool a_free)
 {
     AutoMemContext context(kCharacterMemoryContext);
     if (a_free && cinfo) {
-        bhkCharacterRigidBodyCinfo* info = static_cast<bhkCharacterRigidBodyCinfo*>(reinterpret_cast<hkSerializableCinfo_10df370*>(cinfo));
+        bhkCharacterRigidBodyCinfo* info = static_cast<bhkCharacterRigidBodyCinfo*>(cinfo);
         info->~bhkCharacterRigidBodyCinfo();
         GetThreadScrapHeap(&MemoryManager::Instance(), 0)->Deallocate(info);
         cinfo = nullptr;

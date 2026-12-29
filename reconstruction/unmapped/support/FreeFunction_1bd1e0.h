@@ -52,7 +52,7 @@ static_assert(offsetof(Form_1bd1e0, formType1A) == 0x1A, "Form_1bd1e0::formType1
 struct Cell_1bd1e0;
 
 struct WorldSpace_1bd1e0 {
-    Cell_1bd1e0* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y) const;
+    Cell_1bd1e0* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y) const;  // callee at 0x1b4b50
 };
 
 struct LaunchData_1bd1e0 {
@@ -127,7 +127,7 @@ static_assert(offsetof(LaunchData_1bd1e0, power) == 0x94, "LaunchData_1bd1e0::po
 static_assert(offsetof(LaunchData_1bd1e0, alwaysHit) == 0x9C, "LaunchData_1bd1e0::alwaysHit offset");
 static_assert(sizeof(LaunchData_1bd1e0) == 0xA8, "LaunchData_1bd1e0 size");
 
-Handle_1bd1e0* LaunchProjectile_1bd1e0(Handle_1bd1e0* a_out, LaunchData_1bd1e0* a_data);
+Handle_1bd1e0* LaunchProjectile_1bd1e0(Handle_1bd1e0* a_out, LaunchData_1bd1e0* a_data);  // callee at 0x7f9300
 
 inline std::int32_t FloorToInt_1bd1e0(float a_value) {
     const float truncated = static_cast<float>(static_cast<std::int32_t>(a_value));

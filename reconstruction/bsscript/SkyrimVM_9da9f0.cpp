@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; CrashLogger PDB names; through AutoMemContext.h, sibling sources and sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the three inline helpers are adapted from merged units, as below; the rest is an original reconstruction from the pinned image listing.
 // 0x9da9f0 SkyrimVM::UnregisterForAllEvents
 // CI hash: 0x9da9f0 ?UnregisterForAllEvents@SkyrimVM@@QEAAX_K@Z
-// Adapted bodies: none
+// Adapted bodies: UnregisterForSleepEvents, UnregisterForTrackedStatsEvents and RemoveAllInventoryEventFilters, from bsscript/SkyrimVM_9da280.cpp, SkyrimVM_9da4d0.cpp and SkyrimVM_9da960.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9da9f0.h"
 
@@ -18,26 +18,28 @@ namespace
 // Drops the sleep event registration of a handle and releases the handle.
 inline void SkyrimVM::UnregisterForSleepEvents(VMHandle handle)
 {
+    const VMHandle registeredHandle = handle;
     BSAutoLock<BSSpinLock> guard(registeredSleepEventsLock);
     std::uint32_t hash;
-    CRC32Calculator::SizeOf64(&hash, handle);
-    if (registeredSleepEvents.Contains(hash, handle)) {
+    CRC32Calculator::SizeOf64(&hash, registeredHandle);
+    if (registeredSleepEvents.Contains(hash, registeredHandle)) {
         AutoMemContext scope(kScriptMemoryContext);
         registeredSleepEvents.RemoveElement(handle);
-        handlePolicy.ReleaseHandle(handle);
+        handlePolicy.ReleaseHandle(registeredHandle);
     }
 }
 
 // Drops the tracked stats registration of a handle and releases the handle.
 inline void SkyrimVM::UnregisterForTrackedStatsEvents(VMHandle handle)
 {
+    const VMHandle registeredHandle = handle;
     BSAutoLock<BSSpinLock> guard(registeredStatsEventsLock);
     std::uint32_t hash;
-    CRC32Calculator::SizeOf64(&hash, handle);
-    if (registeredStatsEvents.Contains(hash, handle)) {
+    CRC32Calculator::SizeOf64(&hash, registeredHandle);
+    if (registeredStatsEvents.Contains(hash, registeredHandle)) {
         AutoMemContext scope(kScriptMemoryContext);
         registeredStatsEvents.RemoveElement(handle);
-        handlePolicy.ReleaseHandle(handle);
+        handlePolicy.ReleaseHandle(registeredHandle);
     }
 }
 

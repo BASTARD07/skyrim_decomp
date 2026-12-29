@@ -3,10 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::UnregisterForAllEvents, UnregisterForSleepEvents, UnregisterForTrackedStatsEvents, UnregisterForAllLOSEvents, RemoveAllInventoryEventFilters, RemoveElement: SYMBOLS(tesv-2013-map)
-// The RemoveElement body reconstructs the set template code; only UnregisterForAllEvents is compared.
-// HandleRegistrationSet::Entry, handle, next, Contains, freeCount, previous, HandleRegistrationSet::Table, table, Table::Contains: GUESS(low)
+// HandleRegistrationSet::Entry, handle, next, Contains, freeCount, HandleRegistrationSet::Table, table, Table::Contains: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// kScriptMemoryContext, key, events, hash, unknown fields: GUESS(low)
+// kScriptMemoryContext, registeredHandle, key, events, hash, unknown fields: GUESS(low)
 // registeredStatsEventsLock, registeredStatsEvents, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // registeredSleepEventsLock, registeredSleepEvents, InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -153,43 +152,7 @@ public:
 
     bool Contains(std::uint32_t hash, VMHandle handle) const { return table.Contains(hash, handle); }
 
-    // noinline: out-of-line calls to this member in the pinned image
-    __declspec(noinline) bool RemoveElement(const VMHandle& handle)
-    {
-        std::uint32_t hash;
-        CRC32Calculator::SizeOf64(&hash, handle);
-        if (!table.entries) {
-            return false;
-        }
-
-        Entry* entry = &table.entries[hash & (table.capacity - 1)];
-        if (!entry->next) {
-            return false;
-        }
-
-        Entry* previous = nullptr;
-        while (entry->handle != handle) {
-            previous = entry;
-            entry = entry->next;
-            if (entry == table.sentinel) {
-                return false;
-            }
-        }
-
-        Entry* const next = entry->next;
-        if (next == table.sentinel) {
-            if (previous) {
-                previous->next = next;
-            }
-            entry->next = nullptr;
-        } else {
-            entry->next = nullptr;
-            *entry = *next;
-            next->next = nullptr;
-        }
-        ++table.freeCount;
-        return true;
-    }
+    bool RemoveElement(const VMHandle& handle);  // callee at 0x9f6380
 
 private:
     std::uint64_t unknown00;  // 00
@@ -210,7 +173,7 @@ class UpdateList
 public:
     // noexcept: the lock and a memory context are live at the call, the release of the handle after it has an entry of its
     // own in the exception data and this call has none; the callee moves entries, frees memory and reports bad arguments to the C runtime, none of which throws.
-    void RemoveRegistration(HandleRemoval& removal) noexcept;
+    void RemoveRegistration(HandleRemoval& removal) noexcept;  // callee at 0x9eb820
 
 private:
     UpdateDataEvent** entries;        // 00
@@ -225,7 +188,7 @@ struct InventoryEventFilter;
 class InventoryEventFilterMap
 {
 public:
-    bool Remove(const VMHandle& handle);
+    bool Remove(const VMHandle& handle);  // callee at 0x9f6180
 
 private:
     std::uint64_t         allocatorState;  // 00
@@ -239,10 +202,11 @@ private:
 };
 static_assert(sizeof(InventoryEventFilterMap) == 0x30, "InventoryEventFilterMap size");
 
+// Only used through a pointer; its members are not known.
 class ScriptRegistrationRegistry
 {
 public:
-    void Remove(VMHandle handle);
+    void Remove(VMHandle handle);  // callee at 0x9af7c0
 };
 
 extern ScriptRegistrationRegistry* registrationRegistry;
