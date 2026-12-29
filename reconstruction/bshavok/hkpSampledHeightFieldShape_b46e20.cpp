@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; merged declarations of the box types and steps).
+// Source exposure: mixed (the pinned image listing and its run-time type information; merged declarations of the box types and steps; the Fallout 4 sibling, by the similarity check only).
 // Code origin: the box steps follow hkAabbUtil::CalcAabb of this project's bshavok/hkAabbUtil_aa7cb0.cpp; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -9,6 +9,7 @@
 // The box of the field in the world. The height range is found from all samples the first time and kept.
 void hkpSampledHeightFieldShape::GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const
 {
+    // NOTE: the original asks for the first height even when the kept range is used
     float minHeight = GetHeightAt(0, 0);
     float maxHeight = minHeight;
     if (0.0f > extents.quad.m128_f32[1]) {

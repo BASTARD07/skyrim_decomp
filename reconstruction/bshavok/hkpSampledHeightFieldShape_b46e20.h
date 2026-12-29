@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; merged declarations of the box types and steps).
+// Source exposure: mixed (the pinned image listing and its run-time type information; merged declarations of the box types and steps; the Fallout 4 sibling, by the similarity check only).
 // Code origin: the box steps follow hkAabbUtil::CalcAabb of this project's bshavok/hkAabbUtil_aa7cb0.cpp; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpSampledHeightFieldShape: EXE_RTTI STANDIN; only what the compared function needs is declared
@@ -44,7 +44,7 @@ public:
 
     std::int32_t      xResolution;        // 20
     std::int32_t      zResolution;        // 24
-    mutable float     heightScale;        // 28
+    mutable float     heightScale;        // 28, here the middle of the height range
     std::uint8_t      unk2C[4];           // 2C
     hkVector4         heightScaleVector;  // 30
     hkVector4         unk40;              // 40

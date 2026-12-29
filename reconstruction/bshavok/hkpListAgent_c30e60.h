@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; merged declarations of the list shape, the agent table, the timer and the stack allocator).
+// Source exposure: mixed (the pinned image listing; merged declarations of the list shape, the agent table, the timer and the stack allocator; a sibling symbol map; the Fallout 4 sibling, by the similarity check only).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCdBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -18,7 +18,7 @@
 #include "unmapped/support/hkbWorld_ad98a0.h"
 
 extern const char g_timer1a11be0[];  // data at 0x1a11be0
-extern unsigned long g_memoryRouterTlsSlot;
+extern std::uint32_t g_memoryRouterTlsSlot;
 
 // The allocator that every thread has for memory that is freed in reverse order.
 class hkLifoAllocator

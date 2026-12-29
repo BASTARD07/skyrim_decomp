@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbAttributeModifier: EXE_RTTI STANDIN; declared again because the merged hkbAttributeModifier_addc20.h has neither its members nor this function
+// hkbAttributeModifier: EXE_RTTI STANDIN; declared again because neither hkbAttributeModifier_addc20.h nor hkbAttributeModifier_b05d70.h declares this function; the base and the array at 0x50 are as in the second one
 // applyAssignments, Assignment, attributeIndex, attributeValue, assignments, Translate, a_output, a_from, a_to, a_id, kAttributeTrack: GUESS(low); offsets and sizes are from the listing
 #pragma once
 

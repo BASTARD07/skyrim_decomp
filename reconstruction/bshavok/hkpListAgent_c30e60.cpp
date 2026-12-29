@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; merged declarations of the list shape, the agent table, the timer and the stack allocator).
+// Source exposure: mixed (the pinned image listing; merged declarations of the list shape, the agent table, the timer and the stack allocator; a sibling symbol map; the Fallout 4 sibling, by the similarity check only).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
