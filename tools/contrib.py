@@ -3674,6 +3674,11 @@ def start(ctx, args, quiet=False):
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
             ctx.say(line)
     if not quiet:
+        retained = functions.keys() - rvas
+        if retained and not args.practice:
+            extra = ', '.join(hex(rva) for rva in sorted(retained))
+            ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
+                    'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
             ctx.say(line)
