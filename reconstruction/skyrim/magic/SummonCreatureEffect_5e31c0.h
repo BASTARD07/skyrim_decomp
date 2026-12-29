@@ -10,7 +10,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiPoint3::operator- also resembles src/RE/N/NiPoint3.cpp:33 of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), and NiPoint3::SqrLength src/RE/N/NiPoint3.cpp:134 there; nothing was adapted from them.
 // SummonCreatureEffect, SummonCreatureEffect::Start, ActiveEffect, TESForm, TESObjectREFR, Actor, MagicTarget, ActorHandle, location, rotation, commandedActor, summonPlacementEffect, target, currentCombatTarget, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// ActorValueOwner, ActorState, IsFlying, actorState1: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim_shared/refs/TESObjectREFR_69ff80.h
 // SummonCreatureEffect::GetBestSummonLocation, fSummonDistanceCheckThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceEffect, ReferenceEffectController, ActiveEffectReferenceEffectController, hitEffectController, GetHitEffectArt, SummonPlacementEffect, SummonPlacementEffect::Init, artObject, artObject3D, loadedDataSubBuffer, BGSLoadGameSubBuffer, cloneTask, animationComplete, BGSArtObject, BGSArtObjectCloneTask, BSTSmartPointer, persistentSound, windPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // SimpleAnimationGraphManagerHolder, NiRefObject, NiObject, BSTempEffect, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
@@ -30,6 +29,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // kFlyStateMask, unk0C: GUESS(low)
 // angle, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of its reference data there
+// ActorValueOwner, ActorState, actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the state word is one number here, a set of bit-fields there
+// GetCurrentCombatTarget: GUESS(low)
+// IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body is this unit's own
 #pragma once
 
 #include <cstddef>
@@ -106,7 +108,7 @@ class MagicTarget
 public:
     virtual ~MagicTarget();  // 00
 
-    Actor* GetOwnerActor();  // callee at 0x5d26e0
+    Actor* GetOwnerActor() const;  // callee at 0x5d26e0
 
     std::uint8_t unk08[0x10];  // 08
 };
@@ -143,8 +145,8 @@ class Actor :
     public ActorState        // 0C0
 {
 public:
-    // Any fly state but zero means in the air.
-    // NOTE: original: asks for at least one, not for anything but zero; nine other spellings of the test do not match.
+    // Whether the actor is in one of the fly states, which count from one.
+    // NOTE: original: asks for at least one, not for anything but zero.
     bool IsFlying() const { return (actorState1 & kFlyStateMask) >= 1; }
 
     // The actor this one is fighting.

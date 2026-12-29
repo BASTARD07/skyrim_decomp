@@ -31,6 +31,7 @@ bool BSTempEffectSimpleDecal::Function4b3e60(BGSSaveGameBuffer* a_buffer)
                 }
             }
         }
+        // NOTE: original: the cell is known here once the decal lies in the terrain; the test is made again all the same.
         if (owner || (inTerrain && cell)) {
             a_buffer->SaveValue(inTerrain);
             if (inTerrain) {
