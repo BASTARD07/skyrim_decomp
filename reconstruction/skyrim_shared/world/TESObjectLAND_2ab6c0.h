@@ -49,7 +49,8 @@ struct OBJ_LAND
 class TESChildCell
 {
 public:
-    virtual TESObjectCELL* GetSaveParentCell();  // 00
+    virtual ~TESChildCell();                     // 00
+    virtual TESObjectCELL* GetSaveParentCell();  // 01
 };
 
 // Partial view of a land.
