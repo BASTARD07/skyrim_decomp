@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CellReferenceTable, TESObjectREFR, FormType, NiPointer, BSContainer: from the included header, labelled there
 // Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view with what is used here
-// Character::unk264, Character::Function6761e0, Character::Function2e5b20, Character::Function678a50, Character::unk60, a_arg, a_flag: GUESS(low); as in the merged skyrim_shared/actors/Character_2e5b20.h and skyrim_shared/refs/TESObjectREFR.h
+// Character::unk264, Character::Function6761e0, Character::Function2e5b20, Character::Function678a50, Character::unk60, a_arg, a_flag: GUESS(low); as in the merged skyrim_shared/actors/Character_2e5b20.h, skyrim_shared/actors/Actor_676210.h (unk264) and unmapped/leaves/LeafForward6761e0.cpp (Function6761e0)
 // kFormTypeContainer, kFormTypeNPC, kFormTypeActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the form types Container, NPC and ActorCharacter
 // AsCharacter, ReferenceResetter2cf9d0, unk00, a_ref, character: GUESS(low) STANDIN; the visitor has no name in any source
 #pragma once

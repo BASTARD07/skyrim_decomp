@@ -1,17 +1,17 @@
 // Source exposure: mixed (the pinned image listing; through Owner593320_593320.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling sources).
 // Code origin: written from the pinned image listing; the layout of the content follows the merged unmapped/support/MarketplaceBundleContent_58d800.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function5aa4d0, a_response, kEventDE, begin, end, it, listed, key, content, id: GUESS(low); placeholder names
+// Function5aa4d0, a_response, kRequestKindDE, begin, end, it, listed, key, content, id: GUESS(low); placeholder names
 // a_other: GUESS(low)
 // ContentKey5aa4d0, a_text: GUESS(low) STANDIN; the merged TextPair has no constructor from a text
 // Function591b80, a_kind: GUESS(low); as in the merged unmapped/support/FreeFunction_591b80.h
 // MarketplaceContent: EXE_RTTI; partial view, with the members this function reads
 // MarketplaceContent::info, MarketplaceContent::unk30, MarketplaceContent::unk40: GUESS(low); as in the merged unmapped/support/MarketplaceBundleContent_58d800.h
 // FindContent5869a0, AddContent5882b0, a_key, a_content: GUESS(low); as in the merged unmapped/support/FreeFunction_586cf0.h, which declares these callees over its own content types
-// ContentRange5aa4d0, ContentRange5aa4d0::Iterator, position, a_position: GUESS(low); follows bscore/BSTArrayRange_60ecb0.h, whose array type differs
+// ContentIterator5aa4d0, position, a_position, a_list: GUESS(low); follows bscore/BSTArrayRange_60ecb0.h, whose array type differs
 // BNETRequester, RequestResponse, ModListRequestResponse, ContentArray593320, kResultOk593320, BSPlatform, TextPair, BSStringT_5f8e60: from the included headers, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fb870.cpp:39 resembles Iterator::operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_a_o2.cpp:1342 resembles Iterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fb870.cpp:39 resembles ContentIterator5aa4d0::operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_a_o2.cpp:1342 resembles ContentIterator5aa4d0::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -51,31 +51,35 @@ MarketplaceContent* FindContent5869a0(const ContentKey5aa4d0& a_key);  // callee
 void AddContent5882b0(BSPlatform::BSUserContent* a_content);           // callee at 0x5882b0
 
 // The kind of the request for a preview; its meaning is unknown.
-constexpr std::uint32_t kEventDE = 0xDE;
+constexpr std::uint32_t kRequestKindDE = 0xDE;
 
-// Walks over the contents of a list; both ends are null for an empty one.
-class ContentRange5aa4d0 : public ContentArray593320
+// A position in a list of contents.
+class ContentIterator5aa4d0
 {
 public:
-    class Iterator
+    explicit ContentIterator5aa4d0(BSPlatform::BSUserContent* a_position) : position(a_position) {}
+
+    BSPlatform::BSUserContent& operator*() const { return *position; }
+    ContentIterator5aa4d0& operator++()
     {
-    public:
-        explicit Iterator(BSPlatform::BSUserContent* a_position) : position(a_position) {}
+        ++position;
+        return *this;
+    }
+    bool operator!=(const ContentIterator5aa4d0& a_other) const { return position != a_other.position; }
 
-        BSPlatform::BSUserContent* operator*() const { return position; }
-        Iterator& operator++()
-        {
-            ++position;
-            return *this;
-        }
-        bool operator!=(const Iterator& a_other) const { return position != a_other.position; }
-
-    private:
-        BSPlatform::BSUserContent* position;  // 00
-    };
-
-    Iterator begin() const { return Iterator(size == 0 ? nullptr : static_cast<BSPlatform::BSUserContent*>(data)); }
-    Iterator end() const { return Iterator(size == 0 ? nullptr : static_cast<BSPlatform::BSUserContent*>(data) + size); }
+private:
+    BSPlatform::BSUserContent* position;  // 00
 };
+
+// The two ends of a list; both are null for an empty one.
+inline ContentIterator5aa4d0 begin(const ContentArray593320& a_list)
+{
+    return ContentIterator5aa4d0(a_list.size == 0 ? nullptr : static_cast<BSPlatform::BSUserContent*>(a_list.data));
+}
+
+inline ContentIterator5aa4d0 end(const ContentArray593320& a_list)
+{
+    return ContentIterator5aa4d0(a_list.size == 0 ? nullptr : static_cast<BSPlatform::BSUserContent*>(a_list.data) + a_list.size);
+}
 
 bool Function5aa4d0(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // compared: 0x5aa4d0

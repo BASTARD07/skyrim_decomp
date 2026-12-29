@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CellReferenceTable_2cf9d0.h"
 
-BSContainer::ForEachResult ReferenceResetter2cf9d0::operator()(NiPointer<TESObjectREFR> a_ref) const
+inline BSContainer::ForEachResult ReferenceResetter2cf9d0::operator()(NiPointer<TESObjectREFR> a_ref) const
 {
     if (a_ref) {
         switch (a_ref->data.objectReference->formType) {

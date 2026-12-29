@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "CellReferenceTable_2ce680.h"
 
-BSContainer::ForEachResult CharacterCollector2ce680::operator()(NiPointer<TESObjectREFR> a_ref) const
+inline BSContainer::ForEachResult CharacterCollector2ce680::operator()(NiPointer<TESObjectREFR> a_ref) const
 {
     if (a_ref) {
         const TESBoundObject* const base = a_ref->data.objectReference;

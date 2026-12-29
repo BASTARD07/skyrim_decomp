@@ -4,7 +4,7 @@
 // TESForm, TESForm::formFlags, TESForm::formID, TESObjectCELL, TESObjectREFR, TES, DoorTeleportData, BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what is used here
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name of skyrim_shared/refs/TESObjectREFR.h
 // DoorTeleportData::GetTeleportCell: GUESS(low); as in skyrim_shared/forms/TESObjectDOOR_283ad0.h
-// TES::Function1a2200, TES::SwapBufferedCell, TES::Function1a73c0, TES::Function1a6ec0, a_cell, a_slot, a_flag: GUESS(low); the names of the merged units bsmain/TES_1a2280.h and bsmain/TES_1a4170.cpp
+// TES::Function1a2200, TES::SwapBufferedCell, TES::Function1a73c0, TES::Function1a6ec0, a_cell, a_slot, a_flag: GUESS(low); the names of the merged units bsmain/TES.h, bsmain/TES_1a2280.h, bsmain/TES_1a4170.cpp and bsmain/TES_1a73c0.h
 // ExteriorCellLoader, ExteriorCellLoader::Function2a2680, g_exteriorCellLoader, a_formID: GUESS(low) STANDIN; as in skyrim_shared/world/ExteriorCellLoader_2a1aa0.h
 // g_tes32303b8, TeleportCellCollection, cells, count, limit, TeleportDoorList, CollectCells, a_collection, TESForm::unk08: GUESS(low)
 // BSTArray, BSTArrayBase, BSScrapArrayAllocator: from the included header, labelled there

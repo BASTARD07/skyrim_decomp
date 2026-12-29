@@ -15,6 +15,6 @@ void Actor::Function6a65b0(BSTSmartPointer<IMovementParameters>& a_parameters) c
 {
     // 0x4E: the memory context the function sets; what it stands for is not known
     const AutoMemContext context(0x4E);
-    a_parameters = new MovementParameters(1.0f, Reciprocal6a65b0(race, &RACE_DATA::acceleration), Reciprocal6a65b0(race, &RACE_DATA::deceleration), 1.0f,
-        Reciprocal6a65b0(race, &RACE_DATA::angularAccelerationRate));
+    a_parameters = new MovementParameters(1.0f, Reciprocal6a65b0(race, &RACE_DATA::accelerate), Reciprocal6a65b0(race, &RACE_DATA::decelerate), 1.0f,
+        Reciprocal6a65b0(race, &RACE_DATA::angleAccelerate));
 }

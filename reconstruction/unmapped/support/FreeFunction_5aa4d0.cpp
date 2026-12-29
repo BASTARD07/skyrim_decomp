@@ -8,20 +8,20 @@
 #include "FreeFunction_5aa4d0.h"
 
 // Adds the listed contents when the request went well, then asks for the preview of the content the request was named
-// after. Returns whether the result is not an accepted one.
+// after. Returns whether there is a response with an accepted result.
 bool Function5aa4d0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
 {
     if (a_response && !Function591b80(a_response->result)) {
         if (a_response->result == kResultOk593320) {
-            const auto& listed = static_cast<const ContentRange5aa4d0&>(static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items);
-            for (auto it = listed.begin(); it != listed.end(); ++it) {
-                AddContent5882b0(*it);
+            const ContentArray593320& listed = static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items;
+            for (ContentIterator5aa4d0 it = begin(listed); it != end(listed); ++it) {
+                AddContent5882b0(&*it);
             }
         }
         const ContentKey5aa4d0 key(a_response->details.unk08.c_str());
         if (const MarketplaceContent* content = FindContent5869a0(key)) {
             const BSPlatform::TextPair id(content->info);
-            BNETRequester::instance_32049c0->RequestPreview(kEventDE, &id, content->unk30.c_str(), content->unk40.c_str(), 0);
+            BNETRequester::instance_32049c0->RequestPreview(kRequestKindDE, &id, content->unk30.c_str(), content->unk40.c_str(), 0);
         }
         return true;
     }
