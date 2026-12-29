@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // QuotedText, Append_13d4d20, Get, heap, length, inlineText, FieldName, FieldNameList, Append_1379590, Add, count, items, ServiceRequestBase_13d41d0, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList, unk00008, hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, g_quoteMark_1b588fc: GUESS(low) STANDIN
 // WriteLog, GetHost13d69e0, WriteBody13d5330, MethodName, g_methodNames20d61a0, HostText, RequestMark, Length, method, headers, hidesHeaders, hiddenAfter, playerId, secondPlayerId, outputPlayerId, unk21798, unk21F98: GUESS(low) STANDIN; by what the log line of a request shows
-// GetUnk23038, GetResponseText, SetResponseText, GetResponseUnk78, SetResponseUnk78, GetBody, GetBodyLength, GetBody2, GetBodyLength2, GetUnk3B8, Unk_02, Unk_03, Unk_04, Unk_0D, unk003B8: GUESS(low) STANDIN; the names of ServiceRequest.h
-// Element1376860, CopyableText13762f0, HeaderList13772d0, FixedText13d4ab0: declared and labelled in the included headers; Parts1384710: GUESS(low) STANDIN; as in unmapped/buffers/InlineWideText12ddcc0.cpp
+// GetUnk23038, GetResponseText, SetResponseText, GetResponseUnk78, SetResponseUnk78, GetBody, GetBodyLength, GetBody2, GetBodyLength2, GetUnk3B8, Unk_02, Unk_03, Unk_04, Unk_0D, unk003B8: GUESS(low) STANDIN; the names of unmapped/support/ServiceRequest.h
+// CopyableText13762f0, Element1376860: from unmapped/support/Element1376860_13762f0.h, labelled there
+// HeaderList13772d0: from unmapped/support/HeaderList13772d0.h, labelled there
+// FixedText13d4ab0: from unmapped/buffers/FixedText13d4ab0.h, labelled there
+// Parts1384710: GUESS(low) STANDIN; as in unmapped/buffers/InlineWideText12ddcc0.cpp
 // Adapted bodies: none.
 #pragma once
 

@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through Element1376860_13762f0.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through the included headers).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: none.
-// kNoOperation, kShownCharacters: GUESS(low)
+// kNoOperation, kShownCharacters, a_out, line, operationId, start, isJson, isBinary, showsAll, header, name, size: GUESS(low); by their use
 // 0x13d5910 ServiceRequestBase_13d41d0::WriteLog
 // CI hash: 0x13d5910 ?WriteLog@ServiceRequestBase_13d41d0@@QEAAXAEAVFixedText13d4ab0@@@Z
 #include "ServiceRequestBase_13d41d0_13d5910.h"
