@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f5_mbsscraparray-bstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops.cpp:151 resembles BSScrapArray::SetSize (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_d_f2.cpp:231 resembles BSScrapArray::begin (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (found by the origin check; nothing was adapted from it; CC0-1.0)
-// ExtraFollower, ExtraFollower::FollowerInfo, actor, intendedFollowDistance, actorFollowers, ExtraDataList, TESObjectREFR, extraList, Actor, Character, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, size, capacity, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraFollower, ExtraFollower::FollowerInfo, actor, intendedFollowDistance, actorFollowers, ExtraDataList, TESObjectREFR, extraList, Actor, Character, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArray::BSScrapArray, BSScrapArray::~BSScrapArray, BSScrapArray::reserve: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through the merged bscore/BSTArray_3c39c0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37 (the scratch array, through the merged header; CC0-1.0)
 // BSScrapArray::SetSize, SetSize: SIBLING(fo4-private@1b765c70, author-permission); through the merged header
@@ -22,6 +22,7 @@
 // GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::lock: GUESS(low)
+// data, size, capacity: GUESS(low); the members of the arrays, and of the array of the followers
 #pragma once
 
 #include <cstddef>

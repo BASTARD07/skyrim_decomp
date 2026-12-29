@@ -7,12 +7,13 @@
 // GFxFunctionHandler::Call, Params, Params::retVal, Params::movie, Params::thisPtr, Params::argsWithThisRef, Params::args, Params::argCount, Params::userData, CreditsMenu::Call, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreditsMenu::Function929910, CreditsMenu::Function929a80, a_target, a_first, a_second, a_fileName: GUESS(low); as in the merged skyrim/interface/CreditsMenu_929910.h and CreditsMenu_929a80.h
 // FixedStrings, FixedStrings::GetSingleton, FixedStrings::russian, FixedStrings::polish: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged bscore/FixedStrings_1544f0.h declares its own string class
-// UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kHide, UIMessageQueue, UIMessageQueue::AddMessage, UIMessageQueue::kPoolSize, UIMessageQueue::messages, UIMessageQueue::poolUsed, UIMessageQueue::messagePool, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged skyrim/interface/KinectMenu_5b83f0.h also declares a short view of InterfaceStrings, which clashes with the whole one
+// UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kHide, UIMessageQueue, UIMessageQueue::AddMessage, UIMessageQueue::kPoolSize, UIMessageQueue::messages, UIMessageQueue::poolUsed, UIMessageQueue::messagePool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged skyrim/interface/KinectMenu_5b83f0.h also declares a short view of InterfaceStrings, which clashes with the whole one
 // BSTMessageQueue, BSTMessageQueue::Push, BSTCommonStaticMessageQueue, BSTCommonStaticMessageQueue::numEntries, BSTCommonStaticMessageQueue::pushIdx, BSTCommonStaticMessageQueue::popIdx, a_obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // UI_MESSAGE_TYPE::kUnk0E, UIMessage::Set, UIMessage::operator new, GetEmptyString17eed0, g_emptyText1b58020, BSTCommonStaticMessageQueue::lockWords, BSTCommonStaticMessageQueue::queueSlots: GUESS(low)
 // UIMessage::unk0C, UIMessage::unk19, UIMessage::unk1A, UIMessage::unk1C, UIMessageQueue::unk000, UIMessageQueue::unk348, UIMessageQueue::unk37C, FixedStrings::unk000, unk30: GUESS(low)
 // g_interfaceStrings21a05c8, g_uiMessageQueue21a05c0, g_language20779e8, g_creditsSpeed20af270, g_creditsFile20bab28, g_creditsFilePlru20bab40, IsLanguage, a_name, a_language: GUESS(low)
 // MainMenu, MainMenu::Function95ab50, GFxValue, IMenu, MemoryManager, SettingT, InterfaceStrings, InterfaceStrings::creditsMenu, BSFixedString129b610: from the included headers, labelled there
+// a_menuName, a_type, a_data: GUESS(low)
 #pragma once
 
 #include <cstddef>

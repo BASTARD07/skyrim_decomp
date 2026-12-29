@@ -31,9 +31,7 @@ void SummonCreatureEffect::Update(float a_delta)
         // NOTE: original: the owner is used here before the test below that there is one
         NiNode* const root = owner->parentCell->GetCell3D();
         NiNode* const parent = root ? root->GetChildAt(4) : nullptr;
-        if (summonPlacementEffect && parent) {
-            summonPlacementEffect->Attach(parent);
-        }
+        AttachVisual(summonPlacementEffect.get(), parent);
     } else if (summonPlacementEffect && summonPlacementEffect->animationComplete) {
         summonPlacementEffect.Clear();
     }
