@@ -11,6 +11,10 @@
 // unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one 16-bit field there, declared here as two separate bytes
 // unk09: GUESS(low); the second of those bytes
 // BSString::text, BSString::length, BSString::maxLength, a_size: GUESS(low)
+// BSString::Set, BSString::MakeBlock, a_text, a_maxLength: GUESS(low); Set is named as in the merged bscore/BSStringT_10d710.h
+// IAllocatorFunctor, Allocate, Reallocate, Deallocate, Free, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_675110.h
+// Add, AddUninitialized, a_allocator, a_capacity, a_value: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_675110.h
+// a_object: GUESS(low)
 // g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same name
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -81,7 +85,17 @@ public:
         maxLength(0)
     {
     }
+    // Starts with a copy of a literal, whose length is known from its type.
+    template <std::size_t N>
+    explicit BSString(const char (&a_text)[N]);
     ~BSString();
+
+    // Takes over a copy of a text.
+    BSString& operator=(const char* a_text);
+    // Copies a text; a_maxLength limits the number of characters when it is not zero.
+    bool Set(const char* a_text, std::uint32_t a_maxLength);
+    // Makes a new block and returns how much of a_size can be used.
+    std::uint32_t MakeBlock(std::uint32_t a_size);
 
     char*         text;       // 00
     std::uint16_t length;     // 08
@@ -100,6 +114,10 @@ public:
 
     void*         _data;      // 00
     std::uint32_t _capacity;  // 08
+
+    void Free();  // callee at 0xce0ed0
+    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
+    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
 };
 static_assert(offsetof(BSTArrayHeapAllocator, _capacity) == 0x08, "_capacity offset");
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
@@ -111,6 +129,19 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    // How the growth step reaches the storage of the array it works for.
+    class IAllocatorFunctor
+    {
+    public:
+        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const = 0;
+        virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const = 0;
+        virtual void Deallocate() const = 0;
+        virtual ~IAllocatorFunctor() {}
+    };
+
+    // Makes room for one more element and returns its index, or 0xFFFFFFFF when there is no room.
+    std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_itemSize);  // callee at 0xce0a20
+
     std::uint32_t _size;  // 00
 };
 
@@ -121,6 +152,10 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     // Starts empty.
     BSTArray() {}
+
+    // Appends an entry built from a_value and returns its index, or 0xFFFFFFFF when there is no room.
+    template <class U>
+    std::uint32_t Add(const U& a_value);
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -131,6 +166,9 @@ class BSTSmartPointer
 public:
     // Starts empty.
     BSTSmartPointer() : _ptr(nullptr) {}
+
+    // Takes a share of an object and gives up the one it had.
+    BSTSmartPointer& operator=(T* a_object);
 
     T* _ptr;  // 00
 };

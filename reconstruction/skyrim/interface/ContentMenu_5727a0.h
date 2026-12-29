@@ -1,0 +1,207 @@
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information; community declarations, CrashLogger PDB names and sibling declarations through the included headers).
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: BSString::Set, BSString::MakeBlock, ClampLength5727a0 and AllocateBlock5727a0, after the merged bscore/BSStringT_10d710.h, with its two bounded copies as calls; BSTSmartPointer::operator=, IMessageBoxCallback::AddRef and IMessageBoxCallback::Release, after CallbackPtr_5b5470 in the merged unmapped/support/FreeFunction_5b5470.h; BSTArray::Add and BSTArrayAllocatorFunctor, after the merged bscore/BSTArray_675110.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_c_f4_mbstarray.cpp:156 resembles BSTArray::Add (nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (nothing was adapted from it; CC0-1.0)
+// ContentMenu::errorCallback, IMessageBoxCallback, BSTArrayAllocatorFunctor: EXE_RTTI
+// Run, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/interface/IMessageBoxCallback_5b7b80.h
+// AddRef, Release, menu, a_menu, a_message, ClampLength5727a0, AllocateBlock5727a0, a_length, a_block, allocator, textLength, limit, size, count, old, oldSize, block, room, release, index, kMessageBoxType5727a0, g_string18eed98, g_string18eede8: GUESS(low)
+// QueueMessageBox962a90: GUESS(low); named as in the merged skyrim/interface/ConstructibleObjectMenu_920e30.h
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <new>
+
+#include <intrin.h>
+
+#include "bscore/BSIntrusiveRefCounted.h"
+#include "bscore/MemoryManager.h"
+#include "skyrim/interface/ContentMenu_5736c0.h"
+#include "skyrim/interface/InventoryUpdateData_98d0d0.h"
+#include "unmapped/support/ContentCallback_573950.h"
+#include "unmapped/support/FreeFunction_10c1d0.h"
+#include "unmapped/support/FreeFunction_10c240.h"
+#include "unmapped/support/FreeFunction_5865d0.h"
+
+// Is told which button of a message box was pressed. The included InventoryUpdateData_98d0d0.h only names the class.
+class IMessageBoxCallback : public BSIntrusiveRefCounted
+{
+public:
+    enum class Message;
+
+    // Starts without an owner.
+    IMessageBoxCallback() { _refCount = 0; }
+    virtual ~IMessageBoxCallback();           // 00
+    virtual void Run(Message a_message) = 0;  // 01
+
+    // The engine heap.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
+    // Notes one more owner.
+    // volatile: the interlocked functions take the counter this way, owners in several threads change it.
+    void AddRef() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount)); }
+    // Takes one owner off; true when it was the last one.
+    // volatile: as above.
+    bool Release() { return _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount)) == 0; }
+};
+static_assert(sizeof(IMessageBoxCallback) == 0x10, "IMessageBoxCallback size");
+
+// Runs when the player has closed the message box about a failed sign-in.
+class ContentMenu::errorCallback : public IMessageBoxCallback
+{
+public:
+    explicit errorCallback(ContentMenu* a_menu) : menu(a_menu) {}
+    ~errorCallback() override;            // 00
+    void Run(Message a_message) override;  // 01
+
+    ContentMenu* menu;  // 10
+};
+static_assert(sizeof(ContentMenu::errorCallback) == 0x18, "ContentMenu::errorCallback size");
+
+extern const char g_string18eed98[];  // external: 0x18eed98
+extern const char g_string18eede8[];  // external: 0x18eede8
+
+void QueueMessageBox962a90(MessageBoxData* a_data);  // callee at 0x962a90
+
+// What the menus write into the message box about a failed sign-in; what the number stands for is unknown.
+constexpr std::uint32_t kMessageBoxType5727a0 = 0x19;
+
+// A length as the string stores it: at most 0xFFFF.
+inline std::uint16_t ClampLength5727a0(std::uint32_t a_length)
+{
+    return a_length <= 0xFFFF ? static_cast<std::uint16_t>(a_length) : 0xFFFF;
+}
+
+// Makes a block on the engine's heap. Returns the size it got, zero when there is no memory.
+inline std::uint32_t AllocateBlock5727a0(std::uint32_t a_size, char*& a_block)
+{
+    a_block = static_cast<char*>(MemoryManager::Instance().Allocate(a_size, 0, false));
+    return a_block ? a_size : 0;
+}
+
+// Makes a new block and notes its size. Returns how much of a_size can be used: nothing when there is no memory.
+inline std::uint32_t BSString::MakeBlock(std::uint32_t a_size)
+{
+    maxLength = ClampLength5727a0(AllocateBlock5727a0(a_size, text));
+    const std::uint32_t room = maxLength;
+    return room < a_size ? room : a_size;
+}
+
+// Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one;
+// a_maxLength limits the number of characters when it is not zero. Returns whether there was anything to copy.
+// BUG: original does not handle a failed allocation: the old block is not given back, and count wraps around, so that the result is true.
+// BUG: original does not handle an a_maxLength of 0xFFFFFFFF: size wraps around to zero.
+inline bool BSString::Set(const char* a_text, std::uint32_t a_maxLength)
+{
+    const std::uint32_t textLength = a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
+    const std::uint32_t limit = a_maxLength ? a_maxLength : textLength;
+    std::uint32_t       size = limit + 1;
+    // The block at hand is large enough for the limit; a new one can be smaller than asked for.
+    std::uint32_t       count = limit < textLength ? limit : textLength;
+    char* const         old = text;
+    const std::uint16_t oldSize = maxLength;
+    char*               block = old;
+    if (size > oldSize) {
+        size = MakeBlock(size);
+        block = text;
+        count = textLength;
+        if (size <= textLength) {
+            count = size - 1;
+        }
+    }
+    if (block) {
+        if (a_text) {
+            if (maxLength >= 1) {  // false when the noted size is zero, although there is a block
+                // Function10c1d0 is used only when the text starts before the block and the copied part ends at the block's start or later.
+                // BUG: original; a text that starts inside the block can overlap the copy too, and goes to Function10c240.
+                if (block > a_text && block <= a_text + count) {
+                    Function10c1d0(block, maxLength, a_text, count);
+                } else if (block != a_text) {
+                    Function10c240(block, maxLength, a_text, count);
+                }
+                text[count] = 0;
+                length = ClampLength5727a0(count);
+            } else {
+                length = 0;
+            }
+        } else if (size) {  // zero only when a_maxLength is 0xFFFFFFFF and the sum above wrapped around
+            text[0] = 0;
+            length = 0;
+        } else {
+            text = nullptr;
+            length = 0;
+            maxLength = 0;
+        }
+        if (old != text && old) {
+            // NOTE: original gives the old block back through a scope object, as the merged string of 0x5865d0 does.
+            const BufferRelease_5865d0 release(old);
+        }
+    }
+    return count != 0;
+}
+
+// Takes over a copy of a text.
+inline BSString& BSString::operator=(const char* a_text)
+{
+    Set(a_text, 0);
+    return *this;
+}
+
+// Starts with a copy of a literal, whose length is known from its type.
+template <std::size_t N>
+inline BSString::BSString(const char (&a_text)[N]) :
+    text(nullptr),
+    length(0),
+    maxLength(0)
+{
+    Set(a_text, N - 1);
+}
+
+// Forwards the growth step's calls to one allocator.
+template <class A>
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+{
+    explicit BSTArrayAllocatorFunctor(A* a_allocator) : allocator(a_allocator) {}
+    ~BSTArrayAllocatorFunctor() override {}
+
+    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override { return allocator->Allocate(a_count, a_itemSize); }
+    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const override
+    {
+        return allocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
+    }
+    void Deallocate() const override { allocator->Free(); }
+
+    A* allocator;  // 08
+};
+
+// Appends an entry built from a_value and returns its index, or 0xFFFFFFFF when there is no room.
+template <class T>
+template <class U>
+inline std::uint32_t BSTArray<T>::Add(const U& a_value)
+{
+    const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), _capacity, sizeof(T));
+    if (index != 0xFFFFFFFF) {
+        new (static_cast<T*>(_data) + index) T(a_value);
+    }
+    return index;
+}
+
+// Takes a share of an object and gives up the one it had.
+template <class T>
+inline BSTSmartPointer<T>& BSTSmartPointer<T>::operator=(T* a_object)
+{
+    T* const old = _ptr;
+    if (a_object != old) {
+        if (a_object) {
+            a_object->AddRef();
+        }
+        _ptr = a_object;
+        if (old && old->Release()) {
+            delete old;
+        }
+    }
+    return *this;
+}
