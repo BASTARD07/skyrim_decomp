@@ -43084,6 +43084,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Actor_6a9950` | `Actor::Function6a9950` (GUESS) | `sse-steam-1-7-104` / `0x6a9950` / 811 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x6a9950.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6a9c90` | `Actor::Function6a9c90` (GUESS) | `sse-steam-1-7-104` / `0x6a9c90` / 313 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6a9c90.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6a9dd0` | `Actor::Function6a9dd0` (GUESS) | `sse-steam-1-7-104` / `0x6a9dd0` / 110 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6a9dd0.json` | matched | full | - |
+| `skyrim/ai/Actor_6a9e50` | `Actor::Function6a9e50` (GUESS) | `sse-steam-1-7-104` / `0x6a9e50` / 6780 | `o2-fpfast-reconstruction` | `reports/sse-steam-1-7-104/0x6a9e50.json` | matched | full | - |
 | `skyrim_shared/refs/TESObjectREFR_6ab8e0` | `TESObjectREFR::Function6ab8e0` (GUESS) | `sse-steam-1-7-104` / `0x6ab8e0` / 68 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ab8e0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6ab930` | `Function6ab930` (GUESS) | `sse-steam-1-7-104` / `0x6ab930` / 79 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ab930.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6ab990` | `Actor::Function6ab990` (GUESS) | `sse-steam-1-7-104` / `0x6ab990` / 256 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6ab990.json` | matched | full | - |
