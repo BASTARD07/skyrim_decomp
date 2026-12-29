@@ -35,7 +35,7 @@ struct Argument1371210;
 // The requests that the calls queue. What each one does is a guess from the path and the values that it sends. Each constructor is
 // compared in a unit of its own, where the session and the response have types of their own; here they have the types of the queue.
 
-// Cancels an upload.
+// guess: cancels an upload.
 class Operation12d6e00 : public WebRequest<Response12da290>
 {
 public:
@@ -45,7 +45,7 @@ public:
 };
 static_assert(sizeof(Operation12d6e00) == 0x23040, "Operation12d6e00 size");
 
-// Says that an upload is complete.
+// guess: says that an upload is complete.
 class Operation12d6e80 : public WebRequest<Response12da290>
 {
 public:
@@ -55,7 +55,7 @@ public:
 };
 static_assert(sizeof(Operation12d6e80) == 0x23040, "Operation12d6e80 size");
 
-// Makes a new collection.
+// guess: makes a new collection.
 class Operation12d6f00 : public WebRequest<Response12da550>
 {
 public:
@@ -65,7 +65,7 @@ public:
 };
 static_assert(sizeof(Operation12d6f00) == 0x23040, "Operation12d6f00 size");
 
-// Makes a new content item.
+// guess: makes a new content item.
 class Operation12d6f40 : public WebRequest<Response12da600>
 {
 public:
@@ -75,7 +75,7 @@ public:
 };
 static_assert(sizeof(Operation12d6f40) == 0x23040, "Operation12d6f40 size");
 
-// Asks about an upload.
+// guess: asks about an upload.
 class Operation12d7300 : public WebRequest<Response12dae40>
 {
 public:
@@ -85,7 +85,7 @@ public:
 };
 static_assert(sizeof(Operation12d7300) == 0x23040, "Operation12d7300 size");
 
-// Asks for the collections of the player.
+// guess: asks for the collections of the player.
 class Operation12d7340 : public WebRequest<Response12dac30>
 {
 public:
@@ -95,7 +95,7 @@ public:
 };
 static_assert(sizeof(Operation12d7340) == 0x23040, "Operation12d7340 size");
 
-// Asks for a list of content items.
+// guess: asks for a list of content items.
 class Operation12d7380 : public WebRequest<Response12dace0>
 {
 public:
@@ -105,7 +105,7 @@ public:
 };
 static_assert(sizeof(Operation12d7380) == 0x23040, "Operation12d7380 size");
 
-// Asks for the content items that the player has marked.
+// guess: asks for the content items that the player has marked.
 class Operation12d73c0 : public WebRequest<Response12dace0>
 {
 public:
@@ -115,7 +115,7 @@ public:
 };
 static_assert(sizeof(Operation12d73c0) == 0x23040, "Operation12d73c0 size");
 
-// Asks for the content items that the player is subscribed to.
+// guess: asks for the content items that the player is subscribed to.
 class Operation12d7480 : public WebRequest<Response12dace0>
 {
 public:
@@ -125,7 +125,7 @@ public:
 };
 static_assert(sizeof(Operation12d7480) == 0x23040, "Operation12d7480 size");
 
-// Asks for a list of bundles.
+// guess: asks for a list of bundles.
 class Operation12d7780 : public WebRequest<Response12daa20>
 {
 public:
@@ -135,7 +135,7 @@ public:
 };
 static_assert(sizeof(Operation12d7780) == 0x23040, "Operation12d7780 size");
 
-// Asks for a list of collections.
+// guess: asks for a list of collections.
 class Operation12d77c0 : public WebRequest<Response12dac30>
 {
 public:
@@ -145,7 +145,7 @@ public:
 };
 static_assert(sizeof(Operation12d77c0) == 0x23040, "Operation12d77c0 size");
 
-// Asks for a list of content.
+// guess: asks for a list of content.
 class Operation12d7800 : public WebRequest<Response12dace0>
 {
 public:
@@ -155,7 +155,7 @@ public:
 };
 static_assert(sizeof(Operation12d7800) == 0x23040, "Operation12d7800 size");
 
-// Asks to become a verified creator.
+// guess: asks to become a verified creator.
 class Operation12d7c00 : public WebRequest<Response12db520>
 {
 public:

@@ -124,7 +124,7 @@ struct Argument1366650
 // The requests that the calls queue. What each one does is a guess from the path and the values that it sends. Each constructor is
 // compared in a unit of its own, where the session and the response have types of their own; here they have the types of the queue.
 
-// Sets the order of the media of a collection or, with the second constructor, of a content item.
+// guess: sets the order of the media of a collection or, with the second constructor, of a content item.
 class Operation12d7540 : public WebRequest<Response12da290>
 {
 public:
@@ -137,7 +137,7 @@ public:
 };
 static_assert(sizeof(Operation12d7540) == 0x23040, "Operation12d7540 size");
 
-// Adds an uploaded file to the media of a content item or, with the second constructor, of a collection.
+// guess: adds an uploaded file to the media of a content item or, with the second constructor, of a collection.
 class Operation12d7580 : public WebRequest<Response12db310>
 {
 public:
@@ -150,7 +150,7 @@ public:
 };
 static_assert(sizeof(Operation12d7580) == 0x23040, "Operation12d7580 size");
 
-// Announces an upload for the media of a content item or, with the second constructor, of a collection.
+// guess: announces an upload for the media of a content item or, with the second constructor, of a collection.
 class Operation12d75c0 : public WebRequest<Response12db3c0>
 {
 public:
@@ -163,7 +163,7 @@ public:
 };
 static_assert(sizeof(Operation12d75c0) == 0x23040, "Operation12d75c0 size");
 
-// Asks for the counts of a content item over time.
+// guess: asks for the counts of a content item over time.
 class Operation12d70c0 : public WebRequest<Response12da3f0>
 {
 public:
@@ -175,7 +175,7 @@ public:
 };
 static_assert(sizeof(Operation12d70c0) == 0x23040, "Operation12d70c0 size");
 
-// Asks for a content item.
+// guess: asks for a content item.
 class Operation12d7200 : public WebRequest<Response12da600>
 {
 public:
@@ -187,7 +187,7 @@ public:
 };
 static_assert(sizeof(Operation12d7200) == 0x23040, "Operation12d7200 size");
 
-// Asks for the release notes of a content item.
+// guess: asks for the release notes of a content item.
 class Operation12d72c0 : public WebRequest<Response12da970>
 {
 public:
@@ -199,7 +199,7 @@ public:
 };
 static_assert(sizeof(Operation12d72c0) == 0x23040, "Operation12d72c0 size");
 
-// Deletes one of the media.
+// guess: deletes one of the media.
 class Operation12d74c0 : public WebRequest<Response12da290>
 {
 public:
@@ -211,7 +211,7 @@ public:
 };
 static_assert(sizeof(Operation12d74c0) == 0x23040, "Operation12d74c0 size");
 
-// Sets or clears the mark that says the draft of a media was deleted.
+// guess: sets or clears the mark that says the draft of a media was deleted.
 class Operation12d7500 : public WebRequest<Response12da290>
 {
 public:
@@ -223,7 +223,7 @@ public:
 };
 static_assert(sizeof(Operation12d7500) == 0x23040, "Operation12d7500 size");
 
-// Reports a content item.
+// guess: reports a content item.
 class Operation12d7700 : public WebRequest<Response12da290>
 {
 public:
@@ -235,7 +235,7 @@ public:
 };
 static_assert(sizeof(Operation12d7700) == 0x23040, "Operation12d7700 size");
 
-// Throws the draft of a content item away.
+// guess: throws the draft of a content item away.
 class Operation12d7740 : public WebRequest<Response12da600>
 {
 public:
@@ -247,7 +247,7 @@ public:
 };
 static_assert(sizeof(Operation12d7740) == 0x23040, "Operation12d7740 size");
 
-// Hands a content item in for review.
+// guess: hands a content item in for review.
 class Operation12d78c0 : public WebRequest<Response12da290>
 {
 public:
@@ -259,7 +259,7 @@ public:
 };
 static_assert(sizeof(Operation12d78c0) == 0x23040, "Operation12d78c0 size");
 
-// Changes a content item.
+// guess: changes a content item.
 class Operation12d7a00 : public WebRequest<Response12da600>
 {
 public:
@@ -271,7 +271,7 @@ public:
 };
 static_assert(sizeof(Operation12d7a00) == 0x23040, "Operation12d7a00 size");
 
-// Changes the texts of a content item in one language.
+// guess: changes the texts of a content item in one language.
 class Operation12d79c0 : public WebRequest<Response12da290>
 {
 public:
@@ -283,7 +283,7 @@ public:
 };
 static_assert(sizeof(Operation12d79c0) == 0x23040, "Operation12d79c0 size");
 
-// Asks for a bundle.
+// guess: asks for a bundle.
 class Operation12d7100 : public WebRequest<Response12da4a0>
 {
 public:
@@ -293,7 +293,7 @@ public:
 };
 static_assert(sizeof(Operation12d7100) == 0x23040, "Operation12d7100 size");
 
-// Asks for a collection.
+// guess: asks for a collection.
 class Operation12d7180 : public WebRequest<Response12da550>
 {
 public:
@@ -303,7 +303,7 @@ public:
 };
 static_assert(sizeof(Operation12d7180) == 0x23040, "Operation12d7180 size");
 
-// Reports a collection.
+// guess: reports a collection.
 class Operation12d76c0 : public WebRequest<Response12da290>
 {
 public:
@@ -313,7 +313,7 @@ public:
 };
 static_assert(sizeof(Operation12d76c0) == 0x23040, "Operation12d76c0 size");
 
-// Deletes a collection.
+// guess: deletes a collection.
 class Operation12d6fc0 : public WebRequest<Response12da290>
 {
 public:
@@ -325,7 +325,7 @@ public:
 };
 static_assert(sizeof(Operation12d6fc0) == 0x23040, "Operation12d6fc0 size");
 
-// Deletes a content item.
+// guess: deletes a content item.
 class Operation12d7000 : public WebRequest<Response12da290>
 {
 public:
@@ -337,7 +337,7 @@ public:
 };
 static_assert(sizeof(Operation12d7000) == 0x23040, "Operation12d7000 size");
 
-// Asks for a short description of a content item.
+// guess: asks for a short description of a content item.
 class Operation12d7240 : public WebRequest<Response12da810>
 {
 public:
@@ -349,7 +349,7 @@ public:
 };
 static_assert(sizeof(Operation12d7240) == 0x23040, "Operation12d7240 size");
 
-// Publishes a collection.
+// guess: publishes a collection.
 class Operation12d7600 : public WebRequest<Response12da550>
 {
 public:
@@ -361,7 +361,7 @@ public:
 };
 static_assert(sizeof(Operation12d7600) == 0x23040, "Operation12d7600 size");
 
-// Publishes a content item.
+// guess: publishes a content item.
 class Operation12d7640 : public WebRequest<Response12da600>
 {
 public:
@@ -373,7 +373,7 @@ public:
 };
 static_assert(sizeof(Operation12d7640) == 0x23040, "Operation12d7640 size");
 
-// Takes the publication of a collection back.
+// guess: takes the publication of a collection back.
 class Operation12d7900 : public WebRequest<Response12da550>
 {
 public:
@@ -385,7 +385,7 @@ public:
 };
 static_assert(sizeof(Operation12d7900) == 0x23040, "Operation12d7900 size");
 
-// Takes the publication of a content item back.
+// guess: takes the publication of a content item back.
 class Operation12d7940 : public WebRequest<Response12da600>
 {
 public:

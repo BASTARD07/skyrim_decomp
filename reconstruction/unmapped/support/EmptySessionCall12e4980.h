@@ -50,7 +50,7 @@ struct Argument14404c0;
 // The requests that the calls queue. What each one does is a guess from the path and the values that it sends. Each constructor is
 // compared in a unit of its own, where the session and the response have types of their own; here they have the types of the queue.
 
-// Buys an item of a catalog of content items.
+// guess: buys an item of a catalog of content items.
 class Operation12d7680 : public WebRequest<Response12daef0>
 {
 public:
@@ -62,7 +62,7 @@ public:
 };
 static_assert(sizeof(Operation12d7680) == 0x23040, "Operation12d7680 size");
 
-// A request that carries everything in its path.
+// guess: a request that carries everything in its path.
 class Operation12f1640 : public WebRequest<Response12f1770>
 {
 public:
@@ -74,7 +74,7 @@ public:
 };
 static_assert(sizeof(Operation12f1640) == 0x23040, "Operation12f1640 size");
 
-// Buys an item of a catalog.
+// guess: buys an item of a catalog.
 class Operation130f940 : public WebRequest<Response12daef0>
 {
 public:
@@ -86,7 +86,7 @@ public:
 };
 static_assert(sizeof(Operation130f940) == 0x23040, "Operation130f940 size");
 
-// Asks what buying an item of a catalog would cost.
+// guess: asks what buying an item of a catalog would cost.
 class Operation130f900 : public WebRequest<Response13108f0>
 {
 public:
@@ -98,7 +98,7 @@ public:
 };
 static_assert(sizeof(Operation130f900) == 0x23040, "Operation130f900 size");
 
-// Asks the store for a list.
+// guess: asks the store for a list.
 class Operation13d7e70 : public WebRequest<Response13d84a0>
 {
 public:
@@ -110,7 +110,7 @@ public:
 };
 static_assert(sizeof(Operation13d7e70) == 0x23040, "Operation13d7e70 size");
 
-// Asks the store for a list.
+// guess: asks the store for a list.
 class Operation13d7e30 : public WebRequest<Response13d8550>
 {
 public:

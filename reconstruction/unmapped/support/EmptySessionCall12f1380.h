@@ -41,7 +41,7 @@ struct Argument13be580;
 // The requests that the calls queue. What each one does is a guess from the path and the values that it sends. Each constructor is
 // compared in a unit of its own, where the session and the response have types of their own; here they have the types of the queue.
 
-// A request whose path another function makes.
+// guess: a request whose path another function makes.
 class Operation137c5d0 : public WebRequest<Response12f11d0>
 {
 public:
@@ -51,7 +51,7 @@ public:
 };
 static_assert(sizeof(Operation137c5d0) == 0x23040, "Operation137c5d0 size");
 
-// Asks for a session with the values of an account.
+// guess: asks for a session with the values of an account.
 class Operation13c3f20 : public WebRequest<Response131f6e0>
 {
 public:
@@ -61,7 +61,7 @@ public:
 };
 static_assert(sizeof(Operation13c3f20) == 0x23040, "Operation13c3f20 size");
 
-// Links an outside account.
+// guess: links an outside account.
 class Operation13acdd0 : public WebRequest<Response131f4d0>
 {
 public:
@@ -71,7 +71,7 @@ public:
 };
 static_assert(sizeof(Operation13acdd0) == 0x23040, "Operation13acdd0 size");
 
-// Sends the age group and the region of the player.
+// guess: sends the age group and the region of the player.
 class Operation13c4f90 : public WebRequest<Response131f580>
 {
 public:
@@ -81,7 +81,7 @@ public:
 };
 static_assert(sizeof(Operation13c4f90) == 0x23040, "Operation13c4f90 size");
 
-// Changes the link to an outside account.
+// guess: changes the link to an outside account.
 class Operation13beb60 : public WebRequest<Response131f370>
 {
 public:
@@ -91,7 +91,7 @@ public:
 };
 static_assert(sizeof(Operation13beb60) == 0x23040, "Operation13beb60 size");
 
-// Asks for the account that belongs to an outside service.
+// guess: asks for the account that belongs to an outside service.
 class Operation13be580 : public WebRequest<Response131f840>
 {
 public:
@@ -99,7 +99,7 @@ public:
 
     Operation13be580(std::shared_ptr<ServiceSession> a_session, const Argument13be580& a_argument, ServiceHolder<Response131f840>&& a_response);  // 0x13be580
 
-    std::uint32_t service;  // 23040
+    std::uint32_t service;  // 23040, guess: the number of the outside service
 };
 static_assert(sizeof(Operation13be580) == 0x23048, "Operation13be580 size");
 
