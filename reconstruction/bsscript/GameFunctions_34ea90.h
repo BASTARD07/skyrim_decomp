@@ -21,6 +21,7 @@
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// kNegatedBit, kScriptLockedBit: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cmath>

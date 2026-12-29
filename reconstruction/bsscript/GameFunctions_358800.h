@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::PlayIdle: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESForm, TESObjectREFR, Actor, TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm is polymorphic so that the cast to TESIdleForm goes through the runtime type check; only the members the compared code uses are declared
@@ -14,6 +14,7 @@
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit skyrim_shared/actors/PlayerCharacter_746cb0.h gives the callee at 0x1e5a30; declared here returning a form, because this command casts the result to an idle
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0, editorID, actor, target, idleName, idle: GUESS(low)
+// form, process: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
