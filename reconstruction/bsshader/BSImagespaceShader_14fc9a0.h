@@ -9,7 +9,10 @@
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, BSImagespaceShader: EXE_RTTI
 // BSImagespaceShaderISDepthOfFieldBlurHCS, BSImagespaceShaderISDepthOfFieldBlurVCS, BSImagespaceShaderISParallaxMaskBlurHCS, BSImagespaceShaderISParallaxMaskBlurVCS, BSImagespaceShaderISVolumetricLightingBlurHCS, BSImagespaceShaderISVolumetricLightingBlurVCS, BSImagespaceShaderReflectionBlurHCS, BSImagespaceShaderReflectionBlurVCS: EXE_RTTI
 // BSImagespaceShaderNoiseNormalmap, BSImagespaceShaderNoiseScrollAndBlend, BSImagespaceShaderWaterDisplacementNormals, BSImagespaceShaderWaterDisplacementTexOffset, BSImagespaceShaderWaterRainHeightmap, BSImagespaceShaderWaterSmoothHeightmap, BSImagespaceShaderWaterWadingHeightmap: EXE_RTTI
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, Add, Reserve, capacity, size, _capacity: from BSScrapArray.h, labelled there
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, capacity, size, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the included BSScrapArray.h
+// BSTArrayAllocatorFunctor: EXE_RTTI; as labelled in the included BSScrapArray.h
+// Add: SIBLING(fo4-private@1b765c70, author-permission); as labelled in the included BSScrapArray.h
+// Reserve: GUESS(low); as labelled in the included BSScrapArray.h
 // NiTPrimitiveArray, effectTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReloadShaders, data, SetSize, Larger, a_left, a_name, a_right, a_size, unk08, unk10, unk20, unk58, unk88, unk130, unk198: GUESS(low)
 // CreateShaders, className, fileName, technique, constants, textures, outputs, unk138, computeOnly, hasComputeShader: GUESS(low); named after what the constructors store there

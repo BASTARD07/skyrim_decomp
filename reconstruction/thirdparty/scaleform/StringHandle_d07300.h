@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleOwnerd07300, HandleOwnerdb4bb0, HandleOwnerde7d80, HandleOwnerde7e60, HandleOwnere5a3a0: GUESS(low) STANDIN; what each object is for is not known
 // HandleKeyd7bcc0, HandleValued7bcc0, HandleKeyde7450, HandleValuede7450, HandleKeye346b0, HandleValuee346b0, HandleKeye34980, HandleValuee34980, HandleKeye5b230, HandleValuee5b230: GUESS(low) STANDIN; the two halves of each table's entries
-// GMemoryHeap, GMemoryHeap::Free, Free, g_globalHeap: from bsscaleform/GMemoryHeap.h, labelled there
+// GMemoryHeap, GMemoryHeap::Free, Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in the included GMemoryHeap.h
+// g_globalHeap: GUESS(low); as labelled in the included GMemoryHeap.h
 // StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, HandleTable: GUESS(low) STANDIN
 // HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty, kEmpty, next, entryCount, sizeMask, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: HandleTable::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); HandleTable::HandleEntry::IsEmpty and Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT).
@@ -19,7 +20,7 @@
 struct StringData
 {
     std::uint64_t size;      // 00
-    // volatile: the count is shared between threads, and _InterlockedExchangeAdd takes a volatile long
+    // volatile: the type that _InterlockedExchangeAdd takes, which changes the count
     volatile long refCount;  // 08
 };
 
