@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpWheelConstraintData: EXE_RTTI
 // suspensionLimit, suspension, lin0, lin1, steering, wheelAxis, Atoms, atoms, suspensionBase: GUESS(low)
+// hkpWheelConstraintData::IsValid: GUESS(low); as in bshavok/hkpRagdollLimitsData_b77b40.h
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,9 @@ public:
 
     hkpWheelConstraintData();
     ~hkpWheelConstraintData() override;
+
+    // A virtual function in the game; the base class here does not declare its place.
+    hkBool IsValid() const;  // compared: 0xb75c00
 
     Atoms atoms;  // 20
 };
