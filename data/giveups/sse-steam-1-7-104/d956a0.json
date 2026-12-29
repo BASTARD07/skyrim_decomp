@@ -10,7 +10,7 @@
         "different lifetimes and order for the link text, the movie, the result and the parent",
         "a single result variable"
       ],
-      "still_differs": "same length and same instructions; one restore of a saved register on the way out stands two places later, which also changes the unwind ranges",
+      "still_differs": "same length and same steps; only the order of independent steps at the exit differs",
       "suspected_cause": "a scheduling tie at the function's exit; no permuter run was made",
       "best_similarity": 91.48,
       "similarity_basis": "aligned matching bytes of the pinned compare (623 of 681) (unverified)",

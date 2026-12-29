@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: ResizeNoConstruct and Resize are adapted from the cited CommonLibSSE-NG bodies; the rest is original reconstruction from the pinned image listing.
+// Code origin: ResizeNoConstruct, Resize, DestructArray and PushBack are adapted from the cited CommonLibSSE-NG bodies; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GArrayDataBase::ResizeNoConstruct, GArrayData::Resize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bodies that PageArraycf69d0::ResizeNoConstruct and PageArraycf69d0::Resize follow
 // ConstructArray, PopBack, Back, GetSize, a_entries, a_count, SetEmpty, a_value, a_pointer: GUESS(low)
@@ -10,8 +10,9 @@
 // GASValue::DropRefs: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_boolean, a_other, a_character, a_string, a_environment, a_precision, a_forDebug, Characterd0bc90: GUESS(low) STANDIN
 // StringNoded0a7e0, Stringd85f20, Environmentd85f20: declared in Environmentd85f20.h, which also holds the bodies of ToString and SetString
-// Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT); PageArraycf69d0::Resize follows include/RE/G/GArrayData.h:38 to 45 there (GArrayData::Resize, MIT).
-// PagedStackcf69d0::PushCopy, a_item, DestructArray, PushBack, a_page: GUESS(low)
+// Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT); PageArraycf69d0::Resize follows include/RE/G/GArrayData.h:38 to 45 there (GArrayData::Resize, MIT); PageArraycf69d0::PushBack follows include/RE/G/GArrayData.h:47 there (GArrayData::PushBack, MIT); PageArraycf69d0::DestructArray follows include/RE/G/GConstructorMov.h:54 to 60 there (GConstructorMov::DestructArray, MIT).
+// PagedStackcf69d0::PushCopy, a_item, a_page: GUESS(low)
+// DestructArray, PushBack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
