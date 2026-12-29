@@ -104,7 +104,8 @@ code bytes, such as `noinline` with no own body at its own RVA, is still steerin
 ([matching-cookbook rule 27](matching-cookbook.md#rule-27)).
 
 A function whose match needs a dead test, branch, read or statement is set aside until the end (#5164); a
-`// NOTE` does not change that. Rulings on single forms (#5827):
+`// BUG:` or `// NOTE: original ...` comment does not change that. R41's element helpers are unchanged. Rulings on
+single forms (#5827):
 
 - A second, unused request with no effect of its own, and an unused local object that nothing fills and whose
   construction and destruction do nothing when it is empty: set aside.
@@ -115,6 +116,7 @@ A function whose match needs a dead test, branch, read or statement is set aside
   and reads the count itself (for example `return a ? a->size : 0;`, with overloads for the other array classes).
   A helper that is also given the count is refused: the caller reads the size before the null test, so the test
   can never matter. The test written directly on a member is still refused.
+- A null test on a getter that only returns the address of a member is that test on a member: refused.
 
 Human idioms of the code's era are not fakes: `*dst++ = *src++`, `while (--n)`, one `goto fail`
 cleanup label, a long `switch`, `x = y = 0` for related state, a bug the original shipped (R36).
