@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing and the executable's run-time type information; community declarations, CrashLogger PDB names and sibling declarations through the included header, sibling bodies named there).
 // Code origin: written from the pinned image listing; the bodies of the included ContentMenu_5727a0.h are listed there under Adapted bodies
+// Adapted bodies: none; those of the included ContentMenu_5727a0.h are listed there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x57bcb0 LoginMenu::Function57bcb0

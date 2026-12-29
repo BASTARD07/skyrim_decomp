@@ -10,7 +10,10 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00660000_o2.cpp:22045 resembles BSString::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // ContentMenu::errorCallback, IMessageBoxCallback, BSTArrayAllocatorFunctor: EXE_RTTI
 // Run, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/interface/IMessageBoxCallback_5b7b80.h
-// AddRef, Release, menu, a_menu, a_message, ClampLength5727a0, AllocateBlock5727a0, a_length, a_block, allocator, textLength, limit, size, count, old, oldSize, block, room, release, index, kMessageBoxType5727a0, g_string18eed98, g_string18eede8: GUESS(low)
+// Function10c1d0, Function10c240, BufferRelease_5865d0: from unmapped/support/FreeFunction_10c1d0.h, unmapped/support/FreeFunction_10c240.h and unmapped/support/FreeFunction_5865d0.h, labelled there
+// BSString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmartPointer, IAllocatorFunctor, Set, MakeBlock, Add, AddUninitialized, Allocate, Reallocate, Deallocate, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_maxLength, a_newCount, a_object, a_oldCount, a_size, a_text, a_value: from skyrim/interface/InventoryUpdateData_98d0d0.h, labelled there
+// ContentMenu, MessageBoxData, a_resultCode: from skyrim/interface/ContentMenu_5736c0.h, labelled there
+// AddRef, Release, menu, a_menu, a_message, a_data, ClampLength5727a0, AllocateBlock5727a0, a_length, a_block, allocator, textLength, limit, size, count, old, oldSize, block, room, release, index, kMessageBoxType5727a0, g_string18eed98, g_string18eede8: GUESS(low)
 // QueueMessageBox962a90: GUESS(low); named as in the merged skyrim/interface/ConstructibleObjectMenu_920e30.h
 #pragma once
 
@@ -30,7 +33,7 @@
 #include "unmapped/support/FreeFunction_10c240.h"
 #include "unmapped/support/FreeFunction_5865d0.h"
 
-// Is told which button of a message box was pressed. The included InventoryUpdateData_98d0d0.h only names the class.
+// Is told which button of a message box was pressed. The merged header of the message box only names the class.
 class IMessageBoxCallback : public BSIntrusiveRefCounted
 {
 public:
@@ -168,14 +171,19 @@ inline BSString::BSString(const char (&a_text)[N]) :
 template <class A>
 struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {
+    // Takes the allocator to work for.
     explicit BSTArrayAllocatorFunctor(A* a_allocator) : allocator(a_allocator) {}
+    // The allocator belongs to the array; there is nothing to give back.
     ~BSTArrayAllocatorFunctor() override {}
 
+    // Makes the first block.
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override { return allocator->Allocate(a_count, a_itemSize); }
+    // Makes a block of another size and copies the entries.
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const override
     {
         return allocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
     }
+    // Gives the block back.
     void Deallocate() const override { allocator->Free(); }
 
     A* allocator;  // 08
