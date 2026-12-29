@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (a CrashLogger PDB name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// CharacterReference_d60ff0, DisplayCharacter_d60ff0, Character_d60ff0, CharacterMatrix_d60ff0, GetBounds, GetBoundsIn, GetCharacter, ResolveCharacter_d37030, ToDisplayCharacter_d14810, ObjectPart_d60ff0, EnclosingBounds, Set, a_source, EncloseTransform_d035f0: GUESS(low) STANDIN
+// CharacterReference_d60ff0, DisplayCharacter_d60ff0, Character_d60ff0, CharacterMatrix_d60ff0, GetBounds, GetBoundsIn, GetCharacter, ToDisplayCharacter_d14810, ObjectPart_d60ff0, EnclosingBounds, Set, a_source, EncloseTransform_d035f0: GUESS(low) STANDIN
 // Slot00 through Slot3C, unk000, unk008, unk098, matrix058, unk120, movieRoot118, handle330, character, matrix, identity, a_matrix, a_rect, a_result, a_movieRoot, a_handle, result, bounds: GUESS(low)
+// ResolveCharacter_d37030: CRASHLOGGER_PDB(59818@2026.10.24), as in GFxASCharacter_d37030.h
 // Rect_d53e20: from unmapped/support/MovieRoot_d53e20.h, labelled there; Matrix2D_d53d10: from GFxMovieRoot_d53d10.h, labelled there
 #pragma once
 

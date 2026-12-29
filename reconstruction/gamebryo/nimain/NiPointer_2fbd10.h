@@ -7,7 +7,8 @@
 // NiPointer_2fbd10::ptr, NiPointer_2fbd10::Attach, NiPointer_2fbd10::get, a_rhs, a_object: GUESS(low)
 #pragma once
 
-// A counted pointer that can be copied. The merged NiPointer of BSPointerHandleLookup.h has no copy constructor that
+// A counted pointer that takes its reference before it stores the pointer, as the sibling source does. The NiPointer of
+// gamebryo/nimain/NiPointer.h stores the pointer first; the one of BSPointerHandleLookup.h has no copy constructor that
 // takes a reference of its own.
 template <class T>
 class NiPointer_2fbd10

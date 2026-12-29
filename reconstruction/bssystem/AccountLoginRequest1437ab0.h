@@ -26,6 +26,8 @@ struct ExternalAccount1437ab0
 };
 static_assert(offsetof(ExternalAccount1437ab0, text) == 0x10, "ExternalAccount1437ab0::text offset");
 
+// Login13c8ea0_13c8ea0.h declares this constructor as that of Request1437ab0, for its call; the second argument, the text of
+// the session id, is a plain 64-bit number there.
 // guess: logs in with the account of another service.
 class AccountLoginRequest1437ab0 : public AccountsPostRequest145a330
 {

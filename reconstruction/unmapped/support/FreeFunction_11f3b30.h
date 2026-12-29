@@ -7,5 +7,7 @@
 
 #include "FreeFunction_11f3a00.h"
 
+// BSPathManager_1207e10.h declares this address as BSPathManager::Resume, a sibling name, without a result. The object is
+// typed here like in FreeFunction_11f3a00.h, and the result is there because the function returns a value on every path.
 // Takes one user off the object. The last one stops it and waits until it is idle. Tells whether that was the last one.
 bool ReleaseAndWait11f3b30(UpdateTarget11f3a00* const& a_target);  // compared: 0x11f3b30
