@@ -23,7 +23,8 @@ void Function5b43b0(ScriptValue_5b32e0* a_root)
     if (subscribed.IsBool() && !subscribed.boolean10 && (!syncing.IsBool() || !syncing.boolean10)) {
         FixedString_5b32e0 name;
         QueryName_5b32e0(a_root, g_key_5b32e0, &name);
-        // NOTE: original gets these two members and does not use their values.
+        // NOTE: original quirk, both members are asked for and the answers are not used; guess: a check of them was left out of
+        // the release build.
         ScriptValue_5b32e0 installed;
         ScriptValue_5b32e0 queued;
         a_root->GetMember(g_member1_5b32e0, &installed);
@@ -44,6 +45,7 @@ void Function5b43b0(ScriptValue_5b32e0* a_root)
         a_root->SetMember(g_member1_5b32e0, ScriptValue_5b32e0(false));
         a_root->SetMember(g_member3_5b32e0, empty);
         g_target32111b0.Invoke(g_changed_5b43b0, a_root, 1);
+        // NOTE: original leaves unk01 set.
         g_state321131d.busy00 = false;
     } else {
         // NOTE: original leaves both flags of g_state321131d set on this path.

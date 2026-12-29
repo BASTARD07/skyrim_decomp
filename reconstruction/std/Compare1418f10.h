@@ -16,14 +16,17 @@
 struct Text1270740;
 struct Text1270a00;
 
+// noinline: own body at 0x130c6e0; the image calls it out of line
 // noexcept: as the included header declares the constructor
 extern template InlineText130c6e0<0x27, Text1270740>::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x130c6e0
+// noinline: own body at 0x137c470; the image calls it out of line
 // noexcept: as the included header declares the constructor
 extern template InlineText130c6e0<0x3F, Text1270a00>::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x137c470
 
 // Two texts and a word.
 struct Entry1418f10
 {
+    // Moves the two texts and copies the word.
     Entry1418f10(Entry1418f10&&) = default;
     // Takes over another entry.
     // noexcept: it only takes over what the other entry owns; the game's own copy, at 0x141af80, has terminate states in its exception data
