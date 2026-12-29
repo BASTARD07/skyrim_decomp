@@ -43,7 +43,7 @@ extern std::uint32_t g_type32049b4;  // data at 0x32049b4
 
 namespace CombatMathUtilities
 {
-// The merged shapes in skyrim/ai/SweptShape_56b580.h have the same members but no default constructors.
+// The merged shapes in skyrim/ai/SweptShape_56b580.h have no default constructors, and their base class splits its first four bytes into three members.
 class Shape
 {
 public:
