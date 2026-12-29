@@ -10,23 +10,12 @@
 #include <cstdint>
 #include <cstddef>
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "NiPlane.h"
 
 struct NiBound
 {
     NiPoint3 center;  // 00
     float radius;     // 0C
-};
-
-struct NiPlane
-{
-    NiPoint3 normal;  // 00
-    float constant;   // 0C
 };
 
 struct BSShaderAccumulator;
