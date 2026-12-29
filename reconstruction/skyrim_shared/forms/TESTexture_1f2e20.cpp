@@ -21,7 +21,7 @@ constexpr std::size_t kMaxPath = 260;
 // a_maxLength limits the number of characters when it is not zero. Returns whether any character was copied.
 // NOTE: the steps are those of BSStringT::Set, which the image also has as a function of its own at 0x10d710; this function does not call it.
 // BUG: original does not handle a failed allocation: the old block is not given back and count wraps around.
-static bool SetText(BSString& a_string, const char* a_text, unsigned int a_maxLength = 0)
+static inline bool SetText(BSString& a_string, const char* a_text, unsigned int a_maxLength = 0)
 {
     const unsigned int length = a_text ? static_cast<unsigned int>(strlen(a_text)) : 0;
     const unsigned int limit = a_maxLength ? a_maxLength : length;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; community headers; CrashLogger PDB names; names of the 2013 symbol map in included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 and New Vegas sibling decompilations; further siblings through the included headers; community headers; CrashLogger PDB names; names of the 2013 symbol map in included headers).
 // Code origin: drafted from the pinned image listing before the cited sibling body was read; the names marked below were taken from it afterwards.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_4_f4.cpp:329

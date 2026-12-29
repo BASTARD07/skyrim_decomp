@@ -7,6 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f5.cpp:36
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f2.cpp:100
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:1887
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_7_o2.cpp:349 (AttachInterpolators, through the merged unit)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:231 (AttachInterpolators, through the merged unit)
 #include "NiControllerSequence_f57fc0.h"
 
 // Not compared: the image also has this one as a function of its own at 0xf59b40, compared in NiControllerSequence_f59b40.cpp; here it is inlined.

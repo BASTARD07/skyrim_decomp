@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; the pinned image listing; run-time type information).
+// Source exposure: mixed (sibling sources; community headers; CrashLogger PDB names; symbol map names through the included headers; the pinned image listing; run-time type information).
 // Code origin: adapted from the cited sibling body; order, tests and layout corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_6_o2.cpp:461
@@ -6,7 +6,7 @@
 // BSMasterParticleSystem, emitterObjs, particles, index, unk15C, unk160, maxEmitterObj, maxParticlesPerFrame, destroyWhenNotInUse: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
 // BSMasterParticleSystem::AddEmitterObj, CullChildMarkersFunctor, CullChildMarkersFunctor::cull: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CullChildMarkers, ModelEntry, SceneHold, EntryQueues, EntryManager, Global219dee8 and the members of these classes: GUESS(low); the entry and its queues have the shape of those in the merged unmapped/support/FreeFunction_20c650.h
-// kStateMask, kLoaded, kQueued, kLastUse, queued, state, root, system, a_entry, a_queue, a_desired, a_expected, a_object, a_functor, a_root, a_index, a_emitter, manager, current, expected, dropped, tail, moved: GUESS(low)
+// kStateMask, kLoaded, kQueued, kLastUse, queued, state, root, system, a_entry, a_queue, a_desired, a_expected, a_object, a_functor, a_root, a_index, a_emitter, manager, current, expected, dropped, tail, moved, functor: GUESS(low)
 // BSParticleSystemManager, QueuedMPS, RHandleType, ModelHandle, BSNonReentrantSpinLock, g_addQueueLock332e318: from BSParticleSystemManager_ff0110.h and the headers it includes, labelled there
 #pragma once
 

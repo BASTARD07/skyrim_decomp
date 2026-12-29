@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; run-time type information and symbol names through the included headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; run-time type information and symbol names through the included headers; names of the 2013 symbol map in included headers).
 // Code origin: original reconstruction from the pinned image listing; the array and lock steps come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

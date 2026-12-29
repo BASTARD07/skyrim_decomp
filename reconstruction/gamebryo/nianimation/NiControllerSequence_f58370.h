@@ -9,7 +9,7 @@
 // NiBlendInterpolator::AddInterpInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // priority: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // partnerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kNoPriority, kNoTime, a_state, a_dest, a_duration, a_priority, a_sourceWeight, a_destWeight, a_interpolator, a_weight, a_easeSpinner, unk*: GUESS(low)
+// kNoPriority, kNoTime, a_state, a_dest, a_duration, a_priority, a_sourceWeight, a_destWeight, a_interpolator, a_textKey, a_weight, a_easeSpinner, unk*: GUESS(low)
 // StartBlend, GetKeyTimeAt, pcDestTextKey, pkDestSequence, fDuration, fDestFrame, iPriority, fSourceWeight, fDestWeight, pkTimeSyncSeq: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AttachInterpolators, cDefaultPriority: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiControllerSequence_f59b40.h
 // frequency, destFrame: CRASHLOGGER_PDB(59818@2026.10.24)

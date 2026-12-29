@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f5.cpp:36
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f2.cpp:100
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp:1887
-// kMinDuration, a_sequence, item, priority, i: GUESS(low)
+// kMinDuration, item, priority, i: GUESS(low)
 // keyTime, destFrame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiControllerSequence and its members: from NiControllerSequence_f58370.h; BSFixedString129b610: from bscore/BSFixedString129b610.h; labelled there
 #pragma once

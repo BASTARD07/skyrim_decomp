@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; run-time type information and symbol names through the included headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources; the pinned image listing; run-time type information and symbol names through the included headers; names of the 2013 symbol map in included headers).
 // Code origin: original reconstruction from the pinned image listing; the array and lock steps come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// g_maxDecalsPerFrame2079210, kDecalMemoryContext, SimpleDecalState and its values, kQueryPending, left, decal, position: GUESS(low)
+// g_maxDecalsPerFrame2079210, kDecalMemoryContext, SimpleDecalState and its values, kQueryPending, context, guard, left, decal, position: GUESS(low)
 // BGSDecalManager, BSTempEffectSimpleDecal: from skyrim_shared/tempeffects/BSTempEffectGeometryDecal_4ab410.h; the lock and its guard: from BGSDecalManager_1ffdf0.h; AutoMemContext: from bscore/AutoMemContext.h; labelled there
 #pragma once
 
