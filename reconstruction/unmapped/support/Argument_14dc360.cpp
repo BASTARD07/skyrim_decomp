@@ -20,6 +20,7 @@
 BSScript::ByteCode::Argument::Argument(const Argument& a_rhs)
 {
     type = a_rhs.type;
+    // NOTE: original has no case for a stored operand; its value stays empty, because the whole value is cleared first.
     std::memset(&value, 0, sizeof(value));
     switch (type) {
     case Identifier:

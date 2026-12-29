@@ -9,7 +9,9 @@
 // Adapted bodies: TESPackage::CopyAllFlags, from src/f4staging/f4blk_140710000_7_o2.cpp (0x1407179d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TESPackage_496fb0.h"
 
-// Copies the behavior flags, most option flags, the combat style and the speed from another package.
+// Copies the behavior flags, most option flags, the combat style and the speed from another package. The option flags 27 and
+// 28 forbid something when they are set, so they are copied as permissions; the sibling body has helpers of its own for the
+// inverted flags and uses them for the same two.
 void TESPackage::CopyAllFlags(const TESPackage* a_other)
 {
     SetBehaviorFlag(0, a_other->HasBehaviorFlag(0));

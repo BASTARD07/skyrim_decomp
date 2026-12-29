@@ -180,7 +180,8 @@ public:
     // Whether the option flag at a bit is set.
     bool HasPackFlag(std::uint32_t a_bit) const { return ((packData.packFlags >> a_bit) & 1) != 0; }
 
-    // Whether the package allows what the option flag at a bit forbids. guess: flags 27 and 28 each forbid something.
+    // Whether the package allows what the option flag at a bit forbids. Flag 27 forbids the alert for a fight: kNoCombatAlert
+    // in generated/crashlogger_pdb/types/GeneralFlag.h. guess: flag 28 forbids something as well.
     bool Allows(std::uint32_t a_bit) const { return !HasPackFlag(a_bit); }
 
     // Sets or clears the option flag at a bit.
@@ -193,7 +194,7 @@ public:
         }
     }
 
-    // Allows or forbids what the option flag at a bit forbids when it is set.
+    // Allows or forbids that; the flag is set when it is forbidden.
     void SetAllows(std::uint32_t a_bit, bool a_allows)
     {
         if (!a_allows) {
