@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the merged headers bscore/BSFixedString.h, bscore/BSTArray_ce0a20.h and skyrim_shared/saveload/BGSSaveLoadGame_619670.h).
 // Code origin: original reconstruction from the pinned image listing; the lists, pooled texts and file collections come from the headers of the unit.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none

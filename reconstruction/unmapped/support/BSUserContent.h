@@ -7,7 +7,7 @@
 // BSTArray: from bscore/BSTArray.h, labelled there
 // BSPlatform::BSUserContent::Function125e550: GUESS(low)
 // BSPlatform::ContentObject228: GUESS(low)
-// BSPlatform::NumberedText, BSPlatform::TextPair, number, text, first, second, unk00, unk04, unk0C, a_text, a_other, a_length: GUESS(low)
+// BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::BSUserContentCollection::Entry, unk28, unk30, number, text, first, second, unk00, unk04, unk0C, a_text, a_other, a_length: GUESS(low)
 // BSUserContent members: GUESS(low) STANDIN; types and offsets come from its copy constructor and destructor, the meanings are unknown
 // BSUserContentCollection::Entry and the other members: GUESS(low) STANDIN; types and offsets come from its copy constructor and destructor, the meanings are unknown
 #pragma once

@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the merged headers bscore/BSFixedString.h, bscore/BSTArray_ce0a20.h and skyrim_shared/saveload/BGSSaveLoadGame_619670.h).
 // Code origin: original reconstruction from the pinned image listing; the lists, pooled texts and file collections come from the headers included below.
 // SPDX-License-Identifier: CC0-1.0
-// Objecta69f30: GUESS(low); the name the merged unit skyrim_shared/saveload/Objecta69f30_a67fa0.h uses for the class of the shared object at 0x21a36f8
-// Objecta69f30::Functiona69c40, NameLista69c40, NameLista69c40::Clear, NameLista69c40::Add, SameText, GetFile, GetSmallFile, CollectNames, g_text1908280, a_text, a_array, a_left, a_right, a_files, a_index, a_handler, a_names, a_saved, a_name: GUESS(low)
+// Objecta69f30: GUESS(low); as in skyrim_shared/saveload/Objecta69f30_a67fa0.h
+// Objecta69f30::Functiona69c40, NameLista69c40, NameLista69c40::Clear, NameLista69c40::Add, SameText, GetFile, GetSmallFile, CollectNames, g_text1908280, a_text, a_array, a_left, a_right, a_files, a_index, a_handler, a_names, a_saved, a_name, loaded, file, count, items, size, index, names, handler: GUESS(low)
 // g_dataHandler219ded8: GUESS(low); as in skyrim_shared/forms/TESDataHandler_1b6290.h
 // Function159a260: GUESS(low); as in unmapped/support/FreeFunction_159a0a0.h
-// StrCompare15a990c: GUESS(low); CrashLogger gives the callee as the import thunk of strcmp
+// StrCompare15a990c: GUESS(low); as in unmapped/support/Owner593320_593320.h
 // FreeBlock: GUESS(low); bscore/BSTArray.h declares the same callee as the member BSTArrayHeapAllocator::Free
 // TESDataHandler, TESFile, compiledFileCollection, fileName: from skyrim_shared/saveload/BGSSaveLoadGame_619670.h, labelled there
 // SavedFileArray, TESFileCollection, Get, files, smallFiles: from skyrim_shared/saveload/BGSSaveLoadGame_618000.h, labelled there
@@ -97,6 +97,6 @@ inline void CollectNames(const TESDataHandler& a_handler, NameLista69c40& a_name
 class Objecta69f30
 {
 public:
-    // True when the names of the loaded files fit a_saved, a list of file names in load order.
+    // True when the names of the loaded files fit a_saved, a list of file names in load order. Nothing loaded fits every list.
     bool Functiona69c40(const BSTArray<BSFixedString, BSTArrayHeapAllocator>& a_saved);  // compared: 0xa69c40
 };
