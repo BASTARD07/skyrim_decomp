@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // NamedCall12de700, Submit, SubmitQuiet, IdOf, Argument13627d0, Argument13629a0, Argument13635b0, Argument1364560, Argument1352c20, Argument1357780, Argument135b3f0, Argument1362350, Argument1362ed0, Argument1366b00, Argument1365fc0, Argument136bbb0, Argument136dc50, Argument136d690, Argument13633d0, Argument1364350, Argument13540a0, Argument1356220, Argument1366650, Operation12d7540, Operation12d7580, Operation12d75c0, Operation12d70c0, Operation12d7200, Operation12d72c0, Operation12d74c0, Operation12d7500, Operation12d7700, Operation12d7740, Operation12d78c0, Operation12d7a00, Operation12d79c0, Operation12d7100, Operation12d7180, Operation12d76c0, Operation12d6fc0, Operation12d7000, Operation12d7240, Operation12d7600, Operation12d7640, Operation12d7900, Operation12d7940: GUESS(low) STANDIN; original names are unknown
 // Argument, Destroy, Operation, Response, id, kMissingText, a_argument, a_collectionId, a_contentId, a_factory, a_operation, a_response, a_session, a_sessionId, createResponse, response, result, session: GUESS(low)
-// gText_1ae3b68, gText_1ae3c10, gText_1ae3c38: GUESS(low); texts of the image, named by address and not defined in this repository
+// gText_1ae3b68, gText_1ae3c10, gText_1ae3c38: GUESS(low); texts of the image, named by address and not defined in this repository; the first is Text_1ae3b68 in FreeFunction_12de4c0.h, which cannot be included beside WebRequest_1353b50.h because both define a class Session
 // 0x23040: OBSERVED; the size of a request, as the calls allocate it
 // WebRequest: from bssystem/WebRequest_1353b50.h, labelled there
 // Function1305bc0: from unmapped/support/FreeFunction_1305bc0.h, labelled there
