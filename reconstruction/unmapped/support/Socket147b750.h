@@ -4,7 +4,7 @@
 // Adapted bodies: SocketJob147b750::Start, Receive and Send, IsReady, SocketHandle147b750::IsClosed, Receive and Send, from SocketJob147b8a0 and SocketHandle147b8a0 (unmapped/support/Socket147b8a0.h); the constructors of SocketReceive147b750 and SocketSend147b750, from SocketConnect1479180 (unmapped/support/SocketConnect1479180.h).
 // Socket147b750, SocketHandle147b750, SocketJob147b750: GUESS(low) STANDIN; the classes that Socket147b8a0.h has as Socket147b8a0, SocketHandle147b8a0 and SocketJob147b8a0, declared again because that job takes children of the type PrimaryBase130a390, which has no constructor that sets its members
 // JobAdder147b750, Slot00: GUESS(low) STANDIN; SecondaryBase130a390 of Object130a390.h, declared again because it takes PrimaryBase130a390
-// SocketReceive147b750: GUESS(low) STANDIN; the class that Object1479ab0.h has as Object1479ab0, declared again because that one has no constructor and a base without one. It receives: the update at 0x147a910 calls recv
+// SocketReceive147b750: GUESS(low) STANDIN; the class that Object1479ab0.h has as Object1479ab0, declared again because that one has no constructor and a base without one. It receives: the update at 0x147a910 calls recv. SocketSend147b8a0 of the merged Socket147b8a0.h is the same job, which that header takes for one that sends
 // SocketSend147b750: GUESS(low) STANDIN; the class that CallbackJob_1479c90.h has as CallbackJob_1479c90, declared again because that one keeps most members in filler. It sends: the update at 0x147ad10 calls send
 // Receive147b750, Receive147b9b0, Send147c000: GUESS(low); what they do is known from the job that they start
 // Receive, Send, Start, IsReady, IsClosed, Delete, Slot03, Slot04, Slot05, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low)

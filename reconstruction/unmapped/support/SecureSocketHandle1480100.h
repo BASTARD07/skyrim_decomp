@@ -78,7 +78,7 @@ static_assert(offsetof(DataCallback1480100, params.result) == 0x90, "DataCallbac
 constexpr std::uint64_t kSocketClosedError = 0x2000000000013;
 
 // A job that receives bytes through a secure connection. guess: that it receives; its callback and a_progress are of the kinds that the
-// job at 0x1478bb0 takes, which does.
+// job at 0x1478bb0 takes, which does; the note on SocketReceive147b750 in Socket147b750.h says why, against the name that Socket147b8a0.h has.
 class SecureReceive1480100 : public Object1482aa0
 {
 public:

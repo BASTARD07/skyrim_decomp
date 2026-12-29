@@ -119,6 +119,8 @@ namespace CraftingSubMenus
         static_assert(offsetof(SmithingItemEntry, unk28) == 0x28, "SmithingItemEntry::unk28 offset");
         static_assert(sizeof(SmithingItemEntry) == 0x30, "SmithingItemEntry size");
 
+        void Unk_02() override;  // 02, 0x923970
+
         void Function920c30();  // compared: 0x920c30
 
         // The items of the list.

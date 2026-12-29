@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkTrackerStringMapLayoutHandler_ac6770: EXE_RTTI STANDIN; the class in the image is hkTrackerStringMapLayoutHandler, which the merged hkTrackerTypeLayout.h declares without this function
 // AppendBlocks: GUESS(low); as in the merged hkTrackerTypeLayout.h
-// StorageStringMap_ac6770, IteratorTag, Iterator, unk00, unk08, unk10, GetIterator, IsValid, GetNext, HasElement, a_iterator, a_result, isPresent: GUESS(low) STANDIN; declared as in the merged TextMap_ac4750.h, which cannot be included because its headers declare hkReferencedObject in another way
+// StorageStringMap_ac6770, IteratorTag, Iterator, unk00, unk08, unk10, GetIterator, IsValid, GetNext, HasElement, a_iterator, a_result, isPresent: GUESS(low) STANDIN; the functions as in the merged TextMap_ac4750.h, which cannot be included because its headers declare hkReferencedObject in another way; the members and the const key as in NameMap_abe3e0 of the merged hkTrackerTypeTreeCache_abe3e0.h, which has no first and next
 // GetKey: GUESS(low); CrashLogger names the function hkCachedHashMap::getKey
 // g_storageStringMapName: GUESS(low); as in the merged hkTrackerStringMapLayoutHandler_ac68f0.h
 // StringLength: GUESS(low); as in the merged NamedString_aa9540.h
@@ -59,8 +59,8 @@ __forceinline void ConstructElements(T* a_elements, std::int32_t a_count)
     }
 }
 
-// Adds an element, which the caller fills in, and returns it. The merged hkTrackerArray::ExpandOne leaves out the construction step,
-// and with it 0xac6770 does not match.
+// Adds an element, which the caller fills in, and returns it. Havok arrays construct what they add, as the merged
+// Sweep3Axisc10610.h has it; the merged hkTrackerArray::ExpandOne leaves that step out, and with it 0xac6770 does not match.
 template <class T>
 inline T& ExpandOne_ac6770(hkTrackerArray<T>& a_array)
 {

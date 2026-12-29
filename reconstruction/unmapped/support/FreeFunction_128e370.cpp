@@ -10,7 +10,9 @@
 #include "FreeFunction_128e370.h"
 
 // Returns the label for a known kind or the fallback label. Repeated from FreeFunction_128d700.cpp, which compares it.
-// noinline: own body at 0x128d700, which 0x128c3f0 calls; its exception data has no entry for that call, so the compiler had the body in view
+// 0x128c3f0 also contains Function128e370 with the text it has to free; its exception data begins only after the call of this function, so the
+// compiler could see that this body does not throw.
+// noinline: own body at 0x128d700, which 0x128c3f0 calls
 inline __declspec(noinline) const char* Function128d700(int kind)
 {
     switch (kind) {

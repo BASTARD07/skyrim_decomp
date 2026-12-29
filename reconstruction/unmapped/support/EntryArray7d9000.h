@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the sources the included headers name).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EntryArray7d9000, Entry7d9000, DestroyRange, a_first, a_count: GUESS(low) STANDIN
+// EntryArray7d9000, Entry7d9000, DestroyRange, a_first, a_count: GUESS(low) STANDIN; declared again because EntryArray_7d82b0 of the merged FreeFunction_7d82b0.h keeps all but the first member of an entry in filler, and ArrayBlock7d8420 of FreeFunction_7d8420.h has no entry type
 // Entry7d9000::reference, unk04, unk08, object, request, unk20, unk21, entries, capacity, unk0C, count, data, entry, i: GUESS(low)
 // g_shadowSceneNode20d68b0, UpdateAlwaysRenderObject, a_object, a_notify, a_add: GUESS(low); as in the merged units
 // ShadowSceneNode: EXE_RTTI STANDIN; declared again because the merged headers that declare the function bring their own copies of the smart pointers

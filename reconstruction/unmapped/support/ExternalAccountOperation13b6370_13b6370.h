@@ -86,7 +86,9 @@ void DestroyAccountInfoHandler_13b6db0(AccountInfoHandler* a_handler);  // calle
 
 class ExternalAccountOperation13b6370;
 
-// Takes the reply for the operation. The merged FreeFunction_13b5ec0.h has the call as a free function, for views of the operation and the reply.
+// Takes the reply for the operation. Declared again: the merged FreeFunction_13b5ec0.h has the call
+// as a free function, and bnet::Handler13b6b30 of the merged CallableBase_13b6b30.h, which is this struct, has an untyped owner and another
+// type for the reply.
 struct ExternalAccountHandler13b5ec0
 {
     void operator()(AccountInfoCallback::Base::Params a_reply) const;  // callee of the handler's wrapper, at 0x13b5ec0

@@ -6,7 +6,7 @@
 // DocumentsHandler, DocumentsRequest1424430, DocumentsOperation13a4ac0, HandleReply_13a59a0, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, DestroyDocumentsHandler_13a5c10: GUESS(low) STANDIN
 // queues, callback, progress, unk164, isStopped, pending, a_first, a_second, a_payload, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler: GUESS(low)
 // Slot03, Slot06, AsyncSlot00, AsyncSlot01, Unk_03, Unk_04, Composite_14810d0, Node_14810d0, GetId, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, ServiceRequest, Response13b0ab0, bnet::impl::StdAllocator, bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr: from the included headers, labelled there
-// bnet::impl::FixedVector, T, N, CanGrow, Unknown2, Allocator: CRASHLOGGER_PDB(59818@2026.10.24); only named here, as labelled in unmapped/support/FixedVector_1404890.h
+// bnet::impl::FixedVector: EXE_RTTI; declared and labelled in the included header LegalDocuments.h
 // Payload1319d50: GUESS(low); only named here, as in unmapped/support/FreeFunction_1319d50.h
 #pragma once
 
@@ -66,7 +66,7 @@ public:
     void  AsyncSlot00() override;           // 0x13a5060, for the base at 0x120
     float AsyncSlot01() override;           // 0x13a52b0, for the base at 0x120
 
-    void HandleReply_13a59a0(const DocumentsCallback::Base::Params& a_reply);  // callee of the handler, at 0x13a59a0
+    void HandleReply_13a59a0(DocumentsCallback::Base::Params&& a_reply);  // callee of the handler, at 0x13a59a0
 
     CallbackQueues                     queues;     // 148
     bnet::UniquePtr<DocumentsCallback> callback;   // 150

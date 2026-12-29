@@ -21,6 +21,6 @@ DocumentsOperation13a4ac0::DocumentsOperation13a4ac0(std::uint32_t a_first, std:
     Slot00(MakeRequestJob_13e55a0(
         MakeUnique<DocumentsRequest1424430>(&DeleteDocumentsRequest_13a41f0, a_first, a_second, a_payload,
             MakeUnique<DocumentsCallback>(&DeleteDocumentsCallback_12a8ea0,
-                [this](DocumentsCallback::Base::Params a_reply) { HandleReply_13a59a0(a_reply); }, &DestroyDocumentsHandler_13a5c10)),
+                [this](DocumentsCallback::Base::Params a_reply) { HandleReply_13a59a0(std::move(a_reply)); }, &DestroyDocumentsHandler_13a5c10)),
         CallbackQueues(nullptr)));
 }
