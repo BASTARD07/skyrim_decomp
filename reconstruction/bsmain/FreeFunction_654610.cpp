@@ -142,6 +142,7 @@ void Function654610()
     Singleton31a5690::KillSDM();
     Singleton32048d0::KillSDM();
     Singleton3204b30::KillSDM();
+    // NOTE: original asks for the one collection twice, for itself and for the path it keeps.
     SaveCollection(CreateINIPrefSettingCollection(), CreateINIPrefSettingCollection()->GetSubKey());
     Function15623d0();
     Function1561200();

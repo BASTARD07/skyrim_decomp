@@ -6,8 +6,8 @@
 // Function5b1cd0, Function6081b0, Function116f100, a_userContent, a_owner, a_key, a_movie, a_value, a_text, a_string1, a_string2, length1, length2, i, j: GUESS(low)
 // g_string18eee78, g_string18eee88, g_string18eeea8, g_string18f4790, g_string18f4798, g_string18f47a8, g_string18f47b8, g_string18f47c8, g_string18f47d8, g_string18f47e0, g_string18f47ec, g_string18f47f0, g_string18f4800: GUESS(low)
 // InstalledContent: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_installedContentSingleton: GUESS(low); as in the merged unmapped/support/InstalledContent_607ce0.h
-// tolower, a_ch: OBSERVED; a function of the C runtime
+// g_installedContentSingleton: GUESS(low); as in the merged unmapped/support/InstalledContent_607ce0.h; the merged unmapped/support/InstalledContent_60ae60.h declares the same address as g_installedContentDtorSingleton
+// tolower, a_ch: OBSERVED; a function of the C runtime that the image imports, declared as in the merged skyrim/interface/BookMenu_907b60.h
 // BSPlatform, BSUserContent, TextPairKey, GetFileSize, GetKey, downloads, favorites, number, rating, ratingCount, second: from bscore/BSUserContent_584ba0.h, labelled there
 // BSBethesdaPlatform, Function1256c10, instance: from skyrim/controls/BSBethesdaPlatform_1251ea0.h, labelled there
 // _ptr, g_contentMenu3211220, g_modManagerMovie32111a8, g_string18eecd4, g_string18eee40: from skyrim/interface/FreeFunction_5b17e0.h, labelled there
@@ -21,6 +21,7 @@
 #include "../controls/BSBethesdaPlatform_1251ea0.h"
 #include "FreeFunction_5b17e0.h"
 
+// Imported from the C runtime.
 extern "C" __declspec(dllimport) int __cdecl tolower(int a_ch);
 
 extern const char g_string18eee78[];  // external: 0x18eee78

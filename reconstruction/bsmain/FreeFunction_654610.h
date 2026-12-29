@@ -9,7 +9,7 @@
 // unk00, unk08, unk09, unk0C, unk10, unk14, unk18, unk20, unk000, unk050, unk100, unk110, unk408, unk0000, unk0008, unk0168, unk02C8, unk0428, unk0588, unk0AA8, unk0BC8, unk10E8, unk11E8, unk1708, unk1820, unk1D40, unk1E48, unk2368, unk2468, unk2988, unk2A88, unk2FA8, unk30B0, unk35D0, unk36D8, unk3BF8, unk3D18, unk4238, unk4340, unk4860, unk4960, unk4E80, unk53A0, unk58C0, unk59C8, unk5EE8, unk5FE8, Slot00, Slot01, Slot02: GUESS(low)
 // a_sink, a_event, a_collection, a_fileName, a_unk, a_text, instance, g_object3230530, g_object219e5e8, g_object32303b8, g_object31e0d80, g_object33016a0, g_object3230a40, g_object3230a30, g_object31a42f8, g_object31e7768, g_object3203538, g_object3203540, g_object31eca70, g_renderer3331f40, g_flag20b64a0, g_text20b5b60: GUESS(low)
 // SaveCollection: GUESS(low); as in the merged bsscript/ConsoleFunctions_372510.cpp
-// CoUninitialize: OBSERVED; a function of the Windows COM library
+// CoUninitialize: OBSERVED; a function of the Windows COM library that the image imports, declared as in the merged bsaudio/BSXAudio2Audio_cd7470.h
 // AutoMemContext, BSString, BSTSmallArray, BSTArrayHeapAllocator, BSTArrayBase, _data, Free, _size, BSTArray, Clear: from bscore/AutoMemContext.h, bscore/BSString_10d710.h and bscore/BSTArray_ce0980.h, labelled there
 // BSTSingletonSDM, GetSingleton, KillSDM, SettingCollection, subKey, OpenHandle, WriteAllSettings, CloseHandle, INIPrefSettingCollection, GetSubKey, InstalledContent: from skyrim_shared/forms/BGSFootIkRaycastInterfaceDB_54a820.h, bsmain/INIPrefSettingCollection_cede70.h and unmapped/support/InstalledContent_60ae60.h, labelled there
 // NiPointer, NiNode, g_menuSceneGraph, g_menu3DSceneGraph, g_particleSystemManager, g_treeLODNode, g_waterLODNode, NiRefObject, SetParent: from bsmain/Main_655a10.h, gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiNode_ee1330.h, labelled there
@@ -318,7 +318,7 @@ class Message3242330;
 class Message3242328;
 class Message3242360;
 
-// Two arrays that hold one kind of message. While it lives, the one store of a kind can be reached through instance.
+// Two arrays that hold one kind of message.
 template <class Message, class Arrays>
 class MessageStore : public Arrays
 {
@@ -326,7 +326,7 @@ public:
     // Nobody finds the store from here on; then the arrays go.
     ~MessageStore() { instance = nullptr; }
 
-    static MessageStore* instance;
+    static MessageStore* instance;  // guess: the one store of its kind; declared only
 };
 
 // The object at 0x3230a20: the stores of twenty kinds of messages.
@@ -719,7 +719,7 @@ struct ObjectLists31eca70
     BSTArray<NiPointer<NiRefObject>> unk20;  // 20
 };
 
-// Gives the collection the path it keeps already, then writes its settings to that file.
+// Gives the collection the path of its file, an empty one when there is none, then writes the settings there.
 template <class T>
 inline void SaveCollection(SettingCollection<T>* a_collection, const char* a_fileName)
 {

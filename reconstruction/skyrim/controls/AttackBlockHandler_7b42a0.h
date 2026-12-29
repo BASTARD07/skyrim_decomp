@@ -192,8 +192,7 @@ struct AttackBlockHandler : public HeldStateHandler
     std::uint64_t      unk68;                 // 68
     std::uint64_t      mountedGestureTick;    // 70
     std::uint64_t      shieldGestureTick;     // 78
-    float              unk80;                 // 80; the acceleration of a gesture event is kept here
-    std::uint32_t      unk84;                 // 84
+    float              unk80;                 // 80; guess: the acceleration of a gesture event
     BSFixedString      string88;              // 88
     std::uint64_t      unk90;                 // 90
     std::uint32_t      unk98;                 // 98

@@ -39,6 +39,7 @@ public:
     virtual void WriteAllSettings();                // 08
     virtual void ReadAllSettings();                 // 09
 
+    // The path of the file that the settings are kept in.
     const char* GetSubKey() const { return subKey; }
 
     // 008
