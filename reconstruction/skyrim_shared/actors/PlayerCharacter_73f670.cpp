@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; merged units; through the included headers bsscript/Actor_6c5220.h, bscore/BSSimpleList.h, bscore/BSTSmallArray_670c60.h, bscore/MemoryManager.h and unmapped/support/ListNode17f760.h, labelled there; Fallout 3, FNV and Fallout 4 sibling sources, through the resemblance check only).
 // Code origin: original reconstruction from the pinned image listing; the helper that empties droppedRefList and the two setters, in the header, repeat merged units, named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// noReference: GUESS(low)
 // 0x73f670 PlayerCharacter::PlayerCharacter
 // CI hash: 0x73f670 ??0PlayerCharacter@@QEAA@XZ
 // Adapted bodies: RemoveAllNodes and the two setters the constructor calls stand in the header, each named there with its merged unit.
