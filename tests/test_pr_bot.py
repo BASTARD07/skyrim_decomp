@@ -425,6 +425,24 @@ class DropLandedTests(unittest.TestCase):
             bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
             self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
 
+    def test_a_fetch_refused_for_a_bad_tracking_ref_deletes_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            for name in ('gone', 'also-gone'):  # the branches are not upstream and their commit is not here
+                ref = down / '.git/refs/remotes/origin' / name
+                ref.write_text('1' * 40 + '\n')
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'rev-parse', 'origin/main'), git(up, 'rev-parse', 'main'))
+            self.assertNotIn('gone', git(down, 'for-each-ref', '--format=%(refname)'))
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -1352,6 +1370,15 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertIn(f'`?F{rvas[0]}@@', body)
         self.assertRegex(body, r'unbound names of \d+ more functions are left out')
         self.assertNotIn('comment cut', body)
+
+    def test_a_function_unbound_on_both_hosts_is_charged_twice(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: `?F{r}@@YAXXZ`'] for r in rvas}
+        left = {}
+        for label, why in (('one', {'host2': 'unbound'}), ('both', {'host1': 'unbound', 'host2': 'unbound'})):
+            left[label] = pr_bot.budget_unbound(dict(host_why={r: why for r in rvas}, host_unbound=names,
+                                                     verdicts={r: 'fail:host2' for r in rvas}))[1]
+        self.assertGreater(left['both'], left['one'])
 
     def test_the_packs_placeholder_symbol_is_not_published(self):
         report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},
