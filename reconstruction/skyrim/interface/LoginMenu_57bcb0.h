@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the executable's run-time type information; community declarations, CrashLogger PDB names and sibling declarations through the included header).
+// Source exposure: mixed (the pinned image listing and the executable's run-time type information; community declarations, CrashLogger PDB names and sibling declarations through the included header, sibling bodies named there).
 // Code origin: written from the pinned image listing; the bodies of the included header are listed there under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LoginMenu, LoginMenu::errorCallback: EXE_RTTI STANDIN; declared again because the merged skyrim/interface/LoginMenu_57d2a0.h brings another BSString than the message box has
