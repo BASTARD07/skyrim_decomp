@@ -7,7 +7,7 @@
 #include "FreeFunction_1296e60.h"
 
 // Makes a task for a piece of user content and shares it with the caller.
-std::shared_ptr<Task_1296e60> MakeTask_1296e60(BSPlatform::TextPairKey a_key, void* a_owner)
+std::shared_ptr<Task_1296e60> MakeTask_1296e60(BSPlatform::TextPairKey a_key, const void* a_content)
 {
-    return std::shared_ptr<Task_1296e60>(new Task_1296e60(a_key, a_owner), TaskDeleter_1296e60());
+    return std::shared_ptr<Task_1296e60>(new Task_1296e60(a_key, a_content), TaskDeleter_1296e60());
 }

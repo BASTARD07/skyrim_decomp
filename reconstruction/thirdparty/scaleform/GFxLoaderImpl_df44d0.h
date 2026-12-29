@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxLoaderImpl, GFxLoaderImpl::CreateMovieImpl, GFxMovieDef: from GFxLoader_df2c10.h, labelled there
-// GFxLoadStates, taskManager, lib, loadOnThread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view, because the full class of GFxLoadProcess_df6fd0.h comes with another GString and another GRefCountImpl
+// GFxLoadStates, lib, loadOnThread: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view, because the full class of GFxLoadProcess_df6fd0.h comes with another GString and another GRefCountImpl
 // GFxFileLocation, kind, fileName, parentPath, CreateMovieFromLocation, a_impl, a_unk1, a_unk2, a_states, a_location, a_flags, a_unk3, a_arena, kLoadOnThread: GUESS(low) STANDIN; the layout of PathLocationdf2c40 in GFxLoader_df2c40.h, which has no constructor and a string subclass of its own
 // GString, GRefCountImpl: from GString_cff530.h and the header that it includes, labelled there
 #pragma once

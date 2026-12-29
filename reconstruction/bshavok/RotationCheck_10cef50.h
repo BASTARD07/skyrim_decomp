@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers through the included header; the public Fallout: New Vegas, Fallout 3 and Fallout 4 sibling decompilations, compared after drafting; the pinned image listing).
+// Source exposure: mixed (the public Fallout: New Vegas, Fallout 3 and Fallout 4 sibling decompilations, compared after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RotationCheck_10cef50, IsWithinLimit, GetAngle, a_first, a_second, a_firstPose, a_secondPose, unk00, maxAngle, unk20, mode, kCheckAngle: GUESS(low) STANDIN
+// SPDX-License-Identifier: CC0-1.0
+// Pose_10cef50, translation, rotation, Max, a_left, a_right, RotationCheck_10cef50, IsWithinLimit, GetAngle, a_first, a_second, a_firstPose, a_secondPose, unk00, maxAngle, unk20, mode, kCheckAngle: GUESS(low) STANDIN
 // SafeAcos_c56c60: from QsTransformCheck_c56c60.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
