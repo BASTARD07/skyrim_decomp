@@ -8,7 +8,8 @@
 // Adapted bodies: none
 #include "TESAnimGroup_3b0860.h"
 
-// Frees both heap blocks and clears the count that goes with the second.
+// Frees both heap blocks and clears the count that goes with the second; the compiler emits the scalar deleting
+// destructor (0x3b2430) from this definition.
 TESAnimGroup::~TESAnimGroup()
 {
     delete block20;

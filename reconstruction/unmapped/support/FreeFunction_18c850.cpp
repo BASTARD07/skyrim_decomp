@@ -214,12 +214,14 @@ void Function10108b0()
 }
 
 // CI hash: 0x11b70b0 ?Function11b70b0@@YAXPEAX@Z
+// Forwards the object and the shared base plus 8 to the helper.
 void Function11b70b0(void* a_self)
 {
     Helper_11b70d0(a_self, g_base_31ec8d8 + 8);
 }
 
 // CI hash: 0x11b7580 ?Function11b7580@@YAXPEAX@Z
+// Forwards the object and the shared base plus 8 to the helper.
 void Function11b7580(void* a_self)
 {
     Helper_11b75a0(a_self, g_base_31ec8d8 + 8);

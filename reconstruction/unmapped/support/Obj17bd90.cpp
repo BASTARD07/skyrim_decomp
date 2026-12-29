@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x17bd90 Obj17bd90::Assign
-// CI hash: 0x17bd90 ??4Obj17bd90@@QEAAAEAU0@PEAUTarget17bd90@@@Z
+// CI hash: 0x17bd90 ?Assign@Obj17bd90@@QEAAAEAU1@PEAUTarget17bd90@@@Z
 // Adapted bodies: none.
 #include "Obj17bd90.h"
 #include <intrin.h>
