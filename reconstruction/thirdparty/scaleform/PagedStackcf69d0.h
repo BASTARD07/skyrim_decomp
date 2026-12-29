@@ -11,6 +11,7 @@
 // a_boolean, a_other, a_character, a_string, a_environment, a_precision, a_forDebug, Characterd0bc90: GUESS(low) STANDIN
 // StringNoded0a7e0, Stringd85f20, Environmentd85f20: declared in Environmentd85f20.h, which also holds the bodies of ToString and SetString
 // Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT); PageArraycf69d0::Resize follows include/RE/G/GArrayData.h:38 to 45 there (GArrayData::Resize, MIT).
+// PagedStackcf69d0::PushCopy, a_item: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -150,6 +151,9 @@ struct PagedStackcf69d0
         }
         return current;
     }
+
+    // Puts a copy of an item on top.
+    void PushCopy(const T& a_item) { new (Push()) T(a_item); }
 
     // Destroys the top item.
     void Pop()
