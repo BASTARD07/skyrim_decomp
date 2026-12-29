@@ -9,7 +9,7 @@
 
 // Takes over the settings and creates the named audio system, fills the message pool and makes the audio thread.
 // Unless there is to be no audio it starts the thread and waits until the thread has handled the first message.
-// When that start has failed, the system that plays nothing takes the place of the other one.
+// When the flag that presumably stands for a failed start is set afterwards, the system that plays nothing takes the place of the other one.
 void BSAudioManager::Initialize(BSAudioInit& a_init)
 {
     AutoMemContext context(kAudioInitContext);
@@ -80,6 +80,7 @@ void BSAudioManager::Initialize(BSAudioInit& a_init)
             created = creator->Create();
         }
         platformInstance = created;
+        // BUG: without a creator there is no system to start.
         created->Init(&a_init.unk08);
     }
     SetCaching(a_init.bCacheSounds);

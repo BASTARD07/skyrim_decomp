@@ -1,11 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the Fallout 4 sibling; the pinned image listing).
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:241 (BSAudioManager::Initialize; CC0-1.0)
 // The adapted body of Initialize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAudioManagerThread: CRASHLOGGER_PDB(59818@2026.10.24); partial view with the constructor taken in
 // AudioFactories, AudioFactories::QInstance, AudioFactories::GetFactory, Wait: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ThreadProc, InitSemaphore, SetPriority, StartWithName, SetHardwareThread, SetName, Functioneaed40, QNullImplName, g_threadName1a20498, unk50, unk58, unk60, unk61, unk64, a_name, a_object, a_stackSize, a_thread, a_priority, a_threadId, a_size, a_handle, a_milliseconds, a_releaseCount, a_previousCount: GUESS(low)
+// BSAudioManagerThread::ThreadProc, unk60, unk61: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// CloseHandle, WaitForSingleObject, ReleaseSemaphore: Windows functions
+// InitSemaphore, SetPriority, StartWithName, SetHardwareThread, SetName, Functioneaed40, QNullImplName, g_threadName1a20498, unk50, unk58, unk64, a_name, a_object, a_stackSize, a_thread, a_priority, a_threadId, a_size, a_handle, a_milliseconds, a_releaseCount, a_previousCount: GUESS(low)
 // IBSTCreator: from bssystem/AutoRegisterFactory.h, labelled there
 // BSAudioManager, BSAudioInit, BSSoundMessage and the types beside them: from BSAudioManager_ccb540.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:173 resembles BSAudioManagerThread::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)

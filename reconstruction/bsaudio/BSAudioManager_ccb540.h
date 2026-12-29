@@ -110,7 +110,7 @@ public:
         id = a_target;
         iData = a_number;
         pData = a_payload;
-        // The pool hands out a message whose pointer holds nothing valid, so the pointer is made here and not assigned.
+        // NOTE: original stores the object without a release of what the pointer held; why it does not assign is not known.
         new (&spData) NiPointer<NiAVObject>(a_object);
         next = nullptr;
         prev = nullptr;
@@ -336,6 +336,7 @@ public:
     void FadeSoundccb9a0(std::uint32_t a_soundID, std::uint16_t a_mode, std::uint16_t a_fadeTimeMS, std::uint32_t a_fadeFlags);  // callee at 0xccb9a0
 
     // Queues a message for the audio thread. Before the manager runs, only Init and Shutdown are accepted.
+    // The image has this body in Initialize and calls it out of line everywhere else, hence the second name below.
     void QueueMessage(SOUND_MSG a_type, std::uint32_t a_target, std::int32_t a_number, void* a_payload,
         const NiPointer<NiAVObject>& a_object, const NiPoint3& a_vector)
     {
