@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock, BGSRefAliasInstanceData, BGSRefAliasInstanceData::quest, BGSRefAliasInstanceData::alias, BGSRefAliasInstanceData::instancedPackages, TESForm, TESForm::LookupByID, TESQuest, TESPackage, BGSBaseAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraAliasInstanceArray, TESForm, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ExtraAliasInstanceArray::LoadGame, BGSRefAliasInstanceData::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ExtraAliasInstanceArray::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSRefAliasInstanceData::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, from the call in the function above
 // TESQuest::GetAlias: SYMBOLS(tesv-2013-map); as the merged skyrim_shared/quest/TESQuest_3d31f0.h declares it
 // BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // g_table209a440, a_buffer, unk08, PackageArray, FindInstancedPackages, DropEntry, HashKey, a_crc, a_key, a_alias, a_bytes, a_array, a_index: GUESS(low)
@@ -51,6 +52,7 @@ inline void HashKey(std::uint32_t& a_crc, BGSBaseAlias* const& a_key)
 }
 
 // The instanced packages of each alias, data at 0x209a440.
+// bsscript/BSTScatterTableBase_1f450.h declares the same table with placeholder types for the key and the value.
 extern BSTHashMap<BGSBaseAlias*, PackageArray*> g_table209a440;
 
 // One quest alias that the owning reference fills.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1881d0 ExtraAliasInstanceArray::LoadGame
-// Adapted bodies: ExtraAliasInstanceArray::LoadGame and BGSRefAliasInstanceData::LoadGame follow ExtraAliasInstanceArray::LoadGame of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_f_f4.cpp:700 (CC0-1.0)
+// Adapted bodies: ExtraAliasInstanceArray::LoadGame follows the function of that name of momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_f_f4.cpp:700 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_f_f4.cpp:700
 #include "ExtraAliasInstanceArray_1881d0.h"
 
@@ -58,6 +58,7 @@ void ExtraAliasInstanceArray::LoadGame(BGSLoadGameBuffer* a_buffer)
 
     for (std::uint32_t i = 0; i < aliases.QSize(); ++i) {
         if (!aliases[i]->alias) {
+            // NOTE: original: the instance itself is not freed.
             DropEntry(aliases, i);
             --i;
         }
