@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "756ca0aea39bbf6579b1e5d3b54ff2eb649e7fec3d4fc4b1e5433908cce9b3c9",
+        "object_sha256": "05a4c619f7835db31a4aed3410092e8e52f3c21259f37d7dce7d0cb0ee676f4a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GFxFontsByName_de85f0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b76550d62b5ebe385c53bbcc2111842c555079d9",
+    "base_sha": "b0ba75dbe1b6366c4e8a12e02eba9f30d9df8aa4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fb112b0e556ef1741cb2c5ffd1d7b42dea72f9c3",
+    "head_sha": "4e0706ec2515ddfa5b3236a9df528b8e8f8cb22b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52474241232,
+    "run_id": 52500726170,
     "rva": "0xde85f0",
     "schema": 2,
-    "source_sha256": "c28da233622ee02e2fcfc2c4b9bceac2ca537a1a124e4678ec945ee28cf00950",
+    "source_sha256": "d6c8552446d2175a0cc68d6d919258c19bff416fd25fb8e0b2d024c3e228aab9",
     "status": "pass",
     "symbols": [
       "?Clear@GFxFontsByName@@QEAAXXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "859f4bbecc3df9571f86a54e6eb60a79fc4a049372ee7ac4b604938426ab9e00",
           "code_sections": 1,
-          "object_sha256": "756ca0aea39bbf6579b1e5d3b54ff2eb649e7fec3d4fc4b1e5433908cce9b3c9"
+          "object_sha256": "05a4c619f7835db31a4aed3410092e8e52f3c21259f37d7dce7d0cb0ee676f4a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxFontsByName_de85f0.cpp",
-          "source_revision": "c28da233622ee02e2fcfc2c4b9bceac2ca537a1a124e4678ec945ee28cf00950"
+          "source_revision": "d6c8552446d2175a0cc68d6d919258c19bff416fd25fb8e0b2d024c3e228aab9"
         },
         "symbol_map_sha256": "5163c4682b09dde93313b15a2f9092c6a9a44bc868794c60a8be33345678a9d7",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxFontsByName_de85f0.cpp",
-    "digest": "c28da233622ee02e2fcfc2c4b9bceac2ca537a1a124e4678ec945ee28cf00950",
+    "digest": "d6c8552446d2175a0cc68d6d919258c19bff416fd25fb8e0b2d024c3e228aab9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GFxFontsByName_de85f0.cpp",
