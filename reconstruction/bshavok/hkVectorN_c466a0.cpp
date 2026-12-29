@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc466a0 hkVectorN::hkVectorN
 // CI hash: 0xc466a0 ??0hkVectorN@@QEAA@H@Z
+// 0xc46510 hkVectorN::SetSizeAndClear
+// CI hash: 0xc46510 ?SetSizeAndClear@hkVectorN@@QEAAXH@Z
 // Adapted bodies: none
 #include "hkVectorN_c466a0.h"
 
@@ -19,4 +21,11 @@ hkVectorN::hkVectorN(std::int32_t a_size) :
         data[numQuads - 1].quad = _mm_setzero_ps();  // all four lanes are zero
         flags = kOwnsData;
     }
+}
+
+// Makes room for a_size numbers and sets them all to zero.
+void hkVectorN::SetSizeAndClear(std::int32_t a_size)
+{
+    SetSizeUninitialized(a_size);
+    SetZero();
 }

@@ -3,6 +3,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // 0xe52130 Editor_e52130::Functione52130
+// 0xe512f0 Editor_e52130::ClearHighlights
+// CI hash: 0xe52130 ?Functione52130@Editor_e52130@@QEAAX_K0H@Z
+// CI hash: 0xe512f0 ?ClearHighlights@Editor_e52130@@QEAAXXZ
+// mgr, hl, i: GUESS(low)
 #include "FreeFunction_e52130.h"
 
 static inline std::uint32_t NextId_e52130(Editor_e52130* a_self)
@@ -40,4 +44,19 @@ void Editor_e52130::Functione52130(std::size_t a_pos, std::size_t a_len, std::in
             SetCursorPos_e52130(doc, baseOffset + a_pos, false, (doc->flags89 & 1) != 0);
         }
     }
+}
+
+// Empties the highlight ranges this object has added and forgets them.
+void Editor_e52130::ClearHighlights()
+{
+    dirty78 = false;
+    HighlightMgr_e52130* mgr = GetLineBuf_e52130(this)->GetHighlightMgr();
+    for (std::size_t i = 0; i < count; ++i) {
+        // NOTE: original does not check that the range still exists
+        Highlight_e52130* hl = mgr->AllocHighlight(ids[i]);
+        hl->startPos = 0;
+        hl->length = 0;
+        GetLineBuf_e52130(this)->NotifyHighlight(hl);
+    }
+    count = 0;
 }
