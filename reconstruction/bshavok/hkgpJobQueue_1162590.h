@@ -16,6 +16,7 @@
 // EnterCriticalSection, LeaveCriticalSection, DeleteCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // acquire, kEndThreadJob, kMaxSemaphoreCount, StartRoutine, a_count, a_block, a_section, a_size, a_spinCount, a_initialCount, a_maxCount, a_numThreads, a_queue, a_to, a_value: GUESS(low)
 // SetSize, release, T, N, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetSize has the steps of setSize in the sibling source named above (line 224), a member of the array struct Object_1419edfb0 there
+// RunJobs1162900: GUESS(low)
 // Fill: GUESS(low); chosen here for the loop of that setSize, whose value parameter is called fill
 #pragma once
 
@@ -137,6 +138,7 @@ public:
 
     explicit hkgpJobQueue(std::int32_t a_numThreads);
     ~hkgpJobQueue();
+    void RunJobs1162900();     // compared: 0x1162900
     void waitForCompletion();  // callee at 0x11627f0; unmapped/support/FreeFunction_11627f0.h declares it as Function11627f0
 
     hkInplaceArray<hkThread*, 8> m_threads;         // 00
