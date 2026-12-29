@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations; BSTArray_3c39c0, hkMemoryRouter_c467a0, hkQsTransform, hkStringPtr_aa7850, hkVector4, hkbEventQueue_bd0690, BShkbAnimationGraph_bd2ff0, IAnimationStreamWrite, ProjectDBData_bd3040 and Obj17b0710 as labelled there, and through them sibling sources, CrashLogger PDB names and run-time type information).
-// Code origin: original reconstruction from the pinned image listing. Adapted bodies: none.
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph, hkbBehaviorGraphData, data, variableInitialValues, variableValueSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this file reads
 // hkbEventPayload, hkbStringEventPayload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the member this file reads

@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations; through the included headers, sibling sources, CrashLogger PDB names and run-time type information).
-// Code origin: original reconstruction from the pinned image listing. Adapted bodies: none.
+// Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xbd0690 BShkbAnimationGraph::Functionbd0690
