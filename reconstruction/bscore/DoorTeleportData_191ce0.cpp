@@ -10,7 +10,7 @@
 // Reads the data from the subrecord the file stands at, if it is the one for a door that leads elsewhere.
 void DoorTeleportData::Load(TESFile* a_file)
 {
-    constexpr std::uint32_t kTeleportRecord = 'LETX';  // the letters stand in the file the other way round
+    constexpr std::uint32_t kTeleportRecord = 0x4C455458;
 
     if (a_file && a_file->GetCurrentSubRecordType() == kTeleportRecord) {
         DoorTeleportData loaded = {};
