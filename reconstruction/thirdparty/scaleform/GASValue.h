@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the values, objects and contexts of the script engine for the Scaleform units in this folder
 // GRefCountBaseGC, refCount, GASGlobalContext, stringManager, heap, globalObject, GASStringContext, globalContext, version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASObjectInterface, GASObjectInterface_01, GASObjectInterface_02, GASObjectInterface_04, GASObjectInterface_05: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface, GASObjectInterface_01, GASObjectInterface_04, GASObjectInterface_05: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_06, GASObjectInterface_07, GASObjectInterface_08, GASObjectInterface_09, GASObjectInterface_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_0C, Set__proto__, GASObjectInterface_0E, GASObjectInterface_0F, GASObjectInterface_10, GASObjectInterface_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_12, GASObjectInterface_13, GASObjectInterface_14, __proto__, GASObject, GASEnvironment, IsVerboseActionErrors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,6 +13,7 @@
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // extensions, unk559: GUESS(low); after the built-in name whose member changes it
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
+// GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"
@@ -161,9 +162,12 @@ struct GASPropFlags
 class GASObjectInterface
 {
 public:
+    // What GetScriptObjectType returns for a movie clip.
+    static constexpr std::int32_t kMovieClip = 2;
+
     virtual ~GASObjectInterface();                                                                                                 // 00
     virtual void GASObjectInterface_01(void);                                                                                      // 01
-    virtual void GASObjectInterface_02(void);                                                                                      // 02
+    virtual std::int32_t GetScriptObjectType();                                                                                    // 02
     virtual bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags);  // 03
     virtual void GASObjectInterface_04(void);                                                                                      // 04
     virtual void GASObjectInterface_05(void);                                                                                      // 05
