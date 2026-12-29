@@ -10,7 +10,7 @@
         "accessor and pointer class for the document, which fixed the first insertion only",
         "about 2100 mixed rewrites of the body by script"
       ],
-      "still_differs": "same length and registers; in the last insertion the clearing of the two counters comes one instruction too early",
+      "still_differs": "same length and registers; the order of two steps in the last insertion",
       "suspected_cause": "the last insertion is spelled differently from the one in the loop, or goes through a helper",
       "best_similarity": 99.5,
       "similarity_basis": "matching instructions of a local listing alignment, registers included",

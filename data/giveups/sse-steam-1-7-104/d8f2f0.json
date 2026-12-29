@@ -10,7 +10,7 @@
         "if chain in place of the switch",
         "about 1000 rewrites of the body by script"
       ],
-      "still_differs": "same length; in the release and out cases the address of the mouse state is built with base and index exchanged and slightly earlier",
+      "still_differs": "same length; the lookup of the mouse state in the release and out cases",
       "suspected_cause": "the mouse array is reached through a different expression in these two cases",
       "best_similarity": 97.99,
       "similarity_basis": "matching instructions of a local listing alignment, registers included",
