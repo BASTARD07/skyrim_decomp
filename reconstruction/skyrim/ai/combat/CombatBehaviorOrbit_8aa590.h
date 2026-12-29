@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; skyrim/ai/combat/CombatPath.h, skyrim/ai/combat/CombatController.h, skyrim/ai/combat/CombatInventory.h, gamebryo/nimain/NiPointer.h and skyrim/ai/combat/Setting.h, labelled there; through them, the other sources named there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; skyrim/ai/combat/CombatPath.h and skyrim/ai/combat/Setting.h, labelled there; through them, the other sources named there).
 // Code origin: written from the pinned image listing; the shape follows the merged CombatBehaviorOrbitDistant_8ace00.h of this folder
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
