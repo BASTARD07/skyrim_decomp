@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
-// SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM::persistentNamesLock, LoadPersistentScriptNames, RestorePersistentScript, ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment, unkNN: GUESS(low); NN is the offset
+// SkyrimVM, LoadPersistentScriptNames, RestorePersistentScript, persistentNamesLock, BSSpinLock, BSSpinLockGuard, BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
+// ScriptName, RetainedScriptName, Release, EmptyScriptName, ScratchText, entry, data, a_storage, a_resolvedAll, a_name, a_text, a_other, a_size, a_alignment: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-#include "bscore/BSSpinLockGuard_14b8dd0.h"
-#include "bscore/BSStorage.h"
+#include "SkyrimVM_9e5840.h"
 
 class ScriptName
 {
@@ -34,10 +31,8 @@ public:
     explicit RetainedScriptName(const ScriptName& a_name);
     ~RetainedScriptName() { Release(); }
 
-
     // noexcept: the destructor calls it.
     void Release() noexcept;
-
 
     RetainedScriptName& operator=(const RetainedScriptName& a_other);
 
@@ -53,14 +48,4 @@ struct ScratchText
     ~ScratchText();
 
     char* data;  // 00
-};
-
-class SkyrimVM
-{
-public:
-    bool LoadPersistentScriptNames(BSStorage* a_storage, bool& a_resolvedAll);  // compared: 0x9e6290
-    bool RestorePersistentScript(const RetainedScriptName& a_name);
-
-    char unk0000[0x8908];               // 0000
-    BSSpinLock persistentNamesLock;    // 8908
 };

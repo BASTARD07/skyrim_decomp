@@ -2,16 +2,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
-// SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, LoadWait, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unkNN: GUESS(low); NN is the offset
+// SkyrimVM, LoadWait, impl, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
+// g_waitLimitWarning, g_waitUnderflowWarning, FormatDiagnostic, WaitQueue, WaitCall, ScriptVM, Destroy, Slot01, Slot02, Post, Push, refCount, deadline, stackID, vm, object, a_flags, a_message, a_level, a_deadline, a_stackID, a_vm, a_call, a_storage, a_now, a_limit, a_queue, a_buffer, a_size, a_format, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/BSStorage.h"
+#include "SkyrimVM_9e5840.h"
 
 class ScriptVM
 {
@@ -57,15 +56,6 @@ public:
     void Push(const WaitCall& a_call);
 
     char unk00[0x18];  // 00
-};
-
-class SkyrimVM
-{
-public:
-    bool LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);  // compared: 0x9e6fe0
-
-    char unk000[0x210];  // 000
-    ScriptVM* impl;      // 210
 };
 
 int FormatDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);

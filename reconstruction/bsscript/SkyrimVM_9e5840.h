@@ -5,13 +5,13 @@
 // AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
 // BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h; HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
 // SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
-// SkyrimVM, SkyrimVM::logger, SkyrimVM::objectBindPolicy, SkyrimVM::handlePolicy, SkyrimVM::saveLoadInterface: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, SkyrimVM::impl, SkyrimVM::logger, SkyrimVM::objectBindPolicy, SkyrimVM::handlePolicy, SkyrimVM::saveLoadInterface: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::renderSafeQueueLock, SkyrimVM::renderSafeQueueToReadFrom, SkyrimVM::renderSafeQueueToWriteTo, SkyrimVM::postRenderQueueLock, SkyrimVM::postRenderQueueToReadFrom, SkyrimVM::postRenderQueueToWriteTo, SkyrimVM::registeredSleepEventsLock, SkyrimVM::registeredSleepEvents, SkyrimVM::registeredStatsEventsLock, SkyrimVM::registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandleSet::AddElement, SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(tesv-2013-map)
 // sprintf_s: OBSERVED; a function of the C runtime
 // gLoadingScriptState, gUnsupportedScriptVersion, gInvalidScriptSave, FragmentStateReader, RegistrationReader, Section, BeginReadingRegistrations, gFragmentStateReader, gFirstRegistrationReader, gSecondRegistrationReader, gThirdRegistrationReader, SaveLoadInterface, ScriptLogger, ObjectBindPolicy, HandleSet, Slot00, Slot01, Load, Log, Clear, previous: GUESS(low)
-// LoadSavedState, LoadDeferredQueues, LoadSleepRegistrations, LoadStatsRegistrations, LoadQueuedCallbacks, LoadPersistentScriptNames, LoadQueuedLOSChecks, LoadInventoryEventFilters, LoadDeferredQueue: GUESS(low)
-// a_storage, a_rejected, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unkNN: GUESS(low); NN is the offset
+// RetainedScriptName, ScriptVM, UpdateQueue, WaitQueue, LoadWait, LoadUpdate, RestorePersistentScript, persistentNamesLock, LoadSavedState, LoadDeferredQueues, LoadSleepRegistrations, LoadStatsRegistrations, LoadQueuedCallbacks, LoadPersistentScriptNames, LoadQueuedLOSChecks, LoadInventoryEventFilters, LoadDeferredQueue: GUESS(low)
+// a_storage, a_rejected, a_resolvedAll, a_name, a_now, a_limit, a_handles, a_version, a_queue, a_hasScriptState, a_invalidSave, a_message, a_severity, a_handle, a_key, a_value, a_previous, unkNN: GUESS(low); NN is the offset
 #pragma once
 
 #include <cstdint>
@@ -21,6 +21,11 @@
 #include "bscore/BSStorage.h"
 #include "bsscript/HandlePolicy.h"
 #include "bsscript/SaveFileHandleReaderWriter_9bab70.h"
+
+class RetainedScriptName;
+class ScriptVM;
+class UpdateQueue;
+class WaitQueue;
 
 // Declared directly, not through <cstdio>, whose C++ sprintf_s is an inline wrapper rather than the CRT export.
 extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
@@ -71,6 +76,9 @@ class SkyrimVM
 {
 public:
     bool LoadSavedState(BSStorage& a_storage, bool* a_rejected);  // compared: 0x9e5840
+    bool LoadPersistentScriptNames(BSStorage& a_storage, bool& a_resolvedAll);  // compared: 0x9e6290
+    bool LoadWait(BSStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);  // compared: 0x9e6fe0
+    bool LoadUpdate(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);  // compared: 0x9e7540
 
 private:
     bool LoadDeferredQueues(BSStorage& a_storage, std::uint16_t a_version);
@@ -78,12 +86,13 @@ private:
     bool LoadStatsRegistrations(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // compared: 0x9e6a10
 
     bool LoadQueuedCallbacks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e5eb0
-    bool LoadPersistentScriptNames(BSStorage& a_storage, bool& a_hasScriptState);  // callee at 0x9e6290
     bool LoadQueuedLOSChecks(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e6610
     bool LoadInventoryEventFilters(SkyrimScript::SaveFileHandleReaderWriter& a_handles, BSStorage& a_storage);  // callee at 0x9e6b70
+    bool RestorePersistentScript(const RetainedScriptName& a_name);
     bool LoadDeferredQueue(BSStorage& a_storage, std::uint16_t a_version, void* a_queue);  // callee at 0x9e7d00
 
-    std::uint8_t unk000[0x218];                       // 000
+    std::uint8_t unk000[0x210];                       // 000
+    ScriptVM* impl;                                   // 210
     SaveLoadInterface* saveLoadInterface;             // 218
     std::uint8_t unk220[0x68];                        // 220
     ScriptLogger logger;                              // 288
@@ -106,6 +115,7 @@ private:
     BSSpinLock postRenderQueueLock;                   // 88F0
     void* postRenderQueueToReadFrom;                  // 88F8
     void* postRenderQueueToWriteTo;                   // 8900
+    BSSpinLock persistentNamesLock;                   // 8908
 };
 
 class FragmentStateReader

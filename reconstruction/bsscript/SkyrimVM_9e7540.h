@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
-// BSFixedString, BSFixedString::value: from bscore/BSFixedString.h; BSStorage, BSStorageDefs, ErrorCode, kNone, kFailed, Read, ReadValue, WriteValue: from bscore/BSStorage.h, labelled there
-// MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h; HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString: from bsscript/HandlePolicy.h and bsscript/IObjectHandlePolicy.h, labelled there
-// SkyrimScript, SaveFileHandleReaderWriter, WriteHandle, ReadHandle, VMHandle: from bsscript/SaveFileHandleReaderWriter_9bab70.h and the headers below it, labelled there
-// SkyrimVM, SkyrimVM::impl, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSFixedString, BSFixedString::value: from bscore/BSFixedString.h; MemoryManager, Instance, MemoryManager::Allocate: from bscore/MemoryManager.h, labelled there
+// SkyrimVM, LoadUpdate, impl, handlePolicy, BSStorage, BSStorageDefs, ErrorCode, kNone, ReadValue, SkyrimScript, HandlePolicy, EmptyHandle, PersistHandle, ConvertHandleToString, SaveFileHandleReaderWriter, ReadHandle, VMHandle: from bsscript/SkyrimVM_9e5840.h and the headers it includes, labelled there
 // UpdateDataEvent, updateType, timeToSendEvent, updateTime, refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveUp, Push, Add, AddUninitialized: SYMBOLS(tesv-2013-map)
-// LoadUpdate, FormatDiagnostic, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, Allocate, Reallocate, Deallocate, ArrayLength, Append, RegistrationPtr, RegistrationArray, ScriptVM, Slot01, Slot02, Post, g_updateLimitWarning, g_updateUnderflowWarning, handle, array, count, ptr, entries, capacity, length, allocator, index, data, added, UpdateDataEvent::operator new: GUESS(low)
+// FormatDiagnostic, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, Allocate, Reallocate, Deallocate, ArrayLength, Append, RegistrationPtr, RegistrationArray, ScriptVM, Slot01, Slot02, Post, g_updateLimitWarning, g_updateUnderflowWarning, handle, array, count, ptr, entries, capacity, length, allocator, index, data, added, UpdateDataEvent::operator new: GUESS(low)
 // a_buffer, a_size, a_format, a_capacity, a_elementSize, a_front, a_shift, a_back, a_array, a_allocator, a_ptr, a_other, a_entry, a_message, a_level, a_deadline, a_interval, a_handle, a_single, a_index, a_handles, a_storage, a_now, a_limit, a_queue, unkNN: GUESS(low); NN is the offset
 #pragma once
 
@@ -19,10 +17,8 @@
 #include <new>
 
 #include "bscore/BSFixedString.h"
-#include "bscore/BSStorage.h"
+#include "SkyrimVM_9e5840.h"
 #include "bscore/MemoryManager.h"
-#include "bsscript/HandlePolicy.h"
-#include "bsscript/SaveFileHandleReaderWriter_9bab70.h"
 
 int FormatDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);
 
@@ -162,15 +158,4 @@ public:
         }
         return added;
     }
-};
-
-class SkyrimVM
-{
-public:
-    bool LoadUpdate(SkyrimScript::SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);  // compared: 0x9e7540
-
-    char unk000[0x210];         // 000
-    ScriptVM* impl;             // 210
-    char unk218[0x120];         // 218
-    SkyrimScript::HandlePolicy handlePolicy; // 338
 };

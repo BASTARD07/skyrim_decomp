@@ -11,6 +11,7 @@
 // WriteFormIDToSaveFunctor, QSuccess, BSTScatterTableBase, GetOccupied, ForEach, ForEachImpl, BeginImpl, EndImpl, QSize, ConstIterator, BSContainer, ForEachResult: SYMBOLS(tesv-2013-map)
 // InventoryEventFilterSaveFunctor, InventoryEventFilter::Save, FormIDSet, FormIDTable, Entry, kStop, kContinue, items, lists, table, capacity, freeCount, entries, key, value, next, current, end, ptr, success, storage, handles, occupied, first, start, last, Functor: GUESS(low)
 // a_storage, a_formID, a_functor, a_handle, a_filter, a_start, a_end, a_current, a_other, unkNN: GUESS(low); NN is the offset
+// Load, Insert, inserted, a_key, a_value, a_inserted: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -45,6 +46,7 @@ class FormIDTable
 {
 public:
     std::uint32_t QSize() const { return capacity - freeCount; }
+    std::uint32_t* Insert(const std::uint32_t& a_key, const std::uint32_t& a_value, bool& a_inserted);  // callee at 0x29c0b0
 
 private:
     std::uint32_t unk00;       // 00
@@ -57,6 +59,12 @@ class FormIDSet
 {
 public:
     std::uint32_t QSize() const { return table.QSize(); }
+    // Adds a form id; one that the set has already changes nothing.
+    void Insert(const std::uint32_t& a_formID)
+    {
+        bool inserted;
+        table.Insert(a_formID, a_formID, inserted);
+    }
     template <class Functor>
     void ForEach(Functor& a_functor) const;  // callee at 0x9eab50
 
@@ -83,6 +91,7 @@ public:
     class InventoryEventFilter
     {
     public:
+        bool Load(BSStorage& a_storage);        // compared: 0x9e83b0
         bool Save(BSStorage& a_storage) const;  // compared: 0x9e82e0
 
     private:
