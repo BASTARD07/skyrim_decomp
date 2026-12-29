@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "UI_element2.h"
+#include "../../skyrim/interface/UI_element2.h"
 
 struct UIColour
 {

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // hkCpuJobThreadPool: EXE_RTTI STANDIN; only what this function needs is declared
 // WorkerThread, workerThreads, semaphore, numThreads: GUESS(low); as in the merged hkSemaphore_10e4ee0.h
-// GetTimerData, hkTimerData, streamBegin, streamEnd, timerData, ExpandOne, a_timerDataOut, a_allocator, a_array, unk18, unk000, unk2F8: GUESS(low)
+// GetTimerData, hkTimerData, streamBegin, streamEnd, timerData, ExpandBy, a_count, first, a_timerDataOut, a_allocator, a_array, unk18, unk000, unk2F8: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
@@ -19,18 +19,19 @@ struct hkTimerData
     const char* streamEnd;    // 08
 };
 
-// Adds an element without a value at the end.
+// Adds elements without a value at the end and gives the first of them.
 template <class T>
-inline T& ExpandOne(hkArray<T>& a_array, hkMemoryAllocator& a_allocator)
+inline T* ExpandBy(hkArray<T>& a_array, std::int32_t a_count, hkMemoryAllocator& a_allocator)
 {
     if (a_array._size == (a_array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(a_allocator, &a_array, sizeof(T));
     }
-    const std::int32_t added = 1;
-    for (std::int32_t i = 0; i < added; ++i) {
+    for (std::int32_t i = 0; i < a_count; ++i) {
         new (a_array._data + a_array._size + i) T;
     }
-    return a_array._data[a_array._size++];
+    T* const first = a_array._data + a_array._size;
+    a_array._size += a_count;
+    return first;
 }
 
 struct WorkerThread

@@ -64,6 +64,7 @@ public:
         _InterlockedDecrement(&ms_totalObjects);
     }
 
+    // volatile: every thread changes it with interlocked operations
     static volatile long ms_totalObjects;
 
     std::uint8_t unk08[0x8];  // 08

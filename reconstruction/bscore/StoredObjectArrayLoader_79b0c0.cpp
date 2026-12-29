@@ -11,6 +11,7 @@
 #include "StoredObjectArrayLoader_79b0c0.h"
 
 // The loaders of single objects are compiled in unmapped/support/StoredObjectLoader_79adb0.cpp; here they are only called.
+// noinline: the image calls both loaders out of line, at 0x79adb0 from 0x79b0c0 and at 0x11eb040 from 0x11eb1f0.
 extern template struct StoredObjectLoader_79adb0<StoredObject79adb0>;
 extern template struct StoredObjectLoader_79adb0<StoredObject11eb040>;
 

@@ -4,6 +4,7 @@
 // hkpCachingShapePhantom: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpShapePhantom: declared and labelled in hkpSimpleShapePhantom_b62b90.h
 // DeallocateInternalArrays: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Release, a_array, a_allocator, hkpCollisionAgent: GUESS(low)
 // hkpCollisionDetail, agent, collidable, collisionDetails: GUESS(low); as in the merged hkpCollisionInput_b665c0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

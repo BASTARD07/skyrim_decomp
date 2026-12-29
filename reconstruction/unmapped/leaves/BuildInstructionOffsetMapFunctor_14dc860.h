@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BuildInstructionOffsetMapFunctor: CRASHLOGGER_PDB(59818@2026.10.24); the class whose deleting destructor this is
 // FunctorBase14dc860, FunctorMember14dc860, unk00, unk08, unk18, unk20: GUESS(low) STANDIN; a base and a member whose destructors are called
+// SPDX-License-Identifier: CC0-1.0
 #pragma once
 
 #include <cstddef>
@@ -28,7 +29,7 @@ public:
 class BuildInstructionOffsetMapFunctor : public FunctorBase14dc860
 {
 public:
-    BuildInstructionOffsetMapFunctor();
+    BuildInstructionOffsetMapFunctor();  // emission helper, not compared
 
     FunctorMember14dc860 unk18;        // 18
     std::uint8_t         unk20[0x20];  // 20

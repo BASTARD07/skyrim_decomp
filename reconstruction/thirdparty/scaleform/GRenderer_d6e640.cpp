@@ -30,7 +30,7 @@ void GRenderer::MakeViewAndPersp3D(const GRectF& a_visFrameRectInTwips, GMatrix3
     const float centerY = (a_visFrameRectInTwips.top + a_visFrameRectInTwips.bottom) * 0.5f;
 
     float distance = width * 0.5f;
-    if (!(a_perspFOV <= 0)) {
+    if (!(a_perspFOV <= 0)) {  // written this way round, a value that is not a number counts as an angle
         distance /= tanf(static_cast<float>(a_perspFOV * kPi / 180.0) * 0.5f);
     }
 

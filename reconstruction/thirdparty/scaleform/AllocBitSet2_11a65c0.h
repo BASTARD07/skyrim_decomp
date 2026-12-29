@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation, through AllocBitSet2_11a6a60.h).
 // Code origin: original reconstruction from the pinned image listing.
 // AllocBitSet2_11a65c0, MakeNode, blocks, bytes, listNode, bitSet, node, seg: GUESS(low); the members are those of AllocBitSet2_11a6a60, which keeps them private
 // InitSegment: GUESS(low); from what the function does
+// MinAlignShift, MinAlignMask, Bin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in AllocBitSet2_11a6a60.h
 // HeapSegment_11a6a60, BinLNode_11a6a60, FreeBin_11a6a60, BitSet2_11a6a60: from AllocBitSet2_11a6a60.h, labelled there
 // SPDX-License-Identifier: CC0-1.0
 #pragma once

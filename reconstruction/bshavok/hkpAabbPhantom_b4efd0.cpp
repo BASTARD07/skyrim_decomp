@@ -11,14 +11,7 @@
 void hkpAabbPhantom::DeallocateInternalArrays()
 {
     if (overlappingCollidables._size == 0) {
-        hkHeapArray<hkpCollidable*>& collidables = overlappingCollidables;
-        Allocator20bce08&            allocator = Global20bce08::unk;
-        collidables._size = 0;
-        if (collidables._capacityAndFlags >= 0) {
-            allocator.BufFree(collidables._data, (collidables._capacityAndFlags & 0x3FFFFFFF) * static_cast<std::int32_t>(sizeof(hkpCollidable*)));
-        }
-        collidables._data = nullptr;
-        collidables._capacityAndFlags = static_cast<std::int32_t>(0x80000000);
+        Release(overlappingCollidables, Global20bce08::unk);
     }
     hkpPhantom::DeallocateInternalArrays();  // callee at 0xb6ff90
 }

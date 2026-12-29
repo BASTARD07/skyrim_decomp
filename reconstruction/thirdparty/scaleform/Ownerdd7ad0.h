@@ -8,21 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "GRefCountImplCore.h"
-
-// Stands between a weak pointer and its object, and outlives the object as long as a weak pointer holds it.
-struct WeakProxy
-{
-    void Release()
-    {
-        if (--refCount == 0) {
-            g_globalHeap->Free(this);
-        }
-    }
-
-    std::int32_t      refCount;  // 00
-    GRefCountNTSImpl* object;    // 08
-};
+#include "Ownerd91cf0.h"
 
 class Ownerdd7ad0
 {
@@ -30,6 +16,6 @@ public:
     GRefCountNTSImpl* Functiondd7ad0();  // compared: 0xdd7ad0
 
     std::uint64_t unk00[0xD];  // 00
-    WeakProxy*    weak;        // 68
+    WeakPointer   weak;        // 68
 };
 static_assert(offsetof(Ownerdd7ad0, weak) == 0x68, "Ownerdd7ad0::weak offset");

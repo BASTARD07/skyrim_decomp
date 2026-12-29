@@ -2,6 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // BGSPackageDataRefOLD: GUESS(low) STANDIN; the name the project's work queue gives this function
 // Function44dea0, a_file, unk00, unk18, kTagCNAM, id: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include "skyrim_shared/forms/TESFileNumbers.h"

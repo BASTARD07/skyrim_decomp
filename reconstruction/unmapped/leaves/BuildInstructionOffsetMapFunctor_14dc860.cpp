@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x14dc860 BuildInstructionOffsetMapFunctor::`scalar deleting destructor'
 // Adapted bodies: none

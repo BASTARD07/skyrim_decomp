@@ -12,9 +12,7 @@ BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(const BSFaceGenKeyframeMult
     BSFaceGenKeyframe()
 {
     SetType(a_other.type);
-    if (a_other.timer != 0.0f) {
-        timer = a_other.timer;
-    }
+    SetTimer(a_other.timer);
 
     values = nullptr;
     count = 0;

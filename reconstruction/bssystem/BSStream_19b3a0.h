@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSStream_19b3a0: STANDIN EXE_RTTI; a view of BSStream, whose class table the destructor stores
 // NiStream_19b3a0: STANDIN GUESS(low); the base class, whose destructor runs last
-// ScatterTable_19b3a0, table, unk628, freeSlots, entries, capacity, remaining, first, second, storage: GUESS(low); the form follows ScatterTable_fca440.h
+// ScatterTable_19b3a0, table, unk628, unk10, entries, capacity, remaining, first, second, storage: GUESS(low); the form follows ScatterTable_fca440.h
 // Entry_fca440, DestroyPair_fca440: from ScatterTable_fca440.h, labelled there
 // NiPointer, NiRefObject: from NiPointer.h, labelled there
 // SPDX-License-Identifier: CC0-1.0
@@ -38,12 +38,12 @@ struct ScatterTable_19b3a0
             entries = nullptr;
         }
         capacity = 0;
-        freeSlots = 0;
+        unk10 = 0;
     }
 
     std::uint32_t unk00[3];   // 00
     std::uint32_t capacity;   // 0C
-    std::uint64_t freeSlots;  // 10, the free count and the last free slot, which are cleared with one store
+    std::uint64_t unk10;      // 10, cleared with the table; what it is for is not known
     std::uint64_t unk18[2];   // 18
     Entry_fca440* entries;    // 28
 };

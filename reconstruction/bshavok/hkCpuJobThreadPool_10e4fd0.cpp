@@ -10,7 +10,7 @@
 void hkCpuJobThreadPool::GetTimerData(hkArray<hkTimerData>& a_timerDataOut, hkMemoryAllocator& a_allocator)
 {
     for (int i = 0; i < numThreads; ++i) {
-        hkTimerData& timerData = ExpandOne(a_timerDataOut, a_allocator);
+        hkTimerData& timerData = *ExpandBy(a_timerDataOut, 1, a_allocator);
         timerData.streamBegin = workerThreads[i].timerData.streamBegin;
         timerData.streamEnd = workerThreads[i].timerData.streamEnd;
     }

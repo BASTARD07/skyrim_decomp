@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BSRagdollContactListenerModifier, hkbModifier, hkpContactListener: EXE_RTTI STANDIN; only what these functions need is declared
 // contactEvent, bones, throwEvent, ragdollRigidBodies: OBSERVED; member names in the image's reflection data, as in the merged BSRagdollContactListenerModifier_bb1f50.h
-// ContactPointCallback, hkpContactPointEvent, hkContactPoint, hkSmallArray, hkpRigidBody, RemoveContactListener, bodies, contactPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// GetBody, a_index, SearchArray, LastIndexOf, IndexOf, contactListeners, RemoveReference, position, normal, distance, data, size, capacityAndFlags, a_event, a_element, a_listener, unk000, unk00, unk08, unk18: GUESS(low)
+// ContactPointCallback, hkpContactPointEvent, hkContactPoint, hkpRigidBody, bodies, contactPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GetBody, a_index, SearchArray, LastIndexOf, position, normal, distance, data, size, capacityAndFlags, a_event, a_element, unk00, unk08, unk18: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
@@ -31,36 +31,7 @@ struct SearchArray : public hkArray<T>
     }
 };
 
-// The array form with a 16-bit size, which the entities use for their listeners.
-template <class T>
-struct hkSmallArray
-{
-    // The place of an element, or -1.
-    int IndexOf(T a_element) const
-    {
-        for (std::int32_t i = 0; i < size; ++i) {
-            if (data[i] == a_element) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    T*            data;              // 00
-    std::uint16_t size;              // 08
-    std::uint16_t capacityAndFlags;  // 0A
-};
-
-class hkpRigidBody
-{
-public:
-    void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
-    void RemoveReference();                                      // callee at 0xaa2770
-
-    std::uint64_t                     unk000[0x52];      // 000
-    hkSmallArray<hkpContactListener*> contactListeners;  // 290
-};
-static_assert(offsetof(hkpRigidBody, contactListeners) == 0x290, "contactListeners offset");
+class hkpRigidBody;
 
 struct hkContactPoint
 {

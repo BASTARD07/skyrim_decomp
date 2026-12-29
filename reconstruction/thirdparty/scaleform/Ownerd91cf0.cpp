@@ -6,23 +6,14 @@
 // Adapted bodies: none.
 #include "Ownerd91cf0.h"
 
-// The object that the weak pointer stands for, or null. Once the object is gone, the pointer gives up its proxy.
+// The object that the weak pointer stands for, or null. The caller gets no reference of its own.
 GRefCountNTSImpl* Ownerd91cf0::Functiond91cf0()
 {
-    GRefCountNTSImpl* result = nullptr;
-    if (weak) {
-        GRefCountNTSImpl* const object = weak->object;
-        if (object) {
-            // One reference for the resolved pointer and one for its copy; both end before the return.
-            object->AddRef();
-            object->AddRef();
-            object->Release();
-            object->Release();
-            result = object;
-        } else {
-            weak->Release();
-            weak = nullptr;
-        }
+    GRefCountNTSImpl*            result = nullptr;
+    const GPtr<GRefCountNTSImpl> resolved = weak.Resolve();
+    if (resolved) {
+        const GPtr<GRefCountNTSImpl> held(resolved);
+        result = held.get();
     }
     return result;
 }

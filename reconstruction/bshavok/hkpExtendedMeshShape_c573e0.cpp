@@ -7,7 +7,7 @@
 #include "hkpExtendedMeshShape_c573e0.h"
 
 // Copies the description of the triangles into the shape. The bounds then take in the triangles with the radius around
-// them, and the triangles that cannot be used are counted.
+// them. guess: the count goes up by the number of triangles that cannot be used.
 void hkpExtendedMeshShape::addTrianglesSubpart(const TrianglesSubpart& a_part)
 {
     TrianglesSubpart& added = AddEmptyTrianglesSubpart();

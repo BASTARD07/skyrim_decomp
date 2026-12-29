@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the form is that of the matched twin 0x15a5210 (FreeFunction_15a5210.cpp).
 // Function15a51b0, Table15a51b0, Entry15a51b0, unk00, unk28, unk2C, entries, unk20, count, a_table, a_index: GUESS(low)
 // Scope15a5210, Begin15a5210, End15a5210: from FreeFunction_15a5210.h, labelled there
+// SPDX-License-Identifier: CC0-1.0
 #pragma once
 
 #include <cstddef>

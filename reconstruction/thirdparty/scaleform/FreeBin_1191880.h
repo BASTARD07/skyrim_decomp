@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the declarations of the included header, labelled there).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation, through the included header; the declarations of the included header, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
-// FreeBin_1191880, ListBin_1191880, TreeBin_1191880, ListBin1, ListBin2, TreeBin1, Mask, Roots, Unlink, listNode, idx, root: GUESS(low); a view of FreeBin_1192510, which keeps its members private
+// ListBin1, ListBin2, TreeBin1, Mask, Roots: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in FreeBin_1192510.h
+// FreeBin_1191880, ListBin_1191880, TreeBin_1191880, FreeBlocks, Unlink, listNode, idx, root: GUESS(low); a view of FreeBin_1192510, which keeps its members private
 // Pull: as in the merged AllocBitSet2_11a6a60.h
 // BinLNode_1192510, BinTNode_1192510, FreeBin_1192510: from FreeBin_1192510.h, labelled there
 // SPDX-License-Identifier: CC0-1.0
@@ -62,3 +63,4 @@ private:
     TreeBin_1191880 TreeBin1;    // 410
     std::size_t     FreeBlocks;  // 618
 };
+static_assert(sizeof(FreeBin_1191880) == 0x620, "FreeBin_1191880 size");

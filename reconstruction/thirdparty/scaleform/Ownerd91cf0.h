@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// Ownerd91cf0, Functiond91cf0, WeakProxy, weak, object, unk00: GUESS(low)
-// GMemoryHeap, g_globalHeap, Free, GRefCountNTSImpl, AddRef, Release: from GRefCountImplCore.h, labelled there
+// Ownerd91cf0, Functiond91cf0, WeakProxy, WeakPointer, Resolve, proxy, refCount, weak, object, unk00, resolved, held, result: GUESS(low)
+// GMemoryHeap, g_globalHeap, Free, GRefCountNTSImpl, GPtr, Release: from GRefCountImplCore.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
@@ -24,12 +24,32 @@ struct WeakProxy
     GRefCountNTSImpl* object;    // 08
 };
 
+// Refers to an object without keeping it alive.
+struct WeakPointer
+{
+    // The object with a reference of its own, or nothing. Once the object is gone, the pointer gives up its proxy.
+    GPtr<GRefCountNTSImpl> Resolve()
+    {
+        if (proxy) {
+            GRefCountNTSImpl* const object = proxy->object;
+            if (object) {
+                return GPtr<GRefCountNTSImpl>(object);
+            }
+            proxy->Release();
+            proxy = nullptr;
+        }
+        return GPtr<GRefCountNTSImpl>();
+    }
+
+    WeakProxy* proxy;  // 00
+};
+
 class Ownerd91cf0
 {
 public:
     GRefCountNTSImpl* Functiond91cf0();  // compared: 0xd91cf0
 
     std::uint64_t unk00[0xD];  // 00
-    WeakProxy*    weak;        // 68
+    WeakPointer   weak;        // 68
 };
 static_assert(offsetof(Ownerd91cf0, weak) == 0x68, "Ownerd91cf0::weak offset");

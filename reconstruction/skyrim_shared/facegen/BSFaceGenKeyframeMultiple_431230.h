@@ -3,7 +3,7 @@
 // BSFaceGenKeyframeMultiple, BSFaceGenKeyframe: EXE_RTTI
 // values, count, isUpdated, BSFaceGenKeyframeMultiple::SetValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // type, timer: names of the merged BSFaceGenAnimationData_423010.h
-// SetType, SetCount, GetValue, a_type, a_count, a_clear, a_index, a_other: GUESS(low); CrashLogger names the callee of SetCount bhkSPCollisionObject::LoadBinary, which does not fit its use here
+// SetType, SetTimer, a_timer, SetCount, GetValue, a_type, a_count, a_clear, a_index, a_other: GUESS(low); CrashLogger names the callee of SetCount bhkSPCollisionObject::LoadBinary, which does not fit its use here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
@@ -21,6 +21,14 @@ public:
     {
         if (a_type != -1) {
             type = a_type;
+        }
+    }
+
+    // Changes the time if it is another one.
+    void SetTimer(float a_timer)
+    {
+        if (a_timer != timer) {
+            timer = a_timer;
         }
     }
 

@@ -15,15 +15,9 @@ StringRef_c61840& StringPool_c61840::GetString(StringRef_c61840& a_result, const
     if (a_text) {
         CountedObject_c61840* found = static_cast<CountedObject_c61840*>(objects.GetWithDefault(a_text, nullptr));
         if (!found) {
-            void* memory = static_cast<ThreadMemory_c61840*>(TlsGetValue(g_threadMemorySlot325a844))->heap->BlockAlloc(sizeof(InternedStringRefCounted));
-            static_cast<InternedStringRefCounted*>(memory)->memorySize = sizeof(InternedStringRefCounted);
-            char* kept = static_cast<char*>(texts.GetWithDefault(a_text, nullptr));
-            if (!kept) {
-                kept = DuplicateText(a_text);
-                texts.Insert(kept, kept);
-            }
-            found = new (memory) InternedStringRefCounted(kept);
-            objects.Insert(kept, found);
+            InternedStringRefCounted* const made = new InternedStringRefCounted(Intern(a_text));
+            objects.Insert(made->text, made);
+            found = made;
         }
         a_result.Assign(found);
     }

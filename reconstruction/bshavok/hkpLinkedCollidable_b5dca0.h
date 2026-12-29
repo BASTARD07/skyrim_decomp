@@ -104,8 +104,8 @@ public:
     std::int8_t                     m_ownerOffset;              // 20
     std::uint8_t                    m_forceCollideOntoPpu;      // 21
     std::uint16_t                   m_shapeSizeOnSpu;           // 22
-    hkpTypedBroadPhaseHandle m_broadPhaseHandle;         // 24
-    BoundingVolumeData       m_boundingVolumeData;       // 30
+    hkpTypedBroadPhaseHandle        m_broadPhaseHandle;         // 24
+    BoundingVolumeData              m_boundingVolumeData;       // 30
     float                           m_allowedPenetrationDepth;  // 68
 };
 
@@ -115,7 +115,7 @@ class hkpLinkedCollidable : public hkpCollidable
 public:
     hkpLinkedCollidable(void* a_shape, void* a_motion, std::int8_t a_type);
 
-    CollisionEntryArray      m_collisionEntries;         // 70
+    CollisionEntryArray             m_collisionEntries;         // 70
 };
 static_assert(offsetof(hkpLinkedCollidable, m_broadPhaseHandle) == 0x24, "m_broadPhaseHandle offset");
 static_assert(offsetof(hkpLinkedCollidable, m_boundingVolumeData) == 0x30, "m_boundingVolumeData offset");

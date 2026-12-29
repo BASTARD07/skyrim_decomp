@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BGSKeywordForm_1d8600.h"
 
-// The game's array delete.
+// The game's array delete. operator delete[], a_memory: GUESS(low); that it hands the memory to the memory manager is read from the image
 inline void operator delete[](void* a_memory) noexcept
 {
     MemoryManager::Instance().Deallocate(a_memory, false);
