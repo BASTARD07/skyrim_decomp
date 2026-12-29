@@ -28,7 +28,7 @@ struct ReindexNode
     std::uint64_t    unk00;        // 00
     hkBool           isTerminal;   // 08
     std::uint32_t    unk0C[7];     // 0C
-    std::int32_t     firstNumber;  // 28
+    std::int32_t     firstNumber;  // 28, cleared again when the walk leaves the node
     std::int32_t     endNumber;    // 2C
     std::uint32_t    unk30[3];     // 30
     hkBool           isVisited;    // 3C

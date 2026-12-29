@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1051b70 GetShapeAtKeys1051b70
@@ -20,7 +20,7 @@ inline std::uint32_t FindLastKey1051b70(const std::uint32_t* a_keys, std::uint32
 }
 
 // Follows a list of shape keys from an outer shape to the shape inside it, from the last key down to a given level.
-// Between two levels the walk goes through the game's object of the shape that holds the next children.
+// Between two levels the walk goes through the game's object of the shape that holds the next children: a tree has it at its container, a list is that shape itself.
 const hkpShape* GetShapeAtKeys1051b70(const hkpShape* a_shape, const std::uint32_t* a_keys, std::uint32_t a_numKeys, void* a_buffer, std::uint32_t a_lastLevel)
 {
     const hkpShape* shape = a_shape;
@@ -34,10 +34,10 @@ const hkpShape* GetShapeAtKeys1051b70(const hkpShape* a_shape, const std::uint32
             wrapper = nullptr;
             if (shape && level > a_lastLevel) {
                 const hkpShapeType type = shape->type;
-                if (type == hkpShapeType::kCollection8 || type == hkpShapeType::kMopp10) {
+                if (type == hkpShapeType::kBVTree || type == hkpShapeType::kMOPP) {
                     const auto* children = static_cast<const hkpShapeCollection*>(shape->GetContainer());
                     wrapper = children ? children->userData : nullptr;
-                } else if (type == hkpShapeType::kBvTree9) {
+                } else if (type == hkpShapeType::kList) {
                     wrapper = shape->userData;
                 }
             }

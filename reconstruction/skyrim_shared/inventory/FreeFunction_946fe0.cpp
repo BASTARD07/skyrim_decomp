@@ -20,7 +20,7 @@ float Function946fe0(InventoryEntryData* a_entry, bool a_ignoreWorn)
         const std::uint16_t maxCharge = object->GetMaxCharge(extraData);
         if (enchantment && maxCharge) {
             if (!a_ignoreWorn && a_entry->IsWorn()) {
-                const std::int32_t chargeValue = GetChargeActorValue5d51c0(enchantment, a_entry->GetWornExtraDataList(true) == nullptr);
+                const std::int32_t chargeValue = enchantment->GetCostActorValue(a_entry->GetWornExtraDataList(true) ? 0 : 1);
                 percent = (chargeValue != kNoActorValue ? g_player3230778->actorValueOwner.GetActorValue(chargeValue) : 0.0f) * percent / maxCharge;
             } else if (extraData) {
                 percent = a_entry->GetItemCharge() * percent / maxCharge;

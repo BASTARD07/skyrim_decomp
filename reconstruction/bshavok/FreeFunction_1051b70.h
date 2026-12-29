@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpShape::GetContainer, hkpShape::userData, hkpShape::type, hkpShapeType, hkpShapeContainer, hkpShapeContainer::GetChildShape, a_key, a_buffer, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpShapeCollection, bhkShape, bhkShape::referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// kCollection8, kBvTree9, kMopp10, kInvalidKey: GUESS(low); the kinds tested here, their names are not confirmed
+// kBVTree, kList, kMOPP: CRASHLOGGER_PDB(59818@2026.10.24); values of hkpShapeType
+// kInvalidKey: GUESS(low)
 // GetShapeAtKeys1051b70, FindLastKey1051b70, a_shape, a_keys, a_numKeys, a_lastLevel: GUESS(low)
 // shape, wrapper, level, key, collection, children, found, last, Slot01, Slot02, Slot03, unk00, unk08: GUESS(low)
 #pragma once
@@ -34,9 +35,9 @@ public:
 
 enum class hkpShapeType : std::int32_t
 {
-    kCollection8 = 8,
-    kBvTree9 = 9,
-    kMopp10 = 10
+    kBVTree = 8,
+    kList = 9,
+    kMOPP = 10
 };
 
 class hkpShape

@@ -8,7 +8,7 @@
 
 // Pulls the surface out to a new point in front of a facet: the facets that the point can see are removed, and new ones
 // connect the point with the boundary that is left. Returns zero when that worked, otherwise one and the reason.
-int ExpandFacet_cc6130(const SearchSettings_cc6130& a_settings, FacetSearch& a_search, SearchFacet& a_facet, const hkVector4& a_point, std::int32_t& a_result)
+int ExpandFacet_cc6130(const SearchSettings_cc6130& a_settings, FacetSearch& a_search, SearchFacet& a_facet, const hkVector4& a_point, ExpansionResult_cc6130& a_result)
 {
     constexpr float kTolerance = 1.0e-7f;
     constexpr float kDistant = 3.40282e38f;

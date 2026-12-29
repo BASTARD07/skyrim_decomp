@@ -2,17 +2,27 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function946fe0, a_entry, a_ignoreWorn, percent, extraData, enchantment, maxCharge, chargeValue, kFullPercent, kNoActorValue: GUESS(low)
-// TESForm, EnchantmentItem, ExtraDataList, InventoryEntryData, InventoryEntryData::IsWorn, extraLists, object, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// InventoryEntryData::GetWornExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::GetEnchantment, TESForm::GetMaxCharge, InventoryEntryData::GetItemCharge, GetFirstExtraData, GetChargeActorValue5d51c0, ExtraListNode, item, next: GUESS(low)
-// Slot00, unk000, actorValueOwner, g_player3230778, a_extraList, a_value, a_enchantment, a_hand, a_leftHand: GUESS(low)
+// TESForm, MagicItem, EnchantmentItem, ExtraDataList, InventoryEntryData, InventoryEntryData::IsWorn, extraLists, object, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// InventoryEntryData::GetWornExtraDataList, TESForm::GetEnchantment, TESForm::GetMaxCharge, MagicItem::GetCostActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
+// InventoryEntryData::GetItemCharge, GetFirstExtraData, ExtraListNode, item, next: GUESS(low)
+// Slot00, unk000, actorValueOwner, g_player3230778, a_extraList, a_value, a_castSource, a_leftHand: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class EnchantmentItem;
 class ExtraDataList;
+
+class MagicItem
+{
+public:
+    // Which actor value pays for the item when it is cast from a source, 0 for the left hand and 1 for the right one; or -1.
+    std::int32_t GetCostActorValue(std::int32_t a_castSource);  // callee at 0x5d51c0
+};
+
+class EnchantmentItem : public MagicItem
+{
+};
 
 class TESForm
 {
@@ -58,8 +68,5 @@ public:
 static_assert(offsetof(PlayerCharacter, actorValueOwner) == 0xB8, "PlayerCharacter::actorValueOwner offset");
 
 extern PlayerCharacter* g_player3230778;  // rva: 0x3230778
-
-// Which actor value holds the charge of an enchanted item in one hand, or -1.
-std::int32_t GetChargeActorValue5d51c0(EnchantmentItem* a_enchantment, std::uint32_t a_hand);  // callee at 0x5d51c0
 
 float Function946fe0(InventoryEntryData* a_entry, bool a_ignoreWorn);  // compared: 0x946fe0

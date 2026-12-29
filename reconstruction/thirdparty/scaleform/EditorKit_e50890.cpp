@@ -27,7 +27,7 @@ Scaleform::GFx::Text::EditorKit::EditorKit(Render::Text::DocView* a_view) :
 }
 
 // Handles a typed character: it goes in at the caret or takes the place of the selection. In overwrite mode it replaces the
-// character behind the caret. Returns whether the caret moved.
+// character behind the caret. Returns whether the caret or an end of the selection had to move.
 bool Scaleform::GFx::Text::EditorKit::InsertCharacter(std::uint32_t a_character)
 {
     constexpr wchar_t kFirstPrintable = 0x20;

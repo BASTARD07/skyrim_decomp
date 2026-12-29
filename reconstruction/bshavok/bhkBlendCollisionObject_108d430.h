@@ -12,6 +12,7 @@
 
 #include "NiAVObject_1054aa0.h"
 
+// The merged definition takes the motion type of hkpMotion, whose header cannot be included next to this one.
 bool IsMovingMotion105a590(const BodyMotionType& a_motion);  // callee at 0x105a590
 
 // A collision object that blends between the animation and the physics body.

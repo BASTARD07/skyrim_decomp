@@ -5,7 +5,8 @@
 // Adapted bodies: none
 #include "bhkBlendCollisionObject_108d430.h"
 
-// Gives the body another kind of motion and sets the two blend weights: zero for a moving one, otherwise one.
+// Gives the body another kind of motion and sets the two blend weights: zero for a moving one,
+// otherwise one, and also one when the body does not take the moving one.
 // The body is the one of this object unless the caller hands over a rigid body.
 void bhkBlendCollisionObject::SetMotionType(BodyMotionType a_motion, bhkWorldObject* a_body, bool a_activate)
 {

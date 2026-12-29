@@ -42,4 +42,4 @@ inline const Planecc64a0& FacetPlane(const SearchFacet& a_facet)
 // Puts new facets between the point and the boundary of the removed ones. Returns zero when that worked.
 int BuildFan_cc8500(FacetSearch& a_search, int a_numBoundary, SearchEdge* a_boundary, const hkVector4& a_point);  // callee at 0xcc8500
 
-int ExpandFacet_cc6130(const SearchSettings_cc6130& a_settings, FacetSearch& a_search, SearchFacet& a_facet, const hkVector4& a_point, std::int32_t& a_result);  // compared: 0xcc6130
+int ExpandFacet_cc6130(const SearchSettings_cc6130& a_settings, FacetSearch& a_search, SearchFacet& a_facet, const hkVector4& a_point, ExpansionResult_cc6130& a_result);  // compared: 0xcc6130

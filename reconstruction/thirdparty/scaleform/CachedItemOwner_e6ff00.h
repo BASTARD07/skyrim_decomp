@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CachedItemOwner_e6ff00, ReleaseItems, CachedItem_e6ff00, ItemLink_e6ff00, RingLink_e6ff00, ItemEntryHash_e6ff00, ItemRef_e6ff00, ItemEntry_e6ff00, RendererView_e6ff00, ItemOwner_e6ff00, ItemPool_e6ff00, ItemBlock_e6ff00: GUESS(low) STANDIN
 // FreeMemory_e6ff00, Destroy, a_item, heap, Release, Reset, Forget, renderer, handle, previous, next, item, places, first, second, reference, owner, isRegistered, registration, links, pool: GUESS(low)
-// unk00, unk08, unk18, unk28, unk30, unk50, data, size, capacity, a_reference, a_mode, a_registration, a_memory, a_entry, link, unk10, Slot00 to Slot33, kDropAll: GUESS(low)
-// GHashSetBase, GlobalHashAllocator, GHashsetEntry, PointerHash: from GHashSetBase.h, labelled there
+// unk00, unk50, data, size, capacity, a_reference, a_mode, a_registration, a_memory, a_entry, link, unk10, Slot00 to Slot33, kDropAll: GUESS(low)
+// GHashSetBase, GlobalHashAllocator, GHashsetEntry: from GHashSetBase.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -96,7 +96,7 @@ struct ItemEntry_e6ff00
 
 struct ItemEntryHash_e6ff00
 {
-    UPInt operator()(const ItemEntry_e6ff00& a_entry) const { return a_entry.unk00[0]; }
+    UPInt operator()(const ItemEntry_e6ff00& a_entry) const;
 };
 
 struct CachedItem_e6ff00

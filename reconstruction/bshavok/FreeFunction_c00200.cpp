@@ -10,6 +10,7 @@
 // unless its point is within the tolerance of both of its ends. Without points every short stretch counts as loose.
 void SortSpan_c00200(std::uint16_t a_spanIndex, std::uint16_t a_pointIndex, const Span_c00200* a_spans, const float* a_points, float a_tolerance, hkArray<LoosePoint_c00200>& a_loose, hkArray<LongSpan_c00200>& a_long)
 {
+    // NOTE: only the address is taken here; the points may be missing, which is tested below
     const float& point = a_points[a_pointIndex];
     if (!(a_spans[a_spanIndex].length > a_tolerance * 2.0)) {
         if (!a_points || a_spans[a_spanIndex].start < point - a_tolerance || a_spans[a_spanIndex].start + a_spans[a_spanIndex].length > point + a_tolerance) {

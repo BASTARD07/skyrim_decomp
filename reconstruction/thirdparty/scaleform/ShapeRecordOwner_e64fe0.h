@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing; through the included header, community headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the resize steps are adapted from the cited CommonLibSSE-NG body; the rest is an original reconstruction from the pinned image listing.
+// Adapted bodies: GrowingArray_e64fe0::Resize is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT), without the destruction of elements
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ShapeRecordOwner_e64fe0, AddShape, GetShapes, ShapeIndex_e64fe0, ShapeRecord_e64fe0, ShapePoint_e64fe0, ShapeEdge_e64fe0, GrowingArray_e64fe0: GUESS(low) STANDIN
 // Resize, PushBack, shapes, indices, isLocked, needsUpdate, index, unk00, unk04, unk08, unk0C, unk20, unk98, kind, first, second, x, y, z, edges, unk144, unk148, unk14C, unk150: GUESS(low)
-// a_shape, a_size, a_value, a_index, a_other, added, list, info, memory, oldSize: GUESS(low)
+// oldSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the local of GArrayDataBase::ResizeNoConstruct, used in Resize
+// a_shape, a_size, a_value, a_index, a_other, added, list, info, memory: GUESS(low)
 // GArrayDataBase, AutoHeapAllocator, GMemory, AllocInfo: from GArrayDataBase_e5f480.h, labelled there
 #pragma once
 
