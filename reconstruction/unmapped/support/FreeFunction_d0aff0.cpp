@@ -27,6 +27,7 @@ char* FormatNumber_d0aff0(std::uint32_t a_value, char* a_buffer, std::uint64_t a
             highest = bit == 0 ? highest : first;
             *first = static_cast<char>((bit != 0) + '0');
             ++i;
+            // NOTE: original goes back to the lowest bit after the highest one, although the loop ends there
             mask = (mask << 1) ? (mask << 1) : 1;
         }
         if (highest == nullptr) {
