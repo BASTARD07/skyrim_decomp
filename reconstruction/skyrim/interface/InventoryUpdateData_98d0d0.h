@@ -12,8 +12,9 @@
 // unk09: GUESS(low); the second of those bytes
 // BSString::text, BSString::length, BSString::maxLength, a_size: GUESS(low)
 // BSString::Set, BSString::MakeBlock, BSString::EndAt, a_text, a_maxLength, a_length: GUESS(low); Set and EndAt are named as in the merged bscore/BSStringT_630bb0.h
-// IAllocatorFunctor, Allocate, Reallocate, Deallocate, Free, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSTArray_675110.h
-// Add, AddUninitialized, a_allocator, a_capacity, a_value: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_675110.h
+// IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_675110.h
+// Free, a_allocator, a_capacity, a_value, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low); as in the merged bscore/BSTArray_675110.h
 // a_object: GUESS(low)
 // g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same name
 // BSTDerivedCreator: from bssystem/BSTDerivedCreator.h, labelled there

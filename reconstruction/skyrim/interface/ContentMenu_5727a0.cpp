@@ -23,10 +23,10 @@ void ContentMenu::Function5727a0(std::uint32_t a_resultCode)
         unk68.Invoke(g_string18eede8, nullptr, nullptr, 0);
         FinishUpdate();
         messageBox1B8 = new MessageBoxData();
-        // literal: OBSERVED; length folded
+        // literal: OBSERVED; length folded. A key of the interface's translation files; BSString::Set takes the length of the text. The extern const char form was tried and did not match: the length is then counted when the game runs.
         messageBox1B8->bodyText = "$CreateAcct_BNET_CANNOT_CONNECT";
         messageBox1B8->unk38 = kMessageBoxType5727a0;
-        // literal: OBSERVED; length folded
+        // literal: OBSERVED; length folded. A key of the interface's translation files; BSString::Set takes the length of the text. The extern const char form was tried and did not match: the length is then counted when the game runs.
         messageBox1B8->buttonText.Add("$CONTINUE");
         messageBox1B8->callback = new errorCallback(this);
         messageBox1B8->unk48 = 10;
