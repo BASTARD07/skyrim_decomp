@@ -70090,6 +70090,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/FreeFunction_ca68c0` | `Functionca68c0` (GUESS) | `sse-steam-1-7-104` / `0xca68c0` / 631 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xca68c0.json` | matched | full | - |
 | `bshavok/FreeFunction_ca6b40` | `Functionca6b40` (GUESS) | `sse-steam-1-7-104` / `0xca6b40` / 665 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xca6b40.json` | matched | full | - |
 | `bshavok/FreeFunction_ca6de0` | `Functionca6de0` (GUESS) | `sse-steam-1-7-104` / `0xca6de0` / 673 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xca6de0.json` | matched | full | - |
+| `bshavok/FreeFunction_ca7300` | `Functionca7300` (GUESS) | `sse-steam-1-7-104` / `0xca7300` / 395 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xca7300.json` | matched | full | - |
 | `unmapped/support/Objcb1240` | `Functioncb1240` (GUESS) | `sse-steam-1-7-104` / `0xcb1240` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcb1240.json` | matched | full | - |
 | `bshavok/FreeFunction_cb1250` | `Functioncb1250` (GUESS) | `sse-steam-1-7-104` / `0xcb1250` / 36 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xcb1250.json` | matched | full | - |
 | `unmapped/leaves/LeafForwardcb1a60` | `LeafForwardcb1a60::Forward` (GUESS) | `sse-steam-1-7-104` / `0xcb1a60` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcb1a60.json` | matched | family | open |
