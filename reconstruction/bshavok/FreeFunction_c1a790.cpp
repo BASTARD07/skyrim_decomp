@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names through the included headers; unopened FNV/FO3/FO4 sibling locations reported by the origin check in SolverAccumulator_c16d70.h).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xc1a790 IntegrateAccumulators
-// Adapted bodies: none.
+// Adapted bodies: none; SolverAccumulator_c16d70.h notes the three unopened sibling resemblances for operator+.
 #include "FreeFunction_c1a790.h"
 
 // Component-wise comparisons.
