@@ -2943,6 +2943,18 @@ def dropped_claims_text(rvas):
             'function that a header comment mentions, no action is needed.')
 
 
+def unnamed_functions_text(found, shown=10):
+    """The sticky comment for functions with a `// CI hash:` line that no header line names."""
+    rows = [f'- `{unit}`: 0x{rva:x}' for unit, rvas in sorted(found.items()) for rva in rvas]
+    lines = ['These functions have a `// CI hash:` line, but no `// 0x<rva> <Name>` line in the comment block at the '
+             'top of the unit names them, so they would be neither compared nor reviewed:', *rows[:shown]]
+    if len(rows) > shown:
+        lines.append(f'- and {len(rows) - shown} more')
+    lines.append('Add that line for each one to the `//` lines at the very top of the unit (a line below any code, '
+                 '`#pragma` or `#include` does not count) and push; the bot checks again on the next push.')
+    return '\n'.join(lines)
+
+
 def header_rejection(problems, shown=10):
     """The sticky comment for a PR whose new or changed unit headers break a header rule (compact header,
     Source exposure, GPL SPDX line, full sibling pin): each problem as header_check words it."""
@@ -6821,7 +6833,8 @@ class Bot:
         member of a class template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
-        finds unchanged. That list only decides who gets the credit, never what may skip a review.
+        finds unchanged. That list decides who gets the credit and which approvals cannot merge a head beside a
+        failure, never what may skip a review.
         """
         from check_source_digest import fresh_closure as include_closure
         tree = self.tree
@@ -8686,6 +8699,8 @@ class Bot:
         if not functions:
             raise Rejected('functions', 'No function headers were found in the changed units, so there is nothing '
                            'to compare. Each function needs its `// RVA 0x..., N bytes` header; fix that and push.')
+        if unnamed := self.unnamed_functions(base, files):
+            raise Rejected('rva-headers', unnamed_functions_text(unnamed))
         # The earlier check had only the description's claim block; the linked claims must cover what the units
         # actually define, and the 15-minute rule counts those functions.
         self.check_claim_first(pr, state)
@@ -8817,6 +8832,13 @@ class Bot:
                                  {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
+        alone = reused and not passed and decide(everything, host1, host2, dict.fromkeys(reused, 'approve'),
+                                                 companions=extra, stale=stale, refused=refused)
+        if alone and alone['merge'] and not any(v.startswith('fail:') for v in alone['verdicts'].values()):
+            # No changed function is left to review, yet the unchanged ones alone would merge the PR (the others may
+            # be debt only). Nothing merges unread and records need a review file, so review those. Beside a failed or
+            # refused function they are not reviewed: they must not merge the PR (the check after `decide` below).
+            passed, reused = reused, []
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
             progress.begin('review', 1)  # `review` counts its parts when there are several
@@ -8884,9 +8906,13 @@ class Bot:
         removed = state.once('removed', lambda: self.removed_accepted(units, files, everything))
         decision = decide(everything, host1, host2, verdict, leak=leak, companions=extra, stale=stale,
                           leak_evidence=evidence_kinds, refused=set(refused))
-        # With no review run, only untouched accepted functions can be `matched`. Recording those again must not
-        # merge a PR whose own functions failed; there is no review file to land it with either.
-        if not passed and any(v.startswith('fail:') for v in decision['verdicts'].values()):
+        # When the review approved none of the functions it was given, or did not run, only untouched accepted ones can
+        # be `matched`. Recording those again must not merge a PR whose own functions failed: the squash carries the
+        # whole head, so the rejected source would land on main. An untouched one that the review comparison could
+        # not locate was reviewed again; the credit comparison still knows it, so it does not count here.
+        credited = set(state.get('credit-unchanged' + sfx) or ())
+        if (not any(decision['verdicts'].get(r) == 'matched' and r not in credited for r in passed)
+                and any(v.startswith('fail:') for v in decision['verdicts'].values())):
             decision['merge'] = False
         if author_must_merge and all(r in behind for r, v in decision['verdicts'].items() if v == 'fail:precheck'):
             decision['author_must_merge'] = True
@@ -10285,6 +10311,31 @@ class Bot:
                            'Fix or remove that header and push; the bot checks again on the next push.'
                            + (('\n' + dropped_claims_text(dropped)) if dropped else ''))
         return {u: sorted(rs) for u, rs in units.items()}
+
+    def unnamed_functions(self, base, files):
+        """{unit .cpp: [rva]} that a `// CI hash:` line the PR adds binds while no header line names the function.
+
+        The bot compares and reviews what the headers name, so such a function would be neither, and the PR would
+        look like one that adds nothing (#6278, #6252). Accepted functions are left out: their records name them.
+        """
+        from ci_target_hash_check import REQUEST  # the lines the CI hash job compiles and compares
+        claims = self.unit_claims(files)
+        before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
+        bound = {}
+        for cpp in claims:
+            text = (self.tree / cpp).read_text(encoding='utf-8-sig', errors='replace')
+            if rvas := {int(m[1], 16) for m in REQUEST.finditer(text)} - claims[cpp]:
+                bound[cpp] = rvas
+        if not bound:
+            return {}
+        old = self.blob_texts(base, [before.get(cpp, cpp) for cpp in bound])
+        accepted = {fn['rva'] for fn in self.progress_inventory()['functions'] if fn['status'] == 'matched'}
+        out = {}
+        for cpp, rvas in sorted(bound.items()):
+            text = (old.get(before.get(cpp, cpp)) or '').lstrip('\ufeff')
+            if left := rvas - accepted - {int(m[1], 16) for m in REQUEST.finditer(text)}:
+                out[cpp] = sorted(left)
+        return out
 
     def dropped_claims(self, files):
         """Claimed RVAs that have no target row and so are not compared; [] when the shards are absent."""
