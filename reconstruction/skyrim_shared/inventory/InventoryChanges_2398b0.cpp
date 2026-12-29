@@ -14,6 +14,7 @@ InventoryEntryData* InventoryChanges::GetFirstFoodEntry()
     const std::uint32_t count = container->numContainerObjects;
     ContainerObject** const objects = container->containerObjects;
     IngredientItem* ingredient;
+    // NOTE: the original keeps the last potion while it looks at an ingredient, so the food test below sees it again
     AlchemyItem* potion = nullptr;
     for (std::uint32_t i = 0; i < count; ++i) {
         ingredient = dynamic_cast<IngredientItem*>(objects[i]->obj);

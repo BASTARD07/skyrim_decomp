@@ -7,7 +7,8 @@
 // BSSimpleList, BSSimpleList::AddHead: from bscore/BSSimpleList.h, labelled there
 // gridCells, GetVersion, LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// LoadVariableSizedValue, LoadFormID, LookupFormByID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadVariableSizedValue, LoadFormID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LookupFormByID: GUESS(low); as in merged units, TESForm::LookupByID in the community headers
 // ActorBaseCount, TES::Function1a7660, actorBaseCounts, actorBase, count, GetCellSlot, Function617f20, CreateRefHandle17e640, QHandleCount, GetRefHandle, refCount, handle, g_dataHandler219ded8, g_saveLoadGame3223e18, g_savedRefHandles219e7e8, g_nullHandle219e55c, unk00, unk80, unk0C: GUESS(low)
 #pragma once
 
@@ -26,7 +27,7 @@ class BSHandleRefObject
 public:
     virtual ~BSHandleRefObject();  // 00
 
-    // The number of holders of the object's handle.
+    // The number of references to the object.
     std::uint32_t QHandleCount() const { return refCount & 0x3ff; }
 
     std::uint32_t refCount;  // 08

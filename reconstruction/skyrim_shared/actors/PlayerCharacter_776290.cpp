@@ -29,8 +29,8 @@ inline float NormalizeAngle776290(float a_angle)
 // actor's movement.
 void PlayerCharacter::Function776290(float a_delta, void*, float* a_turn)
 {
-    BSPointerHandle<TESObjectREFR> handle = g_crosshairPickData31e0b70->targetActor;
-    HandlePointer17ebe0<TESObjectREFR> reference(handle);
+    ObjectRefHandle handle(g_crosshairPickData31e0b70->GetTargetActor());
+    const ObjectRefPtr reference(handle);
     if (reference) {
         Actor* const actor =
             reference->formType == TESForm::kActorCharacter ? static_cast<Actor*>(reference.get()) : nullptr;

@@ -15,7 +15,7 @@ inline void ActorBaseCount::Load(BGSLoadGameBuffer* a_buffer)
     a_buffer->LoadDataEndian(&count, 2, 2);
 }
 
-// The handle of a placed object; an object nobody holds a handle to has the null one.
+// The handle of a placed object; an object without any reference to it has the null one.
 inline ObjectRefHandle GetRefHandle(TESObjectREFR* a_ref)
 {
     if (a_ref && a_ref->QHandleCount() == 0) {

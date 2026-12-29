@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; sibling sources; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the cited sibling file and checked against the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_8_o2.cpp:369
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BIPOBJECT, BIPOBJECT::item, BipedAnim, BipedAnim::objects, BipedAnim::bufferedObjects, TESNPC, TESRace, TESRace::skin, TESNPC::skin, TESNPC::race, BGSSaveLoadGame, InventoryChanges, InventoryChanges::IItemChangeVisitor, IItemChangeVisitor::Visit, IItemChangeVisitor::ShouldVisit, InventoryChanges::VisitWornItems, TESNPC::actorBaseFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, objects are untyped where the function does not look into them
 // InitWornVisitor, ShouldRunDefaultWornVisitor: EXE_RTTI
