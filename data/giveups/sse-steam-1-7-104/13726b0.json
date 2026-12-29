@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used aggregate initialization and the shared payload type. Tried a conditional accessor, a scoped temporary and a named result."
+      ],
+      "still_differs": "One exception frame slot differs and the assignment to the text pointer is split.",
+      "suspected_cause": "The text temporary may have a different lifetime.",
+      "best_similarity": 81.63,
+      "similarity_basis": "200 of 245 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
