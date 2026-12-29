@@ -38554,6 +38554,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj5b1b00` | `Function5b1b00` (GUESS) | `sse-steam-1-7-104` / `0x5b1b00` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5b1b00.json` | matched | full | - |
 | `unmapped/support/FreeFunction_5b1b20` | `Function5b1b20` (GUESS) | `sse-steam-1-7-104` / `0x5b1b20` / 202 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5b1b20.json` | matched | full | - |
 | `unmapped/support/FreeFunction_5b1bf0` | `Function5b1bf0` (GUESS) | `sse-steam-1-7-104` / `0x5b1bf0` / 217 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5b1bf0.json` | matched | full | - |
+| `skyrim/interface/FreeFunction_5b1cd0` | `Function5b1cd0` (GUESS) | `sse-steam-1-7-104` / `0x5b1cd0` / 2477 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5b1cd0.json` | matched | full | - |
 | `skyrim/interface/FreeFunction_5b2690` | `Function5b2690` (GUESS) | `sse-steam-1-7-104` / `0x5b2690` / 385 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x5b2690.json` | matched | full | - |
 | `skyrim/interface/FreeFunction_5b2690` | `Function5b2820` (GUESS) | `sse-steam-1-7-104` / `0x5b2820` / 385 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x5b2820.json` | matched | full | - |
 | `skyrim/interface/FreeFunction_5b2690` | `Function5b29b0` (GUESS) | `sse-steam-1-7-104` / `0x5b29b0` / 385 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x5b29b0.json` | matched | full | - |
@@ -41545,6 +41546,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/DeletingWrapper6512c0` | `DeletingWrapper6512c0::~DeletingWrapper6512c0` (GUESS) | `sse-steam-1-7-104` / `0x6512c0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6512c0.json` | matched | full | checked |
 | `unmapped/support/Main_651300` | `Function651300` (GUESS) | `sse-steam-1-7-104` / `0x651300` / 469 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x651300.json` | matched | full | - |
 | `unmapped/support/Main_654480` | `Function654480` (GUESS) | `sse-steam-1-7-104` / `0x654480` / 386 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x654480.json` | matched | full | - |
+| `bsmain/FreeFunction_654610` | `Function654610` (GUESS) | `sse-steam-1-7-104` / `0x654610` / 3538 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x654610.json` | matched | full | - |
 | `unmapped/support/Main_6553f0` | `Main::Function6553f0` (GUESS) | `sse-steam-1-7-104` / `0x6553f0` / 391 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6553f0.json` | matched | full | - |
 | `bsmain/Main_655a10` | `Function655a10` (GUESS) | `sse-steam-1-7-104` / `0x655a10` / 2962 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x655a10.json` | matched | full | - |
 | `bsmain/Main_656c20` | `Main::Function656c20` (GUESS) | `sse-steam-1-7-104` / `0x656c20` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x656c20.json` | matched | full | open |
@@ -47226,6 +47228,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/controls/PlayerControls_7b0790` | `PlayerControls::Function7b0790` (GUESS) | `sse-steam-1-7-104` / `0x7b0790` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b0790.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7b07f0` | `PlayerControls::Function7b07f0` (GUESS) | `sse-steam-1-7-104` / `0x7b07f0` / 73 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x7b07f0.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7b0840` | `PlayerControls::Function7b0840` (GUESS) | `sse-steam-1-7-104` / `0x7b0840` / 206 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x7b0840.json` | matched | full | - |
+| `skyrim/controls/PlayerControls_7b0920` | `PlayerControls::Function7b0920` (GUESS) | `sse-steam-1-7-104` / `0x7b0920` / 1741 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b0920.json` | matched | full | - |
 | `unmapped/support/PlayerControls_7b1000` | `PlayerControls::Function7b1000` (GUESS) | `sse-steam-1-7-104` / `0x7b1000` / 593 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7b1000.json` | matched | full | - |
 | `skyrim/controls/PlayerControls_7b1260` | `PlayerControls::Function7b1260` (GUESS) | `sse-steam-1-7-104` / `0x7b1260` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1260.json` | matched | full | - |
 | `unmapped/support/Obj7b1280` | `Function7b1280` (GUESS) | `sse-steam-1-7-104` / `0x7b1280` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7b1280.json` | matched | full | - |
