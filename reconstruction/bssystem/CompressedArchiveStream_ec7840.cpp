@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the executable; bscore/AutoMemContext.h and bssystem/ArchiveStream_ec6be0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the executable; community declarations; bscore/AutoMemContext.h and bssystem/ArchiveStream_ec6be0.h, labelled there).
 // Code origin: original; written from the pinned image listing. The MIT line covers the community declarations of the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: StreamPointer_ec6be0::operator= in the header, from this project's matched 0xeca460 (unmapped/support/FreeFunction_eca460.cpp)
