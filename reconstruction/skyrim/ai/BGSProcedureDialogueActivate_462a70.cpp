@@ -35,6 +35,7 @@ inline void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext&
 // Makes the place to wait at when there is none that can be used, near the reference to speak to.
 inline void BGSProcedureDialogueActivateExecState::UpdateWaitLocation(const ObjectRefPtr& a_reference)
 {
+    // NOTE: original tests the reference here, although its only caller has done so; the sibling body has the same test
     if ((!pWaitLocation || !pWaitLocation->IsValid()) && a_reference) {
         AutoMemContext memoryContext(kProcedureMemoryContext);
         NiPointer<TESObjectREFR> ref(a_reference.get());

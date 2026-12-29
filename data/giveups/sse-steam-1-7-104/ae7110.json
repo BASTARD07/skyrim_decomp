@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xae7110",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "hkBool, bool, char and union forms of the test of flag 4"
+      ],
+      "still_differs": "how the flag is brought into a byte before the test",
+      "suspected_cause": "a flag type whose test gives a byte",
+      "best_similarity": 95.0,
+      "similarity_basis": "matching instruction lines, local scratch check",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
