@@ -17,6 +17,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:515 resembles NiString::Header (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiString::ToBool, NiString::MakeReversed, shared: GUESS(low)
 // NiString::CopyOnWrite: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the step are those of the merged unmapped/support/SharedText_156c710.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142970000_3_o2.cpp:180 (CopyOnWrite, through that merged unit)
+// Adapted bodies: NiString::CopyOnWrite, from SharedText_156c710::CopyOnWrite in unmapped/support/SharedText_156c710.h (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>

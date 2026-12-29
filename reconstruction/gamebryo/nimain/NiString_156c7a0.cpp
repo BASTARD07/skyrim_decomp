@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x156c7a0 NiString::MakeReversed
 // CI hash: 0x156c7a0 ?MakeReversed@NiString@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: none here; NiString_156cd80.h names those of the inline functions
 #include "NiString_156c7a0.h"
 
 // Swaps the characters from both ends towards the middle.
