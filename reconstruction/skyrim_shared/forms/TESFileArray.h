@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger layout, sibling declarations and the pinned image listing).
-// Code origin: shared declarations of the array constructor and its three file comparisons.
+// Code origin: adapted from the cited sibling declarations; layout checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESFileContainer.cpp:143 (TESFileArray)
 // Sibling source: fo4-private@1b765c70 src/Shared/FormComponents/TESFileContainer.cpp:189 (Matches)
@@ -8,7 +8,7 @@
 // TESFileArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFileArray::TESFileArray, TESFileArray::Matches, TESFileArray::WouldEqual, TESFileArray::WouldEqualMinusEnd: SIBLING(fo4-private@1b765c70, author-permission)
 // TESFile: STANDIN SIBLING(fo4-private@1b765c70, author-permission)
-// pElements, uiNumElements: GUESS(medium); from the sibling's BSStaticArray base
+// pElements, uiNumElements: SIBLING(fo4-private@1b765c70, author-permission) GUESS(medium); from the sibling's BSStaticArray base
 // AllocateElements: GUESS(low); called before the constructor copies the files
 #pragma once
 
