@@ -5,18 +5,18 @@
 // Owner593320::Function593320, Owner593320::Function594070, Owner593320::Function5934c0, Owner593320::Function593820, Owner593320::Function593a00, a_response: GUESS(low); placeholder names
 // BNETRequester, BNETRequester::ModRequestResponse, BNETRequester::ModListRequestResponse: STANDIN EXE_RTTI; the queue functions of the merged header allocate them, only their members are guessed
 // content, items: GUESS(low)
-// BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there
+// BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h, bscore/BSTArray.h and bscore/BSTArray_ce0cb0.h, labelled there
 // ContentArray593320, ArrayCount593320, ArrayCount593320::size, ArrayCount593320::unk04: STANDIN GUESS(low); declared again because the arrays of bscore/BSTArray.h, bscore/BSTArray_ce0cb0.h and BNETRequester_5f8e60.h have no append step and no step that destroys the elements and empties the array (BSTArray::Clear only frees the storage), and bscore/BSTArray_3aa130.h, which has the append step, defines BSTArrayBase differently from the array header used here
 // ContentArray593320::Clear, ContentArray593320::Empty, ContentArray593320::Function585a50, count, item, i, index, a_index, a_content: GUESS(low); Function585a50 has the name of the merged unit that matches it
 // a_freeMemory: GUESS(low); BSTArray::Clear of the merged bscore/BSTArray_3c39c0.h has the same parameter
 // ContentArray593320::Add, ArrayCount593320::AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission)
-// Allocate, Reallocate, Deallocate: GUESS(low); named like the slots of BSTArrayBase::IAllocatorFunctor in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names of the slots of BSTArrayBase::IAllocatorFunctor there
 // IAllocatorFunctor593320: STANDIN GUESS(low); a stand-in for BSTArrayBase::IAllocatorFunctor, declared again because bscore/BSTArray_3aa130.h defines BSTArrayBase differently from the array header used here
 // AllocatorFunctor593320, allocator, a_allocator, a_allocSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: STANDIN GUESS(low)
 // IsAcceptedResult593320, a_result, Function587640, a_event, a_items, a_number, a_flag: GUESS(low); what the numbers and the flag mean is not known
-// kResultOk593320, kEvent25: GUESS(low)
+// kResultOk593320, kEvent25, a_left, a_right: GUESS(low)
 // g_text18f1f08: GUESS(low); a text of the game, the merged Obj12b4f20 declares the same address as a byte
-// StrCompare15a990c, a_left, a_right: GUESS(low); CrashLogger gives the callee as the import thunk of strcmp
+// StrCompare15a990c: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24); the strcmp of the C runtime under a name of its own
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: ContentArray593320::Clear from BSTArray_ce0cb0::~BSTArray_ce0cb0 in the merged bscore/BSTArray_ce0cb0.h, shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT); ContentArray593320::Add and AllocatorFunctor593320 from BSTArray::Add and BSTArrayAllocatorFunctor in the merged bscore/BSTArray_3aa130.h, after fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
 #pragma once

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's RTTI; community headers; CrashLogger PDB names; sibling game code through a merged unit).
+// Source exposure: mixed (the pinned image listing; the image's RTTI; community headers; CrashLogger PDB names; sibling game code through a merged unit; unmapped/support/Owner593320_591e90.h, labelled there).
 // Code origin: written from the pinned image listing; the array steps follow the merged bscore/BSTArray_ce0cb0.h (element loop, release) and bscore/BSTArray_3aa130.h (append step and its functor).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x591e90 Owner591e90::Function591e90
@@ -8,7 +8,8 @@
 // CI hash: 0x593320 ?Function593320@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // accepted, items, content, kept, i, kEvent29: GUESS(low)
-// Owner591e90::Function591e90, a_response, result: GUESS(low); placeholder names
+// Owner591e90::Function591e90, a_response, handled: GUESS(low); placeholder names
+// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, Function5829a0, Function5860a0, Function593c60, Function594480, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
 // CrashLogger's size for 0x591e90 counts the code only. The compared size also has the jump tables behind the code: one of the function itself
 // and those of the handlers it contains.
 // TextOrEmpty593320, a_text: GUESS(low)
@@ -30,87 +31,87 @@ inline const char* TextOrEmpty593320(const BSStringT_5f8e60& a_text)
 // own goes to five further receivers in turn while each one returns true.
 bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response)
 {
-    bool result;
+    bool handled;
     switch (a_response->unk00) {
     case 1:
-        result = Handle586cf0(a_response);
+        handled = Handle586cf0(a_response);
         break;
     case 16:
-        result = Handle586f30(a_response);
+        handled = Handle586f30(a_response);
         break;
     case 2:
-        result = Function593320(a_response);
+        handled = Function593320(a_response);
         break;
     case 3:
-        result = Function594480(0x28, a_response, true);
+        handled = Function594480(0x28, a_response, true);
         break;
     case 4:
-        result = Function594070(a_response);
+        handled = Function594070(a_response);
         break;
     case 5:
-        result = Handle594300(a_response);
-        result |= Function594070(a_response);
+        handled = Handle594300(a_response);
+        handled |= Function594070(a_response);
         break;
     case 17:
-        result = Handle5934c0(a_response);
+        handled = Handle5934c0(a_response);
         break;
     case 6:
-        result = Handle5936a0(a_response);
+        handled = Handle5936a0(a_response);
         break;
     case 18:
-        result = Handle593820(a_response);
+        handled = Handle593820(a_response);
         break;
     case 7:
-        result = Function594480(0x27, a_response, true);
+        handled = Function594480(0x27, a_response, true);
         break;
     case 8:
-        result = Function593a00(a_response);
+        handled = Function593a00(a_response);
         break;
     case 9:
-        result = Function594480(0x2C, a_response, true);
+        handled = Function594480(0x2C, a_response, true);
         break;
     case 11:
-        result = Function594480(0x2E, a_response, true);
+        handled = Function594480(0x2E, a_response, true);
         break;
     case 10:
-        result = Function594480(0x2D, a_response, true);
+        handled = Function594480(0x2D, a_response, true);
         break;
     case 12:
-        result = Handle594600(0x37, a_response);
+        handled = Handle594600(0x37, a_response);
         break;
     case 13:
-        result = Function594480(0x2F, a_response, true);
+        handled = Function594480(0x2F, a_response, true);
         break;
     case 14:
-        result = Function594480(0x30, a_response, true);
+        handled = Function594480(0x30, a_response, true);
         break;
     case 15:
-        result = Function594480(0x31, a_response, true);
+        handled = Function594480(0x31, a_response, true);
         break;
     case 19:
-        result = Function594480(0x33, a_response, false);
+        handled = Function594480(0x33, a_response, false);
         break;
     case 20:
-        result = Function593c60(a_response);
+        handled = Function593c60(a_response);
         break;
     default:
         // NOTE: original compares each answer with true.
-        result = Function5a8470(a_response);
-        if (result == true) {
-            result = Function596cf0(a_response);
+        handled = Function5a8470(a_response);
+        if (handled == true) {
+            handled = Function596cf0(a_response);
         }
-        if (result == true) {
-            result = Function59bb40(a_response);
+        if (handled == true) {
+            handled = Function59bb40(a_response);
         }
-        if (result == true) {
-            result = Function5860a0(a_response);
+        if (handled == true) {
+            handled = Function5860a0(a_response);
         }
-        if (result == true) {
-            result = Function5829a0(a_response);
+        if (handled == true) {
+            handled = Function5829a0(a_response);
         }
         break;
     }
-    return result;
+    return handled;
 }
 
 // Reports the listed content as event 0x25 when the request went well. Returns whether the result is an accepted one.
