@@ -5,7 +5,6 @@
 // 0x146e40 BGSDualCastData::Load
 // CI hash: 0x146e40 ?Load@BGSDualCastData@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
-// BGSDualCastData::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDATA, kEDID, kOBND, kVMAD, chunkID, buffer, context, editorID, reader, a_mod: GUESS(low)
 #include "BGSDualCastData_146e40.h"
 

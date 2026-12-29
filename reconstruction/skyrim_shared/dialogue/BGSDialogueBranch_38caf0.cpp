@@ -5,7 +5,6 @@
 // 0x38caf0 BGSDialogueBranch::Load
 // CI hash: 0x38caf0 ?Load@BGSDialogueBranch@@UEAA_NPEAVTESFile@@@Z
 // Adapted bodies: the form of the subrecord loop and the editor ID case, from skyrim_shared/forms/BGSEncounterZone_28f600.cpp (BGSEncounterZone::Load)
-// BGSDialogueBranch::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDNAM, kEDID, kOBND, kQNAM, kSNAM, kTNAM, kVMAD, chunkID, context, buffer, editorID, branchType, topicID, questID, a_mod: GUESS(low)
 #include "BGSDialogueBranch_38caf0.h"
 
