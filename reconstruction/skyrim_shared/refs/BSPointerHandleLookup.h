@@ -88,7 +88,7 @@ public:
         return *this;
     }
 
-    // Lets go of the object: the pointer is empty before the count goes down.
+    // Lets go of the object. Unlike reset, it empties the pointer in any case and looks at the old object afterwards.
     void Clear()
     {
         T* const old = ptr;

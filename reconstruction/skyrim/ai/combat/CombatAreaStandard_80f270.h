@@ -12,15 +12,16 @@
 // CombatController::IsFleeing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetReferencePositionInSpace, TESObjectREFR::GetDistanceBetweenBounds, lastAttackedTimeStamp: GUESS(low); the names the merged CombatController.h gives
 // CombatUtilities::CalculateDistanceSquared, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::HasExtraData_Unsafe: GUESS(low); CrashLogger puts that name on BSExtraDataList
+// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under BSExtraDataList
 // TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6af250, Actor::Function6a32c0, Character::Function8f1b90: GUESS(low); named by address
+// Actor::Function6af250, Actor::Function6a32c0: GUESS(low); named by address
+// CombatAIFormulas::MapRangeClamped: GUESS(low); the name of the merged skyrim/ai/combat/CombatAIFormulas.h, whose NiPoint3 clashes
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReferencePositionInSpace, space: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, whose position member ReferencePositionInSpace repeats
 // CombatAreaRadius::location: GUESS(low)
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatUtilities, Character, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
+// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatUtilities, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
 // ActorState1, actorState1, flyState, ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, unk204b01, HasUnk204b01, unk*: GUESS(low)
+// ExtraDataList::HasType, ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, IsAMount, IsBeingRidden, unk*: GUESS(low)
 // g_clock324430c, g_angle19216d4, fUnk20a41d8, fUnk20a41f0, fUnk20a41c0, fUnk20a4178, fUnk20a4190, fUnk20a41a8, g_one1b5be28: GUESS(low)
 // a_other, a_type, a_form, a_duration, a_value, a_lo, a_hi, a_from, a_to, a_ref1, a_ref2, a_target, a_position: GUESS(low)
 // The types of the included headers are declared and labelled there
@@ -76,6 +77,9 @@ struct ReferencePositionInSpace
     TESForm* space;     // 10
 };
 static_assert(sizeof(ReferencePositionInSpace) == 0x18, "ReferencePositionInSpace size");
+
+// The extra data of an actor that is part of an interaction, such as a ridden one.
+constexpr std::uint32_t kInteraction = 0xA9;
 
 class ExtraDataList
 {
@@ -147,18 +151,23 @@ public:
     float        Function6a32c0(const NiPoint3& a_position);  // callee at 0x6a32c0
 
     // The second of the flags at 0x204.
-    bool HasUnk204b01() const { return unk204b01; }
+    // Whether the actor is one that can be ridden.
+    bool IsAMount() const { return isAMount; }
+
+    // Whether somebody rides the actor.
+    bool IsBeingRidden() const { return IsAMount() && extraList.HasType(kInteraction); }
 
     std::uint8_t  unkD0[0x134];      // 0D0
     std::uint32_t unk204b00 : 1;     // 204
-    std::uint32_t unk204b01 : 1;     // 204
+    std::uint32_t isAMount : 1;      // 204
 };
 static_assert(offsetof(Actor, actorState1) == 0xC8, "Actor::actorState1 offset");
 
-class Character : public Actor
+// Partial view: only the call made here.
+class CombatAIFormulas
 {
 public:
-    static float Function8f1b90(float a_value, float a_lo, float a_hi, float a_from, float a_to);  // callee at 0x8f1b90
+    static float MapRangeClamped(float a_value, float a_low, float a_high, float a_from, float a_to);  // callee at 0x8f1b90
 };
 
 class CombatUtilities
@@ -296,9 +305,6 @@ static_assert(offsetof(CombatAreaRadius, radius) == 0x48, "CombatAreaRadius::rad
 // The two flight states in which an actor is on the ground or on a perch.
 constexpr std::uint32_t kNotFlying = 0;
 constexpr std::uint32_t kPerching = 5;
-
-// The extra data of an actor that is part of an interaction, such as a ridden one.
-constexpr std::uint32_t kInteraction = 0xA9;
 
 class CombatAreaStandard : public CombatAreaRadius
 {

@@ -23,7 +23,7 @@ void CombatAreaStandard::Update()
         } else {
             const float angle = target.actor->Function6a32c0(attacker.actor->position);
             if (angle < g_angle19216d4) {
-                const float range = Character::Function8f1b90(angle, 0.0f, g_angle19216d4, fUnk20a41f0.data.f, fUnk20a41d8.data.f);
+                const float range = CombatAIFormulas::MapRangeClamped(angle, 0.0f, g_angle19216d4, fUnk20a41f0.data.f, fUnk20a41d8.data.f);
                 const float reach = target.actor->GetDistanceBetweenBounds(attacker.actor);
                 const float distance = CombatUtilities::CalculateDistanceSquared(target.actor, attacker.actor);
                 if (distance < (reach + range) * (reach + range)) {
@@ -35,7 +35,7 @@ void CombatAreaStandard::Update()
         radius = elapsed < fUnk20a41c0.data.f ? fUnk20a4190.data.f : fUnk20a4178.data.f;
         const std::uint32_t flyState = attacker.actor->actorState1.flyState;
         if (flyState != kNotFlying && flyState != kPerching) {
-            if (attacker.actor->HasUnk204b01() && attacker.actor->extraList.HasType(kInteraction)) {
+            if (attacker.actor->IsBeingRidden()) {
                 radius = FLT_MAX;
             } else {
                 radius = fUnk20a41a8.data.f * radius;

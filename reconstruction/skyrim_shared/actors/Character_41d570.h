@@ -12,7 +12,8 @@
 // BSScrapArray::SetSize, SetSize: SIBLING(fo4-private@1b765c70, author-permission); through the merged header
 // ExtraDataList::GetFollowerExtra: SYMBOLS(tesv-2013-map)
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
-// Character::Function41d570, Function41e000, After41e000, FollowerPosition, distanceSquared, followDistance, radius, BSTArrayAllocatorFunctor, fFollowSpaceBetweenFollowers, reserve: GUESS(low); the setting's name is the text the image gives it
+// Character::Function41d570, Function41e000, After41e000, FollowerPosition, distanceSquared, followDistance, radius, BSTArrayAllocatorFunctor, reserve: GUESS(low)
+// fFollowSpaceBetweenFollowers: OBSERVED; the text that the setting object holds
 // a_leader, a_array, a_order, a_low, a_high, a_size, a_count, a_front, a_shift, a_back, a_itemSize, a_allocator, unk00, unk08, unk0C, unk10, unk20, unk30, unk50, unk60: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, TESForm, BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer, NiPoint3, SettingT, Setting, GameSettingCollection: declared and labelled in the included headers
 #pragma once
