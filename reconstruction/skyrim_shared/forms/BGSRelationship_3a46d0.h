@@ -4,8 +4,8 @@
 // Adapted bodies: none
 // BGSRelationship: EXE_RTTI
 // BGSRelationship::Load, BGSRelationship::npc1, BGSRelationship::npc2, BGSRelationship::assocType, TESNPC, BGSAssociationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RelationshipRecord, SwapBytes, ReadRecord, levelAndFlags, a_record, a_file, a_id, a_mod: GUESS(low)
-// GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there; ByteOrder: from bscore/ByteOrder.h, labelled there; TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there; FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there
+// RelationshipRecord, SwapBytes, ReadRecord, levelAndFlags, a_record, a_file, a_mod: GUESS(low)
+// GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, TESForm, FormIDStorage: from skyrim_shared/forms/TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/FormIDStorage.h, labelled there
 #pragma once
 
 #include <cstddef>

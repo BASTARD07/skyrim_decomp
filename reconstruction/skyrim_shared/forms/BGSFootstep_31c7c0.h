@@ -5,7 +5,7 @@
 // BGSFootstep: EXE_RTTI
 // BGSFootstep::Load, BGSFootstep::tag, BGSFootstep::impactSet, BGSImpactDataSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadNumber, ReadChunk1cdf30, a_file, a_value, a_buffer, a_mod, isRead: GUESS(low)
-// BSFixedString: from bscore/BSFixedString.h, labelled there; GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext: from skyrim_shared/forms/TESFile_262b20.h, labelled there; AutoMemContext: from bscore/AutoMemContext.h, labelled there; AutoScrapBuffer, QPtr, kScratchAlignment: from bscore/AutoScrapBuffer_117f070.h, labelled there; ByteOrder: from bscore/ByteOrder.h, labelled there; Allocate, Deallocate, ThreadScrapBlock: from bscore/ThreadScrapBlock_3280e0.h, labelled there; FormIDStorage: from skyrim_shared/forms/FormIDStorage.h, labelled there; TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
+// BSFixedString, GetChunkSize, GetCurrentSubRecordType, GetFormType, IsBigEndian, ReadData, SeekNextSubrecord, TESFile, kEditorIDReadLimit, kFormTextContext, AutoMemContext, AutoScrapBuffer, QPtr, kScratchAlignment, ByteOrder, Allocate, Deallocate, ThreadScrapBlock, FormIDStorage, TESForm: from bscore/BSFixedString.h, skyrim_shared/forms/TESFile_262b20.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/ByteOrder.h, bscore/ThreadScrapBlock_3280e0.h, skyrim_shared/forms/FormIDStorage.h and skyrim_shared/forms/TESForm_262b20.h, labelled there
 #pragma once
 
 #include <cstddef>
