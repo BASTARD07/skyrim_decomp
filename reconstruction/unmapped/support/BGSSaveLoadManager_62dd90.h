@@ -143,7 +143,7 @@ struct SaveLoadSignal
 class BGSSaveLoadManager : public SaveLoadFirst
 {
 public:
-    ~BGSSaveLoadManager() override;
+    ~BGSSaveLoadManager() override;  // compared: 0x6220c0, and 0x62dd90 (scalar deleting destructor)
 
     SaveLoadSecondSink second;
     SaveLoadThirdSink third;

@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // 0x62dd90 BGSSaveLoadManager::dtor_deleting
 // CI hash: 0x62dd90 ??_GBGSSaveLoadManager@@UEAAPEAXI@Z
+// 0x6220c0 BGSSaveLoadManager::~BGSSaveLoadManager
+// CI hash: 0x6220c0 ??1BGSSaveLoadManager@@UEAA@XZ
 // Adapted bodies: none.
 #include "BGSSaveLoadManager_62dd90.h"
 
