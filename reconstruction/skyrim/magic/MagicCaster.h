@@ -12,6 +12,9 @@
 // a_arg3: GUESS(low)
 // MagicCaster::GetCurrentSpellCost MagicCaster::InterruptCast MagicCaster::FindPickTarget MagicCaster::PlayReleaseSound MagicCaster::FinishCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::ContinueFindPickTarget: GUESS(low); callee at RVA 0x5cefc0 has no community name; bound by hint.
+// MagicCaster::GetCasterObjectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0d
+// MagicCaster::FindTarget: GUESS(low); wrapper at RVA 0x5ce000
+// g_zeroVector19ba670: data at 0x19ba670; a shared zero vector
 // MagicCaster unkNN virtuals: GUESS; filler slots so the used virtuals land on their NG slots.
 // BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer, capacity and size only, as BSTArrayHeapAllocator and BSTArrayBase lay them out
 // BSSoundHandle BSSoundHandle::soundID BSSoundHandle::Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -38,6 +41,8 @@
 #pragma once
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"
+
+extern const __m128 g_zeroVector19ba670;
 
 class TESObjectCELL;
 class bhkPickData;
@@ -234,7 +239,7 @@ public:
     virtual void   unk0a();
     virtual void   unk0b();
     virtual Actor* GetCasterAsActor() const;  // 0C
-    virtual void   unk0d();
+    virtual TESObjectREFR* GetCasterObjectReference(Actor** a_outCaster) const;
     virtual NiNode* GetMagicNode();  // 0E
     virtual void   unk0f();
     virtual void   SetCurrentSpellImpl(MagicItem* a_spell);  // 10, compared: 0x5cd260
@@ -257,6 +262,7 @@ public:
     void         PlayReleaseSound(MagicItem* a_item);
     void         FinishCast();
     MagicTarget* ContinueFindPickTarget(bool a_hostile, float a_range, NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);
+    MagicTarget* FindTarget(float a_range);
 
     BSTArray<BSSoundHandle> sounds;            // 0x08
     std::uint8_t            unk20[0x08];       // 0x20
