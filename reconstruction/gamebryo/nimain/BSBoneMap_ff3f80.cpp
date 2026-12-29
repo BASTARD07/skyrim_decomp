@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xff3f80 BSBoneMap::`scalar deleting destructor'
 // CI hash: 0xff3f80 ??_GBSBoneMap@@UEAAPEAXI@Z
+// 0xff3a80 BSBoneMap::~BSBoneMap
+// CI hash: 0xff3a80 ??1BSBoneMap@@UEAA@XZ
 // Adapted bodies: none.
 #include "BSBoneMap_ff3f80.h"
 

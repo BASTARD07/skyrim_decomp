@@ -26,6 +26,7 @@
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_9_o2.cpp:352 resembles Actor::IsDeleted (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141050000_9_o2.cpp:351 resembles Actor::IsDisabled (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_4_f2.cpp:408 resembles Actor::IsDisabled (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 resembles BGSStoryEventManager::AddEvent (found by the similarity check after the draft; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // UpdateWaitLocation, a_reference: GUESS(low)
