@@ -5,7 +5,7 @@
 // the body of ObjectSet14c8ec0::InsertInto: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ObjectSet14c8ec0, InsertInto, ObjectSetNode14c8ec0, ObjectSplit14c8ec0, ObjectHandle14c8ec0, InsertResult14c8ec0, ScriptObject14c8ec0, keys, children, keyCount, key, right, object, added, a_node, a_hasSplit, a_split, a_key, a_value, a_result, kNodeKeys14c8ec0: from unmapped/support/ObjectSet14c8ec0.h, labelled there
 // Function10c240: from unmapped/support/FreeFunction_10c240.h, labelled there
-// MakeRoom14cd7e0, TakeKey14c97c0, NewNode14ca890, CopyKeys14ca7c0, a_begin, a_end, a_index, a_set, a_to, a_toIndex, a_from, a_fromIndex, a_count, bytes: GUESS(low); the merged FreeFunction_14cd7e0.h, FreeFunction_14c97c0.h, Obj14ca890.h and Owner14ca7c0_14ca7c0.h have these four functions with views of the same node and the same set
+// MakeRoom14cd7e0, TakeKey14c97c0, NewNode14ca890, CopyKeys14ca7c0, a_begin, a_end, a_index, a_set, a_to, a_toIndex, a_from, a_fromIndex, a_count, keyBytes, childBytes: GUESS(low); the merged FreeFunction_14cd7e0.h, FreeFunction_14c97c0.h, Obj14ca890.h and Owner14ca7c0_14ca7c0.h have these four functions with views of the same node and the same set
 // CopyFirstKeys, kHalf14c4940: GUESS(low)
 #pragma once
 
@@ -32,10 +32,11 @@ inline void CopyKeys14ca7c0(ObjectSetNode14c8ec0* a_to, std::uint32_t a_toIndex,
     std::uint32_t a_count)
 {
     if (a_count) {
-        const std::size_t bytes = static_cast<std::size_t>(a_count) * sizeof(ObjectSetNode14c8ec0*);
-        Function10c240(&a_to->keys[a_toIndex], bytes, &a_from->keys[a_fromIndex], bytes);
-        Function10c240(&a_to->children[static_cast<std::size_t>(a_toIndex) + 1], bytes,
-            &a_from->children[static_cast<std::size_t>(a_fromIndex) + 1], bytes);
+        const std::size_t keyBytes = a_count * sizeof(ObjectHandle14c8ec0);
+        const std::size_t childBytes = a_count * sizeof(ObjectSetNode14c8ec0*);
+        Function10c240(&a_to->keys[a_toIndex], keyBytes, &a_from->keys[a_fromIndex], keyBytes);
+        Function10c240(&a_to->children[static_cast<std::size_t>(a_toIndex) + 1], childBytes,
+            &a_from->children[static_cast<std::size_t>(a_fromIndex) + 1], childBytes);
     }
 }
 

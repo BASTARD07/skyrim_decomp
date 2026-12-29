@@ -21,6 +21,7 @@ bool InsertEntry61a8f0(BSTBTreePolicy61ae10& a_tree, BSTBTreePolicy61ae10::Node*
     std::uint32_t       low = 0;
     std::uint32_t       place = filled;
     if (filled > 0) {
+        // The keys are ordered as signed numbers.
         while (low < place) {
             const std::uint32_t middle = (low + place) / 2;
             if (a_key <= static_cast<std::int64_t>(a_node->entries[middle].unk00)) {
