@@ -35,12 +35,6 @@ using SeparationBits = std::conditional_t<kAxis == kAxisX, std::uint32_t, BpInt>
 template <int kAxis>
 constexpr SeparationBits<kAxis> kSignBits = static_cast<SeparationBits<kAxis>>(0x80008000);
 
-// A y coordinate and the z coordinate behind it as one number.
-inline const std::uint32_t& YZ(const BpInt& a_y)
-{
-    return reinterpret_cast<const std::uint32_t&>(a_y);
-}
-
 // The place of a node's lower end on one axis.
 template <int kAxis>
 inline BpInt& minimum(hkpBpNode& a_node)
@@ -66,7 +60,7 @@ template <int kAxis>
 inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpNode& a_other)
 {
     if (kAxis == kAxisX) {
-        return static_cast<SeparationBits<kAxis>>((YZ(a_node.maxY) - YZ(a_other.minY)) | (YZ(a_other.maxY) - YZ(a_node.minY)));
+        return static_cast<SeparationBits<kAxis>>((a_node.maxYZ - a_other.minYZ) | (a_other.maxYZ - a_node.minYZ));
     }
     if (kAxis == kAxisY) {
         return static_cast<SeparationBits<kAxis>>(Difference(a_other.maxZ, a_node.minZ) | Difference(a_node.maxZ, a_other.minZ) |
@@ -107,7 +101,7 @@ inline hkpBpNode& NodeAt(hkpBpNode* a_nodes, std::uint32_t a_index)
 // Moves the two ends of a box to their new places on one axis. The end points are sorted by value, then by node.
 // First the box grows, which can only begin pairs, then it shrinks, which can only end them; on the upper side both are done in one go.
 template <int kAxis>
-// forced inline: hot path: runs for every moved body in every step, once for each axis; the cited sibling declares its copy so
+// forced inline: hot path: runs for every moved body in every step, once for each axis
 __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node, std::uint32_t a_index,
                               std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
 {
@@ -166,7 +160,7 @@ __forceinline void updateAxis(const hkp3AxisSweep& a_sweep, hkpBpNode* a_nodes, 
         }
         while (a_high == point[1].value) {
             const std::uint32_t otherIndex = point[1].nodeIndex;
-            // guess: node 0 owns the end points that close the axis, and they stay the last ones.
+            // guess: node 0 owns the end points that close the axis, and they stay the last ones. The cited sibling has the same test.
             if (a_index <= otherIndex || otherIndex == 0) {
                 break;
             }

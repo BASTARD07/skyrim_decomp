@@ -5,13 +5,13 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1708 (CC0-1.0); hkp3AxisSweep::UpdateAabbsUInt32 follows the same steps
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1630 (CC0-1.0); updateAxis follows the same steps
 // hkp3AxisSweep, BpInt, hkpBpMarker, hkpBpNode, hkpBpEndPoint, hkpBpAxis, UpdateAabbsUInt32, BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
-// minX, minY, minZ, maxX, maxY, maxZ, value, nodeIndex, endPoints, nodes, axis, markers, hkpBroadPhaseHandle, id, hkpBroadPhaseHandlePair: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
+// minX, minY, minZ, maxX, maxY, maxZ, minYZ, maxYZ, value, nodeIndex, endPoints, nodes, axis, markers, hkpBroadPhaseHandle, id, hkpBroadPhaseHandlePair: from bshavok/hkpBroadPhase_c0cfe0.h, labelled there
 // hkArray, _data, hkVector4: from bshavok/hkVector4_b06940.h, labelled there
 // a_objects, a_aabbs, a_numObjects, a_addedPairs, a_removedPairs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkAabbUint32, min, expansionMin, expansionShift, max, expansionMax, shapeKeyByte: CRASHLOGGER_PDB(59818@2026.10.24)
 // updateAxis, minimum, maximum: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// kAxis, kAxisX, kAxisY, kAxisZ, kLastCoordinate, kGridShift, kUpperEnd, SeparationBits, kSignBits, PairArray, YZ, Difference, GetSeparation, BeginPair, EndPair, NodeAt, RoundUp, RoundDown: GUESS(low)
-// a_y, a_upper, a_lower, a_sweep, a_nodes, a_axis, a_node, a_other, a_index, a_low, a_high, a_added, a_removed, a_coordinate, position, point, other, otherIndex, separation, current, end, box, allNodes, index, node: GUESS(low)
+// kAxis, kAxisX, kAxisY, kAxisZ, kLastCoordinate, kGridShift, kUpperEnd, SeparationBits, kSignBits, PairArray, Difference, GetSeparation, BeginPair, EndPair, NodeAt, RoundUp, RoundDown: GUESS(low)
+// a_upper, a_lower, a_sweep, a_nodes, a_axis, a_node, a_other, a_index, a_low, a_high, a_added, a_removed, a_coordinate, position, point, other, otherIndex, separation, current, end, box, allNodes, index, node: GUESS(low)
 #pragma once
 
 #include <cstddef>

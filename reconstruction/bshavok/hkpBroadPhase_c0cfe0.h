@@ -9,7 +9,7 @@
 // g_vector19ba680, g_signBits1864da0, kMaxCoordinate, boxes, first, second, outside, divisor, YZ, SetNegated, SetWithOne, SetReciprocal, Scale, estimate, a_y, a_out, a_value, a_vector, a_factor: GUESS(low)
 // InsertPair, a_nodes, a_index, a_low, a_high, a_lower, a_upper: GUESS(low); pair of endpoints
 // BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_markers, a_node, a_nodeIndex, a_other: GUESS(low)
+// a_markers, a_node, a_nodeIndex, a_other, minYZ, maxYZ: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -133,10 +133,24 @@ public:
     class hkpBpNode
     {
     public:
-        BpInt                minY;    // 00
-        BpInt                minZ;    // 02
-        BpInt                maxY;    // 04
-        BpInt                maxZ;    // 06
+        union
+        {
+            struct
+            {
+                BpInt minY;  // 00
+                BpInt minZ;  // 02
+            };
+            std::uint32_t minYZ;  // 00
+        };
+        union
+        {
+            struct
+            {
+                BpInt maxY;  // 04
+                BpInt maxZ;  // 06
+            };
+            std::uint32_t maxYZ;  // 04
+        };
         BpInt                minX;    // 08
         BpInt                maxX;    // 0A
         hkpBroadPhaseHandle* handle;  // 10
