@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CollectionView58bd60: GUESS(low) STANDIN; named by what is done with it
-// FillCollectionInfo, TextOf, CountOf, a_array, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, a_to, a_from, a_other, a_text, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
+// FillCollectionInfo, TextOf, CountOf, a_array, Assign, SetVersion, RemoveParts, Function15bf850, Function15bf470, Function15bf550, Function15bf520, Function15bf5f0, Function58a840, name, a_to, a_from, a_text, a_version, a_tag, a_path, a_part, a_id, a_kind, a_content, a_tags, a_parts, a_info, items, size, i, tags, key, path, pictures, preview, banner, parts: GUESS(low)
 // Function12766f0, Function12760c0: GUESS(low); the merged units unmapped/support/FreeFunction_125d8d0.h and unmapped/support/FreeFunction_12760c0.h declare them for one placeholder of the collection each and for arrays without a constructor
 // BSTArray_ce0cb0, BSPlatform, BSBNETImage, HasText, CollectionPart, PartName, GetVersion, NumberedText, VectorElement11c980, BSUserContentCollection, Entry, TextPair, number, second, text, Set, TextPair_12766f0, c_str, data, shown: from bscore/BSTArray_ce0cb0.h, bssystem/BSMarketplaceImage_12ebc50.h, std/VectorElement11c980.h, unmapped/support/BSUserContent.h and unmapped/support/FreeFunction_125d8d0.h, labelled there
 // BSTArrayBase, Free, CreationsString, BSStringT_5f8e60: from bscore/BSTArray.h, skyrim/interface/CreationsString.h and unmapped/support/BSStringT_5f8e60.h, labelled there
@@ -22,13 +22,6 @@ inline const char* TextOf(const BSStringT_5f8e60& a_text)
 {
     // literal: OBSERVED; empty string
     return a_text._data ? a_text._data : "";
-}
-
-// Copies the text.
-// inline: the included header only declares it; FillCollectionInfo contains it in the copies it makes of the collection's id and of the name of a part.
-inline BSStringT_5f8e60::BSStringT_5f8e60(const BSStringT_5f8e60& a_other) : _data(nullptr), _size(0), _capacity(0)
-{
-    Set(TextOf(a_other));
 }
 
 // Keeps a copy of the other kind of string and returns the target, as an assignment does.
