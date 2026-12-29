@@ -8,22 +8,8 @@
 
 namespace
 {
-    class ScriptMemoryScope
-    {
-    public:
-        ScriptMemoryScope() : previous(allocationContext_tls_0x768)
-        {
-            allocationContext_tls_0x768 = 20;
-        }
-
-        ~ScriptMemoryScope()
-        {
-            allocationContext_tls_0x768 = previous;
-        }
-
-    private:
-        std::uint32_t previous;
-    };
+    // The allocation context of the script system.
+    constexpr std::uint32_t kScriptMemoryContext = 20;
 }
 
 // The three helpers below are SkyrimVM members of the same original translation unit; their
@@ -36,7 +22,7 @@ inline void SkyrimVM::UnregisterForSleepEvents(VMHandle handle)
     std::uint32_t hash;
     CRC32Calculator::SizeOf64(&hash, handle);
     if (registeredSleepEvents.Contains(hash, handle)) {
-        ScriptMemoryScope scope;
+        AutoMemContext scope(kScriptMemoryContext);
         registeredSleepEvents.RemoveElement(handle);
         handlePolicy.ReleaseHandle(handle);
     }
@@ -49,7 +35,7 @@ inline void SkyrimVM::UnregisterForTrackedStatsEvents(VMHandle handle)
     std::uint32_t hash;
     CRC32Calculator::SizeOf64(&hash, handle);
     if (registeredStatsEvents.Contains(hash, handle)) {
-        ScriptMemoryScope scope;
+        AutoMemContext scope(kScriptMemoryContext);
         registeredStatsEvents.RemoveElement(handle);
         handlePolicy.ReleaseHandle(handle);
     }
@@ -66,7 +52,7 @@ inline void SkyrimVM::RemoveAllInventoryEventFilters(VMHandle handle)
 void SkyrimVM::UnregisterForAllEvents(VMHandle handle)
 {
     {
-        ScriptMemoryScope scope;
+        AutoMemContext scope(kScriptMemoryContext);
         BSAutoLock<BSSpinLock> guard(queuedOnUpdateEventLock);
         HandleRemoval removal{handle, false};
         queuedOnUpdateEvents.RemoveRegistration(removal);
@@ -76,7 +62,7 @@ void SkyrimVM::UnregisterForAllEvents(VMHandle handle)
     }
 
     {
-        ScriptMemoryScope scope;
+        AutoMemContext scope(kScriptMemoryContext);
         BSAutoLock<BSSpinLock> guard(queuedOnUpdateEventLock);
         HandleRemoval removal{handle, false};
         queuedOnUpdateGameEvents.RemoveRegistration(removal);

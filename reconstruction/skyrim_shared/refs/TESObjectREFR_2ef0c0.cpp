@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "TESObjectREFR_2ef0c0.h"
 
+// The corner is built in the shared point, not in a local one.
 // Returns the maximum corner of the object's bound record, or the shared empty point when there is none.
 NiPoint3 TESObjectREFR_2ef0c0::GetNodeBoundMax(const NiAVObject* a_object)
 {

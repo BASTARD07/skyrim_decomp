@@ -14,8 +14,6 @@ inline bool HasFlagBit(std::uint32_t a_flags, std::uint32_t a_bit) {
 // Forwards to the subobject at offset 0x20 when bit 3 of the argument flags is clear.
 void Effect::Function148660(EffectArg* a_arg) {
     if (!HasFlagBit(a_arg->flags, 3)) {
-        if (auto* sub = &subobject) {
-            sub->Callee(a_arg);
-        }
+        EffectSubobject::Forward(&subobject, a_arg);
     }
 }

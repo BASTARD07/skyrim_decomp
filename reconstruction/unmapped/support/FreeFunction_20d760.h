@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing; leaves/ScopedCtx_147420.h).
-// Code origin: original reconstruction from the pinned image listing, using leaves/ScopedCtx_147420.h.
+// Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, sibling sources and sibling symbol-file names).
+// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h.
 // SPDX-License-Identifier: CC0-1.0
-// ScopedCtx_147420, g_tlsMemCtx: from leaves/ScopedCtx_147420.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // Function20d760, ScrapBuffer_20d760, FixedString_20d760, File_20d760, Table_20d760, TableMgr_20d760, FindTable_2102a0, ReadEntry_211980, g_tableMgr_20d760, g_tableArg_20d760, g_tableFlag_20d760, g_prefix_20d760: GUESS(low) STANDIN
 // IsLocalized, ReadData, data, unk00, name58, subrecordSize2A0, a_size, a_align, a_text, a_out, a_mgr, a_name, a_arg, a_flag, a_table, a_id, a_buffer, a_bufSize, a_file: GUESS(low)
 #pragma once
@@ -11,7 +11,7 @@
 #include <cstring>
 #include <utility>
 
-#include "../../leaves/ScopedCtx_147420.h"
+#include "../../bscore/AutoMemContext.h"
 
 struct ScrapBuffer_20d760
 {

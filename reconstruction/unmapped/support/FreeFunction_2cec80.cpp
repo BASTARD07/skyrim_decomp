@@ -4,6 +4,7 @@
 // Function2cec80: GUESS(low) STANDIN
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x2cec80 Function2cec80
+// CI hash: 0x2cec80 ?Function2cec80@@YA?AW4ForEachResult@BSContainer@@PEBUCellRefTable_2cec80@@AEAV?$Shim@UActorLocationVisitor_2cec80@@@CellReferenceTable@@@Z
 #include "FreeFunction_2cec80.h"
 
 // Walks cell references and checks each matching actor's pathing location until the visitor requests a stop.

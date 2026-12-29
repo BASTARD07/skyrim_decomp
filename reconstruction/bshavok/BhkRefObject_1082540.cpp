@@ -4,13 +4,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1082540 BhkRefObject_1082540::~BhkRefObject_1082540
 // CI hash: 0x1082540 ??1BhkRefObject_1082540@@UEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: BhkRefObject_1082540::~BhkRefObject_1082540, from the merged destructor in bshavok/BhkRefObject_1082690.cpp
 #include "BhkRefObject_1082540.h"
 
 // Releases the Havok object in the memory context it belongs to.
 BhkRefObject_1082540::~BhkRefObject_1082540()
 {
-    MemoryContextScope context(kHavokContext);
+    AutoMemContext context(kHavokContext);
     if (referencedObject) {
         referencedObject->Release();
     }

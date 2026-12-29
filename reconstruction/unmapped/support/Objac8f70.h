@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objac8f70, Objac8f70::Functionac8f70, Calleeacad50, g_unkac8f70_0, Member0_ac8f70, Member1_ac8f70, Calleeaa6a60, a_arg1, Objac8f70::unk00, Objac8f70::unk08, Objac8f70::unk10, Objac8f70::unk18, Objac8f70::unk20, Objac8f70::unk28, Objac8f70::unk30, Objac8f70::unk38, Objac8f70::unk40, Objac8f70::unk48, Objac8f70::unk50, Objac8f70::unk58, Objac8f70::unk60, Objac8f70::unk68, Objac8f70::unk70, Objac8f70::unk71, Objac8f70::unk72, Objac8f70::unk74, Objac8f70::unk78, Objac8f70::unk80, Objac8f70::unk88: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Objac8f70, Objac8f70::Functionac8f70, Calleeacad50, g_unkac8f70_0, Member0_ac8f70, Member1_ac8f70, Calleeaa6a60, a_arg1, a_table, a_key, Objac8f70::unk00, Objac8f70::unk08, Objac8f70::unk10, Objac8f70::unk18, Objac8f70::unk20, Objac8f70::unk28, Objac8f70::unk30, Objac8f70::unk38, Objac8f70::unk40, Objac8f70::unk48, Objac8f70::unk50, Objac8f70::unk58, Objac8f70::unk60, Objac8f70::unk68, Objac8f70::unk70, Objac8f70::unk71, Objac8f70::unk72, Objac8f70::unk74, Objac8f70::unk78, Objac8f70::unk80, Objac8f70::unk88: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
 #pragma once
 
 #include <cstdint>
@@ -16,7 +16,7 @@ struct Member1_ac8f70
 
 extern Member1_ac8f70 g_unkac8f70_0;
 
-std::uint32_t Calleeacad50(void*);  // callee at 0xacad50, declared only
+std::uint32_t Calleeacad50(void* a_table, std::uint64_t a_key);  // callee at 0xacad50, declared only; the answer is all ones when the key is not there
 void Calleeaa6a60(Member0_ac8f70*, Member1_ac8f70*, std::uint64_t, std::uint32_t);  // callee at 0xaa6a60, declared only
 
 // A partial view of the class that owns the function.

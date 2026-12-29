@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BhkRefObject_1082540: STANDIN EXE_RTTI; bhkRefObject, whose merged declaration (BhkRefObject_1082690.h) already has its destructor defined in another file, where the deleting destructor is compared
 // referencedObject, kHavokContext, context: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "BhkRefObject_1082690.h"
+#include "bscore/AutoMemContext.h"
 
 // Wraps one of Havok's counted objects.
 class BhkRefObject_1082540 : public NiObject

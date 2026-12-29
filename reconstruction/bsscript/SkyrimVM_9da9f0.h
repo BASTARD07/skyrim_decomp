@@ -5,7 +5,8 @@
 // SkyrimVM::UnregisterForAllEvents, UnregisterForSleepEvents, UnregisterForTrackedStatsEvents, UnregisterForAllLOSEvents, RemoveAllInventoryEventFilters, RemoveElement: SYMBOLS(tesv-2013-map)
 // The RemoveElement body reconstructs the set template code; only UnregisterForAllEvents is compared.
 // HandleRegistrationSet::Entry, handle, next, Contains, freeCount, previous, HandleRegistrationSet::Table, table, Table::Contains: GUESS(low)
-// allocationContext_tls_0x768, ScriptMemoryScope, previous, key, events, hash, unknown fields: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// kScriptMemoryContext, key, events, hash, unknown fields: GUESS(low)
 // registeredStatsEventsLock, registeredStatsEvents, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // registeredSleepEventsLock, registeredSleepEvents, InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +16,8 @@
 
 #include <cstdint>
 #include <intrin.h>
+
+#include "../bscore/AutoMemContext.h"
 
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock, BSAutoLockDefaultPolicy: SYMBOLS(tesv-2013-map)
@@ -93,7 +96,6 @@ public:
     virtual void ReleaseHandle(VMHandle handle);                             // 0A
 };
 
-extern __declspec(thread) std::uint32_t allocationContext_tls_0x768;
 
 // CRC32Calculator::SizeOf64: CRASHLOGGER_PDB(59818@2026.10.24)
 namespace CRC32Calculator

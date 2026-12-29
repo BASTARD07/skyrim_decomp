@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "TESObjectREFR_2eefc0.h"
 
+// The corner is built in the shared point, not in a local one.
 // Returns the maximum corner of the bound record of the loaded 3D, or that of the base object when there is no such record.
 NiPoint3 TESObjectREFR_2eefc0::GetBoundMax() const
 {

@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x258b50 Function258b50
+// CI hash: 0x258b50 ?Function258b50@@YAXPEAUList_258b50@@PEAX@Z
 // Adapted bodies: none.
 #include "FreeFunction_258b50.h"
 
@@ -10,16 +11,9 @@ void Function258b50(List_258b50* list, void* value)
 {
     Node_258b50* previous = nullptr;
     Node_258b50* current = list;
-    if (!value || list->count < 2)
+    if (!value || list->count < 2 || !list->Contains(value))
         return;
 
-    auto* found = &static_cast<Node_258b50&>(*list);
-    while (found && found->value != value)
-        found = found->next;
-    if (!found)
-        return;
-
-// NOTE: The first search establishes that the value is present.
     auto* next = current->next;
     while (current) {
         if (current->value == value)

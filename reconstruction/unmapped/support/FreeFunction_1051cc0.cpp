@@ -2,21 +2,12 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x1051cc0 Function1051cc0
+// CI hash: 0x1051cc0 ?Function1051cc0@@YAPEAXPEAUNode1051cc0@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1051cc0.h"
 
-// Resolves the active node, checks its inner kind tag, and adjusts the returned interface pointer.
+// Gives the interface of the active node: the other node when one is set, otherwise the node itself.
 void* Function1051cc0(Node1051cc0* self)
 {
-    Node1051cc0* node = self->alt == nullptr ? self : self->alt;
-    if (node != nullptr) {
-        Inner1051cc0* inner = node->inner;
-        if (inner->kind == 8 || inner->kind == 10) {
-            void* sub = inner->GetSub();
-            if (sub != nullptr) {
-                return static_cast<std::uint8_t*>(sub) - 0x20;
-            }
-        }
-    }
-    return nullptr;
+    return Node1051cc0::GetInterface(self->GetActive());
 }

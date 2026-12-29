@@ -1,7 +1,11 @@
 // Source exposure: binary-analysis
-// Code origin: written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; member layout follows sibling constructor FreeFunction_586410.h.
+// Code origin: written from the pinned image listing; MemoryManager is included from bscore/MemoryManager.h and the bounded copy callees from FreeFunction_10c1d0.h and FreeFunction_10c240.h; the two constructors 0x5865d0 and 0x586410 share the member layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5865d0 Item_5865d0::Item_5865d0
+// CI hash: 0x5865d0 ??0Item_5865d0@@QEAA@PEBX@Z
+// 0x586410 Item_5865d0::Item_5865d0
+// CI hash: 0x586410 ??0Item_5865d0@@QEAA@PEBUSource_586410@@@Z
+// Adapted bodies: none; the two constructors repeat each other, up to the last call
 
 #include "FreeFunction_5865d0.h"
 
@@ -30,4 +34,31 @@ Item_5865d0::Item_5865d0(const void* a_other) :
     arrE0()
 {
     CopyFrom_589ed0(this, a_other);
+}
+
+// Default-initializes all fields and populates this item from a_other, a descriptor of the second kind.
+Item_5865d0::Item_5865d0(const Source_586410* a_other) :
+    id08(),
+    str30(),
+    str40(),
+    ver50(0),
+    unk68(0),
+    // literal: OBSERVED; empty string
+    str78(""),
+    flag88(false),
+    flag89(false),
+    flag8A(false),
+    flag8B(false),
+    flag8C(false),
+    flag8D(false),
+    flag8E(false),
+    flag8F(false),
+    flag90(false),
+    str98(),
+    ptrA8(),
+    ptrB8(),
+    arrC8(),
+    arrE0()
+{
+    CopyFrom_5898c0(this, a_other);
 }

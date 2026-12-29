@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; through bhkTransformShape_10b3fa0.h, community headers, CrashLogger PDB names, 2013 map names and sibling sources).
-// Code origin: original reconstruction from the pinned image listing; the base class and the other types come through bhkTransformShape_10b3fa0.h, this author's own unit for 0x10b3fa0 in the same change.
+// Code origin: original reconstruction from the pinned image listing; the base class and the other types come through bhkTransformShape_10b3fa0.h, the unit for 0x10b3fa0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x10ad170 bhkConvexTransformShape_10ad170::CopyMembers
 // CI hash: 0x10ad170 ?CopyMembers@bhkConvexTransformShape_10ad170@@UEAAXPEAVbhkShape@@AEAVNiCloningProcess@@@Z
-// Adapted bodies: none; same change as 0x10b3fa0 (reconstruction/bshavok/bhkTransformShape_10b3fa0.cpp).
+// Adapted bodies: none; the function has the shape of 0x10b3fa0 (reconstruction/bshavok/bhkTransformShape_10b3fa0.cpp).
 #include "bhkConvexTransformShape_10ad170.h"
 
 // Scales the translation, or asks the child shape whether it needs a clone; then gives the description the cloned child and copies the rest.

@@ -22,6 +22,7 @@ void TESObjectREFR_2f0c30::SetRotation(const NiPoint3& a_angle)
             AddChange(2);
         } else if (!TestBit(loadedData->flags, kLoadedRefChangedBit)) {
             if (AddChange(2)) {
+                // the flag keeps the change from being added again
                 loadedData->flags |= kLoadedRefChangedFlag;
             }
         }

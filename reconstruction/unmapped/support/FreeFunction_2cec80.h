@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; the table walk follows CellReferenceTable::ForEachImpl in CellReferenceTable_2ceac0.h (MIT).
 // Function2cec80, Cell_2cec80, PathingLocation_2cec80, LocationTester_2cec80, ActorLocationVisitor_2cec80, CellRefTable_2cec80, GetPathingLocation_2cec80, AsActor_2cec80: GUESS(low) STANDIN
 // BSContainer, CellReferenceTable, NiPointer, TESObjectREFR, FormType: declared and labelled in the included header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp resembles CellRefTable_2cec80::ConstIterator::operator* (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp resembles CellRefTable_2cec80::ConstIterator::operator++ (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

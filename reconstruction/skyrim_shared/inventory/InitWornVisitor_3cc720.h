@@ -10,7 +10,7 @@
 // FormType, FormType::Weapon, TESBoundObject::formType, WEAPON_TYPE, WEAPON_TYPE::kStaff, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::Data::animationType, BIPOBJECT::item, BipedAnim::root, BipedAnim::objects, BSTSmartPointer::_ptr, a_entryData, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gWeaponSlotMasks: GUESS(low); named as in the merged unit skyrim_shared/inventory/InventoryChanges.h; here its entries are used as biped slot numbers
 // BipedAnim::GetObject, kBipedObjectCount: GUESS(low); as in the merged unit bsscript/TESNPC_3c5590.h
-// InitWornVisitor::biped, InitWornVisitor::unk08, InitWornVisitor::unk10, TESBoundObject::unk00, TESObjectWEAP::unk1B, TESObjectWEAP::Data::unk00, BIPOBJECT::unk08, BipedAnim::unk00, BipedAnim::unk04, a_slot: GUESS(low)
+// InitWornVisitor::biped, InitWornVisitor::unk08, InitWornVisitor::unk10, TESBoundObject::unk00, TESObjectWEAP::unk1B, TESObjectWEAP::Data::unk00, BIPOBJECT::unk08, BipedAnim::unk00, BipedAnim::unk04, BIPOBJECT::HasItem, a_slot: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14042bd80.cpp:25 resembles BipedAnim::GetObject (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -57,6 +57,9 @@ extern const std::int32_t gWeaponSlotMasks[10];
 
 struct BIPOBJECT
 {
+    // Tells whether a slot holds an item; no slot holds none.
+    static bool HasItem(const BIPOBJECT* a_object) { return a_object && a_object->item; }
+
     TESBoundObject* item;         // 00
     std::uint8_t    unk08[0x70];  // 08
 };

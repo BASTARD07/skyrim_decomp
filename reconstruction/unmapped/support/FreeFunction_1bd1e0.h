@@ -1,7 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction of a TESDataHandler-like projectile spawn helper that resolves the target exterior cell from world coordinates, builds a LaunchData descriptor on the stack, and launches the projectile.
-// Function1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, LaunchData_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the fields of the launch data follow the community declaration named in the header.
+// LaunchData_1bd1e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Projectile::LaunchData, with its field names and an offset added to each
+// origin08, direction14, projectileBase20, shooter28, combatController30, weaponSource38, ammoSource40, angleZ48, angleX4C, parentCell68, spell70, castingSource78, power94, scale98, alwaysHit9C, noDamageOutsideCombat9D, autoAim9E, chainShatter9F, deferInitA0, forceConeOfFireA1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk50, unk58, unk60, unk80, unk88, unk90, unkA2: GUESS(low)
+// Function1bd1e0, Handle_1bd1e0, Vec3_1bd1e0, Form_1bd1e0, Cell_1bd1e0, WorldSpace_1bd1e0, CellAtCoordinates, LaunchProjectile_1bd1e0, FloorToInt_1bd1e0, g_nullHandle_1bd1e0, g_zeroPoint_1bd1e0: GUESS(low) STANDIN; original names unknown
 // Adapted bodies: none
 #pragma once
 

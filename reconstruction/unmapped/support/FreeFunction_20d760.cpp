@@ -1,18 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing; leaves/ScopedCtx_147420.h).
-// Code origin: original reconstruction from the pinned image listing, using leaves/ScopedCtx_147420.h.
+// Source exposure: mixed (the pinned image listing; through bscore/AutoMemContext.h, sibling sources and sibling symbol-file names).
+// Code origin: original reconstruction from the pinned image listing, using bscore/AutoMemContext.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x20d760 Function20d760
+// CI hash: 0x20d760 ?Function20d760@@YAPEBDPEBIPEAUFile_20d760@@PEAUScrapBuffer_20d760@@I@Z
 // Adapted bodies: none.
 #include "FreeFunction_20d760.h"
 
 // Reads a localized or inline string from a_file into a_buffer and returns the text pointer.
 const char* Function20d760(const std::uint32_t* a_id, File_20d760* a_file, ScrapBuffer_20d760* a_buffer, std::uint32_t a_bufSize)
 {
-    ScopedCtx_147420 outerCtx(0x64u);
+    AutoMemContext outerCtx(0x64u);
 
     if (a_file->IsLocalized()) {
         {
-            ScopedCtx_147420 innerCtx(0x64u);
+            AutoMemContext innerCtx(0x64u);
             if (*a_id == 0u) {
                 if (a_bufSize < 1u) {
                     ScrapBuffer_20d760 temp(1u, 8u);
@@ -43,7 +44,7 @@ const char* Function20d760(const std::uint32_t* a_id, File_20d760* a_file, Scrap
     }
 
     const char* result = a_buffer->data;
-    if (result != nullptr && _strnicmp(result, g_prefix_20d760, 4u) == 0) {
+    if (result != nullptr && std::strncmp(result, g_prefix_20d760, 4u) == 0) {
         result += 13;
     }
     return result;

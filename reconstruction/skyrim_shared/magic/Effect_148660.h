@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Effect, EffectArg, EffectSubobject, Function148660, Callee, HasFlagBit: GUESS(low)
+// Effect, EffectArg, EffectSubobject, Function148660, Callee, Forward, HasFlagBit: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,14 @@ struct EffectArg {
 static_assert(offsetof(EffectArg, flags) == 0x10, "EffectArg::flags offset");
 
 struct EffectSubobject {
-    void Callee(EffectArg* a_arg);
+    void Callee(EffectArg* a_arg);  // callee at 0x4a6940
+
+    // Hands the argument to a_sub; does nothing without one.
+    static void Forward(EffectSubobject* a_sub, EffectArg* a_arg) {
+        if (a_sub) {
+            a_sub->Callee(a_arg);
+        }
+    }
 };
 
 class Effect {
