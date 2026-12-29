@@ -253,6 +253,15 @@
       "verified_matches": 429,
       "matched_bytes": 62432
     },
+    "maddsoap": {
+      "handle": "maddsoap",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 358
+    },
     "moreirapenna2": {
       "handle": "moreirapenna2",
       "false_claims": 0,
