@@ -7,11 +7,18 @@
 // Adapted bodies: InventoryChanges::InventoryChanges and InvalidateWeight from the merged skyrim_shared/inventory/InventoryChanges_22b760
 #include "TESObjectREFR_22b2e0.h"
 
-// Tells whether a reference has a list to keep the record in and can hold items at all.
-// NOTE: original tests the list, although it is part of the reference.
-inline bool CanKeepItems(const ExtraDataList* a_list, TESObjectREFR* a_reference)
+// Gives the inventory record in a list of extra data, and adds an empty one first when there is none.
+// Leaves a_changes alone without a list, or when the owner cannot hold items.
+inline void EnsureInventoryChanges(ExtraDataList* a_list, TESObjectREFR* a_owner, InventoryChanges*& a_changes)
 {
-    return a_list && a_reference->GetContainer();
+    if (a_list && a_owner->GetContainer()) {
+        a_changes = a_list->GetInventoryChanges();
+        if (!a_changes) {
+            AutoMemContext context(kInventoryContext);
+            a_changes = new InventoryChanges(a_owner);
+            a_list->AddInventoryChanges(a_changes);
+        }
+    }
 }
 
 // Gives the record of what a reference carries, and makes an empty one first when it has none. Null for a reference that cannot hold items.
@@ -19,15 +26,7 @@ InventoryChanges* MakeInventoryChanges(TESObjectREFR* a_reference)
 {
     InventoryChanges* changes = nullptr;
     if (a_reference) {
-        ExtraDataList* extraList = &a_reference->extraList;
-        if (CanKeepItems(extraList, a_reference)) {
-            changes = extraList->GetInventoryChanges();
-            if (!changes) {
-                AutoMemContext context(kInventoryContext);
-                changes = new InventoryChanges(a_reference);
-                extraList->AddInventoryChanges(changes);
-            }
-        }
+        EnsureInventoryChanges(&a_reference->extraList, a_reference, changes);
     }
     return changes;
 }

@@ -4,6 +4,7 @@
 // 0x1801e0 Array1801e0<Item1801e0>::Resize
 // CI hash: 0x1801e0 ?Resize@?$Array1801e0@UItem1801e0@@@@QEAA_NI@Z
 // 0x82c980 Array1801e0<Item82c980>::Resize
+// CI hash: 0x82c980 ?Resize@?$Array1801e0@UItem82c980@@@@QEAA_NI@Z
 // 0x575fe0 Array1801e0<Item575fe0>::Resize
 // CI hash: 0x575fe0 ?Resize@?$Array1801e0@UItem575fe0@@@@QEAA_NI@Z
 // Adapted bodies: Array1801e0::Resize, from ScriptValueArray::Resize (bsscript/SkyrimVM_9d5630.cpp).

@@ -13,7 +13,7 @@
 
 struct Cell_2cec80
 {
-    bool CheckRef(TESObjectREFR* a_ref);  // external: 0x2be800
+    bool IsOnLockList(TESObjectREFR* a_ref);  // external: 0x2be800
 };
 
 struct PathingLocation_2cec80
@@ -60,14 +60,14 @@ inline TESObjectREFR* AsActor_2cec80(TESObjectREFR* a_ref)
     return a_ref->formType == kActorType_2cec80 ? a_ref : nullptr;
 }
 
-// Checks where each actor stands that is not the ignored one and that the cell accepts; a failed check stops the walk.
+// Checks where each actor stands that is not the ignored one and that is on the lock list of the cell; a failed check stops the walk.
 struct ActorLocationVisitor_2cec80
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> a_ref) const
     {
         if (a_ref) {
             TESObjectREFR* const actor = AsActor_2cec80(a_ref.get());
-            if (actor && actor != ignoreRef08 && cell00->CheckRef(actor)) {
+            if (actor && actor != ignoreRef08 && cell00->IsOnLockList(actor)) {
                 PathingLocation_2cec80 loc;
                 if (!GetPathingLocation_2cec80(actor, &loc)) {
                     canProceed18 = false;
