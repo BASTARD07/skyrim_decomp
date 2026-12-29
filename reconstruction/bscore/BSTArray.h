@@ -2,7 +2,7 @@
 // Code origin: original, except the BSTArray destructor, which is treated as adapted (see below); the release order follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArray::~BSTArray, BSTSmallArray, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSTArrayBase::GetSize, BSTArray::Clear: GUESS(low); which destructor each callee is
+// BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::unk0C, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSTArray::Clear: GUESS(low); which destructor each callee is
 // BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::unk04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArray::~BSScrapArray: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSTArray::~BSTArray, treated as adapted: shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT). The same BSTArray::~BSTArray body also appears in powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:451 (GPL-3.0). No code was adapted from the fork.
@@ -28,9 +28,6 @@ class BSTArrayBase
 {
 public:
     ~BSTArrayBase();  // callee at 0xce0ca0
-
-    // The number of elements.
-    std::uint32_t GetSize() const { return size; }
 
     std::uint32_t size;   // 00
     std::uint32_t unk04;  // 04
