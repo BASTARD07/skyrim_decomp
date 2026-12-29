@@ -5,7 +5,7 @@
 // HandleKeyd7bcc0, HandleValued7bcc0, HandleKeyde7450, HandleValuede7450, HandleKeye346b0, HandleValuee346b0, HandleKeye34980, HandleValuee34980, HandleKeye5b230, HandleValuee5b230: GUESS(low) STANDIN; the two halves of each table's entries
 // GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in GMemoryHeap.h
 // StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, HandleTable: GUESS(low) STANDIN
-// HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty, Clear, kEmpty, next, entryCount, sizeMask, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty, kEmpty, next, entryCount, sizeMask, table: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: HandleTable::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); HandleTable::HandleEntry::IsEmpty and Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT).
 // handle, kFlagMask, size, refCount, hash, key, value, handleBits, a_object, a_index, i, entry: GUESS(low)
 // unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data, more: GUESS(low)
@@ -147,8 +147,10 @@ private:
     {
         static constexpr std::ptrdiff_t kEmpty = -2;
 
+        // Tells whether the place holds nothing.
         bool IsEmpty() const { return next == kEmpty; }
 
+        // Destroys the key and the value and marks the place unused.
         void Clear()
         {
             key.~Key();
