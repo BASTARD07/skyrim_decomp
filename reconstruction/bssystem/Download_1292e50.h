@@ -2,9 +2,9 @@
 // Code origin: written from the pinned image listing, except the body listed under Adapted bodies; the merged header it was taken from, bscore/BSStringT_630bb0.h, stands under the licence line below, so it keeps it here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, after BSStringT::Set in the merged bscore/BSStringT_630bb0.h, for the class of bscore/BSString_10d710.h and with the other bounded copy
-// BSString, Set, _data, _size, _capacity, a_text, a_length, Download, MarketplaceDownload, CheckedCopy1296c70, Copy, Function125b000, Objce80e0, Functionce80e0: from bscore/BSString_10d710.h, bssystem/MarketplaceDownload_1293b10.h, unmapped/buffers/CheckedCopy1296c70.h, unmapped/support/FreeFunction_125b000.h and unmapped/support/Objce80e0.h, labelled there
+// BSString, Set, _data, _size, _capacity, Download, MarketplaceDownload, CheckedCopy1296c70, Copy, Function125b000, Objce80e0, Functionce80e0: from bscore/BSString_10d710.h, bssystem/MarketplaceDownload_1293b10.h, unmapped/buffers/CheckedCopy1296c70.h, unmapped/support/FreeFunction_125b000.h and unmapped/support/Objce80e0.h, labelled there
 // AllocateBlock630bb0, ClampLength630bb0, Smaller630bb0, BufferRelease_5865d0, Function10c1d0: from bscore/BSStringT_630bb0.h and the headers it includes, labelled there
-// length, limit, size, old, release: GUESS(low); named as in the merged bscore/BSStringT_630bb0.h
+// a_text, a_length, length, limit, size, old, release: GUESS(low); named as in the merged bscore/BSStringT_630bb0.h
 #pragma once
 
 #include <string.h>
