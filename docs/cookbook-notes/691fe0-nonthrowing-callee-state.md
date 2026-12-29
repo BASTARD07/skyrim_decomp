@@ -20,5 +20,5 @@ is right); for the state, forms of the release and a destructor of the pointed-t
 
 ## Spelling that fixed it
 
-Declare the called function `noexcept`. The compiler had seen its body in the original file and knew that it cannot throw, so it left the state change
+Declare the called function `noexcept`. Presumably the compiler had seen its body in the original file and knew that it cannot throw, so it left the state change
 to the next call that can. When a state starts one call too early in a draft, look at the call it starts at.

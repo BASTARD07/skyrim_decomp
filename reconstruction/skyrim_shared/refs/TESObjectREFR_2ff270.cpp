@@ -40,15 +40,14 @@ bool TESObjectREFR::SetMarkerUsed(std::uint32_t aiMarkerIndex, Actor* apActor, b
     if (used) {
         if (!abIgnoreReservations) {
             const ExtraReservedMarkers* const reserved = static_cast<ExtraReservedMarkers*>(extraList.GetByType(ExtraDataType::kReservedMarkers));
+            // NOTE: original does not test whether the reference has a record of reserved markers.
             const ActorRefPtr reserver(reserved->GetMarkerReserver(aiMarkerIndex));
             result = !(reserver && reserver.get() != apActor);
         }
         if (result) {
             const ActorRefPtr user(used->GetMarkerUser(aiMarkerIndex));
-            if (user && user.get() != apActor) {
-                result = false;
-            } else {
-                result = true;
+            result = !(user && user.get() != apActor);
+            if (result) {
                 used->SetMarkerUsed(aiMarkerIndex, apActor, abVal);
             }
         }

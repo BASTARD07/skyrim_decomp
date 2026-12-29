@@ -7,7 +7,7 @@
 // Actor, TESObjectREFR, PlayerCharacter: EXE_RTTI; partial views, declared again because the merged ones have no slot with this return type
 // TESObjectREFR::GetBiped1, a_firstPerson, BipedAnim, BSTSmartPointer, BSTSmartPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function691fe0: GUESS(low); as in the merged skyrim/ai/ActorProcess_722310.h
-// Actor::Function692100, BipedAnim::refCount: GUESS(low); as in the merged Character_692100.h
+// Actor::Function692100, BipedAnim::refCount: GUESS(low); as in the merged Character_692100.h, which has the function on Character
 // g_player31df300, g_player3230778: GUESS(low); the names merged units give these globals
 // a_on, a_biped, biped, oldObject, newObject, Slot00 to Slot7D, unk members: GUESS(low)
 #pragma once
@@ -212,8 +212,8 @@ class Actor : public TESObjectREFR
 public:
     void Function691fe0(bool a_on);  // compared: 0x691fe0
 
-    // noexcept: the exception data of the compared function has no change of state at the first call, so the compiler knew
-    // that it cannot throw
+    // noexcept: at the first call the smart pointer's cleanup is live, yet the exception data has no entry for it, while the later call
+    // of GetBiped1 has one. The callee only tests and sets fields and releases its parameter, so it cannot throw.
     void Function692100(BSTSmartPointer<BipedAnim> a_biped, bool a_on) noexcept;  // compared callee: 0x692100
 };
 
