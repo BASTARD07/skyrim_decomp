@@ -7,7 +7,7 @@
 // Adapted bodies: NiPoint3 copy and assignment and NiAVObject::HasFlag from the two sibling files below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_2_o2.cpp:802
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_6_o2.cpp:791
-// Adapted bodies: NiPoint3::NiPoint3, operator[], operator+, operator-, operator*, operator*=, Dot, Cross and Length follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:9 and src/RE/N/NiPoint3.cpp:6,27,32,42,52,89,102,110,128 (MIT).
+// Adapted bodies: NiPoint3::NiPoint3, operator[], operator+, operator-, operator*, operator*=, Dot and Length follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:9 and src/RE/N/NiPoint3.cpp:6,27,32,42,52,89,102,110,128 (MIT).
 // Adapted bodies: NiPoint3::operator/, NiPoint3::UnitCross (name from CommonLibSSE-NG MIT, body adapted from sibling) and BSTArray::operator[] over QBuffer follow the sibling files below (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:64
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/BSTArray.h:37
@@ -64,7 +64,7 @@
 // NiUpdateData, NiFrustum, NiPlane, NiFrustumPlanes: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // x, y, z, entry, rotate, translate, scale, time, flags, kHidden, local, world, previousWorld, Update, UpdateWorldData, WorldPtToScreenPt3, worldToCam: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag, GetObjectByName, SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// normal, constant, activePlanes, basePlaneStates, cullingPlanes, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, Dot, Unitize, Cross, UnitCross, Length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// normal, constant, activePlanes, basePlaneStates, cullingPlanes, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, Dot, Unitize, UnitCross, Length: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_maxShadowDistance, g_unitY, g_zeroPoint, g_shadowMapResolution, g_shadowSceneNode: GUESS(medium); inferred from the projection and lighting calculations
 // ShadowSetting, BSTArray, Point2, CullingProcess, GenerateConvexHull2D: STANDIN GUESS(medium); partial views for settings, array access and culling
 // HasFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -76,6 +76,8 @@
 // customCullPlanes, clipPlanes, activeShadowSceneNode, renderMode: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SetUpOnce, g_memoryManager, g_memoryManagerState, g_tlsMemoryContext, doCustomCullPlanes: GUESS(low)
 // bDisableShadowJumps, fSunShadowUpdateTime, fSunStaticTimeUpdateScale, fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort, g_realDeltaTime, g_sunDirectionCosThreshold: GUESS(medium); game INI settings and timing globals read by UpdateCamera and InterpolateSunDirection
+// IMemoryHeap, GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetLight, GetColumn, GetEntry, GetWorldLocation, GetWorldTranslate, SetRotate, SetTranslate, SetPort, SetPlane, AllocateArray, GetCustomCullPlanes: GUESS(medium); inline accessors matching the surrounding field layouts
 #ifndef BSSHADOWDIRECTIONALLIGHT_1581A80_H
 #define BSSHADOWDIRECTIONALLIGHT_1581A80_H
 
@@ -119,10 +121,6 @@ public:
     NiPoint3 operator*(float a_scale) const { return NiPoint3(x * a_scale, y * a_scale, z * a_scale); }
     NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
     float Dot(const NiPoint3& a_rhs) const { return x * a_rhs.x + y * a_rhs.y + z * a_rhs.z; }
-    NiPoint3 Cross(const NiPoint3& a_rhs) const
-    {
-        return NiPoint3(y * a_rhs.z - z * a_rhs.y, z * a_rhs.x - x * a_rhs.z, x * a_rhs.y - y * a_rhs.x);
-    }
 
     float Length() const { return sqrtf(x * x + y * y + z * z); }
 

@@ -100,6 +100,7 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
     NiUpdateData fullUpdate;
     fullFrustumCamera->Update(fullUpdate);
 
+    // NOTE: original leaves farthest uninitialized before the full-frustum loop.
     std::uint32_t farthest;
     float minimum[3];
     NiPoint3 fullMaximum;
@@ -252,8 +253,8 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
                 farthest = j;
                 maximum[2] = projected[j].z;
             }
-            // NOTE: original repeats all six bounds updates with inclusive comparisons,
-            // overwriting ties with the current corner after the strict min/max pass above.
+            // BUG: original repeats all six bounds comparisons with inclusive operators right after
+            // the strict bounds pass above; the second pass is redundant in the original game function.
             if (minimum[0] >= x) {
                 minimum[0] = x;
             }
@@ -277,7 +278,7 @@ bool BSShadowDirectionalLight::UpdateCamera(const NiCamera* a_camera)
         std::uint32_t cascadeHullCount = 0;
         GenerateConvexHull2D(heap, 8, points, cascadeHullCount, cascadeHull);
         NiFrustumPlanes planes;
-        // NOTE: original reuses the released full-frustum hull pointer with the new hull count.
+        // BUG: original passes the already-deallocated full-frustum hull pointer with the new cascade hull count (use-after-free).
         BuildCascadeCameraCullingPlanes(planes, corners, hull, cascadeHullCount, sunDirection, anchor, farthest);
         shadowMapDataList[i].cullingProcess->SetCustomCullPlanes(planes);
         shadowMapDataList[i].cullingProcess->doCustomCullPlanes = true;
