@@ -45,6 +45,7 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
 
     if (a_reference) {
         BSString text;
+        // literal: OBSERVED; empty string
         DebugText::GetSingleton(true)->Draw("", x, static_cast<float>(top));
         if (g_showReferenceText) {
             Actor* const sitter = a_reference->AsActor();
@@ -155,6 +156,7 @@ void Console::Function90aeb0(const NiPointer<TESObjectREFR>& a_reference)
             }
         }
     } else {
+        // literal: OBSERVED; empty string
         DebugText::GetSingleton(true)->Draw("", x, static_cast<float>(g_debugTextTop));
     }
 
