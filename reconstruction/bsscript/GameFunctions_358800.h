@@ -14,7 +14,7 @@
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit skyrim_shared/actors/PlayerCharacter_746cb0.h gives the callee at 0x1e5a30; declared here returning a form, because this command casts the result to an idle
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0, editorID, actor, target, idleName, idle: GUESS(low)
-// form, process: GUESS(low) STANDIN; placeholder names
+// form, process: GUESS(low)
 #pragma once
 
 #include <cstddef>
