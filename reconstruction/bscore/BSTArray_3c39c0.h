@@ -2,7 +2,7 @@
 // Code origin: declarations follow the community classes; the bodies named under Adapted bodies follow the cited siblings and were checked against the pinned image listings of the including units
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The engine arrays of the units that also add, take out or look for elements; the merged bscore/BSTArray.h only frees them.
-// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h, and f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h), SetAllocSize and CopyTo (f4blk_140790000_4_o2_mbstarrayheap.cpp:45); the constructor with a size, InitialSetup and ConstructDefaultItems (f4blk_142700000_5_f4_mbstarray.cpp:98, 133 and 158); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
+// Adapted bodies: BSTArray::begin and end (f4blk_1405c0000_d_o2.cpp:222), GetItemIndex (f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48), Add (BSTArray.h:332, through the merged bscore/BSTArray_3aa130.h, and f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37), DestructItems and Clear (f4g_140148c40.cpp:136), Remove (f4g_1404bc550.cpp:22, and NiPointerArray of the merged bscore/NiPointerArray_202aa0.h), reserve (the merged bscore/BSTArray_930d0.h), SetAllocSize and CopyTo (f4blk_140790000_4_o2_mbstarrayheap.cpp:45); AppendTo and ReserveAdditional (f4blk_1424e0000_f_f4_mbstarray.cpp:8, through the merged bscore/BSTArray14ad560.h); the constructor with a size, InitialSetup and ConstructDefaultItems (f4blk_142700000_5_f4_mbstarray.cpp:98, 133 and 158); BSTSmallArray::data, begin and end (f4blk_141af0000_1_f4.cpp:469)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405c0000_d_o2.cpp:222
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:37
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_9_f4_mbsscraparray-bstarray.cpp:48
@@ -11,6 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_1_f4.cpp:469
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_4_o2_mbstarrayheap.cpp:45
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_5_f4_mbstarray.cpp:98
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_f_f4_mbstarray.cpp:8
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141160000_4_f2_mbsscraparray-bstarray.cpp:39 resembles BSScrapArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -49,10 +50,10 @@
 // a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayBase::AddUninitialized, BSTArray::Add, BSTArray::QBuffer, BSTArray::QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_3aa130.h
-// BSTArrayBase::MoveItems, BSTArray::GetItemIndex, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Remove, BSTArray::reserve, BSTArray::CopyTo, BSTArray::SetSize, BSTArray::SetAllocSize, BSTArray::InitialSetup, BSTArray::ConstructDefaultItems, BSContainer, ForEachResult, Stop, Continue, BSTSmallArray::data, BSTSmallArray::begin, BSTSmallArray::end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTArrayBase::MoveItems, BSTArray::GetItemIndex, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Remove, BSTArray::reserve, BSTArray::ReserveAdditional, BSTArray::CopyTo, BSTArray::AppendTo, BSTArray::SetSize, BSTArray::SetAllocSize, BSTArray::InitialSetup, BSTArray::ConstructDefaultItems, BSContainer, ForEachResult, Stop, Continue, BSTSmallArray::data, BSTSmallArray::begin, BSTSmallArray::end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArrayBase::SetAllocSize: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray2d3e00.h
 // a_newSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::ForEach, a_dest, a_reserveSize, a_initialSize: GUESS(low)
+// BSTArray::ForEach, OtherAllocator, a_dest, a_reserveSize, a_initialSize: GUESS(low)
 // BSTArrayAllocatorFunctor: EXE_RTTI; as in the merged bscore/BSTArray_3aa130.h
 // CrashLogger calls the function of BSTArrayBase::MoveItems BSTArray::RemoveElements.
 // BSTArrayIterator, BSTArrayIterator::pCurrent, a_current: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; as in the merged bsshader/ShadowSceneNode.h
@@ -313,6 +314,13 @@ public:
         return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), QAllocSize(), a_newSize, sizeof(T));
     }
 
+    // Makes room for a number of elements on top of the present ones; false when there is no memory.
+    bool ReserveAdditional(std::uint32_t a_count)
+    {
+        const std::uint32_t newSize = _size + a_count;
+        return QAllocSize() >= newSize || SetAllocSize(newSize);
+    }
+
     // Changes the number of elements. One body per element type; each unit names the callee it uses.
     bool SetSize(std::uint32_t a_newSize);
 
@@ -345,8 +353,29 @@ public:
         }
         return result;
     }
+
+    // Adds a copy of every element to the end of another array; false when that array cannot get the room.
+    template <class OtherAllocator>
+    bool AppendTo(BSTArray<T, OtherAllocator>& a_dest) const;
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
+
+// Adds a copy of every element to the end of another array; false when that array cannot get the room.
+// Compared for a pair of numbers, scratch to scratch: 0x12162e0, in bscore/BSTTuple_12162e0.cpp on the array class of bscore/BSTArray_11c15f0.h.
+// The instance is not declared extern here, because MovementControllerAI::ActivateSet (0x1214580) contains it.
+template <class T, class Allocator>
+template <class OtherAllocator>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<T, OtherAllocator>& a_dest) const
+{
+    bool result = false;
+    if (a_dest.ReserveAdditional(_size)) {
+        result = true;
+        for (BSTArrayIterator<const T> it = begin(), last = end(); it != last; ++it) {
+            a_dest.Add(*it);
+        }
+    }
+    return result;
+}
 
 // An array on the scratch heap.
 template <class T>

@@ -30,22 +30,6 @@ namespace
         return 1;
     }
 
-    // Adds copies of all elements of one list to the end of another; false when there is no room for them.
-    // ActivateSet contains it twice and calls it twice.
-    template <class T>
-    bool AppendChanges(const BSTArray<T, BSScrapArrayAllocator>& a_from, BSTArray<T, BSScrapArrayAllocator>& a_to)
-    {
-        const std::uint32_t count = a_from._size;
-        bool result = false;
-        if (a_to.QAllocSize() >= a_to._size + count || a_to.SetAllocSize(a_to._size + count)) {
-            result = true;
-            for (BSTArrayIterator<const T> item = a_from.begin(), last = a_from.end(); item != last; ++item) {
-                a_to.Add(*item);
-            }
-        }
-        return result;
-    }
-
     // Tells an entry which controller it belongs to.
     struct Attach
     {
@@ -86,8 +70,8 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         ForEachAgent(GetIndex, Attach(this), startedAgents);
 
         BSTArray<SetChange_1214580, BSScrapArrayAllocator> loadedArbiters(a_setDescription.arbiters._size);
-        AppendChanges(startedArbiters, loadedArbiters);
-        AppendChanges(keptArbiters, loadedArbiters);
+        startedArbiters.AppendTo(loadedArbiters);
+        keptArbiters.AppendTo(loadedArbiters);
         for (std::uint32_t i = 0; i < loadedArbiters._size; ++i) {
             MovementRegistrant* const registrant = FindRegistrant(a_setDescription.arbiters[loadedArbiters[i].source].type);
             if (registrant) {
@@ -96,8 +80,8 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         }
 
         BSTArray<SetChange_1214580, BSScrapArrayAllocator> loadedAgents(a_setDescription.agents._size);
-        AppendChanges(startedAgents, loadedAgents);
-        AppendChanges(keptAgents, loadedAgents);
+        startedAgents.AppendTo(loadedAgents);
+        keptAgents.AppendTo(loadedAgents);
         for (std::uint32_t i = 0; i < loadedAgents._size; ++i) {
             MovementRegistrant* const registrant = FindRegistrant(a_setDescription.agents[loadedAgents[i].source].type);
             if (registrant) {

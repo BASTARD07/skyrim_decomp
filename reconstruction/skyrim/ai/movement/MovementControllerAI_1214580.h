@@ -1,21 +1,21 @@
-// Source exposure: mixed (partial views of or names from skyrim/ai/movement/MovementControllerAI_1213070.h, skyrim/ai/movement/MovementControllerAI_12133a0.h and skyrim/ai/movement/MovementControllerNPC_796550.h, labelled there; bscore/BSFixedString.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h and unmapped/support/Obj1216ea0.h, labelled there; two names of the sibling momusdigital/f4_decomp@ac7151ed; the executable's RTTI, its run-time type names; the pinned image listing).
+// Source exposure: mixed (declarations of or names from skyrim/ai/movement/MovementControllerAI_1213070.h, skyrim/ai/movement/MovementControllerAI_12133a0.h and skyrim/ai/movement/MovementControllerNPC_796550.h, labelled there; bscore/BSFixedString.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h and unmapped/support/Obj1216ea0.h, labelled there; two names of the sibling momusdigital/f4_decomp@ac7151ed; the executable's RTTI, its run-time type names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// MovementControllerAI, IMovementControllerRegisterInterface, MovementArbiter, MovementAgent, BSPathingStreamSimpleBufferRead: EXE_RTTI; partial views, the members and functions this unit does not use are left out
+// MovementControllerAI, IMovementControllerRegisterInterface, MovementArbiter, MovementAgent, BSPathingStreamSimpleBufferRead: EXE_RTTI; the members and functions that this unit does not use are left out
 // MovementControllerAI::ActivateSet, MovementControllerActiveSetDescription: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/movement/MovementControllerNPC_796550.h, which calls 0x1214580 by this name
 // IMovementControllerRegisterInterface::FindRegistrant, MovementRegistrant: GUESS(low); as in the merged skyrim/ai/movement/MovementControllerNPC_796550.h
 // arbiters, agents: GUESS(low); named as in the merged skyrim/ai/movement/MovementControllerAI_1213070.h
 // ActiveSmartPtr_1214580, ActiveSmartPtr_1214580::get, pointerAndActive: STANDIN GUESS(low); the entry that skyrim/ai/movement/MovementControllerAI_12133a0.h calls ActiveArbiterSmartPtr, here for arbiters and agents
 // BSPathingStreamSimpleBufferRead::buffer, cursor, bufferSize: GUESS(low); as in the merged unmapped/support/BSPathingStreamSimpleBufferRead_11eb7e0.h, which shows neither the virtual functions nor the constructor
 // SetChange_1214580, SetEntry_1214580, AgentTargets_1214580, index, source, name, type, data, dataSize, controller, registrant: GUESS(low)
-// CollectChanges12158a0, StopAgents1216450, AppendChanges, ForEachArbiter, ForEachAgent, LoadArbiters, LoadAgents, GetNames, GetName, Slot00 to Slot0F, Attach, Connect, Index, Action: GUESS(low)
-// a_setDescription, a_controller, a_stream, a_agent, a_arbiters, a_name, a_text, a_changes, a_action, a_agents, a_buffer, a_change, a_entry, a_from, a_index, a_list, a_list4, a_list5, a_rhs, a_size, a_targets, a_to: GUESS(low)
+// CollectChanges12158a0, StopAgents1216450, ForEachArbiter, ForEachAgent, LoadArbiters, LoadAgents, GetNames, GetName, Slot00 to Slot0F, Attach, Connect, Index, Action: GUESS(low)
+// a_setDescription, a_controller, a_stream, a_agent, a_arbiters, a_name, a_text, a_changes, a_action, a_agents, a_buffer, a_change, a_entry, a_index, a_list, a_list4, a_list5, a_rhs, a_size, a_targets: GUESS(low)
 // a_stoppedArbiters, a_stoppedAgents, a_keptArbiters, a_keptAgents, a_startedArbiters, a_startedAgents, stoppedArbiters, stoppedAgents, keptArbiters, keptAgents, list4, list5, startedArbiters, startedAgents, loadedArbiters, loadedAgents: GUESS(low)
-// i, j, possible, result, count, item, last, agent, stream, controllerNames, descriptionNames: GUESS(low)
+// i, j, possible, result, agent, stream, controllerNames, descriptionNames: GUESS(low)
 // Function1216eb0, Function1216100, Function12160e0: GUESS(low); named as in the merged unmapped/support/FreeFunction_1216eb0.h, FreeFunction_1216100.h and FreeFunction_12160e0.h
 // GetIndex, ActivateArbiter, ActivateAgent: GUESS(low); 0x1217010, 0x12167b0 and 0x12167a0, whose bodies are merged on stand-in classes in unmapped/leaves/Unk1217010_1217010.cpp, unmapped/support/Obj12167b0.cpp and unmapped/support/Obj12167a0.cpp
 // BSFixedString, value: from bscore/BSFixedString.h, labelled there
-// BSTArray, BSScrapArrayAllocator, BSTArrayIterator, BSTSmallArray, Add, QAllocSize, SetAllocSize, _size, begin, end: from bscore/BSTArray_3c39c0.h, labelled there
+// BSTArray, BSScrapArrayAllocator, BSTSmallArray, AppendTo, _size: from bscore/BSTArray_3c39c0.h, labelled there
 // BSIntrusiveRefCounted, BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h, labelled there
 // Obj1216ea0, Function1216ea0: from unmapped/support/Obj1216ea0.h, labelled there
 #pragma once
