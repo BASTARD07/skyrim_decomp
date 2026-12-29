@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through DescriptionTags148b40_149520.h and FreeFunction_949e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there).
-// Code origin: written from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; through DescriptionTags148b40_149520.h and FreeFunction_949e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names).
+// Code origin: written from the pinned image listing; the licence line is for the community names kModSpellMagnitude, kModSpellDuration and HandleEntryPoint
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
 // 0x94a430 EffectTags949e40::operator()
@@ -19,9 +19,9 @@ const char* EffectTags949e40::operator()(const char* a_tag, const char* a_modifi
         if (_stricmp(a_tag, g_text17e1048) == 0) {
             const EffectSetting* const setting = effect->baseEffect;
             float                      magnitude = effect->GetMagnitude();
-            HandleEntryPoint38cff0(kSpellMagnitude, g_player3230778, item, nullptr, &magnitude);
+            HandleEntryPoint38cff0(kModSpellMagnitude, g_player3230778, item, nullptr, &magnitude);
             const std::int32_t value = setting->primaryAV;
-            if (!setting->Is(EffectSetting::kNoMagnitude)) {
+            if (!setting->HasFlag(EffectSetting::kNoMagnitude)) {
                 if (value != -1 && g_list219dec8->actorValues[value]->Is(kPercentValue)) {
                     magnitude *= kPercentFactor;
                 }
@@ -29,12 +29,12 @@ const char* EffectTags949e40::operator()(const char* a_tag, const char* a_modifi
             }
         } else if (_stricmp(a_tag, g_text17e1054) == 0) {
             float duration = static_cast<float>(effect->GetDuration());
-            HandleEntryPoint38cff0(kSpellDuration, g_player3230778, item, nullptr, &duration);
-            if (!effect->baseEffect->Is(EffectSetting::kNoDuration)) {
+            HandleEntryPoint38cff0(kModSpellDuration, g_player3230778, item, nullptr, &duration);
+            if (!effect->baseEffect->HasFlag(EffectSetting::kNoDuration)) {
                 replacement.Format(g_text17e104c, numberOpen, static_cast<std::uint32_t>(duration), numberClose);
             }
         } else if (_stricmp(a_tag, g_text17e1058) == 0) {
-            if (!effect->baseEffect->Is(EffectSetting::kNoArea)) {
+            if (!effect->baseEffect->HasFlag(EffectSetting::kNoArea)) {
                 replacement.Format(g_text17e104c, numberOpen, effect->GetArea(), numberClose);
             }
         } else if (_stricmp(a_tag, g_text17e1060) == 0) {

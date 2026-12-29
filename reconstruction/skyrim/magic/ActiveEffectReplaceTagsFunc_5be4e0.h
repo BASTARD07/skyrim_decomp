@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; through unmapped/support/DescriptionTags148b40_149520.h and ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there).
-// Code origin: written from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
-// ActiveEffectReplaceTagsFunc, ActiveEffect, Effect, EffectSetting, Assign, Format, GetArea, GetMagnitude, Is, IsHostile, baseEffect, c_str, duration, effect, primaryAV, replacement, numberOpen, numberClose, kDetrimental, kNoArea, kNoDuration, kNoMagnitude, kRecover: from ActiveEffect_5bcc20.h, labelled there
+// Source exposure: mixed (the pinned image listing; through unmapped/support/DescriptionTags148b40_149520.h and ActiveEffect_5bcc20.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names).
+// Code origin: written from the pinned image listing; the licence line is for the community name kHealth
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ActiveEffectReplaceTagsFunc, ActiveEffect, Effect, EffectSetting, Assign, Format, GetArea, GetMagnitude, HasFlag, IsHostile, baseEffect, c_str, duration, effect, primaryAV, replacement, numberOpen, numberClose, kDetrimental, kNoArea, kNoDuration, kNoMagnitude, kRecover: from ActiveEffect_5bcc20.h, labelled there
 // Actor, ScaleDamage6892f0, LookupByEditorID, g_player3230778, g_text17e1048, g_text17e104c, g_text17e1054, g_text17e1058, g_text17e1060, g_text17e1068, kGlobalForm, kInvertedValue, kPercentFactor, kPercentValue: from DescriptionTags148b40_149520.h, labelled there
-// kHealthValue, Round5be4e0, a_value, whole: GUESS(low)
+// kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Round5be4e0, a_value, whole: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -12,7 +13,7 @@
 #include "ActiveEffect_5bcc20.h"
 
 // The number of the actor value for health.
-constexpr std::int32_t kHealthValue = 24;
+constexpr std::int32_t kHealth = 24;
 
 // Rounds to the nearest whole number; a half goes up.
 inline float Round5be4e0(float a_value)

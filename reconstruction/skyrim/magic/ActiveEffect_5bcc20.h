@@ -3,12 +3,13 @@
 // Adapted bodies: none here; AutoMemContext is that of the merged bscore/AutoMemContext.h, credited there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect::GetDescription, ActiveEffectReplaceTagsFunc, ReplaceTagsWithText, EffectSetting::QMagicItemDescription: SYMBOLS(tesv-2013-map); the map gives GetDescription a string and two texts
-// ActiveEffect, ActiveEffect::effect, ActiveEffect::duration, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect, ActiveEffect::effect, ActiveEffect::duration, ActiveEffect::GetMagnitude, Effect, Effect::baseEffect, Effect::magnitude, Effect::area, Effect::duration, Effect::GetMagnitude, Effect::GetDuration, Effect::GetArea, Effect::IsHostile, EffectSetting, EffectSetting::flags, EffectSetting::primaryAV, EffectSetting::magicItemDescription, kRecover, kDetrimental, kNoDuration, kNoMagnitude, kNoArea: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString: STANDIN SYMBOLS(tesv-2013-map)
 // BSString::Set: SYMBOLS(tesv-2013-map)
-// BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in BSStringT, of which BSString is an alias there
 // BSString::GetLength, BSString::EndAt: GUESS(low); named as in the merged unmapped/support/BSStringT_3bacf0.h
-// BSString::Assign, BSString::Format, ActiveEffect::GetMagnitude, EffectSetting::Is, a_format, a_bit: GUESS(low)
+// BSString::Format: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSString::Assign, EffectSetting::HasFlag, a_format, a_bit: GUESS(low)
 // BSString::operator+=, BSString::SetAt, BSString::GetBuffer, ActiveEffectReplaceTagsFunc::operator(), a_index, a_char, a_length, a_tag, a_modifier, a_value: GUESS(low)
 // BSString::text, BSString::length, BSString::capacity, ActiveEffectReplaceTagsFunc::replacement, ActiveEffectReplaceTagsFunc::effect, ActiveEffectReplaceTagsFunc::numberOpen, ActiveEffectReplaceTagsFunc::numberClose, ActiveEffect::unk00, Effect::unk00, EffectSetting::unk000, kMemContext, a_numberOpen, a_numberClose: GUESS(low)
 #pragma once
@@ -51,7 +52,7 @@ static_assert(sizeof(BSString) == 0x10, "BSString size");
 class EffectSetting
 {
 public:
-    // The numbers of the flags.
+    // The numbers of the flags; the community header has them as masks.
     static constexpr std::uint32_t kRecover = 1;
     static constexpr std::uint32_t kDetrimental = 2;
     static constexpr std::uint32_t kNoDuration = 9;
@@ -59,7 +60,7 @@ public:
     static constexpr std::uint32_t kNoArea = 11;
 
     // Tests one flag by its number.
-    bool Is(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
+    bool HasFlag(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
 
     // The text shown for an item with this effect.
     const char* QMagicItemDescription() const { return magicItemDescription.data(); }
@@ -78,10 +79,11 @@ static_assert(offsetof(EffectSetting, magicItemDescription) == 0x180, "EffectSet
 class Effect
 {
 public:
-    float        GetMagnitude() const;  // callee at 0x1488a0
-    std::int32_t GetDuration() const;   // callee at 0x148960
-    std::int32_t GetArea() const;       // callee at 0x148900
-    bool         IsHostile() const;     // callee at 0x1489c0
+    float         GetMagnitude() const;  // callee at 0x1488a0
+    std::uint32_t GetArea() const;       // callee at 0x148900
+    bool          IsHostile() const;     // callee at 0x1489c0
+    // Signed here: the compared caller at 0x94a430 converts the result as a signed number. The community header has it unsigned.
+    std::int32_t  GetDuration() const;   // callee at 0x148960
 
     float          magnitude;   // 00
     std::uint32_t  area;        // 04

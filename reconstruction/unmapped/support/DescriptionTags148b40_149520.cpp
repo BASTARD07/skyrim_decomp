@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through bscore/BSString_149520.h, skyrim_shared/actors/ActorValueList_4453e0.h, skyrim_shared/forms/TESGlobal_340920.h and FreeFunction_148e40.h, names of the 2013 linker map, community declarations, CrashLogger PDB names, a sibling scope class, sibling symbol-file names and a sibling body named there, labelled there; community names; CrashLogger PDB names).
-// Code origin: written from the pinned image listing; the licence line is for the community names of the included headers
+// Code origin: written from the pinned image listing; the licence line is for the community names TESForm, TESGlobal and Actor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none here; the string's bodies stand in bscore/BSString_149520.h and bscore/BSString_5bdd80.h and are credited there
@@ -17,20 +17,20 @@ const char* DescriptionTags148b40::operator()(const char* a_tag, const char* a_m
     replacement.Assign("");
     if (effect) {
         if (_stricmp(a_tag, g_text17e1048) == 0) {
-            float              magnitude = effect->baseEffect->Is(EffectSetting::kNoMagnitude) ? 0.0f : effect->magnitude;
+            float              magnitude = effect->baseEffect->HasFlag(EffectSetting::kNoMagnitude) ? 0.0f : effect->magnitude;
             const std::int32_t value = effect->baseEffect->primaryAV;
-            if (!effect->baseEffect->Is(EffectSetting::kNoMagnitude)) {
+            if (!effect->baseEffect->HasFlag(EffectSetting::kNoMagnitude)) {
                 if (value != -1 && g_list219dec8->actorValues[value]->Is(kPercentValue)) {
                     magnitude *= kPercentFactor;
                 }
                 replacement.Format(g_text17e104c, tagStart, static_cast<std::uint32_t>(magnitude), tagEnd);
             }
         } else if (_stricmp(a_tag, g_text17e1054) == 0) {
-            if (!effect->baseEffect->Is(EffectSetting::kNoDuration)) {
+            if (!effect->baseEffect->HasFlag(EffectSetting::kNoDuration)) {
                 replacement.Format(g_text17e104c, tagStart, effect->duration, tagEnd);
             }
         } else if (_stricmp(a_tag, g_text17e1058) == 0) {
-            if (!effect->baseEffect->Is(EffectSetting::kNoArea)) {
+            if (!effect->baseEffect->HasFlag(EffectSetting::kNoArea)) {
                 replacement.Format(g_text17e104c, tagStart, effect->area, tagEnd);
             }
         } else if (_stricmp(a_tag, g_text17e1060) == 0) {
