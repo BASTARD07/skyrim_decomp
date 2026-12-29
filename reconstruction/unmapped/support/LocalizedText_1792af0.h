@@ -21,7 +21,7 @@ public:
     LocalizedText_1792af0(const char* a_file, const char* a_title, const char* a_key0, const char* a_key1, const char* a_key2,
         const char* a_key3, const char* a_key4, const char* a_key5, const char* a_key6, const char* a_key7,
         const char* a_key8);   // compared: 0x604de0
-    // The same for a file name and a title of known length; defined in LocalizedText_1792af0_93eb0.h.
+    // The same for a file name and a title of known length, with the same three keys read; defined in LocalizedText_1792af0_93eb0.h.
     template <std::size_t FileSize, std::size_t TitleSize>
     LocalizedText_1792af0(const KnownText_93eb0<FileSize>& a_file, const KnownText_93eb0<TitleSize>& a_title, const char* a_key0,
         const char* a_key1, const char* a_key2, const char* a_key3, const char* a_key4, const char* a_key5,

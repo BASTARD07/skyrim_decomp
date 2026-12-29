@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the sibling source named under Adapted bodies; through LocalizedText_1792af0.h, TextTarget_125ac30.h, BSStringT_5f8e60.h, BSStringT_10d710.h, FreeFunction_10c1d0.h and FreeFunction_10c240.h, community declarations and names labelled there; through MemoryManager.h, community headers and FO4 PDB symbol names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing, except what is named under Adapted bodies.
-// Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, AllocateBlock93eb0 and CopyFrom93eb0, from the Set of the string and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
-// KnownText_93eb0, Known93eb0, MinOf93eb0, AllocateBlock93eb0, ReadKey93eb0: GUESS(low)
+// Adapted bodies: BSStringT_5f8e60::BSStringT_5f8e60 for a text of known length, MakeRoom93eb0, PutText93eb0 and CopyFrom93eb0, from the Set of the string (the sibling of 0x10d710) and its storage policy in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14014fcb0.cpp (CC0-1.0)
+// KnownText_93eb0, Known93eb0, MinOf93eb0, ReadKey93eb0: GUESS(low)
+// MakeRoom93eb0, PutText93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); two steps of the Set there, under names of this unit
 // CopyFrom93eb0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CopyFrom there, with the suffix of this unit
-// T, Size, FileSize, TitleSize, text, length, size, old, key, a_text, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
+// T, Size, FileSize, TitleSize, text, length, size, key, a_string, a_text, a_old, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
 // LocalizedText_1792af0, g_localizedTexts3211bb0, unk00, unk28, unk50, unk78, unk88, a_file, a_title, a_key0, a_key3, a_key6: GUESS(low); from unmapped/support/LocalizedText_1792af0.h, labelled there
 // TextTarget_125ac30: GUESS(low) STANDIN; from unmapped/support/TextTarget_125ac30.h, labelled there
 // BSStringT_5f8e60, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
@@ -874,11 +875,16 @@ inline const T& MinOf93eb0(const T& a_left, const T& a_right)
     return a_left < a_right ? a_left : a_right;
 }
 
-// Makes a block on the engine's heap and returns its size, or zero when there is no memory.
-inline std::uint32_t AllocateBlock93eb0(std::uint32_t a_size, char*& a_block)
+// Makes sure that a block has room for a_size characters, the end sign included. One that is too small is replaced; the
+// caller gives the old one back. When the new block has less room than asked for, a_size becomes that room: a string notes
+// its room in 16 bits, and without memory there is none.
+inline void MakeRoom93eb0(std::uint32_t& a_size, char*& a_block, std::uint16_t& a_room)
 {
-    a_block = static_cast<char*>(MemoryManager::Instance().Allocate(a_size, 0, false));
-    return a_block ? a_size : 0;
+    if (a_size > a_room) {
+        a_block = static_cast<char*>(MemoryManager::Instance().Allocate(a_size, 0, false));
+        a_room = ClampLength10d710(a_block ? a_size : 0);
+        a_size = MinOf93eb0<std::uint32_t>(a_room, a_size);
+    }
 }
 
 // Copies characters into a block. Function10c1d0 takes a text that starts before the block and reaches up to it.
@@ -892,6 +898,25 @@ inline void CopyFrom93eb0(char* a_block, std::uint16_t a_room, const char* a_tex
     }
 }
 
+// Writes the first a_length characters of a text and an end sign into the block of a string; a block without room makes the
+// string an empty one. Then the block that the string had before goes back to the heap, not earlier, because the text may
+// stand in it. a_old is null for a string that had none.
+template <std::size_t Size>
+inline void PutText93eb0(BSStringT_5f8e60& a_string, const KnownText_93eb0<Size>& a_text, std::uint32_t a_length,
+    char* a_old)
+{
+    if (a_string._capacity >= 1) {
+        CopyFrom93eb0(a_string._data, a_string._capacity, a_text.text, a_length);
+        a_string._data[a_length] = 0;
+        a_string._size = ClampLength10d710(a_length);
+    } else {
+        a_string._size = 0;
+    }
+    if (a_old) {
+        FreeBlock10d710(a_old);
+    }
+}
+
 // Copies a text of known length. The steps are those of Set (0x10d710), through which the original makes these strings;
 // only the search for the end of the text is left out.
 template <std::size_t Size>
@@ -902,44 +927,30 @@ inline BSStringT_5f8e60::BSStringT_5f8e60(const KnownText_93eb0<Size>& a_text) :
 {
     std::uint32_t length = a_text.length;
     std::uint32_t size = a_text.length + 1;
-    char* const   old = _data;
-    // NOTE: original: always true, since a new string has no room yet.
-    if (size > _capacity) {
-        _capacity = ClampLength10d710(AllocateBlock93eb0(size, _data));
-        size = MinOf93eb0<std::uint32_t>(_capacity, size);
-    }
-    // NOTE: original: only true when there was no memory, and then the length is not used.
+    MakeRoom93eb0(size, _data, _capacity);
+    // With less room than asked for, the text loses its end.
     if (size <= length) {
         length = size - 1;
     }
     if (_data) {
-        // NOTE: original: always true, since the block has room for at least one character.
-        if (_capacity >= 1) {
-            CopyFrom93eb0(_data, _capacity, a_text.text, length);
-            _data[length] = 0;
-            _size = ClampLength10d710(length);
-        } else {
-            _size = 0;
-        }
-        // NOTE: original: never true, since a new string has no old block.
-        if (old) {
-            FreeBlock10d710(old);
-        }
+        PutText93eb0(*this, a_text, length, nullptr);
     }
 }
 
-// Reads one key from its text. The key that has been read is only needed until it has been copied.
+// Reads one key from its text. A key that has been read owns two strings and is only needed until it has been copied, so it is
+// given back here, before the next text is read. The constructor at 0x604de0 has the same step for each of its keys.
 inline void ReadKey93eb0(TextTarget_125ac30& a_key, const char* a_text)
 {
     const TextTarget_125ac30 key(a_text);
     a_key = key;
 }
 
-// The same as the constructor at 0x604de0, for a file name and a title of known length.
+// The same as the constructor at 0x604de0, for a file name and a title of known length. As there, only the first key of each
+// group of three is read, and the six others have no name because nothing uses them.
 template <std::size_t FileSize, std::size_t TitleSize>
 inline LocalizedText_1792af0::LocalizedText_1792af0(const KnownText_93eb0<FileSize>& a_file,
-    const KnownText_93eb0<TitleSize>& a_title, const char* a_key0, const char*, const char*, const char* a_key3, const char*, const char*, const char* a_key6,
-    const char*, const char*) :
+    const KnownText_93eb0<TitleSize>& a_title, const char* a_key0, const char*, const char*, const char* a_key3,
+    const char*, const char*, const char* a_key6, const char*, const char*) :
     unk78(a_file),
     unk88(a_title)
 {
