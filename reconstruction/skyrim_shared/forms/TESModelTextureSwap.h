@@ -3,16 +3,23 @@
 // TESModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; pointer and byte widths follow the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392
+// Adapted bodies: TESModel::QueueTextures from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392 (CC0-1.0)
 // TESModel::QueueChildData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESModel::QueueTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESModel::numTexturesSRGB, TESModel::numMaterials: GUESS(low)
 // TESModel::unk24: GUESS(low)
+// BSTextureDB::QueuedHandles: EXE_RTTI
+// BSTextureDB::QueuedHandles::QueuedHandles, BSTextureDB::QueuedHandles::~QueuedHandles: GUESS(low)
+// BSTextureDB::QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// arID, abAllowSearch, abIsCubeMap, auiLoadLevel, abReplicateCubeMap, abIsSRGB, aAllowDegrade: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstdint>
 
 #include "../../bssystem/BSAutoQueuedResourceCollection_262530.h"
+#include "../../bssystem/ID_bea4f0.h"
 
 class QueuedReference;
 
@@ -25,6 +32,8 @@ namespace BSTextureDB
     public:
         QueuedHandles(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfd6790
         ~QueuedHandles() override;
+
+        void AddRequest(const BSResource::ID& arID, bool abAllowSearch, bool abIsCubeMap, std::uint32_t auiLoadLevel, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade);
     };
     static_assert(sizeof(QueuedHandles) == 0x88, "layout");
 }
@@ -68,7 +77,7 @@ public:
 	void QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLevel) const;
 
 	void*          model;            // 08
-	void*          textures;         // 10
+	BSResource::ID* textures;        // 10
 	std::uint32_t* addons;           // 18
 	std::uint8_t   numTextures;      // 20
 	std::uint8_t   numTexturesSRGB;  // 21

@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:394
-// Adapted bodies: QueuedReference::QPriority from the cited sibling
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392
+// Adapted bodies: QueuedReference::QPriority and TESModel::QueueTextures from the cited siblings
 // 0x1ecd70 TESModelTextureSwap::InitializeDataComponent
 // 0x1eb580 TESModel::QueueChildData(QueuedReference*, unsigned int) const
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -65,12 +66,19 @@ public:
 };
 
 // noinline: the image has a separate QueueTextures body at 0x1eb7e0; QueueChildData calls it out of line
-inline __declspec(noinline) void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t) const
+inline __declspec(noinline) void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t a_loadLevel) const
 {
-    if (numTextures == 0 && numTexturesSRGB == 0) {
+    if (numTextures == 0) {
         return;
     }
-    (void)a_collection.operator->();
+
+    const std::uint32_t firstSRGB = numTextures - numTexturesSRGB;
+    for (std::uint32_t i = 0; i < firstSRGB; ++i) {
+        a_collection->AddRequest(textures[i], true, false, a_loadLevel, false, false, true);
+    }
+    for (std::uint32_t i = firstSRGB; i < numTextures; ++i) {
+        a_collection->AddRequest(textures[i], true, false, a_loadLevel, false, true, true);
+    }
 }
 
 void TESModel::QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLevel) const
