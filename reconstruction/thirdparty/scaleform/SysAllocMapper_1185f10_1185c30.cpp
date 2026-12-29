@@ -12,7 +12,7 @@
 #include "SysAllocMapper_1185f10_1185c30.h"
 
 // Preserve the bits outside the released range in both endpoint words.
-static void ClearPages(std::uint32_t* words, std::size_t first, std::size_t pages)
+static inline void ClearPages(std::uint32_t* words, std::size_t first, std::size_t pages)
 {
     const auto last = first + pages - 1;
     const auto firstWord = first >> 5;
