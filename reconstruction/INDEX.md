@@ -54996,7 +54996,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/AutoVanityState_8f3a10` | `Function8f3a10` (GUESS) | `sse-steam-1-7-104` / `0x8f3a10` / 376 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x8f3a10.json` | matched | full | - |
 | `skyrim/camera/BleedoutCameraState_8f3b90` | `BleedoutCameraState::Begin` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f3b90` / 313 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f3b90.json` | matched | full | - |
 | `skyrim/camera/BleedoutCameraState_8f3cd0` | `BleedoutCameraState::End` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f3cd0` / 105 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f3cd0.json` | matched | full | - |
-| - | `BleedoutCameraState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f3d40` / 1517 | - | - | mapped | - | - |
+| `skyrim/camera/BleedoutCameraState_8f3d40` | `BleedoutCameraState::Update` (COMMUNITY) | `sse-steam-1-7-104` / `0x8f3d40` / 1517 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x8f3d40.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8f4340` | `Function8f4340` (GUESS) | `sse-steam-1-7-104` / `0x8f4340` / 31 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f4340.json` | matched | full | - |
 | `skyrim/camera/BleedoutCameraState_8f4370` | `BleedoutCameraState::Function8f4370` (GUESS) | `sse-steam-1-7-104` / `0x8f4370` / 206 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f4370.json` | matched | full | - |
 | `skyrim/camera/BleedoutCameraState_8f4450` | `BleedoutCameraState::Function8f4450` (GUESS) | `sse-steam-1-7-104` / `0x8f4450` / 205 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f4450.json` | matched | full | - |
@@ -99558,6 +99558,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/ServiceRequest_1355b70` | `Function1355f80` (GUESS) | `sse-steam-1-7-104` / `0x1355f80` / 8 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1355f80.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy1355f90` | `CheckedCopy1355f90::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1355f90` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1355f90.json` | matched | family | open |
 | `bssystem/WebRequest_1353b50` | `Function1356040` (GUESS) | `sse-steam-1-7-104` / `0x1356040` / 164 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1356040.json` | matched | full | - |
+| `unmapped/support/QueryRequest13540a0` | `Function1356220` (GUESS) | `sse-steam-1-7-104` / `0x1356220` / 489 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1356220.json` | matched | full | - |
 | `unmapped/support/Obj1356410` | `Function1356410` (GUESS) | `sse-steam-1-7-104` / `0x1356410` / 124 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1356410.json` | matched | full | - |
 | `unmapped/support/GetCollectionRequest_1356490` | `Function1356490` (GUESS) | `sse-steam-1-7-104` / `0x1356490` / 693 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x1356490.json` | matched | full | - |
 | `unmapped/buffers/CheckedCopy1356750` | `CheckedCopy1356750::Copy` (GUESS) | `sse-steam-1-7-104` / `0x1356750` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1356750.json` | matched | family | open |
