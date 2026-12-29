@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSXAudio2Audio::ReleaseMonitor: GUESS(low); as in the merged BSAudio_cd7470.h
 // AddMonitor_cd8620, a_array, a_item: GUESS(low)
-// BSXAudio2Audio, XAudio2Monitor, BSTSmallArray: from bsaudio/BSAudio_cd7470.h, labelled there
-// g_monitorSlots20cc870, g_monitorSlots20cc7e0: from bsaudio/BSXAudio2Audio_cd7470.h, labelled there
-// g_monitorLock3273af8, BSAutoLock, BSSpinLock: from bsaudio/BSXAudio2Audio_cd81d0.h, labelled there
+// BSXAudio2Audio, XAudio2Monitor, BSTSmallArray, monitorAPO, submixVoice, g_monitorSlots20cc7e0: from bsaudio/BSAudio_cd7470.h, labelled there
+// g_monitorSlots20cc870: from bsaudio/BSXAudio2Audio_cd7470.h, labelled there
+// g_monitorLock3273af8: from bsaudio/BSXAudio2Audio_cd81d0.h, labelled there
 #pragma once
 
 #include <cstdint>
