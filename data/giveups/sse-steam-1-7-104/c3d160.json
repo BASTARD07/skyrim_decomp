@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Accessors with a cached count and different placements of the selection."
+      ],
+      "still_differs": "The selection is hoisted or expressed as a branch instead of choosing between indexed addresses.",
+      "suspected_cause": "The order of indexing and selection may depend on the accessor shape.",
+      "best_similarity": 31.21,
+      "similarity_basis": "44 of 141 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

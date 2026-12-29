@@ -20,6 +20,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two locals declared first; single reused found local"
+      ],
+      "still_differs": "the second lookup result and clone pointer take swapped saved registers; the target keeps rsi zero and stores the lookup result through rbp+0x30, while both forms compile 4 to 13 bytes longer",
+      "suspected_cause": "clone-map lookup out-values and clone pointer register allocation; the target discards the find results and writes a zero link on a miss",
+      "best_similarity": 87.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Two lookup outputs after the base call, template lookup, a class pair and alternate branch and local order."
+      ],
+      "still_differs": "Clone and source results use different registers and the final store is duplicated.",
+      "suspected_cause": "The lifetime of each lookup result may affect both allocation and the common exit.",
+      "best_similarity": 87.86,
+      "similarity_basis": "181 of 206 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

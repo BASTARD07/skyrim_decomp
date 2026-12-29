@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; sibling sources; community headers; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; sibling sources; sibling symbol map names through an included header; community headers; CrashLogger PDB names; the image's run-time type information; the sources of the included headers).
 // Code origin: adapted from the cited sibling class; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:447
@@ -8,14 +8,18 @@
 // currentPhaseIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSScene::unkB4, BGSScene::unkB5, BGSScene::unkB6, BGSScene::unkB7, BGSScene::unkB8, BGSScene::unkB9: GUESS(low); single bytes, as in the merged header BGSScene.h
 // unkA4, unkC4, a_flag: GUESS(low)
-// EvaluateProgressionFlag, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// EvaluateProgressionFlag, ForceSceneStart, RestartAllCurrentPhaseActions, SetSceneActive, fRandomSceneTimer, SCENE_PROGRESSION_TYPE, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSceneAction, BGSScenePhase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// StopAndResetActions, Function3a93c0: GUESS(low); as in the merged units BGSScene_3a9330.h and BGSScene.h
+// BGSScene::HasFlagBit, a_bit, kNoPhase, kStopOnQuestEndBit: GUESS(low); the bit is BGSScene::Flag::kStopOnQuestEnd in CharmedBaryon/CommonLibSSE-NG@b93280e
 // Function3a8540: GUESS(low)
 // Function3a9f60, kNoAlias: GUESS(low); as in the merged unit BGSScene_3a9f60.h
 // a_ref, a_action, a_actionDone, kNoProgression, kPause, kEnd, kBitsPerAction, kCombat, kDialogue, kObserveCombat: GUESS(low); guess: the meanings follow the bit order of BGSScene::BehaviourFlag in CharmedBaryon/CommonLibSSE-NG@b93280e
 // TESForm, TESCondition, BSTArray, Find: declared and labelled in the included headers
 // BGSScene::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSScene::GetParentQuest: GUESS(low)
+// BGSScene::Function3a7630, a_bit: GUESS(low); as in the merged skyrim_shared/quest/BGSScene.h
 #pragma once
 
 #include <cstddef>
@@ -51,15 +55,32 @@ public:
     // Pauses, resumes or ends the scene after something happened to one of its actors.
     void EvaluateProgressionFlag(const TESObjectREFR* a_ref, ACTOR_ACTION_TYPE a_action, bool a_actionDone);  // compared: 0x3a7de0
 
+    // Starts the scene whatever its conditions say, and takes its actors out of the scenes they are in.
+    void ForceSceneStart();  // compared: 0x3a8320
+
+    // Tells every actor of the scene that it begins or ends.
+    void Function3a93c0(bool a_flag);  // callee at 0x3a93c0
+    // Stops the actions that have started and resets all.
+    void StopAndResetActions();  // callee at 0x3a9330
+
     std::uint32_t Function3a9f60(const TESObjectREFR* a_ref) const;  // callee at 0x3a9f60
     void          RestartAllCurrentPhaseActions();                   // callee at 0x3a9420
-    void          SetSceneActive(bool a_flag);                       // callee at 0x3a8060
+    void          SetSceneActive(bool a_flag);                       // compared: 0x3a8060
+    TESQuest*     GetParentQuest() const { return parentQuest; }
+    bool          Function3a7630(const TESObjectREFR* a_ref, std::uint32_t a_bit);  // callee at 0x3a7630
     void          Function3a8540();                                  // compared: 0x3a8540
 
     // The value Function3a9f60 returns when no actor alias of the scene holds the reference.
     static constexpr std::uint32_t kNoAlias = 0xFFFFFFFF;
+    // The phase index of a scene that does not play.
+    static constexpr std::uint32_t kNoPhase = 0xFFFFFFFF;
+    // The bit of the flags that ties the end of the scene to the end of the quest.
+    static constexpr std::uint32_t kStopOnQuestEndBit = 1;
     // Each action has a pause bit and an end bit in actorProgressionFlags.
     static constexpr std::uint32_t kBitsPerAction = 2;
+
+    // Tests one bit of the flags word.
+    bool HasFlagBit(std::uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
 
     BSTArray<BGSScenePhase*>  phases;                 // 20
     BSTArray<std::uint32_t>   actors;                 // 38

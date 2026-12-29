@@ -1,11 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling names through NiFormArray.h; the executable's run-time type information; the pinned image listing; skyrim/camera/BGSCameraPath_3174b0.h and BGSCameraPath_317340.cpp).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling names through NiFormArray.h; public Fallout 4 sibling resemblance reported after drafting; the executable's run-time type information; the pinned image listing; skyrim/camera/BGSCameraPath_3174b0.h and BGSCameraPath_317340.cpp).
 // Code origin: original reconstruction from the pinned image listing; BGSCameraPath layout and child lookup follow skyrim/camera/BGSCameraPath_3174b0.h (MIT) and BGSCameraPath_317340.cpp (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetCameraPathChild_3171f0 follows BGSCameraPath::GetChild in skyrim/camera/BGSCameraPath_3174b0.h (MIT); BGSCameraPath::InsertChildAtIndex follows BGSCameraPath::InsertChild in skyrim/camera/BGSCameraPath_317340.cpp (CC0-1.0).
 // TESForm: from declarations/TESForm.h, labelled there; NiFormArray and its members: from gamebryo/nimain/NiFormArray.h, labelled there
 // BGSCameraPath: STANDIN EXE_RTTI; the dynamic_cast in the body names the class
 // BGSCameraPath::childPaths, BGSCameraPath::parentPath, BGSCameraPath::prevPath: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSCameraPath::InsertChildAtIndex, BGSCameraPath::unk20, GetCameraPathChild_3171f0, a_self, a_index, a_child, child, next: GUESS(low)
+// BGSCameraPath::InsertChildAtIndex: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); recorded as a guess in #6332 and also found in the sibling name index
+// BGSCameraPath::unk20, GetCameraPathChild_3171f0, a_self, a_index, a_child, child, next: GUESS(low)
 #pragma once
 
 #include <cstddef>

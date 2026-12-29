@@ -61,6 +61,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import flow_state
 import gh_reads
 import rest_fallback
 import rva_headers
@@ -322,15 +323,20 @@ def config_path(ctx):
     return ctx.private / 'config.json'
 
 
+def read_config(path):
+    # Windows can refuse an open that lands during another process's replacement.
+    return json.loads(flow_state.retry_shared(path.read_text))
+
+
 def load_config(ctx):
     try:
-        return json.loads(config_path(ctx).read_text())
+        return read_config(config_path(ctx))
     except (OSError, ValueError):
         pass
     # A worktree with a .local of its own but no config reads the main checkout's.
     for base in main_local_fallback(ctx):
         try:
-            return json.loads((base / 'contrib' / 'config.json').read_text())
+            return read_config(base / 'contrib' / 'config.json')
         except (OSError, ValueError):
             continue
     return {}
@@ -345,11 +351,14 @@ def main_local_fallback(ctx):
 
 
 def save_config(ctx, **changes):
-    cfg = load_config(ctx)
-    cfg.update(changes)
-    config_path(ctx).parent.mkdir(parents=True, exist_ok=True)
-    config_path(ctx).write_text(json.dumps(cfg, indent=2, sort_keys=True) + '\n')
-    return cfg
+    # Concurrent starts can share a config. Serialize the entire update and keep
+    # the previous complete JSON visible to readers until the replacement is ready.
+    path = config_path(ctx)
+    with flow_state.state_lock(path.parent):
+        cfg = load_config(ctx)
+        cfg.update(changes)
+        flow_state.atomic_write(path, (json.dumps(cfg, indent=2, sort_keys=True) + '\n').encode())
+        return cfg
 
 
 def sha256_file(path):
@@ -435,20 +444,38 @@ def function_table_rows(ctx, only=None):
     return claimable.load_table(path, only)
 
 
-def resolve_function(ctx, data, rva):
+def resolve_function(ctx, data, rva, *, missing_action=None):
     """The inventory entry, else an entry for a published function the inventory does not hold, else None.
 
     A published function is claimable without bulk mapping: record.py adds its entry when it is accepted.
+    Commands that require a result supply the next action to report if the lookup fails.
     """
     import claimable
     fn = find_function(data, rva)
     if fn is not None:
         return fn
     sizes = claimable.published_sizes(ctx.repo)
+    table = None
+    if rva in sizes:
+        table = function_table_rows(ctx, {rva})
+        fn = claimable.resolve_many(ctx.repo, data['target_build_id'], [rva], table, sizes=sizes).get(rva)
+    if fn is None and missing_action is not None:
+        raise Stop(USAGE, unresolved_function_message(rva, sizes, table), missing_action)
+    return fn
+
+
+def unresolved_function_message(rva, sizes, table):
+    """Explain a refusal using the same table and published bounds as the lookup."""
+    import claimable
     if rva not in sizes:
-        return None
-    return claimable.resolve_many(ctx.repo, data['target_build_id'], [rva],
-                                  function_table_rows(ctx, {rva}), sizes=sizes).get(rva)
+        return f'0x{rva:x} is not in data/progress.json or the published target-hash list'
+    row = (table or {}).get(rva)
+    prefix = f'0x{rva:x} has a published target hash, but the local function table '
+    if not row:
+        return prefix + 'has no entry for it'
+    if row.get('kind') not in claimable.ON_DEMAND_KINDS:
+        return prefix + 'lists an ineligible function kind'
+    return prefix + 'lists a different size'
 
 
 def community_label(name_source):
@@ -2672,17 +2699,18 @@ def claim_selection(ctx, args, data):
         if ranges:
             raise Stop(USAGE, 'the range has no unmatched functions, so there is nothing to claim', f'{ctx.cli} next')
         raise Stop(USAGE, 'select RVAs, --class, --list or --range')
+    sizes, table = {}, None
     if missing := addresses - by_rva.keys():
         sizes = claimable.published_sizes(ctx.repo)
         if offered := missing.intersection(sizes):
-            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered,
-                                                function_table_rows(ctx, set(offered)), sizes=sizes))
+            table = function_table_rows(ctx, offered)
+            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered, table, sizes=sizes))
     ordered = sorted(addresses)
     functions = []
     for address in ordered:
         fn = by_rva.get(address)
         if fn is None:
-            raise Stop(USAGE, f'0x{address:x} is not in data/progress.json or the published target-hash list')
+            raise Stop(USAGE, unresolved_function_message(address, sizes, table))
         if fn['status'] == 'matched':
             raise Stop(USAGE, f'0x{address:x} is already matched', f'{ctx.cli} next')
         functions.append(fn)
@@ -2991,7 +3019,10 @@ def cmd_release(ctx, args):
     closed = []
     try:
         me = gh.user()
-        for it in gh.open_items().get(rva, []):
+        # The cached list can predate a new claim or its expansion into a batch.
+        build = target_manifest(ctx.repo)['build_id']
+        index = gh.open_items(refresh=True, build=build, entries=[(rva, rva + 1)])
+        for it in index.get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
                 ctx.say(f'batch #{it["number"]}: release functions from it with '
                         f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
@@ -3461,10 +3492,7 @@ def start(ctx, args, quiet=False):
     prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
-        fn = resolve_function(ctx, data, parse_rva(text))
-        if fn is None:
-            raise Stop(USAGE, f'{text} is not in data/progress.json or the published target-hash list',
-                       f'{ctx.cli} next')
+        fn = resolve_function(ctx, data, parse_rva(text), missing_action=f'{ctx.cli} next')
         if fn['status'] == 'matched' and not args.practice:
             raise Stop(USAGE, f'{text} is already matched; use --practice to try it as an exercise', f'{ctx.cli} next')
         fns.append(fn)
@@ -3665,6 +3693,11 @@ def start(ctx, args, quiet=False):
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
             ctx.say(line)
     if not quiet:
+        retained = functions.keys() - rvas
+        if retained and not args.practice:
+            extra = ', '.join(hex(rva) for rva in sorted(retained))
+            ctx.say(f'{tdir.name} also includes functions retained from an earlier start: {extra}. '
+                    'Compare and submit use the whole task. Check the claim list in the submit dry run.')
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
             ctx.say(line)
@@ -3878,6 +3911,19 @@ def eh_field_note(diag):
         return None
     ours, theirs = (v - (1 << 32) if v >= 1 << 31 else v for v in (raw['candidate'], raw['target']))
     return f'{raw.get("field")} is {ours} in the candidate and {theirs} in the target'
+
+
+def misplaced_markers(root, task):
+    """Task markers between definitions can compare locally but be missed at intake."""
+    unit = Path(root) / task['compiled']
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace')
+             for p in (unit, unit.with_suffix('.h')) if p.is_file()]
+    missing = {parse_rva(fn['rva']) for fn in task['functions']} - rva_headers.claimed_rvas(texts)
+    if not missing:
+        return []
+    marked = {int(m[1], 16) for text in texts for line in text.splitlines()
+              if (m := rva_headers.COMPARED.match(line.lstrip()))}
+    return sorted(missing & marked)
 
 
 def uncompared_claims(root, task):
@@ -4348,6 +4394,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
     for line in stale_hashes:
         say(f'  FAIL {line}')
+    if own_unit and (misplaced := misplaced_markers(root, task)):
+        say(f'  warning: {", ".join(map(hex, misplaced))} marked outside the leading comment block. '
+            'Move the function markers to the top of the unit before submitting so the bot sees them.')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
@@ -5947,9 +5996,10 @@ def cmd_lessons(ctx, args):
     rva = parse_rva(args.rva) if args.rva else None
     if rva is None and not args.tag:
         raise Stop(USAGE, 'give an RVA or at least one --tag')
-    fn = resolve_function(ctx, inventory(ctx.repo), rva) if rva is not None else None
-    if rva is not None and not fn and not args.task:
-        raise Stop(USAGE, f'{args.rva} is not in the function inventory or published target hashes; use --task')
+    fn = None
+    if rva is not None:
+        action = None if args.task else f'{ctx.cli} lessons {args.rva} --task <task-dir>'
+        fn = resolve_function(ctx, inventory(ctx.repo), rva, missing_action=action)
     tags = set(args.tag)
     if rva is not None:
         tags.update(drafter_lessons.tags_for(ctx.repo, ctx.local, rva, fn, args.task))
