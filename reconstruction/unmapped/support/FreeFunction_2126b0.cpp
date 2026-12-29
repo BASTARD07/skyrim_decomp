@@ -7,6 +7,7 @@
 #include "FreeFunction_2126b0.h"
 
 // Submit the input position with a local copy of the default options.
+// Uses a local copy of the default options for the submission.
 void* Function2126b0(const Input2126b0* input)
 {
 // NOTE: The position is read before the null check, so callers must supply a valid input.

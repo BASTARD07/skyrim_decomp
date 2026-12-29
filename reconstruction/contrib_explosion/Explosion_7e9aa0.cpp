@@ -8,6 +8,8 @@
 
 #include <new>
 
+// CI hash: 0x7e9aa0 ?Function7e9aa0@Explosion@@QEAAXXZ
+
 // GlobalState, GlobalState::initialized, GlobalState::first, GlobalState::second, gState: GUESS(low)
 struct GlobalState
 {
@@ -18,6 +20,7 @@ struct GlobalState
 
 extern GlobalState gState;
 
+// Initializes the shared state once, clears the first value and reconstructs the base in place.
 void Explosion::Function7e9aa0()
 {
     if (!gState.initialized) {

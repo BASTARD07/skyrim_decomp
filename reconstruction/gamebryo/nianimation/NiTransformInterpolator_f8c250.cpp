@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "NiTransformInterpolator_f8c250.h"
 
+// Copies the base members and the extended state to dest.
 void NiTransformInterpolator::CopyExtendedState(NiTransformInterpolator* dest) const
 {
     CopyMembers(dest);

@@ -9,6 +9,7 @@
 #include "TESClimate_2a5980.h"
 
 // Clears the form data; the sky textures, the weather list and the night sky model then destroy themselves.
+// The member and base destructors run after this body.
 TESClimate::~TESClimate()
 {
     TESForm::ClearData();
