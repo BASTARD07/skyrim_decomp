@@ -1,0 +1,273 @@
+// Source exposure: mixed (the pinned image listing; sibling decompilation code; CrashLogger PDB layouts; community declarations and the sources named in the included headers).
+// Code origin: adapted from the sibling decompilation's function of the same name, with layouts, widths and the order of the steps read from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
+// Recipe reason: Havok is built with the older compiler and without exceptions.
+// 0xc0b130 hkp3AxisSweep::UpdateAabbsUInt32
+// CI hash: 0xc0b130 ?UpdateAabbsUInt32@hkp3AxisSweep@@UEAAXQEAPEAVhkpBroadPhaseHandle@@PEBUhkAabbUint32@@HAEAU?$hkArray@VhkpBroadPhaseHandlePair@@@@2@Z
+// Adapted bodies: hkp3AxisSweep::UpdateAabbsUInt32 and UpdateAxis after momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1708 and :1630 (CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1708 (CC0-1.0); hkp3AxisSweep::UpdateAabbsUInt32 follows the same steps
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp:1630 (CC0-1.0); UpdateAxis follows the same steps
+// UpdateAxis, Minimum, Maximum: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+#include "bshavok/hkpBroadPhase_c0b130.h"
+
+#include <type_traits>
+
+namespace
+{
+using BpInt = hkp3AxisSweep::BpInt;
+using hkpBpNode = hkp3AxisSweep::hkpBpNode;
+using hkpBpEndPoint = hkp3AxisSweep::hkpBpEndPoint;
+using PairArray = hkArray<hkpBroadPhaseHandlePair>;
+
+constexpr int kAxisX = 0;
+constexpr int kAxisY = 1;
+constexpr int kAxisZ = 2;
+
+constexpr std::uint32_t kLastCoordinate = 0xFFFF;  // the end of the grid
+constexpr int           kGridShift = 15;           // from the fine grid of the boxes to the grid of the end points
+constexpr std::uint32_t kUpperEnd = 1;             // the lowest bit of a coordinate: set for the upper end of a box
+
+// On x the y and z sides are compared together, as two halves of one number.
+template <int kAxis>
+using SeparationBits = typename std::conditional<kAxis == kAxisX, std::uint32_t, BpInt>::type;
+template <int kAxis>
+constexpr SeparationBits<kAxis> kSignBits = static_cast<SeparationBits<kAxis>>(0x80008000);
+
+// A y coordinate and the z coordinate behind it as one number.
+inline const std::uint32_t& YZ(const BpInt& a_y)
+{
+    return reinterpret_cast<const std::uint32_t&>(a_y);
+}
+
+// The place of a node's lower end on one axis.
+template <int kAxis>
+inline BpInt& Minimum(hkpBpNode& a_node)
+{
+    return kAxis == kAxisX ? a_node.minX : kAxis == kAxisY ? a_node.minY : a_node.minZ;
+}
+
+// The place of a node's upper end on one axis.
+template <int kAxis>
+inline BpInt& Maximum(hkpBpNode& a_node)
+{
+    return kAxis == kAxisX ? a_node.maxX : kAxis == kAxisY ? a_node.maxY : a_node.maxZ;
+}
+
+// Has a sign bit set when two boxes lie apart on one of the other two axes.
+template <int kAxis>
+inline SeparationBits<kAxis> GetSeparation(const hkpBpNode& a_node, const hkpBpNode& a_other)
+{
+    if (kAxis == kAxisX) {
+        return static_cast<SeparationBits<kAxis>>((YZ(a_node.maxY) - YZ(a_other.minY)) | (YZ(a_other.maxY) - YZ(a_node.minY)));
+    }
+    if (kAxis == kAxisY) {
+        return static_cast<SeparationBits<kAxis>>(static_cast<BpInt>(a_other.maxZ - a_node.minZ) | static_cast<BpInt>(a_node.maxZ - a_other.minZ) |
+                                                  static_cast<BpInt>(a_node.maxX - a_other.minX) | static_cast<BpInt>(a_other.maxX - a_node.minX));
+    }
+    return static_cast<SeparationBits<kAxis>>(static_cast<BpInt>(a_other.maxX - a_node.minX) | static_cast<BpInt>(a_node.maxX - a_other.minX) |
+                                              static_cast<BpInt>(a_other.maxY - a_node.minY) | static_cast<BpInt>(a_node.maxY - a_other.minY));
+}
+
+// Tells that two boxes begin to overlap. Markers, which cover a range of x, are only looked at on x.
+template <int kAxis>
+inline void BeginPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_added)
+{
+    if (kAxis == kAxisX) {
+        hkp3AxisSweep::BeginOverlapCheckMarker(a_markers, a_node, a_index, a_other, a_added);
+    } else {
+        hkp3AxisSweep::BeginOverlap(a_node, a_other, a_added);
+    }
+}
+
+// Tells that two boxes no longer overlap.
+template <int kAxis>
+inline void EndPair(hkp3AxisSweep::hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_index, const hkpBpNode& a_other, PairArray& a_removed)
+{
+    if (kAxis == kAxisX) {
+        hkp3AxisSweep::EndOverlapCheckMarker(a_markers, a_node, a_index, a_other, a_removed);
+    } else {
+        hkp3AxisSweep::EndOverlap(a_node, a_other, a_removed);
+    }
+}
+
+// The node with the given index.
+inline hkpBpNode& NodeAt(hkpBpNode* a_nodes, std::uint32_t a_index)
+{
+    return a_nodes[a_index];
+}
+
+// Moves the two ends of a box to their new places on one axis. The end points are sorted by value, then by node.
+// First the box grows, which can only begin pairs, then it shrinks, which can only end them; on the upper side both are done in one go.
+// force-inline, as the sibling declares its function for one axis: the sweep does the same work for each axis without a call.
+template <int kAxis>
+__forceinline void UpdateAxis(hkp3AxisSweep::hkpBpMarker* const& a_markers, hkpBpNode* a_nodes, hkp3AxisSweep::hkpBpAxis& a_axis, hkpBpNode& a_node,
+                              std::uint32_t a_index, std::uint32_t a_low, std::uint32_t a_high, PairArray& a_added, PairArray& a_removed)
+{
+    // The lower end moves down.
+    {
+        std::int32_t   position = Minimum<kAxis>(a_node);
+        hkpBpEndPoint* point = a_axis.endPoints._data + position;
+        std::uint32_t  value = point[-1].value;
+        while (a_low < value) {
+            hkpBpNode* const other = &NodeAt(a_nodes, point[-1].nodeIndex);
+            *point = point[-1];
+            --point;
+            if (value & kUpperEnd) {
+                const auto separation = GetSeparation<kAxis>(a_node, *other);
+                Maximum<kAxis>(*other) = static_cast<BpInt>(position);
+                if (!(separation & kSignBits<kAxis>)) {
+                    BeginPair<kAxis>(a_markers, a_node, a_index, *other, a_added);
+                }
+            } else {
+                Minimum<kAxis>(*other) = static_cast<BpInt>(position);
+            }
+            value = point[-1].value;
+            --position;
+        }
+        while (a_low == point[-1].value && a_index < point[-1].nodeIndex) {
+            const std::uint32_t otherIndex = point[-1].nodeIndex;
+            *point = point[-1];
+            --point;
+            Minimum<kAxis>(NodeAt(a_nodes, otherIndex)) = static_cast<BpInt>(position);
+            --position;
+        }
+        point->value = static_cast<BpInt>(a_low);
+        point->nodeIndex = static_cast<BpInt>(a_index);
+        Minimum<kAxis>(a_node) = static_cast<BpInt>(position);
+    }
+    // The upper end moves up, or down.
+    {
+        std::int32_t   position = Maximum<kAxis>(a_node);
+        hkpBpEndPoint* point = a_axis.endPoints._data + position;
+        std::uint32_t  value = point[1].value;
+        while (a_high > value) {
+            *point = point[1];
+            ++point;
+            hkpBpNode* const other = &NodeAt(a_nodes, point->nodeIndex);
+            ++position;
+            if (!(value & kUpperEnd)) {
+                const auto separation = GetSeparation<kAxis>(a_node, *other);
+                --Minimum<kAxis>(*other);
+                if (!(separation & kSignBits<kAxis>)) {
+                    BeginPair<kAxis>(a_markers, a_node, a_index, *other, a_added);
+                }
+            } else {
+                --Maximum<kAxis>(*other);
+            }
+            value = point[1].value;
+        }
+        while (a_high == point[1].value) {
+            const std::uint32_t otherIndex = point[1].nodeIndex;
+            // Node 0 stands for both ends of the grid and stays the last.
+            if (a_index <= otherIndex || otherIndex == 0) {
+                break;
+            }
+            *point = point[1];
+            ++point;
+            --Maximum<kAxis>(NodeAt(a_nodes, otherIndex));
+            ++position;
+        }
+        value = point[-1].value;
+        while (a_high < value) {
+            *point = point[-1];
+            hkpBpNode* const other = &NodeAt(a_nodes, point[-1].nodeIndex);
+            --point;
+            --position;
+            if (!(value & kUpperEnd)) {
+                const auto separation = GetSeparation<kAxis>(a_node, *other);
+                ++Minimum<kAxis>(*other);
+                if (!(separation & kSignBits<kAxis>)) {
+                    EndPair<kAxis>(a_markers, a_node, a_index, *other, a_removed);
+                }
+            } else {
+                ++Maximum<kAxis>(*other);
+            }
+            value = point[-1].value;
+        }
+        while (a_high == point[-1].value && a_index < point[-1].nodeIndex) {
+            const std::uint32_t otherIndex = point[-1].nodeIndex;
+            *point = point[-1];
+            --point;
+            ++Maximum<kAxis>(NodeAt(a_nodes, otherIndex));
+            --position;
+        }
+        Maximum<kAxis>(a_node) = static_cast<BpInt>(position);
+        point->value = static_cast<BpInt>(a_high);
+        point->nodeIndex = static_cast<BpInt>(a_index);
+    }
+    // The lower end moves up.
+    {
+        std::int32_t   position = Minimum<kAxis>(a_node);
+        hkpBpEndPoint* point = a_axis.endPoints._data + position;
+        std::uint32_t  value = point[1].value;
+        while (a_low > value) {
+            hkpBpNode* const other = &NodeAt(a_nodes, point[1].nodeIndex);
+            *point = point[1];
+            ++point;
+            ++position;
+            if (value & kUpperEnd) {
+                const auto separation = GetSeparation<kAxis>(a_node, *other);
+                --Maximum<kAxis>(*other);
+                if (!(separation & kSignBits<kAxis>)) {
+                    EndPair<kAxis>(a_markers, a_node, a_index, *other, a_removed);
+                }
+            } else {
+                --Minimum<kAxis>(*other);
+            }
+            value = point[1].value;
+        }
+        while (a_low == point[1].value && a_index > point[1].nodeIndex) {
+            const std::uint32_t otherIndex = point[1].nodeIndex;
+            *point = point[1];
+            ++point;
+            --Minimum<kAxis>(NodeAt(a_nodes, otherIndex));
+            ++position;
+        }
+        Minimum<kAxis>(a_node) = static_cast<BpInt>(position);
+        point->nodeIndex = static_cast<BpInt>(a_index);
+        point->value = static_cast<BpInt>(a_low);
+    }
+}
+
+// The even coordinate at or below the given one.
+inline std::uint32_t RoundDown(std::uint32_t a_coordinate)
+{
+    return a_coordinate & kLastCoordinate & ~kUpperEnd;
+}
+
+// The next odd coordinate, except at the end of the grid. Upper ends are odd and lower ends are even, so the two never meet.
+inline std::uint32_t RoundUp(std::uint32_t a_coordinate)
+{
+    if (a_coordinate != kLastCoordinate) {
+        ++a_coordinate;
+    }
+    return a_coordinate | kUpperEnd;
+}
+}
+
+// Moves the boxes of the given objects and lists the pairs whose overlap begins or ends by it.
+void hkp3AxisSweep::UpdateAabbsUInt32(hkpBroadPhaseHandle* a_objects[], const hkAabbUint32* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs, hkArray<hkpBroadPhaseHandlePair>& a_delPairs)
+{
+    hkpBroadPhaseHandle** const end = a_objects + a_numObjects;
+    for (hkpBroadPhaseHandle** current = a_objects; current < end; ++current, ++a_aabbs) {
+        // The box in coordinates of the end points.
+        hkAabbUint32 box;
+        box.min[0] = a_aabbs->min[0] >> kGridShift;
+        box.min[1] = a_aabbs->min[1] >> kGridShift;
+        box.min[2] = a_aabbs->min[2] >> kGridShift;
+        box.max[0] = RoundUp(a_aabbs->max[0] >> kGridShift);
+        box.max[1] = RoundUp(a_aabbs->max[1] >> kGridShift);
+        box.max[2] = RoundUp(a_aabbs->max[2] >> kGridShift);
+        box.min[0] = RoundDown(box.min[0]);
+        box.min[1] = RoundDown(box.min[1]);
+        box.min[2] = RoundDown(box.min[2]);
+
+        hkpBpNode* const  allNodes = nodes._data;
+        const std::size_t index = (*current)->id;
+        hkpBpNode&        node = allNodes[index];
+        UpdateAxis<kAxisX>(markers, allNodes, axis[0], node, index, box.min[0], box.max[0], a_addedPairs, a_delPairs);
+        UpdateAxis<kAxisY>(markers, allNodes, axis[1], node, index, box.min[1], box.max[1], a_addedPairs, a_delPairs);
+        UpdateAxis<kAxisZ>(markers, allNodes, axis[2], node, index, box.min[2], box.max[2], a_addedPairs, a_delPairs);
+    }
+}

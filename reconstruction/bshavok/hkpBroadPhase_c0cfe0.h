@@ -8,6 +8,8 @@
 // BpInt, hkpBpMarker, hkpBpNode, hkpBpEndPoint, hkpBpAxis, a_class, aabb, axis, endPoints, handle, intToFloatFloorCorrection, ld2NumMarkers, markers, maxX, maxY, maxZ, minX, minY, minZ, nodeIndex, nodes, numMarkers, offsetHigh, offsetHigh32bit, offsetLow, offsetLow32bit, scale, scale32bit, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_vector19ba680, g_signBits1864da0, kMaxCoordinate, boxes, first, second, outside, divisor, YZ, SetNegated, SetWithOne, SetReciprocal, Scale, estimate, a_y, a_out, a_value, a_vector, a_factor: GUESS(low)
 // InsertPair, a_nodes, a_index, a_low, a_high, a_lower, a_upper: GUESS(low); pair of endpoints
+// BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_markers, a_node, a_nodeIndex, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -185,6 +187,12 @@ public:
     void           CalcAabbCache1(const hkAabb& a_aabb, hkpBroadPhaseAabbCache* a_aabbCacheOut) const override;                                                                                                                             // 1C
     void           CastAabb(const hkpCastAabbInput& a_input, hkpBroadPhaseCastCollector& a_collector) const override;                                                                                                                       // 1D
     void           Set32BitOffsetAndScale(const hkVector4& a_offsetLow, const hkVector4& a_offsetHigh, const hkVector4& a_scale) override;                                                                                                  // 1E
+
+    // Report that two boxes begin or end to overlap. The first two also know markers, whose handle leads to a list of nodes.
+    static void BeginOverlapCheckMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_nodeIndex, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10cd0, matched as CollisionFilterLog::OnAdded in bshavok/CollisionFilterLog_c10cd0
+    static void EndOverlapCheckMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_nodeIndex, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10da0, matched as CollisionFilterLog::OnRemoved in bshavok/CollisionFilterLog_c10da0
+    static void BeginOverlap(const hkpBpNode& a_node, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10e90, matched as PairCollector_c10e90<1>::Add in bshavok/PairCollector_c10e90
+    static void EndOverlap(const hkpBpNode& a_node, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10f10, matched as PairCollector_c10e90<2>::Add in bshavok/PairCollector_c10e90
 
     hkAabb             aabb;                       // 030
     hkVector4          offsetLow;                  // 050
