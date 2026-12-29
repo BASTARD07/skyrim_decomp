@@ -8,8 +8,9 @@
 // subscribed, syncing, name, installed, queued, text, version, empty: GUESS(low)
 #include "FreeFunction_5b43b0.h"
 
-// When the root is not subscribed yet and no subscription is being worked on, marks the entry as not downloaded and not
-// installed and tells the listener; else passes the root on to two other routines.
+// When the members of the root say that it is not subscribed and that no subscription is under way, sets the members for
+// "downloaded" and "installed" to false and passes the root to a method of a global script object; else hands the root to
+// two other routines.
 void Function5b43b0(ScriptValue_5b32e0* a_root)
 {
     g_state321131d.busy00 = true;
@@ -22,6 +23,7 @@ void Function5b43b0(ScriptValue_5b32e0* a_root)
     if (subscribed.IsBool() && !subscribed.boolean10 && (!syncing.IsBool() || !syncing.boolean10)) {
         FixedString_5b32e0 name;
         QueryName_5b32e0(a_root, g_key_5b32e0, &name);
+        // NOTE: original gets these two members and does not use their values.
         ScriptValue_5b32e0 installed;
         ScriptValue_5b32e0 queued;
         a_root->GetMember(g_member1_5b32e0, &installed);
@@ -44,6 +46,7 @@ void Function5b43b0(ScriptValue_5b32e0* a_root)
         g_target32111b0.Invoke(g_changed_5b43b0, a_root, 1);
         g_state321131d.busy00 = false;
     } else {
+        // NOTE: original leaves both flags of g_state321131d set on this path.
         Function5b3bc0(a_root, true);
         Function5b2820(a_root);
     }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Entry1418f10, Compare1418f10: from std/Compare1418f10.h, labelled there
 // Range1418f10, Range1418f10::first, Range1418f10::limit, Range1418f10::reserved, Range1418f10::count, Range1418f10::local: GUESS(low) STANDIN; what the word before the count holds is not known
-// Function1418f10, a_range, a_first, a_end, a_count, a_compare, first, end, compare: GUESS(low)
+// Function1418f10, a_range, first, end, compare: GUESS(low)
 #pragma once
 
 #include <cstddef>

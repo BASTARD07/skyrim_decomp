@@ -26,7 +26,7 @@ struct Entry1418f10
 {
     Entry1418f10(Entry1418f10&&) = default;
     // Takes over another entry.
-    // noexcept: the assignment only takes over what the other entry owns, and the exception data of 0x141a6d0 has no entry for this call
+    // noexcept: it only takes over what the other entry owns; the game's own copy, at 0x141af80, has terminate states in its exception data
     Entry1418f10& operator=(Entry1418f10&& a_other) noexcept;  // callee at 0x141af80
 
     InlineText130c6e0<0x27, Text1270740> unk00;  // 00
