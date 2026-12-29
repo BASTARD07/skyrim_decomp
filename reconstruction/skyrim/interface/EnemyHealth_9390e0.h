@@ -6,8 +6,9 @@
 // Actor::IsCombatTarget, Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // EnemyHealth: EXE_RTTI STANDIN; own partial view, because the merged skyrim/interface/HUDMenu_932540.h does not declare this function
 // EnemyHealth::ResetDisplay: GUESS(low); as in the merged unit unmapped/support/EnemyHealth_939320.h
-// EnemyHealth::unk28, EnemyHealth::unk34, EnemyHealth::unk80, EnemyHealth::Function9390e0, EnemyHealth::ChooseState, EnemyHealthData9390e0, Actor::Function6c44f0, PlayerCharacter::GetGrabbedHandle, PlayerCharacter::unk9CC, TESForm::AsActor: GUESS(low)
-// kActorFormType9390e0, kEnemy9390e0None, kEnemy9390e0Hostile, kEnemy9390e0Shown, g_player3230778, unk9CC, handle, a_data, a_other, a_value, a_actor, a_held, unk00, unk08, unk1B, unk20, unk2C, unk30, unk38: GUESS(low)
+// EnemyHealth::unk28, EnemyHealth::unk34, EnemyHealth::unk80, EnemyHealth::Function9390e0, EnemyHealth::ChooseState, EnemyHealthData9390e0, Actor::Function6c44f0, PlayerCharacter::GetHandle9CC, PlayerCharacter::unk9CC, TESForm::AsActor: GUESS(low)
+// kEnemy9390e0None, kEnemy9390e0Hostile, kEnemy9390e0Shown, g_player3230778, unk9CC, handle, a_data, a_other, a_value, a_actor, a_fromHandle9CC, unk00, unk08, unk1B, unk20, unk2C, unk30, unk38: GUESS(low)
+// kActorFormType9390e0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); FormType::ActorCharacter there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -54,8 +55,8 @@ public:
 class PlayerCharacter : public Actor
 {
 public:
-    // The handle at 9CC; taken here as the actor the player holds.
-    ActorHandle GetGrabbedHandle() const { return unk9CC; }
+    // The handle at 9CC; what it names is not known. The merged PlayerCharacter_73f670.h keeps it as unk9CC too.
+    ActorHandle GetHandle9CC() const { return unk9CC; }
 
     std::uint8_t unk30[0x99C];  // 30
     ActorHandle  unk9CC;  // 9CC
@@ -90,10 +91,10 @@ public:
     void ResetDisplay();                                   // callee at 0x939320
 
     // Sets how the actor is shown; false when it is not to be shown.
-    bool ChooseState(Actor* a_actor, bool a_held)
+    bool ChooseState(Actor* a_actor, bool a_fromHandle9CC)
     {
         if (!a_actor->IsCombatTarget(g_player3230778)) {
-            if (!a_actor->Function6c44f0(0x18) && !a_held) {
+            if (!a_actor->Function6c44f0(0x18) && !a_fromHandle9CC) {
                 return false;
             }
             unk34 = kEnemy9390e0Shown;

@@ -6,23 +6,23 @@
 // Adapted bodies: none
 #include "EnemyHealth_9390e0.h"
 
-// Takes the actor the player holds, or else the actor the data names, and updates how it is shown.
+// Takes the actor that a handle of the player names, or else the one of the data, and updates how it is shown.
 void EnemyHealth::Function9390e0(EnemyHealthData9390e0* a_data)
 {
     const ObjectRefPtr reference(a_data->handle);
-    const ActorHandle  grabbed = g_player3230778->GetGrabbedHandle();
-    const ActorRefPtr  held(grabbed);
+    const ActorHandle  handle = g_player3230778->GetHandle9CC();
+    const ActorRefPtr  playersActor(handle);
 
-    if (g_player3230778->IsOnFlyingMount() && !held) {
+    if (g_player3230778->IsOnFlyingMount() && !playersActor) {
         ResetDisplay();
     } else {
-        Actor* const actor = held ? held.get() : reference ? reference->AsActor() : nullptr;
+        Actor* const actor = playersActor ? playersActor.get() : reference ? reference->AsActor() : nullptr;
 
         if (actor) {
-            if (ChooseState(actor, held)) {
-                if (held) {
-                    unk80 = unk28.handle != g_player3230778->GetGrabbedHandle().handle;
-                    unk28 = g_player3230778->GetGrabbedHandle();
+            if (ChooseState(actor, playersActor)) {
+                if (playersActor) {
+                    unk80 = unk28.handle != g_player3230778->GetHandle9CC().handle;
+                    unk28 = g_player3230778->GetHandle9CC();
                 } else {
                     unk28 = a_data->handle;
                     unk80 = true;
