@@ -9,7 +9,7 @@
 // CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // accepted, items, content, kept, i, kEvent29: GUESS(low)
 // handled: GUESS(low)
-// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, ResponseAs, Function5829a0, Function5860a0, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
+// Handle586cf0, Handle586f30, Handle593320, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, Function5829a0, Function5860a0, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
 // TextOrEmpty593320, a_text: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: ContentArray593320::Clear from BSTArray_ce0cb0::~BSTArray_ce0cb0 in the merged bscore/BSTArray_ce0cb0.h, shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT); ContentArray593320::Add and AllocatorFunctor593320 from BSTArray::Add and BSTArrayAllocatorFunctor in the merged bscore/BSTArray_3aa130.h, after fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
@@ -38,18 +38,18 @@ bool Owner593320::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Handle586f30(a_response);
         break;
     case 2:
-        handled = Function593320(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
+        handled = Handle593320(a_response);
         break;
     case 3:
         handled = Function594480(0x28, a_response, true);
         break;
     case 4:
-        handled = Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
+        handled = Function594070(a_response);
         break;
     case 5:
         // Two handlers take this kind; the answer is true when either of them says so.
         handled = Handle594300(a_response);
-        handled |= Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
+        handled |= Function594070(a_response);
         break;
     case 17:
         handled = Handle5934c0(*this, a_response);
@@ -64,7 +64,7 @@ bool Owner593320::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Function594480(0x27, a_response, true);
         break;
     case 8:
-        handled = Function593a00(ResponseAs<BNETRequester::ModRequestResponse>(a_response));
+        handled = Function593a00(a_response);
         break;
     case 9:
         handled = Function594480(0x2C, a_response, true);
