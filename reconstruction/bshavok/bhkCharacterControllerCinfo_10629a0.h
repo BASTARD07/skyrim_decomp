@@ -2,19 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; the step of Init adapted from a sibling is named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkShape, bhkRigidBody, bhkCapsuleShape, bhkListShape, BSBound, NiAVObject, BSFadeNode, hkpShape, hkpWorldObject: EXE_RTTI STANDIN; partial views
-// bhkCharacterControllerCinfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged bhkCharacterControllerCinfo_10628a0.h has the members before 0x50 as opaque bytes
+// bhkCharacterControllerCinfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged bhkCharacterControllerCinfo_10628a0.h leaves 0x08..0x38 and 0x50..0x90 as opaque bytes
 // bhkCharacterControllerCinfo::Init: SYMBOLS(tesv-2013-map); one of the names the map gives the class, matched to this function by guess
 // NiPoint3, NiBound, hkVector4, hkAabb, hkTransform, hkpCollidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// x, y, z, center, radius, quad, min, max, rotation, translation, userData, referencedObject, extents, worldBound, shape, collidable, GetAabbImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z, center, NiBound::radius, quad, min, max, rotation, translation, userData, referencedObject, extents, worldBound, shape, collidable, GetAabbImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3A: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name corroboration only; the image keeps the two capsule ends 16 bytes apart
 // bhkListShapeCinfo, ShapeCenter, ShapeArray, CollectedArray, CharacterCollisionCollector: STANDIN GUESS(low)
 // GetBoundExtraData, Visit1068b20: GUESS(low); the names of the merged units gamebryo/nimain/BSFadeNode_ff19f0.h and NiAVObject_1068b20.h
 // AddBumperShape, CreateCharacterShape, g_zeroPoint331c458, g_identityTransform325a850, g_defaultCharacterShape33376f0, kHavokScale: GUESS(low)
 // Sub, Add: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name corroboration only
-// Dot3, GetCollidable, serializable, unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name corroboration only
+// Dot3, GetCollidable, serializable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name corroboration only
 // Scale, GetHalfExtents, GetCenter, Larger, Smaller, Reserve, GetShape, GetShapeIndex, GetStepHeight, GetShrinkConvex, GetKeepDistance, GetStepScale, SetFlag, IsFlagSet, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06: GUESS(low)
 // w, bodies, bumper, shapes, filters, object, stepHeight, scale, shapeIndex, actorHeight, height, initialRadius, initialHeight, flags, initialized, useDefaultShape, hasBumper, keepScaled, shrinkConvex, kHorizontal, kListShape, kBumper: GUESS(low)
-// unk00, unk08, unk10, unk18, unk20, unk29, unk40, unk48, unk5C, unk78, unkA1: GUESS(low)
+// bhkCharacterControllerCinfo::radius, CharacterCollisionCollector::unk28, unk00, unk08, unk10, unk18, unk20, unk29, unk40, unk48, unk5C, unk78, unkA1: GUESS(low)
 // Adapted bodies: none in this header. The origin check reports NiPoint3::operator[] (src/RE/N/NiPoint3.cpp:6), hkVector4::Dot3 (src/RE/H/hkVector4.cpp:47), hkpWorldObject::GetCollidable (src/RE/H/hkpWorldObject.cpp:8) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -313,9 +313,9 @@ struct CharacterCollisionCollector
 
 // Joins the shape of the bumper body to a character shape; returns the shape unchanged when there is no bumper.
 bhkShape* AddBumperShape(bhkRigidBody* a_bumper, bhkShape* a_shape, const ShapeCenter& a_center);  // callee at 0x1069be0
-// Builds the convex shape used in place of the capsule.
+// Builds the secondary character shape stored in shapes[1].
 bhkShape* CreateCharacterShape(NiPoint3& a_top, NiPoint3& a_bottom, float a_radius, float a_stepHeight, bool a_shrink);  // callee at 0x106a370
-// The convex shape every controller with the default size shares.
+// The shared secondary character shape stored in shapes[1] when useDefaultShape is set.
 extern NiPointer<bhkShape> g_defaultCharacterShape33376f0;  // data at 0x33376f0
 
 class bhkCharacterControllerCinfo
@@ -346,7 +346,7 @@ public:
     }
     bool IsFlagSet(std::uint32_t a_flag) const { return (flags & a_flag) != 0; }
 
-    // The shape in use; a controller with an owner at 40 always uses the first.
+    // Returns shape index 0 when unk40 is non-null, otherwise shapeIndex.
     std::int32_t GetShapeIndex() const { return unk40 ? 0 : shapeIndex; }
     float GetStepHeight() const { return stepHeight; }
     bool GetShrinkConvex() const { return shrinkConvex; }
