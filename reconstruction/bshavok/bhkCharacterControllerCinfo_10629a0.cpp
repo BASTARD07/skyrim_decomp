@@ -63,11 +63,8 @@ void bhkCharacterControllerCinfo::Init()
     } else {
         const float defaultExtent = scale * 25.0f;
         NiPoint3 middle;
-        NiPoint3A ends[2];
-        // Both capsule ends start at the origin.
-        // NOTE: original quirk: these values are never used, as every path below sets both ends again; the image still stores them.
-        ends[0] = g_zeroPoint331c458;
-        ends[1] = g_zeroPoint331c458;
+        // Zero-initialize both capsule endpoints before computing the character bounds.
+        NiPoint3A ends[2] = { g_zeroPoint331c458, g_zeroPoint331c458 };
         NiPoint3 extents(defaultExtent, defaultExtent, defaultExtent);
         bhkRigidBody* bumper = collector.bumper;
 
