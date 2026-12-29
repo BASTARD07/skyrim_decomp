@@ -4,7 +4,7 @@
 // Owner115a430, Entry115a430: from Owner115a430_115a430.h, labelled there
 // EnterCriticalSection, LeaveCriticalSection: from bshavok/hkMultiThreadCheck_aa9870.h, which the header above includes
 // strCmp: SYMBOLS(tesv-2013-map); as in the merged bshavok/FreeFunction_c2c180.h
-// a_first, a_second: GUESS(low)
+// GetText, CompareTexts, AddEntry, kOwnedBit, kCapacityMask, a_first, a_second, a_string, a_entries, index, newSize, capacity, doubled: GUESS(low)
 #pragma once
 
 #include "Owner115a430_115a430.h"

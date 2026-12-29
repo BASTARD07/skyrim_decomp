@@ -6,7 +6,7 @@
 // hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk00, numBones, hkaPose, GetModelSpaceAabb, SyncModelSpace, skeleton, modelPose: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkaSkeleton (hkReferencedObject)
-// parentIndices, bones, Bone, name, lockTranslation: OBSERVED; as in bshavok/hkaRagdollInstance_bf34e0.h
+// parentIndices, bones, Bone, name, lockTranslation: OBSERVED; names and offsets as in bshavok/hkaRagdollInstance_bf34e0.h, which has the bones as an array object and the bone's name as a string class
 // referencePose: OBSERVED; as in bshavok/hkaSkeleton_bfb070.h
 // ResetPose, unk48, floatCount, localPose, boneFlags, localDirty, modelDirty, floats: GUESS(low); roles inferred from the pose reset
 // hkBool: declared and labelled in bshavok/hkBool.h

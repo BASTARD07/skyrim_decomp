@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::GlobalPaths: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // GlobalPaths::DoDelete, GlobalPaths::names, GlobalPaths::rootLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GlobalPaths::MakeName, GlobalPaths::FindName, GlobalPaths::RemoveName, GlobalPaths::GetNames, GlobalPaths::DestroyNames, kNoName: GUESS(low)
+// GlobalPaths::MakeName, GlobalPaths::FindPlace, a_found, GlobalPaths::FindName, GlobalPaths::RemoveName, GlobalPaths::GetNames, GlobalPaths::DestroyNames, kNoName: GUESS(low)
 // GlobalPaths::unk10, GlobalPaths::kMaxPath, GlobalPaths::GetPrefix: GUESS(low)
 // MoveItems_ce0980, a_array, a_buffer, a_to, a_from, a_count, a_itemSize: from skyrim_shared/extradata/ExtraDataArray.h, labelled there
 // strcpy_s, strcat_s: the C runtime's secure string functions, as declared in the standard headers
@@ -54,7 +54,10 @@ namespace BSResource
         // Takes the name at an index out of the list; kNoName changes nothing.
         void RemoveName(std::uint32_t a_index) { RemoveName(names, a_index); }
 
-        // The same for any list of names.
+        // The place of a name in a list, or the place where it would go; the same search as in the merged TutorialMenu_987240.h.
+        static std::uint32_t FindPlace(const BSTArray<BSFixedString>& a_names, const BSFixedString& a_name, bool& a_found);
+
+        // The same as the two above for any list of names.
         static std::uint32_t FindName(const BSTArray<BSFixedString>& a_names, const BSFixedString& a_name);
         static void          RemoveName(BSTArray<BSFixedString>& a_names, std::uint32_t a_index);
 
@@ -72,9 +75,9 @@ namespace BSResource
     };
     static_assert(sizeof(GlobalPaths) == 0x38, "GlobalPaths size");
 
-    inline std::uint32_t GlobalPaths::FindName(const BSTArray<BSFixedString>& a_names, const BSFixedString& a_name)
+    inline std::uint32_t GlobalPaths::FindPlace(const BSTArray<BSFixedString>& a_names, const BSFixedString& a_name, bool& a_found)
     {
-        bool                found = false;
+        a_found = false;
         std::uint32_t       index = kNoName;
         const std::uint32_t count = a_names.size;
         if (count == 0) {
@@ -89,7 +92,7 @@ namespace BSResource
                         high = middle - 1;
                     } else {
                         index = middle;
-                        found = true;
+                        a_found = true;
                     }
                 } else {
                     low = middle + 1;
@@ -99,6 +102,13 @@ namespace BSResource
                 index = low;
             }
         }
+        return index;
+    }
+
+    inline std::uint32_t GlobalPaths::FindName(const BSTArray<BSFixedString>& a_names, const BSFixedString& a_name)
+    {
+        bool                found;
+        const std::uint32_t index = FindPlace(a_names, a_name, found);
         return found ? index : kNoName;
     }
 

@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_941290.h"
 
+// Picks the first stack; the player has to take a worn one off before it can be handed over.
 ExtraDataList* Function941290(InventoryEntryData* a_entry, std::int32_t a_count, bool a_keepWorn)
 {
     ExtraDataList* result = nullptr;

@@ -133,7 +133,7 @@
 // CombatController::operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNormalPriority: GUESS(low); the value of DETECTION_PRIORITY::kNormal in CommonLibSSE-NG; that it is meant here is a guess
 // Actor, Actor::Update, Actor::UpdateNoAI, Actor::UpdateNonRenderSafe, Actor::RemoveCrimeGoldValue, Actor::CalculateCachedOwnerIsInCombatantFaction, Actor::GetCombatGroup, Actor::IsInCombat, Actor::StopCombat, Actor::MovetoLow, Actor::IsInFaction, Actor::GetHandle, Actor::IsInRagdollState, Actor::IsOnMount, Actor::GetMount, Actor::IsAlarmed, Actor::IsPlayerTeammate, Actor::IsGuard, Actor::kProcessMe, Actor::kInTempChangeList, Actor::kPlayerTeammate, Actor::kGuard, Actor::boolBits, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::combatController, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// Actor::IsTalking: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header that names the callee
+// Actor::IsTalking: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
 // Actor::Function687f30, Actor::Function674970: GUESS(low); named by address, purpose unknown
 // Actor::CanSpeak, Actor::kCanSpeak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function is named after the bit
 // ExtraDataList::GetTeleportName: from skyrim_shared/extradata/ExtraDataList_164ee0.cpp, labelled there

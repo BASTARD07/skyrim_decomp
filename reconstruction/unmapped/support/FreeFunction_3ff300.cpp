@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3ff300 Function3ff300
-// CI hash: 0x3ff300 ?Function3ff300@@YAPEAVZone_3ff300@@H_N@Z
+// CI hash: 0x3ff300 ?Function3ff300@@YAPEAVCdPointQuery_3ff4d0@@H_N@Z
 // Adapted bodies: none
 #include "FreeFunction_3ff300.h"
 
-// The memory that the objects are booked under.
-constexpr std::uint32_t kZoneContext_3ff300 = 0x5A;
+// The memory that the queries are booked under.
+constexpr std::uint32_t kQueryContext_3ff300 = 0x5A;
 
 // Group numbers have 16 bits. After the last one the count starts again behind the numbers that are kept free.
 constexpr std::uint32_t kFirstFreeGroup_3ff300 = 10;
@@ -25,20 +25,20 @@ inline std::uint32_t NextSystemGroup_3ff300(bhkCollisionFilter* a_filter)
     return a_filter->nextSystemGroup;
 }
 
-Zone_3ff300* Function3ff300(std::int32_t a_kind, bool a_create)
+CdPointQuery_3ff4d0* Function3ff300(std::int32_t a_kind, bool a_create)
 {
-    AutoMemContext context(kZoneContext_3ff300);
-    Zone_3ff300*   zone = nullptr;
-    if (a_kind == kZoneA_3ff300) {
-        if (!g_zoneA31e0b38 && a_create) {
-            g_zoneA31e0b38 = new Zone_3ff300(g_size209e2f0, NextSystemGroup_3ff300(GetCollisionFilter_3ff300()));
+    AutoMemContext       context(kQueryContext_3ff300);
+    CdPointQuery_3ff4d0* query = nullptr;
+    if (a_kind == kQueryA_3ff300) {
+        if (!g_queryA31e0b38 && a_create) {
+            g_queryA31e0b38 = new CdPointQuery_3ff4d0(g_size209e2f0, NextSystemGroup_3ff300(GetCollisionFilter_3ff300()));
         }
-        zone = g_zoneA31e0b38;
-    } else if (a_kind == kZoneB_3ff300) {
-        if (!g_zoneB31e0b40 && a_create) {
-            g_zoneB31e0b40 = new Zone_3ff300(g_size209e308, NextSystemGroup_3ff300(GetCollisionFilter_3ff300()));
+        query = g_queryA31e0b38;
+    } else if (a_kind == kQueryB_3ff300) {
+        if (!g_queryB31e0b40 && a_create) {
+            g_queryB31e0b40 = new CdPointQuery_3ff4d0(g_size209e308, NextSystemGroup_3ff300(GetCollisionFilter_3ff300()));
         }
-        zone = g_zoneB31e0b40;
+        query = g_queryB31e0b40;
     }
-    return zone;
+    return query;
 }

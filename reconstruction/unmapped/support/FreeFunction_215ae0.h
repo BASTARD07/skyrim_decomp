@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names and layouts of the included shared headers, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FreeFunction_215ae0, FormatMemoryUse, GetBudget, GetExteriorBudget, a_text, a_usedBytes, a_fixed, kLODData, kTamrielFormID, kKilobyte, kMegabyte: GUESS(low); from the texts and the use of the numbers
+// FreeFunction_215ae0, FormatMemoryUse, GetBudget, GetWorldBudget, a_text, a_usedBytes, a_fixed, kLODData, kTamrielFormID, kKilobyte, kMegabyte: GUESS(low); from the texts and the use of the numbers
 // g_fixedBudget2079d68, g_budget2079d20, g_worldShare2079d50, g_tamrielShare2079d38, g_megabyteFormat1802348, g_kilobyteFormat1802368, g_byteFormat1802388: GUESS(low)
 // g_tes32303b8: GUESS(low); the name the merged units use
 // TES, TESWorldSpace, BSString: from the included headers, labelled there

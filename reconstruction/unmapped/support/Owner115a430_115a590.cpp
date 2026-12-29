@@ -16,33 +16,19 @@ constexpr std::uintptr_t kOwnedBit = 1;
 // The part of the last word of an array that is its capacity.
 constexpr std::int32_t kCapacityMask = 0x3FFFFFFF;
 
-const char* GetText(const hkStringPtr& a_string)
+inline const char* GetText(const hkStringPtr& a_string)
 {
     return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(a_string.text) & ~kOwnedBit);
 }
 
 // Compares two texts; a missing one comes first.
-// forced inline: guess: the comparison is a small helper of the string class
-__forceinline int CompareTexts(const char* a_first, const char* a_second)  // forced inline: the guess above
+inline int CompareTexts(const char* a_first, const char* a_second)
 {
     return a_first ? (a_second ? strCmp(a_first, a_second) : 1) : (a_second ? -1 : 0);
 }
 
-// Finds the entry with the name, or null.
-// forced inline: guess: a small helper of the class, declared like the comparison above
-__forceinline Entry115a430* FindEntry(Owner115a430& a_owner, const char* a_name)  // forced inline: the guess above
-{
-    for (std::int32_t i = 0; i < a_owner.unk18.size; ++i) {
-        if (CompareTexts(GetText(a_owner.unk18.data[i].name), a_name) == 0) {
-            return &a_owner.unk18.data[i];
-        }
-    }
-    return nullptr;
-}
-
 // Adds an empty entry at the end; a full array doubles its room.
-// forced inline: guess: Havok declares the helpers of its arrays so, as the merged PackfileSectionHeader_ca15f0.h says
-__forceinline Entry115a430& AddEntry(Entries115a430& a_entries)  // forced inline: the guess above
+inline Entry115a430& AddEntry(Entries115a430& a_entries)
 {
     const std::int32_t index = a_entries.size;
     const std::int32_t newSize = index + 1;
@@ -60,7 +46,13 @@ __forceinline Entry115a430& AddEntry(Entries115a430& a_entries)  // forced inlin
 std::int32_t Owner115a430::GetIdOf115a590(const char* a_name, void* a_value)
 {
     EnterCriticalSection(unk28);
-    Entry115a430* entry = FindEntry(*this, a_name);
+    Entry115a430* entry = nullptr;
+    for (std::int32_t i = 0; i < unk18.size; ++i) {
+        if (CompareTexts(GetText(unk18.data[i].name), a_name) == 0) {
+            entry = &unk18.data[i];
+            break;
+        }
+    }
     if (!entry) {
         entry = &AddEntry(unk18);
         entry->name = a_name;
