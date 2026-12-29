@@ -1,8 +1,28 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // TESModelTextureSwap: EXE_RTTI; class name and base from the image RTTI
+// TESModel, TESModel::QueueTextures, TESModel::QueueChildData, TESModel::model, TESModel::textures, TESModel::addons, TESModel::numTextures, TESModel::numTexturesSRGB, TESModel::numAddons, TESModel::numMaterials: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESModel::unk24: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstdint>
+
+#include "../../bssystem/BSAutoQueuedResourceCollection_262530.h"
+
+class QueuedReference;
+
+namespace BSTextureDB
+{
+    struct DBTraits;
+
+    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
+    {
+    public:
+        QueuedHandles(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfd6790
+        ~QueuedHandles() override;
+    };
+    static_assert(sizeof(QueuedHandles) == 0x88, "layout");
+}
 
 // BaseFormComponent: STANDIN EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BaseFormComponent 0x8: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
@@ -39,8 +59,17 @@ public:
 	// TESModel::GetAsModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 6
 	virtual void GetAsModelTextureSwap();  // 06
 
-	// unk08: GUESS(low); members not recovered yet, sized so the static_assert holds
-	std::uint8_t unk08[0x20];  // 08
+	void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t a_loadLevel) const;
+	void QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLevel) const;
+
+	void*          model;            // 08
+	void*          textures;         // 10
+	std::uint32_t* addons;           // 18
+	std::uint8_t   numTextures;      // 20
+	std::uint8_t   numTexturesSRGB;  // 21
+	std::uint8_t   numAddons;        // 22
+	std::uint8_t   numMaterials;     // 23
+	std::uint32_t  unk24;            // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "layout");
 
