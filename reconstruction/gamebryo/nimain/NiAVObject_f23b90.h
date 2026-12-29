@@ -26,7 +26,9 @@
 // The sources cited next have a body of the same shape as GetAt.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:200
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140192910.cpp:215
-// NiTimeController::Start, NiTimeController::Stop, NiTimeController::Update, NiUpdateData, a_time, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController::Start, NiTimeController::Stop, NiUpdateData, a_time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController::Update, a_data: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_d_f2.cpp:177 resembles NiTimeController::GetActive (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiTimeController::GetActive, NiMatrix3::TransposedProduct: GUESS(low); the second as in NiMatrix3_1d6580.h
 #pragma once
 
