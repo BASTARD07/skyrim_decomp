@@ -8,5 +8,5 @@
 #include "SortRecordOrder12f3b70.h"
 
 // 0x12f3b70 std::_Sort_unchecked<>
-// Sorts a range of records: by parts, by a heap when that goes too deep, by insertion when the range is short.
+// Sorts a range of records.
 template void std::_Sort_unchecked<SortRecord12f3b70*, SortRecordOrder12f3b70>(SortRecord12f3b70*, SortRecord12f3b70*, std::ptrdiff_t, SortRecordOrder12f3b70);

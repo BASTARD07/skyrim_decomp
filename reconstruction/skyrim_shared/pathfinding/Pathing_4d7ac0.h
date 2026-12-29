@@ -20,7 +20,7 @@
 // BSIntrusiveRefCounted, BSTSmartPointer, BSTArray: from bscore/BSScrapArray.h, labelled there
 // NiPoint3, x, y, z, operator+, operator+=, operator*=, a_x, a_y, a_z, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSPathingLocation.h
-// BSNavmeshVertex, BSNavmeshVertex::location, BSNavmeshTriangle, vertices, triangles, triangleFlags, QNavmeshID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshVertex, BSNavmeshVertex::location, BSNavmeshTriangle, vertices, triangles, triangleFlags, traversalFlags, QNavmeshID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmesh, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -126,7 +126,8 @@ struct BSNavmeshTriangle
 {
     std::uint16_t vertices[3];     // 00
     std::uint16_t triangles[3];    // 06
-    std::uint32_t triangleFlags;   // 0C: one word, as in skyrim_shared/pathfinding/BSNavmesh_11df610.h
+    std::uint16_t triangleFlags;   // 0C
+    std::uint16_t traversalFlags;  // 0E
 };
 static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
