@@ -649,6 +649,79 @@ def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, priva
     return leakgrep.censor_line(' | '.join(out)[:limit], private)
 
 
+# Symbols whose decorated name spells out data: a string literal's text, or a constant's bytes.
+DATA_SYMBOL = re.compile(r'(\?\?_C@|__real@|__[xyz]mm@)[^\s\'"`,]*')
+UNBOUND_NAMES = 6  # names listed per line of a public unbound note
+UNBOUND_BUDGET = 15000  # characters of unbound notes per comment, so that every RVA still fits
+
+
+def public_symbol(text, private=(), folders=()):
+    """One name or reason from a compare report, as one code span that may be published.
+
+    The names are those of the compiled object: the PR's own source and the headers it includes, plus what
+    the compiler makes from them. A string literal's or a constant's decorated name holds the value itself,
+    so only its kind is shown. Paths, long hex runs and whatever leakgrep or the private name list flags are
+    replaced; the rest of the line stays. The code span also keeps an `@` from notifying anyone."""
+    text = DATA_SYMBOL.sub(lambda m: '<string-literal>' if m[1] == '??_C@' else '<constant>', ' '.join(text.split()))
+    text = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', hide_local(text, folders))
+    text = leakgrep.censor_line(text.replace('`', "'"), private)[:200]
+    return f'`{leakgrep.censor_line(text, private)}`'
+
+
+def unbound_notes(report, output, rva, private=(), folders=()):
+    """Public lines naming what stayed unbound for `rva`, from its comparator `report` and the attempt's
+    `output` (bind's own lines). [] when neither says."""
+    def show(text):
+        return public_symbol(text, private, folders)
+
+    def listed(names):
+        names = list(dict.fromkeys(names))
+        more = f' and {len(names) - UNBOUND_NAMES} more' if len(names) > UNBOUND_NAMES else ''
+        return ', '.join(show(n) for n in names[:UNBOUND_NAMES]) + more
+
+    out = []
+    if report.get('reason') in ('unresolved-symbol', 'function-symbol-missing') and report.get('detail'):
+        name = re.fullmatch(r'(.*?) ([\'"])(.*)\2', str(report['detail']))
+        said = f'{name[1]} {show(name[3])}' if name else str(report['detail'])
+        symbol = (report.get('function') or {}).get('symbol')
+        if not name and symbol:
+            said += f': {show(symbol)}'
+        # `unbound:<name>` is the pack's placeholder, not a name from the compiled object; the bind line says it.
+        if not str(name[3] if name else symbol).startswith('unbound:'):
+            out.append(f'compare: {said}')
+    at = f'0x{rva:x}'
+    lines = output.splitlines()
+    for i, line in enumerate(lines):
+        if not re.match(rf'\s*UNBOUND function {at} ', line):
+            continue
+        why = re.search(r'the object defines nothing under that name|\d+ definitions carry that name'
+                        r'|the object defines no \S+ of the class', line)
+        said = f'bind: the function is unbound{f": {why[0]}" if why else ""}'
+        for follow in lines[i + 1:i + 3]:
+            found = re.match(r'\s*defined in object: (.+)', follow)
+            if found:
+                said += '; it defines ' + listed(found[1].split(', '))
+        out.append(said)
+    references = [m[1] for line in lines
+                  if (m := re.match(r'\s*UNBOUND (?:reference|thread-local) (.+?): (?:find its|add a tls)', line))]
+    if references:
+        out.append('bind: left unbound in this unit: ' + listed(references))
+    for line in lines:
+        ignored = re.match(rf'\s*WARNING bind hint (.+?) -> {at} ignored: (.+)', line)
+        if ignored:
+            out.append(f'bind: the hint {show(ignored[1])} was ignored: {show(ignored[2])}')
+    return out[:5]
+
+
+def host_notes(decision, rva):
+    """The unbound names behind `rva`'s host 2 failure, when that failure is still "unbound"."""
+    why = decision.get('host_why') or {}
+    if (why.get(rva) or why.get(str(rva)) or {}).get('host2') != 'unbound':
+        return []
+    names = decision.get('host_unbound') or {}
+    return list(names.get(rva) or names.get(str(rva)) or ())
+
+
 class Stop(Exception):
     """Infrastructure did not complete; nothing is cached and the next tick retries."""
 
@@ -1152,7 +1225,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 OLD_BASE_MERGES = 3
 CI_LOOKUP = 15  # seconds the compare waits for the result of a finished CI run
 # What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
-COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'carried', 'unchanged',
+COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'host2_unbound', 'carried', 'unchanged',
                 'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
                 'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
@@ -1386,7 +1459,7 @@ def decision_waits_on_author(decision):
         return False
     return any(str(v).startswith('fail:') for v in (decision.get('verdicts') or {}).values())
 # A retry preserves the review and the hash-run result. The scan has its own cache key.
-RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_base',
+RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_unbound', 'host2_base',
                'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked', 'told', 'blocked_told')
 # Re-run the rejected check after a deploy, leaving successful comparisons and reviews cached.
 REJECTED_STAGE = {'functions': 'units', 'rva-headers': 'units', 'header': 'header', 'lint': 'lint', 'notes': 'notes'}
@@ -2565,7 +2638,8 @@ def other_failure_lines(decision, shown):
             continue
         row = why.get(r) or why.get(str(r)) or {}
         hosts = [f'{HOST_NAMES[h]}: ' + CATEGORY_FIX.get(row[h], row[h]) for h in ('host1', 'host2') if h in row]
-        rows.append((r, '; '.join(hosts) if hosts else reason_text(decision, r, v.split(':', 1)[1]), ()))
+        rows.append((r, '; '.join(hosts) if hosts else reason_text(decision, r, v.split(':', 1)[1]),
+                     host_notes(decision, r)))
     return grouped_lines(rows)
 
 
@@ -2893,7 +2967,7 @@ def not_rereviewed_lines(decision):
             + ', '.join(f'0x{r:x}' for r in sorted(kept)) + '.']
 
 
-INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'pre', 'regressed_hosts',
+INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'host_unbound', 'pre', 'regressed_hosts',
                              'record_why')
 
 
@@ -2951,7 +3025,35 @@ def comment_body(sha, decision, leak_codes=()):
     return '\n'.join(extra if text == 'Nothing to report.' else [text, *extra])
 
 
+def budget_unbound(decision):
+    """(decision, left out): unbound notes are kept in RVA order until UNBOUND_BUDGET is spent. Functions past it
+    have none, so they share one line again. Functions with the same notes share them, so they are charged once."""
+    kept, seen, used, left = {}, set(), 0, 0
+    for r in sorted(int(r) for r in decision.get('host_unbound') or {}):
+        notes = tuple(host_notes(decision, r))
+        if not notes:
+            continue
+        if notes not in seen:
+            cost = len(UNBOUND_FIX) + 100 + sum(len(n) + 5 for n in notes)  # a new group repeats its reason line
+            if used + cost > UNBOUND_BUDGET:
+                left += 1
+                continue
+            used += cost
+            seen.add(notes)
+        kept[r] = list(notes)
+    return (dict(decision, host_unbound=kept), left) if left else (decision, 0)
+
+
 def outcome_body(sha, decision, leak_codes=()):
+    decision, left = budget_unbound(decision)
+    body = blocked_body(sha, decision, leak_codes)
+    if left and decision['blocked'] not in ('leak', 'regression', 'record', 'rerecord'):
+        body += (f'\nThe unbound names of {left} more function{"" if left == 1 else "s"} are left out, '
+                 'to fit this comment.')
+    return body
+
+
+def blocked_body(sha, decision, leak_codes=()):
     if decision['blocked'] == 'leak':
         source = decision.get('leak_source', 'leakgrep')
         if source == 'unreadable-review':
@@ -2992,7 +3094,7 @@ def outcome_body(sha, decision, leak_codes=()):
         lines = ['This PR changes a unit whose already accepted functions would go stale: their recorded '
                  'acceptance binds the old text of the unit. Each has to byte-match on both hosts and pass review '
                  'against your version before the merge, and these did not, so nothing was merged:']
-        lines += grouped_lines((r, reason_text(decision, r, verdicts.get(r, 'fail:missing').split(':', 1)[-1]), ())
+        lines += grouped_lines((r, reason_text(decision, r, verdicts.get(r, 'fail:missing').split(':', 1)[-1]), host_notes(decision, r))
                                for r in decision.get('stale', []) if verdicts.get(r) != 'matched')
         listed = {r for r in decision.get('stale', []) if verdicts.get(r) != 'matched'}
         more = other_failure_lines(decision, listed)
@@ -3008,7 +3110,7 @@ def outcome_body(sha, decision, leak_codes=()):
                  'not name. Each of them has to byte-match on both hosts and pass review against your version of '
                  'the unit before the merge, and these did not, so nothing was merged:']
         lines += grouped_lines((r, reason_text(decision, r, verdicts.get(r, 'fail:missing').split(':', 1)[-1]),
-                                decision.get('notes', {}).get(r, []))
+                                decision.get('notes', {}).get(r, []) + host_notes(decision, r))
                                for r in decision.get('companions', []) if verdicts.get(r) != 'matched')
         listed = {r for r in decision.get('companions', []) if verdicts.get(r) != 'matched'}
         more = other_failure_lines(decision, listed)
@@ -3052,7 +3154,7 @@ def outcome_body(sha, decision, leak_codes=()):
                else 'push a fix and the bot re-checks the new head')
         lines.append(f'Not accepted yet (they stay drafted; {how}):')
         notes = decision.get('notes', {})
-        lines += grouped_lines((r, reason_text(decision, r, c), notes.get(r, []) if c == 'review' else ())
+        lines += grouped_lines((r, reason_text(decision, r, c), notes.get(r, []) if c == 'review' else host_notes(decision, r))
                                for r, c in sorted(failed.items()))
         lines += precheck_finding_lines(decision)
     return '\n'.join(lines) or 'Nothing to report.'
@@ -3887,6 +3989,7 @@ class Bot:
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
         self.host2_why = {}  # tag -> {rva: category} for the standing host's failures, kept for the comment
+        self.host2_unbound = {}  # tag -> {rva: [public lines]} naming what its "unbound" failures left unbound
         # The bot's own tools, which may live apart from the checkout that holds .local and the git history.
         self.tools = Path(__file__).resolve().parent
         self.code_sha_cache = self.config.get('code_sha')
@@ -6884,6 +6987,7 @@ class Bot:
         if before_attempts:
             before_attempts()
         out, why = {}, {}
+        self.host2_unbound.pop(tag, None)  # a tag compared again starts empty
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
         image = facts = None
@@ -6971,7 +7075,7 @@ class Bot:
                 for future in futures:
                     future.cancel()
                 raise
-        retries, helpers = [], []
+        retries, helpers, evidence = [], [], {}
         for task, done in zip(tasks, finished):
             code = done.returncode
             if code not in COMPARE_EXITS:
@@ -7005,6 +7109,7 @@ class Bot:
                 out[rva] = report['result']
                 if out[rva] == 'fail':
                     why[rva] = host_category(report.get('reason') or 'differs')
+                    evidence[rva] = attempts[-1]
                     retry = self.isolate_vftable_compare(task, info, fn, report)
                     if retry:
                         retries.append((task, info, fn, rva, report_path, retry))
@@ -7035,6 +7140,8 @@ class Bot:
                         # A finished comparison that did not pass is a result about the unit, not a host fault
                         # (#3048): it stays this function's failure, with the isolated compare's own reason.
                         why[rva] = host_category(report.get('reason') or 'differs')
+                        self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
+                        evidence.pop(rva, None)
                         shutil.rmtree(retry, ignore_errors=True)
                         continue
                     # The isolated task owns this function's evidence for review and record building.
@@ -7067,6 +7174,9 @@ class Bot:
                         # The folder goes and the status names only the category, so the log keeps the reason.
                         print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
                               f'{report.get("reason") or "no report"}', flush=True)
+                        if report:
+                            self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
+                            evidence.pop(rva, None)
                         shutil.rmtree(retry, ignore_errors=True)
                         continue
                     # The isolated task owns this function's evidence for review and record building.
@@ -7076,7 +7186,23 @@ class Bot:
                     out[rva] = 'pass'
                     del why[rva]
         self.host2_why[tag] = why
+        for rva, folder in evidence.items():
+            if why.get(rva) == 'unbound':
+                self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(folder, rva)
         return out
+
+    def unbound_lines(self, folder, rva):
+        """`unbound_notes` of the attempt in `folder`; [] when its files cannot be read."""
+        if folder is None:
+            return []
+        try:
+            report = json.loads((folder / f'0x{rva:x}' / 'report.json').read_text())
+            text = folder / 'attempt.txt'
+            output = text.read_text(errors='replace') if text.is_file() else ''
+        except (OSError, ValueError, TypeError):
+            return []
+        return unbound_notes(report, output, rva, leakgrep.load_private(self.root / '.local/leakgrep-private.txt'),
+                             (self.work, self.root))
 
     def host1(self, number, head, functions, state=None, units=None, may_yield=None):
         """{rva: status} from the head's `hash` run; the run's facts are kept in state for the record."""
@@ -8443,6 +8569,8 @@ class Bot:
                                                      self.mac_compare(check_units, tag).items()})
             if tag in self.host2_why:
                 state.set('host2_why' + sfx, {str(k): v for k, v in self.host2_why[tag].items()})
+                state.set('host2_unbound' + sfx,
+                          {str(k): v for k, v in self.host2_unbound.get(tag, {}).items()})
             return got
 
         def ci():
@@ -8594,6 +8722,7 @@ class Bot:
         decision['host_why'] = self.host_failures(
             state, sfx, everything, host1, host2,
             {r for u in self.units_ci_never_saw(head, state, check_units) for r in check_units[u]})
+        decision['host_unbound'] = state.get('host2_unbound' + sfx) or {}
         decision['removed'] = removed
         decision['base_rules'] = self.base_rules(base)
         decision['pdb_advisory'] = self.pdb_advisory(check_units)
