@@ -10,7 +10,7 @@
 // CombatController, combatGroup, state, attackerHandle, targetHandle, handleCount, cachedAttacker, cachedTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController::GetAttackerRef, CombatController::GetTargetRef, CombatActorRef, CombatActorLock: STANDIN GUESS(low); as in CombatActorRef.h
 // CombatController::IsFleeing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::GetReferencePositionInSpace, TESObjectREFR::GetDistanceBetweenBounds, lastAttackedTimeStamp: GUESS(low); the names the merged CombatController.h gives
+// TESObjectREFR::GetDistanceBetweenBounds: GUESS(low); the names the merged CombatController.h gives
 // CombatUtilities::CalculateDistanceSquared, AITimer::aiTimer, AITimer::timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); it lists the function under BSExtraDataList
 // TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -32,6 +32,8 @@
 // kNotFlying: GUESS(low)
 // IsAMount, IsBeingRidden: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
 // CombatUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CombatState::lastAttackedTimeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled fLastAttackedTimeStamp there, as here in the merged CombatController.h
+// TESObjectREFR::GetReferencePositionInSpace: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h
 #pragma once
 
 #include <cfloat>

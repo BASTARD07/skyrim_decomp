@@ -40,7 +40,8 @@ void CombatAreaStandard::Update()
             } else {
                 radius = fUnk20a41a8.data.f * radius;
             }
-            location.position = NiPoint3(location.position.x, location.position.y, target.actor->position.z);
+            const NiPoint3 raised(location.position.x, location.position.y, target.actor->position.z);
+            location.position = raised;
         }
     }
     timer.Start(1.0f);
