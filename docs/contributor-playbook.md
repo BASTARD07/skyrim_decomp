@@ -240,7 +240,8 @@ explaining it away in a comment.
 
 - `noinline`, `__assume`, `volatile`, intrinsics or `#pragma` used only because they change the
   bytes (R38). A `noexcept` helper is allowed only with a `// noexcept:` comment that names the
-  terminate state in the target's exception data.
+  terminate state in the target's exception data. `noexcept` on a function you only declare has its own
+  conditions ([code rules](code-rules.md), below the R38 row).
 - A constructor or helper that exists only to change code generation (one taking its owner to reach
   a member). Try defaulted special members (`= default`) first.
 - A loop that null-tests its own iterator (R41, refused at intake), or a one-element byte array
