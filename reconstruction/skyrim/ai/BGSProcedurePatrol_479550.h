@@ -5,8 +5,7 @@
 // AIProcess::GetOccupiedFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in merged headers
 // TESFurniture::CanSleep: GUESS(low); as in the merged Character_6a0f50.h, the sibling spells it CanSleepOn
 // AIProcess, TESFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the included headers only name the first and lack the second
-// IsHandleLive, HasFlag13, a_handle, a_form: GUESS(low)
-// GetActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IsHandleLive, kIndexMask, kAgeMask, kInUseBit, kIndexShift, a_handle: GUESS(low)
 // BGSProcedurePatrol, its state, the package target, the actor and the reference: from the included headers, labelled there
 #pragma once
 
@@ -29,20 +28,19 @@ public:
     bool CanSleep() const;  // callee at 0x26e6a0
 };
 
-// Whether bit 13 of a form's flags is set.
-inline bool HasFlag13(const TESForm* a_form)
-{
-    return ((a_form->formFlags >> 13) & 1) != 0;
-}
-
 // Whether the handle still names the object it was made for.
 inline bool IsHandleLive(const ObjectRefHandle& a_handle)
 {
+    constexpr std::uint32_t kIndexMask = 0xFFFFF;
+    constexpr std::uint32_t kAgeMask = 0x3F00000;
+    constexpr std::uint32_t kInUseBit = 1 << 26;
+    constexpr std::uint32_t kIndexShift = 11;
+
     const std::uint32_t handle = a_handle.handle;
-    const std::uint32_t index = handle & 0xFFFFF;
-    const std::uint32_t age = handle & 0x3F00000;
+    const std::uint32_t index = handle & kIndexMask;
+    const std::uint32_t age = handle & kAgeMask;
     const HandleEntry&  entry = g_handleTable[index];
-    return (entry.flags & (1 << 26)) != 0 && (entry.flags & 0x3F00000) == age
-        ? (static_cast<std::uint32_t>(entry.ptr->refCount) >> 11) == index
+    return (entry.flags & kInUseBit) != 0 && (entry.flags & kAgeMask) == age
+        ? (static_cast<std::uint32_t>(entry.ptr->refCount) >> kIndexShift) == index
         : false;
 }

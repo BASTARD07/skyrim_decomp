@@ -101,7 +101,8 @@ inline auto FindCreator(Table& a_table, const BSFixedString& a_name)
     return decltype(a_table.pTable->Value)(nullptr);
 }
 
-// Makes a counted pointer refer to another object: takes the new reference, then drops the old one.
+// Makes a counted pointer refer to another object: takes the new reference, then drops the old one. The merged AssignPointer reads the old
+// pointer before it compares; here the comparison comes first.
 template <class Pointer, class T>
 inline void AssignCounted(Pointer& a_pointer, T* a_object)
 {

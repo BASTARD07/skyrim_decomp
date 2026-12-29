@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSPrimitive, MakeMultiBoundShape, PRIMITIVE_TYPE: SYMBOLS(tesv-2013-map); as in the merged unit skyrim_shared/forms/BGSPrimitivePlane_212f90.h
+// BGSPrimitive, MakeMultiBoundShape, PRIMITIVE_TYPE: SYMBOLS(tesv-2013-map); as in the merged unit skyrim_shared/forms/BGSPrimitivePlane_212f90.h, whose header brings another NiPoint3 and cannot be included here
 // BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, GetType, GetLength, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, GetWithinPoint, SetCenter, center, size, rotation, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSOcclusionShape, BSOcclusionShape::translation, BSOcclusionShape::rotation, BSOcclusionShape::updateFacesOrVertices: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // kTurnedBox: GUESS(low)
@@ -11,7 +11,7 @@
 // BSMultiBound::operator new: GUESS(low)
 // Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, unk14, unk18, unk38: GUESS(low)
 // NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; TESObjectREFR, AsActor, data, angle, location, extraList, ExtraDataList, NiPoint3, NiPointer: from bsscript/Actor_6c5220.h and the headers it includes; NiMatrix3: from gamebryo/nimain/NiMatrix3_1d6580.h; labelled there
-// MakeRotation, SetTranslation, SetRotation, type, unk10, unk28, unk40, a_angle, a_center, a_out, a_translation, a_rotation, a_size, Slot01, Slot02, Slot03: GUESS(low)
+// MakeRotation, SetTranslation, SetRotation, SetMultiBoundShape, a_extra, a_shape, type, unk10, unk28, unk40, a_angle, a_center, a_out, a_translation, a_rotation, a_size, Slot01, Slot02, Slot03: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -139,4 +139,15 @@ inline void TESObjectREFR::MakeRotation(NiMatrix3& a_out)
     } else {
         a_out.SetEulerAnglesXYZ(data.angle.x, data.angle.y, data.angle.z);
     }
+}
+
+// Gives the multibound of a reference another shape, and makes the multibound when there is none.
+inline void SetMultiBoundShape(ExtraDataList& a_extra, BSMultiBoundShape* a_shape)
+{
+    NiPointer<BSMultiBound> multiBound(a_extra.GetMultibound());
+    if (!multiBound) {
+        multiBound = new BSMultiBound();
+        a_extra.SetMultiBound(multiBound.get());
+    }
+    multiBound->data = a_shape;
 }

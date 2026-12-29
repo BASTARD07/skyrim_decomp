@@ -22,13 +22,7 @@ void TESObjectREFR::Function2f0380()
             static_cast<BSMultiBoundOBB*>(shape)->rotation = rotation;
         }
 
-        // the multibound was just taken away, so that this makes a new one
-        NiPointer<BSMultiBound> multiBound(extraList.GetMultibound());
-        if (!multiBound) {
-            multiBound = new BSMultiBound();
-            extraList.SetMultiBound(multiBound.get());
-        }
-        multiBound->data = shape;
+        SetMultiBoundShape(extraList, shape);
     }
 
     if (BSOcclusionShape* occlusion = extraList.GetOcclusionShape()) {

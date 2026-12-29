@@ -9,7 +9,7 @@
 // kProcedurePatrolParamTypes: EXE_RTTI
 // BGSProcedurePatrol::ProcessLow, StartTravelToRefLow, TravelingToNextRefLow, AtRefLow, QHasPatrolPoints, PatrolStage, kInit, kStartTravel, kTraveling, kAtReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fStandardPatrolPointRadius, pPatrolData, eState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSPackageDataBool, GetValue, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/BGSProcedureFollow_46ee20.h has them
+// BGSPackageDataBool, GetValue, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the flags are 64 bits wide as in the merged skyrim/ai/BGSProcedureSandbox_47dc00.h
 // PatrolActorPackageData::Function7bc520, unk0C to unk38, unk18, kValueBit, a_rideHorse, a_elapsed: GUESS(low)
 // IPackageData, BGSProcessContext, BGSProcedureBase, BGSProcedureTyped, IProcedureTreeExecState, ParameterArray: from BGSProcedureKeepAnEyeOn_475f10.h; Actor, TESObjectREFR, TESObjectCELL: from bsscript/Actor_6c5220.h; AIProcess, PlayerCharacter: from bsscript/Actor_6ad970.h; labelled there
 // GetBoolParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
