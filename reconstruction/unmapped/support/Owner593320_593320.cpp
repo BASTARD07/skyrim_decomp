@@ -1,17 +1,15 @@
 // Source exposure: mixed (the pinned image listing; the image's RTTI; community headers; CrashLogger PDB names; sibling game code through a merged unit; unmapped/support/Owner593320_591e90.h, labelled there).
 // Code origin: written from the pinned image listing; the array steps follow the merged bscore/BSTArray_ce0cb0.h (element loop, release) and bscore/BSTArray_3aa130.h (append step and its functor).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x591e90 Owner591e90::Function591e90
+// 0x591e90 Owner593320::Function591e90
 // 0x593320 Owner593320::Function593320
 // 0x594070 Owner593320::Function594070
-// CI hash: 0x591e90 ?Function591e90@Owner591e90@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
+// CI hash: 0x591e90 ?Function591e90@Owner593320@@QEAA_NV?$shared_ptr@URequestResponse@BNETRequester@@@std@@@Z
 // CI hash: 0x593320 ?Function593320@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // CI hash: 0x594070 ?Function594070@Owner593320@@QEAA_NV?$shared_ptr@UModListRequestResponse@BNETRequester@@@std@@@Z
 // accepted, items, content, kept, i, kEvent29: GUESS(low)
-// Owner591e90::Function591e90, a_response, handled: GUESS(low); placeholder names
-// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, ResponseAs, Function5829a0, Function5860a0, Function593c60, Function594480, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
-// CrashLogger's size for 0x591e90 counts the code only. The compared size also has the jump tables behind the code: one of the function itself
-// and those of the handlers it contains.
+// Owner593320::Function591e90, a_response, handled: GUESS(low); placeholder names
+// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, ResponseAs, Function5829a0, Function5860a0, Function596cf0, Function59bb40, Function5a8470: from unmapped/support/Owner593320_591e90.h, labelled there
 // TextOrEmpty593320, a_text: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: ContentArray593320::Clear from BSTArray_ce0cb0::~BSTArray_ce0cb0 in the merged bscore/BSTArray_ce0cb0.h, shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT); ContentArray593320::Add and AllocatorFunctor593320 from BSTArray::Add and BSTArrayAllocatorFunctor in the merged bscore/BSTArray_3aa130.h, after fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
@@ -29,7 +27,7 @@ inline const char* TextOrEmpty593320(const BSStringT_5f8e60& a_text)
 
 // Hands a response to the handler of its kind of request. Returns what the handler says; a kind without a case of its
 // own goes to five further receivers in turn while each one returns true.
-bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+bool Owner593320::Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response)
 {
     bool handled;
     switch (a_response->unk00) {
@@ -49,17 +47,18 @@ bool Owner591e90::Function591e90(std::shared_ptr<BNETRequester::RequestResponse>
         handled = Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
         break;
     case 5:
+        // Two handlers take this kind; the answer is true when either of them says so.
         handled = Handle594300(a_response);
         handled |= Function594070(ResponseAs<BNETRequester::ModListRequestResponse>(a_response));
         break;
     case 17:
-        handled = Handle5934c0(a_response);
+        handled = Handle5934c0(*this, a_response);
         break;
     case 6:
         handled = Handle5936a0(a_response);
         break;
     case 18:
-        handled = Handle593820(a_response);
+        handled = Handle593820(*this, a_response);
         break;
     case 7:
         handled = Function594480(0x27, a_response, true);

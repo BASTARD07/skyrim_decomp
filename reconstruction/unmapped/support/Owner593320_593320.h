@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner593320, unk00, unk08, unk10, unk18, unk30, unk34, unk38, unk50, unk54, unk58, unk70, unk74: STANDIN GUESS(low); placeholder names, the offsets come from the compared functions
 // Owner593320::Function593320, Owner593320::Function594070, Owner593320::Function5934c0, Owner593320::Function593820, Owner593320::Function593a00, a_response: GUESS(low); placeholder names
+// Owner593320::Function591e90, Owner593320::Function593c60, Owner593320::Function594480: GUESS(low); placeholder names. The merged Owner5936a0_5936a0.h declares the last two with the kind of response they read
 // BNETRequester, BNETRequester::ModRequestResponse, BNETRequester::ModListRequestResponse: STANDIN EXE_RTTI; the queue functions of the merged header allocate them, only their members are guessed
 // content, items: GUESS(low)
 // BNETRequester::RequestResponse, result, details, BSPlatform::BNetResult, BSPlatform::BSUserContent, BSStringT_5f8e60, BSTArrayHeapAllocator, BSTArrayHeapAllocator_ce0cb0: from unmapped/support/BNETRequester_5f8e60.h, BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there
@@ -175,6 +176,9 @@ public:
     bool Function5934c0(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x5934c0
     bool Function593820(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x593820
     bool Function593a00(std::shared_ptr<BNETRequester::ModRequestResponse> a_response);      // compared: 0x593a00
+    bool Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response);         // compared: 0x591e90
+    bool Function593c60(std::shared_ptr<BNETRequester::RequestResponse> a_response);         // external: 0x593c60
+    bool Function594480(std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response, bool a_flag);  // external: 0x594480
 
     std::uint64_t      unk00;  // 00
     std::uint64_t      unk08;  // 08

@@ -1,10 +1,9 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Owner593320_593320.h and unmapped/support/FreeFunction_5fa930.h, labelled there: the image's RTTI, community headers, CrashLogger PDB names and sibling game code).
 // Code origin: written from the pinned image listing; the steps of five handlers follow the merged units named below (same contributor, same licence line).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner591e90: STANDIN GUESS(low); the merged Owner593320 of Owner593320_593320.h with the function that hands the responses out. A class of its own, so that the merged declarations stay as they are.
-// Function591e90, Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, accepted, a_response, a_event, a_flag, a_items, a_number, a_content: GUESS(low); placeholder names
+// Handle586cf0, Handle586f30, Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600, accepted, a_owner, a_response, a_event, a_items, a_number, a_content: GUESS(low); placeholder names
 // Handle5934c0, Handle593820, Handle5936a0, Handle594300, Handle594600: the steps of the functions at these addresses, compared in Owner593320_5934c0.cpp, Owner593320_593820.cpp and Owner5936a0_5936a0.cpp
-// Function593c60, Function594480, Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
+// Function586cf0, Function587e10, Function59bb40, Function5860a0, Function5829a0: GUESS(low); named as in the merged units that compare or call them
 // Function586f30, Function5a8470, Function596cf0: GUESS(low); placeholder names
 // kEvent26, kEvent2A, ResponseAs, Response: GUESS(low)
 // Owner593320, ContentArray593320, Clear, Function585a50, IsAcceptedResult593320, kResultOk593320, kEvent25, Function587640, ModRequestResponse, ModListRequestResponse, content, items, unk38, unk50, unk58, unk70: from unmapped/support/Owner593320_593320.h, labelled there
@@ -33,107 +32,97 @@ bool Function5829a0(std::shared_ptr<BNETRequester::RequestResponse> a_response);
 constexpr std::uint32_t kEvent26 = 0x26;
 constexpr std::uint32_t kEvent2A = 0x2A;
 
-// The same response, seen as the kind that answers its request. Three merged handlers name that kind in their parameters;
-// the function that hands the responses out only has the common base.
-// NOTE: original copies the very pointer it was given for each handler, so the handle is looked at, not converted.
+// The kind number of a response says which kind it is, so its handle can be handed on as a handle of that kind; the count
+// that both share goes up once, when the handler takes its copy.
+// RULE-EXCEPTION: R19, std::static_pointer_cast reads the pointer before the count goes up; the original copies the handle as it is.
 template <class Response>
 inline const std::shared_ptr<Response>& ResponseAs(const std::shared_ptr<BNETRequester::RequestResponse>& a_response)
 {
     return reinterpret_cast<const std::shared_ptr<Response>&>(a_response);
 }
 
-// Hands the responses to requests for user content to their handlers.
-class Owner591e90 : public Owner593320
+// Passes the content of a request that went well to Function586cf0. Returns whether the result is an accepted one.
+inline bool Handle586cf0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
 {
-public:
-    bool Function591e90(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // compared: 0x591e90
-
-    bool Function593c60(std::shared_ptr<BNETRequester::RequestResponse> a_response);  // callee at 0x593c60
-    bool Function594480(std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response, bool a_flag);  // callee at 0x594480
-
-    // Passes the content of a request that went well to Function586cf0. Returns whether the result is an accepted one.
-    bool Handle586cf0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (a_response->result == kResultOk593320) {
-            Function586cf0(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
-        }
-        return accepted;
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_response->result == kResultOk593320) {
+        Function586cf0(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
     }
+    return accepted;
+}
 
-    // Passes the content of a request that went well to Function586f30. Returns whether the result is an accepted one.
-    bool Handle586f30(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (a_response->result == kResultOk593320) {
-            Function586f30(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
-        }
-        return accepted;
+// Passes the content of a request that went well to Function586f30. Returns whether the result is an accepted one.
+inline bool Handle586f30(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_response->result == kResultOk593320) {
+        Function586f30(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
     }
+    return accepted;
+}
 
-    // Counts one awaited response down and, when the request went well, adds its content to unk38. When none is awaited any
-    // more, reports the collected content as event 0x25 and empties the array. Returns whether the result is an accepted one.
-    bool Handle5934c0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (unk50 != 0) {
-            --unk50;
-        }
-        if (a_response->result == kResultOk593320) {
-            unk38.Function585a50(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
-        }
-        if (unk50 == 0) {
-            Function587640(kEvent25, unk38, a_response->details.unk04, true);
-            unk38.Clear();
-        }
-        return accepted;
+// Counts one awaited response down and, when the request went well, adds its content to unk38. When none is awaited any
+// more, reports the collected content as event 0x25 and empties the array. Returns whether the result is an accepted one.
+inline bool Handle5934c0(Owner593320& a_owner, std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_owner.unk50 != 0) {
+        --a_owner.unk50;
     }
+    if (a_response->result == kResultOk593320) {
+        a_owner.unk38.Function585a50(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
+    }
+    if (a_owner.unk50 == 0) {
+        Function587640(kEvent25, a_owner.unk38, a_response->details.unk04, true);
+        a_owner.unk38.Clear();
+    }
+    return accepted;
+}
 
-    // Counts one awaited response down and, when the request went well, adds its content to unk58. When none is awaited any
-    // more, reports the collected content as event 0x26 and empties the array. Returns whether the result is an accepted one.
-    bool Handle593820(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (unk70 != 0) {
-            --unk70;
-        }
-        if (a_response->result == kResultOk593320) {
-            unk58.Function585a50(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
-        }
-        if (unk70 == 0) {
-            Function587640(kEvent26, unk58, a_response->details.unk04, false);
-            unk58.Clear();
-        }
-        return accepted;
+// Counts one awaited response down and, when the request went well, adds its content to unk58. When none is awaited any
+// more, reports the collected content as event 0x26 and empties the array. Returns whether the result is an accepted one.
+inline bool Handle593820(Owner593320& a_owner, std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_owner.unk70 != 0) {
+        --a_owner.unk70;
     }
+    if (a_response->result == kResultOk593320) {
+        a_owner.unk58.Function585a50(static_cast<const BNETRequester::ModRequestResponse&>(*a_response).content);
+    }
+    if (a_owner.unk70 == 0) {
+        Function587640(kEvent26, a_owner.unk58, a_response->details.unk04, false);
+        a_owner.unk58.Clear();
+    }
+    return accepted;
+}
 
-    // Reports the listed content as event 0x26 when the request went well. Returns whether the result is an accepted one.
-    bool Handle5936a0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (a_response->result == kResultOk593320) {
-            Function587640(kEvent26, static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items, a_response->details.unk04, false);
-        }
-        return accepted;
+// Reports the listed content as event 0x26 when the request went well. Returns whether the result is an accepted one.
+inline bool Handle5936a0(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_response->result == kResultOk593320) {
+        Function587640(kEvent26, static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items, a_response->details.unk04, false);
     }
+    return accepted;
+}
 
-    // Reports the listed content as event 0x2A, with the flag set, when the request went well. Returns whether the result is an accepted one.
-    bool Handle594300(std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (a_response->result == kResultOk593320) {
-            Function587640(kEvent2A, static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items, a_response->details.unk04, true);
-        }
-        return accepted;
+// Reports the listed content as event 0x2A, with the flag set, when the request went well. Returns whether the result is an accepted one.
+inline bool Handle594300(std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_response->result == kResultOk593320) {
+        Function587640(kEvent2A, static_cast<const BNETRequester::ModListRequestResponse&>(*a_response).items, a_response->details.unk04, true);
     }
+    return accepted;
+}
 
-    // Reports the listed collections as the given event when the request went well. Returns whether the result is an accepted one.
-    bool Handle594600(std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response)
-    {
-        const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
-        if (a_response->result == kResultOk593320) {
-            Function587e10(a_event, static_cast<const BNETRequester::CollectionListRequestResponse&>(*a_response).values, a_response->details.unk04);
-        }
-        return accepted;
+// Reports the listed collections as the given event when the request went well. Returns whether the result is an accepted one.
+inline bool Handle594600(std::uint32_t a_event, std::shared_ptr<BNETRequester::RequestResponse> a_response)
+{
+    const bool accepted = IsAcceptedResult593320(static_cast<BSPlatform::BNetResult>(a_response->result));
+    if (a_response->result == kResultOk593320) {
+        Function587e10(a_event, static_cast<const BNETRequester::CollectionListRequestResponse&>(*a_response).values, a_response->details.unk04);
     }
-};
+    return accepted;
+}
