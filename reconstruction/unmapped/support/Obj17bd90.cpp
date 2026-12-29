@@ -7,6 +7,7 @@
 #include "Obj17bd90.h"
 #include <intrin.h>
 
+// Replaces the target: bumps the new target's reference count, then releases the old one.
 Obj17bd90& Obj17bd90::Assign(Target17bd90* a_rhs)
 {
     Target17bd90* rhs = a_rhs;
