@@ -4,7 +4,7 @@
 // NiSkinData, NiStream, NiBinaryStream, NiTransform, NiBound, NiMatrix3, NiPoint3: from the included headers, labelled there
 // sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinData::BoneData::BoneData, CompareNoCase, a_left, a_right, a_buffer, a_size, a_format: GUESS(low)
-// g_zeroPoint331c458, g_mangeFile1a4c518, g_oldSkinNamed1a4c538, g_oldSkin1a4c578, g_oldVersion1a4c5b0, g_messageHandler20d91c0: GUESS(low)
+// g_zeroPoint331c458, g_exemptFile1a4c518, g_oldSkinNamed1a4c538, g_oldSkin1a4c578, g_oldVersion1a4c5b0, g_messageHandler20d91c0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -29,7 +29,7 @@ inline NiSkinData::BoneData::BoneData() :
 int CompareNoCase(const char* a_left, const char* a_right);  // callee at 0xeacd90
 extern "C" int sprintf_s(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
-extern const char g_mangeFile1a4c518[];      // data at 0x1a4c518
+extern const char g_exemptFile1a4c518[];      // data at 0x1a4c518
 extern const char g_oldSkinNamed1a4c538[];   // data at 0x1a4c538
 extern const char g_oldSkin1a4c578[];        // data at 0x1a4c578
 extern const char g_oldVersion1a4c5b0[];     // data at 0x1a4c5b0

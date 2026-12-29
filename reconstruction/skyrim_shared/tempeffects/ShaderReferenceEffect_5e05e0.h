@@ -14,7 +14,7 @@
 // TESEffectShader, NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // ShaderReferenceEffect::ShaderReferenceEffect, a_controller: GUESS(low); the constructor the load of an active effect calls
 // ShaderReferenceEffect::Update: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSParticleShaderObjectEmitter::property, BSParticleShaderObjectEmitter::emitterType, BSParticleShaderObjectEmitter::particleCount, BSParticleShaderObjectEmitter::alpha, BSParticleShaderObjectEmitter::generateReminder, BSParticleShaderObjectEmitter::maxParticleRatio: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSParticleShaderEmitter::property, BSParticleShaderEmitter::emitterType, BSParticleShaderEmitter::particleCount, BSParticleShaderEmitter::alpha, BSParticleShaderEmitter::generateReminder, BSParticleShaderEmitter::maxParticleRatio: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEffectShader::addonModelsFadeInTime, TESEffectShader::addonModelsFadeOutTime, TESEffectShader::addonModelsScaleStart, TESEffectShader::addonModelsScaleEnd, TESEffectShader::addonModelsScaleInTime, TESEffectShader::addonModelsScaleOutTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEffectShader::AnimateEffectShader: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kResume, kStopWithoutController, TESEffectShader::GetTotalDuration, TESEffectShader::GetFadeInAndFullDuration, TESEffectShader::EdgeEnvelopeAlpha26cef0, BSParticleShaderObjectEmitter::Function15351a0, unk020, a_time, a_delta, a_count, a_ending, a_data, a_age, a_fade: GUESS(low)
@@ -57,13 +57,7 @@ class BSParticleShaderProperty : public BSShaderProperty
 
 class BSParticleShaderEmitter : public NiRefObject
 {
-};
-
-class BSParticleShaderObjectEmitter : public BSParticleShaderEmitter
-{
 public:
-    void Function15351a0(float a_delta);  // callee at 0x15351a0
-
     BSParticleShaderProperty* property;          // 10
     std::uint16_t             emitterType;       // 18
     std::uint16_t             particleCount;     // 1A
@@ -71,7 +65,13 @@ public:
     float                     generateReminder;  // 20
     float                     maxParticleRatio;  // 24
 };
-static_assert(offsetof(BSParticleShaderObjectEmitter, maxParticleRatio) == 0x24, "BSParticleShaderObjectEmitter::maxParticleRatio offset");
+static_assert(offsetof(BSParticleShaderEmitter, maxParticleRatio) == 0x24, "BSParticleShaderEmitter::maxParticleRatio offset");
+
+class BSParticleShaderObjectEmitter : public BSParticleShaderEmitter
+{
+public:
+    void Function15351a0(float a_delta);  // callee at 0x15351a0
+};
 
 // Partial view: only the times and scales of the addon models.
 class TESEffectShader : public TESForm

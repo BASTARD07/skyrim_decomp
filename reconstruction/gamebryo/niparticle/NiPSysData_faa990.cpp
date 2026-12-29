@@ -16,7 +16,7 @@ void NiPSysData::CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning)
     a_dest->maxNumVertices = maxNumVertices;
     a_dest->numVertices = numVertices;
     a_dest->positions = static_cast<NiPoint3*>(NiMalloc(maxNumVertices * sizeof(NiPoint3)));
-    ZeroBlock(a_dest->positions, maxNumVertices * sizeof(NiPoint3));
+    ClearPoints(a_dest->positions, maxNumVertices);
     if (color) {
         a_dest->color = static_cast<NiColorA*>(NiMalloc(maxNumVertices * sizeof(NiColorA)));
     }

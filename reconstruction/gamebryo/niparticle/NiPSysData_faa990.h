@@ -11,9 +11,10 @@
 // NiPSysData::SetSubtextureOffsets: GUESS(low); as the merged unit gamebryo/niparticle/NiPSysData_f14df0.h
 // NiMalloc, NiFree: GUESS(low); as the merged unit gamebryo/nimain/NiKeyframeManager_f7db10.h declares them
 // NiMemObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Set, SetAspectRatio, SetSpeedToAspectAspect2, SetSpeedToAspectAspect1, SetSpeedToAspectSpeed2, ZeroBlock: GUESS(low)
+// Set, SetAspectRatio, SetSpeedToAspectAspect2, SetSpeedToAspectAspect1, SetSpeedToAspectSpeed2: GUESS(low)
 // unk*, a_size, a_block, a_center, a_radius, a_dest, a_ratio, a_value, a_rotations, a_sizes, a_radii, a_angles, a_axes, a_indices, a_offsets, a_count: GUESS(low)
 // NiParticlesData, velocity, age, lifespan, lastUpdate, unk18, unk1A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ClearPoints, a_points: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,12 +29,6 @@ class NiCloningProcess;
 // The engine heap's block functions.
 void* NiMalloc(std::size_t a_size);  // callee at 0xeac790
 void  NiFree(void* a_block);         // callee at 0xeaca30
-
-// Sets a block to zero; the compared code keeps the block's address as an argument of its own.
-inline void ZeroBlock(void* a_block, std::size_t a_size)
-{
-    std::memset(a_block, 0, a_size);
-}
 
 // Gives the arrays of its derived classes the game heap.
 class NiMemObject
@@ -56,6 +51,12 @@ public:
     float y;  // 04
     float z;  // 08
 };
+
+// Puts a number of points at the origin.
+inline void ClearPoints(NiPoint3* a_points, std::size_t a_count)
+{
+    std::memset(a_points, 0, a_count * sizeof(NiPoint3));
+}
 
 // A rotation; allocated in arrays from the game heap.
 class NiQuaternion : public NiMemObject

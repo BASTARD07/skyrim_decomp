@@ -20,7 +20,7 @@ void NiSkinData::LoadBinary(NiStream& a_stream)
     a_stream.iStr->ReadValue(hasWeights);
 
     if (a_stream.nifMaxUserDefinedVersion < 11 && a_stream.lastError == 0 && bones != 0 &&
-        CompareNoCase(a_stream.inputFilePath, g_mangeFile1a4c518) != 0) {
+        CompareNoCase(a_stream.inputFilePath, g_exemptFile1a4c518) != 0) {
         a_stream.SetError(3);
 
         char message[0x200];

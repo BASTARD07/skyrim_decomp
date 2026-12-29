@@ -34,7 +34,7 @@ public:
             return MemoryManager::Instance().Allocate(a_size, 0, false);
         }
 
-        // Takes the size, as the function at 0xf0d710 shows: it keeps the size for the case that a constructor fails.
+        // The sized form: the array goes back with its size when a constructor of an element fails.
         static void operator delete[](void* a_ptr, std::size_t) noexcept
         {
             MemoryManager::Instance().Deallocate(a_ptr, false);
