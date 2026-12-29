@@ -17,6 +17,7 @@ SharedLibrary1346cd0 LibraryLoader1346cd0::Load()
         if (owner->library.expired()) {
             held = owner->LoadLibrary1347cd0();
             if (!held) {
+                // NOTE: original quirk, the null pointer gets a deleter and an allocator, so a control block is made for it.
                 return SharedLibrary1346cd0(nullptr, StdSharedPtr13453e0::Deleter(), StdSharedPtr13453e0::Allocator());
             }
             owner->library = held;
@@ -34,6 +35,7 @@ std::shared_ptr<const _SECURITY_FUNCTION_TABLE_A> LibraryOwner1346cd0::GetSecuri
 {
     SharedLibrary1346cd0 loaded = LibraryLoader1346cd0{ this }.Load();
     if (!loaded) {
+        // NOTE: original quirk, as in Load, a control block is made for the null pointer.
         return std::shared_ptr<const _SECURITY_FUNCTION_TABLE_A>(nullptr, StdSharedPtr1345380::Deleter(), StdSharedPtr1345380::Allocator());
     }
     return std::shared_ptr<const _SECURITY_FUNCTION_TABLE_A>(loaded, &securityFunctions);

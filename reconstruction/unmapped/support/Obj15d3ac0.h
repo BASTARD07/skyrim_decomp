@@ -30,6 +30,7 @@ inline void SetViewport_15d3ac0(const GViewport& a_viewport)
     constexpr float kWideAspect = 16.0f / 9.0f;
     constexpr float kWidestAspect = 2.0f;
 
+    // NOTE: original quirk, the members are copied one by one, the scale too, although it is worked out below.
     g_viewport20db890.bufferWidth = a_viewport.bufferWidth;
     g_viewport20db890.bufferHeight = a_viewport.bufferHeight;
     g_viewport20db890.left = a_viewport.left;

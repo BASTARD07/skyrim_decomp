@@ -32,7 +32,7 @@ struct PixelRect_e0e210
         left(a_left), top(a_top), right(a_right), bottom(a_bottom)
     {
     }
-    // Copies the four sides, one after the other.
+    // Copies the four sides, one after the other, as RectF_dd8510 of the merged ButtonCharacter_dd8510.h does.
     PixelRect_e0e210& operator=(const PixelRect_e0e210& a_other)
     {
         left = a_other.left;

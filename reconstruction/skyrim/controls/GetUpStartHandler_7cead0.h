@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; momusdigital/f4_decomp@ac7151ed and the sibling symbol map through merged units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community declarations; the handler classes as in the merged skyrim/controls/GetUpEndHandler_7cec80.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: bhkCharacterController::SetPosition and ToHkQuaternion, from the merged skyrim_shared/actors/Actor_689370.h; GetGraphVariableInt, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/IAnimationGraphManagerHolder.cpp:16 (MIT)
+// Adapted bodies: bhkCharacterController::SetPosition and ToHkQuaternion, from the merged skyrim_shared/actors/Actor_689370.h (written for this project; NiQuaternion follows CommonLibSSE-NG here, not the GPL declaration of that header); GetGraphVariableInt, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/IAnimationGraphManagerHolder.cpp:16 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_5_f4.cpp:486 resembles IAnimationGraphManagerHolder::GetGraphVariableInt (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GetUpStartHandler, bhkWorld: EXE_RTTI
 // GetUpStartHandler::Handle, IHandlerFunctor::Handle: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG names this slot ExecuteHandler
@@ -11,7 +11,7 @@
 // bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the closest merged view, bshavok/bhkCharacterController_675110.h, has the members but neither the slot that sets the position nor TurnTo and SetWorld
 // BSAnimationGraphEvent, BSFixedStringCI, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings::GetSingleton, iGetUpType, TaskQueueInterface::GetSingleton, GetGraphVariableImpl2, GetGraphVariableInt, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, StopCombat, GetCharController, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// wantState, calculatePitchTimer, pitchAngle, rollAngle, kInAir, kSwimming, objectReference, angle, location, parentCell, actorState1, actorState2, knockState, reanimating, kGetUp, vec, w, x, y, z, TESObjectREFR::data, a_variableName, a_out, a_parameter, a_target, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_handler, wantState, calculatePitchTimer, pitchAngle, rollAngle, kInAir, kSwimming, objectReference, angle, location, parentCell, actorState1, actorState2, knockState, reanimating, kGetUp, vec, w, x, y, z, TESObjectREFR::data, a_variableName, a_out, a_parameter, a_target, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::SetWorld, bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bshavok/bhkCharacterController_67f7b0.h
 // TurnTo: GUESS(low); as in the merged bshavok/bhkCharacterController_1066290.h, which takes the four numbers as a vector
 // Function668e60, ToHkQuaternion, kWorldToHavok, singleton: GUESS(low); as in the merged units for them

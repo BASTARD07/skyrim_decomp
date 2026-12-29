@@ -1,11 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; momusdigital/f4_decomp@ac7151ed and the sibling symbol map through merged units; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and community declarations; names are labelled in the header
+// Code origin: reconstruction from the pinned image listing and community declarations, with the adapted parts named below; names are labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Recipe reason: the sine and the cosine of one angle are taken together only under the fast floating-point recipe.
 // 0x7cead0 GetUpStartHandler::Handle
 // CI hash: 0x7cead0 ?Handle@GetUpStartHandler@@UEAA_NAEAVActor@@AEBVBSFixedStringCI@@@Z
-// Adapted bodies: bhkCharacterController::SetPosition and ToHkQuaternion, in the header, from the merged skyrim_shared/actors/Actor_689370.h; GetGraphVariableInt, in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/IAnimationGraphManagerHolder.cpp:16 (MIT)
+// Adapted bodies: the half turn of the controller, from Actor::Move in the merged skyrim_shared/actors/Actor_689370.cpp; bhkCharacterController::SetPosition and ToHkQuaternion, in the header, from Actor_689370.h beside it (written for this project; NiQuaternion follows CommonLibSSE-NG here, not the GPL declaration of that header); GetGraphVariableInt, in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/I/IAnimationGraphManagerHolder.cpp:16 (MIT)
 #include "GetUpStartHandler_7cead0.h"
 
 #include <cmath>
@@ -34,6 +34,7 @@ bool GetUpStartHandler::Handle(Actor& a_actor, const BSFixedStringCI&)
     controller->calculatePitchTimer = g_value20d1988;
     controller->wantState = getUpType != kGetUpSwimming ? hkpCharacterStateType::kInAir : hkpCharacterStateType::kSwimming;
 
+    // NOTE: original quirk, the controller is asked for again and only this time tested.
     if (IsTaskPoolRequired()) {
         TaskQueueInterface::GetSingleton()->Function668e60(&a_actor, world);
     } else if (bhkCharacterController* const current = a_actor.GetCharController()) {

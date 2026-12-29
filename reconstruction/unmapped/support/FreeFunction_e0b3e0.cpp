@@ -15,7 +15,7 @@ inline GFxState::~GFxState() {}
 // under its number, but only while the kind of the current timeline is zero.
 void Functione0b3e0(GFxLoadProcess* a_process, const GFxTagInfo& a_tag)
 {
-    // the part of the loader that takes messages
+    // The part of the loader that takes messages, taken once for both of them.
     const GFxLogBase<GFxLoadProcess>& log = *a_process;
     const std::uint16_t               characterId = ReadU16_d4faa0(a_process);
     LogParse_d2b8b0(&log, g_text1a3d060, characterId);

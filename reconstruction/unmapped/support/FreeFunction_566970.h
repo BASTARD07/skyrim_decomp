@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_8_o2.cpp:150
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_8_f2.cpp:316
-// Adapted bodies: both functions of CombatMathUtilities::CreateCapsule from CreateMovingCapsule of the merged unit unmapped/support/FreeFunction_566ce0.h (CC0-1.0, itself after the cited sibling bodies)
+// Adapted bodies: both functions of CombatMathUtilities::CreateCapsule from CreateMovingCapsule of the merged unit unmapped/support/FreeFunction_566ce0.h (MIT, itself after the cited sibling bodies, CC0-1.0)
 // SetLineSegment does what the merged constructor of LineSegment_566ce0 does, on a line that exists already, as LineSegment::Set of the merged skyrim/ai/combat/CombatAreaRadius_80e900.h
 // CombatMathUtilities, CreateCapsule, apActor, arCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling name of the first half of CreateMovingCapsule, as the merged unit says
 // SetLineSegment, SetCapsule, a_segment, a_start, a_vector, a_capsule, a_radius, arLocation, radius, height, start, vector, capsuleRadius, heading, forward, halfLength: GUESS(low)

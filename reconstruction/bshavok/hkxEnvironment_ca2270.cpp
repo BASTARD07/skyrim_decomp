@@ -18,7 +18,7 @@ std::int32_t hkxEnvironment::SetVariable(const char* a_name, const char* a_value
         variables[index].~Variable();
         --variables._size;
         if (variables._size != index) {
-            // The last variable takes the free place.
+            // The last variable takes the free place, as RemoveAt of ContainerArray does it; the included hkArray has no removal.
             CopyWords(reinterpret_cast<std::uint64_t*>(&variables[index]),
                 reinterpret_cast<const std::uint64_t*>(&variables[variables._size]), sizeof(Variable));
         }

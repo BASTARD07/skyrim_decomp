@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReleaseNoteRecord1298720, Function12985c0, key, unk28, unk38, unk48, changedText, createdText, unk70, createdSeconds, unk80, unk98, unkA8: GUESS(low) STANDIN; the members of the merged BSReleaseNote, two of them named after the times that they are filled from
 // NoteSource1298720, NoteText1298720, unk000, unk048, unk168, unk1A8, created, changed, unk1C0, GetCreated, GetChanged: GUESS(low) STANDIN; that the two times are those of the creation and of the last change is a guess from their order
-// NoteTime1298720, ToSeconds, steps: GUESS(low); the type is presumably the time point of <chrono>, which the project's include check does not accept yet
+// NoteTime1298720, ToSeconds, steps: GUESS(low); the type is presumably the time point of <chrono>
 // WriteTime12b4880, a_time, a_out, a_key, a_source: GUESS(low) STANDIN; the callee divides the value as to_time_t does and turns it into a text
 // ContentKey5f59a0, BSStringT_5f8e60, BSTArray_ce0cb0, bnet::impl::FixedString, bnet::impl::StdAllocator: declared and labelled in the included headers
 // Adapted bodies: the constructor's first two steps, from BSReleaseNote::BSReleaseNote in unmapped/support/BSReleaseNote_1296d20.h (this project)

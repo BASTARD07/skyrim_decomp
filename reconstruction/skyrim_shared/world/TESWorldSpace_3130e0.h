@@ -6,7 +6,7 @@
 // TESFile, GetLastParent: from skyrim_shared/forms/TESFile_1ce8b0.h, labelled there
 // OFFSET_DATA, minCoords, maxCoords: CRASHLOGGER_PDB(59818@2026.10.24); the record is 0x18 bytes long in that file and 0x20 here
 // a_file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// offsetDataMap: GUESS(low); CommonLibSSE-NG calls the member unk1D0 and asks in a comment whether it is a map of this name and these types
+// offsetDataMap: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls the member unk1D0 and asks in a comment whether it is a map of this name and these types
 // cellOffsets: GUESS(low); as in the merged TESWorldSpace_30cef0.h
 // fileOffset: GUESS(low); as in the merged TESWorldSpace_310ff0.h
 // GetOrCreateOffsetData, OFFSET_DATA::Clear, HashKey, arCRC, arKey, a_size, unk000, file, data, context: GUESS(low)

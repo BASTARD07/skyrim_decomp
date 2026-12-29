@@ -62,7 +62,7 @@ struct RequestNotice13d39a0
 };
 static_assert(sizeof(RequestNotice13d39a0) == 0x08, "RequestNotice13d39a0 size");
 
-// A short text with room for 31 characters.
+// A short text with room for 31 characters, laid out as FixedText<0x20> of the merged ServiceRequest.h.
 struct RequestMark13d39a0
 {
     // Starts empty.
@@ -74,7 +74,7 @@ struct RequestMark13d39a0
 };
 static_assert(sizeof(RequestMark13d39a0) == 0x30, "RequestMark13d39a0 size");
 
-// Up to ten short names; only the first `count` of them exist.
+// Up to ten short names; only the first `count` of them exist. Laid out as FieldNameList of the merged ServiceRequestBase_13d41d0.h.
 struct RequestNames13d39a0
 {
     // Starts without names.
@@ -87,6 +87,7 @@ static_assert(sizeof(RequestNames13d39a0) == 0x1E8, "RequestNames13d39a0 size");
 
 // The part that every request has. Table: 0x1aed450. Declared again because of the merged views of the class only
 // Object_13d3800 has parts with their constructors, and it declares just the other constructor and ends before the last two members.
+// The merged PreferenceRequest_136eb50.h declares this constructor on RequestCore_136eb50, with signed numbers and without the parts.
 // It stays abstract: the slots marked = 0 hold the library's pure call function in the table.
 class RequestCore13d39a0
 {

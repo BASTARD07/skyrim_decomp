@@ -31,7 +31,7 @@
 class hkStepInfo
 {
 public:
-    alignas(16) float startTime;     // 00
+    alignas(16) float startTime;     // 00; aligned because a step is copied as one vector
     float             endTime;       // 04
     float             deltaTime;     // 08
     float             invDeltaTime;  // 0C
@@ -152,7 +152,7 @@ static_assert(offsetof(hkpWorld, collisionInput) == 0xC8, "hkpWorld::collisionIn
 static_assert(offsetof(hkpWorld, stepInfo) == 0x2B0, "hkpWorld::stepInfo offset");
 
 // Keeps a physics world in order between steps.
-// Declared again because hkpDefaultWorldMaintenanceMgr_b80a80.h brings a hkpWorld without the members used here.
+// Declared again because hkpDefaultWorldMaintenanceMgr_b80a80.h brings a hkpWorld without the simulation, the active islands and the time step.
 class hkpDefaultWorldMaintenanceMgr : public hkReferencedObject
 {
 public:
