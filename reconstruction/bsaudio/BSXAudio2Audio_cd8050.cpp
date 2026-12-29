@@ -1,8 +1,10 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; merged units of this project, through the included headers community declarations and sibling decompilation code).
 // Code origin: written from the pinned image listing; the shape follows the merged BSXAudio2Audio_cd81d0.cpp of this folder.
 // SPDX-License-Identifier: CC0-1.0
+// a_monitor, slots: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xcd8050 BSXAudio2Audio::ReleaseMonitor
+// CI hash: 0xcd8050 ?ReleaseMonitor@BSXAudio2Audio@@UEAAXI@Z
 // Adapted bodies: none
 #include "BSXAudio2Audio_cd8050.h"
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6dc310 ActorEquipManager::EquipObject
+// CI hash: 0x6dc310 ?EquipObject@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_c_f4.cpp:87
 // Adapted bodies: ActorEquipManager::EquipObject, after UnequipObject of the merged ActorEquipManager_6dcb00.cpp, which is adapted from the sibling file above (CC0-1.0)
 #include "ActorEquipManager_6dc310.h"
