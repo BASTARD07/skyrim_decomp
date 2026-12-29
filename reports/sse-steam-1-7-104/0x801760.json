@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ec2bd99331ab6a5f8968d779944ee0a2d1f7297b08357d18a744ff5df7efb6a4",
+        "object_sha256": "a4fa03dc62c3e49affc24be3c5db76a8daeffa393a974321aa6dd43f136edb48",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_301750.h",
@@ -48,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
+    "base_sha": "0841851f61f23cd447e9657b84c323aee1151ce7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +59,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
+    "head_sha": "b5237dba5e02b20b297c653da7002e52cc59b6ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52509653970,
+    "run_id": 52539325303,
     "rva": "0x801760",
     "schema": 2,
-    "source_sha256": "f4a502dee7551c79203932af55442f0afba4abd24dc83604dc86df83f7d7d0f5",
+    "source_sha256": "88e2381b1e216787f0a71f16dfc1543321cf254610079c3976c3678c247986e4",
     "status": "pass",
     "symbols": [
       "?Sync3DWithReference@Projectile@@QEAAX_N0PEAVNiAVObject@@@Z"
@@ -111,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "393c109efa6e942c6232c80aac3304bc726bd4af44d55119ff0c3e8d0519e31b",
           "code_sections": 1,
-          "object_sha256": "ec2bd99331ab6a5f8968d779944ee0a2d1f7297b08357d18a744ff5df7efb6a4"
+          "object_sha256": "a4fa03dc62c3e49affc24be3c5db76a8daeffa393a974321aa6dd43f136edb48"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/Projectile_801760.cpp",
-          "source_revision": "f4a502dee7551c79203932af55442f0afba4abd24dc83604dc86df83f7d7d0f5"
+          "source_revision": "88e2381b1e216787f0a71f16dfc1543321cf254610079c3976c3678c247986e4"
         },
         "symbol_map_sha256": "c30bf3316a801f74d5d23ce47a6cddfeecc2f343897d52b7a385651b98e30cd7",
         "target": {
@@ -188,7 +188,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/Projectile_801760.cpp",
-    "digest": "f4a502dee7551c79203932af55442f0afba4abd24dc83604dc86df83f7d7d0f5",
+    "digest": "88e2381b1e216787f0a71f16dfc1543321cf254610079c3976c3678c247986e4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_301750.h",
