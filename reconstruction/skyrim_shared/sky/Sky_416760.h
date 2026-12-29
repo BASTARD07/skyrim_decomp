@@ -6,6 +6,7 @@
 // Sky::FillColorBlend, Sky::GetBeginSunriseColors, Sky::GetSunriseEnd, Sky::GetSunsetBegin, Sky::GetEndSunsetColors: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SkyColorData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // colors, weights, begin, end, a_colorBlend, a_currentWeather, a_currentWeatherPct, a_time1, a_time2: GUESS(low)
+// g_sunriseEnd31e0d98, g_sunsetBegin31e0d9c: GUESS(low)
 #pragma once
 
 #include <cstddef>

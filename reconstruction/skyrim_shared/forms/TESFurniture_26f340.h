@@ -209,7 +209,7 @@ public:
     bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override;  // 37, compared: 0x26f340
 
     // Answers the message box that offers to serve jail time.
-    static void Function26f7a0(std::uint8_t a_button);  // compared: 0x26f7a0
+    static void Function26f7a0(std::uint8_t a_button);  // callee at 0x26f7a0
 
     // Whether this is a workbench and the target's model has no furniture markers.
     bool IsBenchWithoutMarkers(TESObjectREFR* a_targetRef) const;

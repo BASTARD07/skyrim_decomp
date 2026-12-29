@@ -63,7 +63,7 @@ TESFile::TESFile(const char* a_directory, const char* a_fileName, std::uint32_t 
     }
 }
 
-// Opens a second handle on the file of a_file, with a cache of its own, and reads its header when it is not empty.
+// Opens a second handle on the file of a_file and reads its header when it is not empty.
 TESFile::TESFile(const TESFile* a_file, std::uint32_t a_cacheSize)
 {
     reservedDecompressionBuffer = nullptr;
@@ -120,6 +120,7 @@ TESFile::TESFile(const TESFile* a_file, std::uint32_t a_cacheSize)
     unk024 = 0;
 
     memcpy_s(&fileData, sizeof(fileData), &a_file->fileData, sizeof(a_file->fileData));
+    // NOTE: original: the cache is as large as the file, whatever size the caller asked for
     bufferAllocSize = fileData.fileSizeLow;
 
     if (OpenInternal(a_file->path, a_file->fileName, 0, false)) {

@@ -4,7 +4,8 @@
 // TESFile, FORM_1c9b20, WIN32_FIND_DATAA_1c9b20, FILETIME_1c9b20: CRASHLOGGER_PDB(59818@2026.10.24); the members of TESFile and of these types too; the last three have a suffix here
 // CloseTES: SYMBOLS(tesv-2013-map); as in the merged TESFile_1cac40.h
 // FileList_1c9b20, OpenInternal, ReadHeader, FileHeader_1c9b20, kDefaultCacheSize, kFileVersion, kFirstFormID, kNoIndex, item, next: GUESS(low)
-// TESFile::unk018, TESFile::unk020, TESFile::unk028, TESFile::unk029, TESFile::unk2E8, TESFile::unk2EA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
+// TESFile::unk018, TESFile::unk028, TESFile::unk029, TESFile::unk2E8, TESFile::unk2EA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same members at the same offsets there
+// TESFile::unk020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 64 bits wide there, two 32-bit halves here
 // g_threadSafeFiles: GUESS(low); the name of the merged TESFile_1cd5f0.h
 // Function1d0ea0, unk024, a_file, a_parent, a_fileName: GUESS(low)
 #pragma once
@@ -12,12 +13,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSString_10d710.h"
+
 bool Function1d0ea0(const char* a_fileName);  // callee at 0x1d0ea0
 
 // Whether plugin files are read through their memory copies.
 extern bool g_threadSafeFiles;  // data at 0x2077fe8
-
-#include "bscore/BSString_10d710.h"
 
 class BSFile;
 class TESBitArrayFile;

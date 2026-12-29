@@ -12,7 +12,7 @@
 // TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAIWorldLocation::IsValid, Actor::IsPathingComplete: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::PathToReference, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// kDeletedFormFlag, kDisabledFormFlag, kProcedureMemoryContext, kWaitRadius: GUESS(low)
+// kDeletedFormBit, kDisabledFormBit, kProcedureMemoryContext, kWaitRadius: GUESS(low)
 // TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESForm::unk1C, BGSProcedureDialogueActivateExecState::unk10, TESForm::FormSlot01, TESForm::FormSlot02, TESForm::FormSlot03, TESForm::FormSlot04, TESForm::FormSlot05, TESForm::FormSlot06, TESForm::FormSlot07, TESForm::FormSlot08, TESForm::FormSlot09, TESForm::FormSlot0A, TESForm::FormSlot0B, TESForm::FormSlot0C, TESForm::FormSlot0D, TESForm::FormSlot0E, TESForm::FormSlot0F, TESForm::FormSlot10, TESForm::FormSlot11, TESForm::FormSlot12, TESForm::FormSlot13, TESForm::FormSlot14, TESForm::FormSlot15, TESForm::FormSlot16, TESForm::FormSlot17, TESForm::FormSlot18, TESForm::FormSlot19, TESForm::FormSlot1A, TESForm::FormSlot1B, TESForm::FormSlot1C: GUESS(low)
 // TESForm::FormSlot1D, TESForm::FormSlot1E, TESForm::FormSlot1F, TESForm::FormSlot20, TESForm::FormSlot21, TESForm::FormSlot22, TESForm::FormSlot23, TESForm::FormSlot24, TESForm::FormSlot25, TESForm::FormSlot26, TESForm::FormSlot27, TESForm::FormSlot28, TESForm::FormSlot29, TESForm::FormSlot2A, TESForm::FormSlot2B, TESForm::FormSlot2C, TESForm::FormSlot2D, TESForm::FormSlot2E, TESForm::FormSlot2F, TESForm::FormSlot30, TESForm::FormSlot31, TESForm::FormSlot32, TESForm::FormSlot33, TESForm::FormSlot34, TESForm::FormSlot35, TESForm::FormSlot36, TESForm::FormSlot37, TESForm::FormSlot38, TESForm::FormSlot39, TESForm::FormSlot3A, TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C: GUESS(low)
 // TESObjectREFR::RefrSlot3D, TESObjectREFR::RefrSlot3E, TESObjectREFR::RefrSlot3F, TESObjectREFR::RefrSlot40, TESObjectREFR::RefrSlot41, TESObjectREFR::RefrSlot42, TESObjectREFR::RefrSlot43, TESObjectREFR::RefrSlot44, TESObjectREFR::RefrSlot45, TESObjectREFR::RefrSlot46, TESObjectREFR::RefrSlot47, TESObjectREFR::RefrSlot48, TESObjectREFR::RefrSlot49, TESObjectREFR::RefrSlot4A, TESObjectREFR::RefrSlot4B, TESObjectREFR::RefrSlot4C, TESObjectREFR::RefrSlot4D, TESObjectREFR::RefrSlot4E, TESObjectREFR::RefrSlot4F, TESObjectREFR::RefrSlot50, TESObjectREFR::RefrSlot51, TESObjectREFR::RefrSlot52, TESObjectREFR::RefrSlot53, TESObjectREFR::RefrSlot54, TESObjectREFR::RefrSlot55, TESObjectREFR::RefrSlot56: GUESS(low)
@@ -114,8 +114,8 @@ public:
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Bits of TESForm::formFlags.
-constexpr std::uint32_t kDeletedFormFlag = 1 << 5;
-constexpr std::uint32_t kDisabledFormFlag = 1 << 11;
+constexpr std::uint32_t kDeletedFormBit = 5;
+constexpr std::uint32_t kDisabledFormBit = 11;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -237,8 +237,8 @@ public:
     bool IsPathingComplete() const;                // callee at 0x6a6940
     void PathToReference(TESObjectREFR* a_destination, float a_pathRadius, void* a_extra);  // callee at 0x6a58b0
 
-    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
-    bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
+    bool IsDeleted() const { return ((formFlags >> kDeletedFormBit) & 1) != 0; }
+    bool IsDisabled() const { return ((formFlags >> kDisabledFormBit) & 1) != 0; }
 
     virtual void ActorSlotA2();  // A2
     virtual void ActorSlotA3();  // A3

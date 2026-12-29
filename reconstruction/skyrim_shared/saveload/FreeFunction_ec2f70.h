@@ -124,7 +124,7 @@ BSStorageDefs::ErrorCode BSStorage::WriteValue(T a_value)
     return status;
 }
 
-// The 16-bit instance has its own body in the image, so it is declared and not defined here.
+// noinline: own body at 0x9bb300; the image calls it out of line
 template <>
 BSStorageDefs::ErrorCode BSStorage::WriteValue<std::uint16_t>(std::uint16_t a_value);  // callee at 0x9bb300
 
