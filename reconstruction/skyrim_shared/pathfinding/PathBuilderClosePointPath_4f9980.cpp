@@ -7,8 +7,7 @@
 // kPathRoom, built, context, navMesh, triangle, startTriangle, search, triangles, edges, last, lastMesh, lastTriangle, corners, point, end, location, start: GUESS(low)
 #include "PathBuilderClosePointPath_4f9980.h"
 
-// Searches the navmesh from the start of the request, takes a random point of the last triangle found as the goal and
-// gives the solution two nodes of both kinds at the start.
+// Looks for the point, makes it the goal of the request unless flag139 says otherwise, and fills in a path at the start.
 bool PathBuilderClosePointPath::Build(const BSTSmartPointer<PathingRequestClosePoint>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution)
 {
     constexpr std::uint32_t kPathRoom = 32;
