@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling game-code names, through the included header; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the growth step is the template of ../bscore/GrowingScatterTable_3255b0.h.
+// Code origin: original reconstruction from the pinned image listing; the growth step is the template of bscore/GrowingScatterTable_3255b0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // 0x294ce0 Function_294ce0::Grow

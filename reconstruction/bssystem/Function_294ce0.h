@@ -1,11 +1,11 @@
 // Source exposure: mixed (sibling game-code names, through the included header; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the growth step is the template of ../bscore/GrowingScatterTable_3255b0.h.
+// Code origin: original reconstruction from the pinned image listing; the growth step is the template of bscore/GrowingScatterTable_3255b0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // Function_294ce0, Entry294ce0, ScatterTable294ce0, Traits294ce0: GUESS(low)
 // BSTScatterTableTraits, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declared through the included header
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:228
-// GrowingScatterTable, HeapScatterStorage, Grow: from ../bscore/GrowingScatterTable_3255b0.h, labelled there
+// GrowingScatterTable, HeapScatterStorage, Grow: from bscore/GrowingScatterTable_3255b0.h, labelled there
 #pragma once
 #include <cstdint>
 

@@ -19,7 +19,7 @@
 struct StringData
 {
     std::uint64_t size;      // 00
-    // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long
+    // volatile: the count is shared between threads, and _InterlockedExchangeAdd takes a volatile long
     volatile long refCount;  // 08
 };
 
