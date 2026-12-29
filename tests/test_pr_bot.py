@@ -425,6 +425,24 @@ class DropLandedTests(unittest.TestCase):
             bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
             self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
 
+    def test_a_fetch_refused_for_a_bad_tracking_ref_deletes_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            for name in ('gone', 'also-gone'):  # the branches are not upstream and their commit is not here
+                ref = down / '.git/refs/remotes/origin' / name
+                ref.write_text('1' * 40 + '\n')
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'rev-parse', 'origin/main'), git(up, 'rev-parse', 'main'))
+            self.assertNotIn('gone', git(down, 'for-each-ref', '--format=%(refname)'))
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -1341,6 +1359,52 @@ class CompanionProcessTests(unittest.TestCase):
         d['host_why'] = {'16': {'host2': 'bytes differ'}}
         self.assertIn('did not byte-match when compiled and compared locally (bytes differ)',
                       pr_bot.comment_body(HEAD, d))
+
+    def test_many_unbound_functions_all_stay_in_the_comment(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: the function is unbound; it defines `?F{r}@@YAXXZ`'] for r in rvas}
+        d = dict(pr_bot.decide(rvas, {r: 'pass' for r in rvas}, {r: 'fail' for r in rvas}, {r: 'reject' for r in rvas}),
+                 host_why={r: {'host2': 'unbound'} for r in rvas}, host_unbound=names)
+        body = pr_bot.sticky_body(HEAD, pr_bot.outcome_body(HEAD, d))
+        self.assertEqual([r for r in rvas if not re.search(f'0x{r:x}\\b', body)], [])
+        self.assertIn(f'`?F{rvas[0]}@@', body)
+        self.assertRegex(body, r'unbound names of \d+ more functions are left out')
+        self.assertNotIn('comment cut', body)
+
+    def test_a_function_unbound_on_both_hosts_is_charged_twice(self):
+        rvas = [0x1000 + 0x10 * i for i in range(256)]
+        names = {str(r): [f'bind: `?F{r}@@YAXXZ`'] for r in rvas}
+        left = {}
+        for label, why in (('one', {'host2': 'unbound'}), ('both', {'host1': 'unbound', 'host2': 'unbound'})):
+            left[label] = pr_bot.budget_unbound(dict(host_why={r: why for r in rvas}, host_unbound=names,
+                                                     verdicts={r: 'fail:host2' for r in rvas}))[1]
+        self.assertGreater(left['both'], left['one'])
+
+    def test_the_packs_placeholder_symbol_is_not_published(self):
+        report = {'reason': 'function-symbol-missing', 'function': {'symbol': 'unbound:Eye'},
+                  'detail': "candidate object does not define the task symbol: 'unbound:Eye'"}
+        self.assertEqual(pr_bot.unbound_notes(report, '', 0x10), [])
+
+    def test_unbound_names_and_reasons_are_published_censored(self):
+        report = {'reason': 'unresolved-symbol', 'detail': "no target RVA for referenced symbol '__CxxFrameHandler3'",
+                  'function': {'symbol': '?F@@YAXXZ'}}
+        output = ('  UNBOUND function 0x10 (F): the object defines nothing under that name. If ...\n'
+                  '    defined in object: ??_C@_05ABC@hello?$AA@, ?G@@YAXXZ\n'
+                  '  UNBOUND reference ?Secret@Hidden@@3HA: find its target in the pack and add the RVA to /home/x/h.json\n'
+                  '  WARNING bind hint ?H@@YAXXZ -> 0x10 ignored: not defined in the compiled object\n'
+                  '  WARNING bind hint ?Other@@YAXXZ -> 0x20 ignored: not defined in the compiled object\n')
+        notes = pr_bot.unbound_notes(report, output, 0x10, private=('secret',))
+        text = '\n'.join(notes)
+        for wanted in ('`__CxxFrameHandler3`', 'defines nothing under that name', '`<string-literal>`', '`?G@@YAXXZ`',
+                       '<private-name>', 'not defined in the compiled object'):
+            self.assertIn(wanted, text)
+        for hidden in ('hello', 'Secret', '/home', '?Other'):
+            self.assertNotIn(hidden, text)
+        d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'fail'}, {0x10: 'approve'}),
+                 host_why={0x10: {'host2': 'unbound'}}, host_unbound={'16': notes})
+        self.assertIn(f'  - {notes[0]}', pr_bot.comment_body(HEAD, d))
+        d['host_why'] = {0x10: {'host2': 'bytes differ'}}
+        self.assertNotIn('CxxFrameHandler3', pr_bot.comment_body(HEAD, d))
 
     def test_removed_accepted_functions_are_named_when_nothing_else_blocks(self):
         d = dict(pr_bot.decide([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'}), removed=[0x2e6a70])
@@ -2361,6 +2425,51 @@ class NewFunctionRecordTests(unittest.TestCase):
         sub = json.loads((self.task / 'confirm-0x10/task.json').read_text())
         self.assertTrue(sub['symbols'].startswith('reports/b/unit-symbols/'))
         self.assertEqual([c[2] for c in self.seen('wine_confirm.py')], ['--unit'])
+
+    def test_every_function_the_record_step_leaves_out_has_a_reason(self):
+        self.bind_code = 1
+        _, failed = self.build((0x10, 0x30))
+        self.assertEqual(failed, {0x10, 0x30})
+        why = pr_bot.int_keys(self.state.get('record_why'))
+        self.assertEqual(why, {0x10: "its unit's symbol map could not be bound",
+                               0x30: 'no compare task of this run holds it'})
+
+    def logged(self, rvas):
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            _, failed = self.build(rvas)
+        return failed, pr_bot.int_keys(self.state.get('record_why')), log.getvalue()
+
+    def test_a_failed_bind_logs_the_lines_that_state_the_failure(self):
+        said = b'  UNBOUND function 0x10 (F): nothing\n  UNBOUND reference a: add it\n    defined in object: x\n'
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, said, b'')
+                                           if str(argv[1]).endswith('bind.py') else plain(argv, **kw))
+        _, _, log = self.logged((0x10,))
+        self.assertIn('UNBOUND function 0x10 (F): nothing | UNBOUND reference a: add it\n', log)
+
+    def test_a_static_helper_map_that_cannot_be_frozen_is_logged(self):
+        with mock.patch.object(pr_bot.static_helper_task, 'is_internal', return_value=True), \
+                mock.patch.object(pr_bot.static_helper_task, 'freeze_map', side_effect=KeyError('gone')):
+            _, _, log = self.logged((0x10,))
+        self.assertIn("unit symbol map not bound: KeyError: 'gone'", log)
+
+    def test_the_hash_row_carry_and_refusal_paths_give_a_reason_and_log_the_exit_code(self):
+        (self.tree / 'builds').mkdir()
+        (self.tree / 'builds/target.json').write_text('{"build_id": "b"}')
+        self.fns.append({'rva': '0x30', 'size': 8, 'symbol': '?H@@YAXXZ'})
+        self.set_task('symbols.json')
+        self.record_ok = {0x10: False}
+        self.state.set('carried', {'64': 'moved'})
+        plain = self.fake_run
+        self.bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 1, b'', b'')
+                                           if 'build_carried_record' in str(argv[2]) else plain(argv, **kw))
+        failed, why, log = self.logged((0x10, 0x30, 0x40))
+        self.assertEqual(failed, {0x10, 0x30, 0x40})
+        self.assertEqual(why, {0x10: "the record step failed; its error is in the bot's log",
+                               0x30: 'the hash run has no row for it',
+                               0x40: 'its accepted record could not be moved to the new text'})
+        self.assertIn('record 0x10 refused (exit 1): ', log)
+        self.assertIn('record 0x40 not carried (exit 1): ', log)
 
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)

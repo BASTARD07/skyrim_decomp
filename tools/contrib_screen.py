@@ -40,6 +40,12 @@ ESCAPES_ONLY = re.compile(r'''^([ \t]*//[ \t]*literal: LIBRARY[ \t]*\r?\n'''
                           r'''(?:'\\\\'(?=[ \t]*:)|"(?:(?:\\[\\"bfnrt])+|\\\\[bfnrtu])"(?=[ \t]*(?:[;,)]|<<)))''', re.M)
 
 
+# The character constant '/' is a separator, not a host path: its closing quote otherwise reads as the path's
+# first character (#6890). Only where C++ punctuation, a comment or the line's end follows, so that a quoted
+# run going on past it ('/'name) is still scanned.
+SLASH_CHAR = re.compile(r''''/'(?=[ \t]*(?:[;,)\]}:?&|=!<>+-]|/[/*]|\\?\r?$))''', re.M)
+
+
 def without_library_literals(text, unit):
     """`text` with the literals of ESCAPES_ONLY emptied, if `unit` carries a library's label; lines stay put."""
     from lint_reconstruction import COMMUNITY_LABEL, LIBRARY_NOTICES
@@ -116,7 +122,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         pathed = text_variant
         for hop in hops:
             pathed = pathed.replace(f'"{hop}"', '"x.h"')
-        hosted = without_library_literals(text_variant, text)
+        hosted = SLASH_CHAR.sub('0', without_library_literals(text_variant, text))
         if (re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|["\'][A-Za-z]:|\\\\|(?:^|[\s"\'(<>=])/[^/*=\s])', hosted)
                 or re.search(r'\.\.[\\/]|[\\/]\.\.(?:[\\/"\']|$)', pathed)
                 or re.search(r'~[\\/]|\.(?:local|git)(?:[\\/"\']|$)', text_variant)

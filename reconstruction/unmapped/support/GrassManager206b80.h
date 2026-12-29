@@ -51,7 +51,7 @@ public:
 
 private:
     // Takes the grass out of the scene and forgets every kind of it.
-    void Clear();
+    void Clear();  // compared: 0x2089d0
 
     std::uint64_t                               unk00;       // 00
     BSTHashMap<std::uint64_t, GrassType206b80*> types;       // 08

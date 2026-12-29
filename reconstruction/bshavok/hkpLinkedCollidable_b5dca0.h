@@ -1,16 +1,21 @@
+// Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation; CrashLogger PDB layout hints).
+// Code origin: declarations follow the cited sibling, with the offsets of the pinned image listing.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/hkpLinkedCollidable.h:29, include/hkpCollidable.h:71, include/hkpCdBody.h:22 (CC0-1.0)
+// hkpLinkedCollidable, hkpCollidable, hkpCdBody, hkpTypedBroadPhaseHandle, BoundingVolumeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// m_shape, m_shapeKey, m_motion, m_parent, m_ownerOffset, m_forceCollideOntoPpu, m_shapeSizeOnSpu, m_broadPhaseHandle, m_boundingVolumeData, m_allowedPenetrationDepth, m_collisionEntries, m_id, m_type, m_objectQualityType, m_collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// m_min, m_expansionMin, m_expansionShift, m_max, m_expansionMax, m_numChildShapeAabbs, m_capacityChildShapeAabbs, m_childShapeAabbs, m_childShapeKeys: CRASHLOGGER_PDB(59818@2026.10.24)
+// Partial views: the classes hold what the constructor needs, with untyped pointers.
+// CollisionEntryArray, SetOwner, data, size, capacityAndFlags, unk1F, unk24, a_shape, a_motion, a_type, a_owner: GUESS(low)
+// Adapted bodies: the constructors of hkpCdBody and hkpTypedBroadPhaseHandle, from the sibling headers of the same names (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout hints).
-// Code origin: original reconstruction from the pinned image listing.
-// hkpLinkedCollidable_b5dca0, hkpCollidable_b5dca0, hkpCdBody_b5dca0, hkpTypedBroadPhaseHandle_b5dca0, m_shape, m_shapeKey, m_motion, m_parent, m_ownerOffset, m_forceCollideOntoPpu, m_shapeSizeOnSpu, m_broadPhaseHandle, m_boundingVolumeData, m_allowedPenetrationDepth, m_collisionEntries, m_id, m_type, m_objectQualityType, m_collisionFilterInfo, m_min, m_expansionMin, m_expansionShift, m_max, m_expansionMax, m_numChildShapeAabbs, m_capacityChildShapeAabbs, m_childShapeAabbs, m_childShapeKeys: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpLinkedCollidable
-// BoundingVolumeData_b5dca0, CollisionEntryArray_b5dca0, SetOwner, data, size, capacityAndFlags, unk1F, unk24, a_shape, a_motion, a_type, a_owner: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct hkpTypedBroadPhaseHandle_b5dca0
+struct hkpTypedBroadPhaseHandle
 {
-    hkpTypedBroadPhaseHandle_b5dca0(std::int8_t a_type)
+    hkpTypedBroadPhaseHandle(std::int8_t a_type)
     {
         m_id = 0;
         m_type = a_type;
@@ -31,11 +36,11 @@ struct hkpTypedBroadPhaseHandle_b5dca0
     std::int8_t   m_objectQualityType;    // 06
     std::uint32_t m_collisionFilterInfo;  // 08
 };
-static_assert(sizeof(hkpTypedBroadPhaseHandle_b5dca0) == 0x0C, "hkpTypedBroadPhaseHandle size");
+static_assert(sizeof(hkpTypedBroadPhaseHandle) == 0x0C, "hkpTypedBroadPhaseHandle size");
 
-struct BoundingVolumeData_b5dca0
+struct BoundingVolumeData
 {
-    BoundingVolumeData_b5dca0();
+    BoundingVolumeData();
 
     std::uint32_t  m_min[3];                   // 00
     std::uint8_t   m_expansionMin[3];          // 0C
@@ -49,11 +54,11 @@ struct BoundingVolumeData_b5dca0
     void*          m_childShapeAabbs;          // 28
     std::uint32_t* m_childShapeKeys;           // 30
 };
-static_assert(sizeof(BoundingVolumeData_b5dca0) == 0x38, "BoundingVolumeData size");
+static_assert(sizeof(BoundingVolumeData) == 0x38, "BoundingVolumeData size");
 
-struct CollisionEntryArray_b5dca0
+struct CollisionEntryArray
 {
-    CollisionEntryArray_b5dca0() :
+    CollisionEntryArray() :
         data(nullptr),
         size(0),
         capacityAndFlags(static_cast<std::int32_t>(0x80000000U))
@@ -63,13 +68,13 @@ struct CollisionEntryArray_b5dca0
     std::int32_t size;              // 08
     std::int32_t capacityAndFlags;  // 0C
 };
-static_assert(sizeof(CollisionEntryArray_b5dca0) == 0x10, "CollisionEntryArray size");
+static_assert(sizeof(CollisionEntryArray) == 0x10, "CollisionEntryArray size");
 
-// Stand-in base view of hkpCdBody.
-class hkpCdBody_b5dca0
+// Partial view of hkpCdBody.
+class hkpCdBody
 {
 public:
-    hkpCdBody_b5dca0(void* a_shape, void* a_motion)
+    hkpCdBody(void* a_shape, void* a_motion)
     {
         m_shape = a_shape;
         m_motion = a_motion;
@@ -83,12 +88,12 @@ public:
     void*         m_parent;    // 18
 };
 
-// Stand-in base view of hkpCollidable.
-class hkpCollidable_b5dca0 : public hkpCdBody_b5dca0
+// Partial view of hkpCollidable.
+class hkpCollidable : public hkpCdBody
 {
 public:
-    hkpCollidable_b5dca0(void* a_shape, void* a_motion, std::int8_t a_type) :
-        hkpCdBody_b5dca0(a_shape, a_motion),
+    hkpCollidable(void* a_shape, void* a_motion, std::int8_t a_type) :
+        hkpCdBody(a_shape, a_motion),
         m_ownerOffset(0),
         m_broadPhaseHandle(a_type),
         m_boundingVolumeData(),
@@ -102,20 +107,20 @@ public:
     std::int8_t                     m_ownerOffset;              // 20
     std::uint8_t                    m_forceCollideOntoPpu;      // 21
     std::uint16_t                   m_shapeSizeOnSpu;           // 22
-    hkpTypedBroadPhaseHandle_b5dca0 m_broadPhaseHandle;         // 24
-    BoundingVolumeData_b5dca0       m_boundingVolumeData;       // 30
+    hkpTypedBroadPhaseHandle        m_broadPhaseHandle;         // 24
+    BoundingVolumeData              m_boundingVolumeData;       // 30
     float                           m_allowedPenetrationDepth;  // 68
 };
 
-// Stand-in view of hkpLinkedCollidable for its constructor.
-class hkpLinkedCollidable_b5dca0 : public hkpCollidable_b5dca0
+// Partial view of hkpLinkedCollidable for its constructor.
+class hkpLinkedCollidable : public hkpCollidable
 {
 public:
-    hkpLinkedCollidable_b5dca0(void* a_shape, void* a_motion, std::int8_t a_type);
+    hkpLinkedCollidable(void* a_shape, void* a_motion, std::int8_t a_type);
 
-    CollisionEntryArray_b5dca0      m_collisionEntries;         // 70
+    CollisionEntryArray             m_collisionEntries;         // 70
 };
-static_assert(offsetof(hkpLinkedCollidable_b5dca0, m_broadPhaseHandle) == 0x24, "m_broadPhaseHandle offset");
-static_assert(offsetof(hkpLinkedCollidable_b5dca0, m_boundingVolumeData) == 0x30, "m_boundingVolumeData offset");
-static_assert(offsetof(hkpLinkedCollidable_b5dca0, m_allowedPenetrationDepth) == 0x68, "m_allowedPenetrationDepth offset");
-static_assert(offsetof(hkpLinkedCollidable_b5dca0, m_collisionEntries) == 0x70, "m_collisionEntries offset");
+static_assert(offsetof(hkpLinkedCollidable, m_broadPhaseHandle) == 0x24, "m_broadPhaseHandle offset");
+static_assert(offsetof(hkpLinkedCollidable, m_boundingVolumeData) == 0x30, "m_boundingVolumeData offset");
+static_assert(offsetof(hkpLinkedCollidable, m_allowedPenetrationDepth) == 0x68, "m_allowedPenetrationDepth offset");
+static_assert(offsetof(hkpLinkedCollidable, m_collisionEntries) == 0x70, "m_collisionEntries offset");

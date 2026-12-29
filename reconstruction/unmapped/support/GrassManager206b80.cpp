@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x206b80 GrassManager206b80::~GrassManager206b80
 // CI hash: 0x206b80 ??1GrassManager206b80@@QEAA@XZ
+// 0x2089d0 GrassManager206b80::Clear
+// CI hash: 0x2089d0 ?Clear@GrassManager206b80@@AEAAXXZ
 // Adapted bodies: none
 #include "GrassManager206b80.h"
 
@@ -23,7 +25,7 @@ inline void FreeGrassBuffer(void* a_buffer) noexcept
 }
 
 // Takes the grass out of the scene and forgets every kind of it.
-inline void GrassManager206b80::Clear()
+void GrassManager206b80::Clear()
 {
     const AutoMemContext context(kGrassMemoryContext);
     grassNode->DetachAllChildren();

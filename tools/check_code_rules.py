@@ -139,6 +139,12 @@ DECLARED_NAME = re.compile(r'([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*$')
 MEMBER_NAME = re.compile(r'([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?::\s*\d+\s*)?(?:=[^;]*|\{[^;]*\})?$')
 
 
+_LEX_TRIGGER = re.compile(r'//|/\*|["\']')
+_STR_SCAN = {'"': re.compile(r'["\\\n]'), "'": re.compile(r"['\\\n]")}
+_PAREN_TOKEN = re.compile(r'[()]')
+_BARE_SEMI_TOKEN = re.compile(r'[()\[\];{]|[^\s()\[\];{]+')
+
+
 def blank_comments_and_literals(text):
     """`text` with comments and literals replaced by spaces, and the comments by line number.
 
@@ -147,52 +153,79 @@ def blank_comments_and_literals(text):
     """
     out = []
     comments = {}
-    i, n, line = 0, len(text), 1
-    while i < n:
-        c = text[i]
-        if c == '\n':
-            line += 1
-            out.append(c)
-            i += 1
-        elif text.startswith('//', i):
-            j = text.find('\n', i)
+    pos, n, line = 0, len(text), 1
+    while pos < n:
+        m = _LEX_TRIGGER.search(text, pos)
+        if m is None:
+            out.append(text[pos:])
+            break
+        start = m.start()
+        token = m.group(0)
+        if token == '"' and start > pos and text[start - 1] == 'R' \
+                and (start - 1 == 0 or not (text[start - 2].isalnum() or text[start - 2] == '_')):
+            r_start = start - 1
+            prefix = text[pos:r_start]
+            if prefix:
+                out.append(prefix)
+                line += prefix.count('\n')
+            close = text.find('(', r_start)
+            end = text.find(')' + text[r_start + 2:close] + '"', close) if close > 0 else -1
+            j = n if end < 0 else end + (close - r_start - 2) + 2
+            body = text[r_start:j]
+            if '\n' not in body:
+                out.append(' ' * len(body))
+            else:
+                parts = body.split('\n')
+                out.append('\n'.join(' ' * len(part) for part in parts))
+                line += len(parts) - 1
+            pos = j
+            continue
+        prefix = text[pos:start]
+        if prefix:
+            out.append(prefix)
+            line += prefix.count('\n')
+        if token == '//':
+            j = text.find('\n', start + 2)
             j = n if j < 0 else j
-            comments.setdefault(line, []).append(text[i:j])
-            out.append(' ' * (j - i))
-            i = j
-        elif text.startswith('/*', i):
-            j = text.find('*/', i + 2)
+            comments.setdefault(line, []).append(text[start:j])
+            out.append(' ' * (j - start))
+            pos = j
+        elif token == '/*':
+            j = text.find('*/', start + 2)
             j = n if j < 0 else j + 2
-            body = text[i:j]
-            for offset, part in enumerate(body.split('\n')):
-                comments.setdefault(line + offset, []).append(part)
-            out.append(''.join(ch if ch == '\n' else ' ' for ch in body))
-            line += body.count('\n')
-            i = j
-        elif c == 'R' and text.startswith('R"', i) and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == '_')):
-            close = text.find('(', i)
-            end = text.find(')' + text[i + 2:close] + '"', close) if close > 0 else -1
-            j = n if end < 0 else end + (close - i - 2) + 2
-            body = text[i:j]
-            out.append(''.join(ch if ch == '\n' else ' ' for ch in body))
-            line += body.count('\n')
-            i = j
-        elif c in '"\'':
-            # A digit separator (1'000) is not a character literal; the lint refuses it anyway.
-            if c == "'" and i and text[i - 1].isalnum() and i + 1 < n and text[i + 1].isalnum() \
-                    and not text.startswith("'", i + 2):
-                out.append(' ')
-                i += 1
-                continue
-            j = i + 1
-            while j < n and text[j] != c and text[j] != '\n':
-                j += 2 if text[j] == '\\' else 1
-            j = min(j + 1, n)
-            out.append(c + ' ' * (j - i - 2) + c if j - i >= 2 else ' ' * (j - i))
-            i = j
+            body = text[start:j]
+            if '\n' not in body:
+                comments.setdefault(line, []).append(body)
+                out.append(' ' * len(body))
+            else:
+                parts = body.split('\n')
+                for offset, part in enumerate(parts):
+                    comments.setdefault(line + offset, []).append(part)
+                out.append('\n'.join(' ' * len(part) for part in parts))
+                line += len(parts) - 1
+            pos = j
         else:
-            out.append(c)
-            i += 1
+            # A digit separator (1'000) is not a character literal; the lint refuses it anyway.
+            if token == "'" and start and text[start - 1].isalnum() and start + 1 < n \
+                    and text[start + 1].isalnum() and not text.startswith("'", start + 2):
+                out.append(' ')
+                pos = start + 1
+                continue
+            scan = _STR_SCAN[token]
+            j = start + 1
+            while j < n:
+                hit = scan.search(text, j)
+                if hit is None:
+                    j = n
+                    break
+                if hit.group(0) == '\\':
+                    j = hit.end() + 1
+                else:
+                    j = hit.start()
+                    break
+            j = min(j + 1, n)
+            out.append(token + ' ' * (j - start - 2) + token if j - start >= 2 else ' ' * (j - start))
+            pos = j
     return ''.join(out), comments
 
 
@@ -210,13 +243,13 @@ def blank_directives(code):
 def closing_paren(code, opened):
     """Index just past the `)` that closes the `(` at `opened`, or -1."""
     depth = 0
-    for i in range(opened, len(code)):
-        if code[i] == '(':
+    for m in _PAREN_TOKEN.finditer(code, opened):
+        if m.group(0) == '(':
             depth += 1
-        elif code[i] == ')':
+        else:
             depth -= 1
             if not depth:
-                return i + 1
+                return m.end()
     return -1
 
 
@@ -384,55 +417,68 @@ def offset_cast_rows(unit):
 def fake_code_rows(unit):
     """R17 rows that need only the statement text."""
     code = unit.code
-    for m in VOLATILE.finditer(code):
-        line = unit.line(m.start())
-        if unit.function_at(m.start()) is not None:
-            # A cast to a volatile pointer (the interlocked intrinsics take one) declares nothing.
-            start, _ = statement_bounds(code, m.start())
-            before = code[start:m.start()]
-            if before.count('(') > before.count(')') or before.count('<') > before.count('>'):
-                continue
-            unit.add(m.start(), 'R17', 'volatile-local', '`volatile` on a local; find the real type or the missing call')
-        elif not (unit.has_comment(line, VOLATILE_NOTE) or unit.has_comment(line - 1, VOLATILE_NOTE)):
-            unit.add(m.start(), 'R17', 'volatile', '`volatile` without a `// volatile: <evidence>` comment')
-    for m in CONTROL.finditer(code):
-        if m.group(1) != 'if':
-            continue
-        end = closing_paren(code, m.end() - 1)
-        if end < 0:
-            continue
-        rest = code[end:end + 200]
-        if re.match(r'\s*\{\s*\}', rest) or re.match(r'\s*;', rest):
-            unit.add(m.start(), 'R17', 'empty-if', 'empty `if` body')
-    for m in EMPTY_ELSE.finditer(code):
-        unit.add(m.start(), 'R17', 'empty-else', 'empty `else` body')
-    for m in WHILE_ZERO.finditer(code):
-        if unit.function_at(m.start()) is not None:
-            unit.add(m.start(), 'R17', 'do-while-zero', '`do { } while (0)` outside a macro; restore the macro')
-    for m in SELF_ASSIGN.finditer(code):
-        if unit.function_at(m.start(1)) is not None:
-            unit.add(m.start(1), 'R17', 'self-assignment', 'a variable assigned to itself')
-    for rx, code_name, what in ((PLUS_ZERO, 'plus-zero', '`+ 0`'), (TIMES_ONE, 'times-one', '`* 1`')):
-        for m in rx.finditer(code):
+    if 'volatile' in code:
+        for m in VOLATILE.finditer(code):
+            line = unit.line(m.start())
             if unit.function_at(m.start()) is not None:
-                unit.add(m.end() - 1, 'R17', code_name, f'{what} changes nothing but the generated code')
+                # A cast to a volatile pointer (the interlocked intrinsics take one) declares nothing.
+                start, _ = statement_bounds(code, m.start())
+                before = code[start:m.start()]
+                if before.count('(') > before.count(')') or before.count('<') > before.count('>'):
+                    continue
+                unit.add(m.start(), 'R17', 'volatile-local', '`volatile` on a local; find the real type or the missing call')
+            elif not (unit.has_comment(line, VOLATILE_NOTE) or unit.has_comment(line - 1, VOLATILE_NOTE)):
+                unit.add(m.start(), 'R17', 'volatile', '`volatile` without a `// volatile: <evidence>` comment')
+    if 'if' in code:
+        for m in CONTROL.finditer(code):
+            if m.group(1) != 'if':
+                continue
+            end = closing_paren(code, m.end() - 1)
+            if end < 0:
+                continue
+            rest = code[end:end + 200]
+            if re.match(r'\s*\{\s*\}', rest) or re.match(r'\s*;', rest):
+                unit.add(m.start(), 'R17', 'empty-if', 'empty `if` body')
+    if 'else' in code:
+        for m in EMPTY_ELSE.finditer(code):
+            unit.add(m.start(), 'R17', 'empty-else', 'empty `else` body')
+    if unit.functions:
+        if 'while' in code:
+            for m in WHILE_ZERO.finditer(code):
+                if unit.function_at(m.start()) is not None:
+                    unit.add(m.start(), 'R17', 'do-while-zero', '`do { } while (0)` outside a macro; restore the macro')
+        if '=' in code:
+            for m in SELF_ASSIGN.finditer(code):
+                if unit.function_at(m.start(1)) is not None:
+                    unit.add(m.start(1), 'R17', 'self-assignment', 'a variable assigned to itself')
+        if '+' in code and '0' in code:
+            for m in PLUS_ZERO.finditer(code):
+                if unit.function_at(m.start()) is not None:
+                    unit.add(m.end() - 1, 'R17', 'plus-zero', '`+ 0` changes nothing but the generated code')
+        if '*' in code and '1' in code:
+            for m in TIMES_ONE.finditer(code):
+                if unit.function_at(m.start()) is not None:
+                    unit.add(m.end() - 1, 'R17', 'times-one', '`* 1` changes nothing but the generated code')
     for function in unit.functions:
+        if function.end - 1 <= function.start + 1:
+            continue
         depth = 0
         previous = '{'
-        for i in range(function.start + 1, function.end - 1):
-            c = code[i]
-            if c in '([':
+        for m in _BARE_SEMI_TOKEN.finditer(code, function.start + 1, function.end - 1):
+            tok = m.group(0)
+            if tok in '([':
                 depth += 1
-            elif c in ')]':
+            elif tok in ')]':
                 depth -= 1
-            elif c == ';' and not depth and previous in ';{':
-                unit.add(i, 'R17', 'bare-semicolon', 'a `;` statement on its own')
-            if not c.isspace():
-                previous = c
-    for m in ASSEMBLY.finditer(code):
-        unit.add(m.start(), 'R18', 'assembly', 'assembly is not source')
-    for m in PAD_VIRTUAL.finditer(code):
-        unit.add(m.start(), 'R13', 'pad-virtual', 'a virtual named as padding; declare the real slot')
+            elif tok == ';' and not depth and previous in ';{':
+                unit.add(m.start(), 'R17', 'bare-semicolon', 'a `;` statement on its own')
+            previous = tok
+    if ('as' 'm') in code or ('__em' 'it') in code:
+        for m in ASSEMBLY.finditer(code):
+            unit.add(m.start(), 'R18', 'assembly', 'assembly is not source')
+    if 'virtual' in code.lower():
+        for m in PAD_VIRTUAL.finditer(code):
+            unit.add(m.start(), 'R13', 'pad-virtual', 'a virtual named as padding; declare the real slot')
 
 
 PRAGMA_STEERING = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+(optimize|intrinsic|function)\b', re.M)
@@ -505,26 +551,39 @@ COMMENT_REFUSED = (
     (re.compile(r'/Users/|[A-Za-z]:\\{1,2}Users\\|(?<![\w])\.local/'), 'internal path', 'delete the path'),
     (re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b'), 'e-mail address', 'delete the address'),
 )
+_COMMENT_REFUSED_ANY = re.compile(
+    '|'.join(
+        f'(?i:{rx.pattern[4:]})' if rx.pattern.startswith('(?i)') else f'(?:{rx.pattern})'
+        for rx, _what, _fix in COMMENT_REFUSED
+    )
+)
+_DECOMPILER_TYPE_HINTS = ('undefined', 'CONCAT', 'SUB', 'ZEXT', 'SEXT', 'CARRY', 'SBORROW')
+_DECOMPILER_NAME_HINTS = ('param_', 'Var', 'local_', 'in_', 'extraout_', 'unaff_')
 
 
 def refusal_rows(unit, comments=None):
     """R38-R40 and R42: codegen steering, decompiler leftovers, non-clean comments (`comments`, or all),
     and renamed-decompiler sequential placeholder locals."""
     code = unit.code
-    for m in PRAGMA_STEERING.finditer(unit.with_directives):
-        unit.add(m.start(), 'R38', 'pragma', f'`#pragma {m.group(1)}` steers code generation; remove it')
-    for m in BARRIER.finditer(code):
-        unit.add(m.start(), 'R38', 'barrier', '`_ReadWriteBarrier` steers code generation; remove it')
-    for m in NOINLINE.finditer(code):
-        line = unit.line(m.start())
-        if not (unit.has_comment(line, NOINLINE_NOTE) or unit.has_comment(line - 1, NOINLINE_NOTE)):
-            unit.add(m.start(), 'R38', 'noinline', '`noinline` without a `// noinline: <evidence>` comment; '
-                                                   'add the evidence or remove it')
-    for m in DECOMPILER_TYPE.finditer(code):
-        unit.add(m.start(), 'R39', 'decompiler-type', f'`{m.group()}` is a decompiler type or helper; '
-                                                      'write the real type or expression')
-    for m in DECOMPILER_NAME.finditer(code):
-        unit.add(m.start(), 'R39', 'decompiler-name', f'`{m.group()}` is a decompiler-style name; name what it holds')
+    if 'pragma' in unit.with_directives:
+        for m in PRAGMA_STEERING.finditer(unit.with_directives):
+            unit.add(m.start(), 'R38', 'pragma', f'`#pragma {m.group(1)}` steers code generation; remove it')
+    if '_ReadWriteBarrier' in code:
+        for m in BARRIER.finditer(code):
+            unit.add(m.start(), 'R38', 'barrier', '`_ReadWriteBarrier` steers code generation; remove it')
+    if 'noinline' in code:
+        for m in NOINLINE.finditer(code):
+            line = unit.line(m.start())
+            if not (unit.has_comment(line, NOINLINE_NOTE) or unit.has_comment(line - 1, NOINLINE_NOTE)):
+                unit.add(m.start(), 'R38', 'noinline', '`noinline` without a `// noinline: <evidence>` comment; '
+                                                       'add the evidence or remove it')
+    if any(hint in code for hint in _DECOMPILER_TYPE_HINTS):
+        for m in DECOMPILER_TYPE.finditer(code):
+            unit.add(m.start(), 'R39', 'decompiler-type', f'`{m.group()}` is a decompiler type or helper; '
+                                                          'write the real type or expression')
+    if any(hint in code for hint in _DECOMPILER_NAME_HINTS):
+        for m in DECOMPILER_NAME.finditer(code):
+            unit.add(m.start(), 'R39', 'decompiler-name', f'`{m.group()}` is a decompiler-style name; name what it holds')
     for fn in unit.functions:
         sig = code[fn.head_start:fn.start]
         param_names = {m.group() for m in PLACEHOLDER_LOCAL.finditer(sig)}
@@ -560,7 +619,11 @@ def refusal_rows(unit, comments=None):
                 fn))
     for line, parts in (unit.comments if comments is None else comments).items():
         for part in parts:
-            text = COMMENT_EXEMPT.sub(' ', part)
+            text = COMMENT_EXEMPT.sub(' ', part) if (
+                '(' in part or 'SPDX-' in part or 'Sibling source:' in part or 'CI hash:' in part
+            ) else part
+            if not _COMMENT_REFUSED_ANY.search(text):
+                continue
             for rx, what, fix in COMMENT_REFUSED:
                 hit = rx.search(text)
                 if hit:

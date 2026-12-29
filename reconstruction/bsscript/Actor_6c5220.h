@@ -23,48 +23,35 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_a_f2.cpp:419 resembles TESObjectREFR::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00740000_o2.cpp:94989 resembles TESObjectREFR::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_f4.cpp:582 resembles Actor::IsAMount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_d_f4.cpp:984 resembles ActorState::GetSitSleepState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: the bit tests IsDeleted, IsSkyMarker and IsSkyCell, and AITimeStamp follow the cited files (CC0-1.0); TESObjectREFR::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32, BSTSmartPointerIntrusiveRefCount::Acquire and Release include/RE/B/BSTSmartPointer.h:9 and :14, NiPoint3::operator+ and operator+= src/RE/N/NiPoint3.cpp:28 and :58 there (MIT).
-// TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::Activate, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::Activate, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame, TESForm::GetFormID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile, TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, GetExclusiveBranch, SetExclusiveBranch, a_branch, GetBoundMax, Get3D1, Get3D2, GetBiped1, GetBiped2, a_firstPerson, BSTSmartPointer, NiAVObject, BipedAnim, MoveHavok, a_forceRec, IsDead, a_notEssential, CreateRefHandle, SetPosition, a_pos, QRefCount, IsDisabled, ObjectRefHandle, ActorHandle, postUpdateDispelList, MagicTarget::flags, GetActorValue, actorState1, actorState2, GetLifeState, GetFlyState, ACTOR_LIFE_STATE, kRestrained, FLY_STATE, kNone, kTakeOff, kCruising, kHovering, kLanding, kPerching, kAction, FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, IncRef, DecRef, BSTSmartPointer::_ptr, BSTSmartPointer::get, BSTSmartPointer::reset, a_rhs, Acquire, Release, a_x, a_y, a_z, Unitize, addedSpells, a_source, a_type, GetCurrent3D, a_id, a_changeFlags, a_count, a_idle, a_effect, a_caster, a_priority, a_biped, a_rotation, a_object, a_spell, BGSKeywordForm::InitializeDataComponent, ClearDataComponent, CopyComponent, Actor::RemoveSpell, BGSMessage, SpellItem, BGSRefAlias, Faction, kTimeLeft, GetBaseObject, GetAction, GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mod, a_createEditorID, a_arg2, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_targetRef, a_activatorRef, a_targetCount, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of the methods above
-// TESForm::GetFormID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, boundData, NiNPShortPoint3, NiPoint3, OBJ_REFR, objectReference, angle, location, TESFullName, GetFullNameLength, GetFullName, fullName, BGSKeyword, BGSKeywordForm, keywords, numKeywords, TESDescription, fileOffset, descriptionText, TESTexture, textureName, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them
 // GetCoordinates, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::grassCreateLock, TESObjectCELL::grassTaskLock, kIsInteriorCell, IsInteriorCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // ExtraDataList, TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, MagicTarget, SpellDispelData, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them, slots counted in its class tables
-// TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, GetExclusiveBranch, SetExclusiveBranch, a_branch, GetBoundMax, Get3D2, GetBiped1, GetBiped2, a_firstPerson, BSTSmartPointer, NiAVObject, BipedAnim, MoveHavok, a_forceRec, IsDead, a_notEssential, CreateRefHandle, SetPosition, a_pos, QRefCount, IsDisabled, ObjectRefHandle, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// postUpdateDispelList, MagicTarget::flags, GetActorValue, actorState1, actorState2, GetLifeState, GetFlyState, ACTOR_LIFE_STATE, kRestrained, FLY_STATE, kNone, kTakeOff, kCruising, kHovering, kLanding, kPerching, kAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue, ActorValue::kNone, kHealth, kMagicka, kStamina, kVoicePoints, ACTOR_VALUE_MODIFIER, kPermanent, kTemporary, kDamage, ActorValueStorage, LocalMap, LocalMap::actorValues, LocalMap::entries, baseValues, modifiers, ActorValueList, ActorValueList::actorValues, ActorValueInfo, enumName, abbreviation, ActorValueInfo::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the modifier is a signed index in this function
 // InitiateGetUpPackage, UpdateAlpha, IsInFaction, IsInCombat, UpdateCombat, StopCombat, UseSkill, a_av, a_points, a_arg3, HandleHealthDamage, a_attacker, a_damage, InitValues, CheckClampDamageModifier, a_delta, SwitchRace, a_race, a_player, StopInteractingQuick, a_unk02, IsAMount, kIsAMount, a_akValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build passes UseSkill one more argument
 // boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer, thiefCrimeStamp, actionValue, timerOnAction, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, movementController, combatController, vendorFaction, calculateVendorFactionTimer, emotionType, emotionValue, intimidateBribeDayStamp, magicCasters, selectedSpells, selectedPower, race, equippedWeight, boolFlags, avStorage, exclusiveBranch, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, lastUpdate, lastSeenTime, biped, armorRating, armorBaseFactorSum, soundCallBackSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor members, eight bytes further than in the oldest build
 // AITimeStamp, timeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::ModActorValue, DamageCanBePositive, GetModifiers, AddModifiers, IsDeleted, IsSkyMarker, IsCasting, Repath, SetupGraphTweener: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Actor::ModActorValue, DamageCanBePositive, GetModifiers, AddModifiers, IsDeleted, IsSkyMarker, IsCasting, Repath, SetupGraphTweener, IsBeingRidden, QMountCanEnterCombat, IsInSittingSleepingState, UpdateCombatData, StartFlight, StopFlight, AddLargeRefOwnerCell, AttachAmmo, GetActorBase, IsSkyCell, AITimeStamp::GetElapsedTime, SetFlyState, SaveAnimation, AdjustArrowsInQuiver, GetMinUseDoor, AsActor, BSTSmartPointerGamebryoRefCount, BSTSingletonImplicit::QInstance, TESObjectREFR::IsFurniture, TESObjectREFR::SetFirstFreeMarkerUsed, Actor::CanUseMount, Actor::FindHorsetoRideOnLoad, Actor::PutActorInChairBedQuick, Actor::ClearCachedFactionFightReaction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::Function6a2460, a_other, a_kind: GUESS(low); declared as skyrim/ai/ActorProcess_6f6560.h declares it; skyrim_shared/actors/Character_6a2460.cpp compares that address as a member of Character
-// IsBeingRidden, QMountCanEnterCombat, IsInSittingSleepingState, UpdateCombatData, StartFlight, StopFlight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget, TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00, ExtraDataList::GetPrimitive, ExtraDataList::GetMultibound, Actor::EvaluatePackage, Actor::IsPathing, GetLock, REFR_LOCK, GetExtraDataUnsafe, GetPersistentCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetActorMover, GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged skyrim_shared/refs/TESObjectREFR_22b2c0.h gives the second a form type that its body ignores and that no caller in the merged units passes
-// Modifiers, Modifiers::GetAllZero, Modifiers::values: from unmapped/support/Modifiers_6e2a10.h, labelled there
+// Modifiers, Modifiers::GetAllZero, Modifiers::values, BSReadWriteLock, BSReadLockGuard: from unmapped/support/Modifiers_6e2a10.h and bscore/BSReadWriteLock.h, labelled there
 // Function2eeba0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
-// Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers: GUESS(low)
+// Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers, Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle, a_scale, a_clearOtherActors, a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower, ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40, FindByType, TESObjectREFR::SetScale: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
 // GetXYDistance, a_point, addedSpellsCapacity, numAddedSpells, a_unkArg, a_oldValue, a_modifierType, a_switch1, a_switch2, a_switch3, a_switch4, a_number, a_sneaking, a_includeTransitions, a_flyState, a_now, a_outDelete, a_flagB, a_flagC, a_placeToReach, a_rotationToReach, SlotNN, unkNN: GUESS(low); slots and members nothing here uses are named by their place
-// kInteraction, GetCommandingActor, FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kInteraction, GetCommandingActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// AddLargeRefOwnerCell, AttachAmmo, GetActorBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetTeleportData, GetGoldValue, GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetWorldCoordinates, GetAliasInstanceArray, Function15ad80, Function164eb0, Function2e4800, Function300ee0, Function553030, Function6a2350, Function672750, Function6ae5c0: GUESS(low); named as the merged units of these addresses name them, or by their addresses
-// Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle: GUESS(low)
-// a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower: GUESS(low)
 // BSTSmartPointerIntrusiveRefCount, RefManager, NiPoint3::operator+, NiPoint3::operator+=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two operators as in the merged gamebryo/nimain/NiPoint3_f23b90.h
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, IncRef, DecRef, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::get, BSTSmartPointer::reset, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointerIntrusiveRefCount, RefManager, Acquire, Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_x, a_y, a_z, Unitize, addedSpells, a_source, a_type, GetCurrent3D, a_id, a_changeFlags, a_count, a_idle, a_effect, a_caster, a_priority, a_biped, a_rotation, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsSkyCell, AITimeStamp::GetElapsedTime, SetFlyState, SaveAnimation, AdjustArrowsInQuiver, GetMinUseDoor, AsActor, BSTSmartPointerGamebryoRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetSelectedPower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there a method of Actor, the base
 // IsStillLoading: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); there a method of TESForm
 // ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_spell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSKeywordForm::InitializeDataComponent, ClearDataComponent, CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess, PlayerCharacter and the other event classes: from Actor_6ad970.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 resembles BSIntrusiveRefCounted::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -92,16 +79,10 @@
 // TESModel, GetModel, SetModel, a_model, GetAsModelTextureSwap, TESModelTextureSwap, BSResource::ID, TESModel::model, TESModel::textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSTSingletonImplicit, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: STANDIN EXE_RTTI
 // DetectionListener, IAnimationStreamWrite: EXE_RTTI
-// BSTSingletonImplicit::QInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Character::Function6a6dd0, Character::Function6ae740, a_speeds: GUESS(low); the number is an address
 // Movement::MaxSpeeds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
-// ExtraDataList::GetPrimitive, ExtraDataList::GetMultibound: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::SetMultiBound: SYMBOLS(tesv-2013-map); as in skyrim_shared/extradata/ExtraDataList_16a8a0.h
 // ExtraDataList::DropTextDisplayFrom: GUESS(low); the name of the merged skyrim_shared/extradata/ExtraDataList_163110.h
-// TESObjectREFR::IsFurniture, TESObjectREFR::SetFirstFreeMarkerUsed, Actor::CanUseMount, Actor::FindHorsetoRideOnLoad, Actor::PutActorInChairBedQuick: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::EvaluatePackage, Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::RemoveSpell, BGSMessage, SpellItem, BGSRefAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40: GUESS(low)
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
 // GetCell3D, HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); the second under BSExtraDataList
@@ -128,6 +109,7 @@ struct DoorTeleportData;
 struct Effect;
 struct FORM;
 struct FORM_GROUP;
+struct REFR_LOCK;
 struct LOADED_REF_DATA;
 class AIProcess;
 class Actor;
@@ -425,6 +407,7 @@ static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 enum class FormType : std::uint8_t
 {
+    Faction = 0x0B,
     Spell = 0x16,
     Door = 0x1D,
     Reference = 0x3D,
@@ -505,16 +488,17 @@ public:
     virtual bool QAvailableInGame() const;  // 3A
 
     const char* GetFullName() const;  // callee at 0x1e8460
+    std::int32_t GetGoldValue() const;  // callee at 0x1f3560
 
     FormID GetFormID() const { return formID; }
 
-    TESFileContainer sourceFiles;      // 08
-    std::uint32_t    formFlags;        // 10
-    FormID           formID;           // 14
+    TESFileContainer sourceFiles;  // 08
+    std::uint32_t    formFlags;  // 10
+    FormID           formID;  // 14
     std::uint16_t    inGameFormFlags;  // 18
-    FormType         formType;         // 1A
-    std::uint8_t     unk1B;            // 1B
-    std::uint32_t    unk1C;            // 1C
+    FormType         formType;  // 1A
+    std::uint8_t     unk1B;  // 1B
+    std::uint32_t    unk1C;  // 1C
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -543,7 +527,7 @@ public:
     };
 
     BOUND_DATA    boundData;  // 20
-    std::uint32_t unk2C;      // 2C
+    std::uint32_t unk2C;  // 2C
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
@@ -551,7 +535,7 @@ class TESFullName : public BaseFormComponent
 {
 public:
     virtual std::uint32_t GetFullNameLength() const;  // 04
-    virtual const char*   GetFullName() const;        // 05
+    virtual const char*   GetFullName() const;  // 05
 
     BSFixedString fullName;  // 08
 };
@@ -561,11 +545,11 @@ static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 class BGSKeywordForm : public BaseFormComponent
 {
 public:
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    BGSKeyword**  keywords;     // 08
+    BGSKeyword**  keywords;  // 08
     std::uint32_t numKeywords;  // 10
 };
 static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
@@ -574,12 +558,12 @@ static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
 class TESIdleForm : public TESForm
 {
 public:
-    void*         conditions;     // 20
-    std::uint64_t data;           // 28
-    void*         childIdles;     // 30
-    TESIdleForm*  parentIdle;     // 38
-    TESIdleForm*  prevIdle;       // 40
-    BSFixedString animFileName;   // 48
+    void*         conditions;  // 20
+    std::uint64_t data;  // 28
+    void*         childIdles;  // 30
+    TESIdleForm*  parentIdle;  // 38
+    TESIdleForm*  prevIdle;  // 40
+    BSFixedString animFileName;  // 48
     BSFixedString animEventName;  // 50
 };
 static_assert(offsetof(TESIdleForm, animEventName) == 0x50, "TESIdleForm::animEventName offset");
@@ -588,20 +572,20 @@ static_assert(offsetof(TESIdleForm, animEventName) == 0x50, "TESIdleForm::animEv
 class TESModel : public BaseFormComponent
 {
 public:
-    ~TESModel() override;                                        // 00
-    void InitializeDataComponent() override;                     // 01
-    void ClearDataComponent() override;                          // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;       // 03
-    virtual const char*          GetModel() const;               // 04
+    ~TESModel() override;  // 00
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+    virtual const char*          GetModel() const;  // 04
     virtual void                 SetModel(const char* a_model);  // 05
-    virtual TESModelTextureSwap* GetAsModelTextureSwap();        // 06
+    virtual TESModelTextureSwap* GetAsModelTextureSwap();  // 06
 
-    BSFixedString   model;        // 08
-    BSResource::ID* textures;     // 10
-    std::uint32_t*  addons;       // 18
+    BSFixedString   model;  // 08
+    BSResource::ID* textures;  // 10
+    std::uint32_t*  addons;  // 18
     std::uint16_t   numTextures;  // 20
-    std::uint16_t   numAddons;    // 22
-    std::uint32_t   unk24;        // 24
+    std::uint16_t   numAddons;  // 22
+    std::uint32_t   unk24;  // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
@@ -612,6 +596,8 @@ public:
     static constexpr std::uint32_t kSkyBit = 13;
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
 
+    using TESFullName::GetFullName;  // the cell's own name
+
     // True for the cell that holds what flies above a world.
     bool IsSkyCell() const { return ((formFlags >> kSkyBit) & 1) != 0; }
 
@@ -619,12 +605,12 @@ public:
 
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);  // callee at 0x2bc660
     NiNode* GetCell3D() const;  // callee at 0x2be360
-    void GetWorldCoordinates(float& a_x, float& a_y) const;     // callee at 0x2bc6d0
+    void GetWorldCoordinates(float& a_x, float& a_y) const;  // callee at 0x2bc6d0
 
     std::uint64_t grassCreateLock;  // 30
-    std::uint64_t grassTaskLock;    // 38
-    std::uint16_t cellFlags;        // 40
-    std::uint16_t cellGameFlags;    // 42
+    std::uint64_t grassTaskLock;  // 38
+    std::uint16_t cellFlags;  // 40
+    std::uint16_t cellGameFlags;  // 42
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 
@@ -643,6 +629,7 @@ struct AITimeStamp
 // What a piece of extra data is about.
 enum class ExtraDataType : std::uint32_t
 {
+    kTimeLeft = 0x27,
     kAliasInstanceArray = 0x88,
     kLargeRefOwnerCells = 0xA5,
     kInteraction = 0xA9
@@ -656,7 +643,7 @@ public:
 
     virtual ~BaseExtraList();  // 00
 
-    BSExtraData*      data;      // 08
+    BSExtraData*      data;  // 08
     PresenceBitfield* presence;  // 10
 };
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
@@ -665,10 +652,10 @@ static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
 class ExtraDataList
 {
 public:
-    BGSPrimitive*     GetPrimitive() const;                  // callee at 0x16d850
-    BSMultiBound*     GetMultibound() const;                 // callee at 0x16a870
+    BGSPrimitive*     GetPrimitive() const;  // callee at 0x16d850
+    BSMultiBound*     GetMultibound() const;  // callee at 0x16a870
     void              SetMultiBound(BSMultiBound* a_bound);  // callee at 0x16a8a0
-    BSOcclusionShape* GetOcclusionShape() const;             // callee at 0x16aa20
+    BSOcclusionShape* GetOcclusionShape() const;  // callee at 0x16aa20
     void              DropTextDisplayFrom(BGSMessage* message, TESQuest* quest);  // callee at 0x163110
 
     ~ExtraDataList();  // callee at 0x157470
@@ -678,16 +665,25 @@ public:
     bool Function15ad80(ExtraDataList* a_other, bool a_flag);  // callee at 0x15ad80, guess: whether the lists differ in something this one has
     void SetCount(std::uint16_t a_count);  // callee at 0x160760
     std::int16_t GetCount() const;  // callee at 0x1648f0
+    TESObjectCELL* GetPersistentCell() const;  // callee at 0x164e50
     const char* Function164eb0() const;  // callee at 0x164eb0
     BSExtraData* GetAliasInstanceArray() const;  // callee at 0x1728d0
     BSExtraData* Add(BSExtraData* a_extra);  // callee at 0x17e0e0
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
     bool HasExtraData_Unsafe(ExtraDataType a_type) const;  // callee at 0x1573e0
+    BSExtraData* GetExtraDataUnsafe(ExtraDataType a_type) const;  // callee at 0x1571c0
+
+    // The look-up under the list's lock.
+    BSExtraData* FindByType(ExtraDataType a_type) const
+    {
+        BSReadLockGuard guard(_lock);
+        return GetExtraDataUnsafe(a_type);
+    }
 
     bool IsEmpty() const { return !_extraData.data; }
 
     BaseExtraList           _extraData;  // 00
-    mutable BSReadWriteLock _lock;       // 18
+    mutable BSReadWriteLock _lock;  // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
@@ -704,17 +700,17 @@ public:
 struct OBJ_REFR
 {
     TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
+    NiPoint3        angle;  // 08
+    NiPoint3        location;  // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // A placed object.
 class TESObjectREFR :
-    public TESForm,                              // 00
-    public BSHandleRefObject,                    // 20
+    public TESForm,  // 00
+    public BSHandleRefObject,  // 20
     public BSTEventSink<BSAnimationGraphEvent>,  // 30
-    public IAnimationGraphManagerHolder          // 38
+    public IAnimationGraphManagerHolder  // 38
 {
 public:
     void SetDelete(bool a_set) override;  // 23, callee at 0x2e3de0
@@ -730,7 +726,8 @@ public:
     virtual void Slot5E(); virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62();
     virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67();
     virtual void Slot68(); virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C();
-    virtual void Slot6D(); virtual void Slot6E(); virtual void Slot6F();
+    virtual void Slot6D(); virtual void Slot6E();
+    virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 6F
     virtual NiAVObject* Get3D2() const;  // 70
     virtual void Slot71(); virtual void Slot72(); virtual void Slot73();
     virtual NiPoint3 GetBoundMax() const;  // 74
@@ -764,46 +761,53 @@ public:
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
     bool Function2e4800() const;  // callee at 0x2e4800
     float GetScale() const;  // callee at 0x2e6f30
+    std::uint32_t GetAction() const;  // callee at 0x2e7a10
     float Function2eeba0();  // callee at 0x2eeba0
     void SetPosition(const NiPoint3& a_pos);  // callee at 0x2f0ef0
+    const char* GetReferenceName() const;  // callee at 0x2f0b30
     TESWorldSpace* GetWorldSpace() const;  // callee at 0x2f3e00
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
+    void SetScale(float a_scale);  // callee at 0x2e6f80
     TESForm* GetOwner() const;  // callee at 0x300440
     bool IsAnOwner(const Actor* a_actor, bool a_checkFactions, bool a_checkBase) const;  // callee at 0x300cf0
     float Function300ee0() const;  // callee at 0x300ee0
     DoorTeleportData* GetTeleportData();  // callee at 0x301090
+    REFR_LOCK* GetLock();  // callee at 0x301360
+
+    // The object this reference places.
+    TESBoundObject* GetBaseObject() const { return data.objectReference; }
 
     // This reference as an actor, nothing when it is something else.
     Actor* AsActor();
 
     // The next four have their bodies beside the classes they need.
     void            MakeRotation(NiMatrix3& a_out);  // an actor only turns around the upright axis; in refs/TESObjectREFR_2f0380.h
-    NiAVObject*     GetCurrent3D() const;         // the 3D the running thread works on, else the loaded one; in refs/TESObjectREFR_2efe20.h
-    ObjectRefHandle GetLinkedDoorHandle();        // the door this one leads to, or no reference; in pathfinding/PathingDoor_4e1950.h
-    bool            GetMinUseDoor() const;        // a door that is meant to be used as little as possible; in pathfinding/PathingLockData_4e26d0.h
+    NiAVObject*     GetCurrent3D() const;  // the 3D the running thread works on, else the loaded one; in refs/TESObjectREFR_2efe20.h
+    ObjectRefHandle GetLinkedDoorHandle();  // the door this one leads to, or no reference; in pathfinding/PathingDoor_4e1950.h
+    bool            GetMinUseDoor() const;  // a door that is meant to be used as little as possible; in pathfinding/PathingLockData_4e26d0.h
 
     // How many counted pointers hold the reference.
     std::uint32_t QRefCount() const { return refCount & kRefCountMask; }
 
     bool IsStillLoading() const { return ((formFlags >> kStillLoadingBit) & 1) != 0; }  // still being loaded
-    bool IsDisabled() const { return ((formFlags >> kDisabledBit) & 1) != 0; }          // switched off
-    bool IsDeleted() const { return ((formFlags >> kDeletedBit) & 1) != 0; }            // marked as deleted
-    bool IsSkyMarker() const { return ((formFlags >> kSkyBit) & 1) != 0; }              // a marker that stands in the sky
+    bool IsDisabled() const { return ((formFlags >> kDisabledBit) & 1) != 0; }  // switched off
+    bool IsDeleted() const { return ((formFlags >> kDeletedBit) & 1) != 0; }  // marked as deleted
+    bool IsSkyMarker() const { return ((formFlags >> kSkyBit) & 1) != 0; }  // a marker that stands in the sky
 
     static constexpr std::uint32_t kDeletedBit = 5;
     static constexpr std::uint32_t kDisabledBit = 11;
     static constexpr std::uint32_t kSkyBit = 13;
     static constexpr std::uint32_t kStillLoadingBit = 21;
 
-    OBJ_REFR         data;          // 40
-    TESObjectCELL*   parentCell;    // 60
-    LOADED_REF_DATA* loadedData;    // 68
-    ExtraDataList    extraList;     // 70
-    std::uint64_t    unk90;         // 90
-    std::uint16_t    refScale;      // 98
-    std::int8_t      modelState;    // 9A
+    OBJ_REFR         data;  // 40
+    TESObjectCELL*   parentCell;  // 60
+    LOADED_REF_DATA* loadedData;  // 68
+    ExtraDataList    extraList;  // 70
+    std::uint64_t    unk90;  // 90
+    std::uint16_t    refScale;  // 98
+    std::int8_t      modelState;  // 9A
     bool             preDestroyed;  // 9B
-    std::uint32_t    unk9C;         // 9C
+    std::uint32_t    unk9C;  // 9C
 };
 static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR::refScale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
@@ -820,7 +824,7 @@ public:
     Actor* GetOwnerActor();  // callee at 0x5d26e0
 
     SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
+    std::uint8_t     flags;  // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
@@ -844,7 +848,7 @@ enum class ACTOR_VALUE_MODIFIER : std::int32_t
 class ActorValueOwner
 {
 public:
-    virtual ~ActorValueOwner();                         // 00
+    virtual ~ActorValueOwner();  // 00
     virtual float GetActorValue(ActorValue a_akValue);  // 01
 };
 
@@ -880,6 +884,7 @@ class ActorState : public IMovementState
 public:
     ACTOR_LIFE_STATE GetLifeState() const { return static_cast<ACTOR_LIFE_STATE>((actorState1 >> 21) & 0xF); }
     FLY_STATE        GetFlyState() const { return static_cast<FLY_STATE>((actorState1 >> 18) & 7); }
+    std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // guess: 0 stands for neither sitting nor sleeping
 
     void Function6e1ab0(bool a_switch1);  // callee at 0x6e1ab0
 
@@ -902,7 +907,7 @@ struct ActorValueStorage
     struct LocalMap
     {
         const char* actorValues;  // 00
-        T*          entries;      // 08
+        T*          entries;  // 08
     };
 
     Modifiers* GetModifiers(ActorValue a_akValue) const;  // callee at 0x6e3500
@@ -910,22 +915,23 @@ struct ActorValueStorage
     void RemoveModifiers(ActorValue a_akValue);  // callee at 0x6e3860
 
     LocalMap<float>     baseValues;  // 00
-    LocalMap<Modifiers> modifiers;   // 10
+    LocalMap<Modifiers> modifiers;  // 10
 };
 static_assert(sizeof(ActorValueStorage) == 0x20, "ActorValueStorage size");
 
 // A placed actor.
 class Actor :
-    public TESObjectREFR,                              // 00
-    public MagicTarget,                                // A0
-    public ActorValueOwner,                            // B8
-    public ActorState,                                 // C0
-    public BSTEventSink<BSTransformDeltaEvent>,        // D0
+    public TESObjectREFR,  // 00
+    public MagicTarget,  // A0
+    public ActorValueOwner,  // B8
+    public ActorState,  // C0
+    public BSTEventSink<BSTransformDeltaEvent>,  // D0
     public BSTEventSink<bhkCharacterMoveFinishEvent>,  // D8
-    public IPostAnimationChannelUpdateFunctor          // E0
+    public IPostAnimationChannelUpdateFunctor  // E0
 {
 public:
     ActorHandle GetHandle();  // callee at 0x687400
+    void ClearCachedFactionFightReaction(bool a_clearOtherActors);  // callee at 0x69cf00
 
     virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SetAvoidanceDisabled(bool a_set); virtual void SlotA6();
     virtual void SlotA7(); virtual void SlotA8(); virtual void SlotA9(); virtual void SlotAA(); virtual void SlotAB();
@@ -966,15 +972,15 @@ public:
     virtual void Slot123(); virtual void CreateActorMover(); virtual void Slot125(); virtual void Slot126();
     virtual float CheckClampDamageModifier(ActorValue a_av, float a_delta);  // 127
 
-    void EvaluatePackage(bool a_immediate, bool a_resetAI);          // callee at 0x67f7b0
+    void EvaluatePackage(bool a_immediate, bool a_resetAI);  // callee at 0x67f7b0
     void Function69d450(TESFaction* a_faction, std::int8_t a_rank);  // callee at 0x69d450
     ActorHandle GetCommandingActor() const;  // callee at 0x69c120
     void Function6d8890(Actor* a_commander, ActiveEffect* a_effect);  // callee at 0x6d8890
-    bool RemoveSpell(SpellItem* a_spell);                            // callee at 0x6d3f70
-    bool CanUseMount();            // callee at 0x6acc10
+    bool RemoveSpell(SpellItem* a_spell);  // callee at 0x6d3f70
+    bool CanUseMount();  // callee at 0x6acc10
     void FindHorsetoRideOnLoad();  // callee at 0x6abc90
-    bool Function673b40();         // callee at 0x673b40; CanFly is another function
-    bool IsPathing();              // callee at 0x6a6980
+    bool Function673b40();  // callee at 0x673b40; CanFly is another function
+    bool IsPathing();  // callee at 0x6a6980
     void PutActorInChairBedQuick(TESObjectREFR* a_ref, std::int32_t a_marker);  // callee at 0x678b10
     void SwitchRace(TESRace* a_race, bool a_player);  // compared: 0x6ad970
     void Repath();  // compared: 0x6b6a90
@@ -1014,7 +1020,7 @@ public:
 
     static constexpr std::uint32_t kIsAMount = 1 << 1;
 
-    bool IsAMount() const { return (boolFlags & kIsAMount) != 0; }                        // can be ridden
+    bool IsAMount() const { return (boolFlags & kIsAMount) != 0; }  // can be ridden
 
     // Whether the actor itself holds the modifiers of this actor value.
     static bool HasLocalModifiers(ActorValue a_akValue)
@@ -1067,69 +1073,69 @@ public:
         }
     }
 
-    std::uint32_t          boolBits;                     // 0E8
-    float                  updateTargetTimer;            // 0EC
-    std::uint32_t          criticalStage;                // 0F0
-    std::uint32_t          unk0F4;                       // 0F4
-    AIProcess*             currentProcess;               // 0F8
-    ObjectRefHandle        dialogueItemTarget;           // 100
-    ActorHandle            currentCombatTarget;          // 104
-    ActorHandle            myKiller;                     // 108
-    float                  checkMyDeadBodyTimer;         // 10C
-    float                  voiceTimer;                   // 110
-    float                  underWaterTimer;              // 114
-    std::int32_t           thiefCrimeStamp;              // 118
-    std::int32_t           actionValue;                  // 11C
-    float                  timerOnAction;                // 120
-    std::uint32_t          unk124;                       // 124
-    NiPoint3               editorLocCoord;               // 128
-    float                  editorLocRot;                 // 134
-    TESForm*               editorLocForm;                // 138
-    BGSLocation*           editorLocation;               // 140
-    ActorMover*            actorMover;                   // 148
-    MovementControllerNPC* movementController;           // 150
-    TESPackage*            unk158;                       // 158
-    CombatController*      combatController;             // 160
-    TESFaction*            vendorFaction;                // 168
+    std::uint32_t          boolBits;  // 0E8
+    float                  updateTargetTimer;  // 0EC
+    std::uint32_t          criticalStage;  // 0F0
+    std::uint32_t          unk0F4;  // 0F4
+    AIProcess*             currentProcess;  // 0F8
+    ObjectRefHandle        dialogueItemTarget;  // 100
+    ActorHandle            currentCombatTarget;  // 104
+    ActorHandle            myKiller;  // 108
+    float                  checkMyDeadBodyTimer;  // 10C
+    float                  voiceTimer;  // 110
+    float                  underWaterTimer;  // 114
+    std::int32_t           thiefCrimeStamp;  // 118
+    std::int32_t           actionValue;  // 11C
+    float                  timerOnAction;  // 120
+    std::uint32_t          unk124;  // 124
+    NiPoint3               editorLocCoord;  // 128
+    float                  editorLocRot;  // 134
+    TESForm*               editorLocForm;  // 138
+    BGSLocation*           editorLocation;  // 140
+    ActorMover*            actorMover;  // 148
+    MovementControllerNPC* movementController;  // 150
+    TESPackage*            unk158;  // 158
+    CombatController*      combatController;  // 160
+    TESFaction*            vendorFaction;  // 168
     AITimeStamp            calculateVendorFactionTimer;  // 170
-    std::uint32_t          emotionType;                  // 174
-    std::uint32_t          emotionValue;                 // 178
-    std::uint32_t          unk17C;                       // 17C
-    std::uint32_t          unk180;                       // 180
-    std::uint32_t          intimidateBribeDayStamp;      // 184
-    std::uint64_t          unk188;                       // 188
-    std::int32_t           addedSpellsCapacity;          // 190
-    std::uint32_t          unk194;                       // 194
-    SpellItem**            addedSpells;                  // 198
-    std::uint32_t          numAddedSpells;               // 1A0
-    std::uint32_t          unk1A4;                       // 1A4
-    ActorMagicCaster*      magicCasters[4];              // 1A8
-    MagicItem*             selectedSpells[4];            // 1C8
-    TESForm*               selectedPower;                // 1E8
-    std::uint32_t          unk1F0;                       // 1F0
-    std::uint32_t          unk1F4;                       // 1F4
-    TESRace*               race;                         // 1F8
-    float                  equippedWeight;               // 200
-    std::uint32_t          boolFlags;                    // 204
-    ActorValueStorage      avStorage;                    // 208
-    BGSDialogueBranch*     exclusiveBranch;              // 228
-    Modifiers              healthModifiers;              // 230
-    Modifiers              magickaModifiers;             // 23C
-    Modifiers              staminaModifiers;             // 248
-    Modifiers              voicePointsModifiers;         // 254
-    float                  lastUpdate;                   // 260
-    std::uint32_t          lastSeenTime;                 // 264
-    BipedAnim*             biped;                        // 268
-    float                  armorRating;                  // 270
-    float                  armorBaseFactorSum;           // 274
-    std::int8_t            soundCallBackSet;             // 278
-    std::uint8_t           unk279;                       // 279
-    std::uint8_t           unk27A;                       // 27A
-    std::uint8_t           unk27B;                       // 27B
-    std::uint32_t          unk27C;                       // 27C
-    std::uint64_t          unk280;                       // 280
-    std::uint64_t          unk288;                       // 288
-    std::uint64_t          unk290[5];                    // 290
+    std::uint32_t          emotionType;  // 174
+    std::uint32_t          emotionValue;  // 178
+    std::uint32_t          unk17C;  // 17C
+    std::uint32_t          unk180;  // 180
+    std::uint32_t          intimidateBribeDayStamp;  // 184
+    std::uint64_t          unk188;  // 188
+    std::int32_t           addedSpellsCapacity;  // 190
+    std::uint32_t          unk194;  // 194
+    SpellItem**            addedSpells;  // 198
+    std::uint32_t          numAddedSpells;  // 1A0
+    std::uint32_t          unk1A4;  // 1A4
+    ActorMagicCaster*      magicCasters[4];  // 1A8
+    MagicItem*             selectedSpells[4];  // 1C8
+    TESForm*               selectedPower;  // 1E8
+    std::uint32_t          unk1F0;  // 1F0
+    std::uint32_t          unk1F4;  // 1F4
+    TESRace*               race;  // 1F8
+    float                  equippedWeight;  // 200
+    std::uint32_t          boolFlags;  // 204
+    ActorValueStorage      avStorage;  // 208
+    BGSDialogueBranch*     exclusiveBranch;  // 228
+    Modifiers              healthModifiers;  // 230
+    Modifiers              magickaModifiers;  // 23C
+    Modifiers              staminaModifiers;  // 248
+    Modifiers              voicePointsModifiers;  // 254
+    float                  lastUpdate;  // 260
+    std::uint32_t          lastSeenTime;  // 264
+    BipedAnim*             biped;  // 268
+    float                  armorRating;  // 270
+    float                  armorBaseFactorSum;  // 274
+    std::int8_t            soundCallBackSet;  // 278
+    std::uint8_t           unk279;  // 279
+    std::uint8_t           unk27A;  // 27A
+    std::uint8_t           unk27B;  // 27B
+    std::uint32_t          unk27C;  // 27C
+    std::uint64_t          unk280;  // 280
+    std::uint64_t          unk288;  // 288
+    std::uint64_t          unk290[5];  // 290
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, combatController) == 0x160, "Actor::combatController offset");
@@ -1150,7 +1156,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor() { return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr; }
 
-extern Actor*            g_actor31df300;         // data at 0x31df300, the player's actor
+extern Actor*            g_actor31df300;  // data at 0x31df300, the player's actor
 extern const ActorHandle g_playerHandle3230774;  // data at 0x3230774
 
 // The smallest amount that counts as different from zero.
@@ -1161,8 +1167,8 @@ class ActorValueInfo;
 class ActorValueList
 {
 public:
-    std::uint32_t   unk00;              // 00
-    std::uint32_t   unk04;              // 04
+    std::uint32_t   unk00;  // 00
+    std::uint32_t   unk04;  // 04
     ActorValueInfo* actorValues[0xA4];  // 08
 };
 
@@ -1171,7 +1177,7 @@ extern ActorValueList* g_actorValueList219dec8;  // data at 0x219dec8
 class TESDescription : public BaseFormComponent
 {
 public:
-    std::uint32_t fileOffset;       // 08
+    std::uint32_t fileOffset;  // 08
     std::uint32_t descriptionText;  // 0C
 };
 static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
@@ -1179,9 +1185,9 @@ static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
 class TESTexture : public BaseFormComponent
 {
 public:
-    ~TESTexture() override;                                 // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
+    ~TESTexture() override;  // 00
+    void InitializeDataComponent() override;  // 01
+    void ClearDataComponent() override;  // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
     BSFixedString textureName;  // 08
@@ -1194,10 +1200,10 @@ class TESIcon : public TESTexture
 
 // Partial view, up to the flags.
 class ActorValueInfo :
-    public TESForm,         // 00
-    public TESFullName,     // 20
+    public TESForm,  // 00
+    public TESFullName,  // 20
     public TESDescription,  // 30
-    public TESIcon          // 40
+    public TESIcon  // 40
 {
 public:
     static constexpr std::uint32_t kDamageCanBePositiveBit = 9;
@@ -1205,8 +1211,8 @@ public:
     // Whether the damage modifier of this value is kept at or above zero instead of at or below it.
     bool DamageCanBePositive() const { return ((flags >> kDamageCanBePositiveBit) & 1) != 0; }
 
-    const char*   enumName;      // 50
+    const char*   enumName;  // 50
     const char*   abbreviation;  // 58
-    std::uint32_t flags;         // 60
+    std::uint32_t flags;  // 60
 };
 static_assert(offsetof(ActorValueInfo, flags) == 0x60, "ActorValueInfo::flags offset");

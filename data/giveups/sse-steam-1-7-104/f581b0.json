@@ -23,6 +23,38 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/f581b0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast floating point; the priority choice as a ternary, a local and a member helper; pointers in locals"
+      ],
+      "still_differs": "the vtable is loaded earlier in the original",
+      "suspected_cause": "unknown",
+      "similarity_basis": "differing lines of a local normalised diff",
+      "best_distance": 10.0,
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the project draft with promoted priority, local weight, split dispatch, a blend reference and 113 private variants."
+      ],
+      "still_differs": "Register selection and virtual call placement still differ.",
+      "suspected_cause": "Priority promotion and the point at which the fallback weight is read may affect scheduling.",
+      "best_similarity": 91.32,
+      "similarity_basis": "400 of 438 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
