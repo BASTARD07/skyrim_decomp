@@ -6,7 +6,8 @@
 // NiString::Header, NiString::Free: GUESS(low); names chosen here
 // found, index, header: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_text, a_set, a_value, a_point: GUESS(low); names chosen here
-// NiString::Length, NiString::UpdateLength, NiString::Left, AllocateBuffer156e470, a_other, a_room, a_size, a_count: GUESS(low); names chosen here
+// NiString::Left: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiString::Length, NiString::UpdateLength, NiString::HasRange, a_begin, a_end, AllocateBuffer156e470, a_other, a_room, a_size, a_count: GUESS(low); names chosen here
 // g_name1b4b3a0, g_name1b4b3a4: GUESS(low); names chosen here
 // StringHeader_156e570, Function156e4f0, Function156e570, Unlockeaca30: from the included headers, labelled there
 // NiPoint3: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
@@ -102,6 +103,12 @@ public:
             return 0;
         }
         return Header(m_kHandle)->length;
+    }
+
+    // Whether the characters from a_begin up to a_end, which is not included, are some of this text.
+    bool HasRange(std::uint32_t a_begin, std::uint32_t a_end) const
+    {
+        return a_begin < a_end && a_begin < static_cast<std::uint32_t>(Length()) && a_end <= static_cast<std::uint32_t>(Length());
     }
 
     // The first a_count characters as a new string; all of them when the text is shorter.

@@ -54,7 +54,8 @@ struct Line_e33360
     static constexpr std::uint32_t kShortHeader = 0x1E;
     static constexpr std::uint32_t kLongHeader = 0x2A;
 
-    bool IsShort() const { return static_cast<std::uint8_t>(sizeAndFlags >> 31) != 0; }
+    // The highest bit of the flags: 1 for a line whose sizes fit in small numbers.
+    std::uint8_t IsShort() const { return static_cast<std::uint8_t>(sizeAndFlags >> 31); }
 
     std::uint32_t sizeAndFlags;  // 00
     union

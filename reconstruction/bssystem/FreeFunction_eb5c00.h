@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FindOwner_eb5c00, OwnsAddress_eb5c00, a_address, a_archive, table, found, last, it, end: GUESS(low)
-// ArchiveReference_eb5c00: GUESS(low) STANDIN; NiPointer of Archive with the order of steps that the image shows
+// ArchiveReference_eb5c00: GUESS(low) STANDIN; a counted pointer to an Archive; the merged one with this constructor, NiPointer_2fbd10, is in a header that cannot be included with the archives
 // Archive, BSArchive, gArchiveArray, NiPointer: from Archive_eb4ba0.h, labelled there; g_lastArchive33017e8: from Archive_e4970.h; RangeTableec4a40, Functionec4a40: from unmapped/support/FreeFunction_ec4a40.h
 #pragma once
 

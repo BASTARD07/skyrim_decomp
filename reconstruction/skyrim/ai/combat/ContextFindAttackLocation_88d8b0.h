@@ -8,7 +8,8 @@
 // Function856750, State_856750: from unmapped/support/FreeFunction_856750.h, labelled there
 // CombatBlackboardKeyBase: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBlackboard, CombatBlackboard::stack_offsets, CombatBlackboard::stack, CombatBlackboard::flags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBlackboardOffsetMap, CombatBlackboardOffsetMap::Entry, key, value, next, unk00, capacity, unk10, sentinel, unk20, entries, CombatBlackboardOffsetMap::Find, HashKeyce25f0, hashOut, a_key: GUESS(low)
+// CombatBlackboardOffsetMap, CombatBlackboardOffsetMap::Entry, key, value, unk00, capacity, unk10, sentinel, unk20, entries, CombatBlackboardOffsetMap::Find, HashKeyce25f0, hashOut, a_key: GUESS(low)
+// next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatBlackboard::Get, a_storage, storage, last, aim, combat, thread, entry, hash, StoredTime_88d8b0, timeStamp, TestAimFlag_88d8b0, a_aim, a_bit, kAimFlag5, kAimFlag7, g_blackboardKey20b9e90, kRetryDelay, kUnsetTime17f4248: GUESS(low)
 #pragma once
 
@@ -73,8 +74,8 @@ public:
 };
 static_assert(sizeof(CombatBlackboardOffsetMap) == 0x30, "CombatBlackboardOffsetMap size");
 
-// The value of the key as plain data, laid out like AITimeStamp. AITimeStamp starts as a time long past; the storage of the
-// entry step below starts as zero.
+// AITimeStamp as skyrim/ai/AITimeStamp_736ff0.h declares it: a plain struct without constructors, which = {} sets to zero. That header
+// cannot be used here, because CombatBehaviorSavedData.h declares the same name with constructors.
 struct StoredTime_88d8b0
 {
     float timeStamp;  // 00

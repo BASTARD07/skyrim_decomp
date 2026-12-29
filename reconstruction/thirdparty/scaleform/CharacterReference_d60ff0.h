@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// CharacterReference_d60ff0, DisplayCharacter_d60ff0, Character_d60ff0, CharacterMatrix_d60ff0, GetBounds, GetBoundsIn, GetCharacter, ResolveHandle_d37030, ToDisplayCharacter_d14810, ObjectPart_d60ff0, EnclosingBounds, Set, a_source, EncloseTransform_d035f0: GUESS(low) STANDIN
-// Slot00 through Slot3C, unk000, unk008, unk098, matrix058, unk120, handle118, root330, character, matrix, identity, a_matrix, a_rect, a_result, a_root, a_handle, result, bounds: GUESS(low)
+// CharacterReference_d60ff0, DisplayCharacter_d60ff0, Character_d60ff0, CharacterMatrix_d60ff0, GetBounds, GetBoundsIn, GetCharacter, ResolveCharacter_d37030, ToDisplayCharacter_d14810, ObjectPart_d60ff0, EnclosingBounds, Set, a_source, EncloseTransform_d035f0: GUESS(low) STANDIN
+// Slot00 through Slot3C, unk000, unk008, unk098, matrix058, unk120, movieRoot118, handle330, character, matrix, identity, a_matrix, a_rect, a_result, a_movieRoot, a_handle, result, bounds: GUESS(low)
 // Rect_d53e20: from unmapped/support/MovieRoot_d53e20.h, labelled there; Matrix2D_d53d10: from GFxMovieRoot_d53d10.h, labelled there
 #pragma once
 
@@ -119,7 +119,7 @@ struct Character_d60ff0
     ObjectPart_d60ff0 unk098;        // 098
 };
 
-Character_d60ff0* ResolveHandle_d37030(void* a_root, void* a_handle);  // callee at 0xd37030
+Character_d60ff0* ResolveCharacter_d37030(void* a_handle, void* a_movieRoot);  // callee at 0xd37030
 
 // Refers to another character by a handle. Partial view.
 class CharacterReference_d60ff0
@@ -146,8 +146,8 @@ public:
     // The character that the handle stands for, or null.
     DisplayCharacter_d60ff0* GetCharacter() const
     {
-        if (root330) {
-            if (Character_d60ff0* const character = ResolveHandle_d37030(root330, handle118)) {
+        if (handle330) {
+            if (Character_d60ff0* const character = ResolveCharacter_d37030(handle330, movieRoot118)) {
                 return character->unk098.ToDisplayCharacter_d14810();
             }
         }
@@ -155,9 +155,9 @@ public:
     }
 
     std::uint8_t unk008[0x110];  // 008
-    void*        handle118;      // 118
+    void*        movieRoot118;   // 118
     std::uint8_t unk120[0x210];  // 120
-    void*        root330;        // 330
+    void*        handle330;      // 330
 };
-static_assert(offsetof(CharacterReference_d60ff0, handle118) == 0x118, "CharacterReference_d60ff0::handle118 offset");
-static_assert(offsetof(CharacterReference_d60ff0, root330) == 0x330, "CharacterReference_d60ff0::root330 offset");
+static_assert(offsetof(CharacterReference_d60ff0, movieRoot118) == 0x118, "CharacterReference_d60ff0::movieRoot118 offset");
+static_assert(offsetof(CharacterReference_d60ff0, handle330) == 0x330, "CharacterReference_d60ff0::handle330 offset");

@@ -13,7 +13,7 @@ NiString NiString::Left(std::uint32_t a_count) const
     if (count > static_cast<std::uint32_t>(Length())) {
         count = static_cast<std::uint32_t>(Length());
     }
-    if (count != 0 && static_cast<std::uint32_t>(Length()) != 0 && count <= static_cast<std::uint32_t>(Length())) {
+    if (HasRange(0, count)) {
         NiString result(count + 1);
         // The capacity counts the header and the final zero as well.
         const std::size_t room = Header(result.m_kHandle)->capacity - sizeof(StringHeader_156e570) - 1;

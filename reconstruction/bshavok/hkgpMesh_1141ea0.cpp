@@ -10,7 +10,7 @@
 
 // The body of the merged unit hkgpAbstractMeshDefinitions_1152240.cpp, which is expanded in place here.
 template <class T>
-T* hkgpAbstractMeshDefinitions::List<T>::Allocate(const T& a_value)
+inline T* hkgpAbstractMeshDefinitions::List<T>::Allocate(const T& a_value)
 {
     T* item = m_allocator.Allocate(a_value);
     item->m_prev = nullptr;
@@ -27,7 +27,7 @@ Edge_1141ea0 hkgpMesh_1141ea0::Split(const Edge_1141ea0& a_edge, const hkVector4
 {
     const FreshVertex_1141ea0   fresh;
     hkgpMeshBase::Vertex* const vertex = m_vertices.Allocate(fresh);
-    vertex->m_data.m_quad = g_zero19ba670.m_quad;
+    vertex->m_data.m_quad = g_zero19ba670;
     vertex->m_position.m_quad = a_position.m_quad;
     return SplitAt(a_edge, vertex, a_flag);
 }
