@@ -297,7 +297,9 @@ static_assert(offsetof(ItemList, trimmable) == 0x19, "ItemList trimmable offset"
 
 struct ItemValue
 {
-    std::uint64_t words[3];
+    void*         data;      // 00
+    std::uint64_t count;     // 08
+    std::uint64_t capacity;  // 10
 };
 static_assert(sizeof(ItemValue) == 0x18, "ItemValue size");
 

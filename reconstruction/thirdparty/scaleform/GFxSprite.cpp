@@ -555,6 +555,7 @@ bool GFxSprite::GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_ar
 }
 
 
+// Resolves a relative or built-in target name from this sprite's prototype and display list.
 void* GFxSprite::GetRelativeTarget(const GASString& a_name, bool a_allowLevel)
 {
     GFxSprite* self = this;
@@ -601,6 +602,7 @@ void* GFxSprite::GetRelativeTarget(const GASString& a_name, bool a_allowLevel)
     return Functiond3ab60(&children, &self->environment.stringContext, &a_name);
 }
 
+// Swaps a character in the display list and hands the old child's state and item list to the replacement.
 bool GFxSprite::ReplaceChildCharacter(GFxSprite* a_old, GFxSprite* a_new)
 {
     if (Functiond3ada0(&children, a_old->depth) == static_cast<std::uint64_t>(-1)) {
@@ -612,22 +614,23 @@ bool GFxSprite::ReplaceChildCharacter(GFxSprite* a_old, GFxSprite* a_new)
             GFxSprite* oldOwner = reinterpret_cast<GFxSprite*>(Functiond14810(&a_old->objectInterface));
             const std::uint8_t oldFlags = oldOwner->flags348;
             GFxSprite* newOwner = reinterpret_cast<GFxSprite*>(Functiond14810(&a_new->objectInterface));
-            std::uint32_t value = newOwner->flags348;
+            std::uint32_t flags = newOwner->flags348;
+            std::uint32_t& newFlags = flags;
             if (oldFlags & 0x20) {
-                value |= 0x20u;
-            } else if ((oldFlags & 0x20) == 0) {
-                value &= 0xFFFFFFDFu;
+                newFlags |= 0x20u;
+            } else {
+                newFlags &= 0xFFFFFFDFu;
             }
-            std::memcpy(&newOwner->flags348, &value, 1);
+            newOwner->flags348 = static_cast<std::uint8_t>(flags);
             oldOwner = reinterpret_cast<GFxSprite*>(Functiond14810(&a_old->objectInterface));
             if (oldOwner->itemList != nullptr) {
                 if (oldOwner->itemList->trimmable != 0) {
                     ItemValue copy;
                     Functiond301c0(&copy, oldOwner->itemList);
-                    Functiond36ed0(&copy, copy.words[1] - 1);
+                    Functiond36ed0(&copy, copy.count - 1);
                     ItemValue value;
                     a_new->Slot0C(Functiond301c0(&value, &copy));
-                    g_globalHeap3275ae0->Free(reinterpret_cast<void*>(copy.words[0]));
+                    g_globalHeap3275ae0->Free(copy.data);
                 } else {
                     ItemValue value;
                     a_new->Slot0C(Functiond301c0(&value, oldOwner->itemList));
