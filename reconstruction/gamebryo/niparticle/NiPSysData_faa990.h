@@ -116,15 +116,6 @@ static_assert(sizeof(NiParticleInfo) == 0x20, "NiParticleInfo size");
 class NiParticlesData : public NiObject
 {
 public:
-    // Each of these takes an array in place of the one held before.
-    void Functionf14ca0(void* a_rotations);                                     // callee at 0xf14ca0
-    void Functionf14c70(float* a_sizes);                                        // callee at 0xf14c70
-    void Functionf14c40(float* a_radii);                                        // callee at 0xf14c40
-    void Functionf14d10(float* a_angles);                                       // callee at 0xf14d10
-    void Functionf14d40(void* a_axes);                                          // callee at 0xf14d40
-    void Functionf14db0(std::uint8_t* a_indices);                               // callee at 0xf14db0
-    void SetSubtextureOffsets(void* a_offsets, std::uint32_t a_count);            // callee at 0xf14df0
-
     // Takes the ratio of the particle texture.
     void SetAspectRatio(float a_ratio) { aspectRatio = a_ratio; }
     // Each takes one of the numbers that stretch a particle by its speed.
@@ -167,6 +158,15 @@ class NiPSysData : public NiParticlesData
 {
 public:
     void CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning);  // compared: 0xfaa990
+
+    // Each of these takes an array in place of the one held before.
+    void Functionf14ca0(void* a_rotations);                                     // callee at 0xf14ca0
+    void Functionf14c70(float* a_sizes);                                        // callee at 0xf14c70
+    void Functionf14c40(float* a_radii);                                        // callee at 0xf14c40
+    void Functionf14d10(float* a_angles);                                       // callee at 0xf14d10
+    void Functionf14d40(void* a_axes);                                          // callee at 0xf14d40
+    void Functionf14db0(std::uint8_t* a_indices);                               // callee at 0xf14db0
+    void SetSubtextureOffsets(void* a_offsets, std::uint32_t a_count);            // callee at 0xf14df0
 
     NiParticleInfo* particleInfo;            // 90
     float*          rotationSpeeds;          // 98
