@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources; sibling symbol map; through the included skyrim_shared/quest/TESQuest_3ce9d0.h and what it includes, labelled there).
+// Source exposure: mixed (the pinned image listing; the run-time type information; the FO4 PDB; CrashLogger PDB names; community declarations; sibling sources; sibling symbol map; through the included skyrim_shared/quest/TESQuest_3ce9d0.h, skyrim_shared/forms/BGSRefAlias_39ef00.h, skyrim_shared/forms/TESFile_262b20.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFullName_3c8410.h, bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, bscore/BSSimpleList_3df0e0.h, bscore/BSTArray_3def40.h, bscore/ByteOrder.h, bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names follow CommonLibSSE-NG where it has them.
 // Adapted bodies: none.
