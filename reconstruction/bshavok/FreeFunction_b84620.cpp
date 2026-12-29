@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 hkRigidMotionUtilApplyForcesAndBuildAccumulators (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:536 hkVector4::_setRotatedInverseDir (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:526 hkVector4::_setMul3 (CC0-1.0)
-// the bodies of BuildAccumulators_b84620, hkRigidMotionUtilApplyForcesAndBuildAccumulators, Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators and of the steps Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // the forced inline of Interpolate, Transpose and Rotate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); hkVector4 declares setInterpolate4, _setRotatedInverseDir and _setMul3 so
 // AddByteOffset, Broadcast, Scale, Interpolate, Transpose, Rotate: GUESS(low)
 // a_base, a_offset, a_value, a_velocity, a_factor, a_out, a_from, a_to, a_share, a_x, a_y, a_z, a_axes, a_vector, sphere: GUESS(low)
