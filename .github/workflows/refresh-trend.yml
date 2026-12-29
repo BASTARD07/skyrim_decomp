@@ -17,6 +17,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Reuse the daily git-history seed saved by check.yml so checkout only fetches commits
+      # newer than the seed instead of re-downloading the full commit/tree graph on every push.
+      # Only objects and refs are restored (never .git/config), and this job never saves back.
+      - id: day
+        run: echo "id=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: gitcache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            .git/objects
+            .git/refs
+          key: git-history-${{ steps.day.outputs.id }}
+          restore-keys: git-history-
+      - if: steps.gitcache.outputs.cache-matched-key != ''
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          # checkout resets to HEAD before fetching, so HEAD must name a commit or it starts over.
+          if git rev-parse --verify -q refs/remotes/origin/main >/dev/null; then
+            git update-ref refs/heads/seed refs/remotes/origin/main
+            git symbolic-ref HEAD refs/heads/seed
+          else
+            rm -rf .git
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
