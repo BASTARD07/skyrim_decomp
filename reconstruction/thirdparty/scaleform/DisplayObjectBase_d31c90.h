@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DisplayObjectBase, GetCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// CharacterHandle_d31c90, StringNode_d31c90, StringRef_d31c90, MemoryHeap_d31c90, MovieRoot_d31c90, ObjectInterface_d31c90, CharacterDef_d31c90, CharacterName_d31c90: GUESS(low) STANDIN
+// CharacterHandle_d31c90, StringNode_d31c90, StringRef_d31c90, MemoryHeap_d31c90, MovieRoot_d31c90, ObjectInterface_d31c90, CharacterDef_d31c90: GUESS(low) STANDIN
 // g_globalHeap3275ae0, Alloc, Free, ReleaseNode, CreateInstanceName, GetMovieRoot, GetObjectType, GetCharacterDef, IsNamedByDefinition, kMovieClip: GUESS(low)
-// refCount, character, name, namePath, originalName, heap, nameInfo, parent, script, handle, namedByDefinition, node, created, movie, previous: GUESS(low)
+// refCount, character, name, namePath, originalName, heap, nameHandle, parent, script, handle, namedByDefinition, node, created, movie, previous: GUESS(low)
 // a_size, a_align, a_ptr, a_heap, a_name, a_parent, a_character, unk members, Slot00 to Slot1A: GUESS(low)
 #pragma once
 
@@ -59,7 +59,7 @@ struct StringRef_d31c90
 // Stands for an object on show and outlives it; scripts find the object again by its name.
 struct CharacterHandle_d31c90
 {
-    CharacterHandle_d31c90(const StringRef_d31c90& a_name, CharacterHandle_d31c90* a_parent, DisplayObjectBase* a_character);  // callee at 0xd30470
+    CharacterHandle_d31c90(const StringRef_d31c90& a_name, DisplayObjectBase* a_parent, DisplayObjectBase* a_character);  // callee at 0xd30470
 
     static void* operator new(std::size_t a_size, MemoryHeap_d31c90* a_heap) { return a_heap->Alloc(a_size, nullptr); }
     static void  operator delete(void*, MemoryHeap_d31c90*) {}
@@ -82,16 +82,10 @@ struct MovieRoot_d31c90
     MemoryHeap_d31c90* heap;         // 38
 };
 
-struct CharacterName_d31c90
-{
-    std::uint8_t     unk00[0x10];  // 00
-    StringRef_d31c90 name;         // 10
-};
-
 struct CharacterDef_d31c90
 {
-    std::uint8_t          unk00[0xF0];  // 00
-    CharacterName_d31c90* nameInfo;     // F0
+    std::uint8_t            unk00[0xF0];  // 00
+    CharacterHandle_d31c90* nameHandle;   // F0
 };
 
 // The part of the object that scripts see.
@@ -142,7 +136,7 @@ public:
     bool IsNamedByDefinition() const { return namedByDefinition; }
 
     std::uint8_t            unk08[0x28];            // 08
-    CharacterHandle_d31c90* parent;                 // 30
+    DisplayObjectBase*      parent;                 // 30
     std::uint8_t            unk38[0x5E];            // 38
     std::uint16_t           unk96 : 4;              // 96
     std::uint16_t           namedByDefinition : 1;  // 96

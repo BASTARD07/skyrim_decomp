@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody, hkpWorld, bhkWorld, hkaRagdollInstance, hkbRagdollDriver, BShkbAnimationGraph, NiAVObject: EXE_RTTI STANDIN; partial views
 // BShkbAnimationGraph::Unk_09, BShkbAnimationGraph::rootNode, hkaRagdollInstance::rigidBodies: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kDontDeallocFlag, kCapacityMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/bhkCharRigidBodyController_109b640.h
 // NiAVObject::CollectAllHavokObjects, hkpWorld::removeEntity: CRASHLOGGER_PDB(59818@2026.10.24)
 // RigidBodyArray, StackRigidBodyArray, WriteLock, Kind, kWrite, kReleased, LockForWrite, UnlockForWrite, FreeElements, GetRagdoll, getRagdoll, getWorld, IndexOf, ragdollDriver, userData: GUESS(low) STANDIN
-// data, size, capacityAndFlags, localMemory, localCapacity, kDontDeallocFlag, kCapacityMask, kNumLocalBodies, GetCapacity, GetBlockSize, kNotFound, world, kind, unk members: GUESS(low)
+// data, size, capacityAndFlags, localMemory, localCapacity, kNumLocalBodies, GetCapacity, GetBlockSize, kNotFound, world, kind, unk members: GUESS(low)
 // bodies, ragdoll, body, lock, i, count, a_world, a_body, a_bodies, a_capacity, a_allocator, a_elements, a_count, allocator, FreeBlock: GUESS(low)
 // hkBool, hkLifoAllocator, hkMemoryAllocator, hkContainerHeapAllocator, hkReferencedObject: from the included headers, labelled there
 #pragma once
@@ -141,6 +142,7 @@ public:
 };
 
 // Holds the write lock of the game's world object that belongs to a physics world.
+// The write side only of the lock that bshavok/bhkWorld_104d480.h shows with both modes; kind is what that lock switches on.
 class WriteLock
 {
 public:

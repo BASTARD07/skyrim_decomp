@@ -12,7 +12,7 @@ CharacterHandle_d31c90* DisplayObjectBase::GetCharacterHandle()
     if (!handle) {
         MovieRoot_d31c90* const movie = GetMovieRoot();
         if (script.GetObjectType() == ObjectInterface_d31c90::kMovieClip && IsNamedByDefinition()) {
-            CharacterHandle_d31c90* const created = new (movie->heap) CharacterHandle_d31c90(GetCharacterDef()->nameInfo->name, nullptr, nullptr);
+            CharacterHandle_d31c90* const created = new (movie->heap) CharacterHandle_d31c90(GetCharacterDef()->nameHandle->name, nullptr, nullptr);
             CharacterHandle_d31c90* const previous = handle;
             if (previous && --previous->refCount <= 0) {
                 delete previous;
