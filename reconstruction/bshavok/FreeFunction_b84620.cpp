@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations and CrashLogger PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing; a sibling body and the names of its helpers; community declarations and CrashLogger PDB names through FreeFunction_b84620.h and bshavok/SolverAccumulator_c16d70.h, labelled there).
 // Code origin: written from the pinned image listing with the sibling body named below beside it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-od-ob1-noeh-reconstruction.json
 // 0xb84620 BuildAccumulators_b84620
+// CI hash: 0xb84620 ?BuildAccumulators_b84620@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAVhkpMotion@@HHPEAU1@@Z
 // 0xb85200 hkRigidMotionUtilApplyForcesAndBuildAccumulators
+// CI hash: 0xb85200 ?hkRigidMotionUtilApplyForcesAndBuildAccumulators@@YAPEAUSolverAccumulator@@AEBVhkStepInfo@@PEBQEAVhkpMotion@@HHPEAU1@@Z
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: hkRigidMotionUtilApplyForcesAndBuildAccumulators, BuildAccumulators_b84620 and the helpers they share after hkRigidMotionUtilApplyForcesAndBuildAccumulators, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104 (CC0-1.0)
 // hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); src/havok/physics/dynamics/motion/util/hkprigidmotionutil_rtm_variant.cpp:104
@@ -17,7 +19,7 @@ namespace
 template <class T>
 inline T* AddByteOffset(T* a_base, int a_offset)
 {
-    return reinterpret_cast<T*>(reinterpret_cast<std::intptr_t>(a_base) + a_offset);
+    return reinterpret_cast<T*>(reinterpret_cast<char*>(a_base) + a_offset);
 }
 
 // Repeats a number in all four lanes. It is taken by reference, so that a number in memory is loaded from there.
