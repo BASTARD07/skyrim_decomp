@@ -1,14 +1,19 @@
-// Source exposure: mixed (class names and bases from the image's RTTI; community declarations; the pinned image listing).
+// Source exposure: mixed (class names and bases from the image's RTTI; community declarations; the pinned image listing; skyrim/magic/ActorMagicCaster_5c08e0.h, bscore/BSTArray_301750.h and unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// BGSMultiTechniqueAttach, BGSMultiTechniqueAttach::ActionPolicy, BGSMultiTechniqueAttach::DetachPolicy, BSAttachTechniques::BSAttachTechnique: EXE_RTTI
+// BGSMultiTechniqueAttach::ActionPolicy, BGSMultiTechniqueAttach::DetachPolicy, BSAttachTechniques::BSAttachTechnique: EXE_RTTI
 // BGSAttachTechniquesUtil, ProcessTechniquesFunctor, DetachTechniquesFunctor: EXE_RTTI
-// ActionPolicySlot01, FunctorSlot01, ProcessTechniques, AttachedObjectArray, a_objects, a_input, a_functor, a_technique, a_object, ReplaceAttachedArt, reference: GUESS(low)
+// ActionPolicySlot01, FunctorSlot01, ProcessTechniques, AttachedObjectArray, a_objects, a_input, a_functor, a_technique, a_object, ReplaceAttachedArt, reference, root, rootReference, item, object, detach, node, allBack: GUESS(low)
 // SetAttachedArt: GUESS(low); the merged unit of this callee declares it as ObjectHolder1f8bc0::SetObject(NiAVObject*), a member of a class that stands in for AttachTechniqueInput
-// AttachTechniqueInput, NiNode, NiPointer and BSTArray come from the included skyrim/magic/ActorMagicCaster_5c08e0.h
+// AttachTechniqueInput, attachedArt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim/magic/ActorMagicCaster_5c08e0.h, labelled there
+// NiNode: from gamebryo/nimain/NiAVObject_193770.h, labelled there
+// NiPointer: from skyrim/magic/ActorMagicCaster_5c08e0.h, labelled there
+// BSTArray, BSTArray::Clear, size, _size: from bscore/BSTArray_301750.h, labelled there
+// BGSMultiTechniqueAttach: from unmapped/support/BGSMultiTechniqueAttach_1f7d20.h, labelled there
 #pragma once
 
+#include "../../bscore/BSTArray_301750.h"
 #include "../../skyrim/magic/ActorMagicCaster_5c08e0.h"
 #include "../../unmapped/support/BGSMultiTechniqueAttach_1f7d20.h"
 
