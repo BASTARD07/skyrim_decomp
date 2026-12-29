@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; community headers, through the included header).
+// Source exposure: mixed (the pinned image listing; the declarations of thirdparty/scaleform/Arraye7aa50_e7aa50.h, labelled there; through it, the other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xe7a9e0 Functione7a9e0
 // CI hash: 0xe7a9e0 ?Functione7a9e0@@YAXPEAUArraye7aa50@@_K@Z
