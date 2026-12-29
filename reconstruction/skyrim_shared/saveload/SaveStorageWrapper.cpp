@@ -54,6 +54,7 @@ std::uint32_t SaveStorageWrapper::GetFileSize() const
 // 0x63a700 SaveStorageWrapper::dtor_deleting (scalar deleting destructor)
 // CI hash: 0x63a700 ??_GSaveStorageWrapper@@UEAAPEAXI@Z
 // dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// Flushes any bytes still pending in the write buffer.
 SaveStorageWrapper::~SaveStorageWrapper()
 {
     WriteBuffer*& buf = buffer;

@@ -102,6 +102,8 @@
 // Actor::EvaluatePackage, Actor::CanFly, Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::RemoveSpell, BGSMessage, SpellItem, BGSRefAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450: GUESS(low)
+// Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// Actor::GetHandle: GUESS(low); declared only
 #pragma once
 
 #include <cmath>
@@ -917,7 +919,9 @@ class Actor :
     public IPostAnimationChannelUpdateFunctor          // E0
 {
 public:
-    virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SlotA5(); virtual void SlotA6();
+    ActorHandle GetHandle();  // callee at 0x687400
+
+    virtual void SlotA2(); virtual void SlotA3(); virtual void SlotA4(); virtual void SetAvoidanceDisabled(bool a_set); virtual void SlotA6();
     virtual void SlotA7(); virtual void SlotA8(); virtual void SlotA9(); virtual void SlotAA(); virtual void SlotAB();
     virtual void SlotAC(); virtual void SlotAD(); virtual void SlotAE(); virtual void SlotAF(); virtual void SlotB0();
     virtual void SlotB1(); virtual void SlotB2(); virtual void SlotB3(); virtual void SlotB4(); virtual void SlotB5();
@@ -953,7 +957,7 @@ public:
     virtual void InitValues();  // 118
     virtual void Slot119(); virtual void Slot11A(); virtual void Slot11B(); virtual void Slot11C(); virtual void Slot11D();
     virtual void Slot11E(); virtual void Slot11F(); virtual void Slot120(); virtual void Slot121(); virtual void Slot122();
-    virtual void Slot123(); virtual void Slot124(); virtual void Slot125(); virtual void Slot126();
+    virtual void Slot123(); virtual void CreateActorMover(); virtual void Slot125(); virtual void Slot126();
     virtual float CheckClampDamageModifier(ActorValue a_av, float a_delta);  // 127
 
     void EvaluatePackage(bool a_immediate, bool a_resetAI);          // callee at 0x67f7b0
