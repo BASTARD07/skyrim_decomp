@@ -405,6 +405,26 @@ class DropLandedTests(unittest.TestCase):
                 self.assertEqual(calls.count('cat-file'), 2)
                 self.assertEqual(calls.count('show'), 6 if truncate else 0)
 
+    def test_a_fetch_refused_for_a_stale_commit_graph_restores_the_object(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            up, down = Path(tmp) / 'up', Path(tmp) / 'down'
+            def git(repo, *a):
+                return subprocess.run(['git', '-C', str(repo), '-c', 'user.email=t@example.invalid',
+                                       '-c', 'user.name=t', *a], check=True, capture_output=True, text=True).stdout.strip()
+            git(tmp, 'init', '-q', '-b', 'main', str(up))
+            git(up, 'commit', '-qm', 'a', '--allow-empty')
+            git(tmp, 'clone', '-q', '--no-local', str(up), str(down))
+            git(up, 'commit', '-qm', 'b', '--allow-empty')
+            git(down, '-c', 'fetch.unpackLimit=1000', 'fetch', '-q')
+            git(down, 'commit-graph', 'write', '--reachable')
+            lost = git(down, 'rev-parse', 'origin/main')
+            loose = down / '.git/objects' / lost[:2] / lost[2:]
+            loose.chmod(0o600)  # git writes objects read-only, which Windows will not delete
+            loose.unlink()
+            bot = pr_bot.Bot(root=down, work=Path(tmp) / 'w')
+            bot.run(['git', 'fetch', '--quiet', 'origin', 'main'])
+            self.assertEqual(git(down, 'cat-file', '-t', lost), 'commit')
+
     def test_only_files_that_differ_from_main_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
