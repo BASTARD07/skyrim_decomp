@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0e5848eb7c3f06d9e703dc5078e36fcdac6c956b7238a4e8615d91ea3eec6114",
+        "object_sha256": "2c0b1608ba7a7e5edcd64b1da7a92fbcbe22921d4884e273ca20efcb0b4c72a9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/Cxform_d6ea60.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b0ba75dbe1b6366c4e8a12e02eba9f30d9df8aa4",
+    "base_sha": "7a186b59adcaadfd9957732fcda924a0e24b4215",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "4e0706ec2515ddfa5b3236a9df528b8e8f8cb22b",
+    "head_sha": "967c967f512c48c99718ffc3a67a8c22f91db24c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "eafbadf9a928c17ca727034b0ad9a22770946c43f24b9313cb271482d5044b48",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52500726170,
+    "run_id": 52519188509,
     "rva": "0xd95b70",
     "schema": 2,
-    "source_sha256": "8fb20396924df58d995c88c96051bc1a5ba40e4197758630b1ea38114de08125",
+    "source_sha256": "e51f7318789ac64e780fa65ff3feae7e10ec00afa5912e36bff00f2b8beac9ad",
     "status": "pass",
     "symbols": [
       "?InitializeText@TextField_d95b70@@QEAAXXZ"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "5c20108b383609424e4c2a69c0b12685d41a9900dec9f70f8c779d31c60c5096",
           "code_sections": 1,
-          "object_sha256": "0e5848eb7c3f06d9e703dc5078e36fcdac6c956b7238a4e8615d91ea3eec6114"
+          "object_sha256": "2c0b1608ba7a7e5edcd64b1da7a92fbcbe22921d4884e273ca20efcb0b4c72a9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/TextField_d95b70.cpp",
-          "source_revision": "8fb20396924df58d995c88c96051bc1a5ba40e4197758630b1ea38114de08125"
+          "source_revision": "e51f7318789ac64e780fa65ff3feae7e10ec00afa5912e36bff00f2b8beac9ad"
         },
         "symbol_map_sha256": "11f908123203efd2a61730c3ee53ad68065ae8667a1076199d493d2165d1dbf0",
         "target": {
@@ -185,7 +185,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/TextField_d95b70.cpp",
-    "digest": "8fb20396924df58d995c88c96051bc1a5ba40e4197758630b1ea38114de08125",
+    "digest": "e51f7318789ac64e780fa65ff3feae7e10ec00afa5912e36bff00f2b8beac9ad",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/Cxform_d6ea60.h",
