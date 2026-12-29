@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSScript__Internal__NativeFunctionStub::Call: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSScript__Internal__NativeFunctionStub, AllocTagGuard_14acd70, TypeInfo_14acd70, Variable_14acd70, CallStack_14acd70, ErrorLogger_14acd70, FormatText_14acd70, PostError_14acd70, Cleanup_14acd70, g_tlsMemTag_14acd70, g_stubFormat_14acd70, prevTag, rawType, raw, typeInfo, value, unk00, returnSlot, name, unk00, a_tag, a_type, a_rhs, a_text, a_severity, a_buf, a_size, a_fmt, a_name, a_stack, a_logger: GUESS(low) STANDIN
+// BSScript__Internal__NativeFunctionStub, BSScript__Internal__NativeFunctionStub::Call: CRASHLOGGER_PDB(59818@2026.10.24)
+// AllocTagGuard_14acd70, TypeInfo_14acd70, Variable_14acd70, CallStack_14acd70, ErrorLogger_14acd70, FormatText_14acd70, PostError_14acd70, Cleanup_14acd70, g_tlsMemTag_14acd70, g_stubFormat_14acd70, prevTag, rawType, raw, typeInfo, value, unk00, returnSlot, name, a_tag, a_type, a_rhs, a_text, a_severity, a_buf, a_size, a_fmt, a_name, a_stack, a_logger: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 
@@ -15,8 +15,7 @@ extern __declspec(thread) std::uint32_t g_tlsMemTag_14acd70;  // tls:0x768
 extern const char g_stubFormat_14acd70[];
 
 // Formats a diagnostic string into a_buf.
-// noexcept: C-style buffer formatting helper does not throw C++ exceptions.
-int FormatText_14acd70(char* a_buf, std::size_t a_size, const char* a_fmt, const char* a_name) noexcept;  // external: 0x118990
+extern "C" int FormatText_14acd70(char* a_buf, std::size_t a_size, const char* a_fmt, const char* a_name);  // external: 0x118990
 
 // RAII guard for the thread-local memory allocation tag.
 struct AllocTagGuard_14acd70
