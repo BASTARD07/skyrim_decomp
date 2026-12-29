@@ -7,7 +7,7 @@
 // T, Size, FileSize, TitleSize, text, length, size, old, key, a_text, a_block, a_room, a_size, a_length, a_left, a_right, a_key: GUESS(low)
 // LocalizedText_1792af0, g_localizedTexts3211bb0, unk00, unk28, unk50, unk78, unk88, a_file, a_title, a_key0, a_key3, a_key6: GUESS(low); from unmapped/support/LocalizedText_1792af0.h, labelled there
 // TextTarget_125ac30: GUESS(low) STANDIN; from unmapped/support/TextTarget_125ac30.h, labelled there
-// BSStringT_5f8e60, _data, _size, _capacity: STANDIN GUESS(low); from unmapped/support/BSStringT_5f8e60.h, labelled there
+// BSStringT_5f8e60, _data, _size, _capacity: from unmapped/support/BSStringT_5f8e60.h, labelled there
 // ClampLength10d710, FreeBlock10d710: GUESS(low); from bscore/BSStringT_10d710.h, labelled there
 // MemoryManager, Allocate: from bscore/MemoryManager.h, labelled there
 // Instance: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h, labelled there
