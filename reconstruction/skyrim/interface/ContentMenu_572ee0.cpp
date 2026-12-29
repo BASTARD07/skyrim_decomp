@@ -5,9 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x572ee0 ContentMenu::Function572ee0
 // CI hash: 0x572ee0 ?Function572ee0@ContentMenu@@QEAAXXZ
-#include "ContentMenu_91f70.h"
-
-#include "bscore/BSStringT_630bb0.h"
+#include "ContentMenu_572ee0.h"
 
 // Lets go of the movie, the pictures and the callback and sets every text, number and flag back; only unkFA and unk160 stay as they are.
 // The constructor uses it to set the menu up, and 0x570200 runs it once more.

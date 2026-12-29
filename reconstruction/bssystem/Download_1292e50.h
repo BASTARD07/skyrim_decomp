@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, after BSStringT::Set in the merged bscore/BSStringT_630bb0.h, for the class of bscore/BSString_10d710.h and with the other bounded copy
 // BSString, Set, _data, _size, _capacity, a_text, a_length: from bscore/BSString_10d710.h, labelled there
+// Download, MarketplaceDownload: from bssystem/MarketplaceDownload_1293b10.h, labelled there
+// Function125b000, Objce80e0: from unmapped/support/FreeFunction_125b000.h and unmapped/support/Objce80e0.h, labelled there
 // AllocateBlock630bb0, ClampLength630bb0, Smaller630bb0, BufferRelease_5865d0, Function10c1d0: from bscore/BSStringT_630bb0.h and the headers it includes, labelled there
 // CheckedCopy1296c70, Copy: from unmapped/buffers/CheckedCopy1296c70.h, labelled there
 // length, limit, size, old, release: GUESS(low); named as in the merged bscore/BSStringT_630bb0.h
@@ -10,9 +12,12 @@
 
 #include <string.h>
 
-#include "../unmapped/buffers/CheckedCopy1296c70.h"
-#include "BSStringT_630bb0.h"
-#include "BSString_10d710.h"
+#include "bscore/BSStringT_630bb0.h"
+#include "bscore/BSString_10d710.h"
+#include "bssystem/MarketplaceDownload_1293b10.h"
+#include "unmapped/buffers/CheckedCopy1296c70.h"
+#include "unmapped/support/FreeFunction_125b000.h"
+#include "unmapped/support/Objce80e0.h"
 
 // Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one; a_length
 // limits the number of characters when it is not zero.
