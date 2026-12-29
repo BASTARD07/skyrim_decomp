@@ -14,7 +14,7 @@
 // NiObject::CreateDeepCopy, NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiObject_edca40.h and NiAVObject_edc850.h
 // a_out: GUESS(low)
 // NiAVObject::UpdateCollisionObject, a_update: GUESS(low); the name the merged units give this callee
-// flags02Bit0to3, flags02Bit4, flags02High: GUESS(low); the flags02 byte of the CrashLogger type, split into its bits
+// flags02Bit0to1, flags02Bit2, flags02Bit3, flags02Bit5, flags02Bit4, flags02High: GUESS(low); the flags02 byte of the CrashLogger type, split into its bits
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only, the units bring the definition
 // NiRefObject::unk0C, unk3C, unk40, unkB0, unkF8, unk10C, count: GUESS(low)
 // AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -246,9 +246,12 @@ public:
     std::uint8_t  unkB0[0x44];   // B0
     std::uint32_t flags;         // F4
     std::uint8_t  unkF8[0x11];   // F8
-    std::uint8_t  flags02Bit0to3 : 4;  // 109
+    std::uint8_t  flags02Bit0to1 : 2;  // 109
+    std::uint8_t  flags02Bit2 : 1;
+    std::uint8_t  flags02Bit3 : 1;
     std::uint8_t  flags02Bit4 : 1;
-    std::uint8_t  flags02High : 3;
+    std::uint8_t  flags02Bit5 : 1;
+    std::uint8_t  flags02High : 2;
     std::uint16_t unk10A;        // 10A
     std::uint32_t unk10C;        // 10C
 };
