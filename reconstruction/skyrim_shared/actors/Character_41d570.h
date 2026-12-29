@@ -22,7 +22,7 @@
 // GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::lock: GUESS(low)
-// data, size, capacity: GUESS(low); the members of the arrays, and of the array of the followers
+// data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of the arrays, and of the array of the followers
 #pragma once
 
 #include <cstddef>

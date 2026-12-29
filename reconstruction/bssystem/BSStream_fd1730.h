@@ -5,7 +5,7 @@
 // BSStream::RegisterSaveObject, BSStream::GetObjectReference, BSReference, BSNodeReferences, BSNodeReferences::AddParentRef, a_stream, a_object, a_name: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // objectRefMap, nodeReferences: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_kName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSReference::SetName, BSReference::name, NiObjectNET::ms_RTTI, NiDynamicCastObjectNET: GUESS(low)
+// BSReference::operator new, a_size, BSReference::SetName, BSReference::name, NiObjectNET::ms_RTTI, NiDynamicCastObjectNET: GUESS(low)
 // NiStream, NiObject, NiPointer, NiTLargeArray, NiTMapBase, NiRTTI: from bssystem/NiStream_ee3980.h, labelled there
 #pragma once
 
