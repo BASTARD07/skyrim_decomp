@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e647dddf646603a97db5fcc9971639bfa4ec2164fb9bb8c02f6d4efb6660d128",
+        "object_sha256": "c7420644fb797343c44102f097b46fa3203f20de30785d32be9e38b37babd9fd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_301750.h",
@@ -49,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
+    "base_sha": "0841851f61f23cd447e9657b84c323aee1151ce7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
+    "head_sha": "b5237dba5e02b20b297c653da7002e52cc59b6ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52509653970,
+    "run_id": 52539325303,
     "rva": "0x93eb20",
     "schema": 2,
-    "source_sha256": "a5bff16cce23f673d5206a169d67c9eb8ac6a3048b1e2625c5704e29cb2953a1",
+    "source_sha256": "a7afd16562dc50600699bbdd3e27af6fab73891f9eddd9ba37aee5200ac7ec74",
     "status": "pass",
     "symbols": [
       "?UnloadModel@Inventory3DManager@@QEAAXAEAULoadedInventoryModel@@@Z"
@@ -112,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "111e1dcfc83c0e70a9bf733e5658b589535df32d1084c4370080e7b9e8238c79",
           "code_sections": 2,
-          "object_sha256": "e647dddf646603a97db5fcc9971639bfa4ec2164fb9bb8c02f6d4efb6660d128"
+          "object_sha256": "c7420644fb797343c44102f097b46fa3203f20de30785d32be9e38b37babd9fd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/Inventory3DManager_93eb20.cpp",
-          "source_revision": "a5bff16cce23f673d5206a169d67c9eb8ac6a3048b1e2625c5704e29cb2953a1"
+          "source_revision": "a7afd16562dc50600699bbdd3e27af6fab73891f9eddd9ba37aee5200ac7ec74"
         },
         "symbol_map_sha256": "c2d66dd4d84480676498cab502020ac1698d47ceeae122fdb78823bd7da97337",
         "target": {
@@ -211,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/Inventory3DManager_93eb20.cpp",
-    "digest": "a5bff16cce23f673d5206a169d67c9eb8ac6a3048b1e2625c5704e29cb2953a1",
+    "digest": "a7afd16562dc50600699bbdd3e27af6fab73891f9eddd9ba37aee5200ac7ec74",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_301750.h",
