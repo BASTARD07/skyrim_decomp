@@ -22,4 +22,4 @@ extern void* g_activeSub_1007b20;  // rva: 0x3330188
 
 void InitSub_1013cf0(void* a_sub);  // 0x1013cf0
 
-Obj_1007b20* Function1007b20(Obj_1007b20* a_self);  // 0x1007b20, compared in bsshader/Renderer_1007b20.cpp
+Obj_1007b20* Function1007b20(Obj_1007b20* a_self);  // compared: 0x1007b20
