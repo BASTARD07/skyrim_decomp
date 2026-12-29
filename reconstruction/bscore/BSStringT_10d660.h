@@ -18,6 +18,8 @@ template <class T, int N, template <class, int> class Pol>
 class BSStringT : public Pol<T, N>
 {
 public:
+    // Starts without a block.
+    BSStringT() { Init(); }
     BSStringT(const BSStringT& aString);
     bool Set(const BSStringT& aString);
     // aiMaxLen is a 32-bit limit for the number of characters; 0, the default, stands for the length of the text.
