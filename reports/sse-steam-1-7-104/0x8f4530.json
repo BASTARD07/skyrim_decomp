@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2504ad041a42352af644aaedd6af53e6f4c7d83127a0408d8f7262579fba61d9",
+        "object_sha256": "0bf0ac01551cdaabff238156f69e8e33b642e54cd81ef936df902ea2e654ea2d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -59,7 +59,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "408a5ad407c26eb40ceebc8c331a7156ac7d1c90",
+    "base_sha": "b82245d232cf50095f9a3d95f84674d991379710",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -70,7 +70,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "cd0ed32f9df41e1d007b48a593fd2ed1ca9a37ef",
+    "head_sha": "246ff2ed8d45ed77198442637c4110399afd8976",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -83,10 +83,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52477037878,
+    "run_id": 52509653970,
     "rva": "0x8f4530",
     "schema": 2,
-    "source_sha256": "af3ebfdb2887b1b708fea547b331b56a026f9649f15df57e694b6f7e01fb8376",
+    "source_sha256": "4f60c06e70a85a76891d5c1bf49249203d8392c702c481810804a04f3c80d597",
     "status": "pass",
     "symbols": [
       "?UpdateTranslation@BleedoutCameraState@@QEBA_NAEAVNiPoint3@@AEBVNiMatrix3@@@Z"
@@ -122,7 +122,7 @@
         "candidate": {
           "code_section_sha256": "74203bc568cfe8412ca26eae9d7799ac16c730ad304fcd8853b3313c63988091",
           "code_sections": 2,
-          "object_sha256": "2504ad041a42352af644aaedd6af53e6f4c7d83127a0408d8f7262579fba61d9"
+          "object_sha256": "0bf0ac01551cdaabff238156f69e8e33b642e54cd81ef936df902ea2e654ea2d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -209,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/BleedoutCameraState_8f4530.cpp",
-          "source_revision": "af3ebfdb2887b1b708fea547b331b56a026f9649f15df57e694b6f7e01fb8376"
+          "source_revision": "4f60c06e70a85a76891d5c1bf49249203d8392c702c481810804a04f3c80d597"
         },
         "symbol_map_sha256": "5df578d4340554144f277a759eace7cf983ee9cf6a06153a2ef3a00b956749fa",
         "target": {
@@ -222,7 +222,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/BleedoutCameraState_8f4530.cpp",
-    "digest": "af3ebfdb2887b1b708fea547b331b56a026f9649f15df57e694b6f7e01fb8376",
+    "digest": "4f60c06e70a85a76891d5c1bf49249203d8392c702c481810804a04f3c80d597",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6814,
-      "matched_bytes": 1614583
+      "verified_matches": 6816,
+      "matched_bytes": 1614920
     },
     "brekembe": {
       "handle": "brekembe",
@@ -106,8 +106,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 612,
-      "matched_bytes": 86415
+      "verified_matches": 621,
+      "matched_bytes": 94661
     },
     "df4l": {
       "handle": "df4l",
@@ -142,8 +142,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 175,
-      "matched_bytes": 50296
+      "verified_matches": 200,
+      "matched_bytes": 57161
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -253,6 +253,15 @@
       "verified_matches": 429,
       "matched_bytes": 62432
     },
+    "maddsoap": {
+      "handle": "maddsoap",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 358
+    },
     "moreirapenna2": {
       "handle": "moreirapenna2",
       "false_claims": 0,
@@ -340,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 248,
-      "matched_bytes": 115966
+      "verified_matches": 266,
+      "matched_bytes": 127027
     },
     "rubengarciavilches": {
       "handle": "rubengarciavilches",
@@ -367,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5755,
-      "matched_bytes": 2032376
+      "verified_matches": 5757,
+      "matched_bytes": 2033181
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
