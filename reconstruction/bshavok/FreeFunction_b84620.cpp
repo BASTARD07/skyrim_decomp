@@ -37,7 +37,8 @@ inline void Scale(SolverVector& a_velocity, const __m128& a_factor)
 }
 
 // The point between two others: a_from at a share of zero, a_to at a share of one.
-// forced inline: the sibling declares the same step so, hkVector4::setInterpolate4
+// forced inline: the pinned image contains this body at all four places where the two functions use it, although both are built
+// without optimisation. The sibling declares the same step so, hkVector4::setInterpolate4.
 __forceinline void Interpolate(SolverVector& a_out, const SolverVector& a_from, const SolverVector& a_to, const SolverReal& a_share)
 {
     const __m128 toShare = _mm_shuffle_ps(a_share.quad, a_share.quad, _MM_SHUFFLE(0, 0, 0, 0));    // lane 0 in every lane
@@ -46,7 +47,8 @@ __forceinline void Interpolate(SolverVector& a_out, const SolverVector& a_from, 
 }
 
 // Turns three columns into three rows, in place. The fourth lanes of the rows are left over and mean nothing.
-// forced inline: these lines stand in hkVector4::_setRotatedInverseDir of the sibling, which is declared so
+// forced inline: the pinned image contains this body at both places where the two functions use it, although both are built
+// without optimisation. In the sibling these lines stand in hkVector4::_setRotatedInverseDir, which is declared so.
 __forceinline void Transpose(SolverVector& a_x, SolverVector& a_y, SolverVector& a_z)
 {
     const __m128 low = _mm_unpacklo_ps(a_x.GetQuad(), a_y.GetQuad());  // lanes 0 and 1 of the first two columns in turn
@@ -58,7 +60,8 @@ __forceinline void Transpose(SolverVector& a_x, SolverVector& a_y, SolverVector&
 }
 
 // Turns a vector: the sum of the three columns, each times one component of the vector.
-// forced inline: the sibling declares the same step so, hkVector4::_setMul3
+// forced inline: the pinned image contains this body where the second function uses it, although that is built without
+// optimisation. The sibling declares the same step so, hkVector4::_setMul3.
 __forceinline void Rotate(SolverVector& a_out, const RotationAxes& a_axes, const SolverVector& a_vector)
 {
     const __m128 allX = _mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(0, 0, 0, 0));  // x in every lane
