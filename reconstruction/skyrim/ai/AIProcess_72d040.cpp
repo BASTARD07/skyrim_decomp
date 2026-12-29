@@ -41,7 +41,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor* apActor, bool abInterateIndex, s
         SetTargetForPackage(apActor);
         HandleManager17ebe0<TESObjectREFR>::GetSmartPointer(hTarget, sptarget);
         if (sptarget) {
-            // NOTE: original writes through pMiddleHigh here and at the end without a test, like ProcessFollowOneHour_MiddleHigh.
+            // NOTE: original uses pMiddleHigh here and for the walk below without a test, like ProcessFollowOneHour_MiddleHigh.
             pMiddleHigh->lastSeenPosition = sptarget->Location;
         }
     }

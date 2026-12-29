@@ -63,7 +63,7 @@ bool TESIdleForm::Load(TESFile* a_file)
             Function4a6870(&conditions, a_file);
             break;
         case kDATA:
-            LoadData(a_file, &data, sizeof(data) - sizeof(data.unk06));  // guess: the last member is not part of the record
+            LoadData(a_file, &data, sizeof(data) - sizeof(data.unk06));  // guess: the last member, unk06, is not part of the record
             break;
         case kANAM:
         {

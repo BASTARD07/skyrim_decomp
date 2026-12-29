@@ -288,14 +288,22 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_SLEEPING = 7
 };
 
-// The part of an actor at C0 that sets its state. The numbers of the state follow it at C8 as members of Actor.
-// guess: nMoveMode is the one that DoSetMoveMode changes.
+// How an actor moves, sits and sleeps.
 class ActorState
 {
 public:
-    virtual ~ActorState();                     // 00
+    virtual ~ActorState();  // 00
+
+    // Changes nMoveMode.
     bool DoSetMoveMode(std::uint16_t a_mode);  // external: 0x6e1490
+
+    std::uint32_t nMoveMode : 14;  // 08
+    std::uint32_t nSitSleepState : 4;
+    std::uint32_t unk08_18 : 14;
+    std::uint32_t unk0C_0 : 2;     // 0C
+    std::uint32_t bAmbushing : 1;
 };
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
 // Somebody who acts on their own.
 class Actor : public TESObjectREFR
@@ -379,16 +387,11 @@ public:
 
     void SetChaseBip(bool abChase);                                   // external: 0x68f290
 
-    SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(nSitSleepState); }
-    void SetAmbushing(bool abAmbushing) { bAmbushing = abAmbushing; }
+    SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(actorState.nSitSleepState); }
+    void SetAmbushing(bool abAmbushing) { actorState.bAmbushing = abAmbushing; }
 
-    std::uint64_t unk68[11];       // 68
-    ActorState    actorState;      // C0
-    std::uint32_t nMoveMode : 14;  // C8
-    std::uint32_t nSitSleepState : 4;
-    std::uint32_t unkC8_18 : 14;
-    std::uint32_t unkCC_0 : 2;     // CC
-    std::uint32_t bAmbushing : 1;
+    std::uint64_t unk68[11];   // 68
+    ActorState    actorState;  // C0
 };
 static_assert(sizeof(Actor) == 0xD0, "the part of Actor that is declared here");
 
