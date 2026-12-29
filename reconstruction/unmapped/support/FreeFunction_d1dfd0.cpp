@@ -6,10 +6,14 @@
 // CI hash: 0xd1dfd0 ?CastScriptObject@@YAXPEAUScriptExecution_d1dfd0@@@Z
 #include "FreeFunction_d1dfd0.h"
 
-// Consume the two operands, switching pages only when the pair crosses the page boundary.
+// Pop two operands, letting the stack handle any change of page.
 static inline void PopTwo(PagedStackcf69d0<GASValue>& stack)
 {
-    if (stack.current - 2 < stack.pageStart) {
+    // A page starts at its first item. Compare flat addresses on this target
+    // so a pop from slot zero or one never forms a pointer before the page
+    // in this test. PopItems handles those slots one operand at a time.
+    const auto afterPop = reinterpret_cast<std::uintptr_t>(stack.current) - 2 * sizeof(GASValue);
+    if (afterPop < reinterpret_cast<std::uintptr_t>(stack.pageStart)) {
         stack.PopItems(2);
     } else {
         stack.current->~GASValue();

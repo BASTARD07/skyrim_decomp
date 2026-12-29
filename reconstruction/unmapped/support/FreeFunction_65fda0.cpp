@@ -21,7 +21,7 @@ unsigned CollectNearby65fda0(const BSTArray<ObjectRefHandle, BSTArrayHeapAllocat
             const float radius = extent->x > extent->y ? extent->x : extent->y;
             const float squared = x * x + y * y + z * z - radius * radius;
             const float distance = squared > 1.0f ? squared : 1.0f;
-            // The range test excludes greater or equal values. Unordered distances pass.
+            // The clamp maps a NaN squared distance to 1. A NaN limit lets the entry through.
             if (!(distance >= *range.limit)) {
                 g_nearby32307a0.Add(Nearby65fda0{distance, handle});
             }

@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, merged GASFnCall_d0c840.h with community, symbol and CrashLogger declarations, PopTwo adapted from MovieClipLoaderd85f20.cpp)
 // Code origin: original reconstruction from the pinned image, following GASFnCall_d0c840.h with community, symbol and CrashLogger declarations, PopTwo adapted from MovieClipLoaderd85f20.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CastScriptObject, state, env, stack, top, next, result, function, object, base, prototype, context, kPrototype: GUESS(low)
+// CastScriptObject, state, env, stack, afterPop, top, next, result, function, object, base, prototype, context, kPrototype: GUESS(low)
 // ScriptExecution_d1dfd0: STANDIN GUESS(low)
 // PopTwo: from thirdparty/scaleform/MovieClipLoaderd85f20.cpp, adapted for GASValue and PopItems
 // PagedStackcf69d0, PopItems, current, previousTop, pageStart, Push, PushCopy: from thirdparty/scaleform/PagedStackcf69d0.h, labelled there

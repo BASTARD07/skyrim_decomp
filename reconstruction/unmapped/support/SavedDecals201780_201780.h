@@ -13,7 +13,7 @@
 // BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // Adapted bodies: DECAL_CREATION_DATA from BGSDecalManager_200160.h via public Fallout 4 (CC0-1.0), Handle201780 as in BSPointerHandle_194880.h, NiColor as in NiFogProperty_f11f20.h.
-// Handle201780, a_red, a_green, a_blue: GUESS(low) STANDIN
+// Handle201780, redChannel, greenChannel, blueChannel: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_5_o2.cpp:717 (DECAL_CREATION_DATA::DECAL_CREATION_DATA)
 // origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, unk48, width, height, depth, rotation, parentCell, parallaxScale, unk90, shininess, angleThreshold, unkA0, unkB0, unkB4, unkB6, parallax, alphaTesting, alphaBlending, parallaxPasses, unkBB, unkBC, unkBE, unkC0: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSTextureSet, NiColor, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -37,14 +37,18 @@ class BGSTextureSet;
 // The handle of BSPointerHandle_4792c0 leaves its initial value open.
 struct Handle201780
 {
+    // Start with a zero handle before the decal assigns its invalid handle.
     Handle201780() : handle(0) {}
     std::uint32_t handle;
 };
 
 struct NiColor
 {
+    // Default to black.
     NiColor() : red(0.0f), green(0.0f), blue(0.0f) {}
-    NiColor(float a_red, float a_green, float a_blue) : red(a_red), green(a_green), blue(a_blue) {}
+
+    // Use the supplied RGB components without scaling them.
+    NiColor(float redChannel, float greenChannel, float blueChannel) : red(redChannel), green(greenChannel), blue(blueChannel) {}
 
     float red;
     float green;
@@ -142,11 +146,13 @@ struct Reader201780
 // Use the process heap for saved records. The base describes the same data used by immediate decals.
 struct Decal201780 : DECAL_CREATION_DATA
 {
+    // Reserve space for a saved decal on the process heap.
     static void* operator new(std::size_t size)
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
+    // Return the saved decal storage to the same heap.
     static void operator delete(void* block)
     {
         MemoryManager::Instance().Deallocate(block, false);

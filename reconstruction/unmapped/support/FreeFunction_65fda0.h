@@ -17,6 +17,7 @@ struct Scene65fda0
     unsigned char unk00[0xF4];
     unsigned flags;
 
+    // Test the scene flag that excludes this reference from the nearby list.
     bool IsExcluded() const { return ((flags >> 20) & 1) != 0; }
 };
 

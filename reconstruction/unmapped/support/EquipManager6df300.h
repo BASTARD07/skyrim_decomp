@@ -1,12 +1,11 @@
 // Source exposure: mixed (pinned listing and merged equipment, form and actor units, including community and sibling names).
-// Code origin: from the listing, using FreeFunction_6de440 and FreeFunction_6de2d0 for the dual wield and selection tests.
+// Code origin: from the listing, using FreeFunction_6de440 for the dual wield and slot tests.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EquipManager6df300, Actor6df300, Process6df300, Race6df300, Hands6df300, Type6df300, Params6df300, Choice6df300, Slot04, Unk<slot>, unk<offset>: GUESS(low) STANDIN
-// actor, form, params, type, slot, left, right, both, prior, hands, process, oldState, other, previous, attackState, drawState, raceFlags, restoreHands, queue, extra: GUESS(low)
-// FindEquipType1d7310, RememberHandItem778cd0, PlaySound9920a0, Function38fa30, Function38fa40, Function38fa60, g_slotBeingReplaced_tls_0x680: GUESS(low)
-// g_player31df300, g_hands3230778, kSound191e218, kSound191e208, UpdateHands, RemoveObject, RemovePower, RemoveSpell, EquipObject, EquipSpell, EquipPower, Restore, ClearSpell, ClearPower: GUESS(low)
-// Function6c8830, Function67e8d0, Function6c9110, Function6d6d40, Function6d6e90, Function6eb260, Function6eb1a0, Function6eb4a0, Function6eb4b0, Function778d60, Function6dd7b0, Function6de040: GUESS(low)
-// Function6dce50, Function6de440, Function6de4c0, Function6de540, Function69dce0, Function6b2570, Function98dea0: GUESS(low)
+// EquipManager6df300, Actor6df300, Process6df300, Race6df300, Hands6df300, Type6df300, Params6df300, Slot04, Unk<slot>, unk<offset>: GUESS(low) STANDIN
+// actor, form, params, type, slot, left, right, both, attackState, drawState, raceFlags, restoreHands, queue, extra: GUESS(low)
+// FindEquipType1d7310, RememberHandItem778cd0, Function38fa30, Function38fa40, g_slotBeingReplaced_tls_0x680: GUESS(low)
+// g_player31df300, g_hands3230778, UpdateHands, RemoveObject: GUESS(low)
+// Function6c8830, Function67e8d0, Function6c9110, Function6eb260, Function778d60, Function6dd7b0, Function6de040: GUESS(low)
 // BGSEquipSlot, TESForm, parentSlots, flags, formType, kCanDualWield, kWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsHandEquipSlot, ContainsSlot: GUESS(low)
 // currentProcess, race: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
@@ -28,12 +27,8 @@ struct Type6df300
 Type6df300* FindEquipType1d7310(TESForm* form);
 BGSEquipSlot* Function38fa30();
 BGSEquipSlot* Function38fa40();
-BGSEquipSlot* Function38fa60();
-void PlaySound9920a0(const char*);
 
 extern __declspec(thread) BGSEquipSlot* g_slotBeingReplaced_tls_0x680;
-extern const char kSound191e218[];
-extern const char kSound191e208[];
 
 struct Race6df300
 {
@@ -44,21 +39,12 @@ struct Race6df300
 struct Process6df300
 {
     void Function6eb260(TESForm*, BGSEquipSlot*);
-    void Function6eb1a0(TESForm*, BGSEquipSlot*);
-    TESForm* Function6eb4a0();
-    TESForm* Function6eb4b0();
 };
 
 struct Hands6df300
 {
     TESForm* Function778d60(int);
     void RememberHandItem778cd0(int, TESForm*);
-};
-
-struct Choice6df300
-{
-    BGSEquipSlot* slot;  // 00
-    bool queue;          // 08
 };
 
 struct Params6df300
@@ -262,11 +248,6 @@ struct Actor6df300
     void Function6c8830();
     void Function67e8d0(BGSEquipSlot*);
     void Function6c9110();
-    void Function6d6d40(int, TESForm*);
-    void Function6d6e90(TESForm*);
-    void Function69dce0(TESForm*, Params6df300&);
-    void Function6b2570(TESForm*, Params6df300&);
-    void Function98dea0(TESForm*);
 
     unsigned char unk08[0xC0];
     unsigned attackState;          // C8
@@ -287,21 +268,10 @@ constexpr FormType kWeapon = static_cast<FormType>(41);
 class EquipManager6df300
 {
 public:
-    // The equipment routines expect an actor for final process cleanup at 0x6c9110.
-    // The separate selection helpers also support a missing actor, as in the helper at 0x6de2d0.
     void RemoveObject(Actor6df300*, TESForm*, Params6df300&);
-    void RemoveSpell(Actor6df300*, TESForm*, Choice6df300&);
-    void RemovePower(Actor6df300*, TESForm*, Choice6df300&);
-    void EquipObject(Actor6df300*, TESForm*, Params6df300&);
-    void EquipSpell(Actor6df300*, TESForm*, Choice6df300&);
-    void EquipPower(Actor6df300*, TESForm*, Choice6df300&);
 
     void Function6de040(Actor6df300*, TESForm*, Params6df300&);
     void Function6dd7b0(Actor6df300*, TESForm*, BGSEquipSlot*);
-    void Function6dce50(Actor6df300*, BGSEquipSlot*, bool);
-    bool Function6de440(Actor6df300*, TESForm*, BGSEquipSlot*);
-    bool Function6de4c0(Actor6df300*, TESForm*, BGSEquipSlot*);
-    bool Function6de540(Actor6df300*, TESForm*, BGSEquipSlot*);
 
     unsigned char unk00;
     bool restoreHands;

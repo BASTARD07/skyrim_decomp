@@ -1,10 +1,10 @@
 // Source exposure: mixed (pinned listing and merged equipment, form and actor units, including community and sibling names).
-// Code origin: from the listing, using FreeFunction_6de440 and FreeFunction_6de2d0 for the dual wield and selection tests.
+// Code origin: from the listing, using FreeFunction_6de440 for the dual wield and slot tests.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6df300 EquipManager6df300::RemoveObject
 // CI hash: 0x6df300 ?RemoveObject@EquipManager6df300@@QEAAXPEAUActor6df300@@PEAVTESForm@@AEAUParams6df300@@@Z
-// Adapted bodies: selection and slot checks as in merged FreeFunction_6de440 and FreeFunction_6de2d0.
+// Adapted bodies: dual wield and slot checks as in merged FreeFunction_6de440.
 #include "EquipManager6df300_6df300.h"
 
 // Unequip the object and restore both saved items if the player freed both hands.
