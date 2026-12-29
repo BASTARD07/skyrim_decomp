@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_8_o2.cpp:131
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_8_o2.cpp:279
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0); TestEdgeDifference follows EdgeSweep::TestEdge9 there.
+// Adapted bodies: EdgeSweep_f29e10::RecordContact and EdgeSweep_f29e10::TestInterval from EdgeSweep in unmapped/support/EdgeSweep_f2a8f0.h, which has them via TriangleSweep_f295d0.h from momusdigital/f4_decomp@ac7151ed (CC0-1.0); TestEdgeDifference and TestEdge8 follow EdgeSweep::TestEdge9 there.
 // kAxis, movingValues, movingIndices, fixedValues, fixedIndices, origin, opposite: as in unmapped/support/EdgeSweep_f2a8f0.h
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf29e10 EdgeSweep_f29e10::TestEdgeDifference

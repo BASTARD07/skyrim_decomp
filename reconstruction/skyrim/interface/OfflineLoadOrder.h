@@ -41,7 +41,7 @@ public:
 
     LoadOrderBox*   list;         // 68
     std::int32_t    focus;        // 70
-    bool            isMoving;     // 74, usesOtherPanel in OfflineLoadOrder_15def90.h
+    bool            isMoving;     // 74, usesOtherPanel in OfflineLoadOrder_15def90.h; guess: the same flag, set while a line is moved
     std::uint8_t    unk75[0x3];   // 75
     std::uint64_t   unk78;        // 78
     DescriptionBox* description;  // 80

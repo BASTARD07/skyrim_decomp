@@ -43,7 +43,7 @@ void OfflineLoadOrder::UpdateHints()
 }
 
 // Gives the focus back to the list when the description has it.
-// A function of this file alone.
+// guess: a function of this file alone; all its other callers are functions of this page, as far as they are known.
 // NOTE: the marked line is used without a null test, as in the original.
 static void FocusList(OfflineLoadOrder* a_page)
 {

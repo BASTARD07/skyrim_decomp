@@ -12,9 +12,9 @@
 // Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C: GUESS(low)
 // Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A: GUESS(low)
 // Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38: GUESS(low)
-// Slot39, Slot3A, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot45, Slot46, Slot47: GUESS(low)
+// Slot39, Slot3B, Slot3C, Slot3D, Slot3E, Slot3F, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47: GUESS(low)
 // Slot48, Slot49, Slot4A, Slot4B, Slot4C, Slot4D, Slot4E, Slot4F, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55: GUESS(low)
-// Slot56, Slot57, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D, Slot5F, Slot60: GUESS(low)
+// Slot56, Slot58, Slot59, Slot5A, Slot5B, Slot5C, Slot5D: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -170,7 +170,8 @@ public:
     virtual void Slot37();  // 37
     virtual void Slot38();  // 38
     virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
+    // Reacts to the character getting or losing the input focus.
+    virtual void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType);  // 3A, callee at 0xd364b0
     virtual void Slot3B();  // 3B
     virtual void Slot3C();  // 3C
     virtual void Slot3D();  // 3D
@@ -180,8 +181,7 @@ public:
     virtual void Slot41();  // 41
     virtual void Slot42();  // 42
     virtual void Slot43();  // 43
-    // Reacts to the character getting or losing the input focus.
-    virtual void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType);  // 44, callee at 0xd364b0
+    virtual void Slot44();  // 44
     virtual void Slot45();  // 45
     virtual void Slot46();  // 46
     virtual void Slot47();  // 47
@@ -217,7 +217,7 @@ public:
     virtual void Slot54();  // 54
     virtual void Slot55();  // 55
     virtual void Slot56();  // 56
-    virtual void Slot57();  // 57
+    virtual CursorType GetCursorType() const;  // 57, compared: 0xd920d0; called by the merged GFxMovieRoot_d451a0.h
     virtual void Slot58();  // 58
     virtual void Slot59();  // 59
     virtual void Slot5A();  // 5A
@@ -225,14 +225,11 @@ public:
     virtual void Slot5C();  // 5C
     virtual void Slot5D();  // 5D
     virtual void SetSelection(std::size_t a_start, std::size_t a_end);  // 5E
-    virtual void Slot5F();  // 5F
-    virtual void Slot60();  // 60
-    virtual CursorType GetCursorType() const;  // 61, compared: 0xd920d0
 
     static constexpr std::int32_t  kNoController = -1;
     static constexpr std::uint16_t kWantsUpdate = 0x4000;
 
-    void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType) override;  // 44, compared: 0xd95db0
+    void OnFocus(FocusEventType a_event, GFxASCharacterd95db0* a_other, std::uint32_t a_controllerIndex, FocusMovedType a_moveType) override;  // 3A, compared: 0xd95db0
     void UpdateList(GFxMovieRoot* a_root);  // callee at 0xd8be70
 
     // Whether the text can not be changed: as the editor kit says, without one as the file says.

@@ -37,6 +37,7 @@ public:
     }
 
     // Finds or makes the entry of the cell and adds the form to it; for the cell itself only flags are set.
+    // The steps of CellTable::AddCell again: the original has them inside its caller here, and the merged AddCell is compiled in its own unit.
     void AddCellObject(TESObjectCELL* a_cell, TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b)
     {
         std::uint32_t key;

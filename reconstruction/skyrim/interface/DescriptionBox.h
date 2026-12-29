@@ -29,7 +29,7 @@ public:
     virtual bool HitTest(const UIPoint& a_point, UIHit* a_hit);  // 04
 
     void ScrollDown();
-    void ScrollUp();    // callee at 0x15ea740
+    void ScrollUp();    // callee at 0x15ea740, compared in ScrollList_15ea740.cpp as a step of a list
     void ScrollOn();    // callee at 0x15ea7d0
     void ScrollBack();  // callee at 0x15ea900
 

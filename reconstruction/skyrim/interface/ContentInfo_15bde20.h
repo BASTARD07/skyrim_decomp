@@ -18,7 +18,7 @@
 struct Picture15bda90;
 
 // noinline: the exception data of the image has the destructor of these arrays out of line.
-extern template BSTArray_ce0cb0<BSString>::~BSTArray_ce0cb0();
+extern template BSTArray_ce0cb0<BSString>::~BSTArray_ce0cb0();  // callee at 0x10d970
 
 // What is known about one piece of content the Creations menu shows.
 class ContentInfo
