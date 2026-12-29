@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "dcf91cb367b75f2c75cd7974f5a2d4fda3a9ce45ff2a94f595a88bbb61fdc829",
+        "object_sha256": "4681f0b4e85c63d829aa43b795cabaa8c2e06547948623d9df81e317b1949001",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "379d93bfecd2e6dfe42848b46faaad3a739e45e5",
+    "base_sha": "1c402febe1355211791705edd9407c0942cf7463",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "3edfc54e877ce7e5d0280237a13ae4ce37b7c236",
+    "head_sha": "54946a431f50367be2d5c6b2cf8ccd785e5489f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52372856292,
+    "run_id": 52516909004,
     "rva": "0x5cab50",
     "schema": 2,
-    "source_sha256": "a2973e121c3f13042307fb7860e120b8f76ae91b76afb2b0e3be8434fe777ab3",
+    "source_sha256": "92d37bc14943ee86717285ddcb916e62ed1a607748df30eb0b87479ec1617af4",
     "status": "pass",
     "symbols": [
       "?Function5cab50@MagicCaster@@QEAA_NPEAVMagicItem@@PEAVTESObjectREFR@@PEAX_N@Z"
@@ -96,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "372a866d578f0fd0889305c1c30ad25caa5fc25285eebc27243b5bfdf3bde6cb",
           "code_sections": 1,
-          "object_sha256": "dcf91cb367b75f2c75cd7974f5a2d4fda3a9ce45ff2a94f595a88bbb61fdc829"
+          "object_sha256": "4681f0b4e85c63d829aa43b795cabaa8c2e06547948623d9df81e317b1949001"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
-          "source_revision": "a2973e121c3f13042307fb7860e120b8f76ae91b76afb2b0e3be8434fe777ab3"
+          "source_revision": "92d37bc14943ee86717285ddcb916e62ed1a607748df30eb0b87479ec1617af4"
         },
         "symbol_map_sha256": "a36597fd160579f16c86f979bf179027b3dbdf501afaf0f0dc933c23d4ce6663",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
-    "digest": "a2973e121c3f13042307fb7860e120b8f76ae91b76afb2b0e3be8434fe777ab3",
+    "digest": "92d37bc14943ee86717285ddcb916e62ed1a607748df30eb0b87479ec1617af4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
