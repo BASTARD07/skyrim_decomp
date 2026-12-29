@@ -7,7 +7,7 @@
 // the meaning of the fourth lanes of centerOfMass0 and centerOfMass1: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); getBaseTime and getInvDeltaTime of include/hkSweptTransform.h
 // the bodies of BuildAccumulators_b84620 and of hkRigidMotionUtilApplyForcesAndBuildAccumulators: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BuildAccumulators_b84620: GUESS(low); the same work without slowing the bodies down first, except for spheres and characters
-// hkpMotion, hkpBoxMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
+// hkpMotion, hkMotionState, hkSweptTransform, hkTransform, hkStepInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the motions share one vector class with the accumulators here
 // type, deactivationIntegrateCounter, deactivationNumInactiveFrames, motionState, inertiaAndMassInv, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // transform, sweptTransform, deltaAngle, objectRadius, linearDamping, angularDamping, timeFactor, maxLinearVelocity, maxAngularVelocity, deactivationClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // centerOfMass0, centerOfMass1, rotation0, rotation1, centerOfMassLocal, rotation, translation, startTime, endTime, deltaTime, invDeltaTime, a_impulse, a_point: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -187,11 +187,6 @@ static_assert(offsetof(hkpMotion, motionState) == 0x20, "motionState offset");
 static_assert(offsetof(hkpMotion, inertiaAndMassInv) == 0xD0, "inertiaAndMassInv offset");
 static_assert(offsetof(hkpMotion, gravityFactor) == 0x132, "gravityFactor offset");
 static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
-
-// The motion of a body whose inertia differs from axis to axis; it adds no data.
-class hkpBoxMotion : public hkpMotion
-{
-};
 
 // Fills one accumulator for each motion and returns the place behind the last one. An entry of a_motions points to the object
 // that holds a motion, a body for example; the motion starts a_motionOffset bytes behind the start of that object.

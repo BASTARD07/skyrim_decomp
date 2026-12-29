@@ -58,11 +58,11 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             SolverVector x = columns.columnX;
             SolverVector y = columns.columnY;
             SolverVector z = columns.columnZ;
-            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // x and y of the first two columns in turn
-            // z of the first two columns, then z and w of the third
+            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // lanes 0 and 1 of columns x and y in turn
+            // lane 2 of column x and of column y, then lanes 2 and 3 of column z
             const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
-            x.quad = _mm_movelh_ps(low, z.GetQuad());  // the x of all three
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // the y of all three
+            x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
+            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns
             z.quad = high;
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
@@ -70,12 +70,12 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);  // this case takes every motion for one
-            box->inertiaAndMassInv.Store(&accumulator->weight);
+            const hkpMotion& box = *motion;
+            box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored.
-            // NOTE: original asks for the swept transform again for each of the two places, and spreads the share over the lanes twice.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
+            // counts by its share; the two shares add up to one.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -109,8 +109,8 @@ SolverAccumulator* BuildAccumulators_b84620(const hkStepInfo& a_info, void* cons
             SolverAccumulator* accumulator = a_accumulatorsOut;
             motion->inertiaAndMassInv.Store(&accumulator->weight);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored.
-            // NOTE: original asks for the swept transform again for each of the two places, and spreads the share over the lanes twice.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
+            // counts by its share; the two shares add up to one.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -202,11 +202,11 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             SolverVector x = columns.columnX;
             SolverVector y = columns.columnY;
             SolverVector z = columns.columnZ;
-            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // x and y of the first two columns in turn
-            // z of the first two columns, then z and w of the third
+            const __m128 low = _mm_unpacklo_ps(x.GetQuad(), y.GetQuad());  // lanes 0 and 1 of columns x and y in turn
+            // lane 2 of column x and of column y, then lanes 2 and 3 of column z
             const __m128 high = _mm_shuffle_ps(_mm_unpackhi_ps(x.GetQuad(), y.GetQuad()), z.GetQuad(), _MM_SHUFFLE(3, 2, 1, 0));
-            x.quad = _mm_movelh_ps(low, z.GetQuad());  // the x of all three
-            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // the y of all three
+            x.quad = _mm_movelh_ps(low, z.GetQuad());  // lane 0 of all three columns
+            y.quad = _mm_shuffle_ps(_mm_movehl_ps(x.GetQuad(), low), z.GetQuad(), _MM_SHUFFLE(3, 1, 1, 0));  // lane 1 of all three columns
             z.quad = high;
             RotationAxes inverse;
             inverse.columnX.quad = x.quad;
@@ -214,12 +214,12 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             inverse.columnZ.quad = z.quad;
             accumulator->SetRotation(inverse);
 
-            const hkpBoxMotion* box = static_cast<const hkpBoxMotion*>(motion);  // this case takes every motion for one
-            box->inertiaAndMassInv.Store(&accumulator->weight);
+            const hkpMotion& box = *motion;
+            box.inertiaAndMassInv.Store(&accumulator->weight);
             motion->linearVelocity.Store(&accumulator->linearVelocity);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored.
-            // NOTE: original asks for the swept transform again for each of the two places, and spreads the share over the lanes twice.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
+            // counts by its share; the two shares add up to one.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
@@ -265,8 +265,8 @@ SolverAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulators(const hkStep
             SolverAccumulator* accumulator = a_accumulatorsOut;
             motion->inertiaAndMassInv.Store(&accumulator->weight);
 
-            // The centre of mass at the start of the step lies between the two places that the motion has stored.
-            // NOTE: original asks for the swept transform again for each of the two places, and spreads the share over the lanes twice.
+            // The centre of mass at the start of the step lies between the two places that the motion has stored. Each place
+            // counts by its share; the two shares add up to one.
             const hkMotionState& state = motion->motionState;
             const float time = a_info.startTime.storage;
             const hkSweptTransform& swept = state.GetSweptTransform();
