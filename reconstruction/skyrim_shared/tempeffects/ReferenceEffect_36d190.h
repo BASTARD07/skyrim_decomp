@@ -8,7 +8,7 @@
 // BSTempEffect::unk*, ReferenceEffect::unk*, a_time, a_buffer, a_size, a_duration, a_interfaceEffect: GUESS(low)
 // ReferenceEffect::InitializeTransientHitEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReferenceEffect::Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CheckAge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CheckAge: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

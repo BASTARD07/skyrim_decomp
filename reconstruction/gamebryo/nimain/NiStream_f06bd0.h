@@ -5,7 +5,7 @@
 // NiStream::iStr, ::oStr, ::header, ::SaveLinkID, ::GetLinkIDFromObject, NiBinaryStream::_absoluteCurrentPos, ::_readFn, ::_writeFn, ::binary_read, BSStreamHeader::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::GetObjectFromLinkID, ::GetNumberOfLinkIDs: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream::LoadLinkID, ::GetGroupFromID, ::LoadFixedString, ::SetError, ::unk00C, ::unk104, ::unk410, a_error, NiBinaryStream::_unk0C, Read, Write, ReadValue, WriteValue, ReadBytes, WriteBytes: GUESS(low)
-// NiStream::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream::fileName: GUESS(low)
 #pragma once
 
 #include <cstddef>
