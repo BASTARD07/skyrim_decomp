@@ -10,8 +10,8 @@
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // PackageTarget::Target, handle, object, objType, aliasID, interruptTarg, targType, target, value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // PACK_TARG_TYPE, PTT_REFERENCE, PTT_OBJECT, PTT_TYPE, PTT_LINKEDREF, PTT_REF_ALIAS, PTT_INTERRUPT_DATA, PTT_SELF: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// PackageTarget::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_buffer, formID: GUESS(low) STANDIN; placeholder names
+// PackageTarget::InitItem, PackageTarget::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_buffer, a_owner, formID: GUESS(low) STANDIN; placeholder names
 // TESForm, TESObjectREFR, LookupByID, ObjectRefHandle, kNullHandle: from unmapped/support/PackageLocation_4a4c30.h, labelled there
 // BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -92,6 +92,7 @@ public:
         std::int32_t    interruptTarg;
     };
 
+    void InitItem(TESForm* a_owner);  // compared: 0x4a5ec0
     void LoadGame(BGSLoadFormBuffer* a_buffer);
 
     std::uint8_t targType;  // 00

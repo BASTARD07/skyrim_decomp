@@ -17,6 +17,8 @@
 // BSString: STANDIN GUESS(low); declared only here; PackageLocation_4a48c0.h, which includes this header, declares its members, after the BSStringT of the community header
 // NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, Activator, Armor, Book, Container, Door, Ingredient, Light, Misc, Apparatus, Tree, Flora, Furniture, Weapon, Ammo, NPC, KeyMaster, AlchemyItem, ConstructibleObject, Cell, ActorCharacter, Package, Shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::AddCompileIndex, a_file, TESForm::GetFile, a_index, TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::HasEditorID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESForm::LookupByID, a_formID, TESForm::GetFormEditorID, TESForm::GetFormType, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, TESObjectREFR::GetStartingLocation, TESObjectREFR::GetLinkedRef, a_keyword, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, parentCell, ObjectRefHandle, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Flag, kIsInteriorCell, cellFlags, worldSpace, worldLocMarker, aliasName, TESQuest::CreateRefHandleByAliasID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -51,6 +53,7 @@ class BSString;
 class IAIWorldLocation;
 class PackageLocation;
 class TESObjectCELL;
+class TESFile;
 class TESPackage;
 
 // A point in the world.
@@ -112,6 +115,8 @@ class TESForm
 {
 public:
     static TESForm* LookupByID(std::uint32_t a_formID);
+    // Turns a form number of the file into the number the form has in this game.
+    static void AddCompileIndex(std::uint32_t& a_formID, TESFile* a_file);  // callee at 0x1e6d00
 
     virtual ~TESForm();  // 00
     virtual void Slot01();
@@ -175,6 +180,9 @@ public:
 
     // Returns the kind of the form.
     FormType GetFormType() const { return static_cast<FormType>(formType); }
+    // Returns the file at an index among the files that have the form.
+    TESFile* GetFile(std::int32_t a_index) const;  // callee at 0x1e5ae0
+    std::int32_t HasEditorID() const;              // callee at 0x2f9fe0
 
     void*         sourceFiles;      // 08
     std::uint32_t formFlags;        // 10

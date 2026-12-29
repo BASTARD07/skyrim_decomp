@@ -13,6 +13,7 @@
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
 // world: GUESS(low) STANDIN; placeholder names
 // NiPoint3, TESForm, GetLinkedRef, GetWorldSpace, Function303b00, GetPackageThatIsRunning, Function6ea950, currentProcess, Function6767c0, kNearPackageStartLocation, kObjectID, Function4a35f0, kInCell, kAlias_Location, kNearReference, PackageLocation, kObjectType, Function4a3480, kNearLinkedReference, kAlias_Reference, kNearEditorLocation, Function4a3550, TESObjectCELL, ObjectRefHandle, ObjectRefHandlePtr, TESWorldSpace, TESObjectREFR, Actor, TESQuest: from unmapped/support/PackageLocation_4a4c30.h, labelled there
+// TESPackage::GetInterruptOverrideType: GUESS(low); the name the merged skyrim/ai/TESPackage_4972b0.h gives it
 #pragma once
 
 #include <cstddef>
@@ -107,6 +108,7 @@ public:
     const NiPoint3 GetLocationCoord(Actor* a_actor);
     TESObjectREFR* GetLocationReference(Actor* a_actor);
     const NiPoint3 GetSecondLocationCoord(Actor* a_actor);
+    std::int32_t GetInterruptOverrideType() const;  // callee at 0x498840
     TESPackageData* GetCustomPackageData() const;
 
     // Returns the second location of the package, or nothing when its kind has none. GetSecondLocationCoord (0x49ad10) calls it.
