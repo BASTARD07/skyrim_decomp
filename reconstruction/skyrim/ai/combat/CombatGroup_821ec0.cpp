@@ -11,6 +11,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x821ec0 CombatGroup::UpdateStealthPoints821ec0
 // CI hash: 0x821ec0 ?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ
+// Adapted bodies: none
 #include "CombatGroup_821ec0.h"
 
 // The smaller and the larger of two numbers.

@@ -1,14 +1,18 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // JournalMenu, Journal_StatsTab, Journal_SystemTab, MenuEventHandler, BSSystemEvent: EXE_RTTI STANDIN; partial views of the classes this unit declares
 // BSSaveDataEvent, BSGamerProfileEvent, BGSSaveLoadManagerEvent, BSRemoteGamepadEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared by name only
-// Journal_SystemTab::ProcessEvent, Accept, a_cbReg, a_event, a_eventSource, BSTEventSource, AddEventSink, BSIntrusiveRefCounted, _refCount, registered, MenuControls, RegisterHandler, BSScaleformManager, LoadMovie, ScaleModeType, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, UIBlurManager, IncrementBlurCount, SendHUDMessage, PushHUDMode, questsTab, statsTab, systemTab, unkD0, unkD8, unkE0, kShowAll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Journal_SystemTab::ProcessEvent, Accept, a_cbReg, a_event, a_eventSource, BSTEventSource, AddEventSink, BSIntrusiveRefCounted, _refCount, registered, MenuControls, RegisterHandler, BSScaleformManager, LoadMovie, ScaleModeType, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, UIBlurManager, IncrementBlurCount, SendHUDMessage, PushHUDMode, questsTab, statsTab, systemTab, unkD0, unkD8, unkE0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSWin32SystemUtility: EXE_RTTI STANDIN
-// BSWin32SystemUtility::Function1598ef0, a_modeName: GUESS(low); the first as in bsinput/BSWin32GamerProfile_d02b10.h
+// BSWin32SystemUtility::GetProcessUtility, a_modeName: GUESS(low); the first as in the merged bsinput/BSWin32SystemUtility_1598ef0.h
+// kExactFit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ScaleModeType stands outside GFxMovieView here as in the merged CraftingMenu_916040.h, the matched unit of 0x116fda0 has it inside
+// kJournalContext: CRASHLOGGER_PDB(59818@2026.10.24); INPUT_CONTEXT_ID::kJournal there, the enum of IMenu.h has only the values its units need
+// The merged unit of 0x9ad7b0 has stand-in types for the parameters of Function9ad7b0; this caller shows what they are.
+// g_ui219e5c0: other merged units type this object as UI; here it has the class of the matched 0x11696e0
 // Unk11696e0, Unk11696e0::Function11696e0: GUESS(low); as in unmapped/leaves/Unk11696e0_11696e0.cpp
 // UI3DSceneManager_98ad10, ActivateLightScheme, a_scheme: GUESS(low) STANDIN; as in skyrim/interface/UI3DSceneManager_98ad10.h
-// Function9ad7b0, a_tab, a_view, a_delegate, a_sink, a_handler, eventSource, unk00, unk0D, unkE1: GUESS(low)
+// Function9ad7b0, a_tab, a_view, a_delegate, a_sink, a_handler, eventSource, unk0D, unkE1: GUESS(low)
 // g_scaleformManager369b060, g_ui219e5c0, g_ui3DSceneManager3230a00, g_menuControls31dfd78, g_uiBlurManager3230018, g_journalMovieName1989e40, g_journalModeName1989e50: GUESS(low)
 // IMenu, JournalTab, Journal_QuestsTab, BSTEventSink, GPtr, GFxMovieView, FxDelegate, CallbackProcessor: from the included headers, labelled there
 #pragma once
@@ -33,9 +37,10 @@ public:
 class BSWin32SystemUtility
 {
 public:
-    static BSWin32SystemUtility* Function1598ef0();
+    virtual ~BSWin32SystemUtility();  // 00
 
-    std::uint64_t unk00;                           // 00
+    static BSWin32SystemUtility* GetProcessUtility();  // callee at 0x1598ef0
+
     BSTEventSource<BSSystemEvent> eventSource;     // 08
 };
 
@@ -99,8 +104,11 @@ static_assert(sizeof(Journal_SystemTab) == 0x38, "Journal_SystemTab size");
 // Only the scale mode this menu uses.
 enum class ScaleModeType : std::uint32_t
 {
-    kShowAll = 2
+    kExactFit = 2
 };
+
+// The input context of the journal.
+constexpr INPUT_CONTEXT_ID kJournalContext = static_cast<INPUT_CONTEXT_ID>(12);
 
 class BSScaleformManager
 {
@@ -118,7 +126,7 @@ public:
 class UI3DSceneManager_98ad10
 {
 public:
-    void ActivateLightScheme(std::uint32_t a_scheme);  // callee at 0x98ad10
+    void ActivateLightScheme(std::int32_t a_scheme);  // callee at 0x98ad10
 };
 
 class SendHUDMessage

@@ -4,7 +4,7 @@
 // BGSStoryTeller, BGSStoryTeller::queuedStopQuests, BGSStoryTeller::infoClearQuests, BGSStoryTeller::helloTopicQuests: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // BGSStoryManagerQuestNode, BGSStoryManagerQuestNode::quests, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // The merged BGSStoryManagerQuestNode.h has its own array without a search, so this view uses the one of bscore/BSTArray_ce0a20.h.
-// BGSStoryTeller::Function539830, g_storyTeller: GUESS(low); as in the merged BGSStoryManagerQuestNode_538e50.h
+// BGSStoryTeller::Function539830, g_storyTeller: GUESS(low); as in the merged BGSStoryManagerQuestNode_538e50.h, which has the parameter as a pointer to const
 // The body of Function539830 has the form of the merged unmapped/support/FreeFunction_539830.cpp, which compiles the same function on its own.
 // BGSStoryManagerQuestNode::Function538c40, a_quest, count, unk00: GUESS(low)
 #pragma once
