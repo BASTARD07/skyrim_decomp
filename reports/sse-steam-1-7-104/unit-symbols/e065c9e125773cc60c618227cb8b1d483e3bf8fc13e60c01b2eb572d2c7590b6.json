@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function676f60@Actor@@QEAA_NXZ": {
+      "rva": 6778720,
+      "size": 140
+    },
+    "?OnClear1@ActorProcess676f60@@QEAAXXZ": {
+      "rva": 7348960,
+      "size": null
+    },
+    "?GetSub@ActorProcess676f60@@QEAAPEAUActorSub676f60@@XZ": {
+      "rva": 7479568,
+      "size": null
+    },
+    "?ClearSub@ActorSub676f60@@QEAAXI@Z": {
+      "rva": 17189600,
+      "size": null
+    },
+    "?GetExtra@Actor@@QEAAPEAUActorExtra676f60@@XZ": {
+      "rva": 3063008,
+      "size": null
+    },
+    "?ApplyExtra@ActorExtra676f60@@QEAAX_NI@Z": {
+      "rva": 17091184,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function74c380@Actor@@QEAA_NXZ": {
+      "rva": 7652224,
+      "size": 244
+    },
+    "?Function6abb10@Actor@@QEAA_NXZ": {
+      "rva": 6994704,
+      "size": null
+    },
+    "?g_state31df408@@3PEAUState31df408@@EA": {
+      "rva": 52294664,
+      "size": null
+    },
+    "?Function681d60@Actor@@QEBA_NXZ": {
+      "rva": 6823264,
+      "size": null
+    },
+    "?Function725300@ActorProcess676f60@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ": {
+      "rva": 7492352,
+      "size": null
+    },
+    "?Function17ed00@@YA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1568000,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function676f60@Actor@@QEAA_NXZ",
+        "rva": "0x676f60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnClear1@ActorProcess676f60@@QEAAXXZ",
+        "rva": "0x7022e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSub@ActorProcess676f60@@QEAAPEAUActorSub676f60@@XZ",
+        "rva": "0x722110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearSub@ActorSub676f60@@QEAAXI@Z",
+        "rva": "0x1064ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtra@Actor@@QEAAPEAUActorExtra676f60@@XZ",
+        "rva": "0x2ebce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyExtra@ActorExtra676f60@@QEAAX_NI@Z",
+        "rva": "0x104ca70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function74c380@Actor@@QEAA_NXZ",
+        "rva": "0x74c380",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6abb10@Actor@@QEAA_NXZ",
+        "rva": "0x6abb10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_state31df408@@3PEAUState31df408@@EA",
+        "rva": "0x31df408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function681d60@Actor@@QEBA_NXZ",
+        "rva": "0x681d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function725300@ActorProcess676f60@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "rva": "0x725300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function17ed00@@YA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ed00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
