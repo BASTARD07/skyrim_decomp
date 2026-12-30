@@ -24,6 +24,8 @@
 // twin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // other, a_triangle, a_index, a_link, a_first, a_second: GUESS(low)
 // kIndexMask, unk54: GUESS(low)
+// null: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkgpTriangulatorType_1157040.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14196bba0.cpp:21 resembles Edge::null (the same function as in bshavok/hkgpTriangulatorType_1157040.h; not opened while drafting; comments there credit parts of that file to the Havok SDK)
 #pragma once
 
 #include <cstddef>
@@ -88,6 +90,13 @@ struct hkgpMeshBase
         {
             m_index = static_cast<std::int32_t>(a_link & kIndexMask);
             m_triangle = reinterpret_cast<Triangle*>(a_link & ~kIndexMask);
+        }
+
+        // The edge that stands for "no edge".
+        static const Edge& null()
+        {
+            static Edge edge(nullptr, 0);
+            return edge;
         }
 
         // The number of the edge that follows: 1, 2 and 0, two bits each.
