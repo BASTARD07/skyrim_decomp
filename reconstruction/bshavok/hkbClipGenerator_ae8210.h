@@ -116,7 +116,7 @@ public:
     void activateInternal();  // external: 0xaeb420
     void checkAtEnd();        // external: 0xaeb5c0
     void computeBeginAndEndLocalTime(float a_timestep, float& a_beginLocalTime, float& a_endLocalTime, std::int32_t& a_loops,
-        bool& a_endOfClip) const;  // external: 0xaea1b0
+        bool& a_endOfClip) const;  // compared: 0xaea1b0
     void computeMotion(const hkbContext& a_context, float a_beginLocalTime, float a_endLocalTime, std::int32_t a_loops,
         hkQsTransform& a_motion) const;  // external: 0xaea3c0
     void processCyclicTriggers(float a_beginLocalTime, float a_endLocalTime, std::int32_t a_loops, hkbEventQueue& a_eventQueue,

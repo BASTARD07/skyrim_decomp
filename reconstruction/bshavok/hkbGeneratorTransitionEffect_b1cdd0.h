@@ -5,8 +5,8 @@
 // character, behaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGeneratorTransitionEffect: EXE_RTTI STANDIN; declared again because bshavok/hkbGeneratorTransitionEffect_b1cae0.h brings another hkReferencedObject than hkbBehaviorGraph_ace230.h
 // transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes: OBSERVED; names and offsets from the image's reflection data
-// updateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_context, a_syncInfo, unk61, Functionb1d080, Functionb29ef0, a_graph, a_blendIn, a_blendOut, kStateStarting, kStateActive, kStateEchoed: GUESS(low)
+// UpdateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_context, a_infoOut, unk61, Functionb1d080, Functionb29ef0, a_graph, a_blendIn, a_blendOut, kStateStarting, kStateActive, kStateEchoed: GUESS(low)
 // hkbGeneratorSyncInfo, NodeInfo: from bshavok/hkbBehaviorGraph_ace230.h, labelled there
 #pragma once
 
@@ -36,7 +36,7 @@ public:
     static constexpr std::int8_t kStateActive = 2;
     static constexpr std::int8_t kStateEchoed = 3;
 
-    void updateSync(const hkbContext& a_context, hkbGeneratorSyncInfo& a_syncInfo);  // compared: 0xb1cdd0
+    void UpdateSync(const hkbContext& a_context, NodeInfo& a_infoOut);  // 19, compared: 0xb1cdd0
     void Functionb1d080(hkbBehaviorGraph& a_graph);                                  // callee at 0xb1d080
     void Functionb29ef0(float& a_blendIn, float& a_blendOut) const;                  // callee at 0xb29ef0
 

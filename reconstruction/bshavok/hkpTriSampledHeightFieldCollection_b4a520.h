@@ -2,7 +2,7 @@
 // Code origin: the body is adapted from the sibling body named below and corrected against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpTriSampledHeightFieldCollection, hkpSampledHeightFieldShape: EXE_RTTI STANDIN; only what this function needs is declared
-// hkpTriSampledHeightFieldCollection::GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24); the name table has it as getChildShape of the base hkpShapeContainer; the class is from the table of virtual functions
 // The adapted body of GetChildShape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldcollection.cpp:467 (CC0-1.0)
 // xRes, zRes: GUESS(low)

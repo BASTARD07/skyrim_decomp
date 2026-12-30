@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // TreeNode16, minimum, maximum, left, right, unk24, parentAndLeaf, skip, unk2C, NodePool16, Get, BoundsTree16, UpdateNode, unk00, nodes: GUESS(low); offsets and sizes are from the listing
 // CollectNodes, a_index, a_branches, a_leaves: GUESS(low)
-// hkArray: declared and labelled in hkArray.h
+// hkArray: only named here; declared and labelled in bshavok/hkArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "hkArray.h"
+template <class T>
+struct hkArray;
 
 struct TreeNode16
 {

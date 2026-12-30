@@ -4,7 +4,7 @@
 // hkTransform, hkTransform::rotation, hkTransform::translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkpShapeCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Functionb37940, Functionb37b50, ShapeInFrame, frame, shape, g_identityTransform, a_frame, a_collection, a_tree, a_unk3, a_unk4, a_unk5, a_stack: GUESS(low)
-// The CrashLogger name table lists 0xb37940 under hkpTriSampledHeightFieldCollection without a real name; it takes any collection and no object, so it is a free function here, as merged headers declare it
+// The CrashLogger name table lists 0xb37940 under hkpTriSampledHeightFieldCollection without a real name; it takes any collection and no object, so it is a free function here, as in bshavok/bhkTriSampledHeightFieldBvTreeShape_10937f0.h, which has other types for the parameters
 #pragma once
 
 #include <cstddef>

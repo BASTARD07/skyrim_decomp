@@ -4,13 +4,14 @@
 // TreeNode_1135980, maximum, minimum, left, right, unk0C, unk14, parentAndLeaf, skip, unk1C, data, kLeaf, NodePool_1135980, Get, BoundsTree_1135980, UpdateNode, unk00, nodes, a_node, a_index, a_skip, Smaller_1135980, Larger_1135980, a_left, a_right: GUESS(low); offsets are from the listing
 // The same pool, node and owner are Unlock1135e30, Element1135e30 (skyrim_shared/pathfinding/Unlock1135e30.h) and Owner1135de0 (skyrim_shared/pathfinding/Owner1135de0.h), which show no members of the node; the size of the node is from there
 // CollectNodes, a_index, a_branches, a_leaves: GUESS(low)
-// hkArray: declared and labelled in hkArray.h
+// hkArray: only named here; declared and labelled in bshavok/hkArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkArray.h"
+template <class T>
+struct hkArray;
 
 // A node of a tree of boxes whose limits are 16-bit numbers.
 struct TreeNode_1135980

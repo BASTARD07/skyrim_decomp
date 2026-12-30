@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // Recipe reason: Havok is built with the older compiler and without exceptions.
-// 0xb1cdd0 hkbGeneratorTransitionEffect::updateSync
+// 0xb1cdd0 hkbGeneratorTransitionEffect::UpdateSync
 // Adapted bodies: none
 #include "hkbGeneratorTransitionEffect_b1cdd0.h"
 
 // Takes the length of the transition from its own generator, starts that generator's echo and places the generator that
 // follows, then reports the timing of the transition's generator as not mirrored.
-void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGeneratorSyncInfo& a_syncInfo)
+void hkbGeneratorTransitionEffect::UpdateSync(const hkbContext& a_context, NodeInfo& a_infoOut)
 {
     hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
     const NodeInfo&         info = graph->GetNodeInfo(transitionGenerator);
@@ -58,6 +58,6 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGe
         }
     }
 
-    hkString::memCpy(&a_syncInfo, &info.syncInfo, sizeof(hkbGeneratorSyncInfo));
-    a_syncInfo.isMirrored = false;
+    hkString::memCpy(&a_infoOut.syncInfo, &info.syncInfo, sizeof(hkbGeneratorSyncInfo));
+    a_infoOut.syncInfo.isMirrored = false;
 }
