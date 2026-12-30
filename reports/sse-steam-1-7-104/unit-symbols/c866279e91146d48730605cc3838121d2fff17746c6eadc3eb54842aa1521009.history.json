@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c866279e91146d48730605cc3838121d2fff17746c6eadc3eb54842aa1521009.json",
+  "versions": [
+    {
+      "sha256": "c866279e91146d48730605cc3838121d2fff17746c6eadc3eb54842aa1521009",
+      "base": null,
+      "added": [
+        "?Function538c40@BGSStoryManagerQuestNode@@QEBAIXZ",
+        "?g_storyTeller@@3PEAVBGSStoryTeller@@EA"
+      ]
+    }
+  ]
+}

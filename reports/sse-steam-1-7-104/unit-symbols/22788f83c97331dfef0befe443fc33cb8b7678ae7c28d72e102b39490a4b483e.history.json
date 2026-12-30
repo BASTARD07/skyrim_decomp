@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22788f83c97331dfef0befe443fc33cb8b7678ae7c28d72e102b39490a4b483e.json",
+  "versions": [
+    {
+      "sha256": "22788f83c97331dfef0befe443fc33cb8b7678ae7c28d72e102b39490a4b483e",
+      "base": null,
+      "added": [
+        "?GetAnimationEndTime@AnimationSystemUtils@@YAMAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@@Z",
+        "?g_epsilon1829400@@3MB"
+      ]
+    }
+  ]
+}

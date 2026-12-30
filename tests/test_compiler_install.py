@@ -82,6 +82,13 @@ class CompilerInstall(unittest.TestCase):
         self.assertTrue(any('--accept-license' in line and compiler_install.OPT_OUT in line for line in self.log))
         self.assertEqual(pr_bot.lacking_toolchains([VS2005, UPDATE1]), set())
 
+    def test_the_bot_does_not_accept_a_licence_no_authorization_covers(self):
+        self.enable()
+        self.install('19.11.25548')
+        self.install('19.11.25548')
+        self.assertEqual(self.calls, [])
+        self.assertEqual(sum('--accept-vs2017-license' in line for line in self.log), 1)
+
     def test_a_failed_or_timed_out_install_is_not_tried_again(self):
         for toolset, code, raises in ((VS2005, 1, None), (UPDATE1, 0, subprocess.TimeoutExpired('x', 1800))):
             self.enable()

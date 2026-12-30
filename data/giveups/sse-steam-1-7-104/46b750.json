@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterator forms and erase helpers"
+      ],
+      "still_differs": "same length; one pointer lies in another slot, the size is read again and a float changes its register",
+      "suspected_cause": "an inlined erase helper",
+      "best_similarity": 49.65,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2474a85860c950ba7c6a679aac7ff8cbf17422a33d4d4c494c5eeea9edc8eede.json",
+  "versions": [
+    {
+      "sha256": "2474a85860c950ba7c6a679aac7ff8cbf17422a33d4d4c494c5eeea9edc8eede",
+      "base": null,
+      "added": [
+        "__real@3dcccccd",
+        "__real@ff7fffff",
+        "?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ",
+        "?g_clock324430c@@3MA",
+        "?g_stealthDrainRate20a38c0@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?fCombatStealthPointMax@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_searchDelay20a38a8@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_initialSearchDelay20a3890@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_searchDelay9820a3860@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_searchDelay9c20a3878@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_stealthGainRate20a38d8@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_stealthMinimumGain20a38f0@@3V?$SettingT@VGameSettingCollection@@@@A"
+      ]
+    }
+  ]
+}
