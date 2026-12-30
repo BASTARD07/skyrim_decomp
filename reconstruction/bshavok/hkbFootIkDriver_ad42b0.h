@@ -5,7 +5,7 @@
 // hkbContext, hkbCharacter, hkbCharacterSetup, hkbCharacterData, character, setup, data, modelUpMS, footIkDriverInfo, worldFromModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // isSetUp: OBSERVED; the name merged headers record from the image's reflection data
 // LegData, legs, solver, unk00, unk10, unk20, setUpLegs, a_context, a_skeleton: GUESS(low)
-// BSIFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // g_footIkInterface: GUESS(low); the name in the merged unit named below
 // GetScale, Slot01, GetInterfaceScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
 // hkbFootIkDriverInfo and its members, hkaSkeleton, hkVector4, hkArray, hkBool, hkReferencedObject: from the included header, labelled there
@@ -99,16 +99,16 @@ public:
     hkbCharacter* character;  // 00
 };
 
-// The game's side of the foot placement. The one object is the BGSFootIkRaycastInterfaceDB of the merged
-// unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h, which leaves out the virtual functions; the game's own GetScale returns 1.
-class BSIFootIkRaycastInterfaceDB
+// The game's side of the foot placement, up to its virtual functions, which the merged
+// unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h leaves out. GetScale is the merged 0x54aef0.
+class BGSFootIkRaycastInterfaceDB
 {
 public:
-    virtual ~BSIFootIkRaycastInterfaceDB();  // 00
+    virtual ~BGSFootIkRaycastInterfaceDB();  // 00
     virtual void  Slot01();                  // 01
     virtual float GetScale() const;          // 02
 };
-extern BSIFootIkRaycastInterfaceDB* g_footIkInterface;  // data at 0x325bb88
+extern BGSFootIkRaycastInterfaceDB* g_footIkInterface;  // 0x325bb88
 
 class hkbFootIkDriver : public hkReferencedObject
 {

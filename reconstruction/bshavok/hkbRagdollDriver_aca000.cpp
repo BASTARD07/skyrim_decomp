@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through the merged unit named below; CrashLogger PDB names and community headers through the included headers).
 // Code origin: the body is an original reconstruction from the pinned image listing; the three helpers are adapted from the merged unit named below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xaca000 hkbRagdollDriver::updateRagdollPoseWS
 // Adapted bodies: getMemoryRouter, GetPoseBlockSize, HeapAllocatePose, from bshavok/hkbRagdollDriver_ac9dd0.cpp (CC0-1.0)

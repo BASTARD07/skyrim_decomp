@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through bshavok/hkbRagdollDriver_ac9dd0.h, the public Fallout 4 sibling decompilation, CrashLogger PDB names, community headers and the sources named there).
 // Code origin: original declarations; the helpers in the .cpp are adapted, as said there.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CopyScaled_ac9010, CopyScaledac9090, Functionbf06e0: GUESS(low); the names that the merged units of these callees have
 // PoseWorldToLocal, PoseLocalToWorld, a_useFirst, a_count, a_source, a_target, a_factor, a_numBones, a_parentIndices, a_worldFromModel, a_poseWorld, a_poseLocal, a_transforms: GUESS(low)
 #pragma once
