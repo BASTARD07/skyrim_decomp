@@ -7,7 +7,7 @@
 // Actor, TESObjectREFR, TESForm, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, BGSScene, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetDialogueWithPlayer, GetCurrentScene, Get3D2, EndDialogue, AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::flags, TESObjectREFR::LOADED_REF_DATA, TopicData::topic, IsGhost, currentFade, loadedData, boolBits, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEssentialDownTimer, SetTalkingToPlayer, GetTopicInfo, TopicData, topicType: GUESS(low); as in merged units
-// SetNodeSucceeded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name merged units give 0x4965e0
+// SetNodeSucceeded: GUESS(low); the name merged units give 0x4965e0
 // GetActor, GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
 // kForceGreetingBit, IsFadeForced, kFadeForcedBit, kPlayerGreetingSubtype, DialogueActorPointer, IsFadingIn, g_playerHandle3230774, g_player3230778, g_fadeEnabled20d663c: GUESS(low)
 // a_actor, a_context, a_flag, a_forceGreet, a_topic, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)

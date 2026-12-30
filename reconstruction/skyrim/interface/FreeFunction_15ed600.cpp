@@ -9,7 +9,7 @@
 // Records in the view how much content the request with the number 0 has: nothing, one piece or more.
 void Function15ed600(View15ed600& a_view)
 {
-    // The search of CreationsRequest::FindById, written out here: the original has it in this function with one way out of the loop.
+    // The first request with the number 0, as CreationsRequest::FindById would give it.
     CreationsRequest* request = nullptr;
     for (CreationsRequest::Iterator it(CreationsRequest::all); it.Index() < CreationsRequest::all.iSize; ++it) {
         if ((*it)->id == CreationsRequest::kId_0) {
