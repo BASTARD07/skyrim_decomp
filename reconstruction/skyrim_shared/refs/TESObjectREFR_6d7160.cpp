@@ -50,7 +50,7 @@ bool TESObjectREFR_6d7160::TestEffects(TESObjectREFR_6d7160* caster, Spell6d7160
                 magnitude *= scale;
             }
         }
-        magnitude *= effects.Resistance(spell, entry, false);
+        magnitude *= effects.CheckResistance(spell, entry, nullptr);
         immediate += magnitude;
         if (duration > 0.0f) {
             sustained += duration * magnitude;

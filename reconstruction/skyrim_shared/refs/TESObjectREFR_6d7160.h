@@ -2,16 +2,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // TESObjectREFR_6d7160, EffectEntry6d7160, EffectForm6d7160, Spell6d7160, ValueOwner6d7160, EffectTarget6d7160: STANDIN GUESS(low); from effect traversal and actor component access.
-// TestEffects, IsBlocked, Allows, IsDefeated, Has, Cost, Scale, Applies, Radius, Magnitude, Duration, Resistance, GetValue, At: GUESS(low); from range and magnitude computations.
+// TestEffects, IsBlocked, Allows, IsDefeated, Has, Cost, Scale, Applies, Radius, Magnitude, Duration, GetValue, At: GUESS(low); from range and magnitude computations.
 // gRadiusUnits6d7160, EffectForm6d7160::flags, value, form, entries, count, x, y, z, values, effects, Unk_NN: GUESS(low); from observed fields.
 // caster, spell, adjust, time, damage, checkRange, kHealth, defeated, immediate, sustained, longest, scale, i, entry, magnitude, units, radius, dx, dy, dz, duration, health, shield, bit: GUESS(low)
-// MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EffectTarget6d7160 layout from RE/M/MagicTarget.h
+// MagicTarget::CheckResistance, TESBoundObject, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); EffectTarget6d7160 layout from RE/M/MagicTarget.h
 #pragma once
 
 extern float gRadiusUnits6d7160;
 
 struct TESObjectREFR_6d7160;
 struct Spell6d7160;
+struct TESBoundObject;
 
 struct EffectForm6d7160
 {
@@ -75,7 +76,7 @@ struct EffectTarget6d7160
     virtual void Unk_07();
     virtual void Unk_08();
     virtual void Unk_09();
-    virtual float Resistance(Spell6d7160*, EffectEntry6d7160*, bool);
+    virtual float CheckResistance(Spell6d7160*, EffectEntry6d7160*, TESBoundObject*);
     struct SpellDispelData;
     SpellDispelData* postUpdateDispelList; // 08
     unsigned char flags; // 10
