@@ -4,7 +4,7 @@
 // hkpAllRayHitTempCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); its table is the one the constructor at 0x6b9ee0 stores, although the merged unit of that address names the class hkpAllRayHitCollector
 // hkpAllRayHitTempCollector::hits: CRASHLOGGER_PDB(59818@2026.10.24)
 // ConeProjectile: EXE_RTTI STANDIN; the owner is the one the function index guesses; partial view
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged projectile headers bring handles without a smart pointer
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged projectile headers bring handles without a smart pointer
 // shooter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FindReferenceFor3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkPickData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, declared only in the included bshavok/bhkWorld.h
@@ -14,7 +14,8 @@
 // bhkWorld, bhkWorld::PickObject: from bshavok/bhkWorld.h; hkpAllRayHitCollector, hkpRayHitCollector, HitArray1061760: from unmapped/support/hkpAllRayHitCollector_1061760.h; hkpWorldObject, GetHavokProperty: from bshavok/FreeFunction_1047d80.h; labelled there
 // BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 // ConeProjectile::Function7e2c80, NiCollisionObject::GetSceneObject, SetCollector, GetHitOwner, collidable, owner, collisionObject, GetHitCollisionObject, GetHitObject, kCollisionObjectKey: GUESS(low)
-// TESForm::unk08, hkpCollidable_9bd4f602::unk00, NiCollisionObject::unk00, ConeProjectile::unk030, a_object, a_collector, a_hit, a_ignored, a_world, a_pick, collector, shooterHandle, shooterRef, others, object, ref, i: GUESS(low)
+// hkpCollidable_9bd4f602::unk00, NiCollisionObject::unk00, ConeProjectile::unk030, a_object, a_collector, a_hit, a_ignored, a_world, a_pick, collector, shooterHandle, shooterRef, others, object, ref, i: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -26,6 +27,7 @@
 #include "generated/crashlogger_pdb/types/hkpWorldRayCastInput.h"
 #include "skyrim_shared/refs/BSPointerHandle_194880.h"
 #include "unmapped/support/hkpAllRayHitCollector_1061760.h"
+#include "../forms/TESForm.h"
 
 struct hkpClosestRayHitCollector;
 
@@ -53,13 +55,6 @@ static_assert(sizeof(hkpAllRayHitTempCollector) == 0x320, "hkpAllRayHitTempColle
 // The key under which a physics body stores the collision object it belongs to.
 constexpr std::uint32_t kCollisionObjectKey = 2;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

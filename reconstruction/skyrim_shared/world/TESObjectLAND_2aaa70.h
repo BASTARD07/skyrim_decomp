@@ -4,16 +4,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:236 resembles TESObjectLAND::GetTexturePercent (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 // Labels: v2
-// TESObjectLAND, TESObjectLAND::data, TESLandTexture, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, LoadedLandData::heights, LoadedLandData::percents, LoadedLandData::defQuadTextures, LoadedLandData::quadTextures, TESForm, TESChildCell, TESObjectCELL, QueuedFile, NiNode, NiPoint3, OBJ_LAND, OBJ_LAND::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND, TESObjectLAND::data, TESLandTexture, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, LoadedLandData::heights, LoadedLandData::percents, LoadedLandData::defQuadTextures, LoadedLandData::quadTextures, TESChildCell, TESObjectCELL, QueuedFile, NiNode, NiPoint3, OBJ_LAND, OBJ_LAND::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::GetLandCoords: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger files GetLandCoords under TESObjectCELL, the image calls it with the land as the first argument
-// TESObjectLAND::Function2aaa70, TESObjectLAND::GetTexturePercent, TESObjectLAND::GetQuadTexture, TESObjectLAND::GetDefaultQuadTexture, LandCoords, LandCoords::quadrant, LandCoords::offsetX, LandCoords::offsetY, LandCoords::vertex, LandCoords::vertices, LandCoords::upperTriangle, LandCoords::mirrored, LandCoords::unk00, LandCoords::unk24, LandCoords::unk30, LandCoords::unk38, LandCoords::unk39, LandCoords::unk3A, LandCoords::unk3B, LandCoords::unk4E, LoadedLandData::unk2D48, OBJ_LAND::unk01, TESForm::vtable, TESForm::unk08, TESChildCell::vtable, kTextureLayers, kBlendLayers, kVerticesPerQuadrant, kPercentScale, kFullShare, position, mode, texture, coords, total, best, bestLayer, layer, share, quadrant, vertex: GUESS(low)
+// TESObjectLAND::Function2aaa70, TESObjectLAND::GetTexturePercent, TESObjectLAND::GetQuadTexture, TESObjectLAND::GetDefaultQuadTexture, LandCoords, LandCoords::quadrant, LandCoords::offsetX, LandCoords::offsetY, LandCoords::vertex, LandCoords::vertices, LandCoords::upperTriangle, LandCoords::mirrored, LandCoords::unk00, LandCoords::unk24, LandCoords::unk30, LandCoords::unk38, LandCoords::unk39, LandCoords::unk3A, LandCoords::unk3B, LandCoords::unk4E, LoadedLandData::unk2D48, OBJ_LAND::unk01, TESChildCell::vtable, kTextureLayers, kBlendLayers, kVerticesPerQuadrant, kPercentScale, kFullShare, position, mode, texture, coords, total, best, bestLayer, layer, share, quadrant, vertex: GUESS(low)
 // TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject: EXE_RTTI
 // TESObjectLAND::GetGeometryAt, normal, faceNormal: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class NiAVObject;
 class NiNode;
@@ -61,13 +63,6 @@ static_assert(0x50 == sizeof(LandCoords), "the land position record");
 constexpr float kPercentScale = 1.0f / 255.0f;
 constexpr float kFullShare = 1.0f;
 
-// Stand-ins for the two bases of TESObjectLAND; only their sizes matter here.
-class TESForm
-{
-public:
-    void*        vtable;
-    std::uint8_t unk08[0x18];
-};
 static_assert(0x20 == sizeof(TESForm), "the form base");
 
 class TESChildCell

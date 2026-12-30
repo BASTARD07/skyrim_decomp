@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB layouts; the image's run-time type information; the sources the included headers name; sibling resemblances noted by origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorProcess, Actor, TESObjectREFR, TESForm, ActiveEffect, BGSSaveLoadGame: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
+// ActorProcess, Actor, TESObjectREFR, ActiveEffect, BGSSaveLoadGame: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
 // TESObjectREFR::CreateRefHandle, ObjectRefHandle, ActorHandle, Actor::currentProcess, Actor::boolFlags, Actor::kIsCommandedActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); MiddleHighProcessData is a partial view
 // CommandedActorData, CommandedActorData::commandedActor, CommandedActorData::activeEffect, MiddleHighProcessData::commandingActor: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -10,11 +10,12 @@
 // ActorProcess::SetCommandingActor, ActorProcess::AddCommandedActor, ActorProcess::RemoveCommandedActor, BGSSaveLoadGame::IsLoading: GUESS(low); from what the functions do
 // a_commander, a_commanded, a_effect, a_data, ActorPointer18ff80: GUESS(low)
 // g_commandedActorsLock32442a0, gBGSSaveLoadGame, g_invalidHandle219e55c: GUESS(low); as in the merged units that use these globals
-// unk08, unk0A0, unk100, unk200, unk30: GUESS(low); not used here
+// unk0A0, unk100, unk200, unk30: GUESS(low); not used here
 // BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h and its includes; labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018b9d0.cpp:274 resembles BGSSaveLoadGame::IsLoading (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // unk000: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::middleHigh, ActorProcess::middleLow: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -22,17 +23,11 @@
 
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 #include "skyrim_shared/refs/HandleManager18ff80.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class ActiveEffect;
 class ActorProcess;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

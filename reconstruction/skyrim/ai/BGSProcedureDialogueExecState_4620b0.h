@@ -4,14 +4,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_8_f4.cpp:141
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessHigh, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, arContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor, TESObjectREFR, TESForm, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, BGSScene, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, BGSScene, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetDialogueWithPlayer, GetCurrentScene, Get3D2, EndDialogue, AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::flags, TESObjectREFR::LOADED_REF_DATA, TopicData::topic, IsGhost, currentFade, loadedData, boolBits, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEssentialDownTimer, SetTalkingToPlayer, GetTopicInfo, TopicData, topicType: GUESS(low); as in merged units
 // SetNodeSucceeded: GUESS(low); the name merged units give 0x4965e0
 // GetActor, GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
 // kForceGreetingBit, IsFadeForced, kFadeForcedBit, kPlayerGreetingSubtype, DialogueActorPointer, IsFadingIn, g_playerHandle3230774, g_player3230778, g_fadeEnabled20d663c: GUESS(low)
 // a_actor, a_context, a_flag, a_forceGreet, a_topic, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)
-// Slot01 to SlotD9, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
+// Slot3B to SlotD9, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@
 
 #include "../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "IProcedureTreeExecState.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSScene;
 class TESTopic;
@@ -53,24 +55,6 @@ public:
     float        currentFade;  // 130
 };
 static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFade offset");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    std::uint8_t unk08[0x18];  // 08
-};
 
 class LOADED_REF_DATA;
 

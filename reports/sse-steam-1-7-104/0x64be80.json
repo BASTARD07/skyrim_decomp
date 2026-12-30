@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,32 +27,35 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0c19634402b6fd0f2f9956dd5e755b8f81c02a9529c2763c3f7795cb73463115",
+        "object_sha256": "4d80ff891cf49d18c15baefb2dd3d4dd2261021d0a14f87216c6842fc3a05f72",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/OwningArray5b6ed0.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
           "reconstruction/skyrim/magic/ChainExplosion_64be80.cpp",
-          "reconstruction/skyrim/magic/ChainExplosion_64be80.h"
+          "reconstruction/skyrim/magic/ChainExplosion_64be80.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52692447181,
     "rva": "0x64be80",
     "schema": 2,
-    "source_sha256": "7da61519ba5810f02509ec74d6c9064a16f48bc817d128af7f7bb9d85cb05ce9",
+    "source_sha256": "947b430691f8c7e82ee1e7fd03a13847e498700deedf99f43511174029d4d7d8",
     "status": "pass",
     "symbols": [
       "?FindNextTarget@ChainExplosion@@QEAA_NXZ"
@@ -97,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "edb0531a8c134bfb572aabf72037fc94406ec7023814210eb5ba07703e4ba3bf",
           "code_sections": 8,
-          "object_sha256": "0c19634402b6fd0f2f9956dd5e755b8f81c02a9529c2763c3f7795cb73463115"
+          "object_sha256": "4d80ff891cf49d18c15baefb2dd3d4dd2261021d0a14f87216c6842fc3a05f72"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -216,7 +219,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ChainExplosion_64be80.cpp",
-          "source_revision": "7da61519ba5810f02509ec74d6c9064a16f48bc817d128af7f7bb9d85cb05ce9"
+          "source_revision": "947b430691f8c7e82ee1e7fd03a13847e498700deedf99f43511174029d4d7d8"
         },
         "symbol_map_sha256": "079215acb8efb38f42a1ab943209cd74a55d9d2d7ce779bc4bcf785e0c96a73d",
         "target": {
@@ -229,15 +232,18 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ChainExplosion_64be80.cpp",
-    "digest": "7da61519ba5810f02509ec74d6c9064a16f48bc817d128af7f7bb9d85cb05ce9",
+    "digest": "947b430691f8c7e82ee1e7fd03a13847e498700deedf99f43511174029d4d7d8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/OwningArray5b6ed0.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
       "reconstruction/skyrim/magic/ChainExplosion_64be80.cpp",
-      "reconstruction/skyrim/magic/ChainExplosion_64be80.h"
+      "reconstruction/skyrim/magic/ChainExplosion_64be80.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "fullclogdestroyer",

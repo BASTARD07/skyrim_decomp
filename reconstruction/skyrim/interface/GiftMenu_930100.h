@@ -8,7 +8,7 @@
 // IMenu, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, IMenu::fxDelegate, FxDelegateHandler, GPtr, GPtr::get, GPtr::_ptr, GFxMovieView: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GFxValue, GFxValue::ObjectInterface, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::ValueType, ValueType::kNull: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArray, GArray::PushBack, GArray::Resize, FxResponseArgsBase, FxResponseArgsBase::GetValues, FxResponseArgsList, FxDelegate, FxDelegate::Invoke: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR, Actor, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, Actor, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESObjectREFR::GetDisplayFullName: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in the merged header skyrim_shared/refs/TESObjectREFR.h
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleLookup, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h and the header it includes, labelled there
@@ -19,9 +19,10 @@
 // DestroyItems_905220: as the merged unit bsscaleform/FreeFunction_905220.h names it
 // g_methodName196f5b8: GUESS(low); as the merged unit skyrim/interface/InventoryMenu_945050.h names it
 // GiftMenu::Function930100, Function9404e0, a_name, a_otherOwner, BSTArray::unk0C, BSTArray::unk14, GFxValue::IsManaged, GFxValue::kManagedShift, GArray::storage, GiftMenu::unk79, GiftMenu::unk7A, GiftMenu::unk7C, GFxValue::unk0C, GiftMenu930100Array, GiftMenu930100Array::data, GiftMenu930100Array::size, GiftMenu930100Array::capacity: GUESS(low)
-// FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, TESForm::unk1B, TESForm::unk1C, ActorHandle, ActorPointer930100, a_heapAddr, a_newCapacity, a_item, a_items, a_count, a_object, a_other: GUESS(low)
+// FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, ActorHandle, ActorPointer930100, a_heapAddr, a_newCapacity, a_item, a_items, a_count, a_object, a_other: GUESS(low)
 // a_args, a_newSize, a_params, a_movieView, a_methodName, a_value, GiftMenu::unk58, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GiftMenu::unk74: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@
 
 #include "../../bsscaleform/GMemoryHeap.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 // A script value; a managed one holds a reference that its object interface gives back.
 class GFxValue
@@ -208,23 +210,6 @@ public:
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-// The form base, reduced to its header.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    // 08
-    void*         sourceFiles;
-    // 10
-    std::uint32_t formFlags;
-    std::uint32_t formID;
-    // 18
-    std::uint16_t inGameFormFlags;
-    std::uint8_t  formType;
-    std::uint8_t  unk1B;
-    std::uint32_t unk1C;
-};
 static_assert(sizeof(TESForm) == 0x20, "form header size");
 
 // Reduced to the form header and the counted handle base; nothing after them is used here.

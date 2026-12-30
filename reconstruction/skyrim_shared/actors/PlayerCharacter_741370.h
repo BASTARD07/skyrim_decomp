@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, PlayerCharacter::PlayerFlags, PlayerFlags::sleeping, Actor, Actor::currentProcess, BGSSaveLoadManager, TESForm, TESObjectREFR, ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, PlayerCharacter::PlayerFlags, PlayerFlags::sleeping, Actor, Actor::currentProcess, BGSSaveLoadManager, TESObjectREFR, ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function741370, Function623160, Function725300, Function6d6c50, Function646020, Function76dfb0, GetScriptEventSourceHolder, AIProcess741370, ExtraData741370, Calendar741370, WaitEvent741370, WaitEventSource741370, g_unk20bc790, g_saveLoadManager3223e60, g_unk3244c85, g_calendar21a05d0, g_waitScale186a100, unk*, a_*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class BGSSaveLoadManager
 {
@@ -59,12 +61,6 @@ struct ExtraData741370
 };
 static_assert(offsetof(ExtraData741370, unkE8) == 0xE8, "ExtraData741370::unkE8 offset");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

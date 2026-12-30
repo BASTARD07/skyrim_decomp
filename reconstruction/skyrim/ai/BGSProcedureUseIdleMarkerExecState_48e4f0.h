@@ -12,12 +12,14 @@
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BGSProcedureUseIdleMarkerExecState::newPackage, BGSProcedureUseIdleMarkerExecState::target, BGSProcedureUseIdleMarkerExecState::currentIdle, BGSProcedureUseIdleMarkerExecState::packageIdleNumber, BGSProcedureUseIdleMarkerExecState::pathRequest, BGSProcedureUseIdleMarkerExecState::skipMovement, BGSProcessContext::params, ProcessParams, ProcessParams::actor, g_aiMarkerDestinationRadius209f9d8: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // TESObjectREFR::GetDistanceSquared: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BSPathingRequest;
 class TESIdleForm;
@@ -34,13 +36,6 @@ static_assert(offsetof(GameSetting, value) == 0x8, "GameSetting::value offset");
 // How close an actor has to come to an idle marker.
 extern GameSetting g_aiMarkerDestinationRadius209f9d8;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

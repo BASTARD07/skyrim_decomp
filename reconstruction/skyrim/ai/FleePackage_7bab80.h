@@ -1,27 +1,21 @@
 // Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, sibling names and symbol-file names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESPackage, TESPackage::packTarg, TESPackage::packLoc, PackageTarget, PackageLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, TESPackage, TESPackage::packTarg, TESPackage::packLoc, PackageTarget, PackageLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // FleePackage: EXE_RTTI
 // PackageTarget::GetTargReference, PackageTarget::SetTargReference, PackageLocation::SetLocReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // FleePackage::RemoveTarget: GUESS(low)
 // RemoveValue, a_array, a_item: GUESS(low)
-// targets, fleeToHandle, a_target, a_reference, a_handle, unk08, unk20, unk48, unkF8: GUESS(low)
+// targets, fleeToHandle, a_target, a_reference, a_handle, unk20, unk48, unkF8: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
-// The base of the forms.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A placed object.

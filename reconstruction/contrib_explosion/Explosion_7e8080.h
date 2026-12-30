@@ -4,7 +4,7 @@
 // Adapted bodies: Explosion::PushBody from the Fallout 4 sibling; GetReal and ToNiPoint3 from reconstruction/skyrim/ai/ActorProcess_723b60.h; RandomFloat from reconstruction/skyrim/ai/combat/CombatPath.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4_mbsintrusiverefcounted-nipoint3a-nipoint3.cpp:167
 // Explosion::PushBody, Explosion::hExplodedRef, fExplosionForceClutterUpBias, fExplosionSourceRefMult, fExplosionMaxImpulse, fExplosionForceMultLinear, fExplosionForceMultAngular, TESHavokUtilities::ScaleGameplayImpulseForce: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Explosion, TESForm, TESObjectREFR, OBJ_REFR, data, objectReference, angle, location, BGSExplosion, BGSExplosionData, force, NiAVObject, NiObject, NiCollisionObject, sceneObject, hkVector4, quad, bhkRigidBody, referencedObject, hkpRigidBody, hkpRigidBody::collidable, TESObjectREFR::FindReferenceFor3D, bhkRigidBody::GetCenterOfMassWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
+// Explosion, TESObjectREFR, OBJ_REFR, data, objectReference, angle, location, BGSExplosion, BGSExplosionData, force, NiAVObject, NiObject, NiCollisionObject, sceneObject, hkVector4, quad, bhkRigidBody, referencedObject, hkpRigidBody, hkpRigidBody::collidable, TESObjectREFR::FindReferenceFor3D, bhkRigidBody::GetCenterOfMassWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
 // bhkRigidBody::SetLinearImpulse, bhkRigidBody::SetAngularImpulse, a_impulse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/bhkRigidBody.h
 // bhkRigidBody::SetMotion_10586b0, BodyMotionType, kMotionDynamic, GetLayer, GetHavokBody, GetCollidable, GetCollisionFilter: GUESS(low) STANDIN; as in the merged bshavok/bhkRigidBody.h
 // CFilter, filter, hkpCollidable, collisionFilterInfo, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses
@@ -16,6 +16,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp:137 resembles operator* (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/particleshaderproperty.cpp:527 resembles operator* (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:120 resembles operator* (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -25,6 +26,7 @@
 #include "bsmain/SettingT.h"
 #include "gamebryo/nimain/NiPoint3_8fcd50.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "../skyrim_shared/forms/TESForm.h"
 
 class NiAVObject;
 class hkReferencedObject;
@@ -168,13 +170,6 @@ class NiCollisionObject : public NiObject
 {
 public:
     NiAVObject* sceneObject;  // 10
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    std::uint8_t unk08[0x18];  // 08
 };
 
 struct BGSExplosionData

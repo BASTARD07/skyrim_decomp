@@ -1,13 +1,15 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectLAND, TESForm, TESChildCell, TESFile: EXE_RTTI
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_LAND, flags, data, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND, TESChildCell, TESFile: EXE_RTTI
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_LAND, flags, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::Function2aa9b0, TESObjectLAND::Function2aeef0, LandReadBuffer, unk00, unk08, unk10, unk18, unk20, unk28, point, unk3C, unk40, unk48, a_source, a_buffer, a_kind, scratch, kFlagLoaded: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class TESFile;
 
@@ -44,18 +46,6 @@ class TESChildCell
 {
 public:
     virtual ~TESChildCell();
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
 };
 
 class TESObjectLAND : public TESForm, public TESChildCell

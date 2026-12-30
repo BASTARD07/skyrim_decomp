@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; CrashLogger PDB names; names in merged units of this repository; the pinned image listing; the sources the included headers name).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ActorProcess, TESObjectREFR, TESForm, TESBoundObject: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
+// ActorProcess, TESObjectREFR, TESBoundObject: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
 // ActorProcess::genericLocations, ActorProcess::acquireObject, ActorProcess::savedAcquireObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess::objectsToAcquire: GUESS(low); as in the merged skyrim/ai/ActorProcess_6e66a0.h
 // ObjectstoAcquire: CRASHLOGGER_PDB(59818@2026.10.24); the size is recorded there
 // ObjectstoAcquire::hRef, pObject, iAmount, bSteal, bKill: GUESS(low); as in the merged skyrim/ai/AIProcess_6ed650.h
-// ActorProcess::RemoveReference, a_ref, a_out, handle, entry, object, node, previous, HandleOf6ea540, unk00, unk08, unk14, unk26: GUESS(low); from what the function does
+// ActorProcess::RemoveReference, a_ref, a_out, handle, entry, object, node, previous, HandleOf6ea540, unk00, unk14, unk26: GUESS(low); from what the function does
 // CreateRefHandle17e640, g_invalidHandle219e55c: GUESS(low); as in the merged units that use them
 // BSSimpleList: from bscore/BSSimpleList.h; BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h and its include; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -16,16 +17,10 @@
 
 #include "bscore/BSSimpleList.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESBoundObject;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Partial view up to the reference count.

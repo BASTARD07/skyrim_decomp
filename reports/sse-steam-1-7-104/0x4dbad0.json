@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f6f5015d9a88c9148e4f76d594cb1d2f769f0bcf937e82ee5177f82e67a13626",
+        "object_sha256": "e2076296cadc7a05f0f5bcb466220bb68d0cdd6217976a1b6a5a336427da7424",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
           "reconstruction/bscore/BSTArray.h",
@@ -40,6 +41,8 @@
           "reconstruction/bscore/BSTSmartPointer_194880.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bscore/Unlockce0980.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
           "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.h"
         ]
@@ -47,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52692447181,
     "rva": "0x4dbad0",
     "schema": 2,
-    "source_sha256": "8450b5e08efd0297bf54d761fb1536789bd2ec6b748825de529b3208ed49c871",
+    "source_sha256": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@Pathing@@UEAA?AW4BSEventNotifyControl@@PEBUCellAttachDetachEvent@@PEAV?$BSTEventSource@UCellAttachDetachEvent@@@@@Z"
@@ -110,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "764c3d3dc5086b7b1a711291d8911cdf449258f60eda021b069457b1efb59ebf",
           "code_sections": 4,
-          "object_sha256": "f6f5015d9a88c9148e4f76d594cb1d2f769f0bcf937e82ee5177f82e67a13626"
+          "object_sha256": "e2076296cadc7a05f0f5bcb466220bb68d0cdd6217976a1b6a5a336427da7424"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
-          "source_revision": "8450b5e08efd0297bf54d761fb1536789bd2ec6b748825de529b3208ed49c871"
+          "source_revision": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d"
         },
         "symbol_map_sha256": "78dbb6b6d78339a3cb1f1034cb95037635456e4c8d65567184c6e467f0658195",
         "target": {
@@ -210,10 +213,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
-    "digest": "8450b5e08efd0297bf54d761fb1536789bd2ec6b748825de529b3208ed49c871",
+    "digest": "1ef00d82ffdc17646a106b986c068457cf30e18b02069710d1e3387c7c80f12d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
       "reconstruction/bscore/BSTArray.h",
@@ -223,6 +227,8 @@
       "reconstruction/bscore/BSTSmartPointer_194880.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bscore/Unlockce0980.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.cpp",
       "reconstruction/skyrim_shared/pathfinding/Pathing_4dbad0.h"
     ]
