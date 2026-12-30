@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "about 25 forms with one argument"
+      ],
+      "still_differs": "the first instructions and the stack size",
+      "suspected_cause": "an argument that the function does not read",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
