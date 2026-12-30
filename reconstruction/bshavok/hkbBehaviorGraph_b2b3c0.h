@@ -7,7 +7,7 @@
 // binding, mirroredAnimation, g_behaviorGraphClass: OBSERVED; names and offsets as in other merged units of these classes
 // hkbNodeInfo, node: GUESS(low)
 // getClassFromVirtualInstance, getVtableClassRegistry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Slot01, Slot02, Slot03, g_typeRegistry3260f70, unk00, unk58: GUESS(low)
+// Slot01, Slot02, Slot03, g_typeRegistry3260f70, unk00, unk58, IsNew, a_done, a_graph: GUESS(low)
 // isSuperClass: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkClass_ab1720.h
 #pragma once
 
@@ -54,7 +54,7 @@ struct hkbNodeInfo
 };
 static_assert(sizeof(hkbNodeInfo) == 0x90, "hkbNodeInfo size");
 
-// Plays one animation; only what it has bound while its graph is linked.
+// Plays one animation; only what it has bound while its graph is linked. The merged hkbClipGenerator_ae8210.h brings another hkbBehaviorGraph.
 class hkbClipGenerator : public hkbGenerator
 {
 public:

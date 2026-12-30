@@ -5,11 +5,9 @@
 // character, behaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGeneratorTransitionEffect: EXE_RTTI STANDIN; declared again because bshavok/hkbGeneratorTransitionEffect_b1cae0.h brings another hkReferencedObject than hkbBehaviorGraph_ace230.h
 // transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes: OBSERVED; names and offsets from the image's reflection data
-// updateSync, localTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkbGeneratorSyncInfo: GUESS(low) STANDIN; declared again because bshavok/hkbGeneratorSyncInfo_adc6b0.h brings another hkbBehaviorGraph
-// syncPoints, baseFrequency, playbackSpeed, numSyncPoints, isCyclic, isMirrored, isAdditive: OBSERVED; member names and offsets in the image's reflection data
-// SyncMarker, id, time: GUESS(low); as in bshavok/hkbGeneratorSyncInfo_adc6b0.h
+// updateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_context, a_syncInfo, unk61, Functionb1d080, Functionb29ef0, a_graph, a_blendIn, a_blendOut, kStateStarting, kStateActive, kStateEchoed: GUESS(low)
+// hkbGeneratorSyncInfo, NodeInfo: from bshavok/hkbBehaviorGraph_ace230.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -29,27 +27,6 @@ class hkbContext
 public:
     hkbCharacter* character;  // 00
 };
-
-// A place in the cycle of a generator that others can line up with.
-struct SyncMarker
-{
-    std::int32_t id;    // 00
-    float        time;  // 04
-};
-
-// What a generator reports about its cycle.
-struct hkbGeneratorSyncInfo
-{
-    SyncMarker  syncPoints[8];  // 00
-    float       baseFrequency;  // 40
-    float       localTime;      // 44
-    float       playbackSpeed;  // 48
-    std::int8_t numSyncPoints;  // 4C
-    bool        isCyclic;       // 4D
-    bool        isMirrored;     // 4E
-    bool        isAdditive;     // 4F
-};
-static_assert(sizeof(hkbGeneratorSyncInfo) == 0x50, "hkbGeneratorSyncInfo size");
 
 // A transition that plays a generator of its own between the two others.
 class hkbGeneratorTransitionEffect : public hkReferencedObject

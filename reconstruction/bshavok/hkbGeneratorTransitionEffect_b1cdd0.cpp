@@ -13,9 +13,9 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGe
 {
     hkbBehaviorGraph* const graph = a_context.character->behaviorGraph;
     const NodeInfo&         info = graph->GetNodeInfo(transitionGenerator);
-    if (info.frequency != 0.0f) {
+    if (info.syncInfo.baseFrequency != 0.0f) {
         const float oldDuration = duration;
-        duration = 1.0f / info.frequency;
+        duration = 1.0f / info.syncInfo.baseFrequency;
         if (oldDuration != 0.0f && oldDuration != duration) {
             const float scale = duration / oldDuration;
             timeInTransition *= scale;
@@ -27,7 +27,7 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGe
     if (justActivated) {
         justActivated = false;
         if (echoTransitionGenerator) {
-            graph->PropagateToParents(duration - info.localTime, transitionGenerator);
+            graph->PropagateToParents(duration - info.syncInfo.localTime, transitionGenerator);
         }
         Functionb1d080(*graph);
     }
@@ -41,8 +41,8 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGe
         bool placed = false;
         if (blendOut > 0.0f) {
             const NodeInfo& toInfo = graph->GetNodeInfo(toGenerator);
-            if (toInfo.frequency != 0.0f && toInfo.isCyclic && syncToGeneratorStartTime) {
-                const float toDuration = 1.0f / toInfo.frequency - blendOut;
+            if (toInfo.syncInfo.baseFrequency != 0.0f && toInfo.syncInfo.isCyclic && syncToGeneratorStartTime) {
+                const float toDuration = 1.0f / toInfo.syncInfo.baseFrequency - blendOut;
                 const float localTime = toDuration > 0.0f ? toDuration : 0.0f;
                 if (localTime != 0.0f) {
                     graph->Functionacdfe0(toGenerator, localTime);
@@ -58,6 +58,6 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext& a_context, hkbGe
         }
     }
 
-    hkString::memCpy(&a_syncInfo, &info, sizeof(hkbGeneratorSyncInfo));
+    hkString::memCpy(&a_syncInfo, &info.syncInfo, sizeof(hkbGeneratorSyncInfo));
     a_syncInfo.isMirrored = false;
 }

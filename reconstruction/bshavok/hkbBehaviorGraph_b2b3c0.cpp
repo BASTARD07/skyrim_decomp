@@ -7,6 +7,12 @@
 // done, nodes, klass, child, clip, i: GUESS(low)
 #include "hkbBehaviorGraph_b2b3c0.h"
 
+// Tells whether a graph is still to be handled; no graph at all never is.
+inline bool IsNew(const hkPointerMap& a_done, const hkbBehaviorGraph* a_graph)
+{
+    return a_graph && a_done.findKey(a_graph) > a_done.unk0C;
+}
+
 // Drops what linking has bound: the maps of this graph and of every graph below it, and the animations of the clips.
 // Each graph is handled once, however often it appears.
 void hkbBehaviorGraph::releaseLinkedData()
@@ -26,7 +32,7 @@ void hkbBehaviorGraph::releaseLinkedData()
         const hkClass* klass = g_typeRegistry3260f70->getVtableClassRegistry()->getClassFromVirtualInstance(nodes[i].node);
         if (g_behaviorGraphClass.isSuperClass(*klass).value) {
             hkbBehaviorGraph* child = static_cast<hkbBehaviorGraph*>(nodes[i].node);
-            if (child && done.findKey(child) > done.unk0C) {
+            if (IsNew(done, child)) {
                 child->isLinked = false;
                 child->setEventIdMap(nullptr);
                 child->setVariableIdMap(nullptr);
