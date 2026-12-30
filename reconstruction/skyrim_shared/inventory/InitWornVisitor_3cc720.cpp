@@ -13,9 +13,9 @@ bool InitWornVisitor::ShouldVisit(InventoryEntryData*, TESBoundObject* a_object)
 {
     if (a_object->formType == FormType::Weapon && biped) {
         const WEAPON_TYPE      type = static_cast<const TESObjectWEAP*>(a_object)->weaponData.animationType;
-        const BIPOBJECT* const bipedSlot = biped->GetObject(gWeaponSlotMasks[static_cast<std::int8_t>(type)]);
+        const BIPOBJECT* const slot = biped->GetObject(gWeaponSlotMasks[static_cast<std::int8_t>(type)]);
         // NOTE: original tests the address of the slot, although a biped has every slot.
-        if ((bipedSlot && bipedSlot->item) || type == WEAPON_TYPE::kStaff) {
+        if ((slot && slot->item) || type == WEAPON_TYPE::kStaff) {
             return false;
         }
     }
