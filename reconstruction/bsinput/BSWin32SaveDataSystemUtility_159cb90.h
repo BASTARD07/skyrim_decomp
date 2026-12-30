@@ -7,10 +7,15 @@
 // SaveBuffer159cb90, SaveBufferPtr159cb90, SaveEvent159cb90, SavePayload159cb90, SaveEventSource159cb90, g_emptyStr1909270: GUESS(low) STANDIN
 // unk00, unk08, unk10, unk18, unk64, ptr, currentPos08, readFn10, SendEvent, VFunc0B, Function159aad0, VFunc13, VFunc14: GUESS(low) STANDIN
 // a_arg1, a_payload, a_out, a_mode, a_bufSize, a_flag, a_size, a_buf, a_sizes, a_count, a_event: GUESS(low) STANDIN
+// SaveDiskFile159c460, Function159c460, Function159c580, Functionebebb0, VFunc0A, a_path, a_access, a_open, a_bytes: GUESS(low) STANDIN
+// WriteTo, a_file, a_written, a_buffer: GUESS(low) STANDIN
+// BSSystemFile, Write, DoWrite, Error, kSuccess: from bssystem/StreamBuffer_ed7360.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bssystem/StreamBuffer_ed7360.h"
 
 extern const char g_emptyStr1909270[];  // external: 0x1909270
 
@@ -27,7 +32,7 @@ public:
     virtual void VFunc07();
     virtual void VFunc08();
     virtual void VFunc09();
-    virtual void VFunc0A();
+    virtual std::size_t VFunc0A();
     virtual void VFunc0B();
     virtual void VFunc0C();
     virtual void VFunc0D();
@@ -38,6 +43,9 @@ public:
     virtual void VFunc12();
     virtual void VFunc13(std::uint32_t a_size);   // 13 (0x98)
     virtual void* VFunc14();                      // 14 (0xA0)
+
+    void Functionebebb0();
+    BSSystemFile::Error WriteTo(BSSystemFile& a_file, std::uint64_t& a_written);
 
     std::uint8_t unk08[0x5C];
     char unk64[1];
@@ -104,12 +112,21 @@ static_assert(offsetof(BSFile159cb90, currentPos08) == 0x08, "BSFile159cb90::cur
 static_assert(offsetof(BSFile159cb90, readFn10) == 0x10, "BSFile159cb90::readFn10 offset");
 static_assert(sizeof(BSFile159cb90) == 0x180, "BSFile159cb90 size");
 
+class SaveDiskFile159c460 : public BSSystemFile
+{
+public:
+    SaveDiskFile159c460(const char* a_path, std::uint32_t a_access, std::uint32_t a_open, bool a_flag, std::uint64_t a_bytes);
+    ~SaveDiskFile159c460();
+};
+
 class BSWin32SaveDataSystemUtility
 {
 public:
     virtual ~BSWin32SaveDataSystemUtility();
 
     SaveBufferPtr159cb90 Function159aad0(void* a_arg1, bool a_flag);
+    void Function159c460(SaveBufferPtr159cb90& a_buffer, const SavePayload159cb90* a_payload);
+    void Function159c580(SaveBufferPtr159cb90& a_buffer, const SavePayload159cb90* a_payload);
     void Unk_11(void* a_arg1, const SavePayload159cb90* a_payload);  // compared: 0x159cb90
 
     SaveEventSource159cb90 unk08;
