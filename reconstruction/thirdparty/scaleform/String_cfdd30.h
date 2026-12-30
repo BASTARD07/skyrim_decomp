@@ -98,6 +98,7 @@ public:
 
     // Puts text in front of the character at an index: the string gets a new block with the three parts.
     // Forced inline: 0xcfee30 holds all these steps itself, with a test for a negative length that only a general insert needs.
+    // guess: the original marks its insert the same way, because inserting is done by several short functions of the string.
     __forceinline void InsertAt(const char* a_text, std::int64_t a_index, std::int64_t a_length)
     {
         DataDesc* const   oldData = GetData();

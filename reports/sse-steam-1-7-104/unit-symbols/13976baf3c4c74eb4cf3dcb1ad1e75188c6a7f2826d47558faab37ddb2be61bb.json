@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetMember@GASGlobalObject@@UEAA_NPEAVGASEnvironment@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z": {
+      "rva": 13820352,
+      "size": 612
+    },
+    "?ToBool@GASValue@@QEBA_NPEAVGASEnvironment@@@Z": {
+      "rva": 13688288,
+      "size": null
+    },
+    "?g_versionText1a291b0@@3QBDB": {
+      "rva": 27431344,
+      "size": null
+    },
+    "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z": {
+      "rva": 13671200,
+      "size": null
+    },
+    "?g_versionName1a291b8@@3QBDB": {
+      "rva": 27431352,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?SetMember@GASObject@@UEAA_NPEAVGASEnvironment@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z": {
+      "rva": 13712688,
+      "size": null
+    },
+    "?GASObjectInterface_0A@GASObject@@UEAA_NPEAVGASStringContext@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z": {
+      "rva": 13714176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetMember@GASGlobalObject@@UEAA_NPEAVGASEnvironment@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z",
+        "rva": "0xd2e1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToBool@GASValue@@QEBA_NPEAVGASEnvironment@@@Z",
+        "rva": "0xd0dde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_versionText1a291b0@@3QBDB",
+        "rva": "0x1a291b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "rva": "0xd09b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_versionName1a291b8@@3QBDB",
+        "rva": "0x1a291b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMember@GASObject@@UEAA_NPEAVGASEnvironment@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z",
+        "rva": "0xd13d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GASObjectInterface_0A@GASObject@@UEAA_NPEAVGASStringContext@@AEBVGASString@@AEBVGASValue@@AEBUGASPropFlags@@@Z",
+        "rva": "0xd14300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

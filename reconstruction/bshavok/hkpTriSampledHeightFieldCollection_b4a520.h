@@ -6,6 +6,7 @@
 // The adapted body of GetChildShape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/heightfield/trisampledheightfield/hkptrisampledheightfieldcollection.cpp:467 (CC0-1.0)
 // xRes, zRes: GUESS(low)
+// floatToIntScale, floatToIntOffsetFloorCorrected: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // intToFloatScale: OBSERVED; name and offset as other merged units have them
 // GetHeightAt, Slot0B, Slot0C, Functionb4a980, heightField, childSize, radius, weldingInfo, triangleExtrusion, unk28, a_x, a_z, a_key, a_buffer: GUESS(low); offsets and sizes are from the listing
 #pragma once
@@ -27,7 +28,10 @@ public:
     std::int32_t zRes;             // 24
     std::uint8_t unk28[0x8];       // 28
     hkVector4    intToFloatScale;  // 30
+    hkVector4    floatToIntScale;  // 40
+    hkVector4    floatToIntOffsetFloorCorrected;  // 50
 };
+static_assert(offsetof(hkpSampledHeightFieldShape, floatToIntOffsetFloorCorrected) == 0x50, "hkpSampledHeightFieldShape::floatToIntOffsetFloorCorrected offset");
 static_assert(offsetof(hkpSampledHeightFieldShape, intToFloatScale) == 0x30, "hkpSampledHeightFieldShape::intToFloatScale offset");
 
 // The triangles of a height field as child shapes: two for each field of the grid.

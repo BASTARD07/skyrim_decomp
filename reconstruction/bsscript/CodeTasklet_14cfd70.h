@@ -23,6 +23,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:1243 resembles CodeTasklet::HandleFSubtract (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_0_f4.cpp:444 resembles CodeTasklet::HandleFMultiply (CC0-1.0); nothing was adapted from it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_0_f4.cpp:875 resembles CodeTasklet::HandleFDivide (CC0-1.0); nothing was adapted from it
+// GetReturnValue: GUESS(low)
+// CompleteFunctionCall, uiInstructionDataBitCount, pInstructionDataStart: the names of unmapped/support/CodeTasklet_14d2fa0.h: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -136,6 +138,12 @@ namespace BSScript
             type(a_type),
             value(0)
         {}
+        Variable(const Variable& a_rhs) :
+            type(TypeInfo::kNone),
+            value(0)
+        {
+            *this = a_rhs;
+        }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& a_rhs);  // callee at 0x1491b00
@@ -229,6 +237,9 @@ namespace BSScript
     public:
         Variable& GetStackFrameVariable(const StackFrame* a_frame, std::uint32_t a_index, std::uint32_t a_page);  // callee at 0x149e860
 
+        // What the last function returned.
+        Variable GetReturnValue() const { return kReturnValue; }
+
         std::uint64_t unk00[12];  // 00
         StackFrame* pTop;         // 60
         std::uint64_t unk68;      // 68
@@ -276,8 +287,11 @@ namespace BSScript
             std::uint8_t ubJumpBitCount;        // 3C
             std::uint8_t ubLocalVarBitCount;    // 3D
             std::uint8_t ubMemberVarBitCount;   // 3E
+            std::uint32_t uiInstructionDataBitCount;  // 40
+            const void* pInstructionDataStart;        // 48
 
         private:
+            void CompleteFunctionCall(BSBitReader& a_reader);   // compared: 0x14cfb10
             void HandleIAdd(BSBitReader& a_reader);             // compared: 0x14cfd70
             void HandleFAdd(BSBitReader& a_reader);             // compared: 0x14d0030
             void HandleFSubtract(BSBitReader& a_reader);        // compared: 0x14d05d0

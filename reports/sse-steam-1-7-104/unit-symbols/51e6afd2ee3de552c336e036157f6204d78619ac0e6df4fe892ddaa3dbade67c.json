@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z": {
+      "rva": 19204528,
+      "size": 454
+    },
+    "?g_unk331c460@@3MB": {
+      "rva": 53593184,
+      "size": null
+    },
+    "?g_unk331c458@@3MB": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?g_unk331c45c@@3MB": {
+      "rva": 53593180,
+      "size": null
+    },
+    "?Function120e310@@YAXPEAXPEAUVec3_120e310@@@Z": {
+      "rva": 18932496,
+      "size": null
+    },
+    "?Function1250bf0@@YA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z": {
+      "rva": 19205104,
+      "size": null
+    },
+    "atan2f": {
+      "rva": 22714732,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z",
+        "rva": "0x12509b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk331c460@@3MB",
+        "rva": "0x331c460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk331c458@@3MB",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk331c45c@@3MB",
+        "rva": "0x331c45c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function120e310@@YAXPEAXPEAUVec3_120e310@@@Z",
+        "rva": "0x120e310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1250bf0@@YA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z",
+        "rva": "0x1250bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atan2f",
+        "rva": "0x15a996c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

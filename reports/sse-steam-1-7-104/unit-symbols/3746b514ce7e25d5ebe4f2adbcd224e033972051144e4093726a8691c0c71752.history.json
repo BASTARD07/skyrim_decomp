@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3746b514ce7e25d5ebe4f2adbcd224e033972051144e4093726a8691c0c71752.json",
+  "versions": [
+    {
+      "sha256": "3746b514ce7e25d5ebe4f2adbcd224e033972051144e4093726a8691c0c71752",
+      "base": null,
+      "added": [
+        "__real@428bfb85",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateCachedLinearVelocity@CombatThreat@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_currentAITime324430c@@3MA",
+        "?g_velocityInterval20a3778@@3MA",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetCollisionObject@NiAVObject@@QEBAPEAVbhkCollisionObject@@XZ",
+        "?NiRTTI_bhkRigidBody@@3UNiRTTI@@B",
+        "?g_zeroVector19ba670@@3UhkVector4@@B",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

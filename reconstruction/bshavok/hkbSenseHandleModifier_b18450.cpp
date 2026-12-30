@@ -28,7 +28,7 @@ void hkbSenseHandleModifier::Functionb18450(const hkVector4& a_position, float a
     const char* name = getCString(sensorFrameName);
     if (name && StringLength(name) > 0) {
         hkbClosestLocalFrameCollector collector(getCString(sensorFrameName));
-        collector.setDistance(a_minDistance);
+        collector.setMinDistance(a_minDistance);
         for (std::int32_t i = 0; i < characters._size; ++i) {
             considerHandle(a_position, a_maxDistance, characters._data[i], collector);
         }

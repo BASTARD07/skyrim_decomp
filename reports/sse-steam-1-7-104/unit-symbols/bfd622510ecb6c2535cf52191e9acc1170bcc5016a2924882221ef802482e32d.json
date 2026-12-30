@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?ConvertToLimitsbacb10@hkpConstraintInstance_bacb10@@QEAAPEAV1@XZ": {
+      "rva": 12241680,
+      "size": 516
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpRagdollLimitsData@@QEAA@XZ": {
+      "rva": 12023216,
+      "size": null
+    },
+    "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAX_N@Z": {
+      "rva": 12024608,
+      "size": null
+    },
+    "??0hkpHingeLimitsData_bacb10@@QEAA@XZ": {
+      "rva": 12021504,
+      "size": null
+    },
+    "??0hkpConstraintInstance_bacb10@@QEAA@PEAVhkpEntity@@0PEAVhkpConstraintData@@W4ConstraintPriority@0@@Z": {
+      "rva": 11941504,
+      "size": null
+    },
+    "?removeReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertToLimitsbacb10@hkpConstraintInstance_bacb10@@QEAAPEAV1@XZ",
+        "rva": "0xbacb10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpRagdollLimitsData@@QEAA@XZ",
+        "rva": "0xb775b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAX_N@Z",
+        "rva": "0xb77b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpHingeLimitsData_bacb10@@QEAA@XZ",
+        "rva": "0xb76f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpConstraintInstance_bacb10@@QEAA@PEAVhkpEntity@@0PEAVhkpConstraintData@@W4ConstraintPriority@0@@Z",
+        "rva": "0xb63680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

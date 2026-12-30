@@ -28,7 +28,7 @@
 // BSTSmartPointer::object, BSTSmartPointer::Attach: GUESS(low)
 // MovementControllerNPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementControllerNPC::Function7977b0: GUESS(low); named by address or slot, purpose unknown
-// NiAVObject, NiAVObject::parent, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// NiAVObject, NiAVObject::kHidden, NiAVObject::parent, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // NiAVObject::Unk02, NiAVObject::Unk03, NiAVObject::Unk04, NiAVObject::unk10, NiAVObject::unk38, NiAVObject::unk0F0: GUESS(low); purpose unknown
 // NiAVObject::AsFadeNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4global/f4g_1401c1e60.cpp:120
 // NiAVObject::IsUnk20, NiAVObject::kUnk20: GUESS(low)
@@ -268,6 +268,7 @@ public:
 
     bool IsUnk20() const { return (flags & kUnk20) != 0; }
 
+    static constexpr std::uint32_t kHidden = 1 << 0;
     static constexpr std::uint32_t kUnk20 = 1 << 20;
 
     void*         unk10[4];  // 10

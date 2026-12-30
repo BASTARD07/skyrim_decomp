@@ -64,13 +64,13 @@ static_assert(offsetof(VariableBindingState, boolChanged) == 0x5C, "boolChanged 
 class hkbVariableBindingSetUtils
 {
 public:
-    // Copies between an integer variable and the member it is bound to: into the variable when a_toVariable is set,
-    // otherwise into the member. A value for the variable is kept in the variable's range when a_clamp is set.
-    // Integer is the type of the variable.
     // Copies one binding between its variable and the member of a_object.
     static void updateBinding(VariableBindingState& a_state, VariableBinding& a_binding, bool a_noteChange, void* a_object,
         bool a_toVariable);  // callee at 0xb1ecb0
 
+    // Copies between an integer variable and the member it is bound to: into the variable when a_toVariable is set,
+    // otherwise into the member. A value for the variable is kept in the variable's range when a_clamp is set.
+    // Integer is the type of the variable.
     template <class Integer>
     static void updateBindingInt(VariableBindingState& a_state, const VariableBinding& a_binding, hkbVariableValue* a_variable,
         std::int32_t a_variableIndex, void* a_member, bool a_noteChange, bool a_clamp, bool a_toVariable);  // compared: 0xb1f140, 0xb1f2a0 and 0xb1f400
