@@ -4,10 +4,10 @@
 // MapMenu_99ee30, unk58, unk3045D, unk30530, unk30585, unk30586: GUESS(low)
 // MapMenu_99ee30::camera, MapMenu_99ee30::controlsReady, MapMenu_99ee30::sub_1408E7530: CRASHLOGGER_PDB(59818@2026.10.24); there members of MapMenu
 // MapCamera::unk60: CRASHLOGGER_PDB(59818@2026.10.24)
-// MapCamera, MapCamera::unk64, MapCamera::unk68: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the members of the merged skyrim/interface/MapMenu_99ec70.h
+// MapCamera, MapCamera::unk64, MapCamera::unk68: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the members of the merged skyrim/interface/MapMenu_99ec70.h
 // localMapShown, MapCamera::unk00, MapCamera::unk28, MapCamera::unk30, MapCamera::Function996a00, MapCamera::Function996a20, Function99dac0, Function99e640, a_showLocalMap: GUESS(low); localMapShown as in the merged skyrim/interface/MapMenu_99ec70.h
 // MapMenu, MenuControls, UIMessageQueue, MenuManager: from MapMenu_99bbf0.h and the headers it includes, labelled there
-// Setting, Setting::~Setting, Setting::data, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::f, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged MapMenu_99ec70.h
+// Setting, Setting::~Setting, Setting::data, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::f, Setting::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged MapMenu_99ec70.h
 // PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function98dd00, Function9a0020, a_invertFlag, a_flagB, a_valB, a_flagC, a_valA, enabled: GUESS(low); as in the merged units of these callees
 // g_localMapWasShown3258c10, g_mapFadeTimeSetting20bc370, kAllHandlers, kFadeShare, sound: GUESS(low)

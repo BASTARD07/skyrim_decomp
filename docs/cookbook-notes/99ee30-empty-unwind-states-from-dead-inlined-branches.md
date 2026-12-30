@@ -23,9 +23,6 @@ rule out holds a `new`, a lock guard or a local with a destructor. The state map
 Find the callee. It is often a function of its own in the image and already matched, and the caller frequently has a
 second, not inlined call to it. Make its complete body visible as an `inline` function and call it with the constants.
 Here that is the merged 0x99bbf0 (`MapMenu::sub_1408E4360`) called with a false flag, which rules out the branch holding
-an `AutoMemContext`. The same step closed two more functions:
-
-- 0x2343b0: the merged `InventoryChanges::FindEntry` with two zero arguments.
-- 0x637d20: the text reader 0x637b30 with a stack buffer, then a string constructor whose branch for a null text cannot run.
+an `AutoMemContext`. The same step closed 0x2343b0, which inlines the merged `InventoryChanges::FindEntry` with two zero arguments.
 
 A second check for the same symptom: an early exit out of a scope that holds an object with a destructor.
