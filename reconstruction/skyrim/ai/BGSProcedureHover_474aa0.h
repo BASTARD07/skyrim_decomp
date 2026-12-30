@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureHover: EXE_RTTI STANDIN; a partial view with the slots up to this one
 // BGSProcedureHoverExecState: EXE_RTTI STANDIN
-// pTargetLocation, spPathRequest, bHasPathingRequest: from skyrim/ai/BGSProcedureHoverExecState_475600.h, labelled there
+// pTargetLocation, spPathRequest, bHasPathingRequest: SYMBOLS(fo4-pdb); as in skyrim/ai/BGSProcedureHoverExecState_475600.h, here with a base class and a counted request
 // BSPathingRequest: EXE_RTTI STANDIN; only the destructor is declared
 // InitActorAnimPose: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); as in skyrim/ai/IProcedure.h, which names this class for the slot
 // a_context: GUESS(low)

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community headers; CrashLogger PDB names; sibling sources, named by the origin check and not opened; the included header names its sources; names of the public Fallout 4 sibling decompilation through merged units).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// bhkTelekinesisListener, bhkContactListener: EXE_RTTI
-// hkpContactListener, ContactPointCallback, CollisionAddedCallback, hkpCollisionEvent, hkpContactPointEvent, bodies, contactPoint, contactPointProperties, contactMgr, world, source, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkTelekinesisListener, bhkContactListener: EXE_RTTI STANDIN; partial views, CrashLogger has a singleton base too and calls 0x5c3280 the destructor, which its parameter rules out
+// hkpContactListener, ContactPointCallback, CollisionAddedCallback, hkpCollisionEvent, hkpContactPointEvent, bodies, contactPoint, contactPointProperties, contactMgr, source, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTelekinesisObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/ProcessDamageImpactsVisitor_6bb800.h
 // TESHavokUtilities: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindReferenceFor3D, IsHurtfulBody: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -28,7 +28,6 @@
 #include "bhkCharacterController_1066c60.h"
 
 class hkpContactMgr;
-class hkpWorld;
 class NiAVObject;
 
 // What a contact between two bodies reports.

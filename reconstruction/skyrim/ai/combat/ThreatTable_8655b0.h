@@ -77,7 +77,8 @@ public:
 };
 static_assert(offsetof(Actor, position) == 0x54, "Actor::position offset");
 
-// guess: room for one shape of any kind; each shape starts with its type number, and a first byte of 0xFF says that there is none yet.
+// guess: room for one shape of any kind; each shape starts with its type number, and a first byte of 0xFF says that there is none yet. The
+// words behind the type number belong to the shape that is built in it and have no names here.
 struct AnyShape
 {
     AnyShape() : kind(0xFF) {}
@@ -142,7 +143,7 @@ struct ThreatCompare
 class ThreatList
 {
 public:
-    void Insert(const NiPointer<CombatThreat>& a_threat, const ThreatCompare& a_compare);  // callee at 0x865b70
+    void Insert(const NiPointer<CombatThreat>& a_threat, const ThreatCompare& a_compare);  // callee at 0x865b70, there CombatThreat::InsertAt with one parameter; two as in FreeFunction_864b70.h
 };
 
 // The arguments of one search, visited once for each threat.
