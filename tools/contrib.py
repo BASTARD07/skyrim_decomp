@@ -3289,6 +3289,13 @@ def pdb_fact_lines(ctx, fns):
 def pdb_warnings(ctx, task, root):
     """Advisory findings where the draft's name, signature or size disagrees with a known PDB fact."""
     import pdb_facts
+    from bind import fallback_qualified, header_declarations
+
+    # A draft can rename a function after start. Its symbol may still be unbound or decorated.
+    try:
+        declarations = header_declarations(root, task.get('compiled'))
+    except Exception:  # an unreadable or incomplete draft must not stop comparison
+        declarations = {}
     source = ''
     for rel in task.get('contrib', {}).get('unit', []) or [task['compiled']]:
         try:
@@ -3299,7 +3306,9 @@ def pdb_warnings(ctx, task, root):
     for fn in task['functions']:
         try:
             rva = parse_rva(fn['rva'])
-            name = (fn.get('name') or '') or fn.get('symbol', '')
+            symbol = fn.get('symbol') or ''
+            name = (declarations.get(rva, {}).get('name') or fn.get('name') or fn.get('community_name')
+                    or fallback_qualified(symbol) or symbol.removeprefix('unbound:'))
             out += [f'0x{rva:x}: {w}' for w in pdb_facts.agreement(Path(root), rva, name, source, fn.get('size'))]
         except Exception:  # an advisory check must never stop `compare`
             pass

@@ -104,6 +104,39 @@ class Base(unittest.TestCase):
         return contrib.Ctx(**kw)
 
 
+class PdbWarningTests(Base):
+    def warnings(self, source, **fields):
+        unit = 'Widget.cpp'
+        (self.tmp / unit).write_text(source, encoding='utf-8')
+        fn = dict(rva='0x1000', size=32, **fields)
+        task = dict(compiled=unit, functions=[fn])
+        facts = {'crashlogger': {'name': 'Widget::Poke', 'prototype': 'bool (Widget*, int)', 'size': 32}}
+        with unittest.mock.patch('pdb_facts.committed_facts', return_value=facts):
+            return contrib.pdb_warnings(self.ctx(), task, self.tmp)
+
+    def test_compare_uses_the_draft_name_for_both_symbol_forms(self):
+        source = '// 0x1000 Widget::Poke(int)\nbool Widget::Poke(int x) { return x > 0; }'
+        for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(self.warnings(source, symbol=symbol, community_name='Widget::OldName'), [])
+
+    def test_compare_reports_a_real_rename_even_when_the_task_name_matches(self):
+        source = '// 0x1000 Widget::Probe\nbool Widget::Probe(int x) { return x > 0; }'
+        self.assertEqual(self.warnings(source, name='Widget::Poke'),
+                         ['0x1000: name Widget::Probe differs from the CrashLogger PDB name Widget::Poke'])
+
+    def test_compare_checks_the_signature_with_only_a_community_name(self):
+        source = 'bool Widget::Poke(int x, float y) { return x > y; }'
+        self.assertEqual(self.warnings(source, community_name='Widget::Poke', symbol='unbound:Widget::Poke'),
+                         ['0x1000: Widget::Poke takes 2 parameters; the CrashLogger PDB prototype has 1'])
+
+    def test_symbol_only_task_falls_back_to_a_readable_name(self):
+        with unittest.mock.patch('bind.header_declarations', side_effect=OSError):
+            for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+                with self.subTest(symbol=symbol):
+                    self.assertEqual(self.warnings('', symbol=symbol), [])
+
+
 class LocalDirectoryTests(Base):
     def test_config_update_locks_before_reading_shared_settings(self):
         import flow_state
