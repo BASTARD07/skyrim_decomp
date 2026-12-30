@@ -16,8 +16,6 @@
 // BSNavmesh::GetEdgeExtraInfo: GUESS(low); the name in the merged BSNavmeshRaycast.h, which takes the triangle and the edge apart
 // BSNavmeshTriangle::triangleFlags: one packed word over the two flag halves of the community layout, as in the merged BSNavmesh_11df5a0.h
 // The matched unit of 0x11deea0 returns void*; this caller compares the result with the elements of a list of BSNavmeshInfo pointers.
-// The matched unit of 0x11b8e30 calls the mesh type BSNavmesh11b8e30; here it is BSNavmesh.
-// BSNavmeshFlagFilters::CanTraverse has only its name from the sibling; its body was written from the listing.
 #pragma once
 
 #include <cstddef>
