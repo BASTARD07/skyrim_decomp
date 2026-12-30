@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // the compared functions from the pinned image).
+// Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSImagespaceShaderBlur3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSShader, BSImagespaceShader: STANDIN EXE_RTTI
@@ -10,7 +11,7 @@
 #pragma once
 
 #include <cstdint>
-#include "../gamebryo/nimain/NiRefObject.h"
+#include "../gamebryo/nimain/NiRefObject_1588d50.h"
 
 struct BSImagespaceShaderBlur3Table
 {
