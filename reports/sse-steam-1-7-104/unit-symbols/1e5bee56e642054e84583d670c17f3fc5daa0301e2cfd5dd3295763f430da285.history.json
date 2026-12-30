@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e5bee56e642054e84583d670c17f3fc5daa0301e2cfd5dd3295763f430da285.json",
+  "versions": [
+    {
+      "sha256": "1e5bee56e642054e84583d670c17f3fc5daa0301e2cfd5dd3295763f430da285",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Unk_11@BSWin32SaveDataSystemUtility@@QEAAXPEAXPEBUSavePayload159cb90@@@Z",
+        "?Function159aad0@BSWin32SaveDataSystemUtility@@QEAA?AUSaveBufferPtr159cb90@@PEAX_N@Z",
+        "??0BSFile159cb90@@QEAA@PEBDII_N@Z",
+        "?Open@BSFile159cb90@@QEAA_N_K_N@Z",
+        "?UpdateFileSize@BSFile159cb90@@QEAAIXZ",
+        "??1BSFile159cb90@@UEAA@XZ",
+        "??0SaveEvent159cb90@@QEAA@PEBUSavePayload159cb90@@GGPEAPEAVSaveBuffer159cb90@@@Z",
+        "?SendEvent@SaveEventSource159cb90@@QEAAXPEBUSaveEvent159cb90@@@Z",
+        "??1SaveEvent159cb90@@QEAA@XZ",
+        "??1SaveBufferPtr159cb90@@QEAA@XZ",
+        "?Function159c460@BSWin32SaveDataSystemUtility@@QEAAXAEAUSaveBufferPtr159cb90@@PEBUSavePayload159cb90@@@Z",
+        "?Function159c580@BSWin32SaveDataSystemUtility@@QEAAXAEAUSaveBufferPtr159cb90@@PEBUSavePayload159cb90@@@Z",
+        "?Functionebebb0@BSFile159cb90@@QEAAXXZ",
+        "?g_text1909270@@3QBDB",
+        "??0BSSystemFile@@QEAA@PEBDII_N_K@Z",
+        "?DoWrite@BSSystemFile@@QEAA?AW4Error@1@PEBX_KAEA_K@Z",
+        "??1BSSystemFile@@QEAA@XZ"
+      ]
+    }
+  ]
+}
