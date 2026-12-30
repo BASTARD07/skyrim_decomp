@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f513ad30ba4860c1a2efc20df6b46090c9161bd60c8a1b559c22ba5a62f3ed56.json",
+  "versions": [
+    {
+      "sha256": "f513ad30ba4860c1a2efc20df6b46090c9161bd60c8a1b559c22ba5a62f3ed56",
+      "base": null,
+      "added": [
+        "?Functione523d0@EditorKit@Text@GFx@Scaleform@@QEAAXI@Z",
+        "?SetCaretPosition@EditorKit@Text@GFx@Scaleform@@QEAAX_K_N@Z",
+        "?GetLength@StyledText@Text@Render@Scaleform@@QEBA_KXZ"
+      ]
+    }
+  ]
+}

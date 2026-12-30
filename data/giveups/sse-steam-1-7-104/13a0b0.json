@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "about 12 forms: string members, stubs of the callee with five parameters"
+      ],
+      "still_differs": "one temporary is in another register; about 21% of the instructions",
+      "suspected_cause": "the callee looks like a clone with arguments of its own, made at link time",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

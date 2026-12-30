@@ -7,6 +7,12 @@
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatGroup::searchState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // CombatGroup::Function818c50, CombatGroup::Function818870, CombatGroup::Function818f00, CombatGroup::Function8198e0, CombatGroup::Function819730, CombatManager::Function8521a0: GUESS(low); named by address or slot, purpose unknown
 // CombatGroup::IsSearching: GUESS(low)
+// CombatGroup::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatGroup::unkDC: GUESS(low); purpose unknown
+// CombatGroup::HasTarget, CombatGroup::HasMember, CombatGroup::FindTarget, CombatGroup::FindMember: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:19287 resembles CombatGroup::FindTarget (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:19274 resembles CombatGroup::FindMember (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// a_target, a_member: GUESS(low)
 // CombatGroup::unk38: GUESS(low); purpose unknown
 // PlayerEnemyCounts, PlayerEnemyCounts::closeAndRecent, PlayerEnemyCounts::all: GUESS(low)
 // NiTPrimitiveArray, NiTPrimitiveArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -51,6 +57,36 @@ public:
     bool Function818f00(Actor* a_actor);   // callee at 0x818f00
     bool Function8198e0(CombatGroup* a_other);  // callee at 0x8198e0
     void Function819730();                 // callee at 0x819730
+    bool HasTarget(const ActorHandle& a_target);  // compared: 0x818d00
+    bool HasMember(const ActorHandle& a_member);  // compared: 0x8193a0
+
+    // The record of an enemy, or nullptr.
+    CombatTarget* FindTarget(ActorHandle a_target)
+    {
+        CombatTarget* result = nullptr;
+        for (std::uint32_t i = 0; i < targets.QSize(); ++i) {
+            CombatTarget& entry = targets[i];
+            if (entry.targetHandle == a_target) {
+                result = &entry;
+                break;
+            }
+        }
+        return result;
+    }
+
+    // The record of an ally, or nullptr.
+    CombatMember* FindMember(ActorHandle a_member)
+    {
+        CombatMember* result = nullptr;
+        for (std::uint32_t i = 0; i < members.QSize(); ++i) {
+            CombatMember& entry = members[i];
+            if (entry.memberHandle == a_member) {
+                result = &entry;
+                break;
+            }
+        }
+        return result;
+    }
 
     bool IsSearching() const { return searchState > 0; }
 
@@ -60,8 +96,11 @@ public:
     BSTArray<CombatMember, BSTArrayHeapAllocator> members;      // 20
     std::uint32_t                                 unk38[40];    // 38
     std::uint32_t                                 searchState;  // D8
+    std::uint32_t                                 unkDC[33];    // DC
+    mutable BSReadWriteLock                       lock;         // 160
 };
 static_assert(offsetof(CombatGroup, searchState) == 0xD8, "CombatGroup::searchState offset");
+static_assert(offsetof(CombatGroup, lock) == 0x160, "CombatGroup::lock offset");
 
 // How far the enemies that fight the player are away.
 struct PlayerEnemyCounts

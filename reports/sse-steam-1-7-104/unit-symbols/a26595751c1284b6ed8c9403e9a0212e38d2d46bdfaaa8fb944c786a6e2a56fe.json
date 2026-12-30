@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateSpeech@Character_6a2010@@QEAAX_N@Z": {
+      "rva": 6955024,
+      "size": 306
+    },
+    "?GetHandle_6f6ba0@VoiceProcess@@QEAAPEAUVoiceHandle@@I@Z": {
+      "rva": 7302048,
+      "size": null
+    },
+    "?IsPlaying_cc9730@VoiceHandle@@QEAA_NXZ": {
+      "rva": 13408048,
+      "size": null
+    },
+    "?gSpeechDelta@@3MB": {
+      "rva": 52909576,
+      "size": null
+    },
+    "?gEmptyVoiceHandle@@3UVoiceHandle@@B": {
+      "rva": 34390768,
+      "size": null
+    },
+    "?SetHandle_6f6bd0@VoiceProcess@@QEAAXIAEBUVoiceHandle@@@Z": {
+      "rva": 7302096,
+      "size": null
+    },
+    "?IsTalking_6f5180@VoiceProcess@@QEAA_NXZ": {
+      "rva": 7295360,
+      "size": null
+    },
+    "?LookupVoiceForm_1e5860@@YAPEAUVoiceForm@@I@Z": {
+      "rva": 1988704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateSpeech@Character_6a2010@@QEAAX_N@Z",
+        "rva": "0x6a2010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle_6f6ba0@VoiceProcess@@QEAAPEAUVoiceHandle@@I@Z",
+        "rva": "0x6f6ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPlaying_cc9730@VoiceHandle@@QEAA_NXZ",
+        "rva": "0xcc9730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gSpeechDelta@@3MB",
+        "rva": "0x3275608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gEmptyVoiceHandle@@3UVoiceHandle@@B",
+        "rva": "0x20cc2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetHandle_6f6bd0@VoiceProcess@@QEAAXIAEBUVoiceHandle@@@Z",
+        "rva": "0x6f6bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTalking_6f5180@VoiceProcess@@QEAA_NXZ",
+        "rva": "0x6f5180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupVoiceForm_1e5860@@YAPEAUVoiceForm@@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

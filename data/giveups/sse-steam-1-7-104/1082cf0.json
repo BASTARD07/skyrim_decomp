@@ -36,6 +36,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1082cf0.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "15 forms: ternary, if, helper by reference, wrapper type, zero local"
+      ],
+      "still_differs": "the target tests the swapped material once more against zero; about 11% of the instructions",
+      "suspected_cause": "material class",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

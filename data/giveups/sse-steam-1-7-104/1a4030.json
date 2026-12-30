@@ -22,6 +22,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1a4030.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 60 forms"
+      ],
+      "still_differs": "other registers and stack slots; about 22% of the instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 78.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

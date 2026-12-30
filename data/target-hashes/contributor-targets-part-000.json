@@ -11899,13 +11899,6 @@
       "window": true
     },
     {
-      "rva": 5211184,
-      "size": 240,
-      "extent_source": "local-function-table",
-      "class": "PathingRequestLOS",
-      "window": true
-    },
-    {
       "rva": 5215776,
       "size": 67,
       "extent_source": "local-function-table",
@@ -14417,12 +14410,6 @@
       "window": true
     },
     {
-      "rva": 6118400,
-      "size": 110,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6121424,
       "size": 183,
       "extent_source": "local-function-table",
@@ -16660,13 +16647,6 @@
       "window": true
     },
     {
-      "rva": 6955024,
-      "size": 306,
-      "extent_source": "local-function-table",
-      "class": "Character",
-      "window": true
-    },
-    {
       "rva": 6956816,
       "size": 277,
       "extent_source": "local-function-table",
@@ -16960,13 +16940,6 @@
       "window": true
     },
     {
-      "rva": 7128896,
-      "size": 246,
-      "extent_source": "local-function-table",
-      "class": "Character",
-      "window": true
-    },
-    {
       "rva": 7130192,
       "size": 1684,
       "extent_source": "local-function-table",
@@ -17038,13 +17011,6 @@
       "size": 814,
       "extent_source": "local-function-table",
       "class": "PlayerCharacter",
-      "window": true
-    },
-    {
-      "rva": 7172448,
-      "size": 827,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
       "window": true
     },
     {
@@ -18999,6 +18965,38 @@
       "size": 767,
       "extent_source": "local-function-table",
       "class": "TempLoadGameBuffer",
+      "window": true
+    },
+    {
+      "rva": 7920656,
+      "size": 67,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7922464,
+      "size": 623,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7923104,
+      "size": 171,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7931952,
+      "size": 311,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
+      "window": true
+    },
+    {
+      "rva": 7932272,
+      "size": 280,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
       "window": true
     }
   ]
