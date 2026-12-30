@@ -7,6 +7,7 @@
 // actor, isPlayer, root, node, position, angle, rotate, handle, functor, message: GUESS(low)
 // MoveToNodeFunctor: GUESS(low) STANDIN; MoveToFunctor of the merged ObjectReference_a46420.h, declared again for its allocation; members, constructor and labels as there
 // kText19ab490, kText19ab4a0, kText19ab460, target, destination, offset, rotation, matchRotation, unk31, vm, a_bytes: GUESS(low)
+// sprintf_s: the function of the C library, by its body at 0x118990, which calls __stdio_common_vsprintf_s
 // BSFixedString, NiObjectNET, NiMatrix3, MoveToFunctor, NiPoint3 and what else the function uses: declared and labelled in the included headers
 #pragma once
 
