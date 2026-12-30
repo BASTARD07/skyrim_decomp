@@ -21,8 +21,8 @@ void ObjectIndexc60fb0::CollectInstances(const char* a_className, std::int32_t a
         PushBack(a_objects, hkContainerTempAllocator::s_alloc, instances.getValue(i));
     }
     if (a_withArrays) {
-        for (std::int32_t i = FirstObjectc60ae0(&arrays, dataClass); i != kNoEntryc60fb0; i = arrays.getNext(i)) {
-            const hkDataArrayImpl* array = static_cast<const hkDataArrayImpl*>(arrays.getValue(i));
+        for (std::int32_t i = FirstObjectc60ae0(&arraysFromClass, dataClass); i != kNoEntryc60fb0; i = arraysFromClass.getNext(i)) {
+            const hkDataArrayImpl* array = static_cast<const hkDataArrayImpl*>(arraysFromClass.getValue(i));
             for (std::int32_t j = 0; j < array->getSize(); ++j) {
                 PushBack(a_objects, hkContainerTempAllocator::s_alloc, array->getObject(j));
             }

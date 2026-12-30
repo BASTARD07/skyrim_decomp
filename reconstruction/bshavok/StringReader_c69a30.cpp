@@ -4,11 +4,17 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc69a30 StringReader::ReadClass
 // Adapted bodies: none.
+// kBasicTypeMask, kTypeObject, kTypeStruct, kTypeTuple: GUESS(low)
 #include "StringReader_c69a30.h"
 
 // Reads the description of a class from the file and makes the class in the data world.
 hkResult StringReader::ReadClass()
 {
+    constexpr std::int32_t kBasicTypeMask = 0xF;
+    constexpr std::int32_t kTypeObject = 8;
+    constexpr std::int32_t kTypeStruct = 9;
+    constexpr std::int32_t kTypeTuple = 0x20;
+
     ClassCinfo info;
     info.name = ReadString();
     info.version = ReadLength();
@@ -23,10 +29,10 @@ hkResult StringReader::ReadClass()
         MemberCinfo& member = info.members._data[i];
         member.name = ReadString();
         member.type = ReadInt();
-        member.tupleSize = (member.type & 0x20) ? ReadLength() : 0;
-        member.className = ((member.type & 0xF) == 8 || (member.type & 0xF) == 9) ? ReadString() : nullptr;
+        member.tupleSize = (member.type & kTypeTuple) ? ReadLength() : 0;
+        member.className = ((member.type & kBasicTypeMask) == kTypeObject || (member.type & kBasicTypeMask) == kTypeStruct) ? ReadString() : nullptr;
         if (member.className) {
-            world->findClass(member.className);  // NOTE: original does not use the result; guess: the search makes the class known to the world
+            world->findClass(member.className);  // NOTE: original does not use the result
         }
     }
     classes.PushValue(world->newClass(info));

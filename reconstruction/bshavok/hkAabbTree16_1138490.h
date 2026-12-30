@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; Compress and ToCoordinate are those of the merged hkAabbTree16_11317c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: hkAabbTree16_1138490::Compress and ToCoordinate from bshavok/hkAabbTree16_11317c0.h (there from unmapped/support/FreeFunction_113bc40.cpp, CC0-1.0).
-// hkAabbTree16_1138490, UpdateLeaf, DetachLeaf, LinkLeaf, Compress, ToCoordinate, kGridShift, offsetMin, offsetMax, scale: GUESS(low) STANDIN; the same tree as in hkAabbTree16_11317c0.h with 32-bit node numbers; the merged hkAabbTree16_1135aa0 ends in front of the vectors
-// a_leaf, a_box, a_rootIndex, a_parent, freedNode, a_point, a_out, low, high, steps, largest, zero, lowPoint, highPoint: GUESS(low)
+// hkAabbTree16_1138490, AddLeaf, UpdateLeaf, DetachLeaf, LinkLeaf, Compress, ToCoordinate, kGridShift, offsetMin, offsetMax, scale: GUESS(low) STANDIN; the same tree as in hkAabbTree16_11317c0.h with 32-bit node numbers; the merged hkAabbTree16_1135aa0 ends in front of the vectors
+// a_leaf, a_box, a_value, a_rootIndex, a_parent, freedNode, a_point, a_out, low, high, steps, largest, zero, lowPoint, highPoint: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -17,6 +17,9 @@
 class hkAabbTree16_1138490 : public hkAabbTree16_1135aa0
 {
 public:
+    // Adds a leaf with a box of the world and returns the number of its node.
+    std::uint32_t AddLeaf(const Aabb_113bc40& a_box, std::uint64_t a_value);  // compared: 0x1131920
+
     // Gives a leaf another box of the world. A leaf that is not the root is taken out and joined to the tree again.
     void UpdateLeaf(std::uint32_t a_leaf, const Aabb_113bc40& a_box);  // compared: 0x1138490
 

@@ -1,14 +1,14 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: the executable's run-time type information, CrashLogger PDB names and layout, CommonLibSSE-NG declarations, project reconstructions).
 // Code origin: AddLeaf follows the merged bshavok/hkAabbTree16_11317c0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: hkAabbTree16_1131920::AddLeaf from bshavok/hkAabbTree16_11317c0.cpp; for Compress and ToCoordinate see the header.
+// Adapted bodies: hkAabbTree16_1138490::AddLeaf from bshavok/hkAabbTree16_11317c0.cpp.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// 0x1131920 hkAabbTree16_1131920::AddLeaf
-#include "hkAabbTree16_1131920.h"
+// 0x1131920 hkAabbTree16_1138490::AddLeaf
+#include "hkAabbTreeNodePool_1131920.h"
 
 // Puts the box, rounded to the grid of the tree, and the value into a new leaf. The first leaf becomes the root; any
 // other one is joined to the tree with one more node as its parent. Returns the number of the leaf.
-std::uint32_t hkAabbTree16_1131920::AddLeaf(const Aabb_113bc40& a_box, std::uint64_t a_value)
+std::uint32_t hkAabbTree16_1138490::AddLeaf(const Aabb_113bc40& a_box, std::uint64_t a_value)
 {
     Node node;
     Compress(a_box, node.m_volume);

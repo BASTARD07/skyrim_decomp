@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h and the allocator headers, CommonLibSSE-NG declarations, CrashLogger PDB names, sibling-build symbol names and, for a resemblance only, siblings; community headers, 2013 linker map names through the included header; through FreeFunction_aaa600.h, names of the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectIndexc60fb0, ObjectIndexc60fb0::CollectObjects, ObjectIndexc60fb0::derivedClasses, ObjectIndexc60fb0::objects: GUESS(low) STANDIN; the class is not identified, bshavok/hkDataWorldDict_c5cd90.h has a class of the same family
+// ObjectIndexc60fb0, ObjectIndexc60fb0::CollectObjects, ObjectIndexc60fb0::derivedClasses, ObjectIndexc60fb0::arraysFromClass: GUESS(low) STANDIN; probably hkDataObjectTracker of bshavok/StructArrayImplementation_c5d9e0.h, which has the same map at 0xA8
 // ChainMapc60fb0, ChainMapc60fb0::Entry, ChainMapc60fb0::entries, value, next, kNoEntryc60fb0: GUESS(low) STANDIN
 // FirstDerivedc60ad0, FirstObjectc60ae0, a_map, a_class, a_withDerived, a_objects: GUESS(low) STANDIN
 // unk00, unk08, unk40, unk70: GUESS(low); not used here
@@ -59,7 +59,7 @@ public:
     std::uint8_t   unk40[0x10];     // 40
     ChainMapc60fb0 instances;       // 50
     std::uint8_t   unk70[0x38];     // 70
-    ChainMapc60fb0 arrays;          // A8
+    ChainMapc60fb0 arraysFromClass;  // A8
 };
 static_assert(offsetof(ObjectIndexc60fb0, instances) == 0x50, "instances offset");
-static_assert(offsetof(ObjectIndexc60fb0, arrays) == 0xA8, "arrays offset");
+static_assert(offsetof(ObjectIndexc60fb0, arraysFromClass) == 0xA8, "arraysFromClass offset");

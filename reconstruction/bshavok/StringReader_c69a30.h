@@ -35,20 +35,24 @@ struct MemberCinfo
 };
 static_assert(sizeof(MemberCinfo) == 0x20, "MemberCinfo size");
 
+// Where the containers of the library take their memory.
 struct hkContainerHeapAllocator
 {
+    // The one allocator of that kind.
     static hkMemoryAllocator& getAllocator() { return g_containerHeapAllocator; }
 };
 
 // The members of a class description; gives its memory back when it goes away.
 struct MemberList : hkArray<MemberCinfo>
 {
+    // No members and no storage.
     MemberList()
     {
         _data = nullptr;
         _size = 0;
         _capacityAndFlags = static_cast<std::int32_t>(0x80000000u);
     }
+    // Gives back the storage when the list owns it.
     ~MemberList()
     {
         _size = 0;
