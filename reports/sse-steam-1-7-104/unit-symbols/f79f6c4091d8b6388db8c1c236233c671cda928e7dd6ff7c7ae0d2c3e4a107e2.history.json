@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f79f6c4091d8b6388db8c1c236233c671cda928e7dd6ff7c7ae0d2c3e4a107e2.json",
+  "versions": [
+    {
+      "sha256": "f79f6c4091d8b6388db8c1c236233c671cda928e7dd6ff7c7ae0d2c3e4a107e2",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThread",
+        "__imp_SetThreadPriority",
+        "__imp_CreateSemaphoreW",
+        "__imp_InitializeCriticalSection",
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__imp_WaitForSingleObject",
+        "__imp_free",
+        "__imp_CloseHandle",
+        "__imp_DeleteCriticalSection",
+        "__imp__endthread",
+        "?PadThread_ea7880@@YAXPEAX@Z",
+        "?g_pad_3280850@@3UPadState@@A",
+        "?g_padFlag_327f864@@3EA",
+        "?Functionea6580@@YAHHPEAXG@Z",
+        "?gCustomFreeFn@@3P6AXPEAX@ZEA"
+      ]
+    }
+  ]
+}
