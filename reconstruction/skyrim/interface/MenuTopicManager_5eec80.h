@@ -22,6 +22,11 @@
 // MenuOpenCloseEvent, PositionPlayerEvent: EXE_RTTI; partial views, the bases of the manager
 // parentTopic: GUESS(low); the community header has that name for the member at 38
 // a_list, a_clearGreeting, unk16, unk38: GUESS(low)
+// MenuTopicManager::Function5ef2f0: GUESS(low); placeholder name
+// TESTopic::GetMatchingInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that 0x3ef390 is that function is a guess, as in the merged unit skyrim/ai/AIProcess_6f4820.h
+// TESTopic::ownerQuest: CRASHLOGGER_PDB(59818@2026.10.24)
+// kGameOnlyExtraChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESObjectREFR::ChangeFlags::kGameOnlyExtra
+// unk34, old, dialogue, dispositionFailure, a_dispositionFailure: GUESS(low)
 // BSString::_data, BSString::_size, BSString::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, g_player3230778: from skyrim_shared/actors/PlayerCharacter_741350.h, labelled there
 // Actor, BSCriticalSection, BSFixedString, BSSimpleList, BSTArray, BSTEventSink, MemoryManager, ObjectRefHandle, RefPtr17ebe0, TESForm, TESObjectREFR, Allocate, Instance, AsActor, Function300c30, Function300c60, UpdateInDialogue: from the included headers, labelled there
@@ -123,14 +128,19 @@ static_assert(offsetof(TESTopicInfo, data) == 0x3C, "TESTopicInfo::data offset")
 class TESTopic : public TESForm
 {
 public:
+    // Finds the line the speaker has for the target; the flag tells whether the disposition ruled one out.
+    TESTopicInfo* GetMatchingInfo(bool& a_dispositionFailure, TESObjectREFR* a_speaker, TESObjectREFR* a_target) const;  // callee at 0x3ef390
     // Finds the answer the first reference has for the second one, or null.
     TESTopicInfo* Function3ef230(TESObjectREFR* a_speaker, TESObjectREFR* a_target, bool* a_unk18, void* a_unk20, void* a_unk28);  // callee at 0x3ef230
 
     std::uint32_t unk20[4];  // 20
     std::uint16_t unk30;     // 30
     std::uint16_t subtype;   // 32
+    std::uint32_t unk34[3];    // 34
+    TESQuest*     ownerQuest;  // 40
 };
 static_assert(offsetof(TESTopic, subtype) == 0x32, "TESTopic::subtype offset");
+static_assert(offsetof(TESTopic, ownerQuest) == 0x40, "TESTopic::ownerQuest offset");
 
 extern bool g_dialogueChosen3211afa;  // data at 0x3211afa, set while a picked line waits for the speaker to begin it
 extern bool g_holdTopics3211af9;      // data at 0x3211af9, keeps the next topics from being listed
@@ -147,12 +157,16 @@ class MenuTopicManager :
     public BSTEventSink<PositionPlayerEvent>  // 08
 {
 public:
+    // The change flag of a reference whose extra data changed.
+    static constexpr std::uint32_t kGameOnlyExtraChange = 1u << 31;
+
     struct Dialogue
     {
         Dialogue(TESQuest* a_quest, TESTopic* a_topic, TESTopicInfo* a_topicInfo, TESObjectREFR* a_speaker, bool a_neverSaid);  // callee at 0x5ed830
 
         // Takes the memory from the game heap.
-        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+        // Expanded in place, so that creating a dialogue costs no call besides the heap's own.
+        __forceinline static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         // guess: a set flag means that the lines belong to somebody else.
         ~Dialogue()
@@ -187,6 +201,7 @@ public:
     static_assert(sizeof(Dialogue) == 0x58, "Dialogue size");
 
     void ClearTopicList(BSSimpleList<Dialogue*>* a_list, bool a_clearGreeting);  // compared: 0x5eec80
+    void Function5ef2f0(BSSimpleList<Dialogue*>* a_list);                        // compared: 0x5ef2f0
     void AdvanceToNextLine();                                                    // compared: 0x5efe90
 
     void SetRootTopicInfo(TESTopicInfo* a_topicInfo, bool a_flag);  // callee at 0x5efb90
