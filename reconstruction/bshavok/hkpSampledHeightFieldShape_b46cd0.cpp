@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xb46cd0 hkpSampledHeightFieldShape::hkpSampledHeightFieldShape
-// CI hash: 0xb46cd0 ??0hkpSampledHeightFieldShape@@QEAA@AEBUhkpSampledHeightFieldBaseCinfo_b46cd0@@E@Z
+// CI hash: 0xb46cd0 ??0hkpSampledHeightFieldShape@@QEAA@AEBUhkpSampledHeightFieldBaseCinfo@@I@Z
 // Adapted bodies: none.
 // floorOffset: GUESS(low)
 #include "hkpSampledHeightFieldShape_b46cd0.h"

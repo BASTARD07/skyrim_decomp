@@ -4,7 +4,7 @@
 // Draft: published near miss drafts/sse-steam-1-7-104/7015e0.cpp of this project, finished here
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7015e0 ActorProcess::GetReanimator
-// Adapted bodies: none known. The shared header's NiPointer destructor and BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:75 (NiPointer::~NiPointer), src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount) (MIT); those bodies were not opened.
+// Adapted bodies: none
 #include "ActorProcess_7015e0.h"
 
 Actor* ActorProcess::GetReanimator()

@@ -4,7 +4,7 @@
 // Draft: published near miss drafts/sse-steam-1-7-104/7015e0.cpp of this project, finished here
 // ActorProcess, ActorProcess::GetReanimator: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, TESForm, HighProcessData, reanimateCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// gap08, gap000, gap00, source: GUESS(low)
+// gap08, gap000, gap00: GUESS(low)
 // high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there, the community name of this class
 // BSPointerHandle, BSHandleRefObject, NiPointer, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header below
 #pragma once
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESForm
 {
