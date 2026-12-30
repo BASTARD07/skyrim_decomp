@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community headers; CrashLogger PDB names; sibling sources, named by the origin check and not opened; the included header names its sources).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community headers; CrashLogger PDB names; sibling sources, named by the origin check and not opened; the included header names its sources; names of the public Fallout 4 sibling decompilation through merged units).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

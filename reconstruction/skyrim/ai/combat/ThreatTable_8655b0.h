@@ -7,7 +7,8 @@
 // RegisterThreatsInView: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has it as a member of CombatMagicCasterWard, but the only caller passes the threat map of the combat manager
 // NiPoint3, x, y, z, NiRefObject::DeleteThis (CombatThreat::DeleteThis here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PredictPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// Buf863860, Function863860, Function565570, Tagged565570: from unmapped/support/FreeFunction_863860.h and FreeFunction_565570.h, labelled there; Intersects does what Function863860 does
+// Function565570, Tagged565570: from unmapped/support/FreeFunction_565570.h, labelled there; Intersects does what the merged Function863860 does
+// AnyShape, storage, Get, ForEachResult as the result of RegisterThreatsInView: GUESS(low)
 // Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h
 // fCombatThreatViewCone: the name the setting object has in the image
 // GetAngleDelta, startAngle, targetAngle, pfOutDir, angleDelta: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -34,7 +35,6 @@
 #include "../../../bscore/ForEachResult.h"
 #include "../../../bsmain/SettingT.h"
 #include "../../../unmapped/support/FreeFunction_565570.h"
-#include "../../../unmapped/support/FreeFunction_863860.h"
 
 class GameSettingCollection;
 
@@ -77,21 +77,36 @@ public:
 };
 static_assert(offsetof(Actor, position) == 0x54, "Actor::position offset");
 
+// Room for one shape of any kind. 0x863ac0 builds shapes of six kinds in it, each with its type number in front.
+// guess: a first byte of 0xFF says that there is no shape yet.
+class AnyShape
+{
+public:
+    AnyShape() { storage[0] = 0xFF; }
+
+    // The shape, seen through the type number that every shape starts with.
+    const Tagged565570* Get() const { return reinterpret_cast<const Tagged565570*>(storage); }
+
+private:
+    alignas(4) std::uint8_t storage[0x38];  // 00
+};
+static_assert(sizeof(AnyShape) == 0x38, "AnyShape size");
+
 class CombatThreat
 {
 public:
     virtual ~CombatThreat();    // 00
     virtual void DeleteThis();  // 01
 
-    bool PredictPath(float a_time, Buf863860* a_path);  // callee at 0x863ac0
+    // Puts the shape of the way that the threat takes within a_time into a_path; false when there is none.
+    bool PredictPath(float a_time, AnyShape* a_path);  // callee at 0x863ac0
 
     // Whether the path the threat takes within a_time meets the swept shape.
     bool Intersects(const Tagged565570* a_shape, float a_time)
     {
-        Buf863860 path;
-        path.tag00 = 0xFF;
+        AnyShape path;
         if (PredictPath(a_time, &path)) {
-            return Function565570(reinterpret_cast<const Tagged565570*>(&path), a_shape);
+            return Function565570(path.Get(), a_shape);
         }
         return false;
     }

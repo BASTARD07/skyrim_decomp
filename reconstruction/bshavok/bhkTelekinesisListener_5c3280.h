@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; community headers; CrashLogger PDB names; sibling sources, named by the origin check and not opened; the included header names its sources).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; community headers; CrashLogger PDB names; sibling sources, named by the origin check and not opened; the included header names its sources; names of the public Fallout 4 sibling decompilation through merged units).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkTelekinesisListener, bhkContactListener: EXE_RTTI
 // hkpContactListener, ContactPointCallback, CollisionAddedCallback, hkpCollisionEvent, hkpContactPointEvent, bodies, contactPoint, contactPointProperties, contactMgr, world, source, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsTelekinesisObject, TESHavokUtilities: the name of the merged unit skyrim_shared/actors/ProcessDamageImpactsVisitor_6bb800.h
+// IsTelekinesisObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/ProcessDamageImpactsVisitor_6bb800.h
+// TESHavokUtilities: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindReferenceFor3D, IsHurtfulBody: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessHurtfulBody: the name of the included merged header
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, TESObjectREFR, Actor, BSHandleRefObject, NiObject, NiRTTI_bhkCollisionObject, GetCollisionObject, NiAVObject, NiCollisionObject, GetRTTI, sceneObject, formType, FormType, ActorCharacter, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included headers; sibling symbol-file and sibling source names through them; the pinned image listing; run-time type information).
+// Source exposure: mixed (community declarations through the included headers; sibling symbol-file and sibling source names through them; the pinned image listing; run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureHover: EXE_RTTI STANDIN; declared again because the merged headers of the class do not have the slot the image holds here
