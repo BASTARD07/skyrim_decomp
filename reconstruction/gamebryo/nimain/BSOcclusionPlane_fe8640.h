@@ -3,34 +3,19 @@
 // Adapted bodies: BSOcclusionPlane::BSOcclusionPlane from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_9_f4.cpp (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_9_f4.cpp:90
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSOcclusionPlane, BSOcclusionShape, NiPoint2, NiPoint3, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSOcclusionPlane, BSOcclusionShape, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, entry, NiPoint2::x, NiPoint2::y, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // refCount, unrecovered0C, linkedPlanes: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPoint3_2dfa60.h"
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 static_assert(sizeof(NiPoint2) == 0x08, "NiPoint2 size");
 
-struct NiPoint3
-{
-    // Zero-initializes the point components.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    // Copies the three scalar components from another point.
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 struct NiMatrix3

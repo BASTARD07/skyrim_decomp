@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cdc886ca7ea42a76ba06c3add3e142a77a3c726ef70b5d3b1d39a1272ac33041.json",
+  "versions": [
+    {
+      "sha256": "cdc886ca7ea42a76ba06c3add3e142a77a3c726ef70b5d3b1d39a1272ac33041",
+      "base": null,
+      "added": [
+        "?Revert@HorseCameraState@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?Revert@ThirdPersonState@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?nullHandle@@3IA"
+      ]
+    }
+  ]
+}

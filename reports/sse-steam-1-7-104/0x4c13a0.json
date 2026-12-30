@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "620ebfddd3659622c176cf398a3e306a5960ef2f6cae144783f1f607b178c319",
+        "object_sha256": "c8a3944cbff3a348de6aa5fe5cee84427910ec245b648f31f7a51f53e89e629a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/AutoScrapBuffer_117f070.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESChildCell.h",
           "reconstruction/skyrim_shared/forms/TESFile_262b20.h",
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52768857652,
     "rva": "0x4c13a0",
     "schema": 2,
-    "source_sha256": "ef59f2520c98b23b61881db9f5fb84d7ade112c891b85dc3c6370b1039a58aab",
+    "source_sha256": "917744da99b646ab79f1faeefb05cf667482a49e746731e66550a2c989ea69ac",
     "status": "pass",
     "symbols": [
       "?Load@NavMesh@@UEAA_NPEAVTESFile@@@Z"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "6333d52e6eaede1baefb2c7e51a8eb5bffb1365846ed9e9918400e1058bbcc64",
           "code_sections": 6,
-          "object_sha256": "620ebfddd3659622c176cf398a3e306a5960ef2f6cae144783f1f607b178c319"
+          "object_sha256": "c8a3944cbff3a348de6aa5fe5cee84427910ec245b648f31f7a51f53e89e629a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMesh_4c13a0.cpp",
-          "source_revision": "ef59f2520c98b23b61881db9f5fb84d7ade112c891b85dc3c6370b1039a58aab"
+          "source_revision": "917744da99b646ab79f1faeefb05cf667482a49e746731e66550a2c989ea69ac"
         },
         "symbol_map_sha256": "2b4d2c007b65f43522d96d5324a2dd82f6352c83010c636e712a474be09b5a0b",
         "target": {
@@ -215,13 +216,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMesh_4c13a0.cpp",
-    "digest": "ef59f2520c98b23b61881db9f5fb84d7ade112c891b85dc3c6370b1039a58aab",
+    "digest": "917744da99b646ab79f1faeefb05cf667482a49e746731e66550a2c989ea69ac",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/AutoScrapBuffer_117f070.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESChildCell.h",
       "reconstruction/skyrim_shared/forms/TESFile_262b20.h",

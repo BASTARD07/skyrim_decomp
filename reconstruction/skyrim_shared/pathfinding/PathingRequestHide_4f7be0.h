@@ -5,11 +5,12 @@
 // HideTargetData, targetData, hideDistance, SetHideDistance, a_distance, flags82, kHideRequest, unk08, unk83, unk134, a_rhs: GUESS(low); as in the merged header
 // BSNavmeshInfo, HideTargetData::location, HideTargetData::navMeshInfo, HideTargetData::navMeshInfoArray, HideTargetData::pathingCell, HideTargetData::triangle, HideTargetData::flags, HideTargetData::clientData, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // BSNavmeshInfoArray, HideTargetData::unk0C, HideTargetData::unk2C: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSPathingRequest
 {
@@ -27,13 +28,6 @@ static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
 class BSPathingCell;
 class BSNavmeshInfo;
 struct BSNavmeshInfoArray;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Has the constructor and the layout of BSPathingLocation.
 struct HideTargetData

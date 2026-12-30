@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, TESPackage, DialoguePackage: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
-// NiPoint3, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
+// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::EndDialogue, Actor::GetCurrentPackage, Actor::updateTargetTimer, Actor::currentProcess, Actor::boolFlags, kInRandomScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flag here as a bit number
 // ActorState::actorState1, ActorState::actorState2, PlayerCharacter::closestConversation, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::fldobjectReference, TESObjectREFR::rotation, TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_DATA, packFlags, packType, packData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // PACKAGE_TYPE, kInGameDialogue: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim/ai/ActorProcess_6f70a0.h
@@ -33,6 +34,7 @@
 #include "../refs/BSPointerHandleLookup.h"
 #include "../refs/HandleManager18ff80.h"
 #include "TESForm_67a7e0.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class TESObjectREFR;
@@ -48,12 +50,6 @@ using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ActorPtr18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 using ObjectRefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct ExtraDataList

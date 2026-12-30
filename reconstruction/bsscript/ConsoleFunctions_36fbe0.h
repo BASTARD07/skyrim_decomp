@@ -15,7 +15,8 @@
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
-// FormType, FormType::ActorCharacter, TESObjectREFR::formType, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor, ActorState1, Actor::actorState1, ActorState1::flyState, MovementControllerNPC, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this command uses, at the offsets of this build
+// FormType, FormType::ActorCharacter, TESObjectREFR::formType, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, Actor, ActorState1, Actor::actorState1, ActorState1::flyState, MovementControllerNPC, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this command uses, at the offsets of this build
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::Function6a51b0: GUESS(low); declared as in the merged unit skyrim_shared/actors/Actor_674b70.h; returns the actor's movement controller slot
 // FaceRequest, FaceRequest::kind, FaceRequest::point, FaceRequest::angle14, FaceRequest::angle18, StateInterface, StateInterface::Slot00, StateInterface::Slot01, StateInterface::Apply, MovementControllerNPC::Slot01, MovementControllerNPC::Slot02, MovementControllerNPC::QueryInterface, kNone, kGround, kFlying, kPerching: GUESS(low)
 // BSTSmartPointer::ptr, MovementControllerNPC::refCount, ActorState1::unk00, ActorState1::unk21, TESObjectREFR::unk00, TESObjectREFR::unk1B, Actor::unk60, TESObjectREFR::AsActor, a_request, a_key, a_kind, a_point, a_angle14, a_angle18, target, actor, controller, facing: GUESS(low)
@@ -30,6 +31,7 @@
 #include <intrin.h>
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -39,16 +41,6 @@ class TESObjectREFR;
 enum class FormType : std::uint8_t
 {
     ActorCharacter = 0x3E
-};
-
-struct NiPoint3
-{
-    NiPoint3() = default;
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 struct OBJ_REFR

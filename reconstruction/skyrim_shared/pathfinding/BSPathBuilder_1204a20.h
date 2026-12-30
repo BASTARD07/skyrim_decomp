@@ -7,9 +7,9 @@
 // BSPathBuilder: EXE_RTTI; partial view
 // BSPathingLocation, BSVirtualPathingNode, SetLocation, BSPathingSolution: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSPathBuilder::UpdatePath, BSPathBuilder::BuildDetailedPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // spSolution, spRequest, pScrapHeap, bPathUpdate, FindLoadedNodeIndices, BuildDetailedPathForLoadedVirtualNodes, GetLog, IPathBuilderTracker, BSPathingNode, BSPathingNodeArray, VirtualPathingNodes, uiCurrentVirtualNode, iLastLoadedNode, DetailedPathNodes, bComplete, ClearCurrentDetailedPath, spActionAtNode, BSVirtualPathingNode::Location, BSTArrayBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // size: GUESS(low); CommonLib gives the member a leading underscore and uses this name for a function
 // UpdateResult, kFailed, kNoChange, kCleared, kBuilt, RemoveItems, Remove, MoveItems, Report, Data, g_updatePathText, capacity, local, heap, storage, data, BSPathingNodeBlock, refCount, unk00, unk04, unk0C, unk7C, a_other, a_index, a_data, a_to, a_from, a_count, a_itemSize, a_text, a_currentNode, a_actorLocation, a_firstNode, a_firstLoaded, a_lastLoaded, nodeCount, firstLoaded, lastLoaded, newLast, actorLocation, detailedCount, oldSize, removed: GUESS(low)
 // a_location: GUESS(low); CommonLib uses this name in another constructor
@@ -20,13 +20,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // A point in the world and the navmesh triangle under it.
 class BSPathingLocation

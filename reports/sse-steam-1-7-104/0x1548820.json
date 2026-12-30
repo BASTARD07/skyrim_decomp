@@ -27,19 +27,26 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "aabbb965b9d955664e11a63bcaebf855280893842ba010570810d4ef114a2c47",
+        "object_sha256": "84b5f7565b29b22af60e981b320f28b7bb4ddec11b453f77e8f4d562793e0a5f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+          "reconstruction/bsmain/SettingT.h",
+          "reconstruction/bsscript/ConsoleFunctions_372510.h",
           "reconstruction/bsshader/BSLightingShader_1548820.cpp",
           "reconstruction/bsshader/BSLightingShader_1548820.h",
           "reconstruction/bsshader/BSShader_1578980.h",
-          "reconstruction/bsshader/DeviceContext.h"
+          "reconstruction/bsshader/DeviceContext.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ea74db3b887a5d0433d8b565f7c145908a83b7b4",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e788b8e147c615ef08dd5920baea4afa00b8ba0c",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52621459405,
+    "run_id": 52768857652,
     "rva": "0x1548820",
     "schema": 2,
-    "source_sha256": "8e9292604178cf17c7367fad97bce84a5e3b9aad6ba064936ee533e32ed9e472",
+    "source_sha256": "4dcb19bdf3815c6a7b2c280fac5622207497dfb931ef69bd9d5313c7d49dfc48",
     "status": "pass",
     "symbols": [
       "?SetupMaterial@BSLightingShader@@UEAAXPEBVBSShaderMaterial@@@Z"
@@ -102,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "7e1a24d7a91ea0999f00fbdf47905916a2f5aeb1ce317557bbf3e8ae45980479",
           "code_sections": 1,
-          "object_sha256": "aabbb965b9d955664e11a63bcaebf855280893842ba010570810d4ef114a2c47"
+          "object_sha256": "84b5f7565b29b22af60e981b320f28b7bb4ddec11b453f77e8f4d562793e0a5f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSLightingShader_1548820.cpp",
-          "source_revision": "8e9292604178cf17c7367fad97bce84a5e3b9aad6ba064936ee533e32ed9e472"
+          "source_revision": "4dcb19bdf3815c6a7b2c280fac5622207497dfb931ef69bd9d5313c7d49dfc48"
         },
         "symbol_map_sha256": "e0e4b425660df276669410358170bfdd9128004721a8acdf5f3259cc871b2ac6",
         "target": {
@@ -182,13 +189,20 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSLightingShader_1548820.cpp",
-    "digest": "8e9292604178cf17c7367fad97bce84a5e3b9aad6ba064936ee533e32ed9e472",
+    "digest": "4dcb19bdf3815c6a7b2c280fac5622207497dfb931ef69bd9d5313c7d49dfc48",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+      "reconstruction/bsmain/SettingT.h",
+      "reconstruction/bsscript/ConsoleFunctions_372510.h",
       "reconstruction/bsshader/BSLightingShader_1548820.cpp",
       "reconstruction/bsshader/BSLightingShader_1548820.h",
       "reconstruction/bsshader/BSShader_1578980.h",
-      "reconstruction/bsshader/DeviceContext.h"
+      "reconstruction/bsshader/DeviceContext.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },
   "submitter": "tooandrew",

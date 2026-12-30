@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "80df11b81ebbc06b990da477271e8afd9ab45b1938490666ebfbe4a6ad2c57d3",
+        "object_sha256": "f683841b12157150491d6e9b7ae7eb6a8f566012d264d2508bdf92adb21c3ef3",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
           "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
           "reconstruction/skyrim/camera/ThirdPersonState_8fe720.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "16fc952a519f00630c977992fb9275f5278d4524",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bd3f0b62f3cb5a29dd73b431a26f5801b3bb7b64",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52654491410,
+    "run_id": 52768857652,
     "rva": "0x8fe720",
     "schema": 2,
-    "source_sha256": "23fb84172ff6dec276f2adfeb52380e3cdf64496c7f5ebab87d901445de68c4f",
+    "source_sha256": "bfc6d8b4e058aefb62de107a18d21e7deed0becc9bca2603c0496193d699d744",
     "status": "pass",
     "symbols": [
       "?UpdateRotation@ThirdPersonState@@UEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "9eb1ef2f7fee19426c2cb9c7ae804567c6e378ab6c69d2c743cedcf5c1e1a291",
           "code_sections": 2,
-          "object_sha256": "80df11b81ebbc06b990da477271e8afd9ab45b1938490666ebfbe4a6ad2c57d3"
+          "object_sha256": "f683841b12157150491d6e9b7ae7eb6a8f566012d264d2508bdf92adb21c3ef3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
-          "source_revision": "23fb84172ff6dec276f2adfeb52380e3cdf64496c7f5ebab87d901445de68c4f"
+          "source_revision": "bfc6d8b4e058aefb62de107a18d21e7deed0becc9bca2603c0496193d699d744"
         },
         "symbol_map_sha256": "d2ad198460be8e5c4e3a39943e2559a296b62013ba26320486c7cdc232751365",
         "target": {
@@ -199,9 +200,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
-    "digest": "23fb84172ff6dec276f2adfeb52380e3cdf64496c7f5ebab87d901445de68c4f",
+    "digest": "bfc6d8b4e058aefb62de107a18d21e7deed0becc9bca2603c0496193d699d744",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
       "reconstruction/skyrim/camera/ThirdPersonState_8fe720.cpp",
       "reconstruction/skyrim/camera/ThirdPersonState_8fe720.h"

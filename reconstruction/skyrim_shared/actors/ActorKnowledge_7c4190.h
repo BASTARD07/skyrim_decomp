@@ -7,7 +7,8 @@
 // ActorKnowledge::factionFightReaction, ActorKnowledge::shouldAttackTargetTimeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::references, NiRefObject::AddReference, NiRefObject::DropReference, NiRefObject::Destroy, NiPointer, NiPointer::pointee, NiPointer::Assign: GUESS(low); the reference-count helpers follow ActorKnowledge_7c4030.h, this repository
 // DetectionQueue, DetectionQueue::Enqueue, g_detectionQueue3250828, g_unqueuedTime17f4248: GUESS(low); names follow ActorKnowledge_7c4580.h and ActorKnowledge_7c4030.h, this repository
-// DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk17, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk17, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // DetectionState::DetectionState, DetectionState::LoadFromSaveGame_14071B010: GUESS(low); the layout follows DetectionState_7c6510.h and DetectionState_7c68d0.h, this repository
 // AITimeStamp, AITimeStamp::timeStamp, AITimeStamp::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); the call matches AITimeStamp_736ff0
 // BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, Function442b40: from unmapped/support/FreeFunction_442b40.h and its includes, labelled there
@@ -23,6 +24,7 @@
 
 #include "../../bscore/MemoryManager.h"
 #include "../../unmapped/support/FreeFunction_442b40.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiRefObject
 {
@@ -47,12 +49,6 @@ public:
     long references;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class DetectionState : public NiRefObject
