@@ -13,7 +13,7 @@
 
 inline const char* SaveBuffer159cb90::GetFileName() const
 {
-    return SaveFileName159afa0{ fileName }.ValueOr(g_defaultSaveName1909270);
+    return SaveFileName159afa0{ fileName }.ValueOr(g_text1909270);
 }
 
 inline BSSystemFile::Error SaveBuffer159cb90::WriteTo(BSSystemFile& a_file, std::uint64_t& a_written)
