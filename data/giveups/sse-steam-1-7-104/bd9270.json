@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd9270",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the implicit destructor with the capacity in a local: all instructions agree; about 20 forms of the array and of the element types"
+      ],
+      "still_differs": "only the exception data: three states",
+      "suspected_cause": "allocation functions of the three element classes, for which nothing else speaks",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

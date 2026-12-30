@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1459340",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft with the stack check on"
+      ],
+      "still_differs": "which parts of the text class are inline; about 64% of the instructions",
+      "suspected_cause": "the text class",
+      "best_similarity": 36.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
