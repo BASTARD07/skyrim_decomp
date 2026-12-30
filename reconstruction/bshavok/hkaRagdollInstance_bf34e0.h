@@ -4,7 +4,7 @@
 // hkaRagdollInstance: EXE_RTTI
 // hkaSkeleton, rigidBodies, constraints, boneToRigidBodyMap, skeleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // name, parentIndices, bones, lockTranslation: OBSERVED; names, offsets and kinds as in the class descriptions in the image
-// Bone, init, a_rigidBodies, a_constraints, a_skeleton, a_boneToRigidBody: GUESS(low)
+// Bone, init, operator delete, a_rigidBodies, a_constraints, a_skeleton, a_boneToRigidBody, a_ptr, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,6 +34,7 @@ public:
     hkaRagdollInstance(const hkArray<hkReferencedObject*>& a_rigidBodies, const hkArray<hkReferencedObject*>& a_constraints, const hkaSkeleton* a_skeleton);
     hkaRagdollInstance(const hkArray<hkReferencedObject*>& a_rigidBodies, const hkArray<hkReferencedObject*>& a_constraints, const hkaSkeleton* a_skeleton, const hkArray<std::int32_t>& a_boneToRigidBody);
     ~hkaRagdollInstance() override;
+    static void operator delete(void* a_ptr, std::size_t a_size);  // callee at 0xbe3840
 
     void init(const hkArray<hkReferencedObject*>& a_rigidBodies, const hkArray<hkReferencedObject*>& a_constraints, const hkaSkeleton* a_skeleton);  // callee at 0xbf51f0
 
