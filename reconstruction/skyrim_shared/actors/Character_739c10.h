@@ -8,9 +8,9 @@
 // TESPackage::InitializeChosenPackage, TESPackage::CopyAllFlags, TESPackage::IsInterruptPackage, AIProcess::SetCurrentPackage, AIProcess::GetRunOncePackage, AIProcess::ClearRunOncePackage, AIProcess::GetPackageThatIsRunning, AIProcess::ComputeLastTimeProcessed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorPackage, ActorPackageData, TESPackage::packType, TESPackage::procedureType, ActorState::ActorState1, ActorState::actorState1, AIProcess::currentPackage, TESObjectREFR::objectReference, Actor::currentProcess, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, ActorState1::sitSleepState, Actor::GetCommandingActor, Actor::GetCurrentPackage, Actor::EndInterruptPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetCurrentTarget, Actor::IsInDialogue, Actor::StopMovement: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::GetCurrentTarget, Actor::StopMovement: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::ClearActionHeadTrackTarget, AIProcess::SavePackageToExtraData, BGSScene::EvaluateProgressionFlag, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::operator new, Actor::IsRunningInterruptPackage, kSpectate, kSpectatorPackageType, kTrespassPackageType, AsReferenceHandle, a_handle, Actor::IsSittingOrSleeping: GUESS(low); as in merged units for these callees
+// TESForm::operator new, Actor::IsInDialogue, Actor::IsRunningInterruptPackage, TESPackage::BlocksSpectating, kSpectate, kSpectatorPackageType, kTrespassPackageType, AsReferenceHandle, a_handle, Actor::IsSittingOrSleeping: GUESS(low); as in merged units for these callees
 // TESNPC::Function3be960, Actor::Function674970: GUESS(low); callees named by address
 // lastPathRequestTime, timer, conversationTimer, eventRadius, completed, eventCenter, threatInfoList, debugGeometry, dataList, a_combatant, unkNN, SlotNN: GUESS(low)
 // g_actor31df300: GUESS(low)
