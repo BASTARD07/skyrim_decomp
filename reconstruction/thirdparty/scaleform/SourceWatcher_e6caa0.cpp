@@ -10,6 +10,7 @@
 // Stops watching the source and drops it once it is done, or once it failed with nothing pending.
 void SourceWatcher_e6caa0::OnSourceState(void*, std::int32_t a_state)
 {
+    // The two states are handled apart, though they lead to the same.
     if (IsDone(a_state)) {
         source->RemoveListener(this);
         source.Adopt(nullptr);

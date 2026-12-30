@@ -4,7 +4,8 @@
 // ShadowSceneNode, BGSTerrainManager, TESWorldSpace, TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TES::Function1a2610: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_36ee80.cpp
-// Function382940, a_mode, on, node, ShadowSceneNode::unk00, ShadowSceneNode::unk21A, ShadowSceneNode::unk21B, g_shadowSceneNode20d68b0, g_tes32303b8, g_object3203538, g_flag20d6b7c, g_flag31dff68, g_debugMode: GUESS(low)
+// Function382940, a_mode, on, node, ShadowSceneNode::unk00, g_shadowSceneNode20d68b0, g_tes32303b8, g_object3203538, g_flag20d6b7c, g_flag31dff68, g_debugMode: GUESS(low)
+// ShadowSceneNode::wireframe, ShadowSceneNode::opaqueWireframe: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -17,10 +18,10 @@ class ShadowSceneNode
 {
 public:
     std::uint8_t unk00[0x21A];  // 000
-    bool         unk21A;        // 21A
-    bool         unk21B;        // 21B
+    bool         wireframe;        // 21A
+    bool         opaqueWireframe;  // 21B
 };
-static_assert(offsetof(ShadowSceneNode, unk21B) == 0x21B, "ShadowSceneNode::unk21B offset");
+static_assert(offsetof(ShadowSceneNode, opaqueWireframe) == 0x21B, "ShadowSceneNode::opaqueWireframe offset");
 
 class BGSTerrainManager;
 

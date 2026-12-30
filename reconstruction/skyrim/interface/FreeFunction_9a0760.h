@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through the included headers; CrashLogger PDB names; sibling-derived bodies in the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function9a0760, ChildAt9a0760, a_node, a_index, g_object3258d40, g_setting20bc5b8, g_setting20bc5d0, g_setting20bc5e8, g_setting20bc600: GUESS(low); the owner of the function is not known
+// Function9a0760, a_node, a_index, g_object3258d40, g_setting20bc5b8, g_setting20bc5d0, g_setting20bc5e8, g_setting20bc600: GUESS(low); the owner of the function is not known
 // g_color33d3ee8, g_color33d3ef8, g_textureTransformCurrentBuffer: GUESS(low); the names of the merged bsshader units that use the same data
 // g_perfFreq_9c33f0: GUESS(low); the name of the merged unmapped/support/FreeFunction_9c33f0.h
 // SceneGraph, g_worldSceneGraph, NiNode, NiAVObject, NiUpdateData, Setting, NiColorA, NiPointer, BSTimer, BSTimer_c2860, g_timer_3258d50: from the included headers, labelled there
@@ -24,12 +24,6 @@ extern Setting                g_setting20bc5e8;                  // data at 0x20
 extern Setting                g_setting20bc600;                  // data at 0x20bc600
 extern NiColorA               g_color33d3ee8;                    // data at 0x33d3ee8
 extern NiColorA               g_color33d3ef8;                    // data at 0x33d3ef8
-
-// The child of a node at a place, or null past the last used place.
-inline NiAVObject* ChildAt9a0760(const NiNode* a_node, std::uint32_t a_index)
-{
-    return a_node->children.GetSize() <= a_index ? nullptr : a_node->children.GetAt(a_index).get();
-}
 
 // Refreshes values from the world scene and the settings, advances the timer and updates an object.
 void Function9a0760();  // compared: 0x9a0760

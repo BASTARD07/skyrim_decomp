@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; merged units of this project and the sources they name).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// bhkRagdollController, bhkRagdollController::unk000, ::ragdoll: EXE_RTTI STANDIN; a partial view, the merged bhkRagdollController_1074bc0.h keeps bodies of another type
-// bhkRagdollController::GetHavokWorld, ::Function1076180, a_add: GUESS(low)
+// bhkRagdollController: EXE_RTTI STANDIN; a partial view, the merged bhkRagdollController_1074bc0.h keeps bodies of another type
+// bhkRagdollController::GetHavokWorld, ::Function1076180, ::unk000, ::ragdoll, a_add: GUESS(low)
 #pragma once
 
 #include <cstddef>

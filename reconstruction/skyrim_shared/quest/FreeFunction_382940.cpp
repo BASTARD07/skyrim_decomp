@@ -16,8 +16,8 @@ void Function382940(std::int32_t a_mode)
         g_flag20d6b7c = a_mode == 0;
     }
     if (ShadowSceneNode* const node = g_shadowSceneNode20d68b0) {
-        node->unk21A = on;
-        node->unk21B = on;
+        node->wireframe = on;
+        node->opaqueWireframe = on;
     }
     if (g_tes32303b8->Function1a2610() && g_tes32303b8->Function1a2610()->GetWorldTerrainManager() && g_object3203538.get()) {
         g_object3203538.get()->SetAppCulled(g_flag31dff68);

@@ -7,8 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// guess: a highlight of Scaleform text, from the folder the task gives the function. A line style and three colours,
-// each of which may be unset.
+// guess: how a piece of text is marked. A style of three bits and three values that look like colours, each of which may be unset.
 struct TextHighlight_e76130
 {
     static constexpr std::uint8_t kStyleMask = 0x7;

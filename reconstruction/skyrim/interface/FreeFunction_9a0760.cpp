@@ -11,7 +11,7 @@
 // advances the timer and, while the timer is not paused, updates the object with the timer's time.
 void Function9a0760()
 {
-    const NiAVObject* child = ChildAt9a0760(g_worldSceneGraph.get(), 0);
+    const NiAVObject* child = GetChildAt(g_worldSceneGraph.get(), 0);
     const NiPoint3    place = child->local.translate;
     g_color33d3ee8.red = place.x;
     g_color33d3ee8.green = place.y;
