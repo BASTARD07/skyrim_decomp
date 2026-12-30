@@ -23,8 +23,8 @@
 // NiTArray::SetAt, NiTArray::SetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as labelled in NiTArray_3fa4e0.h
 // NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTArray::SetAtGrow, a_size, a_element, null, unk010: GUESS(low)
-// a_arg2, Slot02 to Slot3D: GUESS(low)
-// NiAVObject::UpdateDownwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot02 to Slot3D: GUESS(low)
+// NiAVObject::UpdateDownwardPass, a_data, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged NiPointer.h stores a copied pointer before it counts the reference, and NiPointer_f54030.h only declares the copy
 // NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

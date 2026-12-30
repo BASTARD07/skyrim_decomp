@@ -46,8 +46,9 @@ public:
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 // Partial view of a crime.
-struct Crime
+class Crime
 {
+public:
     // Forgets the actor that a_id names.
     void RemoveId(const std::uint32_t& a_id);  // callee at 0x7b72f0
 };
@@ -75,7 +76,7 @@ class ExtraDataList
 public:
     // Takes a_actor out of every crime in the player's list, then drops the list.
     void Function16eaf0(Actor* a_actor);  // compared: 0x16eaf0
-    // Forgets the packages that ran on another day than a_day, and those whose schedule ends late in the day.
+    // Forgets the packages that ran on another day than a_day, and those whose start hour and duration add up to too much.
     void Function1652a0(std::uint8_t a_day);  // compared: 0x1652a0
 
 private:

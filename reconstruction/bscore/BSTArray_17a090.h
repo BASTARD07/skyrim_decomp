@@ -8,5 +8,5 @@
 #include "BSTArray_17e000.h"
 #include "BSTArray_ce0a20.h"
 
-// noinline: the target calls the append at 0x17e000 out of line; it is compiled in BSTArray_17e000.cpp.
+// noinline: the target calls the append at 0x17e000 out of line; BSTArray_17e000.cpp compiles that address as HeapArray_17e000::Add.
 extern template std::uint32_t BSTArray<Element17e000, BSTArrayHeapAllocator>::Add(const Element17e000&);

@@ -16,7 +16,7 @@ void BSParticleSystemManager::Functionfefca0(NiUpdateData& a_data)
         const NiPointer<NiAVObject>& entry = children._data[i];
         if (entry) {
             BSMasterParticleSystem* const system = static_cast<BSMasterParticleSystem*>(entry._ptr);
-            if (system->unk166 && static_cast<std::uint32_t>(system->_refCount) <= 2 && system->GetTotalParticleCount() == 0) {
+            if (system->destroyWhenNotInUse && static_cast<std::uint32_t>(system->_refCount) <= 2 && system->GetTotalParticleCount() == 0) {
                 children.SetAt(i, nullptr);
             } else {
                 system->UpdateDownwardPass(a_data, 0);

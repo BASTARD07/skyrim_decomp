@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3db740 BSTArray<Record3deed0, BSTArrayHeapAllocator>::CopyTo
 // CI hash: 0x3db740 ??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@URecord3deed0@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z
-// Adapted bodies: none
+// Adapted bodies: BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425 (author-permission), BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 (author-permission) and BSTArray::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which the function expands; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_3db740.h"
 
 // Makes the other array a copy of this one.

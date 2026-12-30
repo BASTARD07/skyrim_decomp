@@ -25,7 +25,7 @@ struct PackageSchedule
     std::int8_t  hour;       // 03
     std::int8_t  minute;     // 04
     std::uint8_t unk05[3];   // 05
-    std::int32_t duration;   // 08
+    std::int32_t duration;   // 08, in minutes
 };
 static_assert(sizeof(PackageSchedule) == 0xC, "PackageSchedule size");
 

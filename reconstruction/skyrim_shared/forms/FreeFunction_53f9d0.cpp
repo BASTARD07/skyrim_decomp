@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x53f9d0 Function53f9d0
-// Adapted bodies: Map5414f0::Find (in the header), unchanged from the merged unit unmapped/support/Map5414f0.cpp, MIT
+// Adapted bodies: none
 #include "FreeFunction_53f9d0.h"
 
 // Looks a_key up in the map and, when the object found holds any string, copies the first one to a_name. Returns

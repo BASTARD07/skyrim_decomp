@@ -33,7 +33,7 @@ struct Text_13df8c0
 struct Entry_13df8c0
 {
     Text_13df8c0  name;   // 00
-    Text_13df8c0  unk10;  // 10  a second run of characters, copied field by field like the name
+    Text_13df8c0  unk10;  // 10  guess: a second run of characters; it is copied field by field like the name
 };
 static_assert(sizeof(Entry_13df8c0) == 0x20, "Entry_13df8c0 size");
 

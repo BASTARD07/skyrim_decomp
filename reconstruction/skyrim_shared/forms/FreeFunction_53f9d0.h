@@ -10,32 +10,6 @@
 
 #include "../../unmapped/support/Map5414f0.h"
 
-// The body of the lookup that the merged unit unmapped/support/Map5414f0.cpp compiles at 0x5414f0. It stands here as
-// well because the compiler has to see that it keeps no address of a_out: the image reads the shared pointer once
-// after the call and keeps it over the string assignment.
-template <class T>
-// noinline: own body at 0x5414f0; the image calls it here out of line
-__declspec(noinline) bool Map5414f0<T>::Find(const void* const& a_key, BSTSmartPointer<T>& a_out) const
-{
-    std::uint32_t hash;
-    HashKeyce25f0(&hash, a_key);
-    bool found = false;
-    if (table.entries) {
-        const auto* entry = &table.entries[hash & (table.capacity - 1)];
-        if (entry->next) {
-            do {
-                if (entry->key == a_key) {
-                    ShareInto5414f0(a_out, entry->value);
-                    found = true;
-                } else {
-                    entry = entry->next;
-                }
-            } while (!found && entry != table.sentinel);
-        }
-    }
-    return found;
-}
-
 // An object with a map from an address to a shared object.
 struct Owner53f9d0
 {

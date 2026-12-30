@@ -8,5 +8,5 @@
 #include "../unmapped/support/Record3deed0_3deed0.h"
 #include "BSTArray_ce0a20.h"
 
-// noinline: the target calls the append at 0x3deed0 out of line; it is compiled in unmapped/support/Record3deed0_3deed0.cpp.
+// noinline: the target calls the append at 0x3deed0 out of line; unmapped/support/Record3deed0_3deed0.cpp compiles that address as HeapArray::Push.
 extern template std::uint32_t BSTArray<Record3deed0, BSTArrayHeapAllocator>::Add(const Record3deed0&);
