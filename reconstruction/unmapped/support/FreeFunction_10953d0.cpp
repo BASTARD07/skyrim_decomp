@@ -10,6 +10,7 @@
 
 namespace
 {
+// The first bit asks for a block allocator of the thread's own, as in the merged RouterFlags_10a0d10; the second one is not known.
 constexpr std::int32_t kRouterFlags = 3;
 }
 
