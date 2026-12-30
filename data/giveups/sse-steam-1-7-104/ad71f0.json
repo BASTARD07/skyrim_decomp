@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xad71f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one form, the product of 0xaa24b0 with two signs exchanged"
+      ],
+      "still_differs": "the target needs fewer registers; about 69% of the instructions",
+      "suspected_cause": "the same as at 0xaa24b0",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
