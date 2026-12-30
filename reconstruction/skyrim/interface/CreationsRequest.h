@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, AskAgain6, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
+// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kId_8, kMadeIds, Restart, AskAgain6, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, OnCollections15cec70, TakeCollections, a_collections, it, request, a_size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, MemoryManager, Instance, Allocate: from BSTArray_3aa130.h and MemoryManager.h, labelled there
 // CreationsRequest, kDefaultCount, kMostCount, At, a_index, all, FindByName, Create, a_unk, OnNamesFound, a_details, a_result, AskForAll, AskForMore, count, isComplete, limit, present, contents, missing, AskForContent, id, name, event, unk38: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400a15f0.cpp:140 resembles Iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -25,10 +25,11 @@ public:
     static constexpr std::uint32_t kDefaultCount = 10;
     static constexpr std::uint32_t kMostCount = 150;
 
-    // Numbers of the requests that two of the callbacks look for. MakeId starts at a random number below kMadeIds
+    // Numbers of the requests that three of the callbacks look for. MakeId starts at a random number below kMadeIds
     // and counts up from there while the number is taken, so what it gives can be higher.
     static constexpr std::int32_t kId_0 = 0;
     static constexpr std::int32_t kId_6 = 6;
+    static constexpr std::int32_t kId_8 = 8;
     static constexpr std::int32_t kMadeIds = 0x1000;
 
     CreationsRequest(const char* a_name, std::int32_t a_id, std::int32_t a_event);
@@ -91,6 +92,9 @@ public:
     // Adds the content that came back.
     void TakeContents(std::vector<CreationInfo*>* a_contents, std::uint64_t a_unk1, bool a_unk2);  // callee at 0x15d0a20
 
+    // Adds the collections that came back.
+    void TakeCollections(std::vector<CollectionInfo_5902a0>* a_collections);  // callee at 0x15d0650
+
     // Give the content that came back to the request with the number 6, and to the one with the number 0.
     static void OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
         std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
@@ -98,6 +102,11 @@ public:
     static void OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
         std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
         MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cf290
+
+    // Gives the collections that came back to the request with the number 8, and empties its second list when a collection was deleted.
+    static void OnCollections15cec70(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
+        std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
+        MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // compared: 0x15cec70
 
     // Takes the request with the number 6 back to unfinished and asks for it again, passing zero.
     static void AskAgain6();  // compared: 0x15ceab0

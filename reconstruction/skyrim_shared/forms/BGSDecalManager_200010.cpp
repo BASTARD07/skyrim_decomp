@@ -14,13 +14,13 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* a_buffer)
     const std::uint32_t position = a_buffer->StartVariableSizedValue();
     std::uint32_t       count = 0;
 
-    ReverseIterator<NiPointer<BGSDecalNode>>       nodeIt = ReverseBegin(decalNodes);
-    const ReverseIterator<NiPointer<BGSDecalNode>> nodeEnd = ReverseEnd(decalNodes);
+    BSTArrayWalkIterator<NiPointer<BGSDecalNode>>       nodeIt = ReverseBegin(decalNodes);
+    const BSTArrayWalkIterator<NiPointer<BGSDecalNode>> nodeEnd = ReverseEnd(decalNodes);
     while (nodeIt != nodeEnd) {
         const NiPointer<BGSDecalNode> node = *nodeIt;
         if (node.get() && !node->isSkinned) {
-            ForwardIterator<NiPointer<BSTempEffect>>       effectIt = ForwardBegin(node->decals);
-            const ForwardIterator<NiPointer<BSTempEffect>> effectEnd = ForwardEnd(node->decals);
+            BSTArrayWalkIterator<NiPointer<BSTempEffect>>       effectIt = ForwardBegin(node->decals);
+            const BSTArrayWalkIterator<NiPointer<BSTempEffect>> effectEnd = ForwardEnd(node->decals);
             for (; effectIt != effectEnd; ++effectIt) {
                 const NiPointer<BSTempEffect>& effect = *effectIt;
                 if (effect.get() && effect->GetRTTI() == &BSTempEffectSimpleDecal::Ni_RTTI) {
@@ -31,7 +31,7 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* a_buffer)
                 }
             }
         }
-        ++nodeIt;
+        --nodeIt;
     }
     a_buffer->SaveVariableSizedValue(count, position);
 }

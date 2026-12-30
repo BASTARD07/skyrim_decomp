@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 245 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 244 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 30551 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
 | **Total A-E** | 2475 | 2373 | 95.9% | 40 | 0 | 62 | 0 | 65357 |
-| Adjacent, not assigned | 1387 | 1329 | 95.8% | 33 | 0 | 25 | 0 | 42453 |
+| Adjacent, not assigned | 1387 | 1330 | 95.9% | 32 | 0 | 25 | 0 | 42453 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -306,7 +306,7 @@ Scope: listed for context, owned by the general rounds.
 | X1 Particle systems and emitters | 837 | 823 | 12 | 0 | 2 | 0 | give-up record, layout-unknown (1) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 2 | 0 | 4 | 0 | absent from the ready queue (4) | thirdparty |
 | X3 Game cameras and camera states | 190 | 176 | 5 | 0 | 9 | 0 | absent from the ready queue (7) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 311 | 287 | 14 | 0 | 10 | 0 | absent from the ready queue (10) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 311 | 288 | 13 | 0 | 10 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
@@ -336,7 +336,7 @@ Scope: listed for context, owned by the general rounds.
 | TESEffectShader | X4 | 16 | 15 | 1 | 0 | 0 | 0 | 83 |
 | BSTempEffectGeometryDecal | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
 | BGSTextureSet | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
-| BSTempEffectSimpleDecal | X4 | 14 | 12 | 2 | 0 | 0 | 0 | 36 |
+| BSTempEffectSimpleDecal | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 36 |
 | BSTempEffectParticle | X4 | 13 | 11 | 1 | 0 | 1 | 0 | 0 |
 | GrassManager | X4 | 10 | 3 | 0 | 0 | 7 | 0 | 0 |
 | BGSDecalNode | X4 | 9 | 7 | 2 | 0 | 0 | 0 | 20 |

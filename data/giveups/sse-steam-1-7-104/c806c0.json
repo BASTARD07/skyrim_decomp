@@ -4,15 +4,16 @@
   "rva": "0xc806c0",
   "records": [
     {
-      "category": "layout-unknown",
+      "category": "register-schedule",
       "tried": [
-        "one draft; the box arithmetic is not worked out"
+        "several hundred source forms scored with a direct compile",
+        "other statement orders and helper forms"
       ],
-      "still_differs": "the arithmetic of the transformed box and its registers; about 57% of the instructions",
-      "suspected_cause": "the input structure is larger than the merged one",
-      "best_similarity": 43.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "the target keeps the values of the second body in another way",
+      "suspected_cause": "a copy of the transform of the body",
+      "best_similarity": 52.22,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

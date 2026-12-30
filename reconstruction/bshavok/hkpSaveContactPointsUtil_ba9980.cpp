@@ -15,13 +15,13 @@ namespace
     class hkEntitySelectorListed : public hkpSaveContactPointsUtil::EntitySelector
     {
     public:
-        int shouldSave(const hkpEntity* a_entity) override;  // 01, 0xbab120
+        int isSelected(const hkpEntity* a_entity) override;  // 01, 0xbab120
 
         EntitySet_ba9980 entities;  // 08
     };
 }
 
-// Saves the contact points of a list of objects that are in the same world.
+// Loads the saved contact points of a list of objects that are in the same world.
 void hkpSaveContactPointsUtil::saveContactPointsOfEntities(const Input& a_input, const Island& a_island, hkpEntity* const* a_entities, int a_numEntities)
 {
     hkpWorld* const        world = a_entities[0]->world;
@@ -30,5 +30,5 @@ void hkpSaveContactPointsUtil::saveContactPointsOfEntities(const Input& a_input,
     for (int i = 0; i < a_numEntities; ++i) {
         selector.entities.insert(hkContainerHeapAllocator::getAllocator(), a_entities[i], kListed);
     }
-    saveContactPoints(a_input, a_island, world, &selector);
+    loadContactPoints(a_input, a_island, world, &selector);
 }
