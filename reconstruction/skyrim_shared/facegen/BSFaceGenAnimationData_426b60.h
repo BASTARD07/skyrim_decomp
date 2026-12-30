@@ -1,0 +1,65 @@
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSFaceGenKeyframeMultiple, NiExtraData, BSFaceGenAnimationData: EXE_RTTI
+// BSFaceGenAnimationData::~BSFaceGenAnimationData, BSFaceGenAnimationData::GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFaceGenAnimationData::unk18, ::unk20, ::unk40, ::unk60, ::unk80, ::unkA0, ::unkC0, ::unkE0, ::unk100, ::unk120, ::unk140, ::unk160, ::unk180, ::unk1A0, ::unk228, BSFaceGenKeyframeMultiple::unk08, NiExtraData::unk08, Object228::Function246fe0, BSFaceGenAnimationData::Function4249c0: GUESS(low); offsets from the image, purposes unknown
+// Object228: GUESS(low) STANDIN
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+// A member destroyed out of line.
+class BSFaceGenKeyframeMultiple
+{
+public:
+    virtual ~BSFaceGenKeyframeMultiple();  // callee at 0x431310
+
+    std::uint8_t unk08[0x18];  // 08
+};
+static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20, "BSFaceGenKeyframeMultiple size");
+
+// The object at 0x228 of the animation data.
+class Object228
+{
+public:
+    void Function246fe0() noexcept;  // callee at 0x246fe0
+
+    std::uint8_t unk08[0x10];  // 08
+};
+
+// The extra data base.
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();  // callee at 0xef9b00
+
+    std::uint8_t unk08[0x10];  // 08
+};
+
+// The animation state of a face.
+class BSFaceGenAnimationData : public NiExtraData
+{
+public:
+    virtual ~BSFaceGenAnimationData() override;
+    void Function4249c0();  // callee at 0x4249c0
+
+    std::uint8_t unk18[0x8];  // 18
+    BSFaceGenKeyframeMultiple unk20;  // 20
+    BSFaceGenKeyframeMultiple unk40;  // 40
+    BSFaceGenKeyframeMultiple unk60;  // 60
+    BSFaceGenKeyframeMultiple unk80;  // 80
+    BSFaceGenKeyframeMultiple unkA0;  // A0
+    BSFaceGenKeyframeMultiple unkC0;  // C0
+    BSFaceGenKeyframeMultiple unkE0;  // E0
+    BSFaceGenKeyframeMultiple unk100;  // 100
+    BSFaceGenKeyframeMultiple unk120;  // 120
+    BSFaceGenKeyframeMultiple unk140;  // 140
+    BSFaceGenKeyframeMultiple unk160;  // 160
+    BSFaceGenKeyframeMultiple unk180;  // 180
+    std::uint8_t unk1A0[0x88];  // 1A0
+    Object228* unk228;  // 228
+};
+static_assert(sizeof(BSFaceGenAnimationData) == 0x230, "the size its deleting destructor passes to the delete");
+static_assert(offsetof(BSFaceGenAnimationData, unk228) == 0x228, "BSFaceGenAnimationData::unk228 offset");

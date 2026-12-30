@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8f46d0 FirstPersonState::Begin
 // Adapted bodies: none
+// Recovered as a claimed residual function from the pinned image; body kept intact.
 #include "FirstPersonState_8f46d0.h"
 
 void FirstPersonState::Begin()
