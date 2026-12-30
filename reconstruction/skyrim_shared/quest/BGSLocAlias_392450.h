@@ -9,7 +9,7 @@
 // ScatterTable, ScatterTable::Entry, ScatterTable::Entry::key, ScatterTable::unk00, ScatterTable::capacity, ScatterTable::free, ScatterTable::unk14, ScatterTable::sentinel, ScatterTable::unk20, ScatterTable::entries, ScatterTable::Remove, HashPointer_ce25f0, a_hash, a_pointer, a_key, hash, entry, previous, g_209a378, TESQuest: GUESS(low); the table is named by its address
 // ScatterTable::Entry::value, ScatterTable::Entry::next, next: GUESS(low); members of our own table view and a local variable
 // BGSLocAlias::conditions, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h; the const char* constructor called here is at 0x34c4c0
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>

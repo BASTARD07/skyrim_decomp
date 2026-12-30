@@ -3,19 +3,25 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the compared body, from its twin 0xfff7e0 (reconstruction/gamebryo/nimain/BSBoneLODExtraData_fff7e0.cpp).
 // bhkExtraData: EXE_RTTI
-// NiExtraData, SetName, a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; cut down to what the units use
+// NiExtraData, SetName, a_name, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; cut down to what the units use
 // bhkExtraData::bhkExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
-// ListPartA10c2330, ListPartB10c2330, List10c2330, first, second, list, unk00, unk08, kExtraDataName_1a91938: GUESS(low) STANDIN
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// ListPartA10c2330, ListPartB10c2330, List10c2330, first, second, list, text, unk00, unk08, a_text, kExtraDataName_1a91938: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "../bscore/BSFixedString.h"
 
 // The shared text, cut down to what these units use.
+class BSFixedString
+{
+public:
+    BSFixedString(const char* a_text);  // callee at 0xeb0f90
+    ~BSFixedString();                   // callee at 0xeb1100
+
+    const char* text;  // 00
+};
 
 // The base of the extra data, cut down to what these units use.
 class NiExtraData
