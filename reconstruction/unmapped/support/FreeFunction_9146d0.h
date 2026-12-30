@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from unmapped/support/ItemList_903660.h in this repository, with this function's own item fields and sort/prepare calls.
 // SPDX-License-Identifier: CC0-1.0
+// ScriptObjects_9146d0::RemoveElements, ScriptObjects_9146d0::PushBack: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function9146d0, ScriptObjects_9146d0, ScriptValue_9146d0, InventoryEntry_9146d0, Order_9146d0, Item_9146d0, ItemArray_9146d0, ItemList_9146d0: GUESS(low) STANDIN
-// RemoveElements, PushBack, Clear, Add, IsQuestObject, Evaluate, GetFilterFlag, CanUseFilter_940f40, Partition, SortRange, SortRangeOutOfLine, Sort, begin, end: GUESS(low)
+// Clear, Add, IsQuestObject, Evaluate, GetFilterFlag, CanUseFilter_940f40, Partition, SortRange, SortRangeOutOfLine, Sort, begin, end: GUESS(low)
 // objects, type, value, unk00, entry, unk10, scriptItem, value30, value34, isQuest38, unk39, data, capacity, size, unk14, scriptItems, items, disabled: GUESS(low)
 // a_self, a_order, a_array, a_index, a_count, a_value, a_entry, a_out30, a_out34, a_flag1, a_flag2, a_filter, a_first, a_last, item, pivot: GUESS(low)
 #pragma once

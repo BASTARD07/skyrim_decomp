@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: adapted from unmapped/support/ItemList_903660.h in this repository, with this function's own item evaluation and filter calls.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9146d0 Function9146d0
