@@ -13,7 +13,8 @@ void ObjectPool5767b0::Clear576940()
     if (objects) {
         g_value32049d0 = 0;
         for (std::uint32_t i = 0; i < capacity; ++i) {
-            Function576470(&objects[i].texture, context);
+            // The context stays untyped in the class: the merged 0x576840 takes it that way.
+            Function576470(&objects[i].texture, static_cast<const Value_576470*>(context));
         }
         delete[] objects;
         objects = nullptr;
