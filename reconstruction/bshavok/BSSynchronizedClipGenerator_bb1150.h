@@ -8,20 +8,20 @@
 // SynchronizedScene, Slot00, Slot01, Slot02, Slot03, Slot04: GUESS(low) STANDIN; only what is used
 // unk58, unk64, unk68, unk6C, unk6D, unk6E, unk70, unk78, unkB0, unkE0, unk110, unk114, unk12A, unk12B, unk12C, Functionbb1750, a_numEventsBefore, a_queue, a_clip, a_owner, a_rhs, a_tolerance, g_absMask: GUESS(low)
 // activateClipGenerator: SYMBOLS(tesv-2013-map); as in bshavok/BSSynchronizedClipGenerator_bb1980.h
-// hkbEventQueue, data, capacity, head, tail, elementsInUse: from bshavok/hkbEventQueue_bd0690.h, labelled there
+// hkbEventQueue and its members: from bshavok/hkbEventQueue_bd0690.h, labelled there
 // hkQsTransform_aa8470, NearlyEqual: from bshavok/hkQsTransform_aa8470.h, labelled there
 // IAnimationClipLoaderSingleton, Queue, Load, g_animationClipLoader325bb90: from gamebryo/nianimation/AnimationFileManagerSingleton_be87d0.h and unmapped/support/FreeFunction_7d9890.h, labelled there
 #pragma once
 
 #include <cstdint>
 
-#include "hkArray_bb1150.h"
 #include <intrin.h>
 
-#include "hkbGenerator_bb1150.h"
+#include "hkArray_bb1150.h"
 #include "hkBool.h"
+#include "hkbEventQueue_bd0690.h"
+#include "hkbGenerator_bb1150.h"
 
-// Plays a clip in step with the same clip of another character.
 // The scene that the clips of several characters are synchronized through; only the two answers this class asks for.
 class SynchronizedScene
 {
@@ -40,16 +40,6 @@ struct hkQsTransform_aa8470 : hkQsTransform
 };
 
 // The events that wait to be handled; a ring of which only the count is read here.
-class hkbEventQueue
-{
-public:
-    void*        data;           // 00
-    std::int32_t capacity;       // 08
-    std::int32_t head;           // 0C
-    std::int32_t tail;           // 10
-    std::int32_t elementsInUse;  // 14
-};
-
 class hkbClipGenerator : public hkbGenerator
 {
 };
@@ -68,6 +58,7 @@ extern IAnimationClipLoaderSingleton* g_animationClipLoader325bb90;  // data at 
 
 extern const __m128 g_absMask;  // data at 0x17f3db0
 
+// Plays a clip in step with the same clip of another character.
 class BSSynchronizedClipGenerator : public hkbGenerator
 {
 public:
@@ -88,7 +79,7 @@ public:
     // callee of the behavior graph's own code; compared: 0xbbccc0
     void GenerateOrRest(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timestep);
 
-    void activateClipGenerator(const hkbContext& a_context, hkbGenerator& a_clip);  // callee at 0xbb1980
+    void activateClipGenerator(const hkbContext& a_context, hkbClipGenerator& a_clip);  // callee at 0xbb1980
     void Functionbb1750(std::int32_t a_numEventsBefore, hkbEventQueue& a_queue);    // callee at 0xbb1750
 
     std::uint64_t         unk48;          // 48

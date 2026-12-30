@@ -5,6 +5,7 @@
 // Recipe reason: Havok is built with the older compiler and without exceptions; the float tests take no unordered branch.
 // 0xbb0c80 BSSynchronizedClipGenerator::Update
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141f67030.cpp:110 resembles GetEventQueue (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #include "BSSynchronizedClipGenerator_bb0c80.h"
 
 #include <intrin.h>
@@ -41,7 +42,7 @@ namespace
 // notes when the character has arrived at its place.
 void BSSynchronizedClipGenerator::Update(const hkbContext& a_context, float a_timestep)
 {
-    std::int32_t allowed = true;
+    std::int32_t allowed = true;  // a 32-bit answer, as bool and hkBool give other code
     hkbClipGenerator* const clip = static_cast<hkbClipGenerator*>(clipGenerator);
     if (clip->userData == kActivationPending) {
         allowed = IsActivationAllowed(a_context, clip, this);
@@ -53,11 +54,11 @@ void BSSynchronizedClipGenerator::Update(const hkbContext& a_context, float a_ti
         unk12C = unk70->Slot04();
         unk12B = unk70->Slot03();
     }
-    const std::int32_t numEventsBefore = GetEventQueue(a_context) ? GetEventQueue(a_context)->elementsInUse : 0;
+    const std::int32_t numEventsBefore = GetEventQueue(a_context) ? GetEventQueue(a_context)->events._elementsInUse : 0;
     if (allowed && unk70 && unk12C) {
         clipGenerator->Update(a_context, a_timestep);
     }
-    if (GetEventQueue(a_context) && GetEventQueue(a_context)->elementsInUse > numEventsBefore) {
+    if (GetEventQueue(a_context) && GetEventQueue(a_context)->events._elementsInUse > numEventsBefore) {
         Functionbb1750(numEventsBefore, *GetEventQueue(a_context));
     }
     if (unk110 < 1.0f) {

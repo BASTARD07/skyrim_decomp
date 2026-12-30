@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xc83ad0 hkpSphereTriangleAgent::getClosestPoint
 // Adapted bodies: none
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_009c0000_o2_2.cpp:1824 resembles hkpSphereTriangleAgent::getClosestPoint (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "hkpSphereTriangleAgent_c83ad0.h"
 
 // Finds the contact of a sphere and a triangle that are closer than the tolerance: 0 for none, else 1 or 2.
