@@ -46,6 +46,18 @@ struct MovableText12f8cf0 : Text
         a_other.length = 0;
         a_other.text[0] = 0;
     }
+
+    // Takes the text of another over in place of its own.
+    // noexcept: the exception data of 0x12fa190 has a terminate state covering the append in each of these moves.
+    MovableText12f8cf0& operator=(MovableText12f8cf0&& a_other) noexcept
+    {
+        this->length = 0;
+        this->text[0] = 0;
+        this->Append(a_other.text, a_other.length);
+        a_other.length = 0;
+        a_other.text[0] = 0;
+        return *this;
+    }
 };
 
 // A number that may be missing.
@@ -108,7 +120,9 @@ struct Text12fb380_12f8cf0
 // The larger part of the options.
 struct Connection12f9430
 {
-    Connection12f9430(Connection12f9430&&) = default;  // callee at 0x12f9430
+    Connection12f9430(Connection12f9430&&) = default;             // callee at 0x12f9430
+    // noexcept: the exception data of 0x12fa3c0 marks it as a function that cannot throw, and that of 0x12fa190 changes no state for this call, although it does for the calls before and after it.
+    Connection12f9430& operator=(Connection12f9430&&) noexcept;  // callee at 0x12fa3c0
 
     OptionalNumber12f9430 unk0000;          // 0000
     OptionalNumber12f9430 unk0010;          // 0010
@@ -140,6 +154,7 @@ struct NoState12f9430
 struct Options12f8cf0
 {
     Options12f8cf0(Options12f8cf0&&) = default;
+    Options12f8cf0& operator=(Options12f8cf0&&) = default;
     ~Options12f8cf0();  // callee at 0x1259750
 
     std::uint32_t     unk0000;     // 0000
@@ -161,6 +176,9 @@ struct Request12f8cf0
 {
     // Takes the texts of another request over, with other options and with a set of nodes that is taken over too.
     Request12f8cf0(Request12f8cf0&& a_source, Options12f8cf0&& a_options, Set12ff310&& a_nodes, bool a_flag);  // compared: 0x12f8cf0
+    // Takes another request over member by member.
+    // noexcept: the exception data of 0x12fa190 marks it as a function that cannot throw.
+    Request12f8cf0& operator=(Request12f8cf0&&) noexcept;  // compared: 0x12fa190
 
     MovableText12f8cf0<FixedText1259dd0>    unk0000;  // 0000
     MovableText12f8cf0<FixedText125a110>    unk0110;  // 0110

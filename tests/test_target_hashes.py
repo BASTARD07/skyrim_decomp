@@ -180,6 +180,14 @@ class TargetHashTest(unittest.TestCase):
         self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4889c6') + add + ret), [(3, fx.REL32)])
         self.assertEqual(fields(base + plain(0x2000000) + ret), [(3, fx.REL32)])
         self.assertEqual(fields(plain(0x2000000) + add + ret), [])
+        # #5826: the sum takes another term before the image base: `add rsi, rcx; add rsi, rdx`.
+        term = bytes.fromhex('4801ce')
+        self.assertEqual(fields(base + plain(0x2000000) + term + add + ret), [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # The sum moved into the other register: `add rcx, rsi; add rcx, rdx`.
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4801f14801d1') + ret),
+                         [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # Without the image base the term stays exact.
+        self.assertEqual(fields(base + plain(0x2000000) + term + ret), [(3, fx.REL32)])
         # Loaded on one of two paths only: `jz over the lea`.
         self.assertEqual(fields(base + bytes.fromhex('7407') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
         # The same with the path that has the `lea` walked first: `jz L1; jmp L2; L1: lea; L2: add`.
