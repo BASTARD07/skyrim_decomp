@@ -1,12 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting; the pinned image listing; through bscore/BSTHashMap_1200650.h, bscore/BSTScatterTable.h and bscore/BSTMapBase_3154f0.h, the sources named there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting; the pinned image listing; through bscore/BSTMapBase_3154f0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest: EXE_RTTI STANDIN; only the members this function touches are modelled
 // TESQuest::aliasAccessLock, BGSBaseAlias, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::kReserves, TESForm, TESForm::GetFormID, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESQuest::Function3d5280, TESQuest::aliasForms, TESQuest::unk08, BGSBaseAlias::unk08, BGSBaseAlias::GetID, TESForm::unk08, TESForm::unk18, g_reservedFormCounts209cc28, ReservedFormCountMap, ReservedFormCountMap::unk00, ReservedFormCountMap::table, ReservedFormCountMap::RemoveElement, ReservedFormCountMap::Find, ReservedFormCountMap::SetAt, StoreCount293160: GUESS(low)
-// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there; BSTHashMap: from bscore/BSTHashMap_1200650.h, labelled there; BSTMapBase3e05c0, BSTMapTable_3154f0, BSTMapEntry_3154f0, RemoveElement: from bscore/BSTMapBase_3154f0_3e05c0.h and bscore/BSTMapBase_3154f0.h, labelled there
-// Adapted bodies: none known. The origin check reports TESForm::GetFormID as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:288 (MIT) and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:27567 (CC0-1.0) and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_4_f4.cpp:239 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing; the map removal it inlines is the one in bscore/BSTHashMap_1200650.h, credited there
+// TESQuest::Function3d5280, TESQuest::aliasForms, TESQuest::unk08, BGSBaseAlias::unk08, BGSBaseAlias::GetID, TESForm::unk08, TESForm::unk10, TESForm::unk18, g_reservedFormCounts209cc28, ReservedFormCountMap, ReservedFormCountMap::unk00, ReservedFormCountMap::table, ReservedFormCountMap::RemoveElement, ReservedFormCountMap::Find, ReservedFormCountMap::SetAt, StoreCount293160: GUESS(low)
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there; BSTMapBase3e05c0, BSTMapTable_3154f0, BSTMapEntry_3154f0, RemoveElement: from bscore/BSTMapBase_3154f0_3e05c0.h and bscore/BSTMapBase_3154f0.h, labelled there
+// Adapted bodies: none known. The origin check reports TESForm::GetFormID as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h:288 (MIT) and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:27567 (CC0-1.0) and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_4_f4.cpp:239 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing; the map removal it inlines is BSTMapBase_3154f0::RemoveElement in bscore/BSTMapBase_3154f0.h, credited there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00400000_o2.cpp:27567 (TESForm::GetFormID resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_4_f4.cpp:239 (TESForm::GetFormID resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -14,9 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../../reconstruction/bscore/BSReadWriteLock.h"
-#include "../../../../reconstruction/bscore/BSTScatterTable.h"
-#include "../../../../reconstruction/bscore/BSTMapBase_3154f0_3e05c0.h"
+#include "bscore/BSReadWriteLock.h"
+#include "bscore/BSTMapBase_3154f0_3e05c0.h"
 
 class TESForm
 {
@@ -93,7 +92,7 @@ public:
     }
 
     // Stores a count under a form id, replacing the one stored before.
-    void SetAt(std::uint32_t formID, std::uint32_t count)
+    void SetAt(std::uint32_t formID, const std::uint32_t& count)
     {
         bool replaced;
         StoreCount293160(table, formID, count, &replaced);

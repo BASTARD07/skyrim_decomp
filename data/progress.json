@@ -124898,7 +124898,9 @@
 {"id":"sse-steam-1-7-104-0x3c2ae0","build_id":"sse-steam-1-7-104","rva":3943136,"size":786,"status":"matched","name":"TESNPC::Function3c2ae0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3c2ae0.json","report":"reports/sse-steam-1-7-104/0x3c2ae0.json"},
 {"id":"sse-steam-1-7-104-0x776290","build_id":"sse-steam-1-7-104","rva":7824016,"size":1035,"status":"matched","name":"PlayerCharacter::Function776290","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x776290.json","report":"reports/sse-steam-1-7-104/0x776290.json"},
 {"id":"sse-steam-1-7-104-0xf1af10","build_id":"sse-steam-1-7-104","rva":15838992,"size":27,"status":"matched","name":"Functionf1af10","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf1af10.json","report":"reports/sse-steam-1-7-104/0xf1af10.json"},
-{"id":"sse-steam-1-7-104-0x1058280","build_id":"sse-steam-1-7-104","rva":17138304,"size":320,"status":"matched","name":"Function1058280","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1058280.json","report":"reports/sse-steam-1-7-104/0x1058280.json"}
+{"id":"sse-steam-1-7-104-0x1058280","build_id":"sse-steam-1-7-104","rva":17138304,"size":320,"status":"matched","name":"Function1058280","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1058280.json","report":"reports/sse-steam-1-7-104/0x1058280.json"},
+{"id":"sse-steam-1-7-104-0x1738f0","build_id":"sse-steam-1-7-104","rva":1521904,"size":164,"status":"matched","name":"ExtraDataList::Function1738f0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1738f0.json","report":"reports/sse-steam-1-7-104/0x1738f0.json"},
+{"id":"sse-steam-1-7-104-0x3d5280","build_id":"sse-steam-1-7-104","rva":4018816,"size":469,"status":"matched","name":"TESQuest::Function3d5280","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3d5280.json","report":"reports/sse-steam-1-7-104/0x3d5280.json"}
   ],
   "milestones": [
     {
@@ -124940,7 +124942,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-30T00:14:57Z",
+  "updated_at": "2026-12-30T00:27:07Z",
   "work_items": [
     {
       "id": "pin-target",
