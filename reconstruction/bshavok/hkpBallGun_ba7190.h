@@ -8,7 +8,7 @@
 // responseType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shape, localFrame, position, rotation, inertiaLocal, centerOfMass, mass, motionType, solverSetting, collisionQuality: GUESS(low); as in bshavok/bhkRigidBody.h
 // radius: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetMassFromShape_badb60, a_shape, CastRay, ShotHit, GetLaunchVelocity, a_radius, a_mass, a_settings, a_from, a_to, a_gravity, a_speed, a_velocity, a_hit, a_world, kQualityBullet, kMotionSphereInertia: GUESS(low)
+// SetMassFromShape_badb60, a_shape, CastSphere, ShotHit, GetLaunchVelocity, a_radius, a_mass, a_settings, a_from, a_to, a_gravity, a_speed, a_velocity, a_hit, a_world, kQualityBullet, kMotionSphereInertia: GUESS(low)
 // unk24, unk10: GUESS(low)
 #pragma once
 
@@ -75,7 +75,7 @@ public:
 };
 static_assert(sizeof(hkpRigidBody) == 0x2D0, "hkpRigidBody size");
 
-// The room the ray cast writes its answer to; only the place that was found is read. guess: it is also written when nothing
+// The room the cast writes its answer to; only the place that was found is read. guess: it is also written when nothing
 // was hit, because the listeners are given it in both cases.
 struct ShotHit
 {
@@ -87,7 +87,7 @@ struct ShotHit
 void SetMassFromShape_badb60(const void* a_shape, float a_mass, HavokBodySettings& a_settings);  // callee at 0xbadb60
 
 // guess: casts a ball of the given radius from one place to another; zero when it found something.
-std::int32_t CastRay(hkpWorld* a_world, const hkVector4& a_from, float a_radius, const hkVector4& a_to, ShotHit& a_hit);  // callee at 0xba6bf0
+std::int32_t CastSphere(hkpWorld* a_world, const hkVector4& a_from, float a_radius, const hkVector4& a_to, ShotHit& a_hit);  // callee at 0xba6bf0
 
 namespace FreeFunction_ba6de0
 {
