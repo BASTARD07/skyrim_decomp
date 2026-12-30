@@ -26,7 +26,7 @@
 // kFloatMax, threadID, a_addend, a_exchange, a_comparand, a_angle: GUESS(low)
 // Actor::FinishLoadGame, TESObjectREFR::FinishLoadGame, TESForm::FinishLoadGame, MagicCaster::FinishLoadGame, a_buf, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 11 of the actor's class table is the compared function
 // Actor, TESObjectREFR, TESForm, TESNPC, TESRace, TESShout, MagicItem, TESObjectCELL, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor, MagicTarget, ActorValueOwner, ActorState, AIProcess, MagicCaster, CombatController, ProcessLists, Calendar, TaskQueueInterface, MovementControllerNPC, ExtraDataList, BSExtraData, LOADED_REF_DATA, BipedAnim, TESBoundObject, BSFaceGenAnimationData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, members at the offsets the listing shows
-// NiPoint3, NiUpdateData, NiAVObject, NiPointer, BSFixedString, BSTSmartPointer, BSReadWriteLock, BSReadLockGuard, bhkCharacterController, bhkWorld, bhkNiCollisionObject, hkVector4, hkQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3, NiUpdateData, NiAVObject, NiPointer, BSTSmartPointer, BSReadWriteLock, BSReadLockGuard, bhkCharacterController, bhkWorld, bhkNiCollisionObject, hkVector4, hkQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // FormType, FormType::Spell, FormType::ActorCharacter, FormType::Shout, TESForm::LookupByID, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::kDeleted, TESForm::kDisabled, ActorValue, ActorValue::kInvisibility, ActorValueOwner::GetActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping, ACTOR_LIFE_STATE, kDying, kDead, kUnconcious, kReanimate, ATTACK_STATE_ENUM, kBowAttached, KNOCK_STATE_ENUM, kGetUp, PROCESS_TYPE, kNone, kHigh, kMiddleHigh, kMiddleLow, kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // COL_LAYER, kBiped, kDeadBip, kBipedNoCC, MotionType, kDynamic, kKeyframed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values as passed by the compared function
@@ -57,7 +57,10 @@
 // GetRagdollPenetrationUtil: SYMBOLS(fo4-pdb); as in the merged units that use it
 // RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectRefHandle, TESForm::AsActor, refCount: GUESS(low); as in the merged units that use them
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
+
+#include "../../bscore/BSFixedString.h"
 
 // The compiler intrinsics and library functions this unit uses.
 extern "C" long  _InterlockedDecrement(long* a_addend);  // intrinsic: atomic reference count and lock count decrement
@@ -278,16 +281,6 @@ public:
     unsigned int flags;     // 40
 };
 static_assert(offsetof(BGSLoadFormBuffer, flags) == 0x40, "BGSLoadFormBuffer::flags offset");
-
-// The engine's string handle.
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 
 template <class T>
 class BSTSmartPointer

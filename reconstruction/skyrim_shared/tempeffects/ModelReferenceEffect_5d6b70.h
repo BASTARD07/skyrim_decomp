@@ -8,11 +8,12 @@
 // ModelReferenceEffect::Update, ReferenceEffect::Update, ReferenceEffect::UpdatePosition, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, BSTempEffect::lifetime, BSTempEffect::age, ReferenceEffectController::GetAttachRoot, ModelReferenceEffect::artObject3D, ModelReferenceEffect::flags, TESObjectREFR::Get3D2, NiTimeController::AsNiControllerManager, NiControllerSequence::Deactivate, NiControllerSequence::CycleType::kClamp, NiControllerSequence::cycleType, NiControllerSequence::endKeyTime, NiControllerSequence::lastTime, NiControllerSequence::AnimState, NiControllerSequence::AnimState::kInactive, NiControllerSequence::state, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::UpdateAnimationGraphManager, BSAnimationUpdateData, BSAnimationUpdateData::deltaTime, BSAnimationUpdateData::refr, BSAnimationUpdateData::optionalEyePosition, BSAnimationUpdateData::flags, BSAnimationUpdateData::unk2A, BSAnimationUpdateData::unk2B, BSAnimationUpdateData::unk2C, BSAnimationUpdateData::unk2D, BSAnimationUpdateData::unk2E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerSequence::CycleType: GUESS(low); CommonLibSSE-NG has the same enum as NiTimeController::CycleType
 // ModelReferenceEffect::CheckArtReady, ModelReferenceEffect::FlagBit, ModelReferenceEffect::kSentStopEvent, ModelReferenceEffect::kArtFinished, ModelReferenceEffect::IsFlagSet, ModelReferenceEffect::SetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, ObjectRefHandle, NiAVObject, NiAVObject::controllers, NiTimeController, NiControllerManager, NiControllerSequence, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// TESForm, TESObjectREFR, ObjectRefHandle, NiAVObject, NiAVObject::controllers, NiTimeController, NiControllerManager, NiControllerSequence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // FixedStrings1544f0, FixedStrings1544f0::GetSingleton, NiControllerManager::Function1da490: GUESS(low); names of the merged units
 // IdPair, IdPair::first, IdPair::second, BSAnimationUpdateData::unk08, BSAnimationUpdateData::unk20: GUESS(low); two pairs of numbers, as in the merged unit skyrim_shared/actors/PlayerCharacter_74bf70.h
 // FixedStrings1544f0::unk458, NiAVObject::GetControllerManager, RefPtr17ebe0, g_maxWaitTime_20ab9c0, Slot01 to Slot6F, unk00 to unk54: GUESS(low); placeholders for the parts not used here and local names
 // BSPointerHandle, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -21,15 +22,8 @@
 #include "../refs/BSPointerHandleLookup.h"
 #include "TESObjectREFR_2f6900.h"
 #include "ReferenceEffectController_5d6b70.h"
+#include "../../bscore/BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);  // callee at 0xeb0f90, declared only
-    ~BSFixedString();                     // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class FixedStrings1544f0

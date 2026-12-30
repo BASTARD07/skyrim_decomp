@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::KnockExplosion, AIProcess::ClearMuzzleFlashes, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, MiddleLowProcessData, MiddleHighProcessData, MiddleHighProcessData::penetrationDetectUtil, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, BSFixedString, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorState::actorState1, ActorState::actorState2, ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, SIT_SLEEP_STATE::kNormal, KNOCK_STATE_ENUM::kExplodeLeadIn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiAVObject, NiAVObject::SetCollisionLayer, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, COL_LAYER::kDeadBip, MotionType::kDynamic, hkVector4, bhkWorld, bhkCharacterController, bhkCharacterController::GetPositionImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,6 +35,7 @@
 // ActorState::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body was written from the listing
 // IAnimationGraphManagerHolder::SetGraphVariable: GUESS(medium); an overload named after its neighbours in the CrashLogger PDB
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -43,6 +44,7 @@
 #include <cmath>
 #include <intrin.h>
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../bscore/BSFixedString.h"
 
 class hkVector4;
 
@@ -179,12 +181,6 @@ class bhkRagdollPenetrationUtil
 {
 public:
     void Function105e8f0(NiAVObject* root, std::uint16_t group);
-};
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
 };
 
 class FixedStrings

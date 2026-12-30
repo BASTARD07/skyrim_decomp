@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6483ac3f2c6943552dc8340fa234dad5668d0757493adf66cc6d74ccd005b319.json",
+  "versions": [
+    {
+      "sha256": "6483ac3f2c6943552dc8340fa234dad5668d0757493adf66cc6d74ccd005b319",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function44c6e0@@YAXPEAVPackageDataList_44c6e0@@PEAVLoadGameBuffer_44c6e0@@@Z",
+        "_Init_thread_epoch",
+        "?LoadCount_637e10@LoadGameBuffer_44c6e0@@QEAAIXZ",
+        "?g_sentinel20b0f10@@3UCreatorEntry_44c6e0@@B",
+        "?LoadDataEndian_637e70@LoadGameBuffer_44c6e0@@QEAAXPEAXII@Z",
+        "?LoadFixedString_637c30@LoadGameBuffer_44c6e0@@QEAAXAEAVFixedString_44c6e0@@@Z",
+        "?$TSS0@?1??GetSingleton@PackageDataCreators_44c6e0@@SAAEAV2@XZ@4HA",
+        "?CRC32SizeOf64_ce25f0@@YAXAEAI_K@Z",
+        "?singleton@?1??GetSingleton@PackageDataCreators_44c6e0@@SAAEAV2@XZ@4V2@A",
+        "?Add_44bf20@PackageDataList_44c6e0@@QEAAEPEAVPackageData_44c6e0@@E@Z",
+        "??1FixedString_44c6e0@@QEAA@XZ",
+        "_Init_thread_header",
+        "memset",
+        "??__Fsingleton@?1??GetSingleton@PackageDataCreators_44c6e0@@SAAEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

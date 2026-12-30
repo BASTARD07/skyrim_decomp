@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aa74236319beba3c593c707cc90c07cfa6a7e04055ca722b0d5d502aec7ef76f.json",
+  "versions": [
+    {
+      "sha256": "aa74236319beba3c593c707cc90c07cfa6a7e04055ca722b0d5d502aec7ef76f",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1hkbBehaviorGraph@@UEAA@XZ",
+        "??_7hkbBehaviorGraph@@6B@",
+        "?Functionace3b0@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ",
+        "?collectNodes@@YAXPEAVhkbNode@@PEAVhkbBehaviorGraph@@HAEAU?$hkArray@UhkbNodeInfo@@@@PEAX@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?Functionb2e070@@YAXPEAVhkbNode@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?Functionacd790@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?Functionacd7e0@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?Functionacd830@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?Functionacd880@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?SetData@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?Functionace880@hkbBehaviorGraph@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?Functionad1460@hkbBehaviorGraph@@QEAAXXZ",
+        "?clearAndDeallocate@hkPointerMapStorage_acb5a0@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "??1hkPointerMapStorage_acb5a0@@QEAA@XZ",
+        "?Functionad1660@hkbBehaviorGraph@@QEAAXXZ",
+        "??1hkStringPtr@@QEAA@XZ",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

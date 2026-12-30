@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "start reported several candidate units"
+      ],
+      "still_differs": "not attempted; moved to other one-branch accessors",
+      "suspected_cause": "family requires manual unit selection",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

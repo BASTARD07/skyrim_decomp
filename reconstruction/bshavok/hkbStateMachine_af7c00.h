@@ -7,6 +7,7 @@
 // Functionaf7e60: GUESS(low); as the merged hkbStateMachine_af4600.h has it
 // sub_140A1CB80: CRASHLOGGER_PDB(59818@2026.10.24); as the merged unmapped/support/hkbStateMachine_af8b20.h has it
 // a_flag1, a_flag2: GUESS(low)
+// isValid, a_errorString, findStateIndex, a_id: GUESS(low); findStateIndex as the merged hkbStateMachine_af4a30.h has it, isValid as hkbPoseMatchingGenerator::isValid is named for the same slot
 // isDelayedTransitionReturnToPreviousState: OBSERVED; from the image's reflection data, as in the merged hkbStateMachine_af1980.h
 #pragma once
 
@@ -94,6 +95,8 @@ public:
     // Changes to the start state again if that was asked for, then starts the first delayed transition that is due, or the first of all.
     void ApplyDelayedTransitions(const hkbContext& a_context, bool a_applyAll);  // compared: 0xaf7c00
 
+    bool         isValid(class hkStringPtr& a_errorString);  // the slot of Unk_0A; not const, because the recorded findStateIndex is not; compared: 0xaf2d60
+    std::int32_t findStateIndex(std::int32_t a_id);           // callee at 0xaf4a30
     std::int32_t FindStartState(const hkbContext& a_context);                                                                     // callee at 0xaf8d30, declared only
     void GoToState(std::int32_t a_stateID, const hkbContext& a_context, bool a_unk3, bool a_force, bool a_unk5);                  // callee at 0xaf4600, declared only
     void StartTransition(const hkbContext& a_context, DelayedTransition* a_transition, bool a_unk2);                              // callee at 0xaf71c0, declared only

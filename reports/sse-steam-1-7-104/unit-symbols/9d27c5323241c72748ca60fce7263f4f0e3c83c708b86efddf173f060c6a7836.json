@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Enter@CombatBehaviorTreeRootNode@@UEAAXPEAVCombatBehaviorThread@@@Z": {
+      "rva": 8869568,
+      "size": 49
+    },
+    "?Push@CombatBehaviorThread@@QEAAXPEBQEBVCombatBehaviorTreeNode@@@Z": {
+      "rva": 8870320,
+      "size": null
+    },
+    "?Descend@CombatBehaviorThread@@QEAAXI@Z": {
+      "rva": 8859632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Enter@CombatBehaviorTreeRootNode@@UEAAXPEAVCombatBehaviorThread@@@Z",
+        "rva": "0x8756c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Push@CombatBehaviorThread@@QEAAXPEBQEBVCombatBehaviorTreeNode@@@Z",
+        "rva": "0x8759b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Descend@CombatBehaviorThread@@QEAAXI@Z",
+        "rva": "0x872ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

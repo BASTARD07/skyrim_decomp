@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a59b65ba9790491b71a7ee74358ec2e7704f437a2a113d5c812a970934e78fdc",
+        "object_sha256": "f1da4baccde1ac0875fd35dc451317fa77356d8d02a4e727372d055d7c150b43",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/leaves/ScopedCtx_147420.h",
           "reconstruction/skyrim/interface/BSUIMessageData_98e450.h",
           "reconstruction/skyrim/interface/UISaveLoadManager_990820.h",
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52742178145,
     "rva": "0x98e5a0",
     "schema": 2,
-    "source_sha256": "777f80efcf644df8140053db3eb983f133847a1611ed6212731d180539d4c5bf",
+    "source_sha256": "d08392a5a577fc8687e49b0cb6ecdbd93df70320e4cd2025c8c1e847e25c009a",
     "status": "pass",
     "symbols": [
       "?SendVoiceReady_98e5a0@@YAXXZ"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "ad02a9db9bcb4d8a10ec3f763ba8aeeb804082f3072c80ab6c02cca31f3516ab",
           "code_sections": 2,
-          "object_sha256": "a59b65ba9790491b71a7ee74358ec2e7704f437a2a113d5c812a970934e78fdc"
+          "object_sha256": "f1da4baccde1ac0875fd35dc451317fa77356d8d02a4e727372d055d7c150b43"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_98e5a0.cpp",
-          "source_revision": "777f80efcf644df8140053db3eb983f133847a1611ed6212731d180539d4c5bf"
+          "source_revision": "d08392a5a577fc8687e49b0cb6ecdbd93df70320e4cd2025c8c1e847e25c009a"
         },
         "symbol_map_sha256": "8b163e6b755baa1506b90457d988dfa6ebac14282d8710b73b60e5e926dc6f9c",
         "target": {
@@ -195,9 +196,10 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_98e5a0.cpp",
-    "digest": "777f80efcf644df8140053db3eb983f133847a1611ed6212731d180539d4c5bf",
+    "digest": "d08392a5a577fc8687e49b0cb6ecdbd93df70320e4cd2025c8c1e847e25c009a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/leaves/ScopedCtx_147420.h",
       "reconstruction/skyrim/interface/BSUIMessageData_98e450.h",
       "reconstruction/skyrim/interface/UISaveLoadManager_990820.h",

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50e1db1e750da0a3115fcf31c98e8cc3c4c6c904f735823603a4c2134762b38c.json",
+  "versions": [
+    {
+      "sha256": "50e1db1e750da0a3115fcf31c98e8cc3c4c6c904f735823603a4c2134762b38c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function77d0e0@ProcessLists_77d0e0@@QEAAXXZ",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetHour@Calendar@@QEBAMXZ",
+        "?g_hour_77d0e0@@3MA",
+        "?GetDay_77d0e0@@YAIPEBVCalendar@@@Z",
+        "?g_day_77d0e0@@3IA",
+        "?GetMonth_77d0e0@@YAIPEBVCalendar@@@Z",
+        "?g_month_77d0e0@@3IA",
+        "?GetYear_77d0e0@@YAEPEBVCalendar@@@Z",
+        "?g_year_77d0e0@@3EA",
+        "?g_listLock_77d0e0@@3VBSReadWriteLock@@A",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Call6867d0_77d0e0@@YAXPEAVActor@@_N@Z",
+        "?Call693200_77d0e0@@YAXPEAVActor@@I@Z",
+        "?Function687400@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

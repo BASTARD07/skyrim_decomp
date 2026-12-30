@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57d8a4c60c8dcb88b085452fcece10eb2ecd97053aaa1b40b058ae7a1241b341.json",
+  "versions": [
+    {
+      "sha256": "57d8a4c60c8dcb88b085452fcece10eb2ecd97053aaa1b40b058ae7a1241b341",
+      "base": null,
+      "added": [
+        "?isValid@hkbStateMachine@@QEAA_NAEAVhkStringPtr@@@Z",
+        "?g_noStates19e38d0@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?findStateIndex@hkbStateMachine@@QEAAHH@Z",
+        "?g_noStartState19e38f8@@3QBDB",
+        "?g_noChooser19e3918@@3QBDB",
+        "?g_tooManyStates19e3940@@3QBDB",
+        "?g_from19e3990@@3QBDB",
+        "??0hkStringBuf@@QEAA@PEBD@Z",
+        "??YhkStringBuf@@QEAAAEAV0@PEBD@Z",
+        "?g_to19e39a8@@3QBDB",
+        "?g_noEvent19e39b8@@3QBDB",
+        "?g_emptyInterval19e39e0@@3QBDB",
+        "?g_flag400019e3a30@@3QBDB",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "?g_wildcard19e3a80@@3QBDB",
+        "?g_noCondition19e3aa0@@3QBDB"
+      ]
+    }
+  ]
+}

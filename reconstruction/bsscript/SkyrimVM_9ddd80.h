@@ -8,17 +8,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SendEventToObjectAndRelated, SendEventToRelated, sPackageStartEventC, sPackageEndEventC, sPackageChangeEventC, GetPackageBeginFragment, GetPackageEndFragment, GetPackageChangeFragment: SYMBOLS(tesv-2013-map)
-// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPackageEvent, IVirtualMachine, VMHandle, ISendEventFilter, Actor, TESForm, BSHandleRefObject, formType, BSFixedString, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy, DispatchMethodCall, IStackCallbackFunctor, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPackageEvent, IVirtualMachine, VMHandle, ISendEventFilter, Actor, TESForm, BSHandleRefObject, formType, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy, DispatchMethodCall, IStackCallbackFunctor, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SingleActorArgument, SinglePackageArgument: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations, ScriptEventName, ReportMissingEventName, PackageEventString: GUESS(low)
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_1_f4.cpp:37 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSFixedString.h"
 
 // g_text_1845b68, g_text_1845b88, g_text_1845be0: GUESS(low) STANDIN; the names of the start, end and change events
 extern const char g_text_1845b68[];
@@ -26,18 +28,6 @@ extern const char g_text_1845b88[];
 extern const char g_text_1845be0[];
 
 using VMHandle = std::uint64_t;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    BSFixedString(const BSFixedString& a_other);
-    BSFixedString& operator=(const BSFixedString& a_other);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
 
 void ReportMissingEventName();
 

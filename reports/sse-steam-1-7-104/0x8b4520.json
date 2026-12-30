@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e97af56c20705034932ff8849029e8250874d4fb9d49dbc5e388ff367417c52d",
+        "object_sha256": "74e868f5a2dc92a0bf591a4bde46e59e4ec95cf9155a084f76e7110c8a64396b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__CombatBehaviorThread_9313f61b.h",
@@ -48,18 +49,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +73,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52742178145,
     "rva": "0x8b4520",
     "schema": 2,
-    "source_sha256": "cbb9b4477659041b7254efb8c0b9fbb72e23ffae7be9d1cfb5f8c3d8314651f3",
+    "source_sha256": "f9e6404b5a2b9cc4308e4dd901e58802a274c842daf3f10b5c16e9dc835fbf86",
     "status": "pass",
     "symbols": [
       "?Function8b4520@CombatCasterData_8b4520@@QEAAXXZ"
@@ -104,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1ffb2c311c03ca293d91fa04d99f3173437e58ad50e4e500521303146669dfd7",
           "code_sections": 4,
-          "object_sha256": "e97af56c20705034932ff8849029e8250874d4fb9d49dbc5e388ff367417c52d"
+          "object_sha256": "74e868f5a2dc92a0bf591a4bde46e59e4ec95cf9155a084f76e7110c8a64396b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatCasterData_8b4520.cpp",
-          "source_revision": "cbb9b4477659041b7254efb8c0b9fbb72e23ffae7be9d1cfb5f8c3d8314651f3"
+          "source_revision": "f9e6404b5a2b9cc4308e4dd901e58802a274c842daf3f10b5c16e9dc835fbf86"
         },
         "symbol_map_sha256": "8399970a1b0963f311d73937ec1400b59ccca817a3abf5749e0715da654ea00d",
         "target": {
@@ -221,9 +222,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatCasterData_8b4520.cpp",
-    "digest": "cbb9b4477659041b7254efb8c0b9fbb72e23ffae7be9d1cfb5f8c3d8314651f3",
+    "digest": "f9e6404b5a2b9cc4308e4dd901e58802a274c842daf3f10b5c16e9dc835fbf86",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__CombatBehaviorThread_9313f61b.h",

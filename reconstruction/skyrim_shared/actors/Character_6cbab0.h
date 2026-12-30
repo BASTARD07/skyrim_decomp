@@ -3,21 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm, BSHandleRefObject, BSTEventSink, TESObjectREFR, Character: STANDIN EXE_RTTI
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSFixedString, InventoryEntryData, InventoryEntryData::object, TESBoundObject, TESObjectWEAP, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::Data::animationType, Character::currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, InventoryEntryData, InventoryEntryData::object, TESBoundObject, TESObjectWEAP, TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::Data::animationType, Character::currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentWeapon: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name recorded for AIProcess; AIProcessWeaponView is a partial stand-in of that class
 // Character::Function6cbab0, IAnimationGraphManagerHolder::AnimGraphUnk_NN, Character::unkC8, Character::unk204, FixedStrings1544f0, FixedStrings1544f0::GetSingleton, FixedStrings1544f0::unk320, AIProcess, ExpectedStance, TestBit, AIProcessWeaponView, unk00, unk08, unk100, unk40, unkCC: STANDIN GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "BSHandleRefObject_67e8d0.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class IAnimationGraphManagerHolder
 {

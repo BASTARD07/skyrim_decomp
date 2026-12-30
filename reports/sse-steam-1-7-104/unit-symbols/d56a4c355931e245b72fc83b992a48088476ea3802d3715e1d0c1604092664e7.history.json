@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d56a4c355931e245b72fc83b992a48088476ea3802d3715e1d0c1604092664e7.json",
+  "versions": [
+    {
+      "sha256": "d56a4c355931e245b72fc83b992a48088476ea3802d3715e1d0c1604092664e7",
+      "base": null,
+      "added": [
+        "?Functiondc40f0@@YAXPEAUEnv_dc40f0@@PEAX1I@Z",
+        "?ToObject_d0e3b0@Value_dc40f0@@QEBAPEAUObject_dc40f0@@PEAUEnv_dc40f0@@@Z",
+        "?EnterPage_cf6b80@ArgStackDc40f0@@QEAAXXZ",
+        "??0Value_dc40f0@@QEAA@PEAX@Z",
+        "??0Value_dc40f0@@QEAA@AEBU0@@Z",
+        "??1Value_dc40f0@@QEAA@XZ",
+        "?g_onSetFocus1a2d7b8@@3QBDB",
+        "?CreateConstString_d09b20@StringManager_dc40f0@@QEAAPEAUStringNode_dc40f0@@PEBD_KI@Z",
+        "?BroadcastMessage_db8f50@@YA_NPEAUEnv_dc40f0@@PEAUObjectIface_dc40f0@@AEBUStringHandle_dc40f0@@IH@Z",
+        "?ReleaseNode_d0a7e0@StringNode_dc40f0@@QEAAXXZ",
+        "?LeavePage_cf69d0@ArgStackDc40f0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

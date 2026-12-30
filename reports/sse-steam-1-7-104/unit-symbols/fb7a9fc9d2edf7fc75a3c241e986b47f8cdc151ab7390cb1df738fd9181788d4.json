@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "?Function851a00@@YAXPEAVCombatManager851a00@@_N@Z": {
+      "rva": 8722944,
+      "size": 613
+    },
+    "?IsEmpty@CombatGroup851a00@@QEAA_NXZ": {
+      "rva": 8493040,
+      "size": null
+    },
+    "??1CombatGroup851a00@@QEAA@XZ": {
+      "rva": 8487696,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?NiFree851a00@@YAXPEAX@Z": {
+      "rva": 15387184,
+      "size": null
+    },
+    "?DestroyTargetingEntry854ca0@ActorTargetingMap851a00@@SAXUKey@1@PEA_K@Z": {
+      "rva": 8735904,
+      "size": null
+    },
+    "?UpdateGroups@CombatManager851a00@@QEAAXXZ": {
+      "rva": 8723568,
+      "size": null
+    },
+    "?g_clock324430c@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?gBGSSaveLoadGame_851a00@@3PEAVBGSSaveLoadGame851a00@@EA": {
+      "rva": 52575768,
+      "size": null
+    },
+    "?fCombatMusicUpdateTime@@3VSetting@@A": {
+      "rva": 34230336,
+      "size": null
+    },
+    "?ShouldPlayCombatMusic@CombatManager851a00@@QEAA_NXZ": {
+      "rva": 8728048,
+      "size": null
+    },
+    "?Function154440@@YAPEAVTESForm@@H@Z": {
+      "rva": 1393728,
+      "size": null
+    },
+    "?fCombatMusicStopTime@@3VSetting@@A": {
+      "rva": 34230360,
+      "size": null
+    },
+    "?g_musicEventSink31a57a0@@3PEAV?$BSTEventSink@UBSMusicEvent5ea2e0@@@@EA": {
+      "rva": 52058016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function851a00@@YAXPEAVCombatManager851a00@@_N@Z",
+        "rva": "0x851a00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsEmpty@CombatGroup851a00@@QEAA_NXZ",
+        "rva": "0x8197f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatGroup851a00@@QEAA@XZ",
+        "rva": "0x818310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiFree851a00@@YAXPEAX@Z",
+        "rva": "0xeaca30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyTargetingEntry854ca0@ActorTargetingMap851a00@@SAXUKey@1@PEA_K@Z",
+        "rva": "0x854ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateGroups@CombatManager851a00@@QEAAXXZ",
+        "rva": "0x851c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clock324430c@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gBGSSaveLoadGame_851a00@@3PEAVBGSSaveLoadGame851a00@@EA",
+        "rva": "0x3223e18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatMusicUpdateTime@@3VSetting@@A",
+        "rva": "0x20a5040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShouldPlayCombatMusic@CombatManager851a00@@QEAA_NXZ",
+        "rva": "0x852df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function154440@@YAPEAVTESForm@@H@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatMusicStopTime@@3VSetting@@A",
+        "rva": "0x20a5058",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_musicEventSink31a57a0@@3PEAV?$BSTEventSink@UBSMusicEvent5ea2e0@@@@EA",
+        "rva": "0x31a57a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

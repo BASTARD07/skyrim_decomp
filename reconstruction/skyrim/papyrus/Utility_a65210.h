@@ -7,22 +7,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Calendar, GetDateFromDaysPassed, GetHourFromDaysPassed, GetMinutesFromDaysPassed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GameTimeToString: CRASHLOGGER_PDB(59818@2026.10.24)
-// Variable, varType, value, Cleanup, TypeInfo, RawType, kString, BSFixedString, _data, a_type, a_string: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the code uses are declared
+// Variable, varType, value, Cleanup, TypeInfo, RawType, kString, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the code uses are declared
 // papyrus::Utility, VM, Slot00-Slot2A, rawType, tag, Function14906d0, CalendarDate, dayOfYear, year, kDateFormat_19b2470, kTextSize, MakeString, a_buffer, a_size, a_format, a_text, a_vm, a_stackId, a_stackID, a_val, a_self, a_gameTime, a_date, a_daysPassed, date, hour, minutes, text, result: GUESS(low)
 // GetYear, GetDay, GetMonth, ReturnFromLatent: GUESS(low); not declared under this name and scope in the cited sources
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);  // callee at 0xeb0f90
-    ~BSFixedString();                     // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class TypeInfo
 {

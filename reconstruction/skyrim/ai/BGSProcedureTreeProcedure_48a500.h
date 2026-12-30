@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureTreeProcedure: EXE_RTTI
 // BGSProcedureTreeProcedure::Load, BGSProcedureBase::Load: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcedureTreeProcedure::procedure, BGSProcedureBase, TESCondition, TESFile, BSFixedString, BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSProcedureTreeProcedure::procedure, BGSProcedureBase, TESCondition, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSScrapArrayAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArrayBase::IAllocatorFunctor::Allocate, BSTArrayBase::IAllocatorFunctor::Reallocate, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, BSTArrayBase::size, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,10 +12,12 @@
 // CreateProcedure_472700, TESCondition::Load: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // BGSProcedureTreeProcedure::conditions, a_file, BSScrapArrayAllocator::allocator, BSTArrayAllocatorFunctor::allocator: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: GUESS(low); the names merged units use for the callees 0xce09f0 and 0xce11f0
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class TESFile
 {
@@ -97,14 +99,6 @@ public:
 };
 static_assert(sizeof(ScrapArray_48a500<char>) == 0x20, "ScrapArray_48a500 size");
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_data);  // callee at 0xeb0f90, declared only
-    ~BSFixedString();                            // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class TESCondition

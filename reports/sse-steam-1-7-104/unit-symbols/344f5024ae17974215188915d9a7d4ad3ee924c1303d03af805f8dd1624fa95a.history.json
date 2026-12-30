@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/344f5024ae17974215188915d9a7d4ad3ee924c1303d03af805f8dd1624fa95a.json",
+  "versions": [
+    {
+      "sha256": "344f5024ae17974215188915d9a7d4ad3ee924c1303d03af805f8dd1624fa95a",
+      "base": null,
+      "added": [
+        "__imp_atoi",
+        "__xmm@000000000000000f0000000000000000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functionce7e80@@YAXPEAURecord_ce7e80@@PEBD@Z",
+        "?g_default_ce7e80@@3QBDB",
+        "?Init@Text_ce7e80@@QEAAXPEBDI@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_separators_17f5da0@@3QBDB",
+        "?SplitText_a70300@@YAXPEBD0AEAVTextList1285a60@@_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@Text_ce7e80@@QEAA_NPEBDI@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1Text1285a60@@QEAA@XZ",
+        "?FreeBuffer_ce0ed0@@YAXPEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1TextList1285a60@@QEAA@XZ",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

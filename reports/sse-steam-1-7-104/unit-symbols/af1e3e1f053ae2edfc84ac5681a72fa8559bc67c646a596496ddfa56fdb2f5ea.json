@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function21edf0@@YAIPEAUFunctor_21edf0@@PEAVAVObject_21edf0@@@Z": {
+      "rva": 2223600,
+      "size": 627
+    },
+    "?g_lightingShaderPropRTTI33d49d8@@3_KB": {
+      "rva": 54348248,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VRef_21edf0@@@@SA_NAEBV?$BSPointerHandle@VRef_21edf0@@@@AEAV?$NiPointer@VRef_21edf0@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?GetTintColor_3bfe40@@YAXPEAXPEAUTintColor_21edf0@@II_N@Z": {
+      "rva": 3931712,
+      "size": null
+    },
+    "?GetTextureSet_32d700@TextureSet_21edf0@@QEAAPEAXXZ": {
+      "rva": 3331840,
+      "size": null
+    },
+    "?SetupGeometry_1519430@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z": {
+      "rva": 22123568,
+      "size": null
+    },
+    "?FinishSetupGeometry_15195d0@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z": {
+      "rva": 22123984,
+      "size": null
+    },
+    "?SetMaterial_14e8000@ShaderProperty_21edf0@@QEAAXPEAVShaderMaterial_21edf0@@_N@Z": {
+      "rva": 21921792,
+      "size": null
+    },
+    "??0FacegenTintMaterial_21edf0@@QEAA@XZ": {
+      "rva": 22179376,
+      "size": null
+    },
+    "?CopyMembers_15237e0@ShaderMaterial_21edf0@@QEAAXPEAV1@@Z": {
+      "rva": 22165472,
+      "size": null
+    },
+    "?OnLoadTextureSet_1523d20@ShaderMaterial_21edf0@@QEAAX_KPEBX_N@Z": {
+      "rva": 22166816,
+      "size": null
+    },
+    "?SetFlags_14e7ef0@ShaderProperty_21edf0@@QEAAXI_N@Z": {
+      "rva": 21921520,
+      "size": null
+    },
+    "??1FacegenTintMaterial_21edf0@@UEAA@XZ": {
+      "rva": 22179440,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRef_21edf0@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VRef_21edf0@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function21edf0@@YAIPEAUFunctor_21edf0@@PEAVAVObject_21edf0@@@Z",
+        "rva": "0x21edf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lightingShaderPropRTTI33d49d8@@3_KB",
+        "rva": "0x33d49d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VRef_21edf0@@@@SA_NAEBV?$BSPointerHandle@VRef_21edf0@@@@AEAV?$NiPointer@VRef_21edf0@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTintColor_3bfe40@@YAXPEAXPEAUTintColor_21edf0@@II_N@Z",
+        "rva": "0x3bfe40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTextureSet_32d700@TextureSet_21edf0@@QEAAPEAXXZ",
+        "rva": "0x32d700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetupGeometry_1519430@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z",
+        "rva": "0x1519430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishSetupGeometry_15195d0@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z",
+        "rva": "0x15195d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMaterial_14e8000@ShaderProperty_21edf0@@QEAAXPEAVShaderMaterial_21edf0@@_N@Z",
+        "rva": "0x14e8000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FacegenTintMaterial_21edf0@@QEAA@XZ",
+        "rva": "0x1526e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyMembers_15237e0@ShaderMaterial_21edf0@@QEAAXPEAV1@@Z",
+        "rva": "0x15237e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnLoadTextureSet_1523d20@ShaderMaterial_21edf0@@QEAAX_KPEBX_N@Z",
+        "rva": "0x1523d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFlags_14e7ef0@ShaderProperty_21edf0@@QEAAXI_N@Z",
+        "rva": "0x14e7ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FacegenTintMaterial_21edf0@@UEAA@XZ",
+        "rva": "0x1526e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRef_21edf0@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VRef_21edf0@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

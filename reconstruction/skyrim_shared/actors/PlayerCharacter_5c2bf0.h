@@ -5,25 +5,19 @@
 // PlayerCharacter::DoAction: CRASHLOGGER_PDB(59818@2026.10.24); declared static because the compared code takes the actor that performs the action as its first argument, and the caller at 0x5c1830 passes a caster actor that need not be the player
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only as a kind of reference
 // a_subject, a_actionObject, actionForm, actionData: GUESS(low)
-// TESForm, TESObjectREFR, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ConsoleFunctions_376450.h, with the virtual slots this function uses
-// BGSActionData::Process, TESActionData::Process, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData::flags, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Process is slot 0x05 of BGSActionData (RE/B/BGSActionData.h, RE/A/ActionInput.h, RE/A/ActionOutput.h)
+// TESForm, TESObjectREFR, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ConsoleFunctions_376450.h, with the virtual slots this function uses
+// BGSActionData::Process, TESActionData::Process, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Process is slot 0x05 of BGSActionData (RE/B/BGSActionData.h, RE/A/ActionInput.h, RE/A/ActionOutput.h)
 // ActionInput::ActionInput: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the callee at 0x1f3a20 ActionInput::ctor and the one at 0x1f3900 ActionInput::~ActionInput
-// ActionOutput::ActionOutput, BSFixedString::~BSFixedString: GUESS(low); the constructor at 0x23fea0 and the string release at 0xeb1100, as the merged unit bsscript/ConsoleFunctions_376450.h calls them
+// ActionOutput::ActionOutput: GUESS(low); the constructor at 0x23fea0 and the string release at 0xeb1100, as the merged unit bsscript/ConsoleFunctions_376450.h calls them
 // ActionInput::Slot01, ActionInput::Slot02, ActionInput::Slot03, BGSActionData::Slot04, ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, a_unk20, a_source, a_action, a_target: GUESS(low); virtual slots whose names are unknown and unnamed members, as in the merged unit
 // Lookup154440, a_entryId: GUESS(low); named as in the merged unit gamebryo/nimain/NiFormArray_3b9be0.h, which types the result as its own entry view; here the result is used as an action form
 // kActionType2: GUESS(low); the first value the action record is built with, as in the merged unit skyrim_shared/actors/PlayerCharacter_69fa60.cpp
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // compared callee: 0xeb1100
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class TESForm
 {

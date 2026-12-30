@@ -28,12 +28,12 @@ NiPoint3 Actor::GetLookingAtLocation() const
     NiAVObject* const root = Get3D2();
     if (bodyParts && root) {
         const BGSBodyPart* const lookAt = bodyParts->GetBodyPart(kLookAt);
-        if (lookAt && lookAt->nodeName._data) {
+        if (lookAt && lookAt->nodeName.value) {
             bone = NiAVObject::GetBoneFromName(root, lookAt->nodeName, true);
         }
         if (!bone) {
             const BGSBodyPart* const head = bodyParts->GetBodyPart(kHead);
-            if (head && head->nodeName._data) {
+            if (head && head->nodeName.value) {
                 bone = NiAVObject::GetBoneFromName(root, head->nodeName, true);
             }
         }

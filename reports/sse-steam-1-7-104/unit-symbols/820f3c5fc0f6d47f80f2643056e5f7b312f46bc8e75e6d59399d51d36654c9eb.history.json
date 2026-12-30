@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/820f3c5fc0f6d47f80f2643056e5f7b312f46bc8e75e6d59399d51d36654c9eb.json",
+  "versions": [
+    {
+      "sha256": "820f3c5fc0f6d47f80f2643056e5f7b312f46bc8e75e6d59399d51d36654c9eb",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "__CxxFrameHandler3",
+        "?Function58cb80@@YAXAEAV?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@AEBUNameArray_58cb80@@@Z",
+        "?g_modMap_58cb80@@3V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@@std@@@2@@std@@A",
+        "?g_emptyString_58cb80@@3QBDB",
+        "?Set@BSString_58cb80@@QEAA_NPEBDI@Z",
+        "??0ContentInfo_58cb80@@QEAA@UBSString_58cb80@@@Z",
+        "?IsValid@ContentInfo_58cb80@@QEBA_NXZ",
+        "??1ContentInfo_58cb80@@QEAA@XZ",
+        "??0ContentInfo_58cb80@@QEAA@AEBU0@@Z",
+        "??$_Emplace_reallocate@AEBUContentInfo_58cb80@@@?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@QEAAPEAUContentInfo_58cb80@@QEAU2@AEBU2@@Z",
+        "??1BSString_58cb80@@QEAA@XZ"
+      ]
+    }
+  ]
+}

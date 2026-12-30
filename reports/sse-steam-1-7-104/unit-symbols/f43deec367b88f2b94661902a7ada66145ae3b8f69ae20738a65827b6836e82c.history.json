@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f43deec367b88f2b94661902a7ada66145ae3b8f69ae20738a65827b6836e82c.json",
+  "versions": [
+    {
+      "sha256": "f43deec367b88f2b94661902a7ada66145ae3b8f69ae20738a65827b6836e82c",
+      "base": null,
+      "added": [
+        "??1TESFullName@@UEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7BaseFormComponent@@6B@"
+      ]
+    }
+  ]
+}

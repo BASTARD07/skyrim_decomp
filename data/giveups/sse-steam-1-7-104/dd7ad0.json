@@ -18,6 +18,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "guard check before build"
+      ],
+      "still_differs": "not attempted; duplicate-RVA guard blocks",
+      "suspected_cause": "address already covered by merged unit file",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a second counted pointer copied from the resolved one: matches, but refused as redundant; the other forms were tried only on its twin 0xd91cf0"
+      ],
+      "still_differs": "not measured here for other forms; see the record of the twin 0xd91cf0",
+      "suspected_cause": "a guess: the original passes the object through one more counted pointer, by a type or helper not identified yet",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

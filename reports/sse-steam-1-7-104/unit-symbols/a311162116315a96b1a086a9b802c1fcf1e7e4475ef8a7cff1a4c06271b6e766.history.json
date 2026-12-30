@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a311162116315a96b1a086a9b802c1fcf1e7e4475ef8a7cff1a4c06271b6e766.json",
+  "versions": [
+    {
+      "sha256": "a311162116315a96b1a086a9b802c1fcf1e7e4475ef8a7cff1a4c06271b6e766",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SendVampirismStateChanged@SkyrimVM@@QEAAXPEBUTESForm@@_N@Z",
+        "_Init_thread_epoch",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?$TSS0@?1??SendVampirismStateChanged@SkyrimVM@@QEAAXPEBUTESForm@@_N@Z@4HA",
+        "??_7SingleSimpleArgument@@6B@",
+        "?eventName@?1??SendVampirismStateChanged@SkyrimVM@@QEAAXPEBUTESForm@@_N@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KAEBVBSFixedString@@PEAVIFunctionArguments@@PEAVISendEventFilter@@@Z",
+        "??1IFunctionArguments@@UEAA@XZ",
+        "_Init_thread_header",
+        "?g_text_19922c8@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??SendVampirismStateChanged@SkyrimVM@@QEAAXPEBUTESForm@@_N@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1SingleSimpleArgument@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1MemoryContext@?A0xe5702bdb@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bc822b5a1a1e045840c74ce3eb9ad654c5e5fedee0c7c7c6cf707913eb270ec7",
+        "object_sha256": "282f6ad21295737e2e771c21bbc5ada444e6dfaa2181028b1b9268139769bc40",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bsmain/Setting_675110.h",
           "reconstruction/skyrim/ai/ActorProcess_723b60.cpp",
           "reconstruction/skyrim/ai/ActorProcess_723b60.h",
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52742178145,
     "rva": "0x723b60",
     "schema": 2,
-    "source_sha256": "d0b9576910c425c39d02d424380ccafed5cb4f326af2cd2817a63d749d9e1878",
+    "source_sha256": "91d552ccdf85d809e6fb64985f1c58c038ef401c8b64faaba70cc535fef51f2b",
     "status": "pass",
     "symbols": [
       "?UpdateKnockState723b60@ActorProcess@@QEAAXPEAVActor@@@Z"
@@ -81,9 +82,16 @@
     "unit": "reconstruction/skyrim/ai/ActorProcess_723b60.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "Claude (claude-opus-5-6) and Gemini (gemini-4-neon-medium)",
   "function_id": "sse-steam-1-7-104-0x723b60",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "tooandrew"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -101,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "9900c11103664f270e01dddd1089a9a4c725bb14272d6c1e062d8820e03aeb8d",
           "code_sections": 1,
-          "object_sha256": "bc822b5a1a1e045840c74ce3eb9ad654c5e5fedee0c7c7c6cf707913eb270ec7"
+          "object_sha256": "282f6ad21295737e2e771c21bbc5ada444e6dfaa2181028b1b9268139769bc40"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/ActorProcess_723b60.cpp",
-          "source_revision": "d0b9576910c425c39d02d424380ccafed5cb4f326af2cd2817a63d749d9e1878"
+          "source_revision": "91d552ccdf85d809e6fb64985f1c58c038ef401c8b64faaba70cc535fef51f2b"
         },
         "symbol_map_sha256": "9607c5b12519bfd02eb8571c4ec2778788f5625106f9b7f9f924d099d59b3567",
         "target": {
@@ -177,16 +185,17 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/ActorProcess_723b60.cpp",
-    "digest": "d0b9576910c425c39d02d424380ccafed5cb4f326af2cd2817a63d749d9e1878",
+    "digest": "91d552ccdf85d809e6fb64985f1c58c038ef401c8b64faaba70cc535fef51f2b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bsmain/Setting_675110.h",
       "reconstruction/skyrim/ai/ActorProcess_723b60.cpp",
       "reconstruction/skyrim/ai/ActorProcess_723b60.h",
       "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
     ]
   },
-  "submitter": "tooandrew",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/9607c5b12519bfd02eb8571c4ec2778788f5625106f9b7f9f924d099d59b3567.json",
     "sha256": "9607c5b12519bfd02eb8571c4ec2778788f5625106f9b7f9f924d099d59b3567"

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb95868b8bef9ca826318929463ecdc3c1f5b8862bab111a4f7e57b556245026.json",
+  "versions": [
+    {
+      "sha256": "bb95868b8bef9ca826318929463ecdc3c1f5b8862bab111a4f7e57b556245026",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14983b0@@YAXAEAV?$ScriptPointer1497d20@URecord_14983b0@@@@PEBURecord_14983b0@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0FixedStrBase_14983b0@@QEAA@AEBU0@@Z",
+        "??0Value_14983b0@@QEAA@AEBU0@@Z",
+        "?g_memMgrState_14983b0@@3IA",
+        "?g_memMgr_14983b0@@3UMemMgr_14983b0@@A",
+        "?SetUpOnce@MemMgr_14983b0@@QEAAXPEAI@Z",
+        "?Allocate@MemMgr_14983b0@@QEAAPEAX_KH_N@Z",
+        "??0Record_14983b0@@QEAA@AEBUFixedStr_14983b0@@HIPEBUElem_14983b0@@@Z",
+        "?Release@?$ScriptPointer1497d20@URecord_14983b0@@@@SAXPEAURecord_14983b0@@@Z",
+        "?Clear@Value_14983b0@@QEAAXXZ",
+        "??1FixedStrBase_14983b0@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSScrapArray@UElem_14983b0@@@@QEAA@XZ",
+        "??3Record_14983b0@@SAXPEAXI@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??1FixedStr_14983b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

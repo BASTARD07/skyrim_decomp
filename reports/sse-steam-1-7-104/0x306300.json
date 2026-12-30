@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c0e1fa96cbd06e1a5b05941cd540457587ca4cfb196d2875934c72a946056562",
+        "object_sha256": "45cfb5277c74c7d6ca65be6ee710533e89aaa27ba04b435d77559ca9979574a5",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim_shared/sky/NiPointer_2a52d0.h",
           "reconstruction/skyrim_shared/world/TESWaterForm_306300.cpp",
           "reconstruction/skyrim_shared/world/TESWaterForm_306300.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52742178145,
     "rva": "0x306300",
     "schema": 2,
-    "source_sha256": "1054a8207dd535a53e11ce6296a243e7931d27f976193df93c5c97a7ea92cf9c",
+    "source_sha256": "636146f33c9e86b3031f9e9d2696b3c2acd1c64f2b740e67ddd6e8d17aed7c6a",
     "status": "pass",
     "symbols": [
       "??1TESWaterForm@@UEAA@XZ"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "fea0825803857f68bbadcdc01d736028a65eda580d17461f81b82d339181de5d",
           "code_sections": 1,
-          "object_sha256": "c0e1fa96cbd06e1a5b05941cd540457587ca4cfb196d2875934c72a946056562"
+          "object_sha256": "45cfb5277c74c7d6ca65be6ee710533e89aaa27ba04b435d77559ca9979574a5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESWaterForm_306300.cpp",
-          "source_revision": "1054a8207dd535a53e11ce6296a243e7931d27f976193df93c5c97a7ea92cf9c"
+          "source_revision": "636146f33c9e86b3031f9e9d2696b3c2acd1c64f2b740e67ddd6e8d17aed7c6a"
         },
         "symbol_map_sha256": "f33f29a10e3ff6c33988529b453f170f7ce701fd8d4a26a953c91bd82af1178f",
         "target": {
@@ -194,9 +195,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESWaterForm_306300.cpp",
-    "digest": "1054a8207dd535a53e11ce6296a243e7931d27f976193df93c5c97a7ea92cf9c",
+    "digest": "636146f33c9e86b3031f9e9d2696b3c2acd1c64f2b740e67ddd6e8d17aed7c6a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim_shared/sky/NiPointer_2a52d0.h",
       "reconstruction/skyrim_shared/world/TESWaterForm_306300.cpp",
       "reconstruction/skyrim_shared/world/TESWaterForm_306300.h"

@@ -2,18 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, AnimationManagerHolder: EXE_RTTI; base classes and offsets as shown by the image RTTI
-// AnimationManagerHolder::GetGraphVariableImpl, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AnimationManagerHolder::GetGraphVariableImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6cbc60, Actor::flags204, AnimationNames1544f0, AnimationNames1544f0::unk00, AnimationNames1544f0::variables, GetAnimationNames1544f0, TestBit: GUESS(low)
 // TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct BSFixedString
-{
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class AnimationManagerHolder
 {

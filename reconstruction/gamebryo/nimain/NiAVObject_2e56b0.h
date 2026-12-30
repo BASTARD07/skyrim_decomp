@@ -5,15 +5,17 @@
 // NiPoint3, NiMatrix3, NiTransform, NiBound, NiAVObject, NiNode, NiObjectNET, NiProperty, BSGeometry, alphaProperty, shaderProperty, previousWorld: CRASHLOGGER_PDB(59818@2026.10.24)
 // name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, unk03C, collisionObject, local, world, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, lodMode, flags02, unk10A: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiObject, NiRTTI, NiSwitchNode, BSFadeNode, BSMultiBoundNode, NiExtraData, NiTimeController, NiCollisionObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, NiPointer, NiTArray, NiTObjectArray, DeleteThis, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, children, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, NiTArray, NiTObjectArray, DeleteThis, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, children, modelBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, _capacity, _freeIdx, _size, _growthSize, _ptr, _refCount, center, radius, rotate, translate, scale, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasControllersRecursive: GUESS(low)
 // Sibling exposure note: a few lines around the child-array accessor were seen, after the function body was written, in momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:72, momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2_2.cpp:1086 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_5_o2.cpp:656 (CC0-1.0); nothing was adapted from them. The file on the next line is a different one.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c74e90.cpp:377 resembles NiTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiNode;
 class BSGeometry;
@@ -50,12 +52,6 @@ struct NiBound
 {
     NiPoint3 center;  // 00
     float    radius;  // 0C
-};
-
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
 };
 
 // Reference-counted pointer; only the read access used here is declared.

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d42e01e3746160e2ba3545d98c8129b1066a9cf4c196b2fc7abbeecf759131fb.json",
+  "versions": [
+    {
+      "sha256": "d42e01e3746160e2ba3545d98c8129b1066a9cf4c196b2fc7abbeecf759131fb",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Functiona4f5c0@@YA_NAEAVBSStorage@@@Z",
+        "?g_lock325a1e0@@3VBSSpinLock@@A",
+        "?g_entries325a1e8@@3UEntryArraya5d9f0@@A",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "?WriteFormID_9cf9b0@@YA_NPEAVBSStorage@@I@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

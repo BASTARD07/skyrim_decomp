@@ -15,7 +15,7 @@
 // NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // KNOCK_STATE_ENUM, kNormal, kExplode, kExplodeLeadIn, kOut, kOutLeadIn, kQueued, kGetUp, ACTOR_LIFE_STATE, kEssentialDown, lifeState, knockState, GetKnockState, GetLifeState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveChange, PauseCurrentDialogue, GetFaceGenAnimationData, GetCurrent3D, IsDead, GetPositionImpl, a_applyCenterOffset, extraList, boolBits, grabbedObject, BSPointerHandle, _handle, ObjectRefHandle, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in merged units
-// BSFixedString, data, FixedStrings, FixedStrings::GetSingleton, FixedStrings::npcRoot, FixedStrings::npcHead, FixedStrings::npcSpine, FixedStrings::npcSpine1, FixedStrings::npcNeck, BGSBodyPart, BGSBodyPartData, BSFaceGenAnimationData, ExtraDataList, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// data, FixedStrings, FixedStrings::GetSingleton, FixedStrings::npcRoot, FixedStrings::npcHead, FixedStrings::npcSpine, FixedStrings::npcSpine1, FixedStrings::npcNeck, BGSBodyPart, BGSBodyPartData, BSFaceGenAnimationData, ExtraDataList, TaskQueueInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, BSHandleRefObject, BSTEventSink, MagicTarget, postUpdateDispelList, IAnimationGraphManagerHolder, ActorValueOwner, ActorState, ActorState1, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // a_actor, a_notEssential, a_changeFlags, a_name, a_angle, a_rhs, a_scalar, a_x, a_y, a_z, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBodyPart, GetBodyPartData, nodeName: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units skyrim_shared/actors/BGSBodyPartData.cpp and skyrim_shared/actors/Actor_671af0.cpp
@@ -30,6 +30,7 @@
 // GetReal, ToNiPoint3, real, point, a_vector, a_scale: GUESS(low); as in bshavok/bhkCharRigidBodyController_1099c20.h
 // a_knockState, a_index, a_ref, a_root, a_recursive, a_position, a_controller: GUESS(low)
 // a_ragdoll, a_enable, a_immediate, a_unk1, a_unk2, a_unk3, Slot<index>, unk<offset>: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -38,6 +39,7 @@
 
 #include "../../bsmain/Setting_675110.h"
 #include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class TESObjectREFR;
@@ -78,13 +80,6 @@ struct NiTransform
     float     scale;      // 30
 };
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
-
-// A shared string; null when empty.
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 class NiAVObject
 {

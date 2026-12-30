@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fcff76ffecd3301c26ac12a1eef4c994520a57e0759d98e89742fce9ce6bc2b5.json",
+  "versions": [
+    {
+      "sha256": "fcff76ffecd3301c26ac12a1eef4c994520a57e0759d98e89742fce9ce6bc2b5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Owner_9ecf90@@QEAA@XZ",
+        "?Teardown5_9b7af0@@YAXAEA_KAEAPEAURef38_9ecf90@@@Z",
+        "??1Inner30_9ecf90@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Teardown4_9b7ae0@@YAXPEAX0@Z",
+        "?Clear@Table4_9ecf90@@QEAAXP6AXPEAX0@Z_N@Z",
+        "?Teardown3_9b7b20@@YAXAEA_KAEAPEAURef78_9ecf90@@@Z",
+        "??1Ref78_9ecf90@@QEAA@XZ",
+        "?Teardown2_9b7ab0@@YAXAEA_KAEAUVal2_9ecf90@@@Z",
+        "??1FixedStr_9ecf90@@QEAA@XZ",
+        "?ReleaseHandle_630200@@YAXPEAX@Z",
+        "?Teardown1_9b7b00@@YAXPEAX0@Z",
+        "?Clear@Table1_9ecf90@@QEAAXP6AXPEAX0@Z_N@Z"
+      ]
+    }
+  ]
+}

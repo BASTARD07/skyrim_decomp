@@ -1,29 +1,26 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSPerk, BGSPerk::InitializeData, BGSPerk::ClearData, BGSPerk::Load, BGSPerk::InitItemImpl, BGSPerk::data, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk, BGSPerk::ClearData, TESFullName, TESDescription, TESIcon, TESTexture, TESCondition, BSTArray, PerkData, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPerk, BGSPerk::InitializeData, BGSPerk::ClearData, BGSPerk::Load, BGSPerk::InitItemImpl, BGSPerk::data, BGSPerk::perkConditions, BGSPerk::perkEntries, BGSPerk::nextPerk, BGSPerk::ClearData, TESFullName, TESDescription, TESIcon, TESTexture, TESCondition, BSTArray, PerkData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPerk::ClearData, BGSPerkEntry, BGSPerkEntry::CheckConditionFilters, ::GetFunction, ::GetFunctionData, ::GetType, ::ClearData, ::InitItem, ::Load, ::SetParent, ::GetID, ::ApplyPerkEntry, ::RemovePerkEntry, ::header, ::Header, ::rank, ::priority: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPerkEntry::Header::unk02, ::unk04: GUESS(low); not read here
 // BGSPerk::unk55: GUESS(low); unnamed gap, named by its offset (three bytes between data and perkConditions)
 // BGSPerkEntry::Header::header: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, ::unk0C, BSTArrayBase, BSTArrayBase::size, ::unk04, BSTArray::clear: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Deallocate: GUESS(low); the helper at 0xce0ed0 frees the element block and zeroes data and capacity
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
 #include "bscore/BSTArray_3ac6e0.h"
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class BGSPerk;
 class TESFile;
 
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class TESFullName : public BaseFormComponent

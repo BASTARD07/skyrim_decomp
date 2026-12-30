@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b51f11596dd227d82111b9c920b41a91b772ab575657b186b9e388705150e9ec.json",
+  "versions": [
+    {
+      "sha256": "b51f11596dd227d82111b9c920b41a91b772ab575657b186b9e388705150e9ec",
+      "base": null,
+      "added": [
+        "?Function1236100@@YA_NPEAUContext_1236100@@PEAXPEAUOutput_1236100@@@Z",
+        "?GetRotationMatrix@ActorState_1236100@@QEAAXAEAUMatrix3_1236100@@@Z",
+        "?SetEulerAnglesZXY@Matrix3_1236100@@QEAAXMMM@Z",
+        "?ToEulerAnglesZXY@Matrix3_1236100@@QEBA_NAEAM00@Z",
+        "?ApplyTransform@Output_1236100@@QEAAXPEAXAEBUPoint3_1236100@@1@Z"
+      ]
+    }
+  ]
+}

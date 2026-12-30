@@ -14,26 +14,27 @@
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // Script_tls_0x600: GUESS(low); the per-thread flag that asks commands to report on the console, named by its offset as in the merged console units
 // ModifyMapMarkerFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSFixedString, RE::UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, InterfaceStrings, InterfaceStrings::mapMenu, BSScrapArrayAllocator, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity, BSTArrayBase, BSTArrayBase::size, BSScrapArray, FormType, TESDataHandler, MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RE::UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData, UIMessageQueue, UIMessageQueue::AddMessage, InterfaceStrings, InterfaceStrings::mapMenu, BSScrapArrayAllocator, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity, BSTArrayBase, BSTArrayBase::size, BSScrapArray, FormType, TESDataHandler, MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArrayAllocator::allocator: GUESS(low); _allocator in CommonLibSSE-NG
-// BSFixedString::~BSFixedString, BSFixedString::text, GetEmptyString_17eed0, UIMessage::unk0C, UIMessage::unk19, MessageSink, MessageSink::Slot00, MessageSink::Push, UIMessageQueue::unk000, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::unk37C, UIMessageQueue::pool, InterfaceStrings::unk000, kUpdate, kNoType: GUESS(low)
-// BSFixedString::Copy: GUESS(low); meh321/AddressLibraryDatabase lists a function of this name; that it is this address was not checked
-// BSScrapArrayAllocator::Free, BSScrapArrayAllocator::unk14, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSScrapArray::~BSScrapArray, ModifyMapMarkerFunctor::markers, ModifyMapMarkerFunctor::showAll, ModifyMapMarkerFunctor::turnOn, ModifyMapMarkerFunctor::enableTravel, TESDataHandler::Function36ce90, MemoryManager::SetUpOnce, MemoryManager::GetBlock, a_other, a_message, a_menu, a_functor, a_state, entry, message, turnOn, enableTravel, showAll, functor: GUESS(low)
+// GetEmptyString_17eed0, UIMessage::unk0C, UIMessage::unk19, MessageSink, MessageSink::Slot00, MessageSink::Push, UIMessageQueue::unk000, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::unk37C, UIMessageQueue::pool, InterfaceStrings::unk000, kUpdate, kNoType: GUESS(low)
+// BSScrapArrayAllocator::Free, BSScrapArrayAllocator::unk14, BSTArrayBase::~BSTArrayBase, BSTArrayBase::unk04, BSScrapArray::~BSScrapArray, ModifyMapMarkerFunctor::markers, ModifyMapMarkerFunctor::showAll, ModifyMapMarkerFunctor::turnOn, ModifyMapMarkerFunctor::enableTravel, TESDataHandler::Function36ce90, MemoryManager::SetUpOnce, MemoryManager::GetBlock, a_message, a_menu, a_functor, a_state, entry, message, turnOn, enableTravel, showAll, functor: GUESS(low)
 // FormType::MapMarkers: GUESS(low); the value the command passes; CommonLibSSE-NG calls the form type of this value WorldSpace
 // a_size, a_alignment, a_aligned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of MemoryManager::Allocate and MemoryManager::Reallocate there
 // a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of UIMessageQueue::AddMessage there
-// BSFixedString::BSFixedString, UIMessageQueue::kPoolSize, BSScrapArrayAllocator::BSScrapArrayAllocator, BSTArrayBase::BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UIMessageQueue::kPoolSize, BSScrapArrayAllocator::BSScrapArrayAllocator, BSTArrayBase::BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_369a810, g_369ac98, g_219ded8, g_21a05c0, g_21a05c8: GUESS(low); the heap, its state, the data handler, the message queue and the menu names, named by their addresses
 // g_format183f228, g_string183f218, g_string183f220: GUESS(low); a message format and its two endings, named by their addresses
 // BSTCommonMessageQueue::lock, BSTCommonStaticMessageQueue::queueBuffer, BSTCommonStaticMessageQueue::numEntries, BSTCommonStaticMessageQueue::pushIdx, BSTCommonStaticMessageQueue::popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the message queue classes, as in the merged unit unmapped/support/UIMessageQueue_1b47f0.h
 // InterfaceStrings::faderData, InterfaceStrings::hudData, InterfaceStrings::hudCamData, InterfaceStrings::floatingQuestMarkers, InterfaceStrings::consoleData, InterfaceStrings::quantityData, InterfaceStrings::messageBoxData, InterfaceStrings::bsUIScaleformData, InterfaceStrings::bsUIMessageData, InterfaceStrings::bsUIAnalogData, InterfaceStrings::inventoryUpdateData, InterfaceStrings::refHandleUIData, InterfaceStrings::tesFormUIData, InterfaceStrings::loadingMenuData, InterfaceStrings::kinectStateData, InterfaceStrings::kinectUserEventData, InterfaceStrings::inventoryMenu, InterfaceStrings::console, InterfaceStrings::dialogueMenu, InterfaceStrings::hudMenu, InterfaceStrings::mainMenu, InterfaceStrings::messageBoxMenu, InterfaceStrings::cursorMenu, InterfaceStrings::faderMenu, InterfaceStrings::magicMenu, InterfaceStrings::topMenu, InterfaceStrings::overlayMenu, InterfaceStrings::overlayInteractionMenu, InterfaceStrings::loadingMenu, InterfaceStrings::tweenMenu, InterfaceStrings::barterMenu, InterfaceStrings::giftMenu, InterfaceStrings::debugTextMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MessageSink::unk0C, UIMessageQueue::unk348, UIMessageQueue::unk350, UIMessageQueue::unk354, UIMessageQueue::unk358, UIMessageQueue::unk35C, UIMessageQueue::unk360, UIMessageQueue::unk368, UIMessageQueue::unk370: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../bscore/BSFixedString.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -51,16 +52,6 @@ public:
 extern MemoryManager g_369a810;
 extern std::uint32_t g_369ac98;
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_other);  // callee at 0xeb1040
-    ~BSFixedString();                             // callee at 0xeb1100
-
-    void Copy(const BSFixedString& a_other);  // callee at 0xeb11e0
-
-    const char* text;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 const BSFixedString& GetEmptyString_17eed0();  // callee at 0x17eed0

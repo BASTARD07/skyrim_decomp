@@ -3,23 +3,17 @@
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// UIMessageQueue, UI_MESSAGE_TYPE, kUpdate, BSFixedString, str, fixedStr, data, Data, u, b, f, p, BSUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CreateMessageData, g_uiSaveLoadManager31e0140, targetMenu, payload, typeName, field08, stringData, operator=: GUESS(low)
+// UIMessageQueue, UI_MESSAGE_TYPE, kUpdate, str, fixedStr, data, Data, u, b, f, p, BSUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CreateMessageData, g_uiSaveLoadManager31e0140, targetMenu, payload, typeName, field08, operator=: GUESS(low)
 // IUIMessageData, UISaveLoadManager: EXE_RTTI
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class UISaveLoadManager;
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-
-    const char* stringData;
-};
 
 enum class UI_MESSAGE_TYPE : std::uint32_t
 {
