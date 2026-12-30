@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10d415740867d4c43bfeff67f6a0cf405b39e54e573657f030cae2736c594090.json",
+  "versions": [
+    {
+      "sha256": "10d415740867d4c43bfeff67f6a0cf405b39e54e573657f030cae2736c594090",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?vfunc_1@SynchronizedClipNameVisitor@@QEAAHPEAX@Z",
+        "?SynchronizedClipGenVisitorType@@YAPEBXXZ",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?GetEmptyString@@YAAEBVBSFixedString@@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UClipNameTraits_bdc370@@@@QEAA_NAEBVBSFixedString@@0AEAUNoOpPreviousValueFunctor@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??0SynchronizedClipGenVisitorIterator@@QEAA@IPEAX@Z",
+        "?Next@SynchronizedClipGenVisitorIterator@@QEAAPEAUSynchronizedClipGenVisitorNode@@XZ",
+        "??1SynchronizedClipGenVisitorBuffer@@QEAA@XZ",
+        "?Free@SynchronizedClipGenVisitorPool@@QEAAXPEAUSynchronizedClipGenVisitorBlock@@@Z",
+        "??1SynchronizedClipGenVisitorPool@@QEAA@XZ",
+        "??1NonNullFixedString_bdf060@@QEAA@XZ",
+        "??1SynchronizedClipGenVisitorIterator@@QEAA@XZ"
+      ]
+    }
+  ]
+}
