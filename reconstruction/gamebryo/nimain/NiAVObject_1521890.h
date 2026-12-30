@@ -3,7 +3,7 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObjectNET.h for NiObjectNET.
-// AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET, AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiAVObject.h
 // AccumulateSceneGraphNode, AccumulateNodeChildren, AccumulateSceneGraphContext, NiNode, children, freeSlot: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiChildArray, data, capacity, size, growBy: GUESS(low)

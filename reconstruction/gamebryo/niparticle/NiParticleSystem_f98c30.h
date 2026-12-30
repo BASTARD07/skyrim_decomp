@@ -19,17 +19,10 @@
 #include "../nimain/BSGeometry.h"
 
 class NiParticlesData;
-class NiProperty;
 class NiPSysModifier;
-class NiSkinInstance;
 
 template <class T>
 class NiTListItem;
-
-namespace BSGraphics
-{
-struct TriShape;
-}
 
 // A list of pointers with a count.
 template <class T>

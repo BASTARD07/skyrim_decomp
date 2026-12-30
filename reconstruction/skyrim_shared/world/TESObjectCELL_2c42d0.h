@@ -6,6 +6,7 @@
 // sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsInteriorCell, TESObjectCELL::GetCoordinates, TESObjectCELL::exterior, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, EXTERIOR_DATA, cellX, cellY: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2c42d0, TESObjectCELL::Function2c40c0, TESObjectCELL::GetExteriorWorldSpace, TESObjectCELL::GetWorldSpaceEditorID, TESObjectCELL::GetGridX, TESObjectCELL::GetGridY, space, coordinates, BSString::Assign1497e0, g_cellLabelFormat18245e8, g_emptyText17f95a0, label, text, unk*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

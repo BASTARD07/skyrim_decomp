@@ -9,8 +9,7 @@
 // BSSimpleList::IsEmpty, BSSimpleList::RemoveHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSSimpleList::Remove, node, previous, follower, a_item: GUESS(low); Remove follows the merged TESQuestStage_3e1820.h, but writes the step for the first element out instead of calling RemoveHead
 // quest, id: GUESS(low)
-// TESTopic, TESActorBase: STANDIN EXE_RTTI; the cast targets, reduced to their TESForm base, declared again so that they share the TESForm of BGSNote_394330.h
-// TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/quest/TESQuest_3d0220.h
+// TESQuest, TESTopic, TESActorBase: STANDIN EXE_RTTI; the cast targets, reduced to their TESForm base, declared again so that they share the TESForm of BGSNote_394330.h
 // BGSSoundDescriptorForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function559a10: GUESS(low); the sound descriptor lookup at 0x559a10, named as in merged units
@@ -19,7 +18,10 @@
 #include <cstdint>
 
 #include "skyrim_shared/quest/BGSNote_394330.h"
-#include "TESQuest_3d0220.h"
+
+class TESQuest : public TESForm
+{
+};
 
 class TESTopic : public TESForm
 {
