@@ -4,6 +4,7 @@
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // BSTempEffect: EXE_RTTI
 // BSTempEffect::lifetime, cell, age, initialized, effectID, TEMP_EFFECT_TYPE, Initialize, Attach, Detach, Update, Get3D, GetManagerHandlesSaveLoad, GetClearWhenCellIsUnloaded, GetType, SaveGame, LoadGame, FinishLoadGame, IsInterfaceEffect, SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, a_arg1, a_buf, a_set, a_effect, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged BSTempEffect.h stops at slot 30 and its base classes give most types as void*
+// Function4a9b30, a_out, a_id, a_useAltCount: GUESS(low)
 // BGSLoadGameBuffer, BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
