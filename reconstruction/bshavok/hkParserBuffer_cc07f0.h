@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkParserBuffer: EXE_RTTI
 // hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
-// SetUnsignedArraySize, CharArray, streamPosition, current, buffer, reader, unk38: GUESS(low); offsets and sizes are from the listing
+// SetUnsignedArraySize, CharArray, streamPosition, hkParserTextMark, mark, tokenStart, position, current, buffer, reader, unk38: GUESS(low); offsets and sizes are from the listing
 // ReadMore, a_request, Slot01, Slot02, Slot03, Read, a_output, a_count, Expand, a_extra, start, capacity, needed, doubled: GUESS(low)
 #pragma once
 
@@ -60,6 +60,13 @@ struct CharArray : public hkArray<char>
     }
 };
 
+// Where the current token starts in the text, and how much of the text is used up.
+struct hkParserTextMark
+{
+    std::int32_t tokenStart;  // 00
+    std::int32_t position;    // 04
+};
+
 class hkParserBuffer : public hkReferencedObject
 {
 public:
@@ -67,7 +74,11 @@ public:
     virtual ~hkParserBuffer();
     int ReadMore(int a_request);
 
-    std::int64_t    streamPosition;  // 10
+    union
+    {
+        std::int64_t     streamPosition;  // 10, both halves at once
+        hkParserTextMark mark;            // 10
+    };
     char*           current;         // 18
     CharArray       buffer;          // 20
     hkStreamReader* reader;          // 30
