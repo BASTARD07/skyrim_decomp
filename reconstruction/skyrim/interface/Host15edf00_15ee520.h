@@ -4,7 +4,6 @@
 // Host15edf00_15ee520: GUESS(low) STANDIN; the merged view of the interface root with one more function
 // Host15edf00_15ee520::Function15ee520, Host15edf00_15ee520::GetLastEntry, a_pick: GUESS(low)
 // UI_page_15ee520, UI_page_15ee520::Slot10: GUESS(low) STANDIN; the merged view of the page with one more virtual slot
-// kPickButton3, kPickButton2: GUESS(low); the kinds of a pick whose owner is a button
 // Host15edf00, UI_page, PickResult15ee4e0, UI_Button3, UI_button2: from the included headers, labelled there
 #pragma once
 
@@ -13,9 +12,6 @@
 #include "Host15edf00_15edf00.h"
 #include "UI_Button3.h"
 #include "UI_button2.h"
-
-constexpr std::int32_t kPickButton3 = 1;
-constexpr std::int32_t kPickButton2 = 2;
 
 class UI_page_15ee520 : public UI_page
 {

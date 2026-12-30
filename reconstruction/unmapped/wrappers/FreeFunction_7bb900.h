@@ -1,7 +1,7 @@
 // Source exposure: mixed (other repo units; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, in the form of the merged unmapped/wrappers/FreeFunction_794bf0.h, which does this for a larger element.
 // SPDX-License-Identifier: CC0-1.0
-// ArrayConstruct_7bb900, a_array, a_start, a_count: GUESS(low); the merged unmapped/support/FreeFunction_7bb940.h calls this address through an array template
+// ArrayConstruct_7bb900, a_array, a_start, a_count: GUESS(low); the merged unmapped/support/FreeFunction_7bb940.h calls this address through an array template, with an element of nine 32-bit numbers. The stores here are of pointer size at 04 and 0C, so the element has another layout in this unit
 // Element7bb900, Block7bb900, unk00, unk04, unk08, unk10, unk18, element, i: GUESS(low); the type of the elements is not known
 // BSTArrayHeap: from the included header, labelled there
 #pragma once

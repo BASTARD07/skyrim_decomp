@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged combat views with the shared release, and with a destructor of its own for this unit"
+      ],
+      "still_differs": "with the shared release the stack slots differ; a second destructor for one unit is not acceptable source",
+      "suspected_cause": "another inline form of the release in the original",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Renderer, vertexBuffer, indexBuffer, vertexDesc, refCount, rawVertexData, rawIndexData, ID3D11Buffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
+// Renderer, vertexBuffer, indexBuffer, vertexDesc, refCount, rawVertexData, rawIndexData, ID3D11Buffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); the member names are those of the TriShape there
 // Renderer::GetParticleShape: GUESS(low); the name the merged bsshader/BSBatchRenderer_155f050.h gives this address
 // g_particleIndexBuffer, g_stripParticleIndexBuffer: GUESS(low); the names of the merged bsshader/FreeFunction_1012ab0.h, whose function fills the second one with the corners of the quads
 // DynamicTriShape, dataOffset, dataSize, kNoDataOffset: GUESS(low); the names of the merged bsshader/Renderer_100b530.h, whose view has a member where this one has padding
@@ -36,7 +36,7 @@ namespace BSGraphics
     extern ID3D11Buffer* g_particleIndexBuffer;       // 0x33301c0
     extern ID3D11Buffer* g_stripParticleIndexBuffer;  // 0x33301c8
 
-    // No data members: partial view.
+    // No data members: partial view. The merged BSBatchRenderer_155f050.h declares the result as a TriShape, which starts with the same three members.
     class Renderer
     {
     public:
