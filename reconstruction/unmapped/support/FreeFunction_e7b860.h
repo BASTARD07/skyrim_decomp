@@ -57,7 +57,9 @@ struct PadState_e7b860
     std::uint64_t      timestamp;        // 50
     std::uint8_t       unk58[16];        // 58
     std::uint8_t       connectedCount;   // 68
+    std::uint8_t       unk69[15];        // 69
 };
+static_assert(sizeof(PadState_e7b860) == 0x78, "PadState_e7b860 size");
 static_assert(offsetof(PadState_e7b860, orientation) == 0x0C, "orientation offset");
 static_assert(offsetof(PadState_e7b860, angularVelocity) == 0x1C, "angularVelocity offset");
 static_assert(offsetof(PadState_e7b860, acceleration) == 0x28, "acceleration offset");

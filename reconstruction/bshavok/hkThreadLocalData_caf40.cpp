@@ -7,5 +7,5 @@
 // Adapted bodies: none.
 #include "hkThreadLocalData_caf40.h"
 
-// Reserves the slot at start-up and gives it back at exit.
+// The constructor reserves the slot when the program starts, and the destructor gives it back at exit.
 hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter__s_memoryRouter;

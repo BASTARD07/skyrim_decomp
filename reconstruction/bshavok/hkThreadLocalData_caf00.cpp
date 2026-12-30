@@ -7,5 +7,5 @@
 // Adapted bodies: none.
 #include "hkThreadLocalData_caf00.h"
 
-// Reserves the slot at start-up and gives it back at exit.
+// The constructor reserves the slot when the program starts, and the destructor gives it back at exit.
 hkThreadLocalData<unsigned int> hkReferencedObjectLock__s_lockedAll;

@@ -21,6 +21,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 8 forms on a new draft with an inline lock and a counted copy"
+      ],
+      "still_differs": "registers; the order of two field stores",
+      "suspected_cause": "another constructor of the context",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

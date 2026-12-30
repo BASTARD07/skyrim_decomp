@@ -11,7 +11,7 @@
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // binding, cropStartAmountLocalTime, GetHkaDefaultAnimationControl_140A0D770: CRASHLOGGER_PDB(59818@2026.10.24)
-// getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, kModePingPong, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
+// startEcho, ClearIgnoreStartTime, Functionaea620, getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, kModePingPong, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
 // setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaAnimationBinding: EXE_RTTI
 // unk58: GUESS(low)
@@ -113,7 +113,12 @@ public:
 
     float GetHkaDefaultAnimationControl_140A0D770() const;  // external: 0xae9710; returns the clip duration
     float Functionaea5c0() const;                           // external: 0xaea5c0; returns the playback speed
+    float Functionaea620() const;                           // external: 0xaea620; how long the clip plays
     void activateInternal();  // external: 0xaeb420
+    void ClearIgnoreStartTime();  // external: 0xaeb5b0
+    // Starts a fading copy of the clip where it is now, and lets the clip begin again. The image's table of virtual functions
+    // has it in slot 1B; the base class here does not reach that far.
+    void startEcho(float a_timestep);  // compared: 0xae9230
     void checkAtEnd();        // external: 0xaeb5c0
     void computeBeginAndEndLocalTime(float a_timestep, float& a_beginLocalTime, float& a_endLocalTime, std::int32_t& a_loops,
         bool& a_endOfClip) const;  // compared: 0xaea1b0

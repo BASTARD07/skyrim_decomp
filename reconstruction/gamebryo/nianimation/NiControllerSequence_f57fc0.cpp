@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xf57fc0 NiControllerSequence::StartBlend
+// 0xf581b0 NiControllerSequence::StartBlend
+// CI hash: 0xf57fc0 ?StartBlend@NiControllerSequence@@QEAA_NPEAV1@MPEBDHMM0@Z
+// CI hash: 0xf581b0 ?StartBlend@NiControllerSequence@@QEAA_NPEAV1@MMHMM0@Z
 // Adapted bodies: both forms of NiControllerSequence::StartBlend, from the cited Fallout 4 bodies (CC0-1.0); NiControllerSequence::AttachInterpolators, from the merged NiControllerSequence_f59b40.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f5.cpp:36
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c10000_5_f2.cpp:100
@@ -23,9 +26,8 @@ inline void NiControllerSequence::AttachInterpolators(char cDefaultPriority)
     }
 }
 
-// Not compared: inlined into the function below.
 // Fails when one of the two still plays or when the other one cannot start.
-inline bool NiControllerSequence::StartBlend(NiControllerSequence* pkDestSequence, float fDuration, float fDestFrame, std::int32_t iPriority,
+bool NiControllerSequence::StartBlend(NiControllerSequence* pkDestSequence, float fDuration, float fDestFrame, std::int32_t iPriority,
     float fSourceWeight, float fDestWeight, NiControllerSequence* pkTimeSyncSeq)
 {
     Deactivate(0.0f, true);

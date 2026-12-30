@@ -7,5 +7,5 @@
 // Adapted bodies: none.
 #include "hkThreadLocalData_cb050.h"
 
-// Reserves the slot at start-up and gives it back at exit.
+// The constructor reserves the slot when the program starts, and the destructor gives it back at exit.
 hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
