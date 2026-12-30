@@ -7,8 +7,8 @@
 // Adapted bodies: the steps of TESObjectREFR::Function2efc00, from skyrim_shared/refs/TESObjectREFR_2efc00.cpp (0x2efc00)
 #include "TESObjectREFR_2ef9e0.h"
 
-// guess: shows a held object on the body parts, for the player in both views. The process of an actor and its transparency
-// follow the new parts. Does nothing without loaded 3D or in one of the movement modes.
+// guess: shows a held object on the body parts, for the player in both views. For an actor, its process and
+// its transparency are brought up to date after that. Does nothing without loaded 3D or in one of the movement modes.
 void TESObjectREFR_2ef9e0::Function2ef9e0(TESBoundObject* a_object, bool a_leftHand)
 {
     if (!GetCurrent3D()) {

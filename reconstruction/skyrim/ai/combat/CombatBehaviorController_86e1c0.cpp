@@ -10,7 +10,7 @@
 // Puts a behaviour thread at the end of the queue; one that waits already moves there.
 void CombatBehaviorController::QueueThread(CombatBehaviorThread* a_thread)
 {
-    if (g_current_tls_0x6a0) {
+    if (g_currentThread_tls_0x6a0) {
         threads.MoveToEnd(a_thread);
     }
 }
