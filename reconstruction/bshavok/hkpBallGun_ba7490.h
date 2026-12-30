@@ -7,7 +7,8 @@
 // AddEntity, Enqueue, SetCapacity, BodyAdded, a_world, a_transform, a_entity, a_activation, a_body, a_capacity: GUESS(low); offsets and sizes are from the listing
 // bulletRadius, bulletVelocity, bulletMass, maxBulletsInWorld, bulletOffset, fireGun, Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, unk18, unkEC: GUESS(low)
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveEntity, hkQueue, Dequeue, _data, _capacity, _head, _tail, _elementsInUse, hkpGunListener, Unk00, Unk01, Unk02, BodyRemoved, QuitGun, unk10, listeners, addedBodies: GUESS(low); offsets and sizes are from the listing
+// RemoveEntity: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkQueue, Dequeue, _data, _capacity, _head, _tail, _elementsInUse, hkpGunListener, Unk00, Unk01, Unk02, BodyRemoved, QuitGun, unk10, listeners, addedBodies: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpBallGun (hkpFirstPersonGun)
 // Notify, a_position, a_target: GUESS(low)
 #pragma once
