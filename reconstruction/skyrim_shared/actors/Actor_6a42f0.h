@@ -8,7 +8,8 @@
 // BSPathingRequest, PathingRequestFlyTakeOff, BSPathingLocation, Pathing, ActorMover: EXE_RTTI
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingCell, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); its record keeps the location as raw bytes
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // unk2C: GUESS(low)
 // _ptr, refCount, unk08, unk0C, unk010, unk104, a_goalRadius, a_arg5, g_pathing31df208: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -26,6 +27,7 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class TESObjectREFR;
@@ -128,13 +130,6 @@ struct BSNavmeshInfo;
 template <class T>
 class BSTArray;
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A place on a navigation mesh.

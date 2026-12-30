@@ -1,14 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's run-time type information; the pinned image listing; the sources of the included headers and of the merged units named below; the sibling f4_decomp, for the names, GetNext adaptation and resemblances cited below).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveAt from the merged NavMeshInfoMap_4c5700.h; the iterator of NavMeshInfoTable_4c5d80 (operator++, operator!=, begin, end), after CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT); GetNext adapted from BSTHashMapBase::GetNext in the sibling source below, sharing the value copy with GetAt; Find and GetAt, adapted from standard scatter-table lookup; IncRef, DecRef and the layers of atomic_ref_4c5d80, after CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h and include/SKSE/Impl/PCH.h (MIT); BSTSmartPointer_4c5d80 with TryAttach and TryDetach, after include/RE/B/BSTSmartPointer.h there (MIT), its Acquire, Release and assignment from the merged bscore/BSTSmartPointer_194880.h; BSWriteLockGuard, after src/RE/B/BSAtomic.cpp there (MIT), by way of the merged bscore/BSReadWriteLock.h; the constructor, destructor, data, operator[], Add with ConstructItems, and clear of ScrapArray_4c5d80, after the included bscore/BSScrapArray.h
+// Adapted bodies: RemoveAt from the merged NavMeshInfoMap_4c5700.h; the iterator of NavMeshInfoTable_4c5d80 (operator++, operator!=, begin, end), after CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT); GetNext adapted from BSTHashMapBase::GetNext in the sibling source below, sharing the value copy with GetAt; Find and GetAt, adapted from standard scatter-table lookup; IncRef, DecRef and the layers of atomic_ref_4c5d80, after CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h and include/SKSE/Impl/PCH.h (MIT); BSTSmartPointer_4c5d80 with TryAttach and TryDetach, after include/RE/B/BSTSmartPointer.h there (MIT), its Acquire, Release and assignment from the merged bscore/BSTSmartPointer_194880.h; BSWriteLockGuard, after src/RE/B/BSAtomic.cpp there (MIT), by way of the merged bscore/BSReadWriteLock.h; the constructor, destructor, data, operator[], Add with ConstructItems, and clear of ScrapArray_4c5d80, after the included bscore/BSScrapArray.h; BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (GetNext, CC0-1.0)
 // BSTHashMapBase::GetNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074fd80.cpp:248 resembles NavMeshInfo::GetNavMesh; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_d_f4_mbsscraparray-bstarray.cpp:102 resembles NavMesh::IsDeleted; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles InfoIterator::operator++; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (all found by the origin check after the unit was written; the first two were opened only then, to look at the resemblance, the other two were not opened; nothing was adapted from them; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074fd80.cpp:248 resembles NavMeshInfo::GetNavMesh; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_d_f4_mbsscraparray-bstarray.cpp:102 resembles NavMesh::IsDeleted; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles InfoIterator::operator++; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (all found by the origin check after the unit was written; the first two were opened only then, to look at the resemblance, the other two were not opened; nothing was adapted from them; CC0-1.0); BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
 // NavMeshInfoMap, BSNavmeshInfoMap, NavMesh, BSNavmesh: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // SetAltered, a_set, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, LockForWrite, UnlockForWrite, _writerThread, _lock, a_lock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matches the layout and guard body of the merged bscore/BSReadWriteLock.h
-// _lockObject: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // NavMeshInfo, NavMeshInfo::~NavMeshInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: CRASHLOGGER_PDB(59818@2026.10.24); BSNavmeshInfo there
 // PathingCell, PathingCell::GetParentSpace, PathingCell::GetWorldSpace, worldSpaceID, cellID: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, the cell info is written out as its two numbers
@@ -57,43 +57,15 @@
 #include "skyrim_shared/forms/TESChildCell.h"
 #include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSNavmeshInfo;
 class NavMeshInfo;
 class NavmeshInfoArray;
 struct BSCompressedNavmeshBounds;
 
-// A lock for many readers or one writer.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();    // callee at 0xce32d0
-    void UnlockForWrite();  // callee at 0xce3520
-
-private:
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
-
-// Holds the write side of a lock for the length of a scope.
-class BSWriteLockGuard
-{
-public:
-    // Waits for the lock.
-    explicit BSWriteLockGuard(BSReadWriteLock& a_lock) : _lockObject(&a_lock) { _lockObject->LockForWrite(); }
-
-    // Gives the lock back; the null check matches the nullable guard pattern of bscore/BSReadWriteLock.h.
-    ~BSWriteLockGuard()
-    {
-        if (_lockObject) {
-            _lockObject->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* _lockObject;  // 00
-};
 
 // Where an atomic number lives: the storage below the standard library's atomic reference.
 template <class T>
@@ -290,15 +262,9 @@ public:
     ObjectRefHandle QDoor() const;  // callee at 0x4e1d00
 };
 
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSNavmeshVertex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the location is a NiPoint3
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 // A corner of the triangles.
 struct BSNavmeshVertex
 {
@@ -747,4 +713,3 @@ static_assert(offsetof(NavMeshInfoMap, infoMap) == 0x80, "NavMeshInfoMap::infoMa
 static_assert(offsetof(NavMeshInfoMap, ckNavMeshInfoMap) == 0xB0, "NavMeshInfoMap::ckNavMeshInfoMap offset");
 static_assert(offsetof(NavMeshInfoMap, mapLock) == 0xE0, "NavMeshInfoMap::mapLock offset");
 static_assert(sizeof(NavMeshInfoMap) == 0xF0, "NavMeshInfoMap size");
-

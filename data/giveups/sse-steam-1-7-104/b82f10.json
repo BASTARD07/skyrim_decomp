@@ -20,6 +20,22 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/b82f10/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 75 forms: fields, const locals, by value, all 24 orders of the owner statements"
+      ],
+      "still_differs": "the four fields are loaded and stored in another order; about 11% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 89.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

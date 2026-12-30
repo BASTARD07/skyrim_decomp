@@ -7,7 +7,8 @@
 // TESPackage, TESPackage::SetProcedureType, TESPackage::procedure: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; SetProcedureType is named in the merged header unmapped/support/TESPackage_498880.h
 // SpectatorPackage::SpectatorPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastPathRequestTime, timer, conversationTimer, eventRadius, completed, eventCenter, threatInfoList, debugGeometry: GUESS(low); the Fallout source has iLastPathRequestTime, fTimer, fConversationTimer, fEventRadius, bFlagCompleted, EventCenter, ThreatInfoList and spDebugGeometry
-// NiPoint3, NiPointer, NiAVObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, NiAVObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ArrayAllocatorFunctor, DeallocateItems, owner, g_zeroPoint331c458, kSpectatorProcedure, kSpectatorPackageType, packageFlags, unk00, unk08, unk24, unk40, unk48, ptr: GUESS(low)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares the functor inside BSTArrayBase
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
@@ -16,17 +17,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiAVObject;
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;  // 0x331c458

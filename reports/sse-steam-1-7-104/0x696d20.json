@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b9915c7930e850cd1ab045cad106b23f819361232172daf0c0485881c76a563c",
+        "object_sha256": "6137a11619271548b29e290244dde8d7bf599879e6082019ddeb1dfdc4da85b3",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim_shared/actors/Actor_696d20.cpp",
           "reconstruction/skyrim_shared/actors/Actor_696d20.h",
           "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
@@ -37,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52777302655,
     "rva": "0x696d20",
     "schema": 2,
-    "source_sha256": "c7bbbd75cdf7adcb0b4bb19218c74ff9e91f58039918b300cc331a9007c1a45d",
+    "source_sha256": "29be03ad8a9e1dc2f52cadcf00b1633e2da88b8d31e40940eca6f264931f168c",
     "status": "pass",
     "symbols": [
       "?ApplyWaterVelocity@Actor@@QEAA_NMAEBUhkVector4@@@Z"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "389adcdbcaa94bc71355bc8b6290f272c5fbd9fc9583d488effee53b48d0f87d",
           "code_sections": 1,
-          "object_sha256": "b9915c7930e850cd1ab045cad106b23f819361232172daf0c0485881c76a563c"
+          "object_sha256": "6137a11619271548b29e290244dde8d7bf599879e6082019ddeb1dfdc4da85b3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_696d20.cpp",
-          "source_revision": "c7bbbd75cdf7adcb0b4bb19218c74ff9e91f58039918b300cc331a9007c1a45d"
+          "source_revision": "29be03ad8a9e1dc2f52cadcf00b1633e2da88b8d31e40940eca6f264931f168c"
         },
         "symbol_map_sha256": "8775a31abbade210d32b530955f5c6ca3a4fe30de9453162b0502aacc136879a",
         "target": {
@@ -176,9 +178,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_696d20.cpp",
-    "digest": "c7bbbd75cdf7adcb0b4bb19218c74ff9e91f58039918b300cc331a9007c1a45d",
+    "digest": "29be03ad8a9e1dc2f52cadcf00b1633e2da88b8d31e40940eca6f264931f168c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim_shared/actors/Actor_696d20.cpp",
       "reconstruction/skyrim_shared/actors/Actor_696d20.h",
       "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"

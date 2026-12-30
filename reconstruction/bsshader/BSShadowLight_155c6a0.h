@@ -6,13 +6,15 @@
 // NiRect::left, NiRect::right, NiRect::top, NiRect::bottom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // cullingPlanes, unk68, unk6C, kAllPlanes, kNone: GUESS(low)
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
-// NiPlane, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named as in the merged gamebryo/nimain/NiPlane_ef7640.h, whose own NiRefObject clashes with the one of NiPointer.h
+// NiPlane: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named as in the merged gamebryo/nimain/NiPlane_ef7640.h, whose own NiRefObject clashes with the one of NiPointer.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiPointer.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSCullingProcess;
 
@@ -22,14 +24,6 @@ class NiCamera : public NiRefObject
 };
 class BSShaderAccumulator : public NiRefObject
 {
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // A plane: its normal and its constant.

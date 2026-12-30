@@ -26,18 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8770bb91a518c3171d5cf8915cb17fab59dc53aa78d83d76c27930cd6fc090e1",
+        "object_sha256": "50078dd2646654714c0b8f855e060b253fb233bc21baded97f0ea653c2981b62",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.cpp",
           "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.h",
-          "reconstruction/gamebryo/nimain/NiPlane.h"
+          "reconstruction/gamebryo/nimain/NiPlane.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "15aeddc28a99c2e524311639400707003ed0698e",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "108e4db407a1d80ff6f252f29af1138ade67ddc0",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52631670362,
+    "run_id": 52768857652,
     "rva": "0x1586fc0",
     "schema": 2,
-    "source_sha256": "d4df1d0b63ebab8e8b39d74e8cf202d991497e5bd5bb4d68e8f4b6b69e8a9c1d",
+    "source_sha256": "c39ed4d09ddfcc26a5230baad292a464d2011ab45c2946cfa5a18627b6988a67",
     "status": "pass",
     "symbols": [
       "?TestSphere@BSParabolicCullingProcess@@QEAA_NAEBUNiBound@@@Z"
@@ -107,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "c9d51457bc38b681efd9f55f4b89d3385a92a999bbd8337b8f36daf06bae9194",
           "code_sections": 1,
-          "object_sha256": "8770bb91a518c3171d5cf8915cb17fab59dc53aa78d83d76c27930cd6fc090e1"
+          "object_sha256": "50078dd2646654714c0b8f855e060b253fb233bc21baded97f0ea653c2981b62"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.cpp",
-          "source_revision": "d4df1d0b63ebab8e8b39d74e8cf202d991497e5bd5bb4d68e8f4b6b69e8a9c1d"
+          "source_revision": "c39ed4d09ddfcc26a5230baad292a464d2011ab45c2946cfa5a18627b6988a67"
         },
         "symbol_map_sha256": "5ffb5785036f3e9eb9074dd5e3c3b1e9e54ce758fb9c37598efbb8b1d9581f91",
         "target": {
@@ -181,12 +182,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.cpp",
-    "digest": "d4df1d0b63ebab8e8b39d74e8cf202d991497e5bd5bb4d68e8f4b6b69e8a9c1d",
+    "digest": "c39ed4d09ddfcc26a5230baad292a464d2011ab45c2946cfa5a18627b6988a67",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.cpp",
       "reconstruction/gamebryo/nimain/BSParabolicCullingProcess_1586fc0.h",
-      "reconstruction/gamebryo/nimain/NiPlane.h"
+      "reconstruction/gamebryo/nimain/NiPlane.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
     ]
   },
   "submitter": "awarebayes",

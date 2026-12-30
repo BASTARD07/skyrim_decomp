@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "00720183317427e8d2af9aef6527b7f6556edf218e0eab91320adff6ec2a916f",
+        "object_sha256": "6fbe04bbd5b6da253026266b73b53be470496964135d6ba617953c5e0ca24e4d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -35,6 +35,7 @@
           "reconstruction/bscore/BSTHashMap_3dad50.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bshavok/hkBool.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/gamebryo/nimain/NiPointer_f54030.h",
           "reconstruction/gamebryo/nimain/NiRefObject_435d30.h",
           "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cea00.cpp",
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52586022037,
+    "run_id": 52768857652,
     "rva": "0x4cea00",
     "schema": 2,
-    "source_sha256": "d46d46e43202f0ef832fc6863f88978162eef86915e8d2e77c970ca0dc0bd5ff",
+    "source_sha256": "60293f8cfe62e704c23f2ae285bc39f625b831d4dd5b289641051d264fdd8866",
     "status": "pass",
     "symbols": [
       "?ReallyAddObstaclesForReference@NavMeshObstacleManager@@QEAAXPEAVTESObjectREFR@@@Z"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "be7315d982e99803d248bc4d02bf51e6e3eeddbbaf18d9f10e5bc8f5afd02e98",
           "code_sections": 6,
-          "object_sha256": "00720183317427e8d2af9aef6527b7f6556edf218e0eab91320adff6ec2a916f"
+          "object_sha256": "6fbe04bbd5b6da253026266b73b53be470496964135d6ba617953c5e0ca24e4d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -214,7 +215,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cea00.cpp",
-          "source_revision": "d46d46e43202f0ef832fc6863f88978162eef86915e8d2e77c970ca0dc0bd5ff"
+          "source_revision": "60293f8cfe62e704c23f2ae285bc39f625b831d4dd5b289641051d264fdd8866"
         },
         "symbol_map_sha256": "0a095cfe054161344822228e2998d7de5dbef0e86cbb645d4883d7d092a67b3d",
         "target": {
@@ -227,7 +228,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cea00.cpp",
-    "digest": "d46d46e43202f0ef832fc6863f88978162eef86915e8d2e77c970ca0dc0bd5ff",
+    "digest": "60293f8cfe62e704c23f2ae285bc39f625b831d4dd5b289641051d264fdd8866",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
@@ -235,6 +236,7 @@
       "reconstruction/bscore/BSTHashMap_3dad50.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bshavok/hkBool.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/gamebryo/nimain/NiPointer_f54030.h",
       "reconstruction/gamebryo/nimain/NiRefObject_435d30.h",
       "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4cea00.cpp",

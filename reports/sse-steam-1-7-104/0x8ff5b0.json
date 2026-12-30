@@ -27,21 +27,23 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7c0ed7934961700c8ffd214a96802816233b92f72691f1e6ac9c81b24fa98994",
+        "object_sha256": "b0e6be59f42df13cffb216b6d00260028c21b2604f702f21d9c170d399fb7e13",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/camera/ThirdPersonState_8fd390.h",
           "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.cpp",
           "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h"
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52777302655,
     "rva": "0x8ff5b0",
     "schema": 2,
-    "source_sha256": "0f0c3c27fa5c83bfc0911c8838c7a074861bd91547d7144473be687a1318e4ac",
+    "source_sha256": "92fb86ac3a4f04571df28dd791f44c76b627318990bc750f87d213850614b5c0",
     "status": "pass",
     "symbols": [
       "?GetRotation@TweenMenuCameraState@@UEBAXAEAVNiQuaternion@@@Z"
@@ -104,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "73243d08deab918612fd142c64b4457a59992258cb2a78619144e920aba990bc",
           "code_sections": 1,
-          "object_sha256": "7c0ed7934961700c8ffd214a96802816233b92f72691f1e6ac9c81b24fa98994"
+          "object_sha256": "b0e6be59f42df13cffb216b6d00260028c21b2604f702f21d9c170d399fb7e13"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.cpp",
-          "source_revision": "0f0c3c27fa5c83bfc0911c8838c7a074861bd91547d7144473be687a1318e4ac"
+          "source_revision": "92fb86ac3a4f04571df28dd791f44c76b627318990bc750f87d213850614b5c0"
         },
         "symbol_map_sha256": "054c31d65bdcb6da74a7691ff17ddb4c039af0b03e07af60da1ac9475a4d5b80",
         "target": {
@@ -181,15 +183,17 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.cpp",
-    "digest": "0f0c3c27fa5c83bfc0911c8838c7a074861bd91547d7144473be687a1318e4ac",
+    "digest": "92fb86ac3a4f04571df28dd791f44c76b627318990bc750f87d213850614b5c0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/camera/ThirdPersonState_8fd390.h",
       "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.cpp",
       "reconstruction/skyrim/camera/TweenMenuCameraState_8ff5b0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h"
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
     ]
   },
   "submitter": "struggle387",

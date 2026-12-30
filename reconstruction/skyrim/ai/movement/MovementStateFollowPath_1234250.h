@@ -3,22 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementStateFollowPath, MovementStateTweener, MovementAgent, IMovementState: EXE_RTTI; IMovementState is the base at 18, the bases without members are left out
 // BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPathingLocation::Function11b6bf0, IMovementState::Slot01, IMovementState::GetLocation, IMovementState::GetPoint, MovementAgent::unk08, MovementAgent::source10, a_location, a_point: GUESS(low)
 // MovementSource_1234250, MovementSource_1234250::Slot00, MovementSource_1234250::Slot01, MovementSource_1234250::GetLocation: GUESS(low) STANDIN; the object a movement agent asks for its location
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class BSPathingLocation

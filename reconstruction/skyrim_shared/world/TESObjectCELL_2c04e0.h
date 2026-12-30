@@ -2,15 +2,16 @@
 // Source exposure: mixed (community declarations via bscore/BSScrapArray.h, bscore/MemoryManager.h, gamebryo/nimain/NiPointer.h and gamebryo/nimain/NiPoint3_f23b90.h; the Fallout 3 sibling and the Fallout 4 symbol file through bscore/AutoMemContext.h; the sibling decompilations cited in those shared headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the counted pointer, the reference table walk and the lock follow the merged unit skyrim_shared/world/TESObjectCELL_2c0c70.h, as labelled below
 // BSScrapArray, NiPoint3, g_pointOrigin331c458, NiPointer, NiRefObject, MemoryManager: declared and labelled in the included bscore/BSScrapArray.h, gamebryo/nimain/NiPoint3_f23b90.h, gamebryo/nimain/NiPointer.h and bscore/MemoryManager.h
+// CellHelper_2cc620, CellPhysicsWorld_2cc620, CellPhysicsWorldSlot_2cc620, CreatePhysicsWorld_2cc880: declared and labelled in the included CellPhysicsWorldSlot_2cc620.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // TESObjectCELL_2c04e0, CellRef_2c04e0, CellBaseForm_2c04e0, CellRefCount_2c04e0, CellRefPointer_2c04e0, CellRefHandle_2c04e0, CellRefTable_2c04e0, CellLock_2c04e0, CellLockGuard_2c04e0, CellExteriorData_2c04e0, CellWorldSpace_2c04e0, CellSystem_2c04e0: GUESS(low) STANDIN
-// CellHelper_2cc620, CellPhysicsWorld_2cc620, CellPhysicsWorldSlot_2cc620, CellPhysicsWorldSlotBase_2cc620, CellGrid_65e440, CellTes_65e440, CellTeleportTarget_65e440, CellPlayer_65e440, CellIOManager_65e440: GUESS(low) STANDIN
+// CellGrid_65e440, CellTes_65e440, CellTeleportTarget_65e440, CellPlayer_65e440, CellIOManager_65e440: GUESS(low) STANDIN
 // CellRefArray_2c2730, CellRefArray_2c2730::Add, a_capacity, CellRefNotifier_2c04e0, CellRefGridCollector_2c2730, kDoorFormType: GUESS(low) STANDIN
 // ForEachResult, kStop, kContinue, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSContainer::ForEachResult and the scatter-table entry link, as the merged skyrim_shared/world/TESObjectCELL_2c0c70.h has them
 // IncRefCount, DecRefCount, DeleteThis, Retain, get, Entry, key, ConstIterator, current, end, GetOccupied, BeginImpl, EndImpl, Shim, visit, ForEach, ForEachImpl, Lock, Unlock: GUESS(low); the shapes of the merged unit skyrim_shared/world/TESObjectCELL_2c0c70.h under neutral type names
 // occupied, first, start, last, it, result, shim, owningThread, lockCount, threadID, lock, refCount, ptr, handle, capacity, entries, cell, refs, x, y: GUESS(low)
 // a_visit, a_rhs, a_object, a_pauses, a_lock, a_ref, a_cell, a_current, a_end, a_start, a_other, a_size, a_origin, a_option, a_world, a_x, a_y, a_position, a_rotation, a_target, a_player, a_index: GUESS(low)
-// Function311270, cellX, cellY, Function4c9730, Function4c9c70, g_cellSystem_2c04e0, g_cellHelper_2cc620, g_unk31def28, CreatePhysicsWorld_2cc880, world, g_physicsWorldSlot_2cc620, g_unk31def48, g_unk207b9e0: GUESS(low)
+// Function311270, cellX, cellY, Function4c9730, Function4c9c70, g_cellSystem_2c04e0, g_unk31def28, g_unk207b9e0: GUESS(low)
 // Function227120, g_gridsToLoad_65e440, Function1a28a0, g_tes_65e440, g_emptyHandle_65e440, interior, position, rotation, Function743e50, Function2e7400, g_player_65e440, Functionfc6be0, g_ioManager_65e440: GUESS(low)
 // GetDefaultObject_154440: GUESS(low); the name the merged unit skyrim/magic/FreeFunction_5e9b40.h gives the callee
 // GetWorldSpaceOfExteriorCell: GUESS(low); the name the merged unit skyrim_shared/world/Owner1e6450.h gives the callee at 0x294230
@@ -36,6 +37,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "skyrim_shared/world/CellPhysicsWorldSlot_2cc620.h"
 
 enum class ForEachResult
 {
@@ -339,55 +341,7 @@ extern CellSystem_2c04e0* g_cellSystem_2c04e0;  // data at 0x21a05a8
 class TESObjectCELL_2c04e0;
 class CellPlayer_65e440;
 
-// A helper object of the cell code, made once on the engine heap.
-class CellHelper_2cc620
-{
-public:
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    CellHelper_2cc620();  // callee at 0x3fcbf0
-    virtual ~CellHelper_2cc620();  // 00
-
-    void* unk08;  // 08
-};
-
-extern CellHelper_2cc620* g_cellHelper_2cc620;  // data at 0x31def30
 extern std::uint32_t g_unk31def28;
-
-// The physics world of the exterior cells.
-class CellPhysicsWorld_2cc620 : public NiRefObject
-{
-};
-
-// Makes a physics world around a point.
-CellPhysicsWorld_2cc620* CreatePhysicsWorld_2cc880(const NiPoint3& a_origin, bool a_option);  // callee at 0x2cc880
-
-// Registers itself as the one slot when made.
-class CellPhysicsWorldSlotBase_2cc620
-{
-protected:
-    CellPhysicsWorldSlotBase_2cc620();
-};
-
-// Holds the exterior physics world.
-class CellPhysicsWorldSlot_2cc620 : public CellPhysicsWorldSlotBase_2cc620
-{
-public:
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-
-    explicit CellPhysicsWorldSlot_2cc620(CellPhysicsWorld_2cc620* a_world) : world(a_world) {}
-
-    NiPointer<CellPhysicsWorld_2cc620> world;  // 00
-};
-
-extern CellPhysicsWorldSlotBase_2cc620* g_physicsWorldSlot_2cc620;  // data at 0x21a0598
-
-inline CellPhysicsWorldSlotBase_2cc620::CellPhysicsWorldSlotBase_2cc620()
-{
-    g_physicsWorldSlot_2cc620 = this;
-}
-
-extern CellPhysicsWorldSlot_2cc620* g_unk31def48;
 extern float g_unk207b9e0;
 
 // The grid of loaded exterior cells.

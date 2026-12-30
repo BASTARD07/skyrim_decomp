@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, Actor, AIProcess: EXE_RTTI
-// TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, Actor::currentProcess, AIProcess::cachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, Actor::currentProcess, AIProcess::cachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // CachedValues, CachedValues::cachedRadius, CachedValues::cachedWidth, CachedValues::cachedLength, CachedValues::cachedForwardLength, CachedValues::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ComputeWidth, Actor::kWidthCached: GUESS(low)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot72, TESObjectREFR::unk08, Actor::unk98, AIProcess::gap00, CachedValues::unk10: GUESS(low)
@@ -10,13 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class CachedValues
 {

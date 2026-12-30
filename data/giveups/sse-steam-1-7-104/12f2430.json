@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "8 forms with copied strings, a copied block and the range callee"
+      ],
+      "still_differs": "the target reads a byte argument from a stack slot that nothing writes; about 32% of the instructions",
+      "suspected_cause": "unknown signature",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

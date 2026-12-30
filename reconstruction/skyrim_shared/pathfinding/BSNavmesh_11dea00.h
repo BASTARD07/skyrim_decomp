@@ -15,7 +15,7 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTSmartPointer, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // gridSize, columnSectionLen, rowSectionLen, gridBoundsMin: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // door, owningTriangleIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, size: GUESS(low); CommonLib gives the member a leading underscore and uses this name for a function
 // Free: GUESS(low); CommonLib's array has no function of this name
@@ -28,6 +28,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/MemoryManager.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The game's own operator new, which takes memory from the general heap.
 inline void* operator new(std::size_t a_size)
@@ -169,14 +170,6 @@ public:
     virtual ~BSPathingCell();  // 00
 
     long refCount;  // 08
-};
-
-// A point or a direction in space.
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // The search grid over the triangles. It is emptied by hand; it has no destructor.

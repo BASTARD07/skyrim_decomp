@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f2359448fd2538bb63da70784f9c8ca8f677405013bcac88b150fb3d6ff80e4f",
+        "object_sha256": "667fa6246432903a75f1b97b359388b8690c831569fc6b55d959c9595646a432",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -36,6 +36,7 @@
           "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
           "reconstruction/skyrim/ai/AIProcess_6ed650.h",
+          "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
@@ -43,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52586022037,
+    "run_id": 52777302655,
     "rva": "0x715100",
     "schema": 2,
-    "source_sha256": "c820039bd1c1ac575bc3f94a5dafd7b772703a7b9f2b1b2b8a6e7d682438e4aa",
+    "source_sha256": "c02e28d4ee93975eede530d9cddfecd1828b23fe2d620d0585367797fb7a6e06",
     "status": "pass",
     "symbols": [
       "?ProcessSurfaceOneHour_High@AIProcess@@AEAAXPEAVActor@@@Z"
@@ -99,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "03faf5efe366edce85c4e2a5ce70259b792a1d6a7864741672407664a30b74c0",
           "code_sections": 5,
-          "object_sha256": "f2359448fd2538bb63da70784f9c8ca8f677405013bcac88b150fb3d6ff80e4f"
+          "object_sha256": "667fa6246432903a75f1b97b359388b8690c831569fc6b55d959c9595646a432"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,9 +199,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
-          "source_revision": "c820039bd1c1ac575bc3f94a5dafd7b772703a7b9f2b1b2b8a6e7d682438e4aa"
+          "source_revision": "c02e28d4ee93975eede530d9cddfecd1828b23fe2d620d0585367797fb7a6e06"
         },
-        "symbol_map_sha256": "6ea12aa2d407bd8e452763e80f4a2ffff331f3b7189a1abb16b85d55b49863f7",
+        "symbol_map_sha256": "b6e1ff087b1cd6c2a3346a1ecab47dad7512175d2642c52420850134702143d3",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -211,7 +212,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
-    "digest": "c820039bd1c1ac575bc3f94a5dafd7b772703a7b9f2b1b2b8a6e7d682438e4aa",
+    "digest": "c02e28d4ee93975eede530d9cddfecd1828b23fe2d620d0585367797fb7a6e06",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
@@ -220,14 +221,15 @@
       "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
       "reconstruction/skyrim/ai/AIProcess_6ed650.h",
+      "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]
   },
   "submitter": "redwatchwanderer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/6ea12aa2d407bd8e452763e80f4a2ffff331f3b7189a1abb16b85d55b49863f7.json",
-    "sha256": "6ea12aa2d407bd8e452763e80f4a2ffff331f3b7189a1abb16b85d55b49863f7"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b6e1ff087b1cd6c2a3346a1ecab47dad7512175d2642c52420850134702143d3.json",
+    "sha256": "b6e1ff087b1cd6c2a3346a1ecab47dad7512175d2642c52420850134702143d3"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

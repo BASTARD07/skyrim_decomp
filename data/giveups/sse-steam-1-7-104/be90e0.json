@@ -54,6 +54,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 forms with a local copy of the key passed by reference"
+      ],
+      "still_differs": "the last call is no tail call, and the item has another register; about 10% of the instructions",
+      "suspected_cause": "form of the key argument",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

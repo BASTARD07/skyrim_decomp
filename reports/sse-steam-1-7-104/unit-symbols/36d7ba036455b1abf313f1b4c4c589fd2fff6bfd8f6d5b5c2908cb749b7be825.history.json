@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36d7ba036455b1abf313f1b4c4c589fd2fff6bfd8f6d5b5c2908cb749b7be825.json",
+  "versions": [
+    {
+      "sha256": "36d7ba036455b1abf313f1b4c4c589fd2fff6bfd8f6d5b5c2908cb749b7be825",
+      "base": null,
+      "added": [
+        "?EndDeferredKill@Actor@@QEAAX_N@Z",
+        "?EndDeferredKill@AIProcess@@QEAAX_NAEAVActor@@@Z"
+      ]
+    }
+  ]
+}

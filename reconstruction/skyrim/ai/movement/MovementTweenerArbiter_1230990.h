@@ -4,31 +4,15 @@
 // Adapted bodies: MovementTweenerArbiter::MovementTweenerArbiter, order of work from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_6_o2.cpp (CC0-1.0); the members are Skyrim's.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_6_o2.cpp:512
 // MovementTweenerArbiter, IMovementSetTweener, IMovementQueryTweener, IMovementTweenerAgent, MovementTweenerAgentOutputData: EXE_RTTI
-// NiTransform, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // translate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // rotation, MakeIdentity, TweenerTargets, TweenerOutput1230990, first, second, third, position, unkA8, unk00, targets, output, unk15C, agents, registerInterface, dataTracker, g_defaultPosition: GUESS(low)
 // TweenerOutput1230990::unk04 to TweenerOutput1230990::unk84: GUESS(low)
 #pragma once
 
 #include "MovementPathManagerArbiter_11d31c0.h"
-
-struct NiPoint3
-{
-    NiPoint3() :
-        x(0.0f),
-        y(0.0f),
-        z(0.0f)
-    {}
-    NiPoint3(const NiPoint3& a_rhs) :
-        x(a_rhs.x),
-        y(a_rhs.y),
-        z(a_rhs.z)
-    {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The point that new movement data starts at.
 extern const NiPoint3 g_defaultPosition;  // 0x331c458

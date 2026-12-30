@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: the executable's run-time type information, CrashLogger PDB names and layout, CommonLibSSE-NG declarations; community headers, 2013 linker map names through the included header; bshavok/hkArrayUtil.h and bshavok/hkContainerHeapAllocator.h and bshavok/hkAabbTree_11370b0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkAabbTreeNodePool_1137d80, NewNode, GetNode, Grow, ReserveAtLeast, ConstructNodes, AddFreeNumbers, a_count, a_heldNode, a_heldIndex, From, a_manager, a_nodes, a_list, a_first, a_array, a_index: GUESS(low) STANDIN
+// hkAabbTreeNodePool_1137d80, NewNode, GetNode, AddNode, a_node, Grow, ReserveAtLeast, ConstructNodes, AddFreeNumbers, a_count, a_heldNode, a_heldIndex, From, a_manager, a_nodes, a_list, a_first, a_array, a_index: GUESS(low) STANDIN
 // hkAabbTree, Node, NodeManager, m_nodes, m_freeList: CRASHLOGGER_PDB(59818@2026.10.24); from hkAabbTree_11370b0.h
 // count, oldCount, capacity, doubled, i: GUESS(low)
 // hkAabbTreeData, hkAabbTreeAabb, hkAabbTreeAabb16, kNoNode, parentAndFlag: from bshavok/hkAabbTree_11370b0.h, labelled there
@@ -43,6 +43,9 @@ public:
     // Makes room for a_count nodes, builds the new ones and puts their numbers on the free list. The nodes may move, so a pointer to one of
     // them is set again from its number.
     void Grow(Index a_count, Node** a_heldNode, const Index* a_heldIndex);  // compared: 0x1137d80 and 0x1137e90
+
+    // Copies a node into the last unused place, after growing when there is none, and returns its number.
+    Index AddNode(Node** a_heldNode, const Index* a_heldIndex, const Node& a_node);  // compared: 0x1136300
 
 private:
     // Grows an array to a_count elements or to twice its room, whichever is more; nothing happens when there is room enough.

@@ -2,13 +2,14 @@
 // Code origin: the body follows the sibling function named below, checked against the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header; the function body in the .cpp follows its sibling
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_4_f2.cpp:121 resembles BGSProjectile::GetGravity (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ActorProcess: EXE_RTTI STANDIN; partial view
 // ActorProcess::AimAtTarget: GUESS(low); member form of HighProcess_AimAtTarget in momusdigital/fnv_decomp@2b07cb3e
 // ActorProcess::middleLow, ActorProcess::middleHigh, ActorProcess::high: GUESS(low); matching AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high in CommonLibSSE-NG
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, Setting, Setting::name, TESObjectREFR, TESObjectREFR::GetPosition, Actor, Actor::GetCurrentAmmo, TESAmmo, AMMO_DATA, AMMO_DATA::projectile, BGSProjectile, BGSProjectileData, TESObjectWEAP, MiddleHighProcessData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Setting, Setting::name, TESObjectREFR, TESObjectREFR::GetPosition, Actor, Actor::GetCurrentAmmo, TESAmmo, AMMO_DATA, AMMO_DATA::projectile, BGSProjectile, BGSProjectileData, TESObjectWEAP, MiddleHighProcessData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // BGSProjectileData::flags, BGSProjectileData::gravity, BGSProjectileData::speed, BGSProjectileData::kGrenade, BGSProjectile::data, BGSProjectile::IsGrenade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags and the types beside them are read here as one word
 // TESObjectWEAP::animationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of the weapon's data block there
 // WEAPON_TYPE, kHandToHandMelee, kOneHandSword, kOneHandDagger, kOneHandAxe, kOneHandMace, kTwoHandSword, kTwoHandAxe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,26 +23,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 // A named game setting.

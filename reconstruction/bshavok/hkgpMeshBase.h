@@ -16,7 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_9_o2.cpp:352 resembles Edge::unbind (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141973130.cpp:32 (the name twin)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_b_f4.cpp:156 (the material of a triangle)
-// Adapted bodies: hkgpMeshBase::Vertex::isOrdered and Edge::nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, unbind and the two Edge constructors with arguments, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: hkgpMeshBase::Vertex::isOrdered and Edge::nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, unbind, null (as in bshavok/hkgpTriangulatorType_1157040.h) and the two Edge constructors with arguments, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpMeshBase, Vertex, Triangle, Edge, isOrdered, nextIndex, next, triangle, index, isValid, isNaked, isMaster, start, end, link, unbind, m_next, m_prev, m_source, m_position, m_vertices, m_links, m_plane, m_partId, m_material, m_triangle, m_index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkVector4, quad: from bshavok/hkVector4.h, labelled there
 // hkVector4f: from bshavok/hkMatrix3f_aab170.h, labelled there
@@ -24,6 +24,17 @@
 // twin: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // other, a_triangle, a_index, a_link, a_first, a_second: GUESS(low)
 // kIndexMask, unk54: GUESS(low)
+// null: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkgpTriangulatorType_1157040.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14196bba0.cpp:21 resembles Edge::null (the same function as in bshavok/hkgpTriangulatorType_1157040.h; not opened while drafting; comments there credit parts of that file to the Havok SDK)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:440 resembles Edge::Edge (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:393 resembles Edge::Edge (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00e00000_o2.cpp:8073 resembles Edge::isValid (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00e00000_o2.cpp:8082 resembles Edge::isValid (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:449 resembles Edge::link (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:402 resembles Edge::link (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:5747 resembles Edge::isNaked (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:5748 resembles Edge::start (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:5749 resembles Edge::end (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -88,6 +99,13 @@ struct hkgpMeshBase
         {
             m_index = static_cast<std::int32_t>(a_link & kIndexMask);
             m_triangle = reinterpret_cast<Triangle*>(a_link & ~kIndexMask);
+        }
+
+        // The edge that stands for "no edge".
+        static const Edge& null()
+        {
+            static Edge edge(nullptr, 0);
+            return edge;
         }
 
         // The number of the edge that follows: 1, 2 and 0, two bits each.

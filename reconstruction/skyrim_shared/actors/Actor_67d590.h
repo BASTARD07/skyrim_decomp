@@ -6,21 +6,23 @@
 // Adapted bodies: Actor::UpdateFarSkin, Actor::GetNPC, Actor::GetProcessLevel and GetFormFlag, from the merged skyrim_shared/actors/Actor_675e50.cpp and the headers it includes (CC0-1.0 there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fc3510.cpp:292 resembles GetFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, MagicTarget, IAnimationGraphManagerHolder, TESObjectCELL, TESObjectARMO, TESRace, NiCamera, TES, VATS, bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the merged headers lack the typed slots and the callees used here
+// Actor, TESObjectREFR, MagicTarget, TESObjectCELL, TESObjectARMO, TESRace, NiCamera, TES, VATS, bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, the merged headers lack the typed slots and the callees used here
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // AIProcess, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, OBJ_REFR, RACE_DATA, MagicTarget::SpellDispelData, NiNPShortPoint3, TESBoundObject::BOUND_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BipedAnim, BSTSmartPointer (declared only), BSAnimationGraphManager, MagicCaster, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::data, TESObjectREFR::parentCell, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::data, TESObjectREFR::parentCell, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetHeading, Actor::DrawWeaponMagicHands, Actor::SetPosition, Actor::IsInCombat, Actor::WornArmorChanged, Actor::currentProcess, Actor::race, TESRace::data, RACE_DATA::raceSize, RACE_SIZE, RACE_SIZE::kExtraLarge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, SIT_SLEEP_STATE::kIsSleeping, kDying, kUnconcious, PROCESS_TYPE, PROCESS_TYPE::kNone, PROCESS_TYPE::kHigh, RESET_3D_FLAGS, RESET_3D_FLAGS::kModel, RESET_3D_FLAGS::kSkyCellSkin, AIProcess::processLevel, AIProcess::Set3DUpdateFlag, AIProcess::GetCharController, bhkCharacterController::lodDistance, VATS_MODE, VATS_MODE::kKillCam, VATS::VATSMode, VATS::target, TES::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::UpdateAnimation, Actor::UpdateAnimation, Actor::ProcessTracking, a_delta: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// a_eventName, a_out, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_draw, a_pos, a_updateCharController, a_cell, a_position, a_player, a_ref, a_actor, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_draw, a_pos, a_updateCharController, a_cell, a_position, a_player, a_ref, a_actor, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldCamera_1405B6060, TESObjectREFR::GetItemCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::RemoveFarSkinObject, Actor::GetProcessLevel, Actor::GetNPC, AIProcess::SetFarGeometry, TES::GetCellPriority, ModelLoader, ModelLoader::QueueReference, ModelLoader::GetSingleton, IO_TASK_PRIORITY, GetFormFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // VATS::GetTimeScale: GUESS(low); a member of CameraState8083d0 in the merged unit of that address
 // AIProcess::HasFarGeometry, AIProcess::Function723b60, Actor::Function67da60, Actor::Function6afef0, Actor::Function6abb90, Actor::CanTrack, Actor::UpdateFarSkin, GetSqrDistance, g_vats31a5720, g_frameTime3275608, g_player3230778, g_tes32303b8, g_modelLoader219e5e8, g_trackingRangeSetting209ff00, g_largeActorTrackingRangeSetting209ff48, kSkyCellFlag: GUESS(low)
 // Slot*, unk*, a_far, a_priority, a_allowQueueing, a_bit, a_changedItem, a_from, a_to, difference, sqrDistance, farDistance, farAway, npc: GUESS(low)
-// FORM, FORM_GROUP, TESFile, FormID, FormType, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, a_form, a_event, a_eventSource, BSEventNotifyControl, BSTEventSource, BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObject, TESBoundObject, TESNPC, BSTEventSink, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views of TESObject, TESBoundObject and TESNPC
+// FORM, FORM_GROUP, TESFile, FormID, FormType, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, a_form, BSEventNotifyControl, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
+// TESObject, TESBoundObject, TESNPC, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views of TESObject, TESBoundObject and TESNPC
 // TESNPC::farSkin: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC::InitParts, TESNPC::usFarDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_biped, a_initWorn: GUESS(low)
@@ -39,6 +41,8 @@
 #include "../refs/BSPointerHandle_4792c0.h"
 #include "ActorState_785fe0.h"
 #include "../forms/TESForm.h"
+#include "../../declarations/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -62,15 +66,6 @@ template <class T>
 class BSTSmartPointer;
 template <class Event>
 class BSTEventSource;
-
-// Takes the events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 using FormID = std::uint32_t;
 
@@ -231,31 +226,6 @@ struct OBJ_REFR
     NiPoint3        location;         // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-// Keeps the animation graphs of an object.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-    virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);  // 01
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const = 0;  // 02
-    virtual void Slot03() = 0;  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05() = 0;  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-};
 
 // A placed object.
 class TESObjectREFR :

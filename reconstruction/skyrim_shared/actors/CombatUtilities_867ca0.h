@@ -1,45 +1,37 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; FO4 sibling names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; MIT)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; MIT); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_b_f4.cpp:60 resembles BSHandleRefObject::DecRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_2_o2.cpp:156 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_0_o2.cpp:186 resembles ReferencePointer::~ReferencePointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatUtilities, CombatUtilities::IsTargetWithinStrikeAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names taken over from the merged header skyrim/ai/combat/CombatController.h
 // PlayerCharacter::ApplyAutoAim, Actor::IsOnMount, NiAVObject::LookupBoneNodeByName: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSFixedString, BSFixedString::data, FixedStrings::GetSingleton, FixedStrings::projectileNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
+// BSFixedString, BSFixedString::data, FixedStrings::GetSingleton, FixedStrings::projectileNode, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
-// TESObjectREFR, TESObjectREFR::Get3D1, TESObjectREFR::IsDead, Actor, Actor::GetHeading, PlayerCharacter, AttackData, AttackData::kRotatingAttack, AttackData::damageMult, AttackData::attackChance, AttackData::attackSpell, AttackData::flags, AttackData::attackAngle, AttackData::strikeAngle, BGSAttackData, BGSAttackData::event, BGSAttackData::data, Setting, Setting::Data, Setting::Data::f, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
-// a_x, a_y, a_z, a_name, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_origin, a_node, a_targetRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::Get3D1, TESObjectREFR::IsDead, Actor, Actor::GetHeading, PlayerCharacter, AttackData, AttackData::kRotatingAttack, AttackData::damageMult, AttackData::attackChance, AttackData::attackSpell, AttackData::flags, AttackData::attackAngle, AttackData::strikeAngle, BGSAttackData, BGSAttackData::event, BGSAttackData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
+// a_name, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_origin, a_node, a_targetRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferencePointer: STANDIN GUESS(low); partial smart pointer for TESObjectREFR
 // g_player, g_strikeConeAngleSetting, g_deadTargetConeMultSetting: GUESS(low); named from use
 // Functionedbe70, BSHandleRefObject::DecRefHandle, PlayerCharacter::GetAutoAimTarget, TESObjectREFR::AsActor, Actor::GetProjectileNode, BGSAttackData::IsRotatingAttack, TESObjectREFR::kActorCharacter, Slot00 through SlotA3: GUESS(low); names from use
 // ReferencePointer::object, BSHandleRefObject::refCount, BGSAttackData::refCount, stringsBefore, stringsAfter, unk0C, unk1B, unk1C: GUESS(low); fields and unknown ranges
 // a_attacker, a_attackerLocation, a_targetLocation, a_attackData, a_angleMult, a_delta, a_striking: GUESS(low)
-// nodeName, root, a_other, a_vector, a_root, a_searchSubtree, a_yaw, a_pitch, a_unk5, a_unk6, a_unk7: GUESS(low)
+// nodeName, root, a_vector, a_root, a_searchSubtree, a_yaw, a_pitch, a_unk5, a_unk6, a_unk7: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../skyrim/ai/combat/Setting.h"
 
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    // Gives the vector from the other point to this one.
-    NiPoint3 operator-(const NiPoint3& a_other) const
-    {
-        return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z);
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "point size");
 
 struct BSFixedString
@@ -361,19 +353,6 @@ static_assert(offsetof(BGSAttackData, data) == 0x18, "attack data offset");
 static_assert(offsetof(BGSAttackData, data) + offsetof(AttackData, flags) == 0x28, "attack flags offset");
 static_assert(offsetof(BGSAttackData, data) + offsetof(AttackData, strikeAngle) == 0x30, "strike angle offset");
 
-class Setting
-{
-public:
-    union Data
-    {
-        float f;
-    };
-
-    virtual ~Setting();  // 00
-
-    Data        data;  // 08
-    const char* name;  // 10
-};
 static_assert(offsetof(Setting, data) == 0x08, "setting value offset");
 
 extern PlayerCharacter* g_player;                     // data at 0x3230778

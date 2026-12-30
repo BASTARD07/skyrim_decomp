@@ -2,33 +2,25 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404d0000_5_o2.cpp:49
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, FormType, FormType::ActorCharacter, TESForm::formType, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType, FormType::ActorCharacter, TESForm::formType, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // AIProcess, TESForm, TESObjectREFR, Actor, Character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // AIProcess::Function703010, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, Actor::unkA0: GUESS(low); placeholders, purpose unknown
 // TESObjectREFR::AsCharacter, ConditionFunctions: GUESS(low)
 // Actor::GetProcessLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ConditionFunctions::GetPathingTargetAngleOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling names it Cmd_GetPathingTargetAngleOffset_Eval
 // g_format1839060, g_format1839090, g_format18390c0, g_format1839100, g_format1839138: GUESS(low); data named after its use, with its address
-// a_other: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_thisObj, a_param1, a_param2, a_result: GUESS(low)
 // ConditionFunctions::GetPathingTargetAngleOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of the evaluation, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404d0000_5_o2.cpp:49 (CC0-1.0)
+// NiPoint3::x, NiPoint3::y, NiPoint3::z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "Script.h"
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class AIProcess
 {
