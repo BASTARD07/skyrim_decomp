@@ -12,6 +12,7 @@
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
+// 0x2ef830 PlayerCharacter::Function2ef830
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
