@@ -12,6 +12,7 @@ namespace BSGraphics
     // The one shape that all particles are drawn with: the shared buffers of the quads.
     DynamicTriShape* Renderer::GetParticleShape()
     {
+        // Not a swapped pair: the global with the name of a strip index buffer is the one that holds the corners.
         static DynamicTriShape particleShape = { g_stripParticleIndexBuffer, g_particleIndexBuffer, kParticlesVertexDesc, kNoDataOffset, 0, 1 };
         return &particleShape;
     }

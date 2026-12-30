@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x86e1c0 CombatBehaviorController::QueueThread
 // CI hash: 0x86e1c0 ?QueueThread@CombatBehaviorController@@QEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none
+// Adapted bodies: QueueArray86e1c0::Find in the header, from the merged skyrim_shared/actors/TESRace_3e8140.h
 #include "CombatBehaviorController_86e1c0.h"
 
 // Puts a behaviour thread at the end of the queue; one that waits already moves there.

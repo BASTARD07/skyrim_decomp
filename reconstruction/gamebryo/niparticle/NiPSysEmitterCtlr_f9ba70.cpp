@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xf9ba70 NiPSysEmitterCtlr::NiPSysEmitterCtlr
 // CI hash: 0xf9ba70 ??0NiPSysEmitterCtlr@@QEAA@XZ
-// Adapted bodies: none
+// Adapted bodies: the constructor and its class family, from the merged gamebryo/niparticle/NiPSysEmitterCtlr_f9bf90.h, which has the same constructor inline
 #include "NiPSysEmitterCtlr_f9ba70.h"
 
 // Starts without an interpolator, with an empty set, and with no time seen yet.

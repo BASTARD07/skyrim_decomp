@@ -12,9 +12,9 @@
 void Host15edf00_15ee520::Function15ee520(PickResult15ee4e0 a_pick)
 {
     if (a_pick.owner) {
-        if (a_pick.kind == kPickButton3) {
+        if (a_pick.kind == UI_Button3::kButtonKind) {
             static_cast<UI_Button3*>(a_pick.owner)->Press();
-        } else if (a_pick.kind == kPickButton2) {
+        } else if (a_pick.kind == UI_button2::kButtonKind) {
             static_cast<UI_button2*>(a_pick.owner)->Press();
         } else if (!GetLastEntry()) {
             static_cast<UI_page_15ee520*>(page70)->Slot10(a_pick);
