@@ -13,7 +13,7 @@ void hkpCharacterRigidBodyListener::CharacterCallback(hkpWorld* a_world, hkpChar
     a_world->criticalOperationsLockCount++;
     AddTimerCommand(g_callbackTimerName);
     DiscardVerticalPoints(a_body);
-    UnweldContactPoints(a_world, a_body);
+    ReportContactPoints(a_world, a_body);
     AddTimerCommand(g_timerEnd);
     a_world->UnlockCriticalOperations();
 }

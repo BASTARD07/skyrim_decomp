@@ -5,7 +5,7 @@
 // hkbCharacterSetup::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbCharacterSetup::mirroredSkeleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetBonePairMap, SetAllBoneInvariants, unk10, MirroredSkeletonInfo, mirrorAxis, bonePairMap, CharacterData, unk00, mirroredSkeletonInfo, SetAndTakeReference, object, GetMirroredSkeleton, skeleton, unk28, pairs, parentIndices, numBones, rotations, annotationTable, annotationCount, annotationMask, unk48: GUESS(low); offsets and sizes are from the listing
+// SetBonePairMap, SetAllBoneInvariants, a_poseModelSpace, unk10, MirroredSkeletonInfo, mirrorAxis, bonePairMap, CharacterData, unk00, mirroredSkeletonInfo, SetAndTakeReference, object, GetMirroredSkeleton, skeleton, unk28, pairs, parentIndices, numBones, rotations, annotationTable, annotationCount, annotationMask, unk48: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -14,6 +14,7 @@
 #include "hkpCdBody_b3fce0.h"
 
 class hkaSkeleton;
+struct hkQsTransform;
 
 class hkaMirroredSkeleton : public hkReferencedObject
 {
@@ -21,7 +22,9 @@ public:
     explicit hkaMirroredSkeleton(const hkaSkeleton* a_skeleton);  // callee at 0xbfbdd0
 
     void SetBonePairMap(const std::int16_t* a_pairs, std::int32_t a_numPairs);      // callee at 0xbfc6e0
-    void SetAllBoneInvariants(const hkVector4& a_axis, float a_tolerance);  // callee at 0xbfc170
+    void SetAllBoneInvariants(const hkVector4& a_axis, float a_tolerance);  // compared: 0xbfc170
+    // The same with the reference pose in model space.
+    void SetAllBoneInvariants(const hkVector4& a_axis, float a_tolerance, const hkQsTransform* a_poseModelSpace);  // callee at 0xbfc410
 
     std::int16_t*      pairs;            // 10
     const hkaSkeleton* skeleton;         // 18

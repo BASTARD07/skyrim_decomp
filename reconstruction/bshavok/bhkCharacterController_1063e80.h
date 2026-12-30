@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing, except the bodies listed under "Adapted bodies" below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterController, hkpAllCdPointTempCollector, hkpClosestCdPointCollector, hkpCdPointCollector: STANDIN EXE_RTTI; partial views, only what the function needs
-// bhkCharacterController::TryMoveTo, bhkCharacterController::sub_1402A22F0, bhkCharacterController::radius, hkpWorld::LinearCast, bhkCollisionFilter, bhkCollisionFilter::SetLayerBitfield: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetClassType, DeleteThis, GetPositionImpl, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, shapes, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkCharacterController::TryMoveTo, bhkCharacterController::sub_1402A22F0, bhkCharacterController::radius, bhkCharacterController::height, bhkCharacterController::unk30C, hkpWorld::LinearCast, bhkCollisionFilter, bhkCollisionFilter::SetLayerBitfield: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetClassType, DeleteThis, GetPositionImpl, SetPositionImpl, GetTransformImpl, a_pos, a_applyCenterOffset, a_forceWarp, shapes, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4, quad, RE::hkRotation, col0, col1, col2, RE::hkTransform, rotation, translation, hkMotionState, transform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// hkpShape, hkpShapeType, kInvalid, kCapsule, type, hkpConvexShape, hkpConvexShape::radius, hkReferencedObject, memSizeAndFlags, referenceCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpShape, hkpShapeType, kInvalid, kCapsule, kList, kMOPP, type, hkpConvexShape, hkpConvexShape::radius, hkReferencedObject, memSizeAndFlags, referenceCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld, hkpWorldObject, world, collidable, GetMotionState, SetShape, UpdateShape, CalcContentStatistics: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpWorld::userData, bhkWorld: CRASHLOGGER_PDB(59818@2026.10.24); the pointer back to the game's world
 // hkpCdBody, shape, shapeKey, motion, parent, hkpTypedBroadPhaseHandle, id, objectQualityType, collisionFilterInfo, hkpCollidable, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, boundingVolumeData, allowedPenetrationDepth: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -20,7 +20,7 @@
 // GetCollidable, GetShape, hkpWorldObject::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveCheckLayers, blockedByTriggers, blockedByCharacters, blockedByGround, blockedByStatics, anyContactBlocks, IsLayerBlocking, SortHits, Free: GUESS(low)
 // GetQuad, SetQuad, GetTransform, GetTranslation, GetLayerBits, GetCollisionFilterInfo, SetCollisionFilterInfo, GetFraction, GetDistance, GetCollidableB, GetContact, GetLayerB, FreeElements, DestructElements, GetCapacityAndFlags, OwnsBuffer, Clear, ClearAndFree, GetHits, GetNumHits, GetHit, Lock, Unlock, GetDepthLimit: GUESS(low)
-// SetInterpolate, Set, GetLayer, GetWorldObject, SetDistance, GetWorld, hit, unweldedNormal, Slot04 through Slot0F, kLayerMask, kNoDistance, kTriggerLayers, kCharacterLayers, kGroundLayers, kStaticLayers, LayerBit, a_layers, a_checkPath, unk008, unk010: GUESS(low)
+// SetInterpolate, Set, GetLayer, GetWorldObject, SetDistance, GetWorld, hit, unweldedNormal, unk298, Slot05 through Slot0F, kLayerMask, kNoDistance, kTriggerLayers, kCharacterLayers, kGroundLayers, kStaticLayers, LayerBit, a_transform, a_layers, a_checkPath, unk008, unk010: GUESS(low)
 // fGoodPosCheckDepth, fGoodPosCastCheckDepth: GUESS(low); named after the setting names stored beside the values
 // g_collisionFilter, g_vectorOne: GUESS(low)
 // NiPoint3, Setting, hkContainerTempAllocator: declared in the included headers, labelled there
@@ -176,7 +176,9 @@ static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 enum class hkpShapeType : std::uint32_t
 {
     kInvalid = 0,
-    kCapsule = 5
+    kCapsule = 5,
+    kList = 9,
+    kMOPP = 10
 };
 
 class hkpShape : public hkReferencedObject
@@ -695,7 +697,7 @@ public:
     virtual void DeleteThis();                                                                               // 01
     virtual void GetPositionImpl(hkVector4& a_pos, bool a_applyCenterOffset) const = 0;                      // 02
     virtual void SetPositionImpl(const hkVector4& a_pos, bool a_applyCenterOffset, bool a_forceWarp) = 0;    // 03
-    virtual void Slot04();  // 04
+    virtual void GetTransformImpl(hkTransform& a_transform) const = 0;                                       // 04
     virtual void Slot05();  // 05
     virtual void Slot06();  // 06
     virtual void Slot07();  // 07
@@ -717,6 +719,9 @@ public:
     std::uint8_t  unk008[0x278];  // 008
     bhkShape*     shapes[2];      // 280
     float         radius;         // 290
+    float         height;         // 294
+    std::uint8_t  unk298[0x74];   // 298
+    float         unk30C;         // 30C
 };
 static_assert(offsetof(bhkCharacterController, shapes) == 0x280, "bhkCharacterController::shapes offset");
 static_assert(offsetof(bhkCharacterController, radius) == 0x290, "bhkCharacterController::radius offset");

@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing; the merged views in the included headers).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkVector4_b06940.h, the community declarations and other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MakeTrianglePlane_10f3a10, a_mesh, a_plane, a_triangle: GUESS(low); the owner of the mesh is not identified
 // Obj10f3810, IndexData, hkVector4: declared and labelled in the included headers
 #pragma once

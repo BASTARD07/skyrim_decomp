@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14c3d80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms of writing a ring buffer to a stream under a lock"
+      ],
+      "still_differs": "the state of the stream is tested before the first entry; about 56% of the instructions",
+      "suspected_cause": "a condition that is not known",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

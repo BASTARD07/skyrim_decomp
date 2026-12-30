@@ -9,7 +9,7 @@
 // CellMopp, CellMopp::~CellMopp, CellMopp::HeightFieldWeldingTasklet, weldingTasklets, rigidBodies: CRASHLOGGER_PDB(59818@2026.10.24)
 // CellMopp::Remove, CellMopp::Kill: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSWin32TaskletManager, BSWin32TaskletManager::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// CellMopp::ms_count, CellMopp::IsInWorld, unk00, unk10, kMemoryContext, context, i: GUESS(low)
+// CellMopp::ms_count, CellMopp::IsInWorld, CellMopp::Function3fadb0, unk00, unk10, kMemoryContext, context, i: GUESS(low)
 // CellMopp::HeightFieldWeldingTasklet::unk28: GUESS(low)
 // Every other name comes from an included header and is labelled there.
 #pragma once
@@ -51,6 +51,8 @@ public:
     };
 
     ~CellMopp() override;  // compared: 0x3fa4e0
+
+    void Function3fadb0();
 
     // Whether the first body is in a physics world.
     bool IsInWorld()

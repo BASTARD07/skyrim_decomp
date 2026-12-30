@@ -9,6 +9,8 @@
 // hkbGeneratorSyncInfo: GUESS(low) STANDIN; declared again because bshavok/hkbGeneratorSyncInfo_adc6b0.h brings another hkbBehaviorGraph
 // syncPoints, baseFrequency, playbackSpeed, numSyncPoints, isCyclic, isMirrored, isAdditive: OBSERVED; member names and offsets in the image's reflection data
 // SyncMarker, id, time: GUESS(low); as in bshavok/hkbGeneratorSyncInfo_adc6b0.h
+// SyncSpan, first, second, fraction, FindSpan, a_span: GUESS(low); as in bshavok/hkbGeneratorSyncInfo_adc6b0.h
+// TimeOfSpan, Resolve, a_info, syncParent, unk7C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -53,7 +55,7 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void Unk1A();
+    virtual void Unk1A(float a_time);  // 1A
     virtual void SetTime(float a_time);  // 1B
 
     std::uint8_t unk10[0x32];  // 10
@@ -67,9 +69,20 @@ struct SyncMarker
     float        time;  // 04
 };
 
+// Two neighbouring markers, by id, and how far a time lies between them.
+struct SyncSpan
+{
+    std::int32_t first;     // 00
+    std::int32_t second;    // 04
+    float        fraction;  // 08
+};
+
 // What a generator reports about its cycle.
 struct hkbGeneratorSyncInfo
 {
+    void FindSpan(float a_time, SyncSpan& a_span) const;        // callee at 0xadc520
+    void TimeOfSpan(const SyncSpan& a_span, float& a_time) const;  // callee at 0xadc8d0; guess: the time of this cycle that lies at a span
+
     SyncMarker  syncPoints[8];  // 00
     float       baseFrequency;  // 40
     float       localTime;      // 44
@@ -92,7 +105,8 @@ struct NodeInfo
     std::uint8_t unk6C[0x4];      // 6C
     std::int32_t numParents;      // 70
     std::int32_t firstParent;     // 74
-    std::uint8_t unk78[0xD];      // 78
+    std::int32_t syncParent;      // 78
+    std::uint8_t unk7C[0x9];      // 7C
     hkBool       isGenerator;     // 85
     std::uint8_t unk86[0x3];      // 86
     hkBool       usesOtherIndex;  // 89
@@ -104,8 +118,8 @@ class hkbBehaviorGraph
 {
 public:
     void       PropagateToParents(float a_time, const GraphNode* a_node);
-    // guess: moves the clips below a generator to a local time.
-    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // callee at 0xacdfe0
+    // guess: gives a generator a local time and moves the generators that lead to it along.
+    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // compared: 0xacdfe0
     GraphNode* GetNodeTemplate(GraphNode* a_node);  // callee at 0xace660
     // The running copy of a node is listed under the node that it was made of.
     NodeInfo& GetNodeInfo(GraphNode* a_node)
@@ -120,6 +134,12 @@ public:
             info = &nodeInfos->_data[info->otherIndex];
         }
         return *info;
+    }
+
+    // The entry that stands for another one.
+    NodeInfo& Resolve(NodeInfo& a_info) const
+    {
+        return !a_info.usesOtherIndex ? a_info : nodeInfos->_data[a_info.otherIndex];
     }
 
     std::uint8_t           unk00[0x98];  // 00
