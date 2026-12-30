@@ -13,15 +13,18 @@
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
 // GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
+// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectFunctionReference, GASWatchTable, GASWatchFunction, GASWatchData, GASScriptCall, InvokeWatchHandlers, propertyFlags, resolver, watchTable, AssignFrom, SetAsObject: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"
+#include "PagedStackcf69d0.h"
 
 class GASEnvironment;
 class GASObject;
 class GFxASCharacter;
 class GFxMovieRoot;
 class GFxSprite;
+struct GASWatchTable;
 
 // A script object that the collector watches; the counter shares its word with the collector's marks.
 class GRefCountBaseGC : public GNewOverrideBase
@@ -68,6 +71,7 @@ public:
     static constexpr std::uint8_t kFirstCounted = kString;
 
     GASValue() : type(kUndefined) {}
+    explicit GASValue(ValueType a_type) : type(static_cast<std::uint8_t>(a_type)) {}
     explicit GASValue(GFxASCharacter* a_character);  // callee at 0xd0bc90
     ~GASValue();                                     // callee at 0xd0be30
 
@@ -83,8 +87,12 @@ public:
     void   DropRefs();                             // callee at 0xd0cd70
     double ToNumber(GASEnvironment* a_env) const;  // callee at 0xd0e090
     bool   ToBool(GASEnvironment* a_env) const;    // callee at 0xd0dde0
+    void   AssignFrom(const GASValue& a_source);   // callee at 0xd0b700
+    GASValue& operator=(const GASValue& a_source); // callee at 0xd0be80
+    void   SetAsObject(GASObject* a_object);       // callee at 0xd0d6d0
 
-    std::uint8_t type;  // 00
+    std::uint8_t type;          // 00
+    std::uint8_t propertyFlags; // 01
     union
     {
         std::int32_t     intValue;     // 08
@@ -96,6 +104,70 @@ public:
     std::uint8_t     functionFlags;  // 18
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
+
+// A function together with the frame it was made in.
+struct GASObjectFunctionReference
+{
+    GASObjectFunctionReference(GASObject* a_function = nullptr);
+    void Init(GASObject* a_function, std::uint8_t a_flags = 0);
+
+    GASObject*   function;  // 00
+    GASObject*   scope;     // 08
+    std::uint8_t flags;     // 10
+};
+static_assert(sizeof(GASObjectFunctionReference) == 0x18, "GASObjectFunctionReference size");
+
+// The value and flags of one member.
+struct GASObjectMember
+{
+    GASObjectMember() { value.propertyFlags = 0; }
+    GASObjectMember& operator=(const GASObjectMember& a_source)
+    {
+        value = a_source.value;
+        value.propertyFlags = a_source.value.propertyFlags;
+        return *this;
+    }
+    const GASValue& GetMemberValue() const { return value; }
+
+    GASValue value;  // 00
+};
+static_assert(sizeof(GASObjectMember) == 0x20, "GASObjectMember size");
+
+// One member in the table of an object.
+struct GASObjectMemberEntry
+{
+    std::uint64_t    unk00;   // 00
+    GASObjectMember  member;  // 08
+    std::uint64_t    unk28;   // 28
+};
+static_assert(offsetof(GASObjectMemberEntry, member) == 0x08, "GASObjectMemberEntry::member offset");
+static_assert(sizeof(GASObjectMemberEntry) == 0x30, "GASObjectMemberEntry size");
+
+// The allocation of the member table.
+struct GASObjectMemberTableData
+{
+    std::size_t           entryCount;  // 00
+    std::size_t           sizeMask;    // 08
+    std::uint64_t         unk10;       // 10
+    GASObjectMemberEntry  entries[1];  // 18
+};
+static_assert(offsetof(GASObjectMemberTableData, entries) == 0x18, "GASObjectMemberTableData::entries offset");
+
+// The key of a lookup that ignores case.
+struct GASMemberKey
+{
+    const GASString* name;  // 00
+};
+
+// The member table at the start of an object's data.
+struct GASObjectMemberTable
+{
+    GASObjectMemberTableData* table;  // 00
+};
+static_assert(sizeof(GASObjectMemberTable) == 0x08, "GASObjectMemberTable size");
+
+std::int64_t FindMemberIndexSensitive(const GASObjectMemberTable* a_table, const GASString& a_name);  // callee at 0xd10dc0
+std::int64_t FindMemberIndexInsensitive(const GASObjectMemberTable* a_table, const GASMemberKey* a_key);  // callee at 0xd10c40
 
 // Everything that the scripts of one movie share.
 class GASGlobalContext : public GRefCountNTSImpl
@@ -165,7 +237,7 @@ public:
     virtual void GASObjectInterface_01(void);                                                                                      // 01
     virtual std::int32_t GetScriptObjectType();                                                                                    // 02
     virtual bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags);  // 03
-    virtual void GASObjectInterface_04(void);                                                                                      // 04
+    virtual bool GetMember(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value);                                       // 04
     virtual void GASObjectInterface_05(void);                                                                                      // 05
     virtual void GASObjectInterface_06(void);                                                                                      // 06
     virtual void GASObjectInterface_07(void);                                                                                      // 07
@@ -202,14 +274,81 @@ public:
     virtual void Unk_04(void);  // 04
     virtual void Unk_05(void);  // 05
     virtual void Unk_06(void);  // 06
-    virtual void Unk_07(void);  // 07
+    virtual GFxASCharacter* Unk_07(void);  // 07
     virtual void Unk_08(void);  // 08
 
-    std::uint64_t unk38;  // 38
-    GASValue      unk40;  // 40
-    std::uint64_t unk60;  // 60
+    bool InvokeWatchHandlers(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, GASValue* a_result);
+
+    GASObjectMemberTable          members;     // 38
+    GASObjectFunctionReference    resolver;    // 40
+    GASWatchTable*                watchTable;  // 58
+    std::uint64_t                 unk60;       // 60
 };
+static_assert(offsetof(GASObject, members) == 0x38, "GASObject::members offset");
+static_assert(offsetof(GASObject, resolver) == 0x40, "GASObject::resolver offset");
+static_assert(offsetof(GASObject, watchTable) == 0x58, "GASObject::watchTable offset");
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
+
+inline GASObjectFunctionReference::GASObjectFunctionReference(GASObject* a_function)
+{
+    Init(a_function);
+}
+
+inline void GASObjectFunctionReference::Init(GASObject* a_function, std::uint8_t a_flags)
+{
+    flags = a_flags;
+    function = a_function;
+    if (!(a_flags & 2) && function != nullptr) {
+        function->AddRef();
+    }
+    scope = nullptr;
+}
+
+class GASScriptCall;
+
+// A function object that a watch entry calls.
+class GASWatchFunction : public GASObject
+{
+public:
+    virtual void FunctionSlot09();  // 09
+    virtual void Invoke(const GASScriptCall& a_call, GASObject* a_scope, const char* a_name);  // 0A
+};
+
+// One entry of an object's watch table.
+struct GASWatchData
+{
+    GASWatchFunction* function;  // 00
+    GASObject*        scope;     // 08
+    std::uint64_t     unk10;     // 10
+    GASValue          userData;  // 18
+};
+static_assert(offsetof(GASWatchData, userData) == 0x18, "GASWatchData::userData offset");
+
+// What a function gets when it is called: its object, the result place and the arguments on the stack.
+class GASScriptCall
+{
+public:
+    GASScriptCall(GASValue* a_result, GASObjectInterface* a_this, GASEnvironment* a_environment, int a_argCount, int a_firstArg);
+    virtual ~GASScriptCall();  // callee at 0xcf3380
+
+    GASValue*                    result;       // 08
+    GASObjectInterface*          thisObject;   // 10
+    GASObjectFunctionReference   function;     // 18
+    GASEnvironment*              environment;  // 30
+    int                          argCount;     // 38
+    int                          firstArg;     // 3C
+};
+static_assert(sizeof(GASScriptCall) == 0x40, "GASScriptCall size");
+
+inline GASScriptCall::GASScriptCall(GASValue* a_result, GASObjectInterface* a_this, GASEnvironment* a_environment, int a_argCount, int a_firstArg) :
+    result(a_result), thisObject(a_this), environment(a_environment), argCount(a_argCount), firstArg(a_firstArg)
+{
+}
+
+// The finder in the watch table.
+GASWatchData* FindWatchData(GASWatchTable* a_table, const GASString& a_name, bool a_caseSensitive);  // callee at 0xd127d0
+void AssignFunctionValue(GASValue* a_value, const GASObjectFunctionReference* a_function);  // callee at 0xd0d660
+void AssignResolveValue(GASValue* a_value, const GASObjectFunctionReference* a_function);   // callee at 0xd0d9c0
 
 // Where a script runs: its clip and the data that the movie shares.
 class GASEnvironment
@@ -218,9 +357,11 @@ public:
     virtual ~GASEnvironment();                   // 00
     virtual bool IsVerboseActionErrors() const;  // 01
 
-    void*            unk008[28];     // 008
-    GFxSprite*       sprite;         // 0E8
-    GASStringContext stringContext;  // 0F0
-    std::uint64_t    unk100[20];     // 100
+    std::uint64_t                    unk008;     // 008
+    PagedStackcf69d0<GASValue>       stack;      // 010
+    std::uint8_t                     unk050[0x98]; // 050
+    GFxSprite*                       sprite;     // 0E8
+    GASStringContext                 stringContext;  // 0F0
+    std::uint64_t                    unk100[20]; // 100
 };
 static_assert(sizeof(GASEnvironment) == 0x1A0, "GASEnvironment size");

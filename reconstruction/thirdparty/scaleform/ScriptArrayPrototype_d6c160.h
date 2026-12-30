@@ -56,8 +56,46 @@ public:
 // A script function together with the frame it was made in; a flag for each says that it is not counted.
 struct FunctionRef_d6c160
 {
-    void*        function;    // 00
-    void*        localFrame;  // 08
+    static constexpr std::uint8_t kWeakFrame = 1;
+    static constexpr std::uint8_t kWeakFunction = 2;
+
+    FunctionRef_d6c160()
+    {
+        flags = 0;
+        function = nullptr;
+        localFrame = nullptr;
+    }
+
+    FunctionRef_d6c160(const FunctionRef_d6c160& a_other)
+    {
+        flags = 0;
+        function = a_other.function;
+        if (function != nullptr) {
+            function->AddRef();
+        }
+        localFrame = nullptr;
+        if (a_other.localFrame != nullptr) {
+            SetLocalFrame(a_other.localFrame, a_other.flags & kWeakFrame);
+        }
+    }
+
+    ~FunctionRef_d6c160()
+    {
+        if ((flags & kWeakFunction) == 0 && function != nullptr) {
+            function->Release();
+        }
+        function = nullptr;
+        if ((flags & kWeakFrame) == 0 && localFrame != nullptr) {
+            localFrame->Release();
+        }
+        localFrame = nullptr;
+    }
+
+    void operator=(const FunctionRef_d6c160& a_other);  // callee at 0xd16820
+    void SetLocalFrame(GASObject* a_frame, bool a_weak); // callee at 0xd17890
+
+    GASObject*   function;    // 00
+    GASObject*   localFrame;  // 08
     std::uint8_t flags;       // 10
 };
 static_assert(sizeof(FunctionRef_d6c160) == 0x18, "FunctionRef_d6c160 size");
