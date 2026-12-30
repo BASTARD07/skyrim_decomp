@@ -7,7 +7,6 @@
 // SkyrimVM::SetFrozen, BSAutoLock, held, unk000, unk691: GUESS(low)
 // GetCurrentThreadId: OBSERVED; kernel32 import called by the target
 // Adapted bodies: none known here. BSSpinLock::Unlock is the body in the included bscore/BSSpinLock.h, adapted there from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). The other bodies were written from the pinned image listing. The nullable guard follows the merged unit reconstruction/bscore/BSSmallBlockAllocator_cea540.h.
-// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 #pragma once
 
 #include <cstddef>
