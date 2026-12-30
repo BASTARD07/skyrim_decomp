@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConvertListener_b97c10, StorageHeightField_b97c10, SourceHeightField_b97c10, OwnerLink_b97c10: GUESS(low) STANDIN; the first is named after what the function does, the real owners are not known
-// Convert, created, shapeType, child, back, unk00, unk10, unk18, g_class_3271520, g_class_3271620, g_class_3271790, g_class_3271960, g_class_3262830, g_class_3262880, g_class_3264830, a_object, a_class, a_other: GUESS(low)
+// Convert, created, userData, shapeType, unk1C, xRes, zRes, unk28, unk2C, useProjectionBasedHeight, unk2E, transform30, storage, heightFieldType, child, back, unk00, unk10, unk18, g_class_3271520, g_class_3271620, g_class_3271790, g_class_3271960, g_class_3262830, g_class_3262880, g_class_3264830, a_object, a_class, a_other: GUESS(low)
 // hkpStorageMeshShape, hkpStorageExtendedMeshShape: from the headers of that name in bshavok, labelled there
 // hkReferencedObject, hkArray: from bshavok/hkReferencedObject_af3a50.h, labelled there; hkClass: from bshavok/hkClass_ab1720.h, labelled there
+// Transform_b48b90: from bshavok/SampledHeightField_b48b90.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -13,31 +14,43 @@
 #include "bshavok/hkClass_ab1720.h"
 #include "bshavok/hkpStorageExtendedMeshShape_c291e0.h"
 #include "bshavok/hkpStorageMeshShape_c28510.h"
+#include "bshavok/SampledHeightField_b48b90.h"
 
-// A copy of a height field that keeps its samples; the merged SampledHeightField_b48b90 has bases of its own that do not fit the array here.
-struct StorageHeightField_b97c10 : public hkReferencedObject
+// A height field, with the members of SourceHeightField_b48b90; the merged class has a base of its own that does not fit the array here.
+struct SourceHeightField_b97c10 : public hkReferencedObject
 {
-    StorageHeightField_b97c10(const void* a_other);  // callee at 0xb48b90
-
-    std::uint8_t unk10[0x80];  // 10
+    std::uint64_t    userData;                  // 10
+    std::uint32_t    shapeType;                 // 18
+    std::uint32_t    unk1C;                     // 1C
+    std::int32_t     xRes;                      // 20
+    std::int32_t     zRes;                      // 24
+    float            unk28;                     // 28
+    std::uint8_t     unk2C;                     // 2C
+    std::uint8_t     useProjectionBasedHeight;  // 2D, the merged name; here the value 2 asks for a copy, so it is rather a kind
+    std::uint8_t     unk2E[0x02];               // 2E
+    Transform_b48b90 transform30;               // 30
 };
+static_assert(offsetof(SourceHeightField_b97c10, useProjectionBasedHeight) == 0x2D, "useProjectionBasedHeight offset");
+static_assert(offsetof(SourceHeightField_b97c10, transform30) == 0x30, "transform30 offset");
+
+// A copy of a height field that keeps its samples, with the members of SampledHeightField_b48b90.
+struct StorageHeightField_b97c10 : public SourceHeightField_b97c10
+{
+    StorageHeightField_b97c10(const SourceHeightField_b97c10* a_other);  // callee at 0xb48b90
+
+    hkArray<float> storage;          // 70
+    std::uint8_t   heightFieldType;  // 80
+};
+static_assert(offsetof(StorageHeightField_b97c10, storage) == 0x70, "storage offset");
 static_assert(sizeof(StorageHeightField_b97c10) == 0x90, "StorageHeightField_b97c10 size");
-
-// The only member of a height field that is read here.
-struct SourceHeightField_b97c10
-{
-    std::uint8_t unk00[0x2D];  // 00
-    std::uint8_t shapeType;    // 2D
-};
-static_assert(offsetof(SourceHeightField_b97c10, shapeType) == 0x2D, "shapeType offset");
 
 // An object with a link to a child that may link back.
 struct OwnerLink_b97c10
 {
-    std::uint8_t unk00[0x10];  // 00
-    void*        child;        // 10
-    std::uint8_t unk18[0x20];  // 18
-    void*        back;         // 38
+    std::uint8_t      unk00[0x10];  // 00
+    OwnerLink_b97c10* child;        // 10
+    std::uint8_t      unk18[0x20];  // 18
+    OwnerLink_b97c10* back;         // 38
 };
 static_assert(offsetof(OwnerLink_b97c10, back) == 0x38, "back offset");
 

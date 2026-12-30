@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_3fa250.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_3fa250.h and bshavok/hkBool.h, the sibling and other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MergeSettings111c8a0, Edge111c8a0, Entry111c8a0, MergeGroup111c8a0: GUESS(low) STANDIN; views of MergeSettings, Edge111c4f0, Entry111c4f0 and their array in the merged FreeFunction_111c4f0.h, whose headers bring another hkVector4 than the vector functions used here
@@ -9,6 +9,7 @@
 #pragma once
 
 #include "bshavok/FreeFunction_3fa250.h"
+#include "bshavok/hkBool.h"
 
 #include <cstdint>
 
@@ -46,8 +47,8 @@ struct MergeGroup111c8a0
 static_assert(offsetof(MergeGroup111c8a0, size) == 0x08, "MergeGroup111c8a0::size offset");
 
 float Measure1118ea0(const MergeSettings111c8a0& a_settings, const hkVector4& a_point, const hkVector4* a_axis, const hkVector4* a_first, const hkVector4* a_second);  // callee at 0x1118ea0
-bool  Less111f750(const Entry111c8a0& a_left, const Entry111c8a0& a_right);                                                                                       // callback at 0x111f750
-void  Sort111f970(Entry111c8a0* a_entries, int a_first, int a_last, bool (*a_less)(const Entry111c8a0&, const Entry111c8a0&));                                       // callee at 0x111f970
+hkBool Less111f750(const Entry111c8a0& a_left, const Entry111c8a0& a_right);                                                                                       // callback at 0x111f750
+void  Sort111f970(Entry111c8a0* a_entries, int a_first, int a_last, hkBool (*a_less)(const Entry111c8a0&, const Entry111c8a0&));                                       // callee at 0x111f970
 
 // Turns the candidates' distances into distances to the moved segment, then sorts them.
 void Combine111c8a0(hkVector4* a_points, const MergeSettings111c8a0& a_settings, float a_distance, const hkVector4* a_value, const Edge111c8a0* a_edge, const hkVector4* a_first, const hkVector4* a_second, MergeGroup111c8a0& a_group);

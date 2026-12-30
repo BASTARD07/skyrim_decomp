@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkLocalFrame, hkpRigidBody, hkbRagdollDriver, hkbCharacter: EXE_RTTI STANDIN; only what this function needs is declared, on the shared hkReferencedObject
 // localFrame, ragdollDriver, transform: GUESS(low); localFrame as in bhkRigidBody.h
-// Unk01, Unk02, Unk03, Unk04, Unk05, Function06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Function0C, GetRagdoll, unk010, unk10, unk1B0, rotation, translation: GUESS(low)
+// Unk01, Unk02, Unk03, Unk04, Unk05, GetNearbyFrames, Unk07, Unk08, Unk09, Unk0A, Unk0B, Function0C, GetRagdoll, unk010, unk10, unk1B0, rotation, translation: GUESS(low)
 // hkTransform, SetTransformedInversePosition: GUESS(low) STANDIN; as in FreeFunction_aa7200.h, whose hkVector4 is not the one used here
-// Functionb18940, a_self, a_out, a_transform, a_point, a_position, a_maxDistance, a_character, a_collector: GUESS(low)
+// a_out, a_transform, a_point, a_position, a_maxDistance, a_character, a_collector: GUESS(low)
 // hkbSenseHandleModifier, hkbClosestLocalFrameCollector, hkbHandle: from hkbSenseHandleModifier_b17450.h and its includes; hkaRagdollInstance: from hkaRagdollInstance_bf34e0.h; labelled there
 #pragma once
 
@@ -35,7 +35,7 @@ public:
     virtual void Unk05();  // 05
 
     // guess: shows the collector the frames that lie no farther than a_maxDistance from a point of the body.
-    virtual void Function06(const hkVector4& a_position, float a_maxDistance, hkbClosestLocalFrameCollector& a_collector) const;
+    virtual void GetNearbyFrames(const hkVector4& a_position, float a_maxDistance, hkbClosestLocalFrameCollector& a_collector) const;
 
     virtual void  Unk07();             // 07
     virtual void  Unk08();             // 08
@@ -78,6 +78,3 @@ public:
     hkbRagdollDriver* ragdollDriver;  // 30
 };
 static_assert(offsetof(hkbCharacter, ragdollDriver) == 0x30, "hkbCharacter::ragdollDriver offset");
-
-// guess: the same search for a character that is not told by one of its bodies.
-void Functionb18940(hkbSenseHandleModifier* a_self, const hkVector4& a_position, float a_maxDistance, hkbCharacter* a_character, hkbClosestLocalFrameCollector& a_collector);  // callee at 0xb18940

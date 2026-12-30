@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PictureList, Picture, kPicture_7, kPicture_8, Find, FindIn, a_first, entry, first, second, next, id, picture, Draw, unk04: GUESS(low)
+// PictureList, Picture, kPicture_7, kPicture_8, Find, FindSecond, FindIn, a_first, entry, first, second, next, id, picture, Draw, unk04: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,6 +24,12 @@ public:
     static UIPicture* Find(std::int32_t a_id)
     {
         return FindIn(first, a_id);
+    }
+
+    // The picture with the number in the second chain.
+    static UIPicture* FindSecond(std::int32_t a_id)
+    {
+        return FindIn(second, a_id);
     }
 
     static UIPicture* FindIn(PictureList* a_first, std::int32_t a_id)

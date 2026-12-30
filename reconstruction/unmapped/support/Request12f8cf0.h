@@ -72,6 +72,7 @@ struct Text12f9430
 // The larger part of the options, which has a copy function of its own.
 struct Connection12f9430
 {
+    // noexcept: the exception data of the image marks 0x12f9430 as a function that cannot throw.
     Connection12f9430(const Connection12f9430& a_other) noexcept;  // callee at 0x12f9430
 
     OptionalNumber12f9430 unk0000;          // 0000
