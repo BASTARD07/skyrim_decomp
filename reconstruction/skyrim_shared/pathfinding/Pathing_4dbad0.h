@@ -16,13 +16,13 @@
 // CellAttachDetachEvent::cell, status, Status, kAttached, kDetached: GUESS(low)
 // BSTTuple: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; from the type name of the array
 // first, second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, FormID, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectCELL, TESWorldSpace, GetFormID, IsInteriorCell, kIsInteriorCell, GetCoordinates, cellFlags, cellGameFlags, worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// FormID, formID, TESObjectCELL, TESWorldSpace, GetFormID, IsInteriorCell, kIsInteriorCell, GetCoordinates, cellFlags, cellGameFlags, worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetKeyForCell: GUESS(low); as in the merged BGSWorldLocation.h
 // TESObjectCELL::HasFormFlag13, kFormFlag13, unk20, unk44: GUESS(low); what the flag stands for is not known
 // BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the plain count that the included smart pointer works on
 // PathingCellMap, PathingCellTableTraits, PathingCellMap::SetAt, PathingCellMap::Remove, PathingCellMap::unk00, PathingCellMap::table, TableType, RecentCellArray, RecentCellArray::RemoveFast, RecentCellArray::begin, RecentCellArray::operator[], Element, Pathing::FindRecentCell, kNoCell: GUESS(low)
 // PathingCellTableEntry, PathingCellTableEntry::GetKey, PathingCellTableEntry::Assign, pNext, KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey: GUESS(low); as in the included bscore/BSTScatterTable.h, with a destructor
-// BSPathing::unk08, BSPathing::unk10, TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// BSPathing::unk08, BSPathing::unk10: GUESS(low)
 // a_event, a_rhs: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_source, a_info, a_key, a_value, a_index, a_size, a_x, a_y, a_next, a_crc: GUESS(low)
 #pragma once
@@ -37,6 +37,7 @@
 #include "bscore/BSTEventSink.h"
 #include "bscore/BSTScatterTable.h"
 #include "bscore/Unlockce0980.h"
+#include "../forms/TESForm.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -52,20 +53,6 @@ struct NiPoint3;
 
 using FormID = std::uint32_t;
 
-// The part that all game forms share.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00; the other slots are left out
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    FormID        formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

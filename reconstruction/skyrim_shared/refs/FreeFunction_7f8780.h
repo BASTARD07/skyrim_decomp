@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function7f8780, HandleManager5d03f0, HandleManager5d03f0::GetSmartPointer, ProjectilePointer5d03f0, a_context, a_handle: GUESS(low) STANDIN; the image looks the handle up through 0x5d03f0, another copy of the lookup
 // Projectile, Projectile::Kill: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -12,14 +11,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

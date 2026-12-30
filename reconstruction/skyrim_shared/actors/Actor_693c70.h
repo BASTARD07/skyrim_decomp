@@ -11,7 +11,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140eb6810.cpp:274 resembles BSPathfindingTemporary::~BSPathfindingTemporary (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4_mbstarray-nipoint3copy-nipoint3.cpp:104 resembles BSPathingAvoidNodeArray::BSPathingAvoidNodeArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_1_o2.cpp:747 resembles ProcessLists::ForEachHighActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, TESForm, TESRace, TESObjectCELL, TESBoundObject, TESPackage, PackageLocation, MagicTarget, ActorValueOwner, ActorState, IMovementState, PlayerCharacter, IVisitProcedures, BGSAIWorldLocation: EXE_RTTI STANDIN; partial views, some bases are left out and their storage is declared as unnamed members
+// Actor, TESObjectREFR, TESRace, TESObjectCELL, TESBoundObject, TESPackage, PackageLocation, MagicTarget, ActorValueOwner, ActorState, IMovementState, PlayerCharacter, IVisitProcedures, BGSAIWorldLocation: EXE_RTTI STANDIN; partial views, some bases are left out and their storage is declared as unnamed members
 // Pathing, NavMeshSearchFitSphere, BSNavmeshSearch, PathingRequestClosePoint, BSPathfindingTemporary, BGSVisitProceduresInitActorLocation: EXE_RTTI STANDIN; partial views
 // RACE_DATA, flags, data, OBJ_REFR, objectReference, angle, OBJ_REFR::location, parentCell, GetParentCell, GetBaseObject, race, GetRace, IsDead, IsOnMount, GetMount, GetHeading, IsActorAtLocation, packLoc, a_notEssential, a_ignoreRaceSettings, BSUntypedPointerHandle, ActorHandle, ForEachHighActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SIT_SLEEP_STATE, FLY_STATE, ACTOR_LIFE_STATE, KNOCK_STATE_ENUM, kNormal, kNone, kPerching, kUnconcious, kRestrained, ActorState1, sitSleepState, flyState, lifeState, knockState, meleeAttackState, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -33,6 +33,7 @@
 // InitPackageLocation693c70, IsHeldInPlace, IsImmobile, OnlySwims, Swims, Flies, Walks, IsSittingOrSleeping, GetMoverRadius, SetPositionAndController, SetAllowsWalking, SetAllowsSwimming, kCanWalk, kCanSwim, Visitor, CompareDistance: GUESS(low)
 // BGSVisitProceduresInitActorLocation::location, hasPosition, searchNearby, canPlace, GetPosition, GetCell, BGSAIWorldLocation::GetWorldSpace, BGSAIWorldLocation::GetRadius, HasHeading, the slots of BGSAIWorldLocation: GUESS(low)
 // Slot<index>, unk<offset>, and parameter names not listed above: GUESS(low)
+// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -41,6 +42,7 @@
 #include "bscore/BSSpinLockGuard_9c2260.h"
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class ActorPackageData;
@@ -67,29 +69,6 @@ inline int CompareDistance(const NiPoint3& a_from, const NiPoint3& a_to, float a
     return 0;
 }
 
-// A form of the game's data. The members are the ones up to the first base after the form.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();  // 01
-    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08();  // 05
-    virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();  // 09
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10();  // 0D
-    virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();  // 11
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();  // 15
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C();  // 19
-    virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20();  // 1D
-    virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();  // 21
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();  // 25
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C();  // 29
-    virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();  // 2D
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34();  // 31
-    virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38();  // 35
-    virtual void Slot39(); virtual void Slot3A();  // 39
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // What a race can do.

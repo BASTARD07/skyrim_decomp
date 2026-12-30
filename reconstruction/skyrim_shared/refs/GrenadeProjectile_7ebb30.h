@@ -9,74 +9,14 @@
 struct Point3 { float x,y,z; }; struct Matrix3 { float value[3][3]; }; struct Transform { Matrix3 rotation; Point3 translation; float scale; };
 class Component { public: virtual ~Component(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void CopyComponent(Component*); };
 #include <cstdint>
+#include "../forms/TESForm.h"
 class BSFixedString; struct FORM; struct FORM_GROUP; class TESBoundObject; using FormID = std::uint32_t; class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESObjectREFR; enum class FormType : unsigned char;
-class TESForm : public Component { public:
-virtual void                               InitializeData();
-virtual void                               ClearData();
-virtual bool                               Load(TESFile* a_mod);
-virtual bool                               LoadPartial(TESFile* a_mod);
-virtual bool                               LoadEdit(TESFile* a_mod);
-virtual TESForm*                           CreateDuplicateForm(bool a_createEditorID, void* a_arg2);
-virtual bool                               AddChange(std::uint32_t a_changeFlags);
-virtual void                               RemoveChange(std::uint32_t a_changeFlags);
-virtual bool                               FindInFileFast(TESFile* a_mod);
-virtual bool                               CheckSaveGame(BGSSaveFormBuffer* a_buf);
-virtual void                               SaveGame(BGSSaveFormBuffer* a_buf);
-virtual void                               LoadGame(BGSLoadFormBuffer* a_buf);
-virtual void                               InitLoadGame(BGSLoadFormBuffer* a_buf);
-virtual void                               FinishLoadGame(BGSLoadFormBuffer* a_buf);
-virtual void                               Revert(BGSLoadFormBuffer* a_buf);
-virtual void                               InitItemImpl();
-virtual TESFile*             GetDescriptionOwnerFile() const;
-virtual FormType             GetSavedFormType() const;
-virtual void                               GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen);
-virtual bool                 GetKnown() const;
-virtual bool                 GetRandomAnim() const;
-virtual bool                 GetPlayable() const;
-virtual bool                 IsHeadingMarker() const;
-virtual bool                 GetDangerous() const;
-virtual bool                 QHasCurrents() const;
-virtual bool                 GetObstacle() const;
-virtual bool                 QIsLODLandObject() const;
-virtual bool                 GetOnLocalMap() const;
-virtual bool                 GetMustUpdate() const;
-virtual void                               SetOnLocalMap(bool a_set);
-virtual bool                 GetIgnoredBySandbox() const;
-virtual void                               SetDelete(bool a_set);
-virtual void                               SetAltered(bool a_set);
-virtual void                               SaveObjectBound();
-virtual void                               LoadObjectBound(TESFile* a_mod);
-virtual bool                 IsBoundObject() const;
-virtual bool                 IsObject() const;
-virtual bool                 IsMagicItem() const;
-virtual bool                 IsWater() const;
-virtual TESObjectREFR*                     AsReference1();
-virtual const TESObjectREFR* AsReference2() const;
-virtual std::uint32_t        GetRefCount() const;
-virtual const char*          GetTextForParsedSubTag(const BSFixedString& a_tag) const;
-virtual void                               Copy(TESForm* a_srcForm);
-virtual bool                               BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);
-virtual void                               CreateGroupData(FORM* a_form, FORM_GROUP* a_group);
-virtual const char*          GetFormEditorID() const;
-virtual bool                               SetFormEditorID(const char* a_str);
-virtual bool                               IsParentForm();
-virtual bool                               IsParentFormTree();
-virtual bool                               IsFormTypeChild(FormType a_type);
-virtual bool                               Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);
-virtual void                               SetFormID(FormID a_id, bool a_updateFile);
-virtual const char*          GetObjectTypeName() const;
-virtual bool                 QAvailableInGame() const;
- void* files; unsigned formFlags, id; unsigned short inGameFlags; unsigned char type, pad; unsigned pad2;
-};
-
 class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount, pad; };
 class BSHandleRefObject : public NiRefObject {};
 class EventSink { public: virtual ~EventSink(); };
 class AnimationHolder { public: virtual ~AnimationHolder(); };
 struct ObjectReference { void* object; Point3 angle, location; };
-class BaseExtraList { public: virtual ~BaseExtraList(); void* data; void* presence; };
 struct Lock { unsigned owner, count; };
-struct ExtraDataList { BaseExtraList data; Lock lock; };
 class BGSLocation; class NiPoint3; class TESObjectCELL; class TESTopicInfo; class BGSAnimationSequencer; class BGSKeyword; class TESPackage; class BGSScene; class DialogueResponse; class BGSDialogueBranch; class ActorCause; class ObjectRefHandle; enum class ITEM_REMOVE_REASON : int; class ExtraDataList; class TrapData; class TrapEntry; class TargetEntry; class MagicCaster; class MagicTarget; class TESActorBase; class BSFaceGenNiNode; class BSFaceGenAnimationData; class NiAVObject;
 namespace MagicSystem { enum class CastingSource : int; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public EventSink, public AnimationHolder { public:

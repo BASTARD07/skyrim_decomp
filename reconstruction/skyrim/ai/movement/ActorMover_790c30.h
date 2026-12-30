@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// ActorMover, ActorMover::RequestRotateActor, afTargetAngle, afAngleTolerance, pActor, TESForm, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorMover, ActorMover::RequestRotateActor, afTargetAngle, afAngleTolerance, pActor, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE and its values, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, INFINITY_POINT3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementInterface, MovementControllerNPC, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, TypeString, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -22,6 +22,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_3_o2.cpp:358 holds the same helper as MovementControllerNPC::DecRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_d_f4.cpp:291 holds the same helper as MovementControllerNPC::IncRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 class NiPoint3
 {
@@ -212,71 +214,6 @@ public:
     long DecRef() { return _InterlockedDecrement(&uiRefCount); }  // atomic: other threads release references too
 
     long uiRefCount;  // 08
-};
-
-// A form of the game's data. Its table of virtual functions has 0x3B slots.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot00A();
-    virtual void Slot00B();
-    virtual void Slot00C();
-    virtual void Slot00D();
-    virtual void Slot00E();
-    virtual void Slot00F();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot01A();
-    virtual void Slot01B();
-    virtual void Slot01C();
-    virtual void Slot01D();
-    virtual void Slot01E();
-    virtual void Slot01F();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot02A();
-    virtual void Slot02B();
-    virtual void Slot02C();
-    virtual void Slot02D();
-    virtual void Slot02E();
-    virtual void Slot02F();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot03A();
 };
 
 // Something that is placed in the world.

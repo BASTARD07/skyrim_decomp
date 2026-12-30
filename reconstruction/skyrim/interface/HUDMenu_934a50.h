@@ -5,7 +5,7 @@
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // BSFixedString: declared and labelled in the included bscore/BSFixedString.h
 // BGSDefaultObjectManager::GetDefaultObject: GUESS(low); as the merged units of skyrim/ai name it
-// BGSDefaultObjectManager, HUDMenu, HUDMenu::AdvanceMovie, IMenu, IMenu::Accept, IMenu::PostCreate, IMenu::Unk_03, IMenu::ProcessMessage, CallbackProcessor, UIMessage, UI_MESSAGE_RESULTS, a_processor, a_message, UI, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESForm, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
+// BGSDefaultObjectManager, HUDMenu, HUDMenu::AdvanceMovie, IMenu, IMenu::Accept, IMenu::PostCreate, IMenu::Unk_03, IMenu::ProcessMessage, CallbackProcessor, UIMessage, UI_MESSAGE_RESULTS, a_processor, a_message, UI, GFxMovieView, GFxMovieView::SetVariable, GFxMovieView::Advance, InterfaceStrings, InterfaceStrings::hudData, InterfaceStrings::hudMenu, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kUpdate, TESGlobal, TESGlobal::value, GPtr, uiMovie, numPausesGame, GameIsPaused, a_interval, a_currentTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, other headers declare their own
 // HUD_MESSAGE_TYPE, HUD_MESSAGE_TYPE::kSurvival, UIMessageQueue::CreateUIMessageData, UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // HUDData, HUDData::flag, GetGlobalInt, GPtr::ptr, Min, a_lhs, a_rhs, SlotNN, unkNN, a_index: GUESS(low)
 // HUDData::type, a_pathToVar, a_value, a_setType, a_deltaT, a_frameCatchUpCount, a_name, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,6 +20,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bsscaleform/GFxValue.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class GFxMovieView
 {
@@ -73,12 +74,6 @@ public:
     explicit operator bool() const { return ptr != nullptr; }
 
     T* ptr;  // 00
-};
-
-class TESForm
-{
-public:
-    std::uint8_t unk00[0x20];  // 00
 };
 
 class TESGlobal : public TESForm

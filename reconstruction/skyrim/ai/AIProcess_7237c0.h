@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::KnockExplosion, AIProcess::ClearMuzzleFlashes, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, MiddleLowProcessData, MiddleHighProcessData, MiddleHighProcessData::penetrationDetectUtil, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, BSFixedString, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorState::actorState1, ActorState::actorState2, ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, SIT_SLEEP_STATE::kNormal, KNOCK_STATE_ENUM::kExplodeLeadIn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiAVObject, NiAVObject::SetCollisionLayer, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, COL_LAYER::kDeadBip, MotionType::kDynamic, hkVector4, bhkWorld, bhkCharacterController, bhkCharacterController::GetPositionImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::KnockExplosion, Actor::GetCollisionFilterInfo, NiAVObject::SetMotionType, NiAVObject::UpdateObjectUpwards, TESHavokUtilities::AddExplosionImpulse: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -41,6 +41,7 @@
 
 #include <cmath>
 #include <intrin.h>
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class hkVector4;
 
@@ -215,84 +216,6 @@ extern Setting g_setting20aae90;
 extern Setting g_setting20aaef0;
 extern Setting g_setting20aaf08;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-
-    // 08
-    std::uint64_t sourceFiles;
-    // 10
-    std::uint32_t formFlags;
-    // 14
-    std::uint32_t formID;
-    // 18
-    std::uint16_t inGameFormFlags;
-    // 1A
-    std::uint8_t formType;
-    // 1B
-    std::uint8_t unk1B;
-    // 1C
-    std::uint32_t unk1C;
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm spans 0x20 bytes");
 
 class BSHandleRefObject

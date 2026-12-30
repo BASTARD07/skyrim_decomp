@@ -4,8 +4,8 @@
 // CombatPath, IMovementParameters: EXE_RTTI
 // CombatPathingRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath::GetRequest, CombatPathingRequest::defaultParameters, CombatPath::actor, IMovementParameters::GetMaxSpeed, IMovementParameters::GetAcceleration, IMovementParameters::GetDeceleration, IMovementParameters::GetAngleAcceleration, IMovementParameters::GetRotationSpeedMult, IMovementParameters::GetType: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
-// BSTSmartPointer, BSTSmartPointer::_ptr, BSIntrusiveRefCounted, ActorState, ActorValueOwner, MagicTarget, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the sizes and bases used here are declared
-// CombatPath::Slot01, CombatPath::Slot02, CombatPath::Slot03, CombatPath::Slot04, CombatPath::unk08, CombatPathingRequest::unk010, BSTSmartPointer::Attach, IMovementParameters::unk0C, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08, ActorState::unk08, ActorRefPtr: GUESS(low)
+// BSTSmartPointer, BSTSmartPointer::_ptr, BSIntrusiveRefCounted, ActorState, ActorValueOwner, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the sizes and bases used here are declared
+// CombatPath::Slot01, CombatPath::Slot02, CombatPath::Slot03, CombatPath::Slot04, CombatPath::unk08, CombatPathingRequest::unk010, BSTSmartPointer::Attach, IMovementParameters::unk0C, TESObjectREFR::unk30, MagicTarget::unk08, ActorState::unk08, ActorRefPtr: GUESS(low)
 // RACE_DATA::accelerate, RACE_DATA::decelerate, RACE_DATA::angleAccelerate: CRASHLOGGER_PDB(59818@2026.10.24)
 // RACE_DATA, TESRace, TESRace::data, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets from the pinned image listing
 // RACE_DATA::unk00, RACE_DATA::unk40, TESRace::unk20, Actor::unkD0, Actor::Function6a65b0, a_parameters: GUESS(low)
@@ -23,18 +23,12 @@
 #include <intrin.h>
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 template <class T>
 class BSTSmartPointer;
 class IMovementParameters;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

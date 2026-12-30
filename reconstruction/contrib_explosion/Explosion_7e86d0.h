@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Explosion, TESObjectREFR, Actor, NiAVObject, AsNode, BSSimpleList, formType, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// Explosion, TESObjectREFR, Actor, NiAVObject, AsNode, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // DamageNodeIndexOf6972a0: GUESS(low); the name of the merged unit skyrim_shared/actors/PlayerCharacter_6972a0.h
 // Explosion::Function7e86d0, DamageNodeData, DamageNodeRecord, DamageNodeRecord::node, DamageNodeRecord::time, records, actor, PushFront, IsEmpty, kNoDamageNode, kDamageContext, Slot01, Slot02, unk*, a_*: GUESS(low)
 // item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,22 +16,8 @@
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/MemoryManager.h"
 #include "../skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "../skyrim_shared/forms/TESForm.h"
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 62
-};
-
-// Partial view of a form.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[5];     // 1B
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -2,8 +2,8 @@
 // Code origin: adapted from the Fallout 4 sibling body named under Adapted bodies in the unit; the array, the handle lookup and the smart pointers come from merged headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESForm::unk08, TESObjectREFR::unk30: GUESS(low)
+// TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR::unk30: GUESS(low)
 // location, GetHeight, GetDistanceSqFromPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ProcessLists, ProcessLists::GetActorsFilter, ActorTargetCheck: EXE_RTTI STANDIN
 // ProcessLists::GetActorsWithinRangeOfPointFilter, IsValid, origin, owner, pastTargets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -21,6 +21,7 @@
 
 #include "../../bscore/OwningArray5b6ed0.h"
 #include "../ai/BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 struct NiPoint3
 {
@@ -29,13 +30,6 @@ struct NiPoint3
     float z;  // 8
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -5,23 +5,15 @@
 // DialoguePackage::IsPackageOwner: SYMBOLS(tesv-2013-map)
 // HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
 // BSPointerHandleSmartPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// Actor, TESForm, ownerHandle, unk00, unk08, unk10, unk18, candidate, owner: GUESS(low)
+// Actor, ownerHandle, unk00, candidate, owner: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm spans 0x20 bytes");
 
 class Actor : public TESForm, public BSHandleRefObject

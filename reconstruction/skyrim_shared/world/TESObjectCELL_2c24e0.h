@@ -6,11 +6,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140400080.cpp:228 resembles operator== (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_8_o2.cpp:1025 resembles UI::GameIsPaused (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESForm, TESFullName, BaseFormComponent, TESObjectREFR, ObjectRefHandle, UI, UI::numPausesGame, UI::GameIsPaused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESFullName, TESObjectREFR, ObjectRefHandle, UI, UI::numPausesGame, UI::GameIsPaused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::loadedData, LOADED_CELL_DATA, LOADED_CELL_DATA::activatingRefs, LOADED_CELL_DATA::unk100: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSSimpleList: from skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSSimpleList.h, labelled there; the lookup's body is compared at 0x17ed00
 // TESObjectREFR::UpdateChildActivates: GUESS(low); the name the merged skyrim_shared/refs/TESObjectREFR_302d50.cpp gives it
-// TESObjectCELL::UpdateActivatingRefs, g_ui219e5c0, ObjectRefHandlePtr, TESForm::unk08, TESObjectCELL::unk30, LOADED_CELL_DATA::unk000, UI::unk000: GUESS(low)
+// TESObjectCELL::UpdateActivatingRefs, g_ui219e5c0, ObjectRefHandlePtr, TESObjectCELL::unk30, LOADED_CELL_DATA::unk000, UI::unk000: GUESS(low)
 // node, previous, reference, data: GUESS(low)
 #pragma once
 
@@ -18,18 +18,8 @@
 #include <cstdint>
 #include "../../bscore/BSSimpleList.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    std::uint8_t unk08[0x18];
-};
 static_assert(0x20 == sizeof(TESForm), "the form base takes 0x20 bytes");
 
 class TESFullName : public BaseFormComponent

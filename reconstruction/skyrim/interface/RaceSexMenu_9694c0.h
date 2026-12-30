@@ -20,6 +20,7 @@
 
 #include "bscore/BSTArray_3c39c0.h"
 #include "skyrim/interface/IMenu_945050.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSHeadPart;
 
@@ -39,14 +40,6 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// A form up to its first component.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESRace :
