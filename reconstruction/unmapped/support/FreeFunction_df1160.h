@@ -25,7 +25,7 @@ struct RefCountCore_df1160 : HeapAllocated_df1160
     RefCountCore_df1160() : refCount(1) {}
     virtual ~RefCountCore_df1160();  // 00
 
-    // volatile: matches non-eliminated refcount initialization in base constructor
+    // volatile: shared atomic reference count updated via interlocked operations across threads
     volatile std::uint32_t refCount;  // 08
     std::uint32_t          unk0C;     // 0C
 };
