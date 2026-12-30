@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling symbol names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling symbol names; the Fallout 4 sibling decompilation for the IsFlagBitSet resemblance; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e58840.cpp:562 resembles IsFlagBitSet (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

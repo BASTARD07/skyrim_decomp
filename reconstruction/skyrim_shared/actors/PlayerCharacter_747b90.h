@@ -1,18 +1,13 @@
 // Source exposure: mixed (community declarations through merged units; CrashLogger PDB names and layouts; the pinned image listing; the Fallout 4 sibling decompilation for the shape of the method only).
-// Code origin: original reconstruction from the pinned image listing; names are labelled below.
+// Code origin: original reconstruction from the pinned image listing; names are labelled below; the Skyrim calls, offsets and helpers come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_o2.cpp:724 (PlayerCharacter::Set3D, CC0-1.0); the null-model cleanup and base-call shape follow it
-// The Skyrim calls, offsets and helpers come from the pinned image listing.
 // Adapted bodies: the branch shape of PlayerCharacter::Set3D, after the sibling source above; the smart-pointer release helpers are the merged units bscore/BSTSmartPointer.h, gamebryo/nimain/NiPointer.h and skyrim_shared/actors/BipedAnim_217d30.h.
 // BipedAnim, BipedAnim::~BipedAnim, BipedAnim::DecRef, BipedAnim::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/actors/BipedAnim_217d30.h
-// BSAudioManager: as the merged unit bsaudio/BSAudioManager_ccbc20.h declares it; GetSingleton: as the merged units bsaudio/BSSoundHandle_cc9610.h name 0xcca610
-// BSAudioManager::RemoveOutputOverride: declared here as a member for the free function at 0xccb690 (bsaudio/BSAudioManager_ccb690.h)
-// ShadowSceneNode::UpdateAlwaysRenderObject: matched unit bsshader/ShadowSceneNode_Tls (0x150e1f0); ShadowSceneNode::RemoveLightAssociations: matched unit bsshader/ShadowSceneNode_150dbf0 (0x150dbf0)
-// PlayerCamera::Function8f8e70: the merged unit skyrim/camera/PlayerCamera_8f8e70 names 0x8f8e70 so; it clears the first-person camera state's camera object
-// Function76f7a0: the merged unit unmapped/support/FreeFunction_76f7a0 (0x76f7a0); it dispatches two default sound objects to two scene objects
-// PlayerCharacter, TESObjectREFR, Actor, largeBiped, firstPerson3D, biped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSAudioManager: as the merged unit bsaudio/BSAudioManager_ccbc20.h declares it; GetSingleton: as the merged units bsaudio/BSSoundHandle_cc9610.h name 0xcca610; BSAudioManager::RemoveOutputOverride: declared here as a member for the free function at 0xccb690 (bsaudio/BSAudioManager_ccb690.h)
+// ShadowSceneNode::UpdateAlwaysRenderObject: matched unit bsshader/ShadowSceneNode_Tls (0x150e1f0); ShadowSceneNode::RemoveLightAssociations: matched unit bsshader/ShadowSceneNode_150dbf0 (0x150dbf0); PlayerCamera::Function8f8e70: the merged unit skyrim/camera/PlayerCamera_8f8e70 names 0x8f8e70 so and clears the first-person camera state's camera object; Function76f7a0: the merged unit unmapped/support/FreeFunction_76f7a0 (0x76f7a0) dispatches two default sound objects to two scene objects
+// PlayerCharacter, TESObjectREFR, Actor, largeBiped, firstPerson3D, biped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; g_shadowSceneNode is data at 0x20d68b0 and g_playerCamera31a5478 is data at 0x31a5478, as the merged units name them
 // Set3D (slot 6C), Get3D1 (slot 6F), Get3D2 (slot 70): CRASHLOGGER_PDB(59818@2026.10.24)
-// g_shadowSceneNode: data at 0x20d68b0, as the merged units name it; g_playerCamera31a5478: data at 0x31a5478, as the merged units name it
 // cachedNodes: GUESS(low); partial name for the pointer array at 0xA30 that the method clears
 // g_firstPersonSkeleton3244aa8: GUESS(low); the node looked up from firstPerson3D at 0x7476ea and 0x74772a
 // a_object, a_queue3DTasks, p3D, kCachedNodeCount: GUESS(low)

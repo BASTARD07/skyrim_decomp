@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; merged units of this project: NiSkinPartition_f085b0.h and BSGeometry_efc980.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; merged units of this project: NiSkinPartition_f085b0.h and BSGeometry_efc980.h; the Fallout 4 sibling decompilation for the ScopedAllocContext resemblance; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ScopedAllocContext and the allocation-context thread-local, from the merged unit gamebryo/nimain/BSGeometry_efc980.h (BSGeometry::OnVisible)
