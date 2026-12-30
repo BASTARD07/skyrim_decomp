@@ -29,7 +29,7 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk8E, Unk90 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, Projectile, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
 // Function2e7310, Function290e50: GUESS(low)

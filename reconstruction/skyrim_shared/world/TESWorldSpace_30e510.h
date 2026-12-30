@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: declarations only; names as labelled below.
 // TESWorldSpace, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, the bases TESFullName and TESModel and the other members are left out
-// TESWorldSpace::GetSkyCell, TESWorldSpace::persistentCell, BSFixedString, NiPoint3, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace::GetSkyCell, TESWorldSpace::persistentCell, BGSLoadGameBuffer, BSFixedString, NiPoint3, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace::AddCell, apCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/world/TESWorldSpace_30ea60.h
 // TESWorldSpace::GetPersistentCell, TESWorldSpace::AddToPersistentCell, TESWorldSpace::AddToSkyCell, TESWorldSpace::Function30e510, unk020, a_position, a_reference: GUESS(low)
 // TESWorldSpace::PARENT_USE_FLAG, PARENT_USE_SKY_CELL: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESWorldSpace_311640.h

@@ -13,7 +13,7 @@
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // extensions, unk559: GUESS(low); after the built-in name whose member changes it
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
-// GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
+// GASObjectInterface::GetScriptObjectType, kMovieClip, a_type, a_string: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"

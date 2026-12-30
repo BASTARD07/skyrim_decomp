@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_4_f4.cpp:592
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_4_f4.cpp:640
-// ActorRefPtr, kNoMarker, user, used, reserved, isReserved, locker, reserver, furniture, keyword: GUESS(low)
+// ActorRefPtr, kNoMarker, user, used, reserved, isReserved, locker, reserver, furniture, keyword, result, index: GUESS(low)
 // The classes come from skyrim_shared/refs/TESObjectREFR_2ff700.h and the headers it includes; labelled there
 #pragma once
 

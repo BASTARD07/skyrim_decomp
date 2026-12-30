@@ -4,7 +4,7 @@
 // GASStringManager, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASStringNode, ReleaseNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // kPageMask, Page, manager, AddRef, Release, ResolveLowercase, GetManager, data, lowercase, refCount, hash, size, GASString: GUESS(low)
-// GetLength, c_str, node, CreateStringNode, CreateConstNode_d09b20, CreateConstString, emptyNode: GUESS(low)
+// GetLength, c_str, node, CreateStringNode, CreateConstNode_d09b20, CreateConstString, emptyNode, a_flags: GUESS(low)
 #pragma once
 
 #include "GString_cff530.h"

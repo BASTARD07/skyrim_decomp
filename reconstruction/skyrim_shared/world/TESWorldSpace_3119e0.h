@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_6_o2_mbstarrayheap.cpp:117 (SetSize, through the merged bscore/BSTArray_3ac6e0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:303 resembles SkyCellIDArray::ConstructDefaultItems (found by the origin check; not opened; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_c_o2.cpp:829 resembles SkyCellIDArray::SetSize (found by the origin check; not opened; CC0-1.0)
-// SkyCellID, world, cellID, SkyCellIDScrapAllocator, SkyCellIDArray, SetSize, ConstructDefaultItems, aiNewSize, auiIndex, auiCount, entries, savedCount, entry, worldID, count, skyCell, item, i, result, a_frontCount, a_shiftCount, a_backCount, a_elementSize: GUESS(low); SetSize and ConstructDefaultItems follow BSTArray in bscore/BSTArray_3ac6e0.h
+// SkyCellID, world, cellID, SkyCellIDScrapAllocator, SkyCellIDArray, SetSize, ConstructDefaultItems, aiNewSize, auiIndex, auiCount, entries, savedCount, entry, worldID, count, skyCell, item, i, result, a_num, a_frontCount, a_shiftCount, a_backCount, a_elementSize: GUESS(low); SetSize and ConstructDefaultItems follow BSTArray in bscore/BSTArray_3ac6e0.h
 // gBGSSaveLoadGame: GUESS(low); the name in the merged quest/BGSStoryTeller_53bcf0.h
 // TESWorldSpace and its member functions come from TESWorldSpace_30e510.h, the other classes from the included headers; labelled there
 #pragma once

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names through bscore/AutoMemContext.h and bscore/MemoryManager.h; run-time type information; names of the 2013 symbol map in included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; Fallout 4 symbol names through bscore/AutoMemContext.h and bscore/MemoryManager.h; run-time type information; the pinned image listing).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenanimationdata.cpp:919
@@ -9,9 +9,7 @@
 // BSFaceGenAnimationData::unk1A0, ::unk218, ::unk21A, ::unk21B, ::unk21C, ::unk21D, ::exprOverride: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk1A0 stands for the members up to 0x218
 // BSFaceGenAnimationData::Function4246c0, BSFaceGenAnimationData::Function4249c0, a_first, a_second, a_values, a_kind, a_number, a_index, a_size: GUESS(low)
 // BSFaceGenAnimationData::kFaceGenMemoryContext, BSFaceGenAnimationData::kExpressionType, BSFaceGenAnimationData::kExpressionCount: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenKeyframeMultipleView_431400.h
-// BSFaceGenKeyframeMultiple::AddTo: SYMBOLS(tesv-2013-map); as in BSFaceGenKeyframeExclusive_430b50.h
-// BSFaceGenKeyframeMultiple::BlendWith: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// a_blend: GUESS(low); the parameter is named afBlend in momusdigital/fnv_decomp@2b07cb3e
+// BSFaceGenKeyframeMultiple::BlendWith, a_blend: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the parameter is named afBlend there
 // BSFaceGenKeyframeMultiple, BSFaceGenKeyframeMultiple::values, BSFaceGenKeyframeMultiple::count, BSFaceGenKeyframeMultiple::isUpdated, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframeMultiple::SetValues, BSFaceGenKeyframeMultiple::GetValue: GUESS(low); SetValues as in that header
 // g_faceGenShared31e1128, g_faceGenLock31e1140, TakeFreeKeyframe, RemoveAt, a_array, keyframe, guard, size: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenAnimationData_423c60.h
@@ -35,7 +33,7 @@ class BSFaceGenKeyframeMultiple : public BSFaceGenKeyframe
 public:
     BSFaceGenKeyframeMultiple(std::uint32_t a_kind, std::uint32_t a_number, const float* a_values);  // callee at 0x431080
     ~BSFaceGenKeyframeMultiple() override;                                                          // 00
-    bool AddTo(KeyframeList& a_list) override;                                                                         // 01
+    void Unk_01() override;                                                                         // 01
     bool BlendWith(BSFaceGenKeyframe* a_first, BSFaceGenKeyframe* a_second, float a_blend) override;  // 02
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04

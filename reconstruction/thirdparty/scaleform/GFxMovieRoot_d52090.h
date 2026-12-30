@@ -7,7 +7,7 @@
 // GFxMovieDef, GetVersion, GetLoadingFrame, GetWidth, GetHeight, GetFrameCount, GetFrameRate, GetFrameRect, GetSWFFlags, GetFileURL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // levels: CRASHLOGGER_PDB(59818@2026.10.24); there a plain pointer and a count, here one array
 // PlaceClipOnLevel, UseMainClip, GetSourceMovie, StoreLevel, Resize, InsertAt, CountedPtr_d52090, LevelEntry_d52090, LevelArray_d52090, MovieListener_d52090, Functiondeba60: GUESS(low); after what the functions do
-// GFxStateBagImpl_d52090::AddRef, nextBag, stateBag, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kHasViewport, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, unk members, Slot01 to Slot5D: GUESS(low)
+// GFxStateBagImpl_d52090::AddRef, nextBag, stateBag, frameTime, listener, level, sprite, object, data, size, capacity, target, index, def, viewport, kHasViewport, kUnkFlag80, kLevelsChanged, a_level, a_sprite, a_index, a_size, a_object, a_source, a_fileURL, get, unk members, Slot01 to Slot5D: GUESS(low)
 // GFxMovieView, GViewport, GRectF, GFxResource, GRefCountNTSImpl: from the included headers, labelled there
 #pragma once
 
