@@ -2,11 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpShape_b36930: EXE_RTTI STANDIN; hkpShape, whose table names the function, with the slots that the shared declaration leaves out
+// hkpShape_b36930: EXE_RTTI STANDIN; hkpShape, whose table names the function, with the slots that the shared declaration leaves out; the generated CrashLogger name list has CastRayBundleImpl of hkMoppBvTreeShapeBase for this address, but the run-time type information puts it in the table of hkpShape itself
 // Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector, CastRayBundle: GUESS(low); as in hkpMoppBvTreeShape_b413f0.h
 // hkpShapeRayBundleCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only declared there, the members are from the listing
 // from, to: CRASHLOGGER_PDB(59818@2026.10.24); it gives these names to the members of hkpShapeRayCastInput
-// filterInfo: CRASHLOGGER_PDB(59818@2026.10.24); it gives this name to a member of hkpShapeRayCastInput
+// filterInfo: GUESS(low); as in hkpMoppBvTreeShape_b413f0.h
 // rayShapeCollectionFilter: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); there a member of hkpShapeRayCastInput
 // g_masks_325b810, a_input, a_output, a_mask, a_body, a_collector: GUESS(low)
 #pragma once
