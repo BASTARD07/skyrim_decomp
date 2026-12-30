@@ -38,7 +38,7 @@
 // Actor::Function6a2460, a_other, a_kind: GUESS(low); declared as skyrim/ai/ActorProcess_6f6560.h declares it; skyrim_shared/actors/Character_6a2460.cpp compares that address as a member of Character
 // RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget, TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00, ExtraDataList::GetPrimitive, ExtraDataList::GetMultibound, Actor::EvaluatePackage, Actor::IsPathing, GetLock, REFR_LOCK, GetExtraDataUnsafe, GetPersistentCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetActorMover, GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged skyrim_shared/refs/TESObjectREFR_22b2c0.h gives the second a form type that its body ignores and that no caller in the merged units passes
-// Modifiers, Modifiers::GetAllZero, Modifiers::values, BSReadWriteLock, BSReadLockGuard: from unmapped/support/Modifiers_6e2a10.h and bscore/BSReadWriteLock.h, labelled there
+// Modifiers, Modifiers::GetAllZero, Modifiers::values, BSReadWriteLock, BSReadLockGuard: from unmapped/support/Modifiers_6e2a10.h and bscore/BSReadWriteLock.h, labelled there; the smart pointers and BSIntrusiveRefCounted: from bscore/BSTSmartPointer_6c5220.h
 // Function2eeba0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers, Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle, a_scale, a_clearOtherActors, a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower, ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40, FindByType, TESObjectREFR::SetScale: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
@@ -72,7 +72,6 @@
 // Actor::GetHandle: GUESS(low); declared only
 // ActorState::SetAttackState, Character::StopAttack6c8830: GUESS(low)
 // ActorState::GetAttackState, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, Actor::DetachArrow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIntrusiveRefCounted, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, BSTSmartPointerGamebryoRefCount: from bscore/BSTSmartPointer_6c5220.h, labelled there
 #pragma once
 
 #include <cmath>
