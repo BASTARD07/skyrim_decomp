@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; names of the Fallout 4 sibling and community names through the included shared headers).
+// Source exposure: mixed (the pinned image listing; names of the Fallout 4 sibling and community, CrashLogger PDB and 2013 linker map names through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x10e2300 bhkThreadMemorySource_10e4100::ReleaseUnusedMemory
 // CI hash: 0x10e2300 ?ReleaseUnusedMemory@bhkThreadMemorySource_10e4100@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: IsFree10e2300 is the free test of CleanEndBlocks in the merged bhkThreadMemorySource_10e4100.cpp (adapted there from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141e20000_3_o2.cpp:988, CC0-1.0).
 #include "bhkThreadMemorySource_10e4100_10e2300.h"
 
 constexpr int            kRowPageBytes = 0x2000;              // what one page of a row holds
@@ -38,7 +38,7 @@ static inline bool IsFree10e2300(const HeapBlock_10e4100& a_block)
     return (a_block.flags >> bhkThreadMemorySource_10e4100::kFreeBit) & 1;
 }
 
-// The page to visit after a_page when a_page is about to leave the ring; none for the last page. The head that ends the walk
+// The page to visit after a_page when a_page is about to leave the ring; none when it is the only page. The head that ends the walk
 // steps back when it is the page that leaves.
 static inline BlockPage_10e3910* NextPage10e2300(BlockPage_10e3910* a_page, BlockPage_10e3910*& a_head)
 {
@@ -53,7 +53,7 @@ static inline BlockPage_10e3910* NextPage10e2300(BlockPage_10e3910* a_page, Bloc
     return next;
 }
 
-// Releases the row pages that have no item in use, joins the free blocks of the heap and gives back its free end.
+// Releases row pages that have no block in use, joins the free blocks of the heap and gives back its free end.
 void bhkThreadMemorySource_10e4100::ReleaseUnusedMemory()
 {
     BSAutoLock<BSCriticalSection> guard(lock);
@@ -61,6 +61,7 @@ void bhkThreadMemorySource_10e4100::ReleaseUnusedMemory()
     for (Row_10e3910* row = rows; count--; ++row) {
         BlockPage_10e3910* head = row->m_head;
         if (head) {
+            // BUG: when the first page leaves, the last page becomes the head, and the walk ends there without looking at it.
             BlockPage_10e3910* page = head;
             do {
                 if (page->m_numFreeBlocks == page->m_numBlocks) {
