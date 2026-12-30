@@ -6,7 +6,8 @@
 // InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject, ExtraDataList, BSSimpleList, BSSimpleList::item, BSSimpleList::next, MemoryManager, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::SetWorn, ExtraDataList::SetWorn, ExtraDataList::IsWorn, ExtraDataList::~ExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::ExtraDataList, BaseExtraList: EXE_RTTI; as in the merged unit skyrim_shared/extradata/ExtraDataList_157420
-// BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSExtraData, ExtraDataList::_extraData, ExtraDataList::_lock, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); member names as in that merged unit
+// BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSExtraData, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); member names as in that merged unit
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // g_memoryManager369a810, g_heapGuard369ac98, InitMemoryManager, AllocateFromHeap, BSSimpleList::PushFront, BSSimpleList::Remove, InventoryEntryData::HasWornList, InventoryEntryData::unk14: GUESS(low)
 // worn, leftHand, deleteList, eitherHand, bytes, value, second, prev, cursor, rest, link, extra: GUESS(low)
 // Adapted bodies: none
@@ -14,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the heap object used for lists and extra data lists, with its once-init guard
 class MemoryManager
@@ -50,18 +52,6 @@ public:
     BSExtraData* data;
     // 10
     PresenceBitfield* presence;
-};
-
-// The reader-writer lock that guards an extra data list.
-class BSReadWriteLock
-{
-public:
-    // 0
-    // volatile: declared so by the community declaration and the merged ExtraDataList_157420.h; no code here reads it
-    volatile std::uint32_t _writerThread;
-    // 4
-    // volatile: declared so by the community declaration and the merged ExtraDataList_157420.h; no code here reads it
-    volatile std::uint32_t _lock;
 };
 
 class ExtraDataList

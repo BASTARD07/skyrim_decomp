@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTScatterTable::iterator (its start at the first used entry, FirstUsedEntry and operator++) and BSTScatterTable::end, from the merged skyrim_shared/pathfinding/NavMeshInfoMap_4c4ff0.h, which adapted them from momusdigital/f4_decomp@ac7151ed (CC0-1.0); BSTScatterTable::do_find, from the lookup of the merged skyrim_shared/pathfinding/NavMeshInfoMap_4c6c30.cpp
 // Adapted bodies: has_value, get_entries, get_entry, get_entry_for, hash_function, key_eq, iterable, begin and the comparison of iterators divide the work as in CommonLibSSE-NG@b93280e include/RE/B/BSTHashMap.h (MIT); BSTSmartPointer::get and operator->, from the merged skyrim_shared/pathfinding/NavMeshInfoMap_4c5700.h, after include/RE/B/BSTSmartPointer.h of the same revision (MIT)
-// Adapted bodies: BSReadLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// Adapted bodies: BSReadLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); BSReadLockGuard is in the included bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140740000_e_f4.cpp:360 (BSTScatterTable::end and iterator::iterator, through NavMeshInfoMap_4c4ff0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_f_f5_mnipoint3ops-nipoint3.cpp:230 (iterator::operator++, through NavMeshInfoMap_4c4ff0.h)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_e_f4.cpp:500 resembles BSReadLockGuard::~BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0); BSReadLockGuard is in the included bscore/BSReadWriteLock.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_e_f4.cpp:500 resembles BSReadLockGuard::~BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0); BSReadLockGuard is in the included bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bdbe40.cpp:290 resembles BSTSmartPointer::operator-> (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_3_o2.cpp:121 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141da0000_e_f5_mnipoint3copy-nipoint3ops-nipoint4.cpp:542 resembles iterator::operator== (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -16,25 +16,26 @@
 // NavMeshInfoMap, BSNavmeshInfoMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged NavMeshInfoMap_4c4ff0.h, which lacks GetInteriorCellInfos
 // BSNavmeshInfoMap::IVisitor, GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, SetAltered, a_set, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PrecomputedNavmeshInfoPathMap, BSPrecomputedNavmeshInfoPathMap, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, BSTSingletonExplicit: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadWriteLock, LockForRead, UnlockForRead, _writerThread, _lock, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSReadWriteLock.h
-// _lockObject: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSTScatterTable, _capacity, _free, _good, _sentinel, _allocator, _entries, entry_type, entry_type::next, entry_type::value, iterator, _first, _last, begin, end, has_value, get_entries, get_entry, get_entry_for, do_find, hash_function, key_eq, iterable, a_key, a_value, a_lhs, a_rhs, a_first, a_last: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTableHeapAllocator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAt, FirstUsedEntry, a_from, a_to, a_hash, found, last, key, Key, T, a_table, NavmeshInfoArray, unk00, unk08: GUESS(low); FirstUsedEntry as in bscore/BSTScatterTable436e90.h
 // BSTSmartPointer, _ptr, get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSNavmeshInfo, navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); pathingCell is a counted pointer to a BSPathingCell there
 // BSNavmesh, BSCompressedNavmeshBounds, BSPathingDoor: CRASHLOGGER_PDB(59818@2026.10.24); declared only
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // PathingCell, BSPathingCell: STANDIN EXE_RTTI
 // PathingCell::GetWorldSpace, PathingCell::GetCell, worldSpaceID, cellID: CRASHLOGGER_PDB(59818@2026.10.24)
 // CRC32Calculator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bscore/BSTScatterTable.h
 // CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_crc, a_data, crc: GUESS(low)
-// TESWorldSpace, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their form header
+// TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only their form header
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/world/TESWorldSpace_30e510.h
 // GetInteriorCellInfos, a_cell: GUESS(low); as in the merged NavMeshInfoMap_4c6c30.h, where the result has another type
 // GetAdjacentMeshID, a_index, kWorldSpaceKeyShift, kWorldSpaceKeyMask, unk43: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, TESForm: declared in the included headers and labelled there
-// a_lock, entry, hash, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// entry, hash, unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingCell::refCount: GUESS(low)
 #pragma once
 
@@ -43,59 +44,21 @@
 
 #include "bscore/BSTArray_ce0a20.h"
 #include "skyrim_shared/forms/TESForm_1e6930.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../world/TESWorldSpace_30e510.h"
 
 class BSNavmesh;
 class BSPathingDoor;
 struct BSCompressedNavmeshBounds;
 
-// A lock for many readers or one writer.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();    // callee at 0xce3250
-    void UnlockForRead();  // callee at 0xce3510
-
-private:
-    std::uint32_t _writerThread;  // 00
-    // volatile: the lock word that several threads change with interlocked operations
-    volatile std::uint32_t _lock;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
-
-// Holds the read side of a lock for the length of a scope.
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : _lockObject(&a_lock) { _lockObject->LockForRead(); }
-    // Gives the lock back.
-    ~BSReadLockGuard()
-    {
-        if (_lockObject) {
-            _lockObject->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* _lockObject;  // 00
-};
 
 // The checksum that the engine's hash tables use.
 class CRC32Calculator
 {
 public:
     static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// A world space. Only its form header is declared.
-class TESWorldSpace : public TESForm
-{
 };
 
 // A cell. Only its form header is declared.

@@ -8,7 +8,8 @@
 // BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor::MoveToHigh: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of the classes with these names
+// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of the classes with these names
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // TESNPC, TESActorBaseData, TESObjectCELL, TESPackage, ActorPackage, AIProcess, ProcessLists, ExtraDataList, InventoryChanges, NiAVObject, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // MovementControllerNPC, bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESForm::AddChange, TESObjectREFR::MoveHavok, TESObjectREFR::IsDead, TESObjectREFR::Get3D, Actor::DrawWeaponMagicHands, Actor::DetachCharController, Actor::UpdateAlpha, Actor::IsInCombat, Actor::InitValues, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, AIProcess::GetRunningPackage, bhkCharacterController::GetCollisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,6 +31,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSpinLockGuard_54a2a0.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 class Actor;
 class TESObjectREFR;
@@ -380,14 +382,6 @@ class AnimationSink
 {
 public:
     virtual ~AnimationSink();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-
-    bool HasAnimationGraphManager() const;  // callee at 0x552eb0
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public AnimationSink, public IAnimationGraphManagerHolder
