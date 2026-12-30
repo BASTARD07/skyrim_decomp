@@ -10,6 +10,9 @@
 // hkbEventQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
+// setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacterSetup, hkaAnimationBinding: EXE_RTTI
+// unk58, unk40: GUESS(low)
 // g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, a_flag: GUESS(low)
 #pragma once
 
@@ -22,6 +25,8 @@
 #include "bshavok/hkReferencedObject_af3a50.h"
 #include "unmapped/support/hkbWorld_ad98a0.h"
 
+class hkaAnimationBinding;
+class hkbCharacterSetup;
 class hkbEventQueue;
 class hkbContext;
 class hkbClipGenerator;
@@ -43,8 +48,10 @@ extern NodeListener325bb90* g_nodeListener325bb90;  // external: 0x325bb90
 class hkbCharacter
 {
 public:
-    std::uint8_t   unk00[0x80];  // 00
-    hkbEventQueue* eventQueue;   // 80
+    std::uint8_t       unk00[0x50];  // 00
+    hkbCharacterSetup* setup;        // 50
+    std::uint8_t       unk58[0x28];  // 58
+    hkbEventQueue*     eventQueue;   // 80
 };
 
 class hkbContext
@@ -60,8 +67,10 @@ struct AnimationControl
 {
     std::uint8_t unk00[0x10];    // 00
     float        localTime;      // 10
-    std::uint8_t unk14[0x48];    // 14
-    float        playbackSpeed;  // 5C
+    std::uint8_t         unk14[0x24];    // 14
+    hkaAnimationBinding* binding;        // 38
+    std::uint8_t         unk40[0x1C];    // 40
+    float                playbackSpeed;  // 5C
 };
 static_assert(offsetof(AnimationControl, playbackSpeed) == 0x5C, "AnimationControl::playbackSpeed offset");
 

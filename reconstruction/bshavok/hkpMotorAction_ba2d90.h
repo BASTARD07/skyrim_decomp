@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers; FNV and Fallout 3 sibling locations reported by the origin check, not opened; the name and signature of one function in a file of the FNV sibling that is tagged as named from original Havok source, seen in a search and not used).
+// While drafting, a search for the function's name showed its declaration and source tag in the FNV sibling's motor action file, which is marked as SDK text; no body was read and nothing was taken from it.
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpMotorAction, hkpRigidBody, hkpMotion: EXE_RTTI STANDIN; declared here because the merged views have no motion with the calls made here
