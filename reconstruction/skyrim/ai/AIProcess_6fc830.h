@@ -10,6 +10,11 @@
 // ActorPackage, ObjectRefHandle, SIT_SLEEP_STATE, kNormal, DialogueItem, MuzzleFlash, DetectionEvent, bhkCharacterController, pitchAngle, rollAngle, BGSLoadFormBuffer, BGSLoadFormData, oldChangeFlags, BGSLoadFormData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // timeStamp, ClearMuzzleFlashes, Setting::GetFloat, Setting::name, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AITimeStamp: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// ObjectstoAcquire, objectsToAcquire, genericLocations, equippedForms, EquippedObject, object, slot, BGSEquipSlot: as in ActorProcess_6ea1f0.h and ActorProcess_3ac6e0.h of this folder, labelled there
+// ReferenceList6f00a0, ObjectQueue6f00a0, after: GUESS(low) STANDIN
+// ActorPackage::Clear, Function71a600, a_middleHigh, a_delete, a_data, item, next: GUESS(low)
+// unk05C, unk080, unk09C, unk0B8, unk0F0, unk0F8: GUESS(low)
+// BSTObjectArena, BSTObjectArenaHeapAlloc, Pointer20c650: from bscore/PointerQueue21e5e0.h and its included header, labelled there
 // DetectionEvent::actionValue, DetectionEvent::location, DetectionEvent::ref, packageLock, package, ActorPackage::data, target, currentProcedureIndex, packageStartTime, modifiedPackageFlag, modifiedInterruptFlag, actorPackageFlags, preferredSpeed, responses, currentResponse, info, topic, quest, speaker, extraData, muzzleFlashDuration, projectile3D, projectileNode, attachedLight, baseProjectile, weaponSource, shooterHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AITimeStamp::AITimeStamp, ObjectRefHandle::reset, KnowledgeEntry::first, KnowledgeEntry::second: GUESS(low); the entry is a BSTTuple in the community header, with these two member names
 // ActiveEffect, Actor, ActorPackageData, BGSProjectile, BSFaceGenNiNode, Crime, DialogueResponse, ExtraSayToTopicInfo, InventoryEntryData, MagicItem, NiAVObject, NiPointLight, TESForm, TESIdleForm, TESObjectREFR, TESObjectWEAP, TESPackage, TESQuest, TESTopic, TESTopicInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
@@ -53,6 +58,7 @@
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSTArray.h"
 #include "bscore/BSTSmartPointer.h"
+#include "bscore/PointerQueue21e5e0.h"
 #include "gamebryo/nimain/NiPointer.h"
 #include "skyrim_shared/pathfinding/BSPathingNode.h"
 #include "unmapped/support/CachedValues_738870.h"
@@ -76,10 +82,12 @@ class TESForm;
 class TESIdleForm;
 class TESObjectREFR;
 class TESObjectWEAP;
+class BGSEquipSlot;
 class TESPackage;
 class TESQuest;
 class TESTopic;
 class TESTopicInfo;
+struct ObjectstoAcquire;
 
 // The memory contexts that the data of the three process levels is charged to.
 constexpr std::uint32_t kLowProcessContext = 0x72;
@@ -166,6 +174,8 @@ void Function5bc790(BGSLoadFormBuffer* a_buffer, BSSimpleList<ActiveEffect*>* a_
 class ActorPackage
 {
 public:
+    ~ActorPackage();                                   // callee at 0x6e01d0
+    void Clear();                                      // callee at 0x6e0300
     void Function6e0da0(BGSLoadFormBuffer* a_buffer);  // callee at 0x6e0da0
 
     mutable BSSpinLock packageLock;            // 00
@@ -316,6 +326,8 @@ static_assert(offsetof(bhkCharacterController, pitchAngle) == 0x24C, "bhkCharact
 // What the process keeps for actors that are at least near the player.
 struct MiddleHighProcessData
 {
+    ~MiddleHighProcessData();  // callee at 0x733340
+
     void Function733e40();  // callee at 0x733e40; guess: lets go of the limbs that wait to be hidden
     void Function733f00();  // callee at 0x733f00; guess: drops the perk data
 
@@ -412,6 +424,8 @@ static_assert(sizeof(MiddleHighProcessData) == 0x338, "MiddleHighProcessData siz
 // What the process keeps for actors that are close to the player.
 struct HighProcessData
 {
+    ~HighProcessData();  // callee at 0x71c490
+
     static constexpr std::uint32_t kHeadTrackTypes = 6;
 
     // Forgets who raised the actor from the dead and with which spell.
@@ -563,10 +577,42 @@ struct MiddleLowProcessData
     std::int32_t hourPackageEvaluated;  // 00
 };
 
+
+// One equipped form and the slot it is in.
+struct EquippedObject
+{
+    TESForm*      object;  // 00
+    BGSEquipSlot* slot;    // 08
+};
+static_assert(sizeof(EquippedObject) == 0x10, "EquippedObject size");
+
+// The references of the actor's surroundings: a list whose nodes are the shared BSSimpleList. The shared destructor cannot
+// stand for the list itself, because this one is written out in the destructor of the process while that of a node is called.
+struct ReferenceList6f00a0
+{
+    ~ReferenceList6f00a0();
+
+    // Drops every node after the first and empties the first item. As in the shared list, the callback, when given, takes the node over.
+    void RemoveAll(void (*a_delete)(BSSimpleList<TESObjectREFR*>*, void*) = nullptr, void* a_data = nullptr);
+
+    TESObjectREFR*                item;  // 00
+    BSSimpleList<TESObjectREFR*>* next;  // 08
+};
+static_assert(sizeof(ReferenceList6f00a0) == 0x10, "ReferenceList6f00a0 size");
+
+// A queue of counted objects that is emptied when it goes.
+struct ObjectQueue6f00a0 : BSTObjectArena<Pointer20c650, BSTObjectArenaHeapAlloc, 16>
+{
+    ~ObjectQueue6f00a0() { Clear(true); }
+};
+static_assert(sizeof(ObjectQueue6f00a0) == 0x38, "ObjectQueue6f00a0 size");
+
 // Runs what an actor does. How much of its data exists depends on how near the player is.
 class AIProcess
 {
 public:
+    ~AIProcess();  // compared: 0x6f00a0
+
     // Puts everything back to how it is before a saved game is read. Works through the levels from the one every process has
     // to the one of actors close to the player, as far as they exist.
     void Revert(BGSLoadFormBuffer* a_buffer);
@@ -599,6 +645,7 @@ public:
     void Function720cd0(TESForm* a_item);                                           // callee at 0x720cd0; guess: the item for the voice
 
     void Function6eb430();                // callee at 0x6eb430
+    void Function71a600(MiddleHighProcessData* a_middleHigh);  // callee at 0x71a600
     void Function6f4b40();                // callee at 0x6f4b40; guess: empties the queue of greetings
     void Function71a3b0();                // callee at 0x71a3b0; guess: drops the objects to acquire
     void Function7211e0();                // callee at 0x7211e0; guess: cancels the items to equip
@@ -615,12 +662,19 @@ public:
     std::uint32_t          unk04C;                    // 04C
     CachedValues*          cachedValues;              // 050
     std::int32_t           numberItemsActivate;       // 058
-    std::uint8_t           unk05C[0x88 - 0x5C];       // 05C
+    std::uint32_t          unk05C;                    // 05C
+    BSSimpleList<ObjectstoAcquire*> objectsToAcquire;  // 060
+    ReferenceList6f00a0    genericLocations;          // 070
+    std::uint64_t          unk080;                    // 080
     void*                  savedAcquireObject;        // 088
     float                  essentialDownTimer;        // 090
     float                  deathTime;                 // 094
     float                  trackedDamage;             // 098
-    std::uint8_t           unk09C[0x100 - 0x9C];      // 09C
+    std::uint32_t          unk09C;                    // 09C
+    BSTArray<EquippedObject> equippedForms;           // 0A0
+    ObjectQueue6f00a0      unk0B8;                    // 0B8
+    std::uint64_t          unk0F0;                    // 0F0
+    std::uint64_t          unk0F8;                    // 0F8
     void*                  unk100;                    // 100
     std::uint32_t          unk108;                    // 108
     std::uint32_t          unk10C;                    // 10C

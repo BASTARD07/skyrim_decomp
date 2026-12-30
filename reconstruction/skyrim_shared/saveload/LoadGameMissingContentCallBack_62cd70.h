@@ -129,7 +129,12 @@ public:
         }
     }
 
-    std::uint64_t                             unk070[81];     // 070
+    std::uint64_t                             unk070[72];     // 070
+    bool                                      unk2B0;         // 2B0
+    std::uint8_t                              unk2B1[15];     // 2B1
+    BSTArray<BSFixedString>                   unk2C0;         // 2C0
+    std::uint8_t                              unk2D8[24];     // 2D8
+    bool                                      unk2F0;         // 2F0
     Thread                                    thread;         // 2F8
     BSTMessageQueue<BSTSmartPointer<Request>> unk370;         // 3B8; the name keeps the offset that CommonLibSSE-NG writes beside it
 };

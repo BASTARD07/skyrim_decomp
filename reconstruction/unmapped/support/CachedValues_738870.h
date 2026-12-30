@@ -36,6 +36,8 @@ static_assert(offsetof(CachedValueArray, size) == 0x10, "CachedValueArray::size 
 class CachedValues
 {
 public:
+    ~CachedValues();  // callee at 0x738750
+
     void Revert();  // compared: 0x738870
 
     float cachedRadius;                   // 00
