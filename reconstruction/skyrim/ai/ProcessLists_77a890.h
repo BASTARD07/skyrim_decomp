@@ -5,7 +5,8 @@
 // ProcessLists, allProcesses: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the four lists are declared
 // PROCESS_TYPE: CRASHLOGGER_PDB(59818@2026.10.24); from the generated header
 // ActorHandle: STANDIN GUESS(low); as the merged units name the handles
-// AddReference, native, a_actor, a_level, unk000: GUESS(low); the name the merged skyrim_shared/actors/Actor_6959f0.h gives the function
+// AddReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/Actor_6959f0.h, whose declaration names the function
+// native, a_actor, a_level, unk000: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_3aa130.h, labelled there
 #pragma once
 
