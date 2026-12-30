@@ -8,43 +8,8 @@
 // Adapted bodies: CleanEnd follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "AbstractHeap_cecf20.h"
 
-// Drops the free blocks at the end of the heap and returns whole unused pages when the heap allows it.
 void AbstractHeap::CleanEnd()
 {
-    char* end = pMemHeap + iMemAllocated;
-    HeapBlock* block = pBlockTail;
-    HeapBlock* first = pBlockHead;
-    while (block)
-    {
-        if (!block->IsFree() || block->GetEnd() != end)
-        {
-            break;
-        }
-        RemoveBlockFromFreeList(block);
-        end -= block->GetSpace();
-        --iNumBlocks;
-        if (first == block)
-        {
-            block = nullptr;
-            pBlockHead = nullptr;
-            break;
-        }
-        block = block->pPrev;
-    }
-    pBlockTail = block;
-    iMemAllocated = end - pMemHeap;
-
-    if (iPageSize)
-    {
-        // The heap never shrinks below the size it started with.
-        std::uint64_t excess = iCurrentSize - iMemAllocated;
-        if (iCurrentSize - excess < iInitialSize)
-        {
-            excess = iCurrentSize - iInitialSize;
-        }
-        if (excess >= iPageSize && bAllowDecommits)
-        {
-            iCurrentSize -= CleanExtraPages(pMemHeap, iCurrentSize, excess);
-        }
-    }
+    RemoveFreeEnd();
+    ReturnUnusedPages();
 }
