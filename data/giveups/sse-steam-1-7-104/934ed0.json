@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterators of the merged array, loops and helpers"
+      ],
+      "still_differs": "the target stores the flag before it loads the argument",
+      "suspected_cause": "the callback body",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

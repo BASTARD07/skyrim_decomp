@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a1b1644707c237d447d59334a1016f2e0ff3b1aa80a33e1c682aac9b17a0f47.json",
+  "versions": [
+    {
+      "sha256": "9a1b1644707c237d447d59334a1016f2e0ff3b1aa80a33e1c682aac9b17a0f47",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?QueueTextureSet@BGSTextureSet@@QEBAXIPEAVQueuedFile@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_tls_0x5d4@@3IA",
+        "??_7?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB@@@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0QueuedHandles@BSTextureDB@@QEAA@IPEAVQueuedFile@@@Z",
+        "?AddRequest@QueuedHandles@BSTextureDB@@QEAAXAEBUID@BSResource@@_N1I1@Z",
+        "?BeginProcessing@QueuedFile@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB@@@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?SetTextureName@BGSTextureSet@@QEAAXHPEBD@Z",
+        "??4BSFixedString@@QEAAAEAV0@PEBD@Z"
+      ]
+    }
+  ]
+}

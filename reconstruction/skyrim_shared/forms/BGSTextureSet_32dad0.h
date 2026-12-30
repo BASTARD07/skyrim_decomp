@@ -10,6 +10,7 @@
 // QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the callee at 0xfd6850, which queues one texture by its ID
 // g_tls_0x5d4: GUESS(low); as in the merged bssystem/QueuedAnimationObject_194a20.h
 // a_id, a_arg2, a_environment, a_level, a_arg5: GUESS(low)
+// BGSTextureSet::SetTextureName, AssignTextureName, a_slot, a_texture, a_textureName, kTexturePathContext, setContext, textureContext: GUESS(low)
 // BSTextureDB::DBTraits: EXE_RTTI; only its name is used
 // the constructor of BSTextureDB::QueuedHandles has the CrashLogger name of BGSQueuedGrassModelHandles; the run-time type information has BSTextureDB::QueuedHandles
 // BSFixedString, BSQueuedResourceCollection, NiObject, QueuedFile, TESBoundObject, TESTexture: from the included headers, labelled there
@@ -63,6 +64,7 @@ public:
 class BGSTextureSet : public TESBoundObject, public BSTextureSet
 {
 public:
+    void SetTextureName(std::int32_t a_slot, const char* a_textureName);
     void QueueTextureSet(std::uint32_t aePriority, QueuedFile* apParent, bool abNoSpecular) const;  // compared: 0x32dad0
 
     TESTexture     textures[kUsedTotal];        // 40
