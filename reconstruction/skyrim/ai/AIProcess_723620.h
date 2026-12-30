@@ -6,10 +6,11 @@
 // AIProcess::KnockParalyze: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::KnockParalyze: SYMBOLS(tesv-2013-map)
 // ActorState1, sitSleepState, knockState, actorState1, UpdateRigidConstraints, GetCollisionFilterInfo, GetbhkWorld, Get3D2: CRASHLOGGER_PDB(59818@2026.10.24)
+// FilterInfo690be0, FilterInfo690be0::value: GUESS(low); as the matched 0x690be0 unit declares the result
 // IAnimationGraphManagerHolder::Function6b7e60, Function734b90, Function6b8190, Function6b7d50, Actor::Function7360d0, GraphStrings1544f0, GraphStrings1544f0::Get, variable590: GUESS(low)
 // WorldArgs6b7e60, world, flag, IsFlagBitSet, kNoSitSleep, kSitSleep4, kNoKnock, kKnock6, kKnock3, kParalyzeBit, kChangeFlag4, kLayer20: GUESS(low)
 // text, victim, flags, bit, changeFlags, enable, arg2, arg3, layer, group, filterInfo, first, second, third, name, value, gap00, gap08, gap38, gap40, gap68, gapC0, gapCC, gap000: GUESS(low)
-// Differs: GUESS(low); inline helper comparing a masked field value against a constant
+// Differs: GUESS(low); inline helper comparing two values by their signed difference
 #pragma once
 
 #include <cstdint>
@@ -109,12 +110,20 @@ public:
     std::uint8_t gap68[0x58];
 };
 
+// The collision filter word as the matched 0x690be0 unit returns it.
+struct FilterInfo690be0
+{
+    std::uint32_t value;  // 00
+
+    explicit FilterInfo690be0(std::uint32_t v) : value(v) {}
+};
+
 class Actor : public TESObjectREFR
 {
 public:
     void StopInteractingQuick(bool quick);
     void InterruptCast(bool restoreMagicka) const;
-    std::uint32_t& GetCollisionFilterInfo(std::uint32_t& filterInfo);
+    FilterInfo690be0 GetCollisionFilterInfo();
     void Function7360d0();
 
     // 0xC0: the actor state base, its flag words follow its table pointer

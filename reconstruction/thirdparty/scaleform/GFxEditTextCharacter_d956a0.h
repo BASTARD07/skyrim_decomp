@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxEditTextCharacter, GFxASCharacter, GFxMovieRoot, GetMovieRoot, Invoke, parent, GFxEventId: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GFxEditTextCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxASCharacter, GFxMovieRoot, Invoke: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// GFxEventId, GetMovieRoot, parent: GUESS(low)
 // CallValue, Pointd956a0, TextFormat, StyledText, DocView, ScriptPart, FollowLink and all other members, constants and parameters: GUESS(low)
 #pragma once
 

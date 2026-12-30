@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; community declarations; the merged unit skyrim_shared/facegen/BSFaceGenAnimationData_423ae0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenKeyframeMultiple, NiExtraData, BSFaceGenAnimationData: EXE_RTTI
@@ -24,6 +24,8 @@ static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20, "BSFaceGenKeyframeMulti
 class Object228
 {
 public:
+    // noexcept: the destructor still owns its members at this call, the target's exception data has a later
+    // entry that requires this call not to throw, and the callee only updates a reference count and calls the wait import, with no unwind state.
     void Function246fe0() noexcept;  // callee at 0x246fe0
 
     std::uint8_t unk08[0x10];  // 08

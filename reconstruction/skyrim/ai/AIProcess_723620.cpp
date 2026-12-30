@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "AIProcess_723620.h"
 
-// Compares two masked field values by their signed difference.
+// Compares two values by their signed difference.
 inline bool Differs(std::uint32_t a, std::uint32_t b)
 {
     return static_cast<std::int32_t>(a) - static_cast<std::int32_t>(b) != 0;
@@ -40,8 +40,7 @@ void AIProcess::KnockParalyze(Actor* victim)
     victim->Function6b7e60(args);
     victim->Get3D2()->UpdateRigidConstraints(false, true, true);
     victim->actorState1.knockState = kKnock3;
-    std::uint32_t filterInfo;
-    const std::uint32_t group = victim->GetCollisionFilterInfo(filterInfo) >> 16;
+    const std::uint32_t group = victim->GetCollisionFilterInfo().value >> 16;
     victim->Get3D2()->SetCollisionLayerAndGroup(kLayer20, group);
     const bool first = false;
     victim->Function734b90(first);

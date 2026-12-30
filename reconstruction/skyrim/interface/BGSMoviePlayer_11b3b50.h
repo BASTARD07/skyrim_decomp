@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB layout).
 // Code origin: original reconstruction from the pinned image listing; the player and movie layout follow BGSMoviePlayer_11b3cd0.h, MoviePlayer_11b3e80.h and BinkPlayback_11b1be0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSMoviePlayer, VideoPlayer, PlayVideo: GUESS(low); the body is the CrashLogger PDB name BGSMoviePlayer::sub_1410A2C40 at this address
+// BGSMoviePlayer: CRASHLOGGER_PDB(59818@2026.10.24); the body is BGSMoviePlayer::sub_1410A2C40 at this address
+// VideoPlayer, PlayVideo: GUESS(low)
 // Movie, Movie::Initialize, BGSMoviePlayer::Function11b3e80: CRASHLOGGER_PDB(59818@2026.10.24)
 // BinkPlayback, BinkPlayback::Play, BINK, BinkPause: from BinkPlayback_11b1be0.h and MoviePlayer_11b3e80.h
 // a_name, a_flagA to a_flagH, result: GUESS(low); the parameter positions match the PlayVideo callers in GameFunctions_35e390 and FreeFunction_a252e0

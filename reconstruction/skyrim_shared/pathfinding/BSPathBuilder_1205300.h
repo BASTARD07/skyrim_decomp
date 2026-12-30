@@ -9,6 +9,7 @@
 // BSPathingCell::pathingCell, BSPathingLocation::pathingCell, BSVirtualPathingNode::actionAtNode, nodes, unk00, unk0C, unk2C, a_maxSteps, a_first, a_last: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, BSTSmallArray, GetData, capacity, size: from bscore/BSTSmartPointer_194880.h and bscore/BSTSmallArray_19aa30.h, labelled there
 // BSPathBuilder, request08, path10: from unmapped/support/BSPathBuilder_12054a0.h, labelled there
+// VirtualPath, VirtualPath::GetNode, GetVirtualPath: GUESS(low); the path-detail prefix viewed as a virtual-node array
 #pragma once
 
 #include <cstddef>
@@ -93,5 +94,6 @@ public:
     bool FindLoadedVirtualNodeRange(std::uint32_t a_maxSteps, std::int32_t* a_first, std::int32_t* a_last);  // compared: 0x1205300
 
 private:
+    // The path detail data begins with the virtual-node array; this builder reads that prefix.
     VirtualPath* GetVirtualPath() { return reinterpret_cast<VirtualPath*>(path10); }
 };

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFaceGenKeyframe, BSFaceGenKeyframeMultiple, BSFaceGenKeyframeMultiple::~BSFaceGenKeyframeMultiple, type, values, count, isUpdated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
+// timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFaceGenKeyframeMultiple::SetCount, a_count, a_initToZero: GUESS(low); the method follows the class method at 0x4320b0 in the pinned image listing, which this unit does not compare
 // g_memoryManager369a810, g_memoryManagerState369ac98, EnsurePoolReadycde810, FreeToPoolcde6a0, AllocateFromPoolcde250, ReleaseBlockToPool, bytes, i: GUESS(low) STANDIN; the allocator names follow BSFaceGenBaseMorphExtraData_438ea0.h and BSFaceGenKeyframeMultiple_431310.h
 // Adapted bodies: none
@@ -21,6 +21,7 @@ void FreeToPoolcde6a0(void* a_pool, void* a_block, bool a_aligned);
 void* AllocateFromPoolcde250(void* a_pool, std::size_t a_size, std::uint32_t a_alignment, bool a_alignmentRequired);
 
 // Returns a block to the face generation pool, setting the pool up on first use.
+// noexcept: the target's exception data has a terminate state covering this call
 inline void ReleaseBlockToPool(void* a_block) noexcept
 {
     if (g_memoryManagerState369ac98 != 2) {
@@ -35,8 +36,7 @@ public:
     virtual ~BSFaceGenKeyframe() {}  // 00; defined inline so the derived destructor inlines the base part
 
     std::uint32_t type;   // 08
-    // volatile: the timer is read afresh for the zero comparison rather than folded into it.
-    volatile float timer;  // 0C
+    float timer;          // 0C
 };
 
 class BSFaceGenKeyframeMultiple : public BSFaceGenKeyframe
@@ -56,7 +56,7 @@ public:
             if (a_count != 0) {
                 const std::size_t bytes = static_cast<std::size_t>(a_count) * sizeof(float);
                 values = static_cast<float*>(AllocateFromPoolcde250(&g_memoryManager369a810, bytes, 0, false));
-                if (values != nullptr && count != 0) {
+                if (values != nullptr) {
                     if (a_initToZero) {
                         for (std::uint32_t i = 0; i < count; ++i) {
                             values[i] = 0.0f;
@@ -79,7 +79,8 @@ public:
                 }
             }
         }
-        isUpdated = (timer == 0.0f) && a_initToZero;
+        const float currentTimer = timer;
+        isUpdated = (currentTimer == 0.0f) && a_initToZero;
     }
 
     float*        values;     // 10

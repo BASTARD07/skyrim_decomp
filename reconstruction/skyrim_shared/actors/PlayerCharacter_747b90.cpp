@@ -4,7 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x747b90 PlayerCharacter::Set3D
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_o2.cpp:724 (PlayerCharacter::Set3D: the cleanup branch and base-call shape were adapted; the Skyrim calls and helpers come from the pinned image listing; CC0-1.0)
-// pIdentity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: the branch shape of PlayerCharacter::Set3D, after the sibling source above. The header includes the merged smart-pointer and BipedAnim helpers.
 #include "PlayerCharacter_747b90.h"
 
