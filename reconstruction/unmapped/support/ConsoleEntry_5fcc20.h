@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Function_10d6a0: declared and labelled in the included header
-// ConsoleEntry_5fcc20, Text_5fcc20, id, name, unk18, value, unk30, handler, next, length: GUESS(low); the search at 0x5fd110 walks a list of these entries
+// ConsoleEntry_5fcc20, Text_5fcc20, id, name, unk18, unk1C, value, unk30, handler, next, length: GUESS(low); the search at 0x5fd110 walks a list of these entries
 #pragma once
 
 #include "Function_10d6a0.h"
@@ -23,7 +23,8 @@ struct ConsoleEntry_5fcc20
 {
     std::int32_t          id;       // 00
     Text_5fcc20           name;     // 08
-    std::uint64_t         unk18;    // 18
+    std::uint32_t         unk18;    // 18
+    std::uint32_t         unk1C;    // 1C
     Text_5fcc20           value;    // 20
     void*                 unk30;    // 30
     std::shared_ptr<void> handler;  // 38
