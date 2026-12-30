@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; the Fallout 4 PDB symbol file; community declarations through the included headers).
 // Code origin: declarations after the cited sibling, as in the matched 0x11ba150 (reconstruction/skyrim_shared/pathfinding/BSPathing_11ba150.h), checked against the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f5_mbstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:499 (the members of the filters; only declarations were used; CC0-1.0)
 // BSNavmeshSearchMaxCostFilters, BSNavmeshSearchFilters, INavmeshSearchFilterSet: STANDIN EXE_RTTI
 // CanCrossEdge, NavmeshSearchTraversalData, BSPathingRequest, BSPathingAvoidNodeArray, BSNavmeshInfo, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
