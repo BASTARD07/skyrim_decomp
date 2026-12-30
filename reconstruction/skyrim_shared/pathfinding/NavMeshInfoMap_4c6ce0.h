@@ -12,8 +12,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_3_o2.cpp:228 resembles NavmeshInfoArray::Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSTScatterTable::SetAtImpl is not compared in this unit; its body is visible here because the engine's table is a template.
-// TESForm, NavMeshInfoMap, BSNavmeshInfoMap, BSPrecomputedNavmeshInfoPathMap, PrecomputedNavmeshInfoPathMap, BSNavmeshInfo, BSPathingCell, BSTSmartPointer, BSTScatterTable, BSTHashMap, BSTSingletonExplicit: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, entry_type, value, next, _capacity, _free, _good, _sentinel, _ptr, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NavMeshInfoMap, BSNavmeshInfoMap, BSPrecomputedNavmeshInfoPathMap, PrecomputedNavmeshInfoPathMap, BSNavmeshInfo, BSPathingCell, BSTSmartPointer, BSTScatterTable, BSTHashMap, BSTSingletonExplicit: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here
+// allPaths, infoToIndexMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init, entry_type, value, next, _capacity, _free, _good, _sentinel, _ptr, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo::pathingCell, PathingCell, PathingCellInfo, pathingCellInfo, worldSpaceID, cellID, GetWorldSpace, GetInteriorCell, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24); their return type as in the merged PathingCell.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:893 (BSTScatterTableBase::SetAtImpl name only)
 // AddInfoToCellKeyMap, AutoMemContext::previous, BSCRC32, GenerateCRC, Find, Grow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -22,6 +22,7 @@
 // The local BSTScatterTable combines the sibling's hash policy, kernel and map operations.
 // NavmeshInfoArray, AppendIfAbsent, key, refCount, SetEntry, g_memoryContext_tls_0x768, _entries, table, unk*, a_*, available, bucket, candidate, cursor, found, freeEntry, home, index, mask, previous: GUESS(low)
 // BSTArray, BSReadWriteLock, MemoryManager: declared in the included headers
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@
 #include "bscore/BSReadWriteLock_ce33d0.h"
 #include "bscore/BSTArray_3def40.h"
 #include "bscore/MemoryManager.h"
+#include "../forms/TESForm.h"
 
 // The memory context the current thread allocates under.
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
@@ -48,18 +50,6 @@ public:
     std::uint32_t previous;  // 00
 };
 
-// The header every form starts with; only the first virtual function is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-};
 static_assert(offsetof(TESForm, formID) == 0x14, "formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

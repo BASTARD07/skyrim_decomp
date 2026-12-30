@@ -45,6 +45,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "../actors/TESForm_2b67f0.h"
 
 class ScrapHeap;
 struct BSNavmeshInfo;
@@ -333,21 +334,6 @@ struct BSNavmeshEdgeHandle
 };
 static_assert(offsetof(BSNavmeshEdgeHandle, edgeIndex) == 0x10, "BSNavmeshEdgeHandle::edgeIndex offset");
 static_assert(sizeof(BSNavmeshEdgeHandle) == 0x18, "BSNavmeshEdgeHandle size");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESChildCell
 {

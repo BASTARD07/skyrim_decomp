@@ -14,6 +14,7 @@
 // extensions, unk559: GUESS(low); after the built-in name whose member changes it
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
 // GASObjectInterface::GetScriptObjectType, kMovieClip, a_type, a_string: GUESS(low)
+// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectMember::GASObjectMember, GASObjectMember::operator=, GASObjectMember::GetMemberValue, GASObjectFunctionReference, GASObjectFunctionReference::GASObjectFunctionReference, GASObjectFunctionReference::operator=, GASObjectFunctionReference::~GASObjectFunctionReference, kWeakFrame, kWeakFunction, Init, SetLocalFrame, function, localFrame, flags, GASMemberKey, name, FindMemberIndexSensitive, FindMemberIndexInsensitive, AssignFunctionValue, operator=, propertyFlags, resolver, members: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"
@@ -69,7 +70,8 @@ public:
     static constexpr std::uint8_t kFirstCounted = kString;
 
     GASValue() : type(kUndefined) {}
-    explicit GASValue(ValueType a_type) : type(a_type) {}
+    // Makes a value with only its type tag set; the value bytes are written by the caller.
+    explicit GASValue(ValueType a_type) : type(static_cast<std::uint8_t>(a_type)) {}
     explicit GASValue(GFxASCharacter* a_character);  // callee at 0xd0bc90
     explicit GASValue(const GASString& a_string) : type(kString), stringNode(a_string.node) { stringNode->AddRef(); }
     ~GASValue();                                     // callee at 0xd0be30
@@ -86,8 +88,11 @@ public:
     void   DropRefs();                             // callee at 0xd0cd70
     double ToNumber(GASEnvironment* a_env) const;  // callee at 0xd0e090
     bool   ToBool(GASEnvironment* a_env) const;    // callee at 0xd0dde0
+    GASValue& operator=(const GASValue& a_source); // callee at 0xd0be80
 
-    std::uint8_t type;  // 00
+    std::uint8_t type;          // 00
+    // Only a member value carries property flags; GASObjectMember sets and copies this byte.
+    std::uint8_t propertyFlags; // 01
     union
     {
         std::int32_t     intValue;     // 08
@@ -99,6 +104,80 @@ public:
     std::uint8_t     functionFlags;  // 18
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
+
+// A function together with the frame it was made in; a flag for each says that it is not counted.
+struct GASObjectFunctionReference
+{
+    static constexpr std::uint8_t kWeakFrame = 1;
+    static constexpr std::uint8_t kWeakFunction = 2;
+
+    GASObjectFunctionReference(GASObject* a_function = nullptr);
+    GASObjectFunctionReference(const GASObjectFunctionReference& a_other);
+    ~GASObjectFunctionReference();
+    void Init(GASObject* a_function, std::uint8_t a_flags = 0);
+    void operator=(const GASObjectFunctionReference& a_other);  // callee at 0xd16820
+    void SetLocalFrame(GASObject* a_frame, bool a_weak);         // callee at 0xd17890
+
+    GASObject*   function;    // 00
+    GASObject*   localFrame;  // 08
+    std::uint8_t flags;       // 10
+};
+static_assert(sizeof(GASObjectFunctionReference) == 0x18, "GASObjectFunctionReference size");
+
+// The value and flags of one member.
+struct GASObjectMember
+{
+    // A member starts with no property flags.
+    GASObjectMember() { value.propertyFlags = 0; }
+    // Copies the value together with its property flags.
+    GASObjectMember& operator=(const GASObjectMember& a_source)
+    {
+        value = a_source.value;
+        value.propertyFlags = a_source.value.propertyFlags;
+        return *this;
+    }
+    // Returns the value held by the member.
+    const GASValue& GetMemberValue() const { return value; }
+
+    GASValue value;  // 00
+};
+static_assert(sizeof(GASObjectMember) == 0x20, "GASObjectMember size");
+
+// One member in the table of an object.
+struct GASObjectMemberEntry
+{
+    std::uint64_t    unk00;   // 00
+    GASObjectMember  member;  // 08
+    std::uint64_t    unk28;   // 28
+};
+static_assert(offsetof(GASObjectMemberEntry, member) == 0x08, "GASObjectMemberEntry::member offset");
+static_assert(sizeof(GASObjectMemberEntry) == 0x30, "GASObjectMemberEntry size");
+
+// The allocation of the member table.
+struct GASObjectMemberTableData
+{
+    std::size_t           entryCount;  // 00
+    std::size_t           sizeMask;    // 08
+    std::uint64_t         unk10;       // 10
+    GASObjectMemberEntry  entries[1];  // 18
+};
+static_assert(offsetof(GASObjectMemberTableData, entries) == 0x18, "GASObjectMemberTableData::entries offset");
+
+// The key of a lookup that ignores case.
+struct GASMemberKey
+{
+    const GASString* name;  // 00
+};
+
+// The member table at the start of an object's data.
+struct GASObjectMemberTable
+{
+    GASObjectMemberTableData* table;  // 00
+};
+static_assert(sizeof(GASObjectMemberTable) == 0x08, "GASObjectMemberTable size");
+
+std::int64_t FindMemberIndexSensitive(const GASObjectMemberTable* a_table, const GASString& a_name);  // callee at 0xd10dc0
+std::int64_t FindMemberIndexInsensitive(const GASObjectMemberTable* a_table, const GASMemberKey* a_key);  // callee at 0xd10c40
 
 // Everything that the scripts of one movie share.
 class GASGlobalContext : public GRefCountNTSImpl
@@ -212,11 +291,61 @@ public:
     virtual void Unk_07(void);  // 07
     virtual void Unk_08(void);  // 08
 
-    std::uint64_t unk38;  // 38
-    GASValue      unk40;  // 40
-    std::uint64_t unk60;  // 60
+    GASObjectMemberTable          members;     // 38
+    GASObjectFunctionReference    resolver;    // 40
+    std::uint64_t                 unk58;       // 58
+    std::uint64_t                 unk60;       // 60
 };
+static_assert(offsetof(GASObject, members) == 0x38, "GASObject::members offset");
+static_assert(offsetof(GASObject, resolver) == 0x40, "GASObject::resolver offset");
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
+
+// Makes a reference to a_function and counts it.
+inline GASObjectFunctionReference::GASObjectFunctionReference(GASObject* a_function)
+{
+    Init(a_function);
+}
+
+// Shares the function and the frame of another reference.
+inline GASObjectFunctionReference::GASObjectFunctionReference(const GASObjectFunctionReference& a_other)
+{
+    flags = 0;
+    function = a_other.function;
+    if (function != nullptr) {
+        function->AddRef();
+    }
+    localFrame = nullptr;
+    if (a_other.localFrame != nullptr) {
+        SetLocalFrame(a_other.localFrame, a_other.flags & kWeakFrame);
+    }
+}
+
+// Gives back the function and its frame.
+inline GASObjectFunctionReference::~GASObjectFunctionReference()
+{
+    if ((flags & kWeakFunction) == 0 && function != nullptr) {
+        function->Release();
+    }
+    function = nullptr;
+    if ((flags & kWeakFrame) == 0 && localFrame != nullptr) {
+        localFrame->Release();
+    }
+    localFrame = nullptr;
+}
+
+// Stores a function and the flags of its ownership; an owned function is counted.
+inline void GASObjectFunctionReference::Init(GASObject* a_function, std::uint8_t a_flags)
+{
+    flags = a_flags;
+    function = a_function;
+    if (!(a_flags & kWeakFunction) && function != nullptr) {
+        function->AddRef();
+    }
+    localFrame = nullptr;
+}
+
+// Assigns a function reference to a script value.
+void AssignFunctionValue(GASValue* a_value, const GASObjectFunctionReference* a_function);  // callee at 0xd0d660
 
 // Where a script runs: its clip and the data that the movie shares.
 class GASEnvironment

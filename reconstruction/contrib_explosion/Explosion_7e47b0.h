@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fac0c0.cpp:227
 // Adapted bodies: Explosion::Init3D, from momusdigital/f4_decomp src/f4global/f4g_140fac0c0.cpp, revision ac7151ed, CC0-1.0.
 // Explosion::Init3D, bhkWorld::AddObjects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Explosion, Explosion::endKeyTime, Explosion::radius, TESForm, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, OBJ_REFR, data, angle, location, TESObjectCELL, NiRTTI, NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsFadeNode, NiObjectNET, NiAVObject, NiNode, BSFadeNode, NiTransform, NiMatrix3, NiPoint3, NiTimeController, NiControllerManager, NiControllerSequence, BSTHashMap, stringMap, activeSequences, NiTimeController::next, NiControllerSequence::Activate, NiControllerSequence::Deactivate, name, controllers, local, rotate, translate, scale, flags, offset, children, bhkWorld, FixedStrings, FixedStrings::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
+// Explosion, Explosion::endKeyTime, Explosion::radius, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, OBJ_REFR, data, angle, location, TESObjectCELL, NiRTTI, NiObject, NiObject::GetRTTI, NiObject::AsNode, NiObject::AsFadeNode, NiObjectNET, NiAVObject, NiNode, BSFadeNode, NiTransform, NiMatrix3, NiPoint3, NiTimeController, NiControllerManager, NiControllerSequence, BSTHashMap, stringMap, activeSequences, NiTimeController::next, NiControllerSequence::Activate, NiControllerSequence::Deactivate, name, controllers, local, rotate, translate, scale, flags, offset, children, bhkWorld, FixedStrings, FixedStrings::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
 // TESObjectCELL::GetbhkWorld, BSFadeNode::HasAddonMarkerFlag, NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); the names the merged units give these callees
 // NiAVObject::Function104cc30, NiMatrix3::BuildFromAnglesZYX, GetControllers, NiDynamicCast, FindSequence, GetFirst, GetAt: GUESS(low)
 // unk060, unk210, unk140, unk<offset>, a_root, a_near, a_far, a_key, a_weight: GUESS(low)
@@ -24,6 +24,7 @@
 // TESObjectREFR::AddMasterParticleAddonNodes, DeactivateAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTPrimitiveSet, NiTPrimitiveSet::_data, NiTPrimitiveSet::_capacity, NiTPrimitiveSet::_size, sequenceArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_crc, a_easeInTime, a_easeOutTime, a_node, a_object, a_other, a_partnerSequence, a_priority, a_startOver, a_transition, a_value, a_xTurn, a_yTurn, a_zTurn: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>
@@ -31,6 +32,7 @@
 #include <cstdint>
 
 #include "bscore/BSFixedStringCS_14dd760.h"
+#include "../skyrim_shared/forms/TESForm.h"
 
 class NiAVObject;
 class NiControllerSequence;
@@ -193,7 +195,6 @@ class NiTObjectArray
 public:
     virtual ~NiTObjectArray();  // 00
 
-
     // Whether the array has any element.
     bool HasElements() const { return _freeIdx > 0; }
 
@@ -274,7 +275,6 @@ public:
     void SetFadeRange(float a_near, float a_far);  // callee at 0x14e69c0
 };
 
-
 class bhkWorld
 {
 public:
@@ -308,23 +308,6 @@ public:
 };
 static_assert(offsetof(FixedStrings, unk210) == 0x210, "FixedStrings::unk210 offset");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06();
-    virtual void Unk_07(); virtual void Unk_08(); virtual void Unk_09(); virtual void Unk_0A(); virtual void Unk_0B(); virtual void Unk_0C();
-    virtual void Unk_0D(); virtual void Unk_0E(); virtual void Unk_0F(); virtual void Unk_10(); virtual void Unk_11(); virtual void Unk_12();
-    virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
-    virtual void Unk_19(); virtual void Unk_1A(); virtual void Unk_1B(); virtual void Unk_1C(); virtual void Unk_1D(); virtual void Unk_1E();
-    virtual void Unk_1F(); virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23(); virtual void Unk_24();
-    virtual void Unk_25(); virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_2A();
-    virtual void Unk_2B(); virtual void Unk_2C(); virtual void Unk_2D(); virtual void Unk_2E(); virtual void Unk_2F(); virtual void Unk_30();
-    virtual void Unk_31(); virtual void Unk_32(); virtual void Unk_33(); virtual void Unk_34(); virtual void Unk_35(); virtual void Unk_36();
-    virtual void Unk_37(); virtual void Unk_38(); virtual void Unk_39(); virtual void Unk_3A();
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct OBJ_REFR

@@ -3289,6 +3289,13 @@ def pdb_fact_lines(ctx, fns):
 def pdb_warnings(ctx, task, root):
     """Advisory findings where the draft's name, signature or size disagrees with a known PDB fact."""
     import pdb_facts
+    from bind import fallback_qualified, header_declarations
+
+    # A draft can rename a function after start. Its symbol may still be unbound or decorated.
+    try:
+        declarations = header_declarations(root, task.get('compiled'))
+    except Exception:  # an unreadable or incomplete draft must not stop comparison
+        declarations = {}
     source = ''
     for rel in task.get('contrib', {}).get('unit', []) or [task['compiled']]:
         try:
@@ -3299,7 +3306,9 @@ def pdb_warnings(ctx, task, root):
     for fn in task['functions']:
         try:
             rva = parse_rva(fn['rva'])
-            name = (fn.get('name') or '') or fn.get('symbol', '')
+            symbol = fn.get('symbol') or ''
+            name = (declarations.get(rva, {}).get('name') or fn.get('name') or fn.get('community_name')
+                    or fallback_qualified(symbol) or symbol.removeprefix('unbound:'))
             out += [f'0x{rva:x}: {w}' for w in pdb_facts.agreement(Path(root), rva, name, source, fn.get('size'))]
         except Exception:  # an advisory check must never stop `compare`
             pass
@@ -4146,7 +4155,7 @@ def helper_name_advisories(ctx, root, tdir, task, candidate):
         return []
 
 
-def count_attempts(root, task, results, history, digest):
+def count_attempts(root, task, results, history, digest, *, uncounted_changes=None):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
 
@@ -4172,6 +4181,10 @@ def count_attempts(root, task, results, history, digest):
                    and row['code_section_sha256'] != prior.get('code_section_sha256'))
         if not prior or (changed and 'attempts' in prior):
             counted.add(rva)
+        elif (uncounted_changes is not None and revision and revision == prior_revision
+              and row['code_section_sha256'] and prior.get('code_section_sha256')
+              and row['code_section_sha256'] != prior['code_section_sha256']):
+            uncounted_changes.add(rva)
         row['body_revision'] = revision
         row['attempts'] = prior.get('attempts', int(bool(prior))) + int(rva in counted)
     return counted
@@ -4366,7 +4379,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     prof = contrib_profile(ctx, task.get('contrib', {}).get('profile'))
     history = [attempt_progress.read_json(path / 'summary.json') for path in sorted(runs.glob('[0-9][0-9][0-9]')) if path != out]
     finished_at = time.time()
-    counted = count_attempts(root, task, results, history, built['digest'])
+    uncounted_changes = set()
+    counted = count_attempts(root, task, results, history, built['digest'], uncounted_changes=uncounted_changes)
     measured = [run for run in history if any('attempts' in row for row in run.get('functions', []))]
     progress = attempt_progress.update(current, measured, counted=counted, now=finished_at)
     summary = {'model': model, 'progress': progress, 'task': task['task_id'], 'run': number, 'unit': task['compiled'], 'source_revision': built['digest'],
@@ -4389,6 +4403,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             f'{size} (attempts: {r["attempts"]})')
         if r['result'] != 'pass':
             say(f'    hint: {r["hint"]}')
+            if r['rva'] in uncounted_changes:
+                say(f'    No attempt counted for {r["rva"]} because the function body is unchanged. '
+                    'A helper or recipe edit could explain the change in compiled code.')
         if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
             # Printed, not said: `say` keeps its lines, and they reach --json output.
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)

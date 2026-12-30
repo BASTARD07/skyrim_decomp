@@ -11,9 +11,6 @@
 // FavoritesMenu::FavoriteCollector::movieView, FavoritesMenu::FavoriteCollector::entryArray, FavoritesMenu::FavoriteCollector::scriptArray: GUESS(low)
 // FavoritesMenu::root, FavoritesMenu::unk70, FavoritesMenu::pcControlsReady: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FavoritesMenu::entries, FavoritesMenu::unk71, FavoritesMenu::isVampireLord, FavoritesMenu::unk74: GUESS(low); names and offsets follow the shared menu header
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the layout in reconstruction/skyrim/interface/FavoritesMenu_92e3e0.h
-// TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::~TESForm, TESForm::unk08, TESForm::unk1B: GUESS(low)
 // BGSListForm, BGSListForm::forms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; layout follows reconstruction/skyrim/interface/BGSListForm_9a7b90.h
 // MagicFavorites, MagicFavorites::spells, MagicFavorites::hotkeys: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; layout follows reconstruction/skyrim_shared/magic/MagicFavorites_951260.h
 // MagicFavorites::unk08: GUESS(low); unknown storage before the arrays
@@ -24,6 +21,7 @@
 // GFxValue::ObjectInterface::ObjectRelease, GFxValue::ObjectInterface::GetMember, GFxValue::ObjectInterface::Invoke: CRASHLOGGER_PDB(59818@2026.10.24); declarations come from the included FxResponseArgs.h
 // GetDefaultObject: GUESS(low); the free-function form follows reconstruction/skyrim/interface/FavoritesMenu_92c660.h; class-qualified alternatives are not applied without binding evidence
 // g_instance3223e50, g_memberName1975238, g_memberName196f628, g_methodName1975260, g_methodName1975270, g_methodName1975278, kDefaultObject15B: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -32,6 +30,7 @@
 #include "FxResponseArgs.h"
 #include "UIMessage.h"
 #include "bscore/ForEachResult.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESForm;
 
@@ -131,15 +130,6 @@ public:
 };
 static_assert(sizeof(BSTArray<void*, BSTArrayHeapAllocator>) == 0x18, "BSTArray size");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x12];
-    std::uint8_t formType;
-    std::uint8_t unk1B[0x5];
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSListForm : public TESForm

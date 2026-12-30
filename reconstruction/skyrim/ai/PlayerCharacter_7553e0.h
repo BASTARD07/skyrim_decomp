@@ -17,6 +17,7 @@
 #include "bscore/BSReadWriteLock.h"
 #include "bscore/BSTArray_ce0980.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 
 class Actor;
 using ActorHandle = BSPointerHandle<Actor>;
@@ -73,22 +74,6 @@ public:
     BSReadWriteLock lock;         // 18
 };
 static_assert(sizeof(BSExtraDataList) == 0x20, "BSExtraDataList size");
-
-// The base of all game forms.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An object that is placed in the world.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

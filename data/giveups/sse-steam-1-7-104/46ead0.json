@@ -22,6 +22,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the handle in the loop as a named value"
+      ],
+      "still_differs": "five instructions differ: two handles stand in each other's place on the stack",
+      "suspected_cause": "the handle class and its pointer",
+      "best_similarity": 80.29,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

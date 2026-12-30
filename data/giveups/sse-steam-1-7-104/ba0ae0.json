@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xba0ae0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a blend by distance with a limit"
+      ],
+      "still_differs": "two numbers are kept in memory between the calls; about 38% of the instructions",
+      "suspected_cause": "a helper that returns through memory",
+      "best_similarity": 62.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

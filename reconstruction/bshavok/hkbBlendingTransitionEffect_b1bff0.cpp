@@ -12,11 +12,11 @@
 void hkbBlendingTransitionEffect::Update(const hkbContext& a_context, float a_timestep, GraphNode* a_node)
 {
     NodeInfo& info = a_context.character->behaviorGraph->GetNodeInfo(a_node);
-    info.localTime += a_timestep;
-    if (info.frequency != 0.0f) {
-        const float duration = 1.0f / info.frequency;
-        if (info.localTime > duration) {
-            info.localTime -= static_cast<float>(static_cast<std::int32_t>(info.localTime / duration)) * duration;
+    info.syncInfo.localTime += a_timestep;
+    if (info.syncInfo.baseFrequency != 0.0f) {
+        const float duration = 1.0f / info.syncInfo.baseFrequency;
+        if (info.syncInfo.localTime > duration) {
+            info.syncInfo.localTime -= static_cast<float>(static_cast<std::int32_t>(info.syncInfo.localTime / duration)) * duration;
         }
     }
     timeInTransition += a_timestep;

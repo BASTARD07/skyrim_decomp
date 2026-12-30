@@ -16,7 +16,8 @@
 #include "../unmapped/support/FileSortRecord_a6f1c0.h"
 
 // Exchanges two records; the standard library finds it next to the class.
-inline void swap(FileSortRecord& a_left, FileSortRecord& a_right)
+// noexcept: the exception data of 0xa74010, the step of the sort that exchanges two records, has a terminate state that covers it.
+inline void swap(FileSortRecord& a_left, FileSortRecord& a_right) noexcept
 {
     FileSortRecord saved = std::move(a_left);
     a_left = std::move(a_right);

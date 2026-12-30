@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x59a2f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a method with a reset of the pointer; a free function that takes the pointer by value"
+      ],
+      "still_differs": "the release of a shared pointer is inlined in the first exit only; about 35% of the instructions",
+      "suspected_cause": "the order in which a temporary object is built",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

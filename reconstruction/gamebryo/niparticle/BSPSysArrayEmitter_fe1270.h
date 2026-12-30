@@ -9,7 +9,7 @@
 // NiAVObject, NiExtraData, BSFixedString, NiRTTI, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiTriStrips, BSTriShape, BSSegmentedTriShape, BSSubIndexTriShape, BSDynamicTriShape, NiObject::GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, a_key: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_arrayPointName332e1d0: GUESS(low); as in the merged PArrayPoint_fe08d0.h
-// EmitterObjectArray, EmitterObjectArray::SetAt, EmitterObjectArray::Add, a_index, a_element, BSPSysArrayEmitter::IsParticleSource, a_node, unk08: GUESS(low); SetAt and Add as in NiTArrayfa3e90.h
+// BSPSysArrayEmitter::AddTree, a_object, EmitterObjectArray, EmitterObjectArray::SetAt, EmitterObjectArray::Add, a_index, a_element, BSPSysArrayEmitter::IsParticleSource, a_node, unk08: GUESS(low); SetAt and Add as in NiTArrayfa3e90.h
 #pragma once
 
 #include <cstddef>
@@ -102,6 +102,9 @@ public:
     virtual ~BSPSysArrayEmitter();  // 00
 
     NiNode* Add(NiAVObject* apObject);  // compared: 0xfe1270
+
+    // Lists an object and everything below it.
+    void AddTree(NiAVObject* a_object);  // compared: 0xfe1440
 
     // Whether an object can be a source; a_node is the object itself when it is a node.
     bool IsParticleSource(NiAVObject* apObject, NiNode* a_node) const

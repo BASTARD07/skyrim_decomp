@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GiftMenu, ItemList, ItemCard, ItemList::Item, view, root, entryList, items, unk50, itemList, itemCard, obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESForm, TESObjectREFR, Actor, InventoryChanges, TESBoundObject, GFxMovieView: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, InventoryChanges, TESBoundObject, GFxMovieView: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::MakeInventoryChanges, TESObjectREFR::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // FxResponseArgsBase, FxResponseArgs: EXE_RTTI
 // FxResponseArgsBase::GetValues, FxResponseArgs::GetValues, FxDelegate, FxDelegate::Invoke2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,6 +14,7 @@
 // GiftMenu::Function930390, GiftBuyer::Function90f870, ItemList::SortArray, ItemList::SortItems, ItemList::ForEachItem, ItemList::InvalidateListData, ItemSorter903340, ItemSorter903200, ItemSorter9030c0, QuickSortItems, Prepare, PrepareAll, kListMethodName196f638: GUESS(low)
 // numValues, values, ascending, changedObjects, a_*, unk*: GUESS(low)
 // InventoryEntryData, StandardItemData, objDesc, StandardItemData::owner, ItemList::Item::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -22,20 +23,13 @@
 #include "../../bscore/BSTArray_ce0980.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "GFxValue_9a8880.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class GFxMovieView;
 class InventoryChanges;
 class InventoryEntryData;
 class TESBoundObject;
 struct ItemCard;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

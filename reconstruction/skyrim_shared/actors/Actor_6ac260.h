@@ -18,6 +18,10 @@
 // TESObjectREFR::angle, TESObjectREFR::location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // bhkCharacterController::Unk_02 to Unk_0D, bhkCharacterController::GetHavokObject, GetPhysicsWrapper: GUESS(low); as in the merged skyrim_shared/actors/Actor_6a4a10.h
 // Actor::InitiateClearMountPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/TESObjectREFR_69ff80.h
+// Actor::CalculateMountPointClear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); named in a comment there
+// Actor::GetMountedBy: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::Get3D2, kMountPointClear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetCurrentProcess, a_rider: GUESS(low)
 // Actor::StartDeferredKill: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); via the local skyrim_shared/actors/Actor_694850.h
 // Actor::StopDeferredKill, a_fromScript: GUESS(low); the first as in the merged skyrim_shared/actors/Actor_686420.h
 // Actor::EndCurrentPackage, TESObjectREFR::Function78d0d0, ActorMover::Function791800, ActorMover::Function792040, outRequest, PathingRequestFlyLand::Function4f6ed0, PathingRequest::GetTypeId, PlayerCharacter::Function756c10, ActorProcess::Function725be0, ActorProcess::Function728710, ActorProcess::Function728730, TESPackage::Function497dd0, TESPackage::Function4982d0, PackageTarget::~PackageTarget, PackageTarget::Function4a5bd0, PackageTarget::Function4a5c90, Function5e9ae0, Function66cea0, a_object, a_filter, a_flag: GUESS(low); as in local units for these addresses
@@ -60,6 +64,8 @@ BGSSoundDescriptorForm* Function5e9ae0();  // callee at 0x5e9ae0
 // What a move test of the character controller takes into account.
 struct MoveOptions1063e80
 {
+    // Starts with every option off.
+    MoveOptions1063e80() : unk0(false), unk1(false), unk2(false), unk3(false), unk4(false) {}
     explicit MoveOptions1063e80(const Actor* a_actor);
 
     bool unk0;  // 0; set for everyone but the player
@@ -275,7 +281,8 @@ public:
     virtual void Unk_59(); virtual void Unk_5A(); virtual void Unk_5B(); virtual void Unk_5C(); virtual void Unk_5D(); virtual void Unk_5E();
     virtual void Unk_5F(); virtual void Unk_60(); virtual void Unk_61(); virtual void Unk_62(); virtual void Unk_63(); virtual void Unk_64();
     virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69(); virtual void Unk_6A();
-    virtual void Unk_6B(); virtual void Unk_6C(); virtual void Unk_6D(); virtual void Unk_6E(); virtual void Unk_6F(); virtual void Unk_70();
+    virtual void Unk_6B(); virtual void Unk_6C(); virtual void Unk_6D(); virtual void Unk_6E(); virtual void Unk_6F();
+    virtual NiAVObject* Get3D2() const;  // 70
     virtual void Unk_71(); virtual void Unk_72(); virtual void Unk_73(); virtual void Unk_74(); virtual void Unk_75(); virtual void Unk_76();
     virtual void Unk_77(); virtual void Unk_78(); virtual void Unk_79(); virtual void Unk_7A(); virtual void Unk_7B(); virtual void Unk_7C();
     virtual void Unk_7D(); virtual void Unk_7E(); virtual void Unk_7F(); virtual void Unk_80(); virtual void Unk_81(); virtual void Unk_82();
@@ -311,6 +318,7 @@ class Actor : public TESObjectREFR
 public:
     enum BOOL_FLAGS : std::uint32_t
     {
+        kMountPointClear = 1u << 2,
         kGettingOnOffMount = 1u << 3
     };
     static constexpr std::uint32_t kGettingOnOffMountShift = 3;
@@ -331,6 +339,8 @@ public:
     bool        Dismount();                         // compared: 0x6ac260
     bool        IsOnMount() const;                  // callee at 0x285a30
     bool        GetMount(NiPointer<Actor>& a_mount);  // callee at 0x6d32c0
+    bool        GetMountedBy(NiPointer<Actor>& a_rider);  // callee at 0x6d33d0
+    void        CalculateMountPointClear();               // compared: 0x686260
     bool        IsInMidair();                       // callee at 0x6747f0; whether the mount is in the air
     ActorMover* GetActorMover();                    // callee at 0x6a5540
     void        EndCurrentPackage(std::uint32_t a_value);  // callee at 0x687080
@@ -341,6 +351,8 @@ public:
 
     // The controller that moves the actor, or nothing without a process.
     bhkCharacterController* GetCharController() const { return currentProcess ? currentProcess->GetCharacterController_14067BDF0() : nullptr; }
+
+    ActorProcess* GetCurrentProcess() const { return currentProcess; }
 
     bool IsGettingOnOffMount() const { return ((boolFlags >> kGettingOnOffMountShift) & 1) != 0; }
 

@@ -8,6 +8,9 @@
 // Entry9b5c20, lockA0, tableA8, lockD8, Value9b9000, unk10, unk18, a_first, a_second, GetOrAdd9b5ed0, GetStrings9b40a0, GetStrings9b41f0, GetStrings9b4dd0, GetStrings9b4f30, GetStrings9b5090: GUESS(low)
 // SetStrings9b3640, SetStrings9b37f0, SetStrings9b48c0, SetStrings9b4a70, SetStrings9b4c20: GUESS(low)
 // GetStrings9b4500, GetStrings9b46e0, Value9b8f50, a_subKey: GUESS(low)
+// BindingMap9b5c20, Function9b3140, Set, Erase, map38, lock68, unk30, a_object: GUESS(low)
+// Block630200: GUESS(low); declared only, from unmapped/support/Block14cc9e0.h
+// BSTSmartPointer: from Owner9b5c20_9b3140.h, labelled there; declared only
 // Labelled in the header each comes from: MemoryManager: from bscore/MemoryManager.h; MemoryContextScope: from bscore/MemoryContextScope.h; BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h.
 // Entry9b5c20 and Value9b9000 are partial views beside Item_9b9000 and Node_9b9000 (FreeFunction_9b9000.h): those describe the objects for their release, with raw pointers and declared destructors; storing into them needs shared pointers and strings built from BSFixedString. Value9b8f50 is such a view beside SharedPairs9b8f50 (FreeFunction_9b8f50.h).
 #pragma once
@@ -221,6 +224,43 @@ public:
 };
 static_assert(sizeof(SharedTable9b5c20<Value9b7860>) == 0x30, "SharedTable9b5c20 size");
 
+struct Block630200;
+struct Binding9b3140;
+template <class T>
+class BSTSmartPointer;
+
+// The table from a number to a binding: eight bytes of its own, then the chained hash table.
+class BindingMap9b5c20
+{
+public:
+    // Stores a binding under a number; what was there before is dropped.
+    void Set(const std::uint32_t& a_key, const Binding9b3140& a_value)
+    {
+        bool previous;
+        table.SetAtImpl(a_key, a_value, previous);
+    }
+
+    // Removes the binding of a number.
+    void Erase(const std::uint32_t& a_key);  // callee at 0x9b91a0
+
+    struct Table
+    {
+        bool SetAtImpl(const std::uint32_t& a_key, const Binding9b3140& a_value, bool& a_previous);  // callee at 0x9b6170
+
+        std::uint32_t unk00;      // 00
+        std::uint32_t size;       // 04
+        std::uint32_t freeCount;  // 08
+        std::uint32_t lastFree;   // 0C
+        void*         sentinel;   // 10
+        std::uint64_t unk18;      // 18
+        void*         entries;    // 20
+    };
+
+    std::uint64_t unk00;  // 00
+    Table         table;  // 08
+};
+static_assert(sizeof(BindingMap9b5c20) == 0x30, "BindingMap9b5c20 size");
+
 class Owner9b5c20
 {
 public:
@@ -246,8 +286,13 @@ public:
     bool GetStrings9b4500(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second);              // compared: 0x9b4500
     bool GetStrings9b46e0(std::uint32_t a_key, std::uint32_t a_subKey, BSFixedString& a_first, BSFixedString& a_second);              // compared: 0x9b46e0
 
+    // Stores an object and two strings under a key, or removes the key.
+    void Function9b3140(std::uint32_t a_key, BSTSmartPointer<Block630200>& a_object, BSFixedString& a_first, BSFixedString& a_second);  // compared: 0x9b3140
+
     SharedTable9b5c20<Value9b7860> table00;      // 00; lookup at 0x9b7860, insert at 0x9b6a90
-    std::uint8_t                   unk30[0x40];  // 30
+    std::uint64_t                  unk30;        // 30
+    BindingMap9b5c20               map38;        // 38
+    BSSpinLock                     lock68;       // 68; guards map38
     SharedTable9b5c20<Value9b7a00> table70;      // 70; lookup at 0x9b7a00, insert at 0x9b6e70
     BSSpinLock                     lockA0;       // A0; guards table70
     SharedTable9b5c20<Value9b9000> tableA8;      // A8

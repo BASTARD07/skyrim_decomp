@@ -24,7 +24,7 @@
 // MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSPathEventManager: EXE_RTTI STANDIN; partial view
 // BSPathEventManager::Function12119d0, a_succeeded: GUESS(low)
-// TESForm, TESObjectREFR: EXE_RTTI STANDIN; partial views, of the bases and virtual functions only the first ones are declared
+// TESObjectREFR: EXE_RTTI STANDIN; partial views, of the bases and virtual functions only the first ones are declared
 // TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view, declared as in Actor_6a92a0.h
 // BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,6 +35,7 @@
 // OBJ_REFR, ActorState, MagicTarget, ActorValueOwner, BSTEventSink, BSPathingRequest, BSPathingGoal, BSPathingLocation, BSTSmartPointer, BSFixedString, NiPoint3: from the included headers, labelled there
 // a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMediator::DoAction, SetFlyState, StopFlight, PathingRequestFly::flightIdle, MovementControllerNPC::GetInterface, arInterfaceType, kActionFlyStart, kActionHoverStart, kActionHoverStop: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -48,6 +49,7 @@
 #include "../pathfinding/BSPathingRequest_46d520.h"
 #include "../refs/OBJ_REFR_2e1810.h"
 #include "ActorState_73c5c0.h"
+#include "../forms/TESForm.h"
 
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
@@ -70,14 +72,6 @@ enum class FLY_STATE : std::int32_t
     kAction = 6
 };
 
-// Partial view: of the virtual functions only the destructor is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Partial view: the members are left out.

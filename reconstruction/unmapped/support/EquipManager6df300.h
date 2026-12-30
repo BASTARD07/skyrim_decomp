@@ -6,14 +6,31 @@
 // FindEquipType1d7310, RememberHandItem778cd0, Function38fa30, Function38fa40, g_slotBeingReplaced_tls_0x680: GUESS(low)
 // g_player31df300, g_hands3230778, UpdateHands, RemoveObject: GUESS(low)
 // Function6c8830, Function67e8d0, Function6c9110, Function6eb260, Function778d60, Function6dd7b0, Function6de040: GUESS(low)
+// RemoveSpell, RemoveShout, Function38fa60: GUESS(low)
+// RevertSelectedSpell: CRASHLOGGER_PDB(59818@2026.10.24); the name of skyrim/ai/Actor_6a9e50.h
+// SetSelectedPower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only, as in skyrim/ai/Actor_6a9e50.h
 // BGSEquipSlot, TESForm, parentSlots, flags, formType, kCanDualWield, kWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsHandEquipSlot, ContainsSlot: GUESS(low)
 // currentProcess, race: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // Extra, data: GUESS(low) STANDIN
+// WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, GetWeaponState, IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsWeaponDrawing: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include "skyrim_shared/forms/BGSEquipSlot.h"
+
+// How far a drawn weapon or readied magic has come.
+// RULE-EXCEPTION: R1, main's enum with a signed base is in skyrim_shared/actors/PlayerCharacter_760e00.h, which brings a second TESForm; its other copies have an unsigned base
+enum class WEAPON_STATE
+{
+    kSheathed = 0,
+    kWantToDraw = 1,
+    kDrawing = 2,
+    kDrawn = 3,
+    kWantToSheathe = 4,
+    kSheathing = 5
+};
 
 struct Type6df300
 {
@@ -27,6 +44,7 @@ struct Type6df300
 Type6df300* FindEquipType1d7310(TESForm* form);
 BGSEquipSlot* Function38fa30();
 BGSEquipSlot* Function38fa40();
+BGSEquipSlot* Function38fa60();  // callee at 0x38fa60; accepted on main as BGSDefaultObjectManager::GetVoiceEquip
 
 extern __declspec(thread) BGSEquipSlot* g_slotBeingReplaced_tls_0x680;
 
@@ -248,6 +266,15 @@ struct Actor6df300
     void Function6c8830();
     void Function67e8d0(BGSEquipSlot*);
     void Function6c9110();
+    void RevertSelectedSpell(int, TESForm*);  // callee at 0x6d6d40
+    void SetSelectedPower(TESForm*);  // callee at 0x6d6e90
+
+    // Reads bits 5 to 7 of the draw state word.
+    WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((drawState >> 5) & 7); }
+    // Whether the weapon is out, one being put away included.
+    bool IsWeaponDrawn() const { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
+    // Whether the weapon is being drawn.
+    bool IsWeaponDrawing() const { return GetWeaponState() == WEAPON_STATE::kDrawing; }
 
     unsigned char unk08[0xC0];
     unsigned attackState;          // C8
@@ -269,6 +296,8 @@ class EquipManager6df300
 {
 public:
     void RemoveObject(Actor6df300*, TESForm*, Params6df300&);
+    void RemoveSpell(Actor6df300*, TESForm*, BGSEquipSlot*&);
+    void RemoveShout(Actor6df300*, TESForm*, BGSEquipSlot*&);
 
     void Function6de040(Actor6df300*, TESForm*, Params6df300&);
     void Function6dd7b0(Actor6df300*, TESForm*, BGSEquipSlot*);

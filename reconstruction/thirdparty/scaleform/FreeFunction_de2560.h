@@ -1,4 +1,4 @@
-// Source exposure: mixed (thirdparty/scaleform/GASBitmapFilterObject_ddd540.h and through it GASFnCall_d0c840.h and FilterArrayd30970_d30970.h, labelled there; the pinned image listing).
+// Source exposure: mixed (thirdparty/scaleform/GASBitmapFilterObject_ddd540.h and through it GASFnCall_d0c840.h and FilterArrayd30970_d30970.h, labelled there; sibling-derived parts reached through them; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Functionde2560: GUESS(low); the name that the merged thirdparty/scaleform/GASBlurFilterCtorFunction_de2820.h has for it, there without its parameter

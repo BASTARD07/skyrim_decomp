@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MarketplaceContentCollection_5902a0: EXE_RTTI STANDIN; the merged declaration of the class has neither the slots nor the path
 // Slot01, Slot02, Slot03, path, a_text, a_out: GUESS(low)
-// PathText_5902a0, CollectionInfo_5902a0, Load, name, unk<offset>: GUESS(low) STANDIN; the text type and the reader of a file's attributes
+// PathText_5902a0, CollectionInfo_5902a0, Load, name, a_other, unk<offset>: GUESS(low) STANDIN; the text type and the reader of a file's attributes
 // String_610d20, LineText5ed6b0: from unmapped/support/SpokenLine_5ed6b0.h, labelled there
 #pragma once
 
@@ -27,6 +27,7 @@ class CollectionInfo_5902a0
 {
 public:
     explicit CollectionInfo_5902a0(PathText_5902a0 a_path);  // callee at 0x15bfca0
+    CollectionInfo_5902a0(const CollectionInfo_5902a0& a_other);  // callee at 0x11e180
     ~CollectionInfo_5902a0();                            // callee at 0x15bfad0
 
     bool Load();  // callee at 0x15be1d0

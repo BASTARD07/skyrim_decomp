@@ -4,12 +4,13 @@
 // FindTargetsHighProcessVisitor: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindTargetsHighProcessVisitor::operator(), IsSpellTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // sourceActor, radiusSquared: GUESS(low); as in the merged Hazard_7ee0a0.h, whose visitor has the call operator as Function7ef530
-// TESForm, TESObjectREFR, Actor, Hazard, BGSHazard, BSExtraData, MagicCaster, ExtraMagicCaster, NonActorMagicCaster, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged ones leave out GetMagicCaster, the location, the spell or CastSpellImmediate
+// TESObjectREFR, Actor, Hazard, BGSHazard, BSExtraData, MagicCaster, ExtraMagicCaster, NonActorMagicCaster, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged ones leave out GetMagicCaster, the location, the spell or CastSpellImmediate
 // IsHostileToActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicItem, CastingSource, kInstant, GetMagicCaster, CastSpellImmediate, angle, location, magnitude, hazard, spell, next, blameActor, DeleteThis, a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: from skyrim_shared/pathfinding/BSPathingLocation.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h
 // ActorHandle, ActorPointer, a_actor, a_source, a_item, unk<offset>, Slot<number>: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_c_f5_mbstarrayheap-bsuntypedpointerhandle.cpp:565
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -17,6 +18,7 @@
 
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class MagicItem;
@@ -83,73 +85,6 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
