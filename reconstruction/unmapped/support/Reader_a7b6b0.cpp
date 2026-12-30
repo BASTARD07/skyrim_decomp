@@ -38,6 +38,7 @@
 // 0xa88b10 Json::Reader::parse
 // 0xa88ca0 Json::Reader::parse
 // 0xa88ea0 Json::parseFromStream
+// 0xa89100 Json::NodeStack::push
 // 0xa891d0 Json::OurReader::pushError
 // 0xa89320 Json::OurReader::pushError
 // 0xa89460 Json::Reader::pushError
@@ -87,6 +88,7 @@
 // CI hash: 0xa88b10 ?parse@Reader@Json@@QEAA_NAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEAVValue@2@_N@Z
 // CI hash: 0xa88ca0 ?parse@Reader@Json@@QEAA_NPEBD0AEAVValue@2@_N@Z
 // CI hash: 0xa88ea0 ?parseFromStream@Json@@YA_NAEBVFactory@CharReader@1@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@PEAVValue@1@PEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@5@@Z
+// CI hash: 0xa89100 ?push@NodeStack@Json@@QEAAX$$QEAPEAVValue@2@@Z
 // CI hash: 0xa891d0 ?pushError@OurReader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
 // CI hash: 0xa89320 ?pushError@OurReader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 // CI hash: 0xa89460 ?pushError@Reader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
@@ -108,7 +110,7 @@
 // CI hash: 0xa79240 ??$_Emplace_reallocate@AEBUStructuredError@Reader@Json@@@?$vector@UStructuredError@Reader@Json@@V?$allocator@UStructuredError@Reader@Json@@@std@@@std@@QEAAPEAUStructuredError@Reader@Json@@QEAU234@AEBU234@@Z
 // CI hash: 0xa7a6a0 ??$_Insert_nohint@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U_Not_a_node_tag@2@@?$_Tree@V?$_Tset_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@_N@1@_N$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@U_Not_a_node_tag@1@@Z
 // CI hash: 0xa86380 ?getValidReaderKeys@Json@@YAXPEAV?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
-// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
+// Adapted bodies: every function here except NodeStack::push, which is this project's stand-in for the push of the standard stack, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // The std functions: templates of the standard headers; the code here makes the instances.
 // std::vector, _Emplace_reallocate, std::_Tree, _Insert_nohint: OBSERVED; names of the standard headers

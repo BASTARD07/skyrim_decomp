@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc07d00 hkp3AxisSweep::~hkp3AxisSweep
 // CI hash: 0xc07d00 ??1hkp3AxisSweep@@UEAA@XZ
+// 0xbac5c0 vector destructor iterator
+// CI hash: 0xbac5c0 ??_I@YAXPEAX_K1P6AX0@Z@Z
 // i: GUESS(low)
 // Adapted bodies: both bufFree functions follow hkpMoppCodeBuffer_112b0e0.h, named above.
 #include "hkpBroadPhase_c07d00.h"
