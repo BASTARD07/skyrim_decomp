@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; through hkReferencedObject_af3a50.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpArrayAction, hkpEaseConstraintsAction, hkpSafeEaseConstraintsAction: EXE_RTTI
+// hkpArrayAction, hkpEaseConstraintsAction: EXE_RTTI
 // hkpAction, hkpEntity, hkpWorld, hkpConstraintInstance: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpEaseConstraintsAction::duration, hkpEaseConstraintsAction::timePassed, hkpEaseConstraintsAction::originalConstraints, hkpEaseConstraintsAction::originalLimits, hkpArrayAction::entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStepInfo, startTime, endTime, deltaTime, invDeltaTime, hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name, hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)

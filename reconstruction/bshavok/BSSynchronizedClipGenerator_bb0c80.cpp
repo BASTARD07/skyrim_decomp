@@ -12,7 +12,7 @@
 
 namespace
 {
-    // guess: this mark says that the clip still has to be activated.
+    // guess: this mark says that the clip still has to be activated; kUserDataActivationPending in the merged hkbClipGenerator_ae8210.h.
     constexpr std::uint64_t kActivationPending = 8;
 
     // Without a loader a clip may always become active.
@@ -42,7 +42,7 @@ namespace
 // notes when the character has arrived at its place.
 void BSSynchronizedClipGenerator::Update(const hkbContext& a_context, float a_timestep)
 {
-    std::int32_t allowed = true;  // a 32-bit answer, as bool and hkBool give other code
+    std::int32_t allowed = true;  // guess: the answer is kept as a 32-bit flag
     hkbClipGenerator* const clip = static_cast<hkbClipGenerator*>(clipGenerator);
     if (clip->userData == kActivationPending) {
         allowed = IsActivationAllowed(a_context, clip, this);

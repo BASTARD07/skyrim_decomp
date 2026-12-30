@@ -39,7 +39,7 @@ struct hkQsTransform_aa8470 : hkQsTransform
     hkBool NearlyEqual(const hkQsTransform& a_rhs, float a_tolerance) const;  // callee at 0xaa8470
 };
 
-// The events that wait to be handled; a ring of which only the count is read here.
+// Plays one animation clip; only its base is used here. The merged hkbClipGenerator_ae8210.h brings another view of the generator classes.
 class hkbClipGenerator : public hkbGenerator
 {
 };

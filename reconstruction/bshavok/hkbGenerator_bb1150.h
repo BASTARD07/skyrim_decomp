@@ -181,7 +181,7 @@ public:
 
     void cacheBindables();  // callee at 0xadbb40, which main records as hkbNode::cacheBindables
     // Brings the members that variables are bound to in line with the graph; guess: a_fromMembers copies the other way.
-    int activateAndSyncVariableBindings(const hkbContext& a_context, bool a_fromMembers);  // compared: 0xadba30
+    int activateAndSyncVariableBindings(const hkbContext& a_context, bool a_fromMembers);  // compared: 0xadba30; CrashLogger lists it under hkbGenerator
 
     hkbVariableBindingSet*  variableBindingSet;  // 10
     hkArray<CachedBindable> cachedBindables;     // 18
