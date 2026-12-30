@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xa76bb0 Functiona76bb0
+// Adapted bodies: none; the form of the comparison is like the one in the merged ContentRecord_a75d30.h
 #include "FreeFunction_a76bb0.h"
 
-// Compares a string with a text and ignores case. Without a text only an empty string is equal.
-inline int CompareNoCase_a76bb0(const BSString& a_string, const char* a_other)
+// Compares a string with a text, without regard to case; no text (null) only equals a string without a buffer. The compared function has
+// the case for null too, though the comparison of two strings below never gets there, as in the merged ContentRecord_a75d30.h.
+inline int Compare(const BSString& a_string, const char* a_text)
 {
-    const char* const text = a_string.c_str();
-    if (a_other) {
-        return _stricmp(text, a_other);
+    const char* const mine = a_string.c_str();
+    if (a_text) {
+        return _stricmp(mine, a_text);
     }
     if (!a_string._data) {
         return 0;
@@ -18,12 +20,18 @@ inline int CompareNoCase_a76bb0(const BSString& a_string, const char* a_other)
     return 1;
 }
 
+// Compares two strings, without regard to case.
+inline int Compare(const BSString& a_left, const BSString& a_right)
+{
+    return Compare(a_left, a_right.c_str());
+}
+
 // Takes the first entry with the same key as the node out of the list and, when asked, frees it.
 void Functiona76bb0(Nodea6b4e0* a_node, BSTArray<Nodea6b4e0*, BSTArrayHeapAllocator>& a_nodes, bool a_flag)
 {
     for (std::uint32_t i = 0; i < a_nodes.QSize(); ++i) {
         Nodea6b4e0* entry = a_nodes[i];
-        if (CompareNoCase_a76bb0(entry->key, a_node->key.c_str()) == 0) {
+        if (Compare(entry->key, a_node->key) == 0) {
             a_nodes.RemoveAt(i);
             if (a_flag) {
                 delete entry;

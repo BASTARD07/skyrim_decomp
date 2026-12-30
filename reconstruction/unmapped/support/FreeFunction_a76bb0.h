@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Nodea6b4e0, Functiona76bb0, a_node, a_nodes, a_flag, a_string, a_other, text: GUESS(low)
-// Member30a76bb0, Member48a76bb0, Member78a76bb0, name, unk10, unk20, unk30, unk48, unk78, key, unkA8, unk00, CompareNoCase_a76bb0: GUESS(low)
+// Nodea6b4e0, Functiona76bb0, a_node, a_nodes, a_flag, a_string, a_text, a_left, a_right, mine: GUESS(low)
+// Member30a76bb0, Member48a76bb0, Member78a76bb0, name, unk10, unk20, unk30, unk48, unk78, key, unkA8, unk00, Compare: GUESS(low)
 // BSString, BSTArray: from the included headers, labelled there
 #pragma once
 

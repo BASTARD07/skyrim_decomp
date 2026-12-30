@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_8_f4.cpp:141
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
-// ProcessHigh, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, GetActor, arContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ProcessHigh, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, arContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor, TESObjectREFR, TESForm, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, BGSScene, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // SetDialogueWithPlayer, GetCurrentScene, Get3D2, EndDialogue, AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::flags, TESObjectREFR::LOADED_REF_DATA, TopicData::topic, IsGhost, currentFade, loadedData, boolBits, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEssentialDownTimer, SetTalkingToPlayer, GetTopicInfo, TopicData, topicType: GUESS(low); as in merged units
 // SetNodeSucceeded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name merged units give 0x4965e0
-// GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
+// GetActor, GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
 // kForceGreetingBit, IsFadeForced, kFadeForcedBit, kPlayerGreetingSubtype, DialogueActorPointer, IsFadingIn, g_playerHandle3230774, g_player3230778, g_fadeEnabled20d663c: GUESS(low)
 // a_actor, a_context, a_flag, a_forceGreet, a_topic, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)
 // Slot01 to SlotD9, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges

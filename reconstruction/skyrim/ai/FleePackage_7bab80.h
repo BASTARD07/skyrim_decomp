@@ -6,7 +6,7 @@
 // PackageTarget::GetTargReference, PackageTarget::SetTargReference, PackageLocation::SetLocReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // FleePackage::RemoveTarget: GUESS(low)
 // RemoveValue, a_array, a_item: GUESS(low)
-// targets, fleeToHandle, a_target, a_reference, a_handle, unk08, unk20, unk44, unkF8: GUESS(low)
+// targets, fleeToHandle, a_target, a_reference, a_handle, unk08, unk20, unk48, unkF8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,7 +52,7 @@ public:
     std::uint8_t     unk20[0x18];  // 20
     PackageLocation* packLoc;      // 38
     PackageTarget*   packTarg;     // 40
-    std::uint8_t     unk44[0x98];  // 48
+    std::uint8_t     unk48[0x98];  // 48
 };
 static_assert(offsetof(TESPackage, packTarg) == 0x40, "TESPackage::packTarg offset");
 static_assert(sizeof(TESPackage) == 0xE0, "TESPackage size");

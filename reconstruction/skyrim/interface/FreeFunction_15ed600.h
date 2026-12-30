@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the sources the included header names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function15ed600, View15ed600, unk00, unk31C, unk320, unk324, a_view, FindRequest15ed600, a_id, found, request, it: GUESS(low)
-// CreationsRequest, FindById, kId_0, contents: from skyrim/interface/CreationsRequest.h, labelled there
+// Function15ed600, View15ed600, unk00, unk31C, unk320, unk324, a_view, request, it: GUESS(low)
+// CreationsRequest, CreationsRequest::Iterator, kId_0, contents: from skyrim/interface/CreationsRequest.h, labelled there
 #pragma once
 
 #include <cstddef>

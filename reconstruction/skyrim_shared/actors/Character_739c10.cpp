@@ -79,8 +79,7 @@ void Character::InitiateSpectator(Actor* a_combatant)
     if (GetCurrentPackage()) {
         package->CopyAllFlags(GetCurrentPackage());
     }
-    if (currentProcess && currentProcess->GetPackageThatIsRunning() &&
-        currentProcess->GetPackageThatIsRunning()->IsInterruptPackage()) {
+    if (IsRunningInterruptPackage()) {
         EndInterruptPackage(false);
     }
     currentProcess->SavePackageToExtraData(this);

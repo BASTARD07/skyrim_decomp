@@ -10,7 +10,7 @@
 // SIT_SLEEP_STATE, ActorState1::sitSleepState, Actor::GetCommandingActor, Actor::GetCurrentPackage, Actor::EndInterruptPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetCurrentTarget, Actor::IsInDialogue, Actor::StopMovement: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::ClearActionHeadTrackTarget, AIProcess::SavePackageToExtraData, BGSScene::EvaluateProgressionFlag, ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::operator new, Actor::IsSittingOrSleeping: GUESS(low); as in merged units for these callees
+// TESForm::operator new, Actor::IsRunningInterruptPackage, kSpectate, kSpectatorPackageType, kTrespassPackageType, AsReferenceHandle, a_handle, Actor::IsSittingOrSleeping: GUESS(low); as in merged units for these callees
 // TESNPC::Function3be960, Actor::Function674970: GUESS(low); callees named by address
 // lastPathRequestTime, timer, conversationTimer, eventRadius, completed, eventCenter, threatInfoList, debugGeometry, dataList, a_combatant, unkNN, SlotNN: GUESS(low)
 // g_actor31df300: GUESS(low)
@@ -226,8 +226,6 @@ public:
     virtual ~ActorState();  // 00
 
     // Where the actor is between standing and sitting or sleeping.
-    SIT_SLEEP_STATE GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(actorState1.sitSleepState); }
-
     ActorState1   actorState1;  // 08
     std::uint32_t unk0C;        // 0C
 };
@@ -259,6 +257,11 @@ public:
 
     ObjectRefHandle GetCurrentTarget() const;                          // callee at 0x67f470
     ActorHandle     GetCommandingActor() const;                        // callee at 0x69c120
+    // Whether what the actor carries out now is an interruption; an actor without a process carries out nothing.
+    bool            IsRunningInterruptPackage() const
+    {
+        return currentProcess && currentProcess->GetPackageThatIsRunning() && currentProcess->GetPackageThatIsRunning()->IsInterruptPackage();
+    }
     TESPackage*     GetCurrentPackage() const;                         // callee at 0x6a15c0
     bool            IsInDialogue() const;                              // callee at 0x6a15e0
     bool            Function674970(std::uint32_t a_flag);              // callee at 0x674970
