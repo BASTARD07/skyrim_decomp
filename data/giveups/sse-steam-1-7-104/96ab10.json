@@ -4,15 +4,17 @@
   "rva": "0x96ab10",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "inline-set",
       "tried": [
-        "several source forms in a local checker"
+        "explicit calls",
+        "a loop written out",
+        "other orders of the definitions"
       ],
-      "still_differs": "about 40% of the instructions",
-      "suspected_cause": "unknown; the cause was not narrowed down",
-      "best_similarity": 60.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "the target expands the loader one level deeper",
+      "suspected_cause": "the size of the inline loader",
+      "best_similarity": 21.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

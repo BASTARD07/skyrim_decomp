@@ -4,15 +4,16 @@
   "rva": "0x9513d0",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "control-flow",
       "tried": [
-        "several source forms in a local checker"
+        "several hundred source forms scored with a direct compile",
+        "erase helpers of several shapes"
       ],
-      "still_differs": "about 59% of the instructions",
-      "suspected_cause": "unknown; the cause was not narrowed down",
-      "best_similarity": 41.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "the target has the erase right after the null test, the draft branches to it",
+      "suspected_cause": "the erase method of the array",
+      "best_similarity": 25.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

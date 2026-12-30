@@ -4,6 +4,7 @@
 // BSAnimationGraphManager: EXE_RTTI
 // BSAnimationGraphChannel, BSTSmartPointer, BSAnimationGraphManager::boundChannels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the class owns the function is a guess from the member at 10
 // BSAnimationGraphManager::Functionbc0fc0, Functionbc2bb0, ChannelArray_bc0fc0, ChannelArray_bc0fc0::AppendTo, ChannelRef_bc0fc0, refCount, items, room, used, a_arg1, a_channels, a_out: GUESS(low)
+// BSAnimationGraphManager::Functionbc0e70, Functionbc1c10, a_flag: GUESS(low)
 // Adapted bodies: none. ChannelRef_bc0fc0::~ChannelRef_bc0fc0 does what BSTSmartPointer::TryDetach does in CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT); it was written from the pinned image listing.
 // BSAnimationGraphManager::unk00, BSAnimationGraphManager::unk08: GUESS(low); not used here, the types are guesses
 #pragma once
@@ -60,6 +61,11 @@ public:
     bool Functionbc0fc0(void* a_arg1, const ChannelArray_bc0fc0& a_channels);  // compared: 0xbc0fc0
 
     bool Functionbc2bb0(void* a_arg1, const BSScrapArray<ChannelRef_bc0fc0>& a_channels);  // callee at 0xbc2bb0
+
+    // Hands the manager's own channels and the given ones on as one list, with a flag set.
+    bool Functionbc0e70(void* a_arg1, const ChannelArray_bc0fc0& a_channels);  // compared: 0xbc0e70
+
+    bool Functionbc1c10(void* a_arg1, bool a_flag, const BSScrapArray<ChannelRef_bc0fc0>& a_channels);  // callee at 0xbc1c10
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

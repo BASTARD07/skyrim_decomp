@@ -6,13 +6,15 @@
     {
       "category": "register-schedule",
       "tried": [
-        "several source forms in a local checker"
+        "several hundred source forms scored with a direct compile",
+        "loop forms and early returns",
+        "other orders of the locals"
       ],
-      "still_differs": "about 42% of the instructions",
-      "suspected_cause": "unknown; the cause was not narrowed down",
-      "best_similarity": 58.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "the target keeps the result for going on in a saved register, the draft folds it",
+      "suspected_cause": "how the visitor gives its result",
+      "best_similarity": 32.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

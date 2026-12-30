@@ -4,15 +4,16 @@
   "rva": "0x383150",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "other",
       "tried": [
-        "several source forms in a local checker"
+        "several hundred source forms scored with a direct compile",
+        "a choice, a helper and a local for the text"
       ],
-      "still_differs": "about 44% of the instructions",
-      "suspected_cause": "unknown; the cause was not narrowed down",
-      "best_similarity": 56.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "it matches only with a text of the console as a literal, which the rules refuse",
+      "suspected_cause": "the original has the text as a literal",
+      "best_similarity": 73.12,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
