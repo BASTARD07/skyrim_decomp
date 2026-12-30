@@ -28,6 +28,7 @@ bool TESObjectREFR_6d7160::TestEffects(TESObjectREFR_6d7160* caster, Spell6d7160
             continue;
         }
         float magnitude = 0.0f;
+        // A positive radius requires a caster when checking range.
         if (checkRange && entry->Radius() > 0) {
             float units = gRadiusUnits6d7160;
             float radius = units * entry->Radius();
