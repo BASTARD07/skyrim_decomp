@@ -119,7 +119,7 @@ class hkbBehaviorGraph
 public:
     void       PropagateToParents(float a_time, const GraphNode* a_node);
     // guess: moves the clips below a generator to a local time.
-    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // callee at 0xacdfe0
+    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // compared: 0xacdfe0
     GraphNode* GetNodeTemplate(GraphNode* a_node);  // callee at 0xace660
     // The running copy of a node is listed under the node that it was made of.
     NodeInfo& GetNodeInfo(GraphNode* a_node)
