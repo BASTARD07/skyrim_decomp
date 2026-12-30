@@ -10,6 +10,7 @@
 // kSphere, kTriangle, kCapsule, kBVTree, kList, kConvex, kMultiSphere, kConvexList, kMultiRay, kHeightField, kSphereRep, kBV: CRASHLOGGER_PDB(59818@2026.10.24); values of hkpShapeType
 // numAgent2Types, agent2Types, agent2TypesPred, agent2Func, debugAgent2Table, debugAgent2TablePred, DebugEntry, typeA, typeB, priority: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddAgent, SetAgent_b35ed0, a_table, a_index, a_originalA, a_originalB, a_debug, a_depth, unk10, unk2A4, unk14B0: GUESS(low)
+// debugPrintTable: OBSERVED; the function reports this name of itself
 // hkReferencedObject: declared and labelled in hkReferencedObject.h
 #pragma once
 
@@ -71,6 +72,8 @@ public:
         std::int8_t priority;
     };
 
+    // Reports which agent each pair of shape types gets.
+    void debugPrintTable();  // compared: 0xb349d0
     void AddAgent(const AgentFuncs& a_funcs, hkpShapeType a_typeA, hkpShapeType a_typeB);
     void SetAgent_b35ed0(std::uint8_t a_table[32][32], std::int32_t a_index, hkpShapeType a_typeA, hkpShapeType a_typeB,
         hkpShapeType a_originalA, hkpShapeType a_originalB, DebugEntry* a_debug, std::int32_t a_depth);
