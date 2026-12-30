@@ -43,8 +43,8 @@ class ShadowSceneNode_R5C
 #include <new>
 #include "declarations/NiNode.h"
 #include "declarations/NiRefObject.h"
-#include "CullBound.h"
-#include "FocusFrustum.h"
+#include "CullBound_10dfb0.h"
+#include "FocusFrustum_10dfb0.h"
 
 class BSLight;
 class BSPortalGraph;

@@ -38,7 +38,7 @@ class ShadowSceneNode_R3
 #include <new>
 #include "declarations/NiNode.h"
 #include "declarations/NiRefObject.h"
-#include "CullBound.h"
+#include "CullBound_10dfb0.h"
 
 class BSLight;
 class BSPortalGraph;

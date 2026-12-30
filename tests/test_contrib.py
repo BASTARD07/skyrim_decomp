@@ -104,6 +104,39 @@ class Base(unittest.TestCase):
         return contrib.Ctx(**kw)
 
 
+class PdbWarningTests(Base):
+    def warnings(self, source, **fields):
+        unit = 'Widget.cpp'
+        (self.tmp / unit).write_text(source, encoding='utf-8')
+        fn = dict(rva='0x1000', size=32, **fields)
+        task = dict(compiled=unit, functions=[fn])
+        facts = {'crashlogger': {'name': 'Widget::Poke', 'prototype': 'bool (Widget*, int)', 'size': 32}}
+        with unittest.mock.patch('pdb_facts.committed_facts', return_value=facts):
+            return contrib.pdb_warnings(self.ctx(), task, self.tmp)
+
+    def test_compare_uses_the_draft_name_for_both_symbol_forms(self):
+        source = '// 0x1000 Widget::Poke(int)\nbool Widget::Poke(int x) { return x > 0; }'
+        for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(self.warnings(source, symbol=symbol, community_name='Widget::OldName'), [])
+
+    def test_compare_reports_a_real_rename_even_when_the_task_name_matches(self):
+        source = '// 0x1000 Widget::Probe\nbool Widget::Probe(int x) { return x > 0; }'
+        self.assertEqual(self.warnings(source, name='Widget::Poke'),
+                         ['0x1000: name Widget::Probe differs from the CrashLogger PDB name Widget::Poke'])
+
+    def test_compare_checks_the_signature_with_only_a_community_name(self):
+        source = 'bool Widget::Poke(int x, float y) { return x > y; }'
+        self.assertEqual(self.warnings(source, community_name='Widget::Poke', symbol='unbound:Widget::Poke'),
+                         ['0x1000: Widget::Poke takes 2 parameters; the CrashLogger PDB prototype has 1'])
+
+    def test_symbol_only_task_falls_back_to_a_readable_name(self):
+        with unittest.mock.patch('bind.header_declarations', side_effect=OSError):
+            for symbol in ('unbound:Widget::Poke', '?Poke@Widget@@QEAA_NH@Z'):
+                with self.subTest(symbol=symbol):
+                    self.assertEqual(self.warnings('', symbol=symbol), [])
+
+
 class LocalDirectoryTests(Base):
     def test_config_update_locks_before_reading_shared_settings(self):
         import flow_state
@@ -1002,6 +1035,37 @@ class CompareTests(Base):
             self.assertEqual(data['functions'][0]['attempts'], 1)
         self.assertEqual(data['run'], 2)
 
+    def test_compare_explains_changed_code_with_an_unchanged_function_body(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        unit = self.repo / 'reconstruction/forms/Synthetic.cpp'
+        unit.write_text('#include "Synthetic.h"\nint SyntheticSum() { return helper(); }\n')
+        obj = self.tmp / 'candidate.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(obj)
+        for value, as_json, explain in ((2, True, False), (3, True, True), (4, False, True),
+                                        (4, True, False), (1, True, False)):
+            with self.subTest(value=value, as_json=as_json):
+                unit.with_suffix('.h').write_text(f'inline int helper() {{ return {value}; }}\n')
+                candidate = bytearray(sp.CODE)
+                candidate[0x17] = value  # the synthetic increment, originally 1
+                obj.write_bytes(sp.coff_object(code=bytes(candidate)))
+                self.ctx_.as_json = as_json
+                self.ctx_.log.clear()
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    code = contrib.main(['compare', '--no-retry'], ctx=self.ctx_)
+                self.assertEqual(code, contrib.OK if value == 1 else contrib.FAILED)
+                if as_json:
+                    result = json.loads(output.getvalue())
+                    self.assertEqual(result['functions'][0]['attempts'], 1)
+                    self.assertEqual(result['progress'][rva]['no_improvement'], 0)
+                    messages = result['messages']
+                else:
+                    messages = output.getvalue().splitlines()
+                notes = [line for line in messages if 'No attempt counted' in line]
+                self.assertEqual(len(notes), int(explain))
+                if explain:
+                    self.assertIn(rva, notes[0])
+                    self.assertIn('function body', notes[0])
+                    self.assertIn('helper', notes[0])
 
     def test_a_model_without_a_give_up_record_is_refused(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])

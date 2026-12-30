@@ -42,8 +42,8 @@ class ShadowSceneNode_R5D
 #include <new>
 #include "declarations/NiNode.h"
 #include "declarations/NiRefObject.h"
-#include "CullBound.h"
-#include "BSTArrayAllocatorFunctor.h"
+#include "CullBound_10dfb0.h"
+#include "BSTArrayAllocatorFunctor_150c000.h"
 
 class BSLight;
 class BSPortalGraph;

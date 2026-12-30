@@ -39,9 +39,9 @@ class ShadowSceneNode_R4
 #include <new>
 #include "declarations/NiNode.h"
 #include "declarations/NiRefObject.h"
-#include "CullBound.h"
-#include "BSTArrayAllocatorFunctor.h"
-#include "FocusFrustum.h"
+#include "CullBound_10dfb0.h"
+#include "BSTArrayAllocatorFunctor_150c000.h"
+#include "FocusFrustum_10dfb0.h"
 
 class BSLight;
 class BSPortalGraph;
