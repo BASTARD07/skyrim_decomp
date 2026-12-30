@@ -5,7 +5,7 @@
 // Adapted bodies: TESActorBaseData::CopyComponent from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_8_f4.cpp:207 (CC0-1.0)
 // TESActorBaseData, TESActorBase, TESActorBaseData::CopyComponent, ACTOR_BASE_DATA, FACTION_RANK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
-// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // SetFlags, SetMagickaOffset, SetStaminaOffset, SetHealthOffset, SetLevel, SetCalcLevelMin, SetCalcLevelMax, SetSpeedMult, SetBaseDisposition, AddFormChange, ClearFactions, CopyFactions: SYMBOLS(tesv-2013-map)
 // BGSVoiceType, TESLevItem, a_rhs, AddChange, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, CopyFromTemplateForms, GetIsGhost, GetInvulnerable, GetVoiceType, actorData, deathItem, voiceType, baseTemplateForm, templateForms, factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

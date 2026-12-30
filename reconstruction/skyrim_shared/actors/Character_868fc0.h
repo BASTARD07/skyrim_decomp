@@ -2,10 +2,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // Function868fc0, Function261290, Function4201d0, Object868fc0, unkCC, g_minimum868fc0, g_threshold868fc0: STANDIN GUESS(low)
+// Character: STANDIN GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include "../../bsscript/Actor_6c5220.h"
+
+// Minimal stand-in for the file's class.
+class Character
+{
+};
 
 struct Object868fc0
 {

@@ -7,9 +7,10 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "../../bsscript/Actor_6c5220.h"
 
-// The function below is a free function in the AIFormulas namespace.
+class Character
+{
+};  // unit class only; the function below is a free function in the AIFormulas namespace
 
 enum SOUND_LEVEL
 {

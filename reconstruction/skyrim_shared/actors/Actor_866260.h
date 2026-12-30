@@ -27,7 +27,7 @@
 // unk00, unk0C, unk0E, unk0F, unk11, unk12, unk14, unk18, unk28, unk2C, unk90, unk9C, unk0F4, ProcessLists::unk03: GUESS(low); fields of unknown use, or named from use
 // a_outMount, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatUtilities::a_mount, a_viewAngle, a_attackRange, a_attackData, a_attacker, a_striking, a_attackerLocation, a_targetLocation, a_angleMult, a_delta, a_index: GUESS(low)
-// Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cstddef>

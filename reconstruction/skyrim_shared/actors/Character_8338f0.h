@@ -4,10 +4,15 @@
 // MagicCastOnTarget8338f0: STANDIN EXE_RTTI
 // Function8338f0, Function5d2ed0, Visitor8338f0, Target8338f0, MagicItem8338f0, MagicTarget8338f0, spell, result, magicTarget: STANDIN GUESS(low)
 // GetCastingType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character: STANDIN GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include "../../bsscript/Actor_6c5220.h"
+
+// Minimal stand-in for the file's class.
+class Character
+{
+};
 
 class MagicItem8338f0
 {

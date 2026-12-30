@@ -38,6 +38,8 @@
 
 class TESFaction;
 
+// RULE-EXCEPTION: R1, partial views of the reference and actor classes, as in the merged ConditionFunctions units: no single
+// merged header has the members and the callees that these functions use.
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
