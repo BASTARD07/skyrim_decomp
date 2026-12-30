@@ -65856,6 +65856,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/CollisionDispatcher_b34770` | `Functionb34770` (GUESS) | `sse-steam-1-7-104` / `0xb34770` / 335 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb34770.json` | matched | full | - |
 | `bshavok/hkpCollisionDispatcher_b348d0` | `Functionb348d0` (GUESS) | `sse-steam-1-7-104` / `0xb348d0` / 226 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb348d0.json` | matched | full | - |
 | `unmapped/leaves/Unkb349c0_b349c0` | `Functionb349c0` (GUESS) | `sse-steam-1-7-104` / `0xb349c0` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb349c0.json` | matched | full | - |
+| `bshavok/hkpCollisionDispatcher_b349d0` | `Functionb349d0` (GUESS) | `sse-steam-1-7-104` / `0xb349d0` / 1117 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb349d0.json` | matched | full | - |
 | `gamebryo/nianimation/BShkbAnimationGraph_b34e40` | `Functionb34e40` (GUESS) | `sse-steam-1-7-104` / `0xb34e40` / 215 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb34e40.json` | matched | full | - |
 | `unmapped/support/AgentTable_b34f20` | `Functionb34f20` (GUESS) | `sse-steam-1-7-104` / `0xb34f20` / 728 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb34f20.json` | matched | full | - |
 | `bshavok/hkpShapePairTable_b35200` | `Functionb35200` (GUESS) | `sse-steam-1-7-104` / `0xb35200` / 138 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb35200.json` | matched | full | - |
