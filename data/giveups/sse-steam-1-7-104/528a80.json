@@ -44,6 +44,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/528a80-water-displacement-copy.md"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "8 forms: float local, setter by value or reference, reference alias"
+      ],
+      "still_differs": "the last member is copied as a float in the target and as an integer in the draft; about 15% of the instructions",
+      "suspected_cause": "type of the last copy",
+      "best_similarity": 85.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
