@@ -6,7 +6,7 @@
 #include "InventoryChanges_237410.h"
 
 // Whether a list node carries an inventory entry to visit.
-static bool HasEntry237410(BSSimpleList<InventoryEntryData*>* a_node)
+inline bool HasEntry237410(BSSimpleList<InventoryEntryData*>* a_node)
 {
     return a_node != nullptr && a_node->item != nullptr;
 }

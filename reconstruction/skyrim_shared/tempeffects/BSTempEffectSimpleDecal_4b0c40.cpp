@@ -26,6 +26,6 @@ BSTempEffectSimpleDecal::~BSTempEffectSimpleDecal()
     Function4b0dc0();
 
     if (unk55 && g_decalManager21a3df8) {
-        --g_decalManager21a3df8->unk0C;
+        --g_decalManager21a3df8->decalCount;
     }
 }

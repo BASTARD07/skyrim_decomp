@@ -2,11 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; the map menu, movie, interface strings, message queue and handle models follow the merged units skyrim/interface/MapMenu_99d000.h and skyrim_shared/refs/BSPointerHandleLookup.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MapMenu, IMenu, IMapCameraCallbacks, GFxMovieView, GPtr, FxDelegateHandler, GRefCountBase: EXE_RTTI
-// MapMenu::dtor: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is not used as the function name: the RVA is slot 0 of the IMapCameraCallbacks secondary table and its body opens the map UI
+// MapMenu::dtor: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is not used as the function name: the body opens the map UI, and slot 0 of the IMapCameraCallbacks secondary table reaches it through an adjusting thunk
 // MapMenu::Unk_00, MapMenu::Function99e640, MapMenu::localMapMenu, MapMenu::cameraRootRef, MapMenu::unk30585, MapMenu::unk30586, MapMenu::unk30587, MapMenu::pickState, MapMenu::controlsReady, g_mapMenuFlag3258c10, Function9943e0, HandleManager17ebe0::GetSmartPointer, TutorialMenu::Function987240: GUESS(low)
-// IMenu, IMenu::uiMovie, IMenu::menuFlags, UI_MENU_FLAGS, kUsesCursor, GFxMovieView, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks, InterfaceStrings, InterfaceStrings::cursorMenu, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE::kShow, IUIMessageData, TESForm, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, named as in the merged headers and the PDB
-// CursorMovieView::SetMouseCursorCount, TESObjectREFR::IsInInteriorOrOutsideWorld, g_player3230778, g_playerHandle3230774, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low)
-// GRefCountBase, GPtr, FxDelegateHandler, GFxMovieView, IMenu, AutoMemContext, g_memoryContext_tls_0x768, LocalMapMenu, MapMenuMarker, BSHandleRefObject, BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, HandleManager17ebe0, BSPointerHandleLookup, TESForm: from the included headers, labelled there
+// IMenu, IMenu::uiMovie, IMenu::menuFlags, UI_MENU_FLAGS, kUsesCursor, GFxMovieView, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, IMapCameraCallbacks::~IMapCameraCallbacks, InterfaceStrings, InterfaceStrings::cursorMenu, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE::kShow, IUIMessageData, TESForm, TESObjectREFR::parentCell, LocalMapMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, named as in the merged headers and the PDB
+// GFxMovieView::SetMouseCursorCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot the map menu's movie overrides
+// CursorMovieView, CursorMovieView::SetMouseCursorCount, TESObjectREFR::IsInInteriorOrOutsideWorld, g_player3230778, g_playerHandle3230774, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low)
+// GRefCountBase, GPtr, FxDelegateHandler, GFxMovieView, IMenu, AutoMemContext, g_memoryContext_tls_0x768, BSHandleRefObject, BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, HandleManager17ebe0, BSPointerHandleLookup, TESForm: from the included headers, labelled there
+// Adapted bodies: MapMenu::ShowCursor, after the cursor block in the merged skyrim/interface/MapMenu_99bbf0.cpp and MapMenu_99d000.cpp.
+// LocalMapMenu::mapMarkers: CRASHLOGGER_PDB(59818@2026.10.24)
 // kMenuMemoryContext, Function17ebe0, Function9943e0, a_handle, a_out, a_root, a_target, a_showLocalMap, a_tutorial, localMapMenu, cameraRootRef, playerMarkerPosition, unk30584, unk30585, unk30586, unk30587, unk30588, unk3058D, unk3058E, unk30590: GUESS(low)
 #pragma once
 

@@ -9,20 +9,20 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BGSProcedureFollowTo::InitExecState, after the sibling source above; BGSProcessParams::GetDataList after the merged skyrim/ai/BGSProcedureFollow_46ee20.h; the handle lookup bodies, NiPointer, BSHandleRefObject and HandleEntry after the merged skyrim_shared/refs/BSPointerHandle_2676c0.h and skyrim_shared/refs/BSPointerHandleLookup.h; BSPointerHandleSmartPointer and the two GetSmartPointer overloads after the merged skyrim_shared/actors/Actor_6a1170.h; RefCountDelta is original.
+// Adapted bodies: BGSProcedureFollowTo::InitExecState, after the sibling source above; BGSProcessParams::GetDataList after the merged skyrim/ai/BGSProcedureFollow_46ee20.h; the handle lookup bodies, NiPointer, BSHandleRefObject and HandleEntry after the merged skyrim_shared/refs/BSPointerHandle_2676c0.h and skyrim_shared/refs/BSPointerHandleLookup.h; BSPointerHandleSmartPointer and the two GetSmartPointer overloads after the merged skyrim_shared/actors/Actor_6a1170.h.
 // BGSProcedureFollowTo, BGSProcedureFollowExecState: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI; the names of the compared function's class and of the follow state
-// BGSProcedureFollowTo::InitExecState: EXE_RTTI SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSProcedureFollowTo::InitExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureFollowTo::bProtectLeader, BGSProcedureFollowExecState::targetHandle, BGSProcedureFollowExecState::location10, BGSProcedureFollowExecState::flag3C, BGSProcedureFollowExecState::flag3D, BGSProcedureFollowExecState::protectLeader, BGSProcedureBase::unk28, BGSProcedureBase::unk30, BGSPackageDataBool::flags, AITargetContext::rUser, AITargetContext::pQuest, BGSProcessParams::pActor, BGSProcessParams::pQuest, BGSProcessParams::pDataList: GUESS(low)
-// BGSProcedureBase, BGSProcedureBase::Function45c070, BGSProcessContext, BGSProcessContext::SetNodeFailed, ParameterArray, ParameterArray::GetParam, IProcedure, IProcedureTreeExecState, IPackageData: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
+// BGSProcedureBase, IProcedure, IProcedureTreeExecState, IPackageData: EXE_RTTI
+// BGSProcedureBase::Function45c070, BGSProcessContext, BGSProcessContext::SetNodeFailed, ParameterArray, ParameterArray::GetParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/BGSProcedureBase_477d50.h labels them
 // IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, BGSPackageDataRef, BGSProcedureFollowExecState: EXE_RTTI
 // HasNextTarget, NextTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// AITargetContext, GetTargetHandle, IsAtTarget: GUESS(low); the names the merged skyrim/ai/IAITarget_485e60.h and skyrim/ai/BGSProcedureAcquire_45dd80.h give them
+// AITargetContext, GetTargetHandle, IsAtTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names the merged skyrim/ai/IAITarget_485e60.h and skyrim/ai/BGSProcedureAcquire_45dd80.h give them
 // AllocateLocation, IsRefAtLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); methods of IAIWorldLocationHandle as the merged skyrim/ai/IAITarget_485e60.h declares them
-// BGSProcessParams::GetDataList, GetDataList: GUESS(low); as the merged skyrim/ai/BGSProcedureFollow_46ee20.h and skyrim/ai/BGSProcedureBase_485e60.h declare them
+// BGSProcessParams::GetDataList, GetDataList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged skyrim/ai/BGSProcedureFollow_46ee20.h and skyrim/ai/BGSProcedureBase_485e60.h declare them
 // BSPointerHandle, NiPointer, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the merged skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/BSPointerHandle_2676c0.h declare them
 // HandleEntry, HandleEntry::flags, HandleEntry::ptr, HandleEntry::kAgeMask, HandleEntry::kInUseBit, HandleEntry::IsCurrent, g_handleTable: STANDIN GUESS(low); the handle table entry as the merged skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/BSPointerHandle_2676c0.h declare them
 // BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::~BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer, RefrManager17ebe0, ObjectRefSmartPointer: GUESS(low); the names the merged skyrim_shared/refs/BSPointerHandleSmartPointer.h, skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/actors/Actor_6a1170.h give them
-// RefCountDelta, RefCountDelta::RefCountDelta, RefCountDelta::ExchangeAdd, m_delta, a_count, delta: GUESS(low); original helper for the atomic release of a reference count
 // BGSProcessParams::GetDataList is declared as a const member returning pDataList, as the merged skyrim/ai/BGSProcedureFollow_46ee20.h and skyrim/ai/BGSProcedureBase_485e60.h do
 // TESForm, TESObjectREFR, ObjectRefHandle, RefHandle, Actor, ActorProcess, Head, SetFollowTarget: GUESS(low); partial views of the game's reference, actor and AI process layouts
 // Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); as the merged skyrim_shared/actors/Actor_6a1170.h names the member
@@ -33,18 +33,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-// One atomic release of a shared reference count. The delta is the only member; ExchangeAdd
-// returns the count before the release.
-class RefCountDelta
-{
-public:
-    RefCountDelta() : m_delta(-1) {}
-    // Atomic add: returns the count before the release.
-    long ExchangeAdd(long& a_count) const { return _InterlockedExchangeAdd(&a_count, m_delta); }
-private:
-    long m_delta;
-};
 
 // Reference-counted base of handles.
 class BSHandleRefObject
@@ -57,8 +45,8 @@ public:
     void IncRefCount() { _InterlockedIncrement(&refCount); }
     void DecRefCount()
     {
-        RefCountDelta delta;
-        if (((delta.ExchangeAdd(refCount) - 1) & kRefCountMask) == 0) {
+        // The atomic add returns the count before the release.
+        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & kRefCountMask) == 0) {
             DeleteThis();
         }
     }

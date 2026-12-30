@@ -4,11 +4,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x99f000 MapMenu::Unk_00
 // CI hash: 0x99f000 ?Unk_00@MapMenu@@UEAAXXZ
+// Adapted bodies: MapMenu::ShowCursor, after the cursor block in the merged skyrim/interface/MapMenu_99bbf0.cpp and MapMenu_99d000.cpp.
 
 #include "MapMenu_99f000.h"
 
-// Opens the map side of the menu. The third base, IMapCameraCallbacks, is the only base that
-// declares this virtual, so the compiler lays out the body for a pointer to that base.
+// Opens the map side of the menu. This is the direct MapMenu::Unk_00 body with a MapMenu* this
+// pointer; the secondary IMapCameraCallbacks table reaches it through an adjusting thunk.
 void MapMenu::Unk_00()
 {
     ShowCursor();

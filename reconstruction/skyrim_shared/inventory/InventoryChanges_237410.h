@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges::AcceptWithType: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryChanges, InventoryEntryData, object, extraLists, TESForm, formType, ExtraDataList, IItemChangeVisitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList, ItemVisitor, HasHotkey, Visit, ShouldVisit, item, next, entryList, a_visitor, a_type, entry, extra, node, a_node, HasEntry237410: GUESS(low)
+// InventoryChanges, InventoryEntryData, object, extraLists, TESForm, formType, ExtraDataList, BSSimpleList, item, next, entryList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ItemVisitor, HasHotkey, Visit, ShouldVisit, a_visitor, a_type, entry, extra, node, a_node, HasEntry237410: GUESS(low)
 #pragma once
 
 #include <cstddef>

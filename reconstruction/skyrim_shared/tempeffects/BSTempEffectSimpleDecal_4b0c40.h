@@ -8,12 +8,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_e_f4.cpp:51 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffectSimpleDecal, effect3D, permanent, unk55, unk158, decalNode, avShape: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, NiAVObject, NiNode, BSTriShape, BGSDecalManager, BGSDecalNode, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code needs is declared
+// NiPointer, NiAVObject, NiNode, BSTriShape, BGSDecalManager, BGSDecalManager::decalCount, BGSDecalNode, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code needs is declared
 // NiNode::DetachChild2, a_child: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot02 to Slot37: GUESS(low)
 // ShadowSceneNode::UpdateAlwaysRenderObject, a_effect, a_notify, a_add: GUESS(low); as in the matched unit bsshader/ShadowSceneNode_Tls.cpp
 // a_rhs, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function4b0dc0, g_shadowSceneNode, g_decalManager21a3df8, unk0C: GUESS(low)
+// Function4b0dc0, g_shadowSceneNode, g_decalManager21a3df8: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -110,7 +110,7 @@ class BGSDecalManager
 {
 public:
     std::uint8_t unk00[0xC];  // 00
-    std::int32_t unk0C;       // 0C
+    std::uint32_t decalCount;  // 0C
 };
 extern BGSDecalManager* g_decalManager21a3df8;  // data at 0x21a3df8
 

@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; typed members follow the merged input-device headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSIInputDevice, BSInputDevice, BSMouseDevice, BSWin32MouseDevice, dInputDevice: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSWin32MouseDevice::Poll: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSWin32MouseDevice::Poll, BSInputDevice::SetButtonState: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSIInputDevice, BSIInputDevice_vtbl, BSInputDevice, BSMouseDevice, MouseState, previous, next, reinitializing, lockThread, lockCount, a_timeStep, previousState, button, utility: GUESS(low)
 // g_directInputManager, g_inputEventQueue325a7d8: GUESS(low); names as in the merged input-device units
-// BSDirectInputManager, BSDirectInputManager::GetDeviceState, IDirectInputDevice8A, BSInputEventQueue, BSInputEventQueue::EnqueueMouseMoveEvent, BSInputDevice::SetButtonState, BSWin32SystemUtility, BSWin32SystemUtility::GetProcessUtility, Unk1599450, Unk1599450::Function1599450: from the included headers, labelled there
+// BSDirectInputManager, BSDirectInputManager::GetDeviceState, IDirectInputDevice8A, BSInputEventQueue, BSInputEventQueue::EnqueueMouseMoveEvent, BSWin32SystemUtility, BSWin32SystemUtility::GetProcessUtility, Unk1599450, Unk1599450::Function1599450: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
