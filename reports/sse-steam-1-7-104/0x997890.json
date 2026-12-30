@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d7e9f3dcef033f0644daf9d7615b05f3d224bf03f9da7842c616a799e2dd4895",
+        "object_sha256": "a5a457ed2a676f0b2e411a7d7700b9218b0bdbdc120c13a219f95cabfb5f9bf8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -41,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4ae2d1ae02dc32f55aedc6a7c3b0d2861cfe7ae5",
+    "base_sha": "a85246dc7c0089b8a792bea82847e4c2a57d8a65",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "7f9fc97a55979667a3e4766ef85d8d93f084e31b",
+    "head_sha": "c37608b91689ecd5ea49b2ba445570420c5322bc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52678651530,
+    "run_id": 52691786463,
     "rva": "0x997890",
     "schema": 2,
-    "source_sha256": "b2dac0972b2344b18057b7b9f62cc9fae8d0ca072728a1a42dfdbb6c653d25b4",
+    "source_sha256": "d2d3e1d4326e590efd1e3d9208380193af6b897637f18102ecf04df18e51e558",
     "status": "pass",
     "symbols": [
       "?GetRotation@World@MapCameraStates@@UEAAXAEAUNiQuaternion@@@Z"
@@ -97,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3973e45a013a391eaddca182ec9ee1ffeb566c25e24ee1fb2469673db775120f",
           "code_sections": 1,
-          "object_sha256": "d7e9f3dcef033f0644daf9d7615b05f3d224bf03f9da7842c616a799e2dd4895"
+          "object_sha256": "a5a457ed2a676f0b2e411a7d7700b9218b0bdbdc120c13a219f95cabfb5f9bf8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/World_997890.cpp",
-          "source_revision": "b2dac0972b2344b18057b7b9f62cc9fae8d0ca072728a1a42dfdbb6c653d25b4"
+          "source_revision": "d2d3e1d4326e590efd1e3d9208380193af6b897637f18102ecf04df18e51e558"
         },
         "symbol_map_sha256": "765c69a10b68de780eecf05630f234c75ca341b2f0e6f7d4ef67cda2d2da2042",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/World_997890.cpp",
-    "digest": "b2dac0972b2344b18057b7b9f62cc9fae8d0ca072728a1a42dfdbb6c653d25b4",
+    "digest": "d2d3e1d4326e590efd1e3d9208380193af6b897637f18102ecf04df18e51e558",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

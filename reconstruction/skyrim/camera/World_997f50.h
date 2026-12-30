@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMatrix3, TESCamera, IMapCameraCallbacks, MapCamera, worldSpace, TESCameraState, Begin, camera, id, MapCameraStates, World, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiASin, a_value, kHalfPi, asin, CameraNode, worldRotate, a_node, callbacks, refCount, unk0C, unk1C, pitch, yaw, unk70, unk10, unk00, Unk_00, unk20, unk58: GUESS(low)
+// NiASin, a_value, kHalfPi, asin, CameraNode, worldRotate, a_node, callbacks, refCount, unk0C, unk1C, pitch, yaw, unk70, unk10, unk00, Unk_00, unk58: GUESS(low)
 // SetCameraRoot, a_root, Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk38, unk2C: GUESS(low)
 // End, GetRotation, GetTranslation, a_nextState, a_rotation, a_translation, NiPoint3, NiQuaternion, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
