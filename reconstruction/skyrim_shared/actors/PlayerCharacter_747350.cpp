@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the Fallout 4 sibling).
-// Code origin: original reconstruction from the pinned image listing; the overall event shape follows the Fallout 4 sibling, corrected to the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
+// Code origin: adapted from the Fallout 4 sibling body named below, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_f4.cpp:150 resembles this function (not copied; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_f4.cpp:150 (PlayerCharacter::AddPlayerAddItemEvent, CC0-1.0); the event construction follows it, corrected to the pinned image listing
+// Adapted bodies: PlayerCharacter::AddPlayerAddItemEvent, from the sibling source above; the owner resolution and story-event call are corrected to the pinned image listing.
 // 0x747350 PlayerCharacter::AddPlayerAddItemEvent
 #include "PlayerCharacter_747350.h"
 

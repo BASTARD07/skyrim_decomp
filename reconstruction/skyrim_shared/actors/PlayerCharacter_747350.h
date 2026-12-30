@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the Fallout 4, Fallout 3 and FNV sibling decompilations for helper resemblances; the 2013 symbol map names through the merged quest units).
-// Code origin: original reconstruction from the pinned image listing; the overall event shape follows the Fallout 4 sibling, corrected to the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation for the event shape and the Fallout 4, Fallout 3 and FNV sibling decompilations for helper resemblances; the 2013 symbol map names through the merged quest units).
+// Code origin: adapted from the Fallout 4 sibling body named below, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_f4.cpp:150 resembles this function (not copied; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_f_f4.cpp:150 (PlayerCharacter::AddPlayerAddItemEvent, CC0-1.0); the event construction follows it, corrected to the pinned image listing
+// Adapted bodies: PlayerCharacter::AddPlayerAddItemEvent, from the sibling source above; the owner resolution and story-event call are corrected to the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18 resembles NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::Acquire and NiPointer::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,13 +13,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:439 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire and NiPointer::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// PlayerCharacter::AddPlayerAddItemEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCharacter::AddPlayerAddItemEvent: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFaction::Function671fa0: CRASHLOGGER_PDB(59818@2026.10.24); sub_1405CEF90
 // BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessLists::GetActorRefInHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged process and actor units name them
-// BGSAddToPlayerInventoryEvent, g_playerAddItemStoryEventIndex20b3a7c: SYMBOLS(tesv-2013-map); the event class and its registered index
+// BGSAddToPlayerInventoryEvent: SYMBOLS(tesv-2013-map); the event class
+// g_playerAddItemStoryEventIndex20b3a7c: GUESS(medium); as the merged skyrim_shared/quest/BGSStoryEventManager_36cbd0.h labels it
 // TESForm, TESObjectREFR, TESFaction, TESNPC, Actor, BGSLocation, ProcessLists, BSHandleRefObject, BSPointerHandle, NiPointer, BSPointerHandleManagerInterface, BGSStoryEventManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared; BSPointerHandle::operator= and BSPointerHandle.h supply the handle wrapper
-// BGSAddToPlayerInventoryEvent::BGSAddToPlayerInventoryEvent, AddPlayerAddItemEvent, a_item, a_owner, a_source, a_value, owner: GUESS(low)
+// BGSAddToPlayerInventoryEvent::BGSAddToPlayerInventoryEvent, a_item, a_owner, a_source, a_value, owner: GUESS(low)
 #pragma once
 
 #include <cstddef>

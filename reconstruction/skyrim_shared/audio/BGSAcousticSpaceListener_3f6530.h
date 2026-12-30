@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// BGSAcousticSpaceListener, BGSAcousticSpaceListener::Entries_Clear, BGSAcousticSpaceListener::~BGSAcousticSpaceListener, BGSAcousticSpaceListener::EntityRemovedCallback, BGSAcousticSpaceListener::Update, BGSAcousticSpaceListener::ContactPointAddedCallback, BGSAcousticSpaceListener::ContactPointRemovedCallback, bhkEntityListener::~bhkEntityListener, bhkEntityListener::EntityAddedCallback, bhkEntityListener::EntityRemovedCallback, bhkEntityListener::Update, bhkEntityListener::ContactPointAddedCallback, bhkEntityListener::ContactPointRemovedCallback, bhkEntityListener::Unk: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BGSAcousticSpaceListener, BGSAcousticSpaceListener::~BGSAcousticSpaceListener, BGSAcousticSpaceListener::EntityRemovedCallback, BGSAcousticSpaceListener::Update, BGSAcousticSpaceListener::ContactPointAddedCallback, BGSAcousticSpaceListener::ContactPointRemovedCallback, bhkEntityListener::~bhkEntityListener, bhkEntityListener::EntityAddedCallback, bhkEntityListener::EntityRemovedCallback, bhkEntityListener::Update, bhkEntityListener::ContactPointAddedCallback, bhkEntityListener::ContactPointRemovedCallback, bhkEntityListener::Unk: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // hkpEntityListener, bhkEntityListener: EXE_RTTI; the method names are powerof3/CommonLibSSE@654e55f (GPL-3.0) guesses
 // bhkWorldObject: GUESS(low)
-// BGSAcousticSpaceListener::Entries_Clear: CRASHLOGGER_PDB(59818@2026.10.24)
-// ObjectRefHandle, ObjectRefHandleSet, ObjectRefHandleSet::entry_type, entry_type::key, entry_type::next, capacity, freeCount, lastFree, entries, removalQueue, TESForm, TESObjectREFR, TESObjectREFR::objectReference, TESBoundObject, BGSAcousticSpace, bufferRemovalOperations: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ObjectRefHandleSet, its fields and the local names are guesses from what the code does
+// BGSAcousticSpaceListener::Entries_Clear, BGSAcousticSpace::Deactivate: CRASHLOGGER_PDB(59818@2026.10.24); Deactivate is the callee at 0x5e9880
+// ObjectRefHandle, TESForm, TESObjectREFR, TESObjectREFR::objectReference, TESBoundObject, BGSAcousticSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ObjectRefHandleSet, ObjectRefHandleSet::entry_type, entry_type::key, entry_type::next, capacity, freeCount, lastFree, entries, removalQueue, bufferRemovalOperations: GUESS(low); local names from what the code does
 // a_clear: GUESS(low); the parameter is unused by the body, and the one observed caller passes true
 // unknown08, unknown19: GUESS(low)
 // BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

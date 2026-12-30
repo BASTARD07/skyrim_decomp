@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_9_o2.cpp:595 resembles BGSPackageDataBool::GetValue (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSProcedureSandbox::InitExecState, BGSProcedureSandbox, BGSProcessContext, BGSProcessParams, IAIWorldLocation, IAIWorldLocation::GetReference, IAIWorldLocation::IsValid, SandboxExecState, SandboxExecState::GetFlag, SandboxExecState::SetFlag, ParameterArray, BGSPackageDataBool, BGSPackageDataBool::GetValue, BGSPackageDataFloat, PatrolRefData, idleTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AITimeStamp, fTimeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared as in skyrim_shared/actors/ActorKnowledge_7c4340.h, where the delay constructor adds the AI clock
-// BGSProcedureBase, BGSProcessContext::SetNodeFailed, BGSProcedureBase::Function45c070, ExtraDataList::GetLinkedRef, ExtraDataList::Function16d980, Actor::Function679c80, g_currentTime324430c, g_defaultSearchRadius209fb48, extraList, reference, timer, isFollowing: GUESS(low); as in the merged units named in the .cpp
+// BGSProcedureBase, IProcedure: EXE_RTTI; partial views, slots 00 to 08 follow the merged skyrim/ai/BGSProcedureBase_477d50.h
+// BGSProcessContext::SetNodeFailed, BGSProcedureBase::Function45c070, ExtraDataList::GetLinkedRef, ExtraDataList::Function16d980, Actor::Function679c80, g_currentTime324430c, g_defaultSearchRadius209fb48, extraList, reference, timer, isFollowing: GUESS(low); as in the merged units named in the .cpp
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm, TESObjectREFR, Actor, BGSKeyword, IPackageData, BGSPackageDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 #pragma once
@@ -198,12 +199,26 @@ public:
 };
 static_assert(sizeof(ParameterArray) == 0x20, "ParameterArray size");
 
-// The base of the package procedures (partial view).
-class BGSProcedureBase
+// The interface of a package procedure. Partial view: the slots after 09 are left out.
+class IProcedure
 {
 public:
-    virtual ~BGSProcedureBase();  // 00
+    virtual ~IProcedure();                  // 00
+    virtual void Slot01();                  // 01
+    virtual void Slot02();                  // 02
+    virtual void Slot03();                  // 03
+    virtual void Slot04();                  // 04
+    virtual void Slot05() = 0;              // 05
+    virtual void Slot06() = 0;              // 06
+    virtual void Slot07() = 0;              // 07
+    virtual void Slot08() = 0;              // 08
+    virtual void InitExecState(BGSProcessContext& a_context) const;  // 09
+};
 
+// The base of the package procedures (partial view).
+class BGSProcedureBase : public IProcedure
+{
+public:
     // Gives back the location that a_location holds and puts the one there that the datum in a_slot names.
     IAIWorldLocationHandle* Function45c070(BGSProcessContext* a_context, std::uint32_t a_slot, IAIWorldLocation** a_location) const;  // callee at 0x45c070
 
@@ -215,7 +230,7 @@ static_assert(offsetof(BGSProcedureBase, Parameters) == 0x08, "BGSProcedureBase:
 class BGSProcedureSandbox : public BGSProcedureBase
 {
 public:
-    virtual void InitExecState(BGSProcessContext& a_context) const;  // compared: 0x47d660
+    void InitExecState(BGSProcessContext& a_context) const override;  // slot 09, compared: 0x47d660
 
     bool GetBool(const BGSProcessContext& a_context, std::uint32_t a_index, bool a_default) const
     {

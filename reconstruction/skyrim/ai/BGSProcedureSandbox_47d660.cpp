@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; the Fallout 4 sibling decompilation; the existing AI timestamp declaration of skyrim_shared/actors/ActorKnowledge_7c4340.h; community declarations through the included smart-pointer header; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; the Fallout 4 sibling decompilation; the merged procedure-base unit; the existing AI timestamp declaration of skyrim_shared/actors/ActorKnowledge_7c4340.h; community declarations through the included smart-pointer header; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing, with the steps and order of the sibling body named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
