@@ -6,7 +6,7 @@
 // hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // hkpAgentNnEntry: declared and labelled in RecordPool_c07630_c06de0.h
 // hkArray, hkMemoryRouter: from bshavok/hkReferencedObject_af3a50.h, labelled there
-// The layout is that of the generated CrashLogger type hkpAgentNnTrack; the class keeps the name that 0xc07630 was accepted under
+// The layout fits hkpAgentNnTrack, CRASHLOGGER_PDB(59818@2026.10.24); the class keeps the name that 0xc07630 was accepted under
 #pragma once
 
 #include <cstddef>

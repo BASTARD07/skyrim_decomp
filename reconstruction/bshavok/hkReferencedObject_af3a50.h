@@ -241,27 +241,6 @@ public:
     {}
     // A loaded array already has its elements.
     hkArray(hkFinishLoadedObjectFlag) {}
-    // Takes a block for a number of elements from the start; the elements keep what is in the memory.
-    // hot path: the block is taken in the caller
-    __forceinline explicit hkArray(int a_numElements) :
-        _data(nullptr),
-        _size(0),
-        _capacityAndFlags(static_cast<std::int32_t>(0x80000000u))
-    {
-        int capacity = a_numElements;
-        T*  data;
-        if (a_numElements) {
-            int numBytes = a_numElements * static_cast<int>(sizeof(T));
-            data = static_cast<T*>(hkContainerHeapAllocator::getAllocator().BufAlloc(numBytes));
-            capacity = numBytes / static_cast<int>(sizeof(T));
-        } else {
-            data = nullptr;
-        }
-        _data = data;
-        _size = a_numElements;
-        const std::uint32_t flags = capacity ? capacity : 0x80000000u;  // an empty array owns no block
-        _capacityAndFlags = flags;
-    }
     // hot path: Havok inlines the release of its arrays into every destructor that owns one
     __forceinline ~hkArray()
     {
