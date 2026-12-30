@@ -21,6 +21,8 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../../bscore/ForEachResult.h"
+
 class NiPoint3
 {
 public:
@@ -211,7 +213,7 @@ struct ThreatsInView
 class ThreatTable
 {
 public:
-    void RegisterThreatsInView(ThreatsInView a_view);  // callee at 0x8655b0
+    BSContainer::ForEachResult RegisterThreatsInView(ThreatsInView a_view);  // callee at 0x8655b0
 
     std::uint32_t size() const { return capacity - freeCount; }
     bool          empty() const { return size() == 0; }

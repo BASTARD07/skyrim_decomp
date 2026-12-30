@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a count before and after the search, a wider size member, every form of the search"
+      ],
+      "still_differs": "one instruction: the target reads the size as eight bytes and uses four",
+      "suspected_cause": "the small array class of the original",
+      "best_similarity": 78.88,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

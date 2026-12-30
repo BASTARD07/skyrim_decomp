@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/722f26b8734725054b45b04e2a7a5e832e35e76f8dfe9c8ba7a74efa4db2e939.json",
+  "versions": [
+    {
+      "sha256": "722f26b8734725054b45b04e2a7a5e832e35e76f8dfe9c8ba7a74efa4db2e939",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetAverageThreatLevel@CombatThreatMap@@QEAAMPEAVActor@@MAEAVThreatList@@@Z",
+        "?CalculateAnticipatedLocation@CombatUtilities@@SAXPEAVActor@@MAEAVNiPoint3@@@Z",
+        "?g_type32049b4@@3IA",
+        "?g_type32049a4@@3IA",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?GetSweptShape566ce0@Actor@@QEAAXAEBVNiPoint3@@AEAV?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@@Z",
+        "?CreateHandle687400@Actor@@QEAA?AVActorHandle@@XZ",
+        "?GetHeading@Actor@@QEAAMXZ",
+        "?RegisterThreatsInView@ThreatTable@@QEAA?AW4ForEachResult@BSContainer@@UThreatsInView@@@Z"
+      ]
+    }
+  ]
+}
