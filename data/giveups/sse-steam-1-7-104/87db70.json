@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 forms: flags read before, between and after the calls; result variable; both fp recipes"
+      ],
+      "still_differs": "one more saved register, and where the state flags are read",
+      "suspected_cause": "guess: the tests stand in another order or in a helper",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1076180@bhkRagdollController@@QEAAX_N@Z": {
+      "rva": 17260928,
+      "size": 247
+    },
+    "?AddConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z": {
+      "rva": 17080048,
+      "size": null
+    },
+    "?RemoveConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z": {
+      "rva": 17082896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1076180@bhkRagdollController@@QEAAX_N@Z",
+        "rva": "0x1076180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z",
+        "rva": "0x1049ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z",
+        "rva": "0x104aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 forms: text by pointer or object, temporaries, release with the count in a local"
+      ],
+      "still_differs": "the object and the text node trade registers; the rest agrees",
+      "suspected_cause": "the lifetime of the text holder",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

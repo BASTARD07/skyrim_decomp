@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/844db0290bb1e1f7fc5e596330520eb08af0f9f94a08876feea96b33c40d7bc9.json",
+  "versions": [
+    {
+      "sha256": "844db0290bb1e1f7fc5e596330520eb08af0f9f94a08876feea96b33c40d7bc9",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__real@ff7fffff",
+        "__real@4f000000",
+        "?AdjustGroundPoint@TESObjectCELL_2c36c0@@QEAAXAEAUPoint2c36c0@@0@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??RVisitor2c36c0@@QEBAHV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetLand@TESObjectCELL_2c36c0@@QEAAPEAULand2c36c0@@XZ",
+        "?Query@Land2c36c0@@QEAAXAEAUPoint2c36c0@@AEAM@Z",
+        "?Water@World2c36c0@@QEAAMXZ"
+      ]
+    }
+  ]
+}

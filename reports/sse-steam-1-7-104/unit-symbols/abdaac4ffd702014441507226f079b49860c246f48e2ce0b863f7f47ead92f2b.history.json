@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/abdaac4ffd702014441507226f079b49860c246f48e2ce0b863f7f47ead92f2b.json",
+  "versions": [
+    {
+      "sha256": "abdaac4ffd702014441507226f079b49860c246f48e2ce0b863f7f47ead92f2b",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__real@3c8efa35",
+        "__real@bf22f983",
+        "__real@bfc90fdb",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?HandleLookInput@DragonCameraState@@QEAAXAEBUNiPoint2@@@Z",
+        "?GetCameraTarget@PlayerCamera@@QEBA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "?Function7ae0e0@PlayerControls@@QEAA_NXZ",
+        "?Function7ae130@PlayerControls@@QEAAMXZ",
+        "?Function7ae110@PlayerControls@@QEAAMXZ",
+        "?g_lookScale20ba588@@3MA",
+        "?g_lookSensitivity327560c@@3MA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetRotationX@Actor@@QEBAMXZ",
+        "?g_maxPitchDegrees20ba3c0@@3MA",
+        "?g_pitchZoomOffsetMax20ba690@@3MA",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

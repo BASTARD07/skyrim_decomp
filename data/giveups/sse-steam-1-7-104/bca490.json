@@ -38,6 +38,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a full entry and separate priority plus values, split search and insertion, and changed search to return its index by reference."
+      ],
+      "still_differs": "The temporary values are stored one stack slot lower. Array and search bound still use different registers.",
+      "suspected_cause": "A missing-index guard would be unreachable in this search. The full entry and values may have distinct lifetimes.",
+      "best_similarity": 48.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

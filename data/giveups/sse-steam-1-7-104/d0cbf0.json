@@ -48,6 +48,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a local for the node, setters by value and by reference"
+      ],
+      "still_differs": "the target reads the node once and ends with a jump",
+      "suspected_cause": "the setter of the value class",
+      "best_similarity": 55.7,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

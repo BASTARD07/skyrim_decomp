@@ -4,34 +4,12 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xc22910 AddAngularEntry
 // CI hash: 0xc22910 ?AddAngularEntry@@YAXAEBUAngularDrivec22910@@AEBUJacobianInput@@AEAPEAUAngularEntryc22910@@@Z
-// Adapted bodies: BuildDrivenPair from BuildAngularPair in the merged bshavok/FreeFunction_c22be0.cpp; the marking of the entry from AddJacobianPair in the merged bshavok/FreeFunction_c24370.cpp
+// Adapted bodies: the marking of the entry from AddJacobianPair in the merged bshavok/FreeFunction_c24370.cpp
 #include "FreeFunction_c22910.h"
 
 namespace
 {
 constexpr std::uint8_t kEntryType = 0x0D;
-}
-
-// Turns the axis into the space of each body, the second time in the opposite direction, and puts the share that both bodies give
-// into the fourth number of the first direction.
-inline void BuildDrivenPair(const hkVector4& a_axis, float a_tau, const JacobianInput& a_input, hkVector4* a_pair)
-{
-    const auto* first = static_cast<const Accumulator_10d9270*>(a_input.unk30);
-    const auto* second = static_cast<const Accumulator_10d9270*>(a_input.unk38);
-    const __m128 opposite = _mm_xor_ps(a_axis.quad, g_signBits1864da0.quad);  // negate all four components
-    a_pair[0].quad = first->rotation.Rotate(a_axis.quad);
-    a_pair[1].quad = second->rotation.Rotate(opposite);
-
-    // Square the components of each direction in parallel.
-    const __m128 left = _mm_mul_ps(a_pair[0].quad, a_pair[0].quad);
-    const __m128 right = _mm_mul_ps(a_pair[1].quad, a_pair[1].quad);  // second body in its own frame
-    const __m128 total = _mm_add_ps(_mm_mul_ps(left, first->weight.quad), _mm_mul_ps(right, second->weight.quad));  // combine both contributions per axis
-    // Only the first three components contribute to the scale.
-    const __m128 sum = _mm_add_ss(_mm_shuffle_ps(total, total, _MM_SHUFFLE(2, 2, 2, 2)),
-                                  _mm_add_ss(_mm_shuffle_ps(total, total, _MM_SHUFFLE(1, 1, 1, 1)), total));  // add y to x before z
-    float value;
-    _mm_store_ss(&value, sum);  // extract the scalar sum
-    a_pair[0](3) = a_tau / (value + FLT_EPSILON);
 }
 
 // Writes an entry at the cursor and moves the cursor behind it.

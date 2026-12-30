@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "90e960397f071bdbd31cfc9ab0430c1ccdd8b5f861593273de7a72474b1beb70",
+        "object_sha256": "45687100bf4b92728f49692f3bb522a10d3c1cd61de09ce1ebe2471961538e9c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/ArrayHolder_8eec60.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x8eec60",
     "schema": 2,
-    "source_sha256": "47a75b2e856fdbf49d4557983f5f80c868c96bb4ce84f37ec245233d67848a31",
+    "source_sha256": "b0ad7262587a6fe0244c5208ae3021ca9887df972dcb42e5e39e3cb19cb5f285",
     "status": "pass",
     "symbols": [
       "??0ArrayHolder_8eec60@@QEAA@AEBV?$BSTArray@UElement8eec60@@VBSScrapArrayAllocator@@@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "394a3471cfca67759d0b059340c47ebcff25e7b28646a6f932330a8f3ab54e6d",
           "code_sections": 5,
-          "object_sha256": "90e960397f071bdbd31cfc9ab0430c1ccdd8b5f861593273de7a72474b1beb70"
+          "object_sha256": "45687100bf4b92728f49692f3bb522a10d3c1cd61de09ce1ebe2471961538e9c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bscore/ArrayHolder_8eec60.cpp",
-          "source_revision": "47a75b2e856fdbf49d4557983f5f80c868c96bb4ce84f37ec245233d67848a31"
+          "source_revision": "b0ad7262587a6fe0244c5208ae3021ca9887df972dcb42e5e39e3cb19cb5f285"
         },
         "symbol_map_sha256": "0e165d9699e73b7e7b318b07192094e40e9f0ec279c77439c87c3fb6fc2b0fdf",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bscore/ArrayHolder_8eec60.cpp",
-    "digest": "47a75b2e856fdbf49d4557983f5f80c868c96bb4ce84f37ec245233d67848a31",
+    "digest": "b0ad7262587a6fe0244c5208ae3021ca9887df972dcb42e5e39e3cb19cb5f285",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/ArrayHolder_8eec60.cpp",

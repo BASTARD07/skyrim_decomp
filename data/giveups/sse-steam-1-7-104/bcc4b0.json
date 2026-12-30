@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a helper for releasing a block, a guarded driver accessor, track reset methods and alternate indexing."
+      ],
+      "still_differs": "The second output loop reverses base and index. Four bytes of alignment precede the final size resets.",
+      "suspected_cause": "An accessor changes operand order for both loops together. Lifetime of the second output may affect placement.",
+      "best_similarity": 96.81,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

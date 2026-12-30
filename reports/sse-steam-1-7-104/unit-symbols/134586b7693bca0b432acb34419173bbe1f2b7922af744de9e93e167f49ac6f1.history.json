@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/134586b7693bca0b432acb34419173bbe1f2b7922af744de9e93e167f49ac6f1.json",
+  "versions": [
+    {
+      "sha256": "134586b7693bca0b432acb34419173bbe1f2b7922af744de9e93e167f49ac6f1",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Attach@BShkbAnimationGraph_bd4870@@QEAAXM@Z",
+        "?getRagdoll@Driverbd4870@@QEAAPEAURigbd4870@@XZ",
+        "?LockForWrite@Portbd4870@@QEAAXXZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?Remove@Spacebd4870@@QEAA?AUhkBool@@PEAUBodybd4870@@@Z",
+        "?Add@Spacebd4870@@QEAAXPEAUBodybd4870@@H@Z",
+        "??0Handlerbd4870@@QEAA@PEAUBodybd4870@@M@Z",
+        "?AddAction@Spacebd4870@@QEAAXPEAVhkReferencedObject@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?AddConstraint@Spacebd4870@@QEAAXPEAUConstraintbd4870@@@Z",
+        "?isEnabled@Constraintbd4870@@QEAA?AUhkBool@@XZ",
+        "?setEnabled@Constraintbd4870@@QEAAX_N@Z",
+        "??0Groupbd4870@@QEAA@AEBUScratchbd4870@@H@Z",
+        "?Prepare@Groupbd4870@@QEAAXXZ",
+        "?Start@Groupbd4870@@QEAAXM@Z",
+        "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
+        "?UnlockForWrite@Portbd4870@@QEAAXXZ",
+        "??1Lockbd4870@@QEAA@XZ",
+        "??1Scratchbd4870@@QEAA@XZ",
+        "??3Handlerbd4870@@SAXPEAX_K@Z",
+        "??3Groupbd4870@@SAXPEAX_K@Z",
+        "??1Arraybd4870@@QEAA@XZ"
+      ]
+    }
+  ]
+}

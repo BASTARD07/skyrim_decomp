@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "13 forms: default copy, own transform copy, explicit copies of each vector"
+      ],
+      "still_differs": "the order in which the first four vectors are loaded, and aligned against unaligned stores",
+      "suspected_cause": "the copy constructor of the transform inside it",
+      "best_similarity": 81.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

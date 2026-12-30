@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "callee declared plainly; declared noexcept (compares equal); its body in the same unit before and after the walk"
+      ],
+      "still_differs": "a terminate state for the call of 0x509820; with the body in the unit the callee goes inline",
+      "suspected_cause": "guess: the original compiler saw that 0x509820 cannot throw; only the destructor boundary is live at the call, so noexcept is not allowed",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

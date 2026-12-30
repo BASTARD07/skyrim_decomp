@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8578,
-      "matched_bytes": 734454
+      "verified_matches": 8588,
+      "matched_bytes": 736681
     },
     "bastard07": {
       "handle": "bastard07",
@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 389,
-      "matched_bytes": 134167
+      "verified_matches": 440,
+      "matched_bytes": 151916
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 356,
-      "matched_bytes": 199108
+      "verified_matches": 400,
+      "matched_bytes": 211914
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 155,
-      "matched_bytes": 15255
+      "verified_matches": 156,
+      "matched_bytes": 15653
     },
     "paultony7": {
       "handle": "paultony7",
@@ -550,14 +550,23 @@
       "verified_matches": 8459,
       "matched_bytes": 1400390
     },
+    "wyrmkeep": {
+      "handle": "wyrmkeep",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 110
+    },
     "yn1046": {
       "handle": "yn1046",
       "false_claims": 0,
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 251,
-      "matched_bytes": 8710
+      "verified_matches": 271,
+      "matched_bytes": 18559
     }
   }
 }

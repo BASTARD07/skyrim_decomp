@@ -26,6 +26,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/637d20.cpp"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 35 forms after the merged 0x637c30: named local, temporary, helpers by value, guards"
+      ],
+      "still_differs": "the target has 4 states, the draft 2",
+      "suspected_cause": "a guess: one more live object in the target, before the memory context",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

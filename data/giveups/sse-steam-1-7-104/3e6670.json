@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 55 forms: five first loops, index searches, old and new pointers"
+      ],
+      "still_differs": "the previous item and its copy use other registers in the first loop; an earlier record has a closer draft that this one did not start from; about 34% of the instructions",
+      "suspected_cause": "loop form",
+      "best_similarity": 66.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

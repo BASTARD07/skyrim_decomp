@@ -1987,12 +1987,6 @@
       "window": true
     },
     {
-      "rva": 1579552,
-      "size": 84,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1581984,
       "size": 286,
       "extent_source": "local-function-table",
@@ -2198,13 +2192,6 @@
       "window": true
     },
     {
-      "rva": 1641776,
-      "size": 616,
-      "extent_source": "local-function-table",
-      "class": "MultiBoundMarkerData",
-      "window": true
-    },
-    {
       "rva": 1643168,
       "size": 1128,
       "extent_source": "local-function-table",
@@ -2233,13 +2220,6 @@
     {
       "rva": 1652352,
       "size": 221,
-      "extent_source": "local-function-table",
-      "class": "QueuedReference",
-      "window": true
-    },
-    {
-      "rva": 1653648,
-      "size": 455,
       "extent_source": "local-function-table",
       "class": "QueuedReference",
       "window": true
@@ -5597,13 +5577,6 @@
       "window": true
     },
     {
-      "rva": 2890720,
-      "size": 744,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
       "rva": 2894064,
       "size": 1384,
       "extent_source": "local-function-table",
@@ -5632,13 +5605,6 @@
       "window": true
     },
     {
-      "rva": 2897600,
-      "size": 695,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
       "rva": 2898816,
       "size": 122,
       "extent_source": "local-function-table",
@@ -5648,13 +5614,6 @@
     {
       "rva": 2899392,
       "size": 643,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
-      "rva": 2900160,
-      "size": 519,
       "extent_source": "local-function-table",
       "class": "TESObjectCELL",
       "window": true
@@ -5790,13 +5749,6 @@
       "window": true
     },
     {
-      "rva": 2927808,
-      "size": 504,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
       "rva": 2928784,
       "size": 198,
       "extent_source": "local-function-table",
@@ -5827,13 +5779,6 @@
     {
       "rva": 2933568,
       "size": 715,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
-      "rva": 2934912,
-      "size": 914,
       "extent_source": "local-function-table",
       "class": "TESObjectCELL",
       "window": true
@@ -6370,13 +6315,6 @@
       "size": 245,
       "extent_source": "local-function-table",
       "class": "TESObjectREFR",
-      "window": true
-    },
-    {
-      "rva": 3078192,
-      "size": 398,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -7150,12 +7088,6 @@
     {
       "rva": 3367104,
       "size": 168,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 3384608,
-      "size": 275,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -11899,13 +11831,6 @@
       "window": true
     },
     {
-      "rva": 5211184,
-      "size": 240,
-      "extent_source": "local-function-table",
-      "class": "PathingRequestLOS",
-      "window": true
-    },
-    {
       "rva": 5215776,
       "size": 67,
       "extent_source": "local-function-table",
@@ -13952,12 +13877,6 @@
       "window": true
     },
     {
-      "rva": 5948336,
-      "size": 655,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5953584,
       "size": 285,
       "extent_source": "local-function-table",
@@ -14077,13 +13996,6 @@
       "rva": 6022368,
       "size": 959,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6023872,
-      "size": 233,
-      "extent_source": "local-function-table",
-      "class": "ActiveEffect",
       "window": true
     },
     {
@@ -14414,12 +14326,6 @@
       "size": 268,
       "extent_source": "local-function-table",
       "class": "TESObjectREFR",
-      "window": true
-    },
-    {
-      "rva": 6118400,
-      "size": 110,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -16660,13 +16566,6 @@
       "window": true
     },
     {
-      "rva": 6955024,
-      "size": 306,
-      "extent_source": "local-function-table",
-      "class": "Character",
-      "window": true
-    },
-    {
       "rva": 6956816,
       "size": 277,
       "extent_source": "local-function-table",
@@ -16699,13 +16598,6 @@
       "size": 397,
       "extent_source": "local-function-table",
       "class": "Actor",
-      "window": true
-    },
-    {
-      "rva": 6973264,
-      "size": 399,
-      "extent_source": "local-function-table",
-      "class": "Character",
       "window": true
     },
     {
@@ -16960,13 +16852,6 @@
       "window": true
     },
     {
-      "rva": 7128896,
-      "size": 246,
-      "extent_source": "local-function-table",
-      "class": "Character",
-      "window": true
-    },
-    {
       "rva": 7130192,
       "size": 1684,
       "extent_source": "local-function-table",
@@ -17038,13 +16923,6 @@
       "size": 814,
       "extent_source": "local-function-table",
       "class": "PlayerCharacter",
-      "window": true
-    },
-    {
-      "rva": 7172448,
-      "size": 827,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
       "window": true
     },
     {
@@ -18929,18 +18807,6 @@
       "window": true
     },
     {
-      "rva": 7897248,
-      "size": 262,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 7897520,
-      "size": 240,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 7899696,
       "size": 529,
       "extent_source": "local-function-table",
@@ -18999,6 +18865,139 @@
       "size": 767,
       "extent_source": "local-function-table",
       "class": "TempLoadGameBuffer",
+      "window": true
+    },
+    {
+      "rva": 7920656,
+      "size": 67,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7922464,
+      "size": 623,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7923104,
+      "size": 171,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7931952,
+      "size": 311,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
+      "window": true
+    },
+    {
+      "rva": 7932272,
+      "size": 280,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
+      "window": true
+    },
+    {
+      "rva": 7937200,
+      "size": 246,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
+      "window": true
+    },
+    {
+      "rva": 7938112,
+      "size": 267,
+      "extent_source": "local-function-table",
+      "class": "ActorMover",
+      "window": true
+    },
+    {
+      "rva": 7939664,
+      "size": 1336,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7943984,
+      "size": 1486,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7949936,
+      "size": 673,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7951184,
+      "size": 2313,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7954096,
+      "size": 1283,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7959280,
+      "size": 1196,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7960496,
+      "size": 944,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7961456,
+      "size": 226,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7963728,
+      "size": 120,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7965056,
+      "size": 440,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7966000,
+      "size": 231,
+      "extent_source": "local-function-table",
+      "class": "MovementControllerNPC",
+      "window": true
+    },
+    {
+      "rva": 7968016,
+      "size": 578,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7996560,
+      "size": 396,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]

@@ -31,6 +31,7 @@
 // a_knockState, a_index, a_ref, a_root, a_recursive, a_position, a_controller: GUESS(low)
 // a_ragdoll, a_enable, a_immediate, a_unk1, a_unk2, a_unk3, Slot<index>, unk<offset>: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// bhkCharacterController::GetFallDistance: SYMBOLS(tesv-2013-map); that the function at 0x1064a70 is that method is a guess
 #pragma once
 
 #include <cstddef>
@@ -221,6 +222,7 @@ public:
     virtual void GetPositionImpl(hkVector4& a_position, bool a_applyCenterOffset) const;  // 02
 
     void ApplyWantedState();  // callee at 0x1065f00
+    float GetFallDistance() const;  // compared: 0x1064a70, in bshavok/bhkCharacterController_1064a70.cpp
 
     bool IsQuadruped() const { return (flags & kQuadruped) != 0; }
 
