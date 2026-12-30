@@ -4,9 +4,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_2_f4_mbstarrayheap-bstarray.cpp:264 (BSPathBuilder::FindLoadedNodeIndices, CC0-1.0); the checked range and the loop follow it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_5_f4.cpp:318 (CC0-1.0); the cell checks follow the loop there.
-// BSPathBuilder::FindLoadedVirtualNodeRange, BSPathBuilder, BSVirtualPathingNode, BSVirtualPathingNode::IsVirtualTeleportDoorNode, BSPathingLocation, BSPathingLocation::GetPathingCell, BSPathingCell, BSPathingCell::QAttached, VirtualPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathBuilder::FindLoadedVirtualNodeRange, BSPathBuilder, BSVirtualPathingNode, BSPathingLocation, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingCell::GetType, Write, Read, FixupNumericID, GetSpace, GetBhkWorld, QValid, QAttached: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); slot order as in BSPathingLocation.h
-// BSPathingCell::pathingCell, BSPathingLocation::pathingCell, BSVirtualPathingNode::actionAtNode, nodes, unk00, unk0C, unk2C, a_maxSteps, a_first, a_last: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
+// BSVirtualPathingNode::IsVirtualTeleportDoorNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged BSPathingSolution_11d9080.h and BSPathingSolution_11d7c10.h name it
+// BSPathingLocation::GetPathingCell: GUESS(low); as in the merged PathBuilderFlight_501900.h and BSPathingLocation.h
+// BSVirtualPathingNode::location, BSVirtualPathingNode::actionAtNode, nodes, unk00, unk0C, unk2C, a_maxSteps, a_first, a_last: GUESS(low)
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, BSTSmallArray, GetData, capacity, size: from bscore/BSTSmartPointer_194880.h and bscore/BSTSmallArray_19aa30.h, labelled there
 // BSPathBuilder, request08, path10: from unmapped/support/BSPathBuilder_12054a0.h, labelled there
 // VirtualPath, VirtualPath::GetNode, GetVirtualPath: GUESS(low); the path-detail prefix viewed as a virtual-node array
