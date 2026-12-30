@@ -60,7 +60,7 @@ class bhkRigidBody : public bhkWorldObject
 {
 public:
     ~bhkRigidBody() override;                                            // 00
-    virtual bhkRigidBodyCinfo* GetRigidBodyCinfo(std::uint64_t& a_created);  // 2F
+    virtual bhkRigidBodyCinfo* GetRigidBodyCinfo(bool& a_created);  // 2F
 };
 
 class NiCollisionObject : public NiObject

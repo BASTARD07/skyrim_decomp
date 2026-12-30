@@ -56,6 +56,6 @@ class BSAnimInteractionMarker : public NiExtraData
 public:
     void SaveBinary(NiStream& a_stream) override;  // 1B; compared: 0xff4390
 
-    PointAndWordff4200 marker;  // 18; the position and the flags
+    PointAndWordff4200 marker;  // 18; the position and a 16-bit value
 };
 static_assert(offsetof(BSAnimInteractionMarker, marker) == 0x18, "BSAnimInteractionMarker::marker offset");
