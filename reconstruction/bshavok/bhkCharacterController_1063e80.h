@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing, except the bodies listed under "Adapted bodies" below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharacterController, hkpAllCdPointTempCollector, hkpClosestCdPointCollector, hkpCdPointCollector: STANDIN EXE_RTTI; partial views, only what the function needs
-// bhkCharacterController::TryMoveTo, bhkCharacterController::sub_1402A22F0, bhkCharacterController::radius, hkpWorld::LinearCast, bhkCollisionFilter, bhkCollisionFilter::SetLayerBitfield: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetClassType, DeleteThis, GetPositionImpl, SetPositionImpl, GetTransformImpl, a_transform, height, unk30C, a_pos, a_applyCenterOffset, a_forceWarp, shapes, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkCharacterController::TryMoveTo, bhkCharacterController::sub_1402A22F0, bhkCharacterController::radius, bhkCharacterController::height, bhkCharacterController::unk30C, hkpWorld::LinearCast, bhkCollisionFilter, bhkCollisionFilter::SetLayerBitfield: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetClassType, DeleteThis, GetPositionImpl, SetPositionImpl, GetTransformImpl, a_pos, a_applyCenterOffset, a_forceWarp, shapes, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4, quad, RE::hkRotation, col0, col1, col2, RE::hkTransform, rotation, translation, hkMotionState, transform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpShape, hkpShapeType, kInvalid, kCapsule, kList, kMOPP, type, hkpConvexShape, hkpConvexShape::radius, hkReferencedObject, memSizeAndFlags, referenceCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld, hkpWorldObject, world, collidable, GetMotionState, SetShape, UpdateShape, CalcContentStatistics: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -20,7 +20,7 @@
 // GetCollidable, GetShape, hkpWorldObject::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveCheckLayers, blockedByTriggers, blockedByCharacters, blockedByGround, blockedByStatics, anyContactBlocks, IsLayerBlocking, SortHits, Free: GUESS(low)
 // GetQuad, SetQuad, GetTransform, GetTranslation, GetLayerBits, GetCollisionFilterInfo, SetCollisionFilterInfo, GetFraction, GetDistance, GetCollidableB, GetContact, GetLayerB, FreeElements, DestructElements, GetCapacityAndFlags, OwnsBuffer, Clear, ClearAndFree, GetHits, GetNumHits, GetHit, Lock, Unlock, GetDepthLimit: GUESS(low)
-// SetInterpolate, Set, GetLayer, GetWorldObject, SetDistance, GetWorld, hit, unweldedNormal, unk298, Slot05 through Slot0F, kLayerMask, kNoDistance, kTriggerLayers, kCharacterLayers, kGroundLayers, kStaticLayers, LayerBit, a_layers, a_checkPath, unk008, unk010: GUESS(low)
+// SetInterpolate, Set, GetLayer, GetWorldObject, SetDistance, GetWorld, hit, unweldedNormal, unk298, Slot05 through Slot0F, kLayerMask, kNoDistance, kTriggerLayers, kCharacterLayers, kGroundLayers, kStaticLayers, LayerBit, a_transform, a_layers, a_checkPath, unk008, unk010: GUESS(low)
 // fGoodPosCheckDepth, fGoodPosCastCheckDepth: GUESS(low); named after the setting names stored beside the values
 // g_collisionFilter, g_vectorOne: GUESS(low)
 // NiPoint3, Setting, hkContainerTempAllocator: declared in the included headers, labelled there

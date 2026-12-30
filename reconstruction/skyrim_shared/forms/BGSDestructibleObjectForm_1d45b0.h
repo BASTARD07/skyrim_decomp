@@ -67,8 +67,8 @@ static_assert(offsetof(SpawnExplosionData, Origin) == 0x40, "SpawnExplosionData:
 static_assert(offsetof(SpawnExplosionData, Rotation) == 0x4C, "SpawnExplosionData::Rotation offset");
 static_assert(offsetof(SpawnExplosionData, fScale) == 0x70, "SpawnExplosionData::fScale offset");
 
-// An explosion in the world. Partial view: only its base and the function that makes one.
-class Explosion : public TESObjectREFR
+// An explosion in the world. Partial view: only the function that makes one.
+class Explosion
 {
 public:
     static Explosion* SpawnExplosion(SpawnExplosionData& arData);  // external: 0x7e42b0

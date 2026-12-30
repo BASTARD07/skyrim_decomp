@@ -5,7 +5,7 @@
 // bhkQuadOrientationController: EXE_RTTI STANDIN; the function is slot 2 of its table
 // points, kNumPoints, groundHeights: GUESS(low); as in bshavok/bhkCharacterController_1067390.h
 // Slot01, UpdatePoints10c9ca0, a_controller, kPointsPerEnd: GUESS(low)
-// ReadLock10c9ca0, world: GUESS(low) STANDIN; as ReadLock of bshavok/bhkSimpleShapePhantom_3ff900.h
+// ReadLock10c9ca0, world: GUESS(low) STANDIN; as ReadLock of bshavok/bhkSimpleShapePhantom_3ff900.h; WorldLock of the included header was tried and does not match, because it also clears itself when it ends
 // hkpMoppShape10c9ca0, childShape: GUESS(low) STANDIN; the kind of shape comes from its number in hkpShapeType, the member from its use here
 // SetTransformedPosition, a_out, a_transform, a_point: GUESS(low); as in bshavok/FreeFunction_c56900.h
 // bhkCharacterController, hkpWorldObject, hkpWorld, bhkWorld, hkpShape, hkpShapeType, hkTransform, hkVector4: from bshavok/bhkCharacterController_1063e80.h, labelled there
