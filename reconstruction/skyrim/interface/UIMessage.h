@@ -1,7 +1,7 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the Fallout 4 decompilation and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFixedString, UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS, IUIMessageData, InterfaceStrings, InterfaceStrings::cursorMenu, InterfaceStrings::dialogueMenu, InterfaceStrings::loadingMenu, InterfaceStrings::mainMenu, InterfaceStrings::tutorialMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString, UIMessage, UIMessage::menu, UIMessage::type, UIMessage::data, UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS, IUIMessageData, InterfaceStrings, InterfaceStrings::cursorMenu, InterfaceStrings::dialogueMenu, InterfaceStrings::hudMenu, InterfaceStrings::loadingMenu, InterfaceStrings::mainMenu, InterfaceStrings::tutorialMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessageQueue, UIMessageQueue::AddMessage, ControlMap, ControlMap::PushInputContext, ControlMap::PopInputContext, MenuControls, MenuControls::AddHandler, MenuControls::RemoveHandler: CRASHLOGGER_PDB(59818@2026.10.24)
 // UI, UI::IsMenuOpen: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_controlMap31a5690, g_menuControls31dfd78, MenuEventHandler::refCount: GUESS(low)
@@ -67,7 +67,7 @@ struct InterfaceStrings
     BSFixedString unk048;        // 048
     std::uint8_t  unk050[0x48];  // 050
     BSFixedString dialogueMenu;  // 098
-    std::uint8_t  unk0A0[0x8];   // 0A0
+    BSFixedString hudMenu;       // 0A0
     BSFixedString mainMenu;      // 0A8
     std::uint8_t  unk0B0[0x8];   // 0B0
     BSFixedString cursorMenu;    // 0B8
