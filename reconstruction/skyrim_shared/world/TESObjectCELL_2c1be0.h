@@ -1,46 +1,18 @@
-// Source exposure: mixed (pinned local image, shared headers and the reference traversal in TESObjectCELL_2c22e0.h).
+// Source exposure: mixed (pinned local image, shared headers, TESObjectCELL_2c22e0.h and a Fallout 4 sibling resemblance reported after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction with the traversal and pointer adaptations named in the header.
-// TESObjectCELL_2c1be0, Table2c1be0, Ptr2c1be0, Ref2c1be0, Collect2c1be0, World2c1be0, Terrain2c1be0, Service2c1be0, State2c1be0: STANDIN GUESS(low)
-// UpdateReferences, Visit2c1be0, Update, Collect, Terrain, index, End, Active, Retain, base, refs, entries, changed, world, flags, lock, cell, ptr, value, i, state2c1be0, service2c1be0: GUESS(low)
+// Code origin: original reconstruction with the traversal adaptation named in the header.
+// TESObjectCELL_2c1be0, Table2c1be0, Ptr2c1be0, Collect2c1be0, World2c1be0, Terrain2c1be0, Service2c1be0, State2c1be0: STANDIN GUESS(low)
+// UpdateReferences, Update2c1be0, Visit2c1be0, Update, Collect, Terrain, index, End, Active, base, refs, entries, changed, world, flags, lock, cell, ptr, value, i, state2c1be0, service2c1be0: GUESS(low)
 // first2c1be0, second2c1be0, third2c1be0, visitor, collect, start, it, result, last, Entry, ConstIterator, ForEach, GetOccupied, BeginImpl, EndImpl, key, capacity, current, end, occupied, a_visit, a_current, a_other, a_start, a_end: GUESS(low)
-// Adapted bodies: Table2c1be0, including iterator traversal and ForEach, follows skyrim_shared/world/TESObjectCELL_2c22e0.h. The pointer copy follows that header's NiPointer.
+// Adapted bodies: Table2c1be0, including iterator traversal and ForEach, follows skyrim_shared/world/TESObjectCELL_2c22e0.h. NiPointer and TESObjectREFR are included from TESObjectCELL_2c0c70.h.
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (reported by the origin check after drafting, not opened or used here, CC0-1.0)
 #pragma once
 #include "bscore/BSScrapArray.h"
-#include "TESObjectCELL_2c22e0.h"
+#include "TESObjectCELL_2c0c70.h"
 
-struct Ref2c1be0 : TESObjectREFR
-{
-    unsigned char unk30[0x10];
-    void* base;
-    void Update();
-};
-struct Ptr2c1be0
-{
-    Ref2c1be0* ptr;
-    // Copy a reference for the duration of a visit.
-    Ptr2c1be0(const Ptr2c1be0& value) : ptr(value.ptr)
-    {
-        ptr = Retain(value.ptr);
-    }
-    // Take one counted reference if available.
-    static Ref2c1be0* Retain(Ref2c1be0* value)
-    {
-        if (value) {
-            value->IncRefCount();
-        }
-        return value;
-    }
-    // Return the counted reference.
-    ~Ptr2c1be0()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-};
+using Ptr2c1be0 = NiPointer<TESObjectREFR>;
+void Update2c1be0(TESObjectREFR*);
 struct Collect2c1be0
 {
     BSScrapArray<Ptr2c1be0>& entries;
@@ -78,8 +50,11 @@ class Table2c1be0
         // Points at an entry of a range.
         ConstIterator(Entry* a_current, const Entry* a_end) : current(a_current), end(a_end) {}
 
+        // Compare the positions of two iterators.
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
+        // Return the occupied entry at this position.
         const Entry& operator*() const { return *current; }
+        // Advance to the next occupied entry or the end.
         const ConstIterator& operator++()
         {
             bool occupied = false;
@@ -99,6 +74,7 @@ class Table2c1be0
         const Entry* end;
     };
 
+    // Find the first occupied slot in the allocated table.
     ConstIterator BeginImpl() const
     {
         ConstIterator first;
@@ -110,6 +86,7 @@ class Table2c1be0
         return first;
     }
 
+    // Return the boundary just beyond the table storage.
     ConstIterator EndImpl() const
     {
         if (Entry* start = entries) {
@@ -169,8 +146,8 @@ struct Visit2c1be0
     // Visit all references, updating the three selected base forms.
     int operator()(Ptr2c1be0 value) const
     {
-        if (value.ptr && (value.ptr->base == first2c1be0 || value.ptr->base == second2c1be0 || value.ptr->base == third2c1be0)) {
-            value.ptr->Update();
+        if (value && (value->data.objectReference == first2c1be0 || value->data.objectReference == second2c1be0 || value->data.objectReference == third2c1be0)) {
+            Update2c1be0(value.get());
         }
         return 1;
     }

@@ -68,6 +68,7 @@ struct Wind2cc880 : public bhkWindListener, Alloc2cc880
 struct Point2cc880
 {
     float x, y, z;
+    // Set the three components of a world-space point.
     Point2cc880(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 struct World2cc880

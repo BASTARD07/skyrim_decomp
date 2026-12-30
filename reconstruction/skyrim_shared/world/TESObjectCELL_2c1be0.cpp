@@ -1,9 +1,9 @@
-// Source exposure: mixed (pinned local image, shared headers and the reference traversal in TESObjectCELL_2c22e0.h).
+// Source exposure: mixed (pinned local image, shared headers, TESObjectCELL_2c22e0.h and a Fallout 4 sibling resemblance reported after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction with the traversal and pointer adaptations named in the header.
+// Code origin: original reconstruction with the traversal adaptation named in the header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2c1be0 TESObjectCELL_2c1be0::UpdateReferences
-// Adapted bodies: Table2c1be0 traversal and Ptr2c1be0 copy from skyrim_shared/world/TESObjectCELL_2c22e0.h, as noted in the header.
+// Adapted bodies: Table2c1be0 traversal from skyrim_shared/world/TESObjectCELL_2c22e0.h, as noted in the header.
 // CI hash: 0x2c1be0 ?UpdateReferences@TESObjectCELL_2c1be0@@QEAAXXZ
 #include "TESObjectCELL_2c1be0.h"
 
@@ -27,8 +27,8 @@ void TESObjectCELL_2c1be0::UpdateReferences()
     refs.Collect(ptr);
     for (unsigned i = 0; i < entries.size(); ++i) {
         const std::size_t index = i;
-        auto value = entries.data()[index].ptr;
-        value->Update();
+        auto value = entries.data()[index].get();
+        Update2c1be0(value);
     }
     if (changed && !(flags & 1) && world) {
         world->Terrain()->Update(this);
