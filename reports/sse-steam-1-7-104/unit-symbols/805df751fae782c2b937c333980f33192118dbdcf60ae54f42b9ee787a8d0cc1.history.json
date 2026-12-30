@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/805df751fae782c2b937c333980f33192118dbdcf60ae54f42b9ee787a8d0cc1.json",
+  "versions": [
+    {
+      "sha256": "805df751fae782c2b937c333980f33192118dbdcf60ae54f42b9ee787a8d0cc1",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "??$_Sort_unchecked@PEAVTextRecord13c24f0@@UTextOrder13c1ba0@@@std@@YAXPEAVTextRecord13c24f0@@0_JUTextOrder13c1ba0@@@Z",
+        "__security_cookie",
+        "??$_Partition_by_median_guess_unchecked@PEAVTextRecord13c24f0@@UTextOrder13c1ba0@@@std@@YA?AU?$pair@PEAVTextRecord13c24f0@@PEAV1@@0@PEAVTextRecord13c24f0@@0UTextOrder13c1ba0@@@Z",
+        "??$_Insertion_sort_unchecked@PEAVTextRecord13c24f0@@UTextOrder13c1ba0@@@std@@YAPEAVTextRecord13c24f0@@PEAV1@QEAV1@UTextOrder13c1ba0@@@Z",
+        "__security_check_cookie",
+        "??$_Make_heap_unchecked@PEAVTextRecord13c24f0@@UTextOrder13c1ba0@@@std@@YAXPEAVTextRecord13c24f0@@0UTextOrder13c1ba0@@@Z",
+        "??0TextRecord13c24f0@@QEAA@$$QEAV0@@Z",
+        "??4TextRecord13c24f0@@QEAAAEAV0@$$QEAV0@@Z",
+        "??$_Pop_heap_hole_by_index@PEAVTextRecord13c24f0@@V1@UTextOrder13c1ba0@@@std@@YAXPEAVTextRecord13c24f0@@_J1$$QEAV1@UTextOrder13c1ba0@@@Z",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??1TextRecord13c24f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -44,6 +44,10 @@ class Unavailable(Exception):
     pass
 
 
+class TimedOut(Unavailable):
+    """gh did not answer in time: no sign of a bad login or a lost network."""
+
+
 class Partway(Unavailable):
     """REST ran out between two pages of a list."""
 
@@ -142,6 +146,7 @@ class Fallback:
         self.owner, self.name = repo.split('/', 1)
         self.prefix, self.run, self.spent, self.lists = f'repos/{repo}', run, False, {}
         self.refused = None  # why GitHub refuses GraphQL as well: reads still queued must not ask again
+        self.timed_out = None  # what the sign-in check said when it got no answer
 
     def ask(self, argv):
         """gh's answer to a GraphQL call. Every one goes through here: after a rate limit no more are sent."""
@@ -159,6 +164,9 @@ class Fallback:
             if self.run(['auth', 'status']).returncode == 0:
                 return True
             self.query(VIEWER)
+        except TimedOut as exc:
+            self.timed_out = str(exc)
+            return False
         except Unavailable:
             return bool(self.refused)  # a rate limit is no sign of a bad login; the next read reports it
         return True

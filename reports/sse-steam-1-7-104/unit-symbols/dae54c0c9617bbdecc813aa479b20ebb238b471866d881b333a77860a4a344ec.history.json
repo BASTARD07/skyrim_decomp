@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dae54c0c9617bbdecc813aa479b20ebb238b471866d881b333a77860a4a344ec.json",
+  "versions": [
+    {
+      "sha256": "dae54c0c9617bbdecc813aa479b20ebb238b471866d881b333a77860a4a344ec",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?Contains@LockedItems188c70@@QEBA_NPEAVItem188c70@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_lock219e578@@3VBSSpinLock@@A"
+      ]
+    }
+  ]
+}

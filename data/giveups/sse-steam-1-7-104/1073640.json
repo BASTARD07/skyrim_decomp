@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "10 forms: several exits, one exit with a result flag, three loop forms"
+      ],
+      "still_differs": "register choice and the order of the thread-local loads before the loop",
+      "suspected_cause": "the inline form of the callee",
+      "best_similarity": 69.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "13 forms: push_back, emplace_back, insert and emplace at the end in every combination"
+      ],
+      "still_differs": "how the end pointer of the list is stored after the second element",
+      "suspected_cause": "guess: another way to fill the list",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

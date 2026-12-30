@@ -30,6 +30,7 @@
 // NiTimeController::Update, a_data: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_d_f2.cpp:177 resembles NiTimeController::GetActive (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiTimeController::GetActive, NiMatrix3::TransposedProduct: GUESS(low); the second as in NiMatrix3_1d6580.h
+// BSGeometry::m_spSkinInstance: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -219,6 +220,7 @@ class BSGeometry : public NiAVObject
 public:
     std::uint8_t          unk110[0x10];       // 110
     NiPointer<NiProperty> m_spProperties[2];  // 120
+    NiRefObject*          m_spSkinInstance;   // 130
 };
 static_assert(offsetof(BSGeometry, m_spProperties) == 0x120, "BSGeometry::m_spProperties offset");
 

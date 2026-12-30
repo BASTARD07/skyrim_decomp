@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2e2164c176c0e2d7b00dc067ee3194b053dfb69527a3f1b039331377328170b1",
+        "object_sha256": "8bfafcd41207465ca28e9c42deb9c4497f515d9f902159134423bbf399d69208",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -52,7 +52,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +63,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x616ce0",
     "schema": 2,
-    "source_sha256": "446354e2b47f5a106c7f95f994be1662f1b034fa9d7df291146ec8fcd1df6de9",
+    "source_sha256": "7471ed75276e086ce6ea49bbdeb41cb38e50d2ecb712c599da1e24b1af83ef7c",
     "status": "pass",
     "symbols": [
       "?Function616ce0@BGSSaveLoadGame_616ce0@@QEAA_NPEAVTESForm@@UBGSChangeFlags@@_N@Z"
@@ -115,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "2b8a07b0e7af0808c603d91aa0f5542639a3ffb95d0f8418a53e6d08b4910ffd",
           "code_sections": 1,
-          "object_sha256": "2e2164c176c0e2d7b00dc067ee3194b053dfb69527a3f1b039331377328170b1"
+          "object_sha256": "8bfafcd41207465ca28e9c42deb9c4497f515d9f902159134423bbf399d69208"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616ce0.cpp",
-          "source_revision": "446354e2b47f5a106c7f95f994be1662f1b034fa9d7df291146ec8fcd1df6de9"
+          "source_revision": "7471ed75276e086ce6ea49bbdeb41cb38e50d2ecb712c599da1e24b1af83ef7c"
         },
         "symbol_map_sha256": "1b018ba54ab9243bd3915b7d1d852d1fce271cd727e0399a5d16a55c5acb4efe",
         "target": {
@@ -192,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616ce0.cpp",
-    "digest": "446354e2b47f5a106c7f95f994be1662f1b034fa9d7df291146ec8fcd1df6de9",
+    "digest": "7471ed75276e086ce6ea49bbdeb41cb38e50d2ecb712c599da1e24b1af83ef7c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

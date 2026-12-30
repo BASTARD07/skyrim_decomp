@@ -13,6 +13,7 @@
 // BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::InsertCopy, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
 // BSTArray::begin, BSTArray::end: GUESS(low); the names that a range-based loop looks for
+// BSTArray::ReleaseStorage, BSTArrayHeapAllocator::Free: GUESS(low); the body is that of Clear in bscore/BSTArray.h
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
@@ -104,6 +105,7 @@ public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0, declared only
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30, declared only
 
+    void Free();               // callee at 0xce0ed0, declared only; releases the buffer
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce0cd0, declared only
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize);  // callee at 0xce0d50, declared only
 
@@ -406,6 +408,16 @@ public:
     {
         if (QItems()) {
             DestructItems(0, this->QSize());
+            this->iSize = 0;
+        }
+    }
+
+    // Gives the buffer back, if there is one, and counts no elements. For arrays in storage with a Free function,
+    // with elements that need no destructor.
+    void ReleaseStorage()
+    {
+        if (QItems()) {
+            this->Free();
             this->iSize = 0;
         }
     }

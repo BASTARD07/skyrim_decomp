@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5adee639f11233fdc86c490d29e0ae44651552379d340d86ba417aa731c61fb.json",
+  "versions": [
+    {
+      "sha256": "e5adee639f11233fdc86c490d29e0ae44651552379d340d86ba417aa731c61fb",
+      "base": null,
+      "added": [
+        "__real@40c90fdb",
+        "__real@c0490fdb",
+        "__real@40490fdb",
+        "__real@3c8efa35",
+        "__real@3f000000",
+        "?RegisterThreatsInView@ThreatTable@@QEAA?AW4ForEachResult@BSContainer@@UThreatsInView@@@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?Functionedbe70@@YAMAEBVNiPoint3@@@Z",
+        "?fCombatThreatViewCone@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?PredictPath@CombatThreat@@QEAA_NMPEAUAnyShape@@@Z",
+        "?Function565570@@YA_NPEBUTagged565570@@0@Z",
+        "?Insert@ThreatList@@QEAAXAEBV?$NiPointer@VCombatThreat@@@@AEBUThreatCompare@@@Z"
+      ]
+    }
+  ]
+}

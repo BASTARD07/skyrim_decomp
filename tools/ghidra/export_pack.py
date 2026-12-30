@@ -986,7 +986,11 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
         t = r['target']
         if inside(t):
             continue
-        if r['target_entry'] == rva and r['ref_type'] not in ('DATA', 'READ', 'WRITE', 'READ_WRITE'):
+        # A function with .pdata has all its code covered by it. A jump to a chunk that the analysis
+        # merged into the body and that has no entry is a tail call to a separate leaf (#6437).
+        tail = bool(entry) and r['mnemonic'] == 'JMP' and any(t == a for a, _ in ranges) \
+            and not img.pdata_intersecting(t, t + 1)
+        if r['target_entry'] == rva and r['ref_type'] not in ('DATA', 'READ', 'WRITE', 'READ_WRITE') and not tail:
             # A branch into this function's own code past the primary .pdata range: no relocation,
             # and the range problem itself is already reported (multiple-pdata, split-body).
             continue
@@ -1020,7 +1024,7 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
         elif execsec and r['target_entry'] == -1 and t not in img.pdata_at:
             ref['resolution'] = 'code-no-function'
             cautions.append('code address 0x%x lies in no analysed function (unwind-less leaf or lambda?)' % t)
-        elif execsec and r['target_entry'] != t and t not in img.pdata_at:
+        elif execsec and r['target_entry'] != t and t not in img.pdata_at and not tail:
             ref['resolution'] = 'mid-function'
             reasons.append('unresolvable-reference')
         elif sec.name == '.rdata' and constant_symbol(img, t, r['mnemonic']):
