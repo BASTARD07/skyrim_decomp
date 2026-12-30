@@ -5,7 +5,8 @@
 // kConvexVertices, kExtendedMeshShape, kTriangleShape, kCompressedMeshShape, kCompressedMesh, kListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there the names of the shape types have no "Shape" at the end
 // hkpSphereRepShape, hkpConvexShape, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // a_radius: GUESS(low)
-// a_type, a_collectionType: GUESS(low)
+// a_type, a_collectionType, a_flag: GUESS(low)
+// kInvalid, kCollection, kUser: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -15,8 +16,10 @@
 
 enum hkpShapeType : std::uint32_t
 {
+    kInvalid = 0,
     kTriangleShape = 3,
     kConvexVertices = 6,
+    kCollection = 7,
     kListShape = 9,
     kExtendedMeshShape = 14,
     kCompressedMeshShape = 16
@@ -29,6 +32,14 @@ public:
         userData(0),
         type(a_type)
     {}
+    // A loaded shape starts without a shape type.
+    hkpShape(hkFinishLoadedObjectFlag a_flag) :
+        hkReferencedObject(a_flag)
+    {
+        if (a_flag.finishing) {
+            type = kInvalid;
+        }
+    }
 
     std::uint64_t userData;  // 10
     hkpShapeType  type;      // 18
@@ -49,10 +60,20 @@ public:
     {
         kList = 0,
         kExtendedMesh = 1,
+        kUser = 3,
         kCompressedMesh = 6
     };
 
     hkpShapeCollection(hkpShapeType a_type, CollectionType a_collectionType);  // callee at 0xb49230
+    // A loaded collection becomes one of the user's own kind until a derived class says otherwise.
+    hkpShapeCollection(hkFinishLoadedObjectFlag a_flag) :
+        hkpShape(a_flag)
+    {
+        if (a_flag.finishing) {
+            type = kCollection;
+            collectionType = static_cast<std::uint8_t>(CollectionType::kUser);
+        }
+    }
 
     hkBool       disableWelding;  // 28
     std::uint8_t collectionType;  // 29, a CollectionType
