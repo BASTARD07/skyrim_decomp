@@ -4,29 +4,20 @@
 // InventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // InventoryChanges::SendContainerChangedEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryChanges::owner, InventoryChanges::entryList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESObjectREFR, formID, ScriptEventSourceHolder, BSTEventSource, SendEvent, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, ScriptEventSourceHolder, BSTEventSource, SendEvent, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESContainerChangedEvent, oldContainer, newContainer, baseObj, itemCount, reference, uniqueID, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/ScriptEventSourceHolder_1da8f0.h
 // a_extraList, a_oldContainer, a_baseObj, unk000, containerChangedSource, unk00: GUESS(low)
 // ExtraDataList: from skyrim_shared/extradata/ExtraDataList_6b3a20.h; ObjectRefHandlePtr, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_4792c0.h; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/extradata/ExtraDataList_6b3a20.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00; the other slots are left out
-
-    std::uint8_t  unk08[0xC];  // 08
-    std::uint32_t formID;      // 14
-    std::uint64_t unk18;       // 18
-};
-static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../forms/TESForm.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

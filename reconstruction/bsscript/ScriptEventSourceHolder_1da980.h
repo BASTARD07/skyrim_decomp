@@ -15,8 +15,9 @@
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESForm, TESForm::~TESForm, TESObjectREFR, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// unk0C, unk14, unk51, unk52, unk54, TESForm::unk08, BSHandleRefObject::refCount, next, event: GUESS(low)
+// BSHandleRefObject, BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESObjectREFR, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// unk0C, unk14, unk51, unk52, unk54, BSHandleRefObject::refCount, next, event: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -24,6 +25,7 @@
 
 #include <intrin.h>
 #include "../bscore/BSSpinLock.h"
+#include "../skyrim_shared/forms/TESForm.h"
 
 class BSHandleRefObject
 {
@@ -51,15 +53,6 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -25,6 +25,7 @@
 #include <cstdint>
 #include "../forms/TESForm.h"
 #include "../../bscore/BSFixedString.h"
+#include "../forms/MagicItem_1f3560.h"
 
 using FormID = std::uint32_t;
 

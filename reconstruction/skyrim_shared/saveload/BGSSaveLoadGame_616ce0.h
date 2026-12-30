@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "BGSSaveLoadGame_61a250.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 extern __declspec(thread) std::uint32_t gFlags_tls_0x670;  // thread data at 0x670
 extern TESDataHandler* g_dataHandler219ded8;               // data at 0x219ded8

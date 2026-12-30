@@ -8,6 +8,8 @@
 
 #include "bssystem/BSPointerHandleManager_1c7bb0.h"
 #include "skyrim_shared/refs/TESObjectREFR.h"
+#include "../forms/BGSSaveFormBuffer_1e5700.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -15,13 +17,13 @@
 class BGSSaveLoadGame;
 class BGSSaveLoadManager;
 
-// Which parts of a form were changed. The merged BGSChangeFlags stand in headers that cannot be included together with TESForm.h.
+// Which parts of a form were changed. The merged BGSChangeFlags stand in headers that cannot be included together with TESForm.h and BGSSaveFormBuffer_1e5700.h.
 struct ChangeFlags_6339a0
 {
     std::uint32_t flags;  // 00
 };
 
-// The merged BGSSaveFormBuffer of TESForm.h has neither its constructor nor these functions.
+// The merged BGSSaveFormBuffer of BGSSaveFormBuffer_1e5700.h has neither its constructor nor these functions.
 class SaveFormBuffer_6339a0 : public BGSSaveFormBuffer
 {
 public:

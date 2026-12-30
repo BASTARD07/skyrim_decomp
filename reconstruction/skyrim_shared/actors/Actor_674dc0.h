@@ -13,11 +13,12 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_2_o2.cpp:780 resembles Actor::TestFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class NiPoint3
 {
@@ -124,19 +125,6 @@ public:
     std::uint32_t flags;         // 108
 };
 static_assert(offsetof(TESRace, flags) == 0x108, "TESRace::flags offset");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void* sourceFiles;              // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;          // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESFormReferenceData : public TESForm
 {

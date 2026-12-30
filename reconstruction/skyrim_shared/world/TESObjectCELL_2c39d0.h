@@ -31,6 +31,7 @@
 #include "../../gamebryo/nimain/NiPointer.h"
 #include "../refs/BSHandleRefObject.h"
 #include "../forms/TESForm.h"
+#include "../forms/ExtraDataList_1e1fd0.h"
 
 namespace BSContainer
 {

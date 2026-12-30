@@ -6,7 +6,7 @@
 // LookupFormByID: GUESS(low); the name of the accepted unit skyrim/ai/BGSProcedureShoutExecState_484a40.h for the function at 0x1e5860
 // g_defaultImpactDataSet31df608, g_text1831b40, kDefaultImpactDataSetID, kFormMemoryContext, a_dataHandler, a_form, a_formID, a_size: GUESS(low) STANDIN
 // preloadable, impactMapCapacity, impactMapFreeCount, impactMapLastFree, impactMapSentinel, impactMapEntries, impactMapUnk28, impactMapUnk30, impactMapUnk48: GUESS(low)
-// TESForm, TESDataHandler, MemoryManager, ScopedCtx_147420: declared in skyrim_shared/forms/TESForm.h, bscore/MemoryManager.h and leaves/ScopedCtx_147420.h
+// TESForm, TESDataHandler, MemoryManager, ScopedCtx_147420: declared in skyrim_shared/forms/TESForm.h, skyrim_shared/forms/TESDataHandler_1e6010.h, bscore/MemoryManager.h and leaves/ScopedCtx_147420.h
 #pragma once
 
 #include <cstddef>
@@ -15,6 +15,7 @@
 #include "../../bscore/MemoryManager.h"
 #include "../../leaves/ScopedCtx_147420.h"
 #include "../forms/TESForm.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 TESForm* LookupFormByID(FormID a_formID);                                  // callee at 0x1e5860
 bool     AddFormToDataHandler(TESDataHandler* a_dataHandler, TESForm* a_form);  // callee at 0x1b6a70

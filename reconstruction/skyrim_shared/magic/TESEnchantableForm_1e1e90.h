@@ -33,7 +33,7 @@ public:
 // Set while an editor ID is being asked for.
 extern bool g_editorIDQueryBusy21a3788;  // data at 0x21a3788
 
-// Declared again: the class in the included forms/TESForm.h has no functions.
+// Declared again: the class in forms/MagicItem_1f3560.h has no functions.
 class TESEnchantableForm : public BaseFormComponent
 {
 public:

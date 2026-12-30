@@ -12,8 +12,7 @@
 // BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // MiddleLowProcessData, MiddleLowProcessData::hourPackageEvaluated: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleHighProcessData, HighProcessData: CRASHLOGGER_PDB(59818@2026.10.24); named only
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, Actor, Actor::currentProcess, ExtraDataList, TESPackage, TESPackage::procedureType, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the members not used here are only partly named
-// TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, Actor, Actor::currentProcess, ExtraDataList, TESPackage, TESPackage::procedureType, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the members not used here are only partly named
 // AIProcess::LoadPackageFromExtraData, AIProcess::ClearCurrentDataforProcess, AIProcess::SetTarget, AIProcess::SetTarget_MiddleHigh, AIProcess::ClearTarget_MiddleHigh, AIProcess::SetLowProcessFlag, AIProcess::SetSandboxLocation, AIProcess::CheckforNewPackage, AIProcess::CheckforNewPackage_High, AIProcess::CheckforNewPackage_MiddleHigh, AIProcess::CheckforNewPackage_Priv: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling calls the class AIProcess, here ActorProcess
 // ActorPackage::InitFromPackage, ActorPackage::ReplaceInstanceData, ActorPackage::Clear, Actor::AddChangeFlagsForPackage, Procedure, Procedure::GetProcedureCount, IAIWorldLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetPackageExtra, GetPackageExtraTarget, GetPackageExtraIndex, GetPackageExtraComplete, GetPackageExtraActivate, GetPackageExtraDoneOnce, RemovePackageExtra, RemovePackageStartLocation, GetActorPackageData, SetActorPackageData, RemoveActorPackageData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -22,6 +21,9 @@
 // kNoProcedure, g_invalidHandle219e55c, unk*, a_* parameter names: GUESS(low)
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Calendar, g_calendar21a05d0: from skyrim_shared/world/Calendar_785fe0.h, labelled there
+// TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +32,7 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../skyrim_shared/world/Calendar_785fe0.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class Actor;
 class ActorProcess;
@@ -48,29 +51,6 @@ struct RefHandleValue6eac50 : ObjectRefHandle
 {
     RefHandleValue6eac50(const RefHandleValue6eac50& a_rhs) { handle = a_rhs.handle; }
 };
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E,
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    Actor* AsActor();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESPackage : public TESForm
 {
