@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfefca0 BSParticleSystemManager::Functionfefca0
+// CI hash: 0xfefca0 ?Functionfefca0@BSParticleSystemManager@@QEAAXAEAVNiUpdateData@@@Z
 // Adapted bodies: none in this file; NiTArray::SetAt in the included header, as cited there
 #include "BSParticleSystemManager_fefca0.h"
 

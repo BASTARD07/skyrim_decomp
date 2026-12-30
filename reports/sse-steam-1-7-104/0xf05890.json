@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0b02a4a0003b088d1762202584fafccb31d937badf5b9faa7e816991a13be4ae",
+        "object_sha256": "e0b94b727c24d64907ae6f205c212cd080c97fb5eccee160d91ac641b3f2459c",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/gamebryo/niparticle/NiParticles_f05890.cpp",
           "reconstruction/gamebryo/niparticle/NiParticles_f05890.h",
           "reconstruction/gamebryo/niparticle/NiRefObject_18f470.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52834911477,
     "rva": "0xf05890",
     "schema": 2,
-    "source_sha256": "a5077ca42ab9fb477be75a79dbb0912d96cdcfda4dd4c772ba8af416afb5117e",
+    "source_sha256": "1ddc4f0e8ea59aa40d64e0c28f1aab025731ce426f0ae5e0819dd13d1167673a",
     "status": "pass",
     "symbols": [
       "??_GNiParticles@@UEAAPEAXI@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "72014676fea3e14a100949fbe873e9178ca1214427a53add26a5d2ea6f7744e7",
           "code_sections": 1,
-          "object_sha256": "0b02a4a0003b088d1762202584fafccb31d937badf5b9faa7e816991a13be4ae"
+          "object_sha256": "e0b94b727c24d64907ae6f205c212cd080c97fb5eccee160d91ac641b3f2459c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiParticles_f05890.cpp",
-          "source_revision": "a5077ca42ab9fb477be75a79dbb0912d96cdcfda4dd4c772ba8af416afb5117e"
+          "source_revision": "1ddc4f0e8ea59aa40d64e0c28f1aab025731ce426f0ae5e0819dd13d1167673a"
         },
         "symbol_map_sha256": "c38c7bf4fdddee80a45cfbd776fe3c4dd1fad2ca7dfec6dc32525861f002e414",
         "target": {
@@ -194,9 +195,10 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiParticles_f05890.cpp",
-    "digest": "a5077ca42ab9fb477be75a79dbb0912d96cdcfda4dd4c772ba8af416afb5117e",
+    "digest": "1ddc4f0e8ea59aa40d64e0c28f1aab025731ce426f0ae5e0819dd13d1167673a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/gamebryo/niparticle/NiParticles_f05890.cpp",
       "reconstruction/gamebryo/niparticle/NiParticles_f05890.h",
       "reconstruction/gamebryo/niparticle/NiRefObject_18f470.h"

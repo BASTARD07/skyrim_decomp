@@ -24,7 +24,9 @@
 // g_ui219e5c0, g_playerCamera31a5478, g_playerControls31a5698, g_crosshairPickData31e0b70, g_zeroPoint331c458, g_crosshairText20aee40, g_lastGrabPickRef32452b0, kNullHandle, kEmptyString: GUESS(low)
 // PlayerCharacter::singleton: STANDIN GUESS(low); the global pointer other merged units bind under this name
 // RefrPointer17ebe0: STANDIN GUESS(low); a smart pointer filled through the 0x17ebe0 lookup below
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of the shared header skyrim_shared/refs/BSPointerHandleLookup.h, copied into this unit
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the declarations of the shared header skyrim_shared/refs/BSPointerHandleLookup.h, copied into this unit
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, BSPointerHandle::handle, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, BSPointerHandleLookup::Lookup: STANDIN GUESS(low); the names of the same shared header
 // BSPointerHandleSmartPointer, HandleManager17ebe0: STANDIN GUESS(low); the names the same shared header gives these lookups
 // HandleManager17ebe0::ResolveHandle: GUESS(low); the shared header's GetSmartPointer, renamed here because this copy also clears a stale handle
@@ -33,8 +35,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 resembles NiPoint3::operator+= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82358 resembles NiMatrix3::GetCol (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -42,7 +44,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 resembles NiPoint3::operator+= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_b_f2.cpp:60 resembles NiMatrix3::GetCol (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140315bb0.cpp:79 resembles REFR_LOCK::IsLocked (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The header's NiPoint3::operator+= follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:57 (MIT); that body was not opened. The header's BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); that body was not opened. The handle smart pointer and its lookup body are copied from this project's shared header skyrim_shared/refs/BSPointerHandleLookup.h, with the release's decremented count named and a stale handle cleared. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36, NiPoint3::operator+= as similar to momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 and momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16, and NiMatrix3::GetCol as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82358 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: none known. The header's NiPoint3::operator+= follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:57 (MIT); that body was not opened. The header's BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); that body was not opened. The handle smart pointer and its lookup body are copied from this project's shared header skyrim_shared/refs/BSPointerHandleLookup.h, with the release's decremented count named and a stale handle cleared. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36, NiPoint3::operator+= as similar to momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 and momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16, and NiMatrix3::GetCol as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:82358 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them; BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // 0x757700 PlayerCharacter::PickCrosshairReference
 #pragma once
 
@@ -50,39 +52,12 @@
 #include <cstdint>
 
 #include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
+
+static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "reference count follows the vtable pointer");
 
 // The handle smart pointer below is this unit's own copy of the shared header
-// skyrim_shared/refs/BSPointerHandleLookup.h; its release keeps the decremented count in a named local.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    // Drops one reference; the object deletes itself once the counted bits reach zero.
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        const std::uint32_t remaining = _InterlockedDecrement(&refCount);
-        if ((remaining & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    // 08
-    long refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
-static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "reference count follows the vtable pointer");
+// skyrim_shared/refs/BSPointerHandleLookup.h.
 
 // One slot of the global handle table.
 struct HandleEntry

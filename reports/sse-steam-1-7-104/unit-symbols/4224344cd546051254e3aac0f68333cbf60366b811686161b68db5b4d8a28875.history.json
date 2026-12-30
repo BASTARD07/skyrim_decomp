@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4224344cd546051254e3aac0f68333cbf60366b811686161b68db5b4d8a28875.json",
+  "versions": [
+    {
+      "sha256": "4224344cd546051254e3aac0f68333cbf60366b811686161b68db5b4d8a28875",
+      "base": null,
+      "added": [
+        "__real@428bfb85",
+        "?GetTransform805070@bhkSimpleShapePhantom@@QEBAXPEAUNiTransform@@@Z"
+      ]
+    }
+  ]
+}

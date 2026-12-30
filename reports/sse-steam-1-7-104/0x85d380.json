@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "024b53ef2861483b0f73180e8b14adcaff1a404bfc6a94a6ea946000ad4f6645",
+        "object_sha256": "008cc1a7173cf0a1ee8635e6ad3abf9eefb83bc761892234a81c241260985e8f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.cpp",
           "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.h",
           "reconstruction/skyrim/ai/combat/NiPointer_8134c0.h"
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52834911477,
     "rva": "0x85d380",
     "schema": 2,
-    "source_sha256": "47668282f9359a419161417e1be8008a26c92483cb111ced5326f9dc7ad8fc5f",
+    "source_sha256": "8c22367f5fdadc816ed7cc61c56ceacbb1f1ec8a807774ea83680a463a2ec6b8",
     "status": "pass",
     "symbols": [
       "??_GCombatTargetLocationSearchResult@@UEAAPEAXI@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "1d9a93f8a91c1099272885484ba686150f4206c9a134acc6a3a0db7a0f688803",
           "code_sections": 1,
-          "object_sha256": "024b53ef2861483b0f73180e8b14adcaff1a404bfc6a94a6ea946000ad4f6645"
+          "object_sha256": "008cc1a7173cf0a1ee8635e6ad3abf9eefb83bc761892234a81c241260985e8f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.cpp",
-          "source_revision": "47668282f9359a419161417e1be8008a26c92483cb111ced5326f9dc7ad8fc5f"
+          "source_revision": "8c22367f5fdadc816ed7cc61c56ceacbb1f1ec8a807774ea83680a463a2ec6b8"
         },
         "symbol_map_sha256": "0442454b3b3ef721a895106757f9a8de58e1e95deef0684d3d251ea376cd8542",
         "target": {
@@ -195,10 +196,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.cpp",
-    "digest": "47668282f9359a419161417e1be8008a26c92483cb111ced5326f9dc7ad8fc5f",
+    "digest": "8c22367f5fdadc816ed7cc61c56ceacbb1f1ec8a807774ea83680a463a2ec6b8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.cpp",
       "reconstruction/skyrim/ai/combat/CombatTargetLocationSearchResult_85d380.h",
       "reconstruction/skyrim/ai/combat/NiPointer_8134c0.h"

@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorMover, ActorMover::actor: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, IMovementInterface, IMovementQueryPathFollowing, MovementControllerNPC: EXE_RTTI
-// TESObjectREFR, BSTSmartPointer, BSIntrusiveRefCounted, ObjectRefHandle, BSPointerHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// TESObjectREFR, BSTSmartPointer, BSIntrusiveRefCounted, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementMessageDoor, MovementMessageActivateDoor, PathingDoor, PathingDoor::QDoor, IncRef, DecRef, uiRefCount, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // location, handle, unk0C, unk2C, a_other, a_key, a_door, a_action, a_parameter, a_location: GUESS(low)
@@ -24,15 +26,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESObjectREFR;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -74,13 +71,6 @@ private:
     }
 
     T* pPtr;  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 class BSNavmeshInfo;

@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "14 forms: lanes read early or late, scaling before or after the lookup"
+      ],
+      "still_differs": "the original scales after the two ways of finding the attacker join; two registers trade places",
+      "suspected_cause": "the inline vector helpers around the sine and cosine helper",
+      "best_similarity": 93.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

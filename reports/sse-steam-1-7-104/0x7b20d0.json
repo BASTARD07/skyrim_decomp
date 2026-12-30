@@ -1,0 +1,222 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "329a68b9c73fd1dfc22d5c2257f3b43fcfdf79ac8dd69ae8ca4a110728cd78a2",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/generated/crashlogger_pdb/types/HeldStateHandler.h",
+          "reconstruction/generated/crashlogger_pdb/types/PlayerInputHandler.h",
+          "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.cpp",
+          "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.h",
+          "reconstruction/unmapped/support/FreeFunction_549640.h",
+          "reconstruction/unmapped/support/UserEvents_d04050.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "d5d9ee89cf33a0de1751adc09c8efb4e065d5ce1",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7e4d9a65940ed9c0c9f30afa3dab19838353e3a41a9b8e740c8e463f30985837",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b05c0820f8e6dfb0976998ccdf86b640132e019098a521f0175b16851d8d8efd",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52822531997,
+    "rva": "0x7b20d0",
+    "schema": 2,
+    "source_sha256": "5f46d9cba2f92d902481b9dd623744207934a6bc6c18d312ef9ee54934d3f80c",
+    "status": "pass",
+    "symbols": [
+      "?Function7b20d0@AttackBlockHandler@@QEAAXPEAVButtonEvent@@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7e4d9a65940ed9c0c9f30afa3dab19838353e3a41a9b8e740c8e463f30985837",
+      "normalized_sha256": "b05c0820f8e6dfb0976998ccdf86b640132e019098a521f0175b16851d8d8efd",
+      "rva": 8069328,
+      "size": 584
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x7b20d0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "20007ef1cb9caa61dd20733353ba6434a80083a30312e502947343eb96a4b7e7",
+          "code_sections": 2,
+          "object_sha256": "329a68b9c73fd1dfc22d5c2257f3b43fcfdf79ac8dd69ae8ca4a110728cd78a2"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 144,
+          "code_bytes_exact": 440,
+          "code_bytes_total": 584,
+          "eh": {
+            "bytes": 100,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 4,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23730320,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 33,
+            "REL32_1": 3,
+            "REL32_4": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 8069328,
+          "size": 584,
+          "symbol": "?Function7b20d0@AttackBlockHandler@@QEAAXPEAVButtonEvent@@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.cpp",
+          "source_revision": "5f46d9cba2f92d902481b9dd623744207934a6bc6c18d312ef9ee54934d3f80c"
+        },
+        "symbol_map_sha256": "b385cdc0dd79094119475de216341674eede8821b7ef81830c7a69591dd13a9f",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x7b20d0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.cpp",
+    "digest": "5f46d9cba2f92d902481b9dd623744207934a6bc6c18d312ef9ee54934d3f80c",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/generated/crashlogger_pdb/types/HeldStateHandler.h",
+      "reconstruction/generated/crashlogger_pdb/types/PlayerInputHandler.h",
+      "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.cpp",
+      "reconstruction/skyrim/controls/AttackBlockHandler_7b20d0.h",
+      "reconstruction/unmapped/support/FreeFunction_549640.h",
+      "reconstruction/unmapped/support/UserEvents_d04050.h"
+    ]
+  },
+  "submitter": "awarebayes",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b385cdc0dd79094119475de216341674eede8821b7ef81830c7a69591dd13a9f.json",
+    "sha256": "b385cdc0dd79094119475de216341674eede8821b7ef81830c7a69591dd13a9f"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

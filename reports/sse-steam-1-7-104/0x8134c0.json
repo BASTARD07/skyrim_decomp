@@ -26,10 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "45a512f5bbdb764dc6540c0cf1b41153ea94303c0b744f9334854f1837468725",
+        "object_sha256": "d2bb9cccc5ac487a2a5e968c4b5cad598ce9eb31d2d19fa458dc30d276e50871",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/gamebryo/nimain/NiQuatTransform.h",
           "reconstruction/skyrim/ai/combat/CombatCoverLocation_816230.h",
           "reconstruction/skyrim/ai/combat/CombatCoverSearchResult_816150.h",
@@ -44,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52834911477,
     "rva": "0x8134c0",
     "schema": 2,
-    "source_sha256": "0e49ae504d0801e2b24ff82005dd6f1653afc0fbf394d666a7d259ddce37b6d1",
+    "source_sha256": "77ef468d54df0842ba2d7164209a09795b81f749daa61354bc7bdeec2d1c91ae",
     "status": "pass",
     "symbols": [
       "?Function8134c0@@YAXPEAUCombatCover_814900@@PEAVBGSLoadGameBuffer@@@Z"
@@ -107,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "b3c3e277c76d599cecbfcc33947e8cdcb2c9b5aa3768815f05cb7e2c0466acec",
           "code_sections": 2,
-          "object_sha256": "45a512f5bbdb764dc6540c0cf1b41153ea94303c0b744f9334854f1837468725"
+          "object_sha256": "d2bb9cccc5ac487a2a5e968c4b5cad598ce9eb31d2d19fa458dc30d276e50871"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_8134c0.cpp",
-          "source_revision": "0e49ae504d0801e2b24ff82005dd6f1653afc0fbf394d666a7d259ddce37b6d1"
+          "source_revision": "77ef468d54df0842ba2d7164209a09795b81f749daa61354bc7bdeec2d1c91ae"
         },
         "symbol_map_sha256": "49d5214c9492569a6c79b18ed42467806c351768dafe1a81636e4ce57d80d1b8",
         "target": {
@@ -196,10 +197,11 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_8134c0.cpp",
-    "digest": "0e49ae504d0801e2b24ff82005dd6f1653afc0fbf394d666a7d259ddce37b6d1",
+    "digest": "77ef468d54df0842ba2d7164209a09795b81f749daa61354bc7bdeec2d1c91ae",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/gamebryo/nimain/NiQuatTransform.h",
       "reconstruction/skyrim/ai/combat/CombatCoverLocation_816230.h",
       "reconstruction/skyrim/ai/combat/CombatCoverSearchResult_816150.h",

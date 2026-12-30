@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bc5d1e5b4be6a26eb62cb02aa374179099eba27f0505336651514c4fa5700a31",
+        "object_sha256": "73e381b718d3697f7efef669464f53cef6b4cfa5e470f1499f82c28dfd5ba50f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatActorRef.h",
           "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
           "reconstruction/skyrim/ai/combat/CombatMagicCasterOffensive_834000.cpp",
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52834911477,
     "rva": "0x834000",
     "schema": 2,
-    "source_sha256": "80e41cee1e7116f1a2951d2022f531d3066013a698a4512c5e86d7bde7e05a41",
+    "source_sha256": "fbb4ce7aa3d7b1b8520c42c708dd705365bc06473e63ba645b8c6878b7c565cd",
     "status": "pass",
     "symbols": [
       "?NotifyStopCast@CombatMagicCasterOffensive@@UEAAXPEAVCombatController_834000@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ad92e5304a15d217ce485a8af65b1c287afd0ec86c1336f769266b3a09049e84",
           "code_sections": 3,
-          "object_sha256": "bc5d1e5b4be6a26eb62cb02aa374179099eba27f0505336651514c4fa5700a31"
+          "object_sha256": "73e381b718d3697f7efef669464f53cef6b4cfa5e470f1499f82c28dfd5ba50f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterOffensive_834000.cpp",
-          "source_revision": "80e41cee1e7116f1a2951d2022f531d3066013a698a4512c5e86d7bde7e05a41"
+          "source_revision": "fbb4ce7aa3d7b1b8520c42c708dd705365bc06473e63ba645b8c6878b7c565cd"
         },
         "symbol_map_sha256": "634c0c70eafe31a0c598b6e9dd149a70fb6cfe580f4a6c14ed0df1cf41482a3e",
         "target": {
@@ -205,9 +206,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterOffensive_834000.cpp",
-    "digest": "80e41cee1e7116f1a2951d2022f531d3066013a698a4512c5e86d7bde7e05a41",
+    "digest": "fbb4ce7aa3d7b1b8520c42c708dd705365bc06473e63ba645b8c6878b7c565cd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatActorRef.h",
       "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
       "reconstruction/skyrim/ai/combat/CombatMagicCasterOffensive_834000.cpp",

@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8585,
-      "matched_bytes": 734789
+      "verified_matches": 8593,
+      "matched_bytes": 738166
     },
     "bastard07": {
       "handle": "bastard07",
@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 428,
-      "matched_bytes": 149298
+      "verified_matches": 452,
+      "matched_bytes": 159468
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 400,
-      "matched_bytes": 211914
+      "verified_matches": 408,
+      "matched_bytes": 213496
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -259,8 +259,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 454,
-      "matched_bytes": 69306
+      "verified_matches": 460,
+      "matched_bytes": 72364
     },
     "maddsoap": {
       "handle": "maddsoap",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 156,
-      "matched_bytes": 15653
+      "verified_matches": 158,
+      "matched_bytes": 16480
     },
     "paultony7": {
       "handle": "paultony7",
@@ -502,8 +502,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 433,
-      "matched_bytes": 33205
+      "verified_matches": 436,
+      "matched_bytes": 34943
     },
     "vibudh007": {
       "handle": "vibudh007",
@@ -550,14 +550,23 @@
       "verified_matches": 8459,
       "matched_bytes": 1400390
     },
+    "wyrmkeep": {
+      "handle": "wyrmkeep",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 110
+    },
     "yn1046": {
       "handle": "yn1046",
       "false_claims": 0,
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 268,
-      "matched_bytes": 17389
+      "verified_matches": 271,
+      "matched_bytes": 18559
     }
   }
 }
