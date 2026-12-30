@@ -28,10 +28,11 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2f3286805b72f354eb4215d9f59c4e0d15c910dfc65ba8c84e8d2781d9adc050",
+        "object_sha256": "1fadbe7e0ed3081c7ee3314555aee5bf8f1a6be1b913121439784003c106caf1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bssystem/BSAutoQueuedResourceCollection_152160.h",
           "reconstruction/bssystem/BSAutoQueuedResourceCollection_19b980.h",
@@ -39,13 +40,14 @@
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerLoadingTask_554c40.h",
           "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.cpp",
           "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.h",
-          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
+          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +71,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52834911477,
     "rva": "0x5465a0",
     "schema": 2,
-    "source_sha256": "a2e7c48efd9d9b2e58dd2f3b24fdb99a012aa97d8f662b648872683a76573ab6",
+    "source_sha256": "34e6bd2736b79c22c056e10f1e8690fc79debfe9cfa6f50d4c090915efb9277a",
     "status": "pass",
     "symbols": [
       "??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBVGraphReferencePtr@@AEBUProjectPathArray554c40@@I@Z"
@@ -108,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "aaedf6a8ddad9d6c70034880065787de9186110f974a80a6a23c2eeba7364435",
           "code_sections": 3,
-          "object_sha256": "2f3286805b72f354eb4215d9f59c4e0d15c910dfc65ba8c84e8d2781d9adc050"
+          "object_sha256": "1fadbe7e0ed3081c7ee3314555aee5bf8f1a6be1b913121439784003c106caf1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.cpp",
-          "source_revision": "a2e7c48efd9d9b2e58dd2f3b24fdb99a012aa97d8f662b648872683a76573ab6"
+          "source_revision": "34e6bd2736b79c22c056e10f1e8690fc79debfe9cfa6f50d4c090915efb9277a"
         },
         "symbol_map_sha256": "6b1d90024d5f5ac1b0099808627c52708a59c44da881022a8d4e49aa1153bcb2",
         "target": {
@@ -204,10 +206,11 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.cpp",
-    "digest": "a2e7c48efd9d9b2e58dd2f3b24fdb99a012aa97d8f662b648872683a76573ab6",
+    "digest": "34e6bd2736b79c22c056e10f1e8690fc79debfe9cfa6f50d4c090915efb9277a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bssystem/BSAutoQueuedResourceCollection_152160.h",
       "reconstruction/bssystem/BSAutoQueuedResourceCollection_19b980.h",
@@ -215,7 +218,8 @@
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerLoadingTask_554c40.h",
       "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.cpp",
       "reconstruction/gamebryo/nianimation/QueuedReferenceAnimationTask_5465a0.h",
-      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
+      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
     ]
   },
   "submitter": "unwit1",

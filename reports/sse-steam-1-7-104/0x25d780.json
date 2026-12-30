@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9565a64b6b0699c0036e0a716bac10066aaa29d6ea6394671aa3e7836ef011aa",
+        "object_sha256": "5ad27ba04842462a2e124f35dd1590a6683cf57de7df6bce9e2f8e5ff7b73970",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/gamebryo/niparticle/NiRefObject_18f470.h",
           "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.cpp",
           "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52834911477,
     "rva": "0x25d780",
     "schema": 2,
-    "source_sha256": "f2ce249061b804db2c6b540e93b941294f31a2b3c0141784c5c9970fa1e7a564",
+    "source_sha256": "6787cf878a782af6f46f02347d10585a25b6ded4df226df6d398cb942e687c19",
     "status": "pass",
     "symbols": [
       "??_GBGSArtObjectCloneTask@@UEAAPEAXI@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "27586758d1727025a9b0b52c7b17e1a568b54f86e8db4ccd4176edecd46b3fc1",
           "code_sections": 1,
-          "object_sha256": "9565a64b6b0699c0036e0a716bac10066aaa29d6ea6394671aa3e7836ef011aa"
+          "object_sha256": "5ad27ba04842462a2e124f35dd1590a6683cf57de7df6bce9e2f8e5ff7b73970"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.cpp",
-          "source_revision": "f2ce249061b804db2c6b540e93b941294f31a2b3c0141784c5c9970fa1e7a564"
+          "source_revision": "6787cf878a782af6f46f02347d10585a25b6ded4df226df6d398cb942e687c19"
         },
         "symbol_map_sha256": "ac4f6ffe803a8c2b42b44d122bb5a5c36b61caa894c382c0aaf8833bfe86cf41",
         "target": {
@@ -194,9 +195,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.cpp",
-    "digest": "f2ce249061b804db2c6b540e93b941294f31a2b3c0141784c5c9970fa1e7a564",
+    "digest": "6787cf878a782af6f46f02347d10585a25b6ded4df226df6d398cb942e687c19",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/gamebryo/niparticle/NiRefObject_18f470.h",
       "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.cpp",
       "reconstruction/skyrim_shared/forms/BGSArtObjectCloneTask_25d780.h"

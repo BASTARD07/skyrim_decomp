@@ -6,7 +6,8 @@
 // BGSPackageDataRef: EXE_RTTI
 // BGSPackageDataRef::Function453b70, BGSPackageDataRef::unk00, BGSPackageDataRef::unk18: GUESS(low); virtual slot 5, declared here as a plain member
 // PackageTargetKey, PackageTargetKey::unk00, PackageTargetKey::unk08, PackageTargetResolver, PackageTargetResolver::Function4a5a30, a_key: GUESS(low); the names the merged unit BGSPackageDataRef_453cc0.h gives them
-// TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR::objectReference, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30: GUESS(low)
 #pragma once
 
@@ -14,6 +15,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
+#include "../../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -25,11 +27,6 @@ public:
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject;
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

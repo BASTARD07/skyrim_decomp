@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4464d12b01b18152319b9b198f3dc916b94a788759c5923792a364547f453afe",
+        "object_sha256": "bcac0591f1ff88a29465aa5ca3d17f0bb05440ac71bdb712a9fbe28a8bdff967",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSAudioManager_ccfe00.cpp",
@@ -34,13 +34,14 @@
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSSpinLockGuard_ccc3d0.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim_shared/world/SpinLock6437f0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52834911477,
     "rva": "0xccfe00",
     "schema": 2,
-    "source_sha256": "9a719d0f69b6991b4131eba8fc56761752976f8c5e4aca87548b13541ba50e7a",
+    "source_sha256": "7d2a95dee813e7ef94b6fd4d1efae4f5c010c6de7e232dd3ac8ac2128ff94925",
     "status": "pass",
     "symbols": [
       "?NewMessage@BSAudioManager@@QEAAPEAVBSSoundMessage@@PEBV2@@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "a1d2e4d339a679fbeb22e3bb579debb461f8e536fa45e2368ebde1c226d7643f",
           "code_sections": 3,
-          "object_sha256": "4464d12b01b18152319b9b198f3dc916b94a788759c5923792a364547f453afe"
+          "object_sha256": "bcac0591f1ff88a29465aa5ca3d17f0bb05440ac71bdb712a9fbe28a8bdff967"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsaudio/BSAudioManager_ccfe00.cpp",
-          "source_revision": "9a719d0f69b6991b4131eba8fc56761752976f8c5e4aca87548b13541ba50e7a"
+          "source_revision": "7d2a95dee813e7ef94b6fd4d1efae4f5c010c6de7e232dd3ac8ac2128ff94925"
         },
         "symbol_map_sha256": "9186866d46c9abdb19791abc344070d7b198eb7127adf8f682985f3b98fcd9d7",
         "target": {
@@ -199,7 +200,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsaudio/BSAudioManager_ccfe00.cpp",
-    "digest": "9a719d0f69b6991b4131eba8fc56761752976f8c5e4aca87548b13541ba50e7a",
+    "digest": "7d2a95dee813e7ef94b6fd4d1efae4f5c010c6de7e232dd3ac8ac2128ff94925",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSAudioManager_ccfe00.cpp",
@@ -207,6 +208,7 @@
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSSpinLockGuard_ccc3d0.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim_shared/world/SpinLock6437f0.h"
     ]
   },

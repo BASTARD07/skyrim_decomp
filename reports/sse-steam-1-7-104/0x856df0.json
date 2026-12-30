@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3f87840126f37b8d6607defdf6b2b06849fb0f97fb59a4b26d940e011af1a7a4",
+        "object_sha256": "035efb63e43b5eb1144d42f6e10df34a10e5ce2f80457a0d7447332a29df4d31",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatActorRef.h",
           "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
           "reconstruction/skyrim/ai/combat/CombatState_856df0.cpp",
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52834911477,
     "rva": "0x856df0",
     "schema": 2,
-    "source_sha256": "cbf01ba6fbf8dd9dbe65c1e36431733d0382bcd966ef371d057151068bc25405",
+    "source_sha256": "12857eb0f19b8fd3e66dfd8ea34280212591a5edc32066676bdf0f9f2a91e156",
     "status": "pass",
     "symbols": [
       "?CheckShouldHide@CombatState@@QEBA_NXZ"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "10c7bf7ea11cf1f153ff141170ff791eaa7318d8a6aaf605c5c5a4652d2515f2",
           "code_sections": 5,
-          "object_sha256": "3f87840126f37b8d6607defdf6b2b06849fb0f97fb59a4b26d940e011af1a7a4"
+          "object_sha256": "035efb63e43b5eb1144d42f6e10df34a10e5ce2f80457a0d7447332a29df4d31"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatState_856df0.cpp",
-          "source_revision": "cbf01ba6fbf8dd9dbe65c1e36431733d0382bcd966ef371d057151068bc25405"
+          "source_revision": "12857eb0f19b8fd3e66dfd8ea34280212591a5edc32066676bdf0f9f2a91e156"
         },
         "symbol_map_sha256": "301d508f93f544e47c28636ab5e7b624aa8b7fa23b191ce28c48555799f522ed",
         "target": {
@@ -214,9 +215,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatState_856df0.cpp",
-    "digest": "cbf01ba6fbf8dd9dbe65c1e36431733d0382bcd966ef371d057151068bc25405",
+    "digest": "12857eb0f19b8fd3e66dfd8ea34280212591a5edc32066676bdf0f9f2a91e156",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatActorRef.h",
       "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
       "reconstruction/skyrim/ai/combat/CombatState_856df0.cpp",

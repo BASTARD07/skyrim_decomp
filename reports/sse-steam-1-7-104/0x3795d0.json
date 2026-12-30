@@ -26,18 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "507815cec138750125ddcbe33cb8e43bd69c04cf56a0eb53508c9dd72156c276",
+        "object_sha256": "fa199010b30a700769c82b2bcbc3cd8857d17e48c8f0e82b0840663fc47a093b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscript/ConsoleFunctions_3795d0.cpp",
           "reconstruction/bsscript/ConsoleFunctions_3795d0.h",
-          "reconstruction/bsscript/TESObjectREFR_3793f0.h"
+          "reconstruction/bsscript/TESObjectREFR_3793f0.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "16fc952a519f00630c977992fb9275f5278d4524",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bd3f0b62f3cb5a29dd73b431a26f5801b3bb7b64",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52654491410,
+    "run_id": 52834911477,
     "rva": "0x3795d0",
     "schema": 2,
-    "source_sha256": "6b9491516f539308494b426443d258c1c3c4a533d7a54629ddac69792f1bf44c",
+    "source_sha256": "5274ac1a727151cf71b2e04ec0c4d74e020687a053b520d94722c397d98cf207",
     "status": "pass",
     "symbols": [
       "?SetTreeLeafAmplitude@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "e02080fd86747e778a42428f9da0436104d550ff812ad4941031479c3bc6b591",
           "code_sections": 1,
-          "object_sha256": "507815cec138750125ddcbe33cb8e43bd69c04cf56a0eb53508c9dd72156c276"
+          "object_sha256": "fa199010b30a700769c82b2bcbc3cd8857d17e48c8f0e82b0840663fc47a093b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConsoleFunctions_3795d0.cpp",
-          "source_revision": "6b9491516f539308494b426443d258c1c3c4a533d7a54629ddac69792f1bf44c"
+          "source_revision": "5274ac1a727151cf71b2e04ec0c4d74e020687a053b520d94722c397d98cf207"
         },
         "symbol_map_sha256": "964cab880e7bad49884a8431591a0b4b327159438e1772957d6190149d424db4",
         "target": {
@@ -176,12 +178,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConsoleFunctions_3795d0.cpp",
-    "digest": "6b9491516f539308494b426443d258c1c3c4a533d7a54629ddac69792f1bf44c",
+    "digest": "5274ac1a727151cf71b2e04ec0c4d74e020687a053b520d94722c397d98cf207",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscript/ConsoleFunctions_3795d0.cpp",
       "reconstruction/bsscript/ConsoleFunctions_3795d0.h",
-      "reconstruction/bsscript/TESObjectREFR_3793f0.h"
+      "reconstruction/bsscript/TESObjectREFR_3793f0.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
     ]
   },
   "submitter": "computergiraffics",

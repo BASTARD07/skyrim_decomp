@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4c30c197cc603221aae2826280637170e599849781d913fd6bfc887077a9b913",
+        "object_sha256": "494532c242f593d6a354f3d1e0e80779e8938e2fbcaeab1093096729a7f7520d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.cpp",
           "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.h",
           "reconstruction/skyrim/magic/MagicCaster_5cd200.h",
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655150320,
+    "run_id": 52834911477,
     "rva": "0x6bb7b0",
     "schema": 2,
-    "source_sha256": "b07dfb3f91de0678d73442776e6f82f8609eb55986a281bd2044c36b12e2fd35",
+    "source_sha256": "b22616f4fcfd41481ed0e80fbfb03f4fbff84ff7742310e0e3cab620cbab98c3",
     "status": "pass",
     "symbols": [
       "?Visit@LoadGameMagicCasterVisitor@@UEAA_NW4CastingSource@MagicSystem@@@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "7b63354a85d1769d896cf02e92bb7efeb698b506bb23d3eada68b44afe358baa",
           "code_sections": 1,
-          "object_sha256": "4c30c197cc603221aae2826280637170e599849781d913fd6bfc887077a9b913"
+          "object_sha256": "494532c242f593d6a354f3d1e0e80779e8938e2fbcaeab1093096729a7f7520d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.cpp",
-          "source_revision": "b07dfb3f91de0678d73442776e6f82f8609eb55986a281bd2044c36b12e2fd35"
+          "source_revision": "b22616f4fcfd41481ed0e80fbfb03f4fbff84ff7742310e0e3cab620cbab98c3"
         },
         "symbol_map_sha256": "ee3ead017dfd7013217071dbdefadef0591b21035b588d25cea186f882824947",
         "target": {
@@ -178,9 +179,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.cpp",
-    "digest": "b07dfb3f91de0678d73442776e6f82f8609eb55986a281bd2044c36b12e2fd35",
+    "digest": "b22616f4fcfd41481ed0e80fbfb03f4fbff84ff7742310e0e3cab620cbab98c3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.cpp",
       "reconstruction/skyrim/magic/LoadGameMagicCasterVisitor_6bb7b0.h",
       "reconstruction/skyrim/magic/MagicCaster_5cd200.h",

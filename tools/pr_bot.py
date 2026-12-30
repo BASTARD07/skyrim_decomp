@@ -2473,6 +2473,19 @@ def unit_symbol(blobs, unit, rva):
                  if int(m[1], 16) == rva), None)
 
 
+def line_name(blobs, unit, rva):
+    """The function name on the unit's own `// 0x<rva> Name` line, or None.
+
+    None as well for a template, whose line names no text in the source, and when the lines disagree.
+    """
+    import rva_headers
+    own = (unit, unit[:-4] + '.h')
+    names = {declaration.partition('(')[0].strip() for n, blob in blobs if n in own
+             for at, declaration in rva_headers.compact_claims(blob.decode('utf-8', 'replace')) if at == rva}
+    words = names.pop().split() if len(names) == 1 else []
+    return words[-1] if words and re.fullmatch(r'~?\w+(?:::~?\w+)*', words[-1]) else None
+
+
 def credit_unchanged(then, now, unit, rva, name):
     """Whether a function kept its own code, judged only for who gets the credit, never for what skips a review.
 
@@ -6837,8 +6850,9 @@ class Bot:
         comment-free definition is identical, and which an admitted review already accepted, is not
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
-        A function its recorded name does not find is looked up by the symbol on its `// CI hash:` line, as a
-        member of a class template is.
+        A function its recorded name does not find is looked up by the name on its unit's `// 0x<rva> Name` line
+        when both sides have the same one, then by the symbol on its `// CI hash:` line, as a member of a class
+        template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
         finds unchanged. That list decides who gets the credit and which approvals cannot merge a head beside a
@@ -6874,6 +6888,10 @@ class Bot:
                         out.add(rva)
                     continue
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
+                if before is None and after is None:
+                    line = line_name(now, unit, rva)
+                    if line and line == line_name(then, unit, rva):
+                        before, after = function_text(then, line), function_text(now, line)
                 if before is None and after is None:
                     symbol = unit_symbol(now, unit, rva)
                     if symbol and symbol == unit_symbol(then, unit, rva):

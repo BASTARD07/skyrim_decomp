@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c12c61282f7c748a3c3f1ee7ae6c09cd4460d6fe166e80d0ebcd7a1d9554c540.json",
+  "versions": [
+    {
+      "sha256": "c12c61282f7c748a3c3f1ee7ae6c09cd4460d6fe166e80d0ebcd7a1d9554c540",
+      "base": null,
+      "added": [
+        "?SetActorCause@TESObjectREFR@@QEAAXPEAVActorCause@@@Z",
+        "?GetAnimationGraphManagerImpl@TESObjectREFR@@QEBA_NAEAUAnimationGraphPointer@@@Z",
+        "?SetActorCauseExtra@ExtraDataList@@QEAAXPEAVActorCause@@@Z",
+        "?GetAnimationGraphManager@IAnimationGraphManagerHolder@@QEBAXAEAUAnimationGraphPointer@@@Z"
+      ]
+    }
+  ]
+}

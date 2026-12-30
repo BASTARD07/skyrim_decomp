@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::AttackPlayerOnSight, GetCrimeFaction: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's name for the second ends in an address
 // iCrimeValueAttackValue, iAttackOnSightViolent, iAttackOnSightNonViolent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor, TESForm, TESObjectREFR, BSHandleRefObject, ExtraDataList, TESPackage, TESFaction, PlayerCharacter, BSSimpleList, currentProcess, extraList, boolBits, boolFlags, GetHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor, TESForm, TESObjectREFR, ExtraDataList, TESPackage, TESFaction, PlayerCharacter, BSSimpleList, currentProcess, extraList, boolBits, boolFlags, GetHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandle, CreateActorHandle, g_nullHandle, GetPlayerCrimeList, Function3b4a90, SimpleListNode, TestFlag, TestFlag2, unk00 to unk200, item, next, handle, refCount, g_player, DoesActorKnowAboutCrime, GetViolentCrimeGoldValue, GetNonViolentCrimeGoldValue: GUESS(low)
 // CalculateValueOfStolenItem: GUESS(low); the Fallout 4 decompilation spells it CalculateValueofStolenItem
 // currentPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there
@@ -21,6 +22,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../refs/BSHandleRefObject.h"
 
 class Actor;
 extern const std::uint32_t g_nullHandle;  // 0x219e55c
@@ -408,14 +410,6 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -7,17 +7,18 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2278 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:42 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403d0000_e_f4.cpp:64 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2278 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:42 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403d0000_e_f4.cpp:64 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // NiFile, NiBinaryStream: EXE_RTTI
 // BSFile: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // bufferAllocSize, bufferReadSize, buffer, file, mode, isGood: CRASHLOGGER_PDB(59818@2026.10.24)
-// ArchiveFile, Archive, BSArchive, NiRefObject, NiPointer, IncRefCount, DecRefCount, DeleteThis, archive, ReadFromArchive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ReadFn, WriteFn, readFn, writeFn, ReadNative_eb97c0, WriteNative_ebf7f0, SetFunctions, Malloc_10ba30, AllocateBuffer, GetBuffer, data, HasNames, unk08, unk00, object, kWholeFile: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// ArchiveFile, Archive, BSArchive, NiRefObject, IncRefCount, DecRefCount, DeleteThis, archive, ReadFromArchive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ReadFn, WriteFn, readFn, writeFn, ReadNative_eb97c0, WriteNative_ebf7f0, SetFunctions, Malloc_10ba30, AllocateBuffer, GetBuffer, data, HasNames, unk08, unk00, kWholeFile: GUESS(low)
 // bufferPos: GUESS(low); CommonLibSSE-NG calls this NiFile member pos
-// a_name, a_archive, a_offset, a_size, a_bufferSize, a_buffer, a_readFn, a_writeFn, a_stream, a_count, a_elemSizes, a_elemCount, a_object: GUESS(low)
+// a_name, a_archive, a_offset, a_size, a_bufferSize, a_buffer, a_readFn, a_writeFn, a_stream, a_count, a_elemSizes, a_elemCount: GUESS(low)
 // refCount, archiveFlags, archiveOffset: GUESS(low); not declared under this name and scope in the cited sources
 // useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, result, ioSize, trueFilePos, fileSize, fileName, OpenMode, kReadOnly, kWriteOnly, kAppendOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -25,6 +26,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
 class NiBinaryStream;
 
@@ -158,39 +160,6 @@ class Archive : public BSFile, public NiRefObject, public BSArchive
 public:
     // Whether every file in the archive starts with its own name.
     bool HasNames() const { return (archiveFlags >> 8) & 1; }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        object(nullptr)
-    {}
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* a_object)
-    {
-        T* previous = object;
-        if (previous != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            object = a_object;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return object; }
-
-    T* object;  // 00
 };
 
 // A file inside an archive.

@@ -26,20 +26,21 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fcfbcf55fea4bfb0925880f562493d0df6134034c04449da53b994114318cdbe",
+        "object_sha256": "9e416c5a0eefc6af805694834c87e97bbe370465a421b9ee6a71f82b0d6858ab",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.cpp",
           "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.h",
           "reconstruction/skyrim_shared/forms/TESBoundObject_333eb0.h",
           "reconstruction/skyrim_shared/forms/TESForm_1467c0.h",
-          "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h"
+          "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655150320,
+    "run_id": 52834911477,
     "rva": "0x333eb0",
     "schema": 2,
-    "source_sha256": "23eb65393c43ed9f597320320d9442c4606b2ade2ac17a42e8f6873fd107b5e8",
+    "source_sha256": "8065348fe1dd016078b1ed279d8d14458db387e524a2fc524340473afd6d2bd6",
     "status": "pass",
     "symbols": [
       "?GetIsVoiceType@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAVTESForm@@PEAXPEAN@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "c250f2d31e54f3a8a08701cf7e642bc239bcface1a7c5bcfc6b6abc6e4b0972a",
           "code_sections": 1,
-          "object_sha256": "fcfbcf55fea4bfb0925880f562493d0df6134034c04449da53b994114318cdbe"
+          "object_sha256": "9e416c5a0eefc6af805694834c87e97bbe370465a421b9ee6a71f82b0d6858ab"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.cpp",
-          "source_revision": "23eb65393c43ed9f597320320d9442c4606b2ade2ac17a42e8f6873fd107b5e8"
+          "source_revision": "8065348fe1dd016078b1ed279d8d14458db387e524a2fc524340473afd6d2bd6"
         },
         "symbol_map_sha256": "3ef2c097272d075b38b8a1c2cb5676b26267188146c33870478b635f9c154f02",
         "target": {
@@ -178,16 +179,18 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.cpp",
-    "digest": "23eb65393c43ed9f597320320d9442c4606b2ade2ac17a42e8f6873fd107b5e8",
+    "digest": "8065348fe1dd016078b1ed279d8d14458db387e524a2fc524340473afd6d2bd6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.cpp",
       "reconstruction/skyrim_shared/conditions/ConditionFunctions_333eb0.h",
       "reconstruction/skyrim_shared/forms/TESBoundObject_333eb0.h",
       "reconstruction/skyrim_shared/forms/TESForm_1467c0.h",
-      "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h"
+      "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
     ]
   },
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/3ef2c097272d075b38b8a1c2cb5676b26267188146c33870478b635f9c154f02.json",
     "sha256": "3ef2c097272d075b38b8a1c2cb5676b26267188146c33870478b635f9c154f02"
