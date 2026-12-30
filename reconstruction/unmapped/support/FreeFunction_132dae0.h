@@ -31,10 +31,10 @@ class ListBundlesResponse;
 using BundlesCallback = bnet::Callback<bnet::UniquePtr<bnet::Mods::ListBundlesResponse>, bnet::HttpResponseInfo>;
 
 // What a search for bundles asks for.
-// RULE-EXCEPTION: R1, the merged BundleSearchParams.h gives the first list a type of its own that has no inline way to add to it.
+// RULE-EXCEPTION: R1, the function adds to the first list through the push_back of bnet::impl::FixedVector; the type the merged BundleSearchParams.h gives that list has no such add.
 struct BundleSearchParams : public SearchParams
 {
-    // noexcept: the merged header of this class declares it so; the call has no exception entry while the callback waits for its clean-up, the next call has one, and it only clears members.
+    // noexcept: a_callback waits for its clean-up at this call, which has no entry in the exception data while the later call of SetDefaults_133d920 has one; the callee calls nothing and only writes constants into the object, so it cannot throw.
     BundleSearchParams() noexcept;  // callee at 0x13356d0
     ~BundleSearchParams();          // callee at 0x1336f00
 

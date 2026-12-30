@@ -33,7 +33,7 @@ inline std::uint32_t WithBits(std::uint64_t a_flags, bool a_set, std::uint32_t a
 }
 
 // A texture path of a form.
-// RULE-EXCEPTION: R1, partial view: the merged headers with this class declare other slots and members for their own units.
+// RULE-EXCEPTION: R1, partial view: the function calls ReadTextureData as a member of textures 0x10 bytes apart; the merged headers that name that callee declare it as a static function that takes the texture.
 class TESTexture : public BaseFormComponent
 {
 public:
@@ -47,7 +47,7 @@ public:
 };
 
 // The effect shader form.
-// RULE-EXCEPTION: R1, no merged header with this class fits: each has another TESForm, other texture members or an EffectShaderData of its own.
+// RULE-EXCEPTION: R1, partial view: the function converts data at 0x020 with SwapEndian, calls ReadTextureData on five textures from 0x1C0 and the TESForm load steps; no merged header with this class declares all of these.
 class TESEffectShader : public TESForm
 {
 public:
