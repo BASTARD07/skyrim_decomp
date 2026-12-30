@@ -8,13 +8,14 @@
 // TeleportDoorSearch::unk150, ::location, ::unk198, ::links, ::unk1D8 and the members of the stand-ins: GUESS(low)
 // BSNavmeshInfo, PathingLocation11b65c0::location, PathingLocation11b65c0::navMeshInfo, PathingLocation11b65c0::navMeshInfoArray, PathingLocation11b65c0::pathingCell, PathingLocation11b65c0::triangle, PathingLocation11b65c0::flags, PathingLocation11b65c0::clientData, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // BSNavmeshInfoArray, PathingLocation11b65c0::unk0C, PathingLocation11b65c0::unk2C: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../unmapped/support/NavMeshSearchLOS_4eea10.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct ParentSpaceNode;
 struct TeleportLink;
@@ -60,13 +61,6 @@ static_assert(sizeof(TeleportArray) == 0x18, "TeleportArray size");
 class BSPathingCell;
 class BSNavmeshInfo;
 struct BSNavmeshInfoArray;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Has the constructor and the layout of BSPathingLocation.
 class PathingLocation11b65c0

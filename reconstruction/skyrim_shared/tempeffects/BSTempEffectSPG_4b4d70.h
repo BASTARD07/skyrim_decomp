@@ -9,7 +9,7 @@
 // BGSShaderParticleGeometryData::GetValue, BGSShaderParticleGeometryData::kParticleCount, BGSShaderParticleGeometryData::kAlpha: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSShaderParticleGeometryData::unk00, BGSShaderParticleGeometryData::values, NiTObjectArray::vtable, NiTObjectArray::data, NiTObjectArray::capacity, NiTObjectArray::freeIndex, NiTObjectArray::size, NiTObjectArray::GetAt, a_index: GUESS(low)
 // NiAVObject::Slot25 to NiAVObject::Slot34, NiAVObject::unk10, NiAVObject::unk38, NiAVObject::localTranslate, NiAVObject::unk78, PlayerCharacter::unk00: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiObjectPointer, NiObjectPointer::ptr, NiObjectPointer::get: GUESS(low)
 // TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::GetInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -18,31 +18,17 @@
 // BSTempEffectSPG::totalFadeTime, BSTempEffectSPG::fadeTime, BSTempEffectSPG::fadeIn, BGSShaderParticleGeometryData::UpdateShaderGeometry_2a0440, SettingValue, SettingValue::f, SettingValue::u, a_key, a_geometry, a_camera, a_particleCount, a_alpha, a_windSpeed, a_windAngle, NiAVObject::Update_ee0930, Sky::kWindActive: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // NiUpdateData, NiUpdateData::time, NiUpdateData::flags, a_data, Sky::flags, Sky::windSpeed, Sky::windAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_delta: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "BSTempEffect.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiNode;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiUpdateData
 {

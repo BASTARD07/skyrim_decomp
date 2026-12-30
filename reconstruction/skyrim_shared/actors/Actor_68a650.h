@@ -2,7 +2,8 @@
 // Code origin: declarations after the sources named in the labels; HitData as in the merged Actor_6c9200.h; the body is original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// Actor, NiPoint3, TrapData, BGSAttackData, MagicItem, SpellItem, TESObjectWEAP, VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// Actor, TrapData, BGSAttackData, MagicItem, SpellItem, TESObjectWEAP, VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::DoTrap1_1405E5AF0: CRASHLOGGER_PDB(59818@2026.10.24); DoTrap1 in the community headers, slot 58 there
 // HitData: CRASHLOGGER_PDB(59818@2026.10.24)
 // hitPosition, hitDirection, aggressor, target, sourceRef, attackData, weapon, criticalEffect, attackDataSpell, totalDamage, physicalDamage, targetedLimbDamage, percentBlocked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,6 +14,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class BGSAttackData;
@@ -21,14 +23,6 @@ class SpellItem;
 class TESObjectWEAP;
 class TrapData;
 class VATSCommand;
-
-// A point or direction in the world.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 // The record of one hit, filled in before the hit is applied.
 class HitData

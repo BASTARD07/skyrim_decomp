@@ -15,6 +15,7 @@
 
 #include "declarations/TESForm.h"
 #include "skyrim_shared/forms/TESChildCell.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // Partial view of the cell: only the two coordinate accessors this unit calls.
 class TESObjectCELL
@@ -24,13 +25,6 @@ public:
     std::int32_t GetCellY() const;  // callee at 0x2bc640
 };
 
-// A point in the world.
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class TESObjectLAND : public TESForm, public TESChildCell

@@ -19,7 +19,7 @@
 // ReadSavedFormID, ReadForm, LoadValue, wantedID, savedID, loaded, destination, byteCount, swapSize, saveBuffer: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
 // CombatArea::LoadGame, CombatAreaRadius::LoadGame, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::LoadGame, CombatAreaReference::reference, CombatAreaReference::unk54, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, AreaLocation::LoadGame: GUESS(low); the members carry the names of the merged save function in CombatAreaReference_80ef80.h
 // MakeHandle, a_ref, a_out, invalid, result, g_invalidHandle219e55c: GUESS(low); the global keeps the name most merged units give it
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
@@ -28,6 +28,7 @@
 #include <intrin.h>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The merged CombatAreaReference_80ef80.h and CombatArea_80e7f0.h declare these classes for one function each: the first
 // has no load functions, the second has a TESForm without a function table, which a checked cast needs.
@@ -94,14 +95,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // A position and the space that holds it.

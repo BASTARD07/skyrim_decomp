@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc11c093904b92ccd0712ed572f5e131a2bf92733afe38da44687a1d8c05bef1.json",
+  "versions": [
+    {
+      "sha256": "dc11c093904b92ccd0712ed572f5e131a2bf92733afe38da44687a1d8c05bef1",
+      "base": null,
+      "added": [
+        "?GetFreeRotationMode@HorseCameraState@@QEBA_NXZ",
+        "?playerControls@@3PEAVPlayerControls@@EA"
+      ]
+    }
+  ]
+}

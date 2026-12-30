@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2bfc0cd2d3d81383a047d3d235d107eb073336551e4b919a33e625dcef609c4a.json",
+  "versions": [
+    {
+      "sha256": "2bfc0cd2d3d81383a047d3d235d107eb073336551e4b919a33e625dcef609c4a",
+      "base": null,
+      "added": [
+        "?activateAndSyncVariableBindings@hkbBindable@@QEAAHAEBVhkbContext@@_N@Z",
+        "?cacheBindables@hkbBindable@@QEAAXXZ",
+        "?updateBindings@hkbVariableBindingSet@@QEAAXAEBVhkbContext@@_NPEAX@Z"
+      ]
+    }
+  ]
+}

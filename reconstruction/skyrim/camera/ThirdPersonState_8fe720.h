@@ -1,14 +1,15 @@
 // Source exposure: mixed (public community declarations and the pinned image listing).
 // Code origin: tailored declarations for the locally observed camera update and actor handle lifetime.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ThirdPersonState, ThirdPersonState::UpdateRotation, TESCameraState, PlayerInputHandler, TESCamera, PlayerCamera, TESForm, TESObjectREFR, Actor, Actor::GetHeading, Character, PlayerCharacter, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, NiQuaternion, NiPoint2, NiPoint3, rotation, targetYaw, currentYaw, freeRotation, applyOffsets, GetFreeRotationMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ThirdPersonState, ThirdPersonState::UpdateRotation, TESCameraState, PlayerInputHandler, TESCamera, PlayerCamera, TESForm, TESObjectREFR, Actor, Actor::GetHeading, Character, PlayerCharacter, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, NiQuaternion, rotation, targetYaw, currentYaw, freeRotation, applyOffsets, GetFreeRotationMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ThirdPersonState::UpdateRotation, rotation, targetYaw, currentYaw, freeRotation, applyOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::GetRotationX: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorPointer, Function6abb10, Function8fb240, NiQuaternion::FromEulerAnglesXYZ, PlayerCharacter::singleton, unknown layout members and earlier unmodeled vtable signatures: GUESS(low)
 // NiRefObject::refCount: GUESS(low); local spelling of the community reference counter.
 // TESCameraState::~TESCameraState, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, TESCameraState::camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::HandleLookInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSaveFormBuffer, BGSLoadFormBuffer, BSTSmartPointer, BSHandleRefObject::kRefCountMask, NiPoint2::x, NiPoint2::y, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveFormBuffer, BGSLoadFormBuffer, BSTSmartPointer, BSHandleRefObject::kRefCountMask, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::~NiRefObject, TESForm::~TESForm, TESCamera::~TESCamera, PlayerInputHandler::~PlayerInputHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community type is an integer alias, declared here as an incomplete class
 // TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3, unknown08, unknown18, unknown30, unknown5C, unknown84, unknownDC: GUESS(low)
@@ -18,9 +19,8 @@
 #include <cstddef>
 #include <cstdint>
 #include "TESObjectREFR_8f3770.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint2 { float x, y; };
-struct NiPoint3 { float x, y, z; };
 class NiQuaternion
 {
 public:

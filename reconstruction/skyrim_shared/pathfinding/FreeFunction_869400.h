@@ -5,21 +5,13 @@
 // BSNavmesh, BSNavmesh::Function11deea0, BSNavmeshInfo::navMesh: STANDIN GUESS(low); the names the merged units skyrim_shared/pathfinding/BSNavmesh.h and BSPathingLocation_11b66b0.h use
 // BSPathingLocation::Function11b70b0, BSPathingLocation::Function11b7080, BSNavmesh::Function11e3a50, a_triangle, a_point, a_height: GUESS(low)
 // Function869400, NavmeshPoint869400, NavmeshTriangle869400, NavmeshTriangle869400::navMesh, NavmeshTriangle869400::triangle, NavmeshPoint869400::edge, NavmeshPoint869400::unk14, NavmeshPoint869400::point, NavmeshLine869400, NavmeshLine869400::start, NavmeshLine869400::end, Function86c310, LineOptions869400, a_start, a_end, a_out, a_line, a_first, a_second, a_location, a_navMeshInfo, a_other, BSNavmeshInfo::unk00, BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct BSNavmeshInfo;
