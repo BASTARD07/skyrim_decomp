@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "991b5fa40d1ac97da679ee8ef8d31084ea521b0d202678b8714dce4ff89666f5",
+        "object_sha256": "4cf799fec2b741d379128d622e914249e028744b5d02282d5ad880355830190a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "2e00e367d974cc0d6d9ca34496762344ce7d1f31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "8e4382d86282c7752f444ae3622b0ed8eb8a8f42",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52695935367,
     "rva": "0x17b0d90",
     "schema": 2,
-    "source_sha256": "a935a7c19990e8df522f95faefd35716d015e868322302aa1b1fef0b144ad79c",
+    "source_sha256": "274078a2efb4d7a6cd411fe9437929b254fe47e66bfa486db0cda45beb973f28",
     "status": "pass",
     "symbols": [
       "??__Fg_array_3273970@@YAXXZ"
@@ -87,6 +87,9 @@
   "function_id": "sse-steam-1-7-104-0x17b0d90",
   "match_record_schema": 3,
   "matchers": [
+    {
+      "handle": "maddsoap"
+    },
     {
       "handle": "schmuck176"
     },
@@ -114,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "24c7c25d61c779675c6574e012b6de5698ab9afc36cdee29e3a53041e8dd8ec6",
           "code_sections": 1,
-          "object_sha256": "991b5fa40d1ac97da679ee8ef8d31084ea521b0d202678b8714dce4ff89666f5"
+          "object_sha256": "4cf799fec2b741d379128d622e914249e028744b5d02282d5ad880355830190a"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -171,13 +174,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-mhggzvm3-c4drxdyb-5bxw63wi-u2lirn3r-jvighomy-rqnfhcen-ogyq",
-            "object_sha256": "991b5fa40d1ac97da679ee8ef8d31084ea521b0d202678b8714dce4ff89666f5",
+            "map_key": "local-scnlcwjy-heaifmyi-le4vd4dm-y7wf2jla-nxtqy62o-t4kbo35c-5hha",
+            "object_sha256": "4cf799fec2b741d379128d622e914249e028744b5d02282d5ad880355830190a",
             "section_name": ".text$yd",
             "section_number": 27,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-            "source_revision": "a935a7c19990e8df522f95faefd35716d015e868322302aa1b1fef0b144ad79c",
+            "source_revision": "274078a2efb4d7a6cd411fe9437929b254fe47e66bfa486db0cda45beb973f28",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -208,9 +211,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-          "source_revision": "a935a7c19990e8df522f95faefd35716d015e868322302aa1b1fef0b144ad79c"
+          "source_revision": "274078a2efb4d7a6cd411fe9437929b254fe47e66bfa486db0cda45beb973f28"
         },
-        "symbol_map_sha256": "beae650c9968355e4d43732edae27533cc1b87cc9613e1347e933b09aa2a4e6f",
+        "symbol_map_sha256": "24c1fc3f4442c0746d48715578f7a6c26d1a77f958ae43c40cf67e45e4bdedcf",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -221,7 +224,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
-    "digest": "a935a7c19990e8df522f95faefd35716d015e868322302aa1b1fef0b144ad79c",
+    "digest": "274078a2efb4d7a6cd411fe9437929b254fe47e66bfa486db0cda45beb973f28",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/PendingSounds17b0d90.cpp",
@@ -230,10 +233,10 @@
       "reconstruction/bscore/OwningArray5b6ed0.h"
     ]
   },
-  "submitter": "schmuck176",
+  "submitter": "maddsoap",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/beae650c9968355e4d43732edae27533cc1b87cc9613e1347e933b09aa2a4e6f.json",
-    "sha256": "beae650c9968355e4d43732edae27533cc1b87cc9613e1347e933b09aa2a4e6f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/24c1fc3f4442c0746d48715578f7a6c26d1a77f958ae43c40cf67e45e4bdedcf.json",
+    "sha256": "24c1fc3f4442c0746d48715578f7a6c26d1a77f958ae43c40cf67e45e4bdedcf"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
