@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d11c61fa7d965cc09b8f6158c54727fef09cd37865d2f1af3a04c79744fd0c55.json",
+  "versions": [
+    {
+      "sha256": "d11c61fa7d965cc09b8f6158c54727fef09cd37865d2f1af3a04c79744fd0c55",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Functionbd4700@BShkbAnimationGraph_bd4700@@QEAAX_N@Z",
+        "?Lookup@Driverbd4700@@QEAAPEAURagdollbd4700@@XZ",
+        "?collisionTypebd4700@@3UTypebd4700@@B",
+        "?GetHavokProperty@@YA?AUHavokPropertyValue1047d80@@PEBVhkpWorldObject@@I@Z"
+      ]
+    }
+  ]
+}

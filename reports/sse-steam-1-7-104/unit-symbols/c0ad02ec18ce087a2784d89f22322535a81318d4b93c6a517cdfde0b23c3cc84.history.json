@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0ad02ec18ce087a2784d89f22322535a81318d4b93c6a517cdfde0b23c3cc84.json",
+  "versions": [
+    {
+      "sha256": "c0ad02ec18ce087a2784d89f22322535a81318d4b93c6a517cdfde0b23c3cc84",
+      "base": null,
+      "added": [
+        "?Functionbd3d20@BShkbAnimationGraph_bd3d20@@QEAAXXZ",
+        "?Lookup@Driverbd3d20@@QEAAPEAURagdollbd3d20@@XZ",
+        "?constraintTypebd3d20@@3UTypebd3d20@@A",
+        "?Valid@Constraintbd3d20@@QEAAPEAXXZ",
+        "?Release@Bindingbd3d20@@QEAAXXZ",
+        "?Retain@Bindingbd3d20@@QEAAXXZ"
+      ]
+    }
+  ]
+}

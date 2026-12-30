@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionbcf800@BShkbAnimationGraph_bcf800@@QEAA_NAEBVBSFixedString@@@Z": {
+      "rva": 12384256,
+      "size": 553
+    },
+    "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?SetCapacity@?$hkQueue@VhkbEvent@@@@AEAAXH@Z": {
+      "rva": 11317552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionbcf800@BShkbAnimationGraph_bcf800@@QEAA_NAEBVBSFixedString@@@Z",
+        "rva": "0xbcf800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCapacity@?$hkQueue@VhkbEvent@@@@AEAAXH@Z",
+        "rva": "0xacb130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
