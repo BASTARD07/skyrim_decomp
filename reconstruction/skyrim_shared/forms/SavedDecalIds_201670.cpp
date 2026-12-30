@@ -10,15 +10,17 @@
 
 namespace
 {
-// Whether an effect is a simple decal.
-inline bool IsSimpleDecal(const NiPointer<BSTempEffect>& a_effect)
+// An effect as a simple decal; null for any other kind.
+inline BSTempEffectSimpleDecal* AsSimpleDecal(const NiPointer<BSTempEffect>& a_effect)
 {
-    return a_effect.get() && a_effect->GetRTTI() == &BSTempEffectSimpleDecal::Ni_RTTI;
+    if (a_effect.get() && a_effect->GetRTTI() == &BSTempEffectSimpleDecal::Ni_RTTI) {
+        return static_cast<BSTempEffectSimpleDecal*>(a_effect.get());
+    }
+    return nullptr;
 }
 }
 
 // Saves every decal of the list that still exists and is not permanent, with their number in front.
-// NOTE: original tests the decal for null once more after its type is known.
 void SavedDecalIds::Save(BGSSaveGameBuffer* a_buffer)
 {
     const std::uint32_t position = a_buffer->StartVariableSizedValue();
@@ -28,11 +30,9 @@ void SavedDecalIds::Save(BGSSaveGameBuffer* a_buffer)
             const std::uint32_t     id = ids[i];
             NiPointer<BSTempEffect> effect;
             if (BSTempEffect::Function4a9b30(effect, id, useAltCount)) {
-                if (IsSimpleDecal(effect)) {
-                    BSTempEffectSimpleDecal* const decal = static_cast<BSTempEffectSimpleDecal*>(effect.get());
-                    if (decal && !decal->permanent && decal->Function4b3e60(a_buffer)) {
-                        ++count;
-                    }
+                BSTempEffectSimpleDecal* const decal = AsSimpleDecal(effect);
+                if (decal && !decal->permanent && decal->Function4b3e60(a_buffer)) {
+                    ++count;
                 }
             }
         }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_2_f4_mnipoint3copy-nipoint3ops.cpp:587 resembles BSNavmeshTriangle::IsWater (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
-// BSNavmeshTriangle, vertices, triangles, triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the two flag words are one member here because the listing reads both at once
+// BSNavmeshTriangle, vertices, triangles, triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; its two flag words are one member here
 // kWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatPathingGoalPolicyExitWater_8bd280: GUESS(low) STANDIN; the merged constructor of the search, 0x8bd370, sets up the same two members of its goal policy
 // PathingPoint8bd280, BSNavmesh8bd280, PathingTriangle8bd280, PathingRequest8bd280, PathingOwner8bd280, NavmeshSearch8bd280: GUESS(low) STANDIN

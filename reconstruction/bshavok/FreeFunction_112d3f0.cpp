@@ -11,7 +11,7 @@
 namespace
 {
 constexpr std::int32_t kMaxSteps = 4;
-// The largest coordinate that still fits a byte.
+// The first coordinate that is refused; the ones below it fit a byte.
 constexpr std::int32_t kMaxExtent = 255;
 }
 

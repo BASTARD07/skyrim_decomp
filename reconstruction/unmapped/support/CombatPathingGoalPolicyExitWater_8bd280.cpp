@@ -5,7 +5,7 @@
 // 0x8bd280 CombatPathingGoalPolicyExitWater_8bd280::IsGoal
 // CI hash: 0x8bd280 ?IsGoal@CombatPathingGoalPolicyExitWater_8bd280@@QEAA_NPEBUPathingTriangle8bd280@@@Z
 // Adapted bodies: none
-// kThird, triangles, index, corners: GUESS(low)
+// kThird, triangles, index, corners, first, second, third, center: GUESS(low)
 #include "CombatPathingGoalPolicyExitWater_8bd280.h"
 
 namespace
@@ -16,9 +16,9 @@ constexpr float kThird = 0.333333f;
 inline PathingPoint8bd280 GetCenter(const PathingPoint8bd280& a_first, const PathingPoint8bd280& a_second, const PathingPoint8bd280& a_third)
 {
     PathingPoint8bd280 center;
-    center.x = (a_second.x + a_first.x + a_third.x) * kThird;
-    center.y = (a_second.y + a_first.y + a_third.y) * kThird;
-    center.z = (a_second.z + a_first.z + a_third.z) * kThird;
+    center.x = (a_first.x + a_second.x + a_third.x) * kThird;
+    center.y = (a_first.y + a_second.y + a_third.y) * kThird;
+    center.z = (a_first.z + a_second.z + a_third.z) * kThird;
     return center;
 }
 
