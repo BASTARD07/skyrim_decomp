@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 60 helper and loop forms",
+        "older compiler and other options"
+      ],
+      "still_differs": "the original keeps the result of the contains test and tests it again",
+      "suspected_cause": "an inlined contains helper",
+      "best_similarity": 20.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
