@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AgentInput_c348c0: GUESS(low); the recorded hkpAgent3ProcessInput is its beginning, but ends before unk80, which this function reads
-// hkPadSpu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); storage: GUESS(low)
+// hkPadSpu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the recorded hkPadSpu_ types written as one template
+// storage: GUESS(low)
 // bodyA, bodyB, overrideBodyA, input, contactMgr, aTb, distAtT1: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpCdBody, hkpContactMgr, hkpCollisionInput: named only
 // unk80, unk04, unk00, AgentData_c348c0, numKeys, KeyBlock_c348c0, next, keys, KeyStream_c348c0, current, count, previous, kKeysPerBlock, kMaxKeys: GUESS(low)
