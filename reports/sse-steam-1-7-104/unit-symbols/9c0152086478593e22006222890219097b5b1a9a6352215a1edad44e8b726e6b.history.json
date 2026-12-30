@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c0152086478593e22006222890219097b5b1a9a6352215a1edad44e8b726e6b.json",
+  "versions": [
+    {
+      "sha256": "9c0152086478593e22006222890219097b5b1a9a6352215a1edad44e8b726e6b",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?AppendRest143b7f0@@YAXPEAVUrlText_13e5980@@PEBUValue143bf70@@@Z",
+        "__security_cookie",
+        "?g_name1b17140@@3QBDB",
+        "?AddParameter13e5fe0@@YAXPEAVUrlText_13e5980@@PEBD1@Z",
+        "?g_name1b17150@@3QBDB",
+        "?g_true@@3QBDB",
+        "?g_false@@3QBDB",
+        "?g_name1b17170@@3QBDB",
+        "?g_name1b17180@@3QBDB",
+        "?g_name1b17190@@3QBDB",
+        "?g_format1b09fc0@@3QBDB",
+        "?SetFormatted@NumberText139deb0@@QEAAAEAU1@PEBDZZ",
+        "?g_name1b17028@@3QBDB",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?g_name1b173d8@@3QBDB",
+        "?GetPlatformName_143c120@@YAPEBDH@Z",
+        "?g_name1b173e8@@3QBDB",
+        "?g_name1b173f8@@3QBDB",
+        "?g_name1b17408@@3QBDB",
+        "?g_name1b17418@@3QBDB",
+        "?g_format1b58508@@3QBDB",
+        "?SetFormatted@NumberText137eb20@@QEAAAEAU1@PEBDZZ",
+        "?g_name1b17428@@3QBDB",
+        "?g_name1b17438@@3QBDB",
+        "__security_check_cookie",
+        "??1NumberText139deb0@@QEAA@XZ",
+        "??1NumberText137eb20@@QEAA@XZ"
+      ]
+    }
+  ]
+}

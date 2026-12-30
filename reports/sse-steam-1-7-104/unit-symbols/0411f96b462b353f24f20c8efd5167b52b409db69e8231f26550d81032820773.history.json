@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0411f96b462b353f24f20c8efd5167b52b409db69e8231f26550d81032820773.json",
+  "versions": [
+    {
+      "sha256": "0411f96b462b353f24f20c8efd5167b52b409db69e8231f26550d81032820773",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Slot03@LoginOperation1433140@@UEAAXXZ",
+        "?AcquireSRWLockExclusive_13821f0@@YAXPEAULock13052c0@@@Z",
+        "?ReleaseSRWLockExclusive_1382250@@YAXPEAULock13052c0@@@Z",
+        "?Slot03@JobComposite130a960@@UEAAXXZ",
+        "?Function1305a60@Holder1305a60@@QEBA?AV?$shared_ptr@X@std@@XZ",
+        "?DeleteCallback_1309e30@@YAXPEAVBaseCallback@bnet@@@Z",
+        "?Enter_12ed490@QueueLock13a56d0@@QEAAXXZ",
+        "??$_Emplace_reallocate@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@?$vector@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@V?$StdAllocator12dba20@V?$UniquePtr@VBaseCallback@bnet@@@bnet@@@@@std@@QEAAPEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAV23@$$QEAV23@@Z",
+        "?Leave_12ed4a0@QueueLock13a56d0@@QEAAXXZ",
+        "??1ExclusiveGuard1421720@@QEAA@XZ",
+        "??1FinishedCallback13a56d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

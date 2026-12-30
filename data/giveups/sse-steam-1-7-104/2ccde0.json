@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 25 forms: byte, word, bit field, bool and helper tests of the flag; the walk itself agrees"
+      ],
+      "still_differs": "the test of one flag of the loaded data, twice",
+      "suspected_cause": "guess: the flag is read by a member function on a byte",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
