@@ -1,8 +1,9 @@
 // Source exposure: mixed (sibling sources; community declarations; CrashLogger PDB names; sibling symbol map; merged units of this project; the pinned image listing; the executable's run-time type information; bscore/BSCriticalSection_5eec80.h, bscore/BSFixedString.h, bscore/BSSimpleList_183090.h, bscore/BSTArray_3ac6e0.h, bscore/BSTEventSink.h, bscore/MemoryManager.h, skyrim_shared/actors/Actor_73c5c0.h, skyrim_shared/actors/PlayerCharacter_741350.h, skyrim_shared/refs/TESObjectREFR_194880.h).
-// Code origin: ClearTopicList is adapted from the cited sibling body and corrected to the pinned image listing; AdvanceToNextLine is adapted from the project's earlier draft of 0x5efe90 (drafts/sse-steam-1-7-104) and written from the pinned image listing; 0x5edc00 adds no code: the merged unit already compiles it.
+// Code origin: Function5ef2f0 is original, from the pinned image listing; ClearTopicList is adapted from the cited sibling body and corrected to the pinned image listing; AdvanceToNextLine is adapted from the project's earlier draft of 0x5efe90 (drafts/sse-steam-1-7-104) and written from the pinned image listing; 0x5edc00 adds no code: the merged unit already compiles it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5eec80 MenuTopicManager::ClearTopicList
+// 0x5ef2f0 MenuTopicManager::Function5ef2f0
 // 0x5efe90 MenuTopicManager::AdvanceToNextLine
 // CI hash: 0x5efe90 ?AdvanceToNextLine@MenuTopicManager@@QEAAXXZ
 // 0x5f2420 MenuTopicManager::Dialogue::`scalar deleting destructor'
@@ -27,6 +28,33 @@ void MenuTopicManager::ClearTopicList(BSSimpleList<Dialogue*>* a_list, bool a_cl
         skipHeadResponse = false;
     }
     DeleteAllItems(a_list);
+}
+
+// Picks the line of each flagged topic after the first one again, as the speaker's answer may have changed.
+void MenuTopicManager::Function5ef2f0(BSSimpleList<Dialogue*>* a_list)
+{
+    RefPtr17ebe0         speakerPointer(speaker);
+    TESObjectREFR* const ref = speakerPointer.get();
+    if (a_list && ref) {
+        for (BSSimpleList<Dialogue*>* node = a_list->GetNext(); node && !node->IsEmpty(); node = node->GetNext()) {
+            Dialogue* const old = node->GetItem();
+            if (old->unk11) {
+                TESTopic* const     topic = old->unk38;
+                bool                dispositionFailure = false;
+                TESTopicInfo* const topicInfo = topic->GetMatchingInfo(dispositionFailure, ref, g_player3230778);
+                if (topicInfo && !dispositionFailure) {
+                    Dialogue* const dialogue = new Dialogue(topic->ownerQuest, topic, topicInfo, ref, false);
+                    dialogue->currentResponse = &dialogue->responses;
+                    node->GetItem() = dialogue;
+                    if (ref->extraList.GetTopicData163c40(ref) == old) {
+                        ref->extraList.SetTopicData163b50(dialogue);
+                        ref->AddChange(kGameOnlyExtraChange);
+                    }
+                    delete old;
+                }
+            }
+        }
+    }
 }
 
 // Lets the speaker say the next response, or goes on from the line when none is left.
