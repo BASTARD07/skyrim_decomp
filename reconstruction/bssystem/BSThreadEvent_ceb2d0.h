@@ -1,12 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSThreadEvent, BSThreadEvent::InitSDM, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSThreadEvent, BSThreadEvent::InitSDM, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
 // ThreadEventSinkArray, ThreadEventSourceBase, ThreadEventSource, g_threadEventSource, g_threadEventSourceBuffer, fields: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSSpinLock.h"
 
 struct BSTArrayHeapAllocator
 {
@@ -46,18 +48,6 @@ struct ThreadEventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
     ~ThreadEventSinkArray();  // external: 0xceb420
 };
 static_assert(sizeof(ThreadEventSinkArray) == 0x18, "ThreadEventSinkArray size");
-
-struct BSSpinLock
-{
-    BSSpinLock()
-        : owningThread(0)
-        , lockCount(0)
-    {}
-
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x08, "BSSpinLock size");
 
 class ThreadEventSourceBase
 {

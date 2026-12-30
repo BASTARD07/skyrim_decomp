@@ -4,8 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_8_f4.cpp:561
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 resembles BSScrapArray::~BSScrapArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 resembles BSScrapArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSSpinLock, BSScrapArrayAllocator, BSTArrayBase, TESForm, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// BSSpinLock::Lock, BSScrapArrayAllocator::Deallocate, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScrapArrayAllocator, BSTArrayBase, TESForm, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// BSScrapArrayAllocator::Deallocate, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock, BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included bscore/BSSpinLock.h; the callee of Lock is at 0x1b4d80
 // BSTArrayBase::count, BSScrapArray::size, BSScrapArray::operator[], TeleportDoorVisitor2c0aa0::destination, TeleportDoorVisitor2c0aa0::doors, TESObjectCELL::LockReferenceList, GetRandomBelow: GUESS(low)
 // BSScrapArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // TeleportDoorVisitor2c0aa0, TESObjectCELL::ForEachReference2cfda0: GUESS(low); the number is an address
@@ -13,7 +14,6 @@
 // TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::unk008: GUESS(low); placeholders, purpose unknown
 // TESWorldSpace::GetPersistentCell: SYMBOLS(tesv-2013-map)
-// a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_index, a_source, a_destination, a_lastDoor, a_visitor, a_limit: GUESS(low)
 // TESObjectCELL::PickRandomTeleportDoorInSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of PickRandomTeleportDoorInSpace, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_8_f4.cpp:561 (CC0-1.0)
@@ -22,12 +22,7 @@
 #include <cstdint>
 
 #include "../../unmapped/support/FreeFunction_1b53a0.h"
-
-class BSSpinLock
-{
-public:
-    void Lock(std::uint32_t a_pauseAttempts = 0);  // callee at 0x1b4d80
-};
+#include "../../bscore/BSSpinLock.h"
 
 class ScrapHeap;
 

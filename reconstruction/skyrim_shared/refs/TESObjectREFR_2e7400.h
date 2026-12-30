@@ -7,7 +7,8 @@
 // objectInitialized, ScriptEventSourceHolder::GetSingleton, SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::InitScripts, SendInitScript: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSSpinLock, _owningThread, _lockCount, BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // initScriptEvent, a_ref, holder, event, base, unk00, kDeletedFlag: GUESS(low)
 #pragma once
 
@@ -18,18 +19,12 @@
 #include "TESObjectREFR_180a90.h"
 #include "../actors/TESActorBase_2e7400.h"
 #include "../inventory/InventoryChanges_2e6870.h"
+#include "../../bscore/BSSpinLock.h"
 
 // Tells listeners that the scripts of a reference should start.
 struct TESInitScriptEvent
 {
     NiPointer<TESObjectREFR> objectInitialized;  // 00
-};
-
-class BSSpinLock
-{
-public:
-    std::uint32_t _owningThread;  // 00
-    std::uint32_t _lockCount;     // 04
 };
 
 // Hands an event to everyone who asked for it.

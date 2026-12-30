@@ -1,12 +1,13 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through a merged unit; community headers; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below, offsets and virtual slots from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, TESForm, TESBoundObject, TESObjectWEAP, TESFullName, BGSKeywordForm, BGSKeyword, MagicItem, Effect, EffectSetting, BGSProjectile, ActiveEffect, MagicTarget, NiPoint3, BSTArray, BSSpinLock, ObjectRefHandle, FormID, ScriptEventSourceHolder, BSTEventSource, TESHitEvent, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what the function uses
+// Actor, TESObjectREFR, TESForm, TESBoundObject, TESObjectWEAP, TESFullName, BGSKeywordForm, BGSKeyword, MagicItem, Effect, EffectSetting, BGSProjectile, ActiveEffect, MagicTarget, NiPoint3, BSTArray, ObjectRefHandle, FormID, ScriptEventSourceHolder, BSTEventSource, TESHitEvent, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what the function uses
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the merged header skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there; it keeps the lookup at 0x17ed00 out of line
 // CreateRefHandle, SendEvent, TESObjectREFR::GetObjectReference, TESHitEvent::TESHitEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::AddTarget, GetTargetStatsObject, MagicTargetIsActor, IsInvulnerable, InvalidateCommandedActorEffect, CanAddActiveEffect, GetActiveEffectList, Actor::CheckValidTarget, Actor::IsGhost, GetSpellType, SetCastingType, GetCastingType, SetDelivery, GetDelivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, Weapon, Ammo, MagicSystem, CastingSource, SpellType, CastingType, Delivery, kDisease, kAbility, kEnchantment, kPotion, kAddiction, kConstantEffect, kFireAndForget, kTouch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here
-// EffectSettingData, EffectSettingData::flags, EffectSettingData::projectileBase, EffectSetting::data, kNoHitEvent, baseEffect, effects, hostileCount, sourceFiles, formFlags, formID, inGameFormFlags, formType, boundMin, boundMax, FORMTYPE, data, capacity, size, objectReference, angle, location, x, y, z, fullName, keywords, numKeywords, postUpdateDispelList, MagicTarget::flags, _owningThread, _lockCount, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSettingData, EffectSettingData::flags, EffectSettingData::projectileBase, EffectSetting::data, kNoHitEvent, baseEffect, effects, hostileCount, sourceFiles, formFlags, formID, inGameFormFlags, formType, boundMin, boundMax, FORMTYPE, data, capacity, size, objectReference, angle, location, x, y, z, fullName, keywords, numKeywords, postUpdateDispelList, MagicTarget::flags, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_angle, a_projectile, a_effect, a_caster, a_spell, a_target, a_location, a_type, a_rhs, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESHitEvent::target, cause, source, projectile, kPowerAttack, kSneakAttack, kBashAttack, kHitBlocked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); four single bits here
 // AddTargetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim/magic/MagicCaster_5cf950.h
@@ -27,6 +28,7 @@
 #include <cstdint>
 
 #include "../refs/BSPointerHandle_2e7400.h"
+#include "../../bscore/BSSpinLock.h"
 
 class Actor;
 class ActiveEffect;
@@ -589,13 +591,6 @@ struct TESHitEvent
     bool                     kHitBlocked : 1;
 };
 static_assert(sizeof(TESHitEvent) == 0x20, "TESHitEvent size");
-
-struct BSSpinLock
-{
-    std::uint32_t _owningThread;  // 00
-    std::uint32_t _lockCount;     // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x08, "BSSpinLock size");
 
 template <class Event>
 class BSTEventSource
