@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; run-time type information, CrashLogger PDB names and layouts through the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; run-time type information, CrashLogger PDB names and layouts through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, StateInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the function uses is typed
@@ -10,7 +10,13 @@
 // TransitionInfo, TransitionInfoArray, TransitionInfoReference, hkbCondition, hkbContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the functions use is typed
 // startStateId, returnToPreviousStateEventId, randomTransitionEventId, currentStateId, transitionFlags, wildcardTransitionFlags, previousStateId, enable, transitions, eventId, toStateId, fromNestedStateId, condition, flags, fromStateIndex, transitionIndex, stateMachineId: OBSERVED; names and offsets from the image's reflection data
 // collectTransitions, isTrue, a_context, a_nestedStateMachine, a_stateIndex, a_eventId, a_toStateId, a_anyEvent, a_anyToState, a_wildcard, a_transitionsOut: GUESS(low)
-// unk3C, unk44, unk58, unk074, unk084, unk0E0, unk0FC, kUseTriggerInterval, kDisabled, kDisableReturn, kDisableRandom, kDisableCondition, kSelfTransition, kGlobalWildcard, kFromNestedStateValid: GUESS(low)
+// unk44, unk58, unk074, unk084, unk0E0, unk0FC, unk100, unk104, kUseTriggerInterval, kDisabled, kDisableReturn, kDisableRandom, kDisableCondition, kSelfTransition, kGlobalWildcard, kFromNestedStateValid: GUESS(low)
+// toNestedStateId, priority, findBestTransitions, kUseInitiateInterval, kAbutAtEndOfFromGenerator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Functionaf4f70: GUESS(low)
+// ProspectiveTransitionInfo, transitionInfoReference, transitionInfoReferenceForTE, toStateId: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// currentStateIndexAndEntered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// getTransitionInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Functionaf4a70, a_graph, a_reference, StartTransition, a_transition, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +26,7 @@
 #include "hkbGenerator.h"
 
 struct hkPointerMap_af4a30;
+class hkbBehaviorGraph;
 class hkbContext;
 
 // The answer when no state has the id.
@@ -50,10 +57,20 @@ public:
         std::int16_t stateMachineId;   // 04
     };
 
+    // A transition that may start: the reference to it, one for its transition effect, and the state it leads to.
+    struct ProspectiveTransitionInfo
+    {
+        TransitionInfoReference transitionInfoReference;       // 00
+        TransitionInfoReference transitionInfoReferenceForTE;  // 06
+        std::int32_t            toStateId;                     // 0C
+    };
+
     // One transition of a state or of the wildcard array.
     struct TransitionInfo
     {
         static constexpr std::uint16_t kUseTriggerInterval = 0x1;
+        static constexpr std::uint16_t kUseInitiateInterval = 0x2;
+        static constexpr std::uint16_t kAbutAtEndOfFromGenerator = 0x4000;
         static constexpr std::uint16_t kDisabled = 0x20;
         static constexpr std::uint16_t kDisableReturn = 0x40;
         static constexpr std::uint16_t kDisableRandom = 0x80;
@@ -67,7 +84,8 @@ public:
         std::int32_t  eventId;            // 30
         std::int32_t  toStateId;          // 34
         std::int32_t  fromNestedStateId;  // 38
-        std::uint8_t  unk3C[0x6];         // 3C
+        std::int32_t  toNestedStateId;    // 3C
+        std::int16_t  priority;           // 40
         std::uint16_t flags;              // 42
         std::uint32_t unk44;              // 44
     };
@@ -94,6 +112,22 @@ public:
     // Returns the index of the state with this id, or -1 when there is none.
     std::int32_t findStateIndex(std::int32_t a_id);  // compared: 0xaf4a30
 
+    // Gives the flags room for these transitions; guess from the callers.
+    void Functionaf4f70(const TransitionInfoArray* a_transitions, hkArray<std::uint8_t>& a_flags);  // callee at 0xaf4f70
+
+    // Lists the allowed transitions of one state, or of the wildcard array, that have the highest priority.
+    void findBestTransitions(const hkbStateMachine* a_nestedStateMachine, std::int16_t a_stateIndex, std::int32_t a_eventId,
+        std::int32_t a_toStateId, bool a_anyEvent, bool a_anyToState, bool a_wildcard, const hkbContext& a_context,
+        hkArray<TransitionInfoReference>& a_transitionsOut);  // compared: 0xaf56f0
+
+    // Chooses the transition whose effect a_transition uses, then starts it.
+    void Functionaf4a70(const hkbContext& a_context, ProspectiveTransitionInfo& a_transition);  // compared: 0xaf4a70
+
+    // The transition that a reference names.
+    const TransitionInfo& getTransitionInfo(const hkbBehaviorGraph& a_graph, const TransitionInfoReference& a_reference) const;
+
+    void StartTransition(const hkbContext& a_context, ProspectiveTransitionInfo& a_transition, bool a_flag);  // callee at 0xaf71c0, declared only; the merged af7c00.h has another guess at what it is given
+
     // Lists the transitions of one state, or of the wildcard array, that the event and the state allow.
     void collectTransitions(const hkbStateMachine* a_nestedStateMachine, std::int16_t a_stateIndex, std::int32_t a_eventId,
         std::int32_t a_toStateId, bool a_anyEvent, bool a_anyToState, bool a_wildcard, const hkbContext& a_context,
@@ -114,7 +148,10 @@ public:
     hkArray<std::uint8_t>      wildcardTransitionFlags;       // 0D0
     std::uint64_t              unk0E0[3];                     // 0E0
     std::int32_t               previousStateId;               // 0F8
-    std::int32_t               unk0FC[3];                     // 0FC
+    std::int32_t               unk0FC;                        // 0FC
+    std::uint16_t              unk100;                        // 100
+    std::uint16_t              currentStateIndexAndEntered;   // 102
+    std::int32_t               unk104;                        // 104
 };
 static_assert(sizeof(hkbStateMachine::TransitionInfo) == 0x48, "TransitionInfo size");
 static_assert(offsetof(hkbStateMachine::StateInfo, idValue) == 0x68, "StateInfo::idValue offset");
