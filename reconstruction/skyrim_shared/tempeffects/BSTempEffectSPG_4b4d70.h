@@ -18,8 +18,8 @@
 // BSTempEffectSPG::totalFadeTime, BSTempEffectSPG::fadeTime, BSTempEffectSPG::fadeIn, BGSShaderParticleGeometryData::UpdateShaderGeometry_2a0440, SettingValue, SettingValue::f, SettingValue::u, a_key, a_geometry, a_camera, a_particleCount, a_alpha, a_windSpeed, a_windAngle, NiAVObject::Update_ee0930, Sky::kWindActive: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // NiUpdateData, NiUpdateData::time, NiUpdateData::flags, a_data, Sky::flags, Sky::windSpeed, Sky::windAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_delta: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>

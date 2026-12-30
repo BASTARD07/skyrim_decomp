@@ -1,10 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; FO4 sibling names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; MIT)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; MIT); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_b_f4.cpp:60 resembles BSHandleRefObject::DecRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_2_o2.cpp:156 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_0_o2.cpp:186 resembles ReferencePointer::~ReferencePointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,7 +14,7 @@
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
 // TESObjectREFR, TESObjectREFR::Get3D1, TESObjectREFR::IsDead, Actor, Actor::GetHeading, PlayerCharacter, AttackData, AttackData::kRotatingAttack, AttackData::damageMult, AttackData::attackChance, AttackData::attackSpell, AttackData::flags, AttackData::attackAngle, AttackData::strikeAngle, BGSAttackData, BGSAttackData::event, BGSAttackData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
-// Setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // a_name, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_origin, a_node, a_targetRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferencePointer: STANDIN GUESS(low); partial smart pointer for TESObjectREFR
 // g_player, g_strikeConeAngleSetting, g_deadTargetConeMultSetting: GUESS(low); named from use

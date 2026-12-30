@@ -9,9 +9,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Projectile, TESForm, TESObjectREFR, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiRefObject, NiPointer, BSTSmartPointer, NiTransform, InventoryEntryData, BGSExplosion, MagicItem, EffectSetting, NiAVObject, NiLight, QueuedFile, TESAmmo, TESObjectWEAP, RE::ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ObjectRefHandle is an alias in BSPointerHandle.h there
-// BSSoundHandle, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through bsaudio/BSSoundHandle_164a40.h and gamebryo/nimain/NiPoint3_2dfa60.h
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // formType, OBJ_REFR::objectReference, impacts, light, actorCause, shooter, desiredTarget, explosion, spell, castingSource, avEffect, power, speedMult, range, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
-// BSSoundHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // sound, countdownSound, inventoryEntry: GUESS(low); NG calls them sndHandle, sndCountdown and unk148, sound was not taken from the sibling that has it
 // refCount: GUESS(low); NG has the count as _refCount
 // Projectile::QueueModelLoads: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -12,8 +12,8 @@
 // HitData::Function7f08a0, a_source, unk24: GUESS(low)
 // Adapted bodies: NiPointer::operator=, the instantiation of the body in reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, which adapts reconstruction/gamebryo/nianimation/NiTransformInterpolator_f63370.h (CC0-1.0).
 // The origin check reports BSPointerHandle::operator= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT) and NiPoint3::operator= to the Fallout 3 body below; both were written from the pinned image listing, and nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_d_o2.cpp:473 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

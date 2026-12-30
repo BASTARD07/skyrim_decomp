@@ -3,7 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; layouts follow the labelled declarations
 // BSMasterParticleSystem, NiNode: EXE_RTTI
 // NiNode::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBinaryStream, NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
 // BSMasterParticleSystem::LoadBinary, BSMasterParticleSystem::maxEmitterObj: CRASHLOGGER_PDB(59818@2026.10.24)
 // maxParticlesPerFrame, destroyWhenNotInUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // vslot_NN, nodeBytes, unknown128, unk167, FinishNodeLoadee51a0: GUESS(low)

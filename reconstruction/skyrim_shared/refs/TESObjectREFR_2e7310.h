@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, TESObjectSTAT: EXE_RTTI
 // TESObjectREFR::SetStartingPosition, TESObject::IsMarker, TESForm::formID, TESForm::formType, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x54 and 0x42, formID 0x14, formType 0x1a, data 0x40, extraList 0x70
-// NiPoint3, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h and skyrim/controls/TESDataHandler.h
-// ExtraDataList::HasExtraData, FormType, Static, StaticCollection, Tree, Flora, Furniture: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/controls/TESDataHandler.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/controls/TESDataHandler.h
+// TESDataHandler::IsFormIDCreated, ExtraDataList::HasExtraData, FormType, Static, StaticCollection, Tree, Flora, Furniture: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::ResetStartingPosition2e7310, TESObjectREFR::AsActor, AsStatic, kActorFormType, kStartingPositionType, dataHandler219ded8, defaultPosition331c458, Slot000 to Slot053, unk*: GUESS(low)
 #pragma once
 

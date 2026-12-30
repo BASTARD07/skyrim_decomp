@@ -18,10 +18,10 @@
 // InsertValue, IsLargeEnough, AddUnchecked, RebuildObstacles, ObstaclePointer, ReferenceArrayPointer, ReferenceMap, ObstacleMap, BSNavmeshReferenceObstacleArray::formID, navmeshInfos, boundsMin, boundsMax, isLarge, inWorldSpace, height, width, size, hash, previous, index: GUESS(low)
 // a_table, a_key, a_value, a_out, a_array, a_item, a_info, a_body, a_obstacle, a_obstacles, a_operation, a_navmeshes, a_inWorldSpace, a_ref, a_size, a_block: GUESS(low)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, unk08, unk10, unk14, unk1B, unk1C, unk20, unk94, unkB8: GUESS(low); placeholders, purpose unknown
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; MIT)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; MIT); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:503 resembles BSNavmeshReferenceObstacleArray::operatornew (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
 #pragma once
 

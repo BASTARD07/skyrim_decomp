@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; RTTI of the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing, RTTI and community declarations only
-// BSResourceStreamParser, BSResourceNiBinaryStream, NiBinaryStream, BSStreamParserData: EXE_RTTI
+// BSResourceStreamParser, BSResourceNiBinaryStream, BSStreamParserData: EXE_RTTI
 // good, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
 // BSStreamParserData::IsStreamGood, BSResourceStreamParser::IsStreamGood: GUESS(low)

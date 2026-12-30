@@ -3,7 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing, CrashLogger PDB names and community declarations
 // BSFadeNode, NiNode, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTransform, NiUpdateData, rotate, translate, scale, time, flags, UpdateTransformAndBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiMatrix3, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h and gamebryo/nimain/NiPoint3_2dfa60.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // MoveWithOffset, OffsetMoveData, offset, targetTransform, destination, node, offsetX, offsetY, offsetZ, update, Function1534830: GUESS(low)
 // Slot01 to Slot30: GUESS(low) STANDIN
 #pragma once

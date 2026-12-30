@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // BSTempEffectSimpleDecal: EXE_RTTI
 // NiPointer, _ptr, NiColor, red, green, blue, NiPlane, normal, constant, BSTriShape, BGSTextureSet, BGSDecalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code uses is declared
-// NiMatrix3, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h and gamebryo/nimain/NiPoint3_2dfa60.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSTempEffectSimpleDecal::unk30, unk31, unk32, unk38, unk40, effect3D, unk50, permanent, unk55, unk56, textureSet, textureSet2, origin1, direction1, origin2, direction2, planes, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, decalNode, avShape, unk180, emitterRotation, unk1A8, width, height, depth, subTextureIndex, parallaxOcc, parallaxScale, parallaxPasses, alphaBlending, enableBlending, shininess, color, unk1D4, twoSided, unk1D6, unk1D8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DECAL_CREATION_DATA, origin, direction, avObj, texSet, texSet2, unk48, rotation, parentCell, angleThreshold, unkA0, unkB0, unkB4, unkB6, parallax, alphaTesting, unkBB, unkBC, unkBE, unkC0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // Attach, unk18, unk30, unk33, unkF8, unk100, unkB5, unkBD, unkBF, a_rhs, a_ptr, a_decalNode, a_lifetime, a_data: GUESS(low)

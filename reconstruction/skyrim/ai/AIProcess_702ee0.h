@@ -6,7 +6,7 @@
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // AIProcess::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header declares the member under this name
 // AIProcess::Function702ee0, Obj702ee0, unk0, points, unk000, unk088: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
