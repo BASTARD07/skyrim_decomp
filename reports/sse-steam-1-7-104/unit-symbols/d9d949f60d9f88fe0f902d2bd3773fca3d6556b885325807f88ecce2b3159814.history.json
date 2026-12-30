@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9d949f60d9f88fe0f902d2bd3773fca3d6556b885325807f88ecce2b3159814.json",
+  "versions": [
+    {
+      "sha256": "d9d949f60d9f88fe0f902d2bd3773fca3d6556b885325807f88ecce2b3159814",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PrepareTransfer@PlayerCharacter_75a180@@QEAAXXZ",
+        "?Function301090@Ref_75a180@@QEAAPEAUDestination_75a180@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_75a180@@@@SA_NAEBV?$BSPointerHandle@URef_75a180@@@@AEAV?$NiPointer@URef_75a180@@@@@Z",
+        "?g_manager219e570@@3PEAUManager_75a180@@EA",
+        "?Function781620@Manager_75a180@@QEAAXPEAURef_75a180@@_N1@Z",
+        "?Function285a30@PlayerCharacter_75a180@@QEAA_NXZ",
+        "?Function6d3660@PlayerCharacter_75a180@@QEAAXI@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UMount_75a180@@@@SA_NAEBV?$BSPointerHandle@UMount_75a180@@@@AEAV?$NiPointer@UMount_75a180@@@@@Z",
+        "?Function6ac8e0@PlayerCharacter_75a180@@QEAAXPEAUMount_75a180@@@Z",
+        "?Function772a10@Pending_75a180@@QEAAXXZ",
+        "?Function191880@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ",
+        "?Function191890@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ",
+        "?Function191a00@Destination_75a180@@QEAAPEAXXZ",
+        "?Function1918a0@Destination_75a180@@QEAAPEAUCell_75a180@@XZ",
+        "?Function2be600@Cell_75a180@@QEAAHXZ",
+        "?Function2be610@Cell_75a180@@QEAAXI_N@Z",
+        "?g_world32303b8@@3PEAUWorld_75a180@@EA",
+        "?Function1a2200@World_75a180@@QEAA_NPEAUCell_75a180@@_N@Z",
+        "?Function2c3dc0@Cell_75a180@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_75a180@@@@@@QEAA@XZ",
+        "??1?$NiPointer@UMount_75a180@@@@QEAA@XZ",
+        "??1?$NiPointer@URef_75a180@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
