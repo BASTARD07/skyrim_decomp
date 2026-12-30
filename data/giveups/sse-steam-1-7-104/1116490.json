@@ -20,6 +20,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1116490.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 13 forms of the first loop"
+      ],
+      "still_differs": "the registers and the steps of the first loop",
+      "suspected_cause": "another form of the vector helper",
+      "best_similarity": 68.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

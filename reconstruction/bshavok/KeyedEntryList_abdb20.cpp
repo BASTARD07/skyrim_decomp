@@ -11,7 +11,7 @@
 void KeyedEntryList_abdb20::Remove(std::uint64_t a_key)
 {
     for (std::int32_t i = 0; i < entries._size; ++i) {
-        if (entries._data[i].key == a_key) {
+        if (entries._data[i].GetKey() == a_key) {
             RemoveAt(entries, i);
             return;
         }
