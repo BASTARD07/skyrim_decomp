@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16047d0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "one draft on the merged types of 0x1604760"
+      ],
+      "still_differs": "the draft sets the first argument register, the target never does; about 5% of the instructions",
+      "suspected_cause": "the callee does not use its first argument, which only whole program optimization knows",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

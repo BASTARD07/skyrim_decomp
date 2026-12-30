@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x732930",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a switch over the target type with the merged handle lookup"
+      ],
+      "still_differs": "the target takes the address of the fourth parameter, which the draft does not have right; about 28% of the instructions",
+      "suspected_cause": "a fourth parameter whose type is not known",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
