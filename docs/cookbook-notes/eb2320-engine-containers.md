@@ -11,7 +11,7 @@
 
 ## What differed
 
-The target also reads a word from the object before checking the singleton state. No subsequent operation consumes that value.
+The direct deallocation approach leaves the function too short. The lifetime of the object's members is unclear.
 
 ## Spellings tried that did not help
 

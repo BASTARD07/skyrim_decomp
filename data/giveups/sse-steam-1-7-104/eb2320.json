@@ -8,7 +8,7 @@
       "tried": [
         "Called the existing singleton accessor and released the object with the unaligned form of Deallocate."
       ],
-      "still_differs": "The target also reads a word from the object before checking the singleton state. No subsequent operation consumes that value.",
+      "still_differs": "The direct deallocation approach leaves the function too short. The lifetime of the object's members is unclear.",
       "suspected_cause": "An inlined destructor may evaluate a member before freeing the object. No type evidence for a volatile field.",
       "best_similarity": 34.92,
       "similarity_basis": "best aligned matching bytes over the task compares",

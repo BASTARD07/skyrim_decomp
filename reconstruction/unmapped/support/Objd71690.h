@@ -1,36 +1,33 @@
-// Source exposure: mixed (pinned image and shared community declarations).
-// Code origin: original reconstruction informed by the existing GHashSetBase header.
+// Source exposure: mixed (pinned image, community declarations and sibling declarations through DoubleFormatter_d71090.h).
+// Code origin: original reconstruction informed by the shared hash, formatter and pair declarations.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421b0000_6_gs.cpp:6 (declarations through DoubleFormatter_d71090.h).
+// Scaleform, Formatter, Formatter::Convert, Formatter::Converted, Formatter::SetConverted: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Objd71690, Valued71690, Noded71690: STANDIN GUESS(low)
-// Functiond71690, Lookup, words, unk00, ready, unk11, key, values, selected, fallback, output, other, set, index, entry: GUESS(low)
+// Objd71690, Noded71690: STANDIN GUESS(low)
+// Objd71690::Convert, Lookup, key, values, selected, fallback, output, other, set, index, entry: GUESS(low)
 #pragma once
 #include "thirdparty/scaleform/GHashSetBase.h"
+#include "unmapped/wrappers/FreeFunction_d72970.h"
+#include "thirdparty/scaleform/DoubleFormatter_d71090.h"
 
-// Only the size and alignment of this opaque value are inferred from the table layout.
-struct Valued71690
-{
-    unsigned long long words[2];
-};
-
-struct Noded71690 : GHashNode<unsigned, Valued71690, GFixedSizeHash<unsigned>>
+// The same formatter table also contains Functiond72970, whose Hostd72970
+// exposes the cached pair at the same offset. Its two components are copied together.
+struct Noded71690 : GHashNode<unsigned, Paird72970, GFixedSizeHash<unsigned>>
 {
     // Match a lookup key without constructing a new node.
     bool operator==(unsigned other) const { return first == other; }
 };
 
-struct Objd71690
+struct Objd71690 : Scaleform::Formatter
 {
-    unsigned char unk00[0x10];
-    bool ready;
-    unsigned char unk11[7];
     unsigned key;
     // The lookup does not allocate. The allocator and its statistics id are placeholders.
-    GHash<unsigned, Valued71690, GFixedSizeHash<unsigned>, GlobalHashAllocator<0>, Noded71690> values;
-    Valued71690 selected;
-    Valued71690 fallback;
+    GHash<unsigned, Paird72970, GFixedSizeHash<unsigned>, GlobalHashAllocator<0>, Noded71690> values;
+    Paird72970 selected;
+    Paird72970 fallback;
 
     // Finds a stored value and copies it if the caller requests a copy.
-    bool Lookup(Valued71690* output)
+    bool Lookup(Paird72970* output)
     {
         auto& set = values.hash;
         if (!set.table) {
@@ -47,5 +44,5 @@ struct Objd71690
         return true;
     }
 
-    void Functiond71690();
+    void Convert() override;
 };
