@@ -11,7 +11,10 @@
 // BSInputDeviceManager::kDeviceCount, BSInputDeviceManager::unk93, BSInputDeviceManager::unkF0, BSInputDeviceManager::unkF1: GUESS(low)
 // ButtonEvent, CharEvent, MouseMoveEvent, ThumbstickEvent, DeviceConnectEvent, KinectEvent, BSInputEventQueue::buttonEvents, charEvents, mouseEvents, thumbstickEvents, connectEvents, kinectEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched by the order, number and size of the elements
 // kMaxButtonEvents, kMaxCharEvents, kMaxMouseEvents, kMaxThumbstickEvents, kMaxConnectEvents, kMaxKinectEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in capitals
-// Event7b1740, Event7b1710, Eventcfa350, BSInputEventQueue::unk000, unk388, unk4A8, unk518, BSIInputDevice::Release: GUESS(low)
+// Eventcfa350, BSInputEventQueue::unk000, unk518: GUESS(low)
+// SixaxisEvent, MotionGestureEvent: EXE_RTTI; as in bsinput/SixaxisEvent_7b1740.h and bsinput/MotionGestureEvent_7b1710.h, whose destructors these are
+// BSIInputDevice::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSInputEventQueue::sixaxisEvents, BSInputEventQueue::motionGestureEvents: GUESS(low)
 // BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: from bscore/BSTSingletonSDM.h, labelled there
 // BSInputEventQueue::singleton, ControlMap::singleton, ControlMap::ProcessQueuedEvents: GUESS(low)
 // BSRemoteGamepadEvent::unk00, BSTEventSource::unk00: GUESS(low)
@@ -99,18 +102,18 @@ public:
     std::uint64_t unk00[6];  // 00
 };
 
-class Event7b1740
+class SixaxisEvent
 {
 public:
-    ~Event7b1740();  // callee at 0x7b1740
+    ~SixaxisEvent();  // callee at 0x7b1740
 
     std::uint64_t unk00[18];  // 00
 };
 
-class Event7b1710
+class MotionGestureEvent
 {
 public:
-    ~Event7b1710();  // callee at 0x7b1710
+    ~MotionGestureEvent();  // callee at 0x7b1710
 
     std::uint64_t unk00[7];  // 00
 };
@@ -150,8 +153,8 @@ public:
     ThumbstickEvent    thumbstickEvents[kMaxThumbstickEvents];  // 2D8
     DeviceConnectEvent connectEvents[kMaxConnectEvents];        // 338
     KinectEvent        kinectEvents[kMaxKinectEvents];          // 358
-    Event7b1740        unk388[2];                               // 388
-    Event7b1710        unk4A8[2];                               // 4A8
+    SixaxisEvent       sixaxisEvents[2];                        // 388
+    MotionGestureEvent motionGestureEvents[2];                  // 4A8
     Eventcfa350        unk518[1];                               // 518
     InputEvent* queueHead;      // 558
 };
