@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b927bb848e6a765bad56e3f7d79cfd92eb0e44eee4efa0d276481f7bd143f072.json",
+  "versions": [
+    {
+      "sha256": "b927bb848e6a765bad56e3f7d79cfd92eb0e44eee4efa0d276481f7bd143f072",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessUserEvent@AlchemyMenu@CraftingSubMenus@@UEAA_NPEAVBSFixedString@@@Z",
+        "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "?Function91fab0@AlchemyMenu@CraftingSubMenus@@QEAAXXZ",
+        "?Function9265a0@AlchemyMenu@CraftingSubMenus@@QEAAXPEAX@Z",
+        "?Function920fd0@AlchemyMenu@CraftingSubMenus@@QEAAXXZ",
+        "?g_text1b58020@@3QBDB",
+        "?SetElement@ObjectInterface@GFxValue@@QEAA_NPEAXIAEBV2@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_functionName19739a8@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?g_functionName1973cb8@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MessageBoxData@@QEAA@XZ",
+        "?g_text20b0190@@3PEBDEB",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?g_buttonText20abc90@@3PEBDEB",
+        "?AddText@BSStringArray920e30@@QEAAIPEBD@Z",
+        "?g_buttonText20abca8@@3PEBDEB",
+        "?AddRef@GRefCountImpl@@QEAAXXZ",
+        "??_7QuitMenuCallback@AlchemyMenu@CraftingSubMenus@@6B@",
+        "??4?$BSTSmartPointer@VIMessageBoxCallback@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEAV0@PEAVIMessageBoxCallback@@@Z",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "?QueueMessageBox962a90@@YAXPEAVMessageBoxData@@@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1MenuPtr923090@@QEAA@XZ",
+        "??1IMessageBoxCallback@@UEAA@XZ"
+      ]
+    }
+  ]
+}

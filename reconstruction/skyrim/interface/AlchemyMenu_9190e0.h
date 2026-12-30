@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; script values, arrays and the pooled string come from the included merged headers; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
+// Function91fab0, Function9265a0, a_item: GUESS(low)
+// CraftingSubMenus::AlchemyMenu::QuitMenuCallback: EXE_RTTI
 // CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::AlchemyMenu: EXE_RTTI STANDIN; the merged headers of the classes have no constructors
 // view, furniture, itemCard, unk030, craftingMenu, itemList, entryList, itemInfo, bottomBarInfo, additionalDescription, menuName, buttonText, unk0F8, ingredientEntries, selectedIndexes, potionCreationData, categories, resultPotionEntry, resultPotion, currentIngredientIdx, newRecipeFormatString, playerHasPurityPerk, PotionCreationData, MenuIngredientEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetDescription: as in the merged skyrim/interface/ConstructibleObjectMenu_9264c0.h; UpdateCraftingInfo: as in the merged skyrim/interface/CraftingSubMenu_922000.h
@@ -166,8 +168,13 @@ namespace CraftingSubMenus
 
         AlchemyMenu(const GPtr<GFxMovieView>& a_view, TESFurniture* a_furniture);  // compared: 0x9190e0
         ~AlchemyMenu() override;                                                   // 00
+        class QuitMenuCallback;  // defined in AlchemyMenu_923090.h
 
+        bool ProcessUserEvent(BSFixedString* a_control) override;                  // 05; compared: 0x923090
+
+        void Function91fab0();                      // callee at 0x91fab0
         void Function920fd0();                      // callee at 0x920fd0
+        void Function9265a0(void* a_item);          // callee at 0x9265a0
         void Function9269e0(std::int32_t a_index);  // callee at 0x9269e0
 
         // Makes the item for a potion without effects.
