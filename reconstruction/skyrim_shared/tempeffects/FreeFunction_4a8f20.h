@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // SetParameter4a8f20, a_data, a_index, a_value: GUESS(low); the name as in the included condition header
-// FUNCTION_DATA, SCRIPT_FUNCTION, g_scriptFunctions, kStringParamType, kVariableNameParamType: from skyrim_shared/conditions/TESConditionItem_4a73f0.h and the headers it includes, labelled there
+// FUNCTION_DATA, ScriptFunctionInfo, g_scriptFunctions, kStringParamType, kVariableNameParamType: from skyrim_shared/conditions/TESConditionItem_4a73f0.h and the headers it includes, labelled there
 // BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there
 #pragma once
 
