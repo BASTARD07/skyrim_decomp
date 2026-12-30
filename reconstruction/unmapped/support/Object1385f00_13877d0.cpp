@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names of the two lock functions).
 // Code origin: original reconstruction from the pinned image listing; the update of a child follows SequentialComposite130a960::UpdateChild in unmapped/support/SequentialComposite130a960.h.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -14,8 +14,8 @@
 
 namespace
 {
-// Starts a child that has not been started, and updates it unless it is done.
-inline void UpdateChild(PrimaryBase130a390* a_child)
+// Starts a child that has not been started, and updates it unless it is done. Returns whether it is done then.
+inline bool UpdateChild(PrimaryBase130a390* a_child)
 {
     if (!a_child->Slot06()) {
         if (!a_child->flag10) {
@@ -25,8 +25,7 @@ inline void UpdateChild(PrimaryBase130a390* a_child)
         }
         a_child->Slot03();
     }
-    // NOTE: original quirk: asks again whether the child is done and ignores the answer.
-    a_child->Slot06();
+    return a_child->Slot06();
 }
 }  // namespace
 

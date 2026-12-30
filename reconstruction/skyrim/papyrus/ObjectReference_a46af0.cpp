@@ -26,7 +26,7 @@ bool papyrus::ObjectReference::MoveToNode(VM* a_vm, std::uint32_t a_stackId, TES
                     rotate.ToEulerAnglesXYZ(angle.x, angle.y, angle.z);
                     ObjectRefHandle handle;
                     ObjectRefHandle destination;
-                    const BSTSmartPointer<SkyrimScript::DelayFunctor> functor(new SkyrimScript::MoveToNodeFunctor(
+                    const BSTSmartPointer<SkyrimScript::DelayFunctor> functor(new SkyrimScript::MoveToFunctor(
                         a_stackId, *a_self->CreateRefHandle(&handle), *a_target->CreateRefHandle(&destination), position.x, position.y, position.z, angle, true, true, a_vm));
                     return g_skyrimVM21a36e0->QueuePostRenderCall(functor);
                 }

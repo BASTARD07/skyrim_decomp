@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names of the two lock functions).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: Function12fc3a0, from unmapped/support/FreeFunction_12fc3a0.cpp (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
-// ExclusiveGuard13877d0, AcquireSRWLockExclusive_13821f0, ReleaseSRWLockExclusive_1382250, InlineChildren, Function12fc3a0, Function1388310, Function13880c0, lock, a_lock, a_job, a_state, a_flag, a_target, a_now: GUESS(low) STANDIN
+// ExclusiveGuard13877d0, InlineChildren, Function12fc3a0, Function1388310, Function13880c0, lock, a_lock, a_job, a_state, a_flag, a_target, a_now: GUESS(low) STANDIN
+// AcquireSRWLockExclusive_13821f0, ReleaseSRWLockExclusive_1382250: CRASHLOGGER_PDB(59818@2026.10.24); as in FreeFunction_12fb5d0.h
 // SteadyNanoseconds: declared and labelled in TransferTimes_140bef0.h, which the unit includes
 // Object1385f00 with its bases and members, WeakHolder_1387dd0, Target_1387dd0: declared and labelled in the included headers
 #pragma once

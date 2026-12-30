@@ -36,7 +36,8 @@ extern const char g_eventText1b1f620[];    // data at 0x1b1f620
 extern const char g_connectText1b1f640[];  // data at 0x1b1f640
 extern const char g_successText1b1f650[];  // data at 0x1b1f650
 
-// The merged headers that name these two functions give them no 64-bit result, which this caller passes on.
+// The first one has the same result as LastError13e2fe0 of the merged Socket147b0d0_147b0d0.h; the headers that name the second one
+// give it no 64-bit result, which this caller passes on.
 std::uint64_t Function13e2fe0();                     // callee at 0x13e2fe0, guess: the last error of Windows as a result
 std::uint64_t Function13e3200(std::int32_t a_code);  // callee at 0x13e3200, guess: a socket error as a result
 
