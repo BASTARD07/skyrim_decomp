@@ -1,13 +1,16 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through the included header, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbFootIkDriver, hkaFootPlacementIkSolver: EXE_RTTI STANDIN; only what this function needs is declared
+// hkbFootIkDriver: EXE_RTTI STANDIN; only what this function needs is declared
 // hkbContext, hkbCharacter, hkbCharacterSetup, hkbCharacterData, character, setup, data, modelUpMS, footIkDriverInfo, worldFromModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown, isSetUp: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
-// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, keepSourceFootEndAboveGround: GUESS(low); named after the values that are copied into them
+// isSetUp: OBSERVED; the name merged headers record from the image's reflection data
 // LegData, legs, solver, unk00, unk10, unk20, unk40, unk49, setUpLegs, a_context, a_skeleton: GUESS(low)
 // UnitScale_325bb88, GetScale, Slot01, g_unitScale325bb88, GetUnitScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
 // hkbFootIkDriverInfo and its members, hkaSkeleton, hkVector4, hkArray, hkBool, hkReferencedObject: from the included header, labelled there
+// hkaFootPlacementIkSolver: EXE_RTTI STANDIN; as in bshavok/hkaFootPlacementIkSolver_a9dd40.h
+// hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
+// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, keepSourceFootEndAboveGround: GUESS(low); named after the values that are copied into them
+// hkaFootPlacementIkSolver::setup, a_setup, unk90, unkA0, unkB0, unkB4, unkC0, unkD0, unkE0: GUESS(low); offsets from the listing
 #pragma once
 
 #include <cstddef>
@@ -17,7 +20,9 @@
 
 // The merged headers of the solver (hkaFootPlacementIkSolver_a9dd40.h), of the driver (hkbFootIkDriver_ad21f0.h) and of the
 // context cannot be included beside the header of the driver's description: each brings other base classes. Their classes
-// stand here again.
+// stand here again; the solver has the same members as there.
+
+// Places the foot of one leg on the ground.
 class hkaFootPlacementIkSolver : public hkReferencedObject
 {
 public:
@@ -46,9 +51,16 @@ public:
         hkBool             keepSourceFootEndAboveGround;  // 74
     };
 
-    explicit hkaFootPlacementIkSolver(const Setup& a_setup);  // callee at 0xa9dd40
+    explicit hkaFootPlacementIkSolver(const Setup& a_setup);
 
-    std::uint8_t unk10[0xE0];  // 10
+    Setup setup;       // 10
+    void* unk90;       // 90
+    hkVector4 unkA0;   // A0
+    float unkB0;       // B0
+    hkBool unkB4;      // B4
+    hkVector4 unkC0;   // C0
+    hkVector4 unkD0;   // D0
+    hkVector4 unkE0;   // E0
 };
 static_assert(sizeof(hkaFootPlacementIkSolver) == 0xF0, "hkaFootPlacementIkSolver size");
 

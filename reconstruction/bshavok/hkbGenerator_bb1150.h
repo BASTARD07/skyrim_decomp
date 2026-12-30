@@ -30,7 +30,7 @@ class hkbNode;
 class hkbProjectData;
 class hkbRagdollDriver;
 class hkbVariableBindingSet;
-class hkpShapePhantom;
+class hkpWorld;
 class hkpWorldObject;
 struct hkContainerHeapAllocator;
 // ContainerArray.h declares the template; it cannot be included beside the allocator that some units of this header bring.
@@ -59,8 +59,8 @@ class hkbCharacter : public hkReferencedObject
 public:
     ~hkbCharacter() override;  // 00
 
-    // guess: gathers the bodies near a point that the phantom can touch.
-    virtual void Unk_03(const hkVector4& a_position, float a_distance, hkpShapePhantom* a_phantom, ContainerArray<hkpWorldObject*, hkContainerHeapAllocator, std::uint64_t>& a_bodies,
+    // guess: gathers the bodies of the world near a point.
+    virtual void Unk_03(const hkVector4& a_position, float a_distance, hkpWorld* a_world, ContainerArray<hkpWorldObject*, hkContainerHeapAllocator, std::uint64_t>& a_bodies,
         std::int32_t a_filterInfo, bool a_excludeSelf, bool a_charactersOnly);  // 03
     virtual void Unk_04();  // 04
 

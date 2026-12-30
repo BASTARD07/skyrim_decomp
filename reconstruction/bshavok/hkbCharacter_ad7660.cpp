@@ -15,14 +15,14 @@ namespace
     constexpr float kTolerance = 0.001f;
 }
 
-// Adds to a_bodies every body that the phantom finds near the point, without this character or without other things than characters when asked.
-void hkbCharacter::Unk_03(const hkVector4& a_position, float a_distance, hkpShapePhantom* a_phantom, ContainerArray<hkpWorldObject*>& a_bodies,
+// Adds to a_bodies every body of the world near the point, without this character or without other things than characters when asked.
+void hkbCharacter::Unk_03(const hkVector4& a_position, float a_distance, hkpWorld* a_world, ContainerArray<hkpWorldObject*>& a_bodies,
     std::int32_t a_filterInfo, bool a_excludeSelf, bool a_charactersOnly)
 {
     AddTimerCommand(g_timerNearbyBodies19c0fe0);
     hkpAllCdPointCollector collector;
-    a_phantom->MarkForWrite();
-    Functionafbeb0(a_phantom, a_filterInfo, a_position, kTolerance, a_distance - kTolerance, collector);
+    a_world->MarkForWrite();
+    Functionafbeb0(a_world, a_filterInfo, a_position, kTolerance, a_distance - kTolerance, collector);
 
     for (const hkpRootCdPoint* hit = collector.hits.elements; hit != collector.hits.elements + collector.hits.size; ++hit) {
         const hkpCollidable* const collidable = hit->rootCollidableB;
@@ -41,6 +41,6 @@ void hkbCharacter::Unk_03(const hkVector4& a_position, float a_distance, hkpShap
         }
     }
 
-    a_phantom->UnmarkForWrite();
-    AddTimerCommand(g_timerEnd19c09c0);
+    a_world->UnmarkForWrite();
+    AddTimerCommand(g_timerEnd);
 }

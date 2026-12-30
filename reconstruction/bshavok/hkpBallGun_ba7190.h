@@ -8,7 +8,7 @@
 // responseType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shape, localFrame, position, rotation, inertiaLocal, centerOfMass, mass, motionType, solverSetting, collisionQuality: GUESS(low); as in bshavok/bhkRigidBody.h
 // radius: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetMassProperties, CastRay, ShotHit, GetLaunchVelocity, a_radius, a_mass, a_settings, a_from, a_to, a_gravity, a_speed, a_velocity, a_hit, a_world, kQualityBullet, kMotionSphereInertia: GUESS(low)
+// SetMassFromShape_badb60, a_shape, CastRay, ShotHit, GetLaunchVelocity, a_radius, a_mass, a_settings, a_from, a_to, a_gravity, a_speed, a_velocity, a_hit, a_world, kQualityBullet, kMotionSphereInertia: GUESS(low)
 // unk24, unk10, unkF0: GUESS(low)
 #pragma once
 
@@ -23,9 +23,6 @@ class hkpSphereShape : public hkpShape
 {
 public:
     explicit hkpSphereShape(float a_radius);  // callee at 0xb3a8f0
-
-    // Writes the mass properties of a sphere of this size into the settings.
-    void SetMassProperties(float a_mass, HavokBodySettings& a_settings);  // callee at 0xbadb60
 
     float        radius;       // 20
     std::uint8_t unk24[0x14];  // 24
@@ -87,8 +84,11 @@ struct ShotHit
     hkVector4 unk10[2];  // 10
 };
 
+// Works out the mass properties of a shape and writes them into the settings.
+void SetMassFromShape_badb60(const void* a_shape, float a_mass, HavokBodySettings& a_settings);  // callee at 0xbadb60
+
 // guess: casts a ball of the given radius from one place to another; zero when it found something.
-std::int32_t CastRay(hkpWorld* a_world, const hkVector4& a_from, float a_radius, const hkVector4& a_to, hkVector4& a_hit);  // callee at 0xba6bf0
+std::int32_t CastRay(hkpWorld* a_world, const hkVector4& a_from, float a_radius, const hkVector4& a_to, ShotHit& a_hit);  // callee at 0xba6bf0
 
 namespace FreeFunction_ba6de0
 {

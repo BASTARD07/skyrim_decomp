@@ -11,7 +11,7 @@
 // Copies the four lanes of a vector at once.
 inline void SetAll(hkVector4& a_out, const hkVector4& a_in)
 {
-    reinterpret_cast<__m128&>(a_out) = reinterpret_cast<const __m128&>(a_in);  // the vector register holds the same four floats
+    reinterpret_cast<__m128&>(a_out) = reinterpret_cast<const __m128&>(a_in);  // as in the merged BSSynchronizedClipGenerator_bbccc0.cpp
 }
 
 // Gives the pose at a time for the first tracks; past the end that is the last stored pose.

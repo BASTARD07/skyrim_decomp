@@ -37,11 +37,12 @@ void hkaSplineCompressedAnimation::samplePartialTracks(float a_time, std::uint32
     const float        localTime = (static_cast<float>(frame) + delta) * frameDuration;
     const std::uint8_t quantizedTime = static_cast<std::uint8_t>(static_cast<std::uint32_t>(localTime * blockInverseDuration * static_cast<float>(maxFramesPerBlock - 1)));
 
+    constexpr std::uint32_t kStartOfBlock = 0x80000000u;  // guess: asks for the masks, which stand first in a block
     const std::uint8_t* const blockData = static_cast<const std::uint8_t*>(Functionc52bd0(
         reinterpret_cast<char*>(data._data), blockOffsets._data, static_cast<std::uint32_t>(block), static_cast<std::uint32_t>(maskAndQuantizationSize)));
     const std::uint8_t* cursor = blockData;
     const std::uint8_t* masks = static_cast<const std::uint8_t*>(Functionc52bd0(
-        reinterpret_cast<char*>(data._data), blockOffsets._data, static_cast<std::uint32_t>(block), 0x80000000u));
+        reinterpret_cast<char*>(data._data), blockOffsets._data, static_cast<std::uint32_t>(block), kStartOfBlock));
     if (blockData && masks) {
         for (std::uint32_t i = 0; i < a_maxNumTransformTracks; ++i) {
             const std::uint8_t quantization = *masks++;

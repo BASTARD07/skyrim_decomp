@@ -10,7 +10,7 @@
 // hkMemoryRouter, hkString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // TlsGetValue: OBSERVED; imported by name
 // g_vector19ba510, g_vector19ba670, g_vector19ba810, setZero, setAll, hkEnum8, hkEnum32, _storage, a_value, setPayload, AllocateBlock, FreeBlock, g_hkMemoryRouterTlsSlot, allocator58, CachedBindable, unk00, unk08, enable, adopt, a_index, a_other, a_payload, a_size: GUESS(low)
-// removeReferenceUnlocked, getBlockAllocator, clear, reserveExactly, setSize, resize, pushBack, pushBackCopy, copyConstruct, assign, hkPointerMap, clearAndDeallocate, destroy, unk0C, _bits, memCpy, IdentityInitializer, kIdentity, getIdentity, g_identity: GUESS(low)
+// removeReferenceUnlocked, getBlockAllocator, clear, reserveExactly, setSize, pushBack, pushBackCopy, copyConstruct, assign, hkPointerMap, clearAndDeallocate, destroy, unk0C, _bits, memCpy, IdentityInitializer, kIdentity, getIdentity, g_identity: GUESS(low)
 // a_flag, a_place, a_string, a_allocator, a_array, a_numElements, a_elementSize, a_element, a_fill, a_data, a_source, a_dst, a_src, a_numBytes, setDataUserFree, a_capacity: GUESS(low)
 // Adapted bodies: the hkRefPtr constructors, assignment and destructor are similar to CommonLibSSE-NG@b93280e include/RE/H/hkRefPtr.h:12-91, the constructors and the assignment (hkVector4::operator=) of hkVector4 to src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp:750 resembles hkReferencedObject::operator new (operatornew in the origin check) (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -349,23 +349,6 @@ public:
         const int added = a_numElements - _size;
         for (int i = 0; i < added; ++i) {
             first[i] = a_fill;
-        }
-        _size = a_numElements;
-    }
-
-    // Changes the number of elements: destroys the ones past the new end, last one first, and constructs the missing ones.
-    // hot path: a state machine inlines this when it drops the transitions that ended
-    __forceinline void resize(int a_numElements)
-    {
-        reserve(a_numElements);
-        T* surplus = _data + a_numElements;
-        for (int i = _size - a_numElements - 1; i >= 0; --i) {
-            surplus[i].~T();
-        }
-        T*        first = _data + _size;
-        const int added = a_numElements - _size;
-        for (int i = 0; i < added; ++i) {
-            new (first + i) T;
         }
         _size = a_numElements;
     }

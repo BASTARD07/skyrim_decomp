@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community declarations, CrashLogger PDB names and the sources named there).
 // Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpShapePhantom, hkpCollidable, hkpCollidable::ownerOffset, hkpCollidable::type, hkpCollidable::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
-// hkpShapePhantom::MarkForWrite, hkpShapePhantom::UnmarkForWrite, hkpCollidable::kEntity, AddByteOffset, a_base, a_numBytes, Functionafbeb0, g_timerNearbyBodies19c0fe0, g_timerEnd19c09c0, a_phantom, a_filterInfo, a_position, a_tolerance, a_distance, a_collector: GUESS(low); offsets are from the listing
+// hkpWorld: EXE_RTTI STANDIN; only its lock is declared, as in the merged hkbProxyModifier_b14fb0.h
+// hkpCollidable, hkpCollidable::ownerOffset, hkpCollidable::type, hkpCollidable::GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
+// hkpWorld::MarkForWrite, hkpWorld::UnmarkForWrite, hkpCollidable::kEntity, AddByteOffset, a_base, a_numBytes, Functionafbeb0, g_timerNearbyBodies19c0fe0, a_world, a_filterInfo, a_position, a_tolerance, a_distance, a_collector: GUESS(low); offsets are from the listing
 #pragma once
 
 #include <cstddef>
@@ -15,10 +16,9 @@
 #include "hkpWorldObject_1048090.h"
 
 extern const char g_timerNearbyBodies19c0fe0[];
-extern const char g_timerEnd19c09c0[];
 
-// A phantom; only its lock is used here.
-class hkpShapePhantom : public hkpWorldObject
+// The physics world; only its lock is used here.
+class hkpWorld
 {
 public:
     void MarkForWrite();    // callee at 0xb58b50
@@ -46,5 +46,5 @@ public:
     std::int8_t  type;         // 28
 };
 
-void Functionafbeb0(hkpShapePhantom* a_phantom, std::int32_t a_filterInfo, const hkVector4& a_position, float a_tolerance, float a_distance,
+void Functionafbeb0(hkpWorld* a_world, std::int32_t a_filterInfo, const hkVector4& a_position, float a_tolerance, float a_distance,
     hkpCdPointCollector_b9d2b0& a_collector);  // callee at 0xafbeb0

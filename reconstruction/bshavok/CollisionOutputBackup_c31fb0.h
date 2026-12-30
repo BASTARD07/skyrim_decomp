@@ -20,6 +20,7 @@
 
 class  hkpConstraintOwner;
 struct hkpAgentEntry;
+struct CollisionInput_c85ad0;
 
 // guess: a value that the library may store wider on other machines.
 template <class T>
@@ -119,7 +120,7 @@ class hkpContactMgr : public hkReferencedObject
 public:
     virtual void Slot01();                                                                                                       // 01
     virtual void Slot02();                                                                                                       // 02
-    virtual std::uint16_t AddContactPoint(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const void* a_input, hkpProcessCollisionOutput& a_output, const void* a_gskCache, hkContactPoint& a_point);  // 03
+    virtual std::uint16_t AddContactPoint(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const CollisionInput_c85ad0& a_input, hkpProcessCollisionOutput& a_output, const void* a_gskCache, hkContactPoint& a_point);  // 03
     virtual void Slot04();                                                                                                       // 04
     virtual void RemoveContactPoint(std::uint16_t a_contactPointId, hkpConstraintOwner& a_constraintOwner);  // 05
     virtual void Slot06();                                                                                                       // 06

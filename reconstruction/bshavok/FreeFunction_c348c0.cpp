@@ -7,7 +7,7 @@
 #include "FreeFunction_c348c0.h"
 
 // guess: queries keys for one pair of bodies and appends them to the chain of key blocks.
-AgentData_c348c0* Callbackc348c0(const hkpAgent3ProcessInput& a_input, AgentData_c348c0* a_agentData, KeyStream_c348c0& a_stream)
+AgentData_c348c0* Callbackc348c0(const AgentInput_c348c0& a_input, AgentData_c348c0* a_agentData, KeyStream_c348c0& a_stream)
 {
     hkTimerCommandAdd(g_timerName1a11de0);
 

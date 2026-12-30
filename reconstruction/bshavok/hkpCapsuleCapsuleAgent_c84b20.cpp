@@ -34,7 +34,7 @@ void hkpCapsuleCapsuleAgent::processCollision(const hkpCdBody& a_bodyA, const hk
     for (std::int32_t i = 0; i < kContactPoints; i++) {
         if (a_input.tolerance > points[i].separatingNormal(3)) {
             if (contactPointIds[i] == kNoContactPoint) {
-                contactPointIds[i] = contactMgr->AddContactPoint(a_bodyA, a_bodyB, &a_input, a_output, nullptr, points[i]);
+                contactPointIds[i] = contactMgr->AddContactPoint(a_bodyA, a_bodyB, a_input, a_output, nullptr, points[i]);
                 if (contactPointIds[i] == kNoContactPoint) {
                     continue;
                 }

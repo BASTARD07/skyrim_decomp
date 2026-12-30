@@ -2,28 +2,21 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // PadCommand, PadCommandQueue, PadState, id, data, size, callback, next, head, Push, Pop, Reset, ReleaseData, semaphore, lock, commands, pending, unused, freeData, g_pad_3280850, Functionea6580, a_id, a_data, a_size, a_command: GUESS(low)
-// CriticalSection_ea7880, unk00: GUESS(low)
+// RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: from bscore/BSCriticalSection_5eec80.h, labelled there
 // PadThread_ea7880, g_padFlag_327f864: from unmapped/support/FreeFunction_ea5c00.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSCriticalSection_5eec80.h"
 #include "FreeFunction_ea5c00.h"
-
-// The lock of the two lists; only its size is known here.
-struct CriticalSection_ea7880
-{
-    std::uint64_t unk00[5];  // 00
-};
 
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentThread();
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* a_thread, int a_priority);
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreW(void* a_attributes, long a_initialCount, long a_maximumCount, const wchar_t* a_name);
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CriticalSection_ea7880* a_section);
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_ea7880* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_ea7880* a_section);
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CriticalSection_ea7880* a_section);
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(RTL_CRITICAL_SECTION* a_section);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(RTL_CRITICAL_SECTION* a_section);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* a_handle, unsigned long a_milliseconds);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* a_handle);
 extern "C" __declspec(dllimport) void __cdecl _endthread();
@@ -53,7 +46,8 @@ struct PadCommand
 };
 static_assert(sizeof(PadCommand) == 0x28, "PadCommand size");
 
-// The waiting requests and the free ones.
+// The waiting requests and the free ones. The alignment is seen in the image: the thread clears both lists with one store
+// that needs a 16-byte boundary, and the object lies on one (0x3280d80).
 struct alignas(16) PadCommandLists
 {
     PadCommand* pending;  // 00
@@ -64,7 +58,7 @@ struct alignas(16) PadCommandLists
 struct PadState
 {
     void*                  semaphore;     // 000
-    CriticalSection_ea7880 lock;          // 008
+    RTL_CRITICAL_SECTION   lock;          // 008
     PadCommand             commands[32];  // 030
     PadCommandLists        lists;         // 530
     void (*freeData)(void* a_data);       // 540

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers, sibling-build symbol names and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpAgent3ProcessInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only what this function reads is declared
+// AgentInput_c348c0: GUESS(low); the recorded hkpAgent3ProcessInput is its beginning, but ends before unk80, which this function reads
 // bodyA, bodyB, input, aTb: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpCdBody, hkpCollisionInput: named only
 // unk10, unk20, unk70, unk80, unk04, unk00, AgentData_c348c0, numKeys, KeyBlock_c348c0, next, keys, KeyStream_c348c0, current, count, previous, kKeysPerBlock, kMaxKeys: GUESS(low)
@@ -26,7 +26,7 @@ constexpr std::int32_t kKeysPerBlock = 126;
 constexpr std::int32_t kMaxKeys = 2048;
 
 // What the function reads of an agent's input.
-struct hkpAgent3ProcessInput
+struct AgentInput_c348c0
 {
     const hkpCdBody*         bodyA;  // 00
     const hkpCdBody*         bodyB;  // 08
@@ -37,8 +37,8 @@ struct hkpAgent3ProcessInput
     float                    unk70[4];  // 70
     hkVector4                unk80;     // 80
 };
-static_assert(offsetof(hkpAgent3ProcessInput, aTb) == 0x30, "hkpAgent3ProcessInput::aTb offset");
-static_assert(offsetof(hkpAgent3ProcessInput, unk80) == 0x80, "hkpAgent3ProcessInput::unk80 offset");
+static_assert(offsetof(AgentInput_c348c0, aTb) == 0x30, "AgentInput_c348c0::aTb offset");
+static_assert(offsetof(AgentInput_c348c0, unk80) == 0x80, "AgentInput_c348c0::unk80 offset");
 
 // The head of what the agent keeps.
 struct AgentData_c348c0
@@ -71,4 +71,4 @@ void SetInverse(hkTransform& a_out, const hkTransform& a_source);  // callee at 
 std::int32_t QueryKeys_c350e0(const hkpCdBody* a_bodyA, const hkpCdBody* a_bodyB, const hkTransform& a_transform, const hkVector4& a_vector, const hkpCollisionInput* a_input,
     void* a_collector, std::uint32_t* a_keys, std::int32_t a_capacity);
 
-AgentData_c348c0* Callbackc348c0(const hkpAgent3ProcessInput& a_input, AgentData_c348c0* a_agentData, KeyStream_c348c0& a_stream);  // compared: 0xc348c0
+AgentData_c348c0* Callbackc348c0(const AgentInput_c348c0& a_input, AgentData_c348c0* a_agentData, KeyStream_c348c0& a_stream);  // compared: 0xc348c0

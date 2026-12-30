@@ -55,9 +55,9 @@ void hkbRagdollDriver::updateRagdollPoseWS()
     const float                scale = characterScale > 0.0f ? characterScale : 1.0f;
     CopyScaled_ac9010(false, numRagdollBones, pose.data, unk90, 1.0f);
 
+    constexpr int kModeFirstBone = 4;  // guess: places the character at the first bone of the ragdoll
     hkQsTransform worldFromModel = *static_cast<const hkQsTransform*>(character->worldFromModel);
-    // guess: mode 4 places the character at the first bone of the ragdoll.
-    if (m_worldFromModelModeDataInternal.mode == 4) {
+    if (m_worldFromModelModeDataInternal.mode == kModeFirstBone) {
         hkQsTransform rootTransform;
         ragdoll->GetBoneTransform(0, rootTransform);
         CopyScaledac9090(false, rootTransform, worldFromModel);

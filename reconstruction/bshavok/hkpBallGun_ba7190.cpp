@@ -30,14 +30,14 @@ void hkpBallGun::fireGun(hkpWorld* a_world, const hkTransform& a_transform)
     info.friction = 1.0f;
     info.collisionQuality = kQualityBullet;
     info.motionType = kMotionSphereInertia;
-    static_cast<hkpSphereShape*>(info.shape)->SetMassProperties(info.mass * 2.0f, info);
+    SetMassFromShape_badb60(info.shape, info.mass * 2.0f, info);
     info.mass = bulletMass;
     info.position.quad = _mm_add_ps(bulletOffset.quad, start.quad);  // the offset of the gun, added to the start
     info.linearDamping = 0.0f;
     info.angularDamping = 0.4f;
 
     ShotHit hit;
-    if (CastRay(a_world, start, bulletRadius, end, hit.position) == 0) {
+    if (CastRay(a_world, start, bulletRadius, end, hit) == 0) {
         FreeFunction_ba6de0::GetLaunchVelocity(info.position, hit.position, a_world->gravity, bulletVelocity, info.linearVelocity);
     } else {
         info.linearVelocity.quad = _mm_mul_ps(_mm_set1_ps(bulletVelocity), forward.quad);  // straight ahead at the speed of the gun
