@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c36a292611ac62ddb64212775e97dbe66d53fd580988b11ebdc8708bfd20827d.json",
+  "versions": [
+    {
+      "sha256": "c36a292611ac62ddb64212775e97dbe66d53fd580988b11ebdc8708bfd20827d",
+      "base": null,
+      "added": [
+        "__real@c5000000",
+        "__real@3c000000",
+        "__real@43000000",
+        "?GetHeightAt@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAM@Z",
+        "?GetLandCoords@TESObjectLAND@@QEAA_NAEAULandCoords@@AEBVNiPoint3@@I@Z",
+        "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ"
+      ]
+    }
+  ]
+}

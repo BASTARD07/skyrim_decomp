@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5bf76a2476e71ff7ca0fdcd846dd2f0e2f7eed54ca6cd45c694d8756d3a53dcd.json",
+  "versions": [
+    {
+      "sha256": "5bf76a2476e71ff7ca0fdcd846dd2f0e2f7eed54ca6cd45c694d8756d3a53dcd",
+      "base": null,
+      "added": [
+        "?removeDestroyedProjectiles@hkpProjectileGun_ba8e10@@QEAAXXZ",
+        "?removeReference_aa2770@hkpGunProjectile_ba8e10@@QEAAXXZ"
+      ]
+    }
+  ]
+}

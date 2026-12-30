@@ -7,7 +7,7 @@
 // CI hash: 0x1426e80 ?NewDocument1426e80@@YAPEAVParsedDocument1428030@@AEBQEBD@Z
 #include "FreeFunction_1426e80.h"
 
-// Makes a document from a null-terminated text in memory from the library's hook.
+// Makes a document from a null-terminated text, in memory from the library's hook at 0x3356368.
 ParsedDocument1428030* NewDocument1426e80(const char* const& a_text)
 {
     void* memory = gGlobalAllocFn(sizeof(ParsedDocument1428030));

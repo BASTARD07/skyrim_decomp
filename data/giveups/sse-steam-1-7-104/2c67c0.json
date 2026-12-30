@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 forms: order of the comparison, negated form, member, temporaries, types"
+      ],
+      "still_differs": "one register, in the last comparison",
+      "suspected_cause": "an inline helper that gives the limit",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

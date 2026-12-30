@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1204d3525ba453356734384d337458a4e4939dec03d80ecb5ec372571e92f8fb",
+        "object_sha256": "30a7bc526d9bd3f0e049b7ab666ba43b52ea69e1beb9b44b1296903c9b261d7b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "651f1c0d70a4ec464ba009620b56dab174f0f932",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "018770ff77b9eb5511ec0d3c679270fd6dbdca7e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52859577587,
     "rva": "0xf57fc0",
     "schema": 2,
-    "source_sha256": "a473ff488274387c378c2c9dc4d680495d5b1aa06c35b43ca19726b7a2696552",
+    "source_sha256": "4778a0640fa95f8f8854f3ac29616a1f74f3917b3cc556f2d2c30337f6ffdd4c",
     "status": "pass",
     "symbols": [
       "?StartBlend@NiControllerSequence@@QEAA_NPEAV1@MPEBDHMM0@Z"
@@ -84,9 +84,17 @@
     "unit": "reconstruction/gamebryo/nianimation/NiControllerSequence_f57fc0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "Claude Code",
   "function_id": "sse-steam-1-7-104-0xf57fc0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "dunwich"
+    },
+    {
+      "handle": "david581"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -104,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "27622f0230588f54d96109da5a08e63a8da5010db441e2c26d1a01d0e878c096",
           "code_sections": 2,
-          "object_sha256": "1204d3525ba453356734384d337458a4e4939dec03d80ecb5ec372571e92f8fb"
+          "object_sha256": "30a7bc526d9bd3f0e049b7ab666ba43b52ea69e1beb9b44b1296903c9b261d7b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,9 +189,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiControllerSequence_f57fc0.cpp",
-          "source_revision": "a473ff488274387c378c2c9dc4d680495d5b1aa06c35b43ca19726b7a2696552"
+          "source_revision": "4778a0640fa95f8f8854f3ac29616a1f74f3917b3cc556f2d2c30337f6ffdd4c"
         },
-        "symbol_map_sha256": "16c6bca99c48b998b05e9fb30a9befcd0b9057052f664dc1465f8ad5d58a477f",
+        "symbol_map_sha256": "4408c95d58af59577df38d7f977ddca165679ae2c2f606760b30dfc651ef0470",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -194,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiControllerSequence_f57fc0.cpp",
-    "digest": "a473ff488274387c378c2c9dc4d680495d5b1aa06c35b43ca19726b7a2696552",
+    "digest": "4778a0640fa95f8f8854f3ac29616a1f74f3917b3cc556f2d2c30337f6ffdd4c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -205,10 +213,10 @@
       "reconstruction/gamebryo/nianimation/NiInterpolator.h"
     ]
   },
-  "submitter": "david581",
+  "submitter": "dunwich",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/16c6bca99c48b998b05e9fb30a9befcd0b9057052f664dc1465f8ad5d58a477f.json",
-    "sha256": "16c6bca99c48b998b05e9fb30a9befcd0b9057052f664dc1465f8ad5d58a477f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4408c95d58af59577df38d7f977ddca165679ae2c2f606760b30dfc651ef0470.json",
+    "sha256": "4408c95d58af59577df38d7f977ddca165679ae2c2f606760b30dfc651ef0470"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

@@ -1,0 +1,259 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "412dd4cf656b3a15c011229b9c99d6d32619a68d3b027d08d2af6c18d3c6407e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/gamebryo/nimain/BSCullingProcess_152b740.h",
+          "reconstruction/generated/crashlogger_pdb/types/ActivePlane.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSCPCullingType.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSFixedString_char_83b572b4.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__BGSTerrainNode_eacff7c8.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__NiPointer_RE__NiAVObject_f418c101.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTArray_void_9eb8914c_e1846db0.h",
+          "reconstruction/generated/crashlogger_pdb/types/Flag_a4a94b8a.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiAVObject.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiBound_6900288c.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiCamera.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiFrustum.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiFrustumPlanes.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiMatrix3.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiObjectNET.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiObject_de5bc370.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPlane.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPoint3_a7124070.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPointer_RE__NiCollisionObject_8b7c22d3.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPointer_RE__NiTimeController_8219d923.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiRect_float_834c7c37.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiRefObject_f24a9221.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTransform.h",
+          "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.cpp",
+          "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "651f1c0d70a4ec464ba009620b56dab174f0f932",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "018770ff77b9eb5511ec0d3c679270fd6dbdca7e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a49f7633b16f1f4c7e6fb442a856aa73dbe1c7ca89452fb0bda2499afb7324d1",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1b10d1721b29f41629753e3b36fa74f801af5ff5197f0007b76f86a9dd68f6bc",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52859577587,
+    "rva": "0x516960",
+    "schema": 2,
+    "source_sha256": "c762891b866b7bd374e4f5cea8fc62442b9447e1131e43999c151d4f9bee25c6",
+    "status": "pass",
+    "symbols": [
+      "?Function516960@BGSTerrainManager@@QEAAXPEAUNiCamera@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a49f7633b16f1f4c7e6fb442a856aa73dbe1c7ca89452fb0bda2499afb7324d1",
+      "normalized_sha256": "1b10d1721b29f41629753e3b36fa74f801af5ff5197f0007b76f86a9dd68f6bc",
+      "rva": 5335392,
+      "size": 134
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Claude Code",
+  "function_id": "sse-steam-1-7-104-0x516960",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "769bfc17abced7425095ef5b3f759bd5263fb4a9b82de7a83c56273f7a63c3ee",
+          "code_sections": 2,
+          "object_sha256": "412dd4cf656b3a15c011229b9c99d6d32619a68d3b027d08d2af6c18d3c6407e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 110,
+          "code_bytes_total": 134,
+          "eh": {
+            "bytes": 96,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 10,
+            "ref_fields": 10,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23552904,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 7
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5335392,
+          "size": 134,
+          "symbol": "?Function516960@BGSTerrainManager@@QEAAXPEAUNiCamera@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.cpp",
+          "source_revision": "c762891b866b7bd374e4f5cea8fc62442b9447e1131e43999c151d4f9bee25c6"
+        },
+        "symbol_map_sha256": "e2a9b71c9b8a24312b9f5d90f2ada4924ceb03f22f7165a777958abc8d37deca",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x516960"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.cpp",
+    "digest": "c762891b866b7bd374e4f5cea8fc62442b9447e1131e43999c151d4f9bee25c6",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/gamebryo/nimain/BSCullingProcess_152b740.h",
+      "reconstruction/generated/crashlogger_pdb/types/ActivePlane.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSCPCullingType.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSFixedString_char_83b572b4.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__BGSTerrainNode_eacff7c8.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__NiPointer_RE__NiAVObject_f418c101.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTArray_void_9eb8914c_e1846db0.h",
+      "reconstruction/generated/crashlogger_pdb/types/Flag_a4a94b8a.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiAVObject.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiBound_6900288c.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiCamera.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiFrustum.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiFrustumPlanes.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiMatrix3.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiObjectNET.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiObject_de5bc370.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPlane.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPoint3_a7124070.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPointer_RE__NiCollisionObject_8b7c22d3.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPointer_RE__NiTimeController_8219d923.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiRect_float_834c7c37.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiRefObject_f24a9221.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTransform.h",
+      "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.cpp",
+      "reconstruction/skyrim_shared/world/BGSTerrainManager_516960.h"
+    ]
+  },
+  "submitter": "dunwich",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/e2a9b71c9b8a24312b9f5d90f2ada4924ceb03f22f7165a777958abc8d37deca.json",
+    "sha256": "e2a9b71c9b8a24312b9f5d90f2ada4924ceb03f22f7165a777958abc8d37deca"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

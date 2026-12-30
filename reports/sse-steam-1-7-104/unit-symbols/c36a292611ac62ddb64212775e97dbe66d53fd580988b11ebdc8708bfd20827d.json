@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@c5000000": {
+      "rva": 25300536,
+      "size": null
+    },
+    "__real@3c000000": {
+      "rva": 25300508,
+      "size": null
+    },
+    "__real@43000000": {
+      "rva": 25300532,
+      "size": null
+    },
+    "?GetHeightAt@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAM@Z": {
+      "rva": 2819248,
+      "size": 453
+    },
+    "?GetLandCoords@TESObjectLAND@@QEAA_NAEAULandCoords@@AEBVNiPoint3@@I@Z": {
+      "rva": 2813680,
+      "size": null
+    },
+    "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ": {
+      "rva": 3202608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@c5000000",
+        "rva": "0x1820e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c000000",
+        "rva": "0x1820e1c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@43000000",
+        "rva": "0x1820e34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHeightAt@TESObjectLAND@@QEAA_NAEBVNiPoint3@@AEAM@Z",
+        "rva": "0x2b04b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLandCoords@TESObjectLAND@@QEAA_NAEAULandCoords@@AEBVNiPoint3@@I@Z",
+        "rva": "0x2aeef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultLandHeight@TESWorldSpace@@QEAAMXZ",
+        "rva": "0x30de30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

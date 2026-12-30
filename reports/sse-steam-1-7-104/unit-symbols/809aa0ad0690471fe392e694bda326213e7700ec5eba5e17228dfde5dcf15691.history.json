@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/809aa0ad0690471fe392e694bda326213e7700ec5eba5e17228dfde5dcf15691.json",
+  "versions": [
+    {
+      "sha256": "809aa0ad0690471fe392e694bda326213e7700ec5eba5e17228dfde5dcf15691",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@bf800000",
+        "?startEcho@hkbClipGenerator@@QEAAXM@Z",
+        "?Functionaea620@hkbClipGenerator@@QEBAMXZ",
+        "?ClearIgnoreStartTime@hkbClipGenerator@@QEAAXXZ",
+        "?activateInternal@hkbClipGenerator@@QEAAXXZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?GetHkaDefaultAnimationControl_140A0D770@hkbClipGenerator@@QEBAMXZ",
+        "?g_maxEchoes20c2520@@3CB"
+      ]
+    }
+  ]
+}

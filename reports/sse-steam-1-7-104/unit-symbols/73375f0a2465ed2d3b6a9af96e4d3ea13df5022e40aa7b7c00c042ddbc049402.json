@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BeamProjectile@@QEAA@AEBULaunchData@@@Z": {
+      "rva": 8257056,
+      "size": 136
+    },
+    "??0Projectile@@QEAA@AEBULaunchData@@@Z": {
+      "rva": 8358480,
+      "size": null
+    },
+    "??0?$BSTEventSource@UBeamProjectileImpactEvent@@@@QEAA@XZ": {
+      "rva": 8260224,
+      "size": null
+    },
+    "??_7BeamProjectile@@6BTESForm@@@": {
+      "rva": 26465840,
+      "size": null
+    },
+    "??_7BeamProjectile@@6BBSHandleRefObject@@@": {
+      "rva": 26467400,
+      "size": null
+    },
+    "??_7BeamProjectile@@6B?$BSTEventSink@VBSAnimationGraphEvent@@@@@": {
+      "rva": 26467424,
+      "size": null
+    },
+    "??_7BeamProjectile@@6BIAnimationGraphManagerHolder@@@": {
+      "rva": 26467448,
+      "size": null
+    },
+    "??_7BeamProjectile@@6B@": {
+      "rva": 26467608,
+      "size": null
+    },
+    "??1Projectile@@UEAA@XZ": {
+      "rva": 8359472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BeamProjectile@@QEAA@AEBULaunchData@@@Z",
+        "rva": "0x7dfe20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Projectile@@QEAA@AEBULaunchData@@@Z",
+        "rva": "0x7f8a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$BSTEventSource@UBeamProjectileImpactEvent@@@@QEAA@XZ",
+        "rva": "0x7e0a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BeamProjectile@@6BTESForm@@@",
+        "rva": "0x193d630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BeamProjectile@@6BBSHandleRefObject@@@",
+        "rva": "0x193dc48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BeamProjectile@@6B?$BSTEventSink@VBSAnimationGraphEvent@@@@@",
+        "rva": "0x193dc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BeamProjectile@@6BIAnimationGraphManagerHolder@@@",
+        "rva": "0x193dc78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BeamProjectile@@6B@",
+        "rva": "0x193dd18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Projectile@@UEAA@XZ",
+        "rva": "0x7f8e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

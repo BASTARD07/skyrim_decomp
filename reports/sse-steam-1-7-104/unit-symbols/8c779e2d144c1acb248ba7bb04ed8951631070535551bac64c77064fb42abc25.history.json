@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c779e2d144c1acb248ba7bb04ed8951631070535551bac64c77064fb42abc25.json",
+  "versions": [
+    {
+      "sha256": "8c779e2d144c1acb248ba7bb04ed8951631070535551bac64c77064fb42abc25",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GTESRegionObjectList@@UEAAPEAXI@Z",
+        "??_7TESRegionObjectList@@6B@",
+        "??1?$BSSimpleList@PEAVRegionObject259000@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

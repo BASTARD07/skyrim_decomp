@@ -1,8 +1,9 @@
-// Source exposure: mixed (sibling-build symbol names; CommonLibSSE-NG declarations; the pinned image listing).
+// Source exposure: mixed (sibling-build symbol names; one name from the public Fallout: New Vegas sibling; CommonLibSSE-NG declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpProjectileGun_ba8e10, destroyAgedProjectiles, updateProjectiles, addProjectile, hkpGunProjectile_ba8e10, addToWorld: SYMBOLS(tesv-2013-map); hkpProjectileGun and hkpGunProjectile there, the address suffixes are added here
-// update, addReference, removeReference, removeDestroyedProjectiles, age, projectiles, world, unk00, unk20, a_time, a_deltaTime, a_projectile, a_world: GUESS(low)
+// update, addReference, removeReference, age, projectiles, world, unk00, unk20, a_time, a_deltaTime, a_projectile, a_world: GUESS(low)
+// removeDestroyedProjectiles: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hknpGunProjectile, destroy: declared and labelled in the included hknpGunProjectile_ba87b0.h
 // hkpProjectileGun_ba8e10: STANDIN GUESS(low); partial view
 // unk08, unk10, unk18, unk28, unk30, unk38, unk40: GUESS(low); parts that are not known, named by offset; how they divide into members is a guess

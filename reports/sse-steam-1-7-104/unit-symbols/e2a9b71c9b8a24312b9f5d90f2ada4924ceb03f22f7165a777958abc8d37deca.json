@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function516960@BGSTerrainManager@@QEAAXPEAUNiCamera@@@Z": {
+      "rva": 5335392,
+      "size": 134
+    },
+    "__chkstk": {
+      "rva": 22708080,
+      "size": null
+    },
+    "??0BSCullingProcess@@QEAA@PEAUNiVisibleArray@@@Z": {
+      "rva": 16701152,
+      "size": null
+    },
+    "?SetFrustum_f04850@@YAXPEAVNiCullingProcess@@AEBUNiFrustum@@@Z": {
+      "rva": 15747152,
+      "size": null
+    },
+    "?SubmitCameraEntry_511590@@YAXPEAUNiCamera@@PEAX@Z": {
+      "rva": 5313936,
+      "size": null
+    },
+    "?Function5057e0@@YAXPEAUNiCamera@@PEAVBSCullingProcess@@@Z": {
+      "rva": 5265376,
+      "size": null
+    },
+    "??1BSCullingProcess@@UEAA@XZ": {
+      "rva": 16701664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function516960@BGSTerrainManager@@QEAAXPEAUNiCamera@@@Z",
+        "rva": "0x516960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__chkstk",
+        "rva": "0x15a7f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSCullingProcess@@QEAA@PEAUNiVisibleArray@@@Z",
+        "rva": "0xfed6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFrustum_f04850@@YAXPEAVNiCullingProcess@@AEBUNiFrustum@@@Z",
+        "rva": "0xf04850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubmitCameraEntry_511590@@YAXPEAUNiCamera@@PEAX@Z",
+        "rva": "0x511590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5057e0@@YAXPEAUNiCamera@@PEAVBSCullingProcess@@@Z",
+        "rva": "0x5057e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSCullingProcess@@UEAA@XZ",
+        "rva": "0xfed8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -17,6 +17,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the loop that assigns the elements"
+      ],
+      "still_differs": "the order of base and index in that loop",
+      "suspected_cause": "another element accessor",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

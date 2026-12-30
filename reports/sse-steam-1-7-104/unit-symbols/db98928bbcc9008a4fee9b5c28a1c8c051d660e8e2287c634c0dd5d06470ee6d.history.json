@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db98928bbcc9008a4fee9b5c28a1c8c051d660e8e2287c634c0dd5d06470ee6d.json",
+  "versions": [
+    {
+      "sha256": "db98928bbcc9008a4fee9b5c28a1c8c051d660e8e2287c634c0dd5d06470ee6d",
+      "base": null,
+      "added": [
+        "?ApplyLockedTranslations@@YAXAEBUhkaSkeleton@@PEBUhkQsTransform@@PEAU2@@Z",
+        "?g_negHalf19ba520@@3T__m128@@B"
+      ]
+    }
+  ]
+}

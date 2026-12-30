@@ -5,13 +5,13 @@
 // SweptShape_56eca0: STANDIN SYMBOLS(fo4-pdb); SweptShape there
 // QShape, QTranslation, mShape, Translation: SYMBOLS(fo4-pdb)
 // CombatMathUtilities, Capsule, Cone, NiPoint3: declared and labelled in SweptShape_56b580.h; Shape_56f780: in Dispatcher_56f780.h
-// g_kind32049b4: from unmapped/support/FreeFunction_56e880.h, labelled there
+// g_kind32049b4: from unmapped/support/FreeFunction_56ebf0.h, labelled there
 // a_shape1, a_shape2, a_shape, a_translation, relative: GUESS(low)
 #pragma once
 
 #include "Dispatcher_56f780.h"
 #include "SweptShape_56b580.h"
-#include "unmapped/support/FreeFunction_56e880.h"
+#include "unmapped/support/FreeFunction_56ebf0.h"
 
 namespace CombatMathUtilities
 {

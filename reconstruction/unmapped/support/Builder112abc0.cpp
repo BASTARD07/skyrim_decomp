@@ -7,16 +7,16 @@
 // Adapted bodies: none.
 #include "Builder112abc0.h"
 
-// Summarizes a nonempty batch. The single value slot and two bounds assume that the
-// provider returns at most one property per item.
+// Summarizes a nonempty batch. guess: the provider returns at most
+// kMaxProperties properties per item, as the summary has room for no more.
 void Builder112abc0::Summarize(const Batch112abc0& a_batch, Summary112abc0& a_summary)
 {
     const auto* item = a_batch.items;
     auto low = item->id;
     auto high = low;
     a_summary.propertyCount = 0;
-    a_summary.limits[0] = UINT32_MAX;
-    a_summary.limits[1] = 0;
+    a_summary.lowest[0] = UINT32_MAX;
+    a_summary.highest[0] = 0;
     int remaining = a_batch.count;
     while (--remaining >= 0) {
         if (item->id > high) {
@@ -25,17 +25,17 @@ void Builder112abc0::Summarize(const Batch112abc0& a_batch, Summary112abc0& a_su
         if (item->id < low) {
             low = item->id;
         }
-        std::uint32_t values[1];
+        std::uint32_t values[kMaxProperties];
         const int n = source->Properties(*item, values);
         if (n > a_summary.propertyCount) {
             a_summary.propertyCount = n;
         }
         for (int i = 0; i < n; ++i) {
-            if (values[i] < a_summary.limits[i]) {
-                a_summary.limits[i] = values[i];
+            if (values[i] < a_summary.lowest[i]) {
+                a_summary.lowest[i] = values[i];
             }
-            if (values[i] > a_summary.limits[i + 1]) {
-                a_summary.limits[i + 1] = values[i];
+            if (values[i] > a_summary.highest[i]) {
+                a_summary.highest[i] = values[i];
             }
         }
         ++item;

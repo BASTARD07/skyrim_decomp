@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?mergeIslands@hkpWorldOperationUtil@@SAXPEAVhkpWorld_b5b0b0@@PEAUhkpEntity_b5b0b0@@1@Z": {
+      "rva": 11923104,
+      "size": 72
+    },
+    "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z": {
+      "rva": 11911808,
+      "size": null
+    },
+    "?internalMergeTwoIslands_b5eef0@hkpWorldOperationUtil@@SAXPEAVhkpWorld_b5b0b0@@PEAUhkpSimulationIsland_b5b0b0@@1@Z": {
+      "rva": 11923184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?mergeIslands@hkpWorldOperationUtil@@SAXPEAVhkpWorld_b5b0b0@@PEAUhkpEntity_b5b0b0@@1@Z",
+        "rva": "0xb5eea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z",
+        "rva": "0xb5c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?internalMergeTwoIslands_b5eef0@hkpWorldOperationUtil@@SAXPEAVhkpWorld_b5b0b0@@PEAUhkpSimulationIsland_b5b0b0@@1@Z",
+        "rva": "0xb5eef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

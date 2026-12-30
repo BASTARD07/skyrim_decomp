@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e81e16d23f578f0e6d3bbcde6db3557d6b07b7a61ba74deb1d83fe3fdacf6d74.json",
+  "versions": [
+    {
+      "sha256": "e81e16d23f578f0e6d3bbcde6db3557d6b07b7a61ba74deb1d83fe3fdacf6d74",
+      "base": null,
+      "added": [
+        "local-ju4m2etz-thqckj4o-ozjdkhnm-zxu7y4mk-7dx4ttoe-2ryx4zp7-iwxa",
+        "__imp_TlsAlloc",
+        "local-iaogddwr-pnjtvbgk-t3vnc6io-67xzdhxo-gmf3ef3s-xwcwswly-5cda",
+        "?hkReferencedObjectLock__s_lockedAll@@3V?$hkThreadLocalData@I@@A",
+        "atexit"
+      ]
+    }
+  ]
+}

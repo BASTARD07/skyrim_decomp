@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2a9b71c9b8a24312b9f5d90f2ada4924ceb03f22f7165a777958abc8d37deca.json",
+  "versions": [
+    {
+      "sha256": "e2a9b71c9b8a24312b9f5d90f2ada4924ceb03f22f7165a777958abc8d37deca",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function516960@BGSTerrainManager@@QEAAXPEAUNiCamera@@@Z",
+        "__chkstk",
+        "??0BSCullingProcess@@QEAA@PEAUNiVisibleArray@@@Z",
+        "?SetFrustum_f04850@@YAXPEAVNiCullingProcess@@AEBUNiFrustum@@@Z",
+        "?SubmitCameraEntry_511590@@YAXPEAUNiCamera@@PEAX@Z",
+        "?Function5057e0@@YAXPEAUNiCamera@@PEAVBSCullingProcess@@@Z",
+        "??1BSCullingProcess@@UEAA@XZ"
+      ]
+    }
+  ]
+}

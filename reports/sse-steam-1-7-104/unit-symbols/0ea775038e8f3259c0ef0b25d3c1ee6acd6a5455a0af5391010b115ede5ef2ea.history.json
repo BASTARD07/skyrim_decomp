@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ea775038e8f3259c0ef0b25d3c1ee6acd6a5455a0af5391010b115ede5ef2ea.json",
+  "versions": [
+    {
+      "sha256": "0ea775038e8f3259c0ef0b25d3c1ee6acd6a5455a0af5391010b115ede5ef2ea",
+      "base": null,
+      "added": [
+        "local-lii3mihk-pcfxvpks-mkgz3zuk-n4a6argn-hrixvqqu-fu5kyklc-ovxq",
+        "__imp_TlsAlloc",
+        "local-cyka75zw-hv3vjyon-fh5jgkks-djmftlz3-idcoe7kt-zqghgyr3-gudq",
+        "?hkMemoryRouter__s_memoryRouter@@3V?$hkThreadLocalData@PEAUhkMemoryRouter@@@@A",
+        "atexit"
+      ]
+    }
+  ]
+}
