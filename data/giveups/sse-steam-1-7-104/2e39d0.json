@@ -43,6 +43,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "35 forms: returns, assignments, helpers with a result variable, chains of tests"
+      ],
+      "still_differs": "the original loads the default at the start, the draft at the exit, and the switch uses another register",
+      "suspected_cause": "where the default value of the outer switch is set",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
