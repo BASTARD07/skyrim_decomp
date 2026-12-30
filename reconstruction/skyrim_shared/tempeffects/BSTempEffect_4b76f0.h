@@ -39,6 +39,9 @@ public:
     virtual void             Push();                                          // 34
     virtual void             Pop();                                           // 35
 
+    // Finds an effect by its number; false when there is none.
+    static bool Function4a9b30(NiPointer<BSTempEffect>& a_out, std::uint32_t a_id, bool a_useAltCount);  // callee at 0x4a9b30
+
     float          lifetime;     // 10
     TESObjectCELL* cell;         // 18
     float          age;          // 20

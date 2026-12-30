@@ -23,10 +23,10 @@
 // a_attacker, a_damage, a_sendEvent, a_ragdollInstant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged Actor_6cc840.h
 // GetFlyState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body as in the merged Actor_6a8d40.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_b_f4.cpp:106 resembles Actor::GetFlyState (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Function672e00, Function673b40, Function675310, Function687450, Function6874a0, Function691aa0, Function697450, GetEquippedItemArray: GUESS(low); the names of the merged units at these addresses; some of those have the function in Character, PlayerCharacter or a class of its own
-// ActorMover, HitData, NiNode, TESPackage, bhkCharacterController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function672e00, Function673b40, Function6cc570, Function675310, Function687450, Function6874a0, Function691aa0, Function697450, GetEquippedItemArray: GUESS(low); the names of the merged units at these addresses; some of those have the function in Character, PlayerCharacter or a class of its own
+// combatController, CombatController, ActorMover, HitData, NiNode, TESPackage, bhkCharacterController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI
-// a_node, a_flag, a_arg, unk0F4, unk100, unk108, unk208, Slot*: GUESS(low)
+// a_node, a_flag, a_arg, unk0F4, unk100, unk108, unk168, unk208, Slot*: GUESS(low)
 // ActorProcess, ActorState, ActorValueOwner, BSPointerHandle, BSTArray, BSTEventSink, EquippedObject, FormType, IPostAnimationChannelUpdateFunctor, MagicTarget, NiPoint3, TESObjectREFR: from the included headers, labelled there
 #pragma once
 
@@ -42,6 +42,7 @@ class ActorMover;
 class BSPathingAvoidNodeArray;
 class BSPathingRequest;
 class BSTransformDeltaEvent;
+class CombatController;
 class HitData;
 class MovementControllerNPC;
 class NiNode;
@@ -162,6 +163,7 @@ public:
     void        Function697450(NiNode* a_node, bool a_flag);                                    // callee at 0x697450
     void        RememberPackageStartLocation();                                                 // callee at 0x6a2150
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;               // callee at 0x6a51b0
+    float       Function6cc570();                                                              // compared: 0x6cc570
     void        Kill_impl2(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant);  // callee at 0x6779c0
     bool        SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request);         // callee at 0x6a56b0
     // callee at 0x6a6330
@@ -192,7 +194,9 @@ public:
     ActorProcess* currentProcess;     // 0F8
     std::uint32_t unk100;             // 100
     ActorHandle   currentCombatTarget;  // 104
-    std::uint32_t unk108[63];         // 108
+    std::uint32_t unk108[22];         // 108
+    CombatController* combatController;  // 160
+    std::uint32_t unk168[39];         // 168
     std::uint32_t boolFlags;          // 204
     std::uint32_t unk208[29];         // 208
     std::uint32_t nVisFlags : 4;      // 27C
@@ -201,6 +205,7 @@ static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");
 static_assert(offsetof(Actor, currentCombatTarget) == 0x104, "Actor::currentCombatTarget offset");
+static_assert(offsetof(Actor, combatController) == 0x160, "Actor::combatController offset");
 
 inline Actor* TESObjectREFR::AsActor()
 {
