@@ -64066,6 +64066,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/Leafacb120` | `Leafacb120::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xacb120` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xacb120.json` | matched | family | open |
 | `bshavok/hkbBehaviorGraph_acb240` | `Functionacb240` (GUESS) | `sse-steam-1-7-104` / `0xacb240` / 391 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xacb240.json` | matched | full | - |
 | `bshavok/hkbBehaviorGraph_acb240` | `Functionacb3d0` (GUESS) | `sse-steam-1-7-104` / `0xacb3d0` / 449 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xacb3d0.json` | matched | full | - |
+| `bshavok/hkbBehaviorGraph_acb5a0` | `Functionacb5a0` (GUESS) | `sse-steam-1-7-104` / `0xacb5a0` / 1433 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xacb5a0.json` | matched | full | - |
 | `unmapped/leaves/LeafForwardacbb40` | `LeafForwardacbb40::Forward` (GUESS) | `sse-steam-1-7-104` / `0xacbb40` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xacbb40.json` | matched | family | open |
 | `bshavok/hkbBehaviorGraph_accb40_acbb50` | `Functionacbb50` (GUESS) | `sse-steam-1-7-104` / `0xacbb50` / 261 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xacbb50.json` | matched | full | - |
 | `unmapped/support/Objacc300` | `Functionacc300` (GUESS) | `sse-steam-1-7-104` / `0xacc300` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xacc300.json` | matched | full | - |

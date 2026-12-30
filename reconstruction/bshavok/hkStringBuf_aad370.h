@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14175bc90.cpp:13 resembles indexOfCase (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:58829 resembles getLength (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; the file marks parts of its text as taken from an SDK, so no licence is claimed for it)
 // hkString, Functionaa5a90, TextArray, indexOfCase, endsWithCase, append, setText, kInlineCapacity, a_text, a_end, a_length, a_other: GUESS(low)
+// a_first, a_second, a_third, a_fourth, a_fifth, a_sixth: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,6 +36,17 @@ public:
 
     hkStringBuf(const char* a_text);          // compared: 0xaad370
     hkStringBuf(const hkStringBuf& a_other);  // compared: 0xaad570
+    // Joins the texts that are not null.
+    hkStringBuf(const char* a_first, const char* a_second, const char* a_third = nullptr, const char* a_fourth = nullptr, const char* a_fifth = nullptr, const char* a_sixth = nullptr);  // callee at 0xaad470
+
+    // Gives back the storage of a long text.
+    ~hkStringBuf()
+    {
+        m_string._size = 0;
+        if (m_string._capacityAndFlags >= 0) {
+            hkContainerTempAllocator::getAllocator().BufFree(m_string._data, m_string._capacityAndFlags & hkArrayUtil::kCapacityMask);
+        }
+    }
 
     hkStringBuf& operator=(const hkStringBuf& a_other);  // compared: 0xaad610
     hkStringBuf& operator=(const char* a_text);          // compared: 0xaad6c0
