@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // StatsNode::sub_1408C8ED0: CRASHLOGGER_PDB(59818@2026.10.24)
-// StatsNode, children, count, ready, unknown18, unknown30, unknown3C, unknown61: GUESS(low); the layout is that of the merged StatsNode_980710.h
+// StatsNode: EXE_RTTI
+// children, count, ready, unknown18, unknown30, unknown3C, unknown61: GUESS(low); the layout is that of the merged StatsNode_980710.h
 #pragma once
 
 #include <cstddef>

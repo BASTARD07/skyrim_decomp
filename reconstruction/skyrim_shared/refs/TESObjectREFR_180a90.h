@@ -36,7 +36,8 @@
 // Function2e7310, Function290e50: GUESS(low)
 // IsDisabled, HasChildRefs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // UsesDistant3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESObjectREFR_2f3e70.h
-// Function2ebb20, Function291110, Function2e6600, Function303590, Function3037b0: GUESS(low); the names of the merged units that hold these functions
+// Function2ebb20: GUESS(low)
+// Function291110, Function2e6600, Function303590, Function3037b0: GUESS(low); the names of the merged units that hold these functions
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // formFlags: from skyrim_shared/forms/TESForm_180a90.h, labelled there

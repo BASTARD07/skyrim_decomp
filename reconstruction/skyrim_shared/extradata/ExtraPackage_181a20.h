@@ -5,5 +5,3 @@
 #pragma once
 
 #include "ExtraDataList_161610.h"
-
-class ExtraPackage;

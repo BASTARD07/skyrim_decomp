@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included headers name theirs
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
-// ConditionFunctions::GetInCurrentLocFormList: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
+// ConditionFunctions::GetInCurrentLocFormList: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has the function in GameFunc::native, not in the container used here
 // TESForm, TESForm::formType, BGSListForm, BGSListForm::forms, BGSLocation, FormType, FormType::Location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // BGSLocation::IsRefAtLocation, a_ref, a_useEditorLocation: from skyrim_shared/world/BGSLocation_29a690.h, labelled there
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there

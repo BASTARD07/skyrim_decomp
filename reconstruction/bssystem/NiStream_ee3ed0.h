@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; the included headers name theirs
 // NiStream, topObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view, as in the merged bssystem/NiStream_ee3980.h
-// NiStream::RemoveObject: GUESS(low); the counterpart of the function that adds a top object
-// NiObject, unk008, a_object: GUESS(low) STANDIN
+// NiStream::RemoveObject: GUESS(low); the counterpart of the function that adds a top object; the label check later found the same name in the Fallout 4 sibling
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; without its slots
+// unk008, a_object: GUESS(low)
 // NiPointer, NiRefObject, NiTNewInterface: from gamebryo/nianimation/NiControllerManager_f534d0.h, labelled there
 // NiTLargeArray: from gamebryo/nimain/NiFormArray_317e20.h, labelled there; RemoveAt is compared in unmapped/support/Owneree9eb0_ee9eb0.cpp
 #pragma once

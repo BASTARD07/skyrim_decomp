@@ -5,5 +5,3 @@
 #pragma once
 
 #include "TargetSelector7bce20.h"
-
-class TargetSelector7bce20;

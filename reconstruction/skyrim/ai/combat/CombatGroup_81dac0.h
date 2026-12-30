@@ -1,9 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; repo declarations, with sibling decompilation names through the BGSWorldLocation header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; Fallout 4 sibling names; repo declarations, with sibling decompilation names through the BGSWorldLocation header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // CombatGroup, searchState, gridMap, searchUpdateTimer, searchAreaUpdateTimer, searchStartedTimeStamp, searchTargetLoc, searchRadius, searchLocations, searchDoors, lock: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h
 // BSPathingLOSGridMap, refCount: CRASHLOGGER_PDB(59818@2026.10.24); the count's offset is from the pinned image listing
-// Function81dac0, Function81e910, Function81eb60, CombatSearchLocation, location, timer, CombatSearchTimer, startTime, duration, GetTimeLeft, unk000, unk0DC, unk0FC, unknown11C, unknown150, FindSearchLocation, Actor, a_actor, a_priority, a_time, unk08, a_index, a_location: STANDIN GUESS(low)
+// Function81dac0, Function81e910, Function81eb60, CombatSearchLocation, location, timer, CombatSearchTimer, startTime, duration, GetTimeLeft, unk000, unk0DC, unk0FC, unknown11C, unknown150, unk08, a_index, a_location: STANDIN GUESS(low)
+// FindSearchLocation, a_actor, a_priority, a_time: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names as in the merged skyrim/ai/combat/CombatController.h
+// Actor: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 #pragma once
 
 #include <cstddef>

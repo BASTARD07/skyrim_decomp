@@ -87,7 +87,7 @@ protected:
     ObjectRefHandle       hRef;                // 2C0
     std::uint32_t         unk2C4;              // 2C4
     NiPointer<NiAVObject> spCloned3D;          // 2C8
-    BSTask*               unk2D0;              // 2D0
+    BSTask*               unk2D0;              // 2D0; not counted in this partial view, QueuedReference_1930e0.h has a counted pointer
     bool                  unk2D8;              // 2D8
 };
 static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");
