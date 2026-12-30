@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BuildMeshTree110c830, AddMeshTree110cd80, Target110c830, Owner110c830, a_source, a_target, a_owner, a_first, a_second: GUESS(low); named for what the body does
-// Triangle, a, b, c, unk0C, MeshSource110d1b0, vertices, triangles, unk20: GUESS(low) STANDIN; declared as in bshavok/hkpSimpleMeshShape_110d1b0.h, whose headers clash with the tree shape's
+// Triangle, a, b, c, weldingInfo, MeshSource110d1b0, vertices, triangles, unk20: GUESS(low) STANDIN; declared as in bshavok/hkpSimpleMeshShape_110d1b0.h, whose headers clash with the tree shape's
 // g_degenerateTriangleTolerance: GUESS(low); as in bshavok/hkpTriangleShape_1128140.h
 // hkpSimpleMeshShape: EXE_RTTI STANDIN; only the collection base is declared
 // hkpSimpleMeshShape::removeReference, IsDegenerate, MakeSimpleMeshShape110d1b0: labelled as in the merged headers that declare them
@@ -18,10 +18,10 @@
 // A triangle as the three numbers of its corners.
 struct Triangle
 {
-    std::int32_t a;        // 00
-    std::int32_t b;        // 04
-    std::int32_t c;        // 08
-    std::uint8_t unk0C[4];  // 0C
+    std::int32_t  a;            // 00
+    std::int32_t  b;            // 04
+    std::int32_t  c;            // 08
+    std::uint16_t weldingInfo;  // 0C
 };
 static_assert(sizeof(Triangle) == 0x10, "Triangle size");
 

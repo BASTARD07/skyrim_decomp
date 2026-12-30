@@ -46,10 +46,10 @@ public:
     }
 
     // True when the collidable was put into the set.
-    bool contains(const hkpCollidable* a_key) const { return findKey(a_key) <= unk0C; }
+    bool contains(const hkpCollidable* a_key) const { return static_cast<std::int32_t>(findKey(a_key)) <= unk0C; }
 
     void         reserve(hkMemoryAllocator& a_allocator, std::int32_t a_numElements);                        // callee at 0xaa6d10
-    void         insert(hkMemoryAllocator& a_allocator, const hkpCollidable* a_key, std::uint64_t a_value);  // callee at 0xaa6a60
-    std::int32_t findKey(const hkpCollidable* a_key) const;                                                  // callee at 0xaa6700
+    std::int32_t insert(hkMemoryAllocator& a_allocator, const hkpCollidable* a_key, std::uint64_t a_value);  // callee at 0xaa6a60
+    std::int64_t findKey(const hkpCollidable* a_key) const;                                                  // callee at 0xaa6700
 };
 static_assert(sizeof(CollidableSet_ba9670) == 0x10, "CollidableSet_ba9670 size");

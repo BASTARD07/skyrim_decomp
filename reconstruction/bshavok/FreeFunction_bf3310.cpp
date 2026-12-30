@@ -12,6 +12,7 @@ void Functionbf3310(int a_numBones, const hkQsTransform* a_localPose, const std:
     SetEmpty(a_aabb);
 
     hkArray<hkQsTransform> modelPose(a_numBones);
+    // NOTE: original: the array has this size already, so the second step finds nothing to add; the compared code has both.
     modelPose.setSize(a_numBones, hkQsTransform::getIdentity());
     Functionbf17b0(a_numBones, a_parentIndices, a_worldFromModel, a_localPose, modelPose._data);
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb296b0 hkbTransformVectorModifier::computeVectorOut
-// Adapted bodies: none.
+// Adapted bodies: Dot3, Cross3 and the steps of Rotate in the header, from the merged bshavok/FreeFunction_aa7270.h.
 #include "hkbTransformVectorModifier_b296b0.h"
 
 // guess: only turns the input vector, or also moves it, forwards or backwards
