@@ -9,6 +9,7 @@
 // BSFixedString, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Read, GetIdentifier, a_reader, Write, a_table, a_output, a_out, kTypeBits, kWordBits, kFloatBits, kShortLimit, kGroupBits, kMediumGroups, kShortBits, kMediumBits, kLongBits, zigzag, ZigZag, a_value, bits, a_localVarBits, a_memberVarBits: GUESS(low)
 // kString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkipBitStream: from the merged unit of 0x14a28c0 (unmapped/support/Argument_14a28c0.cpp), labelled there
 #pragma once
 
 #include <cstddef>
@@ -74,6 +75,9 @@ namespace BSScript
 
             // Takes the next operand out of a packed stream.
             bool Read(BSBitReader& a_reader, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);  // callee at 0x14a23a0
+
+            // Moves the stream past the next operand.
+            static void SkipBitStream(BSBitReader& a_reader, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);  // callee at 0x14a28c0
 
             void GetIdentifier(BSFixedString* a_out) const;                                        // callee at 0x14a2140
             void GetLocalVarIndex(std::int32_t* a_out) const;                                      // callee at 0x14a2220

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?saveContactPoints@hkpSaveContactPointsUtil@@SAXAEBUSaveInput@1@PEBQEAVhkpEntity@@HAEAVhkpPhysicsSystemWithContacts@@@Z": {
+      "rva": 12228208,
+      "size": 504
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?reserve@CollidableSet_ba9670@@QEAAXAEAVhkMemoryAllocator@@H@Z": {
+      "rva": 11169040,
+      "size": null
+    },
+    "?insert@CollidableSet_ba9670@@QEAAHAEAVhkMemoryAllocator@@PEBVhkpCollidable@@_K@Z": {
+      "rva": 11168352,
+      "size": null
+    },
+    "?CopyCollisionEntries@@YAXAEBVhkpLinkedCollidable@@AEAV?$hkArray@UhkpCollisionEntry@@@@@Z": {
+      "rva": 12597360,
+      "size": null
+    },
+    "?findKey@CollidableSet_ba9670@@QEBA_JPEBVhkpCollidable@@@Z": {
+      "rva": 11167488,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpSerializedAgentNnEntry@@QEAA@XZ": {
+      "rva": 12234336,
+      "size": null
+    },
+    "?saveContactPoint@hkpSaveContactPointsUtil@@SAHAEBUSaveInput@1@PEAUAgentEntry@@PEAUhkpProcessCollisionInput@@PEAVhkpSerializedAgentNnEntry@@@Z": {
+      "rva": 12229216,
+      "size": null
+    },
+    "?addContact@hkpPhysicsSystemWithContacts@@QEAAXPEAVhkReferencedObject@@@Z": {
+      "rva": 12215968,
+      "size": null
+    },
+    "?removeReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?clearAndDeallocate@hkPointerMap@@QEAAXAEAVhkMemoryAllocator@@@Z": {
+      "rva": 11167408,
+      "size": null
+    },
+    "?destroy@hkPointerMap@@QEAAXXZ": {
+      "rva": 11166992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXAEBUSaveInput@1@PEBQEAVhkpEntity@@HAEAVhkpPhysicsSystemWithContacts@@@Z",
+        "rva": "0xba9670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?reserve@CollidableSet_ba9670@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "rva": "0xaa6d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@CollidableSet_ba9670@@QEAAHAEAVhkMemoryAllocator@@PEBVhkpCollidable@@_K@Z",
+        "rva": "0xaa6a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyCollisionEntries@@YAXAEBVhkpLinkedCollidable@@AEAV?$hkArray@UhkpCollisionEntry@@@@@Z",
+        "rva": "0xc03870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findKey@CollidableSet_ba9670@@QEBA_JPEBVhkpCollidable@@@Z",
+        "rva": "0xaa6700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpSerializedAgentNnEntry@@QEAA@XZ",
+        "rva": "0xbaae60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?saveContactPoint@hkpSaveContactPointsUtil@@SAHAEBUSaveInput@1@PEAUAgentEntry@@PEAUhkpProcessCollisionInput@@PEAVhkpSerializedAgentNnEntry@@@Z",
+        "rva": "0xba9a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addContact@hkpPhysicsSystemWithContacts@@QEAAXPEAVhkReferencedObject@@@Z",
+        "rva": "0xba66a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?clearAndDeallocate@hkPointerMap@@QEAAXAEAVhkMemoryAllocator@@@Z",
+        "rva": "0xaa66b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?destroy@hkPointerMap@@QEAAXXZ",
+        "rva": "0xaa6510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

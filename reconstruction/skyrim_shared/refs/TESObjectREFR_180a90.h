@@ -14,7 +14,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_2_f4.cpp:223
 // The base list is that of the image's run-time type information.
 // TESObjectREFR, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, currentWaterType, relevantWaterHeight, cachedRadius, LOADED_REF_DATA::flags, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESWaterForm, BSAnimationGraphEvent, MagicCaster, MagicSystem, CastingSource, kLeftHand, kRightHand, kOther: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
+// GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, AsProjectile, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
 // PopulateGraphProjectsToLoad, apRoot3D, arProjects, BSStaticStringT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
 // CanBeMoved, ActivateRef, a_activator, a_arg2, a_defaultProcessingOnly, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInventoryChanges, GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged TESObjectREFR_22b2c0.h gives the first an unused form type, which the callers here do not pass
@@ -29,8 +29,8 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
-// BGSRefAlias, InventoryChanges, NiAVObject, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk8E, Unk90 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// BGSRefAlias, InventoryChanges, NiAVObject, Projectile, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
 // Function2e7310, Function290e50: GUESS(low)
 // IsDisabled, HasChildRefs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -70,6 +70,7 @@ class BGSScene;
 class InventoryChanges;
 class MagicCaster;
 class NiAVObject;
+class Projectile;
 class NiControllerManager;
 class NiControllerSequence;
 class TESContainer;
@@ -224,7 +225,7 @@ public:
     virtual void Unk8C();  // 8C
     virtual void Unk8D();  // 8D
     virtual void Unk8E();  // 8E
-    virtual void Unk8F();  // 8F
+    virtual Projectile* AsProjectile();  // 8F
     virtual void Unk90();  // 90
     virtual void Unk91();  // 91
     virtual void Unk92();  // 92

@@ -7,6 +7,7 @@
 // hkgpConvexHullImpl::unk000, hkgpConvexHullImpl::unk060, hkgpConvexHullImpl::unk068, unk06C, unk0F0, unk100, dimensions, unk1BC, FindSmallestBox10ff6a0, FitRectangle10ff8d0, GetRange10fff20, Rotation10ff6a0, Transform10ff6a0, a_halfExtents, a_transform, a_direction, a_low, a_high, hkgpConvexHullImpl::unk130, hkgpConvexHullImpl::unk170, hkgpConvexHullImpl::unk180, hkgpConvexHullImpl::unk1C0, hkgpConvexHullImpl::unk1C4, hkgpConvexHullImpl::unk1C5, hkgpConvexHullImpl::unk1C6: GUESS(low)
 // Vector10f35d0, Vector10f35d0::quad, a_from, Matrix10f35d0, Matrix10f35d0::columns: STANDIN GUESS(low); the image copies the four floats as one value, unlike the float array in bshavok/hkVector4.h
 // hkOstream, hkOstream::operator<<, hkErrStream, hkErrStream::hkErrStream: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkOstream::operator<<(float): GUESS(low)
 // hkOstream::~hkOstream, hkOstream::Functionaaf120, hkOstream::unk00, a_text, a_value, a_buffer, a_size: GUESS(low); the callee at 0xaaeed0 ends the stream object, so it is presumably its destructor
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial form of the declaration in bshavok/bhkRigidBody.h, which brings the whole rigid body family with it
 // hkError::Message, g_hkError, a_message, a_id, a_description, a_file, a_line: GUESS(low); as in bshavok/bhkRigidBody.h
@@ -113,7 +114,8 @@ struct Transform10ff6a0;
 // The working data of the hull; only the members the functions read are named.
 struct hkgpConvexHullImpl
 {
-    // Finds the smallest box around the hull that lies flat on one of its faces.
+    // Finds a small box around the hull that lies flat on one of its faces. The volume is only measured for faces that give a smaller
+    // width than the best box so far.
     void FindSmallestBox10ff6a0(Vector10f35d0& a_halfExtents, Transform10ff6a0& a_transform) const;  // compared: 0x10ff6a0
 
     // Fits a rectangle around the hull as it is seen along a direction and returns its area.

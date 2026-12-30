@@ -89,6 +89,10 @@ public:
     hkpMoppBvTreeShape(const hkpShapeCollection* a_child, const hkpMoppCode* a_code);  // callee at 0xb41320
     ~hkpMoppBvTreeShape() override;
     void GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;  // 07
+    void removeReference() const;  // callee at 0xaa2770
+
+    static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
+    static void operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
 
     std::uint8_t            bvTreeType;    // 20
     const hkpMoppCode*      code;          // 28

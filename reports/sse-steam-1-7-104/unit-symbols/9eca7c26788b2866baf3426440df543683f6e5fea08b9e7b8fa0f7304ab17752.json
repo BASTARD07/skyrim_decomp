@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?PreloadBloodEffects@TES@@QEAAXXZ": {
+      "rva": 1738320,
+      "size": 986
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?$TSS0@?1??PreloadBloodEffects@TES@@QEAAXXZ@4HA": {
+      "rva": 35254784,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0QueuedFile@@QEAA@IPEAV0@@Z": {
+      "rva": 16546048,
+      "size": null
+    },
+    "??_7?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@6B@": {
+      "rva": 25117136,
+      "size": null
+    },
+    "?models@?1??PreloadBloodEffects@TES@@QEAAXXZ@4QBQEBDB": {
+      "rva": 35254768,
+      "size": null
+    },
+    "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BQueuedFile@@@": {
+      "rva": 25046088,
+      "size": null
+    },
+    "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@": {
+      "rva": 25046248,
+      "size": null
+    },
+    "??0BSQueuedResourceCollectionBase@@QEAA@IPEAVQueuedFile@@@Z": {
+      "rva": 16548736,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7TESQueuedHandles@TESModelDB@@6BQueuedFile@@@": {
+      "rva": 25046472,
+      "size": null
+    },
+    "??_7TESQueuedHandles@TESModelDB@@6BPostFlushNotify@IEntryDB@BSResource@@@": {
+      "rva": 25046632,
+      "size": null
+    },
+    "?QueueModel@QueuedHandles@BSModelDB@@QEAAXPEBDAEBUArgsType@DBTraits@2@@Z": {
+      "rva": 16554176,
+      "size": null
+    },
+    "?g_bloodDecalTexture20a66f8@@3PEBDEB": {
+      "rva": 34236152,
+      "size": null
+    },
+    "?g_texturesFolder17f41d8@@3QBDB": {
+      "rva": 25117144,
+      "size": null
+    },
+    "?g_dataFolder17f41e4@@3QBDB": {
+      "rva": 25117156,
+      "size": null
+    },
+    "?g_texturePathFormat17f41f0@@3QBDB": {
+      "rva": 25117168,
+      "size": null
+    },
+    "sprintf_s": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?Functionfd39a0@@YAHPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2I22@Z": {
+      "rva": 16595360,
+      "size": null
+    },
+    "?BeginProcessing@QueuedFile@@QEAAXXZ": {
+      "rva": 16546400,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "?g_bloodSprayModel20a66b0@@3PEBDEB": {
+      "rva": 34236080,
+      "size": null
+    },
+    "?g_waterSplashModel20a94e8@@3PEBDEB": {
+      "rva": 34247912,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UEAA@XZ": {
+      "rva": 1762608,
+      "size": null
+    },
+    "??1BSQueuedResourceCollectionBase@@UEAA@XZ": {
+      "rva": 1384544,
+      "size": null
+    },
+    "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ": {
+      "rva": 1780176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PreloadBloodEffects@TES@@QEAAXXZ",
+        "rva": "0x1a8650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??PreloadBloodEffects@TES@@QEAAXXZ@4HA",
+        "rva": "0x219f200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedFile@@QEAA@IPEAV0@@Z",
+        "rva": "0xfc7900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@6B@",
+        "rva": "0x17f41d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?models@?1??PreloadBloodEffects@TES@@QEAAXXZ@4QBQEBDB",
+        "rva": "0x219f1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BQueuedFile@@@",
+        "rva": "0x17e2c48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "rva": "0x17e2ce8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSQueuedResourceCollectionBase@@QEAA@IPEAVQueuedFile@@@Z",
+        "rva": "0xfc8380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TESQueuedHandles@TESModelDB@@6BQueuedFile@@@",
+        "rva": "0x17e2dc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TESQueuedHandles@TESModelDB@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "rva": "0x17e2e68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueModel@QueuedHandles@BSModelDB@@QEAAXPEBDAEBUArgsType@DBTraits@2@@Z",
+        "rva": "0xfc98c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bloodDecalTexture20a66f8@@3PEBDEB",
+        "rva": "0x20a66f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texturesFolder17f41d8@@3QBDB",
+        "rva": "0x17f41d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataFolder17f41e4@@3QBDB",
+        "rva": "0x17f41e4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texturePathFormat17f41f0@@3QBDB",
+        "rva": "0x17f41f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "sprintf_s",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfd39a0@@YAHPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2I22@Z",
+        "rva": "0xfd39a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BeginProcessing@QueuedFile@@QEAAXXZ",
+        "rva": "0xfc7a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bloodSprayModel20a66b0@@3PEBDEB",
+        "rva": "0x20a66b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_waterSplashModel20a94e8@@3PEBDEB",
+        "rva": "0x20a94e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UEAA@XZ",
+        "rva": "0x1ae530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSQueuedResourceCollectionBase@@UEAA@XZ",
+        "rva": "0x152060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ",
+        "rva": "0x1b29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

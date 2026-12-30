@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e08ee1df636bbc824eca3fc33448962d87da03cf784e4417bba7707156bebac3.json",
+  "versions": [
+    {
+      "sha256": "e08ee1df636bbc824eca3fc33448962d87da03cf784e4417bba7707156bebac3",
+      "base": null,
+      "added": [
+        "?LoadTopicInfos@TESTopic@@QEAAXPEAVTESFile@@@Z",
+        "?g_suppressCellCreation_tls_0x5d8@@3_NA",
+        "?FindFile@@YAIPEBUTESFileArray@@PEBVTESFile@@@Z",
+        "?g_topic31e0a00@@3PEAVTESTopic@@EA",
+        "?Duplicate@TESFile@@QEAAPEAV1@I@Z",
+        "?HasActiveTarget@TESFile@@QEBA_NXZ",
+        "?OpenTES@TESFile@@QEAA_NI_N@Z",
+        "?GetFile@TESTopic@@QEBAPEAVTESFile@@H@Z",
+        "?Seek@TESFile@@QEAA_NI@Z",
+        "?SeekForm@TESFile@@QEAA_NPEAVTESForm@@@Z",
+        "?SeekNextForm@TESFile@@QEAA_N_N0@Z",
+        "?g_groupRecordType2078250@@3IA",
+        "?g_infoRecordType2078940@@3IA",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler_3edf40@@EA",
+        "?ConstructObject@TESDataHandler_3edf40@@QEAA_NPEAVTESFile@@_NPEAVTESForm@@1@Z",
+        "?g_recordType2078a30@@3IA",
+        "?g_object21a3680@@3PEAVObject21a3680@@EA",
+        "?Function3f0100@TESTopic@@QEAAXXZ",
+        "?Function3f2620@TESTopicInfo@@QEAAXG@Z"
+      ]
+    }
+  ]
+}
