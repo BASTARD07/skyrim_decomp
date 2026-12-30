@@ -1,13 +1,15 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; Fallout 4 symbol-file names; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkStreamReader, hkDataObject, hkResource, hkClassNameRegistry, hkTypeInfoRegistry, hkSerializeUtil, hkBuiltinTypeRegistry, hkDataWorldDict_c5b960: EXE_RTTI STANDIN; only what this function needs is declared, as the merged hkSerializeUtil_c2b020.h does; the headers with these classes declare a second hkMemoryAllocator
-// hkStringPtr, hkPooledAllocator, hkLifoAllocator, SlabSize, Cur, End, FirstNonLifoEnd, heap: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkStringPtr, hkPooledAllocator, hkLifoAllocator, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator, hkMemoryRouter, Stack, Temp, Heap: CRASHLOGGER_PDB(59818@2026.10.24)
 // getContents, hkLocalBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Allocate, BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BlockAlloc, BlockFree, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// m_tracker: SYMBOLS(fo4-pdb)
+// hkReferencedObjectView, ObjectTracker_c5b960, m_factory, Allocate, LoadFromReader, GetMemoryRouter, allocated, used, peakUsed: GUESS(low); names as in the merged units of these classes
 // FormatDetails, LoadOptions, DetectFormat, getTypeInfoRegistry, getClassNameRegistry, g_typeRegistry3260f70, Functionc2ca20, isOk, type, version, layout, m_stringAndFlag, Unk01, Unk02, impl, flags, a_reader, a_details, a_classNames, a_options, a_contents, a_classes, a_world, a_text: GUESS(low); as the merged hkSerializeUtil_c2b020.h has them
-// FreeAll, LargeBlockMap_c76bc0, entries, numEntries, hashMod, Initialize, current, available, arrayAllocator, largeAllocator, blockAllocator, blockSize, largeBlocks, blocks, hkMemoryRouter, AllocateFromNewSlab, Free, data, size: GUESS(low); members as the merged hkPooledAllocator_c76bc0.h shows them
-// Functionc2c5e0, LoadPackfile, kBadInput, kBadFormat, a_format, a_types, a_arrayAllocator, a_largeAllocator, a_blockAllocator, a_blockSize, a_buffer, a_bufferSize, a_numElements, a_block, a_numBytes, taken, block, next, unk00, unk18, unk58: GUESS(low); LoadPackfile as the merged unmapped/support/FreeFunction_c65cd0.h names its address
+// FreeAll, LargeBlockMap_c76bc0, entries, numEntries, hashMod, Initialize, current, available, arrayAllocator, largeAllocator, blockAllocator, blockSize, largeBlocks, blocks, AllocateFromNewSlab, Free, data, size: GUESS(low); members as the merged hkPooledAllocator_c76bc0.h shows them
+// Functionc2c5e0, LoadPackfile, kBadInput, kBadFormat, a_format, a_types, a_arrayAllocator, a_largeAllocator, a_blockAllocator, a_blockSize, a_buffer, a_bufferSize, a_numElements, a_block, a_numBytes, taken, block, next, unk00: GUESS(low); LoadPackfile as the merged unmapped/support/FreeFunction_c65cd0.h names its address
 // g_text1a10778, g_text1a10790, g_text1a107a8: GUESS(low); message texts in the image, bound by address
 // ErrorInfo_c2c330, TagfilePatch_c2c330: from bshavok/TagfilePatch_c2c330.h; hkBool: from bshavok/hkBool.h; hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; hkArray: from bshavok/hkArray.h; labelled there
 #pragma once
@@ -86,17 +88,19 @@ extern hkBuiltinTypeRegistry* g_typeRegistry3260f70;  // external: 0x3260f70
 
 // The allocator that every thread has for memory that is freed in reverse order. Declared again: the merged
 // hkLifoAllocator_aa3430.h declares a second hkMemoryAllocator.
-class hkLifoAllocator
+class hkLifoAllocator : public hkMemoryAllocator
 {
 public:
-    void* AllocateFromNewSlab(std::int32_t a_numBytes);           // callee at 0xaa31a0
-    void  BlockFree(void* a_block, std::int32_t a_numBytes);      // callee at 0xaa3430
+    void* BlockAlloc(std::int32_t a_numBytes) override;
+    void  BlockFree(void* a_block, std::int32_t a_numBytes) override;  // callee at 0xaa3430
+
+    void* AllocateFromNewSlab(std::int32_t a_numBytes);  // callee at 0xaa31a0
 
     // Takes a block from the current slab, or from a new one.
     void* Allocate(std::int32_t a_numBytes)
     {
-        char* const block = Cur;
-        char* const next = block + a_numBytes;
+        void* const block = Cur;
+        void* const next = static_cast<char*>(block) + a_numBytes;
         if (a_numBytes <= SlabSize && next <= End) {
             Cur = next;
             return block;
@@ -109,25 +113,38 @@ public:
     {
         const std::int32_t taken = (a_numBytes + 15) & ~15;
         if (a_numBytes <= SlabSize && static_cast<char*>(a_block) + taken == Cur && FirstNonLifoEnd != a_block) {
-            Cur = static_cast<char*>(a_block);
+            Cur = a_block;
         } else {
-            BlockFree(a_block, taken);
+            // Named with the class: a direct call, not one through the table.
+            hkLifoAllocator::BlockFree(a_block, taken);
         }
     }
 
-    std::uint64_t unk00[2];         // 00
-    std::int32_t  SlabSize;         // 10
-    char*         Cur;              // 18
-    char*         End;              // 20
-    char*         FirstNonLifoEnd;  // 28
+    void*              impl;               // 08
+    std::int32_t       SlabSize;           // 10
+    void*              Cur;                // 18
+    void*              End;                // 20
+    void*              FirstNonLifoEnd;    // 28
+    void*              CachedEmptySlab;    // 30
+    hkMemoryAllocator* SlabAllocator;      // 38
+    hkMemoryAllocator* LargeAllocator;     // 40
+    hkMemoryAllocator* InternalAllocator;  // 48
 };
+static_assert(sizeof(hkLifoAllocator) == 0x50, "hkLifoAllocator size");
 
-// The thread's memory router: its stack allocator comes first, its heap at 0x58.
+// The allocators of the calling thread.
 struct hkMemoryRouter
 {
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* heap;         // 58
+    hkLifoAllocator    Stack;  // 00
+    hkMemoryAllocator* Temp;   // 50
+    hkMemoryAllocator* Heap;   // 58
 };
+static_assert(offsetof(hkMemoryRouter, Heap) == 0x58, "hkMemoryRouter::Heap offset");
+
+inline hkMemoryRouter& GetMemoryRouter()
+{
+    return *static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+}
 
 // A temporary array in a block of this thread's stack allocator.
 template <class T>
@@ -137,9 +154,9 @@ public:
     explicit hkLocalBuffer(std::int32_t a_numElements) :
         size(a_numElements)
     {
-        data = static_cast<T*>(static_cast<hkLifoAllocator*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->Allocate(size * static_cast<std::int32_t>(sizeof(T))));
+        data = static_cast<T*>(GetMemoryRouter().Stack.Allocate(size * static_cast<std::int32_t>(sizeof(T))));
     }
-    ~hkLocalBuffer() { static_cast<hkLifoAllocator*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->Free(data, size * static_cast<std::int32_t>(sizeof(T))); }
+    ~hkLocalBuffer() { GetMemoryRouter().Stack.Free(data, size * static_cast<std::int32_t>(sizeof(T))); }
 
     T*           data;  // 00
     std::int32_t size;  // 08
@@ -167,7 +184,9 @@ public:
 
     char*                current;         // 08
     std::int32_t         available;       // 10
-    std::int32_t         unk18[3];        // 14
+    std::int32_t         allocated;       // 14
+    std::int32_t         used;            // 18
+    std::int32_t         peakUsed;        // 1C
     hkMemoryAllocator*   arrayAllocator;  // 20
     hkMemoryAllocator*   largeAllocator;  // 28
     hkMemoryAllocator*   blockAllocator;  // 30
@@ -177,14 +196,28 @@ public:
 };
 static_assert(sizeof(hkPooledAllocator) == 0x60, "hkPooledAllocator size");
 
-class hkDataWorldDict_c5b960
+// The reference count that Havok's objects have, without the code of the merged class of this name.
+class hkReferencedObjectView
+{
+public:
+    virtual ~hkReferencedObjectView();
+
+    std::uint16_t memSizeAndFlags;  // 08
+    std::int16_t  referenceCount;   // 0A
+};
+
+class ObjectTracker_c5b960;
+
+// Holds a set of loaded objects by name and class; the members as in the merged hkDataWorldDict_c5b960.h.
+class hkDataWorldDict_c5b960 : public hkReferencedObjectView
 {
 public:
     explicit hkDataWorldDict_c5b960(hkMemoryAllocator* a_allocator);  // callee at 0xc5b8f0
-    virtual ~hkDataWorldDict_c5b960();                                // callee at 0xc5b960
+    ~hkDataWorldDict_c5b960() override;                               // callee at 0xc5b960
     hkDataObject getContents() const;                                 // callee at 0xc5b9e0
 
-    std::uint64_t unk00[3];  // 08
+    ObjectTracker_c5b960* m_tracker;  // 10
+    void*                 m_factory;  // 18; guess: makes the arrays
 };
 static_assert(sizeof(hkDataWorldDict_c5b960) == 0x20, "hkDataWorldDict_c5b960 size");
 

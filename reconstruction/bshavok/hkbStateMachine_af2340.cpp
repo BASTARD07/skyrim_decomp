@@ -7,6 +7,13 @@
 // Adapted bodies: none
 #include "hkbStateMachine_af2340.h"
 
+namespace
+{
+    // What the error reporter is told: the kind of message and the number of this one.
+    constexpr std::int32_t kWarning = 1;
+    constexpr std::int32_t kWarningId = static_cast<std::int32_t>(0xA781B89F);
+}
+
 // Makes the machine active: sizes the two arrays of transition flags, reports transitions whose events are missing and
 // enters the start state.
 void hkbStateMachine::Activate(const hkbContext& a_context)
@@ -35,12 +42,12 @@ void hkbStateMachine::Activate(const hkbContext& a_context)
             if (states._data[i]->transitions->transitions._data[j].eventId == -1) {
                 hkStringBuf message;
                 message.Printf(g_noEvent19e3ad8, GetText(name), GetText(states._data[i]->name), states._data[i]->transitions->transitions._data[j].toStateId);
-                g_hkError->Message(1, 0xA781B89F, message.cString(), g_file19e3b18, 0x53D);
+                g_hkError->Message(kWarning, kWarningId, message.cString(), g_file19e3b18, 0x53D);
             } else if (((states._data[i]->transitions->transitions._data[j].flags & TransitionInfo::kUseTriggerInterval) && states._data[i]->transitions->transitions._data[j].triggerInterval.enterEventId == -1 && states._data[i]->transitions->transitions._data[j].triggerInterval.exitEventId == -1) ||
                        ((states._data[i]->transitions->transitions._data[j].flags & TransitionInfo::kUseInitiateInterval) && states._data[i]->transitions->transitions._data[j].initiateInterval.enterEventId == -1 && states._data[i]->transitions->transitions._data[j].initiateInterval.exitEventId == -1)) {
                 hkStringBuf message;
                 message.Printf(g_emptyInterval19e3b40, GetText(name), GetText(states._data[i]->name), states._data[i]->transitions->transitions._data[j].toStateId);
-                g_hkError->Message(1, 0xA781B89F, message.cString(), g_file19e3b18, 0x543);
+                g_hkError->Message(kWarning, kWarningId, message.cString(), g_file19e3b18, 0x543);
             }
         }
     }

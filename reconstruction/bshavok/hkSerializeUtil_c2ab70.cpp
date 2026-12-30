@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; Fallout 4 symbol-file names; through the included headers, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // Recipe reason: Havok is built with the older compiler and without exceptions.
 // 0xc2ab70 LoadFromReader
-// Adapted bodies: none
+// Adapted bodies: hkLifoAllocator::Allocate and hkLifoAllocator::Free, from the merged bshavok/hkLifoAllocator_aa3430.h (MIT)
 // kBinaryPackfile, kXmlPackfile, kBinaryTagfile, kXmlTagfile, kPoolBlockSize, buffer, allocator, world, format, heap: GUESS(low)
 #include "hkSerializeUtil_c2ab70.h"
 
@@ -51,7 +51,7 @@ hkResource* LoadFromReader(hkStreamReader* a_reader, ErrorInfo_c2c330* a_details
     case kXmlTagfile:
         {
             hkLocalBuffer<char> buffer(kPoolBlockSize);
-            hkMemoryAllocator* const heap = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->heap;
+            hkMemoryAllocator* const heap = GetMemoryRouter().Heap;
             hkPooledAllocator allocator;
             allocator.Initialize(heap, heap, heap, kPoolBlockSize, buffer.data, buffer.size);
             hkResource* resource = nullptr;
@@ -68,7 +68,7 @@ hkResource* LoadFromReader(hkStreamReader* a_reader, ErrorInfo_c2c330* a_details
     case kBinaryTagfile:
         {
             hkLocalBuffer<char> buffer(kPoolBlockSize);
-            hkMemoryAllocator* const heap = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot))->heap;
+            hkMemoryAllocator* const heap = GetMemoryRouter().Heap;
             hkPooledAllocator allocator;
             allocator.Initialize(heap, heap, heap, kPoolBlockSize, buffer.data, buffer.size);
             hkResource* resource = nullptr;

@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, hkbStateMachine::StateInfo, TransitionInfoArray, hkError: EXE_RTTI
-// transitions, name, stateId, probability, enable, TransitionInfo, triggerInterval, initiateInterval, transition, condition, eventId, toStateId, fromNestedStateId, toNestedStateId, priority, flags: OBSERVED; names, offsets and kinds as in the class descriptions in the image, and as in bshavok/hkbStateMachine_af3a50.h
-// TimeInterval, enterEventId, exitEventId, enterTime, exitTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkbStateMachine_af3a50.h
+// transitions, name, stateId, probability, enable, TransitionInfo, triggerInterval, initiateInterval, transition, condition, eventId, toStateId, fromNestedStateId, toNestedStateId, priority, flags: OBSERVED; names, offsets and kinds as in the class descriptions in the image, and as in bshavok/hkbStateMachine_af82d0.h
+// TimeInterval, enterEventId, exitEventId, enterTime, exitTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there the members carry the prefix m_; as in bshavok/hkbStateMachine_af82d0.h
 // hkError::Message: GUESS(low); as in the merged bshavok/FreeFunction_aa7040.h
-// kUseTriggerInterval, kUseInitiateInterval, g_hkError: GUESS(low); hkError as in the merged FreeFunction_aa7040.h, which brings another hkReferencedObject
-// hkStringBuf, InlineCharArray, hkContainerTempAllocator, Allocator, s_alloc, getAllocator, ReserveExactly, GetText, kInlineCapacity: GUESS(low); hkStringBuf::Printf as in the merged hkStringBuf_c01e80.h
+// kWarning, kWarningId, kUseTriggerInterval, kUseInitiateInterval, g_hkError: GUESS(low); hkError as in the merged FreeFunction_aa7040.h, which brings another hkReferencedObject
+// hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI
+// hkStringBuf, InlineCharArray, s_alloc, getAllocator, ReserveExactly, GetText, kInlineCapacity: GUESS(low); hkStringBuf::Printf as in the merged hkStringBuf_c01e80.h
 // a_array, a_size, a_text, a_format, a_message, a_id, a_description, a_file, a_line, a_storage, data, storage, unk30, unk58: GUESS(low)
 // g_file19e3b18, g_noEvent19e3ad8, g_emptyInterval19e3b40: GUESS(low); message texts in the image, bound by address
 // SetSize: from bshavok/hkArray_bb1150.h; labelled there
@@ -79,7 +80,7 @@ static_assert(sizeof(hkStringBuf) == 0x90, "hkStringBuf size");
 class hkError : public hkReferencedObject
 {
 public:
-    virtual std::int32_t Message(std::int32_t a_message, std::uint32_t a_id, const char* a_description, const char* a_file, std::int32_t a_line);  // 03
+    virtual std::int32_t Message(std::int32_t a_message, std::int32_t a_id, const char* a_description, const char* a_file, std::int32_t a_line);  // 03
 };
 
 extern hkError* g_hkError;  // rva: 0x325a898
