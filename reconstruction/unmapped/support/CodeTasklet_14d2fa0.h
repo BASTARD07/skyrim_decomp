@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSScript::Internal::CodeTasklet_14d2fa0::HandleCall, BSIntrusiveRefCounted, BSTSmartPointer, BSBitReader, StackFrame, IFuncCallQuery, VirtualMachine, AttemptFunctionCall, CompleteFunctionCall, SetupFromStack, GetBitPosition, SetBitPosition, IncRef, DecRef, uiRefCount, pPtr, uiBitOffset, uiIP, pStack, rkVM, rkErrorLogger, eResumeReason, pTopFrame, uiFrameMemoryPage, ubJumpBitCount, ubLocalVarBitCount, ubMemberVarBitCount, uiInstructionDataBitCount, pInstructionDataStart, kFunctionCallReady, kFunctionCallComplete, kFunctionCallWaiting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // BSScript, Internal, CodeTasklet_14d2fa0, BSIntrusiveRefCounted_14d2fa0, BSTSmartPointer_14d2fa0, BSBitReader_14d2fa0, BSScriptStack_14d2fa0: GUESS(low); handles a script call instruction in a CodeTasklet
+// InstructionStream_14d2fa0, ScriptFunction_14d2fa0, uiBitCount, pInstructionData, pTop, GetPageForFrame, a_frame, old, unk05, unk10, unk24, unk3C, unk00: GUESS(low); the layout is what 0x14d6330 reads
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
@@ -32,11 +34,27 @@ template <class T>
 class BSTSmartPointer_14d2fa0
 {
 public:
+    BSTSmartPointer_14d2fa0() : pPtr(nullptr) {}
+
     // Retains apPtr if non-null.
     BSTSmartPointer_14d2fa0(T* apPtr) : pPtr(apPtr)
     {
         if (pPtr)
             pPtr->IncRef();
+    }
+
+    // Takes a count on another object, or on none, and gives up the one held.
+    BSTSmartPointer_14d2fa0& operator=(T* apPtr)
+    {
+        T* const old = pPtr;
+        if (old != apPtr) {
+            if (apPtr)
+                apPtr->IncRef();
+            pPtr = apPtr;
+            if (old && old->DecRef() == 0)
+                delete old;
+        }
+        return *this;
     }
 
     // Releases the held pointer and deletes it when refcount hits zero.
@@ -77,15 +95,51 @@ namespace BSScript
 class BSScriptStack_14d2fa0;
 class ErrorLogger_14d2fa0;
 
+// The head of the instructions of a function: how many bits they have, the sizes of three kinds of numbers in them, and where they start.
+struct InstructionStream_14d2fa0
+{
+    unsigned int uiBitCount;              // 00
+    unsigned char ubJumpBitCount;         // 04
+    unsigned char unk05;                  // 05
+    unsigned char ubLocalVarBitCount;     // 06
+    unsigned char ubMemberVarBitCount;    // 07
+    unsigned __int64* pInstructionData;   // 08
+};
+
+// A function written in a script.
+class ScriptFunction_14d2fa0 : public BSIntrusiveRefCounted_14d2fa0
+{
+public:
+    virtual ~ScriptFunction_14d2fa0();  // 00, declared only
+
+    unsigned char unk10[0x38];               // 10
+    InstructionStream_14d2fa0 instructions;  // 48
+};
+static_assert(offsetof(ScriptFunction_14d2fa0, instructions) == 0x48, "ScriptFunction_14d2fa0::instructions offset");
+
 class StackFrame_14d2fa0
 {
 public:
     BSScriptStack_14d2fa0* pParent;
     StackFrame_14d2fa0* pPreviousFrame;
-    void* pOwningFunction;
+    ScriptFunction_14d2fa0* pOwningFunction;
     void* pOwningObjectType;
     unsigned int uiIP;
+    unsigned char unk24[0x18];  // 24
+    bool unk3C;                 // 3C
 };
+static_assert(offsetof(StackFrame_14d2fa0, unk3C) == 0x3C, "StackFrame_14d2fa0::unk3C offset");
+
+class BSScriptStack_14d2fa0
+{
+public:
+    // The page of the stack's memory that holds a frame.
+    std::uint32_t GetPageForFrame(const StackFrame_14d2fa0* a_frame) const;  // callee at 0x149e7f0
+
+    unsigned char unk00[0x60];  // 00
+    StackFrame_14d2fa0* pTop;   // 60
+};
+static_assert(offsetof(BSScriptStack_14d2fa0, pTop) == 0x60, "BSScriptStack_14d2fa0::pTop offset");
 
 namespace Internal
 {
@@ -120,7 +174,7 @@ public:
 
 private:
     void CompleteFunctionCall(BSBitReader_14d2fa0& akArgStream);  // external: 0x14cfb10
-    void SetupFromStack(BSBitReader_14d2fa0& akArgStream);  // external: 0x14d6330
+    void SetupFromStack(BSBitReader_14d2fa0& akArgStream);  // compared: 0x14d6330
 
     BSScriptStack_14d2fa0* pStack;
     VirtualMachine_14d2fa0& rkVM;

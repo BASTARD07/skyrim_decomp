@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99a680",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "an array of stand-in entries, by reference and by pointer"
+      ],
+      "still_differs": "stack layout, and a handle that is copied before its use; about 59% of the instructions",
+      "suspected_cause": "the element type of the array",
+      "best_similarity": 41.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

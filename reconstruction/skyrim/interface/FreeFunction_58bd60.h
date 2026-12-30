@@ -49,7 +49,7 @@ inline std::uint32_t CountOf(const BSTArrayBase& a_array)
 class CollectionView58bd60 : public VectorElement11c980
 {
 public:
-    void Function15bf850(const char* a_tag);            // callee at 0x15bf850
+    void Function15bf850(const char* a_tag);            // compared: 0x15bf850
     void Function15bf470(const char* a_path);           // callee at 0x15bf470, adds a picture
     void Function15bf550(const char* a_path);           // callee at 0x15bf550
     void Function15bf520(const char* a_path);           // callee at 0x15bf520
