@@ -7,14 +7,15 @@
 // LockpickingMenu::pickAngle, LockpickingMenu::lockAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu::RotateLockModel: GUESS(low); the merged unit LockpickingMenu_950280.h
 // NiControllerSequence, NiControllerSequence::beginKeyTime, NiControllerSequence::endKeyTime, NiControllerSequence::SetPhase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSoundHandle, BSSoundHandle::Play: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // BSRandom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSRandom::Get, BSRandom::Next, BSRandom::UnsignedInt, BSRandom::Float0To1: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
-// NiControllerSequence::unk00, BSSoundHandle::unk00, LockpickingMenu::unk30, LockpickingMenu::unkB8, LockpickingMenu::unkE8, LockpickingMenu::unk10C, kUnitFromRandom: GUESS(low)
+// NiControllerSequence::unk00, LockpickingMenu::unk30, LockpickingMenu::unkB8, LockpickingMenu::unkE8, LockpickingMenu::unk10C, kUnitFromRandom: GUESS(low)
 #pragma once
 
 #include "UIMessage.h"
 #include "FxResponseArgs.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class NiControllerSequence
 {
@@ -24,14 +25,6 @@ public:
     std::uint8_t unk00[0x48];   // 00
     float        endKeyTime;    // 48
     float        beginKeyTime;  // 4C
-};
-
-class BSSoundHandle
-{
-public:
-    bool Play();  // callee at 0xcc95d0, declared only
-
-    std::uint8_t unk00[0xC];  // 00
 };
 
 // A random number as a part of the whole range.

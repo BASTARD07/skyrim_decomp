@@ -2,15 +2,20 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MistMenu: EXE_RTTI
-// MistMenu::loadScreenModelHandle, UI3DSceneManager, UI3DSceneManager::camera, NiAVObject, NiAVObject::worldBound, NiBound, NiCamera, NiNode, NiPoint2, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// MistMenu::loadScreenModelHandle, UI3DSceneManager, UI3DSceneManager::camera, NiAVObject, NiAVObject::worldBound, NiCamera, NiNode, NiPoint2: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiBound: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// NiPoint3: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// NiPoint3::x, NiPoint3::y: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 // MistMenu::GetLoadScreenModelSize, a_size, ModelEntry9668f0, ModelHandle9668f0, NiCamera::Functionef0970, kStateMask, kLoaded, kLoadedShared, kZeroTolerance: GUESS(low)
 // g_neutralInput331c658, g_point331c458, g_uiSceneManager3230a00: GUESS(low); the zero points and the scene manager, named after their addresses or as other units name them
-// NiTransform, translate, scale, refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, cullingProcess, mistModel, mistModelDBHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// rotateX, rotateY, rotateZ, vtable, unk0C, unk2C, unk3C, unk00, unk10, unk18, unk08, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA4, unkA8: GUESS(low); unknown fields, named by their offsets
+// refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, cullingProcess, mistModel, mistModelDBHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTransform: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// vtable, unk0C, unk2C, unk3C, unk00, unk10, unk18, unk08, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA4, unkA8: GUESS(low); unknown fields, named by their offsets
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 struct NiPoint2
 {
@@ -18,30 +23,6 @@ struct NiPoint2
     float y;  // 04
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct NiBound
-{
-    NiPoint3 center;  // 00
-    float    radius;  // 0C
-};
-
-// A rotation by its three rows, a place and a scale.
-struct NiTransform
-{
-    NiPoint3 rotateX;    // 00
-    NiPoint3 rotateY;    // 0C
-    NiPoint3 rotateZ;    // 18
-    NiPoint3 translate;  // 24
-    float    scale;      // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 struct NiNode;

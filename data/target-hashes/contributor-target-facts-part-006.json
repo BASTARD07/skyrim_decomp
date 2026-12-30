@@ -1,53 +1,5 @@
 {
  "facts": {
-  "0x1497440": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 502
-   }
-  },
-  "0x1497700": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 663
-   }
-  },
-  "0x14979c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 291
-   }
-  },
-  "0x1497c50": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 196
-   }
-  },
-  "0x1497e10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 212
-   }
-  },
-  "0x1498000": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 454
-   }
-  },
-  "0x14982c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 228
-   }
-  },
-  "0x1498610": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 417
-   }
-  },
   "0x1498960": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -465,14 +417,6 @@
     "name": "BSScript__Internal__VirtualMachine::Update",
     "prototype": "void (PlayerCamera*)",
     "size": 1630
-   }
-  },
-  "0x14b0890": {
-   "crashlogger": {
-    "class": "VirtualMachine",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "VirtualMachine::vfunc_5",
-    "size": 392
    }
   },
   "0x14b0b10": {

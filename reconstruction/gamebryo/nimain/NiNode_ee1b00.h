@@ -40,7 +40,7 @@ public:
     void SetSize(std::uint32_t a_size);  // external: 0x2d6180
 
     // Writes one entry and keeps the count of entries that are not empty. The callers here use the copy at 0xee3840.
-    void SetAt(std::uint32_t a_index, const T& a_element)
+    void SetAt(std::uint32_t a_index, const T& a_element)  // callee at 0xee3840
     {
         static const T null;  // one empty entry for every call
         if (a_index >= _freeIdx) {

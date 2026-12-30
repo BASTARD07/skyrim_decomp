@@ -9,12 +9,13 @@
 // TEMP_EFFECT_TYPE, kRefShader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type of this factory is declared
 // TextureRequest, ParticleShader, TESBoundObject, TESEffectShader, BSEffectShaderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base is declared
-// BSSoundHandle, soundID, assumeSuccess, state: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the counted base is declared
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiNode_ee1330.h
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // ModelHandle: STANDIN GUESS(low); the element of the array at 0x78, which CrashLogger gives as a resource handle of a node
 // textureRequests, particleShaders, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount, unk0A8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // addonObjects, modelHandles: CRASHLOGGER_PDB(59818@2026.10.24)
-// Create, unk04, unk05, unk0C, BSTArrayHeapAllocator::Free, T, TYPE, a_size: GUESS(low)
+// Create, unk04, unk0C, BSTArrayHeapAllocator::Free, T, TYPE, a_size: GUESS(low)
 // MemoryManager, NiRefObject, NiPointer: from bscore/MemoryManager.h and gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
@@ -23,16 +24,14 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPointer.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../../gamebryo/nimain/NiNode_ee1330.h"
 
 class BSEffectShaderData;
 class ReferenceEffectController;
 class TESBoundObject;
 class TESEffectShader;
 class TESObjectCELL;
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiSourceTexture : public NiRefObject
 {
@@ -109,16 +108,6 @@ public:
     ~BSTArray();
 };
 
-struct BSSoundHandle
-{
-    // Starts without a sound.
-    BSSoundHandle() : soundID(static_cast<std::uint32_t>(-1)), assumeSuccess(false), state(0) {}
-
-    std::uint32_t soundID;        // 00
-    bool          assumeSuccess;  // 04
-    std::uint8_t  unk05[0x3];     // 05
-    std::uint32_t state;          // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0x0C, "BSSoundHandle size");
 
 struct ModelHandle;

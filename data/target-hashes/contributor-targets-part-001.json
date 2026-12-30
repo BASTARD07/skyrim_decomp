@@ -1,30 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8084016,
-      "size": 335,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8084368,
-      "size": 726,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8085328,
-      "size": 406,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8085744,
-      "size": 444,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8089216,
       "size": 727,
       "extent_source": "local-function-table",
@@ -1431,12 +1407,6 @@
     {
       "rva": 8522416,
       "size": 1168,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8527552,
-      "size": 421,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -5129,12 +5099,6 @@
     {
       "rva": 10138208,
       "size": 1544,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 10140400,
-      "size": 434,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18339,6 +18303,45 @@
       "size": 444,
       "extent_source": "local-function-table",
       "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14040576,
+      "size": 365,
+      "extent_source": "local-function-table",
+      "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14041600,
+      "size": 1010,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14043744,
+      "size": 992,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14047648,
+      "size": 443,
+      "extent_source": "local-function-table",
+      "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14048096,
+      "size": 346,
+      "extent_source": "local-function-table",
+      "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14049872,
+      "size": 1109,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]

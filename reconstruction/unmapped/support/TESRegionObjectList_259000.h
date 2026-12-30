@@ -1,10 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h).
-// Code origin: original reconstruction from the pinned image listing; the list node and its destructor come from the merged bscore/BSSimpleList_258f80.h
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h; the public Fallout 4 sibling, for two resemblances; one name from the public Fallout: New Vegas sibling).
+// Code origin: original reconstruction from the pinned image listing; the list node and its destructor come from the merged bscore/BSSimpleList_258f80.h; RemoveHead does what BSSimpleList::RemoveHead of the merged bscore/BSSimpleList.h does, with the same callback parameters
 // SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: RemoveHead, the branch between the callback and the delete, from BSSimpleList::RemoveAll of bscore/BSSimpleList_258f80.h: SIBLING(fo4-private@1b765c70, author-permission)
 // TESRegionObjectList, TESRegionObjectList::~TESRegionObjectList: CRASHLOGGER_PDB(59818@2026.10.24)
 // bOwnsTESRegionObjectMemory, iCount: SYMBOLS(fo4-pdb)
 // BSSimpleList, m_item, m_pkNext: from bscore/BSSimpleList_258f80.h, labelled there
-// RegionObject259000, RemoveHead, RemoveAll, objects, a_list, a_delete, a_data, removed, object: GUESS(low)
+// RemoveHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in bscore/BSSimpleList.h
+// RegionObject259000, RemoveAll, objects, a_list, a_delete, a_data, removed, object: GUESS(low)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66 (author-permission), through BSSimpleList::RemoveAll of bscore/BSSimpleList_258f80.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_f4.cpp:55 resembles RemoveHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_6_o2.cpp:171 resembles TESRegionObjectList::~TESRegionObjectList (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -24,7 +28,7 @@ public:
 extern template class BSSimpleList<RegionObject259000*>;
 
 // Takes the first element out: the next node's contents move into the head, or the head becomes empty. The node that
-// is left over goes to the callback, or is deleted when there is none, as in BSSimpleList::RemoveAll.
+// is left over goes to the callback, or is deleted when there is none, as BSSimpleList::RemoveHead of bscore/BSSimpleList.h does.
 inline void RemoveHead(BSSimpleList<RegionObject259000*>& a_list,
     void (*a_delete)(BSSimpleList<RegionObject259000*>*, void*) = nullptr, void* a_data = nullptr)
 {
