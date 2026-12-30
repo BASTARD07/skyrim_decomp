@@ -39,7 +39,7 @@ public:
         bool Invoke(void* a_data, GFxValue* a_result, const char* a_name, const GFxValue* a_args, std::uint64_t a_numArgs, bool a_isDObj);  // callee at 0xcf6160
     };
 
-    enum class ValueType : std::uint32_t
+    enum class ValueType
     {
         kUndefined = 0,
         kNull = 1,

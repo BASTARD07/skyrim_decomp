@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of the form and the reference
+// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of the form and the reference
 // GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the solved unit skyrim/ai/AIProcess_6f13b0.h
 // DoorTeleportData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of the same unit
 // Function191880: GUESS(low); as in the solved unit skyrim/ai/AIProcess_6f13b0.h
@@ -17,10 +17,12 @@
 // Pathing_4d9c30, BuildLowPath, SpaceOf, AddDoor, a_info, a_links, a_door, a_arrival, a_searchDoors, goalMesh: GUESS(low)
 // BuildNavmeshInfoPathUsingPrecomputedPaths: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_doorLocks, a_goal, a_goalMesh, a_start, a_startMesh: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "Pathing_4d98d0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -30,18 +32,6 @@ struct DoorTeleportData
     const NiPoint3& Function191880() const;  // callee at 0x191880, the place of arrival
 };
 
-// The base of the records of the game. Partial view: only the first slot of its table is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An object placed in the world. Partial view: its other bases and its members are left out.

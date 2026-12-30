@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4691e7be5ac8d0a85f5942da4c4bb04b3f9027e0e2200f71fc2de22a800f2b8b",
+        "object_sha256": "afb9c93afcc07566e00d575b49719f63acbaceea1859a3015b1cebc349093266",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_3ac6e0.h",
@@ -44,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "2e00e367d974cc0d6d9ca34496762344ce7d1f31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "8e4382d86282c7752f444ae3622b0ed8eb8a8f42",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52695935367,
     "rva": "0x1eb580",
     "schema": 2,
-    "source_sha256": "005bfcd0ccf955f47d4b431128d345be3b92a20c161224a2c2d5a69c108dc1d3",
+    "source_sha256": "54dbcf6df232652dc9f05ebbdf4ddfbbd3b15fa2e1ef74240e2262aa8ff20148",
     "status": "pass",
     "symbols": [
       "?QueueChildData@TESModel@@QEBAXPEAVQueuedReference@@I@Z"
@@ -100,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "99e9eff8b3883cdf03099706b80cc4ed643e1911032579ad333a93b28a5d6280",
           "code_sections": 5,
-          "object_sha256": "4691e7be5ac8d0a85f5942da4c4bb04b3f9027e0e2200f71fc2de22a800f2b8b"
+          "object_sha256": "afb9c93afcc07566e00d575b49719f63acbaceea1859a3015b1cebc349093266"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,9 +208,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
-          "source_revision": "005bfcd0ccf955f47d4b431128d345be3b92a20c161224a2c2d5a69c108dc1d3"
+          "source_revision": "54dbcf6df232652dc9f05ebbdf4ddfbbd3b15fa2e1ef74240e2262aa8ff20148"
         },
-        "symbol_map_sha256": "23657166371aab87c342c680c880b16cfe1b6f5adfbc178663518fd2aaed9dfd",
+        "symbol_map_sha256": "b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -221,7 +221,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESModelTextureSwap.cpp",
-    "digest": "005bfcd0ccf955f47d4b431128d345be3b92a20c161224a2c2d5a69c108dc1d3",
+    "digest": "54dbcf6df232652dc9f05ebbdf4ddfbbd3b15fa2e1ef74240e2262aa8ff20148",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_3ac6e0.h",
@@ -238,8 +238,8 @@
   },
   "submitter": "patrickjnr",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/23657166371aab87c342c680c880b16cfe1b6f5adfbc178663518fd2aaed9dfd.json",
-    "sha256": "23657166371aab87c342c680c880b16cfe1b6f5adfbc178663518fd2aaed9dfd"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312.json",
+    "sha256": "b3ca1198c164563ce970537a16df42751731ee3e1b1685426a8b3a1a54252312"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

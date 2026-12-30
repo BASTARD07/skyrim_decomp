@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8fd107adc2c8bdbc23ed5ec796c6c1befca84c646ea1c3c238d7c5b78d7d09b1",
+        "object_sha256": "b354ed9161abed4aebf2d26676136eb6ecf40acce25d893cbf2193787db1591a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/FreeFunction_ab59d0.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f9e23c0820ffa35eec643834e05cef484bb30751",
+    "base_sha": "a85246dc7c0089b8a792bea82847e4c2a57d8a65",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "7aed18242d6faee4a0e756caf09979df3b45e460",
+    "head_sha": "65f45e325a4d4779b7f14aec1e52915816c94669",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52663632768,
+    "run_id": 52692647605,
     "rva": "0xc6d670",
     "schema": 2,
-    "source_sha256": "6c855aaf80f36cd2ff7aeb98862968fa2b86a3e52ebd2480d46f1a00d22b916d",
+    "source_sha256": "ef365dd7ced1552efc2365da99f4c89b4d2faf791084e930952c70c83a29b89d",
     "status": "pass",
     "symbols": [
       "?WriteObjectIndex@TagfileWriter_c6d670@@QEAAXAEBVDataObject_c6d670@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "723dc1109090dd67caae7ef3096a1091fbd255d9abd4f5f2c4f254f97fd25798",
           "code_sections": 1,
-          "object_sha256": "8fd107adc2c8bdbc23ed5ec796c6c1befca84c646ea1c3c238d7c5b78d7d09b1"
+          "object_sha256": "b354ed9161abed4aebf2d26676136eb6ecf40acce25d893cbf2193787db1591a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/TagfileWriter_c6d670.cpp",
-          "source_revision": "6c855aaf80f36cd2ff7aeb98862968fa2b86a3e52ebd2480d46f1a00d22b916d"
+          "source_revision": "ef365dd7ced1552efc2365da99f4c89b4d2faf791084e930952c70c83a29b89d"
         },
         "symbol_map_sha256": "52b4fb472f4c90842c4ec47dc8255fb4b697f58ff46c8865b354dfaf5b3b125e",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/TagfileWriter_c6d670.cpp",
-    "digest": "6c855aaf80f36cd2ff7aeb98862968fa2b86a3e52ebd2480d46f1a00d22b916d",
+    "digest": "ef365dd7ced1552efc2365da99f4c89b4d2faf791084e930952c70c83a29b89d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/FreeFunction_ab59d0.h",

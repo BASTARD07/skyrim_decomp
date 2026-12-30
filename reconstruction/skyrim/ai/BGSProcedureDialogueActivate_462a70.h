@@ -6,15 +6,15 @@
 // BGSProcedureDialogueActivate: EXE_RTTI
 // BGSProcedureDialogueActivate::Process, BGSProcedureDialogueActivate::InitExecState, BGSProcedureDialogueActivateExecState, BGSProcedureDialogueActivateExecState::ProcessHigh, BGSProcedureDialogueActivateExecState::ProcessLow, BGSProcedureDialogueActivateExecState::pWaitLocation, BGSProcedureDialogueActivateExecState::hActorToSpeakTo, BGSProcedureDialogueActivateExecState::GetActorToSpeakTo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IProcedureTreeExecState, BGSProcessContext, BGSProcessParams, BGSProcessParams::pActor, BGSProcessContext::rParams, BGSProcessContext::rExecState, BGSProcessContext::GetActor, IAIWorldLocation, BGSAIWorldLocationRefRadius, BGSAIWorldLocationRefRadius::Allocate, BGSDialogueEvent, BGSStoryEventManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
-// TESForm, TESObjectREFR, Actor, BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESForm::formFlags, TESForm::formID, TESForm::formType, Actor::currentProcess, Actor::EndDialogue, Actor::IsDisabled, Actor::IsDeleted, BGSStoryEventManager::AddEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor::currentProcess, Actor::EndDialogue, Actor::IsDisabled, Actor::IsDeleted, BGSStoryEventManager::AddEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSProcessContext::Function4965e0, BGSProcessContext::Function496600, Actor::Function6af250, IAIWorldLocation::Unk05, BGSDialogueEvent::uiIndex, BGSDialogueEvent::pLocation, BGSDialogueEvent::hSpeaker, BGSDialogueEvent::hTarget, g_player3230778, a_context, a_actor: GUESS(low); as merged units name these addresses
 // TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAIWorldLocation::IsValid, Actor::IsPathingComplete: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::PathToReference, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // kDeletedFormBit, kDisabledFormBit, kProcedureMemoryContext, kWaitRadius: GUESS(low)
-// TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESForm::unk1C, BGSProcedureDialogueActivateExecState::unk10, TESForm::FormSlot01, TESForm::FormSlot02, TESForm::FormSlot03, TESForm::FormSlot04, TESForm::FormSlot05, TESForm::FormSlot06, TESForm::FormSlot07, TESForm::FormSlot08, TESForm::FormSlot09, TESForm::FormSlot0A, TESForm::FormSlot0B, TESForm::FormSlot0C, TESForm::FormSlot0D, TESForm::FormSlot0E, TESForm::FormSlot0F, TESForm::FormSlot10, TESForm::FormSlot11, TESForm::FormSlot12, TESForm::FormSlot13, TESForm::FormSlot14, TESForm::FormSlot15, TESForm::FormSlot16, TESForm::FormSlot17, TESForm::FormSlot18, TESForm::FormSlot19, TESForm::FormSlot1A, TESForm::FormSlot1B, TESForm::FormSlot1C: GUESS(low)
-// TESForm::FormSlot1D, TESForm::FormSlot1E, TESForm::FormSlot1F, TESForm::FormSlot20, TESForm::FormSlot21, TESForm::FormSlot22, TESForm::FormSlot23, TESForm::FormSlot24, TESForm::FormSlot25, TESForm::FormSlot26, TESForm::FormSlot27, TESForm::FormSlot28, TESForm::FormSlot29, TESForm::FormSlot2A, TESForm::FormSlot2B, TESForm::FormSlot2C, TESForm::FormSlot2D, TESForm::FormSlot2E, TESForm::FormSlot2F, TESForm::FormSlot30, TESForm::FormSlot31, TESForm::FormSlot32, TESForm::FormSlot33, TESForm::FormSlot34, TESForm::FormSlot35, TESForm::FormSlot36, TESForm::FormSlot37, TESForm::FormSlot38, TESForm::FormSlot39, TESForm::FormSlot3A, TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C: GUESS(low)
+// BGSProcedureDialogueActivateExecState::unk10: GUESS(low)
+// TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C: GUESS(low)
 // TESObjectREFR::RefrSlot3D, TESObjectREFR::RefrSlot3E, TESObjectREFR::RefrSlot3F, TESObjectREFR::RefrSlot40, TESObjectREFR::RefrSlot41, TESObjectREFR::RefrSlot42, TESObjectREFR::RefrSlot43, TESObjectREFR::RefrSlot44, TESObjectREFR::RefrSlot45, TESObjectREFR::RefrSlot46, TESObjectREFR::RefrSlot47, TESObjectREFR::RefrSlot48, TESObjectREFR::RefrSlot49, TESObjectREFR::RefrSlot4A, TESObjectREFR::RefrSlot4B, TESObjectREFR::RefrSlot4C, TESObjectREFR::RefrSlot4D, TESObjectREFR::RefrSlot4E, TESObjectREFR::RefrSlot4F, TESObjectREFR::RefrSlot50, TESObjectREFR::RefrSlot51, TESObjectREFR::RefrSlot52, TESObjectREFR::RefrSlot53, TESObjectREFR::RefrSlot54, TESObjectREFR::RefrSlot55, TESObjectREFR::RefrSlot56: GUESS(low)
 // TESObjectREFR::RefrSlot57, TESObjectREFR::RefrSlot58, TESObjectREFR::RefrSlot59, TESObjectREFR::RefrSlot5A, TESObjectREFR::RefrSlot5B, TESObjectREFR::RefrSlot5C, TESObjectREFR::RefrSlot5D, TESObjectREFR::RefrSlot5E, TESObjectREFR::RefrSlot5F, TESObjectREFR::RefrSlot60, TESObjectREFR::RefrSlot61, TESObjectREFR::RefrSlot62, TESObjectREFR::RefrSlot63, TESObjectREFR::RefrSlot64, TESObjectREFR::RefrSlot65, TESObjectREFR::RefrSlot66, TESObjectREFR::RefrSlot67, TESObjectREFR::RefrSlot68, TESObjectREFR::RefrSlot69, TESObjectREFR::RefrSlot6A, TESObjectREFR::RefrSlot6B, TESObjectREFR::RefrSlot6C, TESObjectREFR::RefrSlot6D, TESObjectREFR::RefrSlot6E, TESObjectREFR::RefrSlot6F, TESObjectREFR::RefrSlot70: GUESS(low)
 // TESObjectREFR::RefrSlot71, TESObjectREFR::RefrSlot72, TESObjectREFR::RefrSlot73, TESObjectREFR::RefrSlot74, TESObjectREFR::RefrSlot75, TESObjectREFR::RefrSlot76, TESObjectREFR::RefrSlot77, TESObjectREFR::RefrSlot78, TESObjectREFR::RefrSlot79, TESObjectREFR::RefrSlot7A, TESObjectREFR::RefrSlot7B, TESObjectREFR::RefrSlot7C, TESObjectREFR::RefrSlot7D, TESObjectREFR::RefrSlot7E, TESObjectREFR::RefrSlot7F, TESObjectREFR::RefrSlot80, TESObjectREFR::RefrSlot81, TESObjectREFR::RefrSlot82, TESObjectREFR::RefrSlot83, TESObjectREFR::RefrSlot84, TESObjectREFR::RefrSlot85, TESObjectREFR::RefrSlot86, TESObjectREFR::RefrSlot87, TESObjectREFR::RefrSlot88, TESObjectREFR::RefrSlot89, TESObjectREFR::RefrSlot8A: GUESS(low)
@@ -30,6 +30,7 @@
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 resembles BGSStoryEventManager::AddEvent (found by the similarity check after the draft; nothing was adapted from it)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // UpdateWaitLocation, a_reference: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -37,81 +38,11 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSLocation;
 class BGSProcessContext;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void FormSlot01();  // 01
-    virtual void FormSlot02();  // 02
-    virtual void FormSlot03();  // 03
-    virtual void FormSlot04();  // 04
-    virtual void FormSlot05();  // 05
-    virtual void FormSlot06();  // 06
-    virtual void FormSlot07();  // 07
-    virtual void FormSlot08();  // 08
-    virtual void FormSlot09();  // 09
-    virtual void FormSlot0A();  // 0A
-    virtual void FormSlot0B();  // 0B
-    virtual void FormSlot0C();  // 0C
-    virtual void FormSlot0D();  // 0D
-    virtual void FormSlot0E();  // 0E
-    virtual void FormSlot0F();  // 0F
-    virtual void FormSlot10();  // 10
-    virtual void FormSlot11();  // 11
-    virtual void FormSlot12();  // 12
-    virtual void FormSlot13();  // 13
-    virtual void FormSlot14();  // 14
-    virtual void FormSlot15();  // 15
-    virtual void FormSlot16();  // 16
-    virtual void FormSlot17();  // 17
-    virtual void FormSlot18();  // 18
-    virtual void FormSlot19();  // 19
-    virtual void FormSlot1A();  // 1A
-    virtual void FormSlot1B();  // 1B
-    virtual void FormSlot1C();  // 1C
-    virtual void FormSlot1D();  // 1D
-    virtual void FormSlot1E();  // 1E
-    virtual void FormSlot1F();  // 1F
-    virtual void FormSlot20();  // 20
-    virtual void FormSlot21();  // 21
-    virtual void FormSlot22();  // 22
-    virtual void FormSlot23();  // 23
-    virtual void FormSlot24();  // 24
-    virtual void FormSlot25();  // 25
-    virtual void FormSlot26();  // 26
-    virtual void FormSlot27();  // 27
-    virtual void FormSlot28();  // 28
-    virtual void FormSlot29();  // 29
-    virtual void FormSlot2A();  // 2A
-    virtual void FormSlot2B();  // 2B
-    virtual void FormSlot2C();  // 2C
-    virtual void FormSlot2D();  // 2D
-    virtual void FormSlot2E();  // 2E
-    virtual void FormSlot2F();  // 2F
-    virtual void FormSlot30();  // 30
-    virtual void FormSlot31();  // 31
-    virtual void FormSlot32();  // 32
-    virtual void FormSlot33();  // 33
-    virtual void FormSlot34();  // 34
-    virtual void FormSlot35();  // 35
-    virtual void FormSlot36();  // 36
-    virtual void FormSlot37();  // 37
-    virtual void FormSlot38();  // 38
-    virtual void FormSlot39();  // 39
-    virtual void FormSlot3A();  // 3A
-
-    std::uint64_t unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t unk18;      // 18
-    std::uint8_t formType;    // 1A
-    std::uint8_t unk1B;       // 1B
-    std::uint32_t unk1C;      // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Bits of TESForm::formFlags.

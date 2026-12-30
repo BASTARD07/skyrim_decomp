@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_3_f4.cpp:842
-// MountInteraction, RefrInteraction, Actor, TESObjectREFR, TESForm, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI
+// MountInteraction, RefrInteraction, Actor, TESObjectREFR, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI
 // MountInteraction::EndInteractionImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RefrInteraction::GetTargetAsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actionData: GUESS(low)
@@ -20,8 +20,9 @@
 // g_graphVariable1924568, g_graphVariable1924580: GUESS(low)
 // BSFixedString, BSFixedStringCS: from the included headers, labelled there
 // RefrInteraction::Slot01 to RefrInteraction::Slot0E, MovementControllerNPC::Slot00 to MovementControllerNPC::Slot0B, TESActionData::Slot00 to TESActionData::Slot04, IAnimationGraphManagerHolder::Slot01: GUESS(low)
-// TESForm::unk08, RefrInteraction::unk18, Actor::unk40: GUESS(low)
+// RefrInteraction::unk18, Actor::unk40: GUESS(low)
 // RefrInteraction::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +31,7 @@
 #include "../../bscore/BSFixedStringCS_14dd760.h"
 #include "../../bscore/BSTSmartPointer_73cb60.h"
 #include "../../skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 
@@ -79,13 +81,6 @@ public:
     virtual void Slot0C();  // 0C
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSTEventSink

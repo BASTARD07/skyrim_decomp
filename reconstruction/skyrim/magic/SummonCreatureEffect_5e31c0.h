@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 resembles NiRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiPoint3::operator- also resembles src/RE/N/NiPoint3.cpp:33 of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), and NiPoint3::SqrLength src/RE/N/NiPoint3.cpp:134 there; nothing was adapted from them.
-// SummonCreatureEffect, SummonCreatureEffect::Start, ActiveEffect, TESForm, TESObjectREFR, Actor, MagicTarget, ActorHandle, location, rotation, commandedActor, summonPlacementEffect, target, currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// SummonCreatureEffect, SummonCreatureEffect::Start, ActiveEffect, TESObjectREFR, Actor, MagicTarget, ActorHandle, location, rotation, commandedActor, summonPlacementEffect, target, currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // SummonCreatureEffect::GetBestSummonLocation, fSummonDistanceCheckThreshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceEffect, ReferenceEffectController, ActiveEffectReferenceEffectController, hitEffectController, GetHitEffectArt, SummonPlacementEffect, SummonPlacementEffect::Init, artObject, artObject3D, loadedDataSubBuffer, BGSLoadGameSubBuffer, cloneTask, animationComplete, BGSArtObject, BGSArtObjectCloneTask, BSTSmartPointer, persistentSound, windPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // SimpleAnimationGraphManagerHolder, NiRefObject, NiObject, BSTempEffect, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
@@ -17,7 +17,7 @@
 // NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // NiPoint3, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// NiRefObject::refCount, ActiveEffect::sourceData, a_controller, a_location, a_actor, a_result, TESForm::unk08, TESObjectREFR::unk30, ReferenceEffect::unk30, holder08, unkAC, unkB8, unk00, unk10, unk58, unk60, unk0D0: GUESS(low)
+// NiRefObject::refCount, ActiveEffect::sourceData, a_controller, a_location, a_actor, a_result, TESObjectREFR::unk30, ReferenceEffect::unk30, holder08, unkAC, unkB8, unk00, unk10, unk58, unk60, unk0D0: GUESS(low)
 // Unk_00 to Unk_3E: GUESS(low); slots named by number
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -36,6 +36,7 @@
 // GameSettingCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonPlacementEffect::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_event, a_eventSource: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -47,6 +48,7 @@
 #include "bscore/MemoryManager_63b950.h"
 #include "bsmain/TaskQueueInterface_65b1f0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class Actor;
 class BGSArtObject;
@@ -85,14 +87,6 @@ struct NiPoint3
 };
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-// The root of the game's forms. Partial view.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Something placed in the world. Partial view.

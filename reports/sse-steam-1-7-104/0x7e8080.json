@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1ae64888152d556df88fab6b05502dfcc5e4f98177ae5c806ae282c8f6ff42fb",
+        "object_sha256": "43e58f432c76a41730d2ac1a81090234464ead8a92c93f0c5e451f9118f5dbf3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
           "reconstruction/bsmain/SettingT.h",
@@ -39,24 +40,26 @@
           "reconstruction/contrib_explosion/Explosion_7e8080.h",
           "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
-          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h"
+          "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +72,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52692447181,
     "rva": "0x7e8080",
     "schema": 2,
-    "source_sha256": "4e22cf0dac3f32ba6494d39efe941e1b9897037fb22c26fa431197485dd05d1d",
+    "source_sha256": "a596c30bfa0979693c3368af4c0116cd0542bd8e4c774b5cf6d377f6123896ec",
     "status": "pass",
     "symbols": [
       "?PushBody@Explosion@@QEAAXPEAVbhkRigidBody@@@Z"
@@ -101,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a2dd1d0534f76310f6b5229a4ac400397b24ee9672821dd24d46f7dd3b126e3f",
           "code_sections": 4,
-          "object_sha256": "1ae64888152d556df88fab6b05502dfcc5e4f98177ae5c806ae282c8f6ff42fb"
+          "object_sha256": "43e58f432c76a41730d2ac1a81090234464ead8a92c93f0c5e451f9118f5dbf3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/contrib_explosion/Explosion_7e8080.cpp",
-          "source_revision": "4e22cf0dac3f32ba6494d39efe941e1b9897037fb22c26fa431197485dd05d1d"
+          "source_revision": "a596c30bfa0979693c3368af4c0116cd0542bd8e4c774b5cf6d377f6123896ec"
         },
         "symbol_map_sha256": "e300bc0b81f0424b33cdab48712944984c96eed8ff313cd81316755424dadecd",
         "target": {
@@ -217,10 +220,11 @@
   ],
   "source": {
     "compiled": "reconstruction/contrib_explosion/Explosion_7e8080.cpp",
-    "digest": "4e22cf0dac3f32ba6494d39efe941e1b9897037fb22c26fa431197485dd05d1d",
+    "digest": "a596c30bfa0979693c3368af4c0116cd0542bd8e4c774b5cf6d377f6123896ec",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
       "reconstruction/bsmain/SettingT.h",
@@ -229,7 +233,9 @@
       "reconstruction/contrib_explosion/Explosion_7e8080.h",
       "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
-      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h"
+      "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "fullclogdestroyer",
