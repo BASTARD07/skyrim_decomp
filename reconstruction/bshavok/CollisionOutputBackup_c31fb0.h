@@ -7,7 +7,8 @@
 // firstFreePotentialContact, firstFreeRepresentativeContact, representativeContacts, ContactRef, agentEntry, agentData: CRASHLOGGER_PDB(59818@2026.10.24)
 // impulseApplied, internalSolverData, userData, friction, restitution, maxImpulse, flags, internalDataA, extendedUserDatas, vertices, dimA, dimB, bitFieldA, gskFlags, type: CRASHLOGGER_PDB(59818@2026.10.24)
 // CollisionOutputBackup_c31fb0, Restore, RemoveToi, a_unusedA, a_unusedB, a_output, a_contactMgr, a_constraintOwner, a_properties: GUESS(low)
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07: GUESS(low); placeholders by slot number
+// Slot01, Slot02, Slot04, Slot06, Slot07: GUESS(low); placeholders by slot number
+// AddContactPoint, RemoveContactPoint, a_bodyA, a_bodyB, a_input, a_gskCache, a_point, a_contactPointId: GUESS(low)
 // unk0C, unk14: GUESS(low); placeholders by offset
 // hkVector4, hkContactPoint, hkReferencedObject: from hkpCdBody_b3fce0.h, labelled there
 #pragma once
@@ -118,9 +119,9 @@ class hkpContactMgr : public hkReferencedObject
 public:
     virtual void Slot01();                                                                                                       // 01
     virtual void Slot02();                                                                                                       // 02
-    virtual void Slot03();                                                                                                       // 03
+    virtual std::uint16_t AddContactPoint(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const void* a_input, hkpProcessCollisionOutput& a_output, const void* a_gskCache, hkContactPoint& a_point);  // 03
     virtual void Slot04();                                                                                                       // 04
-    virtual void Slot05();                                                                                                       // 05
+    virtual void RemoveContactPoint(std::uint16_t a_contactPointId, hkpConstraintOwner& a_constraintOwner);  // 05
     virtual void Slot06();                                                                                                       // 06
     virtual void Slot07();                                                                                                       // 07
     virtual void RemoveToi(hkpConstraintOwner* a_constraintOwner, hkContactPointPropertiesWithExtendedUserData16& a_properties);  // 08
