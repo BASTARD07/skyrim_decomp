@@ -6,13 +6,13 @@
     {
       "category": "register-schedule",
       "tried": [
-        "12 forms: helper or inline, order of declarations and of stores"
+        "Compared a visitor template and direct loops for three query destinations."
       ],
-      "still_differs": "the count and the leaf buffer trade registers",
-      "suspected_cause": "the order of the two locals for the count and the leaf buffer",
-      "best_similarity": 86.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "Compiled output differs in the three overlap traversal paths.",
+      "suspected_cause": "An explicit loop in each path improves inlining but still changes register allocation.",
+      "best_similarity": 46.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
