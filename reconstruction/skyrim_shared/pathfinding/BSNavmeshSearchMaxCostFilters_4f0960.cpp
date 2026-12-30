@@ -11,7 +11,7 @@
 
 // Emission helper, not compared: it makes the compiler write the virtual table and with it both destructors.
 BSNavmeshSearchMaxCostFilters::BSNavmeshSearchMaxCostFilters(const BSPathingRequest& a_request,
-    const BSScrapArray<BSNavmeshInfo*>& a_navMeshes, const BSScrapArray<BSFastNavmeshEdgeHandle>& a_badNodes)
+    const BSScrapArray<const BSNavmeshInfo*>& a_navMeshes, const BSScrapArray<BSFastNavmeshEdgeHandle>& a_badNodes)
     : BSNavmeshSearchFilters(a_request, a_navMeshes, a_badNodes)
 {
 }
