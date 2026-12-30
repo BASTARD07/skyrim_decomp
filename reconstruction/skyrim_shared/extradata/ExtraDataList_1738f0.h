@@ -7,8 +7,7 @@
 // BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // RemoveExtraDataByType, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::DropGrassTask1738f0, NiPointer::operator=, NiPointer::ptr, a_object, previous, remaining, list, kind, grass: GUESS(low)
-// AddCellGrassTask::IncRefCount, AddCellGrassTask::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names that its NiRefObject uses for the same steps
-// AddCellGrassTask::refCount: GUESS(low)
+// AddCellGrassTask::IncRefCount, AddCellGrassTask::DecRefCount, AddCellGrassTask::refCount: GUESS(low); as in the merged bsmain/AddCellGrassTask_19edb0.h
 // Adapted bodies: none known. The origin check reports the small helpers cited below as similar to the sibling bodies named there; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 (NiPointer::operator= resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
