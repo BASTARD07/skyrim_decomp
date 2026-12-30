@@ -38,13 +38,11 @@
     {
       "category": "register-schedule",
       "tried": [
-        "about 28 forms: AddHead by value and by reference, seven loops"
+        "AddHead with its value by copy"
       ],
-      "still_differs": "the frame is 8 bytes larger, the second list node has a slot of its own; about 6% of the instructions",
-      "suspected_cause": "form of the list helper",
-      "best_similarity": 94.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "the second new node has a slot of its own on the stack",
+      "suspected_cause": "the AddHead method of the list",
+      "model": "claude-sonnet-5-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

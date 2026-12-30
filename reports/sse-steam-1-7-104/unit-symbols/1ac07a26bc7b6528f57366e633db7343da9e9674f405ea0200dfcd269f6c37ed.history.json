@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ac07a26bc7b6528f57366e633db7343da9e9674f405ea0200dfcd269f6c37ed.json",
+  "versions": [
+    {
+      "sha256": "1ac07a26bc7b6528f57366e633db7343da9e9674f405ea0200dfcd269f6c37ed",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0Login1431f40@@QEAA@V?$shared_ptr@VSession@@@std@@PEAVClientBase08@@AEBVCallbackQueues@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@bnet@@_N@Z",
+        "??1SourcedOperation13af5d0@@UEAA@XZ",
+        "?GetOnlineState_12fc810@@YAPEAVOnlineState1431f40@@XZ",
+        "?WantsNotificationSystems_12fe120@OnlineState1431f40@@QEBA_NXZ",
+        "?WantsNotifications_12fe100@OnlineState1431f40@@QEBA_NXZ",
+        "??0SourcedOperation13af5d0@@QEAA@V?$shared_ptr@VSession@@@std@@PEAXPEAVAuthenticationStatus@Account@bnet@@M@Z",
+        "??_7Login1431f40@@6BPrimaryBase130a390@@@",
+        "??_7Login1431f40@@6BSecondaryBase130a390@@@",
+        "??_7Login1431f40@@6B@",
+        "??0OnlineLock1431f40@@QEAA@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "memset",
+        "?DeleteAuthResult_1431400@@YAXPEAVAuthResult@Account@bnet@@@Z",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@bnet@@QEAA@XZ",
+        "??1Holder1305a60@@QEAA@XZ",
+        "??_7Node130a390@@6B@",
+        "?Function130a840@@YAXPEAUOuterNode130a840@@@Z",
+        "??1ChildList130a390@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_7ChildBuffer130a390@@6B@",
+        "??1CompositeBase130a390@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -26,18 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "db92fa81fba454222efd784e78e57b66f504e45cb8872ba210cbe247d0a27785",
+        "object_sha256": "1b8514ba03b4e9b7fa67ef3d2b6f56db21e3a22d448baf989a2d8b9041cf358a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/NiPathController_f824c0.cpp",
           "reconstruction/gamebryo/nianimation/NiPathController_f824c0.h",
-          "reconstruction/gamebryo/nianimation/NiPointer_f61340.h"
+          "reconstruction/gamebryo/nianimation/NiPointer_f61340.h",
+          "reconstruction/gamebryo/nimain/NiStream_f06bd0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52793033290,
     "rva": "0xf824c0",
     "schema": 2,
-    "source_sha256": "acd5c105e63116f6b4d50283566713e95ad84e0f0f1120369af89efc01ba5a5b",
+    "source_sha256": "aee650cc02fe99292ce1dfc38df520ec35158cc6cb90cfa45638dfe26b6c868a",
     "status": "pass",
     "symbols": [
       "?LinkObject@NiPathController@@UEAAXAEAVNiStream@@@Z"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "d69f38cf95a39b4c0f18b6060eebc53cddcfc183bb8a35b7f6bfabaec85d8f51",
           "code_sections": 1,
-          "object_sha256": "db92fa81fba454222efd784e78e57b66f504e45cb8872ba210cbe247d0a27785"
+          "object_sha256": "1b8514ba03b4e9b7fa67ef3d2b6f56db21e3a22d448baf989a2d8b9041cf358a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiPathController_f824c0.cpp",
-          "source_revision": "acd5c105e63116f6b4d50283566713e95ad84e0f0f1120369af89efc01ba5a5b"
+          "source_revision": "aee650cc02fe99292ce1dfc38df520ec35158cc6cb90cfa45638dfe26b6c868a"
         },
         "symbol_map_sha256": "110ea5f3b5f29c805574e122d8e97470c2c6aaa507ddd52701f2c8a8c6f5bfce",
         "target": {
@@ -176,12 +177,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiPathController_f824c0.cpp",
-    "digest": "acd5c105e63116f6b4d50283566713e95ad84e0f0f1120369af89efc01ba5a5b",
+    "digest": "aee650cc02fe99292ce1dfc38df520ec35158cc6cb90cfa45638dfe26b6c868a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/NiPathController_f824c0.cpp",
       "reconstruction/gamebryo/nianimation/NiPathController_f824c0.h",
-      "reconstruction/gamebryo/nianimation/NiPointer_f61340.h"
+      "reconstruction/gamebryo/nianimation/NiPointer_f61340.h",
+      "reconstruction/gamebryo/nimain/NiStream_f06bd0.h"
     ]
   },
   "submitter": "alphatech-development",

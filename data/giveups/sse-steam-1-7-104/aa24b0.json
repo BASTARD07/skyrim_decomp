@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 2000 forms of the cross product, the dot product and the order of the reads"
+      ],
+      "still_differs": "two copies of the inputs are missing",
+      "suspected_cause": "the multiply method of the quaternion class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

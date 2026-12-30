@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tested a held reference by value and by const reference, copy after retaining, and an append test in the search condition."
+      ],
+      "still_differs": "The frame, loop counter and saved registers across the nested pointer copies still differ.",
+      "suspected_cause": "The parameter and copy for the array insertion may have different lifetimes.",
+      "best_similarity": 30.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

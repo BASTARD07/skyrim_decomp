@@ -24,15 +24,18 @@
       }
     },
     {
-      "category": "register-schedule",
+      "category": "eh-frame",
       "tried": [
-        "about 70 forms: loops, helper returns, 45 forms for the slots"
+        "implemented wrapper plus direct indexed shout loop",
+        "tested reference loop variable",
+        "tested unsigned loop index",
+        "tested early return form"
       ],
-      "still_differs": "the float result and a saved register have each other's stack slot; about 5% of the instructions",
-      "suspected_cause": "order of the locals",
-      "best_similarity": 95.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "Full code size matched, but two target unwind entries had no candidate counterpart and the value and frame-pointer home slots were swapped",
+      "suspected_cause": "The source shape gives a different schedule and unwind layout around the shout-level loop.",
+      "best_similarity": 83.98,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34e771936eaf1450db930a0524dc93dd983a037e001ac72c930bc4b30a697f96.json",
+  "versions": [
+    {
+      "sha256": "34e771936eaf1450db930a0524dc93dd983a037e001ac72c930bc4b30a697f96",
+      "base": null,
+      "added": [
+        "?GetNPCSex@@YAHPEAVTESNPC@@@Z",
+        "?playerCharacter@@3PEAVTESObjectREFR@@EA",
+        "?LogCondition@@YAXPEAXPEBDZZ",
+        "?conditionLogger@@3PEAXEA",
+        "?playerSexLogFormat@@3QBDB",
+        "_tls_index",
+        "?conditionLoggingEnabled@@3_NA",
+        "?GetPCIsSex@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1PEAN@Z"
+      ]
+    }
+  ]
+}

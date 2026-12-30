@@ -47,15 +47,15 @@
       "similarity_basis": "aligned matching bytes of the shared draft, from a fresh compare"
     },
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "about 30 forms with a helper on the race data"
+        "Tried bit helpers, separate override cases, an inverted package check and early returns on command tests."
       ],
-      "still_differs": "the last false result is set by a conditional move, where the target branches; about 9% of the instructions",
-      "suspected_cause": "form of the last test",
-      "best_similarity": 91.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "The first saved register occupies a different slot. The command override becomes a conditional move.",
+      "suspected_cause": "Combining the two flag paths and keeping a shared Boolean result affects return merging.",
+      "best_similarity": 83.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

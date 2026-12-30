@@ -5,8 +5,12 @@
 // ConditionFunctions::GetCauseOfDeath, ConditionFunctions::GetLastHitLimb, ConditionFunctions::IsVATSFrontTargetVisible, ConditionFunctions::IsInFurnitureState: GUESS(low); named after what each one says it prints
 // ConditionFunctions::GetLowestRelationshipRank, ConditionFunctions::GetHighestRelationshipRank, ConditionFunctions::IsDualCasting, ConditionFunctions::GetFavorState: GUESS(low); named after what each one says it prints
 // ConditionFunctions::GetStolenItemValueNoCrime, ConditionFunctions::GetStolenItemValueCrime: GUESS(low); named after what each one says it prints
-// TESForm, TESBoundObject, TESObjectREFR, Actor, TESNPC, PlayerCharacter, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h), data at 0x40 with objectReference at 0x00 (RE/T/TESObjectREFR.h)
+// TESObjectREFR, Actor, TESNPC, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESObjectREFR::data, TESObjectREFR::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 (RE/T/TESObjectREFR.h)
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
 // TESFaction, PlayerCharacter::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // TESObjectREFR::Function2ef7a0, TESObjectREFR::Function2ef800, Actor::Function6a07c0, Actor::Function679330, Actor::Function687f30: GUESS(low); callees whose own names are not established
@@ -16,10 +20,12 @@
 // PlayerCharacter::Function7595e0, PlayerCharacter::GetWitnessedStolenValue759680: GUESS(low); values of the goods stolen from a faction, unseen and seen; the second has the name of the merged unit skyrim_shared/actors/PlayerCharacter_759680.h, which declares its result signed; the conversion in the function here takes it as unsigned
 // g_player3230778, g_rankMap209a548: GUESS(low); existing tree spellings for the player pointer and the table from relationship level to rank
 // g_format1837ff8, g_format1838018, g_format1838430, g_format18386c8, g_format1838750, g_format1838728, g_format18388e8, g_format18395f0, g_format18398e8, g_format1839910: GUESS(low); the formats the results are printed with
-// TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_thisObj, a_param1, a_param2, a_result, a_target, a_angleOffset, a_state, a_faction, actor, relationship, level, kNoValue: GUESS(low)
+// TESObjectREFR::unk20, a_thisObj, a_param1, a_result, a_target, a_angleOffset, a_state, a_faction, actor, relationship, level, kNoValue: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there.
 // Adapted bodies: none known. The origin check reports TESObjectREFR::AsActor as similar to the sibling body below.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
+// FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
+// OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 #pragma once
 
 #include <cstddef>
@@ -27,43 +33,21 @@
 
 #include "../perks/BGSRelationship_3a4a80.h"
 #include "Script.h"
+#include "../forms/TESForm_6b3a20.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESFaction;
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
-// RULE-EXCEPTION: R1, partial views of the forms, as in the merged ConditionFunctions units: no single merged header has
-// the members and the callees that these functions use.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
+// RULE-EXCEPTION: R1, partial views of the reference and actor classes, as in the merged ConditionFunctions units: no single
+// merged header has the members and the callees that these functions use.
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESBoundObject : public TESForm
-{
-public:
-};
 
 class TESNPC : public TESBoundObject
 {
 public:
     BGSRelationship* Function3beda0() const;  // compared callee: 0x3beda0
     BGSRelationship* Function3bedf0() const;  // compared callee: 0x3bedf0
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
 };
 
 class Actor;

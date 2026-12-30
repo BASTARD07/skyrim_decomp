@@ -1,4 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names).
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"low","kind":"guess","owner":"PlayerCharacter","rationale":"vtable owner and slot; method spelling invented","slot":8},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Slot8 is synthesized from the bounded leaf template; Function1e6030 is original from the listing.
 // PlayerCharacter: EXE_RTTI
@@ -11,6 +12,7 @@
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
+// 0x2ef830 PlayerCharacter::Function2ef830
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
@@ -65,5 +67,31 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
     }
     for (std::uint32_t i = 0; i < a_node->childCount; ++i) {
         Function697450(a_node->children[i], true);
+    }
+}
+
+void PlayerCharacter::Function2ef830(TESForm* a_form, bool a_flag)
+{
+    if (!GetCurrent3D()) {
+        return;
+    }
+
+    BSTSmartPointer<BipedAnim> biped;
+    if (this == g_actor31df300) {
+        biped = GetBiped1(true);
+        if (biped) {
+            Function21a4b0(biped.get(), a_form, a_flag);
+        }
+        biped = GetBiped1(false);
+    } else {
+        biped = GetBiped2();
+    }
+    if (biped) {
+        Function21a4b0(biped.get(), a_form, a_flag);
+    }
+
+    Actor* actor = AsActor();
+    if (actor) {
+        actor->UpdateAlpha();
     }
 }

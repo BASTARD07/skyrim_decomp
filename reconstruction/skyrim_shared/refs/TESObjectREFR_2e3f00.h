@@ -2,9 +2,12 @@
 // Code origin: original; local target observations and community declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent, TESForm, TESBoundObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; minimal layout and virtual declarations.
-// BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSHandleRefObject, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // TESObjectREFR::Function2e3f00: GUESS(low); descriptive name unavailable.
 #pragma once
+
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESForm;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void CopyComponent(BaseFormComponent*); };
 class TESForm : public BaseFormComponent { public:
@@ -14,7 +17,6 @@ class TESForm : public BaseFormComponent { public:
 class TESBoundObject : public TESForm {};
 class BSHandleRefObject { public: virtual ~BSHandleRefObject(); unsigned int refCount; };
 class BSTEventSink { public: virtual ~BSTEventSink(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink, public IAnimationGraphManagerHolder { public:
  bool Function2e3f00() const;
  TESBoundObject* objectReference;

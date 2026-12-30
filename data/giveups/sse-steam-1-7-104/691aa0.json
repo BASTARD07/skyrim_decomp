@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Delegated process and current package lookups. Tried a local result, null guard, package predicate, switch and combined condition."
+      ],
+      "still_differs": "A package null guard fixes the shared success return, but the kind comparison uses a different register.",
+      "suspected_cause": "Reusing the package pointer for the kind appears to change allocation.",
+      "best_similarity": 84.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

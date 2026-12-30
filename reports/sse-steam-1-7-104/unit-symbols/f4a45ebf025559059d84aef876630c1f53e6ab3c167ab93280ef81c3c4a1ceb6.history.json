@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4a45ebf025559059d84aef876630c1f53e6ab3c167ab93280ef81c3c4a1ceb6.json",
+  "versions": [
+    {
+      "sha256": "f4a45ebf025559059d84aef876630c1f53e6ab3c167ab93280ef81c3c4a1ceb6",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "__real@44800000",
+        "?ProcessEvent@ScriptArchiveRegistered@@UEAA?AW4BSEventNotifyControl@@PEBUArchiveRegisteredEvent@BSResource@@PEAV?$BSTEventSource@UArchiveRegisteredEvent@BSResource@@@@@Z",
+        "?g_text1914330@@3QBDB",
+        "??1Sharedec6230@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_setting20b5888@@3VSetting@@A",
+        "?Functionec6660@Sharedec6230@@QEAAX_J@Z"
+      ]
+    }
+  ]
+}

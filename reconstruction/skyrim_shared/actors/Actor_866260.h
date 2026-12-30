@@ -6,15 +6,19 @@
 // Actor::IsOnMount, Actor::GetMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::RequestLOS: CRASHLOGGER_PDB(59818@2026.10.24); the database has it on Character, the actor class derived from this one
 // Actor::FindAttackTarget: GUESS(low); name from use
-// BaseExtraList, ExtraDataList, IAnimationGraphManagerHolder, OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, laid out as in the merged bsscript/Actor_6c5220.h, which does not declare the callees used here
-// BSTArray, BSSemaphore, ProcessLists, Setting, Setting::Data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, BSExtraData, PresenceBitfield, LOADED_REF_DATA, AIProcess, NiAVObject, BGSAttackData, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, laid out as in the merged bsscript/Actor_6c5220.h, which does not declare the callees used here
+// BaseExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// BSTArray, BSSemaphore, ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, LOADED_REF_DATA, AIProcess, NiAVObject, BGSAttackData, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Get3D2, TESObjectREFR::IsDead, a_notEssential, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorState::actorState1, ActorState::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::runDetection, ProcessLists::showDetectionStats, ProcessLists::statdetect, ProcessLists::processHigh, ProcessLists::processLow, ProcessLists::processMHigh, ProcessLists::processMLow, ProcessLists::runEditorSchedules, ProcessLists::showDialogueSubtitles, ProcessLists::numberHighActors, ProcessLists::removeExcessDeadTimer, ProcessLists::movementSyncSema, ProcessLists::highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSemaphore::semaphore, BSTArray::data, BSTArray::size, BSTArray::operator[], BSTArray::_size, Setting::Data::f, Setting::Data::s, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSemaphore::semaphore, BSTArray::data, BSTArray::size, BSTArray::operator[], BSTArray::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the allocator base there, declared directly in BSTArray here
 // CombatUtilities, CombatUtilities::IsTargetWithinStrikeAngle: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names taken over from the merged header skyrim/ai/combat/CombatController.h
 // CombatUtilities::GetAttackDistance, Actor::GetCurrentCombatTarget, ActorPointer: GUESS(low); names from use
@@ -23,6 +27,7 @@
 // unk00, unk0C, unk0E, unk0F, unk11, unk12, unk14, unk18, unk28, unk2C, unk90, unk9C, unk0F4, ProcessLists::unk03: GUESS(low); fields of unknown use, or named from use
 // a_outMount, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatUtilities::a_mount, a_viewAngle, a_attackRange, a_attackData, a_attacker, a_striking, a_attackerLocation, a_targetLocation, a_angleMult, a_delta, a_index: GUESS(low)
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cstddef>
@@ -34,11 +39,13 @@
 #include "../../skyrim/camera/VATS_808490.h"
 #include "../forms/TESForm_2e1810.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../../skyrim/ai/combat/Setting.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class Actor;
 class AIProcess;
 class BGSAttackData;
-class BSExtraData;
 class NiAVObject;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;
@@ -52,33 +59,9 @@ using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 // Holds the actor a handle names.
 using ActorPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;  // lookup callee at 0x2676c0
 
-// The pieces of extra data and which kinds there are.
-class BaseExtraList
-{
-public:
-    struct PresenceBitfield;
-
-    virtual ~BaseExtraList();  // 00
-
-    BSExtraData*      data;      // 08
-    PresenceBitfield* presence;  // 10
-};
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
 
-class ExtraDataList
-{
-public:
-    BaseExtraList           _extraData;  // 00
-    mutable BSReadWriteLock _lock;       // 18
-};
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-// Partial view: the virtual functions after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // The base object of a reference, its angle and its place.
 struct OBJ_REFR
@@ -265,20 +248,6 @@ public:
 };
 static_assert(offsetof(ProcessLists, highActorHandles) == 0x30, "ProcessLists::highActorHandles offset");
 
-class Setting
-{
-public:
-    union Data
-    {
-        float f;
-        char* s;
-    };
-
-    virtual ~Setting();  // 00
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Actor*        g_player3230778;               // data at 0x3230778

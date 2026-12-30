@@ -13,8 +13,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61, for BSTSmartPointer::BSTSmartPointer, and CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:66, for NiPoint3::operator-= (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; MIT)
 // bShowAllText: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) GUESS(low); after the flag ShowAllTextInEditor of the sibling
-// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetFloat, fValue, pName: GUESS(low)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// GetFloat: GUESS(low)
 // pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:113 holds the same helper as NiPoint3::operator-= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dad3c0.cpp:113 holds the same helper as BSPathingRequest::IncRef (found by the origin check; CC0-1.0)
@@ -45,6 +45,7 @@
 #include <intrin.h>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "combat/Setting.h"
 
 class AIProcess;
 class Actor;
@@ -627,18 +628,6 @@ public:
 };
 static_assert(offsetof(DialoguePackage, bSceneGenerated) == 0xFC, "DialoguePackage::bSceneGenerated offset");
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return fValue; }
-
-    float fValue;         // 08
-    std::uint32_t unk0C;  // 0C
-    const char* pName;    // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting fAIDialogueDistance;  // external: 0x20a0350

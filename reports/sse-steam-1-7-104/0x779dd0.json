@@ -26,20 +26,27 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f5e415d3ebc19b9e416a7e288c7e7f597315589f99a9423d8404f2ee6ed1ee3b",
+        "object_sha256": "b52da22956dccfcbd4b67e79d6a3de6f34a949fa184c601e5f684c21441a8bb5",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+          "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/skyrim/ai/ActorProcess_7015e0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/unmapped/support/ActorPart779dd0.cpp",
-          "reconstruction/unmapped/support/ActorPart779dd0.h"
+          "reconstruction/unmapped/support/ActorPart779dd0.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "c8dd68e1cc617f0a3fc035c94e09c5a49ab06440",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "378ca21583f7c7677afedb79743916c9709713ca",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52650434738,
+    "run_id": 52793033290,
     "rva": "0x779dd0",
     "schema": 2,
-    "source_sha256": "d9d105d7cc64abb7ef74e3286ad0801f3985ffb03062b03ba2ac232b36433c59",
+    "source_sha256": "b37c9ec552c36fe07e5c19327efdaed8c4eb4722a39573eba7c3cca0b66fdce6",
     "status": "pass",
     "symbols": [
       "?FindActorPart_779dd0@@YAPEAUActorPart779dd0@@PEAXI@Z"
@@ -102,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "fb53f4bf7353a202fcba17fed9f192ec7ce49a4b27e1d1bb635c80c31ffcd2ff",
           "code_sections": 1,
-          "object_sha256": "f5e415d3ebc19b9e416a7e288c7e7f597315589f99a9423d8404f2ee6ed1ee3b"
+          "object_sha256": "b52da22956dccfcbd4b67e79d6a3de6f34a949fa184c601e5f684c21441a8bb5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/ActorPart779dd0.cpp",
-          "source_revision": "d9d105d7cc64abb7ef74e3286ad0801f3985ffb03062b03ba2ac232b36433c59"
+          "source_revision": "b37c9ec552c36fe07e5c19327efdaed8c4eb4722a39573eba7c3cca0b66fdce6"
         },
         "symbol_map_sha256": "cb8c187133aaa6cbd8812e3286437d42ae6711a0ed99a5b1177a77c3305dc881",
         "target": {
@@ -194,14 +201,21 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/ActorPart779dd0.cpp",
-    "digest": "d9d105d7cc64abb7ef74e3286ad0801f3985ffb03062b03ba2ac232b36433c59",
+    "digest": "b37c9ec552c36fe07e5c19327efdaed8c4eb4722a39573eba7c3cca0b66fdce6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTSmartPointer_6c5220.h",
+      "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/skyrim/ai/ActorProcess_7015e0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/unmapped/support/ActorPart779dd0.cpp",
-      "reconstruction/unmapped/support/ActorPart779dd0.h"
+      "reconstruction/unmapped/support/ActorPart779dd0.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "flamingdoritos",

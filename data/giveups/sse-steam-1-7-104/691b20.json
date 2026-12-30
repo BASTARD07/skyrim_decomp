@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a record kind accessor, a named new result, a proxy flag reader and a reference to the extra list."
+      ],
+      "still_differs": "The cell, previous flag and list locals cycle through three different registers. The proxy test also differs.",
+      "suspected_cause": "The compiler keeps the cell live across record creation and dispatch.",
+      "best_similarity": 84.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

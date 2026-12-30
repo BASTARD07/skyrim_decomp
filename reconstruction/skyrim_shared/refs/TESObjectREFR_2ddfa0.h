@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers; CrashLogger PDB names; sibling bodies named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // TESObjectREFR::CreateDuplicateForm, TESObjectREFR::SetParentCell, TESObjectREFR::parentCell, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,6 +23,7 @@
 #include "../extradata/ExtraDataListBase.h"
 #include "../refs/BSHandleRefObject.h"
 #include "declarations/TESForm.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 struct BSAnimationGraphEvent;
 class NiAVObject;
@@ -64,13 +66,6 @@ public:
         BSReadLockGuard guard(lock);
         return GetExtraDataUnsafe(a_type);
     }
-};
-
-// Partial view: the virtual functions after the destructor are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
 // Partial view of a placed object.

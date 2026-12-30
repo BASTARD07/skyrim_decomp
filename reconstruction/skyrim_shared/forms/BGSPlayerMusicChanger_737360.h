@@ -3,8 +3,10 @@
 // Adapted bodies: BGSPlayerMusicChanger::ProcessEvent from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e80000_f_f4.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e80000_f_f4.cpp:819
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSPlayerMusicChanger, BSTEventSource, BSTEventSink, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter, Actor, TESObjectREFR, BGSMusicType: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSIMusicType, flags, musicType, msgType, kAdd, kRemove, BSEventNotifyControl, kContinue, ProcessEvent, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPlayerMusicChanger, BSTEventSource, BSMusicEvent, BGSActorCellEvent, BGSActorDeathEvent, PlayerCharacter, Actor, TESObjectREFR, BGSMusicType: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSIMusicType, flags, musicType, msgType, kAdd, kRemove, kContinue, ProcessEvent, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSIMusicType::DoUpdate, BSIMusicType::DoPlay, BSIMusicType::DoPause, BSIMusicType::DoFinish, BSIMusicType::DoApplyDuckingAttenuation, BSIMusicType::DoClearDucking, BSIMusicType::DoPrepare: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot order, declared as in skyrim_shared/audio/BGSMusicType.h
 // a_arg1, a_ducking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MESSAGE_TYPE: GUESS(low); NG calls the enumeration MUSIC_MESSAGE_TYPE
@@ -26,6 +28,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
 
 class TESForm
 {
@@ -101,11 +104,6 @@ struct BSMusicEvent
     MESSAGE_TYPE  msgType;    // 08
 };
 
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
-
 struct BGSActorDeathEvent;
 
 // Sent when an actor enters or leaves a cell.
@@ -148,14 +146,6 @@ public:
     std::uint8_t  unk51;               // 51
     std::uint16_t unk52;               // 52
     std::uint32_t unk54;               // 54
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;
 };
 
 class BGSPlayerMusicChanger :

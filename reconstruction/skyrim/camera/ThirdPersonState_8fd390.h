@@ -13,7 +13,8 @@
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer, RefHandle, NiPoint2, PlayerInputHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState layout fields, BGSLoadFormBuffer, Actor, PlayerCharacter, TESObjectREFR, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, Copy, HasValue, ClassTypeLeaf17eed0, QClassType: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint2 fields, NiRefObject, BSHandleRefObject, refCount, g_defaultTranslation331c458, g_defaultVec_20cf010, g_neutralInput331c658: GUESS(low) STANDIN; named after their addresses or as other units name them
+// NiPoint2 fields, NiRefObject, refCount, g_defaultTranslation331c458, g_defaultVec_20cf010, g_neutralInput331c658: GUESS(low) STANDIN; named after their addresses or as other units name them
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // NiRefObject::DeleteThis, ThirdPersonState::unkA0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPointer, Function8fb240, Function6af0d0, Function6d9250, ModifyRotationX, Function150, PlayerControls, RegisterHandler, g_playerControls31a5698, g_player3230778, unknown30, unkC4, unkCC, unkDE, unkDF: GUESS(low)
 // ThirdPersonState::unk8C, ThirdPersonState::unkC0, ThirdPersonState::unkC8, ThirdPersonState::unkD0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -27,17 +28,13 @@
 #include <cstdint>
 #include <cstddef>
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
-// NiPoint3, NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // NiPoint3::x, ::y, ::z, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class NiQuaternion
@@ -110,12 +107,6 @@ public:
     volatile long refCount;  // 08
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    static constexpr long kRefCountMask = 0x3FF;
-};
 
 class NiAVObject : public NiRefObject
 {

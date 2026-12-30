@@ -24,13 +24,13 @@
     {
       "category": "register-schedule",
       "tried": [
-        "about 25 forms: parameter types, helpers by reference, member function"
+        "Reserved two entries in the constructor, used scoped allocator adapters and widened the second value before lookup."
       ],
-      "still_differs": "two saved registers use the first two home slots, which the target leaves unused; about 3% of the instructions",
-      "suspected_cause": "two further by-value parameters",
-      "best_similarity": 97.0,
-      "similarity_basis": "share of equal instructions in a local variant checker",
-      "model": "claude-code",
+      "still_differs": "The first saved local occupies a different slot, and the cleanup count uses another register.",
+      "suspected_cause": "The property array or return type may change how the compiler lays out saved locals.",
+      "best_similarity": 95.73,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {

@@ -36,6 +36,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 8 forms after the merged 0x516750: lock guard class, plain lock calls, order of the append"
+      ],
+      "still_differs": "the range of the only state is longer in the target",
+      "suspected_cause": "how the append makes its allocator object",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

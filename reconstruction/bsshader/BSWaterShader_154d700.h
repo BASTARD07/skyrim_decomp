@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSWaterShader, BSWaterShaderMaterial: EXE_RTTI
 // BSWaterShader::SetupMaterial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSShader declares the function in slot 04
-// Setting, NiColor, NiColorA, BSFogProperty, nearColor, farColor, nearDistance, farDistance, power, clamp, deepWaterColor, reflectionColor, depthProperties, specularPower, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiColor, NiColorA, BSFogProperty, nearColor, farColor, nearDistance, farDistance, power, clamp, deepWaterColor, reflectionColor, depthProperties, specularPower, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // VertexConstant and PixelConstant value names, g_waterSSR* globals: OBSERVED; after the constant and setting names in the executable
 // VertexConstant and PixelConstant indices, VarAmounts, WaterParams, NormalScroll0, NormalScroll1, NormalsScale, NormalsAmplitude, shallowWaterColor, sunSpecularPower, reflectionAmount, alpha, refractionMagnitude, noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, normalScroll1, normalScroll2, normalScroll3, uvScaleA, amplitudeA, displacementDampener, ConstantGroup, constantGroups, constantTable, VertexShader, PixelShader, DeviceContext, MappedBuffer, ReflectionState, SceneState, Function14ec040, slot names, other g_* globals, unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_0_f2_mbstarrayheap-nipoint3a-nipoint3.cpp:507 resembles ConstantGroup::Map (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -14,6 +15,7 @@
 
 #include "bsshader/BSShader_1578980.h"
 #include "bsshader/DeviceContext.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 struct NiColor
 {
@@ -209,15 +211,6 @@ struct BSFogProperty
 static_assert(offsetof(BSFogProperty, clamp) == 0x88, "clamp offset");
 static_assert(sizeof(BSFogProperty) == 0x90, "BSFogProperty size");
 
-class Setting
-{
-public:
-    virtual ~Setting();
-    float GetFloat() const { return value; }
-
-    float       value;  // 08
-    const char* name;   // 10
-};
 extern Setting g_waterSSRIntensity;                // 0x20d8e68
 extern Setting g_waterSSRBlurAmount;               // 0x20d8e80
 extern Setting g_waterSSRNormalPerturbationScale;  // 0x20d8e98

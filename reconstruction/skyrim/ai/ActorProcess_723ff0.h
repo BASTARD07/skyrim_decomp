@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_b_o2.cpp:617 (StopBleedoutMode and its parameter; names only)
 // TESForm, AutoMemContext, BSSpinLockGuard, BSTSmartPointer, BSIntrusiveRefCounted, BSReadWriteLock, BSFixedString, NiPointer, NiPoint3, NiTransform, BSHandleRefObject, ObjectRefHandle: from the included headers, labelled there
 // ActorProcess: EXE_RTTI STANDIN; the class CommonLibSSE-NG calls AIProcess
-// NiObjectNET, NiAVObject, NiNode, NiTObjectArray, NiBound, IAnimationGraphManagerHolder, BaseExtraList, ExtraDataList, BIPOBJECT, BipedAnim, BSFaceGenAnimationData, PlayerCamera, MiddleHighProcessData, OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, BSTEventSink, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses and the members around it
+// NiObjectNET, NiAVObject, NiNode, NiTObjectArray, NiBound, IAnimationGraphManagerHolder, BaseExtraList, ExtraDataList, BIPOBJECT, BipedAnim, BSFaceGenAnimationData, PlayerCamera, MiddleHighProcessData, OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses and the members around it
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSAnimationGraphManager, BSAnimationGraphManager::graphs, BShkbAnimationGraph, GetAnimationGraphManagerImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState1, ActorState2, KNOCK_STATE_ENUM, WEAPON_STATE, actorState1, actorState2, knockState, weaponState, kNormal, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, GetKnockState, GetWeaponState, BOOL_BITS, kParalyzed, boolBits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET::name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, center, radius, children, _data, _capacity, _freeIdx, _size, _growthSize, kHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -42,6 +43,7 @@
 #include "gamebryo/nimain/NiPointer_2df840.h"
 #include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandle_4792c0.h"
+#include "../../bscore/BSTEventSink.h"
 
 class BGSTextureSet;
 class BSAnimationGraphEvent;
@@ -302,15 +304,6 @@ class BSFaceGenAnimationData
 {
 public:
     void Function424410(bool a_arg1, bool a_arg2);  // callee at 0x424410
-};
-
-// Receives the events of one source.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual void Slot01();    // 01
 };
 
 // What a reference is made from and where it is.

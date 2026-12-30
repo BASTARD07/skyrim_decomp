@@ -3,28 +3,18 @@
 // Code origin: original; the listing and community declarations only
 // Draft: published near miss drafts/sse-steam-1-7-104/7015e0.cpp of this project, finished here
 // ActorProcess, ActorProcess::GetReanimator: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESForm, HighProcessData, reanimateCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HighProcessData, reanimateCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // gap08, gap000, gap00: GUESS(low)
 // high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there, the community name of this class
-// BSPointerHandle, BSHandleRefObject, NiPointer, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header below
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header below
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t gap08[0x18];
-};
-
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
+#include "../../bsscript/Actor_6c5220.h"
 
 struct HighProcessData
 {

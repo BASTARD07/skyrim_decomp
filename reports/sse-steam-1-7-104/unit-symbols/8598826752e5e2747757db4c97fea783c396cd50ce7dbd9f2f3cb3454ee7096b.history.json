@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8598826752e5e2747757db4c97fea783c396cd50ce7dbd9f2f3cb3454ee7096b.json",
+  "versions": [
+    {
+      "sha256": "8598826752e5e2747757db4c97fea783c396cd50ce7dbd9f2f3cb3454ee7096b",
+      "base": null,
+      "added": [
+        "?Function3a8980@BGSScene@@QEAAXPEAXI@Z",
+        "?Apply@?$BSTArray@PEAVBGSSceneAction@@@@QEAAXPEAUSceneVisitor@@@Z"
+      ]
+    }
+  ]
+}
