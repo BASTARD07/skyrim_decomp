@@ -9,7 +9,7 @@
 // shape, localFrame, position, rotation, inertiaLocal, centerOfMass, mass, motionType, solverSetting, collisionQuality: GUESS(low); as in bshavok/bhkRigidBody.h
 // radius: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetMassFromShape_badb60, a_shape, CastRay, ShotHit, GetLaunchVelocity, a_radius, a_mass, a_settings, a_from, a_to, a_gravity, a_speed, a_velocity, a_hit, a_world, kQualityBullet, kMotionSphereInertia: GUESS(low)
-// unk24, unk10, unkF0: GUESS(low)
+// unk24, unk10: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -72,12 +72,11 @@ class hkpRigidBody : public hkpEntity
 {
 public:
     explicit hkpRigidBody(const HavokBodySettings& a_settings);  // callee at 0xb4c880
-
-    std::uint8_t unkF0[0x1E0];  // F0
 };
 static_assert(sizeof(hkpRigidBody) == 0x2D0, "hkpRigidBody size");
 
-// The room the ray cast writes its answer to; only the place that was found is read.
+// The room the ray cast writes its answer to; only the place that was found is read. guess: it is also written when nothing
+// was hit, because the listeners are given it in both cases.
 struct ShotHit
 {
     hkVector4 position;  // 00

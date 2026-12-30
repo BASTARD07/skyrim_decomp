@@ -4,8 +4,10 @@
 // hkbFootIkDriver: EXE_RTTI STANDIN; only what this function needs is declared
 // hkbContext, hkbCharacter, hkbCharacterSetup, hkbCharacterData, character, setup, data, modelUpMS, footIkDriverInfo, worldFromModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // isSetUp: OBSERVED; the name merged headers record from the image's reflection data
-// LegData, legs, solver, unk00, unk10, unk20, unk40, unk49, setUpLegs, a_context, a_skeleton: GUESS(low)
-// UnitScale_325bb88, GetScale, Slot01, g_unitScale325bb88, GetUnitScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
+// LegData, legs, solver, unk00, unk10, unk20, setUpLegs, a_context, a_skeleton: GUESS(low)
+// BSIFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// g_footIkInterface: GUESS(low); the name in the merged unit named below
+// GetScale, Slot01, GetInterfaceScale, Functionacaea0, kRadiansPerDegree: GUESS(low)
 // hkbFootIkDriverInfo and its members, hkaSkeleton, hkVector4, hkArray, hkBool, hkReferencedObject: from the included header, labelled there
 // hkaFootPlacementIkSolver: EXE_RTTI STANDIN; as in bshavok/hkaFootPlacementIkSolver_a9dd40.h
 // hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
@@ -97,15 +99,16 @@ public:
     hkbCharacter* character;  // 00
 };
 
-// Scales lengths, presumably to the unit of the world.
-class UnitScale_325bb88
+// The game's side of the foot placement. The one object is the BGSFootIkRaycastInterfaceDB of the merged
+// unmapped/support/BGSFootIkRaycastInterfaceDB_54a170.h, which leaves out the virtual functions; the game's own GetScale returns 1.
+class BSIFootIkRaycastInterfaceDB
 {
 public:
-    virtual ~UnitScale_325bb88();    // 00
-    virtual void  Slot01();          // 01
-    virtual float GetScale() const;  // 02
+    virtual ~BSIFootIkRaycastInterfaceDB();  // 00
+    virtual void  Slot01();                  // 01
+    virtual float GetScale() const;          // 02
 };
-extern UnitScale_325bb88* g_unitScale325bb88;  // data at 0x325bb88
+extern BSIFootIkRaycastInterfaceDB* g_footIkInterface;  // data at 0x325bb88
 
 class hkbFootIkDriver : public hkReferencedObject
 {

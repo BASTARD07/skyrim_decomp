@@ -27,7 +27,7 @@ public:
 
     // The readers of one track of a block; each moves the cursor past what it read.
     void Functionc4d780(float a_localTime, std::uint8_t a_quantizedTime, std::uint8_t a_mask, std::int32_t a_quantization, const std::uint8_t*& a_cursor, hkVector4& a_out) const;  // callee at 0xc4d780
-    void SampleRotation(float a_localTime, std::uint8_t a_quantizedTime, std::uint8_t a_mask, std::int32_t a_quantization, const std::uint8_t*& a_cursor, hkVector4& a_out) const;  // callee at 0xc4d720
+    void SampleRotation(float a_localTime, std::uint8_t a_quantizedTime, std::uint8_t a_mask, std::int32_t a_quantization, const std::uint8_t*& a_cursor, void* a_out) const;  // callee at 0xc4d720
     void Functionc4d800(float a_localTime, std::uint8_t a_quantizedTime, std::uint8_t a_mask, std::int32_t a_quantization, const std::uint8_t*& a_cursor, hkVector4& a_out) const;  // callee at 0xc4d800
     void SampleFloat(float a_localTime, std::uint8_t a_quantizedTime, std::uint8_t a_mask, std::int32_t a_quantization, const std::uint8_t*& a_cursor, float& a_out) const;  // callee at 0xc4d880
 

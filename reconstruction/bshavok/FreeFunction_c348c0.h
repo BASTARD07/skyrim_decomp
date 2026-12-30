@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AgentInput_c348c0: GUESS(low); the recorded hkpAgent3ProcessInput is its beginning, but ends before unk80, which this function reads
-// bodyA, bodyB, input, aTb: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpCdBody, hkpCollisionInput: named only
-// unk10, unk20, unk70, unk80, unk04, unk00, AgentData_c348c0, numKeys, KeyBlock_c348c0, next, keys, KeyStream_c348c0, current, count, previous, kKeysPerBlock, kMaxKeys: GUESS(low)
+// hkPadSpu: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); storage: GUESS(low)
+// bodyA, bodyB, overrideBodyA, input, contactMgr, aTb, distAtT1: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpCdBody, hkpContactMgr, hkpCollisionInput: named only
+// unk80, unk04, unk00, AgentData_c348c0, numKeys, KeyBlock_c348c0, next, keys, KeyStream_c348c0, current, count, previous, kKeysPerBlock, kMaxKeys: GUESS(low)
 // QueryKeys_c350e0, Callbackc348c0, SetInverse, a_bodyA, a_bodyB, a_transform, a_input, a_vector, a_collector, a_keys, a_capacity, a_out, a_source, a_agentData, a_stream, g_timerName1a11de0, g_timerName1a11bc8: GUESS(low)
 // hkLocalBuffer, TakeStackArray, hkMemoryRouter, hkTransform, hkTimerCommandAdd, g_timerEnd: from the included headers, labelled there
 #pragma once
@@ -17,6 +18,7 @@
 #include "unmapped/support/hkbWorld_ad98a0.h"
 
 class hkpCdBody;
+class hkpContactMgr;
 struct hkpCollisionInput;
 
 extern const char g_timerName1a11de0[];  // data at 0x1a11de0
@@ -25,17 +27,27 @@ extern const char g_timerName1a11bc8[];  // data at 0x1a11bc8
 constexpr std::int32_t kKeysPerBlock = 126;
 constexpr std::int32_t kMaxKeys = 2048;
 
+// A value that the console build kept padded; it reads as the value itself. As in the merged CollisionOutputBackup_c31fb0.h,
+// which brings another vector class.
+template <class T>
+struct hkPadSpu
+{
+    operator T() const { return storage; }
+
+    T storage;  // 00
+};
+
 // What the function reads of an agent's input.
 struct AgentInput_c348c0
 {
-    const hkpCdBody*         bodyA;  // 00
-    const hkpCdBody*         bodyB;  // 08
-    const void*              unk10;  // 10
-    const hkpCollisionInput* input;  // 18
-    const void*              unk20[2];  // 20
-    hkTransform              aTb;       // 30
-    float                    unk70[4];  // 70
-    hkVector4                unk80;     // 80
+    hkPadSpu<const hkpCdBody*>         bodyA;          // 00
+    hkPadSpu<const hkpCdBody*>         bodyB;          // 08
+    hkPadSpu<const hkpCdBody*>         overrideBodyA;  // 10
+    hkPadSpu<const hkpCollisionInput*> input;          // 18
+    hkPadSpu<hkpContactMgr*>           contactMgr;     // 20
+    hkTransform                        aTb;            // 30
+    hkPadSpu<float>                    distAtT1;       // 70
+    hkVector4                          unk80;          // 80
 };
 static_assert(offsetof(AgentInput_c348c0, aTb) == 0x30, "AgentInput_c348c0::aTb offset");
 static_assert(offsetof(AgentInput_c348c0, unk80) == 0x80, "AgentInput_c348c0::unk80 offset");

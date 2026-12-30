@@ -9,14 +9,14 @@
 #include <intrin.h>
 #include <math.h>
 
-// The scale of the world's unit; one without a scale object.
-inline float GetUnitScale()
+// The factor that the game asks for on top of the scale of the character; one without an interface.
+inline float GetInterfaceScale()
 {
-    float unitScale = 1.0f;
-    if (g_unitScale325bb88) {
-        unitScale = g_unitScale325bb88->GetScale();
+    float interfaceScale = 1.0f;
+    if (g_footIkInterface) {
+        interfaceScale = g_footIkInterface->GetScale();
     }
-    return unitScale;
+    return interfaceScale;
 }
 
 // Makes one foot placement solver for every leg of the description whose bones are all set.
@@ -25,7 +25,7 @@ void hkbFootIkDriver::setUpLegs(const hkbContext& a_context, const hkaSkeleton* 
     constexpr float kRadiansPerDegree = 0.017453292f;
 
     float scale = a_context.character->worldFromModel->scale.quad.m128_f32[0];
-    scale *= GetUnitScale();
+    scale *= GetInterfaceScale();
     const hkbFootIkDriverInfo* info = a_context.character->setup->data->footIkDriverInfo;
 
     const hkArray<hkbFootIkDriverInfo::Leg>& infoLegs = info->legs;

@@ -47,7 +47,7 @@ void hkaSplineCompressedAnimation::samplePartialTracks(float a_time, std::uint32
         for (std::uint32_t i = 0; i < a_maxNumTransformTracks; ++i) {
             const std::uint8_t quantization = *masks++;
             Functionc4d780(localTime, quantizedTime, *masks++, quantization & 3, cursor, a_transformTracksOut[i].translation);
-            SampleRotation(localTime, quantizedTime, *masks++, (quantization >> 2) & 0xF, cursor, a_transformTracksOut[i].rotation);
+            SampleRotation(localTime, quantizedTime, *masks++, (quantization >> 2) & 0xF, cursor, &a_transformTracksOut[i].rotation);
             Functionc4d800(localTime, quantizedTime, *masks++, quantization >> 6, cursor, a_transformTracksOut[i].scale);
         }
 

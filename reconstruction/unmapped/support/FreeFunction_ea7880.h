@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/FreeFunction_ea5c00.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PadCommand, PadCommandQueue, PadState, id, data, size, callback, next, head, Push, Pop, Reset, ReleaseData, semaphore, lock, commands, pending, unused, freeData, g_pad_3280850, Functionea6580, a_id, a_data, a_size, a_command: GUESS(low)
+// PadCommand, PadState, id, data, size, callback, next, Push, Pop, Reset, ReleaseData, semaphore, lock, commands, pending, unused, freeData, g_pad_3280850, Functionea6580, a_id, a_data, a_size, a_command: GUESS(low)
 // RTL_CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: from bscore/BSCriticalSection_5eec80.h, labelled there
 // PadThread_ea7880, g_padFlag_327f864: from unmapped/support/FreeFunction_ea5c00.h, labelled there
 #pragma once
@@ -46,26 +46,19 @@ struct PadCommand
 };
 static_assert(sizeof(PadCommand) == 0x28, "PadCommand size");
 
-// The waiting requests and the free ones. The alignment is seen in the image: the thread clears both lists with one store
-// that needs a 16-byte boundary, and the object lies on one (0x3280d80).
-struct alignas(16) PadCommandLists
-{
-    PadCommand* pending;  // 00
-    PadCommand* unused;   // 08
-};
-
 // Everything the second thread works with.
 struct PadState
 {
-    void*                  semaphore;     // 000
-    RTL_CRITICAL_SECTION   lock;          // 008
-    PadCommand             commands[32];  // 030
-    PadCommandLists        lists;         // 530
-    void (*freeData)(void* a_data);       // 540
+    void*                semaphore;     // 000
+    RTL_CRITICAL_SECTION lock;          // 008
+    PadCommand           commands[32];  // 030
+    PadCommand*          pending;       // 530
+    PadCommand*          unused;        // 538
+    void (*freeData)(void* a_data);     // 540
 };
-static_assert(offsetof(PadState, lists) == 0x530, "PadState::lists offset");
+static_assert(offsetof(PadState, pending) == 0x530, "PadState::pending offset");
 
-extern PadState g_pad_3280850;  // data at 0x3280850
+extern PadState g_pad_3280850;  // data at 0x3280850, defined in the .cpp
 
 // Gives back the data of a request, if it has any.
 inline void ReleaseData(PadCommand& a_command)

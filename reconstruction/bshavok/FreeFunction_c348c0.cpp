@@ -14,9 +14,7 @@ AgentData_c348c0* Callbackc348c0(const AgentInput_c348c0& a_input, AgentData_c34
     hkLocalBuffer<std::uint32_t> keys = { TakeStackArray<std::uint32_t>(kMaxKeys), kMaxKeys };
     hkTransform bTa;
     SetInverse(bTa, a_input.aTb);
-    const hkpCdBody* const bodyA = a_input.bodyA;
-    const hkpCdBody* const bodyB = a_input.bodyB;
-    std::int32_t numKeys = QueryKeys_c350e0(bodyA, bodyB, bTa, a_input.unk80, a_input.input, nullptr, keys.data, kMaxKeys);
+    std::int32_t numKeys = QueryKeys_c350e0(a_input.bodyA, a_input.bodyB, bTa, a_input.unk80, a_input.input, nullptr, keys.data, kMaxKeys);
     if (numKeys >= 0) {
         a_agentData->numKeys = numKeys;
 

@@ -38,8 +38,9 @@ public:
     hkpWorld*     world;             // 10
     std::uint8_t  unk18[0xD0];       // 18
     float         damageMultiplier;  // E8
-    std::uint32_t unkEC;             // EC
+    std::uint8_t  unkEC[0x1E4];      // EC
 };
+static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 
 // A ring buffer.
 template <class T>
