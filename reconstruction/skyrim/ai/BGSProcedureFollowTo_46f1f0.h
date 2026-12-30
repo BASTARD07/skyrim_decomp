@@ -9,6 +9,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:218 resembles BGSProcedureBase::GetBoolParam (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BGSProcedureFollowTo::InitExecState, after the sibling source above; BGSProcessParams::GetDataList after the merged skyrim/ai/BGSProcedureFollow_46ee20.h; the handle lookup bodies, NiPointer, BSHandleRefObject and HandleEntry after the merged skyrim_shared/refs/BSPointerHandle_2676c0.h and skyrim_shared/refs/BSPointerHandleLookup.h; BSPointerHandleSmartPointer and the two GetSmartPointer overloads after the merged skyrim_shared/actors/Actor_6a1170.h.
 // BGSProcedureFollowTo, BGSProcedureFollowExecState: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI; the names of the compared function's class and of the follow state
 // BGSProcedureFollowTo::InitExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -370,6 +371,15 @@ public:
     ParameterArray Parameters;  // 08
     std::uint32_t  unk28;       // 28
     void*          unk30;       // 30
+
+protected:
+    // Reads a yes/no parameter; a missing one counts as no.
+    bool GetBoolParam(const BGSProcessContext& a_context, std::uint32_t a_index) const
+    {
+        const BGSPackageDataBool* const value = static_cast<const BGSPackageDataBool*>(
+            Parameters.GetParam(a_index, a_context.rParams.GetDataList()));
+        return value ? value->GetValue() : false;
+    }
 };
 static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase size");
 
@@ -379,15 +389,6 @@ class BGSProcedureFollowTo : public BGSProcedureBase
 public:
     virtual void InitExecState(BGSProcessContext& a_context) const override;  // compared: 0x46f1f0
 
-private:
-    bool GetBoolParam(const BGSProcessContext& a_context, std::uint32_t a_index) const
-    {
-        const BGSPackageDataBool* const value = static_cast<const BGSPackageDataBool*>(
-            Parameters.GetParam(a_index, a_context.rParams.GetDataList()));
-        return value ? value->GetValue() : false;
-    }
-
-public:
     bool bProtectLeader;  // 38
 };
 static_assert(offsetof(BGSProcedureFollowTo, bProtectLeader) == 0x38, "BGSProcedureFollowTo::bProtectLeader offset");

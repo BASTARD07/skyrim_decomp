@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a4d713c2a4c61af3235c9e9a073582af30054de9f4c16e2c06b3abe70855d06.json",
+  "versions": [
+    {
+      "sha256": "1a4d713c2a4c61af3235c9e9a073582af30054de9f4c16e2c06b3abe70855d06",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12a42f0@@YA?AW4BNetResult@BSPlatform@@PEAUAccountAgent@@PEAVBSString@@1@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Function10c1d0@@YAHPEAX_KPEBX1@Z",
+        "?Copy@CheckedCopy12b1c40@@SAHPEAX_KPEBX1@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_d7a2252acdee1e89a4ebc5544aa6ea4a>@@XW4BNetResult@BSPlatform@@_KPEBDPEBD@std@@6B@",
+        "?RetrieveExternalAccount_12a4600@Account@bnet@@YA_KPEAUAccountAgent@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD2@Z@std@@@Z",
+        "?Wait_12b2be0@@YAH_K@Z"
+      ]
+    }
+  ]
+}

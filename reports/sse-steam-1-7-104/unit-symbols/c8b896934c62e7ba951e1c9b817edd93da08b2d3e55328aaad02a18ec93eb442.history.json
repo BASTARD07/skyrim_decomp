@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8b896934c62e7ba951e1c9b817edd93da08b2d3e55328aaad02a18ec93eb442.json",
+  "versions": [
+    {
+      "sha256": "c8b896934c62e7ba951e1c9b817edd93da08b2d3e55328aaad02a18ec93eb442",
+      "base": null,
+      "added": [
+        "?Functionb3ca60@Objb3ca60@@QEAAXXZ",
+        "?Dispatchb3cb40@@YAXXZ",
+        "?Dispatchb3cb60@@YAXXZ",
+        "?Dispatchb3cb20@@YAXXZ",
+        "?Dispatchb3c8d0@@YAXXZ",
+        "?Dispatchb3c970@@YAXXZ",
+        "?Dispatchb3c9b0@@YAXXZ",
+        "?Dispatchb3c9d0@@YAXXZ",
+        "?Dispatchb3ca00@@YAXXZ",
+        "?Dispatchb3ca20@@YAXXZ",
+        "?Dispatchb3ca40@@YAXXZ",
+        "?Register@AgentTable_b34f20@@QEAAHAEBUCallbacks@1@HH@Z"
+      ]
+    }
+  ]
+}

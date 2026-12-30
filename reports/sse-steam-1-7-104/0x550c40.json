@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dcddb362f47140dd2350d4e6aff5fb24e0edd1806997918a1917267dbb2491c1",
+        "object_sha256": "1140d07a3b93870827c628f6d3beda69eff91e6f6f89e17695413fc753729096",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x550c40",
     "schema": 2,
-    "source_sha256": "2847d846b04ea874d90496d3b721689e17074bba9472b3312680af849999ae31",
+    "source_sha256": "9b6899b4c21d39ae9921cd8aca6a0162d9805ab90f69a06d67fc3a8d4d9fb3a5",
     "status": "pass",
     "symbols": [
       "?ResetAll@AnimationCache550c40@@QEAAXXZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "e085cb48d54e8838414060627184272ff6c79bd3e5584e64b290c19ba884640b",
           "code_sections": 3,
-          "object_sha256": "dcddb362f47140dd2350d4e6aff5fb24e0edd1806997918a1917267dbb2491c1"
+          "object_sha256": "1140d07a3b93870827c628f6d3beda69eff91e6f6f89e17695413fc753729096"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/AnimationCache550c40.cpp",
-          "source_revision": "2847d846b04ea874d90496d3b721689e17074bba9472b3312680af849999ae31"
+          "source_revision": "9b6899b4c21d39ae9921cd8aca6a0162d9805ab90f69a06d67fc3a8d4d9fb3a5"
         },
         "symbol_map_sha256": "23d238aa8d22d6b6f25d91991a82bf12030c84b1c9a5bc93474a0ef00a407a04",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/AnimationCache550c40.cpp",
-    "digest": "2847d846b04ea874d90496d3b721689e17074bba9472b3312680af849999ae31",
+    "digest": "9b6899b4c21d39ae9921cd8aca6a0162d9805ab90f69a06d67fc3a8d4d9fb3a5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 1000 forms of the loop, the order of the declarations and the last test"
+      ],
+      "still_differs": "14 lines; the target picks both values from one comparison",
+      "suspected_cause": "the search of the original; 0x5bcde0 contains it too",
+      "best_similarity": 56.21,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

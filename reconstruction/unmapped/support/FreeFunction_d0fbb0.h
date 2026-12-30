@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names through thirdparty/scaleform/GASRefCountCollector.h, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; hash-map iteration follows thirdparty/scaleform/GFxFontData_e1a190.h and GASObject_d12240.h (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) and GC ring collection uses thirdparty/scaleform/GASRefCountCollector.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functiond0fbb0, GASValue_d0fbb0, FunctionRef_d0fbb0, MemberEntry_d0fbb0, WatchEntry_d0fbb0, HashTableData_d0fbb0, HashTable_d0fbb0, HashMap_d0fbb0, GASObject_d0fbb0, CollectProto_d0fbb0, type, payload, function, localFrame, flags: GUESS(low)
+// Functiond0fbb0, GASValue_d0fbb0, FunctionRef_d0fbb0, MemberEntry_d0fbb0, WatchEntry_d0fbb0, HashTableData_d0fbb0, HashTable_d0fbb0, HashMap_d0fbb0, GASObject_d0fbb0, CollectProto_d0fbb0, CollectChildren, ReleaseChildren, type, payload, function, localFrame, flags: GUESS(low)
 // GHashSetBase, IsEnd, Begin, entryCount, sizeMask, nextInChain, entries, table, hash, index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // GASRefCountCollector, GCNode: from thirdparty/scaleform/GASRefCountCollector.h, labelled there
 #pragma once
@@ -14,6 +14,7 @@
 struct GASValue_d0fbb0
 {
     void CollectChildren(GASRefCountCollector* a_collector);  // callee at 0xd0b530
+    void ReleaseChildren(GASRefCountCollector* a_collector);  // callee at 0xd0b5b0
 
     std::uint8_t type;        // 00
     std::uint8_t unk01[7];    // 01
@@ -27,6 +28,7 @@ static_assert(sizeof(GASValue_d0fbb0) == 0x20, "GASValue_d0fbb0 size");
 struct FunctionRef_d0fbb0
 {
     void CollectChildren(GASRefCountCollector* a_collector);  // callee at 0xd15850
+    void ReleaseChildren(GASRefCountCollector* a_collector);  // callee at 0xd159d0
 
     GCNode*      function;    // 00
     GCNode*      localFrame;  // 08

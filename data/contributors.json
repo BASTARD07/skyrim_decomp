@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 413,
-      "matched_bytes": 140621
+      "verified_matches": 428,
+      "matched_bytes": 149298
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 365,
-      "matched_bytes": 200732
+      "verified_matches": 400,
+      "matched_bytes": 211914
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -556,8 +556,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 264,
-      "matched_bytes": 16061
+      "verified_matches": 268,
+      "matched_bytes": 17389
     }
   }
 }
