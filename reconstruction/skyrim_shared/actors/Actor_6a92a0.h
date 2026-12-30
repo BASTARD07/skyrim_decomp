@@ -26,6 +26,7 @@
 #include "../../bscore/BSFixedString.h"
 #include "../../unmapped/support/FreeFunction_549640.h"
 #include "ActionInput_675110.h"
+#include "TESForm_2b67f0.h"
 
 // What a movement message handler reports back to its caller.
 enum class MovementMessageResult : std::uint32_t
@@ -54,22 +55,6 @@ public:
     FreezeMode    eFreeze;  // 10
 };
 static_assert(offsetof(MovementMessageFreezeDirection, eFreeze) == 0x10, "MovementMessageFreezeDirection::eFreeze offset");
-
-// Partial view: of the virtual functions only the destructor is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {

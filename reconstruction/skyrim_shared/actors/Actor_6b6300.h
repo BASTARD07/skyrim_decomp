@@ -32,6 +32,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "TESForm_2b67f0.h"
 
 class Actor;
 class BGSKeyword;
@@ -131,21 +132,6 @@ class AIProcess
 public:
     BSLightingShaderProperty* GetLightingProperty();  // callee at 0x726150
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {
