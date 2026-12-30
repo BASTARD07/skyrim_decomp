@@ -5,7 +5,7 @@
 // BSTEventSink, PositionPlayerEvent, BSGamerProfileEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // Main::freezeTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Main::Function659ea0, HolderObj659, HolderPtr659, ExtraDataList659, Cell659, Player659, DataHandler659, System31a5478, System31a5720, System32303b8, System31e0b30, Point3_659, HandleRefBase659: GUESS(low)
+// Main::Function659ea0, HolderObj659, HolderPtr659, ExtraDataList659, Cell659, Player659, DataHandler659, System31a5478, System31a5720, System32303b8, System31e0b30, Point3_659, HandleRefBase659, g_player659: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -188,7 +188,7 @@ struct System31e0b30
 void Function1a6540(void* a_arg1, void* a_arg2, void* a_arg3, bool a_flag);  // 0x1a6540
 
 extern System31a5478*  g_system31a5478;    // rva: 0x31a5478
-extern Player659*      g_player3230778;    // rva: 0x3230778
+extern Player659*      g_player659;        // rva: 0x3230778
 extern float           g_deltaTime3275608; // rva: 0x3275608
 extern std::uint8_t    g_skipFlag32303b3;  // rva: 0x32303b3
 extern System31a5720*  g_system31a5720;    // rva: 0x31a5720
