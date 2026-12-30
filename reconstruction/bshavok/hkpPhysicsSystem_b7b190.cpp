@@ -17,7 +17,7 @@ inline void TransformRigidBody(const hkArray<hkpRigidBody_b7b190*>& a_bodies, st
     a_bodies._data[a_index]->setTransform(moved);
 }
 
-// Hands the transform to every constraint.
+// Hands the transform to every constraint. The constraints need no work of their own for each one, so the helper takes the array.
 inline void TransformConstraints(const hkArray<hkpConstraintInstance_b7b190*>& a_constraints, const hkTransform& a_transform)
 {
     for (std::int32_t i = 0; i < a_constraints._size; i++) {

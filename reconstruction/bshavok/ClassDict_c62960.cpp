@@ -9,7 +9,7 @@
 // Gives a block back to the heap of the calling thread.
 inline void Scope_c62960::operator delete(void* a_ptr, std::size_t a_size)
 {
-    static_cast<ThreadRouter_c62960*>(TlsGetValue(g_threadMemorySlot325a844))->heap->BlockFree(a_ptr, static_cast<std::int32_t>(a_size));
+    GetThreadHeapc467a0().BlockFree(a_ptr, static_cast<std::int32_t>(a_size));
 }
 
 // Gives up the names of the classes and the scopes, and leaves the dictionary without a name.

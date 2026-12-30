@@ -26,7 +26,7 @@ hkResult StringReader::ReadClass()
         member.tupleSize = (member.type & 0x20) ? ReadLength() : 0;
         member.className = ((member.type & 0xF) == 8 || (member.type & 0xF) == 9) ? ReadString() : nullptr;
         if (member.className) {
-            world->findClass(member.className);
+            world->findClass(member.className);  // NOTE: original does not use the result; guess: the search makes the class known to the world
         }
     }
     classes.PushValue(world->newClass(info));
