@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x575240",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 8 forms; a clear loop that reads the size on each pass inlined the destructor"
+      ],
+      "still_differs": "the element destructor is inlined in one loop and called in another place; about 62% of the instructions",
+      "suspected_cause": "the form of the clear step of the array",
+      "best_similarity": 38.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
