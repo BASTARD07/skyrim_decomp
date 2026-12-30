@@ -5,7 +5,8 @@
 // hkpBroadPhaseHandlePair: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because hkpBroadPhase_c0cfe0.h only names it
 // hkpBroadPhaseHandlePair::a, hkpBroadPhaseHandlePair::b: GUESS(low); as in the merged bshavok/hkpWorld_b5ded0.h
 // hkArrayUtil, _reserveMore: SYMBOLS(tesv-2013-map) STANDIN; declared again because the merged bshavok/hkArrayUtil.h brings another hkArray than hkpBroadPhase_c0cfe0.h
-// hkContainerTempAllocator, s_alloc, getAllocator, hkTempBitArray, AppendPair, a_allocator, a_array, a_elementSize, a_numWords, a_pair, a_y, a_node, a_first, a_second: GUESS(low)
+// hkContainerTempAllocator, hkContainerTempAllocator::Allocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/BSIStateManagerModifier_bb2b60.h
+// s_alloc, getAllocator, hkTempBitArray, AppendPair, a_allocator, a_array, a_elementSize, a_numWords, a_pair, a_y, a_node, a_first, a_second: GUESS(low)
 #pragma once
 
 #include <cstddef>

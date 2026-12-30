@@ -30,5 +30,5 @@ void hkpSaveContactPointsUtil::saveContactPointsOfEntities(const Input& a_input,
     for (int i = 0; i < a_numEntities; ++i) {
         selector.entities.insert(hkContainerHeapAllocator::getAllocator(), a_entities[i], kListed);
     }
-    saveContactPoints(a_input, a_island, world, &selector);
+    loadContactPoints(a_input, a_island, world, &selector);
 }

@@ -6,7 +6,7 @@
 // RemoveAt: SYMBOLS(tesv-2013-map); as in bshavok/hkArray_b7afa0.h
 // CopyElements, a_array, a_to, a_from, a_count, a_index: GUESS(low)
 // hkpPhysicsSystemWithContacts, hkpSerializedAgentNnEntry: EXE_RTTI; from the included headers
-// guess: the merged header calls the function compared here saveContactPoints, but its body reads saved entries and puts them into the world.
+// guess: loadContactPoints is named for its body, which reads saved entries and puts them into the world.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp:682 resembles CopyElements (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/collide/shape/deprecated/storagemesh/hkpstoragemeshshape.cpp:1129 resembles CopyElements (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 #pragma once

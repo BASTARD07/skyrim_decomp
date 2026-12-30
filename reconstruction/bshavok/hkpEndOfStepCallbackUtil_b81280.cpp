@@ -2,15 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// 0xb81280 hkpEndOfStepCallbackUtil::postSimulationCallback
+// 0xb81280 hkpEndOfStepCallbackUtil::PostSimulationCallback
 // Adapted bodies: hkAlgorithm::quickSortRecursive through bshavok/hkDefaultMemoryTracker_abde70.h.
 #include "hkpEndOfStepCallbackUtil_b81280.h"
 
-// The bits of a constraint's callback request that ask for the callbacks of its contacts.
-constexpr std::uint8_t kContactCallbacks = 0x0C;
-
-// Sends the callbacks that waited for the end of the step.
-void hkpEndOfStepCallbackUtil::postSimulationCallback(hkpWorld*)
+// Sends the callbacks that waited for the end of the step, for the contacts of active islands.
+void hkpEndOfStepCallbackUtil::PostSimulationCallback(hkpWorld*)
 {
     hkTimerCommandAdd(g_timerEndOfStepCallbacks);
     removeAddedCollisions(unk40, unk30);
@@ -40,7 +37,7 @@ void hkpEndOfStepCallbackUtil::postSimulationCallback(hkpWorld*)
     for (int i = 0; i < numCollisions; ++i) {
         const Element18_b5c710& collision = unk20._data[i];
         hkpSimpleConstraintContactMgr* const manager = collision.manager;
-        if (manager->getConstraintInstance()->getInternal()->callbackRequest & kContactCallbacks) {
+        if (manager->getConstraintInstance()->getSimulationIsland()->activeMark) {
             manager->fireCallbacks(collision.unk08, collision.unk10);
         }
     }

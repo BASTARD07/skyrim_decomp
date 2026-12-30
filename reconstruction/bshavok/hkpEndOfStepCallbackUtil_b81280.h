@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through the included headers, the sources named there, with sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpEndOfStepCallbackUtil, hkpSimpleConstraintContactMgr, hkpConstraintInstance: EXE_RTTI STANDIN; only what this function needs is declared here; the merged views of the manager are over another hkReferencedObject
+// hkpEndOfStepCallbackUtil, hkpSimpleConstraintContactMgr, hkpContactMgr, hkpSimulationIsland, hkpConstraintInstance: EXE_RTTI STANDIN; only what this function needs is declared here; the merged views of the manager are over another hkReferencedObject
+// isInActiveIslandsArray, activeMark: CRASHLOGGER_PDB(59818@2026.10.24)
 // PairOrder_b81280, getConstraintInstance, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low)
-// ConstraintInternal_b81280, getInternal, unk00, fireCallbacks, removeCollisions, removeAddedCollisions, mergeCollisions, g_timerEndOfStepCallbacks, kContactCallbacks, a_removed, a_added, a_collisions, a_info, a_source: GUESS(low)
-// callbackRequest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// getSimulationIsland, unk00, fireCallbacks, removeCollisions, removeAddedCollisions, mergeCollisions, g_timerEndOfStepCallbacks, a_removed, a_added, a_collisions, a_info, a_source: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,22 +17,28 @@
 // The name of the timer around the callbacks of the end of a step.
 extern const char g_timerEndOfStepCallbacks[];  // 0x19f6418
 
-// What the solver side of a constraint keeps about it.
-struct ConstraintInternal_b81280
+// A group of objects that touch and are simulated together. The merged views of the island stand on another hkReferencedObject.
+class hkpSimulationIsland
 {
-    std::uint8_t unk00[0x32];      // 00
-    std::uint8_t callbackRequest;  // 32
+public:
+    std::uint8_t unk00[0x32];                 // 00
+    std::uint8_t isInActiveIslandsArray : 2;  // 32, bit 0
+    std::uint8_t activeMark : 2;              // 32, bit 2
 };
-static_assert(offsetof(ConstraintInternal_b81280, callbackRequest) == 0x32, "ConstraintInternal_b81280::callbackRequest offset");
 
 class hkpConstraintInstance
 {
 public:
-    ConstraintInternal_b81280* getInternal();  // callee at 0xb63a80
+    // The island of the first object, or of the second one when the first is fixed.
+    hkpSimulationIsland* getSimulationIsland();  // callee at 0xb63a80, matched as ValueChecks::SelectValue_b63a80 in leaves/ValueChecks
+};
+
+class hkpContactMgr : public hkReferencedObject
+{
 };
 
 // The slots in front of getConstraintInstance are not used here.
-class hkpSimpleConstraintContactMgr : public hkReferencedObject
+class hkpSimpleConstraintContactMgr : public hkpContactMgr
 {
 public:
     virtual void Unk01();

@@ -13,7 +13,8 @@
 // hkString::strCmp: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_class32612d0, g_class3270100, name, namedVariants, numNamedVariants, unk10, typeName, prevObject, a_lhs, a_rhs, skeleton, strings, count, filename, container, mapper, i: GUESS(low)
 // hkbAssetLoader, Load, GetText: from hkbAssetLoader_b2c290.h, labelled there
-// unkA0, scale, mapExtractedMotion, getMirroredSkeleton, a_motion, a_motionOut: GUESS(low)
+// hkbCharacterData::scale: CRASHLOGGER_PDB(59818@2026.10.24)
+// unkA0, mapExtractedMotion, getMirroredSkeleton, a_motion, a_motionOut: GUESS(low)
 // hkaMirroredSkeleton: EXE_RTTI
 #pragma once
 

@@ -7,7 +7,7 @@
 // Element18_b5c710, Element20_b5c710: STANDIN GUESS(low); the sizes are those that the destructor of the arrays frees
 // manager, unk08, unk10, collision, unk18: GUESS(low); the members of the two elements are read from the listing
 // hkpSimpleConstraintContactMgr: EXE_RTTI
-// postSimulationCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PostSimulationCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk20, unk30, unk40, getCinfo, getPhysicsSystems, a_cinfo, a_systems, requireCollisionCallbackUtil, findWorldExtension, addWorldExtension, kCollisionCallback, a_world, a_id, a_extension, extension, unk10, unk18, unk1C, unk28: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
@@ -77,7 +77,7 @@ class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpWorldPostS
 public:
     hkpEndOfStepCallbackUtil();  // callee at 0xb810b0
 
-    void postSimulationCallback(hkpWorld* a_world) override;  // compared: 0xb81280
+    void PostSimulationCallback(hkpWorld* a_world) override;  // compared: 0xb81280
 
     std::int32_t              unk18;  // 18
     hkBool                    unk1C;  // 1C

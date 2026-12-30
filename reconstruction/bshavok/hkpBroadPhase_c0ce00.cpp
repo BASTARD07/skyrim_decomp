@@ -85,7 +85,8 @@ void hkp3AxisSweep::ReQuerySingleObject(const hkpBroadPhaseHandle* a_object, hkA
 
     const std::uint32_t* const lastWord = bits._data + (nodes._size >> 5) + 1;
     const hkpBpNode*           block = nodes._data;
-    // NOTE: original: the test that ends the loop has the end on the left; the reason is not known.
+    // NOTE: original: the closing test has its two sides the other way round than the opening one, as the compared code shows.
+    // guess: the opening test belongs to a check of its own around the loop.
     if (word < lastWord) {
         do {
             std::uint32_t    mask = *word;

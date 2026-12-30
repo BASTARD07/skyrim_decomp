@@ -14,9 +14,9 @@
 
 #include "bshavok/hkReferencedObject_af3a50.h"
 
-// The notes of one track.
 class hkaChunkCache;
 
+// The notes of one track.
 class hkaAnnotationTrack
 {
 public:

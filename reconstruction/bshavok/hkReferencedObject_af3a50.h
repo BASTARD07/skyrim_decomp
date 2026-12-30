@@ -5,7 +5,7 @@
 // variableBindingSet, cachedBindables, areBindablesCached, userData, name, id, cloneState, hkbEventProperty, payload: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkQsTransform, translation, rotation, scale, hkAabb, min, max: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkbModifier, hkbGenerator, hkpWorldPostSimulationListener: EXE_RTTI
-// postSimulationCallback, a_world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PostSimulationCallback, a_world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArrayUtil, _reserve, _reserveMore, addReference, removeReference: SYMBOLS(tesv-2013-map)
 // hkMemoryRouter, hkString: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // TlsGetValue: OBSERVED; imported by name
@@ -130,7 +130,7 @@ class hkpWorldPostSimulationListener
 {
 public:
     virtual ~hkpWorldPostSimulationListener() {}
-    virtual void postSimulationCallback(class hkpWorld* a_world);  // 01
+    virtual void PostSimulationCallback(class hkpWorld* a_world);  // 01
 };
 
 class hkStringPtr

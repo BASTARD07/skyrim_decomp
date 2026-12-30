@@ -2,14 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// 0xbab130 hkpSaveContactPointsUtil::saveContactPoints
+// 0xbab130 hkpSaveContactPointsUtil::loadContactPoints
 // Adapted bodies: RemoveAt and CopyElements in the header repeat the merged bshavok/hkArray_b7afa0.h.
 #include "hkpSaveContactPointsUtil_bab130.h"
 
 // The value that the four check bytes of an entry hold when its bytes are in the order of this machine.
 constexpr std::uint32_t kEndianCheck = 0x103;
 
-void hkpSaveContactPointsUtil::saveContactPoints(const Input& a_input, const Island& a_island, hkpWorld* a_world, EntitySelector* a_selector)
+void hkpSaveContactPointsUtil::loadContactPoints(const Input& a_input, const Island& a_island, hkpWorld* a_world, EntitySelector* a_selector)
 {
     // The merged declaration takes the island as constant; entries that were loaded are taken out of it here.
     hkpPhysicsSystemWithContacts& system = const_cast<Island&>(a_island);
