@@ -203,6 +203,8 @@ static_assert(offsetof(hkpEntity, motionLinearVelocity) == 0x230, "hkpEntity::mo
 
 class hkpRigidBody : public hkpEntity
 {
+public:
+    static bool IsHurtfulBody(hkpRigidBody* a_body);  // callee at 0x1066970
 };
 
 class bhkWorldObject : public NiRefObject
