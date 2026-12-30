@@ -5,6 +5,7 @@
 // Recipe reason: Havok was built with the older compiler and without exception handling; the function matches only that way.
 // 0xbacb10 hkpConstraintInstance_bacb10::ConvertToLimitsbacb10
 // CI hash: 0xbacb10 ?ConvertToLimitsbacb10@hkpConstraintInstance_bacb10@@QEAAPEAV1@XZ
+// Adapted bodies: none
 // original, limits, source, hinge, ragdoll, instance: GUESS(low)
 #include "hkpConstraintInstance_bacb10.h"
 

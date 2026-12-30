@@ -10,6 +10,7 @@
 #include <cmath>
 #include <new>
 
+// Appends the points of the list under the key, moved by the query's offset; the query's own point is left out.
 void SampleMap_85fa50::Function85fa50(std::uint32_t a_key, SampleQuery85fa50* a_query)
 {
     const BSReadLockGuard guard(lock);

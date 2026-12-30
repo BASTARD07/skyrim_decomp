@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "Filter904840_904840.h"
 
+// Whether the vendor deals in the entry; may take the stacks out of it that the player does not own.
 bool Filter904840::Function904840(InventoryEntryData* a_entry)
 {
     const bool            shown = a_entry->Function940d00();

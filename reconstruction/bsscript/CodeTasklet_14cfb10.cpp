@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the names and the bit position of the merged CodeTasklet_14d2fa0.h, which come from the Fallout 4 sibling; through the included headers, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; BSBitReader::GetBitPosition is adapted from the merged unmapped/support/CodeTasklet_14d2fa0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14cfb10 BSScript::Internal::CodeTasklet::CompleteFunctionCall
 // CI hash: 0x14cfb10 ?CompleteFunctionCall@CodeTasklet@Internal@BSScript@@AEAAXAEAVBSBitReader@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none
+// Adapted bodies: BSBitReader::GetBitPosition, from the merged unmapped/support/CodeTasklet_14d2fa0.h, which adapted it from momusdigital/f4_decomp (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_3_f4.cpp:745 through that header, for BSBitReader::GetBitPosition (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142760000_f_f4.cpp:247 resembles CodeTasklet::CompleteFunctionCall (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Opcode, kCallMethod, kCallParent, kCallStatic, kGetProperty, kSetProperty, kOpcodeBits, kArgumentCountBits, opcode, restCount, target, hasTarget, text, value: GUESS(low)
 #include "CodeTasklet_14cfb10.h"

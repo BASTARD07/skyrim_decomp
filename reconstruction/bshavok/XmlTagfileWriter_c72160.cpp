@@ -6,7 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Recipe reason: Havok was built with the older compiler and without exception handling.
 // Adapted bodies: none
-// kVersion, kNoNumber, stream, world, object, number, name, length, doubled, capacity: GUESS(low)
+// kVersion, kNoNumber, stream, world, object, number, name: GUESS(low)
 #include "XmlTagfileWriter_c72160.h"
 
 namespace

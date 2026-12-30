@@ -49,6 +49,7 @@ void VisitSaveFiles62ac20(const char* a_pattern, SaveFileVisitor_62a300& a_visit
                             Function62e960(&name);
                         }
                         NoOpPreviousValueFunctor noop;
+                        // The table gets a copy of its own; guess: the original has a setter that takes the name by value.
                         a_visitor.manager->characterNames.SetAtImpl(key, BSFixedString(name), noop);
                     }
                 }
