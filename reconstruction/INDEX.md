@@ -86035,7 +86035,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/nimain/BSCompoundFrustum_ff7430` | `Functionff7430` (GUESS) | `sse-steam-1-7-104` / `0xff7430` / 170 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xff7430.json` | matched | full | - |
 | `gamebryo/nimain/BSCompoundFrustum_ff74e0` | `Functionff74e0` (GUESS) | `sse-steam-1-7-104` / `0xff74e0` / 562 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xff74e0.json` | matched | full | - |
 | `gamebryo/nimain/BSCompoundFrustum_ff7720` | `Functionff7720` (GUESS) | `sse-steam-1-7-104` / `0xff7720` / 95 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xff7720.json` | matched | full | - |
-| - | `Functionff7790` (GUESS) | `sse-steam-1-7-104` / `0xff7790` / 552 | - | - | mapped | - | - |
+| `gamebryo/nimain/BSCompoundFrustum_ff7790` | `Functionff7790` (GUESS) | `sse-steam-1-7-104` / `0xff7790` / 552 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0xff7790.json` | matched | full | - |
 | `gamebryo/nimain/BSCompoundFrustum_ff79c0` | `Functionff79c0` (GUESS) | `sse-steam-1-7-104` / `0xff79c0` / 276 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xff79c0.json` | matched | full | - |
 | `gamebryo/nimain/BSCompoundFrustum_ff7c00` | `Functionff7c00` (GUESS) | `sse-steam-1-7-104` / `0xff7c00` / 86 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xff7c00.json` | matched | full | - |
 | `gamebryo/nimain/BSCompoundFrustum_ff7c60` | `Functionff7c60` (GUESS) | `sse-steam-1-7-104` / `0xff7c60` / 117 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xff7c60.json` | matched | full | - |

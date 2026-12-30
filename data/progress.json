@@ -32663,7 +32663,7 @@
 {"id":"sse-steam-1-7-104-0xff6850","build_id":"sse-steam-1-7-104","rva":16738384,"size":306,"status":"mapped","name":"Functionff6850","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"findings/contributor-address-list-313.md"},
 {"id":"sse-steam-1-7-104-0xff6da0","build_id":"sse-steam-1-7-104","rva":16739744,"size":113,"status":"matched","name":"Functionff6da0","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xff6da0.json","report":"reports/sse-steam-1-7-104/0xff6da0.json"},
 {"id":"sse-steam-1-7-104-0xff6e20","build_id":"sse-steam-1-7-104","rva":16739872,"size":144,"status":"mapped","name":"Functionff6e20","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"findings/contributor-address-list-313.md"},
-{"id":"sse-steam-1-7-104-0xff7790","build_id":"sse-steam-1-7-104","rva":16742288,"size":552,"status":"mapped","name":"Functionff7790","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"findings/contributor-address-list-313.md"},
+{"id":"sse-steam-1-7-104-0xff7790","build_id":"sse-steam-1-7-104","rva":16742288,"size":552,"status":"matched","name":"Functionff7790","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xff7790.json","report":"reports/sse-steam-1-7-104/0xff7790.json"},
 {"id":"sse-steam-1-7-104-0xff79c0","build_id":"sse-steam-1-7-104","rva":16742848,"size":276,"status":"matched","name":"Functionff79c0","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xff79c0.json","report":"reports/sse-steam-1-7-104/0xff79c0.json"},
 {"id":"sse-steam-1-7-104-0xff7ce0","build_id":"sse-steam-1-7-104","rva":16743648,"size":72,"status":"matched","name":"Functionff7ce0","name_origin":"GUESS","name_source":"@2499698c","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xff7ce0.json","report":"reports/sse-steam-1-7-104/0xff7ce0.json"},
 {"id":"sse-steam-1-7-104-0xff7d30","build_id":"sse-steam-1-7-104","rva":16743728,"size":79,"status":"matched","name":"BSCompoundFrustum::StartGroupUnion","name_origin":"CRASHLOGGER_PDB","name_source":"@beda47bd","owner":"awarebayes","evidence":"reports/sse-steam-1-7-104/0xff7d30.json","report":"reports/sse-steam-1-7-104/0xff7d30.json"},
@@ -124947,7 +124947,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-30T00:33:50Z",
+  "updated_at": "2026-12-30T00:38:25Z",
   "work_items": [
     {
       "id": "pin-target",
