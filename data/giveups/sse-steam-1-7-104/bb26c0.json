@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop forms, hkSmallArray::IndexOf"
+      ],
+      "still_differs": "one branch tests for zero or less where the draft tests for zero",
+      "suspected_cause": "the search method of the array",
+      "best_similarity": 96.79,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
