@@ -8,6 +8,10 @@
 // GFxResourceID, GFxResourceID::GFxResourceID, GFxCharacterDef::resourceId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in GFxSpriteDef_d5a700.h
 // GAllocInfo, statId, g_globalHeap3275ae0: from bsscaleform/GMemoryHeap_3275ae0.h, labelled there
 // Declared again: GFxMorphCharacterDef_e78340.h has no constructors and includes the view of the heap without the slot that this constructor calls; GFxSpriteDef_d5a700.h gives GFxResource no base of its own, and GFxShapeHolder_e06900.h has a shape base that conflicts with the one of GFxConstShapeNoStyles.
+// GRectF, left, top, right, bottom, edgeBounds, fillStyles, fillStylesCount, lineStyles, lineStylesCount, percent, shapeBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GFxShapeBase_e24930.h and GFxShapeHolder_e06900.h
+// GFxShapeBase::refCount, GFxShapeBase::flags: GUESS(low); as in the merged GFxShapeBase_e24930.h
+// firstPage, lastPage, usedInPage, pageSize, unk18 to unkB0: GUESS(low); the page list as in the merged GFxShapeNoStyles.h
+// The merged headers of the two shapes cannot be included together: each declares a GFxShapeBase of its own.
 #pragma once
 
 #include "../../bsscaleform/GMemoryHeap_3275ae0.h"
@@ -55,28 +59,14 @@ public:
 };
 static_assert(sizeof(GFxCharacterDef) == 0x20, "GFxCharacterDef size");
 
-// The shape held inside a definition, with styles of its own.
-class GFxShapeWithStyles
+// A rectangle by its four sides.
+struct GRectF
 {
-public:
-    explicit GFxShapeWithStyles(std::uint16_t a_pageSize);  // callee at 0xe249e0
-    virtual ~GFxShapeWithStyles();                          // 00
-
-    std::uint8_t unk08[0xC8];  // 08
+    float left;    // 00
+    float top;     // 04
+    float right;   // 08
+    float bottom;  // 0C
 };
-static_assert(sizeof(GFxShapeWithStyles) == 0xD0, "GFxShapeWithStyles size");
-
-class GFxShapeCharacterDef : public GFxCharacterDef
-{
-public:
-    // The size of a page for the paths, just under 8 KB.
-    static constexpr std::uint16_t kPathPageSize = 0x1FF0;
-
-    GFxShapeCharacterDef() : shape(kPathPageSize) {}
-
-    GFxShapeWithStyles shape;  // 20
-};
-static_assert(sizeof(GFxShapeCharacterDef) == 0xF0, "GFxShapeCharacterDef size");
 
 // The part that every vector shape has.
 class GFxShapeBase
@@ -95,9 +85,58 @@ public:
         return g_globalHeap3275ae0->AllocAutoHeap(a_owner, a_size, &info);
     }
 
-    std::uint8_t unk08[0x38];  // 08
+    GRectF        edgeBounds;  // 08
+    std::int32_t  refCount;    // 18
+    std::uint64_t unk20;       // 20
+    std::uint64_t unk28;       // 28
+    std::uint64_t unk30;       // 30
+    std::uint8_t  flags;       // 38
+    std::uint8_t  unk39;       // 39
 };
 static_assert(sizeof(GFxShapeBase) == 0x40, "GFxShapeBase size");
+
+// The shape held inside a definition, with styles of its own.
+class GFxShapeWithStyles : public GFxShapeBase
+{
+public:
+    explicit GFxShapeWithStyles(std::uint16_t a_pageSize);  // callee at 0xe249e0
+    ~GFxShapeWithStyles() override;                         // 00
+
+    void*         firstPage;        // 40
+    void*         lastPage;         // 48
+    std::uint16_t usedInPage;       // 50
+    std::uint16_t pageSize;         // 52
+    void*         unk58;            // 58
+    void*         unk60;            // 60
+    std::uint16_t unk68;            // 68
+    void*         unk70;            // 70
+    std::uint64_t unk78;            // 78
+    std::uint16_t unk80;            // 80
+    std::uint16_t unk82;            // 82
+    void*         fillStyles;       // 88
+    std::int32_t  fillStylesCount;  // 90
+    std::uint32_t unk94;            // 94
+    std::uint64_t unk98;            // 98
+    void*         lineStyles;       // A0
+    std::int32_t  lineStylesCount;  // A8
+    std::uint32_t unkAC;            // AC
+    std::uint64_t unkB0;            // B0
+    float         percent;          // B8
+    GRectF        shapeBounds;      // BC
+};
+static_assert(sizeof(GFxShapeWithStyles) == 0xD0, "GFxShapeWithStyles size");
+
+class GFxShapeCharacterDef : public GFxCharacterDef
+{
+public:
+    // The size of a page for the paths, just under 8 KB.
+    static constexpr std::uint16_t kPathPageSize = 0x1FF0;
+
+    GFxShapeCharacterDef() : shape(kPathPageSize) {}
+
+    GFxShapeWithStyles shape;  // 20
+};
+static_assert(sizeof(GFxShapeCharacterDef) == 0xF0, "GFxShapeCharacterDef size");
 
 // A read-only shape whose paths are packed bytes, without styles of its own.
 class GFxConstShapeNoStyles : public GFxShapeBase

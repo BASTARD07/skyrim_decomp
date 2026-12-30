@@ -11,15 +11,16 @@
 // child, and hands every child that passes both to the visitor.
 void TESObjectLAND::Function2b2650(const NiPoint3& a_center, float a_radius, GeometryVisitor a_visitor, void* a_context)
 {
-    if (!IsDataLoaded()) {
+    if (!IsDataRead()) {
         return;
     }
 
     const NiBound bound(a_center, a_radius);
 
     for (std::int32_t quad = 0; quad < 4; ++quad) {
+        // The flag is asked again after the first test, as the original does.
         const NiBound meshBound = loadedData->mesh[quad]->worldBound;
-        if (NiBound::TestIntersect(0.0f, bound, g_pointOrigin331c458, meshBound, g_pointOrigin331c458) && IsDataLoaded()) {
+        if (NiBound::TestIntersect(0.0f, bound, g_pointOrigin331c458, meshBound, g_pointOrigin331c458) && IsDataRead()) {
             NiAVObject* geometry = loadedData->mesh[quad]->children._data[0];
             const NiBound geometryBound = geometry->worldBound;
             if (NiBound::TestIntersect(0.0f, bound, g_pointOrigin331c458, geometryBound, g_pointOrigin331c458)) {

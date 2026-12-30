@@ -4,8 +4,8 @@
 // TESObjectLAND, TESObjectLAND::data, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, LoadedLandData, LoadedLandData::mesh, TESChildCell, TESObjectCELL, QueuedFile, NiAVObject, NiAVObject::worldBound, NiNode, NiNode::children, center, radius, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, TESChildCell::GetSaveParentCell, OBJ_LAND, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiBound, NiBound::TestIntersect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiBound_efeca0.h
 // NiBound::radiusAsInt: GUESS(low); as in the merged gamebryo/nimain/BSCompoundFrustum_ff7790.h
-// Function2b2650, kDataLoaded, GeometryVisitor, a_center, a_radius, a_visitor, a_context, a_time, a_bound0, a_velocity0, a_bound1, a_velocity1, unk08, unkF4, unk01, NiTObjectArray::vtable: GUESS(low)
-// IsDataLoaded: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, as in the merged TESObjectLAND_2a9170.h
+// Function2b2650, IsDataRead, GeometryVisitor, a_center, a_radius, a_visitor, a_context, a_time, a_bound0, a_velocity0, a_bound1, a_velocity1, unk00, unkF4, unk01, NiTObjectArray::vtable: GUESS(low)
+// kLoading: GUESS(low); as in the merged TESObjectLAND_2a9170.h. The merged TESObjectLAND_2ad4b0.cpp sets it when the data have been read, which is what it stands for here
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant_decl_variant.cpp:2274 (the name IsDataLoaded)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_2_f2.cpp:6 resembles NiBound (through the merged NiBound_efeca0.h; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -39,7 +39,7 @@ static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 class NiAVObject
 {
 public:
-    std::uint8_t unk08[0xE4];  // 00
+    std::uint8_t unk00[0xE4];  // 00
     NiBound      worldBound;   // E4
     std::uint8_t unkF4[0x1C];  // F4
 };
@@ -75,7 +75,7 @@ public:
     virtual TESObjectCELL* GetSaveParentCell();  // 01
 };
 
-// The land record's data word.
+// The land record's data word. Merged units have one 32-bit word of flags here; this function reads its first byte only.
 struct OBJ_LAND
 {
     std::uint8_t flags;     // 0
@@ -88,8 +88,8 @@ using GeometryVisitor = void (*)(NiAVObject* a_geometry, void* a_context);
 class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
-    // guess: set while the meshes of the four quadrants are loaded.
-    static constexpr std::uint8_t kDataLoaded = 1 << 3;
+    // Set once the data have been read; the merged TESObjectLAND_2a9170.h calls this bit kLoading.
+    static constexpr std::uint8_t kLoading = 1 << 3;
 
     struct LoadedLandData
     {
@@ -99,8 +99,8 @@ public:
     // Calls the visitor with the first child of every quadrant mesh when the sphere touches both.
     void Function2b2650(const NiPoint3& a_center, float a_radius, GeometryVisitor a_visitor, void* a_context);
 
-    // Whether the loaded flag is set.
-    bool IsDataLoaded() const { return (data.flags & kDataLoaded) != 0; }
+    // Whether the data have been read.
+    bool IsDataRead() const { return (data.flags & kLoading) != 0; }
 
     OBJ_LAND        data;            // 28
     TESObjectCELL*  parentCell;      // 30

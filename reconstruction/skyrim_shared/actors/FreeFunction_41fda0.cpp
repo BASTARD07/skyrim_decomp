@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and the names of its settings; community headers; sibling sources: the merged header named below, and one function of the New Vegas sibling that was read and not used).
+// Source exposure: mixed (the pinned image listing and the names of its settings; community headers; sibling sources: through the included ActorValueOwner_447180.h, and one function of the New Vegas sibling that was read and not used).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/combatformulas.cpp:1662 (read while drafting; no name, declaration or body was taken from it; the names here follow the settings of the image; CC0-1.0)
@@ -10,7 +10,7 @@
 
 #include <cmath>
 
-// One term of the spread: a value scaled by a setting and added to another.
+// One term of the spread: a value scaled by a setting and added to another. The terms of the arms and the head have the full value 1.
 static inline float GetSpreadTerm(float a_value, float a_mult, float a_base)
 {
     return a_value * a_mult + a_base;

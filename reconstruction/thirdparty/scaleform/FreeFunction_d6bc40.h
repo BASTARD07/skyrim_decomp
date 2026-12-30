@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers and CrashLogger PDB names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GASArrayObject: GUESS(low) STANDIN; declared again because the merged views of the array object build on other views of GASObject or lack the constructor at 0xd6aaf0
+// GASArrayObject: GUESS(low) STANDIN; declared again with the members of the merged GASArrayCtorFunction_d6cea0.h, which lacks the constructor at 0xd6aaf0; the merged GASArrayProto_d67a50.h has the constructor and other members
 // Functiond6bc40, Functiond6c760, a_call, a_array, a_environment, kLengthText: GUESS(low)
 // GASArrayObject::unk68, GASArrayObject::elements, GASArrayObject::text88, GASArrayObject::unk90, GASArrayObject::unk94: GUESS(low); the members of the merged view in thirdparty/scaleform/GASArrayCtorFunction_d6cea0.h
 // GASFnCall, GASValue, GASEnvironment, GASGlobalContext, GASObject, GASStringContext, GString, ConversionMethoddb5180, FunctionValued13210, GASPrototypeBase, ScaleformArrayStorage, Functiond27800: declared in the included headers, labelled there
@@ -27,7 +27,7 @@ public:
 };
 static_assert(sizeof(GASArrayObject) == 0x98, "GASArrayObject size");
 
-// Puts the arguments of the call into the array (callee at 0xd6c760).
+// Puts the arguments of the call into the array (callee at 0xd6c760; its own unit has placeholder types for the parameters).
 void Functiond6c760(GASArrayObject* a_array, const GASFnCall& a_call);
 
 // The native function that makes an array from its arguments.

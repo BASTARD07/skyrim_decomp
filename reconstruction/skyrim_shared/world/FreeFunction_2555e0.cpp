@@ -10,20 +10,21 @@
 
 #include <cstring>
 
-// The first region of the list whose editor ID is the name, without regard to case.
-static inline TESRegion* FindByEditorID(BSSimpleList<TESRegion*>* a_list, const char* a_name)
+// The first region of the list whose editor ID is the name, without regard to case. The image holds this search as a function of its
+// own at 0x255680, with the test for a missing name, and expanded here.
+static inline TESRegion* FindByEditorID(TESRegionList* a_list, const char* a_name)
 {
-    if (!a_name || !a_list) {
+    BSSimpleList<TESRegion*>* node = a_list;
+    if (!a_name) {
         return nullptr;
     }
-    TESRegion* result = nullptr;
-    for (BSSimpleList<TESRegion*>* node = a_list; node; node = node->next) {
+    while (node) {
         if (node->item && _stricmp(node->item->GetFormEditorID(), a_name) == 0) {
-            result = node->item;
-            break;
+            return node->item;
         }
+        node = node->next;
     }
-    return result;
+    return nullptr;
 }
 
 // The region of the list with the editor ID that a pooled string holds.
