@@ -8,12 +8,12 @@
 // CI hash: 0x159c580 ?Function159c580@BSWin32SaveDataSystemUtility@@QEAAXAEAUSaveBufferPtr159cb90@@PEBUSavePayload159cb90@@@Z
 // 0x159cb90 BSWin32SaveDataSystemUtility::Unk_11
 // Adapted bodies: none
-// ResolveSaveText1909270, a_text: GUESS(low) STANDIN
 #include "BSWin32SaveDataSystemUtility_159cb90.h"
+#include "skyrim_shared/saveload/BSSaveDataSystemUtility_159afa0.h"
 
-inline const char* ResolveSaveText1909270(const char* a_text)
+inline const char* SaveBuffer159cb90::GetFileName() const
 {
-    return a_text ? a_text : g_emptyStr1909270;
+    return SaveFileName159afa0{ fileName }.ValueOr(g_defaultSaveName1909270);
 }
 
 inline BSSystemFile::Error SaveBuffer159cb90::WriteTo(BSSystemFile& a_file, std::uint64_t& a_written)
@@ -27,7 +27,7 @@ void BSWin32SaveDataSystemUtility::Function159c460(SaveBufferPtr159cb90& a_buffe
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(ResolveSaveText1909270(a_buffer.ptr->unk64), 2, 2, false, 0);
+        SaveDiskFile159c460 file(a_buffer.ptr->GetFileName(), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -44,7 +44,7 @@ void BSWin32SaveDataSystemUtility::Function159c580(SaveBufferPtr159cb90& a_buffe
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(ResolveSaveText1909270(a_buffer.ptr->unk64), 2, 2, false, 0);
+        SaveDiskFile159c460 file(a_buffer.ptr->GetFileName(), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -62,7 +62,7 @@ void BSWin32SaveDataSystemUtility::Unk_11(void* a_arg1, const SavePayload159cb90
 
     {
         SaveBuffer159cb90* raw = buf.ptr;
-        const char* path = ResolveSaveText1909270(raw->unk64);
+        const char* path = raw->GetFileName();
 
         BSFile159cb90 file(path, 0, 0x2800, false);
         if (file.Open(0, false)) {

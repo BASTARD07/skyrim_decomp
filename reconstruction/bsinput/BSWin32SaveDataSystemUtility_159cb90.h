@@ -4,12 +4,13 @@
 // BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::Unk_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSWin32SaveDataSystemUtility::Unk_11: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFile, BSFile::Open, BSFile::UpdateFileSize: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveBuffer159cb90, SaveBufferPtr159cb90, SaveEvent159cb90, SavePayload159cb90, SaveEventSource159cb90, g_emptyStr1909270: GUESS(low) STANDIN
-// unk00, unk08, unk10, unk18, unk64, ptr, currentPos08, readFn10, SendEvent, VFunc0B, Function159aad0, VFunc13, VFunc14: GUESS(low) STANDIN
+// SaveBuffer159cb90, SaveBufferPtr159cb90, SaveEvent159cb90, SavePayload159cb90, SaveEventSource159cb90, g_defaultSaveName1909270: GUESS(low) STANDIN
+// unk00, unk08, unk10, unk18, ptr, currentPos08, readFn10, SendEvent, VFunc0B, Function159aad0, VFunc13, VFunc14: GUESS(low) STANDIN
+// BSFile::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name and 260-character bound follow bssystem/Archive_eb4ba0.h. The buffer type is inferred.
 // a_arg1, a_payload, a_out, a_mode, a_bufSize, a_flag, a_size, a_buf, a_sizes, a_count, a_event: GUESS(low) STANDIN
 // SaveDiskFile159c460, Function159c460, Function159c580, Functionebebb0, VFunc0A, a_path, a_access, a_open, a_bytes: GUESS(low) STANDIN
-// WriteTo, a_file, a_written, a_buffer: GUESS(low) STANDIN
-// BSSystemFile, Write, DoWrite, Error, kSuccess: from bssystem/StreamBuffer_ed7360.h, labelled there
+// GetFileName, WriteTo, a_file, a_written, a_buffer: GUESS(low) STANDIN
+// BSSystemFile, Write, Error, kSuccess: from bssystem/StreamBuffer_ed7360.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,7 +18,7 @@
 
 #include "bssystem/StreamBuffer_ed7360.h"
 
-extern const char g_emptyStr1909270[];  // external: 0x1909270
+extern const char g_defaultSaveName1909270[];  // external: 0x1909270
 
 class SaveBuffer159cb90
 {
@@ -45,12 +46,13 @@ public:
     virtual void* VFunc14();                      // 14 (0xA0)
 
     void Functionebebb0();
+    const char* GetFileName() const;
     BSSystemFile::Error WriteTo(BSSystemFile& a_file, std::uint64_t& a_written);
 
     std::uint8_t unk08[0x5C];
-    char unk64[1];
+    char fileName[260];
 };
-static_assert(offsetof(SaveBuffer159cb90, unk64) == 0x64, "SaveBuffer159cb90::unk64 offset");
+static_assert(offsetof(SaveBuffer159cb90, fileName) == 0x64, "SaveBuffer159cb90::fileName offset");
 
 struct SaveBufferPtr159cb90
 {
