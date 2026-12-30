@@ -46,6 +46,7 @@ void hkbClipGenerator::startEcho(float a_timestep)
             echo.offsetLocalTime -= duration;
         }
         sumWeight += echo.weight;
+        // The search for the smallest weight goes by index, since the index is what it keeps.
         if (echos._data[i].weight < minWeight) {
             minWeight = echos._data[i].weight;
             minIndex = i;
