@@ -2,7 +2,7 @@
 // Code origin: declarations shared by the units that include this header; each name comes from the source its label gives.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0
-// padding_0_: GUESS(low); placeholder name
+// unknown00: GUESS(low); placeholder name
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nicolordata.cpp:132 resembles A3D370BinaryStream::BinaryRead (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nicolordata.cpp:293 resembles A3D370BinaryStreamLoad (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nicolordata.cpp:299 resembles A3D370LoadBinary (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
@@ -31,7 +31,7 @@ class A3D370BinaryStream
 class A3D370Stream
 {
   public:
-    char unknownding_0_[664];
+    char unknown00[664];
     A3D370BinaryStream *m_pUnderlyingStream;
 };
 

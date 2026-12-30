@@ -17,7 +17,8 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    // volatile: the community declaration uses an atomic reference counter at this field.
+    // volatile: the community declaration uses an atomic reference counter at this field, and the observed handle release
+    // uses an interlocked decrement.
     volatile long refCount;
 };
 
@@ -27,6 +28,7 @@ public:
     static constexpr long kRefCountMask = 0x3FF;
 };
 
+// Only the primary slots through GetHeading and the reference-count base are needed here.
 class TESForm
 {
 public:

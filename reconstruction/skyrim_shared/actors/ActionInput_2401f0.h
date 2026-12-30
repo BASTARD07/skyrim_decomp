@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActionInput, ActionOutput, BSFixedString, source, target, action, unk20, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, GetSourceActorState, Unk_02, GetSourceSequencer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, BGSAction, TESIdleForm, ActorState, BGSAnimationSequencer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput::unknown24, ActionOutput::unknown14, ActionOutput::unknown2C: GUESS(low); alignment padding
 // Sibling source: fo4-private@1b765c70 src/Shared/Misc/BGSActionData.h
 #pragma once
 
