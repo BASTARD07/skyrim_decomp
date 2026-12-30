@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the 2013 symbol map; merged units of this project).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names, none of them used; the 2013 symbol map; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x760b50 PlayerCharacter::UpdateActor3DPosition

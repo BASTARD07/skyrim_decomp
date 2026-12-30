@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "AttackBlockHandler_7b20d0.h"
 
+// Fills the output event for a press of one attack button, and turns a second button pressed while the first is pending into the dual attack.
 void AttackBlockHandler::Function7b20d0(ButtonEvent* a_event, ButtonEvent* a_output)
 {
     static std::uint64_t pressStart;

@@ -7,7 +7,7 @@
 // PlayerCharacter, Actor, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorValue, REFR_LOCK, ITEM_REMOVE_REASON, RemoveItem, GetActorValue, SetActorValue, currentProcess, formType, flags, GetOwner, IsAnOwner, GetLock, MakeInventoryChanges, SetLocked, IsLocked, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges, RemoveAllItems, ActivateRef, TrespassAlarm: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddLockChange, StartCombat: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// PlayerCharacter::Function687f70, ObjectRefHandle, baseObject, Function682ed0, ActorProcess::Function6f5160, AsActor, PickLock, g_player, g_lockpick, members, constants and a_* parameters: GUESS(low)
+// PlayerCharacter::Function687f70, ObjectRefHandle, baseObject, Function682ed0, ActorProcess::Function6f5160, AsActor, g_player, g_lockpick, members, constants and a_* parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,6 +39,7 @@ constexpr std::uint8_t kFormActorCharacter = 0x3E;
 
 struct ObjectRefHandle
 {
+    // An empty handle.
     ObjectRefHandle() : value(0) {}
 
     std::uint32_t value;  // 00
@@ -46,6 +47,7 @@ struct ObjectRefHandle
 
 struct REFR_LOCK
 {
+    // Whether the lock still needs a key or a pick.
     bool IsLocked() const { return (flags & 1) != 0; }
     void SetLocked(bool a_locked);  // callee at 0x180d30
 
@@ -147,6 +149,7 @@ public:
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
+// This reference as an actor, or nothing when it is of another kind.
 inline Actor* TESObjectREFR::AsActor()
 {
     return formType == kFormActorCharacter ? static_cast<Actor*>(this) : nullptr;
@@ -158,26 +161,13 @@ public:
     static PlayerCharacter* GetSingleton();
 
     void Function687f70(TESObjectREFR* a_target);  // compared: 0x687f70
-
-    // Spends one lockpick to open the lock, and raises the alarm when the reference is someone else's.
-    void PickLock(TESObjectREFR* a_target, REFR_LOCK* a_lock);
 };
 
 extern PlayerCharacter* g_player;    // data at 0x3230778
 extern TESBoundObject*  g_lockpick;  // data at 0x31df2b0
 
+// The one player.
 inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
     return g_player;
-}
-
-// Shared by the door and container cases.
-__forceinline void PlayerCharacter::PickLock(TESObjectREFR* a_target, REFR_LOCK* a_lock)
-{
-    RemoveItem(g_lockpick, 1, ITEM_REMOVE_REASON::kRemove, nullptr, nullptr, nullptr, nullptr);
-    a_lock->SetLocked(false);
-    if (!a_target->IsAnOwner(this, true, false) && !a_target->IsAnOwner(GetSingleton(), true, false)) {
-        GetSingleton()->TrespassAlarm(a_target, a_target->GetOwner(), -1);
-    }
-    a_target->AddLockChange();
 }

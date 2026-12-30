@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_687f70.h"
 
+// Uses a reference in the way that fits its base form: attacks an actor, picks a lock, empties a container, and activates most other forms.
 void PlayerCharacter::Function687f70(TESObjectREFR* a_target)
 {
     if (!a_target || !currentProcess) {
@@ -33,14 +34,26 @@ void PlayerCharacter::Function687f70(TESObjectREFR* a_target)
         break;
     case kFormDoor:
         if (lock && lock->IsLocked()) {
-            PickLock(a_target, lock);
+            // Spends one lockpick and raises the alarm when the reference is someone else's.
+            RemoveItem(g_lockpick, 1, ITEM_REMOVE_REASON::kRemove, nullptr, nullptr, nullptr, nullptr);
+            lock->SetLocked(false);
+            if (!a_target->IsAnOwner(this, true, false) && !a_target->IsAnOwner(PlayerCharacter::GetSingleton(), true, false)) {
+                PlayerCharacter::GetSingleton()->TrespassAlarm(a_target, a_target->GetOwner(), -1);
+            }
+            a_target->AddLockChange();
         } else {
             a_target->ActivateRef(this, 0, nullptr, 1, false);
         }
         break;
     case kFormContainer:
         if (lock && lock->IsLocked()) {
-            PickLock(a_target, lock);
+            // Spends one lockpick and raises the alarm when the reference is someone else's.
+            RemoveItem(g_lockpick, 1, ITEM_REMOVE_REASON::kRemove, nullptr, nullptr, nullptr, nullptr);
+            lock->SetLocked(false);
+            if (!a_target->IsAnOwner(this, true, false) && !a_target->IsAnOwner(PlayerCharacter::GetSingleton(), true, false)) {
+                PlayerCharacter::GetSingleton()->TrespassAlarm(a_target, a_target->GetOwner(), -1);
+            }
+            a_target->AddLockChange();
         } else {
             InventoryChanges* inventory = a_target->MakeInventoryChanges();
             inventory->RemoveAllItems(this, this, a_target->IsAnOwner(this, true, false), false, true, false);

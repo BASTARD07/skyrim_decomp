@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling, by the similarity check only; community declarations; CrashLogger PDB names; the 2013 symbol map; merged units of this project).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling, by the similarity check only; community declarations; CrashLogger PDB names, none of them used; the 2013 symbol map; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below; the matrix product is CommonLibSSE-NG code
 // Adapted bodies: NiMatrix3::operator*, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiMatrix3.cpp:145 (MIT), as in the merged unit gamebryo/nimain/NiMatrix3_1d6580.cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -53,16 +53,19 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& a_rhs) const
 
 __m128 __vectorcall Function15a8050(__m128 a_angle);  // callee at 0x15a8050, declared only; the sine, then the cosine
 
+// The sine from the pair the helper returns.
 inline float GetSine(__m128 a_sineCosine)
 {
     return _mm_cvtss_f32(a_sineCosine);  // reads the first lane, the sine
 }
 
+// The cosine from the pair the helper returns.
 inline float GetCosine(__m128 a_sineCosine)
 {
     return _mm_cvtss_f32(_mm_shuffle_ps(a_sineCosine, a_sineCosine, _MM_SHUFFLE(0, 0, 0, 1)));  // brings the second lane, the cosine, to the front
 }
 
+// Sets a rotation about the X axis.
 inline void SetXRotation(NiMatrix3& a_matrix, __m128 a_sineCosine)
 {
     const float sine = GetSine(a_sineCosine);
@@ -78,6 +81,7 @@ inline void SetXRotation(NiMatrix3& a_matrix, __m128 a_sineCosine)
     a_matrix.entry[2][2] = cosine;
 }
 
+// Sets a rotation about the Y axis.
 inline void SetYRotation(NiMatrix3& a_matrix, __m128 a_sineCosine)
 {
     const float sine = GetSine(a_sineCosine);
@@ -93,6 +97,7 @@ inline void SetYRotation(NiMatrix3& a_matrix, __m128 a_sineCosine)
     a_matrix.entry[2][2] = cosine;
 }
 
+// Sets a rotation about the Z axis.
 inline void SetZRotation(NiMatrix3& a_matrix, __m128 a_sineCosine)
 {
     const float sine = GetSine(a_sineCosine);

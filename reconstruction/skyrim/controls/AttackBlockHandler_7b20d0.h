@@ -22,9 +22,11 @@ public:
     virtual bool                 HasIDCode() const;   // 01
     virtual const BSFixedString& QUserEvent() const;  // 02
 
+    // The button went down in this frame, went up, or is held.
     bool IsDown() const { return value != 0.0f && heldDownSecs == 0.0f; }
     bool IsUp() const { return value == 0.0f && !(heldDownSecs < 0.0f); }
     bool IsPressed() const { return value != 0.0f && !(heldDownSecs < 0.0f); }
+    // Names the action the event stands for.
     void SetUserEvent(const BSFixedString& a_name) { userEvent = a_name; }
 
     void Functioncfb060(std::int32_t a_device, std::uint32_t a_idCode, float a_value, float a_heldDownSecs);  // callee at 0xcfb060
