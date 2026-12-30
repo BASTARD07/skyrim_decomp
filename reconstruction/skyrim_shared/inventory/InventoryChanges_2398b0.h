@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESBoundObject, MagicItem, IngredientItem, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the run-time type information has the class names too
-// MagicItem::IsFood, InventoryChanges, InventoryEntryData, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::IsFood, InventoryChanges, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, InventoryChanges::entryList, InventoryChanges::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESObjectREFR::GetContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, BSSimpleList::item, BSSimpleList::next, BSSimpleList::IsEmpty, kInventoryContext, TESForm::unk08, TESForm::FormSlot, TESBoundObject::BoundSlot, TESBoundObject::unk20, MagicItem::MagicSlot: GUESS(low)
+// InventoryChanges::FindEntry, entry, node, searching, extraNode, extra, ref: from the merged InventoryChanges_23bcd0.h and its unit, whose body is repeated here
+// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, kInventoryContext, TESForm::unk08, TESForm::FormSlot, TESBoundObject::BoundSlot, TESBoundObject::unk20, MagicItem::MagicSlot: GUESS(low)
 // MemoryManager, AutoMemContext, TESContainer, ContainerObject: declared and labelled in the included bscore/MemoryManager.h, bscore/AutoMemContext.h and forms/TESContainer_1e0a10.h
 #pragma once
 

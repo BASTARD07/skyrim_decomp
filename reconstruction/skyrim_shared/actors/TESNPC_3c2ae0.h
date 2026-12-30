@@ -2,9 +2,11 @@
 // Code origin: adapted from the cited sibling file and checked against the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_8_o2.cpp:369
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BIPOBJECT, BIPOBJECT::item, BipedAnim, BipedAnim::objects, BipedAnim::bufferedObjects, TESNPC, TESRace, TESRace::skin, TESNPC::skin, TESNPC::race, BGSSaveLoadGame, InventoryChanges, InventoryChanges::IItemChangeVisitor, IItemChangeVisitor::Visit, IItemChangeVisitor::ShouldVisit, InventoryChanges::VisitWornItems, TESNPC::actorBaseFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, objects are untyped where the function does not look into them
+// BIPOBJECT, BIPOBJECT::item, BipedAnim, BipedAnim::objects, BipedAnim::bufferedObjects, TESNPC, TESRace, TESRace::skin, TESNPC::skin, TESNPC::race, BGSSaveLoadGame, InventoryChanges, InventoryChanges::IItemChangeVisitor, IItemChangeVisitor::Visit, IItemChangeVisitor::ShouldVisit, InventoryChanges::VisitWornItems: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, objects are untyped where the function does not look into them
+// actorBaseFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of ACTOR_BASE_DATA there
 // InitWornVisitor, ShouldRunDefaultWornVisitor: EXE_RTTI
-// GetFormRace: SIBLING(fo4-private@1b765c70, author-permission); as in the merged declaration of 0x1ef880, a member of TESRaceForm there
+// TESRaceForm::GetFormRace: SIBLING(fo4-private@1b765c70, author-permission); as in the merged TESRaceForm_1ef880.h
+// TESRaceForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Set3DUpdateFlag, IsPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC::InitParts, GetSex, a_biped, a_ref: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the parameters have other prefixes there
 // AcceptWithType, InventoryChanges::AcceptWithType, InitWornVisitor::npc, InitWornVisitor::ref, InitWornVisitor::biped, InitWornVisitor::race, ShouldRunDefaultWornVisitor::result, InitWorn, InitWeapons, flags340, IsFlag1, GetPlayer, GetRunningPackage, IsWithoutWeapon, kBipedObjectCount, kWeaponFormType, Function218730, Function3b03c0, Function3c4440, Function3c2940, g_saveLoadGame3223e18, g_value209c9c0, a_initWorn, a_race, a_skin, a_sex, a_npc, a_arg4, a_arg2, a_arg5, a_weapon, a_root, a_visitor, a_formType, a_flags, a_process, a_package, a_entryData, a_object, a_form: GUESS(low)
@@ -50,7 +52,6 @@ class TESNPC;
 
 constexpr std::uint32_t kWeaponFormType = 0x29;
 
-TESRace* GetFormRace(TESForm* a_form);                                 // callee at 0x1ef880
 void  Set3DUpdateFlag(AIProcess& a_process, std::uint32_t a_flags);     // callee at 0x724600
 
 class InventoryChanges
@@ -96,6 +97,13 @@ public:
     bool result;  // 08
 };
 
+// The part of a form that has a race.
+class TESRaceForm
+{
+public:
+    static TESRace* GetFormRace(TESForm* a_form);  // callee at 0x1ef880
+};
+
 // The race of a person; only its skin is used here.
 class TESRace : public TESForm
 {
@@ -122,7 +130,7 @@ public:
     {
         if (a_biped) {
             InventoryChanges* inventory = a_ref->GetInventoryChanges();
-            TESRace*          wornRace = GetFormRace(a_ref->GetBaseObject());
+            TESRace*          wornRace = TESRaceForm::GetFormRace(a_ref->GetBaseObject());
             if (inventory) {
                 InitWornVisitor visitor(this, a_ref, a_biped, wornRace);
                 inventory->VisitWornItems(visitor);
@@ -135,7 +143,7 @@ public:
     {
         if (a_biped) {
             InventoryChanges* inventory = a_ref->GetInventoryChanges();
-            TESRace*          wornRace = GetFormRace(a_ref->GetBaseObject());
+            TESRace*          wornRace = TESRaceForm::GetFormRace(a_ref->GetBaseObject());
             if (inventory) {
                 InitWornVisitor visitor(this, a_ref, a_biped, wornRace);
                 inventory->AcceptWithType(visitor, kWeaponFormType);
@@ -156,8 +164,9 @@ static_assert(offsetof(TESNPC, skin) == 0x108, "TESNPC::skin offset");
 static_assert(offsetof(TESNPC, race) == 0x158, "TESNPC::race offset");
 static_assert(offsetof(TESNPC, unk242) == 0x242, "TESNPC::unk242 offset");
 
-struct BGSSaveLoadGame
+class BGSSaveLoadGame
 {
+public:
     std::uint8_t  unk000[0x340];  // 000
     std::uint32_t flags340;       // 340
 

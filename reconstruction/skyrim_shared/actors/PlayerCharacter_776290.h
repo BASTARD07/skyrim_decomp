@@ -7,7 +7,7 @@
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // moveInputVec, lookInputVec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of PlayerControlsData there
 // AIProcess::GetMoveDirectionRelativeToFacing, Character::GetTurningSpeed: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::Function776290, Actor::Function6af0d0, CrosshairPickData::GetTargetActor, SlotBlock_776290, SlotTag_776290, ActorSlots_776290, ActorSlotTag_776290, NormalizeAngle776290, kActorCharacter, unkCCbits, unkCCrest, unk8D8, unk44, a_rhs, a_scale, a_x, a_y, a_z, a_notEssential, a_ignoreRaceSettings, a_delta, a_unused, a_turn, a_angle, g_crosshairPickData31e0b70, g_inputDeviceManager3204b30, g_playerControls31a5698, g_zeroPoint331c658, g_setting20b78b0, g_setting20b7898, g_setting20b78c8, g_setting20b78e0, g_setting20b78f8, g_setting20b7910, g_setting20b7928, g_setting20b7940: GUESS(low)
+// PlayerCharacter::Function776290, Actor::Function6af0d0, CrosshairPickData::GetTargetActor, SlotTag_776290, VirtualSlots_776290, FormRoot_776290, TESObjectREFRSlots_776290, NormalizeAngle776290, kActorCharacter, unkCCbits, unkCCrest, unk8D8, unk44, a_rhs, a_scale, a_x, a_y, a_z, a_notEssential, a_ignoreRaceSettings, a_delta, a_unused, a_turn, a_angle, g_crosshairPickData31e0b70, g_inputDeviceManager3204b30, g_playerControls31a5698, g_zeroPoint331c658, g_setting20b78b0, g_setting20b7898, g_setting20b78c8, g_setting20b78e0, g_setting20b78f8, g_setting20b7910, g_setting20b7928, g_setting20b7940: GUESS(low)
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:72 resembles NiPoint2::operator*= (found by the similarity check after the draft; nothing was adapted from it)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14298 resembles NiPoint2::operator*= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_7_f2.cpp:126 resembles NiPoint2::operator*= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -24,7 +24,6 @@
 #include "../../bsmain/SettingT.h"
 #include "../../skyrim/ai/BSPointerHandleManagerInterface.h"
 
-// Points the output at the object the handle names, and empties a stale handle.
 // A point on a plane.
 struct NiPoint2
 {
@@ -78,28 +77,33 @@ struct NiPoint3
     float z;  // 8
 };
 
-template <int N>
+template <int t_slot>
 struct SlotTag_776290
 {
 };
 
-// N + 1 virtual functions in a row that nothing here calls.
-template <int N>
-class SlotBlock_776290 : public SlotBlock_776290<N - 1>
+// The virtual functions from one slot to another that a class adds and nothing here calls.
+template <class Base, int t_first, int t_last>
+class VirtualSlots_776290 : public VirtualSlots_776290<Base, t_first, t_last - 1>
 {
 public:
-    virtual void Slot(SlotTag_776290<N>);
+    virtual void Slot(SlotTag_776290<t_last>);
 };
 
-template <>
-class SlotBlock_776290<0>
+template <class Base, int t_first>
+class VirtualSlots_776290<Base, t_first, t_first> : public Base
 {
 public:
-    virtual void Slot(SlotTag_776290<0>);
+    virtual void Slot(SlotTag_776290<t_first>);
 };
 
-// Partial view: the slots before IsDead and the members read here.
-class TESForm : public SlotBlock_776290<0x98>
+// The root of the table, without members.
+class FormRoot_776290
+{
+};
+
+// Partial view: its own slots 00 to 3A and the member read here.
+class TESForm : public VirtualSlots_776290<FormRoot_776290, 0x00, 0x3A>
 {
 public:
     static constexpr std::uint8_t kActorCharacter = 0x3E;
@@ -110,12 +114,17 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// Partial view.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
+// The slots that a placed object adds before IsDead.
+class TESObjectREFRSlots_776290 : public VirtualSlots_776290<TESForm, 0x3B, 0x98>
 {
 public:
     virtual bool IsDead(bool a_notEssential) const;  // 99
+};
 
+// Partial view: slots 3B to A1 and the place.
+class TESObjectREFR : public VirtualSlots_776290<TESObjectREFRSlots_776290, 0x9A, 0xA1>, public BSHandleRefObject
+{
+public:
     std::uint8_t unk30[0x24];  // 30
     NiPoint3     position;     // 54
     std::uint8_t unk60[0x38];  // 60
@@ -128,26 +137,6 @@ public:
     float GetMoveDirectionRelativeToFacing();  // callee at 0x7233d0
 };
 
-template <int N>
-struct ActorSlotTag_776290
-{
-};
-
-// Virtual functions of the actor that nothing here calls.
-template <int N>
-class ActorSlots_776290 : public ActorSlots_776290<N - 1>
-{
-public:
-    virtual void Slot(ActorSlotTag_776290<N>);
-};
-
-template <>
-class ActorSlots_776290<0> : public TESObjectREFR
-{
-public:
-    virtual void Slot(ActorSlotTag_776290<0>);
-};
-
 // How far a weapon has been drawn.
 enum class WEAPON_STATE : std::uint32_t
 {
@@ -155,8 +144,8 @@ enum class WEAPON_STATE : std::uint32_t
     kDrawn = 3
 };
 
-// Partial view: slots 9A to A3, the heading and the members read here.
-class Actor : public ActorSlots_776290<0x9>
+// Partial view: slots A2 to A4 and the members read here.
+class Actor : public VirtualSlots_776290<TESObjectREFR, 0xA2, 0xA3>
 {
 public:
     virtual float GetHeading(bool a_ignoreRaceSettings) const;  // A4
