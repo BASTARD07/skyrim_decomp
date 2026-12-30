@@ -24824,6 +24824,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/world/TESObjectCELL` | `TESObjectCELL::Function2bb150` (GUESS) | `sse-steam-1-7-104` / `0x2bb150` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb150.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL` | `TESObjectCELL::GetLocation` (COMMUNITY) | `sse-steam-1-7-104` / `0x2bb180` / 320 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb180.json` | matched | full | open |
 | `skyrim_shared/world/TESObjectCELL_2bb5d0` | `TESObjectCELL::Function2bb5d0` (GUESS) | `sse-steam-1-7-104` / `0x2bb5d0` / 89 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb5d0.json` | matched | full | - |
+| `skyrim_shared/world/TESObjectCELL_2bb630` | `TESObjectCELL::Function2bb630` (GUESS) | `sse-steam-1-7-104` / `0x2bb630` / 415 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2bb630.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2bb7e0` | `TESObjectCELL::Function2bb7e0` (GUESS) | `sse-steam-1-7-104` / `0x2bb7e0` / 114 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb7e0.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2bb860` | `TESObjectCELL::Function2bb860` (GUESS) | `sse-steam-1-7-104` / `0x2bb860` / 314 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb860.json` | matched | full | - |
 | `skyrim_shared/world/TESObjectCELL_2bb9a0` | `TESObjectCELL::Function2bb9a0` (GUESS) | `sse-steam-1-7-104` / `0x2bb9a0` / 193 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2bb9a0.json` | matched | full | - |
@@ -42519,6 +42520,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsmain/Main_659df0` | `Main::Function659df0` (GUESS) | `sse-steam-1-7-104` / `0x659df0` / 40 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x659df0.json` | matched | full | - |
 | `bsmain/Main_656c20` | `Main::Function659e20` (GUESS) | `sse-steam-1-7-104` / `0x659e20` / 30 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x659e20.json` | matched | full | open |
 | `bsmain/Main_659e50` | `Main::Function659e50` (GUESS) | `sse-steam-1-7-104` / `0x659e50` / 69 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x659e50.json` | matched | full | - |
+| `bsmain/Main_659ea0` | `Main::Function659ea0` (GUESS) | `sse-steam-1-7-104` / `0x659ea0` / 688 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x659ea0.json` | matched | full | - |
 | `bsmain/Main_65a160` | `Main::Function65a160` (GUESS) | `sse-steam-1-7-104` / `0x65a160` / 63 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x65a160.json` | matched | full | - |
 | `bsmain/Main_65a1b0` | `Main::Function65a1b0` (GUESS) | `sse-steam-1-7-104` / `0x65a1b0` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x65a1b0.json` | matched | full | - |
 | `unmapped/wrappers/FreeFunction_65a210` | `Function65a210` (GUESS) | `sse-steam-1-7-104` / `0x65a210` / 57 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x65a210.json` | matched | full | - |
@@ -72760,6 +72762,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bsaudio/BSXAudio2GameSound_cda5a0` | `BSXAudio2GameSound::Functioncda5a0` (GUESS) | `sse-steam-1-7-104` / `0xcda5a0` / 161 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcda5a0.json` | matched | full | - |
 | `bsaudio/BSXAudio2GameSound_cda650` | `BSXAudio2GameSound::Functioncda650` (GUESS) | `sse-steam-1-7-104` / `0xcda650` / 134 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcda650.json` | matched | full | - |
 | `bsaudio/BSXAudio2GameSound_cda6e0` | `BSXAudio2GameSound::Functioncda6e0` (GUESS) | `sse-steam-1-7-104` / `0xcda6e0` / 77 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcda6e0.json` | matched | full | - |
+| `bsaudio/BSXAudio2GameSound_cda740` | `BSXAudio2GameSound::Functioncda740` (GUESS) | `sse-steam-1-7-104` / `0xcda740` / 635 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xcda740.json` | matched | full | - |
 | `bsaudio/BSXAudio2GameSound_cdab70` | `BSXAudio2GameSound::Functioncdab70` (GUESS) | `sse-steam-1-7-104` / `0xcdab70` / 194 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xcdab70.json` | matched | full | - |
 | `bsaudio/BSXAudio2GameSound_cdac40` | `BSXAudio2GameSound::Functioncdac40` (GUESS) | `sse-steam-1-7-104` / `0xcdac40` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcdac40.json` | matched | full | - |
 | `bsaudio/BSXAudio2GameSound_cdac90` | `BSXAudio2GameSound::Functioncdac90` (GUESS) | `sse-steam-1-7-104` / `0xcdac90` / 192 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0xcdac90.json` | matched | full | - |

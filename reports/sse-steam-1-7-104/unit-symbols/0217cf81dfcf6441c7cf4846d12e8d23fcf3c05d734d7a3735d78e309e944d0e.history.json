@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0217cf81dfcf6441c7cf4846d12e8d23fcf3c05d734d7a3735d78e309e944d0e.json",
+  "versions": [
+    {
+      "sha256": "0217cf81dfcf6441c7cf4846d12e8d23fcf3c05d734d7a3735d78e309e944d0e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function659ea0@Main@@QEAAXXZ",
+        "?g_system31a5478@@3PEAUSystem31a5478@@EA",
+        "?g_player659@@3PEAUPlayer659@@EA",
+        "?g_deltaTime3275608@@3MA",
+        "?Function746a10@Player659@@QEAAXM_N@Z",
+        "?g_skipFlag32303b3@@3EA",
+        "?g_system31a5720@@3PEAUSystem31a5720@@EA",
+        "?Function8082d0@System31a5720@@QEAAMXZ",
+        "?Function2c4b80@Cell659@@QEAA_NPEBUPoint3_659@@@Z",
+        "?g_dataHandler219ded8@@3PEAUDataHandler659@@EA",
+        "?Function1bb480@DataHandler659@@QEAAPEAUCell659@@MMPEAX_N@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?Function1573e0@ExtraDataList659@@QEAA_NI@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?Function6d32c0@Player659@@QEAA_NPEAUHolderPtr659@@@Z",
+        "?Function6d3660@Player659@@QEAAXI@Z",
+        "?Function75e170@Player659@@QEAAXXZ",
+        "?Function6abb10@Player659@@QEAA_NXZ",
+        "?g_system32303b8@@3PEAUSystem32303b8@@EA",
+        "?Function1a0630@System32303b8@@QEAAXPEBUPoint3_659@@_N@Z",
+        "?Function1a6540@@YAXPEAX00_N@Z",
+        "?g_counter32119b8@@3JC",
+        "?Function2d6f80@Cell659@@QEAAXPEAX_N@Z",
+        "?Function743c10@Player659@@QEAAXXZ",
+        "?g_system31e0b30@@3PEAUSystem31e0b30@@EA",
+        "?Functionbe8460@System31e0b30@@QEAAXXZ",
+        "??1HolderPtr659@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

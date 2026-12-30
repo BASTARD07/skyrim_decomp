@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__errno": {
+      "rva": 24940448,
+      "size": null
+    },
+    "__imp__invalid_parameter_noinfo": {
+      "rva": 24940464,
+      "size": null
+    },
+    "?Functioncda740@BSXAudio2GameSound@@QEAAXXZ": {
+      "rva": 13477696,
+      "size": 635
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Functioncda9d0@BSXAudio2GameSound@@QEAAXPEAUStreamBuffer2740@@@Z": {
+      "rva": 13478352,
+      "size": null
+    },
+    "?Functioncdc210@BSXAudio2DataSrc@@QEAAIXZ": {
+      "rva": 13484560,
+      "size": null
+    },
+    "?Functioncdc0f0@BSXAudio2DataSrc@@QEBAXPEAI0@Z": {
+      "rva": 13484272,
+      "size": null
+    },
+    "?Functioncd53d0@BSXAudio2GameSound@@QEAAI_N@Z": {
+      "rva": 13456336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__errno",
+        "rva": "0x17c8fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp__invalid_parameter_noinfo",
+        "rva": "0x17c8fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncda740@BSXAudio2GameSound@@QEAAXXZ",
+        "rva": "0xcda740",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncda9d0@BSXAudio2GameSound@@QEAAXPEAUStreamBuffer2740@@@Z",
+        "rva": "0xcda9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncdc210@BSXAudio2DataSrc@@QEAAIXZ",
+        "rva": "0xcdc210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncdc0f0@BSXAudio2DataSrc@@QEBAXPEAI0@Z",
+        "rva": "0xcdc0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncd53d0@BSXAudio2GameSound@@QEAAI_N@Z",
+        "rva": "0xcd53d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
