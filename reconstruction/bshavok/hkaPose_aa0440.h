@@ -65,8 +65,8 @@ class hkaPose
 {
 public:
     // Makes room for every bone and float channel of the skeleton; the transforms are left unset.
-    // hot path: Havok makes a pose on the stack for a single calculation and inlines its constructor there, as it does with its node classes
-    // (bshavok/hkbBlenderGenerator_b01500.h).
+    // As the merged bshavok/hkbBlenderGenerator_b01500.h has it for node classes:
+    // hot path: Havok makes a pose for a single calculation and inlines its constructor there.
     __forceinline explicit hkaPose(const hkaSkeleton* a_skeleton) :
         skeleton(a_skeleton),
         localPose{ nullptr, 0, kDontDeallocate },
