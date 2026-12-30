@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_9_o2.cpp:251
 // TESTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the function of this unit
-// Function1f2e20, SetText, g_emptyText1b58020, kMaxPath, a_character, g_fileNameFormat17fbf68, a_textureName, a_string, a_text, a_maxLength, name, dot, nameLength, end, fileName: GUESS(low); g_emptyText1b58020 as in the merged bscore/BSString_60b4f0.h
+// Function1f2e20, g_emptyText1b58020, kMaxPath, a_character, g_fileNameFormat17fbf68, a_textureName, name, dot, nameLength, end, fileName: GUESS(low); g_emptyText1b58020 as in the merged bscore/BSString_60b4f0.h
 // a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a parameter of TESTexture::GetAsNormalFile there
 // BSStringT, DynamicMemoryManagementPol, ClampLength10d710, AllocateBlock10d710, FreeBlock10d710: from bscore/BSStringT_10d710.h and the headers it includes, labelled there
 #pragma once

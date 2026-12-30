@@ -28,10 +28,10 @@ void ActorProcess::UpdateKnockState723b60(Actor* a_actor)
     case KNOCK_STATE_ENUM::kQueued:
         if (!ragdoll) {
             NiAVObject* root = a_actor->Get3D2();
-            NiNode* rootBone = static_cast<NiNode*>(a_actor->FindBone736190(root, FixedStrings::GetSingleton()->npcRoot.data));
+            NiNode* rootBone = static_cast<NiNode*>(a_actor->FindBone736190(root, FixedStrings::GetSingleton()->npcRoot.value));
             if (rootBone) {
                 NiAVObject* centerBone = rootBone->children.ElementAt(0);
-                NiAVObject* upperBone = a_actor->FindBone736190(centerBone, FixedStrings::GetSingleton()->npcHead.data);
+                NiAVObject* upperBone = a_actor->FindBone736190(centerBone, FixedStrings::GetSingleton()->npcHead.value);
                 if (!upperBone) {
                     upperBone = NiAVObject::GetBoneFromName(centerBone, FixedStrings::GetSingleton()->npcNeck, true);
                 }
@@ -42,7 +42,7 @@ void ActorProcess::UpdateKnockState723b60(Actor* a_actor)
                     // from the center of the body to its head
                     NiPoint3 direction = upperBone->world.translate - centerBone->world.translate;
                     if (!GetController()->IsQuadruped()) {
-                        NiAVObject* spineBone = a_actor->FindBone736190(root, FixedStrings::GetSingleton()->npcSpine.data);
+                        NiAVObject* spineBone = a_actor->FindBone736190(root, FixedStrings::GetSingleton()->npcSpine.value);
                         // a two legged body that lies face up gets up the other way round
                         if (spineBone && Function106b620(spineBone, nullptr)) {
                             direction *= -1.0f;
@@ -85,7 +85,7 @@ void ActorProcess::UpdateKnockState723b60(Actor* a_actor)
             BGSBodyPartData* bodyParts = a_actor->GetBodyPartData();
             if (bodyParts) {
                 BGSBodyPart* torsoPart = bodyParts->GetBodyPart(BGSBodyPartData::kTorso);
-                if (torsoPart->nodeName.data && NiAVObject::GetBoneFromName(a_actor->GetCurrent3D(), torsoPart->nodeName, true)) {
+                if (torsoPart->nodeName.value && NiAVObject::GetBoneFromName(a_actor->GetCurrent3D(), torsoPart->nodeName, true)) {
                     break;  // the body still has its torso bone, so it stays in the lead in
                 }
             }

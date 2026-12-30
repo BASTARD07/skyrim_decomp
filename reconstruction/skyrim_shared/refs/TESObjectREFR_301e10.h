@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, BSHandleRefObject: EXE_RTTI; only the bases and members used here are declared
-// TESForm::formType, TESBoundObject, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::GetContainer, TESContainer, ExtraDataList, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm::formType, TESBoundObject, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::GetContainer, TESContainer, ExtraDataList, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetSpawnContainerHandle, ExtraDataList::Function169f70: GUESS(low); 0x43 is the extra data type that CommonLibSSE-NG calls kSpawnContainer
 // IsInventoryFormType, g_nullRefHandle219e55c, RefPtr17ebe0, a_container, a_type: GUESS(low)
 // BSHandleRefObject, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -10,7 +11,7 @@
 // ExtraDataList::unk00, ExtraDataList::unk18, ExtraDataList::unk1C: GUESS(low); a lock of eight bytes lies at 18
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low); not used here, the types are guesses
-// OBJ_REFR::unk08, OBJ_REFR::unk10, OBJ_REFR::unk18: GUESS(low); not used here, the types are guesses
+// OBJ_REFR::unk18: GUESS(low); not used here, the types are guesses
 // TESObjectREFR::parentCell, TESObjectREFR::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); not used here, the types are guesses
 // LOADED_REF_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared
@@ -21,6 +22,7 @@
 #include <cstdint>
 
 #include "BSPointerHandleLookup.h"
+#include "OBJ_REFR_2e1810.h"
 
 class TESContainer;
 class TESObjectREFR;
@@ -68,13 +70,6 @@ public:
     std::uint32_t unk1C;     // 1C
 };
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 struct LOADED_REF_DATA;

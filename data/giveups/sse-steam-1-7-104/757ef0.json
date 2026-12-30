@@ -20,6 +20,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried coordinate-wise copy, posture flags, a four-bit bitfield and helper predicates for scale adjustment."
+      ],
+      "still_differs": "The four posture comparisons reduce to a single combined test.",
+      "suspected_cause": "The compiler folds the four even-valued cases into a compact range and parity check.",
+      "best_similarity": 75.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "bit field, accessor, helpers and switch with both compilers"
+      ],
+      "still_differs": "the original keeps four compares of the posture, the draft folds them into one",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

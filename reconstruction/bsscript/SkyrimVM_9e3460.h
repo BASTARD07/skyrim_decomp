@@ -4,19 +4,15 @@
 // Adapted bodies: none
 // SkyrimVM, EffectEventRelayFunctor: GUESS(low) STANDIN; enclosing scope inferred from the double underscore in the community name.
 // SkyrimVM::EffectEventRelayFunctor::Visit_14092D010: CRASHLOGGER_PDB(59818@2026.10.24)
-// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, BSFixedString, IFunctionArguments, ISendEventFilter, matchesFilter, ActiveEffect, ActiveEffect::usUniqueID, kActiveEffectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::data, reserved00, eventName, arguments, vm, filter, kContinue: GUESS(low)
+// IVirtualMachine, SendEvent, IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, VMHandle, IFunctionArguments, ISendEventFilter, matchesFilter, ActiveEffect, ActiveEffect::usUniqueID, kActiveEffectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// reserved00, eventName, arguments, vm, filter, kContinue: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
-// A pooled string: one pointer to the shared text.
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 class IFunctionArguments;
 
 class IObjectHandlePolicy

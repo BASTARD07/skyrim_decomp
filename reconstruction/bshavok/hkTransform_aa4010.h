@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetLengthSquared3, a_vector, squares, xy, sum, result: GUESS(low)
 // hkTransform, IsOk, rotation, hkVector4, hkBool: from hkpCdBody_b3fce0.h and the headers it includes, labelled there
-// Cross, IsNear3: from FreeFunction_3fa250.h and the headers it includes, labelled there
+// Cross, IsNear3, g_absolute17f3db0 (which IsNear3 reads at 0x17f3db0): from FreeFunction_3fa250.h and the headers it includes, labelled there
 #pragma once
 
 #include <cmath>

@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: add, read then write, a union for the tag, splat add"
+      ],
+      "still_differs": "the second vector is stored before the addition, not after; about 17% of the instructions",
+      "suspected_cause": "scheduling",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

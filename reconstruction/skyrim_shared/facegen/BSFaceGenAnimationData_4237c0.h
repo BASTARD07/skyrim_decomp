@@ -5,7 +5,8 @@
 // Adapted bodies: BSFaceGenAnimationData::BSFaceGenAnimationData, from the sibling file above (CC0-1.0); NiPoint3::operator=, from the merged gamebryo/nimain/BSBound_ff1900.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint3, x, y, z, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSFaceGenAnimationData: EXE_RTTI
 // BSFaceGenKeyframeMultiple: EXE_RTTI
 // NiExtraData, name, transitionTargetKeyFrame, expressionKeyFrame, unk040, modifierKeyFrame, phenomeKeyFrame, customKeyFrame, unk0C0, unk0E0, unk100, unk120, unk140, unk160, unk180, unk1A0, blinkDelay, exprOverride, values, count, isUpdated, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,6 +22,7 @@
 
 #include "../../bscore/BSFixedString.h"
 #include "../../gamebryo/nimain/NiObject.h"
+#include "../../bscore/BSSpinLock.h"
 
 // data at 0x18bddf0
 extern const char g_faceGenAnimationDataName18bddf0[];
@@ -69,16 +71,6 @@ struct NiPoint3
     float z;  // 08
 };
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
-
-// A lock for the data; starts unlocked.
-class BSSpinLock
-{
-public:
-    BSSpinLock() : unk00(0), unk04(0) {}
-
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-};
 
 // The shared random number generator.
 class Single_1ea850

@@ -5,7 +5,9 @@
 // The adapted body of Actor::InitializeChairBedQuickAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::InitializeChairBedQuickAnim, Actor::HideShield, Actor::StopInteractingQuick, arFurniture, auiIndex, abQueueQuickPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESRace, TESBoundObject, TESFurniture, RACE_DATA, RACE_DATA::skillBoosts, height, weight, flags, startingHealth, startingMagicka, startingStamina, baseCarryWeight, baseMass, accelerate, decelerate, raceSize, headObject, hairObject, injuredHealthPercent, shieldObject, TESRace::skeletonModels, TESRace::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// IAnimationGraphManagerHolder, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, OBJ_REFR, OBJ_REFR::objectReference, angle, location, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESObjectREFR::GetBaseObject, TESObjectREFR::GetFaceGenAnimationData, TESObjectREFR::GetBiped1, a_firstPerson, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// OBJ_REFR, OBJ_REFR::objectReference, angle, location, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESObjectREFR::GetBaseObject, TESObjectREFR::GetFaceGenAnimationData, TESObjectREFR::GetBiped1, a_firstPerson, TESObjectCELL, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // MagicTarget, ActorValueOwner, ActorState, ActorState::actorState1, ActorState::actorState2, IPostAnimationChannelUpdateFunctor, Actor, Actor::DrawWeaponMagicHands, a_draw, Actor::currentProcess, Actor::currentCombatTarget, Actor::movementController, Actor::combatController, Actor::race, Character, PlayerCharacter, AIProcess, CombatController, MovementControllerNPC, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, BSAnimationGraphEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // SIT_SLEEP_STATE, SIT_SLEEP_STATE::kWantToSit, SIT_SLEEP_STATE::kIsSitting, SIT_SLEEP_STATE::kWantToSleep, SIT_SLEEP_STATE::kIsSleeping, DEFAULT_OBJECT, kActionActivate, BGSAction, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit, BGSDefaultObjectManager::GetObject, BGSDefaultObjectManager::IsObjectInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ActionOutput, ActionOutput::ActionOutput, BGSActionData, TESActionData, ActionOutput::animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData::flags, BGSActionData::Process, TESActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged skyrim/ai/AIProcess_6f0e30.h
@@ -33,6 +35,8 @@
 #include "../../skyrim/ai/ActionInput_6a4840.h"
 #include "../forms/TESForm_3f2180.h"
 #include "BipedAnim_739a40.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 // A record of one kind of action.
 class BGSAction : public TESForm
@@ -104,13 +108,6 @@ public:
     bool CanSleep() const;  // callee at 0x26e6a0
 };
 
-// The part of a reference that holds its animation graphs.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
 // How far an actor is with sitting down or lying down.
 enum class SIT_SLEEP_STATE : std::uint32_t
 {
@@ -118,23 +115,6 @@ enum class SIT_SLEEP_STATE : std::uint32_t
     kIsSitting = 3,
     kWantToSleep = 5,
     kIsSleeping = 7
-};
-
-// The list of extra data of a reference.
-class BaseExtraList
-{
-public:
-    virtual ~BaseExtraList();  // 00
-
-    void* data;      // 08
-    void* presence;  // 10
-};
-
-class ExtraDataList
-{
-public:
-    BaseExtraList   _extraData;  // 00
-    BSReadWriteLock _lock;       // 18
 };
 
 // What a reference places in the world, its angle and its place.

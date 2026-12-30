@@ -2,19 +2,15 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, BSHandleRefObject, BSTEventSink, TESObjectREFR, Character: STANDIN EXE_RTTI
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl1, BSFixedString, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl1, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::Function6a32c0, IAnimationGraphManagerHolder::AnimGraphUnk_NN, Character::unk54, Character::Unk_A4, FixedStrings1544f0, FixedStrings1544f0::GetSingleton, FixedStrings1544f0::unk548, Functionedbdc0, g_1b5be64, unk00, unk08, unk40: STANDIN GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "BSHandleRefObject_67e8d0.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct NiPoint3
 {

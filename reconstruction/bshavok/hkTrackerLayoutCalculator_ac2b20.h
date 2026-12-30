@@ -6,6 +6,7 @@
 // PointerTable_ac2b20, Clear, NamedObjectMap_ac2b20, GetValue, unk10: GUESS(low) STANDIN; the two kinds of map with the calls that the merged map types lack
 // clear, layouts, unk20, unk30, namedObjects, unk50: GUESS(low); the name clear follows hkTrackerLayoutCalculator_ac3890.h
 // it, key, place, a_iterator, Value: GUESS(low)
+// hkTrackerLayoutCalculator::hkTrackerLayoutCalculator, addHandler, NamedObjectMapAllocator_ac2b20, a_nodeCache, a_typeName, a_handler, a_allocator: GUESS(low)
 // hkMapBase, PointerKeyOperations, TextMap_ac4750, hkReferencedObject, hkPointerMap, hkRefPtr, Functionaa5e30: from the included headers, labelled there
 #pragma once
 
@@ -20,23 +21,43 @@ template <class Value>
 class PointerTable_ac2b20 : public hkMapBase<std::uint64_t, Value, PointerKeyOperations>
 {
 public:
+    // A table without entries that owns no memory.
+    PointerTable_ac2b20()
+    {
+        this->m_elem = nullptr;
+        this->m_numElems = 0;
+        this->m_hashMod = -1;
+    }
+
     void Clear();  // callee at 0xaa6680
 };
+
+// guess: tells the constructor of the map where its memory comes from; it has no content.
+struct NamedObjectMapAllocator_ac2b20
+{};
 
 // A map from texts that it owns to counted objects.
 class NamedObjectMap_ac2b20 : public TextMap_ac4750
 {
 public:
+    explicit NamedObjectMap_ac2b20(NamedObjectMapAllocator_ac2b20 a_allocator);  // callee at 0xab5560
+
     hkReferencedObject* GetValue(Iterator a_iterator) const;  // callee at 0xab5aa0
 
     std::uint64_t unk10;  // 10
 };
 static_assert(sizeof(NamedObjectMap_ac2b20) == 0x18, "NamedObjectMap_ac2b20 size");
 
+class hkTrackerLayoutHandler;
+
 // Knows where the pointers lie in the tracked classes.
 class hkTrackerLayoutCalculator : public hkReferencedObject
 {
 public:
+    explicit hkTrackerLayoutCalculator(hkReferencedObject* a_nodeCache);  // compared: 0xac3660
+    // Names the handler that makes the layouts of one kind of type.
+    void addHandler(const char* a_typeName, hkTrackerLayoutHandler* a_handler);  // callee at 0xac24c0
+
     ~hkTrackerLayoutCalculator() override;
 
     void clear();  // compared: 0xac2b20

@@ -7,13 +7,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ActorProcess, PathingLockData, BSPathingLockData: EXE_RTTI STANDIN; only the members used here are declared
-// HighProcessData, Pathing, Setting, PathingRequest_700290: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared, the last is its PathingRequest
+// HighProcessData, Pathing, PathingRequest_700290: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared, the last is its PathingRequest
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // TESPackage::GetEscortFollowDistance, Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectCELL, TESObjectREFR, Actor, PlayerCharacter, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, ActorHandle, cellFlags, Flag, kIsInteriorCell, IsInteriorCell, parentCell, GetHandle, GetFloat, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, ActorHandle, cellFlags, Flag, kIsInteriorCell, IsInteriorCell, parentCell, GetHandle, GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // angle, location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// BSPathManager, BSActorPathingMessageQueue, BuildPath, TryPop, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units MovementPathManagerArbiter_11d4470.h and BSPathManager_1207e10.h
+// BSPathManager, BSActorPathingMessageQueue, BuildPath, TryPop: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units MovementPathManagerArbiter_11d4470.h and BSPathManager_1207e10.h
 // BSPathingLocation, BSPathingRequest, BSPathingSolution, NiPoint3: from skyrim_shared/pathfinding/BSPathingLocation.h; SmallArray11d5690: from skyrim_shared/pathfinding/CountedArray_11d5690.h
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // ActorProcess::ShouldEscortWait700290, SetLockData11cbe20, ComputeTotalPathLength11d8330, BSActorPathingMessage, BSIntrusiveRefCounted_700290: GUESS(low); the numbers are addresses
@@ -29,6 +30,7 @@
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/pathfinding/CountedArray_11d5690.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "combat/Setting.h"
 
 class Actor;
 class TESObjectREFR;
@@ -198,18 +200,6 @@ public:
     std::int32_t GetEscortFollowDistance() const;  // callee at 0x49cf90
 };
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return value; }
-
-    float         value;  // 08
-    std::uint32_t unk0C;  // 0C
-    const char*   name;   // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_escortWaitExteriorFactorSetting;    // rva: 0x209fe70, a factor for the distance of the package

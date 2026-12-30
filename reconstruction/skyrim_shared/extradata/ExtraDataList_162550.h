@@ -2,7 +2,8 @@
 // Code origin: written from the pinned image listing; the statement structure follows the merged unit of 0x163a10 (reconstruction/leaves/ExtraDataListSetters_02.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDistantData: EXE_RTTI
-// ExtraDistantData::ExtraDistantData, ExtraDistantData::landNormal, kDistantData, TESObjectLAND, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDistantData::ExtraDistantData, ExtraDistantData::landNormal, kDistantData, TESObjectLAND: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Function162550, ExtraDistantData::Function182950, a_land, a_position: GUESS(low)
 // RemoveExtraData_17fa30: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList_162550: GUESS(low) STANDIN; a view of the merged ExtraDataList
@@ -12,18 +13,12 @@
 #include <cstdint>
 
 #include "ExtraDataList_1693e0.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The kind the list files this record under.
 constexpr ExtraDataType kDistantData = static_cast<ExtraDataType>(0x13);
 
 class TESObjectLAND;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // The slope of the land under a distant object. The merged ExtraDistantData_182920.h has this layout on a base without the heap operator.
 class ExtraDistantData : public BSExtraData

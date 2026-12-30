@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbClipGenerator: EXE_RTTI STANDIN; only the members and the functions used here are declared
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd, ignoreStartTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout as in bshavok/hkbClipGenerator_ae8780.h
-// userData, hkbContext, character, eventQueue, kModeSinglePlay, kModeUserControlled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// userData, hkbContext, character, eventQueue, kModeSinglePlay, kModeLooping, kModeUserControlled, kModePingPong: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pingPongBackward: CRASHLOGGER_PDB(59818@2026.10.24)
 // update, activate, activateInternal, checkAtEnd, computeBeginAndEndLocalTime, computeMotion, processCyclicTriggers, processAcyclicTriggers, removeAtAndCopy, timestep, beginLocalTime, endLocalTime, loops, endOfClip, motion, eventQueue, context, Echo, offsetLocalTime, weight, dwdt, scaledTimestep, i, echo, hkMonitorStream, isActivationAllowed, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); parameters carry the prefix a_ here
 // hkArray, hkBool, hkRefPtr, hkQsTransform, hkReferencedObject, hkStringPtr, hkbGenerator, TlsGetValue: from bshavok/hkReferencedObject_af3a50.h and the hkBool.h it includes, labelled there
@@ -11,7 +11,8 @@
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // binding, cropStartAmountLocalTime, GetHkaDefaultAnimationControl_140A0D770: CRASHLOGGER_PDB(59818@2026.10.24)
-// getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, kModePingPong, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
+// startEcho: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ClearIgnoreStartTime, Functionaea620, getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
 // setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbCharacterSetup, hkaAnimationBinding: EXE_RTTI
 // unk58: GUESS(low)
@@ -88,8 +89,9 @@ static_assert(offsetof(AnimationControl, playbackSpeed) == 0x5C, "AnimationContr
 class hkbClipGenerator : public hkbGenerator
 {
 public:
-    // A clip that stops at its end, and one whose time the user sets.
+    // A clip that stops at its end, one that begins again there, one whose time the user sets, and one that turns back.
     static constexpr std::uint8_t kModeSinglePlay = 0;
+    static constexpr std::uint8_t kModeLooping = 1;
     static constexpr std::uint8_t kModeUserControlled = 2;
     static constexpr std::uint8_t kModePingPong = 3;
     // The user data of a clip that still has to be activated by its first update.
@@ -113,7 +115,12 @@ public:
 
     float GetHkaDefaultAnimationControl_140A0D770() const;  // external: 0xae9710; returns the clip duration
     float Functionaea5c0() const;                           // external: 0xaea5c0; returns the playback speed
+    float Functionaea620() const;                           // external: 0xaea620; how long the clip plays
     void activateInternal();  // external: 0xaeb420
+    void ClearIgnoreStartTime();  // external: 0xaeb5b0
+    // Starts a fading copy of the clip where it is now, and lets the clip begin again. The image's table of virtual functions
+    // has it in slot 1B; the base class here does not reach that far.
+    void startEcho(float a_timestep);  // compared: 0xae9230
     void checkAtEnd();        // external: 0xaeb5c0
     void computeBeginAndEndLocalTime(float a_timestep, float& a_beginLocalTime, float& a_endLocalTime, std::int32_t& a_loops,
         bool& a_endOfClip) const;  // compared: 0xaea1b0

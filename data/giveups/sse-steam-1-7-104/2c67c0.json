@@ -18,6 +18,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached the scene, added indexed child access and point assignment, tested a named result, a comparison helper and an over-limit check."
+      ],
+      "still_differs": "The scene and samples align. Only the register used to read and compare the elapsed time limit differs.",
+      "suspected_cause": "The lifetime of the last comparison result may overlap the notification callback setup.",
+      "best_similarity": 98.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 forms: order of the comparison, negated form, member, temporaries, types"
+      ],
+      "still_differs": "one register, in the last comparison",
+      "suspected_cause": "an inline helper that gives the limit",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

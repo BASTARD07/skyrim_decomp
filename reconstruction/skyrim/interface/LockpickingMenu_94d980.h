@@ -5,7 +5,7 @@
 // LockpickingMenu, IMenu, MenuEventHandler, BSTEventSink, MenuOpenCloseEvent, SettingT, INISettingCollection: EXE_RTTI
 // IDEvent, InputEvent, SixaxisEvent, MenuEventHandler::CanProcess, MenuEventHandler::ProcessMotionGesture, MenuEventHandler::ProcessSixaxis, MotionGestureEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockpickingMenu::pickAngle, LockpickingMenu::lockpickShiv, LockpickingMenu::pickModel, LockpickingMenu::pickRotation, LockpickingMenu::lockRotCenter, LockpickingMenu::lockController, LockpickingMenu::lockIntro, LockpickingMenu::lockRotate, LockpickingMenu::pickController, LockpickingMenu::pickIntro, LockpickingMenu::pickDamage, LockpickingMenu::pickBreak, LockpickingMenu::currentPickSequence, LockpickingMenu::pickKeyTime, LockpickingMenu::currentLockSequence, LockpickingMenu::lockKeyTime, LockpickingMenu::lockAngle, LockpickingMenu::damagePickAngle, LockpickingMenu::unk0CC, LockpickingMenu::unk0F8, SixaxisEvent::unk28: CRASHLOGGER_PDB(59818@2026.10.24)
-// MenuEventHandler::registered, InputEvent::device, InputEvent::eventType, InputEvent::next, IDEvent::userEvent, IDEvent::idCode, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MenuEventHandler::registered, InputEvent::device, InputEvent::eventType, InputEvent::next, IDEvent::userEvent, IDEvent::idCode, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiMatrix3, NiMatrix3::entry, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu (and its own types), Setting, Setting::data, Setting::Data::b, Setting::Data::f: from the included shared headers skyrim/interface/IMenu.h and skyrim_shared/forms/Setting_692eb0.h, labelled there
 // a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu::RotatePick94fad0: GUESS(low); as the merged unit skyrim/interface/LockpickingMenu_94d7d0.h names it
@@ -14,6 +14,7 @@
 // MenuEventHandler::unk09, MenuEventHandler::unk0A, MenuEventHandler::unk0C, InputEvent::Slot01, InputEvent::Slot02, IDEvent::unk24, SixaxisEvent::unk2C, SixaxisEvent::unk38, SixaxisEvent::unk44, SixaxisEvent::unk50, SixaxisEvent::unk5C, SixaxisEvent::unk68, SixaxisEvent::unk74, SixaxisEvent::orientation, SixaxisEvent::GetPoint50, SixaxisEvent::kTurn, SixaxisEvent::kTwist: GUESS(low)
 // RHandle94d980, RHandle94d980::entry, NiControllerManager, NiControllerSequence, a_gesture, a_motion, a_amount, a_progress: GUESS(low)
 // g_pickTurnScale20bafa8, g_sixaxisDisabled20bb0c8, g_twistThreshold20bb0e0, g_twistMargin20bb0f8, kTwistScale94d980, kTwistRange94d980: GUESS(low); INI and game settings whose names are not reproduced
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -21,12 +22,7 @@
 
 #include "IMenu.h"
 #include "../../skyrim_shared/forms/Setting_692eb0.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct NiPoint3
 {

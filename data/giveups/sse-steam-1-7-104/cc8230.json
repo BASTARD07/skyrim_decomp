@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "28 forms with the merged cross product, normalisation and dot product helpers"
+      ],
+      "still_differs": "registers in the cross product, one more saved vector register, and the final dot product",
+      "suspected_cause": "another inline form of the vector helpers",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -114,6 +114,7 @@ import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
 import check_source_digest  # noqa: E402
 import static_helper_task  # noqa: E402
+from static_helper_name import STATIC_HELPER  # noqa: E402
 import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
@@ -2470,6 +2471,19 @@ def unit_symbol(blobs, unit, rva):
     return next((m[2] for n, blob in blobs if n == unit
                  for m in CI_HASH_LINE.finditer(blob.decode('utf-8', 'replace').replace('\r\n', '\n'))
                  if int(m[1], 16) == rva), None)
+
+
+def line_name(blobs, unit, rva):
+    """The function name on the unit's own `// 0x<rva> Name` line, or None.
+
+    None as well for a template, whose line names no text in the source, and when the lines disagree.
+    """
+    import rva_headers
+    own = (unit, unit[:-4] + '.h')
+    names = {declaration.partition('(')[0].strip() for n, blob in blobs if n in own
+             for at, declaration in rva_headers.compact_claims(blob.decode('utf-8', 'replace')) if at == rva}
+    words = names.pop().split() if len(names) == 1 else []
+    return words[-1] if words and re.fullmatch(r'~?\w+(?:::~?\w+)*', words[-1]) else None
 
 
 def credit_unchanged(then, now, unit, rva, name):
@@ -6836,8 +6850,9 @@ class Bot:
         comment-free definition is identical, and which an admitted review already accepted, is not
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
-        A function its recorded name does not find is looked up by the symbol on its `// CI hash:` line, as a
-        member of a class template is.
+        A function its recorded name does not find is looked up by the name on its unit's `// 0x<rva> Name` line
+        when both sides have the same one, then by the symbol on its `// CI hash:` line, as a member of a class
+        template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
         finds unchanged. That list decides who gets the credit and which approvals cannot merge a head beside a
@@ -6873,6 +6888,10 @@ class Bot:
                         out.add(rva)
                     continue
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
+                if before is None and after is None:
+                    line = line_name(now, unit, rva)
+                    if line and line == line_name(then, unit, rva):
+                        before, after = function_text(then, line), function_text(now, line)
                 if before is None and after is None:
                     symbol = unit_symbol(now, unit, rva)
                     if symbol and symbol == unit_symbol(then, unit, rva):
@@ -7088,25 +7107,35 @@ class Bot:
         the helper is compared on its own through the internal boundary (tools/static_helper_task.py). The
         unit's other functions stay in the task that binds them by name.
         """
-        attempts = sorted((task / 'attempts').glob('[0-9]*'))
-        if not attempts or not (attempts[-1] / 'candidate.obj').is_file():
+        folder = last_attempt(task)
+        if folder is None or not (folder / 'candidate.obj').is_file():
             return None
-        blob = (attempts[-1] / 'candidate.obj').read_bytes()
         rva = int(str(fn['rva']), 0)
-        try:
-            found = static_helper_task.find(self.tree, task, info, fn, blob)
-            if found is None:
+        retry = task.with_name(f'{task.name}-static-{rva:x}')
+        for second in (False, True):
+            try:
+                blob = (folder / 'candidate.obj').read_bytes()
+                found = static_helper_task.find(self.tree, task, info, fn, blob)
+                if found is None:
+                    return None
+                revision = digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, info['compiled']))
+                # A partial build can leave bindings or attempts that belong to no completed task.
+                if retry.exists():
+                    shutil.rmtree(retry)
+                static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
+                                         static_helper_task.binding_config(self.tree, task), hints_from=task)
+                return retry
+            except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
+                problem = f'static helper isolation failed ({retry.name}, {type(exc).__name__})'
+                if not second:
+                    print(f'{stamp()} {problem}, retrying', flush=True)
+                    continue
+                if isinstance(exc, OSError):
+                    raise HostFailure(problem) from exc
+                # The unit's own object can be what isolation refuses. As a host fault that would repeat
+                # on every run and never reach the author, so the function keeps its grouped failure.
+                print(f'{stamp()} {problem}: {str(exc)[:120]}', flush=True)
                 return None
-            compiled = info['compiled']
-            revision = digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, compiled))
-            retry = task.with_name(f'{task.name}-static-{rva:x}')
-            shutil.rmtree(retry, ignore_errors=True)
-            static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
-                                     static_helper_task.binding_config(self.tree, task), hints_from=task)
-        except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
-            print(f'{stamp()} static helper 0x{rva:x} not isolated ({type(exc).__name__}: {str(exc)[:120]})', flush=True)
-            return None
-        return retry
 
     def earlier_tasks(self, tag):
         """The PR's comparator task directories of other heads, and of this one in other slots."""
@@ -7172,6 +7201,7 @@ class Bot:
             return published_sizes(self.tree, rvas)
         image = facts = None
         image_loaded = False
+        static_tasks = set()
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
@@ -7215,6 +7245,8 @@ class Bot:
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
+                if any(STATIC_HELPER.fullmatch(name) for name in hints):
+                    static_tasks.add(task)
         # Each worker loads its own image. Release the export's copy and parsed tables before they overlap.
         del image, facts
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
@@ -7230,16 +7262,40 @@ class Bot:
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
+            except OSError as exc:
+                raise HostFailure(f'verifier host could not run ({tid_of(task)}, {type(exc).__name__})') from exc
+
+        def read_verdict(task, folder, rva):
+            if folder is None:
+                raise HostFailure(f'verifier compare wrote no report ({task.name})')
+            path = folder / f'0x{rva:x}' / 'report.json'
+            try:
+                report = json.loads(path.read_text())
+            except (OSError, ValueError):
+                raise HostFailure(f'verifier compare wrote no readable report ({task.name})') from None
+            if not isinstance(report, dict) or report.get('result') not in ('pass', 'fail'):
+                raise HostFailure(f'verifier compare wrote no verdict ({task.name})')
+            return path, report
+
+        def missing_helper_object(task, code):
+            # The grouped failure cannot tell us whether a named static helper still matches.
+            if task not in static_tasks or code not in (0, 1):
+                return False
+            folder = last_attempt(task)
+            return folder is None or not (folder / 'candidate.obj').is_file()
 
         def attempt(task):
             ran = attempt_once(task)
-            if ran.returncode not in COMPARE_EXITS or compile_timed_out(task, ran.returncode):
+            if (ran.returncode not in COMPARE_EXITS or compile_timed_out(task, ran.returncode)
+                    or missing_helper_object(task, ran.returncode)):
                 # A host that drops out mid-run fails the units it held with an infrastructure exit. The
                 # second run probes the hosts again and skips the dead one; without it the single exit
                 # discards every other unit's finished comparison once the whole batch ends.
                 ran = attempt_once(task)
                 if compile_timed_out(task, ran.returncode):
                     raise HostFailure(f'verifier host ran out of compile time twice ({tid_of(task)})')
+                if missing_helper_object(task, ran.returncode):
+                    raise HostFailure(f'verifier host returned no object for static helpers ({tid_of(task)})')
             if progress:
                 progress.advance(ran.returncode == 0)
             return ran
@@ -7276,20 +7332,14 @@ class Bot:
                     out[rva] = 'fail'
                     why[rva] = category
                 continue
-            attempts = sorted((task / 'attempts').glob('[0-9]*'))
+            folder = last_attempt(task)
             for fn in info['functions']:
                 rva = int(str(fn['rva']), 0)
-                try:
-                    report_path = attempts[-1] / f'0x{rva:x}' / 'report.json'
-                    report = json.loads(report_path.read_text())
-                except (IndexError, OSError, ValueError):
-                    raise HostFailure(f'verifier compare wrote no readable report ({tid_of(task)})') from None
-                if not isinstance(report, dict) or report.get('result') not in ('pass', 'fail'):
-                    raise HostFailure(f'verifier compare wrote no verdict ({tid_of(task)})')
+                report_path, report = read_verdict(task, folder, rva)
                 out[rva] = report['result']
                 if out[rva] == 'fail':
                     why[rva] = host_category(report.get('reason') or 'differs')
-                    evidence[rva] = attempts[-1]
+                    evidence[rva] = folder
                     retry = self.isolate_vftable_compare(task, info, fn, report)
                     if retry:
                         retries.append((task, info, fn, rva, report_path, retry))
@@ -7335,28 +7385,39 @@ class Bot:
                 before_attempts()
             if progress:
                 progress.begin('compare-static-helpers', len(helpers))
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                tried = pool.map(attempt, (retry for *_, retry in helpers))
-                for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
-                    if done.returncode not in COMPARE_EXITS:
-                        lines = tool_error_lines(done.stderr, done.stdout)
-                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name}): '
-                                          f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
-                                          public=f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
-                                          error=self.publishable_error(done.stderr, done.stdout))
+
+            def compare_helper(job):
+                # The unit already compiled. Only the internal comparator can give a verdict on this helper.
+                _, _, _, rva, _, retry = job
+                for second in (False, True):
+                    previous = last_attempt(retry)
                     try:
-                        report = json.loads((last_attempt(retry) / f'0x{rva:x}' / 'report.json').read_text())
-                    except (OSError, ValueError, TypeError):
-                        report = {}
-                    if report.get('result') != 'pass':
+                        done = attempt_once(retry)
+                        if done.returncode not in (0, 1):
+                            problem = f'static helper compare did not complete (exit {done.returncode}, {retry.name})'
+                            raise HostFailure(problem, error=self.publishable_error(done.stderr, done.stdout))
+                        folder = last_attempt(retry)
+                        if folder == previous:
+                            raise HostFailure(f'static helper compare wrote no new report ({retry.name})')
+                        _, report = read_verdict(retry, folder, rva)
+                    except HostFailure as exc:
+                        if second:
+                            raise
+                        print(f'{stamp()} {exc.public}, retrying', flush=True)
+                        continue
+                    if progress:
+                        progress.advance(report['result'] == 'pass')
+                    return report
+
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                for (task, info, fn, rva, report_path, retry), report in zip(helpers, pool.map(compare_helper, helpers)):
+                    if report['result'] == 'fail':
                         # The helper's own reason replaces the external boundary's, which says nothing about it.
                         why[rva] = host_category(report.get('reason') or 'differs')
-                        # The folder goes and the status names only the category, so the log keeps the reason.
                         print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
-                              f'{report.get("reason") or "no report"}', flush=True)
-                        if report:
-                            self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
-                            evidence.pop(rva, None)
+                              f'{report.get("reason") or "differs"}', flush=True)
+                        self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(last_attempt(retry), rva)
+                        evidence.pop(rva, None)
                         shutil.rmtree(retry, ignore_errors=True)
                         continue
                     # The isolated task owns this function's evidence for review and record building.

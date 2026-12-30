@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141290000_d_o2.cpp:170
 // LockpickingMenu_94f000: STANDIN EXE_RTTI; the merged LockpickingMenu leaves these members and the bases out
-// IMenu, MenuEventHandler, BSTEventSink, MenuOpenCloseEvent: EXE_RTTI
-// NiControllerManager, NiControllerSequence, NiMatrix3, NiMatrix3::entry, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IMenu, MenuEventHandler, MenuOpenCloseEvent: EXE_RTTI
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// NiControllerManager, NiControllerSequence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // LockpickingMenu_94f000::lockpickShiv, LockpickingMenu_94f000::lockpick, LockpickingMenu_94f000::pickRotation, LockpickingMenu_94f000::lockRotCenter, LockpickingMenu_94f000::lockController, LockpickingMenu_94f000::lockIntro, LockpickingMenu_94f000::lockRotate, LockpickingMenu_94f000::pickController, LockpickingMenu_94f000::pickIntro: GUESS(low); these are the names of LockpickingMenu in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), given to the view here; the further members are left out
 // DEFAULT_OBJECT, kSkeletonKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockpickingMenu_94f000::sub_140898020, GetDefaultObject, PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -20,6 +23,9 @@
 #include <cstdint>
 
 #include "skyrim_shared/actors/PlayerCharacter_2e8630.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nimain/NiMatrix3_ede280.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class MenuOpenCloseEvent;
 class NiControllerManager;
@@ -28,18 +34,6 @@ class NiControllerSequence;
 enum DEFAULT_OBJECT : std::int32_t
 {
     kSkeletonKey = 5
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 class FxDelegate;
@@ -68,13 +62,6 @@ public:
     virtual ~MenuEventHandler();
 
     std::uint64_t unk08;  // 08
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
 };
 
 class LockpickingMenu_94f000 : public IMenu, public MenuEventHandler, public BSTEventSink<MenuOpenCloseEvent>

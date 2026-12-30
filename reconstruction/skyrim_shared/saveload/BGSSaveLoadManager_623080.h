@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSaveLoadManager, BGSSaveLoadManager::currentPlayerID, BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveLoadManager, BGSSaveLoadManager::currentPlayerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManagerEvent, BSTEventSource, BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the event is passed by reference here and by pointer in that header
 // BGSSaveLoadManagerEvent::eventType, BGSSaveLoadManagerEvent::isFinished: GUESS(low); named as in bscore/BSTEventSink_BGSSaveLoadManagerEvent__5b9100.h
 // BGSSaveLoadManager::~BGSSaveLoadManager, BGSSaveLoadManager::ProcessEvent, BSTEventSink, BSTEventSink::~BSTEventSink, BSTEventSink::ProcessEvent, BSEventNotifyControl, BSEventNotifyControl::kContinue, RaceSexMenuEvent, RaceSexMenuEvent::NameChangedEvent, BSSaveDataEvent, BSSystemEvent, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,11 +16,13 @@
 // BGSSaveLoadManager::CharacterKey::characterID, BGSSaveLoadManager::CharacterKey::isModded: CRASHLOGGER_PDB(59818@2026.10.24); that type has them as the first two words of SaveEntry
 // BGSSaveLoadManager::SaveEntry, BGSSaveLoadManager::SaveEntry::lastQuicksave: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager::CharacterKey, a_character, BGSSaveLoadManager::SaveEntry::unk00, BGSSaveLoadManager::Function629e70, BGSSaveLoadManager::Function623080, BGSSaveLoadManager::unk070, BGSSaveLoadManager::kPathSize, BGSSaveLoadManager::kEventType2: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "BSWin32SaveDataSystemUtility_623080.h"
+#include "../../bscore/BSFixedString.h"
 
 template <class Event>
 class BSTEventSink
@@ -28,13 +30,6 @@ class BSTEventSink
 public:
     virtual ~BSTEventSink();                                                                                    // 00
     virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
-
-// Partial view of a pooled string.
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
 };
 
 // Partial view.

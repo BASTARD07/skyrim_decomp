@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 forms: early return, info as local or parameter"
+      ],
+      "still_differs": "the allocation info has another stack slot; about 6% of the instructions",
+      "suspected_cause": "form of the allocator call",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

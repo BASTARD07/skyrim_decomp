@@ -2,18 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // CombatController, CombatController::CheckCombatArea, Actor, Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, CombatAreaBase, CheckLocation, pos, combatArea, unknown00: GUESS(low)
+// CombatAreaBase, CheckLocation, pos, combatArea, unknown00: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor
 {

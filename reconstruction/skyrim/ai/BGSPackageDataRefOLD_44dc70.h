@@ -5,7 +5,9 @@
 // BSPointerHandle, BSPointerHandle::BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
 // BGSPackageDataRefOLD::Function44dc70, BGSPackageDataRefOLD::unk00, BGSPackageDataRefOLD::value: GUESS(low); virtual slot 0x5, declared here as a plain member; value is the stored reference handle, the name the merged unit BGSPackageDataRefOLD.h gives it
-// TESForm, TESObjectREFR, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, NiPoint3, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// TESForm, TESObjectREFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30, a_unused: GUESS(low)
 #pragma once
 
@@ -13,6 +15,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
+#include "../../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -23,22 +26,10 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class TESBoundObject;
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

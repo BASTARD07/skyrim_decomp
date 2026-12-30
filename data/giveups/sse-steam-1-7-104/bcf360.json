@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried event construction, loading the owner early, a counted pointer destructor, temporary dispatch and a mutable event."
+      ],
+      "still_differs": "The owner and entry use opposite registers and the saved register slots differ.",
+      "suspected_cause": "The event or temporary references may use an additional home slot.",
+      "best_similarity": 65.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

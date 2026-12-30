@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "20 forms: place of the flag, early return, hash helper, sizes of the hash object"
+      ],
+      "still_differs": "two stack slots differ by eight and four bytes",
+      "suspected_cause": "the inline removal takes its key by value",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

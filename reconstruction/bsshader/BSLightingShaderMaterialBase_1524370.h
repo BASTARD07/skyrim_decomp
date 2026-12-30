@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the Fallout 4 program database (fo4-pdb) for one name; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations and names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MemoryManager, ScrapHeap, ScrapHeap::Allocate, NiPoint2, NiPoint3, NiColor, NiColorA, NiStream, NiRefObject, NiSourceTexture, NiPointer, NiPointer::_ptr, BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// x, y, z, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager, ScrapHeap, ScrapHeap::Allocate, NiColor, NiColorA, NiStream, NiRefObject, NiSourceTexture, NiPointer, NiPointer::_ptr, BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiPoint2, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager::Instance: SYMBOLS(fo4-pdb)
 // GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShaderMaterial::Feature, kDefault, kEnvironmentMap, kGlowMap, kParallax, kFaceGen, kFaceGenRGBTint, kHairTint, kParallaxOcc, kMultiTexLand, kLODLand, kUnknown, kMultilayerParallax, kTreeAnim, kMultiIndexTriShapeSnow, kLODObjectsHD, kEye, kCloud, kLODLandNoise, kMultiTexLandLODBlend: CRASHLOGGER_PDB(59818@2026.10.24); the unsigned underlying type follows the range check and table index in the image
@@ -14,6 +15,8 @@
 // operator new, operator delete, defaultMaterialColor, defaultSparkleParams, a_reserved, a_heap, a_mem, a_src, a_seed, a_textures: GUESS(low)
 // CreateMaterial, a_MSN, a_alignment, a_arg1, a_backLighting, a_feature, a_other, a_rimLighting, a_size, a_skinned, a_softLighting, a_stream, a_textureSet, unk30, unk34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSTextureSet;
 class NiSourceTexture;
@@ -31,19 +34,6 @@ class MemoryManager
 public:
     static MemoryManager& Instance();                          // callee at 0x10b9b0
     ScrapHeap* GetThreadScrapHeap(unsigned int a_reserved);  // callee at 0xcdd7e0
-};
-
-struct NiPoint2
-{
-    float x;  // 00
-    float y;  // 04
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 struct NiColor

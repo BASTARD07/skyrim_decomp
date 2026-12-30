@@ -1,13 +1,12 @@
 // Source exposure: mixed (sibling sources, community declarations, CrashLogger PDB names and the image's run-time type information through the included headers; the pinned image listing).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
-// Adapted bodies: BSWriteLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSWriteLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0); BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReleaseObstacleCuts, ReleaseObstacleCuts::operator(), ResetArray, a_formID, a_obstacles, a_array, a_functor, a_freeMemory, items, count, i, kObstacleMemContext, g_obstacleLock31ecc80: GUESS(low)
-// BSReadWriteLock, LockForWrite, UnlockForWrite, _writerThread, _lock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSReadWriteLock.h, with the evidence for the volatile member noted
-// _lockObject: GUESS(low)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // NavMeshObstacleManager, BSNavmeshReferenceObstacleArray, BSNavmeshObstacleData: from skyrim_shared/pathfinding/NavMeshObstacleManager_4c9450.h; ArrayData: from bscore/BSTArrayIterator_1daec0.h; AutoMemContext: from bscore/AutoMemContext.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; labelled there
-// a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -15,37 +14,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTArrayIterator_1daec0.h"
 #include "skyrim_shared/pathfinding/NavMeshObstacleManager_4c9450.h"
+#include "../../bscore/BSReadWriteLock.h"
 
-// A lock for many readers or one writer.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();    // callee at 0xce32d0
-    void UnlockForWrite();  // callee at 0xce3520
-
-private:
-    std::uint32_t _writerThread;  // 00
-    // volatile: the lock word that several threads change with interlocked operations
-    volatile std::uint32_t _lock;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
-
-// Holds the write side of a lock for the length of a scope.
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& a_lock) : _lockObject(&a_lock) { _lockObject->LockForWrite(); }
-    // Gives the lock back.
-    ~BSWriteLockGuard()
-    {
-        if (_lockObject) {
-            _lockObject->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* _lockObject;  // 00
-};
 
 constexpr std::uint32_t kObstacleMemContext = 0x4F;
 

@@ -2,27 +2,23 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorValueOwner, PlayerCharacter, LevelUpMenu, IMessageBoxCallback, ConfirmLevelUpAttributeCallback: EXE_RTTI STANDIN; only what these functions need is declared
-// BSFixedString, InterfaceStrings, UI_MESSAGE_TYPE, UIMessageQueue, ActorValue, ACTOR_VALUE_MODIFIER, PlayerSkills, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// InterfaceStrings, UI_MESSAGE_TYPE, UIMessageQueue, ActorValue, ACTOR_VALUE_MODIFIER, PlayerSkills, Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // MenuManager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what these functions need is declared
 // PlayerFormPart: GUESS(low) STANDIN; only what these functions need is declared
-// BSFixedString::data, UI_MESSAGE_TYPE::kHide, UIMessageQueue::AddMessage, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValueOwner::SetBaseActorValue, ActorValueOwner::ModActorValue, PlayerCharacter::skills, IMessageBoxCallback::Run: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UI_MESSAGE_TYPE::kHide, UIMessageQueue::AddMessage, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValueOwner::SetBaseActorValue, ActorValueOwner::ModActorValue, PlayerCharacter::skills, IMessageBoxCallback::Run: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuManager::IsMenuOpen, ActorValueOwner::ModBaseActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk000, unk130, g_interfaceStrings21a05c8, g_menuManager219e5c0, g_uiMessageQueue21a05c0, unk008, GetSkills, g_player, g_levelUpAmount, g_carryWeightAmount, unk00, waitingForConfirm, unk08, attribute: GUESS(low); offsets and sizes are from the listing
 // levelUpMenu, statsMenu, kStamina, kCarryWeight, kPermanent, AdvanceLevel, unk0C0, kUnk0, Run: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Adapted bodies: none
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct InterfaceStrings
 {

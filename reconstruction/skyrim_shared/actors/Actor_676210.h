@@ -7,7 +7,9 @@
 // TESForm, SetDelete, formFlags, inGameFormFlags: from TESForm_262b20.h, labelled there
 // BSHandleRefObject, BSPointerHandle, ObjectRefHandle, ActorHandle, NiPointer: from the included shared headers, labelled there
 // ObjectRefPtr, BSPointerHandleManagerInterface: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
-// TESObjectREFR, Actor, TESNPC, TESBoundObject, TESActorBaseData, ExtraDataList, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, ProcessLists, PROCESS_TYPE, TaskQueueInterface, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, Actor, TESNPC, TESBoundObject, TESActorBaseData, ExtraDataList, BSAnimationGraphEvent, ProcessLists, PROCESS_TYPE, TaskQueueInterface, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // SetObjectReference, ResetInventory, IsDead, Resurrect, a_object, a_leveledOnly, a_notEssential, a_resetInventory, a_attach3D, objectReference, parentCell, extraList, currentProcess, boolFlags, GetAshPileRef, actorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot3B, TESObjectREFR::Slot3C, TESObjectREFR::Slot3D, TESObjectREFR::Slot3E, TESObjectREFR::Slot3F, TESObjectREFR::Slot40, TESObjectREFR::Slot41, TESObjectREFR::Slot42, TESObjectREFR::Slot43, TESObjectREFR::Slot44, TESObjectREFR::Slot45, TESObjectREFR::Slot46, TESObjectREFR::Slot47, TESObjectREFR::Slot48, TESObjectREFR::Slot49, TESObjectREFR::Slot4A, TESObjectREFR::Slot4B, TESObjectREFR::Slot4C, TESObjectREFR::Slot4D, TESObjectREFR::Slot4E, TESObjectREFR::Slot4F, TESObjectREFR::Slot50, TESObjectREFR::Slot51, TESObjectREFR::Slot52, TESObjectREFR::Slot53, TESObjectREFR::Slot54, TESObjectREFR::Slot55, TESObjectREFR::Slot56, TESObjectREFR::Slot57, TESObjectREFR::Slot58, TESObjectREFR::Slot59, TESObjectREFR::Slot5A, TESObjectREFR::Slot5B, TESObjectREFR::Slot5C, TESObjectREFR::Slot5D, TESObjectREFR::Slot5E, TESObjectREFR::Slot5F, TESObjectREFR::Slot60, TESObjectREFR::Slot61, TESObjectREFR::Slot62, TESObjectREFR::Slot63, TESObjectREFR::Slot64, TESObjectREFR::Slot65, TESObjectREFR::Slot66, TESObjectREFR::Slot67, TESObjectREFR::Slot68, TESObjectREFR::Slot69, TESObjectREFR::Slot6A, TESObjectREFR::Slot6B, TESObjectREFR::Slot6C, TESObjectREFR::Slot6D, TESObjectREFR::Slot6E, TESObjectREFR::Slot6F, TESObjectREFR::Slot70, TESObjectREFR::Slot71, TESObjectREFR::Slot72, TESObjectREFR::Slot73, TESObjectREFR::Slot74, TESObjectREFR::Slot75, TESObjectREFR::Slot76, TESObjectREFR::Slot77, TESObjectREFR::Slot78, TESObjectREFR::Slot79, TESObjectREFR::Slot7A, TESObjectREFR::Slot7B, TESObjectREFR::Slot7C, TESObjectREFR::Slot7D, TESObjectREFR::Slot7E, TESObjectREFR::Slot7F, TESObjectREFR::Slot80, TESObjectREFR::Slot81, TESObjectREFR::Slot82, TESObjectREFR::Slot83, TESObjectREFR::Slot85, TESObjectREFR::Slot86, TESObjectREFR::Slot87, TESObjectREFR::Slot88, TESObjectREFR::Slot89, TESObjectREFR::Slot8B, TESObjectREFR::Slot8C, TESObjectREFR::Slot8D, TESObjectREFR::Slot8E, TESObjectREFR::Slot8F, TESObjectREFR::Slot90, TESObjectREFR::Slot91, TESObjectREFR::Slot92, TESObjectREFR::Slot93, TESObjectREFR::Slot94, TESObjectREFR::Slot95, TESObjectREFR::Slot96, TESObjectREFR::Slot97, TESObjectREFR::Slot98, TESObjectREFR::Slot9A, TESObjectREFR::Slot9B, TESObjectREFR::Slot9C, TESObjectREFR::Slot9D, TESObjectREFR::Slot9E, TESObjectREFR::Slot9F, TESObjectREFR::SlotA0, TESObjectREFR::SlotA1, Actor::SlotA2, Actor::SlotA3, Actor::SlotA4, Actor::SlotA5, Actor::SlotA6, Actor::SlotA7, Actor::SlotA8, Actor::SlotA9, Actor::SlotAA: GUESS(low); virtual slots declared only for their place in the table
 // Actor::Function676210, Function676610, RestoreLeveledNPC, Function6c57f0, Function2e3c90, Function2e5ac0, Function2f3830, Function2f3980, Function3016e0, Function1e6b60, Function1dcba0, Function77a890, Function668170, Function618240, Function64df30, Enable2f2840, Set3D17fcd0, CreateRefHandle17e4b0, MakeHandle, g_taskQueue3242650, g_saveLoadGame3223e18, g_garbageCollector219e5d0, g_processLists219e570, kInGameDisableReset, HasDisableResetFlag, unk20, unk30, unk38, unk48, unk68, unk78, unk90, unk98, unk100, unk208, unk264, unk00, unk30Data: GUESS(low)
@@ -16,9 +18,10 @@
 // HasLeveledBaseTemplate: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // IsDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESActorBaseData::InitializeDataComponent, TESActorBaseData::ClearDataComponent, TESActorBaseData::CopyComponent, TESActorBaseData::CopyFromTemplateForms, TESActorBaseData::GetIsGhost, TESActorBaseData::GetInvulnerable, TESActorBaseData::Unk_07, TESActorBaseData::GetVoiceType, TESActorBaseData::deathItem, TESActorBaseData::voiceType, TESActorBaseData::baseTemplateForm, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorBaseData::InitializeDataComponent, TESActorBaseData::ClearDataComponent, TESActorBaseData::CopyComponent, TESActorBaseData::CopyFromTemplateForms, TESActorBaseData::GetIsGhost, TESActorBaseData::GetInvulnerable, TESActorBaseData::Unk_07, TESActorBaseData::GetVoiceType, TESActorBaseData::deathItem, TESActorBaseData::voiceType, TESActorBaseData::baseTemplateForm, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through bscore/BSSimpleList.h
 // ActorPackage, ActorProcess::hourLastProcessed, ActorProcess::dateLastProcessed, ActorProcess::cachedValues, ActorProcess::numberItemsActivate, ActorProcess::equippedForms, ActorProcess::genericLocations, ActorProcess::lowProcessFlags, ActorProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess::lowProcess, ActorProcess::middleProcess, ActorProcess::highProcess, ActorProcess::package, ActorProcess::objectsToAcquire, ActorProcess::acquiring, ActorProcess::savedAcquiring, ActorProcess::downTimer, ActorProcess::timeOfDeath, ActorProcess::damageTaken, ActorProcess::loadedResources, ResourceArena, ResourceArena::firstPage, ResourceArena::pageLink, ResourceArena::lastPage, ResourceArena::freeSlot, ResourceArena::endSlot, ResourceArena::beginSlot, ResourceArena::slotCount, BSSimpleList::element, BSSimpleList::link, ProcessDataLow, ProcessDataMiddle, ProcessDataHigh, ObjectsToAcquire, EquippedEntry, LoadedResource, TESActorBaseData::actorBaseFlags: GUESS(low); as skyrim/ai/ActorProcess_6e66a0.h names them
+// ActorProcess::lowProcess, ActorProcess::middleProcess, ActorProcess::highProcess, ActorProcess::package, ActorProcess::objectsToAcquire, ActorProcess::acquiring, ActorProcess::savedAcquiring, ActorProcess::downTimer, ActorProcess::timeOfDeath, ActorProcess::damageTaken, ActorProcess::loadedResources, ResourceArena, ResourceArena::firstPage, ResourceArena::pageLink, ResourceArena::lastPage, ResourceArena::freeSlot, ResourceArena::endSlot, ResourceArena::beginSlot, ResourceArena::slotCount, ProcessDataLow, ProcessDataMiddle, ProcessDataHigh, ObjectsToAcquire, EquippedEntry, LoadedResource, TESActorBaseData::actorBaseFlags: GUESS(low); as skyrim/ai/ActorProcess_6e66a0.h names them
 // CachedValues: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -29,25 +32,14 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
+#include "../../bscore/BSSimpleList.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 class NiAVObject;
 class TESBoundObject;
 
 struct BSAnimationGraphEvent;
-
-// Receives events of one kind.
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 class Actor;
 class BGSVoiceType;
@@ -257,14 +249,6 @@ class ActorPackage
 {
 public:
     std::uint64_t unk00[6];  // 00
-};
-
-template <class T>
-class BSSimpleList
-{
-public:
-    T             element;  // 00
-    BSSimpleList* link;     // 08
 };
 
 // The model resources a process keeps loaded, in pages.

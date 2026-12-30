@@ -1,8 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's own strings; the pinned image listing; Fallout 4 sibling resemblance noted only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, NiColor, NiMatrix3, D3DXMATRIX, BSGrassShaderProperty, wavePeriod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSGrassShader, SetupGeometry, BSRenderPass, shaderProperty, geometry, BSMultiStreamInstanceTriShape, instanceGroups, NiAVObject, NiTransform, NiLight, NiDirectionalLight, worldDir, BSLight, ShadowSceneNode, sunLight, Setting, D3DX functions: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3, NiColor, D3DXMATRIX, BSGrassShaderProperty, wavePeriod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// BSGrassShader, SetupGeometry, BSRenderPass, shaderProperty, geometry, BSMultiStreamInstanceTriShape, instanceGroups, NiAVObject, NiTransform, NiLight, NiDirectionalLight, worldDir, BSLight, ShadowSceneNode, sunLight, D3DX functions: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // GrassConstants members except shadowClampValue, g_windGrassMultiplier, g_shadowClampValue: OBSERVED; after the constant and setting names in the executable
 // BSGrassShaderProperty: EXE_RTTI
 // SetTransforms, EnsureScaleCount, scales, InstanceGroupArray, previousWindTimer, GrassConstants, shadowClampValue, FloatArray, ConstantGroup, constantGroups, VertexShader, PixelShader, DeviceContext, MappedBuffer, Renderer, Allocate, Function15170c0, flag names, slot names, other g_* globals, unk*: GUESS(low)
@@ -14,6 +16,8 @@
 
 #include "bsshader/BSShader_1578980.h"
 #include "bsshader/DeviceContext.h"
+#include "../gamebryo/nimain/NiMatrix3_ede280.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 struct NiPoint3
 {
@@ -43,11 +47,6 @@ struct NiColor
     float red;    // 0
     float green;  // 4
     float blue;   // 8
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];
 };
 
 struct NiTransform
@@ -212,15 +211,6 @@ struct GrassConstants
 static_assert(sizeof(GrassConstants) == 0x160, "GrassConstants size");
 extern GrassConstants g_grassConstants;  // 0x33d4c50
 
-class Setting
-{
-public:
-    virtual ~Setting();
-    float GetFloat() const { return value; }
-
-    float       value;  // 08
-    const char* name;   // 10
-};
 extern Setting g_windGrassMultiplier;  // 0x20d6d28
 extern Setting g_shadowClampValue;     // 0x20d6d40
 

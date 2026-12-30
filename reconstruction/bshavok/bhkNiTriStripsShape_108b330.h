@@ -2,21 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkNiTriStripsShape: STANDIN GUESS(low); the compared function has no class name of its own: it lies between functions of that class, and the walk hands the first argument to 0x108b3e0, which reads a shape at 0x10 of it
-// NiAVObject, NiAVObject::name, BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// bhkNiTriStripsShape::Function108b330, bhkNiTriStripsShape::Function108b900, GeometryVisitor108b330, GeometryVisitor108b330::shape, GeometryVisitor108b330::unk08, GeometryVisitor108b330::found, GeometryVisitor108b330::name, a_object, a_shape, a_unk08, a_name, a_visitor, a_other, NiAVObject::unk08: GUESS(low)
+// NiAVObject, NiAVObject::name: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// bhkNiTriStripsShape::Function108b330, bhkNiTriStripsShape::Function108b900, GeometryVisitor108b330, GeometryVisitor108b330::shape, GeometryVisitor108b330::unk08, GeometryVisitor108b330::found, GeometryVisitor108b330::name, a_object, a_shape, a_unk08, a_name, a_visitor, NiAVObject::unk08: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_other);  // compared callee: 0xeb1040
-    ~BSFixedString();                             // compared callee: 0xeb1100
-
-    const char* _data;  // 00
-};
+#include "../bscore/BSFixedString.h"
 
 class NiAVObject
 {

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one first draft"
+      ],
+      "still_differs": "the target keeps the parser object in memory and has a larger frame; an earlier record has a closer draft that this one did not start from; about 56% of the instructions",
+      "suspected_cause": "class of the parser",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

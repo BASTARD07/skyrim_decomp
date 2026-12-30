@@ -11,17 +11,19 @@
 // a_ref, a_activeRef, a_isOpened: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of SendOpenCloseEvent in RE/S/ScriptEventSourceHolder.h, which also gives the base order and the event type names
 // ScriptEventSourceHolder::ScriptEventSourceHolder, ScriptEventSourceHolder::~ScriptEventSourceHolder: GUESS(low)
 // TESOpenCloseEvent, TESOpenCloseEvent::ref, TESOpenCloseEvent::activeRef, TESOpenCloseEvent::opened: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESOpenCloseEvent.h
-// BSTEventSource, BSTEventSink, BSTArray, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ScriptEventSourceHolder_1da8f0.h, which does not declare the callee
+// BSTEventSource, BSTEventSink, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in the merged unit bsscript/ScriptEventSourceHolder_1da8f0.h, which does not declare the callee
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, BSHandleRefObject::~BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESForm, TESForm::~TESForm, TESObjectREFR, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::_ptr, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// owningThread, lockCount, unk0C, unk14, unk51, unk52, unk54, TESForm::unk08, BSHandleRefObject::refCount, next, event: GUESS(low)
+// unk0C, unk14, unk51, unk52, unk54, TESForm::unk08, BSHandleRefObject::refCount, next, event: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "../bscore/BSSpinLock.h"
 
 class BSHandleRefObject
 {
@@ -163,12 +165,6 @@ struct BSTArray
     std::uint32_t unk0C;
     std::uint32_t size;
     std::uint32_t unk14;
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
 };
 
 // One event source: its registered sinks, the sinks waiting to be added or removed while an event

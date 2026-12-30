@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; sibling source).
 // Code origin: original reconstruction from the pinned image listing; the form of the destructor follows the matched 0xfe4280 (reconstruction/unmapped/support/BSMultiStreamInstanceTriShape_fe4280.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// BSMultiStreamInstanceTriShape, BSInstanceTriShape: EXE_RTTI
+// BSMultiStreamInstanceTriShape, BSInstanceTriShape, BSTriShape: EXE_RTTI
 // instanceGroups, meshTriCount, maxInstancesPerGroup, renderDistance, groupAlloc, instanceCount, instanceSize, activeGroupCount, InstanceGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject::ms_totalObjects: CRASHLOGGER_PDB(59818@2026.10.24)
 // type: GUESS(low); the shape type byte of the base class
@@ -113,15 +113,23 @@ struct GroupArray : public GroupStorage, public GroupCount
 };
 static_assert(sizeof(GroupArray<void*>) == 0x18, "GroupArray size");
 
-class BSInstanceTriShape
+class BSTriShape
 {
 public:
-    BSInstanceTriShape();
-    virtual ~BSInstanceTriShape();
+    BSTriShape();
+    virtual ~BSTriShape();  // callee at 0xef2290
 
     std::uint8_t unk08[0x148];  // 008
     std::uint8_t type;          // 150
     std::uint8_t unk151[0xF];   // 151
+};
+static_assert(sizeof(BSTriShape) == 0x160, "BSTriShape size");
+
+// Has no destructor of its own to call: the derived one goes straight on to BSTriShape.
+class BSInstanceTriShape : public BSTriShape
+{
+public:
+    BSInstanceTriShape();
 };
 static_assert(sizeof(BSInstanceTriShape) == 0x160, "BSInstanceTriShape size");
 

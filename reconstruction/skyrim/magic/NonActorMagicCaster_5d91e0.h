@@ -8,17 +8,19 @@
 // MagicSystem, MagicSystem::CannotCastReason, MagicSystem::SoundID, MagicSystem::CastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings, singleton: GUESS(low); the constructor at 0x224be0 and the destructor at 0x153a00 of the shared string table, and its instance
 // FixedStrings, FixedStrings::GetSingleton, FixedStrings::projectileNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); projectileNode at 0x208; the getter is written inline over a function-local static, as the listing builds the shared instance in place, and the merged unit skyrim_shared/actors/Actor_673bb0.h binds its out-of-line copy at 0x1544f0 under a placeholder name
-// BSFixedString, BSFixedString::data, TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiAVObject::AsNode, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Get3D2 is the virtual slot 0x70, AsNode the virtual slot 0x03
+// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiAVObject::AsNode, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Get3D2 is the virtual slot 0x70, AsNode the virtual slot 0x03
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name and signature the merged header gamebryo/nimain/NiAVObject.h gives the callee at RVA 0xfddac0
 // a_name, a_flag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, NiNode, MagicItem, BGSSaveGameBuffer, BGSLoadGameBuffer, ActiveEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot00 to TESObjectREFR::Slot6F, NiAVObject::Slot00 to NiAVObject::Slot02: GUESS(low); virtual slots whose names are not needed here
 // MagicCaster::unknown08, FixedStrings::unk000, FixedStrings::unk210, ActorHandle::handle, a_root, strings, root, bone: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "TESObjectREFR_5cd6b0.h"
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class NiNode;
@@ -33,12 +35,6 @@ namespace MagicSystem
     enum class SoundID;
     enum class CastingSource;
 }
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 class FixedStrings
 {

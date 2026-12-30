@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its texts; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing and its texts; the location of a body in the public Fallout: New Vegas sibling, reported by the origin check and not opened; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb349d0 hkpCollisionDispatcher::debugPrintTable
 // Adapted bodies: none.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/dispatch/hkpcollisiondispatcher_gs_ehsc_nogs_noehsc_variant.cpp:35 resembles hkpCollisionDispatcher::debugPrintTable (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
+// kSectionId, kMessageReport, kNumShapeTypes, kIgnoredPriority, kReportSize, kEntrySize: GUESS(low)
 #include "hkpCollisionDispatcher_b349d0.h"
 
 namespace

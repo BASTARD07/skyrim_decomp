@@ -22,6 +22,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 35 forms: helper by reference or value, std::max, other loops"
+      ],
+      "still_differs": "the target copies the radius to the stack and reads it again; about 28% of the instructions",
+      "suspected_cause": "form of the bound test",
+      "best_similarity": 72.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

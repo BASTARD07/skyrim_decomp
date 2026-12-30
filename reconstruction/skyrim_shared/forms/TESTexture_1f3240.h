@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BaseFormComponent: STANDIN EXE_RTTI
-// TESForm, BSFixedString, data, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
+// TESForm, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSFixedString.h"
 
 class BaseFormComponent
 {
@@ -20,11 +21,6 @@ class TESForm
 {
 public:
     virtual ~TESForm() = default;
-};
-
-struct BSFixedString
-{
-    const char* data;
 };
 
 extern const char kEmptyString[];

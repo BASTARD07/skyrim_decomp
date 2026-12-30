@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ProcessCannibal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AIProcess::AddToProcedureIndexRunning, AIProcess::SetRunOncePackage, AIProcess::SetupSpecialIdle, AIProcess::StopCurrentIdle, Actor::SendAssaultAlarm: CRASHLOGGER_PDB(59818@2026.10.24)
-// AIProcess, HighProcessData, Actor, PlayerCharacter, TESForm, TESObjectREFR, TESPackage, TESIdleForm, NiPoint3, DrawWeaponMagicHands, formFlags, formType, currentProcess, weaponState, high, x, y, z, PlayerCharacter::SetAIDriven, activationHeight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess, HighProcessData, Actor, PlayerCharacter, TESForm, TESObjectREFR, TESPackage, TESIdleForm, DrawWeaponMagicHands, formFlags, formType, currentProcess, weaponState, high, PlayerCharacter::SetAIDriven, activationHeight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // targetHandle, g_player, Function7200b0, Function6e96b0, Function6e96e0, Function686570, kActorCharacter, kIgnoredFlags, kAction64, kWeaponDrawn, stateLow, stateHigh, unk00 to unkD0: GUESS(low)
 // location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its member data.location
 #pragma once
@@ -13,6 +14,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class AIProcess;
 class TESIdleForm;
@@ -151,14 +153,6 @@ public:
 static_assert(offsetof(TESForm, formFlags) == 0x10, "TESForm::formFlags offset");
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -2,9 +2,10 @@
 // Code origin: adapted in part: ScriptEventSourceHolder::SendLocationChange from the merged skyrim_shared/world/TESWorldSpace_311270.h and the copy constructor of NiPointer from the merged bsscript/ScriptEventSourceHolder_1da980.h (this project; names there under MIT); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESObjectREFR, TESObjectREFR::angle, TESObjectREFR::location, TESObjectREFR::parentCell, TESObjectREFR::extraList, Actor, Actor::currentProcess, TESObjectCELL, TESObjectCELL::cellFlags, TESWorldSpace, BGSLocation, PlayerCharacter, TES, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Actor::SetPosition, TESObjectREFR::GetCurrentLocation, TESActorLocationChangeEvent, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor::SetPosition, TESObjectREFR::GetCurrentLocation, TESActorLocationChangeEvent, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetPosition, TESObjectREFR::SetRotationX, TESObjectREFR::MoveRefToNewSpace, TESObjectREFR::GetWorldSpace, TESWorldSpace::GetSkyCell, TESWorldSpace::GetCellByPosition, ActorProcess::ComputeLastTimeProcessed, Actor::StopInteractingQuick, Actor::SetRotationZ, Actor::StopMovement, IsTaskPoolRequired, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, TaskQueueInterface::QueueActorStopCombat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TaskQueueInterface::QueueActorStopCombat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScriptEventSourceHolder, BSTEventSource, BSTEventSource::SendEvent, TaskQueueInterface, Actor::EndInterruptPackage, TESActorLocationChangeEvent::actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // TESObjectREFR::SetRotationZ: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -13,8 +14,8 @@
 // oldLocation, newLocation, unk284, unkBE8_1, unkBEC_0, g_tes32303b8, g_player3230778, g_taskQueue3242650, g_movementInterfaceName3350b10: GUESS(low)
 // SlotNN: GUESS(low)
 // a_position, a_angleZ, a_angleX, a_cell, a_worldSpace, a_stop, a_actor, a_flag, a_quick, a_name, a_event, a_location, a_oldLocation, a_newLocation, a_player, a_updateCharController, a_heading, a_keepRunOnceDialogue, a_object, a_rhs, the unkNN members: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -34,13 +35,13 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/BSFixedString.h"
 #include "bscore/BSReadWriteLock.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
+#include "BSHandleRefObject.h"
 
 template <class T>
 class BSTEventSink;
@@ -61,34 +62,6 @@ class TESWorldSpace;
 
 bool IsTaskPoolRequired();  // callee at 0x6e49e0
 
-// The counted base of every placed object.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // Adds one reference; the count is shared across threads.
-    void IncRefCount()
-    {
-        // other threads change the count too, so it is updated atomically
-        _InterlockedIncrement(&refCount);
-    }
-
-    // Gives one reference back and deletes the object with the last one.
-    void DecRefCount()
-    {
-        // other threads change the count too, so it is updated atomically
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 // Holds one reference to an object.

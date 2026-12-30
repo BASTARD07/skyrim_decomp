@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling decompilation code; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below, some of them from the sibling body that the .cpp cites.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_7_f2_mnipoint3copy-nipoint3ops.cpp:87 (similar body: BGSWorldLocation::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: none; the cited bodies are only look-alikes
-// TESForm, NiPoint3, x, y, z, BGSWorldLocation, AITimeStamp, timeStamp, CombatTarget, targetHandle, detectLevel, stealthPoints, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, BGSWorldLocation, AITimeStamp, timeStamp, CombatTarget, targetHandle, detectLevel, stealthPoints, lastKnownLoc, searchLoc, lastKnownTimeStamp, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // space: CRASHLOGGER_PDB(59818@2026.10.24)
 // position, Merge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_rhs, unk0C, unk28, unk40, unk70, unk88, unk8C, lostTime, unk98, unk9C, a_other: GUESS(low)
@@ -13,24 +14,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class TESForm;
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // A position and the space that holds it.
 struct BGSWorldLocation

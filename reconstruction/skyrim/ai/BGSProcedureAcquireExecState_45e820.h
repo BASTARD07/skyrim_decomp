@@ -3,29 +3,24 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureAcquireExecState, IProcedureTreeExecState, BGSTypedItem, TESForm, TESObjectREFR, TESBoundObject: EXE_RTTI; TESBoundObject derives through TESObject, which adds no storage and is left out
 // BGSProcedureAcquireExecState::LoadGame, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, TESForm::LookupByID, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::LookupByID, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExecStateCreator, ExecStateCreator::Create, ExecStateCreator::Give, ExecStateFactory, ExecStateFactory::GetFactory_45adc0, ExecStateFactory::GetCreator_45d070, g_execStateName31ec6a0, IProcedureTreeExecState::GetTypeName, IProcedureTreeExecState::SaveGame, CreateRefHandle17e640, g_nullRefHandle219e55c: GUESS(low)
 // BGSProcedureAcquireExecState::unk08, BGSProcedureAcquireExecState::targetRef, BGSProcedureAcquireExecState::unk10, BGSProcedureAcquireExecState::unk14, BGSProcedureAcquireExecState::targetObject, BGSProcedureAcquireExecState::childState, ObjectRefHandle::native, TESObjectREFR::refCount, unk08, unk20, unk2C, Slot01, Slot02, Slot03, Slot04, a_buffer, a_context: GUESS(low)
 // BGSLoadGameBuffer::ReadFormID: GUESS(low)
-// BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea9650.cpp:814 resembles GetRefHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_d_f4_mbstarray-nipoint3.cpp:381 resembles BGSLoadGameBuffer::LoadForm (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk1B, unk1C: GUESS(low); unknown fields, named by their offsets
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class BGSSaveGameBuffer;
 class TESObjectREFR;
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 class TESForm
 {

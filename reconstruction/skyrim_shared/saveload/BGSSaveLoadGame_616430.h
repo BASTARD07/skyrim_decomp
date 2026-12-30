@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_c_o2.cpp:449 (BGSSaveLoadGame::ShouldUnloadForm)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after drafting; CC0-1.0)
 // Adapted bodies: BGSSaveLoadGame::ShouldUnloadForm from the cited sibling, with the slots of the merged unmapped/support/FreeFunction_616740.cpp; BGSSaveLoadReferencesMap::AddMovedReference, TESObjectCELL::IsInteriorCell and TESObjectCELL::IsEmpty from the merged BGSSaveLoadGame_619cd0.h
-// TESObjectCELL, TESWorldSpace, TESObjectREFR, Projectile, Explosion, Actor: EXE_RTTI STANDIN; partial views. The merged headers with these members bring a form or point class of their own, or lack the names
+// TESObjectCELL, TESObjectREFR, Projectile, Explosion, Actor: EXE_RTTI STANDIN; partial views. The merged headers with these members bring a form or point class of their own, or lack the names
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/world/TESWorldSpace_30e510.h
 // cellFlags, kIsInteriorCell, IsInteriorCell, OBJ_REFR::location, parentCell, currentProcess, kWantsDelete, AsExplosion, AsProjectile, IsPermanent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); AsExplosion and AsProjectile are const as in the merged unmapped/support/FreeFunction_616740.h
 // TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/refs/TESObjectREFR_194880.h
 // MovetoLow: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -28,6 +29,7 @@
 #include "skyrim_shared/saveload/BGSSaveLoadGame_618000.h"
 #include "skyrim_shared/forms/TESDataHandler_219ded8.h"
 #include "skyrim_shared/forms/TESForm_2e1810.h"
+#include "../world/TESWorldSpace_30e510.h"
 
 class ActorProcess;
 class Explosion;
@@ -49,11 +51,6 @@ public:
     std::uint16_t cellFlags;    // 40
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
-
-// A worldspace. Partial view: only its base is used here.
-class TESWorldSpace : public TESForm
-{
-};
 
 // A placed object. Partial view: the bases beside the form are part of the unknown bytes.
 class TESObjectREFR : public TESForm

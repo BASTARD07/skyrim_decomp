@@ -5,7 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140530000_5_f4_mbsscraparray-bstarray.cpp:312 resembles QueuedFile::IncRef (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:190 resembles BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none in this unit; the shared headers it includes name their own.
-// TES, BGSAddonNode, BGSSoundDescriptorForm, TESBoundObject, TESModel, TESModelTextureSwap, BSAutoQueuedResourceCollection, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
+// TES, BGSAddonNode, BGSSoundDescriptorForm, BSAutoQueuedResourceCollection, TESModelDB, TESModelDB::TESQueuedHandles: EXE_RTTI
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // BGSAddonNode::index, BGSAddonNode::sound, BGSAddonNode::data, ADDON_DATA, ADDON_DATA::masterParticleCap, ADDON_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSModelDB, BSModelDB::DBTraits, BSModelDB::DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::PreloadEssentialAddonNodes, TES::queuedFaceGenAddonHandle, QueuedFile, TESDataHandler::GetAddonNode, TESDataHandler::singleton, QueuedFile::BeginProcessing: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,7 +16,7 @@
 // QueuedFile::references, QueuedFile::gap0C, QueuedFile::gap10, QueuedFile::gap18, QueuedFile::IncRef, QueuedFile::DecRef, TaskPointer, TaskPointer::ptr, TaskPointer::get, a_priority, a_parent: GUESS(low)
 // BSAutoQueuedResourceCollection::handles, BSAutoQueuedResourceCollection::parent, BSAutoQueuedResourceCollection::priority, BSAutoQueuedResourceCollection::GetHandles: GUESS(low)
 // TESModelDB::TESQueuedHandles::QueueModel1d1790, RequestModel1eb580, BGSAddonNode::Function25bc00, a_model, a_owner, a_context, a_args, position, a_root: GUESS(low)
-// AddonFlag, AddonFlag::kLoadDirect, AddonFlag::kEssential, g_tls_0x5d4, TESBoundObject::unk08, TESModelTextureSwap::unk08, TES::unk000: GUESS(low)
+// AddonFlag, AddonFlag::kLoadDirect, AddonFlag::kEssential, g_tls_0x5d4, TES::unk000: GUESS(low)
 #pragma once
 
 #include "../bscore/AutoMemContext.h"
@@ -22,6 +25,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../skyrim_shared/forms/TESForm_6b3a20.h"
 
 // A thread-local value handed to every model request of this function.
 extern __declspec(thread) std::uint32_t g_tls_0x5d4;
@@ -157,26 +161,8 @@ static_assert(sizeof(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles
 
 void RequestModel1eb580(TESModel* a_model, QueuedFile* a_owner, std::uint32_t a_context);
 
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    std::uint8_t unk08[0x28];  // 08
-};
 static_assert(sizeof(TESBoundObject) == 0x30, "bound object size");
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-};
-
-class TESModelTextureSwap : public TESModel
-{
-public:
-    std::uint8_t unk08[0x30];  // 08
-};
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "model with texture swaps size");
 
 // Bits of ADDON_DATA::flags.

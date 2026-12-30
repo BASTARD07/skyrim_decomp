@@ -171,6 +171,7 @@ public:
         ~iterator() {}
 
         T* operator->() const { return pPtr; }
+        T& operator*() const { return *pPtr; }
 
         // Steps to the next element.
         iterator& operator++()

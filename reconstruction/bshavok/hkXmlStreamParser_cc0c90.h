@@ -2,6 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkXmlStreamParser, hkXmlStreamParser::ctor, hkXmlLexAnalyzer, hkXmlLexAnalyzer::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// advance, getBlockName: CRASHLOGGER_PDB(59818@2026.10.24)
+// getAttribute, a_name, a_value: GUESS(low)
 // hkReferencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStreamReader, hkXmlAllocatorTag, hkXmlBuffer10, hkXmlArray, memSizeAndFlags,
 // referenceCount, buffer10, array28, array38, lexAnalyzer48, arrayA0, lastTokenB0,
@@ -13,6 +15,7 @@
 #include <cstdint>
 
 class hkStreamReader;
+class hkSubString;
 
 struct hkXmlAllocatorTag
 {
@@ -73,6 +76,9 @@ class hkXmlStreamParser : public hkReferencedObject
 {
 public:
     explicit hkXmlStreamParser(hkStreamReader* a_reader);  // compared: 0xcc0c90
+    void        advance();                                 // callee at 0xcc0c70
+    hkSubString getBlockName();                            // callee at 0xcc0d30
+    std::int32_t getAttribute(const char* a_name, hkSubString& a_value);  // callee at 0xcc0d80, 0 when found
     virtual ~hkXmlStreamParser() override;
 
     hkXmlBuffer10 buffer10;          // 10

@@ -37,6 +37,7 @@ Haiku- or Luna-class models) or `full` (full card and cookbook, for Sonnet-class
 changes what counts as a match. `python3 tools/profiles.py` prints a rough cost line for each.
 """
 import argparse
+import contextlib
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
@@ -1243,11 +1244,26 @@ class GitHub:
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
         self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
+        self.limits = gh_reads.TIMEOUTS
+
+    @contextlib.contextmanager
+    def one_short_try(self):
+        """For advisory reads: a timeout here must not turn gh off for the command that follows."""
+        self.limits = gh_reads.TIMEOUTS[:1]
+        try:
+            yield
+        finally:
+            self.limits = gh_reads.TIMEOUTS
+            if self.rest.timed_out:
+                self._gh = self.rest.timed_out = None
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
-                                timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds),
+                self.limits)
+        except subprocess.TimeoutExpired:
+            raise rest_fallback.TimedOut(gh_reads.timed_out(self.limits) + '); retry later') from None
         except (OSError, subprocess.SubprocessError):
             raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
@@ -1257,7 +1273,9 @@ class GitHub:
                 exe = self.ctx.which('gh')
                 ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
-                if not ok:
+                if self.rest.timed_out:
+                    self.ctx.say(f'GitHub: {self.rest.timed_out}; the claim checks use the small anonymous quota.')
+                elif not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
@@ -2242,6 +2260,11 @@ SECOND_TOOLCHAINS = {
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
                         licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
+    # `bot=False`: no authorization lets a PR bot accept this licence for its owner (docs/authorizations.md).
+    '19.11.25548': dict(alias='vs2017-15.4', recipe='reconstruction/recipes/msvc-19.11.25548-o2.json',
+                        what='the Visual Studio 2017 15.4 compiler (pad library ranges)',
+                        licence='https://go.microsoft.com/fwlink/?LinkId=831113', flag='--accept-vs2017-license',
+                        installer='vs2017_toolset.py', bot=False),
 }
 
 
@@ -2290,6 +2313,8 @@ def install_second_toolchain(ctx, toolset, accept):
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
     sdk = info['installer'] == 'vs2005_sdk.py'
     unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if info['installer'] == 'vs2017_toolset.py':
+        unpacker = package = 'git'
     if not ctx.windows and not ctx.which(unpacker):
         raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
                    f'install {package} (brew install {package}, or apt install {package}) and rerun')
@@ -2302,8 +2327,8 @@ def install_second_toolchain(ctx, toolset, accept):
            '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
-            'about 1.5 GB on disk)')
+    size = '' if unpacker == 'git' else f' (about {11 if sdk else 16} MB read, about 1.5 GB on disk)'
+    ctx.say(f'reading the compiler packages from Microsoft into {dest}{size}')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
@@ -2448,7 +2473,7 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1), `vs2005` and `vs2017-15.4`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
@@ -5222,7 +5247,7 @@ def submit(ctx, args):
     # the unit as it is on disk now.
     files = submission_files(ctx, base, unit)
     details = {}
-    problems = intake_problems(ctx, base, head=None, files=files, details=details)
+    problems = intake_problems(ctx, base, head=None, files=files, details=details, scope=True)
     blockers += problems
     blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -5355,7 +5380,7 @@ def submit_notes(ctx, args, branch):
     if not files or any(not auxiliary(name) for _status, name in files):
         raise Stop(USAGE, '--notes-only needs a branch containing only drafts, give-ups or lessons')
     preflight = submit_preflight(ctx, push, internal)
-    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files)
+    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files, scope=True)
     for finding in blockers:
         ctx.say(f'BLOCKED: {finding}')
     title = 'Share contributor near-miss drafts and notes'
@@ -5587,7 +5612,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
         git_with_paths(ctx, unit, 'add')
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
-    staged_problems = intake_problems(ctx, base, head=index_tree, files=files)
+    staged_problems = intake_problems(ctx, base, head=index_tree, files=files, scope=True)
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)
@@ -5660,7 +5685,8 @@ def cmd_feedback(ctx, args):
                 else ctx.github().feedback())
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         message = str(exc) if isinstance(exc, contrib_feedback.Unavailable) else 'Feedback unavailable: check the network and gh auth status.'
-        raise Stop(NETWORK, message, f'check gh auth status, then rerun {ctx.cli} feedback',
+        advice = 'retry later:' if isinstance(exc, contrib_feedback.TimedOut) else 'check gh auth status, then'
+        raise Stop(NETWORK, message, f'{advice} rerun {ctx.cli} feedback',
                    feedback_available=False) from None
     if args.pr is not None:
         if not ctx.as_json:
@@ -5899,7 +5925,9 @@ def feedback_hint(ctx):
     """An advisory read must never prevent local work or submission while offline."""
     import contrib_feedback
     try:
-        count = ctx.github().feedback()['needs_action_prs']
+        github = ctx.github()
+        with github.one_short_try():
+            count = github.feedback()['needs_action_prs']
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return
     if count:
@@ -5914,7 +5942,8 @@ def cmd_go(ctx, args):
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
                                     accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
-                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False),
+                                    accept_vs2017_license=getattr(args, 'accept_vs2017_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -6107,7 +6136,9 @@ def parser():
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
                    '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
-                   'or `vs2005` (msvc-14.00.50727-*)')
+                   '`vs2005` (msvc-14.00.50727-*) or `vs2017-15.4` (msvc-19.11.25548-*)')
+    s.add_argument('--accept-vs2017-license', action='store_true',
+                   help='a person has read and accepted the VS 2017 Build Tools licence (for --toolchain vs2017-15.4)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--accept-vs2005-license', action='store_true',
@@ -6223,9 +6254,10 @@ def parser():
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
     s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
-                   'or `vs2005`')
+                   '`vs2005` or `vs2017-15.4`')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-vs2005-license', action='store_true')
+    s.add_argument('--accept-vs2017-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

@@ -4,6 +4,7 @@
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
 // BSTempEffect: EXE_RTTI
 // BSTempEffect::lifetime, cell, age, initialized, effectID, TEMP_EFFECT_TYPE, Initialize, Attach, Detach, Update, Get3D, GetManagerHandlesSaveLoad, GetClearWhenCellIsUnloaded, GetType, SaveGame, LoadGame, FinishLoadGame, IsInterfaceEffect, SetInterfaceEffect, GetStackable, GetStackableMatch, Push, Pop, a_arg1, a_buf, a_set, a_effect, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged BSTempEffect.h stops at slot 30 and its base classes give most types as void*
+// Function4a9b30, a_out, a_id, a_useAltCount: GUESS(low)
 // BGSLoadGameBuffer, BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 #pragma once
 
@@ -38,6 +39,9 @@ public:
     virtual bool             GetStackableMatch(BSTempEffect* a_effect) const;  // 33
     virtual void             Push();                                          // 34
     virtual void             Pop();                                           // 35
+
+    // Finds an effect by its number; false when there is none.
+    static bool Function4a9b30(NiPointer<BSTempEffect>& a_out, std::uint32_t a_id, bool a_useAltCount);  // callee at 0x4a9b30
 
     float          lifetime;     // 10
     TESObjectCELL* cell;         // 18

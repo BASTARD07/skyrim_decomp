@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms: operand orders, temporaries, accessors, scalar forms, result by value"
+      ],
+      "still_differs": "the order of the two loads of the first addition, for the x part only",
+      "suspected_cause": "the inline operators of the point class",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

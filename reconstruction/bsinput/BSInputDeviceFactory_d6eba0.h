@@ -131,7 +131,7 @@ class BSWin32MouseDevice : public BSMouseDevice
 {
 public:
     // Starts with a free lock; the two mouse states stay unset.
-    BSWin32MouseDevice() : notInitialized(false), reinitializeLock{ 0, 0 } {}
+    BSWin32MouseDevice() : notInitialized(false) {}
     ~BSWin32MouseDevice() override;
     void Initialize() override;
     void Process(float a_elapsed) override;

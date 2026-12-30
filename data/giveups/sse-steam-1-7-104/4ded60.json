@@ -41,6 +41,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/4ded60.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the earlier draft with small changes"
+      ],
+      "still_differs": "the search loop",
+      "suspected_cause": "another inline search helper",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,12 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, TESObjectREFR, ExtraDataList, handleRefCount: STANDIN GUESS(low)
+// Character, TESObjectREFR, handleRefCount: STANDIN GUESS(low)
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // ObjectRefHandle, gNullHandle, CreateRefHandle, value and extra data callee: STANDIN GUESS(low)
 // extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "../extradata/ExtraDataList_2ff700.h"
 
 struct ObjectRefHandle;
 extern ObjectRefHandle gNullHandle;  // data at 0x219e55c
@@ -34,12 +36,6 @@ struct ObjectRefHandle
 	}
 
 	std::uint32_t value;  // 00
-};
-
-class ExtraDataList
-{
-public:
-	std::uint64_t unk00;  // 00
 };
 
 bool Function162c40(ExtraDataList* a_list, const ObjectRefHandle& a_handle);

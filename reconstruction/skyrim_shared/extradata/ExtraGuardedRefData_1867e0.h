@@ -3,7 +3,8 @@
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraGuardedRefData, ExtraGuardedRefData::FindGuardByFormIDFunc: EXE_RTTI SYMBOLS(tesv-2013-map)
-// ExtraGuardedRefData::GuardInfo, ExtraGuardedRefData::GuardInfo::guard, ExtraGuardedRefData::GuardInfo::unk4, ExtraGuardedRefData::GuardInfo::unk8, ExtraGuardedRefData::guards, BSExtraData, BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraGuardedRefData::GuardInfo, ExtraGuardedRefData::GuardInfo::guard, ExtraGuardedRefData::GuardInfo::unk4, ExtraGuardedRefData::GuardInfo::unk8, ExtraGuardedRefData::guards: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayBase, BSTArrayBase::count, GuardArray, GuardArray::data, GuardArray::capacity, GuardArray::size, GuardArray::QBuffer, GuardArray::RemoveAt: GUESS(low) STANDIN
 // ExtraGuardedRefData::Function1867e0, ExtraGuardedRefData::FindGuard, ExtraGuardedRefData::GuardPredicate, ExtraGuardedRefData::GuardPredicate::check, ExtraGuardedRefData::GuardPredicate::formID, a_predicate, a_info, kNoIndex, a_guard, a_formID, a_index, formID, index, size, behind, moved: GUESS(low)
@@ -15,6 +16,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../forms/TESForm.h"
+#include "BSExtraData.h"
 
 // The element count of an array; the shared helper moves elements into a gap.
 struct BSTArrayBase
@@ -22,14 +24,6 @@ struct BSTArrayBase
     void RemoveElements(void* a_data, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_moved, std::uint32_t a_stride);  // callee at 0xce0980
 
     std::uint32_t count;  // 00
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
 };
 
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");

@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft with the 2015 compiler and changes of the first loop"
+      ],
+      "still_differs": "one register in the first loop",
+      "suspected_cause": "another inline comparison",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

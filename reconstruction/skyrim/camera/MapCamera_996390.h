@@ -8,10 +8,11 @@
 // MapCamera, TESCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSTSmartPointer, BSIntrusiveRefCounted, TESCameraState::camera, TESCameraState::id, TESCamera::SetCameraRoot, TESCamera::Update, MapCamera::Unk_03, MapCamera::unk38, MapCamera::unk68, MapCamera::unk78, MapCamera::unk80: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateStates: GUESS(low)
-// NiPoint3, NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
+// NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // ptr, refCount, startRotation, endRotation, startTranslation, endTranslation, originalState, zoomTranslation, unk6C, targetState, blendSeconds, unk7C, unk80: GUESS(low)
-// g_identityRotation331d790, g_zeroPoint331c458, g_transitionSeconds20bc578, a_camera, a_id, a_state, a_size, a_ptr, a_root, a_point, a_blendSeconds: GUESS(low)
+// g_identityRotation331d790, g_zeroPoint331c458, g_transitionSeconds20bc578, a_camera, a_id, a_state, a_size, a_ptr, a_root, a_blendSeconds: GUESS(low)
 // Adapted bodies: none
 // IncRef, DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -25,19 +26,8 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    // Copies the three coordinates one by one.
-    NiPoint3(const NiPoint3& a_point) :
-        x(a_point.x), y(a_point.y), z(a_point.z)
-    {
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct NiQuaternion

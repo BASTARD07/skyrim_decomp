@@ -11,7 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:134 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fe3e0.cpp:92 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:504 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, BSTEventSink, IPostAnimationChannelUpdateFunctor, PlayerCharacter, AIProcess, ExtraDataList, BSFaceGenAnimationData, SubtitleManager, TESTopic, TESTopicInfo, TESPackage, DialoguePackage, BGSScene: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, only what this function uses
+// TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, PlayerCharacter, AIProcess, ExtraDataList, BSFaceGenAnimationData, SubtitleManager, TESTopic, TESTopicInfo, TESPackage, DialoguePackage, BGSScene: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, only what this function uses
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // DialogueItem, MenuTopicManager, BSSoundHandle, DialogueResponse, FaceManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // BSString, TOPIC_INFO_DATA, PACKAGE_DATA, ActorValue, Dialogue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,7 +20,8 @@
 // UpdateSoundCallback, SpeakDoneCallback, ResetPlayerGreetFlag, GetDuration, AdvanceCurrentResponse, IsValid, responses, currentResponse, info, topic, quest, speaker, extraData, soundID, assumeSuccess, state, boolBits, voiceTimer, soundCallBackSet, lastSelectedDialogue, lastSpeaker, currentTopicInfo, lastTopicInfo, menuOpen, waitingToAdvance, lineSkipped, canSkip, emotions, numActorsToMorph, SetExpressionOverride, IsGreetingPlayer, packFlags, packType, kSoundFileDone, kVoiceFileDone: CRASHLOGGER_PDB(59818@2026.10.24)
 // kSoundFileDoneBit, kVoiceFileDoneBit, kDoNotPadVoiceBit, kSoundCallbackSuccessBit: CRASHLOGGER_PDB(59818@2026.10.24); the bit numbers of the flags of these names
 // GetFaceGenAnimationData, GetCurrentScene, Is3rdPersonVisible, GetEmotionType, GetEmotionValue, GetActorValue, kMood, SetSpeakingDone, CreateRefHandle, GetSingleton, currentProcess, dialogueItemTarget, extraList, data, packData, flags, timeUntilReset, text, ClearActionHeadtrackTarget, Reset, a_defaultHold, a_timer, a_resetExpression, a_resetModifierAndPhoneme, a_resetCustom, a_closeEyes, a_akValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSExtraData, BaseExtraList, PresenceBitfield, BSReadWriteLock, _extraData, _lock, _writerThread, BaseExtraList::data, presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSExtraData and PresenceBitfield are forward-declared only
+// BSExtraData, BaseExtraList, PresenceBitfield, _extraData, _lock, BaseExtraList::data, presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSExtraData and PresenceBitfield are forward-declared only
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointerIntrusiveRefCount::Acquire, BSTSmartPointerIntrusiveRefCount::Release: SYMBOLS(tesv-2013-map)
 // BSTSmartPointer, BSTSmartPointer::get, BSTSmartPointer::_ptr, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -47,6 +49,8 @@
 #include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
 #include "../../skyrim_shared/pathfinding/BSTSmartPointerIntrusiveRefCount_68e150.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
 
 class Actor;
 class TESObjectREFR;
@@ -337,12 +341,6 @@ public:
 };
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
 
-// Lets several threads read the extra data, or one change it.
-struct BSReadWriteLock
-{
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 // The extra data attached to a reference.
@@ -509,14 +507,6 @@ public:
     virtual ~ActorState();  // 00
 
     std::uint64_t unk08;  // 08
-};
-
-// Takes the events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
 };
 
 class IPostAnimationChannelUpdateFunctor

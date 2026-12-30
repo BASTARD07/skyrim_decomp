@@ -5,9 +5,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations in the included bsscript headers; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // TESObjectWEAP, PlayerControls: EXE_RTTI; partial views
 // AIProcess::GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name carries the ActorProcess owner and an address suffix, both dropped here
-// InventoryEntryData, InventoryEntryData::object, TESObjectWEAP::WEAPON_TYPE, WEAPON_TYPE::kBow, WEAPON_TYPE::kCrossbow, TESObjectWEAP::weaponData, TESObjectWEAP::animationType, a_left: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectWEAP::WEAPON_TYPE, WEAPON_TYPE::kBow, WEAPON_TYPE::kCrossbow, TESObjectWEAP::weaponData, TESObjectWEAP::animationType, a_left: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/inventory/InventoryEntryData_2284d0.h
 // PlayerControls::RequestAction, kRequestActionMode, g_playerControls31a5698, Text_191d488, IsBowType6c8830, GetRightWeapon6c8830, a_process, kStopActionKind, kActionRightInterrupt, kActionIdle, a_action, a_mode, unk*: GUESS(low)
 // Actor, TESActionData, BGSDefaultObjectManager, BSFixedStringCI and their members: from the included merged headers, labelled there
+// InventoryEntryData::object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/inventory/InventoryEntryData_2284d0.h
 #pragma once
 
 #include <cstddef>
@@ -16,6 +18,7 @@
 #include "bsscript/Actor_6b6cb0.h"
 #include "bsscript/Actor_6c5220.h"
 #include "unmapped/support/FreeFunction_549640.h"
+#include "../inventory/InventoryEntryData_2284d0.h"
 
 extern const char Text_191d488[];
 
@@ -47,13 +50,6 @@ inline bool IsBowType6c8830(const TESObjectWEAP* a_weapon)
     const TESObjectWEAP::WEAPON_TYPE type = a_weapon->weaponData.animationType;
     return type == TESObjectWEAP::WEAPON_TYPE::kBow || type == TESObjectWEAP::WEAPON_TYPE::kCrossbow;
 }
-
-// One stack of items in an inventory. Partial view: the members after the object are left out.
-class InventoryEntryData
-{
-public:
-    TESBoundObject* object;  // 00
-};
 
 class AIProcess
 {

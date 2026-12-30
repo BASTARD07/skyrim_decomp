@@ -6,14 +6,16 @@
 // BSSimpleList::IsEmpty, BSSimpleList::RemoveHead, BSSimpleList::~BSSimpleList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSSimpleList, BSSimpleList::item, BSSimpleList::next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the list stores its first element in the head
 // BGSMessage: EXE_RTTI; the merged headers of BGSMessage give the button list no element type and no members that take elements out
-// BGSMessage::menuButtons, MESSAGEBOX_BUTTON, MESSAGEBOX_BUTTON::text, MESSAGEBOX_BUTTON::conditions, BSFixedString, TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSMessage::DeleteButton, BGSMessage::unk08, BSSimpleList::Remove, BSSimpleList::Clear, BSFixedString::data, a_button, a_item, a_deleter, a_userData, node, previous: GUESS(low)
+// BGSMessage::menuButtons, MESSAGEBOX_BUTTON, MESSAGEBOX_BUTTON::text, MESSAGEBOX_BUTTON::conditions, TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSMessage::DeleteButton, BGSMessage::unk08, BSSimpleList::Remove, BSSimpleList::Clear, a_button, a_item, a_deleter, a_userData, node, previous: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404812d0.cpp:151 resembles BSSimpleList::RemoveHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_2_f4.cpp:61 resembles BSSimpleList::Remove (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 // A singly linked list whose first element is stored in the head itself: the empty list has neither an item nor a next node.
 template <class T>
@@ -68,14 +70,6 @@ public:
     BSSimpleList* next;  // 08
 };
 static_assert(sizeof(BSSimpleList<int>) == 0x10, "BSSimpleList size");
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // external: 0xeb1100
-
-    const char* data;  // 00
-};
 
 class TESCondition
 {
