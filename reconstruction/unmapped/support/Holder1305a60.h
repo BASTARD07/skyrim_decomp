@@ -15,6 +15,8 @@ class Session;
 class Holder1305a60
 {
 public:
+    ~Holder1305a60();  // callee at 0x1303f90
+
     std::uint64_t unk00[3];        // 0x00
     std::shared_ptr<void> shared;  // 0x18
 

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4db71c914228f796ecca5d81bd76f51df0e5d2fd261416ed039f4d0872889eb2.json",
+  "versions": [
+    {
+      "sha256": "4db71c914228f796ecca5d81bd76f51df0e5d2fd261416ed039f4d0872889eb2",
+      "base": null,
+      "added": [
+        "?Forward5da320@ActiveEffect@@QEAAPEAXXZ",
+        "?WeaponForm@ActiveEffect@@QEAAPEAVTESForm@@XZ",
+        "?GetBaseEffect@ActiveEffect@@QEAAPEAVEffectSetting@@XZ",
+        "?Call14b4f0@EffectSetting@@QEAAPEAXXZ"
+      ]
+    }
+  ]
+}

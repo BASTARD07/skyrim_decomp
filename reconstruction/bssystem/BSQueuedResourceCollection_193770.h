@@ -14,10 +14,11 @@
 // EntryDB, Traits: EXE_RTTI; forward-declared only
 // BSModelDB, BSModelDB::DBTraits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // BSQueuedResourceCollectionBase::DoRequestHandles: GUESS(low); the slot the units override, under their name for it
-// ModelHandle, ModelHandle::entry, a_handle, a_name, a_rhs, QueuedResourceEntry::handle, QueuedResourceEntry::name, pending, N, PostFlushNotify::unk0C, unk1C, unk34, Unk01 to Unk12: GUESS(low)
+// ModelHandle, ModelHandle::entry, a_handle, a_name, a_rhs, QueuedResourceEntry::handle, QueuedResourceEntry::name, pending, N, PostFlushNotify::unk0C, unk1C, unk34, Unk01 to Unk12, SetState, a_state, kStateCanceled: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
 #include "../bscore/BSFixedString.h"
 #include "../bscore/BSTArray_301750.h"
@@ -71,6 +72,15 @@ public:
     virtual void Unk02() = 0;  // 02
     virtual void Unk03();      // 03
     virtual void Unk04();      // 04
+
+    // guess: the state of a task that nobody waits for any more.
+    static constexpr std::uint32_t kStateCanceled = 6;
+
+    void SetState(std::uint32_t a_state)
+    {
+        unk0C = a_state;
+        _mm_sfence();  // publish the new state to the loader threads
+    }
 
     std::int32_t  refCount;       // 08
     std::uint32_t unk0C;          // 0C

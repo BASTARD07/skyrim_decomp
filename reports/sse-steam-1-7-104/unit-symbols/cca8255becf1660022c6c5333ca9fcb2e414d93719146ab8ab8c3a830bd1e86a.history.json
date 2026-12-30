@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cca8255becf1660022c6c5333ca9fcb2e414d93719146ab8ab8c3a830bd1e86a.json",
+  "versions": [
+    {
+      "sha256": "cca8255becf1660022c6c5333ca9fcb2e414d93719146ab8ab8c3a830bd1e86a",
+      "base": null,
+      "added": [
+        "?DoGetHasSpeakerBias@BGSSoundOutput@@UEBA_NXZ"
+      ]
+    }
+  ]
+}

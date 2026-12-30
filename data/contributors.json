@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8578,
-      "matched_bytes": 734454
+      "verified_matches": 8585,
+      "matched_bytes": 734789
     },
     "bastard07": {
       "handle": "bastard07",
@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 389,
-      "matched_bytes": 134167
+      "verified_matches": 413,
+      "matched_bytes": 140621
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 356,
-      "matched_bytes": 199108
+      "verified_matches": 365,
+      "matched_bytes": 200732
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 155,
-      "matched_bytes": 15255
+      "verified_matches": 156,
+      "matched_bytes": 15653
     },
     "paultony7": {
       "handle": "paultony7",
@@ -556,8 +556,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 249,
-      "matched_bytes": 7531
+      "verified_matches": 264,
+      "matched_bytes": 16061
     }
   }
 }

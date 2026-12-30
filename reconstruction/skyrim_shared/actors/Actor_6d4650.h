@@ -6,7 +6,7 @@
 // Actor, AIProcess, MagicItem, SpellItem, TESActorBase, TESRace, TESSpellList: EXE_RTTI STANDIN; partial views with what the function uses
 // Actor::FindASpellToUse, QSpellCount, GetSpellItem, SpellAddable, GetLeveledSpells, SetCurrentPackageSpell, BSRandom, UnsignedInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PACKAGE_OBJECT_TYPE, TESLevSpell, TESShout, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, race, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SpellType, kDisease, kAbility, Delivery, kSelf, kTouch, kAimed, CannotCastReason, kOK, kItemCharge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
+// SpellType, kDisease, kAbility, Delivery, kSelf, kTouch, kAimed, CannotCastReason, kOK, kMagicka, kItemCharge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
 // GetSpellType, GetDelivery, CheckCast, a_spell, a_dualCast, a_reason, GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // aMin, aMax, aeSpellType, abDualCast, apReason: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actor, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -59,6 +59,7 @@ namespace MagicSystem
     enum class CannotCastReason : std::uint32_t
     {
         kOK = 0,
+        kMagicka = 1,
         kItemCharge = 5
     };
 }

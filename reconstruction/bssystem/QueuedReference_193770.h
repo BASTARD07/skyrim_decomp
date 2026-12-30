@@ -64,6 +64,7 @@ public:
     // Queues nothing yet.
     QueuedReference(const ObjectRefHandle& a_ref, std::uint32_t a_priority);  // compared: 0x193040
     ~QueuedReference() override;       // 00
+    void Unk0C() override;             // 0C, compared: 0x193b90
     void DoRequestHandles() override;  // 0E, compared: 0x1938b0
     void QueueModels() override;       // 13
     void Unk14() override;             // 14
@@ -86,7 +87,7 @@ protected:
     ObjectRefHandle       hRef;                // 2C0
     std::uint32_t         unk2C4;              // 2C4
     NiPointer<NiAVObject> spCloned3D;          // 2C8
-    void*                 unk2D0;              // 2D0
+    BSTask*               unk2D0;              // 2D0; not counted in this partial view, QueuedReference_1930e0.h has a counted pointer
     bool                  unk2D8;              // 2D8
 };
 static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");

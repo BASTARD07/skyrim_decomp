@@ -7,6 +7,8 @@
 // clipboard, keyMap, flags: GUESS(low); the names in GFxEditTextCharacter_d90620.h
 // unk50, unk58, unk60, unk68, unk6C, unk70, unk74, activeTextColor, activeBackgroundColor, inactiveTextColor, inactiveBackgroundColor: GUESS(low)
 // GRefCountImpl: declared in GRefCountImpl.h
+// EditorKit::Functione523d0, a_keys: GUESS(low)
+// EditorKit::IsSelectable: GUESS(low); the flag has this name in GFxEditTextCharacter_d95000.h
 #pragma once
 
 #include "DocView_e4f8e0.h"
@@ -57,10 +59,14 @@ public:
     ~EditorKit() override;
 
     bool InsertCharacter(std::uint32_t a_character);                // compared: 0xe522a0
+    void Functione523d0(std::uint32_t a_keys);                      // compared: 0xe523d0
     void SetCaretPosition(std::uint64_t a_position, bool a_select);  // callee at 0xe536d0
 
     // Whether the text can not be changed.
     bool IsReadOnly() const { return flags & 1; }
+
+    // Whether the text can be selected.
+    bool IsSelectable() const { return (flags >> 1) & 1; }
 
     // Whether the keys are left to somebody else.
     bool IgnoresKeys() const { return (flags >> 5) & 1; }

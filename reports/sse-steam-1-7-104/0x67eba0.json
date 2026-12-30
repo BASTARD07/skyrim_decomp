@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "44aff04addef20e32203af29df6cd7cfa2e1ac995672399aa1796d0367e432a9",
+        "object_sha256": "a70f8ee8903aa3bcd818c6b3ef56da4f63c1e192c20265020b54d71793c1e51f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
@@ -49,18 +50,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "90e77c364b30ea3be06dc60f763c839e44dfeb0a",
+    "base_sha": "37eb988b1de09c426fc2919fac03ba799993ced7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "79550839b7516bffdf35d3185600f8b16f064a9c",
+    "head_sha": "e6338a04df68463b94602896f2e963f0fe243b0b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52707130325,
+    "run_id": 52812527111,
     "rva": "0x67eba0",
     "schema": 2,
-    "source_sha256": "cd68a1921fe1550b74f383809dcb3701b95dd611cd16d06c0e4306f23f2f77fd",
+    "source_sha256": "0be0ecba4607265acaa9c6154914a37f4fef0d51ef4957b32979c99d3ec14d7b",
     "status": "pass",
     "symbols": [
       "?CalculateSellsBuysObject@Actor@@QEAA_NPEAVTESBoundObject@@_N111@Z"
@@ -105,14 +106,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3f557f594063713c227f67ae8e0488b5bdc045687935f79c263dcccd853c3cbc",
           "code_sections": 1,
-          "object_sha256": "44aff04addef20e32203af29df6cd7cfa2e1ac995672399aa1796d0367e432a9"
+          "object_sha256": "a70f8ee8903aa3bcd818c6b3ef56da4f63c1e192c20265020b54d71793c1e51f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_67eba0.cpp",
-          "source_revision": "cd68a1921fe1550b74f383809dcb3701b95dd611cd16d06c0e4306f23f2f77fd"
+          "source_revision": "0be0ecba4607265acaa9c6154914a37f4fef0d51ef4957b32979c99d3ec14d7b"
         },
         "symbol_map_sha256": "567f8d470a167783dad63e98fb36c844413168f14e56a2a4133bf678e89a6d3c",
         "target": {
@@ -188,9 +189,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_67eba0.cpp",
-    "digest": "cd68a1921fe1550b74f383809dcb3701b95dd611cd16d06c0e4306f23f2f77fd",
+    "digest": "0be0ecba4607265acaa9c6154914a37f4fef0d51ef4957b32979c99d3ec14d7b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",

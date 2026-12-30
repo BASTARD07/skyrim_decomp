@@ -8,20 +8,14 @@
 // bhkSerializable::LinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // bhkCinfo, bhkCinfo::unk00, bhkCinfo::unk08, bhkConstraintCinfo, bhkConstraintCinfo::~bhkConstraintCinfo, bhkConstraintCinfo::entityA, bhkConstraintCinfo::entityB, bhkSerializable::cinfo, bhkConstraint::GetCinfo, a_cinfo, a_free, a_created: GUESS(low)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "declarations/NiObject.h"
-
-// Only the two calls the function makes are declared.
-class NiStream
-{
-public:
-    std::uint32_t GetNumberOfLinkIDs();   // callee at 0xee53f0
-    NiObject*     GetObjectFromLinkID();  // callee at 0xee5390
-};
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 class bhkWorld;
 class hkpWorld;

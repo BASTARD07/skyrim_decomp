@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The adapted body of MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementHandlerAgentSprintActionTrigger, UpdateSmallDelta, MovementHandlerAgent, MovementHandlerAgentUpdateDataSmallDelta, IMovementControllerAgent, IMovementControllerRegisterInterface, QueryInterface, pMovementController, bWantSprinting, GetPosition, GetAngle, GetWidth, GetSprintSpeed, GetPointOnPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MovementAgent, IMovementHandlerAgent, IPipelineStageInterface, BSIntrusiveRefCounted: EXE_RTTI
+// MovementAgent, IMovementHandlerAgent, IPipelineStageInterface: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // IMovementSetSprinting: from skyrim/ai/movement/IMovementSetSprinting_7a63f0.h, labelled there
 // TypeData, MaxSpeeds, speeds, rotateWhileMovingRun, typeName, defaultData, directional, movementSpeed, rotationSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementHandlerUpdateDataSmallDelta, IMovementQueryPathFollowing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only the members and slots used here
@@ -33,6 +34,7 @@
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim/ai/movement/IMovementSetSprinting_7a63f0.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 class INISettingCollection;
 
@@ -178,11 +180,6 @@ struct MovementHandlerUpdateDataSmallDelta
 struct MovementHandlerAgentUpdateDataSmallDelta
 {
     MovementHandlerUpdateDataSmallDelta& data;  // 00
-};
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
 };
 
 class MovementAgent
