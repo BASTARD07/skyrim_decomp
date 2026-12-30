@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names, also through hkReferencedObject_af3a50.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; a location in the Fallout 3 sibling, reported by the origin check and not opened; CrashLogger PDB names, also through hkReferencedObject_af3a50.h).
 // Code origin: original reconstruction written from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpShapeType, userData, type, hkpShapeContainer, hkpShapeCollection, CollectionType, kList, kExtendedMesh, disableWelding, collectionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the enumerators are only those used here
