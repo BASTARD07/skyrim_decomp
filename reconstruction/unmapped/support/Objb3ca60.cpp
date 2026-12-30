@@ -6,7 +6,7 @@
 // CI hash: 0xb3ca60 ?Functionb3ca60@Objb3ca60@@QEAAXXZ
 #include "Objb3ca60.h"
 
-// Register the predictive collision callbacks for the default shape pair.
+// Register the predictive collision callbacks.
 void Objb3ca60::Functionb3ca60()
 {
     Callbacks agent;
