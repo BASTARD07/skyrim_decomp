@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "34825e9b7513d356376ba86c0740b008a2b93060ea90e60eeefb94b638f6e688",
+        "object_sha256": "8e2d0f86e2fd6786debffbdf106fd3a8851e61163fbfa160e2111de0a11ffefa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0980.h",
           "reconstruction/skyrim/ai/PlayerCharacter_7553e0.cpp",
           "reconstruction/skyrim/ai/PlayerCharacter_7553e0.h",
+          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52673614991,
     "rva": "0x7553e0",
     "schema": 2,
-    "source_sha256": "7f35bec71469f829dd831b45d5d1608e4d7e49c8d5eb1a6df97e883d9cb3a13a",
+    "source_sha256": "b9570ba42ba8a77a8437321b47ef350d3d389c8c5c36178e463b9b55d5cb33fa",
     "status": "pass",
     "symbols": [
       "?GetNumberOfFollowers@PlayerCharacter@@QEAAHXZ"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7697aa556967c7cde7f475c7b7c7149e0a065a7b3dd903ff1abbda8ceebe899d",
           "code_sections": 4,
-          "object_sha256": "34825e9b7513d356376ba86c0740b008a2b93060ea90e60eeefb94b638f6e688"
+          "object_sha256": "8e2d0f86e2fd6786debffbdf106fd3a8851e61163fbfa160e2111de0a11ffefa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/PlayerCharacter_7553e0.cpp",
-          "source_revision": "7f35bec71469f829dd831b45d5d1608e4d7e49c8d5eb1a6df97e883d9cb3a13a"
+          "source_revision": "b9570ba42ba8a77a8437321b47ef350d3d389c8c5c36178e463b9b55d5cb33fa"
         },
         "symbol_map_sha256": "a5c427ddda33193181a3791dabab06a8fb7f2e35e21faecf98e9cdd43619935c",
         "target": {
@@ -213,13 +214,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/PlayerCharacter_7553e0.cpp",
-    "digest": "7f35bec71469f829dd831b45d5d1608e4d7e49c8d5eb1a6df97e883d9cb3a13a",
+    "digest": "b9570ba42ba8a77a8437321b47ef350d3d389c8c5c36178e463b9b55d5cb33fa",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0980.h",
       "reconstruction/skyrim/ai/PlayerCharacter_7553e0.cpp",
       "reconstruction/skyrim/ai/PlayerCharacter_7553e0.h",
+      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]

@@ -34,6 +34,7 @@
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../skyrim_shared/actors/TESForm_2b67f0.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -45,21 +46,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSExtraData;
 class TESObjectCELL;
