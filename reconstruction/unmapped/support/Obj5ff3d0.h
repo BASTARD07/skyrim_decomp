@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image and shared community declarations).
+// Source exposure: mixed (pinned image, shared community declarations and fo4-pdb names via MemoryManager.h).
 // Code origin: original reconstruction informed by the existing MemoryManager, BSTArray and Owner125ad10 headers.
+// MemoryManager, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager::Instance: SYMBOLS(fo4-pdb)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj5ff3d0, Base5ff3d0, Buffer5ff3d0, Resource5ff3d0: STANDIN GUESS(low)
 // unk00, unk28, unk58, unk68, unk148, unkB0, shared, callback, buffer, strings, resource, owner, link, Delete5ff3d0, object, allocation: GUESS(low)

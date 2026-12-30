@@ -6,7 +6,7 @@
 // CI hash: 0x605880 ?Function605880@Obj605880@@QEAAHV?$function@$$A6AXXZ@std@@V?$function@$$A6AXH@Z@3@@Z
 #include "Obj605880.h"
 
-// Keep the callbacks while the download starts. Clear them on failure.
+// Install both callbacks and clear them if the service returns a nonzero result.
 int Obj605880::Function605880(Callback1_605bc0 done, Callback2_605bc0 failed)
 {
     if (!service605880->GetCount()) {

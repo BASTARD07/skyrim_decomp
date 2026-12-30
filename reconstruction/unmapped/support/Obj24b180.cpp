@@ -16,6 +16,8 @@ bool Obj24b180::Load(TESFile& file)
     bool read = false;
     if (file.GetCurrentSubRecordType() == kEntries) {
         const auto bytes = file.GetChunkSize();
+        // NOTE: original assumes complete records and a count that fits in one byte.
+        // On malformed input the narrowed count can be zero or the read can exceed the allocated array.
         count = static_cast<unsigned char>(bytes / sizeof(Entry24b180));
         if (bytes % count == 0) {
             entries = new Entry24b180[count];

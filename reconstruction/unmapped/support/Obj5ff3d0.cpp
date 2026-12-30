@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image and shared community declarations).
+// Source exposure: mixed (pinned image, shared community declarations and fo4-pdb names via MemoryManager.h).
 // Code origin: original reconstruction informed by the existing MemoryManager, BSTArray and Owner125ad10 headers.
+// MemoryManager, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager::Instance: SYMBOLS(fo4-pdb)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5ff3d0 Obj5ff3d0::~Obj5ff3d0

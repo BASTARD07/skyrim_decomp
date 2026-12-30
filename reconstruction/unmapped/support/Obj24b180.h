@@ -15,12 +15,14 @@
 #include <intrin.h>
 
 struct Triple24b180 {
+    // Start each coordinate at zero.
     Triple24b180() : x(0), y(0), z(0) {}
 
     unsigned x;
     unsigned y;
     unsigned z;
 
+    // Reverse the byte order of all three coordinates.
     void Swap()
     {
         x = _byteswap_ulong(x);  // Reverse the first coordinate.

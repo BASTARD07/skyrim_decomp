@@ -23,7 +23,7 @@ struct Obj605880
     unsigned char unk88[12];
     unsigned count;
 
-    // The shared State_605bc0 groups the count with its neighbor. This view names it separately.
+    // State_605bc0 has one 64-bit field at 0x90. This view needs the count at 0x94 separately.
     void Reset(Callback1_605bc0 done, Callback2_605bc0 failed);
     void ShowMessageBox();
     int Function605880(Callback1_605bc0 done, Callback2_605bc0 failed);
