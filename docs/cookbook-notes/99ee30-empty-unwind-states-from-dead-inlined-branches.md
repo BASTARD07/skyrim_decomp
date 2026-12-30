@@ -1,13 +1,13 @@
-# 0x6dc610 ActorEquipManager::Function6dc610
+# 0x99ee30 MapMenu_99ee30::sub_1408E7530
 
 <!-- tags: abi/exception, wall/inlining -->
 
-- Function: 0x6dc610 ActorEquipManager::Function6dc610
-- Label: GUESS(low)
+- Function: 0x99ee30 MapMenu_99ee30::sub_1408E7530
+- Label: CRASHLOGGER_PDB(59818@2026.10.24)
 - Outcome: fixed
 - Cause: inlining
 - Best score: all code bytes equal, only the exception data differed
-- Attempts: 40
+- Attempts: 9
 
 ## What differed
 Every instruction matched, but the target's unwind map had extra states without an action that no address uses.
@@ -22,10 +22,10 @@ rule out holds a `new`, a lock guard or a local with a destructor. The state map
 ## Spelling that fixed it
 Find the callee. It is often a function of its own in the image and already matched, and the caller frequently has a
 second, not inlined call to it. Make its complete body visible as an `inline` function and call it with the constants.
-Here that is 0x6dde60 with a null extra data argument. The same step closed three more functions:
+Here that is the merged 0x99bbf0 (`MapMenu::sub_1408E4360`) called with a false flag, which rules out the branch holding
+an `AutoMemContext`. The same step closed two more functions:
 
 - 0x2343b0: the merged `InventoryChanges::FindEntry` with two zero arguments.
-- 0x99ee30: the merged 0x99bbf0 with a false flag.
 - 0x637d20: the text reader 0x637b30 with a stack buffer, then a string constructor whose branch for a null text cannot run.
 
 A second check for the same symptom: an early exit out of a scope that holds an object with a destructor.
