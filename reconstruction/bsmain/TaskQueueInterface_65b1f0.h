@@ -16,7 +16,7 @@
 // Function784ad0: GUESS(low); as in the merged unit bsscript/ConsoleFunctions_379f60.h
 // g_taskQueue3242650, g_tes32303b8, g_processLists219e570: GUESS(low); the names of many merged units
 // g_secondsSinceLastFrame3275608, g_updateTime219e5f0: GUESS(low); as in the merged units skyrim/ai/DialoguePackage_7b91d0.h and gamebryo/nimain/NiAVObject_2d67d0.h
-// Function6670d0, Function667070, Function667130, Function77eb20, a_package, a_effect: GUESS(low)
+// Function6670d0, Function667070, Function667130, Function667270, Function77eb20, a_package, a_effect: GUESS(low)
 // BSTempEffect, Character, TESObjectREFR, TESPackage, TESWorldSpace, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // PackedTaskQueue, mainQueue, otherQueue, activeQueue: GUESS(low); activeQueue is the taskQueue of the merged unit bscore/TaskQueueInterface_66bfc0.h
 #pragma once
@@ -39,6 +39,7 @@ class TaskQueueInterface
 public:
     void Function6670d0();  // callee at 0x6670d0; guess: takes the queue for this thread
     void Function667130();  // compared: 0x667130, in bsmain/TaskQueueInterface_667130.cpp
+    void Function667270();  // compared: 0x667270, in bsmain/TaskQueueInterface_667270.cpp
     void Function667070();  // callee at 0x667070; guess: gives the queue back
 
     void Function6683b0(Character* a_queued);                                              // callee at 0x6683b0

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1e918e250013ee9807b43f1e201073c52c2cc7c4a5efd5b9cb8fd38faf88c9b3",
+        "object_sha256": "685198627be5a6d3b7ae3b04215db97ab591ef83ce7f86a7c90c9fe0dc61b696",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/ArrayAllocatorFunctorLayout.h",
@@ -39,26 +39,28 @@
           "reconstruction/unmapped/support/BSLegalDocument_125c280.h",
           "reconstruction/unmapped/support/BSStringT_5f8e60.h",
           "reconstruction/unmapped/support/BSUserContent.h",
+          "reconstruction/unmapped/support/ConsoleEntry_5fcc20.h",
           "reconstruction/unmapped/support/FreeFunction_5fa200.h",
           "reconstruction/unmapped/support/FreeFunction_5fa500.cpp",
-          "reconstruction/unmapped/support/FreeFunction_5fa500.h"
+          "reconstruction/unmapped/support/FreeFunction_5fa500.h",
+          "reconstruction/unmapped/support/Function_10d6a0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bd0e0f4debdeebacc2b7a48a4763a8367f40c24",
+    "base_sha": "be7bae0472bf6b56fe546f91e09e3e03a3b2fee1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "cdec696f296801f9e92acd22a427b0e36f12949e",
+    "head_sha": "745d815708c109d97466ac45a57d4b04bf9bd74e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +73,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52615774277,
+    "run_id": 52685692895,
     "rva": "0x5fa500",
     "schema": 2,
-    "source_sha256": "229491cea3b549fa0c99a945e0060a4b96673adc1c85ade317b9405760ee028b",
+    "source_sha256": "453a7c0b596e0f6884ef9f76f43730c2847848f20a11cc021a362c45f6a2fcba",
     "status": "pass",
     "symbols": [
       "?Function5fa500@@YAXIPEAVForm32049c0@@AEBV?$CopiedList_5fa200@VBSLegalDocument@BSPlatform@@@@@Z"
@@ -103,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c0cf49a93f2acc7e90ec13470d25d8b24458f3edf096b287d9da8c8b455824ec",
           "code_sections": 3,
-          "object_sha256": "1e918e250013ee9807b43f1e201073c52c2cc7c4a5efd5b9cb8fd38faf88c9b3"
+          "object_sha256": "685198627be5a6d3b7ae3b04215db97ab591ef83ce7f86a7c90c9fe0dc61b696"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_5fa500.cpp",
-          "source_revision": "229491cea3b549fa0c99a945e0060a4b96673adc1c85ade317b9405760ee028b"
+          "source_revision": "453a7c0b596e0f6884ef9f76f43730c2847848f20a11cc021a362c45f6a2fcba"
         },
         "symbol_map_sha256": "5258487ef20bf5ff41e8389777964f733670b55efc5b8aa692eb89e28b4ef136",
         "target": {
@@ -204,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_5fa500.cpp",
-    "digest": "229491cea3b549fa0c99a945e0060a4b96673adc1c85ade317b9405760ee028b",
+    "digest": "453a7c0b596e0f6884ef9f76f43730c2847848f20a11cc021a362c45f6a2fcba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/ArrayAllocatorFunctorLayout.h",
@@ -217,9 +219,11 @@
       "reconstruction/unmapped/support/BSLegalDocument_125c280.h",
       "reconstruction/unmapped/support/BSStringT_5f8e60.h",
       "reconstruction/unmapped/support/BSUserContent.h",
+      "reconstruction/unmapped/support/ConsoleEntry_5fcc20.h",
       "reconstruction/unmapped/support/FreeFunction_5fa200.h",
       "reconstruction/unmapped/support/FreeFunction_5fa500.cpp",
-      "reconstruction/unmapped/support/FreeFunction_5fa500.h"
+      "reconstruction/unmapped/support/FreeFunction_5fa500.h",
+      "reconstruction/unmapped/support/Function_10d6a0.h"
     ]
   },
   "submitter": "unwit1",

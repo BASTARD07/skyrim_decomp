@@ -1,25 +1,18 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorKnowledge, NiRefObject, Actor, TESObjectREFR, TESForm, BSHandleRefObject, ActorProcess: EXE_RTTI
+// ActorKnowledge, NiRefObject, Actor, TESObjectREFR, BSHandleRefObject, ActorProcess: EXE_RTTI
 // ActorKnowledge::owner, ActorKnowledge::target, ActorKnowledge::detectionQueuedTimeStamp, AITimeStamp, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorKnowledge::QueueDetection, DetectionQueue, Enqueue, g_detectionQueue3250828, ActorProcess::NoteDetectionQueued, stamp, queuedAt, knowledge, g_unqueuedTime17f4248, queuedBefore, unk*: GUESS(low)
 // HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
 // BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    // 08
-    std::uint8_t unk08[0x18];
-};
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

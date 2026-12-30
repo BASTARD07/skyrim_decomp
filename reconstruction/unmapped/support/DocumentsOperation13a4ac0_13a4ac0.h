@@ -4,7 +4,9 @@
 // Adapted bodies: the constructor's last statement follows that of Login13b7260, 0x13b7260 (unmapped/support/Login13b7260_13b7260.cpp, this project, CC0-1.0).
 // bnet::Legal::Document, DocumentsCallback: EXE_RTTI; the type information names the callback's template arguments, the short name for it is a guess
 // DocumentsHandler, DocumentsRequest1424430, DocumentsOperation13a4ac0, HandleReply_13a59a0, DeleteDocumentsCallback_12a8ea0, DeleteDocumentsRequest_13a41f0, DestroyDocumentsHandler_13a5c10: GUESS(low) STANDIN
-// queues, callback, progress, unk164, isStopped, pending, a_first, a_second, a_payload, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler: GUESS(low)
+// Referent13190e0: GUESS(low); only named here, as in unmapped/support/FreeFunction_13190e0.h
+// InlineText14242a0: GUESS(low); only forward declared here, unmapped/support/QueryRequest14242a0.h defines it
+// queues, callback, progress, unk164, isStopped, pending, a_first, a_second, a_payload, a_unk164, a_queues, a_callback, a_reply, a_request, a_handler, a_ref: GUESS(low)
 // Slot03, Slot06, AsyncSlot00, AsyncSlot01, Unk_03, Unk_04, Composite_14810d0, Node_14810d0, GetId, CallbackQueues, MakeUnique, MakeRequestJob_13e55a0, ServiceRequest, Response13b0ab0, bnet::impl::StdAllocator, bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr: from the included headers, labelled there
 // bnet::impl::FixedVector: EXE_RTTI; declared and labelled in the included header LegalDocuments.h
 // Payload1319d50: GUESS(low); only named here, as in unmapped/support/FreeFunction_1319d50.h
@@ -13,6 +15,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 
 #include "Callback.h"
 #include "FreeFunction_1320610.h"
@@ -33,6 +36,13 @@ using DocumentsHandler = DocumentsCallback::Base::Function::ICopyableCallable;
 
 // guess: the text that the request sends as its second parameter.
 class Payload1319d50;
+
+// guess: the shared object that the source of the other request is made from.
+struct Referent13190e0;
+
+// guess: the text that the other request sends as a parameter; defined in QueryRequest14242a0.h.
+template <std::size_t N>
+struct InlineText14242a0;
 
 // The request that asks for the documents. The merged QueryRequest1424430.h has its constructor for a class on the bases of
 // bssystem/WebRequest_1353b50.h, which cannot be included together with Callback.h: each has a constant kInvalidRequest of its own.
@@ -60,6 +70,8 @@ class DocumentsOperation13a4ac0 : public Composite_14810d0, public Node_14810d0
 {
 public:
     DocumentsOperation13a4ac0(std::uint32_t a_first, std::uint32_t a_second, const Payload1319d50& a_payload, bool a_unk164, const CallbackQueues& a_queues, bnet::UniquePtr<DocumentsCallback>&& a_callback);  // compared: 0x13a4ac0
+    // Sends the request of QueryRequest14242a0.h in place of the one for the documents.
+    DocumentsOperation13a4ac0(std::shared_ptr<Referent13190e0> a_ref, const InlineText14242a0<0x20>& a_second, bool a_unk164, const CallbackQueues& a_queues, bnet::UniquePtr<DocumentsCallback>&& a_callback);  // compared: 0x13a47b0
     ~DocumentsOperation13a4ac0() override;  // 00, 0x13a4f70 is its deleting form
     void  Slot03() override;                // 03, 0x13a51d0
     bool  Slot06() override;                // 06, 0x13a5190

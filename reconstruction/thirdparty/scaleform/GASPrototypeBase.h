@@ -9,6 +9,7 @@
 // GMemoryHeap, GMemoryHeap::Alloc: from thirdparty/scaleform/GArrayDataBase_e5f480.h, labelled there
 // Adapted bodies: SDBMHash, from GFixedSizeHash::SDBM_Hash in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFixedSizeHash.h (MIT)
 // GASValue::kNumber, GASValue::number, a_number: GUESS(low)
+// GASStringNode::ResolveLowercase_d0aa20, GASObjectInterface::GetMemberRaw, GASValue::operator=, a_env: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +28,8 @@ class MemberVisitor;
 // One interned string.
 struct GASStringNode
 {
-    void ReleaseNode();  // callee at 0xd0a7e0
+    void ReleaseNode();              // callee at 0xd0a7e0
+    void ResolveLowercase_d0aa20();  // callee at 0xd0aa20: makes the lower-case form and keeps it
 
     // Changes the count and gives the string back when nothing uses it.
     void AddReferences(std::int32_t a_change)
@@ -263,6 +265,7 @@ public:
     }
     explicit GASValue(const FunctionRef& a_function);  // callee at 0xd0baa0
     GASValue(const GASValue& a_other);                 // callee at 0xd0b700
+    void operator=(const GASValue& a_other);           // callee at 0xd0be80
     ~GASValue();                                       // callee at 0xd0be30
 
     GASObject* ObjectFromd0e3b0(GASEnvironment* a_environment) const;  // callee at 0xd0e3b0
@@ -317,7 +320,7 @@ public:
     virtual void InterfaceSlot01();
     virtual void InterfaceSlot02();
     virtual void InterfaceSlot03();
-    virtual void InterfaceSlot04();
+    virtual bool GetMemberRaw(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value);  // 04, callee at 0xd12890
     virtual void InterfaceSlot05();
     virtual void InterfaceSlot06();
     virtual void InterfaceSlot07();

@@ -12,6 +12,7 @@
 #include <cstdint>
 
 #include "gamebryo/nimain/NiNode_ee1330.h"
+#include "../gamebryo/nimain/AutoMemContext_9e3870.h"
 
 // What a pass list is built for; kUnk1B has no recovered name.
 enum class RENDER_MODE : std::int32_t
@@ -330,19 +331,6 @@ public:
 static_assert(offsetof(BSLightingShaderProperty, shadowMapOrMaskPasses) == 0xB8, "shadowMapOrMaskPasses offset");
 static_assert(offsetof(BSLightingShaderProperty, specularLODFade) == 0x100, "specularLODFade offset");
 static_assert(sizeof(BSLightingShaderProperty) == 0x160, "BSLightingShaderProperty size");
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-// Selects the thread's allocation context for the lifetime of the object.
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768) { g_memoryContext_tls_0x768 = a_context; }
-    ~AutoMemContext() { g_memoryContext_tls_0x768 = previous; }
-
-private:
-    std::uint32_t previous;
-};
 
 extern BSShader*   g_utilityShader;    // 0x3698b60
 extern BSShader*   g_lightingShader;   // 0x3436400

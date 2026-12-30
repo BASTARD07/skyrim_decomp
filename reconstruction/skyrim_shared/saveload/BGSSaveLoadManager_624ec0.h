@@ -24,40 +24,11 @@
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
+#include "BSWin32SaveDataSystemUtility_623080.h"
 
 extern const char g_emptyText1b58020[];  // rva: 0x1b58020
 
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr);  // callee at 0xcdd6d0, declared only
-
-// Partial view: the two bytes the event carries.
-struct BGSSaveLoadManagerEvent
-{
-    std::uint8_t eventType;   // 00
-    bool         isFinished;  // 01
-};
-
-// Partial view of an event source; its own members are not declared.
-template <class Event>
-class BSTEventSource
-{
-public:
-    void SendEvent(const Event& a_event);  // callee at 0x62f290, declared only; the community header takes a pointer
-
-    std::uint8_t unk00[0x58];  // 00
-};
-
-class BSSaveDataEvent;
-class BSSystemEvent;
-
-enum class BSEventNotifyControl
-{
-    kContinue = 0
-};
-
-struct RaceSexMenuEvent
-{
-    struct NameChangedEvent;
-};
 
 template <class Event>
 class BSTEventSink
@@ -66,54 +37,6 @@ public:
     virtual ~BSTEventSink();                                                                                    // 00
     virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
-
-// Partial view: a small parameter block that three small functions fill in.
-class Obj159b3b0
-{
-public:
-    Obj159b3b0& Function159b3b0(std::uint16_t a_arg1, std::uint16_t a_arg2, std::uint64_t a_arg3);  // callee at 0x159b3b0, declared only
-    void Function159b440(bool a_value);           // callee at 0x159b440, declared only
-    void Function159b420(std::uint32_t a_value);  // callee at 0x159b420, declared only
-
-    std::uint64_t unk00;  // 00
-    std::uint32_t unk08;  // 08
-    std::uint16_t unk0C;  // 0C
-    std::uint16_t unk0E;  // 0E
-    std::uint8_t  unk10;  // 10
-};
-static_assert(sizeof(Obj159b3b0) == 0x18, "Obj159b3b0 size");
-
-// Partial view: only the virtual functions, up to the last one called.
-class BSWin32SaveDataSystemUtility
-{
-public:
-    virtual ~BSWin32SaveDataSystemUtility();  // 00
-    virtual bool CreateSaveDirectory(const char* a_pathName, bool a_ignoreINI);  // 01
-    virtual int  PrepareFileSavePath(const char* a_fileName, char* a_dst, bool a_tmpSave, bool a_ignoreINI);  // 02
-    virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual std::int32_t Unk_0C(const char* a_pattern, void* a_first, void* a_second);  // 0C
-    virtual void Unk_0D();  // 0D
-    virtual void Unk_0E();  // 0E
-    virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
-    virtual void Unk_11();  // 11
-    virtual void Unk_12();  // 12
-    virtual void Unk_13();  // 13
-    virtual void Unk_14();  // 14
-    virtual void Unk_15();  // 15
-    virtual void Unk_16();  // 16
-    virtual void Unk_17(const char* a_file, const Obj159b3b0* a_request);  // 17
-};
-
-BSWin32SaveDataSystemUtility* GetSaveDataSystemUtility();  // callee at 0x159a8d0, declared only
 
 // Partial view of the object that reads one save file.
 class SaveFileReader6149f0

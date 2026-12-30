@@ -2,23 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; the counted pointers come from the included header, the load arguments follow the merged skyrim/papyrus/Game_a25480.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedHead_198150: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; the merged bssystem/QueuedHead.h has the constructor view without the virtual functions
-// TESForm, formFlags, formID, TESObjectREFR, OBJ_REFR::objectReference, GetBaseObject, TESNPC, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESObjectREFR, OBJ_REFR::objectReference, GetBaseObject, TESNPC, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // BSFaceGenManager_198150, g_global219e5e0, QueueHead, GetFaceGenPath, RequestModel_fc8e80, LoadModels, model, state, priority, kPlayerFormID, kMaxPath, Slot01 to Slot08 and every name not listed above: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
-// The start of a form.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint64_t unk18;      // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The base form of a person.

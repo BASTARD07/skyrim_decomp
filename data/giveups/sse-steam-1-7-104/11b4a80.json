@@ -22,6 +22,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "members for the type and the priority"
+      ],
+      "still_differs": "the guard stands in another place on the stack",
+      "suspected_cause": "the class of the lock guard",
+      "best_similarity": 73.63,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

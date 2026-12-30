@@ -10,6 +10,7 @@
 // CameraPlace, CameraPlace::position, CameraPlace::rotation, CameraMove, CameraMove::Function9737c0, CameraMove::unk00, CameraMove::from, CameraMove::to, CameraMove::duration, CameraMove::startTime, CameraMove::finished, a_place: GUESS(low); that the places are the camera's is a guess; the merged skyrim/camera/RaceSexCamera_9678c0.h gives the same global and Function9737c0 a place with three angles; guess: the longer type fits better, because four numbers are multiplied here
 // CameraTurn, CameraTurn::from, CameraTurn::to, CameraTurn::duration, Global219e5e0::Function4327b0, Function96ada0, RaceSexMenu::Function96b7d0: GUESS(low)
 // Global219e5e0, g_global219e5e0: STANDIN GUESS(low); as in the merged unit gamebryo/nimain/NiAVObject_43d930.h
+// RaceSexMenu::Function971760, a_second: GUESS(low)
 // g_cameraMove20bb890, g_cameraMoveTime20bb828, g_cameraPlace3258540, g_cameraPlace3258560, g_cameraTurn3258478, g_string1976e88, args, unk08, unk18, unk030: GUESS(low)
 #pragma once
 
@@ -120,6 +121,7 @@ class RaceSexMenu : public IMenu
 {
 public:
     void Function96b7d0();               // compared: 0x96b7d0
+    void Function971760(bool a_second);  // compared: 0x971760
 
     std::uint8_t unk030[0x170];  // 030
     bool         unk1A0;        // 1A0

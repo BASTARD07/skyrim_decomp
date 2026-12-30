@@ -5,10 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e80000_3_f5_mnipoint3math-nipoint3ops-nipoint3.cpp:103
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dbd750.cpp:95 resembles HasRagdollFunctor::HasRagdollFunctor (its Actor::ProcessEvent was read for comparison; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// Actor follows the RTTI base list. TESForm folds BaseFormComponent into its virtual slots.
-// TESForm, TESObjectREFR, MagicTarget, Actor, bhkCharacterController, BShkbAnimationGraph, BSAnimationGraphManager: STANDIN EXE_RTTI; partial views
+// Actor follows the RTTI base list.
+// TESObjectREFR, MagicTarget, Actor, bhkCharacterController, BShkbAnimationGraph, BSAnimationGraphManager: STANDIN EXE_RTTI; partial views
 // TESBoundObject, hkVector4, quad, OBJ_REFR, objectReference, angle, location, TESObjectREFR::data, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, graphs, updateLock, dependentManagerLock, activeGraph, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetPositionImpl, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, flags, pitchAngle, rollAngle, GetHeading, a_ignoreRaceSettings, ProcessEvent, a_event, a_source, a_out, a_point, a_position, a_angleZ, sourceFiles, formFlags, formID, inGameFormFlags, formType, postUpdateDispelList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetPositionImpl, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, flags, pitchAngle, rollAngle, GetHeading, a_ignoreRaceSettings, ProcessEvent, a_event, a_source, a_out, a_point, a_position, a_angleZ, postUpdateDispelList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetAnimationDelta, SetAnimationAngleMod, SetAnimationAngleModX, SetAnimationAngleModZ, GetCharController, processLevel: GUESS(medium); after the community AIProcess / character-controller names
 // ActorProcess, Actor::IsInRagdollState, TESObjectREFR::SetPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::SetRotationZ: GUESS(medium); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0e20.h
@@ -16,6 +16,7 @@
 // VisitGraphs6b7c40: GUESS(low); after the merged unit gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -34,6 +35,7 @@
 #include "gamebryo/nimain/NiTransform_3508d0.h"
 #include "skyrim_shared/actors/ActorState_785fe0.h"
 #include "skyrim_shared/refs/BSPointerHandle_2e7400.h"
+#include "../forms/TESForm.h"
 
 class TESBoundObject;
 struct BSAnimationGraphEvent;
@@ -172,78 +174,6 @@ static_assert(offsetof(BSAnimationGraphManager, graphs) == 0x40, "BSAnimationGra
 static_assert(offsetof(BSAnimationGraphManager, updateLock) == 0xA0, "BSAnimationGraphManager::updateLock offset");
 static_assert(offsetof(BSAnimationGraphManager, activeGraph) == 0xB0, "BSAnimationGraphManager::activeGraph offset");
 
-// Anything that the data files or a save can describe. Partial view.
-class TESForm
-{
-public:
-    virtual ~TESForm();    // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void Unk0A();  // 0A
-    virtual void Unk0B();  // 0B
-    virtual void Unk0C();  // 0C
-    virtual void Unk0D();  // 0D
-    virtual void Unk0E();  // 0E
-    virtual void Unk0F();  // 0F
-    virtual void Unk10();  // 10
-    virtual void Unk11();  // 11
-    virtual void Unk12();  // 12
-    virtual void Unk13();  // 13
-    virtual void Unk14();  // 14
-    virtual void Unk15();  // 15
-    virtual void Unk16();  // 16
-    virtual void Unk17();  // 17
-    virtual void Unk18();  // 18
-    virtual void Unk19();  // 19
-    virtual void Unk1A();  // 1A
-    virtual void Unk1B();  // 1B
-    virtual void Unk1C();  // 1C
-    virtual void Unk1D();  // 1D
-    virtual void Unk1E();  // 1E
-    virtual void Unk1F();  // 1F
-    virtual void Unk20();  // 20
-    virtual void Unk21();  // 21
-    virtual void Unk22();  // 22
-    virtual void Unk23();  // 23
-    virtual void Unk24();  // 24
-    virtual void Unk25();  // 25
-    virtual void Unk26();  // 26
-    virtual void Unk27();  // 27
-    virtual void Unk28();  // 28
-    virtual void Unk29();  // 29
-    virtual void Unk2A();  // 2A
-    virtual void Unk2B();  // 2B
-    virtual void Unk2C();  // 2C
-    virtual void Unk2D();  // 2D
-    virtual void Unk2E();  // 2E
-    virtual void Unk2F();  // 2F
-    virtual void Unk30();  // 30
-    virtual void Unk31();  // 31
-    virtual void Unk32();  // 32
-    virtual void Unk33();  // 33
-    virtual void Unk34();  // 34
-    virtual void Unk35();  // 35
-    virtual void Unk36();  // 36
-    virtual void Unk37();  // 37
-    virtual void Unk38();  // 38
-    virtual void Unk39();  // 39
-    virtual void Unk3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // What a reference stands for, where it is and how it is turned.

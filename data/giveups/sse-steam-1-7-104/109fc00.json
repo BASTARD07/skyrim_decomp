@@ -35,6 +35,21 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/109fc00.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the factor by value in a vector",
+        "a named scaled vector"
+      ],
+      "still_differs": "it matches only with a null test of the data after its first use",
+      "suspected_cause": "an inline method that takes the data",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

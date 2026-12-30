@@ -1,15 +1,21 @@
-// Source exposure: mixed (binary-analysis of the pinned image; community headers; CrashLogger PDB names; the merged headers named below; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (binary-analysis of the pinned image; community headers; CrashLogger PDB names; the merged headers named below; FO4 sibling game-code bodies, through the merged bscore/BSTArray_ce0a20.h; New Vegas and FO4 sibling names, through merged headers; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
+// Code origin: original reconstruction from the pinned image listing, except the two array helpers listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::clouds, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::flags, Sky::Mode, kNone, kInterior, kSkyDomeOnly, kFull, Sky::ResetWeather, NiTexture::IncRefCount, kWorldMapWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWeather, Calendar, Calendar::GetHour, NiTexture, NiPointer, Clouds, Clouds::clouds, Clouds::numLayers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Sky::storedWorldMapCloudTextures, Sky::Update: CRASHLOGGER_PDB(59818@2026.10.24)
-// Sky::SetMode: as in the merged bsmain/TES_1a3f40.h, labelled there
-// Sky::PerformWeatherStateOp, Sky::WeatherStateOperation, WSO_SAVE, WSO_LOAD, WSO_CLEAR: as in the merged skyrim_shared/sky/Sky_4181d0.h, labelled there
+// Sky::storedWorldMapCloudTextures, Sky::Update, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sky::SetMode: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged bsmain/TES_1a3f40.h
+// Sky::PerformWeatherStateOp, Sky::WeatherStateOperation, WSO_SAVE, WSO_LOAD, WSO_CLEAR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/sky/Sky_4181d0.h
+// baseTexture, blendTexture: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsshader/BSSkyShaderProperty_1553550.h
+// TextureArray::AddFrom, TextureArray::BuildItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies, the names are guesses
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_ce0a20.h, labelled there; BGSDefaultObjectManager, TESForm: from skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
 // Sky::Function418880, Sky::Function415660, WeatherWatcher21a36f0, watchedWeather, g_weatherWatcher21a36f0, g_calendar21a05d0, kWeatherForced, kWeatherChanged: GUESS(low); all but the first as in the merged skyrim_shared/sky/Sky_415540.h
-// CloudGeometry, CloudShaderProperty, shaderProperty, baseTexture, blendTexture, TextureArray, TextureArray::AddFrom, TextureArray::BuildItems, GetWorldMapWeather, NiTexture::refCount, ptr, item, index, a_object, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
-// Adapted bodies: none known. The origin check reports the small helpers cited below as similar to the sibling bodies named there; those files were not opened while drafting and nothing was adapted from them.
+// CloudGeometry, CloudShaderProperty: STANDIN GUESS(low); partial views of the mesh and the shader property of a cloud layer
+// TextureArray, GetWorldMapWeather, NiTexture::refCount, ptr, item, index, a_object, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
+// Adapted bodies: TextureArray::AddFrom from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add) and TextureArray::BuildItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (ConstructDefaultItems), both author-permission and both through BSTArray::Add and BSTArray::ConstructItems of the merged bscore/BSTArray_ce0a20.h, changed to take a plain texture pointer. No other body is known to be adapted. The origin check reports the small helpers NiTexture::IncRefCount and NiPointer::NiPointer as similar to the sibling bodies cited below; those files were not opened while drafting and nothing was adapted from them.
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_f4.cpp:168 (declares Sky::WeatherStateOperation; no body taken)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:496 (NiTexture::IncRefCount resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 (NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402fad30.cpp:113 (NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -44,7 +50,7 @@ public:
 };
 extern Calendar* g_calendar21a05d0;  // data at 0x21a05d0
 
-// An object behind a pointer global; its weather pointer is cleared when the sky changes the weather by itself.
+// An object behind a pointer global; its weather pointer is cleared when code sets the weather of the sky.
 struct WeatherWatcher21a36f0
 {
     std::uint8_t unk00[0x48];

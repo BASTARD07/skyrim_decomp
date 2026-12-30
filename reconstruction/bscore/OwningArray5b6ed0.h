@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names and layouts, sibling decompilation code, names from a sibling symbol file through BSTArray_ce0a20.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FreeStorage, a_allocator, OwningArray5b6ed0, a_capacity: GUESS(low)
+// FreeStorage, a_allocator, OwningArray5b6ed0, OwningArray5b6ed0::Clear, a_capacity: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -25,7 +25,10 @@ public:
 
     explicit OwningArray5b6ed0(std::uint32_t a_capacity) : BSTArray<T, A>(a_capacity) {}
 
-    ~OwningArray5b6ed0()
+    ~OwningArray5b6ed0() { Clear(); }
+
+    // Destroys the elements and gives the storage back; the array can be used again.
+    void Clear()
     {
         if (this->QItems()) {
             const std::uint32_t count = this->QSize();

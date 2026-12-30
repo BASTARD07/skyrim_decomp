@@ -18,7 +18,8 @@
 // PlayerControls::RequestAction: GUESS(low); named as in the merged unit skyrim/controls/ReadyWeaponHandler_7b38d0.h
 // MotionGestureEvent::field28, MotionGestureEvent::gesture, MotionGestureEvent::engaged, MotionGestureEvent::acceleration, kLeftGesture, kRightGesture: GUESS(low)
 // IsMeleeItemType, IsTwoHandedItemType, IsRangedItemType, EquippedItemType, kNoItem, kHandToHand, kTwoHandSword, kTwoHandAxe, kBow, kCrossbow: GUESS(low)
-// PlayerAction, kActionBlockStop, kActionRightAttack, kActionRightPowerAttack, kActionDualAttack, kActionDualPowerAttack, kActionDualRelease, kActionRightRelease, kActionMode: GUESS(low)
+// InputEvent::HasIDCode, InputEvent::QUserEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerAction, kActionLeftAttack, kActionLeftPowerAttack, kActionBlockStop, kActionRightAttack, kActionRightPowerAttack, kActionDualAttack, kActionDualPowerAttack, kActionDualRelease, kActionRightRelease, kActionMode: GUESS(low)
 // Setting::settingValue, Setting::settingName, SettingValue, SettingValue::b, SettingValue::u, SettingValue::f, ActorState2::unk00, ActorState2::unk08: GUESS(low)
 // Actor::unk000, Actor::unk0D0, Actor::GetProcess, PlayerInputHandler::unk09, UserEvents::unk00, IDEvent::unk24, PlayerControlsData::unk00: GUESS(low)
 // g_engageButtonsSetting20b8938, g_dualSwingSetting20b8950, g_powerAttackByAccelSetting20b8968, g_powerAttackByInputSetting20b8980: GUESS(low)
@@ -44,7 +45,9 @@ public:
 class InputEvent
 {
 public:
-    virtual ~InputEvent() {}
+    virtual ~InputEvent() {}                              // 00
+    virtual bool                 HasIDCode() const;       // 01
+    virtual const BSFixedString& QUserEvent() const;      // 02
 
     // 08
     std::uint32_t device;
@@ -140,11 +143,13 @@ extern UserEvents* g_userEvents32048d0;
 // Actions the player controls queue.
 enum PlayerAction : std::uint32_t
 {
+    kActionLeftAttack = 0x2D,
     kActionBlockStop = 0x2F,
     kActionRightAttack = 0x31,
     kActionRightRelease = 0x33,
     kActionDualAttack = 0x35,
     kActionDualRelease = 0x36,
+    kActionLeftPowerAttack = 0x45,
     kActionRightPowerAttack = 0x46,
     kActionDualPowerAttack = 0x47
 };
@@ -307,8 +312,8 @@ struct AttackBlockHandler : public HeldStateHandler
 
     // Starts a dual swing from a gesture (callee at 0x7b2320).
     void Function7b2320(MotionGestureEvent* a_event, MotionGestureEvent* a_copy);
-    // Starts a left arm attack or block from a gesture (callee at 0x7b3e20).
-    void Function7b3e20(MotionGestureEvent* a_copy);
+    // Starts a left arm attack or block from a gesture (compared: 0x7b3e20).
+    void Function7b3e20(MotionGestureEvent* a_event);
 
     // 18
     BSFixedString string18;

@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0x11317c0 hkAabbTree16_11317c0::AddLeaf
 // CI hash: 0x11317c0 ?AddLeaf@hkAabbTree16_11317c0@@QEAAGAEBUAabb_113bc40@@_K@Z
+// 0x11382c0 hkAabbTree16_11317c0::UpdateLeaf
+// CI hash: 0x11382c0 ?UpdateLeaf@hkAabbTree16_11317c0@@QEAAXGAEBUAabb_113bc40@@@Z
 #include "hkAabbTree16_11317c0.h"
 
 // Puts the box, rounded to the grid of the tree, and the value into a new leaf. The first leaf becomes the root; any
@@ -31,4 +33,20 @@ std::uint16_t hkAabbTree16_11317c0::AddLeaf(const Aabb_113bc40& a_box, std::uint
     }
     ++m_numLeaves;
     return leaf;
+}
+
+// Gives a leaf another box. The root takes it over directly; any other leaf leaves the tree first, and comes back
+// with the node that its leaving set free as the new parent.
+void hkAabbTree16_11317c0::UpdateLeaf(std::uint16_t a_leaf, const Aabb_113bc40& a_box)
+{
+    if (m_rootIdx == a_leaf) {
+        Compress(a_box, TreeNodePool_11317c0::From(m_nodeManager).GetNode(a_leaf)->m_volume);
+    } else {
+        const std::uint16_t freedNode = DetachLeaf(a_leaf);
+        Node* const         leaf = TreeNodePool_11317c0::From(m_nodeManager).GetNode(a_leaf);
+        hkAabbTreeData::hkAabbTreeAabb16 volume;
+        Compress(a_box, volume);
+        leaf->m_volume = volume;
+        LinkLeaf(m_rootIdx, a_leaf, freedNode);
+    }
 }

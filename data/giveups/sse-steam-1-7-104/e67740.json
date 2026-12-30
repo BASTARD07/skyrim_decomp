@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe67740",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "three forms and more by a second look; a 64-bit count gained most"
+      ],
+      "still_differs": "all writes share one stack slot, and the frame is smaller by 0x10 bytes; about 25% of the instructions",
+      "suspected_cause": "the inline write helpers",
+      "best_similarity": 75.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

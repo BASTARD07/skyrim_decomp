@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c5ee0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "three forms of the lock guard; counted temporaries"
+      ],
+      "still_differs": "the target releases the counted pointer that came in as the argument; about 37% of the instructions",
+      "suspected_cause": "the counted object is the parameter itself, not a copy",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
