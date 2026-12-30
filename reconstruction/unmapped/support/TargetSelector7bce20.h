@@ -47,7 +47,7 @@ class TargetSelector7bce20
 {
 public:
     bool Select(std::int32_t a_index, bool a_use);  // compared: 0x7bce20
-    void Function7bcda0();                          // callee at 0x7bcda0
+    void Function7bcda0();                          // compared: 0x7bcda0
 
     const BSPointerHandle<Reference7bce20>& GetReference(std::uint32_t a_index) const
     {
