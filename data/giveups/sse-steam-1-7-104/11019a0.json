@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11019a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 36 forms: accessors, loop helpers, a member function, a release helper, return types"
+      ],
+      "still_differs": "two registers are swapped; about 9% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
