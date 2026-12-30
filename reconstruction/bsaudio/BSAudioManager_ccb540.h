@@ -20,8 +20,8 @@
 // BSAudioManager::Initialize, BSAudioManager::StartAudioThread, BSAudioManager::AcquireMessage, BSAudioInit, BSAudioCallbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, uiAudioHWThread, fMasterVolume, bUseNullImpl, bCacheSounds, SystemName, Callbacks, InitSettings, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // freeMessages, processedMessages, SoundMessageStack, size, bottomless, top: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAudioManager::Shutdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); at src/f4staging/f4blk_141ac0000_a_f4_mbstarray.cpp:160 there
-// SoundMessageList::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// audioThreadID, SoundMessageStack::Clear, SoundMessageStack::Push, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
+// SoundMessageList::Clear, SoundMessageStack::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// audioThreadID, SoundMessageStack::Push, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
 // Adapted bodies: BSSoundMessage::BSSoundMessage and AcquireMessage from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103 and :225 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:100 resembles BSSoundMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)

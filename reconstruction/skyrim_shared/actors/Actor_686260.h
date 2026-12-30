@@ -2,7 +2,7 @@
 // Code origin: the body of the vector function comes from the merged unit named below
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: UnitizeVector2b6540 from the merged unmapped/leaves/Unk2b6540_2b6540.cpp
-// UnitizeVector2b6540, a_vector, kSmallestLength: GUESS(low); the function as in the merged skyrim/ai/Actor_6a9e50.h
+// UnitizeVector2b6540, a_vector, kSmallestLength: GUESS(low); the function as in the merged skyrim/ai/Actor_6a9e50.h, the value of the constant as in the merged gamebryo/nimain/NiPoint3_8fcd50.h
 #pragma once
 
 #include <math.h>
@@ -10,8 +10,6 @@
 #include "Actor_6ac260.h"
 
 // Scales the vector to unit length; one that is too short becomes zero.
-// It stands here as a function of the engine's math headers would: the caller keeps values in registers that a call to an unknown
-// function could change.
 // noinline: the image has a separate body at 0x2b6540, which the compared code calls
 inline __declspec(noinline) void UnitizeVector2b6540(NiPoint3& a_vector)
 {

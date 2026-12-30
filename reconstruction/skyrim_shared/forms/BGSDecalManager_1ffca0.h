@@ -68,6 +68,7 @@ public:
     std::uint8_t unk30[0x24];  // 30
     bool         permanent;    // 54
 };
+static_assert(offsetof(BSTempEffectSimpleDecal, permanent) == 0x54, "BSTempEffectSimpleDecal::permanent offset");
 
 // The node in the scene that holds the decals.
 class BGSDecalNode : public NiNode
@@ -76,6 +77,8 @@ public:
     BSTArray<NiPointer<BSTempEffect>> decals;     // 128
     bool                              isSkinned;  // 140
 };
+static_assert(offsetof(BGSDecalNode, decals) == 0x128, "BGSDecalNode::decals offset");
+static_assert(offsetof(BGSDecalNode, isSkinned) == 0x140, "BGSDecalNode::isSkinned offset");
 
 // The game's decals. Partial view.
 class BGSDecalManager
@@ -87,3 +90,4 @@ public:
     std::uint8_t                      unk00[0x48];  // 00
     BSTArray<NiPointer<BGSDecalNode>> decalNodes;   // 48
 };
+static_assert(offsetof(BGSDecalManager, decalNodes) == 0x48, "BGSDecalManager::decalNodes offset");

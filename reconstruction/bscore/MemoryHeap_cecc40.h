@@ -8,6 +8,7 @@
 
 #include "AbstractHeap_cecf20.h"
 
+// A heap that gives out blocks of any size. Partial view: the members after the base are left out.
 class MemoryHeap : public AbstractHeap
 {
 public:
