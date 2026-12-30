@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b5aedcbd82919ab6d3a44d4e4fc94ed7cf463128b31f3454d548ecb9009712a8",
+        "object_sha256": "5654a10c8bc1df4a37c49b4d272ae1e4952e1ae5943d1a8f9a4c8343786925e2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.cpp",
           "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.h",
           "reconstruction/skyrim/ai/IAIWorldLocation_45f6c0.h",
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52742178145,
     "rva": "0x4951a0",
     "schema": 2,
-    "source_sha256": "324f360849410a3f2ec382de2bb4d67175b8d70fc50df939eef2118b051f8745",
+    "source_sha256": "6a66b4f45489cb0c8b447e44688eb27dde51d98583a0ac4a7ea5af2018b15f28",
     "status": "pass",
     "symbols": [
       "?LoadGame@BGSProcedureWanderExecState@@QEAAXPEAVBGSLoadFormBuffer@@PEAVCustomActorPackageData@@@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "6a80c98c6541def5c44918455511f26afdef7d3372d0f385a640ebfea04dec04",
           "code_sections": 4,
-          "object_sha256": "b5aedcbd82919ab6d3a44d4e4fc94ed7cf463128b31f3454d548ecb9009712a8"
+          "object_sha256": "5654a10c8bc1df4a37c49b4d272ae1e4952e1ae5943d1a8f9a4c8343786925e2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.cpp",
-          "source_revision": "324f360849410a3f2ec382de2bb4d67175b8d70fc50df939eef2118b051f8745"
+          "source_revision": "6a66b4f45489cb0c8b447e44688eb27dde51d98583a0ac4a7ea5af2018b15f28"
         },
         "symbol_map_sha256": "997427e8fd8866b5a7ce17d4e9546ace9def4dd12e6905b9000b621bd9c3a00b",
         "target": {
@@ -201,9 +202,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.cpp",
-    "digest": "324f360849410a3f2ec382de2bb4d67175b8d70fc50df939eef2118b051f8745",
+    "digest": "6a66b4f45489cb0c8b447e44688eb27dde51d98583a0ac4a7ea5af2018b15f28",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.cpp",
       "reconstruction/skyrim/ai/BGSProcedureWanderExecState_4951a0.h",
       "reconstruction/skyrim/ai/IAIWorldLocation_45f6c0.h",

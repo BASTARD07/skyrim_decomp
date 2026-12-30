@@ -4,13 +4,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 (similar body: NiPointer::~NiPointer)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiControllerSequence, InterpArrayItem, IDTag, AnimState, kInactive, kTransDest, BSFixedString, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiControllerSequence, InterpArrayItem, IDTag, AnimState, kInactive, kTransDest, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBlendInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the members used here
 // NiControllerManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the members used here
 // name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, animNotes, numNotes, removableObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // interpolator, interpCtlr, blendInterp, blendIdx, avObjectName, propertyType, ctlrType, ctlrID, interpolatorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DetachInterpolators, RemoveInterpolator, Unk_39, Functionf5b6e0, Functionf52940, priority, DecRefCount: GUESS(low)
 // NiControllerSequence::~NiControllerSequence: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -18,17 +19,10 @@
 #include <intrin.h>
 
 #include "gamebryo/nianimation/NiInterpolator.h"
+#include "../../bscore/BSFixedString.h"
 
 class NiAVObject;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 template <class T>

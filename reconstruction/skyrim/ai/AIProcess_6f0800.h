@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSPointerHandle, BSFixedString, BSFixedString::data, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESObjectREFR::SetObjectReference, TESObjectREFR::CreateRefHandle, NiPointer, NiPointer::operator=, NiPointer::get, NiPointer::operator->, NiPointer::operator bool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESObjectREFR::SetObjectReference, TESObjectREFR::CreateRefHandle, NiPointer, NiPointer::operator=, NiPointer::get, NiPointer::operator->, NiPointer::operator bool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData::flags, HighProcessData::idleTimer, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::handle, TESForm::SetTemporary, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, BGSDefaultObjectManager::GetDefaultObject, BGSActionData::HasIdle, AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESObjectREFR, Actor, BGSAction, BGSDefaultObjectManager, ActionInput, ActionOutput, BGSActionData, TESActionData, HighProcessData, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
@@ -20,6 +20,7 @@
 // a_size, a_memory, a_handle, a_index, a_unk20, a_source, a_target, a_reference, a_data, a_checkConditions: GUESS(low)
 // AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of FindSpecialIdletoPlay, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_5_f4.cpp:204 (CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,7 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESBoundObject;
 class TESIdleForm;
@@ -36,14 +38,6 @@ class BSPointerHandle
 {
 public:
     std::uint32_t handle;  // 00
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
 };
 
 class TESForm

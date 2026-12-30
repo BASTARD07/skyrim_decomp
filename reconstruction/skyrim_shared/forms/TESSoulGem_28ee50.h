@@ -24,10 +24,10 @@
 
 #include <cstdint>
 #include "../forms/TESForm.h"
+#include "../../bscore/BSFixedString.h"
 
 using FormID = std::uint32_t;
 
-class BSFixedString;
 class TESObjectREFR;
 class TESBoundObject;
 class FORM;
@@ -42,7 +42,6 @@ class TESFile;
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
 inline BaseFormComponent::~BaseFormComponent() {}
-class BSFixedString { public: BSFixedString(); ~BSFixedString(); const char* value; };
 class TESFullName : public BaseFormComponent { public: ~TESFullName() override {} void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual std::uint32_t GetFullNameLength() const; virtual const char* GetFullName() const; BSFixedString fullName; };
 class TESModel : public BaseFormComponent { public: ~TESModel() override; void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual const char* GetModel() const; virtual void SetModel(const char*); virtual void* GetAsModelTextureSwap(); BSFixedString model; void* textures; std::uint32_t* addons; std::uint16_t numTextures,numAddons; };
 class TESTexture : public BaseFormComponent { public: virtual ~TESTexture(); void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual std::uint32_t GetMaxAllowedSize(); virtual void GetAsNormalFile(); virtual void GetDefaultPath(); BSFixedString textureName; };

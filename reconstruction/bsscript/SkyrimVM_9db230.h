@@ -1,14 +1,16 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; community declarations through bscore/BSFixedString.h).
 // Code origin: original declaration view.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSink_TESActiveEffectApplyRemoveEvent_::Handle, SkyrimVM::Handle, ActiveEffectEventArguments, ArgumentList, MakeActiveEffectHandle, BindActiveEffect, UnbindActiveEffect, ClearEventRegistrations, activeEffectStartEvent, activeEffectFinishEvent, padding: GUESS(low)
 // SkyrimVM::impl and SkyrimVM::handlePolicy offsets: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, BSFixedString, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActiveEffectApplyRemoveEvent and its fields: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::formType and TESObjectREFR::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
 
@@ -27,13 +29,6 @@ struct TESActiveEffectApplyRemoveEvent
     TESObjectREFR* target;               // 08
     std::uint16_t activeEffectUniqueID;   // 10
     bool isApplied;                      // 12
-};
-
-class BSFixedString
-{
-public:
-private:
-    const char* text;  // 00
 };
 
 namespace BSScript

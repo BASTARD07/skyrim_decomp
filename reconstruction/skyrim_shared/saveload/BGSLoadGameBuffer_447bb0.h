@@ -3,26 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::GetVersion, BGSLoadGameBuffer::LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, BSFixedString::BSFixedString, CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::text, SavedObject, SavedObject::LoadGame, SavedObject::Slot01..Slot20, SavedObjectFactory, SavedObjectFactory::Create, FactoryEntry, FactoryEntry::key, FactoryEntry::value, FactoryEntry::next, FactoryTable, FactoryTable::Find, FactoryTable::capacity, FactoryTable::freeCount, FactoryTable::good, FactoryTable::sentinel, FactoryTable::inlineEntries, FactoryTable::entries, GetFactoryTable, LoadSavedObject, hasObject, name, hash, factory, object, result: GUESS(low)
+// CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SavedObject, SavedObject::LoadGame, SavedObject::Slot01..Slot20, SavedObjectFactory, SavedObjectFactory::Create, FactoryEntry, FactoryEntry::key, FactoryEntry::value, FactoryEntry::next, FactoryTable, FactoryTable::Find, FactoryTable::capacity, FactoryTable::freeCount, FactoryTable::good, FactoryTable::sentinel, FactoryTable::inlineEntries, FactoryTable::entries, GetFactoryTable, LoadSavedObject, hasObject, name, hash, factory, object, result: GUESS(low)
 // Adapted bodies: FactoryTable::Find follows the pointer-keyed hash lookup of reconstruction/skyrim_shared/actors/TESNPC.cpp (FindOverlays), itself a reconstruction; only that lookup shape is reused.
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    BSFixedString() :
-        text(nullptr)
-    {
-    }
-
-    ~BSFixedString();
-
-    const char* text;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class CRC32Calculator
 {
@@ -85,12 +74,12 @@ public:
     SavedObjectFactory* Find(const BSFixedString& a_name) const
     {
         std::uint32_t hash;
-        CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uintptr_t>(a_name.text));
+        CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uintptr_t>(a_name.value));
         if (entries) {
             FactoryEntry* entry = &entries[(capacity - 1) & hash];
             if (entry->next) {
                 do {
-                    if (entry->key == a_name.text) {
+                    if (entry->key == a_name.value) {
                         return entry->value;
                     }
                     entry = entry->next;

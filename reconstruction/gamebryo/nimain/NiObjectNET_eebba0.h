@@ -1,18 +1,20 @@
 // Source exposure: mixed (community declarations; sibling sources; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObjectNET, NiObjectNET::~NiObjectNET, NiObject, NiRefObject, NiPointer, BSFixedString, NiTimeController, NiExtraData, extraDataSize, maxSize, extra, controllers, name, DeleteExtraData, BSFixedString::~BSFixedString, LockForWrite, UnlockForWrite, ms_totalObjects, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET, NiObjectNET::~NiObjectNET, NiObject, NiRefObject, NiPointer, NiTimeController, NiExtraData, extraDataSize, maxSize, extra, controllers, name, DeleteExtraData, LockForWrite, UnlockForWrite, ms_totalObjects, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, BSWriteLockGuard, g_extraDataLock, FreeExtraDataArray, unk0C: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_3_f4.cpp:312 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nismartpointer.h:7 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nismartpointer.h:11 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports BSWriteLockGuard::BSWriteLockGuard and BSWriteLockGuard::~BSWriteLockGuard as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp; that file was not opened while drafting and nothing was adapted from it.
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 class NiRefObject
 {
@@ -37,14 +39,6 @@ class NiTimeController : public NiRefObject
 {
 };
 
-// The engine's fixed string; its storage is released by the destructor.
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 template <class T>

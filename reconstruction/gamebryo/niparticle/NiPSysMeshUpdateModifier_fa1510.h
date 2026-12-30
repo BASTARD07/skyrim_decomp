@@ -11,13 +11,14 @@
 // NiPSysMeshUpdateModifier, NiPSysModifier, NiTArray, NiTNewInterface, NiAVObject: EXE_RTTI
 // NiPSysMeshUpdateModifier::CopyMembers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPSysModifier::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // name, order, target, active, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiObjectNET::maxExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::SetAt, NiTArray::SetAtGrow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiTArrayfa3e90.h
 // NiPSysMeshUpdateModifier::SetMeshAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTArray::SetSize, base, maxSize, size, filledSize, growBy, meshes, empty, previous, old, mesh, clone, a_mesh, a_previous: GUESS(low)
-// BSFixedString::data, MeshArray, NiObjectNET::unk2C, NiAVObject::unk30, NiPSysModifier::unk1C, NiPSysModifier::unk29, a_dest, a_cloning, a_index, a_element, a_size, i: GUESS(low)
+// MeshArray, NiObjectNET::unk2C, NiAVObject::unk30, NiPSysModifier::unk1C, NiPSysModifier::unk29, a_dest, a_cloning, a_index, a_element, a_size, i: GUESS(low)
 // NiObject, NiRefObject, NiCloningProcess, NiPointer: from the included headers, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -25,12 +26,7 @@
 
 #include "gamebryo/nimain/NiObject_150ed00.h"
 #include "gamebryo/nimain/NiPointer_194880.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // Partial view: the members up to the counts of the extra data.
 class NiObjectNET : public NiObject

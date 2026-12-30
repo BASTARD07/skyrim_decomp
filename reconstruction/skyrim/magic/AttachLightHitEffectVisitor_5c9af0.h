@@ -3,19 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_effect, singleton, unk000, unk130, root, node, result, excluded, found, unk18: GUESS(low)
 // AttachLightHitEffectVisitor: EXE_RTTI; the class is in an anonymous namespace there
-// AttachLightHitEffectVisitor::Accept, BSContainer::ForEachResult, FixedStrings, FixedStrings::GetSingleton, BSFixedString, BSFixedString::data, NiAVObject, NiAVObject::GetObjectByName, a_name, ReferenceEffect, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
+// AttachLightHitEffectVisitor::Accept, BSContainer::ForEachResult, FixedStrings, FixedStrings::GetSingleton, NiAVObject, NiAVObject::GetObjectByName, a_name, ReferenceEffect, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // FixedStrings::FixedStrings, FixedStrings::~FixedStrings: GUESS(low); the constructor at 0x224be0 and the destructor of the shared table
 // NiAVObject::Slot01 to NiAVObject::Slot29, ReferenceEffect::Slot01 to ReferenceEffect::Slot3B: GUESS(low); named after their slot
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class FixedStrings
 {

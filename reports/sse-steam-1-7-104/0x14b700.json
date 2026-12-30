@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "04d51edba0873bcf41bb90604215905f47ae732b9317c04550b015a1ab5e062a",
+        "object_sha256": "1d20adf9e24d8b45573ef8fbdbf9e4c24d8dfbf09f9aaf5bf3c5d75899a45b0b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h",
           "reconstruction/skyrim_shared/magic/EffectSetting_14b700.cpp",
           "reconstruction/skyrim_shared/magic/EffectSetting_14b700.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655150320,
+    "run_id": 52742178145,
     "rva": "0x14b700",
     "schema": 2,
-    "source_sha256": "e4888a204d0e1489c89ea4f7bceb5ed08afc6476ead55699c0cd51ed8444faff",
+    "source_sha256": "96a5391bbf91a6c993afe92df96a903fb0175787e6cb5e0f45dbfa35f640203b",
     "status": "pass",
     "symbols": [
       "?GetEffectShader@EffectSetting@@QEAAPEAVTESEffectShader@@_N@Z"
@@ -99,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "e9fe8ebf287fbd1ab8b646c6713dd8e3a695c39019224d12c67f3994836c80be",
           "code_sections": 1,
-          "object_sha256": "04d51edba0873bcf41bb90604215905f47ae732b9317c04550b015a1ab5e062a"
+          "object_sha256": "1d20adf9e24d8b45573ef8fbdbf9e4c24d8dfbf09f9aaf5bf3c5d75899a45b0b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -160,7 +161,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/EffectSetting_14b700.cpp",
-          "source_revision": "e4888a204d0e1489c89ea4f7bceb5ed08afc6476ead55699c0cd51ed8444faff"
+          "source_revision": "96a5391bbf91a6c993afe92df96a903fb0175787e6cb5e0f45dbfa35f640203b"
         },
         "symbol_map_sha256": "c9e6781d08e83cc5b2d13705342a240a5a5650fb2443e114654927885f239b2a",
         "target": {
@@ -173,9 +174,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/EffectSetting_14b700.cpp",
-    "digest": "e4888a204d0e1489c89ea4f7bceb5ed08afc6476ead55699c0cd51ed8444faff",
+    "digest": "96a5391bbf91a6c993afe92df96a903fb0175787e6cb5e0f45dbfa35f640203b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim_shared/forms/TESForm_2b68d0.h",
       "reconstruction/skyrim_shared/magic/EffectSetting_14b700.cpp",
       "reconstruction/skyrim_shared/magic/EffectSetting_14b700.h"

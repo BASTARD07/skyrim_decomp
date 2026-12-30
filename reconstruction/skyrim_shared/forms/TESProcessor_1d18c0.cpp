@@ -13,7 +13,7 @@ void TESProcessor::PostCreate(const BSModelDB::DBTraits::ArgsType& a_args, const
     NiNode::ProcessEditorMarkers(a_model);
     if (g_forgetRoot2077660) {
         NiControllerManager* const manager = AsControllerManager_1d18c0(a_model->controllers);
-        if (manager && manager->objectPalette && a_model->name._data) {
+        if (manager && manager->objectPalette && a_model->name.value) {
             manager->objectPalette->SetAVObject(a_model->name, nullptr);
         }
     }

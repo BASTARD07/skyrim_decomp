@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9f590a5fa78db399729e508a9d51e3fd3bb6047da5f64867d02f43e419fe5f1f",
+        "object_sha256": "f5ad0771b7c67274f13986696468ab069a9f135d883653deef2d9460d7ebe089",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.cpp",
           "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.h",
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52742178145,
     "rva": "0x86f9e0",
     "schema": 2,
-    "source_sha256": "b5ebefd10d5ecb7f3ae12976f40e0765e5823a878ea06c40ced7a68fe8d4a1ff",
+    "source_sha256": "7e5b53b7fb5073c75fc3394b3a52b9d565dda92e6a9500ac611362cfdffbf319",
     "status": "pass",
     "symbols": [
       "?LoadGame@CombatBehaviorSequence@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "fad17449fa9861421b12c0c902827b5f5d9875e934e6678b6831ba80d0350c5f",
           "code_sections": 2,
-          "object_sha256": "9f590a5fa78db399729e508a9d51e3fd3bb6047da5f64867d02f43e419fe5f1f"
+          "object_sha256": "f5ad0771b7c67274f13986696468ab069a9f135d883653deef2d9460d7ebe089"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.cpp",
-          "source_revision": "b5ebefd10d5ecb7f3ae12976f40e0765e5823a878ea06c40ced7a68fe8d4a1ff"
+          "source_revision": "7e5b53b7fb5073c75fc3394b3a52b9d565dda92e6a9500ac611362cfdffbf319"
         },
         "symbol_map_sha256": "f00cc6fc4edecbcf061b4872fe86a1a57c5c3b23e4e443acecd2f9d1059eedd8",
         "target": {
@@ -196,9 +197,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.cpp",
-    "digest": "b5ebefd10d5ecb7f3ae12976f40e0765e5823a878ea06c40ced7a68fe8d4a1ff",
+    "digest": "7e5b53b7fb5073c75fc3394b3a52b9d565dda92e6a9500ac611362cfdffbf319",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.cpp",
       "reconstruction/skyrim/ai/combat/CombatBehaviorSequence_86f9e0.h",

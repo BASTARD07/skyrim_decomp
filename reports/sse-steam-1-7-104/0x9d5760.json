@@ -1,0 +1,622 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "7ab50c0da730b18c75e5541b2b856161cf911ff8bada3c736ab2fd98b7d5509c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bsscript/SkyrimVM_9d5760.cpp",
+          "reconstruction/bsscript/SkyrimVM_9d5760.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1d3c106b927fac2a56d2f819a03678c1dd9a410388a18228fb14081d3b8532e4",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "bc1001f0108e6ac14fc161274add40bc90d9baecf9e494b63117af9ee0c07231",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52742178145,
+    "rva": "0x9d5760",
+    "schema": 2,
+    "source_sha256": "d35257ed6aaf1a61cebf1e23b210771656bbe804f7d8f41e45dd0b9e5ada180b",
+    "status": "pass",
+    "symbols": [
+      "??0SkyrimVM@@QEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1d3c106b927fac2a56d2f819a03678c1dd9a410388a18228fb14081d3b8532e4",
+      "normalized_sha256": "bc1001f0108e6ac14fc161274add40bc90d9baecf9e494b63117af9ee0c07231",
+      "rva": 10311520,
+      "size": 3599
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/SkyrimVM_9d5760.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x9d5760",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "93186b24b4e4d5a03d1dfc80f4bc11a185a0cd74e207b2c7b4cafda57718767a",
+          "code_sections": 104,
+          "object_sha256": "7ab50c0da730b18c75e5541b2b856161cf911ff8bada3c736ab2fd98b7d5509c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 780,
+          "code_bytes_exact": 2819,
+          "code_bytes_total": 3599,
+          "eh": {
+            "bytes": 1160,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 141,
+            "ref_fields": 141,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 32,
+              "unwind_map_entry": 103
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 412,
+          "funclet_bytes_exact": 1411,
+          "funclet_bytes_total": 1823,
+          "funclet_end_evidence": {
+            "compared-code": 100,
+            "funclet-entry": 1,
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              23899216,
+              19
+            ],
+            [
+              23899235,
+              12
+            ],
+            [
+              23899247,
+              16
+            ],
+            [
+              23899263,
+              16
+            ],
+            [
+              23899279,
+              16
+            ],
+            [
+              23899295,
+              16
+            ],
+            [
+              23899311,
+              16
+            ],
+            [
+              23899327,
+              16
+            ],
+            [
+              23899343,
+              16
+            ],
+            [
+              23899359,
+              16
+            ],
+            [
+              23899375,
+              16
+            ],
+            [
+              23899391,
+              16
+            ],
+            [
+              23899407,
+              16
+            ],
+            [
+              23899423,
+              16
+            ],
+            [
+              23899439,
+              16
+            ],
+            [
+              23899455,
+              16
+            ],
+            [
+              23899471,
+              16
+            ],
+            [
+              23899487,
+              19
+            ],
+            [
+              23899506,
+              19
+            ],
+            [
+              23899525,
+              19
+            ],
+            [
+              23899544,
+              19
+            ],
+            [
+              23899563,
+              19
+            ],
+            [
+              23899582,
+              19
+            ],
+            [
+              23899601,
+              19
+            ],
+            [
+              23899620,
+              19
+            ],
+            [
+              23899639,
+              19
+            ],
+            [
+              23899658,
+              19
+            ],
+            [
+              23899677,
+              19
+            ],
+            [
+              23899696,
+              19
+            ],
+            [
+              23899715,
+              19
+            ],
+            [
+              23899734,
+              19
+            ],
+            [
+              23899753,
+              19
+            ],
+            [
+              23899772,
+              19
+            ],
+            [
+              23899791,
+              19
+            ],
+            [
+              23899810,
+              19
+            ],
+            [
+              23899829,
+              19
+            ],
+            [
+              23899848,
+              19
+            ],
+            [
+              23899867,
+              19
+            ],
+            [
+              23899886,
+              19
+            ],
+            [
+              23899905,
+              19
+            ],
+            [
+              23899924,
+              19
+            ],
+            [
+              23899943,
+              19
+            ],
+            [
+              23899962,
+              19
+            ],
+            [
+              23899981,
+              19
+            ],
+            [
+              23900000,
+              19
+            ],
+            [
+              23900019,
+              19
+            ],
+            [
+              23900038,
+              19
+            ],
+            [
+              23900057,
+              19
+            ],
+            [
+              23900076,
+              19
+            ],
+            [
+              23900095,
+              19
+            ],
+            [
+              23900114,
+              19
+            ],
+            [
+              23900133,
+              19
+            ],
+            [
+              23900152,
+              19
+            ],
+            [
+              23900171,
+              19
+            ],
+            [
+              23900190,
+              19
+            ],
+            [
+              23900209,
+              12
+            ],
+            [
+              23900221,
+              12
+            ],
+            [
+              23900233,
+              12
+            ],
+            [
+              23900245,
+              16
+            ],
+            [
+              23900261,
+              12
+            ],
+            [
+              23900273,
+              19
+            ],
+            [
+              23900292,
+              19
+            ],
+            [
+              23900311,
+              19
+            ],
+            [
+              23900330,
+              19
+            ],
+            [
+              23900349,
+              12
+            ],
+            [
+              23900361,
+              19
+            ],
+            [
+              23900380,
+              19
+            ],
+            [
+              23900399,
+              19
+            ],
+            [
+              23900418,
+              12
+            ],
+            [
+              23900430,
+              16
+            ],
+            [
+              23900446,
+              12
+            ],
+            [
+              23900458,
+              19
+            ],
+            [
+              23900477,
+              19
+            ],
+            [
+              23900496,
+              19
+            ],
+            [
+              23900515,
+              12
+            ],
+            [
+              23900527,
+              16
+            ],
+            [
+              23900543,
+              16
+            ],
+            [
+              23900559,
+              16
+            ],
+            [
+              23900575,
+              19
+            ],
+            [
+              23900594,
+              19
+            ],
+            [
+              23900613,
+              19
+            ],
+            [
+              23900632,
+              19
+            ],
+            [
+              23900651,
+              19
+            ],
+            [
+              23900670,
+              12
+            ],
+            [
+              23900682,
+              19
+            ],
+            [
+              23900701,
+              19
+            ],
+            [
+              23900720,
+              19
+            ],
+            [
+              23900739,
+              19
+            ],
+            [
+              23900758,
+              19
+            ],
+            [
+              23900777,
+              19
+            ],
+            [
+              23900796,
+              19
+            ],
+            [
+              23900815,
+              19
+            ],
+            [
+              23900834,
+              19
+            ],
+            [
+              23900853,
+              19
+            ],
+            [
+              23900872,
+              19
+            ],
+            [
+              23900891,
+              19
+            ],
+            [
+              23900910,
+              19
+            ],
+            [
+              23900929,
+              19
+            ],
+            [
+              23900948,
+              19
+            ],
+            [
+              23900967,
+              12
+            ],
+            [
+              23900979,
+              32
+            ],
+            [
+              23901011,
+              12
+            ],
+            [
+              23901023,
+              16
+            ]
+          ],
+          "funclet_sections": 103,
+          "relocations_by_type": {
+            "REL32": 295,
+            "REL32_1": 1,
+            "SECREL": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10311520,
+          "size": 3599,
+          "symbol": "??0SkyrimVM@@QEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/SkyrimVM_9d5760.cpp",
+          "source_revision": "d35257ed6aaf1a61cebf1e23b210771656bbe804f7d8f41e45dd0b9e5ada180b"
+        },
+        "symbol_map_sha256": "6b311ab8bc811484b5cc7d4cccc71de4dcb15a6fe0262a061b68bc0739f5624f",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x9d5760"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/SkyrimVM_9d5760.cpp",
+    "digest": "d35257ed6aaf1a61cebf1e23b210771656bbe804f7d8f41e45dd0b9e5ada180b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bsscript/SkyrimVM_9d5760.cpp",
+      "reconstruction/bsscript/SkyrimVM_9d5760.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/6b311ab8bc811484b5cc7d4cccc71de4dcb15a6fe0262a061b68bc0739f5624f.json",
+    "sha256": "6b311ab8bc811484b5cc7d4cccc71de4dcb15a6fe0262a061b68bc0739f5624f"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

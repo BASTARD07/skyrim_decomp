@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cdf09e4d894a1d795e5236442f4d0d27cd1b334fb58dd351db6fd51602ffd57.json",
+  "versions": [
+    {
+      "sha256": "5cdf09e4d894a1d795e5236442f4d0d27cd1b334fb58dd351db6fd51602ffd57",
+      "base": null,
+      "added": [
+        "?Abort@CombatBehaviorTreeRootNode@@UEAAXPEAVCombatBehaviorThread@@@Z"
+      ]
+    }
+  ]
+}

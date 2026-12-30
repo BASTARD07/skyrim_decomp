@@ -4,22 +4,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, MiddleHighProcessData, InventoryEntryData, TESObjectWEAP, BGSSoundDescriptorForm, BSISoundDescriptor, NiAVObject, NiNode, Actor, TESForm, PlayerCamera, TESCameraState: STANDIN EXE_RTTI
 // NiAVObject::LookupBoneNodeByName, BSAudioManager, BuildSoundDataFromDescriptor, _extraData, _lock, _writerThread: CRASHLOGGER_PDB(59818@2026.10.24)
-// FixedStrings, FixedStrings::GetSingleton, weapon, lightOn, nifRound, BSFixedString, BipedAnim, root, BSTSmartPointer, NiPointer, unk148, unk316, leftHand, rightHand, bothHands: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FixedStrings, FixedStrings::GetSingleton, weapon, lightOn, nifRound, BipedAnim, root, BSTSmartPointer, NiPointer, unk148, unk316, leftHand, rightHand, bothHands: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formType, idleSound, currentState, cameraStates, extraList, Get3D2, IsDead, WEAPON_STATE, kDrawn, weaponState, IsWeaponDrawn, SetAppCulled, kHidden, children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundHandle, soundID, assumeSuccess, state, IsValid, IsPlaying, Play, Stop, SetPosition, SetObjectToFollow, ExtraDataList, BSExtraData, BaseExtraList, BSReadWriteLock, data, presence, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // middleHigh: GUESS(low); the community header declares a member of this name and offset in AIProcess, the community name of this class
 // g_player3230778, g_playerCamera31a5478: GUESS(low); the player and the camera, named as in merged units
 // ShowWeapon721c50, FindWeaponNode, GetEquippedWeapon, HoldsWeapon, GetWeapon, GetAt, GetCountDelta, GetWeaponIdleSound, SetWeaponIdleSound, Function6c7cb0, Function692580, kFirstPersonSound, kFirstPerson, kCameraStateCount, kWeaponForm, NiAVObjectArray, positionX, positionY, positionZ, ActorState2, SlotNN, unk fields: GUESS(low); descriptive names and unknown ranges
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // The shared table of names. Partial view.
 class FixedStrings

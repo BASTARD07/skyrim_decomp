@@ -3,24 +3,18 @@
 // Adapted bodies: MovementTypeTable::Erase, from MaterialTypeTable::Erase of the twin 0x322130 (skyrim_shared/audio/BGSMaterialType_3220d0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMovementType, TESForm: EXE_RTTI; the merged BGSMovementType_393410.h declares neither this destructor nor the table that names the types
-// TESForm::ClearData, BSFixedString, BGSMovementType::~BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::ClearData, BGSMovementType::~BGSMovementType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSCRC32, BSCRC32::hashValue, MovementTypeTable, MovementTypeTable::Erase, MovementTypeTable::unk00, MovementTypeTable::capacity, MovementTypeTable::freeCount, MovementTypeTable::lastFree, MovementTypeTable::sentinel, MovementTypeTable::allocator, MovementTypeTable::entries, MovementTypeEntry, MovementTypeEntry::key, MovementTypeEntry::value, MovementTypeEntry::next, MovementTypeEntry::Free, g_movementTypes209a290, a_key: GUESS(low); as in that twin
-// MovementData, MovementData::kindName, MovementData::unk08, BGSMovementType::movement, BSFixedString::data, current, following, hash, previous, table: GUESS(low)
+// MovementData, MovementData::kindName, MovementData::unk08, BGSMovementType::movement, current, following, hash, previous, table: GUESS(low)
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
 // TESForm::unk1B, unk1C: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <string.h>
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // external: 0xeb1100
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // The checksum of a key, which picks its bucket.
 struct BSCRC32
@@ -54,7 +48,7 @@ struct MovementTypeTable
     // Takes the entry with the key out of its chain; an entry that others follow gets the next one's content.
     void Erase(const BSFixedString& a_key)
     {
-        const BSCRC32 hash(reinterpret_cast<std::uint64_t>(a_key.data));
+        const BSCRC32 hash(reinterpret_cast<std::uint64_t>(a_key.value));
         MovementTypeEntry* const table = entries;
         if (table == nullptr) {
             return;
@@ -65,7 +59,7 @@ struct MovementTypeTable
         }
         MovementTypeEntry* previous = nullptr;
         do {
-            if (current->key.data == a_key.data) {
+            if (current->key.value == a_key.value) {
                 MovementTypeEntry* const following = current->next;
                 if (following == sentinel) {
                     if (previous != nullptr) {

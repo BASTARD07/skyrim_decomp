@@ -29,6 +29,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 class SkyrimVM;
 extern SkyrimVM* gSkyrimVM;
@@ -204,17 +205,6 @@ public:
     static ScriptEventSourceHolder* GetSingleton();
     std::uint8_t unk000[0x630];
     BSTEventSource<TESInitScriptEvent> initScriptSource;  // 630
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* data;  // 00
 };
 
 template <class T>

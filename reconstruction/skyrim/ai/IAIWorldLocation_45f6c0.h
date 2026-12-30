@@ -2,28 +2,20 @@
 // Code origin: layout, offsets and callees come from the pinned image listing.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFixedString, BSFixedString::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot and the callees are those the compared code uses
 // IAIWorldLocation, IAIWorldLocation::LoadGame, AIWorldLocationFactory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HashPointer_ce25f0, GetLocationFactory_449860, a_out, a_key, IAIWorldLocation::Slot00 and the other numbered slots: GUESS(low)
 // a_buffer: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class AIWorldLocationFactory;
 class BGSLoadFormBuffer;
 
-// Holds a pooled string that the engine's string table counts.
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();  // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // A place in the world that a package procedure works at. Only the slot the function calls is named.

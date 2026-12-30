@@ -18,7 +18,7 @@ NiSourceTexture* CreateNamedSourceTexture(const BSFixedString& fileName, const F
     texture->unk54 = flag4;
 
     const char* extension = nullptr;
-    const char* cursor = fileName.data;
+    const char* cursor = fileName.value;
     // As in CreateFromFile, keep the promoted character for both the terminator and delimiter comparisons.
     for (int letter = *cursor; letter != 0; letter = *cursor) {
         ++cursor;

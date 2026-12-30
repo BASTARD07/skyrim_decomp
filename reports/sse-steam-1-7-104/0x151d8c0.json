@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "13783b5efb07bd029f5d2bdbf1720d9ea66b404dd8fcfa3f5e6941bdad34b432",
+        "object_sha256": "51d79c15e63eeacb20b7747faa7359235a6f3cd2a8f76054086cc609e9d5b56d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bsshader/BSGrassShaderProperty_151dd60.cpp",
           "reconstruction/bsshader/BSGrassShaderProperty_151dd60.h",
           "reconstruction/bsshader/BSTArrayHeapAllocator_17cdf0.h"
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52742178145,
     "rva": "0x151d8c0",
     "schema": 2,
-    "source_sha256": "cacdf84c358eaf8932627d6557acfaafbb6be0618ceac0f3dc84b6187f6ba86e",
+    "source_sha256": "6ab47e33f70c556288618669b2955666e1153196af4eb8c229a52c693acebca0",
     "status": "pass",
     "symbols": [
       "??1BSGrassShaderProperty@@UEAA@XZ"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "ca944e14765c8e3547ffab6ba19f806b77b21659a13159d6a4c0c85f457f83fe",
           "code_sections": 1,
-          "object_sha256": "13783b5efb07bd029f5d2bdbf1720d9ea66b404dd8fcfa3f5e6941bdad34b432"
+          "object_sha256": "51d79c15e63eeacb20b7747faa7359235a6f3cd2a8f76054086cc609e9d5b56d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSGrassShaderProperty_151dd60.cpp",
-          "source_revision": "cacdf84c358eaf8932627d6557acfaafbb6be0618ceac0f3dc84b6187f6ba86e"
+          "source_revision": "6ab47e33f70c556288618669b2955666e1153196af4eb8c229a52c693acebca0"
         },
         "symbol_map_sha256": "dc55f424e93986fac1125631e1c84d30bcf5232ba2ccaea28d8d06cde7e54b1b",
         "target": {
@@ -194,9 +195,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSGrassShaderProperty_151dd60.cpp",
-    "digest": "cacdf84c358eaf8932627d6557acfaafbb6be0618ceac0f3dc84b6187f6ba86e",
+    "digest": "6ab47e33f70c556288618669b2955666e1153196af4eb8c229a52c693acebca0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bsshader/BSGrassShaderProperty_151dd60.cpp",
       "reconstruction/bsshader/BSGrassShaderProperty_151dd60.h",
       "reconstruction/bsshader/BSTArrayHeapAllocator_17cdf0.h"
