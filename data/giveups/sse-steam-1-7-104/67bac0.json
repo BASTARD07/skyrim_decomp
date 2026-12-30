@@ -58,6 +58,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft; five forms of the position update"
+      ],
+      "still_differs": "the register of one coordinate and the load of the mount",
+      "suspected_cause": "another order of the position update",
+      "best_similarity": 84.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

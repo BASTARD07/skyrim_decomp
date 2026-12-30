@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fcddd59c30fc24145c10876c442f94a194aa592aa9be5c0a027af9f363502ca0.json",
+  "versions": [
+    {
+      "sha256": "fcddd59c30fc24145c10876c442f94a194aa592aa9be5c0a027af9f363502ca0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12bdf10@@YA_JPEAUService_12bdf10@@V?$function@$$A6AXXZ@std@@@Z",
+        "?g_name_12bdf10@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??$?0V?$function@$$A6AXXZ@std@@I_KPEBD@?$_Ref_count_obj@UBatch_12bdf10@@@std@@QEAA@$$QEAV?$function@$$A6AXXZ@1@$$QEAI$$QEA_K$$QEAPEBD@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_0db044da4d9427304dd7a45f59451238>@@X$$V@std@@6B@",
+        "?Submit_132b1a0@@YA_JPEAUClient_12bdf10@@V?$function@$$A6AXXZ@std@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$function@$$A6AXXZ@std@@QEAA@XZ",
+        "??1?$shared_ptr@UBatch_12bdf10@@@std@@QEAA@XZ",
+        "??1?$_Func_class@X$$V@std@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
