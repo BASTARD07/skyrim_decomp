@@ -10,7 +10,7 @@
 // Adds the arrays of a class and, when asked, those of all classes derived from it.
 void ObjectIndexc60fb0::CollectObjects(const void* a_class, std::int32_t a_withDerived, hkArray<const void*>& a_objects) const
 {
-    for (std::int32_t i = FirstObjectc60ae0(&arraysFromClass, a_class); i != kNoEntryc60fb0; i = arraysFromClass.entries[i].next) {
+    for (std::int32_t i = FirstArrayc60ae0(&arraysFromClass, a_class); i != kNoEntryc60fb0; i = arraysFromClass.entries[i].next) {
         PushBack(a_objects, hkContainerTempAllocator::s_alloc, arraysFromClass.entries[i].value);
     }
     if (a_withDerived) {

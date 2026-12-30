@@ -80,7 +80,7 @@ struct hkpProcessCollisionData
     // The time of impact of the pair.
     struct ToiInfo
     {
-        // guess: the constructor, from the listing of 0xc31ac0: the time starts at the largest real, which the listing holds as this six-digit number.
+        // guess: the constructor. The time starts at the largest real of the library, a little under the largest float.
         ToiInfo() : time{3.40282e38f} {}
 
         hkContactPoint                                 contactPoint;        // 00

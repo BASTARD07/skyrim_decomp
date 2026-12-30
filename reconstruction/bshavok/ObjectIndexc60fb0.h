@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ObjectIndexc60fb0, ObjectIndexc60fb0::CollectObjects, ObjectIndexc60fb0::derivedClasses, ObjectIndexc60fb0::arraysFromClass: GUESS(low) STANDIN; probably hkDataObjectTracker of bshavok/StructArrayImplementation_c5d9e0.h, which has the same map at 0xA8
 // ChainMapc60fb0, ChainMapc60fb0::Entry, ChainMapc60fb0::entries, value, next, kNoEntryc60fb0: GUESS(low) STANDIN
-// FirstDerivedc60ad0, FirstObjectc60ae0, a_map, a_class, a_withDerived, a_objects: GUESS(low) STANDIN
+// FirstDerivedc60ad0, FirstArrayc60ae0, a_map, a_class, a_withDerived, a_objects: GUESS(low) STANDIN
 // unk00, unk08, unk40, unk70: GUESS(low); not used here
 // CollectInstances, getValue, getNext, a_index, classesByName, instances, FirstInstancec60af0, a_className, a_withArrays: GUESS(low)
 // NameMapaaa600: from bshavok/FreeFunction_aaa600.h, labelled there
@@ -40,7 +40,7 @@ struct ChainMapc60fb0
 static_assert(sizeof(ChainMapc60fb0) == 0x20, "ChainMapc60fb0 size");
 
 std::int32_t FirstDerivedc60ad0(const ChainMapc60fb0* a_map, const void* a_class);  // callee at 0xc60ad0
-std::int32_t FirstObjectc60ae0(const ChainMapc60fb0* a_map, const void* a_class);   // callee at 0xc60ae0
+std::int32_t FirstArrayc60ae0(const ChainMapc60fb0* a_map, const void* a_class);   // callee at 0xc60ae0
 std::int32_t FirstInstancec60af0(const ChainMapc60fb0* a_map, const void* a_class); // callee at 0xc60af0
 
 // Knows the objects of each class and the classes that are derived from it.

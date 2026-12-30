@@ -9,7 +9,7 @@
 // hkTrackerTypeTreeNode: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because the merged hkTrackerTypeTreeNode_abb950.h cannot be included with the map
 // m_type, m_start, m_end, m_dimension, m_contains, m_next: SYMBOLS(fo4-pdb)
 // dumpNode, a_stream: GUESS(low)
-// hkString: GUESS(low) STANDIN; declared here because the two merged headers of these callees define the class twice
+// hkString: from bshavok/NameTable_ab8dc0.h, labelled there
 #pragma once
 
 #include <cstddef>
