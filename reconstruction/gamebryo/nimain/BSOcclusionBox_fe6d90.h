@@ -24,8 +24,10 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/niconsolerenderer.cpp:22225 resembles operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_1_o2.cpp:241 resembles operator* (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_a_f2.cpp:163 resembles NiPlane::WhichSide (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint3, NiMatrix3, NiTransform, NiFrustum, NiPlane, NiFrustumPlanes, NiCamera, NiRefObject, NiObject, BSMultiBoundShape, entry, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, normal, constant, cullingPlanes, activePlanes, basePlaneStates, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// GetRTTI, AsNode to AsNiControllerManager, GetType, GetLength, Unk_27 to Unk_2B, GetWithinPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions in slot order
+// NiPoint3, NiMatrix3, NiTransform, NiFrustum, NiPlane, NiFrustumPlanes, NiCamera, BSMultiBoundShape, entry, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, normal, constant, cullingPlanes, activePlanes, basePlaneStates, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// GetType, GetLength, Unk_27 to Unk_2B, GetWithinPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions in slot order
 // BSOcclusionBox, BSOcclusionShape, IsPotentiallyVisible, UpdateCorners, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, NiCamera::viewFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiMatrix3::GetCol: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiPlane::WhichSide, NiFrustumPlanes::IsPlaneActivePreShifted: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
@@ -36,32 +38,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
-class NiNode;
-class NiObjectGroup;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class bhkAttachmentCollisionObject;
-class bhkBlendCollisionObject;
-class bhkLimitedHingeConstraint;
-class bhkNiCollisionObject;
-class bhkRigidBody;
+#include "NiObject.h"
 
 // A point or a direction.
 struct NiPoint3
@@ -208,57 +185,8 @@ struct NiFrustumPlanes
 };
 static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();      // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override;                                                          // 00
-    virtual const NiRTTI*                 GetRTTI() const;                         // 02
-    virtual NiNode*                       AsNode();                                // 03
-    virtual NiSwitchNode*                 AsSwitchNode();                          // 04
-    virtual BSFadeNode*                   AsFadeNode();                            // 05
-    virtual BSMultiBoundNode*             AsMultiBoundNode();                      // 06
-    virtual BSGeometry*                   AsGeometry();                            // 07
-    virtual NiTriStrips*                  AsTriStrips();                           // 08
-    virtual BSTriShape*                   AsTriShape();                            // 09
-    virtual BSSegmentedTriShape*          AsSegmentedTriShape();                   // 0A
-    virtual BSSubIndexTriShape*           AsSubIndexTriShape();                    // 0B
-    virtual BSDynamicTriShape*            AsDynamicTriShape();                     // 0C
-    virtual NiGeometry*                   AsNiGeometry();                          // 0D
-    virtual NiTriBasedGeom*               AsNiTriBasedGeom();                      // 0E
-    virtual NiTriShape*                   AsNiTriShape();                          // 0F
-    virtual NiParticles*                  AsParticlesGeom();                       // 10
-    virtual BSLines*                      AsLinesGeom();                           // 11
-    virtual bhkNiCollisionObject*         AsBhkNiCollisionObject();                // 12
-    virtual bhkBlendCollisionObject*      AsBhkBlendCollisionObject();             // 13
-    virtual bhkAttachmentCollisionObject* AsBhkAttachmentCollisionObject();        // 14
-    virtual bhkRigidBody*                 AsBhkRigidBody();                        // 15
-    virtual bhkLimitedHingeConstraint*    AsBhkLimitedHingeConstraint();           // 16
-    virtual NiObject*                     CreateClone(NiCloningProcess& a_cloning);   // 17
-    virtual void                          LoadBinary(NiStream& a_stream);          // 18
-    virtual void                          LinkObject(NiStream& a_stream);          // 19
-    virtual bool                          RegisterStreamables(NiStream& a_stream);  // 1A
-    virtual void                          SaveBinary(NiStream& a_stream);          // 1B
-    virtual bool                          IsEqual(NiObject* a_object);             // 1C
-    virtual void                          ProcessClone(NiCloningProcess& a_cloning);  // 1D
-    virtual void                          PostLinkObject(NiStream& a_stream);      // 1E
-    virtual bool                          StreamCanSkip();                         // 1F
-    virtual const NiRTTI*                 GetStreamableRTTI() const;               // 20
-    virtual std::uint32_t                 GetBlockAllocationSize() const;          // 21
-    virtual NiObjectGroup*                GetGroup() const;                        // 22
-    virtual void                          SetGroup(NiObjectGroup* a_group);        // 23
-    virtual NiControllerManager*          AsNiControllerManager();                 // 24
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 // A partial view: the volume that bounds an occluder.

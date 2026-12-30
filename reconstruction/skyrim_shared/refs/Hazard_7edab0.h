@@ -5,7 +5,8 @@
 // The adapted bodies of Hazard::Spawn and Hazard::Hazard: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Hazard, Hazard::Spawn, Hazard::hazard, BGSHazard, BGSHazardData, TESObjectCELL, NiMatrix3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Hazard::Initialize, Hazard::Unk_A3, Hazard::IsPermanent, Hazard::ownerActor, Hazard::age, Hazard::lifetime, Hazard::targetTimer, Hazard::radius, Hazard::magnitude, Hazard::light, Hazard::sound, Hazard::flags, Hazard::hazardDBHandle, TESObjectREFR, TESObjectREFR::Predestroy, TESObjectREFR::GetEditorLocation1, TESObjectREFR::GetMagicTarget, TESObjectREFR::Set3D, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::MoveHavok, TESObjectREFR::GetSaveParentCell, TESObjectREFR::IsDead, TESObjectREFR::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, ActorCause, ActorCause::actor, actorCause, ActorHandle, ProcessLists, NiLight, NiPoint3, NiPoint3::operator==, NiPoint3::operator-, NiPoint3::x, NiPoint3::y, NiPoint3::z, data, BSSoundHandle, soundID, assumeSuccess, state, limit, imageSpaceRadius, targetInterval, NiPoint3::UnitCross: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, ActorCause, ActorCause::actor, actorCause, ActorHandle, ProcessLists, NiLight, NiPoint3, NiPoint3::operator==, NiPoint3::operator-, NiPoint3::x, NiPoint3::y, NiPoint3::z, data, limit, imageSpaceRadius, targetInterval, NiPoint3::UnitCross: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // Hazard::kPlacedHazard, BGSHazardData::kAlignToNormalBit, BGSHazardData::IsFlagSet, BGSHazard::GetData, Hazard::SetRadius, HazardSpawnData, impactNormal, forwardVector, duration, mustSpawn, persistent, ignoreRadiusCheck, cell: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_b_f2.cpp:32 resembles BGSHazardData::IsFlagSet (read with the adapted body; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:102 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -37,12 +38,12 @@
 #include "skyrim_shared/extradata/ExtraDataList_2f3bf0.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class Actor;
 class ActorCause;
 class BGSLocation;
 class MagicTarget;
-class NiAVObject;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
@@ -222,14 +223,6 @@ public:
     BGSHazardData data;  // 80
 };
 static_assert(offsetof(BGSHazard, data) == 0x80, "BGSHazard::data offset");
-
-// The state of the sound a hazard makes.
-struct BSSoundHandle
-{
-    std::uint32_t soundID{ 0xFFFFFFFF };  // 00
-    bool          assumeSuccess{ false };  // 04
-    std::uint32_t state{ 0 };              // 08
-};
 
 class Hazard;
 

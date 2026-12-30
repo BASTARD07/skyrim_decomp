@@ -8,20 +8,11 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
+#include "../../../bscore/BSTSmartPointer_73cb60.h"
 
 // The reference count of the shared engine objects.
-// BSIntrusiveRefCounted, MovementMessage: EXE_RTTI STANDIN; only what the constructor sets is declared
-// refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted() :
-        refCount(0)
-    {}
-
-    std::uint32_t refCount;  // 00
-};
-
+// MovementMessage: EXE_RTTI STANDIN; only what the constructor sets is declared
+// BSIntrusiveRefCounted: from bscore/BSTSmartPointer_73cb60.h, labelled there
 // The base of the messages sent to a movement controller.
 class MovementMessage : public BSIntrusiveRefCounted
 {
