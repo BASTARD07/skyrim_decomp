@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a26595751c1284b6ed8c9403e9a0212e38d2d46bdfaaa8fb944c786a6e2a56fe.json",
+  "versions": [
+    {
+      "sha256": "a26595751c1284b6ed8c9403e9a0212e38d2d46bdfaaa8fb944c786a6e2a56fe",
+      "base": null,
+      "added": [
+        "?UpdateSpeech@Character_6a2010@@QEAAX_N@Z",
+        "?GetHandle_6f6ba0@VoiceProcess@@QEAAPEAUVoiceHandle@@I@Z",
+        "?IsPlaying_cc9730@VoiceHandle@@QEAA_NXZ",
+        "?gSpeechDelta@@3MB",
+        "?gEmptyVoiceHandle@@3UVoiceHandle@@B",
+        "?SetHandle_6f6bd0@VoiceProcess@@QEAAXIAEBUVoiceHandle@@@Z",
+        "?IsTalking_6f5180@VoiceProcess@@QEAA_NXZ",
+        "?LookupVoiceForm_1e5860@@YAPEAUVoiceForm@@I@Z"
+      ]
+    }
+  ]
+}

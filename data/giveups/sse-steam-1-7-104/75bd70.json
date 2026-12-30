@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used two typed arrays with first-match search, count decrement, unordered removal, and a shared missing-index sentinel."
+      ],
+      "still_differs": "Saved values differ across the search and count decrement.",
+      "suspected_cause": "Lifetime of the missing-index sentinel and which values survive the comparison helper.",
+      "best_similarity": 74.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

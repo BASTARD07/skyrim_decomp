@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a local pointer, orders of the tests"
+      ],
+      "still_differs": "the target keeps the rider over the calls of 0x6af250 and 0x78c890, the draft reads it again",
+      "suspected_cause": "the body of 0x6af250, 26 bytes and not matched yet, was visible to the compiler",
+      "best_similarity": 32.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

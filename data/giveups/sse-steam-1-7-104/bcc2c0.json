@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used both FP recipes, a transform accessor, narrow and wide skeleton counts, early returns and standard min/max."
+      ],
+      "still_differs": "The fallback transform is close but the graph, root and active output use other registers.",
+      "suspected_cause": "Which count is narrowed first and when the active output is stored may govern the first allocations.",
+      "best_similarity": 43.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

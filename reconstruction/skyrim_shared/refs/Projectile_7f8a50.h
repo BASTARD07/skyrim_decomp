@@ -5,8 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Projectile, TESObjectREFR, BSHandleRefObject, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiRefObject, NiPointer, BSTSmartPointer, NiPoint3, NiTransform, InventoryEntryData, BGSExplosion, MagicItem, EffectSetting, NiAVObject, NiLight, QueuedFile, TESAmmo, TESObjectWEAP, BSSoundHandle, RE::ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ObjectRefHandle is an alias in BSPointerHandle.h there
-// OBJ_REFR::objectReference, impacts, light, actorCause, shooter, desiredTarget, explosion, spell, castingSource, avEffect, power, speedMult, range, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags, soundID, assumeSuccess, state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
+// Projectile, TESObjectREFR, BSHandleRefObject, BSAnimationGraphEvent, NiRefObject, NiPointer, BSTSmartPointer, NiPoint3, NiTransform, InventoryEntryData, BGSExplosion, MagicItem, EffectSetting, NiAVObject, QueuedFile, TESAmmo, TESObjectWEAP, RE::ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; ObjectRefHandle is an alias in BSPointerHandle.h there
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// OBJ_REFR::objectReference, impacts, light, actorCause, shooter, desiredTarget, explosion, spell, castingSource, avEffect, power, speedMult, range, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares objectReference in the OBJ_REFR data of the reference
 // sound, countdownSound, inventoryEntry: GUESS(low); NG calls them sndHandle, sndCountdown and unk148, sound was not taken from the sibling that has it
 // refCount: GUESS(low); NG has the count as _refCount
 // BSSimpleList, ImpactData, NiTransform::MakeIdentity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -30,11 +32,12 @@
 // ActorMagicCaster, ActorMagicCaster::GetSourcePositionForMagicProjectile: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::Cross, MagicCaster, BGSProjectileData, muzzleFlashLight, tracerChance, explosionProximity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // deferInitialization, forceConeOfFire: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/refs/GrenadeProjectile_7f9ae0.h
-// ExtraDataList, ExtraDataList::presence, angle, location, loadedData, extraList, refScale, modelState, preDestroyed, LOADED_REF_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// angle, location, loadedData, extraList, refScale, modelState, preDestroyed, LOADED_REF_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // NiPoint3::GetPolarAngle: SYMBOLS(tesv-2013-map); as in the merged gamebryo/nimain/NiPoint3_edbdc0.cpp
 // Projectile::Function7fe200: GUESS(low); the name of the merged skyrim_shared/refs/Projectile_7fe200.cpp
 // BGSProjectileData::kAltTrigger, BGSProjectile::QExplosionProximity, g_unitZ20ced68: GUESS(low)
-// unkNN, lock90, TESObjectREFR::lock90, ExtraDataList::vtable, ExtraDataList::lock, a_out, a_node, a_rhs, a_x, a_y, a_z: GUESS(low)
+// lock90, TESObjectREFR::lock90, a_out, a_node, a_rhs, a_x, a_y, a_z: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Similar short helper: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it)
@@ -69,6 +72,9 @@
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nimain/NiMatrix3_edf800.h"
 #include "../forms/TESForm_3f2180.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class AlchemyItem;
 class BGSExplosion;
@@ -273,14 +279,6 @@ struct ObjectRefHandle
 
 extern const ObjectRefHandle g_nullHandle;  // 0x219e55c
 
-struct BSSoundHandle
-{
-    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
-
-    std::uint32_t soundID;        // 00
-    bool          assumeSuccess;  // 04
-    std::uint32_t state;          // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0x0C, "BSSoundHandle size");
 
 class InventoryEntryData
@@ -395,22 +393,6 @@ public:
     virtual ~BSHandleRefObject();  // 00
 
     std::uint32_t refCount;  // 08
-};
-
-// The part of a reference that holds its animation graphs.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-// The list of extra data of a reference and the lock that guards it.
-struct ExtraDataList
-{
-    void*         vtable;    // 00
-    void*         data;      // 08
-    void*         presence;  // 10
-    std::uint32_t lock[2];   // 18
 };
 
 // An object placed in the world.

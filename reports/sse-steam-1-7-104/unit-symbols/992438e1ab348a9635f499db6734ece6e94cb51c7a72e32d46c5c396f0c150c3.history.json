@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/992438e1ab348a9635f499db6734ece6e94cb51c7a72e32d46c5c396f0c150c3.json",
+  "versions": [
+    {
+      "sha256": "992438e1ab348a9635f499db6734ece6e94cb51c7a72e32d46c5c396f0c150c3",
+      "base": null,
+      "added": [
+        "?CreateGroupData@TESForm@@QEAAXPEAUFORM@@PEAUFORM_GROUP@@@Z",
+        "?formEnumString@@3PAUFORM_ENUM_STRING@@A"
+      ]
+    }
+  ]
+}

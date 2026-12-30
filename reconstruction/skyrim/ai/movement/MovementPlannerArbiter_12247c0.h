@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// MovementPlannerArbiter, MovementArbiter, IMovementPlannerSetArbitration, IMovementInterface, BSIntrusiveRefCounted: STANDIN EXE_RTTI; the interfaces declare only their destructor
+// MovementPlannerArbiter, MovementArbiter, IMovementPlannerSetArbitration, IMovementInterface: STANDIN EXE_RTTI; the interfaces declare only their destructor
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // MovementAgentNullTracker, IMovementAgentDataTracker, BSTSingletonImplicit: STANDIN EXE_RTTI; only the destructor is declared, the other virtual functions are not
 // IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta: EXE_RTTI; named by the type descriptor of the tracker
 // IMovementState, movementState, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../bscore/BSIntrusiveRefCounted.h"
 
 class IMovementState;
 struct IMovementPlannerAgent;
@@ -34,11 +36,6 @@ public:
     virtual void Slot02();                                       // 02
     virtual void Slot03();                                       // 03
     virtual void RemoveInterface(const InterfaceName& a_name);   // 04
-};
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
 };
 
 class MovementArbiter : public BSIntrusiveRefCounted

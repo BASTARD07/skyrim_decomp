@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26144979999b0d2a1af3c4174bd460e894b9a6a974eaefdfbd8a207f851088f8.json",
+  "versions": [
+    {
+      "sha256": "26144979999b0d2a1af3c4174bd460e894b9a6a974eaefdfbd8a207f851088f8",
+      "base": null,
+      "added": [
+        "__RTDynamicCast",
+        "??_R0?AVBaseFormComponent@@@8",
+        "??_R0?AVBGSPickupPutdownSounds@@@8",
+        "?CopyComponent@BGSPickupPutdownSounds@@UEAAXPEAVBaseFormComponent@@@Z"
+      ]
+    }
+  ]
+}

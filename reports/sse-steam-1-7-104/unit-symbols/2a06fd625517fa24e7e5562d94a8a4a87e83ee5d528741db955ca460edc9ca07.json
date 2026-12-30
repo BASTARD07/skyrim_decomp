@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6d6930@PlayerCharacter_6d6930@@QEAA_NPEAX@Z": {
+      "rva": 7170352,
+      "size": 406
+    },
+    "?g_player6d6930@@3PEAUPlayerCharacter_6d6930@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?g_owner6d6930@@3PEAUPlayerCharacter_6d6930@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?Query6d6930@@YAXHPEAUPlayerCharacter_6d6930@@PEAUSpell6d6930@@AEAM@Z": {
+      "rva": 3723248,
+      "size": null
+    },
+    "?SetCasting@Process6d6930@@QEAAX_N@Z": {
+      "rva": 7300096,
+      "size": null
+    },
+    "?Cast@Caster6d6930@@QEAA_NPEAUSpell6d6930@@PEAX_N@Z": {
+      "rva": 6070880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6d6930@PlayerCharacter_6d6930@@QEAA_NPEAX@Z",
+        "rva": "0x6d6930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player6d6930@@3PEAUPlayerCharacter_6d6930@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_owner6d6930@@3PEAUPlayerCharacter_6d6930@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Query6d6930@@YAXHPEAUPlayerCharacter_6d6930@@PEAUSpell6d6930@@AEAM@Z",
+        "rva": "0x38cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCasting@Process6d6930@@QEAAX_N@Z",
+        "rva": "0x6f6400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cast@Caster6d6930@@QEAA_NPEAUSpell6d6930@@PEAX_N@Z",
+        "rva": "0x5ca260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -42,7 +42,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 resembles NiPoint3::operator-= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // x, y, z, SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArrayAllocator, BSTArrayBase, ScrapHeap, _allocator, _data, _capacity, _size, size, IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, BSIntrusiveRefCounted, _refCount, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSScrapArrayAllocator, BSTArrayBase, ScrapHeap, _allocator, _data, _capacity, _size, size, IAllocatorFunctor, IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // BSScrapArray: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name; a class of its own here, as in bscore/BSScrapArray.h
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -62,6 +63,7 @@
 #pragma once
 
 #include <new>
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 // The square root of the C library.
 extern "C" float sqrtf(float a_value);
@@ -252,11 +254,6 @@ public:
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
-// The reference count that shared engine objects carry as a base class.
-struct BSIntrusiveRefCounted
-{
-    long _refCount;  // 00
-};
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
 // An array of a navigation mesh, which is only read here.

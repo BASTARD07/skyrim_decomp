@@ -4,7 +4,7 @@
 // CharacterCollisionHandler, bhkCharacterCollisionHandler, HandleCharacterCollision, bSendMessages, bhkCharacterController, arFirstController, arSecondController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, IsActor, cFormType, Actor, GetDesiredProcessLevel, ShouldAIProcessActor, QMovementControllerNPC, GetActorHandle, PROCESS_TYPE, PROCESS_TYPE_HIGH: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementInterface, RegisterInterface, GetInterface, UnregisterInterface, MovementControllerNPC, IMovementMessageInterface, PostWarpToMessage, PostMessageA, SendMessageA, QClassType, TypeString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MovementMessage, MovementMessageActorCollision, GetMessageType, GetType, hOtherActor, ahOtherActor, BSIntrusiveRefCounted, IncRef, DecRef, uiRefCount, BSTSmartPointer, pPtr, GetPtr, Acquire, Release, BSPointerHandle, iBits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// MovementMessage, MovementMessageActorCollision, GetMessageType, GetType, hOtherActor, ahOtherActor, BSIntrusiveRefCounted, IncRef, DecRef, uiRefCount, BSTSmartPointer, pPtr, GetPtr, Acquire, Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Slot<number>, GetCollisionObject, GetFormOfObject, kUserDataKey, kActorType, kProcessMe, kBit9, kFormBit21, uiBoolBits, uiFormFlags, pProcess, IsSet, unk<offset>, kRefCount: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
@@ -25,6 +25,7 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim/ai/BSPointerHandleManagerInterface.h"
 
 class Actor;
 
@@ -71,15 +72,6 @@ private:
     }
 
     T* pPtr;
-};
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
-
-    std::uint32_t iBits;
 };
 
 class IMovementInterface

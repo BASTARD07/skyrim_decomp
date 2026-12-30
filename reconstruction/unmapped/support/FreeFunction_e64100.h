@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MemoryHeap_e64100, Listener_e64100, ListenerHandle_e64100, NodeBlock_e64100: GUESS(low)
 // Array20_e64100, Array38_e64100, Sub50_e64100, InlineBuf_e64100, Owner_e64100, g_heap_e64100: GUESS(low)
-// DestroyArray20_e64100, DestroyArray38_e64100: GUESS(low)
+// DestroyArray20_e64100, DestroyArray38_e64100, a_owner, a_size, a_mode: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -82,6 +82,7 @@ void DestroyArray38_e64100(void* a_data, std::size_t a_count);
 
 struct Array20_e64100
 {
+    Array20_e64100() : data(nullptr), size(0), capacity(0) {}
     ~Array20_e64100()
     {
         DestroyArray20_e64100(data, size);
@@ -96,6 +97,7 @@ static_assert(sizeof(Array20_e64100) == 0x18, "Array20_e64100 size");
 
 struct Array38_e64100
 {
+    Array38_e64100() : data(nullptr), size(0), capacity(0) {}
     ~Array38_e64100()
     {
         DestroyArray38_e64100(data, size);
@@ -110,6 +112,7 @@ static_assert(sizeof(Array38_e64100) == 0x18, "Array38_e64100 size");
 
 struct Sub50_e64100
 {
+    Sub50_e64100(void* a_owner, std::uint32_t a_size, std::uint32_t a_mode);  // callee at 0xe86aa0, declared only
     ~Sub50_e64100();
 
     std::uint64_t unk00[4];  // 00
@@ -118,6 +121,8 @@ static_assert(sizeof(Sub50_e64100) == 0x20, "Sub50_e64100 size");
 
 struct ListenerHandle_e64100
 {
+    ListenerHandle_e64100() : listener(nullptr), data(nullptr) {}
+
     inline void Reset()
     {
         if (listener != nullptr)

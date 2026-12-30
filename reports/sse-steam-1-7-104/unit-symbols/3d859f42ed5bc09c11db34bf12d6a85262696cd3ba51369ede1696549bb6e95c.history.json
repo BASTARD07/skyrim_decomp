@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d859f42ed5bc09c11db34bf12d6a85262696cd3ba51369ede1696549bb6e95c.json",
+  "versions": [
+    {
+      "sha256": "3d859f42ed5bc09c11db34bf12d6a85262696cd3ba51369ede1696549bb6e95c",
+      "base": null,
+      "added": [
+        "__RTDynamicCast",
+        "??_R0?AVBaseFormComponent@@@8",
+        "??_R0?AVBGSSkinForm@@@8",
+        "?CopyComponent@BGSSkinForm@@UEAAXPEAVBaseFormComponent@@@Z"
+      ]
+    }
+  ]
+}

@@ -5,8 +5,9 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesform.cpp:86 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:2390 resembles TESForm::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESForm, TESFullName, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESFullName::InitializeDataComponent, TESForm::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESFullName, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// BaseFormComponent::InitializeDataComponent, TESFullName::InitializeDataComponent, TESForm::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, FormType::Script, FormType::Cell, FormType::Reference, FormType::ActorCharacter, FormType::ProjectileMissile, FormType::ProjectileArrow, FormType::ProjectileGrenade, FormType::ProjectileBeam, FormType::ProjectileFlame, FormType::ProjectileCone, FormType::ProjectileBarrier, FormType::PlacedHazard, FormType::Land, FormType::NavMesh, FormType::Package: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formType, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormComponentCollection, FormComponentCollection::FormComponentCollection, FormComponentCollection::InitFormComponentArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -15,6 +16,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 // The type is kept as one byte in the form and handed out as this enumeration.
 enum class FormType : std::uint32_t
@@ -34,15 +36,6 @@ enum class FormType : std::uint32_t
     Land              = 0x48,
     NavMesh           = 0x49,
     Package           = 0x4F
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                          // 00
-    virtual void InitializeDataComponent() = 0;            // 01
-    virtual void ClearDataComponent() = 0;                 // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
 };
 
 class TESForm : public BaseFormComponent
