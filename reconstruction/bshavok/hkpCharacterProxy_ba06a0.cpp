@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-reconstruction.json
 // 0xba06a0 hkpCharacterProxy::FindClosestContact
-// Adapted bodies: none; the loop repeats the search of UpdateManifold in the merged bshavok/hkpCharacterProxy_b9f720.cpp, and GetContactDifference, moved from that file into its header, is the one that file used.
+// Adapted bodies: the loop repeats the search inside UpdateManifold of the merged bshavok/hkpCharacterProxy_b9f720.cpp, which follows the sibling body below; GetContactDifference moved from that file into its header.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:1771 (UpdateManifold of an earlier game, through the merged file named above; not opened for this function; CC0-1.0)
 #include "hkpCharacterProxy_ba06a0.h"
 
 // The contact of the manifold that differs least from a_point, or -1 when none is close enough.

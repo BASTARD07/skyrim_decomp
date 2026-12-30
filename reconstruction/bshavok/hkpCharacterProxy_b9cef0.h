@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCharacterProxyCinfo: EXE_RTTI STANDIN; declared again because the merged hkpCharacterProxyCinfo_b9b370.h has no members and another hkReferencedObject
-// velocity, dynamicFriction, staticFriction, keepContactTolerance, up, extraUpStaticFriction, extraDownStaticFriction, shapePhantom, keepDistance, contactAngleSensitivity, userPlanes, maxCharacterSpeedForSolver, characterStrength, characterMass, penetrationRecoverySpeed, maxCastIterations, refreshManifoldInCheckSupport: CRASHLOGGER_PDB(59818@2026.10.24); offsets are from the listing, names as in the character itself
+// velocity, dynamicFriction, staticFriction, keepContactTolerance, up, extraUpStaticFriction, extraDownStaticFriction, shapePhantom, keepDistance, contactAngleSensitivity, userPlanes, maxCharacterSpeedForSolver, characterStrength, characterMass, penetrationRecoverySpeed, maxCastIterations, refreshManifoldInCheckSupport: GUESS(low); named after the members of the character that take the values, bshavok/hkpCharacterProxy_b9cb80.h
 // position, maxSlope: GUESS(low)
 #pragma once
 

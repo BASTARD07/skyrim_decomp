@@ -26,7 +26,7 @@ void TagfileWriter_c6d670::WriteObjectData(const DataObject_c6d670& a_object, Ob
     for (int i = 0; i < numMembers; ++i) {
         const MemberInfo& member = members[i];
         if (flags[i]) {
-            const DataValue_c6d670 value = a_object.GetMember(member.name);
+            const hkDataObjectMember value = a_object.GetMember(member.name);
             WriteValue(value, member);
         }
     }

@@ -51,7 +51,7 @@ void hkpCharacterProxy::UpdateFromCinfo(const hkpCharacterProxyCinfo& a_cinfo)
         phantoms._data[index]->RemovePhantomListener(this);
     }
     phantoms._size = 0;
-    hkArray<hkpRootCdPoint>& contacts = manifold;  // the contacts that the character still knew
+    hkArray<hkpRootCdPoint>& contacts = manifold;  // guess: the original names the list of known contacts here
     contacts._size = 0;
 
     if (!shapePhantom->HasProperty(kCharacterProxyProperty)) {

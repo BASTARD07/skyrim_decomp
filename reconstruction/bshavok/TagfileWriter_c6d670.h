@@ -1,12 +1,11 @@
 // Source exposure: mixed (the pinned image listing; through the included shared headers, CommonLibSSE-NG declarations, CrashLogger PDB names, 2013 map names and sibling decompilation names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TagfileWriter_c6d670, WriteObjectIndex, Resolve, objectIndices, objects, unk88, replacedIndices, replacements, unk18, unk68, unk80, ObjectEntry, unk00, index, a_object, handle, resolved, slot, kNotFound: GUESS(low); CrashLogger names the callee Writer::writeInt
+// TagfileWriter_c6d670, WriteObjectIndex, Resolve, objectIndices, objects, unk88, replacedIndices, replacements, unk18, unk80, ObjectEntry, unk00, index, a_object, handle, resolved, slot, kNotFound: GUESS(low); CrashLogger names the callee Writer::writeInt
 // DataClass_c6d670: STANDIN GUESS(low); hkDataClass with the two functions this unit calls
 // DataClass_c6d670::GetName, DataObject_c6d670::GetClass, WriteObjectNow, WriteObjectData, classNames, unk50, a_entry: GUESS(low)
-// DataValue_c6d670: GUESS(low) STANDIN; the class is unknown, only its size is used
 // GetNumMembers, GetAllMembers, GetMember, WriteValue, ReadBitfield, a_members, a_name, a_value, a_member, a_flags, a_bytes, a_numBytes, offset, memberFlags, unk70: GUESS(low)
-// hkTempArray: declared in bshavok/DataObjectWriter_c70790.h, labelled there; MemberInfo from bshavok/hkDataObjectMember_c5acb0.h
+// hkTempArray: declared in bshavok/DataObjectWriter_c70790.h, labelled there; MemberInfo and hkDataObjectMember from bshavok/hkDataObjectMember_c5acb0.h
 // hkCachedHashMap, Functionab5ab0: from the included headers, labelled there
 // DataObject_c6d670: STANDIN GUESS(low); hkDataObject with the two functions the merged hkDataObjectImpl_c5bbc0.h leaves out
 // DataObject_c6d670::operator!=, DataObject_c6d670::GetHandle, DataObject_c6d670::IsEmpty, impl, a_impl, a_other: GUESS(low)
@@ -24,6 +23,7 @@
 class hkDataClassImpl;
 class hkDataObjectImpl;
 struct MemberInfo;
+class hkDataObjectMember;
 template <class T>
 class hkTempArray;
 
@@ -43,12 +43,6 @@ public:
     hkDataClassImpl* impl;  // 00
 };
 
-// The value of one member of a data object.
-struct DataValue_c6d670
-{
-    std::uint64_t unk00[2];  // 00
-};
-
 // Holds one reference to the implementation of a data object.
 class DataObject_c6d670
 {
@@ -62,7 +56,7 @@ public:
     PairMapc6bf10::Key GetHandle() const;  // callee at 0xc5adb0, compared as DataObject_c5adb0::GetHandle
     int                IsEmpty() const;    // callee at 0xc5ae30, compared as StateQueries::IsEmpty_c5ae30
     DataClass_c6d670   GetClass() const;   // callee at 0xc5ae00
-    DataValue_c6d670   GetMember(const char* a_name) const;  // callee at 0xc5ad80
+    hkDataObjectMember   GetMember(const char* a_name) const;  // callee at 0xc5ad80
 
     hkDataObjectImpl* impl;  // 00
 };
@@ -83,7 +77,7 @@ public:
     void WriteObjectNow(const DataObject_c6d670& a_object);                         // compared: 0xc6d530
     void WriteObjectData(const DataObject_c6d670& a_object, ObjectEntry& a_entry);  // compared: 0xc6b6c0
 
-    void WriteValue(const DataValue_c6d670& a_value, const MemberInfo& a_member);  // callee at 0xc6cf30
+    void WriteValue(const hkDataObjectMember& a_value, const MemberInfo& a_member);  // callee at 0xc6cf30
 
     // The object that is written in the place of the given one, or the given one itself.
     inline DataObject_c6d670 Resolve(const DataObject_c6d670& a_object) const
