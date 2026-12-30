@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows the unit named under Adapted bodies in the source file.
 // SPDX-License-Identifier: CC0-1.0
 // SaveEntryArrayBase62b820, SaveEntryArray62b820: GUESS(low) STANDIN
-// a_capacity, a_size, room, Reserve, a_count, entry, i: GUESS(low)
+// a_capacity, a_size, room, Reserve, QEntries, DestructEntries, a_count, entry, entries, i: GUESS(low)
 // BSTArrayHeapAllocator, _data, BSTArrayBase, _size, InitialReserve, BSTArrayAllocatorFunctor, BSSaveDataSystemUtility, Entry: from the included headers, labelled there
 #pragma once
 
@@ -29,7 +29,27 @@ public:
         }
     }
 
+    // Destroys the entries and gives the room back, as BSTArray::Clear does.
+    ~SaveEntryArrayBase62b820()
+    {
+        if (_data) {
+            DestructEntries(_size);
+            Deallocate();
+            _size = 0;
+        }
+    }
+
+    BSSaveDataSystemUtility::Entry* QEntries() const { return static_cast<BSSaveDataSystemUtility::Entry*>(_data); }
+
 private:
+    void DestructEntries(std::uint32_t a_count)
+    {
+        BSSaveDataSystemUtility::Entry* const entries = QEntries();
+        for (std::uint32_t i = 0; i < a_count; ++i) {
+            entries[i].BSSaveDataSystemUtility::Entry::~Entry();  // the elements have exactly this class
+        }
+    }
+
     // Makes the first room; false without memory. The functor is a temporary; the merged InitialReserve takes it by a reference that is not
     // const, which this compiler allows.
     bool Reserve(std::uint32_t a_count)

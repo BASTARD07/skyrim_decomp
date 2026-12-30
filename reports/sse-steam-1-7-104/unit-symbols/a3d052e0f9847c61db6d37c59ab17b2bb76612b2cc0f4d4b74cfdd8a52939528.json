@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?CombineMassProperties@@YAHAEBUMassElementArrayc39070@@AEAUMassPropertiesc36420@@@Z": {
+      "rva": 12816496,
+      "size": 478
+    },
+    "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUBodyFrameb738f0@@AEBU1@@Z": {
+      "rva": 11170240,
+      "size": null
+    },
+    "?ChangeBasis@@YAXAEAUhkMatrix3_b738f0@@AEBUBodyFrameb738f0@@@Z": {
+      "rva": 11186416,
+      "size": null
+    },
+    "?ShiftInertia@@YAXAEBUhkVector4@@MAEAUhkMatrix3_b738f0@@@Z": {
+      "rva": 12818288,
+      "size": null
+    },
+    "?AddMatrix@@YAXAEAUhkMatrix3_b738f0@@AEBU1@@Z": {
+      "rva": 11186496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CombineMassProperties@@YAHAEBUMassElementArrayc39070@@AEAUMassPropertiesc36420@@@Z",
+        "rva": "0xc39070",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUBodyFrameb738f0@@AEBU1@@Z",
+        "rva": "0xaa71c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChangeBasis@@YAXAEAUhkMatrix3_b738f0@@AEBUBodyFrameb738f0@@@Z",
+        "rva": "0xaab0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShiftInertia@@YAXAEBUhkVector4@@MAEAUhkMatrix3_b738f0@@@Z",
+        "rva": "0xc39770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMatrix@@YAXAEAUhkMatrix3_b738f0@@AEBU1@@Z",
+        "rva": "0xaab140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

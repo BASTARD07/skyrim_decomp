@@ -11,6 +11,8 @@
 // MemberInfo: from bshavok/hkDataObjectMember_c5acb0.h, labelled there
 // AllocatorTagaaa600: from bshavok/FreeFunction_aaa600.h, labelled there
 // hkArray, hkArrayUtil, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkDataWorld: EXE_RTTI
+// GetWorld: GUESS(low); the name of the merged TagfileArchive_c6d750.h
 #pragma once
 
 #include "FreeFunction_aaa600.h"
@@ -127,6 +129,8 @@ public:
     T storage[N];  // 10
 };
 
+class hkDataWorld;
+
 // The class of a data object.
 class DataClass_c70790
 {
@@ -137,6 +141,7 @@ public:
     int              IsNull() const;                                                  // callee at 0xc5b3f0
     const char*      GetName() const;                                                 // callee at 0xc5b400
     DataClass_c70790 GetParent() const;                                               // callee at 0xc5b420
+    hkDataWorld*     GetWorld() const;                                                // callee at 0xc5b450
     int              GetNumDeclaredMembers() const;                                   // callee at 0xc5b490
     void             GetAllDeclaredMembers(hkTempArray<MemberInfo>& a_members) const;  // callee at 0xc5b4c0
 

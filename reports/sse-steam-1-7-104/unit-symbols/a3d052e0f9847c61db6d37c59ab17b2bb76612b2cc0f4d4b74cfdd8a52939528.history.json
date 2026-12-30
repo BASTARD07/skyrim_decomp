@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3d052e0f9847c61db6d37c59ab17b2bb76612b2cc0f4d4b74cfdd8a52939528.json",
+  "versions": [
+    {
+      "sha256": "a3d052e0f9847c61db6d37c59ab17b2bb76612b2cc0f4d4b74cfdd8a52939528",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?CombineMassProperties@@YAHAEBUMassElementArrayc39070@@AEAUMassPropertiesc36420@@@Z",
+        "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUBodyFrameb738f0@@AEBU1@@Z",
+        "?ChangeBasis@@YAXAEAUhkMatrix3_b738f0@@AEBUBodyFrameb738f0@@@Z",
+        "?ShiftInertia@@YAXAEBUhkVector4@@MAEAUhkMatrix3_b738f0@@@Z",
+        "?AddMatrix@@YAXAEAUhkMatrix3_b738f0@@AEBU1@@Z"
+      ]
+    }
+  ]
+}
