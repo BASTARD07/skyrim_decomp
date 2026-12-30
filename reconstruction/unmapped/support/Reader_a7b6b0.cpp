@@ -38,6 +38,7 @@
 // 0xa88b10 Json::Reader::parse
 // 0xa88ca0 Json::Reader::parse
 // 0xa88ea0 Json::parseFromStream
+// 0xa89100 Json::NodeStack::push
 // 0xa891d0 Json::OurReader::pushError
 // 0xa89320 Json::OurReader::pushError
 // 0xa89460 Json::Reader::pushError
@@ -87,6 +88,7 @@
 // CI hash: 0xa88b10 ?parse@Reader@Json@@QEAA_NAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEAVValue@2@_N@Z
 // CI hash: 0xa88ca0 ?parse@Reader@Json@@QEAA_NPEBD0AEAVValue@2@_N@Z
 // CI hash: 0xa88ea0 ?parseFromStream@Json@@YA_NAEBVFactory@CharReader@1@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@PEAVValue@1@PEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@5@@Z
+// CI hash: 0xa89100 ?push@NodeStack@Json@@QEAAX$$QEAPEAVValue@2@@Z
 // CI hash: 0xa891d0 ?pushError@OurReader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
 // CI hash: 0xa89320 ?pushError@OurReader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 // CI hash: 0xa89460 ?pushError@Reader@Json@@QEAA_NAEBVValue@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
