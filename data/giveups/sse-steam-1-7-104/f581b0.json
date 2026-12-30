@@ -71,6 +71,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "other types of the priority"
+      ],
+      "still_differs": "the table is loaded before the comparison instead of after it",
+      "suspected_cause": "the accessor of the priority",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
