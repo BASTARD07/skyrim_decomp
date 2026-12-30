@@ -39,6 +39,7 @@ Ownerdf1160::Ownerdf1160(bool a_debugHeap) :
     HeapDesc_df1160 desc(a_debugHeap ? 0x1000u : 0u);
     desc.heapId = 5;
     heap18 = g_globalHeap3275ae0->CreateHeap(g_meshCacheName_1a3bcc8, desc);
-    auxObj20 = new (heap18) AuxObj_df1160(heap18);
+    void* const auxMem = AllocFromHeap_df1160(heap18, sizeof(Obje68510));
+    auxObj20 = auxMem ? ::new (auxMem) Obje68510(heap18) : nullptr;
     meshStore28 = new (heap18) MeshStore_df1160(heap18);
 }

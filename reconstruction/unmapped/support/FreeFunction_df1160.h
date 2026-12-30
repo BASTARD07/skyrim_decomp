@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Ownerdf1160, RefCountCore_df1160, StateBase_df1160, MemoryHeap_df1160, HeapDesc_df1160, LimitHandler_df1160, ListNode_df1160, CacheEntry_df1160, CacheBatch_df1160, PagedPool_df1160, Lock_df1160, MeshLimitHandler_df1160, MeshStore_df1160, AuxObj_df1160, HeapAllocated_df1160, AllocFromHeap_df1160, g_globalHeap3275ae0, g_meshCacheName_1a3bcc8: GUESS(low)
+// Ownerdf1160, RefCountCore_df1160, StateBase_df1160, MemoryHeap_df1160, HeapDesc_df1160, LimitHandler_df1160, ListNode_df1160, CacheEntry_df1160, CacheBatch_df1160, PagedPool_df1160, CriticalSection_df1160, Lock_df1160, MeshLimitHandler_df1160, MeshStore_df1160, HeapAllocated_df1160, AllocFromHeap_df1160, g_globalHeap3275ae0, g_meshCacheName_1a3bcc8: GUESS(low)
+// Obje68510: from unmapped/support/Obje68510.h, labelled there
 #pragma once
+
+#include "Obje68510.h"
 
 #include <cstddef>
 #include <cstdint>
+#include <new>
 
 struct MemoryHeap_df1160;
 
@@ -106,11 +110,23 @@ inline void* HeapAllocated_df1160::operator new(std::size_t a_size, MemoryHeap_d
     return AllocFromHeap_df1160(a_heap, a_size);
 }
 
+// Windows critical-section layout wrapped by Lock_df1160.
+struct CriticalSection_df1160
+{
+    void*         debugInfo;       // 00
+    std::int32_t  lockCount;       // 08
+    std::int32_t  recursionCount;  // 0C
+    void*         owningThread;    // 10
+    void*         lockSemaphore;   // 18
+    std::uint64_t spinCount;       // 20
+};
+static_assert(sizeof(CriticalSection_df1160) == 0x28, "CriticalSection_df1160 size");
+
 struct Lock_df1160
 {
     explicit Lock_df1160(std::uint32_t a_spinCount = 0);  // callee at 0xd6eb10
 
-    std::uint64_t unk00[5];  // 00
+    CriticalSection_df1160 cs;  // 00
 };
 static_assert(sizeof(Lock_df1160) == 0x28, "Lock_df1160 size");
 
@@ -123,9 +139,14 @@ struct ListNode_df1160
 };
 static_assert(sizeof(ListNode_df1160) == 0x10, "ListNode_df1160 size");
 
+struct CacheBatch_df1160;
+
 struct CacheEntry_df1160 : ListNode_df1160
 {
-    std::uint64_t unk10[4];  // 10
+    CacheEntry_df1160* previousSibling;  // 10
+    CacheEntry_df1160* nextSibling;      // 18
+    void*              data;             // 20
+    CacheBatch_df1160* batch;            // 28
 };
 static_assert(sizeof(CacheEntry_df1160) == 0x30, "CacheEntry_df1160 size");
 
@@ -191,21 +212,13 @@ struct MeshStore_df1160 : RefCountCore_df1160
 };
 static_assert(sizeof(MeshStore_df1160) == 0xF8, "MeshStore_df1160 size");
 
-struct AuxObj_df1160 : HeapAllocated_df1160
-{
-    explicit AuxObj_df1160(void* a_owner);  // callee at 0xe68510
-
-    std::uint8_t unk00[0x680];  // 00
-};
-static_assert(sizeof(AuxObj_df1160) == 0x680, "AuxObj_df1160 size");
-
 struct Ownerdf1160 : StateBase_df1160
 {
     explicit Ownerdf1160(bool a_debugHeap);
     ~Ownerdf1160() override;
 
     MemoryHeap_df1160* heap18;       // 18
-    AuxObj_df1160*     auxObj20;     // 20
+    Obje68510*         auxObj20;     // 20
     MeshStore_df1160*  meshStore28;  // 28
     std::uint64_t      unk30;        // 30
 };
