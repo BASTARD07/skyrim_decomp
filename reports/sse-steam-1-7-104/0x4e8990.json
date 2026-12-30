@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "38a251ad9c7fe074070675f9b8cc0245e4d6575021aefb5f624969283d3e78bd",
+        "object_sha256": "aaf09ff1fb39a384342dd9c92a96d612a186630a3425bb8625beb78d1053b520",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -48,18 +48,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3e06c84ad638b9af0f4eaba09a7d8abc79ac2df7",
+    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "1b63368087b3616cf104f34281478996c3f6070e",
+    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52658508934,
+    "run_id": 52682358829,
     "rva": "0x4e8990",
     "schema": 2,
-    "source_sha256": "d82affc2458fe28c397b3902ab804ded1cd082d49feb822e47bf1df2c3ce45ea",
+    "source_sha256": "e1ce9d0689cc7a7d1927ba4f7c338436744975b4e04adb16ce5e3c9e944a402d",
     "status": "pass",
     "symbols": [
       "??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSScrapArrayAllocator@@@@@Z"
@@ -91,15 +91,15 @@
     "unit": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4e8990.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x4e8990",
   "match_record_schema": 2,
   "matchers": [
     {
-      "handle": "fullclogdestroyer"
+      "handle": "schmuck176"
     },
     {
-      "handle": "schmuck176"
+      "handle": "fullclogdestroyer"
     },
     {
       "handle": "redwatchwanderer"
@@ -121,14 +121,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "0e81600670a4e70a2707aad417dd187c1f810555829214436caae9b8dd60dffc",
           "code_sections": 5,
-          "object_sha256": "38a251ad9c7fe074070675f9b8cc0245e4d6575021aefb5f624969283d3e78bd"
+          "object_sha256": "aaf09ff1fb39a384342dd9c92a96d612a186630a3425bb8625beb78d1053b520"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -217,7 +217,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4e8990.cpp",
-          "source_revision": "d82affc2458fe28c397b3902ab804ded1cd082d49feb822e47bf1df2c3ce45ea"
+          "source_revision": "e1ce9d0689cc7a7d1927ba4f7c338436744975b4e04adb16ce5e3c9e944a402d"
         },
         "symbol_map_sha256": "d7fdce8dd756911619592d887df37aa462e2e5d9ca7bc25f95e9bb31e80c6a2d",
         "target": {
@@ -230,7 +230,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/AStarSearch_4e8990.cpp",
-    "digest": "d82affc2458fe28c397b3902ab804ded1cd082d49feb822e47bf1df2c3ce45ea",
+    "digest": "e1ce9d0689cc7a7d1927ba4f7c338436744975b4e04adb16ce5e3c9e944a402d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -248,7 +248,7 @@
       "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "fullclogdestroyer",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/d7fdce8dd756911619592d887df37aa462e2e5d9ca7bc25f95e9bb31e80c6a2d.json",
     "sha256": "d7fdce8dd756911619592d887df37aa462e2e5d9ca7bc25f95e9bb31e80c6a2d"
