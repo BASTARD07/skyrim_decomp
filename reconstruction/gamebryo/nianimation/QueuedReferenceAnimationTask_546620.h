@@ -3,58 +3,29 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationSystemUtils::QueuedReferenceAnimationTask: STANDIN EXE_RTTI; declared again because the merged headers give the task no constructor with arguments
 // IAnimationGraphManagerLoadingTask, ProjectPath554c40, ProjectPathArray554c40: from the included header, labelled there
-// TESForm, TESObjectREFR, BSHandleRefObject, BSHandleRefObject::DeleteThis, IAnimationGraphManagerHolder, BSTEventSink, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GraphReferencePtr, GraphReferencePtr::object, GraphReferencePtr::Attach, a_object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, kRefCountMask, refCount: GUESS(low)
-// unk0C, a_reference, a_rhs, a_paths, a_count, a_priority: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GraphReferencePtr, GraphReferencePtr::object, GraphReferencePtr::Attach, a_object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: GUESS(low)
+// a_reference, a_rhs, a_paths, a_count, a_priority: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
 // TESForm::unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "IAnimationGraphManagerLoadingTask_554c40.h"
 #include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
-class BSHandleRefObject
-{
-public:
-    static constexpr long kRefCountMask = 0x3FF;
-
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // The count is shared between threads.
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // The count is shared between threads.
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 struct BSAnimationGraphEvent;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
 
 class IAnimationGraphManagerHolder
 {

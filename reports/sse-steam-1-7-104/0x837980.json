@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1a677d10be9c3b820012db0bd4a38a954c7f01ed88a6964436bedb4883ce75a9",
+        "object_sha256": "3bf5974f6cab91b2fb49f6c9cbab27462b4a3edc7679c755bf66d06afbad640a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatActorRef.h",
           "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
           "reconstruction/skyrim/ai/combat/CombatMagicCasterReanimate_837980.cpp",
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52834911477,
     "rva": "0x837980",
     "schema": 2,
-    "source_sha256": "573033c12d675ef72327ffdc21e9dd17a1a282cc89c80daaa58eabb721b30310",
+    "source_sha256": "32a611f83fecb89f3f6446d97d1aee50e510b8b7f767c2f34bce01f0ad3fdbab",
     "status": "pass",
     "symbols": [
       "?CheckStartCast@CombatMagicCasterReanimate@@UEAA_NPEAVCombatController_834000@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d4f235426a55896c88f2b4f658813103226358ff05b011e3d69734fcdf3d50d0",
           "code_sections": 5,
-          "object_sha256": "1a677d10be9c3b820012db0bd4a38a954c7f01ed88a6964436bedb4883ce75a9"
+          "object_sha256": "3bf5974f6cab91b2fb49f6c9cbab27462b4a3edc7679c755bf66d06afbad640a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +201,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterReanimate_837980.cpp",
-          "source_revision": "573033c12d675ef72327ffdc21e9dd17a1a282cc89c80daaa58eabb721b30310"
+          "source_revision": "32a611f83fecb89f3f6446d97d1aee50e510b8b7f767c2f34bce01f0ad3fdbab"
         },
         "symbol_map_sha256": "8d6fbd87cc9f22389036dd01365315a5df5c74b5c1db68d6ddf20cbb00a6cbd0",
         "target": {
@@ -213,9 +214,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterReanimate_837980.cpp",
-    "digest": "573033c12d675ef72327ffdc21e9dd17a1a282cc89c80daaa58eabb721b30310",
+    "digest": "32a611f83fecb89f3f6446d97d1aee50e510b8b7f767c2f34bce01f0ad3fdbab",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatActorRef.h",
       "reconstruction/skyrim/ai/combat/CombatBlackboard_834000.h",
       "reconstruction/skyrim/ai/combat/CombatMagicCasterReanimate_837980.cpp",

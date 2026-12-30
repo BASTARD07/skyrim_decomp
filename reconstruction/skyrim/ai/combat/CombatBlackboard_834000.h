@@ -9,7 +9,7 @@
 // CombatState::targetLOS: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
 // CombatState::unk00, CombatState::unk08, CombatState::unk24, CombatState::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatState::controller, CombatBlackboard_834000::flags, TESObjectREFR_834000, GetPosition: GUESS(low)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR_834000::position: GUESS(low)
 // CombatMagicCaster_834000::CheckCost, CombatMagicCaster_834000::CheckAlreadyCast, CombatBlackboard_834000::GetValue, AITimer::IsExpired, AITimer::Start, AITimer::startTime, AITimer::duration, CombatBehaviorStack::buffer: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
 // CombatBlackboardKeyBase, CombatBlackboardKey: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); complete in the merged CombatBlackboardKey_84c6c0.h, only their addresses are used here
@@ -25,6 +25,7 @@
 #include <cstdint>
 
 #include "CombatActorRef.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class CombatBlackboardKeyBase;
 class CombatBehaviorController;
@@ -168,13 +169,6 @@ public:
 };
 static_assert(offsetof(CombatState, isDetected) == 0x05, "CombatState::isDetected offset");
 static_assert(offsetof(CombatState, controller) == 0x98, "CombatState::controller offset");
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // The start of a reference with its position named; the TESObjectREFR of CombatActorRef.h leaves it unnamed.
 struct TESObjectREFR_834000

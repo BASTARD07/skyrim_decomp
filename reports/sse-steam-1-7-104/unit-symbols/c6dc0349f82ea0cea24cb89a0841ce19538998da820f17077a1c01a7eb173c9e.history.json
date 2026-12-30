@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6dc0349f82ea0cea24cb89a0841ce19538998da820f17077a1c01a7eb173c9e.json",
+  "versions": [
+    {
+      "sha256": "c6dc0349f82ea0cea24cb89a0841ce19538998da820f17077a1c01a7eb173c9e",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function677370@Actor@@QEAAXAEBVNiPoint3@@MMPEAVTESObjectCELL@@PEAVTESWorldSpace@@_N@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?Function6d2f90@Actor@@QEAA_NXZ",
+        "?StopInteractingQuick@Actor@@QEAAX_N@Z",
+        "?Function723ff0@ActorProcess@@QEAAXPEAVActor@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?GetCurrentLocation@TESObjectREFR@@QEBAPEAVBGSLocation@@XZ",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z",
+        "?GetSkyCell@TESWorldSpace@@QEAAPEAVTESObjectCELL@@XZ",
+        "?GetCellByPosition@TESWorldSpace@@QEBAPEAVTESObjectCELL@@AEBVNiPoint3@@@Z",
+        "?SetRotationZ@TESObjectREFR@@QEAAXM@Z",
+        "?SetRotationX@TESObjectREFR@@QEAAXM@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?Function1a2200@TES@@QEBA_NPEAVTESObjectCELL@@_N@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function6abb90@TESObjectREFR@@QEAA_NPEBVPlayerCharacter@@@Z",
+        "?Function169a90@ExtraDataList@@QEAAXXZ",
+        "?MoveRefToNewSpace@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESActorLocationChangeEvent@@@@QEAAXPEBUTESActorLocationChangeEvent@@@Z",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?SetRotationZ@Actor@@QEAAXM@Z",
+        "?Function6776e0@Actor@@QEAAXXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueMoveTo@TaskQueueInterface@@QEAAXPEAVActor@@PEBVNiPoint3@@M_N@Z",
+        "?StopMovement@Actor@@QEAAXXZ",
+        "?QueueActorStopCombat@TaskQueueInterface@@QEAAXPEAVActor@@@Z",
+        "?EndInterruptPackage@Actor@@QEAAX_N@Z",
+        "?ComputeLastTimeProcessed@ActorProcess@@QEAAXXZ",
+        "?CheckforNewPackage@ActorProcess@@QEAA_NPEAVActor@@_N@Z",
+        "?g_movementInterfaceName3350b10@@3VBSFixedString@@B",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1TESActorLocationChangeEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_b_o2.cpp:1081
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverLocation, CombatObject, BSPathingStreamWrite, PathingStreamSaveGame: EXE_RTTI STANDIN; the pathing stream is declared as in the merged unit CombatPathRequest_8f0e30.h
-// BGSSaveGameBuffer::SaveDataEndian, BSPointerHandle, RE::NiPoint3, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BGSSaveGameBuffer::SaveDataEndian, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function uses
 // CombatCoverLocation::SaveGame, CombatObject::SaveGame, CombatCoverEdge, CombatCoverEdge::SaveGame, actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of the three offsets at 90, 94 and 98 are a guess
 // coverEdge, coverLocation, attackLocation, threatLocation, coverOffset, attackOffset, a_saveGameBuffer: GUESS(low); the Fallout source has CoverEdge, CoverLocation, AttackLocation, ThreatLocation, fCoverOffset, fAttackOffset and apSaveGameBuffer
@@ -14,23 +16,13 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
 using ActorHandle = BSPointerHandle<Actor>;
 
 class BGSSaveGameBuffer

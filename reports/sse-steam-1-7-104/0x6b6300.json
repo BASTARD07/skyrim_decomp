@@ -28,18 +28,28 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ae33434d273566388dc168942d2ca1232fabaf910b728ae4df93d02d49a2f98b",
+        "object_sha256": "3cd931449ad51bb07eda6bec908a2df8d55d574d4e1e7b0b58e3ddb8e5816b38",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+          "reconstruction/bsmain/SettingT.h",
+          "reconstruction/bsscript/ConsoleFunctions_372510.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
           "reconstruction/skyrim_shared/actors/Actor_6b6300.cpp",
           "reconstruction/skyrim_shared/actors/Actor_6b6300.h",
-          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
+          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +73,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52834911477,
     "rva": "0x6b6300",
     "schema": 2,
-    "source_sha256": "41e827472f9561748f5841fbf2c7db5d64202bce065977498e1c880e6bfa716c",
+    "source_sha256": "fc0e8401ad742e4127f79d5700764280ebcefaea74367bb3b0a8047016e78b08",
     "status": "pass",
     "symbols": [
       "?ModifyAnimationUpdateData@Actor@@UEAAXAEAUBSAnimationUpdateData@@@Z"
@@ -102,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "209c759bb17e05a8d0716b0eb4f67af43623734c16db4e25349d86fdd2f2afea",
           "code_sections": 1,
-          "object_sha256": "ae33434d273566388dc168942d2ca1232fabaf910b728ae4df93d02d49a2f98b"
+          "object_sha256": "3cd931449ad51bb07eda6bec908a2df8d55d574d4e1e7b0b58e3ddb8e5816b38"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6b6300.cpp",
-          "source_revision": "41e827472f9561748f5841fbf2c7db5d64202bce065977498e1c880e6bfa716c"
+          "source_revision": "fc0e8401ad742e4127f79d5700764280ebcefaea74367bb3b0a8047016e78b08"
         },
         "symbol_map_sha256": "28b6c7f3780ea8dddf6a09e703a6f8eac79f4530b0b632e82ec3986e9908a733",
         "target": {
@@ -182,12 +192,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6b6300.cpp",
-    "digest": "41e827472f9561748f5841fbf2c7db5d64202bce065977498e1c880e6bfa716c",
+    "digest": "fc0e8401ad742e4127f79d5700764280ebcefaea74367bb3b0a8047016e78b08",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+      "reconstruction/bsmain/SettingT.h",
+      "reconstruction/bsscript/ConsoleFunctions_372510.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
       "reconstruction/skyrim_shared/actors/Actor_6b6300.cpp",
       "reconstruction/skyrim_shared/actors/Actor_6b6300.h",
-      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h"
+      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
     ]
   },
   "submitter": "tooandrew",

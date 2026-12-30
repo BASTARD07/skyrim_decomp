@@ -8,7 +8,8 @@
 // GetOccupied, BeginImpl, EndImpl, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map); as the merged header bsscript/SkyrimVM_9e5540.h names them
 // AliasReferenceTable::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the BSTScatterTable entry
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESBoundObject, TESObjectREFR, OBJ_REFR, ExtraDataList, BGSLocation, BGSLocationRefType, ObjectRefHandle, formFlags, formID, data, objectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, which has the save calls and the handle, declares forms and references without members, and skyrim_shared/world/CellReferenceTable_2cee30.h has its own NiPointer
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESBoundObject, TESObjectREFR, ExtraDataList, BGSLocation, BGSLocationRefType, ObjectRefHandle, formFlags, formID, data, objectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h, which has the save calls and the handle, declares forms and references without members, and skyrim_shared/world/CellReferenceTable_2cee30.h has its own NiPointer
 // TESObjectREFR::GetLocationRefType: GUESS(low); as in the merged header skyrim_shared/refs/TESObjectREFRExtraPrefixLayout.h
 // TESForm::HasRecordFlag, a_bit, kTemporaryBit: GUESS(low); a flag test by bit number, and the number of the flag that CommonLibSSE-NG calls kTemporary
 // ExtraDataList::Function16a1f0: GUESS(low); the placeholder of the merged header skyrim_shared/refs/TESObjectREFR_2e7200.h
@@ -26,6 +27,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -63,12 +65,6 @@ class ExtraDataList
 public:
     BGSLocation* Function16a1f0();  // callee at 0x16a1f0
     BGSLocation* Function16a340();  // callee at 0x16a340
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint64_t   unk08[3];         // 08
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

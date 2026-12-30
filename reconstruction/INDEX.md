@@ -43281,6 +43281,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Actor_677190` | `Actor::Function677190` (GUESS) | `sse-steam-1-7-104` / `0x677190` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x677190.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6771e0` | `Actor::Function6771e0` (GUESS) | `sse-steam-1-7-104` / `0x6771e0` / 329 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6771e0.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_671af0` | `Actor::Function677330` (GUESS) | `sse-steam-1-7-104` / `0x677330` / 47 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x677330.json` | matched | full | - |
+| `skyrim_shared/refs/TESObjectREFR_677370` | `TESObjectREFR::Function677370` (GUESS) | `sse-steam-1-7-104` / `0x677370` / 873 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x677370.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_677920` | `Actor::Function677920` (GUESS) | `sse-steam-1-7-104` / `0x677920` / 142 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x677920.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6779c0` | `Actor::Function6779c0` (GUESS) | `sse-steam-1-7-104` / `0x6779c0` / 144 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6779c0.json` | matched | full | - |
 | - | `Actor::KillDying` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x677a60` / 471 | - | - | mapped | - | - |

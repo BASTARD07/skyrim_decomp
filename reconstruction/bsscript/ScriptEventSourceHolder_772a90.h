@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptEventSourceHolder, TESGrabReleaseEvent, TESGrabReleaseEvent::ref, TESGrabReleaseEvent::grabbed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the holder keeps this event's source at 0x580
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, TESForm, TESObjectREFR, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, TESForm, TESObjectREFR, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
 // BSTEventSource: from leaves/BSTEventSource.h, labelled there; the send for this event is the callee at 0x76dd70
-// ScriptEventSourceHolder::SendGrabReleaseEvent, grabReleaseEvent, unk000, unk08, unk0C, refCount, Retain, kReferenceCountMask: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// ScriptEventSourceHolder::SendGrabReleaseEvent, grabReleaseEvent, unk000, unk08, Retain: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -18,32 +19,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "leaves/BSTEventSource.h"
 #include "../skyrim_shared/actors/TESForm_2b67f0.h"
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // The count is shared across threads.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        constexpr long kReferenceCountMask = 0x3FF;
-        // The count is shared across threads; the upper bits hold the handle index.
-        if ((_InterlockedDecrement(&refCount) & kReferenceCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
+#include "../skyrim_shared/refs/BSHandleRefObject.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

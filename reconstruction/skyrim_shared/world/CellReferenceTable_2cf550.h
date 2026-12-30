@@ -1,12 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; run-time type information; 2013 symbol map names; sibling source f3_decomp, fnv_decomp and f4_decomp, cited for a resemblance only; the pinned image listing).
 // Code origin: the visitor is written from the pinned image listing; the table walk and the counted pointer are taken from the merged header skyrim_shared/world/CellReferenceTable_2ceac0.h, as the Adapted bodies line says.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEachImpl, the iterator, the shim, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount and the NiPointer constructors, destructor and accessors from reconstruction/skyrim_shared/world/CellReferenceTable_2ceac0.h (MIT); IsActor2cf550 from IsActor2baf50 in reconstruction/unmapped/support/TESObjectCELL_2baf50.h (MIT)
+// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEachImpl, the iterator, the shim, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount and the NiPointer constructors, destructor and accessors from reconstruction/skyrim_shared/world/CellReferenceTable_2ceac0.h (MIT); IsActor2cf550 from IsActor2baf50 in reconstruction/unmapped/support/TESObjectCELL_2baf50.h (MIT); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, result, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, as in the merged header named above; declared again because the walk there is tied to that header's own TESObjectREFR
 // GetOccupied, BeginImpl, EndImpl, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map); as the merged header named above has them
 // CellReferenceTable::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the BSTScatterTable entry
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again, like the walk, because the TESObjectREFR of the merged header named above has no extra data list and no result in slot 0x43
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, NiPointer::get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again, like the walk, because the TESObjectREFR of the merged header named above has no extra data list and no result in slot 0x43
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, NiPointer::Retain, a_object: STANDIN GUESS(low); as in the merged header named above
 // TESForm, TESObjectREFR, FormType, FormType::ActorCharacter, formFlags, formID, formType, extraList, TESObjectREFR::GetFullLODRef, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, BaseExtraList, BaseExtraList::data, BaseExtraList::presence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the shared skyrim_shared/refs/TESObjectREFR_180a90.h gives slot 0x43 no result, and its ExtraDataList does not declare the callee at 0x164e50
 // IsActor2cf550, actor, TESObjectREFR::Slot01 to TESObjectREFR::Slot42, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30: GUESS(low); a form type test like the one of the merged header unmapped/support/TESObjectCELL_2baf50.h, virtual slots whose names are not needed here, and members without a known use
@@ -21,8 +23,8 @@
 // BSTArray, BSTArray::Add: STANDIN GUESS(low); only the callee at 0x2d3d80 is declared, under the name of the merged unit unmapped/support/BSTArray_2d3d80.h; declared again because that header brings another TESObjectREFR, from skyrim/ai/combat/CombatGroup_81f390.h
 // BSScrapArrayAllocator: EXE_RTTI
 // WorldSpaceMoveVisitor, oldWorld, keepFlag, newWorld, cell, refs, a_ref: GUESS(low) STANDIN; the visitor that the merged unit skyrim_shared/world/TESObjectCELL_2c39d0.h fills in, which declares it without a body and with a table of its own
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
@@ -33,7 +35,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../refs/BSHandleRefObject.h"
 
 namespace BSContainer
 {
@@ -44,31 +46,6 @@ namespace BSContainer
     };
 }
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 // A reference-counting pointer.

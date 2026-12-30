@@ -2,8 +2,9 @@
 // Code origin: declarations follow the cited sibling and the community layouts; offsets and virtual slots come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim_shared/refs/BSPointerHandleLookup.h
-// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr: GUESS(low) STANDIN
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim_shared/refs/BSPointerHandleLookup.h
 // MagicCaster, MagicCaster::GetCasterAsActor, MagicCaster::GetCastingSource, MagicCaster::GetIsDualCasting, magnitudeOverride, MagicTarget, MagicTarget::AddTarget, AddTargetData, TESObjectREFR, TESObjectREFR::GetMagicTarget, TESObjectREFR::Get3D2, Actor, Actor::IsGhost, Effect, Effect::GetMagnitude, Effect::GetArea, MagicItem, TESBoundObject, NiAVObject, NiPoint3, x, y, z, BSContainer, ForEachResult, kStop, kContinue, CastingSource, MagicSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::FindTargetsInAreaFunctor, MagicCaster::PostCreationCallback, MagicCaster::CheckWillKill, MagicCaster::ExplodeActor, MagicTarget::IPostCreationModification, MagicTarget::ResultsCollector, NiPoint3::ZERO: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pCaster, pIgnoredTarget, pEffect, pControllingEffect, pSpell, pSource, pCasterActor, fEffectivenessMult, pLocation, fAreaSquared, pProjectile, uiTargetCount, bLoadCast, bAdjustOnlyHostileEffectiveness, bSummon, bIgnoreDistance, pCallback, pResultsCollector, kExplosionLocation, fMagnitude, eCastingSource, bAreaTarget, bDualCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -13,7 +14,7 @@
 // IPostCreationModification::Function5cfcc0: GUESS(low) STANDIN; the second virtual of the callback, named by its address
 // fUnk40: GUESS(low) STANDIN; starts at one
 // Unk01 to Unk14, Unk3B to Unk6F, unknown08, unk30: GUESS(low) STANDIN
-// Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, operator= are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, operator= are treated as adapted; the sources below have bodies of the same shape; NiPointer is in the included gamebryo/nimain/NiPointer.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:18
@@ -27,8 +28,9 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPointer.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class Actor;
 class ActiveEffect;
@@ -52,60 +54,7 @@ namespace MagicSystem
 enum class CastingSource : std::int32_t;
 }
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
-
-template <class T>
-class NiPointer
-{
-public:
-    explicit NiPointer(T* a_ptr) :
-        ptr(a_ptr)
-    {
-        if (a_ptr)
-        {
-            a_ptr->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (ptr)
-        {
-            ptr->DecRefCount();
-        }
-    }
-
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    explicit operator bool() const { return ptr != nullptr; }
-
-    T* ptr;  // 00
-};
 
 class NiPoint3
 {
