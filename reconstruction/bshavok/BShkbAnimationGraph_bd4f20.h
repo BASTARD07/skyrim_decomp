@@ -9,6 +9,7 @@
 // hkpMotionType, kKeyframed, kFixed, Kind, kWrite, IsFixedOrKeyframed, unk00, unk18, motionType, isEnabled, setEnabled, modifiers, bodies, LockForWrite, UnlockForWrite, AddConstraint, unk000, userData, name, lockTranslation, unk10, getWorld, getBoneIndexOfRigidBody, boneMap, getRagdoll, world, kind, GetWorld, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, EnableRagdollConstraints, unk008, ragdollDriver: GUESS(low); offsets and sizes are from the listing
 // BShkbAnimationGraph::GetGraphVariableBool, BShkbAnimationGraph::GetGraphVariableInt, BShkbAnimationGraph::GetGraphVariableFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BShkbAnimationGraph::GetGraphVariableNiPoint3: GUESS(low)
+// hkpConstraintInstance::getOwner, bhkWorld::AddConstraint, bhkWorld::RemoveConstraint: GUESS(low); used by bhkRagdollController_1076180.cpp
 // Adapted bodies: none
 #pragma once
 
@@ -43,6 +44,8 @@ class hkpConstraintInstance : public hkReferencedObject
 public:
     hkBool isEnabled() const;             // callee at 0xb642c0
     void   setEnabled(bool a_isEnabled);  // callee at 0xb64290
+    // The owner that the constraint belongs to while it is in a world, or null.
+    void* getOwner() const { return owner; }
 
     void*         owner;      // 10
     void*         data;       // 18
@@ -55,6 +58,8 @@ class bhkWorld
 public:
     void LockForWrite();    // callee at 0x104fce0
     void UnlockForWrite();  // callee at 0x104fd00
+    void AddConstraint(hkpConstraintInstance* a_constraint);     // callee at 0x1049ef0
+    void RemoveConstraint(hkpConstraintInstance* a_constraint);  // callee at 0x104aa10
 };
 
 class hkpWorld

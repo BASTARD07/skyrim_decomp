@@ -19,6 +19,7 @@
 // a_firstStart, a_firstEnd, a_secondStart, a_secondEnd, a_firstPercent, a_firstPoint, a_secondPercent, a_secondPoint: GUESS(low) STANDIN
 // a_lineStart, a_lineEnd, a_segmentStart, a_segmentEnd, a_intersection, a_normal, a_area: GUESS(low) STANDIN
 // a_rayStart, a_rayDelta, a_sphereCenter, a_sphereRadius, a_enter, a_exit, a_other, a_factor, a_beyondEnd, a_closest: GUESS(low) STANDIN
+// NiPoint2::Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: operator+=, operator-=, operator-, operator*, Dot3, UnitCross are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:58 (MIT): operator+=, operator-=
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297
@@ -56,6 +57,8 @@ public:
         y -= a_other.y;
         return *this;
     }
+    // The dot product with another point.
+    float Dot(const NiPoint2& a_other) const { return x * a_other.x + y * a_other.y; }
     NiPoint2 operator+(const NiPoint2& a_other) const
     {
         NiPoint2 sum(*this);

@@ -19,7 +19,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPoint2, NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, a_scalar, NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiPoint3::SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2, NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, a_scalar, NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiPoint3::SqrLength, NiPoint3::Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 // A place or direction in the plane.
@@ -53,6 +53,8 @@ struct NiPoint3
     NiPoint3 operator-(const NiPoint3& a_rhs) const { return NiPoint3(x - a_rhs.x, y - a_rhs.y, z - a_rhs.z); }
     // Scales all three parts.
     NiPoint3 operator*(const float& a_scalar) const { return NiPoint3(x * a_scalar, y * a_scalar, z * a_scalar); }
+    // The dot product with another vector.
+    float Dot(const NiPoint3& a_rhs) const { return x * a_rhs.x + y * a_rhs.y + z * a_rhs.z; }
     // The length of the vector, squared.
     float SqrLength() const { return x * x + y * y + z * z; }
 

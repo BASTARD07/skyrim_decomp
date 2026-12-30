@@ -7,6 +7,7 @@
 // Shared5414f0, Shared9f1430, Shared14ca0d0, Shared14ca1a0, Part540f60: GUESS(low) STANDIN; members follow the calls and the size of the release
 // Shared14ca0d0::~Shared14ca0d0: GUESS(low); the merged unit FreeFunction_1491e00 compares the same address as a free function
 // unk00, unk08, unk10, unk38, unk40, unk50: GUESS(low)
+// Record540f60, GetData, At, a_index, records, count, unk14: GUESS(low) STANDIN; the array of Part540f60
 // BSTHashMap, table: from the included header bsscript/BSTScatterTableBase_9bad10.h, labelled there
 // BSTSmartPointer, BSIntrusiveRefCounted, KeySet29c8f0, FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
 // Adapted bodies: Map7c82f0::Find, reconstruction/unmapped/support/Map7c82f0.cpp, MIT; its loop is that of UIntMap3df830::Find, reconstruction/bssystem/UIntMap3df830_3df830.cpp, CC0-1.0.
@@ -43,15 +44,29 @@ inline void ShareInto5414f0(BSTSmartPointer<T>& a_target, const BSTSmartPointer<
     }
 }
 
-// A member destroyed out of line; the size fills the space up to the next member.
+// guess: one record of the array of Part540f60; only its size is known.
+struct Record540f60
+{
+    std::uint8_t unk00[0x28];  // 00
+};
+static_assert(sizeof(Record540f60) == 0x28, "Record540f60 size");
+
+// A member destroyed out of line: an array of records; its size fills the space up to the next member.
 struct Part540f60
 {
     ~Part540f60();  // callee at 0x540f60
 
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
+    // The first record.
+    Record540f60* GetData() const { return records; }
+    // The record at a_index.
+    Record540f60* At(std::uint32_t a_index) const { return GetData() + a_index; }
+
+    Record540f60* records;  // 00
+    std::uint64_t unk08;    // 08
+    std::uint32_t count;    // 10
+    std::uint32_t unk14;    // 14
 };
+static_assert(sizeof(Part540f60) == 0x18, "Part540f60 size");
 
 // guess: a shared object that holds a table and an array.
 class Shared5414f0 : public BSIntrusiveRefCounted
