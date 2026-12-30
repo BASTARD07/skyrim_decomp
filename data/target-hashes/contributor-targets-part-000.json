@@ -1332,12 +1332,6 @@
       "window": true
     },
     {
-      "rva": 1208768,
-      "size": 508,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1210176,
       "size": 105,
       "extent_source": "local-function-table",
@@ -10440,13 +10434,6 @@
       "window": true
     },
     {
-      "rva": 4687520,
-      "size": 989,
-      "extent_source": "local-function-table",
-      "class": "BGSProcedureOrbit",
-      "window": true
-    },
-    {
       "rva": 4689408,
       "size": 127,
       "extent_source": "local-function-table",
@@ -14637,12 +14624,6 @@
     {
       "rva": 6253232,
       "size": 266,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6253648,
-      "size": 721,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -19000,6 +18981,27 @@
       "size": 383,
       "extent_source": "local-function-table",
       "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8071376,
+      "size": 692,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8073888,
+      "size": 1290,
+      "extent_source": "local-function-table",
+      "class": "LookHandler",
+      "window": true
+    },
+    {
+      "rva": 8076096,
+      "size": 124,
+      "extent_source": "local-function-table",
+      "class": "SprintHandler",
       "window": true
     }
   ]

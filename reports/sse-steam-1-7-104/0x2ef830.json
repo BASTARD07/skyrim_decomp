@@ -27,20 +27,24 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "36f4650f8d4047ff3507039dae25183cc5da207578f290147bb53d842d538525",
+        "object_sha256": "077117fc5fe779c4d938c3aa88254db4e081d3cffb297e9de166d8f567b8569b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTSmartPointer_6c5220.h",
           "reconstruction/skyrim_shared/actors/PlayerCharacter.cpp",
           "reconstruction/skyrim_shared/actors/PlayerCharacter.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/FreeFunction_549640.h",
+          "reconstruction/unmapped/support/FreeFunction_549720.h",
+          "reconstruction/unmapped/support/FreeFunction_549800.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "0b9db94bc1a585da0a132194cd84e1943b14814e",
+    "base_sha": "724629efe9d0642fbd966a61e99c1c9b3881032e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "f7f981a7621b6b1ef1673be3d456931ccb718e1a",
+    "head_sha": "9298ee1436c76dbadb6e35b1a63e9c694eb5b5f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52815178272,
+    "run_id": 52848417876,
     "rva": "0x2ef830",
     "schema": 2,
-    "source_sha256": "018ae05df36632e57539068a7ea4047f71b1efc2d5513343501261de5339a706",
+    "source_sha256": "f82b0ed416b2a408261c5ee557869d3bb918718d5f1fa41d36b49c9a2ee653a5",
     "status": "pass",
     "symbols": [
       "?Function2ef830@PlayerCharacter@@QEAAXPEAVTESForm@@_N@Z"
@@ -103,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "37c862718d13db02da489888feab542c65a36ea9b4d2a158d1321f3dc206d177",
           "code_sections": 2,
-          "object_sha256": "36f4650f8d4047ff3507039dae25183cc5da207578f290147bb53d842d538525"
+          "object_sha256": "077117fc5fe779c4d938c3aa88254db4e081d3cffb297e9de166d8f567b8569b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,9 +185,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter.cpp",
-          "source_revision": "018ae05df36632e57539068a7ea4047f71b1efc2d5513343501261de5339a706"
+          "source_revision": "f82b0ed416b2a408261c5ee557869d3bb918718d5f1fa41d36b49c9a2ee653a5"
         },
-        "symbol_map_sha256": "836adbbddc8a41061e6cc5576a9122e2bb74a21cf224a361a6bbb45bcae56cb3",
+        "symbol_map_sha256": "ea543c15060608388cf134d4a0b3f6f54b3c93c5c44f0bb713f1f713e651d0d7",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -194,20 +198,24 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter.cpp",
-    "digest": "018ae05df36632e57539068a7ea4047f71b1efc2d5513343501261de5339a706",
+    "digest": "f82b0ed416b2a408261c5ee557869d3bb918718d5f1fa41d36b49c9a2ee653a5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTSmartPointer_6c5220.h",
       "reconstruction/skyrim_shared/actors/PlayerCharacter.cpp",
       "reconstruction/skyrim_shared/actors/PlayerCharacter.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/FreeFunction_549640.h",
+      "reconstruction/unmapped/support/FreeFunction_549720.h",
+      "reconstruction/unmapped/support/FreeFunction_549800.h"
     ]
   },
   "submitter": "patrickjnr",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/836adbbddc8a41061e6cc5576a9122e2bb74a21cf224a361a6bbb45bcae56cb3.json",
-    "sha256": "836adbbddc8a41061e6cc5576a9122e2bb74a21cf224a361a6bbb45bcae56cb3"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ea543c15060608388cf134d4a0b3f6f54b3c93c5c44f0bb713f1f713e651d0d7.json",
+    "sha256": "ea543c15060608388cf134d4a0b3f6f54b3c93c5c44f0bb713f1f713e651d0d7"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",
