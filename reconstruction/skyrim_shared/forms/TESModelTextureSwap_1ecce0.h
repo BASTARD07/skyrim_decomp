@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESModelTextureSwap, TESModel, BaseFormComponent, BGSTextureSet: EXE_RTTI
 // InitializeDataComponent, ClearDataComponent, CopyComponent, GetModel, SetModel, GetAsModelTextureSwap, model, textures, addons, numTextures, numAddons, pad24, AlternateTexture, alternateTextures, numAlternateTextures, pad34, a_rhs, a_model: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModel::LoadModelSubrecord, TESModelTextureSwap::ReadAlternateTextures, a_file, a_data, a_size, a_version: GUESS(low); named for what the callees do
 // TESModel::TESModel, TESModelTextureSwap::TESModelTextureSwap: EXE_RTTI; a constructor takes its class name
 #pragma once
 
@@ -19,7 +18,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* a_rhs);
 };
 
-class TESFile;
 class TESModelTextureSwap;
 
 class TESModel : public BaseFormComponent
@@ -31,8 +29,6 @@ public:
     void InitializeDataComponent() override;
     void ClearDataComponent() override;
     void CopyComponent(BaseFormComponent* a_rhs) override;
-
-    void LoadModelSubrecord(TESFile* a_file);  // callee at 0x1eade0
 
     virtual const char*          GetModel() const;
     virtual void                 SetModel(const char* a_model);
@@ -53,8 +49,6 @@ public:
 
     TESModelTextureSwap();  // compared: 0x1ecce0
     ~TESModelTextureSwap() override;
-
-    bool ReadAlternateTextures(const void* a_data, std::uint32_t a_size, std::uint32_t a_version);  // callee at 0x1ecdc0
 
     void                 InitializeDataComponent() override;
     void                 ClearDataComponent() override;
