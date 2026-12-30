@@ -18,6 +18,7 @@
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
 #include "../bscore/BSFixedString.h"
 #include "../bscore/BSTArray_301750.h"
