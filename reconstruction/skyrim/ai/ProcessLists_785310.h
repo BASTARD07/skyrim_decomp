@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ProcessLists, ShaderReferenceEffect, ReferenceEffect, BSTempEffect: EXE_RTTI
 // ProcessLists, magicEffects, magicEffectsLock, BSTempEffect, ReferenceEffect, ShaderReferenceEffect, target, finished, effectData, NiRTTI, baseRTTI, GetRTTI, BSSpinLock, Lock, Unlock, BSSpinLockGuard, TESEffectShader, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, MarkShaderEffectsFinished, BSPointerHandle, BSPointerHandleManagerInterface, Function2f60c0, g_NiRTTI_ShaderReferenceEffect3211960, IsKindOf, BSTArray, NiPointer, unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk30, unk34, unk3c, unk41, unk44, unk0c: GUESS(low)
+// owningThread, lockCount, MarkShaderEffectsFinished, BSPointerHandle, BSPointerHandleManagerInterface, Function2f60c0, g_NiRTTI_ShaderReferenceEffect3211960, IsKindOf, NiPointer, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk34, unk3c, unk41, unk44: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSTArray.h"
 
 class NiRTTI
 {
@@ -26,21 +28,6 @@ class NiPointer
 {
 public:
     T* _ptr;
-};
-
-// Engine array; only the element pointer and the element count are read here.
-template <class T>
-class BSTArray
-{
-public:
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0c;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
-
-    T& operator[](std::uint32_t a_index) { return _data[a_index]; }
-    std::uint32_t size() const { return _size; }
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();

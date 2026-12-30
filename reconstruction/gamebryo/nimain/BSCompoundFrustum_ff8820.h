@@ -1,8 +1,10 @@
 // Source exposure: mixed (local binary analysis and published declarations).
 // Code origin: original reconstruction from the pinned image and labelled layout information.
-// BSCompoundFrustum, Append, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCompoundFrustum, Append, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType: CRASHLOGGER_PDB(59818@2026.10.24)
 // planes, functionOperators, freePlane, freeOp, prethreaded, type: CRASHLOGGER_PDB(59818@2026.10.24)
-// planeIndex, Resize, unrecovered04, unrecovered30, unrecoveredC0: GUESS(low) STANDIN
+// planeIndex, unrecovered04, unrecovered30, unrecoveredC0: GUESS(low) STANDIN
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -10,6 +12,7 @@
 
 #include "NiFrustumPlanes_fe8200.h"
 #include "generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
+#include "../../bscore/BSTArray.h"
 
 struct BSCompoundFrustumOperator
 {
@@ -22,32 +25,6 @@ struct BSCompoundFrustumOperator
 };
 static_assert(sizeof(BSCompoundFrustumOperator) == 0x0C, "BSCompoundFrustumOperator size");
 
-struct BSTArrayHeapAllocator
-{
-    void* data;
-    std::uint32_t capacity;
-};
-
-struct BSTArrayBase
-{
-    std::uint32_t size;
-};
-
-template <typename T>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void Resize(int newSize);
-
-    T& operator[](std::uint32_t index)
-    {
-        return static_cast<T*>(data)[index];
-    }
-
-    const T& operator[](std::uint32_t index) const
-    {
-        return static_cast<const T*>(data)[index];
-    }
-};
 static_assert(sizeof(BSTArray<NiFrustumPlanes>) == 0x18, "BSTArray size");
 
 class BSCompoundFrustum

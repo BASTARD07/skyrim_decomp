@@ -1,17 +1,19 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, the fo4-private sibling and the contributor-owned pack).
 // Code origin: adapted from the private sibling; adapted bodies: SpellItem::GetChargeTime.
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/SpellItem.cpp:189
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpellItem, SpellItem::~SpellItem, SpellItem::InitializeData, SpellItem::GetMenuDisplayObject, SpellItem::ClearData, SpellItem::InitItemImpl, SpellItem::GetSpellType, SpellItem::SetCastingType, SpellItem::GetCastingType, SpellItem::SetDelivery, SpellItem::GetDelivery, SpellItem::GetFixedCastDuration, SpellItem::GetRange, SpellItem::IgnoresResistance, SpellItem::IgnoreLOS, SpellItem::GetNoAbsorb, SpellItem::GetNoDualCastModifications, SpellItem::GetSkillUsageData, SpellItem::AdjustCost, SpellItem::GetChargeTime, SpellItem::GetAssociatedSkill, SpellItem::IsTwoHanded, SpellItem::GetChunkID, SpellItem::CopyMagicItemData, SpellItem::LoadMagicItemChunk, SpellItem::LoadChunkDataPostProcess, SpellItem::GetData1, SpellItem::GetData2, SpellItem::GetDataSize, SpellItem::InitFromChunk, SpellItem::InitChunk, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale, MagicItem::~MagicItem, MagicItem::InitializeData, MagicItem::HasKeyword, MagicItem::Load, MagicItem::InitItemImpl, MagicItem::IsMagicItem, MagicItem::Copy, MagicItem::IsAutoCalc, MagicItem::GetSpellType, MagicItem::SetCastingType, MagicItem::GetCastingType, MagicItem::SetDelivery, MagicItem::GetDelivery, MagicItem::IsValidDelivery, MagicItem::GetFixedCastDuration, MagicItem::GetRange, MagicItem::IgnoresResistance, MagicItem::IgnoreLOS, MagicItem::IsFood, MagicItem::GetNoAbsorb, MagicItem::GetNoDualCastModifications, MagicItem::GetSkillUsageData, MagicItem::IsPoison, MagicItem::IsMedicine, MagicItem::AdjustCost, MagicItem::GetChargeTime, MagicItem::GetMaxEffectCount, MagicItem::GetAssociatedSkill, MagicItem::IsTwoHanded, MagicItem::GetChunkID, MagicItem::CopyMagicItemData, MagicItem::LoadMagicItemChunk, MagicItem::LoadChunkDataPostProcess, MagicItem::GetData1, MagicItem::GetData2, MagicItem::GetDataSize, MagicItem::InitFromChunk, MagicItem::InitChunk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObject, TESBoundObject, MagicItem, SkillUsageData, Actor, TESWaterForm, NiAVObject, BGSVoiceType, BSString, BGSKeyword, Data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // effects, data, chargeTime, spellmakingChargeTime, baseEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk0C, unk14, tailData, flagsLow, flagBit24, flagsHigh: GUESS(low)
+// tailData, flagsLow, flagBit24, flagsHigh: GUESS(low)
 // unknown20, unk30, unk70, unk90: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "../../bscore/BSTArray.h"
 
 struct SkillUsageData;
 class Actor;
@@ -31,21 +33,6 @@ namespace MagicSystem
     enum class Delivery : std::int32_t;
 }
 
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout with the default heap allocator
-template <class T>
-class BSTArray
-{
-public:
-    T* _data;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;  // 0C
-    std::uint32_t _size;  // 10
-    std::uint32_t unk14;  // 14
-
-    std::uint32_t size() const { return _size; }
-    T& operator[](std::uint32_t a_pos) { return _data[a_pos]; }
-    const T& operator[](std::uint32_t a_pos) const { return _data[a_pos]; }
-};
 static_assert(sizeof(BSTArray<Effect*>) == 0x18, "BSTArray size");
 
 // Effect, EffectSetting, EffectSettingData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members GetChargeTime reads

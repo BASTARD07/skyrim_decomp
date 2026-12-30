@@ -10,7 +10,7 @@
 void CombatGroup::Function821260(void* a_arg)
 {
     for (std::uint32_t i = 0; i < members.size; ++i) {
-        CombatMember* const data = members.data;
+        CombatMember* const data = members.GetData();
         const ActorHandle    handle = data[i].memberHandle;
         const ActorPtr2676c0 actor(handle);
         if (actor && actor->Function6af250() == 0) {

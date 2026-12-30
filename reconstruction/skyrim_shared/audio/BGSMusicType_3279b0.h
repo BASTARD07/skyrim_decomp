@@ -1,19 +1,20 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the fo4-private sibling; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicType, BGSMusicType::DoUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body works on the BSIMusicType subobject (offsets are relative to it), so this class is a stand-in for that view
 // BGSMusicType::flags, ::currentTrackIndex, ::tracks, ::typeStatus: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSIMusicType
 // MST, MUSIC_STATUS: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the enumerators the body tests
 // MSTFlags: GUESS(low); stands in for the community enumeration wrapper over a 32-bit word, with the two accessors any and set
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer, capacity and size only
 // BSIMusicTrack, BSIMusicTrack::DoUpdate, BSIMusicTrack::GetMusicStatus: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots up to GetMusicStatus
 // BSIMusicTrack::unk02, ::unk03, ::unk04, ::unk05, ::unk06, ::unk07: GUESS(low); slot placeholders
 // BGSMusicType::unk00, ::unk0C, ::unk18: GUESS(low); unused regions of the subobject
 // BGSMusicType::DoUpdate: SIBLING(fo4-private@1b765c70, author-permission)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/BSTArray.h"
 
 class BSIMusicTrack
 {
@@ -36,19 +37,6 @@ public:
     void set(std::uint32_t a_flags) { _impl |= a_flags; }
 
     std::uint32_t _impl;  // 00
-};
-
-template <class T>
-class BSTArray
-{
-public:
-    std::uint32_t size() const { return _size; }
-    T& operator[](std::uint32_t a_pos) { return _data[a_pos]; }
-
-    T* _data;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t pad0C;  // 0C
-    std::uint32_t _size;  // 10
 };
 
 class BGSMusicType

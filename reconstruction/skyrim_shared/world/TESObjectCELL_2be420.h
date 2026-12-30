@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609
 // SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BSTArray, BGSWaterUpdateI, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects, exterior, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BGSWaterUpdateI, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects, exterior, spinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExitReferenceListLock source: docs/authorizations.md: "meh321's Address Library database and its name lists may be used: the maintainer reports that the author agreed on Discord (maintainer statement, 2026-11-12, recorded by the orchestrator; no written licence file exists, so cite it as \"used with the author's permission as reported by the maintainer\")."
 // Unload, UnloadCellMopp: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,6 +13,7 @@
 // Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, g_unk31DEF30, g_unk21A05D8, g_unk219E570, waterUpdate, ExtraDataList::SetDetachTime, SetUnk16C, SetUnk170, SetUnk174: GUESS(low) STANDIN
 // TESObjectCELL::GetCoordinates, ChangeFlags, ChangeFlag, kExteriorShort, kExteriorChar, kDetachTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gBGSSaveLoadGame, unk340: GUESS(low); not taken from the sibling, whose names for the save-load object and its flag word differ.
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include "FlagWord.h"
@@ -20,6 +21,7 @@
 #include "bscore/BSSpinLock.h"
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTArray.h"
 
 class TESObjectCELL;
 
@@ -102,15 +104,6 @@ struct LOADED_CELL_DATA {
     std::uint32_t unk16C;         // 16C
     std::uint32_t unk170;         // 170
     std::uint32_t unk174;         // 174
-};
-
-template <class T>
-struct BSTArray {
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 
 namespace BGSWaterCollisionManager {

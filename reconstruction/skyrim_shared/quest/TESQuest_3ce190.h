@@ -6,19 +6,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_4_f4.cpp:85 (PromoteTaskPointer::~PromoteTaskPointer resembles it; the names QueuedPromoteQuestTask and PromoteTaskPointer are used there; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, BGSStoryManagerTreeForm, TESFullName, BaseFormComponent: EXE_RTTI
-// TESForm, TESForm::formType, TESFullName::fullName, BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTHashMap, BSReadWriteLock, RE::QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, TESCondition, RE::BSString, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases, TESQuest::refAliasMap, TESQuest::aliasAccessLock, TESQuest::data, TESQuest::eventID, TESQuest::executedStages, TESQuest::objectives, TESQuest::objConditions, TESQuest::storyManagerConditions, TESQuest::branchedDialogue, TESQuest::topics, TESQuest::scenes, TESQuest::textGlobals, TESQuest::currentStage, TESQuest::alreadyRun, TESQuest::formEditorID, TESQuest::promotedRefs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, TESFullName::fullName, BSTHashMap, BSReadWriteLock, RE::QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, TESCondition, RE::BSString, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases, TESQuest::refAliasMap, TESQuest::aliasAccessLock, TESQuest::data, TESQuest::eventID, TESQuest::executedStages, TESQuest::objectives, TESQuest::objConditions, TESQuest::storyManagerConditions, TESQuest::branchedDialogue, TESQuest::topics, TESQuest::scenes, TESQuest::textGlobals, TESQuest::currentStage, TESQuest::alreadyRun, TESQuest::formEditorID, TESQuest::promotedRefs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::promoteTask, TESQuest::startEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::aliasedLocMap: GUESS(low); unk0A0 in CommonLibSSE-NG, pAliasedLocMap in momusdigital/f4_decomp
 // QUEST_DATA::type: GUESS(low); questType in CommonLibSSE-NG
 // BGSLocalizedString, QueuedPromoteQuestTask, PromoteTaskPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScatterTableStorage, RefAliasStorage, LocAliasStorage, BranchedDialogueMap, BranchedDialogueMap::Entry, BranchedDialogueMap::Clear, BranchedDialogueMap::DestroyEntry, QuestStageList, QuestObjectiveList, AliasFunctor, TESQuest::ClearInstances_3ce450, TESQuest::ForEachAlias_3dd070, a_functor, functor, BGSStoryManagerTreeForm::unk20, a_sentinel, a_key, a_value, entry, left, BGSBaseAlias, BGSQuestInstanceText, BGSScene, BGSDialogueBranch, TESGlobal, TESQuestTarget, TESTopic, capacity, entries, free, good, held, item, key, length, next, ptr, refCount, sentinel, storage, text, value, i: GUESS(low); members of these helpers follow the layout of the merged table and list units
 // g_207b678, g_207be24: GUESS(low); the ends of the chains of two tables, named by their addresses
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSTArray.h"
 
 class TESForm
 {
@@ -66,44 +68,6 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// The heap block of an engine array.
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();   // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();  // callee at 0xce0f30
-    void Free();               // callee at 0xce0ed0
-
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// The element count of an engine array.
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-// An array whose elements need no destructor of their own.
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (data) {
-            Free();
-            size = 0;
-        }
-    }
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // The inside of a hash table whose entries that share a slot are chained.

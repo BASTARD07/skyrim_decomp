@@ -1,16 +1,17 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing; through AutoMemContext.h, NiPointer.h, sibling decompilation code).
 // Code origin: original declarations from the pinned image listing; names and layout as labelled below.
-// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Names from the 2013 map and the Fallout 4 database are permitted by docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // GarbageCollector, garbageCollection, GarbageCollection, lock, animations, baseObjects, objectHandles, actorNodes, bipedAnims, tempEffects, queuedFiles, cloneReservers, navMeshes, deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager, BipedAnim, NavMesh, QueuedFile, BSCloneReserver, BSTempEffect, NiAVObject, PositionPlayerEvent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // GarbageCollector::GarbageCollector, GarbageCollector::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::~GarbageCollector, GarbageCollector::CanRunGarbageCollector: SYMBOLS(tesv-2013-map); the identification of each function at its address is inferred
-// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTSmartPointer, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // QueuedFile::refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ProcessEvent: SYMBOLS(tesv-2013-map)
-// CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, Reset, singleton, BSTSingletonSDMBase, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04, unk0C: GUESS(low)
+// CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, Reset, singleton, BSTSingletonSDMBase, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -21,6 +22,7 @@
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../unmapped/support/NiPointer.h"
+#include "../../bscore/BSTArray.h"
 
 class PositionPlayerEvent;
 
@@ -171,22 +173,6 @@ public:
     }
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct ArrayBase64e070
-{
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray
-{
-public:
-    T*              data;      // 00
-    std::uint32_t   capacity;  // 08
-    std::uint32_t   unk0C;     // 0C
-    ArrayBase64e070 base;      // 10
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.

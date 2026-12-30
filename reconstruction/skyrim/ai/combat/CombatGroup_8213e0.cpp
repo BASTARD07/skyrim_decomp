@@ -13,8 +13,8 @@ CombatMember* CombatGroup_8213e0::FindMember(Actor* a_actor)
     const ActorHandle& handle = *GetActorHandle687400(a_actor, &created);
     CombatMember*      found = nullptr;
     for (std::uint32_t i = 0; i < members.size; ++i) {
-        if (members.data[i].memberHandle.handle == handle.handle) {
-            found = &members.data[i];
+        if (members.GetData()[i].memberHandle.handle == handle.handle) {
+            found = &members.GetData()[i];
             break;
         }
     }

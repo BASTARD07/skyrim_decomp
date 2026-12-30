@@ -2,21 +2,22 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, ActorProcess::high: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// HighProcessData, HighProcessData::unk3C0, TESForm, TESObjectREFR, Actor, Actor::race, TESRace, TESRace::data, RACE_DATA, RACE_DATA::flags, TESRace::phonemeTargets, BSFixedString, BSFixedString::_data, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// HighProcessData, HighProcessData::unk3C0, TESForm, TESObjectREFR, Actor, Actor::race, TESRace, TESRace::data, RACE_DATA, RACE_DATA::flags, TESRace::phonemeTargets, BSFixedString, BSFixedString::_data, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableFloat, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // HighProcessData::lipTask, LipTask: GUESS(low); the name the merged unit skyrim/ai/AIProcess_6f6030.h uses
 // GraphVariableName6f6130, GraphVariableName6f6130::name: STANDIN GUESS(low); a class that holds one string, known from its destructor only
 // Function246fe0: GUESS(low); the name the merged unit skyrim_shared/actors/Character_68ebb0.h uses
 // g_secondsSinceLastFrame3275608: GUESS(low); the name the merged unit bsscript/GameFunctions_350030.h uses
-// ActorProcess::Function6f6130, BSHandleRefObject::unk08, BSHandleRefObject::unk0C, RACE_DATA::unk00, RACE_DATA::HasFaceGenHead, RACE_DATA::kFaceGenHeadBit, LipTaskPointer, LipTaskPointer::operator=, LipTaskPointer::ptr, a_actor, a_task, a_other, BSTArray::_heapData, BSTArray::_capacity, BSTArray::unk0C, BSTArray::unk14, HighProcessData::unk000, TESObjectREFR::unk40, Actor::unkA0, TESRace::unk000, TESRace::unk10C, ActorProcess::unk00: GUESS(low)
-// BSTArray::_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorProcess::Function6f6130, BSHandleRefObject::unk08, BSHandleRefObject::unk0C, RACE_DATA::unk00, RACE_DATA::HasFaceGenHead, RACE_DATA::kFaceGenHeadBit, LipTaskPointer, LipTaskPointer::operator=, LipTaskPointer::ptr, a_actor, a_task, a_other, HighProcessData::unk000, TESObjectREFR::unk40, Actor::unkA0, TESRace::unk000, TESRace::unk10C, ActorProcess::unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../bscore/BSTArray.h"
 
 // The seconds that passed in the last frame.
 extern float g_secondsSinceLastFrame3275608;
@@ -36,20 +37,6 @@ struct GraphVariableName6f6130
     BSFixedString name;  // 00
 };
 
-template <class T>
-class BSTArray
-{
-public:
-    std::uint32_t size() const { return _size; }
-    const T&      operator[](std::uint32_t a_index) const { return _heapData[a_index]; }
-
-private:
-    T*            _heapData;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
-};
 static_assert(sizeof(BSTArray<BSFixedString>) == 0x18, "BSTArray size");
 
 struct RACE_DATA

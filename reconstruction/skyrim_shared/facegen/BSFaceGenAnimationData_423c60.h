@@ -1,12 +1,14 @@
 // Source exposure: mixed (image RTTI; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, IAllocatorFunctor: EXE_RTTI
+// BSTArrayAllocatorFunctor, IAllocatorFunctor: EXE_RTTI
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFaceGenAnimationData, BSFaceGenAnimationData::ReserveSharedList, ArrayCore, ArrayCore::ReserveFirst, SharedList423c60, SharedList423c60::Reserve, Release, owner, block, blockCapacity, count, kInitialEntries423c60, g_faceGenShared31e1128: GUESS(low)
+// BSFaceGenAnimationData, BSFaceGenAnimationData::ReserveSharedList, ArrayCore, ArrayCore::ReserveFirst, SharedList423c60, SharedList423c60::Reserve, Release, owner, count, kInitialEntries423c60, g_faceGenShared31e1128: GUESS(low)
+// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
+#include "../../bscore/BSTArray.h"
 
 struct IAllocatorFunctor
 {
@@ -14,13 +16,6 @@ struct IAllocatorFunctor
     virtual bool Allocate(std::uint32_t entries, std::uint32_t entrySize) = 0;                        // 01
     virtual bool Reallocate(std::uint32_t entries, std::uint32_t keep, std::uint32_t entrySize) = 0;  // 02
     virtual void Release() = 0;                                                                      // 03
-};
-
-class BSTArrayHeapAllocator
-{
-public:
-    void*         block;
-    std::uint32_t blockCapacity;
 };
 
 template <class Allocator>
@@ -53,7 +48,7 @@ public:
     void Reserve(std::uint32_t entries)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        ReserveFirst(functor, blockCapacity, entries, sizeof(void*));
+        ReserveFirst(functor, capacity, entries, sizeof(void*));
     }
 };
 static_assert(0x18 == sizeof(SharedList423c60), "a heap array spans 0x18 bytes");

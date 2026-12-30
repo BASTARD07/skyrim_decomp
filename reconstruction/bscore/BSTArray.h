@@ -6,6 +6,9 @@
 // BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::unk04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArray::~BSScrapArray: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSTArray::~BSTArray, treated as adapted: shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT). The same BSTArray::~BSTArray body also appears in powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:451 (GPL-3.0). No code was adapted from the fork.
+// BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::Resize, newSize: GUESS(low)
+// BSTArray::GetData, index: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -40,6 +43,15 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     ~BSTArray() { Clear(); }
+
+    // The first element of the heap block.
+    T* GetData() const { return static_cast<T*>(data); }
+
+    // Accesses an element by its position.
+    T& operator[](std::uint32_t index) const { return GetData()[index]; }
+
+    // Changes the number of elements.
+    void Resize(int newSize);
 
     void Clear()
     {

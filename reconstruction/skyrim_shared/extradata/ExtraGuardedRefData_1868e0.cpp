@@ -8,7 +8,7 @@
 
 bool ExtraGuardedRefData::HasNoGuards() const
 {
-    return guards.empty();
+    return guards.size == 0;
 }
 
 bool ExtraGuardedRefData::FindGuardByFormIDFunc(const GuardInfo& a_info, const std::uint32_t& a_formID)

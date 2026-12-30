@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the fo4-private sibling; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,7 +10,7 @@
 // Keeps the type's status in step with its current track, then lets the track update.
 void BGSMusicType::DoUpdate()
 {
-    if (!tracks.size()) {
+    if (!tracks.size) {
         typeStatus = kFinished;
         return;
     }

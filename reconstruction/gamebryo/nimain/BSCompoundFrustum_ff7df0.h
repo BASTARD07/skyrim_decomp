@@ -1,13 +1,15 @@
 // Source exposure: mixed (local binary analysis and published declarations).
 // Code origin: original reconstruction from the pinned image and labelled layout information.
-// BSCompoundFrustum, AddPortalOpening, BSPortal, BSOcclusionPlane, GetCorners, CopyFrustumPlanes, NiFrustumPlanes, NiPlane, NiPoint3, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCompoundFrustum, AddPortalOpening, BSPortal, BSOcclusionPlane, GetCorners, CopyFrustumPlanes, NiFrustumPlanes, NiPlane, NiPoint3, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType: CRASHLOGGER_PDB(59818@2026.10.24)
 // planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, type, onPass, onFail: CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// planeIndex, Resize, SignedDistance: GUESS(low)
+// planeIndex, SignedDistance: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include "generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
+#include "../../bscore/BSTArray.h"
 
 class NiCamera;
 
@@ -51,28 +53,6 @@ struct BSCompoundFrustumOperator
     };
     unsigned int onPass;
     unsigned int onFail;
-};
-
-struct BSTArrayHeapAllocator
-{
-    void* data;
-    unsigned int capacity;
-};
-
-struct BSTArrayBase
-{
-    unsigned int size;
-};
-
-template <typename T>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void Resize(int newSize);
-
-    T& operator[](unsigned int index)
-    {
-        return static_cast<T*>(data)[index];
-    }
 };
 
 struct BSOcclusionPlane

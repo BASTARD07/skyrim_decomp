@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling AutoMemContext bodies and the class name from the Fallout 4 symbol file, both through bscore/AutoMemContext.h, no symbol file was opened; solved units of this project; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, except the AutoMemContext constructor and destructor, which follow bscore/AutoMemContext.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSaveLoadManager, BGSSaveLoadManager::unk0E0, BGSSaveLoadManager::saveGameList, BGSSaveLoadManager::unk118, BGSSaveLoadFileEntry, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSaveLoadManager, BGSSaveLoadManager::unk0E0, BGSSaveLoadManager::saveGameList, BGSSaveLoadManager::unk118, BGSSaveLoadFileEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::~BSWin32SaveDataSystemUtility, BSWin32SaveDataSystemUtility::CreateSaveDirectory, a_pathName, a_ignoreINI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the object is this class is inferred from the call shapes
 // GetSaveDataSystemUtility: GUESS(low); named as in the solved unit BGSSaveLoadManager_623870.h
 // BGSSaveLoadManager::SaveEntry, BGSSaveLoadManager::loadedEntries: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -11,14 +11,15 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // Function632c80, a_dst, a_src: GUESS(low) STANDIN; named as in unmapped/support/FreeFunction_632c80.h
 // g_anyNamePattern17f5d58, g_saveFileExtension1b51d18: GUESS(low); named as in the solved unit BGSSaveLoadManager_623870.h
-// BGSSaveLoadManager::CharacterKey, BGSSaveLoadManager::CharacterKey::kFlagBit0, BGSSaveLoadManager::CharacterKey::kFlagBit2Shift, BGSSaveLoadManager::CharacterKey::HasFlagBit0, BGSSaveLoadManager::CharacterKey::GetFlagBit2, CharacterWords623590, CharacterWords623590::id, CharacterWords623590::flag, ListContext623590, ListContext623590::key, ListContext623590::manager, ListContext623590::list, Function62a9c0, a_pattern, a_context, BGSSaveLoadManager::Function623590, BGSSaveLoadManager::Function623930, BGSSaveLoadManager::Function6297f0, a_key, a_list, a_words, BGSSaveLoadManager::kMemoryContext, BGSSaveLoadManager::kMaxPath, BSTArray::unk0C, BSTArray::unk14, BGSSaveLoadManager::unk000: GUESS(low)
-// BSTArray::_data, BSTArray::_capacity, BSTArray::_size: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSSaveLoadManager::CharacterKey, BGSSaveLoadManager::CharacterKey::kFlagBit0, BGSSaveLoadManager::CharacterKey::kFlagBit2Shift, BGSSaveLoadManager::CharacterKey::HasFlagBit0, BGSSaveLoadManager::CharacterKey::GetFlagBit2, CharacterWords623590, CharacterWords623590::id, CharacterWords623590::flag, ListContext623590, ListContext623590::key, ListContext623590::manager, ListContext623590::list, Function62a9c0, a_pattern, a_context, BGSSaveLoadManager::Function623590, BGSSaveLoadManager::Function623930, BGSSaveLoadManager::Function6297f0, a_key, a_list, a_words, BGSSaveLoadManager::kMemoryContext, BGSSaveLoadManager::kMaxPath, BGSSaveLoadManager::unk000: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include "bscore/AutoMemContext.h"
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTArray.h"
 
 // Two words: the id and one flag.
 struct CharacterWords623590
@@ -43,17 +44,6 @@ extern const char* g_saveFileExtension1b51d18;  // rva: 0x1b51d18
 
 class BGSSaveLoadFileEntry;
 
-// Partial view of an engine array: heap block, then the element count.
-template <class T>
-class BSTArray
-{
-public:
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-    std::uint32_t unk14;      // 14
-};
 static_assert(sizeof(BSTArray<BGSSaveLoadFileEntry*>) == 0x18, "BSTArray size");
 
 // Partial view.

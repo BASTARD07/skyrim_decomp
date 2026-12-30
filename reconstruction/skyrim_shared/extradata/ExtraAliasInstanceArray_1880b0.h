@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock, BGSRefAliasInstanceData, BGSRefAliasInstanceData::quest, BGSRefAliasInstanceData::alias, BGSRefAliasInstanceData::instancedPackages, TESQuest, TESPackage, BGSBaseAlias, BGSBaseAlias::aliasName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSRefAliasInstanceData, BGSBaseAlias: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::data, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock: CRASHLOGGER_PDB(59818@2026.10.24); the same layout
 // AliasNameString, AliasNameString::c_str, AliasNameString::_data: GUESS(low) STANDIN
-// ExtraAliasInstanceArray::Function1880b0, DebugOutput, DebugOutput::Print, BSTArray::_data, BSTArray::_capacity, BSTArray::_unk0C, BSTArray::_unk14, a_index, a_output, a_first, a_second, a_format, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, g_questAliasFormat, g_packageFormat: GUESS(low)
+// ExtraAliasInstanceArray::Function1880b0, DebugOutput, DebugOutput::Print, a_output, a_first, a_second, a_format, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, g_questAliasFormat, g_packageFormat: GUESS(low)
 // The owner is inferred from the layout this function shares with the other ExtraAliasInstanceArray members. No table refers to it.
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -15,22 +15,8 @@
 
 #include "../../bscore/BSReadWriteLock.h"
 #include "../forms/TESForm_1467c0.h"
+#include "../../bscore/BSTArray.h"
 
-// The engine's growable array, reduced to its data pointer and element count.
-template <class T>
-class BSTArray
-{
-public:
-    // The element at the given position.
-    inline T operator[](std::uint32_t a_index) const { return *(data() + a_index); }
-    inline T* data() const { return _data; }
-
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t _unk0C;     // 0C
-    std::uint32_t size;       // 10
-    std::uint32_t _unk14;     // 14
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 class TESQuest : public TESForm

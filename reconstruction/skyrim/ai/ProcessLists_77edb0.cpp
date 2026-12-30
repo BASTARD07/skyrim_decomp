@@ -11,7 +11,7 @@ void ProcessLists::Function77edb0()
     const bool wasRunning = runSchedules;
     runSchedules = !wasRunning;
     if (wasRunning) {
-        for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
+        for (std::uint32_t i = 0; i < highActorHandles.size; ++i) {
             const ActorRefPtr actor(highActorHandles[i]);
             if (actor) {
                 actor->Function6a61f0();
