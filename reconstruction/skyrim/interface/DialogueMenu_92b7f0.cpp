@@ -4,22 +4,23 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x92b7f0 DialogueMenu::SetSpeakerName
 // CI hash: 0x92b7f0 ?SetSpeakerName@DialogueMenu@@QEAAXPEBVBSUIMessageData@@@Z
-// Adapted bodies: FadeDefaultCategory, from unmapped/support/FreeFunction_92bd10.cpp (this project, CC0-1.0)
-// kInterfaceContext, kFirstFadedCategory, kSecondFadedCategory, kFadeSeconds, kAttenuation, context, arguments, names, queue, time, attenuation: GUESS(low)
+// Adapted bodies: SetDefaultCategory, from unmapped/support/FreeFunction_92bd10.cpp (this project, CC0-1.0)
+// kInterfaceContext, kFirstCategory, kSecondCategory, kFadeSeconds, kAttenuation, context, arguments, names, queue, time, attenuation: GUESS(low)
 #include "DialogueMenu_92b7f0.h"
 
 namespace
 {
     // The memory context of the interface.
     constexpr std::uint32_t kInterfaceContext = 0x46;
-    // The two sound categories among the default objects that change while someone speaks.
-    constexpr std::int32_t kFirstFadedCategory = 137;
-    constexpr std::int32_t kSecondFadedCategory = 138;
+    // The two sound categories among the default objects that get new settings when someone speaks.
+    constexpr std::int32_t kFirstCategory = 137;
+    constexpr std::int32_t kSecondCategory = 138;
     constexpr float kFadeSeconds = 1.5f;
     constexpr float kAttenuation = 9.0f;
 }
 
-// Shows the name of the speaker, turns the subtitles of the HUD on and makes two sound categories quieter.
+// Shows the name of the speaker, turns the subtitles of the HUD on and gives two sound categories
+// new settings. guess: the settings are an attenuation and the time to reach it.
 void DialogueMenu::SetSpeakerName(const BSUIMessageData* a_data)
 {
     AutoMemContext context(kInterfaceContext);
@@ -35,11 +36,11 @@ void DialogueMenu::SetSpeakerName(const BSUIMessageData* a_data)
     {
         const std::uint16_t time = ClampFadeTimeSeconds(kFadeSeconds);
         const std::uint16_t attenuation = Functioncd48c0(kAttenuation);
-        FadeDefaultCategory(kFirstFadedCategory, attenuation, time);
+        SetDefaultCategory(kFirstCategory, attenuation, time);
     }
     {
         const std::uint16_t time = ClampFadeTimeSeconds(kFadeSeconds);
         const std::uint16_t attenuation = Functioncd48c0(kAttenuation);
-        FadeDefaultCategory(kSecondFadedCategory, attenuation, time);
+        SetDefaultCategory(kSecondCategory, attenuation, time);
     }
 }
