@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function5f7bc0, CriticalSection_5f7bc0, LockGuard_5f7bc0, String_5f7bc0, Node_5f7bc0, FallbackHandler_5f7bc0, g_fallback_5f7bc0, Dispatch_5f7bc0, Queue_5f7bc0: GUESS(low)
+// Function5f7bc0, CriticalSection_5f7bc0, LockGuard_5f7bc0, String_5f7bc0, Node_5f7bc0, FallbackHandler_5f7bc0, g_fallback_5f7bc0, Dispatch_5f7bc0, Queue_5f7bc0, Drain: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -80,6 +80,25 @@ void Dispatch_5f7bc0(void* a_obj, std::shared_ptr<void> a_sp, std::uint64_t* a_a
 
 struct Queue_5f7bc0
 {
+    // Hands every waiting entry on, deletes it, and leaves the queue empty. 0x5f7bc0 is this step alone; 0x5f6c50 has it inline.
+    void Drain()
+    {
+        LockGuard_5f7bc0 guard(&lock);
+        Node_5f7bc0* node = head;
+        while (node) {
+            if (node->sp38) {
+                Dispatch_5f7bc0(node->obj30, node->sp38, &unk08);
+            } else {
+                g_fallback_5f7bc0->Handle(node->obj30);
+            }
+            Node_5f7bc0* const next = node->next;
+            delete node;
+            node = next;
+        }
+        head = nullptr;
+        count = 0;
+    }
+
     Node_5f7bc0* head;            // 00
     std::uint64_t unk08;          // 08
     CriticalSection_5f7bc0 lock;  // 10

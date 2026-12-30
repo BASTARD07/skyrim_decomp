@@ -5,11 +5,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, formType: from TESForm_262b20.h, labelled there
 // BSScrapArray, BSTArrayAllocatorFunctor, BSScrapArrayAllocator: from bscore/BSScrapArray.h, labelled there
-// TESObjectREFR, TESObjectCELL, TESWorldSpace, TESBoundObject, TESNPC, BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// parentCell, objectReference, location, NiPoint3, x, y, z, refScale, cellFlags, worldSpace, cellMap, formFlags, GetSaveParentCell, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// TESObjectREFR, TESObjectCELL, TESWorldSpace, TESBoundObject, TESNPC, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// parentCell, objectReference, location, x, y, refScale, cellFlags, worldSpace, cellMap, formFlags, GetSaveParentCell, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot3B, TESObjectREFR::Slot3C, TESObjectREFR::Slot3D, TESObjectREFR::Slot3E, TESObjectREFR::Slot3F, TESObjectREFR::Slot40, TESObjectREFR::Slot41, TESObjectREFR::Slot42, TESObjectREFR::Slot43, TESObjectREFR::Slot44, TESObjectREFR::Slot45, TESObjectREFR::Slot46, TESObjectREFR::Slot47, TESObjectREFR::Slot48, TESObjectREFR::Slot49, TESObjectREFR::Slot4A, TESObjectREFR::Slot4B, TESObjectREFR::Slot4C, TESObjectREFR::Slot4D, TESObjectREFR::Slot4E, TESObjectREFR::Slot4F, TESObjectREFR::Slot50, TESObjectREFR::Slot51, TESObjectREFR::Slot52, TESObjectREFR::Slot53, TESObjectREFR::Slot54, TESObjectREFR::Slot55, TESObjectREFR::Slot56, TESObjectREFR::Slot57, TESObjectREFR::Slot58, TESObjectREFR::Slot59, TESObjectREFR::Slot5A, TESObjectREFR::Slot5B, TESObjectREFR::Slot5C, TESObjectREFR::Slot5D, TESObjectREFR::Slot5E, TESObjectREFR::Slot5F, TESObjectREFR::Slot60, TESObjectREFR::Slot61, TESObjectREFR::Slot62, TESObjectREFR::Slot63, TESObjectREFR::Slot64, TESObjectREFR::Slot65, TESObjectREFR::Slot66, TESObjectREFR::Slot67, TESObjectREFR::Slot68, TESObjectREFR::Slot69, TESObjectREFR::Slot6A, TESObjectREFR::Slot6B, TESObjectREFR::Slot6C, TESObjectREFR::Slot6D, TESObjectREFR::Slot6E, TESObjectREFR::Slot6F, TESObjectREFR::Slot70, TESObjectREFR::Slot71, TESObjectREFR::Slot72, TESObjectREFR::Slot73, TESObjectREFR::Slot74, TESObjectREFR::Slot75, TESObjectREFR::Slot76, TESObjectREFR::Slot77, TESObjectREFR::Slot78, TESObjectREFR::Slot79, TESObjectREFR::Slot7A, TESObjectREFR::Slot7B, TESObjectREFR::Slot7C, TESObjectREFR::Slot7D, TESObjectREFR::Slot7E, TESObjectREFR::Slot7F, TESObjectREFR::Slot80, TESObjectREFR::Slot81, TESObjectREFR::Slot82, TESObjectREFR::Slot83, TESObjectREFR::Slot84, TESObjectREFR::Slot85, TESObjectREFR::Slot86, TESObjectREFR::Slot87, TESObjectREFR::Slot88, TESObjectREFR::Slot89, TESObjectREFR::Slot8A, TESObjectREFR::Slot8B, TESObjectREFR::Slot8C, TESObjectREFR::Slot8D, TESObjectREFR::Slot8E, TESObjectREFR::Slot8F, TESObjectREFR::Slot90, TESObjectREFR::Slot91, TESObjectREFR::Slot92, TESObjectREFR::Slot93, TESObjectREFR::Slot94, TESObjectREFR::Slot95, TESObjectREFR::Slot96: GUESS(low); virtual slots declared only for their place in the table
 // TESObjectREFR::Function2f59b0, Function277a80, CellMap1aa880, CellEntry1aa880, CellReadGuard1aa880, Function140ce2570, IsUsable, GetCell, Floor2f59b0, g_cellLock31df4d0, g_tls_0x5d8, capacity, sentinel, entries, key, value, next, find, lock, hash, a_cells, a_lock, a_hash, a_key, a_value, a_value2, unk00, unk10, unk20, unk30, unk38, unk48, unk60, unk68, unk9A, unk41: GUESS(low) STANDIN
-// IsInterior, a_x, a_y, refCount: GUESS(low)
+// IsInterior, a_x, a_y: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,15 +22,13 @@
 
 #include "bscore/BSScrapArray.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "BSHandleRefObject.h"
 
 class TESObjectCELL;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();    // callee at 0xce3250
-    void UnlockForRead();  // callee at 0xce3510
-};
 
 extern BSReadWriteLock g_cellLock31df4d0;  // data at 0x31df4d0
 extern __declspec(thread) bool g_tls_0x5d8;
@@ -119,38 +122,7 @@ public:
     float GetScale() const;  // callee at 0x3c65c0
 };
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
 struct BSAnimationGraphEvent;
-
-// Receives events of one kind.
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 class TESObjectREFR :
     public TESForm,

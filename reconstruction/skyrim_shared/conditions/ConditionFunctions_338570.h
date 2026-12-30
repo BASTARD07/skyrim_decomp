@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsPlayersLastRiddenMount: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESForm, TESObjectREFR, Actor, PlayerCharacter, BSPointerHandle, ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// TESForm, TESObjectREFR, Actor, PlayerCharacter, ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::CreateRefHandle, Actor::QLastRiddenMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QLastRiddenMount in vtable slot 0x114 (RE/T/TESObjectREFR.h, RE/A/Actor.h), as the merged unit skyrim/papyrus/Game_a24df0.h declares it
 // g_player3230778: GUESS(low); the spelling of the merged units bsscript/Actor_6abc00.h and bsscript/Actor_9ff9b0.h
 // BSPointerHandle::handle, TESForm::unk08, TESObjectREFR::unk20, Slot01 to Slot113, a_thisObj, a_param1, a_param2, a_result: GUESS(low)
@@ -11,13 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
+#include "../refs/BSPointerHandleLookup.h"
 
 class TESForm
 {

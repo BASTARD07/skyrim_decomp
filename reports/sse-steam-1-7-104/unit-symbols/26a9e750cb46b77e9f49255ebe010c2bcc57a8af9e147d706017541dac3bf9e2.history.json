@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26a9e750cb46b77e9f49255ebe010c2bcc57a8af9e147d706017541dac3bf9e2.json",
+  "versions": [
+    {
+      "sha256": "26a9e750cb46b77e9f49255ebe010c2bcc57a8af9e147d706017541dac3bf9e2",
+      "base": null,
+      "added": [
+        "__real@4b800000",
+        "__real@363a69dc",
+        "?Function817e20@@YAMPEBUTimedLocation817e20@@PEBVBGSWorldLocation@@@Z",
+        "?g_clock324430c@@3MA",
+        "?GetDistanceSquared@BGSWorldLocation@@QEBAMAEBV1@@Z"
+      ]
+    }
+  ]
+}

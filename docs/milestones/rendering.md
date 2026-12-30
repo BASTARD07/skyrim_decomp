@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 198 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 201 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 31490 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
 | **Total A-E** | 2475 | 2374 | 95.9% | 40 | 0 | 61 | 0 | 65856 |
-| Adjacent, not assigned | 1388 | 1331 | 95.9% | 31 | 0 | 26 | 0 | 42647 |
+| Adjacent, not assigned | 1390 | 1333 | 95.9% | 33 | 0 | 24 | 0 | 42131 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -303,22 +303,22 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 837 | 823 | 11 | 0 | 3 | 0 | give-up record, layout-unknown (1) | gamebryo |
+| X1 Particle systems and emitters | 838 | 824 | 13 | 0 | 1 | 0 | absent from the ready queue (1) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 2 | 0 | 4 | 0 | absent from the ready queue (4) | thirdparty |
 | X3 Game cameras and camera states | 191 | 177 | 5 | 0 | 9 | 0 | absent from the ready queue (7) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 311 | 288 | 13 | 0 | 10 | 0 | absent from the ready queue (10) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 312 | 289 | 13 | 0 | 10 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| NiPSysEmitterCtlr | X1 | 28 | 26 | 2 | 0 | 0 | 0 | 30 |
-| BSParticleSystemManager | X1 | 25 | 21 | 2 | 0 | 2 | 0 | 0 |
+| NiPSysEmitterCtlr | X1 | 29 | 27 | 2 | 0 | 0 | 0 | 30 |
+| BSParticleSystemManager | X1 | 25 | 21 | 3 | 0 | 1 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 16 | 14 | 2 | 0 | 0 | 0 | 33 |
 | BSPSysInheritVelocityModifier | X1 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
 | BSPSysMultiTargetEmitterCtlr | X1 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
 | BSPSysArrayEmitter | X1 | 9 | 8 | 1 | 0 | 0 | 0 | 23 |
-| NiPSysPlanarCollider | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
+| NiPSysPlanarCollider | X1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
 | NiParticleMeshesData | X1 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | BGSShaderParticleGeometryData | X1 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | Scaleform::Render::Text::DocView | X2 | 15 | 12 | 2 | 0 | 1 | 0 | 0 |
@@ -334,8 +334,8 @@ Scope: listed for context, owned by the general rounds.
 | BSTerrainEffect | X4 | 22 | 17 | 3 | 0 | 2 | 0 | 0 |
 | TESLandTexture | X4 | 19 | 18 | 1 | 0 | 0 | 0 | 0 |
 | TESEffectShader | X4 | 16 | 15 | 1 | 0 | 0 | 0 | 83 |
+| BGSTextureSet | X4 | 15 | 14 | 1 | 0 | 0 | 0 | 0 |
 | BSTempEffectGeometryDecal | X4 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
-| BGSTextureSet | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 0 |
 | BSTempEffectSimpleDecal | X4 | 14 | 13 | 1 | 0 | 0 | 0 | 36 |
 | BSTempEffectParticle | X4 | 13 | 11 | 1 | 0 | 1 | 0 | 0 |
 | GrassManager | X4 | 10 | 3 | 0 | 0 | 7 | 0 | 0 |

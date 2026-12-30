@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/009afcb674bff0e33896da549e5da9a15fa26128f25c5a772b4d264c8f2cbf54.json",
+  "versions": [
+    {
+      "sha256": "009afcb674bff0e33896da549e5da9a15fa26128f25c5a772b4d264c8f2cbf54",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Functioncda740@BSXAudio2GameSound@@QEAAXXZ",
+        "memcpy",
+        "memset",
+        "?Functioncda9d0@BSXAudio2GameSound@@QEAAXPEAUStreamBuffer2740@@@Z",
+        "?Functioncdc210@BSXAudio2DataSrc@@QEAAIXZ",
+        "?Functioncdc0f0@BSXAudio2DataSrc@@QEBAXPEAI0@Z",
+        "?Functioncd53d0@BSXAudio2GameSound@@QEAAI_N@Z"
+      ]
+    }
+  ]
+}

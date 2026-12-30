@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ReleaseUnusedMemory@bhkThreadMemorySource_10e4100@@QEAAXXZ": {
+      "rva": 17703680,
+      "size": 394
+    },
+    "?FreeBlockPage@bhkThreadMemorySource_10e4100@@QEAAXPEAUBlockPage_10e3910@@PEAUMegaBlockPage_10e3910@@@Z": {
+      "rva": 17712736,
+      "size": null
+    },
+    "?MergeBlocksAdjacentToUpwards@bhkThreadMemorySource_10e4100@@QEAAXPEAUHeapBlock_10e4100@@@Z": {
+      "rva": 17710960,
+      "size": null
+    },
+    "?CleanEndBlocks@bhkThreadMemorySource_10e4100@@QEAAXXZ": {
+      "rva": 17711360,
+      "size": null
+    },
+    "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ": {
+      "rva": 6234400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseUnusedMemory@bhkThreadMemorySource_10e4100@@QEAAXXZ",
+        "rva": "0x10e2300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeBlockPage@bhkThreadMemorySource_10e4100@@QEAAXPEAUBlockPage_10e3910@@PEAUMegaBlockPage_10e3910@@@Z",
+        "rva": "0x10e4660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MergeBlocksAdjacentToUpwards@bhkThreadMemorySource_10e4100@@QEAAXPEAUHeapBlock_10e4100@@@Z",
+        "rva": "0x10e3f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CleanEndBlocks@bhkThreadMemorySource_10e4100@@QEAAXXZ",
+        "rva": "0x10e4100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ",
+        "rva": "0x5f2120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

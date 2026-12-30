@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9201c6ba204897d38bb8e681fce5ad6f6acdd4c9dcb288622c657d9e0bb9f3e9",
+        "object_sha256": "94f5e92f15a2e10b1ee6f1a1543aea1050606712bb42e22cea886f0e252b30c1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -45,13 +45,14 @@
           "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.cpp",
           "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "37acc286d24232c6a515ae3cef8d60d9f4bdcf31",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +63,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "c57a47ae0fbd30cbee95deabfdce018b922e3127",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52834911477,
     "rva": "0x881900",
     "schema": 2,
-    "source_sha256": "848954931e232d68055e945541689e48929ddea67b9d1563afafc88e48c0ddf2",
+    "source_sha256": "2a142aba051216f21567bf591b9b2f42c101ef009decc4694e7cb115e0217207",
     "status": "pass",
     "symbols": [
       "?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlockAttack@@@@UEAAXPEAVCombatBehaviorThread@@@Z"
@@ -114,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "931b56ef79172f84f21e4c5ab0e480923a6aaa7a74c051641b8acae30e23a302",
           "code_sections": 3,
-          "object_sha256": "9201c6ba204897d38bb8e681fce5ad6f6acdd4c9dcb288622c657d9e0bb9f3e9"
+          "object_sha256": "94f5e92f15a2e10b1ee6f1a1543aea1050606712bb42e22cea886f0e252b30c1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.cpp",
-          "source_revision": "848954931e232d68055e945541689e48929ddea67b9d1563afafc88e48c0ddf2"
+          "source_revision": "2a142aba051216f21567bf591b9b2f42c101ef009decc4694e7cb115e0217207"
         },
         "symbol_map_sha256": "95f76364a7861482f2b76c6200d4c6e489932881527f7216bc2a55840a8f4572",
         "target": {
@@ -218,7 +219,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.cpp",
-    "digest": "848954931e232d68055e945541689e48929ddea67b9d1563afafc88e48c0ddf2",
+    "digest": "2a142aba051216f21567bf591b9b2f42c101ef009decc4694e7cb115e0217207",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -237,6 +238,7 @@
       "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.cpp",
       "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_881900.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
     ]
   },

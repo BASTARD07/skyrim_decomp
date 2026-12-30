@@ -1,28 +1,23 @@
 // Source exposure: mixed (community declarations and names from the 2013 symbol map through hkArray_b7afa0.h; FNV and Fallout 3 siblings through that header, for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// KeyedEntryList_abdb20, KeyedEntryabdb20, kWords, unk00, entries, Remove, a_key, a_other: GUESS(low) STANDIN; neither the class nor its entries are identified
-// hkArray, RemoveAt: from the included header, labelled there
+// KeyedEntryList_abdb20, KeyedEntryabdb20, key, unk00, unk08, unk10, entries, Remove, a_key, a_other: GUESS(low) STANDIN; neither the class nor its entries are identified
+// hkArray, RemoveAt, CopyWords: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkArray_b7afa0.h"
+#include "bshavok/hkArray_b7afa0.h"
+#include "unmapped/support/Ownerafc4b0.h"
 
-// Three words, the first of which is the key.
+// An entry of the list.
 struct KeyedEntryabdb20
 {
-    static constexpr std::size_t kWords = 3;
-
-    // Copies the entry word by word.
+    // Copies the words one after the other.
     KeyedEntryabdb20& operator=(const KeyedEntryabdb20& a_other)
     {
-        std::uint64_t*       to = &key;
-        const std::uint64_t* from = &a_other.key;
-        for (std::size_t left = kWords; left != 0; --left) {
-            *to++ = *from++;
-        }
+        CopyWords(this, &a_other, sizeof(KeyedEntryabdb20));
         return *this;
     }
 

@@ -1326,20 +1326,8 @@
       "window": true
     },
     {
-      "rva": 1206528,
-      "size": 696,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1207488,
       "size": 178,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 1208768,
-      "size": 508,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -2101,12 +2089,6 @@
       "window": true
     },
     {
-      "rva": 1608816,
-      "size": 380,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1610688,
       "size": 336,
       "extent_source": "local-function-table",
@@ -2700,12 +2682,6 @@
     {
       "rva": 1831008,
       "size": 2448,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 1836144,
-      "size": 199,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -3809,12 +3785,6 @@
       "window": true
     },
     {
-      "rva": 2211152,
-      "size": 129,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2211296,
       "size": 437,
       "extent_source": "local-function-table",
@@ -4385,12 +4355,6 @@
     {
       "rva": 2402208,
       "size": 579,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2404736,
-      "size": 438,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -5515,13 +5479,6 @@
       "window": true
     },
     {
-      "rva": 2864688,
-      "size": 415,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
       "rva": 2877904,
       "size": 348,
       "extent_source": "local-function-table",
@@ -5683,13 +5640,6 @@
       "rva": 2911664,
       "size": 902,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2912944,
-      "size": 238,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
       "window": true
     },
     {
@@ -6315,13 +6265,6 @@
       "size": 245,
       "extent_source": "local-function-table",
       "class": "TESObjectREFR",
-      "window": true
-    },
-    {
-      "rva": 3078624,
-      "size": 523,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -7025,13 +6968,6 @@
       "window": true
     },
     {
-      "rva": 3331712,
-      "size": 110,
-      "extent_source": "local-function-table",
-      "class": "BGSTextureSet",
-      "window": true
-    },
-    {
       "rva": 3335552,
       "size": 848,
       "extent_source": "local-function-table",
@@ -7633,12 +7569,6 @@
     {
       "rva": 3678272,
       "size": 869,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 3680576,
-      "size": 172,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -9255,12 +9185,6 @@
       "window": true
     },
     {
-      "rva": 4226560,
-      "size": 42,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4226624,
       "size": 161,
       "extent_source": "local-function-table",
@@ -10453,13 +10377,6 @@
       "window": true
     },
     {
-      "rva": 4647632,
-      "size": 746,
-      "extent_source": "local-function-table",
-      "class": "BGSProcedureFollow",
-      "window": true
-    },
-    {
       "rva": 4648384,
       "size": 82,
       "extent_source": "local-function-table",
@@ -10482,13 +10399,6 @@
       "rva": 4666912,
       "size": 1182,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 4672160,
-      "size": 120,
-      "extent_source": "local-function-table",
-      "class": "BGSProcedureHover",
       "window": true
     },
     {
@@ -10519,13 +10429,6 @@
     {
       "rva": 4686192,
       "size": 1317,
-      "extent_source": "local-function-table",
-      "class": "BGSProcedureOrbit",
-      "window": true
-    },
-    {
-      "rva": 4687520,
-      "size": 989,
       "extent_source": "local-function-table",
       "class": "BGSProcedureOrbit",
       "window": true
@@ -11189,12 +11092,6 @@
       "extent_source": "local-function-table",
       "class": "BSTempEffectWeaponBlood",
       "window": true
-    },
-    {
-      "rva": 4942576,
-      "size": 67,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 4942736,
@@ -13030,13 +12927,6 @@
       "window": true
     },
     {
-      "rva": 5622880,
-      "size": 379,
-      "extent_source": "local-function-table",
-      "class": "DragonCameraState",
-      "window": true
-    },
-    {
       "rva": 5628416,
       "size": 1028,
       "extent_source": "local-function-table",
@@ -13123,12 +13013,6 @@
     {
       "rva": 5660704,
       "size": 979,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5662400,
-      "size": 299,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -14069,12 +13953,6 @@
       "window": true
     },
     {
-      "rva": 6042240,
-      "size": 314,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6044128,
       "size": 685,
       "extent_source": "local-function-table",
@@ -14750,12 +14628,6 @@
       "window": true
     },
     {
-      "rva": 6253648,
-      "size": 721,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6260320,
       "size": 743,
       "extent_source": "local-function-table",
@@ -14824,12 +14696,6 @@
     {
       "rva": 6287136,
       "size": 549,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6288336,
-      "size": 297,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -14920,12 +14786,6 @@
     {
       "rva": 6313296,
       "size": 25,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6314112,
-      "size": 435,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -15664,12 +15524,6 @@
       "window": true
     },
     {
-      "rva": 6590512,
-      "size": 731,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6591264,
       "size": 658,
       "extent_source": "local-function-table",
@@ -15883,13 +15737,6 @@
       "rva": 6657568,
       "size": 816,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6659744,
-      "size": 688,
-      "extent_source": "local-function-table",
-      "class": "Main",
       "window": true
     },
     {
@@ -16143,13 +15990,6 @@
       "window": true
     },
     {
-      "rva": 6779760,
-      "size": 873,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
-      "window": true
-    },
-    {
       "rva": 6780640,
       "size": 560,
       "extent_source": "local-function-table",
@@ -16334,13 +16174,6 @@
       "size": 116,
       "extent_source": "local-function-table",
       "class": "Actor",
-      "window": true
-    },
-    {
-      "rva": 6848368,
-      "size": 641,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -16544,13 +16377,6 @@
       "size": 4844,
       "extent_source": "local-function-table",
       "class": "Character",
-      "window": true
-    },
-    {
-      "rva": 6944688,
-      "size": 266,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -18998,6 +18824,184 @@
       "rva": 7996560,
       "size": 396,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 7996976,
+      "size": 396,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8003984,
+      "size": 143,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8004128,
+      "size": 140,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8006592,
+      "size": 484,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8010912,
+      "size": 451,
+      "extent_source": "local-function-table",
+      "class": "MovementHandlerAgentPlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8014448,
+      "size": 549,
+      "extent_source": "local-function-table",
+      "class": "MovementHandlerAgentPlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8015440,
+      "size": 1268,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8016784,
+      "size": 377,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8020928,
+      "size": 15,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 8022768,
+      "size": 15,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 8028256,
+      "size": 376,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8032224,
+      "size": 355,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8033280,
+      "size": 1521,
+      "extent_source": "local-function-table",
+      "class": "MovementPlannerAgentWarp",
+      "window": true
+    },
+    {
+      "rva": 8036128,
+      "size": 1225,
+      "extent_source": "local-function-table",
+      "class": "MovementPlannerAgentWarp",
+      "window": true
+    },
+    {
+      "rva": 8040016,
+      "size": 736,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8050400,
+      "size": 534,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8057008,
+      "size": 382,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8058240,
+      "size": 253,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8059312,
+      "size": 388,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8060176,
+      "size": 756,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8061888,
+      "size": 726,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8069040,
+      "size": 284,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8069920,
+      "size": 436,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8070368,
+      "size": 383,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8071376,
+      "size": 692,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8073888,
+      "size": 1290,
+      "extent_source": "local-function-table",
+      "class": "LookHandler",
+      "window": true
+    },
+    {
+      "rva": 8076096,
+      "size": 124,
+      "extent_source": "local-function-table",
+      "class": "SprintHandler",
       "window": true
     }
   ]
