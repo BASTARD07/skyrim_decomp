@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Selected the entry before creating a search key, then compared inline. Tried by-value arguments and a named const temporary."
+      ],
+      "still_differs": "The buffer pointer is reloaded across the string comparison.",
+      "suspected_cause": "Aliasing through the temporary key may affect the lifetime of the saved pointer.",
+      "best_similarity": 81.36,
+      "similarity_basis": "227 of 279 aligned bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
