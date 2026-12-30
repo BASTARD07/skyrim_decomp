@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 25 forms of the element's copy"
+      ],
+      "still_differs": "every form without that constructor copies the pair in another way; the matching form is not offered as source",
+      "suspected_cause": "another element class",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
