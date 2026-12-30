@@ -34,7 +34,7 @@ inline bool UpdateChild(PrimaryBase130a390* a_child)
 void Object1385f00::Slot03()
 {
     {
-        ExclusiveGuard13877d0 guard(&lock);
+        ExclusiveGuard1421720 guard(&lock);
         CompositeBase130a390::Slot03();
     }
     for (auto* child = children.empty() ? InlineChildren(this) : children.data(); child != Function12fc3a0(this); ++child) {

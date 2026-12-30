@@ -5,7 +5,7 @@
 // bhkNiTriStripsShape::Unk_2B: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the base declaration
 // 0x108b1e0 bhkNiTriStripsShape::Unk_2B
 // CI hash: 0x108b1e0 ?Unk_2B@bhkNiTriStripsShape@@UEAAX_N@Z
-// Adapted bodies: bhkNiTriStripsShape::Unk_2B from bhkRigidBody::Unk_2B of bshavok/bhkRigidBody_1058180.cpp (CC0-1.0)
+// Adapted bodies: bhkNiTriStripsShape::Unk_2B from bhkRigidBody::Unk_2B of bshavok/bhkRigidBody_1058180.cpp (MIT, as in the SPDX line of that file)
 // context, info: GUESS(low)
 #include "bhkNiTriStripsShape_108b1e0.h"
 

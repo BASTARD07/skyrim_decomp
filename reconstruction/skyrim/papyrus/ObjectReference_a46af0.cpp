@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xa46af0 papyrus::ObjectReference::MoveToNode
 // CI hash: 0xa46af0 ?MoveToNode@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@1AEBVBSFixedString@@@Z
-// Adapted bodies: papyrus::ObjectReference::MoveToNode, its checks and its queueing, from papyrus::ObjectReference::MoveTo of skyrim/papyrus/ObjectReference_a46420.cpp (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141400000_9_f4_mnipoint3.cpp:331 (CC0-1.0); the source of the merged MoveTo, from which the checks and the queueing are taken; not opened for this unit
+// Adapted bodies: papyrus::ObjectReference::MoveToNode, its checks and its queueing, from papyrus::ObjectReference::MoveTo of skyrim/papyrus/ObjectReference_a46420.cpp (MIT, as in the SPDX line of that file)
 #include "ObjectReference_a46af0.h"
 
 #include <cstdio>
