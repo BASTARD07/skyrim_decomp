@@ -6,11 +6,11 @@
 #include "ActorProcess_721850.h"
 
 // Gives the actor another animation graph manager. False without the data to keep it in.
-bool ActorProcess::SetAnimationGraphManager721850(const BSTSmartPointer<BSAnimationGraphManager>& a_manager)
+bool ActorProcess::SetAnimationGraphManager721850(const BSAnimationGraphManagerPtr& a_manager)
 {
     bool result = false;
     if (middleHigh) {
-        const BSTSmartPointer<BSAnimationGraphManager> previous(middleHigh->animationGraphManager);
+        const BSAnimationGraphManagerPtr previous(middleHigh->animationGraphManager);
         middleHigh->animationGraphManager = a_manager;
         if (a_manager) {
             middleHigh->animationVariableCache = &a_manager->variableCache;

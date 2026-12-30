@@ -2,22 +2,22 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess: STANDIN EXE_RTTI; partial view
-// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: GUESS(low); as in the merged skyrim/ai/ActorProcess.h
-// MiddleHighProcessData, MiddleHighProcessData::animationGraphManager, MiddleHighProcessData::animationVariableCache, BSAnimationGraphManager, BSAnimationGraphManager::variableCache, BSAnimationGraphVariableCache, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// MiddleHighProcessData, MiddleHighProcessData::animationGraphManager, MiddleHighProcessData::animationVariableCache, BSAnimationGraphManager, BSAnimationGraphManager::variableCache, BSAnimationGraphVariableCache: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActorProcess::SetAnimationGraphManager721850, a_manager: GUESS(low); after what the function does, with its address
 // GetEquippedItemTypeId: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationSetEntry, AnimationSetEntry::object, AnimationSetEntry::objects, MiddleHighProcessData::animationSets, MiddleHighProcessData::animationSetLock, MiddleHighProcessData::Function7338f0: GUESS(low); as in the merged unmapped/support/AIProcess_6f9370.h
 // MiddleHighProcessData::leftHandType, MiddleHighProcessData::rightHandType, kHandSet: GUESS(low)
-// BSTSmartPointer::ptr, BSAnimationGraphManager::refCount: GUESS(low)
+// BSAnimationGraphManagerPtr, BSAnimationGraphManagerPtr::ptr, BSAnimationGraphManager::refCount: GUESS(low); the community headers use BSTSmartPointer here
 // BSAnimationGraphManager::IncRef, BSAnimationGraphManager::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there they come from BSIntrusiveRefCounted
 // ActorProcess::middleHigh: GUESS(low); the community class AIProcess has it at the same place
 // ActorProcess::middleLow, MiddleHighProcessData::unk000, MiddleHighProcessData::unk1C0, MiddleHighProcessData::unk1F0, BSAnimationGraphManager::unk0C, BSAnimationGraphVariableCache::unk00: GUESS(low); not used here
 // ObjectArray734e10: from bscore/Pair734e10.h, labelled there
-// BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_14b8dd0.h, labelled there
+// BSSpinLock, BSSpinLockGuard, TESForm: from skyrim/ai/Actor.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_5_f4.cpp:122 resembles BSAnimationGraphManager::IncRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:43 resembles BSTSmartPointer::BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSTSmartPointer::~BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:43 resembles BSTSmartPointer::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c540.cpp:43 resembles BSAnimationGraphManagerPtr::BSAnimationGraphManagerPtr (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_9_f4.cpp:466 resembles BSAnimationGraphManagerPtr::~BSAnimationGraphManagerPtr (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:43 resembles BSAnimationGraphManagerPtr::operator= (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
@@ -25,10 +25,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../bscore/BSSpinLockGuard_14b8dd0.h"
 #include "../../bscore/Pair734e10.h"
-
-class TESForm;
+#include "../../skyrim/ai/Actor.h"
 
 std::uint16_t GetEquippedItemTypeId(TESForm* a_item);  // callee at 0x1d74a0
 
@@ -64,29 +62,29 @@ public:
 };
 static_assert(offsetof(BSAnimationGraphManager, variableCache) == 0x70, "BSAnimationGraphManager::variableCache offset");
 
-template <class T>
-class BSTSmartPointer
+// Holds one count of a graph manager.
+class BSAnimationGraphManagerPtr
 {
 public:
-    BSTSmartPointer(const BSTSmartPointer& a_other)
+    BSAnimationGraphManagerPtr(const BSAnimationGraphManagerPtr& a_other)
     {
         ptr = a_other.ptr;
         if (a_other.ptr) {
             a_other.ptr->IncRef();
         }
     }
-    ~BSTSmartPointer()
+    ~BSAnimationGraphManagerPtr()
     {
         if (ptr) {
             ptr->DecRef();
         }
     }
 
-    BSTSmartPointer& operator=(const BSTSmartPointer& a_other)
+    BSAnimationGraphManagerPtr& operator=(const BSAnimationGraphManagerPtr& a_other)
     {
         if (a_other.ptr != ptr) {
-            T* const held = ptr;
-            T* const next = a_other.ptr;
+            BSAnimationGraphManager* const held = ptr;
+            BSAnimationGraphManager* const next = a_other.ptr;
             if (next) {
                 next->IncRef();
             }
@@ -98,10 +96,10 @@ public:
         return *this;
     }
 
-    T*       operator->() const { return ptr; }
+    BSAnimationGraphManager* operator->() const { return ptr; }
     explicit operator bool() const { return ptr != nullptr; }
 
-    T* ptr;  // 00
+    BSAnimationGraphManager* ptr;  // 00
 };
 
 // One animation set of an actor.
@@ -121,7 +119,7 @@ struct MiddleHighProcessData
     void Function7338f0();  // callee at 0x7338f0
 
     std::uint8_t                             unk000[0x1A8];           // 000
-    BSTSmartPointer<BSAnimationGraphManager> animationGraphManager;   // 1A8
+    BSAnimationGraphManagerPtr               animationGraphManager;   // 1A8
     BSAnimationGraphVariableCache*           animationVariableCache;  // 1B0
     AnimationSetEntry*                       animationSets;           // 1B8
     std::uint8_t                             unk1C0[0x28];            // 1C0
@@ -140,7 +138,7 @@ class ActorProcess
 public:
     TESForm* GetEquippedLeftHand() const;   // callee at 0x6eb4a0
     TESForm* GetEquippedRightHand() const;  // callee at 0x6eb4b0
-    bool     SetAnimationGraphManager721850(const BSTSmartPointer<BSAnimationGraphManager>& a_manager);  // compared: 0x721850
+    bool     SetAnimationGraphManager721850(const BSAnimationGraphManagerPtr& a_manager);  // compared: 0x721850
 
     void*                  middleLow;   // 00
     MiddleHighProcessData* middleHigh;  // 08
