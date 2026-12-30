@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "BSHandleRefObject_67e8d0.h"
 
 class BSFixedString
 {
@@ -42,28 +43,6 @@ public:
     virtual void AnimGraphUnk_0E();  // 0E
     virtual void AnimGraphUnk_0F();  // 0F
     virtual bool GetGraphVariableImpl1(const BSFixedString& a_variableName, float& a_out) const;  // 10
-};
-
-class TESForm
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[8];  // 08
-};
-
-class BSTEventSink
-{
-public:
-    virtual void Unk_00();  // 00
 };
 
 class TESObjectREFR :

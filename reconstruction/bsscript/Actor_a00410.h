@@ -13,11 +13,7 @@
 #include <cstdint>
 
 #include "../skyrim_shared/actors/ActorBase.h"
-
-namespace BSScript
-{
-    class IVirtualMachine;
-}
+#include "ActorValueOwner_6921a0.h"
 
 class MovementController6a4470;
 class TESObjectARMO;
@@ -25,18 +21,6 @@ class TESRace;
 class TESNPC;
 class AIProcess;
 struct BSFixedString;
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_av);
-    virtual float GetPermanentActorValue(std::int32_t a_av);
-    virtual float GetBaseActorValue(std::int32_t a_av);
-    virtual void SetBaseActorValue(std::int32_t a_av, float a_value);
-    virtual void ModActorValue(std::int32_t a_av, float a_value);
-    virtual void RestoreActorValue(std::uint32_t a_modifier, std::int32_t a_av, float a_value);
-};
 
 class Actor : public ActorBase, public ActorValueOwner
 {

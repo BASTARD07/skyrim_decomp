@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "NodeHolder_721400.h"
 
 class BSFixedString
 {
@@ -34,25 +35,6 @@ public:
     BSFixedString weapon;
 };
 static_assert(offsetof(FixedStrings, weapon) == 0xB0, "FixedStrings member position");
-
-// Reference-counted record whose second qword is the node.
-struct NodeHolder
-{
-    std::uint32_t refCount;
-    std::uint32_t unk04;
-    NiAVObject* node;
-};
-
-struct NodeHolderPtr
-{
-    NodeHolder* holder;
-};
-
-struct MiddleHighProcessData
-{
-    char unk000[0x148];
-    NiAVObject* unk148;
-};
 
 class ActorProcess
 {

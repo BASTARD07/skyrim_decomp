@@ -59,6 +59,8 @@
 // SquareRoot: GUESS(low)
 // ScatterTableEntry, HashOf, Table, pSentinel, pTable, unk00, unk18: GUESS(low); as in bscore/BSTScatterTable.h
 #pragma once
+#include "BSTSmartPointerIntrusiveRefCount_68e150.h"
+
 
 extern "C" float sqrtf(float a_value);                // C runtime
 extern "C" void* memcpy(void* a_to, const void* a_from, size_t a_size);  // C runtime
@@ -105,31 +107,6 @@ static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 struct BSIntrusiveRefCounted
 {
     unsigned int _refCount;  // 00
-};
-
-// Takes and gives back shares of an object that counts them in _refCount. It has no data; the pointer class derives from it.
-// RULE-EXCEPTION: R1, the same as in bscore/BSTSmartPointer_194880.h.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-    // Adds a share, if there is an object, and hands the object on.
-    static T* Acquire(T* a_object)
-    {
-        if (a_object) {
-            // the count is shared across threads
-            _InterlockedIncrement(reinterpret_cast<long*>(&a_object->_refCount));
-        }
-        return a_object;
-    }
-
-    // Drops a share; the last one deletes the object.
-    static void Release(T* a_object)
-    {
-        // the count is shared across threads
-        if (a_object && _InterlockedDecrement(reinterpret_cast<long*>(&a_object->_refCount)) == 0) {
-            delete a_object;
-        }
-    }
 };
 
 // Keeps a counted object alive while it is held.

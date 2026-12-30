@@ -12,19 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "NiPoint3_fe54f0.h"
-
-class NiNode;
-
-struct NiTransform
-{
-    // 00
-    float rotate[0x9];
-    // 24
-    NiPoint3 translate;
-    // 30
-    float scale;
-};
-static_assert(sizeof(NiTransform) == 0x34, "transform size");
+#include "NiObject_201d80.h"
 
 struct NiBound
 {
@@ -69,20 +57,6 @@ public:
     hkpMotion motion;
 };
 static_assert(0x150 == offsetof(hkpRigidBody, motion), "motion sits at 0x150");
-
-class NiObject
-{
-public:
-    virtual ~NiObject();              // 00
-    virtual void    Slot01();         // 01
-    virtual void    Slot02();         // 02
-    virtual NiNode* AsNode();         // 03
-
-    // 08
-    std::int32_t refCount08;
-    // 0C
-    std::uint32_t unk0C;
-};
 
 class bhkRigidBody : public NiObject
 {

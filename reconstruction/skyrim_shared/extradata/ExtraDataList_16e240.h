@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "BSReadLockGuard_16e240.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType
@@ -30,38 +31,6 @@ class Record16e240 : public BSExtraData
 {
 public:
     bool Permits1861f0(Query16e240* query);
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& owner) :
-        held(&owner)
-    {
-        held->LockForRead();
-    }
-
-    ~BSReadLockGuard()
-    {
-        if (held) {
-            held->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
 };
 
 class ExtraDataList
