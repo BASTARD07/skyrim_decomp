@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 389,
-      "matched_bytes": 134167
+      "verified_matches": 413,
+      "matched_bytes": 140621
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 155,
-      "matched_bytes": 15255
+      "verified_matches": 156,
+      "matched_bytes": 15653
     },
     "paultony7": {
       "handle": "paultony7",
@@ -556,8 +556,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 253,
-      "matched_bytes": 9262
+      "verified_matches": 264,
+      "matched_bytes": 16061
     }
   }
 }

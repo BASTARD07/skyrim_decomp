@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "implemented with plain square-root call",
+        "tested clamp outside branch",
+        "tested max assigned inside valid branch",
+        "tested float_control pragma which submit refused"
+      ],
+      "still_differs": "The precise recipe emits a slower compare branch and external square root call instead of the target fast-math shape",
+      "suspected_cause": "The target was built with fast-math behavior, and the precise recipe cannot reproduce it without a refused pragma.",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
