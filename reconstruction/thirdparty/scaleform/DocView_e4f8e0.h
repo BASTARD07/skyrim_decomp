@@ -8,6 +8,7 @@
 // DocumentListener, OnTextChanged, a_editor, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07: GUESS(low) STANDIN
 // EditorKit: declared in EditorKit_e50890.h
 // DocView::styledText: GUESS(low); the name in GFxEditTextCharacter_d9cce0.h
+// StyledText::GetLength: GUESS(low); as in StyledText_e41460.h
 #pragma once
 
 #include "../../unmapped/support/GPtr_e50890.h"
@@ -34,6 +35,7 @@ namespace Text
 class StyledText : public GRefCountNTSImpl
 {
 public:
+    std::size_t   GetLength() const;                                        // callee at 0xe40800
     void          Functione44000(std::uint64_t a_start, std::uint64_t a_count);  // callee at 0xe44000
     std::uint64_t InsertString(const wchar_t* a_text, std::uint64_t a_start, std::uint64_t a_length, std::uint32_t a_arg4);  // callee at 0xe429a0
 };
