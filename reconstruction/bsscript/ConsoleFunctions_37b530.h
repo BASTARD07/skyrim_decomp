@@ -8,7 +8,8 @@
 // a_result: GUESS(low); named after the parameter of SCRIPT_FUNCTION::Execute_t
 // TESObjectREFR, NiNode, NiSwitchNode, BSFadeNode, NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
-// TESObjectREFR::Get3D2, NiObject::AsFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x70 (RE/T/TESObjectREFR.h)
+// TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x70 (RE/T/TESObjectREFR.h)
+// NiObject::AsFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x05 (RE/N/NiObject.h)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, FadeNodeOf, a_object, node, object, g_isolatedFadeNode: GUESS(low)
 #pragma once
 

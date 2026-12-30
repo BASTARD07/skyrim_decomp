@@ -44,6 +44,7 @@ SOFTWARE.
 // CombatObject, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // CombatInventoryItem, CombatInventoryItem::GetMinRange, CombatInventoryItem::GetMaxRange, CombatInventoryItem::GetOptimalRange, CombatInventoryItem::GetEquipRange, CombatInventoryItem::GetType, CombatInventoryItem::GetEquipType, CombatInventoryItem::GetCategory, CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, CombatInventoryItem::CheckShouldEquip, CombatInventoryItem::GetResource, CombatInventoryItem::Equip, CombatInventoryItem::Unequip, CombatInventoryItem::IsValid, CombatInventoryItem::GetDescription: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); through skyrim/ai/combat/Setting.h
 // CombatInventoryItem::Function82ce60, combatSettings: GUESS(low) STANDIN
 class BGSSaveGameBuffer; class BGSLoadGameBuffer; class CombatController; class TESForm; class BGSEquipSlot; class CombatInventoryItemResource;
 class CombatObject : public NiRefObject { public: ~CombatObject() override; virtual std::uint32_t GetObjectType() = 0; virtual void SaveGame(BGSSaveGameBuffer*); virtual void LoadGame(BGSLoadGameBuffer*); };

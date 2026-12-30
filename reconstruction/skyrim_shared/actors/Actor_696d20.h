@@ -11,7 +11,6 @@
 // RACE_DATA, RACE_DATA::flags, RACE_DATA::raceSize, RACE_SIZE, RACE_SIZE::kMedium, TESRace::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // NiPoint3, NiPoint3::operator[], NiPoint3::operator+, NiPoint3::operator*=, NiPoint3::Length, x, y, z, hkVector4, quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCharacterContext, hkpCharacterStateType, hkpCharacterStateType::kInAir, bhkCharacterController::context, bhkCharacterController::outVelocity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Setting::Unk_01: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character, Character::Function41d480: GUESS(low); named as in the merged unit skyrim_shared/actors/Character_41d480.h
 // ActorState::Function11d5f80, ActorState::Function11d67b0: GUESS(low); named as in the merged units skyrim_shared/actors/ActorState_11d5f80.h and skyrim_shared/actors/ActorState.h
 // Actor::ApplyWaterVelocity, Actor::GetCharacterController, Actor::IsFallingFast, bhkCharacterController::IsFallingFast, hkpCharacterContext::GetState, bhkCharacterController::PushVelocity1065f50, g_waterKnockdownVelocity209f108, g_knockdownFallSpeed20d1980, kHavokToGame: GUESS(low)
@@ -33,7 +32,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:71 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:15186 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cmath>

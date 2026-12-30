@@ -5,7 +5,7 @@
 // TESWorldSpace, TESWorldSpace::multiBoundNode, TESWorldSpace::portalSharedNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::DetachChild2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject.h
-// unknownPrefix, portalRoot: GUESS(low) STANDIN; unused virtual slots and opaque storage.
+// unknownPrefix, portalRoot: GUESS(low) STANDIN; opaque storage.
 #pragma once
 #include <cstdint>
 #include <cstddef>

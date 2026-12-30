@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part557160, Part557160::unk00: GUESS(low) STANDIN
 // WeaponAnimationGraphManagerHolder, TailAnimationGraphManagerHolder: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h; its destructor is the callee at 0x553600
 // WeaponAnimationGraphManagerHolder::unk08, WeaponAnimationGraphManagerHolder::unk10, TailAnimationGraphManagerHolder::unk18, TailAnimationGraphManagerHolder::unk20: GUESS(low); offsets from the image, purposes unknown
 #pragma once
 
