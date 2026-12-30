@@ -6,11 +6,13 @@
 // Slot8: GUESS(low)
 // Function75d390, Function5d2080, unknown98, Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // member, padding, Function1e6030, flags10: GUESS(low); storage names invented for the measured member offset
+// Function67c210, AnimationGraphEventSink67c210, IAnimationGraphManagerHolder67c210, MovementControllerNPC67c210, MovementInterface67c210, FixedStrings67c210, g_movementInterfaceName324f0b0, graphHolder, eventSink, movementController, name568, name570, Function1544f0: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include "bscore/BSTSmartPointer_6c5220.h"
+#include "bscore/BSFixedString.h"
 #include "../refs/BSPointerHandleLookup.h"
 
 // MagicTargetPrefix: STANDIN GUESS(low); invented prefix name for the MagicTarget-shaped receiver subobject at 0xa0, sized only.
@@ -138,12 +140,85 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+struct BSAnimationGraphEvent;
+class BSAnimationGraphManager;
+template <class T> class BSTEventSink67c210
+{
+public:
+    virtual ~BSTEventSink67c210();
+};
+class BSAnimationGraphManager : public BSTEventSink67c210<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSAnimationGraphManager();
+};
+class AnimationGraphEventSink67c210
+{
+public:
+    virtual ~AnimationGraphEventSink67c210();
+    void ProcessEvent(const BSAnimationGraphEvent* a_event, void* a_source);
+};
+class FixedStrings67c210;
+class IAnimationGraphManagerHolder67c210
+{
+public:
+    virtual ~IAnimationGraphManagerHolder67c210();
+    virtual bool NotifyAnimationGraph(const BSFixedString& a_name);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const;
+    virtual bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in);
+    virtual bool PopulateGraphNodesToTarget(void* a_nodes);
+    virtual bool ConstructAnimationGraph(void* a_out);
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual bool SetupAnimEventSinks(void* a_graph);
+    virtual void Unk_09();
+    virtual bool CreateAnimationChannels(void* a_channels);
+    virtual void PostCreateAnimationGraphManager(void* a_manager);
+    virtual void Unk_0C();
+    virtual void PostChangeAnimationManager(void* a_arg1, void* a_arg2);
+    virtual void Unk_0E();
+    virtual std::uint32_t GetGraphVariableCacheSize() const;
+    virtual bool GetGraphVariableImpl1(const BSFixedString& a_name, float& a_out) const;
+    virtual bool GetGraphVariableImpl2(const BSFixedString& a_name, std::int32_t& a_out) const;
+    virtual bool GetGraphVariableImpl3(const BSFixedString& a_name, bool& a_out) const;
+};
+class MovementInterface67c210
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual bool GetFlag() const;
+};
+class MovementControllerNPC67c210
+{
+public:
+    virtual ~MovementControllerNPC67c210();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual MovementInterface67c210* FindInterface(const BSFixedString& a_name);
+};
+struct FixedStrings67c210
+{
+    std::uint8_t unk000[0x568];
+    BSFixedString name568;
+    BSFixedString name570;
+};
+FixedStrings67c210* Function1544f0();
+extern const BSFixedString g_movementInterfaceName324f0b0;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     bool ActivateRef(TESObjectREFR* a_activator, std::uint8_t a_arg2, TESBoundObject* a_object, std::int32_t a_count, bool a_defaultProcessingOnly);
-    std::uint8_t unknown30[0x68 - 0x30];
+    AnimationGraphEventSink67c210 eventSink;
+    IAnimationGraphManagerHolder67c210 graphHolder;
+    std::uint8_t unknown40[0x68 - 0x40];
 };
+static_assert(offsetof(TESObjectREFR, eventSink) == 0x30, "event sink offset");
+static_assert(offsetof(TESObjectREFR, graphHolder) == 0x38, "graph holder offset");
 static_assert(sizeof(TESObjectREFR) == 0x68, "TESObjectREFR size");
 class Actor : public TESObjectREFR
 {
@@ -189,6 +264,8 @@ class ActorProcess
 {
 public:
     ObjectRefHandle& Function725300(ObjectRefHandle& a_handle) const;
+    bool Function7013e0() const;
+    void Function701400(bool a_value);
 };
 
 class ExtraDataList
@@ -262,6 +339,7 @@ public:
     NiAVObject* GetCurrent3D() const;
     void Function2ef830(TESForm* a_form, bool a_flag);
     bool Function760600();
+    void Function67c210();
 
     LOADED_REF_DATA* loadedData;
     ExtraDataList extraList;
@@ -273,7 +351,9 @@ public:
     std::uint32_t flagsE8;
     std::uint8_t unknownEC[0xF8 - 0xEC];
     ActorProcess* processF8;
-    std::uint8_t unknown100[0x7ec - 0x100];
+    std::uint8_t unknown100[0x150 - 0x100];
+    MovementControllerNPC67c210* movementController;
+    std::uint8_t unknown158[0x7ec - 0x158];
     // selectionEntries: GUESS(low); 15 records of 12 bytes ending at selectedIndex, base inferred from stride and bound.
     SelectionEntry selectionEntries[15];  // 7ec
     // selectedIndex: GUESS(low); measured offset, invented name.
@@ -295,6 +375,7 @@ static_assert(offsetof(PlayerCharacter, selectedIndex) == 0x8a0, "selected index
 static_assert(offsetof(PlayerCharacter, extraList) == 0x70, "extra list offset");
 static_assert(offsetof(PlayerCharacter, flagsE8) == 0xE8, "flags offset");
 static_assert(offsetof(PlayerCharacter, processF8) == 0xF8, "process offset");
+static_assert(offsetof(PlayerCharacter, movementController) == 0x150, "movement controller offset");
 static_assert(offsetof(PlayerCharacter, flagsBE9) == 0xBE9, "player flags offset");
 static_assert(sizeof(PlayerCharacter) == 0xBF0, "PlayerCharacter size");
 
