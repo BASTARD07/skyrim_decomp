@@ -2,19 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Clouds, Clouds::kTotalLayers, clouds, unk110, transTexture, colors, alphas, numLayers, forceUpdate, NiColor, NiColor::red, NiColor::green, NiColor::blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the types of unk110 and of the last member are not NG's
-// BSGeometry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference-counted object
+// BSGeometry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiAVObject_f23b90.h
 // CloudTexture, TransTexture, Clouds::Function40cce0, unk000, unk518: STANDIN GUESS(low); the element types are named as in the merged skyrim_shared/sky/Clouds_40bef0.h
-// SkyObject, NiPointer, NiRefObject: from the included headers, labelled there
+// SkyObject, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "SkyObject_41a180.h"
-
-class BSGeometry : public NiRefObject
-{
-};
+#include "../../gamebryo/nimain/NiAVObject_f23b90.h"
 
 // The elements of two of the arrays; their constructors and destructors are functions of their own.
 class CloudTexture

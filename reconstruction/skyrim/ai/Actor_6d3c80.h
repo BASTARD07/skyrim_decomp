@@ -4,8 +4,9 @@
 // Actor::SetRefraction, a_enable, a_refraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0xC3 (RE/A/Actor.h), the slot the Actor vtable holds this function in; CrashLogger gives it the same name
 // TESObjectREFR, Actor, NiAVObject, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the compared code uses are declared
 // TESObjectREFR::Get3D2, TESObjectREFR::extraList, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the member the compared code uses is declared
-// BSExtraData, PresenceBitfield, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess: EXE_RTTI; through skyrim/ai/ActorProcess.h
+// BSExtraData, PresenceBitfield, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // ActorProcess::Function7270f0: GUESS(low); declared as in the merged unit skyrim/ai/ActorProcess.h, returns the scripted refraction power
 // NiAVObject::ApplyRefraction1519b70, root, power, a_passOn: GUESS(low); declared as in the merged unit gamebryo/nimain/NiAVObject_1519b70.h
 // ExtraDataList::Function164010, a_value: GUESS(low); declared as in the merged unit skyrim_shared/actors/PlayerCharacter_7481e0.h
@@ -16,6 +17,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "ActorProcess.h"
 
 class NiAVObject
 {
@@ -26,11 +29,6 @@ public:
 struct BSExtraData;
 struct PresenceBitfield;
 
-struct BSReadWriteLock
-{
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 struct BaseExtraList
@@ -51,12 +49,6 @@ public:
     BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-class ActorProcess
-{
-public:
-    float Function7270f0() const;  // compared callee: 0x7270f0
-};
 
 class TESObjectREFR
 {

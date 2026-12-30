@@ -1,15 +1,17 @@
 // Source exposure: mixed (class names from the image's RTTI; community headers; CrashLogger PDB layouts; the pinned image listing; sibling resemblances noted by origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorKnowledge, NiRefObject, Actor, DetectionState, DetectionListener: EXE_RTTI
+// ActorKnowledge, Actor, DetectionState, DetectionListener: EXE_RTTI
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 // ActorKnowledge size, ActorKnowledge::owner, ActorKnowledge::target, ActorKnowledge::factionFightReaction, ActorKnowledge::shouldAttackTargetTimeStamp, ActorKnowledge::detectionState, ActorKnowledge::listeners, ActorKnowledge::flags, ActorKnowledge::detectionQueuedTimeStamp, AITimeStamp, AITimeStamp::timeStamp, BSPointerHandle, BSPointerHandle::_handle, FIGHT_REACTION, FIGHT_REACTION::kNeutral, FIGHT_REACTION::kEnemy, FIGHT_REACTION::kAlly, FIGHT_REACTION::kFriend: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer, NiPointer::~NiPointer, NiPointer::operator->, NiPointer::_ptr, BSTArray, BSTArray::operator[], BSTArray::clear, BSTArrayBase, BSTArrayBase::_size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorKnowledge::ReleaseAll, ActorKnowledge::DetachFromActors, NiRefObject::unk0C, BSTArray::Data, g_trackedKnowledge3250810, remaining, first, elementCount, elementIndex: GUESS(low)
+// BSTArray, BSTArray::operator[], BSTArray::clear, BSTArrayBase, BSTArrayBase::_size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// ActorKnowledge::ReleaseAll, ActorKnowledge::DetachFromActors, BSTArray::Data, g_trackedKnowledge3250810, first, elementCount, elementIndex: GUESS(low)
 // Adapted bodies: none known. The origin check reports BSTArray::operator[] (include/RE/B/BSTArray.h:469) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); NiRefObject is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_6_o2.cpp:475 resembles BSTArray::Data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_8_o2.cpp:1140 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -17,45 +19,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer.h"
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // the thread that drops the final reference destroys the object
-        const long remaining = _InterlockedDecrement(&_refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-
-    // 08
-    long _refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return _ptr; }
-
-    // 00
-    T* _ptr;
-};
 
 class BSTArrayBase
 {
