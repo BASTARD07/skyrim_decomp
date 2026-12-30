@@ -6,7 +6,7 @@
 // TESBoundObject, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::GetBaseObject, TESObjectREFR::Get3D2: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject::unk08, TESObjectREFR::unk08: GUESS(low)
-// NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24); NiAVObject is an empty stand-in base here; the layout follows reconstruction/generated/crashlogger_pdb/types/BSLeafAnimNode.h
+// TESObjectREFR::Slot00 and the other numbered slots: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -5,6 +5,7 @@
 // TESCamera, TESForm, TESObjectREFR, Actor, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPointer, ActorPointer::pointer, NiRefObject::refCount, TESForm::unknown08, unknown08: GUESS(low)
 // Actor: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm::Unk_01 and the other numbered slots: GUESS(low)
 #pragma once
 
 #include <cstddef>
