@@ -2,19 +2,35 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; layouts follow the labelled declarations
 // BSMasterParticleSystem, NiNode: EXE_RTTI
-// NiNode::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
-// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
+// NiNode::LoadBinary, NiStream, NiStream::iStr, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMasterParticleSystem::LoadBinary, BSMasterParticleSystem::maxEmitterObj: CRASHLOGGER_PDB(59818@2026.10.24)
 // maxParticlesPerFrame, destroyWhenNotInUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// vslot_NN, nodeBytes, unknown128, unk167, FinishNodeLoadee51a0: GUESS(low)
-// ReadShort: GUESS(low)
+// absoluteCurrentPos, readFn, vslot_NN, unknown00, nodeBytes, unknown128, unk167, FinishNodeLoadee51a0: GUESS(low)
+// Reader: GUESS(low)
+// ReadShort, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include "../../bshavok/bhkRigidBody.h"
 
+class NiBinaryStream
+{
+public:
+    using Reader = std::uint32_t(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+
+    virtual ~NiBinaryStream();
+
+    std::uint32_t absoluteCurrentPos;
+    std::uint32_t unk0C;
+    Reader* readFn;
+};
+
+class NiStream
+{
+public:
+    std::uint8_t unknown00[0x298];
+    NiBinaryStream* iStr;
+};
 static_assert(offsetof(NiStream, iStr) == 0x298, "input stream offset");
 
 class NiNode

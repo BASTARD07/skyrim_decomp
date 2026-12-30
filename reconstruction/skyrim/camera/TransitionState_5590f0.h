@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCameraState: EXE_RTTI
 // BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSIntrusiveRefCounted.h
 // TransitionState: EXE_RTTI
 // zoomDestination: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESCameraState::GetRotation, TESCameraState::GetTranslation, Begin, End, Update, BSTSmartPointer, _ptr, NiQuaternion, x, y, z, w: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

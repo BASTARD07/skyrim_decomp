@@ -7,6 +7,7 @@
 // NiPoint2, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
 // Setting: EXE_RTTI; through bsmain/SettingT.h
+// Setting::Data, Setting::data, f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
 // BSShaderMaterial, BSShaderMaterial::Feature, kNone, kDefault, kEnvironmentMap, kGlowMap, kParallax, kFaceGen, kFaceGenRGBTint, kHairTint, kParallaxOcc, kMultiTexLand, kLODLand, kUnknown, kMultilayerParallax, kTreeAnim, kMultiIndexTriShapeSnow, kLODObjectsHD, kEye, kCloud, kLODLandNoise, kMultiTexLandLODBlend: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the unsigned underlying type follows the image
 // texCoordOffset, texCoordScale, hashKey, specularColor, diffuseTexture, diffuseRenderTargetSourceIndex, normalTexture, rimSoftLightingTexture, specularBackLightingTexture, textureClampMode, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // envTexture, envMaskTexture, envMapScale, eyeCenter, glowTexture, heightTexture, parallaxOccMaxPasses, parallaxOccScale, tintTexture, detailTexture, subsurfaceTexture, tintColor, sparkleParams, layerTexture, parallaxLayerThickness, parallaxRefractionScale, parallaxInnerLayerUScale, parallaxInnerLayerVScale, envmapScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

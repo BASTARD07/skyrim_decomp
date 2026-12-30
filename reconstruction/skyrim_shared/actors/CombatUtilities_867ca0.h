@@ -15,6 +15,8 @@
 // TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
 // TESObjectREFR, TESObjectREFR::Get3D1, TESObjectREFR::IsDead, Actor, Actor::GetHeading, PlayerCharacter, AttackData, AttackData::kRotatingAttack, AttackData::damageMult, AttackData::attackChance, AttackData::attackSpell, AttackData::flags, AttackData::attackAngle, AttackData::strikeAngle, BGSAttackData, BGSAttackData::event, BGSAttackData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); isolated partial declarations
 // Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/combat/Setting.h
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 // a_name, a_firstPerson, a_notEssential, a_ignoreRaceSettings, a_origin, a_node, a_targetRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferencePointer: STANDIN GUESS(low); partial smart pointer for TESObjectREFR
 // g_player, g_strikeConeAngleSetting, g_deadTargetConeMultSetting: GUESS(low); named from use
