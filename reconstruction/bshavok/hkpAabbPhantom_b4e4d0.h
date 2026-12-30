@@ -7,6 +7,8 @@
 // hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpCollisionFilter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged declarations stand on another counted object
 // hkTransform, rotation, translation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the motion of a body starts with its transform
 // SimdVector, quad, SetSub, SetMul, SetSum, SetShuffled, a_left, a_right, a_first, a_second, a_third, a_vector, t_order, RotateInverseDirection, a_out, a_columns, a_direction, factor, byX, byY, byZ, TransformedInversePosition, a_position, position, offset, turned, x, y, z, g_timerName19ebd60, input, child, i: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/phantom/hkpaabbphantom.cpp:499 (CC0-1.0)
+// Adapted bodies: RotateInverseDirection and hkTransform::TransformedInversePosition, the steps of the inverse transform in hkpAabbPhantom::castRay, momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/phantom/hkpaabbphantom.cpp:499 (CC0-1.0)
 #pragma once
 
 #include <cstddef>

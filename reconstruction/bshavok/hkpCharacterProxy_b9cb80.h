@@ -12,16 +12,12 @@
 // RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // OwnedHeapArray, hkpTriggerVolume::unk00, unk2C, unk3C, unk60, unk88, unkD8, index, count: STANDIN GUESS(low)
 // hkHeapArray, ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h; hkReferencedObjectInlineView: from its own header; RemoveEntityListener: from bshavok/hkpEntity_b4aca0.h; removeProperty: from bshavok/hkpWorldObject_b5d770.h; labelled there
-// velocity, oldDisplacement, dynamicFriction, staticFriction, up, extraUpStaticFriction, extraDownStaticFriction, keepDistance, keepContactTolerance, contactAngleSensitivity, userPlanes, maxCharacterSpeedForSolver, characterStrength, characterMass, maxSlopeCosine, penetrationRecoverySpeed, maxCastIterations, refreshManifoldInCheckSupport, AddReference, SetProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// unkC4, HasProperty, UpdateFromCinfo, SetPosition, a_key, a_value, a_cinfo, a_position: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bshavok/hkHeapArray_b96a60.h"
-#include "bshavok/hkVector4_1081450.h"
 #include "bshavok/hkReferencedObjectInlineView.h"
 #include "bshavok/hkpEntity_b4aca0.h"
 #include "bshavok/hkpWorldObject_b5d770.h"
@@ -85,20 +81,7 @@ public:
 class hkpShapePhantom_b9cb80 : public hkpWorldObject_b5d770
 {
 public:
-    void AddReference();                                               // callee at 0xaa26b0
-    void RemoveReference();                                            // callee at 0xaa2770
-    void SetProperty(std::uint32_t a_key, hkpPropertyValue a_value);  // callee at 0xb5d6d0
-
-    // Whether a value is kept under this key.
-    bool HasProperty(std::uint32_t a_key) const
-    {
-        for (std::int32_t i = 0; i < m_properties.size; ++i) {
-            if (m_properties.data[i].key == a_key) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void RemoveReference();  // callee at 0xaa2770
 };
 
 // A volume that reports the bodies in it.
@@ -119,35 +102,15 @@ public:
     void EntityRemovedCallback(hkpEntity* a_entity) override;            // 02 of the entity listener
     void PhantomRemovedCallback(hkpPhantom_b9cb80* a_phantom) override;  // 02 of the phantom listener
 
-    // Takes over the settings of a_cinfo and drops what was known about the surroundings.
-    void UpdateFromCinfo(const class hkpCharacterProxyCinfo& a_cinfo);  // compared: 0xb9cef0
-    void SetPosition(const __m128& a_position);                         // callee at 0xb9dda0
-
     OwnedHeapArray<hkpRootCdPoint>             manifold;                   // 20
     OwnedHeapArray<hkpEntity_b4aca0*>          bodies;                     // 30
     OwnedHeapArray<hkpPhantom_b9cb80*>         phantoms;                   // 40
     OwnedHeapArray<hkpTriggerVolume*>          overlappingTriggerVolumes;  // 50
-    hkVector4                                    velocity;                   // 60
-    hkVector4                                    oldDisplacement;            // 70
+    std::uint8_t                               unk60[0x20];                // 60
     hkpShapePhantom_b9cb80*                    shapePhantom;               // 80
-    float                                      dynamicFriction;            // 88
-    float                                      staticFriction;             // 8C
-    hkVector4                                    up;                         // 90
-    float                                      extraUpStaticFriction;      // A0
-    float                                      extraDownStaticFriction;    // A4
-    float                                      keepDistance;               // A8
-    float                                      keepContactTolerance;       // AC
-    float                                      contactAngleSensitivity;    // B0
-    std::int32_t                               userPlanes;                 // B4
-    float                                      maxCharacterSpeedForSolver;  // B8
-    float                                      characterStrength;          // BC
-    float                                      characterMass;              // C0
-    std::uint32_t                              unkC4;                      // C4
+    std::uint8_t                               unk88[0x40];                // 88
     OwnedHeapArray<hkpCharacterProxyListener*> listeners;                  // C8
-    float                                      maxSlopeCosine;                 // D8
-    float                                      penetrationRecoverySpeed;       // DC
-    std::int32_t                               maxCastIterations;              // E0
-    bool                                       refreshManifoldInCheckSupport;  // E4
+    std::uint8_t                               unkD8[0x18];                // D8
 };
 static_assert(offsetof(hkpCharacterProxy, manifold) == 0x20, "hkpCharacterProxy::manifold offset");
 static_assert(offsetof(hkpCharacterProxy, shapePhantom) == 0x80, "hkpCharacterProxy::shapePhantom offset");

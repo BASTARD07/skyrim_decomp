@@ -17,7 +17,7 @@ class hkpRayHitCollector;
 struct hkBool;
 struct hkpCdBody;
 struct hkpShapeRayCastInput;
-struct hkpWorldRayCastOutput;
+struct hkpShapeRayCastOutput;
 
 class hkpShape : public hkReferencedObject
 {
@@ -36,7 +36,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual hkBool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpWorldRayCastOutput& a_output) const;                            // 08
+    virtual hkBool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const;                            // 08
     virtual void CastRayWithCollectorImpl(const hkpShapeRayCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector) const;  // 09
     virtual void Unk0A();
 

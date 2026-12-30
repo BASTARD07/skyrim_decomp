@@ -10,6 +10,7 @@
 void hkbBehaviorGraph::Functionacdfe0(GraphNode* a_generator, float a_localTime)
 {
     const std::int32_t index = static_cast<std::int32_t>(nodeToIndex->GetWithDefault(reinterpret_cast<std::uint64_t>(a_generator), static_cast<std::uint64_t>(-1)));
+    // NOTE: original quirk, as in PropagateToParents: a generator that the graph does not have gives index -1, and the mark is then written before the block.
     const std::int32_t count = index + 1;
     hkLifoAllocator&   allocator = GetStackAllocator();
     const std::int32_t numBytes = GetBlockSize(count);
