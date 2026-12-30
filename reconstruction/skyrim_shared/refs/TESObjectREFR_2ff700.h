@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
+// Source exposure: mixed (the pinned image listing; names of the 2013 symbol map in included headers; community headers; sibling sources; CrashLogger PDB names; the executable's run-time type information).
 // Code origin: declarations only, after the sources named in the labels; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFurniture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraUsedMarkers, ExtraReservedMarkers, usedMarkers, reservedMarkerArray, unk28, MarkerUsedData, markerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // actorinMarker, expiration: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetMarkerUser, GetMarkerReserver, auiIndex, CalculateFirstFreeMarkerFunctor, pActorC, rFurRef, uiMarkerid, pReservedMarkerExtraData, ForEachEnabledMarkerIndex, arFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk*: GUESS(low)
-// Actor, ActorHandle, BSExtraData, BSReadWriteLock, BSTArray, TESBoundObject, TESObjectREFR: from the included headers, labelled there
+// GetMarkerEnabled, GetMarkerActorMustHaveKeyword, auiMarkerIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// unk*, kMaxMarkers: GUESS(low)
+// Actor, ActorHandle, BSExtraData, BSReadWriteLock, BSTArray, TESBoundObject, TESObjectREFR, BSContainer::ForEachResult: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -52,6 +53,9 @@ static_assert(sizeof(ExtraReservedMarkers) == 0x30, "ExtraReservedMarkers size")
 class CalculateFirstFreeMarkerFunctor
 {
 public:
+    // Judges one enabled marker.
+    BSContainer::ForEachResult operator()(std::uint32_t auiMarkerIndex);
+
     const Actor*          pActorC;                   // 00
     TESObjectREFR*        rFurRef;                   // 08
     std::uint32_t          uiMarkerid;                 // 10
@@ -62,5 +66,9 @@ public:
 class TESFurniture : public TESBoundObject
 {
 public:
+    static constexpr std::uint32_t kMaxMarkers = 25;  // the most markers a furniture can have
+
     void ForEachEnabledMarkerIndex(CalculateFirstFreeMarkerFunctor& arFunctor);  // callee at 0x303cc0
+    bool GetMarkerEnabled(std::uint32_t auiMarkerIndex) const;                   // callee at 0x26e720
+    BGSKeyword* GetMarkerActorMustHaveKeyword(std::uint32_t auiMarkerIndex) const;  // callee at 0x26edc0
 };

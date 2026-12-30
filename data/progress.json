@@ -125329,7 +125329,13 @@
 {"id":"sse-steam-1-7-104-0x637c30","build_id":"sse-steam-1-7-104","rva":6519856,"size":223,"status":"matched","name":"BGSLoadGameBuffer::Function637c30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x637c30.json","report":"reports/sse-steam-1-7-104/0x637c30.json"},
 {"id":"sse-steam-1-7-104-0x99ee30","build_id":"sse-steam-1-7-104","rva":10087984,"size":447,"status":"matched","name":"MapMenu::Function99ee30","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x99ee30.json","report":"reports/sse-steam-1-7-104/0x99ee30.json"},
 {"id":"sse-steam-1-7-104-0xefff80","build_id":"sse-steam-1-7-104","rva":15728512,"size":328,"status":"matched","name":"NiDefaultAVObjectPalette::Functionefff80","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xefff80.json","report":"reports/sse-steam-1-7-104/0xefff80.json"},
-{"id":"sse-steam-1-7-104-0xf00380","build_id":"sse-steam-1-7-104","rva":15729536,"size":328,"status":"matched","name":"Functionf00380","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf00380.json","report":"reports/sse-steam-1-7-104/0xf00380.json"}
+{"id":"sse-steam-1-7-104-0xf00380","build_id":"sse-steam-1-7-104","rva":15729536,"size":328,"status":"matched","name":"Functionf00380","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xf00380.json","report":"reports/sse-steam-1-7-104/0xf00380.json"},
+{"id":"sse-steam-1-7-104-0x303cc0","build_id":"sse-steam-1-7-104","rva":3161280,"size":595,"status":"matched","name":"TESFurniture::Function303cc0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x303cc0.json","report":"reports/sse-steam-1-7-104/0x303cc0.json"},
+{"id":"sse-steam-1-7-104-0x3119e0","build_id":"sse-steam-1-7-104","rva":3217888,"size":593,"status":"matched","name":"BGSLoadGameBuffer::Function3119e0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3119e0.json","report":"reports/sse-steam-1-7-104/0x3119e0.json"},
+{"id":"sse-steam-1-7-104-0x3edf40","build_id":"sse-steam-1-7-104","rva":4120384,"size":547,"status":"matched","name":"TESTopic::Function3edf40","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x3edf40.json","report":"reports/sse-steam-1-7-104/0x3edf40.json"},
+{"id":"sse-steam-1-7-104-0x863f50","build_id":"sse-steam-1-7-104","rva":8798032,"size":502,"status":"matched","name":"Function863f50","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x863f50.json","report":"reports/sse-steam-1-7-104/0x863f50.json"},
+{"id":"sse-steam-1-7-104-0xd2e1c0","build_id":"sse-steam-1-7-104","rva":13820352,"size":612,"status":"matched","name":"GASGlobalObject::Functiond2e1c0","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd2e1c0.json","report":"reports/sse-steam-1-7-104/0xd2e1c0.json"},
+{"id":"sse-steam-1-7-104-0xd52090","build_id":"sse-steam-1-7-104","rva":13967504,"size":637,"status":"matched","name":"GFxMovieRoot::Functiond52090","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xd52090.json","report":"reports/sse-steam-1-7-104/0xd52090.json"}
   ],
   "milestones": [
     {
@@ -125371,7 +125377,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-30T07:28:12Z",
+  "updated_at": "2026-12-30T07:51:09Z",
   "work_items": [
     {
       "id": "pin-target",
