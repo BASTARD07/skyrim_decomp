@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "RaceSexMenu_971760.h"
 
-// The camera move of the menu; none is under way at the start.
+// The camera move of the menu; none is under way at the start. The merged FreeFunction_9691e0.cpp has the same definition.
 CameraMove g_cameraMove20bb890 = { 0, {}, {}, 0.0f, 0.0f, true };
 
 // Starts a move of the camera to one of its two places. A move that is still under way goes on from where the camera is;
@@ -17,9 +17,9 @@ void RaceSexMenu::Function971760(bool a_second)
     if (!g_cameraMove20bb890.finished) {
         CameraPlace current;
         g_cameraMove20bb890.Function9737c0(current);
-        g_cameraMove20bb890.Start(current, a_second ? g_cameraPlace3258520 : g_cameraPlace3258500, g_cameraMoveTime20bb828.data.f);
+        StartMove(g_cameraMove20bb890, current, a_second ? g_cameraPlace3258520 : g_cameraPlace3258500, g_cameraMoveTime20bb828.data.f);
     } else {
-        g_cameraMove20bb890.Start(a_second ? g_cameraPlace3258500 : g_cameraPlace3258520,
-                                  a_second ? g_cameraPlace3258520 : g_cameraPlace3258500, g_cameraMoveTime20bb828.data.f);
+        StartMove(g_cameraMove20bb890, a_second ? g_cameraPlace3258500 : g_cameraPlace3258520,
+                  a_second ? g_cameraPlace3258520 : g_cameraPlace3258500, g_cameraMoveTime20bb828.data.f);
     }
 }

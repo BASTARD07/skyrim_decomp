@@ -164,8 +164,8 @@ public:
     {
         Dialogue(TESQuest* a_quest, TESTopic* a_topic, TESTopicInfo* a_topicInfo, TESObjectREFR* a_speaker, bool a_neverSaid);  // callee at 0x5ed830
 
-        // Takes the memory from the game heap. hot path: the engine expands this heap call wherever it creates a dialogue
-        // (0x5ef2f0 and 0x5efe90).
+        // Takes the memory from the game heap. Expanded in place, so that creating a dialogue costs no call besides the
+        // heap's own.
         __forceinline static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         // guess: a set flag means that the lines belong to somebody else.

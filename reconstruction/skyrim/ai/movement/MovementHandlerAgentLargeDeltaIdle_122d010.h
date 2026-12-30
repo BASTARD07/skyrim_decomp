@@ -2,6 +2,7 @@
 // Code origin: GetVector is adapted from the cited sibling helper; the rest is original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_4_f2_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3.cpp:198 (DirectionSpeed::GetVector; the names of the interfaces and of the namespaces)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_4_f2_mnipoint3a-nipoint3copy-nipoint3ops-nipoint3.cpp:218 resembles the start of UpdateSmallDelta (PlayLargeDelta asks for the idle interface and whether it is blocked in the same way; CC0-1.0)
 // Adapted bodies: GetVector, from DirectionSpeed::GetVector of the sibling source above (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_b_f5_mbsintrusiverefcounted-nipoint3a-nipoint3ops.cpp:114 resembles GetVector (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // MovementHandlerAgentLargeDeltaIdle, IMovementSelectIdle, IMovementControllerRegisterInterface: EXE_RTTI; partial views

@@ -3,9 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: LoadedAnimationArray::FindFile and LoadedAnimationArray::RemoveFast, from BSTArray::Find and BSTArray::RemoveFast of the merged bscore/BSTArray_ce0980.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_f4.cpp:623 (BSTArray::RemoveFast, through the merged header)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140210000_f_o2.cpp:57 (BSTArray::Find, through the merged header)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_6_o2.cpp:479 (BSTArray::Find, through the merged header)
 // AnimationFileManagerSingleton_be9260: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of AnimationFileManagerSingleton with the array that the function changes
-// AnimationFileManagerSingleton_be9260::loadedAnimations, LoadedAnimation_be9260, LoadedAnimation_be9260::handle, fileInfo, counter: CRASHLOGGER_PDB(59818@2026.10.24)
+// AnimationFileManagerSingleton_be9260::loadedAnimations, LoadedAnimation_be9260, fileInfo, counter: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// LoadedAnimation_be9260::handle: GUESS(low); as in the merged AnimationFileManagerSingleton_be87d0.h
 // Functionbe9260, LoadedAnimationArray, FindFile, unk00, a_info, a_index, a_count, found, count, index, tail, moved, item: GUESS(low)
 // AnimationFileInfo, AnimationHandle_be8b30, BSTArray: from the included headers, labelled there
 #pragma once
@@ -41,7 +44,8 @@ public:
         return found;
     }
 
-    // Removes elements by moving the last ones into the gap.
+    // Removes elements by moving the last ones into the gap. The shared array has this for a position only; the callers
+    // of this one have an index.
     void RemoveFast(std::uint32_t a_index, std::uint32_t a_count)
     {
         const std::uint32_t tail = _size - a_index - a_count;

@@ -9,6 +9,7 @@
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer::StartVariableSizedValue, BGSSaveGameBuffer::SaveVariableSizedValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h
 // BSTArrayWalkIterator, kStep, item, ForwardIterator, ReverseIterator, ForwardBegin, ForwardEnd, ReverseBegin, ReverseEnd, NiRTTI, unk00, unk30, unk33, a_item, a_other, a_array, a_buffer: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_8_f4.cpp:68 resembles BSTArrayWalkIterator, ReverseBegin and ReverseEnd (ArrayReverseIterator, ArrayRBegin and ArrayREnd there; named by the self-review after the code was written; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
@@ -38,6 +39,7 @@ class BSTArrayWalkIterator
 {
 public:
     explicit BSTArrayWalkIterator(T* a_item) : item(a_item) {}
+    // Written out, as the destructor of BSTArrayIterator in the shared array header is.
     ~BSTArrayWalkIterator() {}
 
     T& operator*() const { return *item; }
@@ -48,6 +50,7 @@ public:
         return *this;
     }
 
+    // True until both are at the same element. A position is one pointer, so it is handed over as a copy.
     bool operator!=(BSTArrayWalkIterator a_other) const { return item != a_other.item; }
 
 private:

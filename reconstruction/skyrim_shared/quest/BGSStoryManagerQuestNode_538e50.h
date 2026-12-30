@@ -8,7 +8,8 @@
 // BGSStoryTeller: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // BGSStoryTeller::Function539830, g_storyTeller, g_storyManager: GUESS(low); as in the merged BGSStoryTeller_53baf0.h
 // QRunOnce: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// QuestFlags_kDoAllBeforeRepeating, g_calendar21a05d0, kDaysPerHour, a_quest, unk28, canRun, quest, lastRun, calendar, resetDays, manager, logCalendar, resetHours: GUESS(low)
+// QuestFlags_kDoAllBeforeRepeating: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QuestFlag::kDoAllBeforeRepeating of BGSStoryManagerNodeBase there
+// g_calendar21a05d0, kDaysPerHour, a_quest, unk28, canRun, quest, lastRun, calendar, resetDays, manager, logCalendar, resetHours: GUESS(low)
 // BGSStoryManager, BGSStoryManagerQuestNode: from the included headers, labelled there
 #pragma once
 
