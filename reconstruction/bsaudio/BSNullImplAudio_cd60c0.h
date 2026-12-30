@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNullImplAudio_cd60c0: EXE_RTTI; the class is BSNullImplAudio
 // BSNullImplAudio_cd60c0::Func1_140BFA0E0, BSAudioListener, BSNullImplAudioListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSAudioListener::listenerPosition, BSAudioListener::unk14, BSAudioListener::unk18, BSAudioListener::unk20, BSAudioListener::unk28, BSAudioListener::unk30, BSAudioListener::unk38, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSAudioListener::listenerPosition, BSAudioListener::unk14, BSAudioListener::unk18, BSAudioListener::unk20, BSAudioListener::unk28, BSAudioListener::unk30, BSAudioListener::unk38: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // a_arg1, kAudioMemoryContext: GUESS(low)
 // Adapted bodies: none
 #pragma once
@@ -12,13 +13,7 @@
 #include <cstdint>
 
 #include "BSNullImplAudio_cd6310.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSAudioListener
 {

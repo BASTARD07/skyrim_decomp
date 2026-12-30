@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the fill, element types"
+      ],
+      "still_differs": "the number is kept at another place",
+      "suspected_cause": "the resize method of the array",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

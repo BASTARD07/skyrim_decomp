@@ -8,7 +8,9 @@
 // identityPosition: GUESS(low); the fallback position constant has no public name
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
-struct NiMatrix3 { float entries[3][3]; }; struct NiPoint3 { float x,y,z; }; struct NiTransform { NiMatrix3 rotation; NiPoint3 translation; float scale; };
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+struct NiMatrix3 { float entries[3][3]; }; struct NiTransform { NiMatrix3 rotation; NiPoint3 translation; float scale; };
 class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount, pad; };
 class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject { public: const char* name; void* controllers; void** extra; unsigned short extraDataSize, maxSize; unsigned pad; };

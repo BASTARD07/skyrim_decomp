@@ -2,9 +2,10 @@
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the constructor follows the merged MovementTweenerAgentFixedDelta_1221f50 unit, which holds the same constructor out of line at 0x1221f50.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementTweenerAgentFixedDelta, MovementTweenerAgent, IMovementTweenerAgent, IMovementSetCorrectionData: EXE_RTTI; bases at the offsets the type information gives
-// NiPoint3, NiMatrix3, x, y, z, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // elapsed, rotation, weight, startPosition, endPosition, currentPosition, startVelocity, endVelocity, currentVelocity, delta, duration, flags, context: GUESS(low); the names of the merged unit MovementTweenerAgentFixedDelta_1221f50.h
-// g_zeroPoint331c458, a_other: GUESS(low)
+// g_zeroPoint331c458: GUESS(low)
 // BSTDerivedCreator::Create: SIBLING(fo4-private@1b765c70, author-permission); adapted body, through BSTDerivedCreator.h
 // Adapted bodies: none known in the declarations below. The origin check reports them as similar; those files were not opened while drafting and nothing was adapted from them then.
 // NiMatrix3::NiMatrix3 resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiMatrix3.h:11 (MIT; not opened while drafting; nothing was adapted from it)
@@ -14,21 +15,8 @@
 #include <cstdint>
 
 #include "skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_12273f0.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    // Copies one component at a time.
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x),
-        y(a_other.y),
-        z(a_other.z)
-    {
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A rotation that starts as the identity.

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?activateAndSyncVariableBindings@hkbBindable@@QEAAHAEBVhkbContext@@_N@Z": {
+      "rva": 11385392,
+      "size": 200
+    },
+    "?cacheBindables@hkbBindable@@QEAAXXZ": {
+      "rva": 11385664,
+      "size": null
+    },
+    "?updateBindings@hkbVariableBindingSet@@QEAAXAEBVhkbContext@@_NPEAX@Z": {
+      "rva": 11531344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?activateAndSyncVariableBindings@hkbBindable@@QEAAHAEBVhkbContext@@_N@Z",
+        "rva": "0xadba30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?cacheBindables@hkbBindable@@QEAAXXZ",
+        "rva": "0xadbb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?updateBindings@hkbVariableBindingSet@@QEAAXAEBVhkbContext@@_NPEAX@Z",
+        "rva": "0xaff450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
