@@ -21,52 +21,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-// The Havok boolean: one byte with its own constructor.
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool a_value) { value = static_cast<char>(a_value); }
-
-    char value;  // 00
-};
-
-// An enumeration kept in a smaller integer.
-template <class E, class Storage>
-class hkEnum
-{
-public:
-    hkEnum() {}
-    hkEnum(E a_value) { value = static_cast<Storage>(a_value); }
-
-    Storage value;  // 00
-};
-
-// A counted reference that starts empty.
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() :
-        ptr(nullptr)
-    {}
-
-    T* ptr;  // 00
-};
-
-enum CloneState
-{
-    kCloneState0 = 0
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();  // callee at 0xaa76c0
-
-    char* data;  // 00
-};
+#include "hkEnum_bb3a30.h"
 
 template <class T>
 struct hkArray
@@ -75,19 +30,6 @@ struct hkArray
     std::int32_t size = 0;                                                   // 08
     std::int32_t capacityAndFlags = static_cast<std::int32_t>(0x80000000u);  // 0C
 };
-
-constexpr std::int32_t kNoID = -1;
-
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() {}
-    virtual ~hkReferencedObject();  // 00
-
-    std::uint16_t memSizeAndFlags = 0xFFFF;  // 08
-    std::int16_t  referenceCount = 1;        // 0A
-};
-static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 
 class hkbBindable : public hkReferencedObject
 {
