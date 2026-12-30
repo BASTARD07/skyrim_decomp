@@ -31655,6 +31655,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/sky/Sky` | `Sky::Function418580` (GUESS) | `sse-steam-1-7-104` / `0x418580` / 145 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x418580.json` | matched | full | - |
 | `unmapped/support/FreeFunction_418620` | `Function418620` (GUESS) | `sse-steam-1-7-104` / `0x418620` / 51 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x418620.json` | matched | full | - |
 | `skyrim_shared/sky/Sky_4187b0` | `Sky::Function4187b0` (GUESS) | `sse-steam-1-7-104` / `0x4187b0` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4187b0.json` | matched | full | - |
+| `skyrim_shared/sky/Sky_418880` | `Sky::Function418880` (GUESS) | `sse-steam-1-7-104` / `0x418880` / 592 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x418880.json` | matched | full | - |
 | `unmapped/support/FreeFunction_418d40` | `Function418d40` (GUESS) | `sse-steam-1-7-104` / `0x418d40` / 200 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x418d40.json` | matched | full | - |
 | `skyrim_shared/sky/Sky_418f10` | `Function418f10` (GUESS) | `sse-steam-1-7-104` / `0x418f10` / 266 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x418f10.json` | matched | full | - |
 | `skyrim_shared/sky/Sky_4190c0` | `Function4190c0` (GUESS) | `sse-steam-1-7-104` / `0x4190c0` / 136 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x4190c0.json` | matched | full | - |
