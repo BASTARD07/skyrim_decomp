@@ -16,6 +16,7 @@ BSSaveDataSystemUtility::Entry::Entry() :
     unk180(0),
     unk184(0),
     unk188(0),
+    isModded(0),
     unk18A(0),
     unk190(0),
     unk198(3)

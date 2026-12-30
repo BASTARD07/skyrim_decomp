@@ -6,6 +6,8 @@
 // first, second, Insert, Get, ClearAndDeallocate, entries, numEntries, hashMod, table, count, mask, impl, GetHandle, GetClass, IsNull, Resolve, AddClass, AddMembers, Add, indices, handles, resolver, objects, classes, written, a_other, a_allocator, a_handle, a_index, a_default, a_object, a_class, a_resolver, a_tag, none, object, index: GUESS(low); offsets and sizes are from the listing
 // AllocatorTagaaa600: from bshavok/FreeFunction_aaa600.h, labelled there
 // hkArray, hkArrayUtil, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
+// hkDataWorld: EXE_RTTI
+// GetWorld, GetName: GUESS(low); the names of the merged TagfileArchive_c6d750.h and TagfileWriter_c6d670.h
 #pragma once
 
 #include "FreeFunction_aaa600.h"
@@ -21,11 +23,16 @@ struct DataHandle_c70790
     const void* second;  // 08
 };
 
+class hkDataWorld;
+
 // The class of a data object.
 class DataClass_c70790
 {
 public:
     ~DataClass_c70790();  // callee at 0xc5b3e0
+
+    hkDataWorld* GetWorld() const;  // callee at 0xc5b450
+    const char*  GetName() const;   // callee at 0xc5b400
 
     void* impl;  // 00
 };

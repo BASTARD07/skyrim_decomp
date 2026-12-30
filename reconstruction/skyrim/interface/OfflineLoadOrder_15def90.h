@@ -6,10 +6,13 @@
 // LoadOrder::HitTest, usesOtherPanel, unk75, unk88, otherPanel, unk70, unk89, sidePanel, unkA0, kHitBar, kHitSidePanel: GUESS(low); offsets from the image, purposes guessed from the hit test
 // Function1602a20, a_list, a_point, a_hit: GUESS(low); the callee at 0x1602a20, whose merged unit names no owner either
 // UI_page, bar, manager, UI_element, UIPoint, UIHit, LoadOrderBox, DescriptionBox: from the headers included below, labelled there
+// LoadOrder::UpdateHints, SidePanel_15f6f10, Show, a_name, a_items, a_unk1, a_unk2: GUESS(low); the first as OfflineLoadOrder::UpdateHints of the merged OfflineLoadOrder.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
+#include <vector>
 
 #include "DescriptionBox.h"
 #include "LoadOrderBox.h"
@@ -42,17 +45,26 @@ static_assert(offsetof(OfflineLoadOrder, usesOtherPanel) == 0x74, "OfflineLoadOr
 static_assert(offsetof(OfflineLoadOrder, description) == 0x80, "OfflineLoadOrder::description offset");
 static_assert(offsetof(OfflineLoadOrder, otherPanel) == 0x90, "OfflineLoadOrder::otherPanel offset");
 
+// The panel at the side of the load order page, as far as the page uses it.
+class SidePanel_15f6f10 : public UI_element
+{
+public:
+    // guess: shows a piece of content by its name, with a list of texts.
+    void Show(std::string a_name, std::vector<std::string> a_items, bool a_unk1, std::uint8_t a_unk2);  // callee at 0x15eaa20
+};
+
 // The load order page.
 class LoadOrder : public UI_page
 {
 public:
+    void UpdateHints();                                           // compared: 0x15f6f10
     bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15f6600
 
     LoadOrderBox* list;            // 68
     std::uint64_t unk70[0x3];      // 70
     bool          usesOtherPanel;  // 88
     std::uint8_t  unk89[0xF];      // 89
-    UI_element*   sidePanel;       // 98
+    SidePanel_15f6f10* sidePanel;  // 98
     std::uint64_t unkA0;           // A0
     UI_element*   otherPanel;      // A8
 };
