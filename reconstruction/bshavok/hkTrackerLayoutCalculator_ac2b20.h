@@ -32,7 +32,7 @@ public:
     void Clear();  // callee at 0xaa6680
 };
 
-// Tells the constructor of the map where its memory comes from; it has no content.
+// guess: tells the constructor of the map where its memory comes from; it has no content.
 struct NamedObjectMapAllocator_ac2b20
 {};
 

@@ -35,7 +35,7 @@ struct hkPathParts_aae5a0 : ContainerArray<const char*, hkContainerTempAllocator
         _capacityAndFlags = kNotOwned;
     }
 
-    // Adds a copy of a part at the end.
+    // Adds a copy of a part at the end, with the helper of the library that copies a run of elements.
     void PushValue(const char* const& a_part)
     {
         ReserveOne();

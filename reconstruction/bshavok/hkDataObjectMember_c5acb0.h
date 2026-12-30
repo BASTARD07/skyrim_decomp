@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_c750a0.h, names of the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataClassImpl, hkDataObjectImpl: EXE_RTTI STANDIN; only what these functions need is declared
