@@ -8,6 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+// The types here are stand-ins shared by these units, not the project's owner definitions of those types.
+
 #include <cstddef>
 #include <cstdint>
 

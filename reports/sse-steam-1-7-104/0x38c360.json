@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "27393866ec12d1f1d39ab25ed0a833efe209de392d636a8dec2c49ff890ebb55",
+        "object_sha256": "dbb7eeec962522fd76a3bfb5931b807e6024974aa4dfc6ad0f15e6f866a4714b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiTMapBaseStub.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7264a6f197ce2db328e8c33a85ceede4aa3175d0",
+    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f8cf561b17a370767c19a3e8bb8edd981ab6e8bd",
+    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630116977,
+    "run_id": 52655150320,
     "rva": "0x38c360",
     "schema": 2,
-    "source_sha256": "1d88b3606d197be592e69b9ec2e147d6ed99d275701efbd43d26ad5568d75d84",
+    "source_sha256": "d095d347874fc2623a92b8c65b48e3d3c00fe9f993b9dd3091dffed8b4aef42a",
     "status": "pass",
     "symbols": [
       "??1NiTMapBaseStub@fnv_00b656e0@@UEAA@XZ"
@@ -99,7 +99,7 @@
         "candidate": {
           "code_section_sha256": "1fd0692b65cdcbf4f499a9608ecc6bc4b6e0b2c8c5aa1ec834e38f9178ef1908",
           "code_sections": 1,
-          "object_sha256": "27393866ec12d1f1d39ab25ed0a833efe209de392d636a8dec2c49ff890ebb55"
+          "object_sha256": "dbb7eeec962522fd76a3bfb5931b807e6024974aa4dfc6ad0f15e6f866a4714b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/BGSBodyPartData_38c360.cpp",
-          "source_revision": "1d88b3606d197be592e69b9ec2e147d6ed99d275701efbd43d26ad5568d75d84"
+          "source_revision": "d095d347874fc2623a92b8c65b48e3d3c00fe9f993b9dd3091dffed8b4aef42a"
         },
         "symbol_map_sha256": "c3e0b304ca0acae0f45255f452e8cd0fa746e10287b1b6f1df10c434c64ed30b",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/BGSBodyPartData_38c360.cpp",
-    "digest": "1d88b3606d197be592e69b9ec2e147d6ed99d275701efbd43d26ad5568d75d84",
+    "digest": "d095d347874fc2623a92b8c65b48e3d3c00fe9f993b9dd3091dffed8b4aef42a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiTMapBaseStub.h",
