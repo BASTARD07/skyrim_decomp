@@ -47,7 +47,7 @@ class HandshakeReceiveJob14666b0 : public PrimaryBase130a390
 public:
     ~HandshakeReceiveJob14666b0() override;  // 00, 0x14634b0, declared only
     void Slot02() override;                  // 02, compared: 0x14666b0
-    bool Slot06() override;                  // 06, 0x1465eb0, declared only
+    bool Slot06() override;                  // 06, 0x1465e70, declared only; compared in Obj1465e70.h
 
     std::shared_ptr<WebSocketStream14666b0>   stream;     // 18
     Payload146b780                            buffer;     // 28

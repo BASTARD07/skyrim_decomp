@@ -53,7 +53,8 @@ class ConnectJob147a710 : public PrimaryBase130a390
 public:
     void Function147a710();  // compared: 0x147a710
 
-    // Ends the job with an error. The merged Resolver_147b410 has this address as a member that takes two texts.
+    // Ends the job with an error; Fail of the merged Socket147b0d0_147b0d0.h, which is probably another view of this class with the same
+    // event. The merged Resolver_147b410 has this address as a member that takes two texts.
     void Function147b5e0(std::uint64_t a_error, const char* a_text);  // callee at 0x147b5e0
 
     std::uint8_t                      unk18[0x20];   // 18
