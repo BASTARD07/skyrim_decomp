@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2b7377068639279d50b37ec2cc42d33c7690ff27de59b512bcb159943dd0d481",
+        "object_sha256": "c342c68210d526ab47cf281d18859d5ec2eaa805db806607c3c7a19f48f8409e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -36,6 +36,7 @@
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim_shared/world/CellPhysicsWorldSlot_2cc620.h",
           "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.cpp",
           "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.h",
           "reconstruction/skyrim_shared/world/TESObjectCELL_2c04e0.h"
@@ -44,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1bd0e0f4debdeebacc2b7a48a4763a8367f40c24",
+    "base_sha": "0d70affccbac458fa33dd651d9df96b837405e50",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "cdec696f296801f9e92acd22a427b0e36f12949e",
+    "head_sha": "39c778ca0d3801f1565c13ae7dcb59a259dcad91",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52615774277,
+    "run_id": 52784666065,
     "rva": "0x2cdb80",
     "schema": 2,
-    "source_sha256": "13c3cb45918557af3416b528befe23b45185c1a93655dc76fcd1857d3f52fcae",
+    "source_sha256": "e759124aa0c2cd95b5ab2323bea80df611216d31665f63984e1c4c45f746de68",
     "status": "pass",
     "symbols": [
       "??$ForEachImpl@V?$Shim@UCellRefGridCollector_2c2730@@@CellRefTable_2c04e0@@@CellRefTable_2c04e0@@QEBA?AW4ForEachResult@@AEAV?$Shim@UCellRefGridCollector_2c2730@@@0@@Z"
@@ -107,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "e411072c58a051a4de5d190da1f4abf31104fe7b31ca499334db61d7e0293525",
           "code_sections": 2,
-          "object_sha256": "2b7377068639279d50b37ec2cc42d33c7690ff27de59b512bcb159943dd0d481"
+          "object_sha256": "c342c68210d526ab47cf281d18859d5ec2eaa805db806607c3c7a19f48f8409e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.cpp",
-          "source_revision": "13c3cb45918557af3416b528befe23b45185c1a93655dc76fcd1857d3f52fcae"
+          "source_revision": "e759124aa0c2cd95b5ab2323bea80df611216d31665f63984e1c4c45f746de68"
         },
         "symbol_map_sha256": "a45603d65cb4299585ab31edfbfc7549e5b7ce501a9f37348bc633b24de7c393",
         "target": {
@@ -208,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.cpp",
-    "digest": "13c3cb45918557af3416b528befe23b45185c1a93655dc76fcd1857d3f52fcae",
+    "digest": "e759124aa0c2cd95b5ab2323bea80df611216d31665f63984e1c4c45f746de68",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -216,6 +217,7 @@
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim_shared/world/CellPhysicsWorldSlot_2cc620.h",
       "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.cpp",
       "reconstruction/skyrim_shared/world/CellRefGridCollector_2c2730.h",
       "reconstruction/skyrim_shared/world/TESObjectCELL_2c04e0.h"
