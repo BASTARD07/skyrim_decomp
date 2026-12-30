@@ -4,6 +4,7 @@
 // hkpAabbPhantom: EXE_RTTI
 // aabb, overlappingCollidables, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkAabb, min, max, a_class, a_collector, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// castRay: CRASHLOGGER_PDB(59818@2026.10.24)
 // handle, a_aabb, a_collisionFilterInfo: GUESS(low)
 // operator new, a_size: GUESS(low); written as in the merged hkpSimpleShapePhantom_b62740.h
 #pragma once
@@ -13,6 +14,10 @@
 
 #include "FreeFunction_b4de90.h"
 #include "hkpSimpleShapePhantom_b62b90.h"
+
+class hkpRayHitCollector;
+struct hkpWorldRayCastInput;
+struct hkpWorldRayCastOutput;
 
 // A box between two corners. hkAabb_b6fdb0.h has it with another declaration of hkVector4 than the base class of this phantom.
 class hkAabb
@@ -42,6 +47,10 @@ public:
     void           EnsureDeterministicOrder() override;                                                               // 0B
     hkpPhantom*    Clone() const override;                                                                            // 0C
     void           DeallocateInternalArrays() override;                                                               // 0E
+
+    // Cast a ray against the shapes of the collidables in the box.
+    void castRay(const hkpWorldRayCastInput& a_input, hkpRayHitCollector& a_collector) const;   // compared: 0xb4e4d0
+    void castRay(const hkpWorldRayCastInput& a_input, hkpWorldRayCastOutput& a_output) const;  // compared: 0xb4e6c0
 
     hkAabb                      aabb;                    // F0
     hkHeapArray<hkpCollidable*> overlappingCollidables;  // 110

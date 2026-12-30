@@ -1,25 +1,19 @@
 // Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: adapted from the Fallout 4 sibling body named under Adapted bodies in the unit; the handle lookup from the merged header skyrim/ai/BSPointerHandleManagerInterface.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the bases matter
-// TESForm::unk08: GUESS(low)
+// TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the bases matter
 // ChainExplosion: EXE_RTTI STANDIN; only the members the compared code uses are declared
 // ChainExplosion::ProcessTarget, ChainExplosion::FindNextTarget, ChainExplosion::LaunchProjectile, hCurrentTarget, fTimer, bWaiting, afDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk000, unk17C, unk198: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../ai/BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

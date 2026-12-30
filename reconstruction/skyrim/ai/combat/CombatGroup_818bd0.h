@@ -3,21 +3,23 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatGroup::RemoveTarget, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_o2.cpp:419 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_o2.cpp:419
-// TESForm, TESObjectREFR, Actor: EXE_RTTI
+// TESObjectREFR, Actor: EXE_RTTI
 // CombatGroup, groupID, groupIndex, targets, CombatTarget, targetHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatGroup::RemoveTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RemoveTarget821480: GUESS(medium); the overload by index that the sibling body calls, with an address added
 // ActorHandle, BSHandleRefObject, BSTArray, data, capacity, size, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_invalidHandle219e55c, CreateRefHandle17e4b0: GUESS(low); as in other merged units, the second creates the handle of a reference
-// refCount, operator[], unk04, unk08, unk0C, unk14: GUESS(low)
+// refCount, operator[], unk04, unk0C, unk14: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 in BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
-// TESForm, TESObjectREFR, Actor: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
+// TESObjectREFR, Actor: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
 // CombatTarget, CombatGroup: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what the compared function reads is declared
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 class BSHandleRefObject
 {
@@ -29,13 +31,6 @@ public:
     std::uint32_t refCount;  // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

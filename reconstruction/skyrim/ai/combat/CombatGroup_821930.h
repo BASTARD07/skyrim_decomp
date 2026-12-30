@@ -6,17 +6,19 @@
 // UpdateAttackerCounts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_f5.cpp:103 declares CombatGroup::UpdateAttackerCounts, which CombatGroup::Update calls there (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_0_o2.cpp:698 resembles CombatGroup::UpdateAttackerCounts (found by the review after drafting; not opened while drafting; nothing was adapted from it; a comment in that block credits Gamebryo for another declaration)
-// TESForm, TESObjectREFR, Actor, ActorHandle, PlayerCharacter, currentCombatTarget, BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, Actor, ActorHandle, PlayerCharacter, currentCombatTarget, BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetCurrentCombatTarget: from skyrim/ai/Actor.h, labelled there
 // gPlayerCharacter: from skyrim_shared/actors/Character_6a01c0.h, labelled there
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
-// ActorHandlePtr, unk08, unk030, unk10, BSTArray::unk0C, unk14, a_lhs, a_rhs: GUESS(low)
+// ActorHandlePtr, unk030, unk10, BSTArray::unk0C, unk14, a_lhs, a_rhs: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 // Whether two handles name the same object.
 template <class T>
@@ -25,14 +27,6 @@ inline bool operator==(const BSPointerHandle<T>& a_lhs, const BSPointerHandle<T>
     return a_lhs._handle == a_rhs._handle;
 }
 
-// The root of the game's forms. Partial view.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Something placed in the world. Partial view: only its bases up to the counted one.

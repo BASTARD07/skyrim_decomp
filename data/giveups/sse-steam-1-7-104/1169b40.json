@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1169b40",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "two forms of the walk back through the menu stack under a spin lock"
+      ],
+      "still_differs": "a flag bit, and the priority is read without its sign; about 55% of the instructions",
+      "suspected_cause": "the type of the priority in the shared header",
+      "best_similarity": 45.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

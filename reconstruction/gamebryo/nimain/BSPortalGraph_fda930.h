@@ -30,6 +30,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "NiRefObject_fda600.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -83,33 +84,6 @@ struct AutoMemContext
 
     std::uint32_t savedContext;
 };
-
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // Increments the intrusive reference count atomically.
-    void AddRef()
-    {
-        // Reference counts are updated concurrently across threads.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    // Decrements the intrusive reference count and deletes the object when it reaches zero.
-    void ReleaseRef()
-    {
-        // Reference counts are updated concurrently across threads.
-        const std::uint32_t remaining = _InterlockedDecrement(&_refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-
-    long _refCount;              // 08
-    std::uint32_t unrecovered0C; // 0C
-};
-static_assert(offsetof(NiRefObject, _refCount) == 0x08, "NiRefObject::_refCount offset");
 
 struct NiAVObject : NiRefObject
 {

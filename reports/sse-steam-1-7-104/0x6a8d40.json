@@ -26,17 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a2e39ce512c6817fbf49dcf95014af5332387e13e0b765a5c5b1bb7ad90c01f6",
+        "object_sha256": "30412f4462e387c73c9663bf780807ef2a4c042db6f28ca0c4d7c7b692e92716",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSIntrusiveRefCounted.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/BSTSmartPointer_194880.h",
           "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
           "reconstruction/skyrim_shared/actors/ActorState_73c5c0.h",
           "reconstruction/skyrim_shared/actors/Actor_6a8d40.cpp",
           "reconstruction/skyrim_shared/actors/Actor_6a8d40.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingRequest_46d520.h",
           "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
         ]
@@ -44,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52692447181,
     "rva": "0x6a8d40",
     "schema": 2,
-    "source_sha256": "733359b2f32b9a8f95ff9ff21dc763b54f538bcdf339b683511ac9fdfa92474f",
+    "source_sha256": "7808493c8f12fa78d5ac6f040a4eb9e4db60766d3bbdf9f7f5ec6673f223d5ff",
     "status": "pass",
     "symbols": [
       "?Function6a8d40@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessagePathComplete@@@Z"
@@ -107,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "d144a061c58c7c00c1ff6a664da540b7eb7d0dcfffd9bc10e478b3f25fbab052",
           "code_sections": 11,
-          "object_sha256": "a2e39ce512c6817fbf49dcf95014af5332387e13e0b765a5c5b1bb7ad90c01f6"
+          "object_sha256": "30412f4462e387c73c9663bf780807ef2a4c042db6f28ca0c4d7c7b692e92716"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -220,7 +223,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6a8d40.cpp",
-          "source_revision": "733359b2f32b9a8f95ff9ff21dc763b54f538bcdf339b683511ac9fdfa92474f"
+          "source_revision": "7808493c8f12fa78d5ac6f040a4eb9e4db60766d3bbdf9f7f5ec6673f223d5ff"
         },
         "symbol_map_sha256": "e23776281de1fb99b061e40adc8cad20c68d8b77d3a9ca4c16d399954e750da1",
         "target": {
@@ -233,17 +236,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6a8d40.cpp",
-    "digest": "733359b2f32b9a8f95ff9ff21dc763b54f538bcdf339b683511ac9fdfa92474f",
+    "digest": "7808493c8f12fa78d5ac6f040a4eb9e4db60766d3bbdf9f7f5ec6673f223d5ff",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSIntrusiveRefCounted.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/BSTSmartPointer_194880.h",
       "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
       "reconstruction/skyrim_shared/actors/ActorState_73c5c0.h",
       "reconstruction/skyrim_shared/actors/Actor_6a8d40.cpp",
       "reconstruction/skyrim_shared/actors/Actor_6a8d40.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingRequest_46d520.h",
       "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h"
     ]

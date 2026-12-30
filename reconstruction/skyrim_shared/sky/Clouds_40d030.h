@@ -2,18 +2,20 @@
 // Source exposure: mixed (community declarations, read through declaration lines only; CrashLogger PDB names and layouts; the merged bscore/BSTObjectArena_6bd7e0.h, which follows the Fallout 4 sibling, and skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a61e0.h, read for the arena and the default object manager; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the arena follows the merged bscore/BSTObjectArena_6bd7e0.h, the default object manager the merged skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a61e0.h
 // Adapted bodies: none known. The origin check reports BSFixedString::empty as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:127 (MIT); those files were not opened while drafting; nothing was adapted from them.
-// Clouds, SkyObject, Sky, TESWeather, TESTexture, TESTexture1024, TESForm, BGSDefaultObjectManager, BSFixedString: EXE_RTTI
+// Clouds, SkyObject, Sky, TESWeather, TESTexture, TESTexture1024, BGSDefaultObjectManager, BSFixedString: EXE_RTTI
 // Clouds::numLayers, Clouds::forceUpdate, Clouds::lastWeather, TESTexture::GetDefaultPath, TESTexture::GetMaxAllowedSize, TESTexture::GetAsNormalFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::currentWeather, TESWeather::cloudTextures, TESWeather::cloudLayerDisabledBits, TESTexture::textureName, kTotalLayers, DEFAULT_OBJECT, kWorldMapWeather, BGSDefaultObjectManager::objects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objectInit, BGSDefaultObjectManager::IsObjectInitialized, a_idx, BSFixedString::length, BSFixedString::c_str, BSFixedString::empty, _data, a_rhs, a_sky: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTObjectArena, BSTObjectArena::Block, BSTObjectArena::aItems, BSTObjectArena::pNext, BSTObjectArena::pHead, BSTObjectArena::ppTail, BSTObjectArena::pCurr, BSTObjectArena::pAvail, BSTObjectArena::pCurrAddPos, BSTObjectArena::pCurrHeadPos, BSTObjectArena::Size: GUESS(low); the names of the merged bscore/BSTObjectArena1250680.h, which labels them as Fallout 4 sibling names
 // BSTObjectArenaHeapAlloc, BSTObjectArenaHeapAlloc::Allocate, BSTObjectArena::Allocate, Clouds::QueueTextures, QueueTexturePath, a_texture, kDefaultObjectCount, a_textures, a_size, a_text, memory: GUESS(low)
-// TESForm::unk08, Sky::unk08, TESWeather::unk00, TESWeather::unk220, TESWeather::unk664, Clouds::unk008, BGSDefaultObjectManager::unkD34, BSTObjectArenaHeapAlloc::unk00: GUESS(low)
+// Sky::unk08, TESWeather::unk00, TESWeather::unk220, TESWeather::unk664, Clouds::unk008, BGSDefaultObjectManager::unkD34, BSTObjectArenaHeapAlloc::unk00: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <new>
+#include "../forms/TESForm.h"
 
 // A pooled string. Partial view.
 class BSFixedString
@@ -50,13 +52,6 @@ class TESTexture1024 : public TESTexture
 {
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm is 0x20 bytes");
 
 // Partial view: only the cloud textures and the switched-off layers are used here.

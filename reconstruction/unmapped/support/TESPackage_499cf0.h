@@ -8,6 +8,7 @@
 // packFlags, packType: GUESS(low); PACKAGE_DATA::packFlags and PACKAGE_DATA::packType of the community header, written flat here
 // TESFollowPackageData, TESEscortPackageData, TESEatPackageData, TESUseItemPackageData, TESAmbushPackageData, TESUseWeaponPackageData, TESDialoguePackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class names of the RTTI list include/RE/Offsets_RTTI.h
 // TESPackage::GetLocationWorld, TESPackage::GetLocationCoord, TESPackage::GetLocationReference, TESPackage::GetSecondLocationCoord, TESPackage::GetPackageSecondLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackage::GetSecondLocationWorld: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); follows GetLocationWorld in TESPackage_499cf0.cpp
 // TESPackage::Function499f50, TESPackage::GetCustomPackageData, location, TESDialoguePackageData::location2, target: GUESS(low)
 // unk08, unk10, unk25, unk40, unk78, unkE0, unkE4: GUESS(low); the offset
 // g_player3230778: GUESS(low); named as in the merged unit bsscript/Actor_6abc00.h
@@ -103,6 +104,8 @@ public:
     };
 
     TESWorldSpace* GetLocationWorld(Actor* a_actor);
+    // Returns the worldspace of the second location of this package, for an actor.
+    TESWorldSpace* GetSecondLocationWorld(Actor* a_actor);  // compared: 0x49a7e0, in TESPackage_49a7e0.cpp
     TESObjectCELL* Function499f50(Actor* a_actor);
     const NiPoint3 GetLocationCoord(Actor* a_actor);
     TESObjectREFR* GetLocationReference(Actor* a_actor);

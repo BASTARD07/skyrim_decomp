@@ -8,11 +8,12 @@
 // ActionInput::ActionInput, ActionInput::~ActionInput: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function671dc0, ActionRequest671dc0, ActionRequest671dc0::target, ActionRequest671dc0::raise, ActionRequest671dc0::lower, ReferenceBases_671dc0, kAction110: GUESS(low)
 // IAnimationGraphManagerHolder::Function6b7b30, IAnimationGraphManagerHolder::Function6b8080, GraphVisitor_6b7b30, GraphVisitor_6b8080, unk00, unk01, unk04, unk08: GUESS(low); as in the merged skyrim/ai/Actor_6a9e50.h
-// TESForm, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, objects, objectInit, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/Actor_675110.h
+// BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, objects, objectInit, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/Actor_675110.h
 // kObjectCount, a_object, a_visitor, Slot04: GUESS(low)
 // BGSActionData::~BGSActionData, BGSActionData::unk5C, unk14, unk2C, a_priority, a_source, a_action, a_target, a_request: GUESS(low)
 // Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); those bodies were not opened while drafting
 // Adapted bodies: BGSActionData::BGSActionData, BGSActionData::~BGSActionData, TESActionData::TESActionData and BGSDefaultObjectManager::GetObject repeat the ones of the merged bsscript/Actor_675110.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -24,15 +25,8 @@ class BGSAction;
 
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/actors/ActionInput_675110.h"
+#include "../forms/TESForm.h"
 
-// A form of the game; only what the classes below need of it.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An action an actor can carry out.

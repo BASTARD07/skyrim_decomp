@@ -13,6 +13,7 @@
 // PauseResourceCaching_63bf40: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; AppResourceCaching::Pause there
 // Function3c5850, Function96ada0, Function96ab10, g_player3230778, g_methodName197f018, Smaller, unk*, Slot*, a_*, picked, index, menu, headParts, answer: GUESS(low)
 // GFxValue, GArray, FxResponseArgsList, FxDelegate, FxDelegateHandler, IMenu: from skyrim/interface/IMenu_945050.h; BSTArray, BSScrapArrayAllocator, BSTArrayHeapAllocator: from bscore/BSTArray_3c39c0.h; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -20,6 +21,7 @@
 
 #include "bscore/BSTArray_3c39c0.h"
 #include "skyrim/interface/IMenu_945050.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSHeadPart;
 
@@ -39,14 +41,6 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// A form up to its first component.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESRace :

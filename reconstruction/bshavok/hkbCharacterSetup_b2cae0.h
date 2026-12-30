@@ -13,6 +13,9 @@
 // hkString::strCmp: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_class32612d0, g_class3270100, name, namedVariants, numNamedVariants, unk10, typeName, prevObject, a_lhs, a_rhs, skeleton, strings, count, filename, container, mapper, i: GUESS(low)
 // hkbAssetLoader, Load, GetText: from hkbAssetLoader_b2c290.h, labelled there
+// hkbCharacterData::scale, GetMirroredSkeleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// unkA0, mapExtractedMotion, a_motion, a_motionOut: GUESS(low)
+// hkaMirroredSkeleton: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -62,6 +65,9 @@ class hkaSkeletonMapper : public hkReferencedObject
 {
 public:
     hkaSkeletonMapperData mapping;  // 10
+
+    // Carries a motion over to the other skeleton.
+    void mapExtractedMotion(const hkQsTransform& a_motion, hkQsTransform& a_motionOut) const;  // callee at 0xbedfc0
 };
 
 class hkbCharacterStringData : public hkReferencedObject
@@ -71,16 +77,22 @@ public:
     hkArray<hkStringPtr> retargetingSkeletonMapperFilenames;  // 60
 };
 
+class hkaMirroredSkeleton;
+
 class hkbCharacterData : public hkReferencedObject
 {
 public:
     std::uint8_t            unk10[0x88];  // 10
     hkbCharacterStringData* stringData;   // 98
+    std::uint8_t            unkA0[0x8];   // A0
+    float                   scale;        // A8
 };
 
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
+    hkaMirroredSkeleton* GetMirroredSkeleton();  // callee at 0xaffeb0
+
     static void LoadRetargetingMappers(hkbCharacterSetup* a_setup, hkbAssetLoader& a_loader, const char* a_folder);  // compared: 0xb2cae0
 
     hkArray<hkRefPtr<hkaSkeletonMapper>> retargetingSkeletonMappers;        // 10

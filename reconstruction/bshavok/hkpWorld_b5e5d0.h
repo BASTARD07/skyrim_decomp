@@ -14,7 +14,10 @@
 // a_ptr, a_numBytes, a_block, a_count, a_capacity, a_phantom, a_pairs, a_numPairs, next, block, aligned: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
+// pendingOperationsCount, pendingBodyOperationsCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
+// UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
+// Adapted bodies: UnlockCriticalOperations follows the merged bshavok/hkpWorld_b65f20.h; the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
 #pragma once
 
 #include <cstddef>
@@ -28,6 +31,7 @@ class hkpShape;
 class hkMotionState;
 class hkpShapeModifier;
 class hkpWorld;
+struct hkpProcessCollisionInput;
 struct hkAabbUint32;
 template <class T>
 class hkArrayBase;
@@ -237,17 +241,47 @@ public:
 class hkpWorld : public hkReferencedObject
 {
 public:
+    // Leaves the critical part; the last one out carries out what was put off.
+    void UnlockCriticalOperations()
+    {
+        if (--criticalOperationsLockCount == 0) {
+            if (!blockExecutingPendingOperations) {
+                if (pendingOperationsCount) {
+                    ExecutePendingOperations();
+                }
+                if (pendingOperationQueueCount == 1 && pendingBodyOperationsCount) {
+                    ExecutePendingBodyOperations();
+                }
+            }
+        }
+    }
+
+    void ExecutePendingOperations();      // callee at 0xb5c3e0
+    void ExecutePendingBodyOperations();  // callee at 0xb5c400
+
     void Functionb5e5d0(hkpShapePhantom* a_phantom);  // compared: 0xb5e5d0
 
     std::uint8_t                  unk010[0x78];          // 010
     hkpBroadPhase*                broadPhase;            // 088
     std::uint8_t                  unk090[0x10];          // 090
     hkpTypedBroadPhaseDispatcher* broadPhaseDispatcher;  // 0A0
-    std::uint8_t                  unk0A8[0x370];         // 0A8
+    std::uint8_t                  unk0A8[0x20];          // 0A8
+    hkpProcessCollisionInput*     collisionInput;        // 0C8
+    std::uint8_t                  unk0D0[0x20];          // 0D0
+    std::int32_t                  pendingOperationsCount;           // 0F0
+    std::int32_t                  pendingBodyOperationsCount;       // 0F4
+    std::int32_t                  criticalOperationsLockCount;      // 0F8
+    std::uint8_t                  unk0FC[0x4];                      // 0FC
+    hkBool                        blockExecutingPendingOperations;  // 100
+    std::uint8_t                  unk101[0xF];                      // 101
+    std::int32_t                  pendingOperationQueueCount;       // 110
+    std::uint8_t                  unk114[0x304];                    // 114
     std::int32_t                  broadPhaseQuerySize;   // 418
     std::uint8_t                  unk41C[0x14];          // 41C
 };
 static_assert(offsetof(hkpWorld, broadPhase) == 0x88, "hkpWorld::broadPhase offset");
 static_assert(offsetof(hkpWorld, broadPhaseDispatcher) == 0xA0, "hkpWorld::broadPhaseDispatcher offset");
+static_assert(offsetof(hkpWorld, collisionInput) == 0xC8, "hkpWorld::collisionInput offset");
+static_assert(offsetof(hkpWorld, criticalOperationsLockCount) == 0xF8, "hkpWorld::criticalOperationsLockCount offset");
 static_assert(offsetof(hkpWorld, broadPhaseQuerySize) == 0x418, "hkpWorld::broadPhaseQuerySize offset");
 static_assert(sizeof(hkpWorld) == 0x430, "hkpWorld size");

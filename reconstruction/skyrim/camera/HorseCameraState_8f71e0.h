@@ -23,6 +23,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 
 extern float g_lookScale20ba588;
 extern float g_lookSensitivity327560c;
@@ -59,21 +60,6 @@ struct NiPoint2
     float x;  // 00
     float y;  // 04
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void* sourceFiles;              // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;          // 1A
-    std::uint8_t unk1B;             // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class Actor : public TESForm, public BSHandleRefObject
 {

@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ac66c1f6eeab0cf32b56266adbcd8e8a184e50f0e2f638b5fc3206ce4f13f7bc",
+        "object_sha256": "542286cff1983a6828dcad0016762a6e30cfcbbfcc757c7f0792756928947b9e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -54,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "72abbde89816f35c33403bdea6a19e2dfd867a81",
+    "base_sha": "b6c097af18aeb1fa9a13dc89f9b1ffcdf210599e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -65,7 +65,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e05c7e2e67a5b983a582712a5128b1902b71649a",
+    "head_sha": "36f9139c54cba0db05bbcf74f2eaea2866fd5707",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +78,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52652411008,
+    "run_id": 52683125736,
     "rva": "0x174dc40",
     "schema": 2,
-    "source_sha256": "f19af4f8ac08f89e74b7636ebf2c9c0812f11fc3b4c106c637aa9902238d447e",
+    "source_sha256": "fa4efea1f5da3ddb90a9169c7080680d105096248831e0737d0cf0570f8c6111",
     "status": "pass",
     "symbols": [
       "??__Fg_ragdollListener@@YAXXZ"
@@ -97,10 +97,13 @@
     "unit": "reconstruction/unmapped/support/RagdollFurnitureListener_174dc40.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "Claude Code",
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x174dc40",
   "match_record_schema": 3,
   "matchers": [
+    {
+      "handle": "fullclogdestroyer"
+    },
     {
       "handle": "dunwich"
     },
@@ -126,9 +129,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "292f1814b911f5cf804b8aff757c3c3165ffadd86980271e3eaacbf955ea9872",
+          "code_section_sha256": "bebf6778bf18d48bd67fe061416d3d4576ad26d078ae55ebe899f8b9b47ad99d",
           "code_sections": 1,
-          "object_sha256": "ac66c1f6eeab0cf32b56266adbcd8e8a184e50f0e2f638b5fc3206ce4f13f7bc"
+          "object_sha256": "542286cff1983a6828dcad0016762a6e30cfcbbfcc757c7f0792756928947b9e"
         },
         "comparator": {
           "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
@@ -170,13 +173,13 @@
           "internal_identity": {
             "entry_offset": 0,
             "identity_schema": 1,
-            "map_key": "local-bl357fys-waakiw6l-chltz465-xu4mxtda-xbasvxzq-sscysd35-x34a",
-            "object_sha256": "ac66c1f6eeab0cf32b56266adbcd8e8a184e50f0e2f638b5fc3206ce4f13f7bc",
+            "map_key": "local-pp2qqzf4-ocghr34v-2eqfahey-wzagk7sw-tgpvs7uk-xgjg7w25-5hwq",
+            "object_sha256": "542286cff1983a6828dcad0016762a6e30cfcbbfcc757c7f0792756928947b9e",
             "section_name": ".text$yd",
             "section_number": 14,
             "source_digest_method": "tu-sha256-v1",
             "source_path": "reconstruction/unmapped/support/RagdollFurnitureListener_174dc40.cpp",
-            "source_revision": "f19af4f8ac08f89e74b7636ebf2c9c0812f11fc3b4c106c637aa9902238d447e",
+            "source_revision": "fa4efea1f5da3ddb90a9169c7080680d105096248831e0737d0cf0570f8c6111",
             "storage_class": 3,
             "symbol_type": 32
           },
@@ -207,9 +210,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/RagdollFurnitureListener_174dc40.cpp",
-          "source_revision": "f19af4f8ac08f89e74b7636ebf2c9c0812f11fc3b4c106c637aa9902238d447e"
+          "source_revision": "fa4efea1f5da3ddb90a9169c7080680d105096248831e0737d0cf0570f8c6111"
         },
-        "symbol_map_sha256": "45f927abb0c5cec4eb54b1e12adc4748d52b3b4c5fe53a2677dbd2c9294febd7",
+        "symbol_map_sha256": "a3d3ddbd55f5203de37d1968a19d510dadd66e8711104a4d2121b63c0ef7f7dc",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -220,7 +223,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/RagdollFurnitureListener_174dc40.cpp",
-    "digest": "f19af4f8ac08f89e74b7636ebf2c9c0812f11fc3b4c106c637aa9902238d447e",
+    "digest": "fa4efea1f5da3ddb90a9169c7080680d105096248831e0737d0cf0570f8c6111",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -243,10 +246,10 @@
       "reconstruction/unmapped/support/RagdollFurnitureListener_174dc40.h"
     ]
   },
-  "submitter": "dunwich",
+  "submitter": "fullclogdestroyer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/45f927abb0c5cec4eb54b1e12adc4748d52b3b4c5fe53a2677dbd2c9294febd7.json",
-    "sha256": "45f927abb0c5cec4eb54b1e12adc4748d52b3b4c5fe53a2677dbd2c9294febd7"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a3d3ddbd55f5203de37d1968a19d510dadd66e8711104a4d2121b63c0ef7f7dc.json",
+    "sha256": "a3d3ddbd55f5203de37d1968a19d510dadd66e8711104a4d2121b63c0ef7f7dc"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

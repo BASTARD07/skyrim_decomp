@@ -4,7 +4,7 @@
 // MovementParameters: EXE_RTTI; its slots were read from its virtual table in the image
 // Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); after papyrus::Actor::PathToReference, the script function that is its only direct caller
 // Actor, SetPathfindingGoal, BuildRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace, BSPathingAvoidNodeArray, pParentCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESObjectREFR, TESObjectCELL, TESWorldSpace, BSPathingAvoidNodeArray, pParentCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetParentCell, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESRace, TESRace::data, RACE_DATA, accelerate, decelerate, angleAccelerate: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -19,6 +19,8 @@
 // Slot<number>, unk<offset>: GUESS(low); slots and members that the compared code does not use
 // BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSScrapArray.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operatornew (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -28,6 +30,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class BSPathingAvoidNodeArray;
 class TESObjectCELL;
@@ -131,14 +134,6 @@ struct RACE_DATA
 static_assert(offsetof(RACE_DATA, accelerate) == 0x38, "RACE_DATA::accelerate offset");
 static_assert(offsetof(RACE_DATA, angleAccelerate) == 0x74, "RACE_DATA::angleAccelerate offset");
 
-// A form of the game's data.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unk08[3];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The people or the kind of creature an actor belongs to.

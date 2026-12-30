@@ -37,6 +37,8 @@ public:
         {
             materialIndexBase = nullptr;
         }
+        // A loaded subpart already has its members.
+        explicit Subpart(hkFinishLoadedObjectFlag) {}
 
         std::int8_t   type;                       // 00
         std::int8_t   materialIndexStridingType;  // 01
@@ -60,6 +62,9 @@ public:
             transform.scale = hkVector4(1.0f, 1.0f, 1.0f, 1.0f);
         }
 
+        // A loaded subpart already has its members.
+        TrianglesSubpart(hkFinishLoadedObjectFlag a_flag) : Subpart(a_flag) {}
+
         std::int32_t  numTriangleShapes;       // 28
         const void*   vertexBase;              // 30
         std::int32_t  numVertices;             // 38
@@ -78,6 +83,7 @@ public:
     {
         // Default construction leaves the child shape array empty.
         ShapesSubpart() = default;
+        ShapesSubpart(hkFinishLoadedObjectFlag a_flag);  // callee at 0xc56c60
         ShapesSubpart(hkReferencedObject* const* a_shapes, int a_count, const hkTransform& a_transform);
         ShapesSubpart& operator=(const ShapesSubpart& a_rhs);
         ~ShapesSubpart();  // callee at 0xc56d20

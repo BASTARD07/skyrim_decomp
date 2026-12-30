@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0f4e420ea8c5e7dbe6b0a91a16062850991d3389acee140d52bc4ccf407b52b5",
+        "object_sha256": "d67eca8a780bb269d8cc43c3bddb7bd8abb3bd77a9bca9e998a9cd9457dd3fb6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkReferencedObject.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "72abbde89816f35c33403bdea6a19e2dfd867a81",
+    "base_sha": "b6c097af18aeb1fa9a13dc89f9b1ffcdf210599e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e05c7e2e67a5b983a582712a5128b1902b71649a",
+    "head_sha": "36f9139c54cba0db05bbcf74f2eaea2866fd5707",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52652411008,
+    "run_id": 52683125736,
     "rva": "0xb51560",
     "schema": 2,
-    "source_sha256": "3bd85feaad0d09d550f02869b936d55b00ecf827806eee5b6207a5151d55939a",
+    "source_sha256": "20920d9a556fb946e48f56581665ce0eaba7b1832630be243dbfc40cf92a9ab8",
     "status": "pass",
     "symbols": [
       "??0Ownerb51560@@QEAA@VFinishingFlag@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "c718ec7c5935b638e6c69825e16222c4a8b35cfd6be8f6746f79c1899c3e0f4c",
           "code_sections": 1,
-          "object_sha256": "0f4e420ea8c5e7dbe6b0a91a16062850991d3389acee140d52bc4ccf407b52b5"
+          "object_sha256": "d67eca8a780bb269d8cc43c3bddb7bd8abb3bd77a9bca9e998a9cd9457dd3fb6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Ownerb51560_b51560.cpp",
-          "source_revision": "3bd85feaad0d09d550f02869b936d55b00ecf827806eee5b6207a5151d55939a"
+          "source_revision": "20920d9a556fb946e48f56581665ce0eaba7b1832630be243dbfc40cf92a9ab8"
         },
         "symbol_map_sha256": "232f6fd02a633cb78836e4d61880978704a52f765bbf70568c8cfefa60401e61",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Ownerb51560_b51560.cpp",
-    "digest": "3bd85feaad0d09d550f02869b936d55b00ecf827806eee5b6207a5151d55939a",
+    "digest": "20920d9a556fb946e48f56581665ce0eaba7b1832630be243dbfc40cf92a9ab8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkReferencedObject.h",

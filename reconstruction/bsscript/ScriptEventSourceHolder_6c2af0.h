@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; sibling sources; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScriptEventSourceHolder, TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, BSTEventSource, TESEquipEvent: EXE_RTTI
+// ScriptEventSourceHolder, TESObjectREFR, BSHandleRefObject, NiRefObject, BSTEventSource, TESEquipEvent: EXE_RTTI
 // TESEquipEvent::actor, TESEquipEvent::baseObject, TESEquipEvent::originalRefr, TESEquipEvent::equipped, NiPointer, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptEventSourceHolder::Function6c2af0, ScriptEventSourceHolder::gap00, ScriptEventSourceHolder::equipEvents, BSTEventSource::Dispatch, BSTEventSource::gap00, TESEquipEvent::slotID, TESForm::gap08, BSHandleRefObject::useCount, BSHandleRefObject::unknown0C, NiPointer::held, Retain, item, equippedNow, wornSlot, sourceRef, baseForm, originalRef: GUESS(low)
+// ScriptEventSourceHolder::Function6c2af0, ScriptEventSourceHolder::gap00, ScriptEventSourceHolder::equipEvents, BSTEventSource::Dispatch, BSTEventSource::gap00, TESEquipEvent::slotID, BSHandleRefObject::useCount, BSHandleRefObject::unknown0C, NiPointer::held, Retain, item, equippedNow, wornSlot, sourceRef, baseForm, originalRef: GUESS(low)
 // Adapted bodies: none known. The origin check reports BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, Retain, NiPointer::NiPointer, NiPointer::operator= and NiPointer::~NiPointer as similar to momusdigital/f4_decomp@ac7151ed files named below; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:34027
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
@@ -14,19 +14,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:844 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    // 08
-    std::uint8_t gap08[0x18];
-};
+#include "../skyrim_shared/forms/TESForm.h"
 
 class BSHandleRefObject
 {
