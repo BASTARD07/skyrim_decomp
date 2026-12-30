@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:26 resembles BSIntrusiveRefCounted::DecRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_8_f4.cpp:241 resembles BSTSmartPointer::~BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c90990.cpp:130 resembles BSSpinLock::TryLock (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_6_f4.cpp:246 resembles ScopedMemoryContext::~ScopedMemoryContext (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -33,6 +34,11 @@
 // NiAVObject::IsUnk20, NiAVObject::kUnk20: GUESS(low)
 // BSFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandleArray, ActorHandleScrapArray, g_tlsMemoryContext, g_tes32303b8: GUESS(low)
+// GetCurrentThreadId: OBSERVED; an import of the image
+// BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// BSSpinLock::TryLock, BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSSpinLockGuard, BSSpinLockGuard::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLockGuard::lock: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // Setting, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::u, Setting::Data::f, Setting::Data::s, Setting::GetFloat, Setting::GetString, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ScopedMemoryContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -133,13 +139,11 @@
 // Actor::CanSpeak: GUESS(low); named after the bit
 // ExtraDataList::GetTeleportName: from skyrim_shared/extradata/ExtraDataList_164ee0.cpp, labelled there
 // DoorTeleportData::GetName191910: GUESS(low); the merged FreeFunction_191910.h declares it as a free function on the handle
-// Actor::unk0D0, Actor::unk0EC, Actor::unk108, Actor::unk168, Actor::unk208, Actor::Unk0A2 to Actor::Unk0F8: GUESS(low); purpose unknown
+// Actor::unk0D0, Actor::unk0EC, Actor::unk108, Actor::unk168, Actor::Unk0A2 to Actor::Unk0F8: GUESS(low); purpose unknown
 // Actor::Function687400, Actor::Function687590, Actor::Function7dd0f0, Actor::Function67eba0, Actor::Function691aa0, Actor::Function694720, Actor::Function6a51b0, Actor::Function69fea0, Actor::Function6790a0, Actor::Function687080, Actor::Function86b3d0, Actor::Function6c8d50, Actor::Function6746d0, Actor::Function6990f0, Actor::Function6af630, Actor::Function6a0ee0, Actor::Function690df0, Actor::Function6af250, Actor::Function6a15c0: GUESS(low); named by address or slot, purpose unknown
 // Actor::CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names a free function
 // Actor::GetActorMover, Actor::GetCurrentPackageTarget, Actor::GetCurrentTarget, Actor::StopMovement, Actor::GetMountInteraction, Actor::UpdateProcessLevel, Actor::IsInDialogue, ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetDetectionCalculatedValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts it on Character
-// Actor::GetRefRespawns, Actor::ShouldReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); called there in src/f4staging/f4blk_140f00000_e_f4.cpp:927
-// Actor::lastSeenTime, TESObjectREFR::ResetInventory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CanSkipActorUpdate, Actor::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::RestoreHealth, Actor::GetCurrentProcessType, Actor::SetInTempChangeList, Actor::IsUnconscious, Actor::GetCurrentCombatTarget: SYMBOLS(tesv-2013-map)
 // Actor::RestoreStamina: SYMBOLS(tesv-2013-map); it acts on actor value 26; that this is the function of that name is a guess
@@ -152,7 +156,7 @@
 // PlayerCharacter::IsActorFollowingPlayer, PlayerCharacter::IsSleepingorResting: SYMBOLS(tesv-2013-map)
 // PlayerCharacter::IsPlayerFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
 // PlayerCharacter::SetNewCombatGroup, PlayerCharacter::GetOrCreateCombatGroup: GUESS(low)
-// PlayerCharacter::unk268, PlayerCharacter::unk9E8, PlayerCharacter::unkA08, PlayerCharacter::unkB00, PlayerCharacter::unkB20, PlayerCharacter::unkBE8, PlayerCharacter::unkBEB0, PlayerCharacter::unkBEB7: GUESS(low); purpose unknown
+// PlayerCharacter::unk208, PlayerCharacter::unk9E8, PlayerCharacter::unkA08, PlayerCharacter::unkB00, PlayerCharacter::unkB20, PlayerCharacter::unkBE8, PlayerCharacter::unkBEB0, PlayerCharacter::unkBEB7: GUESS(low); purpose unknown
 // PlayerCharacter::advanceObject, PlayerCharacter::advanceSkill, PlayerCharacter::advanceAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; at the offsets of this build
 // g_player3230778: GUESS(low); the player; the spelling of the merged unit bsscript/Actor_6abc00.h
 // g_player31df300: GUESS(low); another pointer to the player
@@ -161,11 +165,9 @@
 // TES::Function1a2200: GUESS(low); named by address or slot, purpose unknown
 // a_object, a_lock, a_pauseAttempts, a_x, a_y, a_z, a_formID, a_changeFlags, a_faction, a_type, a_queue3DTasks, a_notEssential, a_akValue, a_value, a_delta, a_violent, a_amount, a_outMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs, a_context, a_other, a_actor, a_secondTarget, a_set, a_isPlayer, a_package, a_arg2, a_handle, a_arg4, a_arg5, a_arg6, a_interaction, a_list, a_arg, a_ignoreDisabled, a_ignoreWorldspace, a_arg3, a_target, a_point, a_state, a_furniture, a_door, a_activated, a_flag, a_form, a_force, a_crime, a_skipped, a_hour, a_function, a_ref, a_radius, a_priority, a_distance, a_out, a_changed, a_pursuer, a_reason, a_cell: GUESS(low)
-// BSSpinLock, BSSpinLockGuard, GetCurrentThreadId: from BSSpinLock_1b4d80.h, labelled there
 #pragma once
 
 #include "../../bscore/BSReadWriteLock.h"
-#include "BSSpinLock_1b4d80.h"
 #include "BSPointerHandleManagerInterface.h"
 #include <cmath>
 
@@ -286,6 +288,89 @@ class PlayerCharacter;
 
 using ActorHandleArray = BSTArray<ActorHandle, BSTArrayHeapAllocator>;
 using ActorHandleScrapArray = BSTArray<ActorHandle, BSScrapArrayAllocator>;
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+
+// A lock a thread may take again while it holds it.
+class BSSpinLock
+{
+public:
+    // noexcept: taking the lock only spins and yields; the callers' exception data has no entry around this call. The spelling of the specification is a guess.
+    void Lock(std::uint32_t a_pauseAttempts) noexcept;  // callee at 0x1b4d80
+
+    // Takes the lock when it is free or already held by this thread; false when another thread holds it.
+    bool TryLock()
+    {
+        const std::uint32_t thread = GetCurrentThreadId();
+        // the owner is read after the thread is known
+        _mm_lfence();
+        if (owningThread == thread) {
+            // the count is shared across threads
+            _InterlockedIncrement(&lockCount);
+        } else {
+            // take the free lock
+            const bool acquired = _InterlockedCompareExchange(&lockCount, 1, 0) == 0;
+            if (!acquired) {
+                return false;
+            }
+            owningThread = thread;
+            // the owner is published before the lock is used
+            _mm_sfence();
+        }
+        return true;
+    }
+
+    // Gives back one hold of this thread.
+    void Unlock()
+    {
+        // the owner is read after the guarded work
+        _mm_lfence();
+        if (owningThread == GetCurrentThreadId()) {
+            if (lockCount == 1) {
+                owningThread = 0;
+                // the cleared owner is published before the lock is given back
+                _mm_mfence();
+                // the last hold frees the lock
+                _InterlockedCompareExchange(&lockCount, 0, 1);
+            } else {
+                // the count is shared across threads
+                _InterlockedDecrement(&lockCount);
+            }
+        }
+    }
+
+    std::uint32_t owningThread;  // 00
+    long          lockCount;  // 04
+};
+static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock size");
+
+// Holds a lock for the guard's lifetime. A guard can be handed the hold of another guard.
+class BSSpinLockGuard
+{
+public:
+    explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
+    ~BSSpinLockGuard()
+    {
+        if (lock) {
+            lock->Unlock();
+        }
+    }
+
+    BSSpinLockGuard& operator=(BSSpinLockGuard&& a_rhs)
+    {
+        if (a_rhs.lock != lock) {
+            if (lock) {
+                lock->Unlock();
+            }
+            lock = a_rhs.lock;
+            a_rhs.lock = nullptr;
+        }
+        return *this;
+    }
+
+private:
+    BSSpinLock* lock;  // 00
+};
 
 // A game setting; the value stands behind the vtable.
 class Setting
@@ -636,7 +721,7 @@ public:
     virtual void Unk087();  // 087
     virtual void Unk088();  // 088
     virtual void Unk089();  // 089
-    virtual void ResetInventory(bool a_leveledOnly);  // 08A
+    virtual void Unk08A();  // 08A
     virtual void Unk08B();  // 08B
     virtual void Unk08C();  // 08C
     virtual void Unk08D();  // 08D
@@ -1116,8 +1201,6 @@ public:
     void                          StopMoving(float a_delta);  // callee at 0x6a6050
     std::int32_t                  Function6790a0();  // callee at 0x6790a0
     void                          Function687080(bool a_arg);  // callee at 0x687080
-    bool                          GetRefRespawns() const;  // callee at 0x2f3830
-    bool                          ShouldReset(std::uint32_t a_hours, bool a_always) const;  // callee at 0x6a0e40
     std::int32_t                  GetDetectionCalculatedValue(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2520
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;  // callee at 0x285a30
@@ -1200,14 +1283,11 @@ public:
     CombatController* combatController;  // 160
     std::uint32_t   unk168[39];  // 168
     std::uint32_t   boolFlags;  // 204
-    std::uint32_t   unk208[23];  // 208
-    std::uint32_t   lastSeenTime;  // 264
 };
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, combatController) == 0x160, "Actor::combatController offset");
 static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");
-static_assert(offsetof(Actor, lastSeenTime) == 0x264, "Actor::lastSeenTime offset");
 
 inline Actor* TESForm::As()
 {
@@ -1231,7 +1311,7 @@ public:
         return combatGroup;
     }
 
-    std::uint32_t    unk268[478];  // 268
+    std::uint32_t    unk208[502];  // 208
     CombatGroup*     combatGroup;  // 9E0
     ActorHandleArray unk9E8;  // 9E8
     TESForm*         advanceObject;  // A00

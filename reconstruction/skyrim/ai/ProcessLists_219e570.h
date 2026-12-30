@@ -18,7 +18,6 @@
 // BSTempEffectParticle::unk38: GUESS(low); not used here
 // BSTempEffectArray::RemoveRange, BSTempEffectArray::IteratorAt, BSTempEffectArray::RemoveAt, BSTempEffectArray::RemoveToGarbage: GUESS(low); after the merged bscore/NiPointerArray_202aa0.h and what they do
 // ProcessLists::Function784cc0, a_node: GUESS(low); the function is named by address, as in the merged Actor_698fd0.h
-// ProcessLists::InitActorLeveledItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140f00000_e_f4.cpp:862
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BSTempEffectArray, BSTempEffectArray::Find, BSTempEffectArray::Add, BSTempEffectArray::Clear, BSTempEffectArray::Free, BSTempEffectArray::RemoveIf, BSTempEffectArray::RemoveUnorderedAt, BSTempEffectArray::ForEach: GUESS(low)
 // LockFreeRing2048, LockFreeRing2048::Pop, LockFreeRing2048::Push: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the free functions LockFreeRing2048Push and LockFreeRing2048Pop; the merged header bscore/LockFreeRing_78bc10.h has the ring as a template
@@ -628,7 +627,6 @@ public:
     void        UpdateHighActors(float a_delta, bool a_arg2, JobList* a_jobs);  // compared: 0x783130
 
     void        Function784cc0(NiAVObject* a_node);  // compared: 0x784cc0
-    void        InitActorLeveledItems();  // compared: 0x785a00
     void        AlertActorsToDoorOpen(TESObjectREFR* a_door);  // compared: 0x786780
 
     bool IsInInitAnimPositionQueue(ActorHandle a_actor) const { return initAnimPositionQueue.Find(a_actor) != ActorHandleArray::kNoIndex; }
