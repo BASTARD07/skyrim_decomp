@@ -21,6 +21,7 @@
 #include <cstdint>
 
 #include "gamebryo/nimain/NiAVObject_f23b90.h"
+#include "TESForm_2b67f0.h"
 
 // Finds the objects of a scene that a ray hits.
 class NiPick
@@ -81,22 +82,6 @@ static_assert(offsetof(NiPick, pickResults) == 0x20, "NiPick::pickResults offset
 static_assert(sizeof(NiPick) == 0x50, "NiPick size");
 
 extern const NiRTTI g_rttiBillboardNode331d828;  // 0x331d828
-
-// The form part of a reference.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject;
 class TESObjectCELL;

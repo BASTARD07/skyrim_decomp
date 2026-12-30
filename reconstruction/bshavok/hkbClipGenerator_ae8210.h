@@ -12,6 +12,9 @@
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // binding, cropStartAmountLocalTime, GetHkaDefaultAnimationControl_140A0D770: CRASHLOGGER_PDB(59818@2026.10.24)
 // getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, kModePingPong, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
+// setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacterSetup, hkaAnimationBinding: EXE_RTTI
+// unk58: GUESS(low)
 // g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, a_flag: GUESS(low)
 #pragma once
 
@@ -25,6 +28,7 @@
 #include "unmapped/support/hkbWorld_ad98a0.h"
 
 class hkaAnimationBinding;
+class hkbCharacterSetup;
 class hkbEventQueue;
 class hkbContext;
 class hkbClipGenerator;
@@ -46,8 +50,10 @@ extern NodeListener325bb90* g_nodeListener325bb90;  // external: 0x325bb90
 class hkbCharacter
 {
 public:
-    std::uint8_t   unk00[0x80];  // 00
-    hkbEventQueue* eventQueue;   // 80
+    std::uint8_t       unk00[0x50];  // 00
+    hkbCharacterSetup* setup;        // 50
+    std::uint8_t       unk58[0x28];  // 58
+    hkbEventQueue*     eventQueue;   // 80
 };
 
 class hkbContext

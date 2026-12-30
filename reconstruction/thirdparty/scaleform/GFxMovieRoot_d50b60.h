@@ -9,25 +9,7 @@
 #include <cstdint>
 
 #include "GFxMovieRoot_d50a90.h"
-
-// Partial view of GMemoryHeap holding only the virtual slots the release path reaches.
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Free(void* a_ptr);
-};
+#include "GMemoryHeap_908a10.h"
 
 class GMemory
 {

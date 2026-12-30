@@ -37,6 +37,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "TESForm_2b67f0.h"
 
 constexpr float kHavokToGame = 69.99125f;  // game units in one unit of the physics world
 
@@ -141,21 +142,6 @@ class Character
 public:
     static float Function41d480(std::int32_t a_raceSize);  // callee at 0x41d480, the setting for a race size
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct RACE_DATA
 {
