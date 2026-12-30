@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorController, CombatBehaviorController::QueueThread, CombatBehaviorThread: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorController::threads, unk00, a_thread, g_current_tls_0x6a0: GUESS(low); the pointer lies at 0x6a0 of the thread's own data
+// CombatBehaviorController::threads, unk00, a_thread: GUESS(low)
+// g_currentThread_tls_0x6a0: GUESS(low); as in the merged CombatBehaviorThread.h, the pointer lies at 0x6a0 of the thread's own data
 // QueueArray86e1c0, Find, MoveToEnd, EraseOrdered, kNotFound, a_item, a_index, a_count, index, count, i: GUESS(low); the search is that of the merged skyrim_shared/actors/TESRace_3e8140.h
 // BSTArray, BSTArrayHeapAllocator, Add, QBuffer, iSize: from bscore/BSTArray_3aa130.h, labelled there
 #pragma once
@@ -14,8 +15,8 @@
 
 class CombatBehaviorThread;
 
-// guess: what the running thread works on; nothing is queued while it is null.
-extern __declspec(thread) void* g_current_tls_0x6a0;
+// The behaviour thread that runs; nothing is queued while there is none.
+extern __declspec(thread) CombatBehaviorThread* g_currentThread_tls_0x6a0;
 
 // An engine array whose elements can be moved to its end.
 template <class T>

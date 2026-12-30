@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR_2ef9e0: GUESS(low) STANDIN; the merged reference view with one more function
 // TESObjectREFR_2ef9e0::Function2ef9e0: GUESS(low); the name the merged skyrim_shared/actors/Actor_67a7e0.h gives this address
-// DoGetMoveModeBits: GUESS(low); declared as the merged skyrim/ai/Actor_6c4620.h declares this address
+// DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24); a member of ActorState there, a free function here, as in the merged skyrim/ai/Actor_6c4620.h
 // Function21b110, Function6f6cd0, kMoveModeBit10, a_object, a_leftHand, a_biped, a_process, a_actor, a_state, a_bits, biped, lock, actor: GUESS(low)
 // TESObjectREFR, Actor, ActorState, AIProcess, BipedAnim, BSTSmartPointer, AcousticSpaceLock, g_actor31df300: from TESObjectREFR_2efc00.h and the headers it includes, labelled there
 #pragma once
