@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation through bshavok/Nurbs_cb7b90.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation through bshavok/Nurbs_cb7b90.h, labelled there; CrashLogger PDB names of the point functions; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23506-o2-noeh.json

@@ -20,19 +20,21 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:12838 resembles Edge::master (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2.cpp:5615 resembles EdgeStack::EdgeStack (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // isOrdered, isNaked, isMaster: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names as in bshavok/hkgpMeshBase.h
-// Adapted bodies: hkgpTriangulatorType::Edge::Edge from a link, null, nextIndex, prevIndex, next, prev, link, linkInPlace, nextInPlace, turnCcwInPlace, start, end, orientation, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: hkgpTriangulatorType::Edge::Edge from a link, null, nextIndex, prevIndex, next, prev, link, linkInPlace, nextInPlace, turnCcwInPlace, start, end, orientation, and isNaked and isMaster by way of bshavok/hkgpMeshBase.h, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // hkgpTriangulatorType, Vertex, Triangle, Edge, Location, eType, IN_TRIANGLE, ON_EDGE, ON_VERTEX, NOT_FOUND, CYCLE, List, Mesh, locateVertex, locateExistingVertex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // null, next, prev, link, linkInPlace, nextInPlace, turnCcwInPlace, start, end, orientation, m_next, m_prev, m_x, m_y, m_vertices, m_links, m_triangle, m_index, m_type, m_edge, m_triangles, m_mesh, m_roots, Item, edge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // uid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// compare, a_a, a_b: GUESS(low)
 // EdgeStack, m_stack, kInplace, storage, back, markRegions, master, m_constraints, m_region, unk40, unk42, unk460, a_first, a_second: GUESS(low); offsets and sizes are from the listing
 // ContainerArray, kNotOwned, FreeStorage: from bshavok/ContainerArray.h, labelled there
-// nextIndex, prevIndex, kIndexMask, kNumRoots, unk00, unk50, a_triangle, a_index, a_link, a_type, a_edge, a_x, a_y, a_rootArg, a_vertex, g_file1a993f0, g_text1a99498: GUESS(low)
+// nextIndex, prevIndex, kIndexMask, kNumRoots, unk00, a_triangle, a_index, a_link, a_type, a_edge, a_x, a_y, a_rootArg, a_vertex, g_file1a993f0, g_text1a99498: GUESS(low)
 // m_firstPool, m_used, m_numUsed, m_uid: from bshavok/hkgpAbstractMeshDefinitions_1152240.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:440 resembles Edge::Edge (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:393 resembles Edge::Edge (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:449 resembles Edge::link (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp:402 resembles Edge::link (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141972ce0.cpp:39 resembles Edge::orientation (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141820000_c_o2.cpp:97 resembles Vertex::compare (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -54,24 +56,26 @@ public:
         std::int32_t m_x;     // 10
         std::int32_t m_y;     // 14
 
+        // Below, above or at the other number: -1, 1 or 0.
+        static int compare(const std::int32_t& a_a, const std::int32_t& a_b)
+        {
+            if (a_a < a_b) {
+                return -1;
+            }
+            if (a_a > a_b) {
+                return 1;
+            }
+            return 0;
+        }
+
         // Whether two corners stand in the order of their coordinates, x before y, or at the same place.
         static bool isOrdered(const Vertex* a_first, const Vertex* a_second)
         {
-            if (a_first->m_x >= a_second->m_x) {
-                if (a_first->m_x > a_second->m_x) {
-                    return false;
-                }
-            } else {
-                return true;
+            int order = compare(a_first->m_x, a_second->m_x);
+            if (order == 0) {
+                order = compare(a_first->m_y, a_second->m_y);
             }
-            if (a_first->m_y >= a_second->m_y) {
-                if (a_first->m_y > a_second->m_y) {
-                    return false;
-                }
-            } else {
-                return true;
-            }
-            return true;
+            return order <= 0;
         }
     };
 

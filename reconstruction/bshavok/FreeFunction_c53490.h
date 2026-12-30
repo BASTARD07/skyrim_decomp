@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; through hkVector4_b06940.h, CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the published draft of this function; through hkVector4_b06940.h, CommonLibSSE-NG declarations).
+// Code origin: the declaration is original; the function in the .cpp is adapted from a published draft, as said there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UnpackRotation24, a_packed, a_rotation: GUESS(low); named for what the body does
 // hkVector4, quad: from bshavok/hkVector4_b06940.h, labelled there

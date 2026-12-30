@@ -59,5 +59,5 @@ private:
 };
 
 // The distance between two points. Compared on main as Objcb54d0::Functioncb54d0.
-float Distance_cb54d0(const Nurbs_cb7b90::Point& from, const Nurbs_cb7b90::Point& to);  // callee at 0xcb54d0
+float Distance_cb54d0(const Nurbs_cb7b90::Point& from, const Nurbs_cb7b90::Point& to);  // callee at 0xcb54d0; main records it without a result, but it ends in a call that gives a float
 Nurbs_cb7b90::Point Scaled_cb83b0(float s, const Nurbs_cb7b90::Point& pt);  // callee at 0xcb83b0
