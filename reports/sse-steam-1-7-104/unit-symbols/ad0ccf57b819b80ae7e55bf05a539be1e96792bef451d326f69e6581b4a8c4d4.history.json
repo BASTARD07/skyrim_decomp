@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad0ccf57b819b80ae7e55bf05a539be1e96792bef451d326f69e6581b4a8c4d4.json",
+  "versions": [
+    {
+      "sha256": "ad0ccf57b819b80ae7e55bf05a539be1e96792bef451d326f69e6581b4a8c4d4",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?handleCharacterAddedInfo@hkbBehaviorClient_1105570@@QEAAXAEBVhkbCharacterAddedInfo@@@Z",
+        "?Function1104fb0@hkbBehaviorClient_1105570@@QEBAPEAVhkbClientCharacterState@@_K@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkbClientCharacterState@@QEAA@_K@Z",
+        "??4hkStringPtr_1104330@@QEAAAEAU0@AEBU0@@Z",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVAllocator20bce08@@PEAXHH@Z",
+        "?memCpy@hkString@@SAXPEAXPEBXH@Z",
+        "?AddReference@hkReferencedObject_1104330@@QEAAXXZ",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVAllocator20bce08@@PEAXH@Z",
+        "?RemoveReference@hkReferencedObject_1104330@@QEAAXXZ",
+        "??0hkErrStream@@QEAA@PEAXH@Z",
+        "?g_text1a97e98@@3QBDB",
+        "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?g_sourceFile1a97ec0@@3QBDB",
+        "??1hkErrStream@@UEAA@XZ"
+      ]
+    }
+  ]
+}
