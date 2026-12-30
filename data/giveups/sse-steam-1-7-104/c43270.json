@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc43270",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one draft on the merged BSTScrapHashMap"
+      ],
+      "still_differs": "the constructor of the map tests for zero first and skips the allocation for size zero; about 56% of the instructions",
+      "suspected_cause": "another constructor of the map",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

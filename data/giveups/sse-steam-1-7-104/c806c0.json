@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc806c0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one draft; the box arithmetic is not worked out"
+      ],
+      "still_differs": "the arithmetic of the transformed box and its registers; about 57% of the instructions",
+      "suspected_cause": "the input structure is larger than the merged one",
+      "best_similarity": 43.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
