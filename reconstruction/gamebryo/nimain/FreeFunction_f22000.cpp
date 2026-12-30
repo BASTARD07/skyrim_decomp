@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf22000 PickGeometry
 // CI hash: 0xf22000 ?PickGeometry@@YA_NAEBVNiPoint3@@0AEAVNiPick@@PEAVBSGeometry@@@Z
+// IsOfKind, a_type, a_object, rtti: GUESS(low)
 // Adapted bodies: none
 #include "FreeFunction_f22000.h"
 
@@ -26,10 +27,21 @@ static inline bool PickBound(const NiPoint3& a_origin, const NiPoint3& a_directi
     return true;
 }
 
+// Whether the class of an object is a_type or derived from it.
+static inline bool IsOfKind(const NiRTTI* a_type, const NiObject* a_object)
+{
+    for (const NiRTTI* rtti = a_object->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI()) {
+        if (rtti == a_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Lets the manager test the triangles, for triangle shapes only.
 static inline bool PickTriangles(const NiPoint3& a_origin, const NiPoint3& a_direction, NiPick& a_pick, BSGeometry* a_geometry)
 {
-    if (!NiIsKindOf(&ms_BSTriShapeRTTI, a_geometry)) {
+    if (!IsOfKind(&ms_BSTriShapeRTTI, a_geometry)) {
         return false;
     }
     return g_shaderResourceManager->FindTriangleIntersection(a_origin, a_direction, a_pick, a_geometry);

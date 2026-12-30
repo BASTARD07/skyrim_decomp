@@ -69,7 +69,7 @@ public:
     // True when there is a source and the state says it is done.
     bool IsDone(std::int32_t a_state) const { return source && a_state == kStateDone; }
 
-    // True when there is a source, the state says it failed and nothing else is pending.
+    // True when there is a source, the state says it failed and unk28 is null; guess: nothing else is pending then.
     bool IsFailed(std::int32_t a_state) const { return source && a_state == kStateFailed && !unk28; }
 
     GPtr<Source_e6caa0> source;  // 18
