@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400bbcf0.cpp:119 resembles ScopedMemoryContext::ScopedMemoryContext (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d21b90.cpp:60 resembles ScopedMemoryContext::~ScopedMemoryContext (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400d0000_e_f4.cpp:194 resembles BSMultiBound::operator new (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400d0000_f_f5.cpp:150 resembles BSMultiBoundRoom::operator new (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400d0000_e_f4.cpp:154 resembles BSMultiBoundOBB::operator new (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // TESObjectREFR, angle, location, BSPointerHandle, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundRoom, center, size, rotation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CheckBound, WithinFrustum, CompletelyWithinFrustum, GetNiBound, MoveToWorld: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -14,7 +15,7 @@
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
 // ScopedMemoryContext, g_memoryContext_tls_0x768: from gamebryo/nimain/BSMultiIndexTriShape_1575020.h, labelled there
 // g_identityMatrix20ced98: from gamebryo/nianimation/NiTransformController_f69c90.h, labelled there
-// Function301a50, unk30, unk60, unk18, unk40, unk64, unk138, unk28, unk38, handle, previous, a_context, a_handle, a_out, a_size, a_transform, a_targetBound, a_planes, a_bound, room, ref, shape, bound, box, context, transform, CreateMultiBound190fa0: GUESS(low)
+// Function301a50, unk30, unk60, unk18, unk40, unk64, unk138, unk28, unk38, handle, previous, a_context, a_handle, a_out, a_size, a_transform, a_targetBound, a_planes, a_bound, room, ref, shape, bound, box, context, transform, CreateMultiBound190fa0, MakeMultiBoundShape, a_ref: GUESS(low)
 // Adapted bodies: none
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
@@ -160,6 +161,26 @@ public:
     std::uint8_t unk138[0x60];  // 138
 };
 static_assert(sizeof(BSMultiBoundRoom) == 0x198, "BSMultiBoundRoom size");
+
+// Makes a shape as large as the reference and places it: a box along the axes when the reference is not turned, else a turned one.
+inline BSMultiBoundShape* MakeMultiBoundShape(TESObjectREFR& a_ref)
+{
+    BSMultiBoundShape* shape;
+    if (fabsf(a_ref.angle.x) < 0.01f && fabsf(a_ref.angle.y) < 0.01f && fabsf(a_ref.angle.z) < 0.01f) {
+        shape = new BSMultiBoundAABB();
+        static_cast<BSMultiBoundAABB*>(shape)->size = *a_ref.Function301a50();
+        shape->SetCenter(a_ref.location);
+    } else {
+        shape = new BSMultiBoundOBB();
+        BSMultiBoundOBB* const box = static_cast<BSMultiBoundOBB*>(shape);
+        box->size = *a_ref.Function301a50();
+        box->rotation = g_identityMatrix20ced98;
+        NiTransform transform;
+        a_ref.GetTransform(transform);
+        shape->MoveToWorld(transform);
+    }
+    return shape;
+}
 
 // Makes a room with a multibound placed and sized from the reference the handle names; null when there is no such
 // reference. The object it makes is built by the constructor of the room at 0xfcdb70; TESObjectREFR_301be0.h, which declares

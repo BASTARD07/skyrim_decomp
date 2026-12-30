@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the wide string version of the merged 0xa78e30; the node function of std::set with the standard and five own allocators"
+      ],
+      "still_differs": "the target keeps a range for the try block, which has no call that can throw",
+      "suspected_cause": "a guess: another minor version of the compiler for this library",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

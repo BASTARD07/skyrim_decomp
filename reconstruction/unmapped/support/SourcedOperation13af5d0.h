@@ -26,6 +26,10 @@ using LoginReplyCallback = bnet::Callback<bnet::UniquePtr<LoginReply1434090>, bn
 class SourcedOperation13af5d0 : public BufferedComposite130a390, public Node130a390
 {
 public:
+    // guess: a_unk188 is the status that the operation's callback reports, a_step the share of one step in the progress.
+    SourcedOperation13af5d0(std::shared_ptr<Session> a_session, void* a_unk180, void* a_unk188, float a_step);  // callee at 0x1431d60
+    // The destructor, compared at 0x14321a0, is left to the compiler.
+
     // Adds a_child, or releases it when the object is gone. The image also has it as a function of its own, 0x13af5d0, which
     // FreeFunction_13af5d0.h declares for views of the operation and the job.
     void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override  // for the base at 0x18
