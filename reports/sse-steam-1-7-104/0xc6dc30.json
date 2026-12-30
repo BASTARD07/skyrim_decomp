@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3c3258fdfc8bfd61c33e0065f0cf98e291c564dcb3724db76c0fa1fb709e60a4",
+        "object_sha256": "a3c1705a8034e03d5b45930d5eb60f14302751c098307870d4eff7d97b109e2d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/Reader_c6dc30.cpp",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b6c097af18aeb1fa9a13dc89f9b1ffcdf210599e",
+    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "36f9139c54cba0db05bbcf74f2eaea2866fd5707",
+    "head_sha": "f442fd8946f33b12819898447a597ecec3aa2b9e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52683125736,
+    "run_id": 52699178994,
     "rva": "0xc6dc30",
     "schema": 2,
-    "source_sha256": "807fa7dcace26f28246debad14b3b488a2fa61ad1f4dc5cbfad69075000c8a7b",
+    "source_sha256": "02c5a98339e939a4639d1fc424b5024b48e881f597472b2ce4899f3007a0b835",
     "status": "pass",
     "symbols": [
       "??0Reader@@QEAA@PEAVhkStreamReader@@PEAVhkDataWorld@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "743d7b3bab6a02a6b266aac9ad22e8f2ea4628c590dd72447d5d5ad5e944b5bd",
           "code_sections": 1,
-          "object_sha256": "3c3258fdfc8bfd61c33e0065f0cf98e291c564dcb3724db76c0fa1fb709e60a4"
+          "object_sha256": "a3c1705a8034e03d5b45930d5eb60f14302751c098307870d4eff7d97b109e2d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/Reader_c6dc30.cpp",
-          "source_revision": "807fa7dcace26f28246debad14b3b488a2fa61ad1f4dc5cbfad69075000c8a7b"
+          "source_revision": "02c5a98339e939a4639d1fc424b5024b48e881f597472b2ce4899f3007a0b835"
         },
         "symbol_map_sha256": "ea686e15e5169956028f498272293c42ff48b6d736371769f08653d5cc4ccbb9",
         "target": {
@@ -182,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/Reader_c6dc30.cpp",
-    "digest": "807fa7dcace26f28246debad14b3b488a2fa61ad1f4dc5cbfad69075000c8a7b",
+    "digest": "02c5a98339e939a4639d1fc424b5024b48e881f597472b2ce4899f3007a0b835",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/Reader_c6dc30.cpp",

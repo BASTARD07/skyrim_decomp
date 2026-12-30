@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequence: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbSequence::Clone: GUESS(low); the body copies the object
-// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy; unkF0 and unkF4 are float and hkBool, as the state functions copy them into time and isEnabled); the element type of the arrays is not seen here, std::int32_t stands in for it
-// unk70: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
+// unk50, unk60, unk90, unk94, unk98, unkA0, unkA8, unkB0, unkC0, unkD0, unkE0, unkF0, unkF4: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy; unkF0 and unkF4 are float and hkBool, as the state functions copy them into time and isEnabled); the element type of unkB0 to unkE0 is int32, the next sample of each entry, as update uses them
+// unk50, unk60, unk70, unk80 hold hkbSequencedData pointers, as update calls slot 3 of their elements; unkA0 and unkA8 are symbol id maps, as update passes them as such
+// update, a_context, a_timestep: GUESS(low)
+// unk70, unk80: GUESS(low); the copy constructor does not store them member by member (copied as a block, built by a call, or left alone)
 // hkbSequence::hkbSequence (copy constructor): GUESS(low); not reconstructed here
 // getInternalState: GUESS(low); the name bshavok/hkbBlenderGenerator_b02f20.h gives the matching function of its class
 // setInternalState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the same label as in bshavok/hkbBlenderGenerator_b02f20.h
@@ -17,6 +19,10 @@
 #include "hkBool.h"
 #include <cstddef>
 
+class hkbContext;
+class hkbSequencedData;
+class hkbSymbolIdMap;
+
 class hkbSequence : public hkbModifier
 {
 public:
@@ -25,20 +31,24 @@ public:
 
     hkbSequence* Clone() const;
 
+    // Advances the sequence and applies what is due.
+    void update(const hkbContext& a_context, float a_timestep);  // compared: 0xb1a2c0
+
     // Writes where the sequence has got to into the state object.
     void getInternalState(hkReferencedObject& a_state) const;  // compared: 0xb1a5e0
 
     // Takes over where the sequence had got to from the state object.
     void setInternalState(const hkReferencedObject& a_state);  // compared: 0xb1a8a0
 
-    hkArray<std::int32_t>        unk50;        // 50
-    hkArray<std::int32_t>        unk60;        // 60
-    std::uint8_t                 unk70[0x20];  // 70
+    hkArray<hkbSequencedData*>   unk50;        // 50
+    hkArray<hkbSequencedData*>   unk60;        // 60
+    hkArray<hkbSequencedData*>   unk70;        // 70
+    hkArray<hkbSequencedData*>   unk80;        // 80
     std::uint32_t                unk90;        // 90
     std::uint32_t                unk94;        // 94
     hkRefPtr<hkReferencedObject> unk98;        // 98
-    hkRefPtr<hkReferencedObject> unkA0;        // A0
-    hkRefPtr<hkReferencedObject> unkA8;        // A8
+    hkRefPtr<hkbSymbolIdMap>     unkA0;        // A0
+    hkRefPtr<hkbSymbolIdMap>     unkA8;        // A8
     hkArray<std::int32_t>        unkB0;        // B0
     hkArray<std::int32_t>        unkC0;        // C0
     hkArray<std::int32_t>        unkD0;        // D0

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c2c737e15cb1a91bb2d74e5bf710a77b48aa30c6d458ea51c1321cc68587c27.json",
+  "versions": [
+    {
+      "sha256": "4c2c737e15cb1a91bb2d74e5bf710a77b48aa30c6d458ea51c1321cc68587c27",
+      "base": null,
+      "added": [
+        "?update@hkbSequence@@QEAAXAEBVhkbContext@@M@Z",
+        "?copyVariablesToMembersRoot@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@_N@Z"
+      ]
+    }
+  ]
+}

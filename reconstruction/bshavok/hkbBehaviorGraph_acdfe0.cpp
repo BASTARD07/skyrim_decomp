@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "hkbBehaviorGraph_acdfe0.h"
 
-// Sets the local time of a generator and moves the generators below it along.
+// Sets the local time of a generator and moves the generators that lead to it along.
 void hkbBehaviorGraph::Functionacdfe0(GraphNode* a_generator, float a_localTime)
 {
     const std::int32_t index = static_cast<std::int32_t>(nodeToIndex->GetWithDefault(reinterpret_cast<std::uint64_t>(a_generator), static_cast<std::uint64_t>(-1)));
