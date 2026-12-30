@@ -1,13 +1,16 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: the function follows the merged bhkBoxShape::Unk_2F (reconstruction/bshavok/bhkBoxShape_10893f0.cpp), the array class NiTLargeArray of the merged reconstruction/bssystem/NiStream_ee3980.h and of CommonLibSSE-NG; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiTLargeArray::NiTLargeArray, NiTLargeObjectArray::NiTLargeObjectArray from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h:156 (MIT), in the store order of the merged reconstruction/bssystem/NiStream_ee3980.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/staging/blk_00c40000_od_ob1_variant.cpp:13381 resembles NiTNewInterface::Deallocate (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_f_f4.cpp:54 resembles NiTNewInterface::Deallocate (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_9_f4.cpp:60 resembles NiTLargeArray::~NiTLargeArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: NiTLargeArray::~NiTLargeArray and NiTNewInterface::Deallocate from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h:169 (MIT); NiTLargeArray::NiTLargeArray, NiTLargeObjectArray::NiTLargeObjectArray from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h:156 (MIT), in the store order of the merged reconstruction/bssystem/NiStream_ee3980.h
 // NiTLargeArray, NiTLargeObjectArray, NiTNewInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); all three are declared again because the merged bssystem/NiStream_ee3980.h, which has them, also defines the NiStream of bhkRigidBody.h
-// Allocate, a_numElements, T, a_maxSize, a_growBy, _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkNiTriStripsData: EXE_RTTI; the element in the array's type name
+// Allocate, a_numElements, T, a_maxSize, a_growBy, _data, _capacity, _freeIdx, _size, _growthSize, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkNiTriStripsData: STANDIN EXE_RTTI; the element in the array's type name; declared again because the merged NiTLargeArray_1084a40.h includes that NiStream_ee3980.h
 // hkNiTriStripsShape: STANDIN EXE_RTTI; declared again because no merged header has Function1084920
 // bhkNiTriStripsShapeCinfo: STANDIN GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map; declared again because the merged bhkNiTriStripsShape_108aed0.h leaves the array as bytes and has no constructor
-// hkNiTriStripsShape::Function1084920, unk04, unk08, unk30, a_info, a_storage, Allocator: GUESS(low)
+// hkNiTriStripsShape::Function1084920, unk04, unk08, unk30, unk00, unk0C, a_info, a_storage, a_array, Allocator: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +19,17 @@
 #include "bhkCapsuleShape_1088490.h"
 #include "bhkShapeCinfo.h"
 
-class hkNiTriStripsData;
+// One strips object of the shape. The merged class in NiTLargeArray_1084a40.h holds the counted object in an NiPointer.
+class hkNiTriStripsData
+{
+public:
+    ~hkNiTriStripsData();  // callee at 0x2f84d0, lets go of the counted object
+
+    NiRefObject*  unk00;  // 00
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+};
+static_assert(sizeof(hkNiTriStripsData) == 0x10, "the element size the array destructor passes on");
 
 // Where an array of objects gets its storage.
 template <class T>
@@ -24,6 +37,7 @@ class NiTNewInterface
 {
 public:
     static T* Allocate(std::size_t a_numElements);
+    static void Deallocate(T* a_array) { delete[] a_array; }
 };
 
 // The engine's array with 32-bit counts, declared again because the merged NiStream_ee3980.h also defines the NiStream of
@@ -46,7 +60,7 @@ public:
         }
     }
 
-    virtual ~NiTLargeArray();  // 00
+    virtual ~NiTLargeArray() { Allocator::Deallocate(_data); }  // 00
 
     T*            _data;        // 08
     std::uint32_t _capacity;    // 10
@@ -75,6 +89,8 @@ struct bhkNiTriStripsShapeCinfo : bhkShapeCinfo
 {
     // No strips, and a scale of one.
     bhkNiTriStripsShapeCinfo() : unk04(0) { unk30.Set(1.0f, 1.0f, 1.0f, 0.0f); }
+
+    ~bhkNiTriStripsShapeCinfo() {}
 
     // Storage the caller has already taken from a heap. The image tests it for null before this record is built, which
     // the standard placement form does not do.

@@ -5,6 +5,7 @@
 // Object1385f00, LockedComposite1385f00, State1385f00, lock, buffer, unk00, unk01, unk08, unk30, unk60, unk68, unk70, unk1A0, state, unk228: GUESS(low) STANDIN; the layout is that of the merged Owner1386b48.h, which only declares the destructors and whose state holds operations with a destructor of their own
 // Owner1386b48Base178, LockedDoubleBuffer1386b48, InstanceCounted, Counted3351408, Lock13052c0, CompositeBase130a390, ChildBuffer130a390, PrimaryBase130a390, OuterNode13875b0, Function13875b0, Operation1481a20: GUESS(low) STANDIN; declared in the included headers
 // bnet::UniquePtr: EXE_RTTI; declared in the included header UniquePtr.h
+// WeakHolder_1387dd0, Target_1387dd0: GUESS(low); declared in the included header FreeFunction_1387dd0.h
 #pragma once
 
 #include <cstddef>
@@ -14,6 +15,7 @@
 
 #include "FreeFunction_13052c0.h"
 #include "FreeFunction_13875b0.h"
+#include "FreeFunction_1387dd0.h"
 #include "Object130a390.h"
 #include "Object1421ed0.h"
 #include "Owner1386b48.h"
@@ -70,7 +72,7 @@ static_assert(offsetof(State1385f00, unk30) == 0x30, "State1385f00::unk30 offset
 static_assert(offsetof(State1385f00, lock) == 0x58, "State1385f00::lock offset");
 static_assert(sizeof(State1385f00) == 0x78, "State1385f00 size");
 
-// Tables: 0x1afdff0, 0x1afe040, 0x1afe050 and 0x1afe090. Its overrides of slots 0x03, 0x04 and 0x06 are not declared.
+// Tables: 0x1afdff0, 0x1afe040, 0x1afe050 and 0x1afe090. Its overrides of slots 0x04 and 0x06 are not declared.
 class Object1385f00 :
     public LockedComposite1385f00,
     public Owner1386b48Base178,
@@ -78,10 +80,11 @@ class Object1385f00 :
 {
 public:
     ~Object1385f00() override;  // 00, compared: 0x1386a00, and with its deallocation 0x1386d80
+    void Slot03() override;     // 03, compared: 0x13877d0
     // For the bases at 0x18 and 0x178.
     void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override;  // 0x1388510
 
-    std::weak_ptr<void> unk1A0;  // 1A0
+    WeakHolder_1387dd0 unk1A0;  // 1A0, slot 3 locks it through the callee at 0x14132d0
     State1385f00 state;          // 1B0
     // volatile: the function at 0x13880c0 writes it with an atomic exchange.
     volatile bool unk228;  // 228
