@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fc0000_6_o2.cpp:162
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141fc15b0.cpp:242 resembles hkaNURBS::UpdateFit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // hkaNURBS, hkaNURBS::DegreeElevateKnotVector, hkaNURBS::UpdateFit, hkaNURBS::ClosestPoint, hkaNURBS::CurvePoint, Point, mag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GlobalCurveApproxErrBnd, RemoveKnotsBoundCurve, LeastSquaresFit, DegreeLowerKnotVector, DegreeElevateCurve, m, Q, ub, project, p, E, n, U, P, e, eps, t, Pw: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declarations from src/f4staging/f4blk_141fc0000_1_f4.cpp
 // UniqueKnotCount, numUnique, i, j: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // x, y, z, w, a_knots, a_last, a_count, a_degree, a_points, a_samples, a_errors, a_parameters, a_maximumIterations, a_refinementSteps, a_parameterTolerance, a_distanceTolerance, a_project, a_point, a_other, a_parameter, newLast, parameter, fitted: GUESS(low); a_maximumIterations and a_refinementSteps are named as in the merged header bshavok/hkaNURBS_cb6eb0.h
 #pragma once
@@ -23,8 +22,6 @@ public:
     public:
         // Empty, as the merged view in hkaNURBS_cb6eb0.h declares it.
         ~Point() {}
-        Point(float a_x = 0.0f, float a_y = 0.0f, float a_z = 0.0f, float a_w = 0.0f);  // callee at 0xcb1e40
-        Point& operator=(const Point& a_other);  // callee at 0xcb1e70
         Point operator-(const Point& a_other) const;  // callee at 0xcb1fc0, compared on main as Objcb1fc0::Functioncb1fc0
         float mag() const;                            // callee at 0xcb20b0, compared on main as Functioncb20b0
 
@@ -43,12 +40,4 @@ public:
     static void UpdateFit(int a_last, const hkArray<Point>& a_samples, int a_count, int a_degree, const hkArray<float>& a_knots,
         const hkArray<Point>& a_points, hkArray<float>& a_errors, hkArray<float>& a_parameters, int a_maximumIterations, int a_refinementSteps,
         float a_parameterTolerance, float a_distanceTolerance, hkBool a_project);  // compared: 0xcb7d60
-    static void GlobalCurveApproxErrBnd(int m, const hkArray<Point>& Q, hkArray<float>& ub, hkBool project, int p, float E, int& n,
-        hkArray<float>& U, hkArray<Point>& P);  // compared: 0xcb2a40
-    static int RemoveKnotsBoundCurve(int& n, int p, hkArray<float>& U, hkArray<Point>& P, int m, const hkArray<float>& ub,
-        hkArray<float>& e, float E, const hkArray<Point>& Q);  // callee at 0xcb5590
-    static hkBool LeastSquaresFit(int n, int p, hkArray<Point>& P, const hkArray<float>& U, int m, const hkArray<Point>& Q,
-        const hkArray<float>& ub, float eps, float E);  // callee at 0xcb6fe0
-    static int DegreeLowerKnotVector(hkArray<float>& U, int m);  // callee at 0xcb6b40
-    static void DegreeElevateCurve(int& n, int p, hkArray<float>& U, hkArray<Point>& Pw, int t);  // callee at 0xcb3410
 };

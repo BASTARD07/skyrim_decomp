@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; public Fallout 4 sibling code and community declarations through the included headers).
 // Code origin: the shared sort template, instantiated with an order by triangle area that is reconstructed from the pinned image listing.
-// Vector_1150120, quad, setSub, setCross, length3, calcDoubleArea1150120, a_left, a_right, a_vector, a_triangle, origin, first, second, normal, plus, minus: GUESS(low)
+// Vector_1150120, quad, setSub, setCross, length3, calcDoubleArea1150120, a_left, a_right, a_triangle, origin, first, second, normal, plus, minus: GUESS(low)
 // TriangleOrder1150120, Triangle11467e0, vertices: from unmapped/support/TriangleList11467e0.h, labelled there
 // hkAlgorithm, quickSortRecursive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
@@ -37,8 +37,9 @@ struct Vector_1150120
         const __m128 squares = _mm_mul_ps(quad, quad);  // the square of each lane
         const __m128 sum = _mm_add_ss(_mm_shuffle_ps(squares, squares, 0xAA), _mm_add_ss(_mm_shuffle_ps(squares, squares, 0x55), squares));  // the first three lanes added
         const __m128 root = _mm_sqrt_ss(_mm_shuffle_ps(sum, sum, 0x00));  // the root of the sum
+        const __m128 lengths = _mm_shuffle_ps(root, root, 0x00);  // the vector unit keeps a number in all four lanes
         float        length;
-        _mm_store_ss(&length, _mm_shuffle_ps(root, root, 0x00));  // a number is kept in all four lanes
+        _mm_store_ss(&length, lengths);  // the first lane is the number
         return length;
     }
 };
