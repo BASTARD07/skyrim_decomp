@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EnchantmentItem, MagicItem, TESBoundObject, TESObject, TESFullName, BGSKeywordForm: EXE_RTTI
 // EnchantmentItem::GetCharge, MagicItem::CalculateCost, MagicFormulas, GetEnchantmentCharge: CRASHLOGGER_PDB(59818@2026.10.24)
-// Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, pad1C, baseEnchantment, wornRestrictions, EnchantmentFlag, kCostOverride, SkillUsageData, effects, hostileCount, pad74, avEffectSetting, preloadCount, pad84, preloadedItem, keywords, numKeywords, pad14, fullName, boundData, pad2C, FormID, FormType, ActorValue, MagicSystem, SpellType, CastingType, Delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); so are the virtual function names and parameters declared below
+// Data, costOverride, flags, castingType, chargeOverride, delivery, spellType, chargeTime, pad1C, baseEnchantment, wornRestrictions, EnchantmentFlag, kCostOverride, SkillUsageData, effects, hostileCount, pad74, avEffectSetting, preloadCount, pad84, preloadedItem, keywords, numKeywords, pad14, fullName, boundData, pad2C, ActorValue, MagicSystem, SpellType, CastingType, Delivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); so are the virtual function names and parameters declared below
 // a_baseCost, cost, ItemArray, ItemArray::data, ItemArray::capacity, ItemArray::size, ItemArray::pad0C, ItemArray::pad14, BOUND_DATA::bytes: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
@@ -15,10 +15,7 @@
 class Actor;
 class BGSKeyword;
 class BGSListForm;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class BGSVoiceType;
-class BSFixedString;
 class BSString;
 class EffectSetting;
 class NiAVObject;
@@ -26,11 +23,7 @@ class TESFile;
 class TESBoundObject;
 class TESObjectREFR;
 class TESWaterForm;
-struct FORM;
-struct FORM_GROUP;
 
-using FormID = std::uint32_t;
-enum class FormType : std::uint8_t;
 enum class ActorValue : std::int32_t;
 
 namespace MagicSystem

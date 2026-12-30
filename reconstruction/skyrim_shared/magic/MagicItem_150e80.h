@@ -7,7 +7,7 @@
 // TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::GetSpellType, MagicItem::SetCastingType, MagicItem::GetCastingType, MagicItem::SetDelivery, MagicItem::GetDelivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem::PreloadableVisitor, MagicItem::PreloadableVisitor::VisitModel, MagicItem::PreloadableVisitor::VisitWeapon, MagicSystem::SpellType, MagicSystem::CastingType, MagicSystem::Delivery, ActorValue, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::PreloadableVisitor, MagicItem::PreloadableVisitor::VisitModel, MagicItem::PreloadableVisitor::VisitWeapon, MagicSystem::SpellType, MagicSystem::CastingType, MagicSystem::Delivery, ActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDisease, kAbility, kAddiction, kAimed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // boundData, BOUND_DATA, fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting::EffectSettingData, EffectSetting::data, flags, baseCost, associatedForm, archetype, projectileBase, explosion, castingArt, hitEffectArt, dualCastData, hitVisuals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,20 +30,14 @@
 
 class Actor;
 class BGSKeyword;
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
 class BGSVoiceType;
 class BSString;
 class NiAVObject;
 class TESBoundObject;
 class TESEffectShader;
-class TESFile;
 class TESObjectREFR;
 class TESWaterForm;
-struct FORM;
-struct FORM_GROUP;
 
-using FormID = std::uint32_t;
 namespace MagicSystem
 {
     enum class SpellType : std::uint32_t

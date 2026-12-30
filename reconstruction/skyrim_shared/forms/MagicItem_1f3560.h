@@ -1,6 +1,6 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: CommonLibSSE-NG declarations and Address Library names, as labelled below.
+// Code origin: CommonLibSSE-NG declarations and run-time type names, as labelled below.
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 2b07cb3e.
 // Stand-in declarations of the magic item and value forms for the units that include this header.
@@ -10,8 +10,6 @@
 
 #include <cstdint>
 #include "TESForm.h"
-
-class Actor;
 
 class TESEnchantableForm : public BaseFormComponent {
 public:

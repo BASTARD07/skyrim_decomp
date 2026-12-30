@@ -18,10 +18,9 @@
 // g_format1840d80, g_string1840d70: GUESS(low); a message format and the name printed for no reference, named by their addresses
 // ReportPickedRef, a_reference: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formType, TESForm::GetFormEditorID, FormType, FormType::Reference, FormType::PlacedHazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm::formType, TESForm::formID, TESForm::GetFormEditorID, FormType, FormType::Reference, FormType::PlacedHazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"

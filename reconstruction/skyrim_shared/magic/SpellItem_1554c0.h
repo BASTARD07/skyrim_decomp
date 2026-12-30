@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpellItem, MagicItem, TESBoundObject, TESObject, ActorValue, Actor, ActorValueOwner, ActorValueOwner::GetClampedActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Component: STANDIN GUESS(low); the four-slot form base subobject the accepted SpellItem units declare
 // ActorValueOwner::GetClampedActorValue: CRASHLOGGER_PDB(59818@2026.10.24); the pack's reference table names the call target
 // Actor::actorValueOwner, Function421dc0: GUESS(low); the owner subobject offset and the callee prototype are read from the listing
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
@@ -13,21 +12,13 @@
 #include "../forms/TESForm.h"
 
 class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
 class TESObjectREFR;
-class BSFixedString;
-struct FORM;
-struct FORM_GROUP;
 class TESWaterForm;
 class NiAVObject;
 class TESBoundObject;
 class BGSVoiceType;
 class BSString;
 class Actor;
-
-using FormID = std::uint32_t;
-enum class FormType : unsigned char;
 
 // The two bounds this unit tests: the eighteen skill actor values run from one-handed to
 // enchanting; the community enum fills in the values between them.
@@ -43,17 +34,6 @@ namespace MagicSystem
     enum class CastingType : int;
     enum class Delivery : int;
 }
-
-// The base subobject the shared declarations put under TESForm; its slots are the first four of
-// every form's vtable.
-class Component
-{
-public:
-    virtual ~Component();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(Component*);
-};
 
 class TESObject : public TESForm
 {

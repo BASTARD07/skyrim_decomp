@@ -45,7 +45,6 @@ static_assert(0x30 == sizeof(TESBoundObject), "the bound object base takes 0x30 
 
 class BGSVoiceType;
 class TESLevItem;
-class TESForm;
 
 struct FACTION_RANK
 {

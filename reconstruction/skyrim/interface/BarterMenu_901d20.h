@@ -13,7 +13,6 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
 #include "skyrim/interface/FreeFunction_9404e0.h"
 #include "skyrim/interface/IMenu_945050.h"

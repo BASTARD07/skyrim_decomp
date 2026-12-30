@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the declarations, a helper, constants"
+      ],
+      "still_differs": "the target loads one constant twice",
+      "suspected_cause": "the form of the expression",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

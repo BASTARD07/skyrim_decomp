@@ -10,7 +10,6 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 #include "../../skyrim_shared/forms/TESForm.h"
 
 class Actor;

@@ -15,7 +15,6 @@
 #include "../../bscore/BSFixedString.h"
 #include "../forms/TESForm.h"
 
-class TESForm;
 class TESRace;
 class NiAVObject;
 class Actor;

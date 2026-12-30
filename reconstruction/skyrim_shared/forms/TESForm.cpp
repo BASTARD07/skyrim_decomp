@@ -15,7 +15,11 @@
 #include "MagicItem_1f3560.h"
 #include "TESDataHandler_1e6010.h"
 
+#include <cstddef>
 #include <typeinfo>
+
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
+static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 
 TESDataHandler* TESDataHandler::singleton;
 

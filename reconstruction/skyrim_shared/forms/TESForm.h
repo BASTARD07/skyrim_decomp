@@ -1,6 +1,6 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-source).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names, sibling-source).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: CommonLibSSE-NG declarations and Address Library names, as labelled below.
+// Code origin: CommonLibSSE-NG declarations and Address Library, CrashLogger PDB and Fallout 4 sibling names, as labelled below.
 // Adapted bodies: none declared; tools/check_origin.py reports only trivial matches for this unit
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 2b07cb3e.
 // BaseFormComponent: declared and labelled in the included BaseFormComponent.h
@@ -13,16 +13,19 @@
 // TESForm::GetGoldValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); id 14978 names this address; NG declares the name but implements it itself
 // TESFileContainer, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the array layout (data, size) is read from the listings
 // TESFile: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// FormType, FormType::Faction, FormType::MagicEffect, FormType::Enchantment, FormType::Spell, FormType::Scroll, FormType::Activator, FormType::TalkingActivator, FormType::Armor, FormType::Book, FormType::Container, FormType::Door, FormType::Ingredient, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::MovableStatic, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::Weapon, FormType::Ammo, FormType::NPC, FormType::KeyMaster, FormType::AlchemyItem, FormType::IdleMarker, FormType::ConstructibleObject, FormType::Projectile, FormType::Hazard, FormType::Cell, FormType::Reference, FormType::ActorCharacter, FormType::ProjectileCone, FormType::PlacedHazard, FormType::WorldSpace, FormType::Land, FormType::NavMesh, FormType::Package, FormType::FormList, FormType::Shout, FormType::SoundRecord, FormType::ReferenceAlias, FormType::ActiveMagicEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
-// TESForm::IsCreated, ::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); declared only
+// FormType, FormType::Faction, FormType::MagicEffect, FormType::Enchantment, FormType::Spell, FormType::Scroll, FormType::Activator, FormType::TalkingActivator, FormType::Armor, FormType::Book, FormType::Container, FormType::Door, FormType::Ingredient, FormType::Light, FormType::Static, FormType::StaticCollection, FormType::MovableStatic, FormType::Tree, FormType::Flora, FormType::Furniture, FormType::Weapon, FormType::Ammo, FormType::NPC, FormType::KeyMaster, FormType::AlchemyItem, FormType::IdleMarker, FormType::ConstructibleObject, FormType::Projectile, FormType::Hazard, FormType::Cell, FormType::Reference, FormType::ActorCharacter, FormType::ProjectileCone, FormType::PlacedHazard, FormType::WorldSpace, FormType::Land, FormType::NavMesh, FormType::Package, FormType::FormList, FormType::Shout, FormType::SoundRecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values the reconstructed code uses
+// FormType::ReferenceAlias, FormType::ActiveMagicEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local spellings, the numbers are the VMTYPEID of BGSRefAlias (include/RE/B/BGSRefAlias.h:18) and ActiveEffect (include/RE/A/ActiveEffect.h:31), not entries of FormTypes.h
+// FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::IsCreated, ::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); declared only; the callees at RVA 0x1e6010 (which TESForm.cpp records as IsTemporaryFormID) and 0x1e5860; the name list puts a number behind LookupFormById
 // TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, declared here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 (TESForm::AsActor)
 // TESForm::GetFormName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1e8460 (id 14720)
 // EnchantmentItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/TESDataHandler_1e6010.h
+// TESDataHandler, TESDataHandler::IsTemporaryFormID: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/TESDataHandler_1e6010.h
 // TESDataHandler::singleton: GUESS(low); through skyrim_shared/forms/TESDataHandler_1e6010.h
-// ExtraDataList: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/ExtraDataList_1e1fd0.h
-// TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/MagicItem_1f3560.h
+// ExtraDataList, ExtraDataList::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/ExtraDataList_1e1fd0.h
+// TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/MagicItem_1f3560.h
+// TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; through skyrim_shared/forms/MagicItem_1f3560.h
 // BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h
 // BGSSaveFormBuffer::unk1B: GUESS(low); through skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h
 // BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h
@@ -88,7 +91,6 @@ class FORM_GROUP;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class EnchantmentItem;
-class BGSLocation;
 class ExtraDataList;
 class TESFile;
 class Actor;

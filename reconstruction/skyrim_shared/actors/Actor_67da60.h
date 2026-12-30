@@ -14,11 +14,12 @@
 // MovementUtils::ComputeRotationFromEulerAngles: GUESS(low); as the merged unit skyrim_shared/actors/Actor_6b6920.h declares it
 // Actor::Function67da60, ObjectHandle67da60, ObjectHandle67da60::handle, Actor::handle1F0, hkQuaternion::Set, hkbCharacter::SetWorldFromModelbdfc80, BShkbAnimationGraph::GetSharedNamebd2ff0, kMemoryContext3A, BSAnimationGraphManager::VisitGraphs67da60, WorldFromModelVisitor67da60, WorldFromModelVisitor67da60::worldFromModel, WorldFromModelVisitor67da60::updated: GUESS(low)
 // kIndexMask, kAgeMask, kInUseBit, kIndexShift, index, entry, Slot*, unk*, age, context, lock, Visitor, a_visitor, a_graph, a_value, a_lane, a_other, a_x, a_y, a_z, a_matrix, a_rotation, a_worldFromModel: GUESS(low)
-// FORM, FORM_GROUP, TESFile, FormID, FormType, a_event, a_eventSource, BSEventNotifyControl, BSTEventSource, BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, IAnimationGraphManagerHolder, BSTEventSink, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// FORM, FORM_GROUP, TESFile, FormID, FormType, BSEventNotifyControl, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
+// TESObjectREFR, IAnimationGraphManagerHolder, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // OBJ_REFR, BSAnimationGraphEvent, TESBoundObject, BipedAnim, MagicCaster, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, BSEventNotifyControl, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTEventSink::ProcessEvent, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::GetScale, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_eventName, a_event, a_eventSource, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::GetScale, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_eventName, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::UpdateAnimation, a_delta: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // AutoMemContext, BSFixedString, BSIntrusiveRefCounted, BSSpinLock, BSSpinLockGuard, BSTSmallArray, BSTSmartPointer, BSHandleRefObject, HandleEntry, NiAVObject, NiMatrix3, NiPoint3, NiTransform, Obj17b0700: from the included headers, labelled there
 // a_out, a_point, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -42,6 +43,7 @@
 #include "../../unmapped/support/Obj17b0700.h"
 #include "../refs/BSPointerHandle_4792c0.h"
 #include "../forms/TESForm.h"
+#include "../../declarations/BSTEventSink.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -60,15 +62,6 @@ struct BSAnimationGraphEvent;
 
 template <class Event>
 class BSTEventSource;
-
-// Takes the events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 using FormID = std::uint32_t;
 

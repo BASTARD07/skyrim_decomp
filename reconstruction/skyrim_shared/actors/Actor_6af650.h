@@ -184,8 +184,9 @@ struct OBJ_REFR
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // Extra data attached to a reference.
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     void*         head;       // 00
     void*         presence;   // 08
     std::uint32_t lockOwner;  // 10

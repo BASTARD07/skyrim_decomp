@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // Labels: v2
-// TES, TES::interiorBuffer, TESObjectCELL, TESDataHandler, ICellAttachDetachEventSource, BSTEventSink, ArchiveStreamOpenedEvent, PositionPlayerEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TES, TES::interiorBuffer, TESObjectCELL, TESDataHandler, ICellAttachDetachEventSource, ArchiveStreamOpenedEvent, PositionPlayerEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // TESDataHandler::singleton, TESDataHandler::UnloadCell, TES::unk070: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::Function1ab530, TES::IsInteriorCellInBuffer, g_interiorBufferSize2077750, ICellAttachDetachEventSource::unk08, TES::unk078, TES::MakeRoomInInteriorBuffer, last: GUESS(low); IsInteriorCellInBuffer is the name the merged unit bsmain/TES_1ab080 gives the same search
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSTEventSink.h"
 
 class TESObjectCELL;
 
@@ -33,13 +35,6 @@ public:
     std::uint8_t unk08[0x58];
 };
 static_assert(0x60 == sizeof(ICellAttachDetachEventSource), "the attach event source base");
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    void* vtable;
-};
 
 namespace BSResource
 {

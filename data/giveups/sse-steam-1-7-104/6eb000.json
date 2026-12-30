@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 12 forms: guard scope, other loops, element copy types"
+      ],
+      "still_differs": "the element is copied in one move, where the target uses two; about 29% of the instructions",
+      "suspected_cause": "type of the array element",
+      "best_similarity": 71.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

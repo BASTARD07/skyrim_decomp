@@ -1,11 +1,12 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPlannerAgentDirectControl, MovementPlannerAgent, IMovementPlannerAgent: EXE_RTTI STANDIN; partial views, the interface declares only its destructor and leaves out its own base
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DirectControlValue, w, unk20, unk30, unk40, lock, a_other, a_point: STANDIN GUESS(low)
+// x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// DirectControlValue, w, unk20, unk30, unk40, lock, a_point: STANDIN GUESS(low)
 // g_zeroPoint331c458: GUESS(low); the point both vectors take their start from, named for its address
 // BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // MovementAgent, BSIntrusiveRefCounted: from MovementPathManagerAgentLoadedAreaMonitor_12273f0.h, labelled there
@@ -18,26 +19,8 @@
 #include "bscore/BSReadWriteLock.h"
 #include "bssystem/BSTDerivedCreator.h"
 #include "skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_12273f0.h"
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    // Leaves the coordinates unset.
-    NiPoint3() {}
-
-    // Copies the three coordinates.
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;

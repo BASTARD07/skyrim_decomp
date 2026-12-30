@@ -25,7 +25,7 @@
 // ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kDead, SIT_SLEEP_STATE, SIT_SLEEP_STATE::kNormal, ObjectRefHandle, ActorHandle, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kMurderAlarm, kSetOnDeath, kPlayerTeammate, kCanDoFavor, kEssential: CRASHLOGGER_PDB(59818@2026.10.24); bit positions of Actor::BOOL_BITS and Actor::BOOL_FLAGS
 // boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, combatController, boolFlags, postUpdateDispelList: CRASHLOGGER_PDB(59818@2026.10.24); Actor and MagicTarget
-// parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESForm and TESObjectREFR
+// parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESObjectREFR
 // ClearRunOncePackage, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetGreetingTimer, EndCurrentPackage, ClearCurrentPackage: GUESS(low); names after the merged units of the same callees
 // ProcessDeath: GUESS(low); as merged callers of 0x6a1170 name it

@@ -9,8 +9,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, a_pauses: from bscore/BSSpinLock.h; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; labelled there
 // BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock, attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_type, a_arg3, a_arg2, a_set, formType, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_type, a_arg3, a_arg2, a_set, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject: EXE_RTTI
 // Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, MovementControllerAI, MovementControllerNPC, IMovementMessageInterface, IMovementMotionDrivenControl: STANDIN EXE_RTTI; partial views
 // ActorPackage, TESPackage, PACKAGE_DATA, TESObjectCELL, ExtraDataList, InventoryChanges, InventoryEntryData, PlayerCharacter, TESDataHandler, ProcessLists, Calendar, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -48,13 +47,7 @@
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
 
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class BSFixedString;
-struct FORM;
-struct FORM_GROUP;
 class TESBoundObject;
-class TESFile;
 class TESObjectREFR;
 
 enum class FormType : std::uint8_t;

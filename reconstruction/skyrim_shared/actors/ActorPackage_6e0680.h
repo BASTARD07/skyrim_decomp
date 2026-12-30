@@ -12,7 +12,7 @@
 // TESPackage::Slot3B to TESPackage::Slot3E, ActorPackageData::Slot02 to ActorPackageData::Slot04: GUESS(low); virtual slots the function does not call
 // BGSSaveGameBuffer, TESDataHandler, dataHandler, BSPointerHandle, BSHandleRefObject, HandleManager17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer.h, skyrim/controls/TESDataHandler.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm::formID, TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

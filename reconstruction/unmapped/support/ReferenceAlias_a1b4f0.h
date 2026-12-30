@@ -16,6 +16,7 @@
 // a_vm, a_stackID, a_self, a_filter: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formType, TESForm::AsReference2, FormType, FormType::FormList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// FormType::ReferenceAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a local spelling of the VMTYPEID of BGSRefAlias; through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

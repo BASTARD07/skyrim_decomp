@@ -26,12 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d3b8f60d219c8d58a181265fd4cb84acedff6cd8375dea9337171d34c77dde41",
+        "object_sha256": "bbbb6c669b9927d9354fa0c9b290a2bf909bdca6a3a50f975b799a12780a4b02",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsmain/Setting_965d00.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
           "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
           "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
@@ -46,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +59,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +72,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52777302655,
     "rva": "0x67d590",
     "schema": 2,
-    "source_sha256": "83863a723d02c2e4cbddfaad59966376f3743bdd5301709fbf6a9b2532adae62",
+    "source_sha256": "08ce09f5dd15ea47931656fb9d66ef3b05ace20e4d889d671d6b57e469141f39",
     "status": "pass",
     "symbols": [
       "?UpdateAnimation@Actor@@UEAAXM@Z"
@@ -109,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "b9d0d329383281cefc80224daf80eb6a6b6d1af9ac61064ab6a20d9af5bf4b7d",
           "code_sections": 1,
-          "object_sha256": "d3b8f60d219c8d58a181265fd4cb84acedff6cd8375dea9337171d34c77dde41"
+          "object_sha256": "bbbb6c669b9927d9354fa0c9b290a2bf909bdca6a3a50f975b799a12780a4b02"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
-          "source_revision": "83863a723d02c2e4cbddfaad59966376f3743bdd5301709fbf6a9b2532adae62"
+          "source_revision": "08ce09f5dd15ea47931656fb9d66ef3b05ace20e4d889d671d6b57e469141f39"
         },
         "symbol_map_sha256": "c9d926ac243fda363adf08d23df1f3ce07a6b6103385b452ea4dae63ece1d71e",
         "target": {
@@ -185,12 +187,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_67d590.cpp",
-    "digest": "83863a723d02c2e4cbddfaad59966376f3743bdd5301709fbf6a9b2532adae62",
+    "digest": "08ce09f5dd15ea47931656fb9d66ef3b05ace20e4d889d671d6b57e469141f39",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsmain/Setting_965d00.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
       "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
       "reconstruction/gamebryo/nimain/NiPointer_2df840.h",

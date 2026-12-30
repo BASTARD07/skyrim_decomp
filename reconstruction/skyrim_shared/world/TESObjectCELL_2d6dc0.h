@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_b_f4_mbsscraparray-bstarrayheap-bstarray.cpp:60 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESFullName, TESObjectREFR, NiRefObject, BSHandleRefObject, NiPointer, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSTScatterTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESFullName, TESObjectREFR, NiRefObject, BSHandleRefObject, NiPointer, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::_refCount, NiRefObject::DeleteThis, MemoryManager::Deallocate, Entry::next, BSHandleRefObject::kRefCountMask, BSHandleRefObject::DecRefCount, NiPointer::~NiPointer, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::ClearReferences, TESObjectCELL::references, TESObjectCELL::EnterReferenceListLock, TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::ClearReferenceParentCells, TESObjectCELL::Function2c04e0, MemoryManager, MemoryManager::Instance, AutoMemContext: GUESS(low); the names merged units already use

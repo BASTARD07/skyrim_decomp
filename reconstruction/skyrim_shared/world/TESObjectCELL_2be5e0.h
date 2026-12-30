@@ -47,7 +47,7 @@ SOFTWARE.
 // TESFullName, BGSKeywordForm, BGSLocation, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, BSFixedString, ObjectRefHandle, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESObjectCELL::GetLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESObjectCELL::LocationCleared: GUESS(low) STANDIN
-class TESFileArray; class BGSKeyword; class TESFaction; class BGSMusicType; class OverrideData; class QueuedPromoteLocationReferencesTask; struct SpecialRefData; struct UniqueNPCData;
+class BGSKeyword; class TESFaction; class BGSMusicType; class OverrideData; class QueuedPromoteLocationReferencesTask; struct SpecialRefData; struct UniqueNPCData;
 class BSFixedString { const char* data; };
 class TESFullName : public BaseFormComponent { public: BSFixedString fullName; };
 class BGSKeywordForm : public BaseFormComponent { public: BGSKeyword** keywords; std::uint32_t numKeywords; std::uint32_t pad14; };
@@ -84,7 +84,7 @@ static_assert(sizeof(BGSLocation) == 0xf0, "BGSLocation size");
 // BGSLocation::uniqueNPCs, BGSLocation::overrideData, BGSLocation::promoteRefsTask, BGSLocation::promotedRefs, BGSLocation::loadedCount, BGSLocation::fileOffset, BGSLocation::keywordData, BGSLocation::lastChecked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BGSLocation::cleared, BGSLocation::everCleared, BGSLocation::padEE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BGSLocation::KEYWORD_DATA::keyword, BGSLocation::KEYWORD_DATA::data, BGSLocation::KEYWORD_DATA::pad0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// TESFileArray, BGSKeyword, TESFaction, BGSMusicType, OverrideData, QueuedPromoteLocationReferencesTask, SpecialRefData, UniqueNPCData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BGSKeyword, TESFaction, BGSMusicType, OverrideData, QueuedPromoteLocationReferencesTask, SpecialRefData, UniqueNPCData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // ObjectRefHandle::value, NiPointer::pointer: GUESS(low) STANDIN
 
 // BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

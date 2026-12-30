@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1edc4321411f1465336b3d069f63b39e01b61f63ffe8ff821a2f8a1523f8d69.json",
+  "versions": [
+    {
+      "sha256": "f1edc4321411f1465336b3d069f63b39e01b61f63ffe8ff821a2f8a1523f8d69",
+      "base": null,
+      "added": [
+        "?GetCrimeGoldValue@Actor@@QEBAIPEBVTESFaction@@@Z",
+        "?GetCrimeGoldValue@TESFaction@@QEBAIPEAVTESNPC@@@Z"
+      ]
+    }
+  ]
+}

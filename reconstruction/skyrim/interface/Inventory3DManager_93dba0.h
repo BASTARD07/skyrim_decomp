@@ -12,7 +12,7 @@
 // unk08, unk1C, unk40: GUESS(low); neutral names
 // TESForm::IsCreated: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

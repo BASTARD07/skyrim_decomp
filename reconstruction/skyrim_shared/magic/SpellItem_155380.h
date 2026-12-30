@@ -12,10 +12,9 @@
 #pragma once
 #include <cstdint>
 #include "../forms/TESForm.h"
-class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESObjectREFR; class BSFixedString; struct FORM; struct FORM_GROUP; class TESBoundObject; class TESWaterForm; class NiAVObject; class BGSVoiceType; class BSString; class Actor;
-using FormID = std::uint32_t; enum class FormType : unsigned char; enum class ActorValue : int;
+class TESFile; class TESObjectREFR; class TESBoundObject; class TESWaterForm; class NiAVObject; class BGSVoiceType; class BSString; class Actor;
+enum class ActorValue : int;
 namespace MagicSystem { enum class SpellType : int; enum class CastingType : int; enum class Delivery : int; }
-class Component { public: virtual ~Component(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void CopyComponent(Component*); };
 class TESObject : public TESForm { public:
 virtual void                        Unk_3B(void);
 virtual bool                        IsBoundAnimObject();

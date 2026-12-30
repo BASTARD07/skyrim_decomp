@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5f631d23ba8469cf78db94a497cd905cd33e8ca3b124814d40849ee7697b18b6",
+        "object_sha256": "fbf1223884ca36fe8b9513e58b9af3842494a19948bbc2fe1f7a95f54b245cba",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/skyrim/interface/BookMenu_9070e0.cpp",
           "reconstruction/skyrim/interface/BookMenu_9070e0.h",
           "reconstruction/skyrim/interface/GFxMovieView_901020.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52777302655,
     "rva": "0x9070e0",
     "schema": 2,
-    "source_sha256": "2231f518847e3e06edf0d128fc1cc899227a37c04a5ef478463e10afce50e097",
+    "source_sha256": "c7e990b7e1e7c09eb4b2012ea7f333c826b5520227c1800c983b10c8e38fd8d0",
     "status": "pass",
     "symbols": [
       "?PostDisplay@BookMenu@@UEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "56b0423e8766be2b107c10a8e4b59034c34cd375c903108a8d66d6ae0cc8b1ec",
           "code_sections": 1,
-          "object_sha256": "5f631d23ba8469cf78db94a497cd905cd33e8ca3b124814d40849ee7697b18b6"
+          "object_sha256": "fbf1223884ca36fe8b9513e58b9af3842494a19948bbc2fe1f7a95f54b245cba"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/BookMenu_9070e0.cpp",
-          "source_revision": "2231f518847e3e06edf0d128fc1cc899227a37c04a5ef478463e10afce50e097"
+          "source_revision": "c7e990b7e1e7c09eb4b2012ea7f333c826b5520227c1800c983b10c8e38fd8d0"
         },
         "symbol_map_sha256": "accc2c3a7ce62c2e27b11e087416c526aa6a3b3a1fdca76d0e7503f2feea30ed",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/BookMenu_9070e0.cpp",
-    "digest": "2231f518847e3e06edf0d128fc1cc899227a37c04a5ef478463e10afce50e097",
+    "digest": "c7e990b7e1e7c09eb4b2012ea7f333c826b5520227c1800c983b10c8e38fd8d0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/skyrim/interface/BookMenu_9070e0.cpp",
       "reconstruction/skyrim/interface/BookMenu_9070e0.h",
       "reconstruction/skyrim/interface/GFxMovieView_901020.h"

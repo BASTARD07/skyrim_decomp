@@ -153,11 +153,12 @@ class hkRefPtr
 {
 public:
     hkRefPtr() : _ptr(nullptr) {}
-    hkRefPtr(T* a_ptr) : _ptr(a_ptr)
+    hkRefPtr(T* a_ptr)
     {
         if (a_ptr) {
             a_ptr->addReference();
         }
+        _ptr = a_ptr;
     }
     // A loaded pointer already points to its object.
     hkRefPtr(hkFinishLoadedObjectFlag) {}

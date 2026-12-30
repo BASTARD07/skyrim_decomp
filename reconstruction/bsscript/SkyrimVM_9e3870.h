@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_f_f4_mbsscraparray-bstarray.cpp:237 resembles BSTArray::DestructItems (similar body; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c93000.cpp:190 resembles BSTArray::MoveItems (similar body; whether the original draft used it is not recorded; CC0-1.0)
 // IVirtualMachine, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot names
-// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); without the number the name list puts behind it
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once

@@ -6,6 +6,7 @@
 // ExtraDataList::GetLeveledNPC: CRASHLOGGER_PDB(59818@2026.10.24); its return type is guessed
 // unk*, EditorIdGate2f0670, g_editorIdLookupBusy2f0670, g_editorIdGate2f0670, EditorIdGate2f0670::IsClosed1c2280, g_editorIdResult2f0670: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

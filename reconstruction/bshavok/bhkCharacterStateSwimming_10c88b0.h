@@ -9,7 +9,7 @@
 // a_collector, a_class, a_context, a_input, a_output, a_prevState, a_nextState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkClass, hkStatisticsCollector, hkpCharacterContext, hkpCharacterInput, hkpCharacterOutput, hkTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
 // bhkCharacterController: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, its event source is left as unknown storage
-// NiRefObject, DeleteThis, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo, CheckSupportImpl, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_pos, a_applyCenterOffset, a_forceWarp, a_velocity, a_collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetWorldImpl: SYMBOLS(tesv-2013-map); as in bshavok/bhkCharacterController.h
@@ -32,6 +32,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../declarations/NiRefObject.h"
 
 class hkTransform;
 
@@ -154,14 +155,6 @@ struct hkpSurfaceInfo
 };
 static_assert(sizeof(hkpSurfaceInfo) == 0x40, "surface info size");
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class bhkCharacterController : public NiRefObject

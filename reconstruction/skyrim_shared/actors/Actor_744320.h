@@ -124,8 +124,9 @@ struct BaseExtraList
     void* presence;  // 08
 };
 
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     BaseExtraList extraData;  // 00
     std::uint64_t unk10;      // 10
 };

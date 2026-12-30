@@ -5,10 +5,9 @@
 // BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::ReadFormIdFromBuffer: CRASHLOGGER_PDB(59818@2026.10.24); the last without the number the name list puts behind it
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSHandleRefObject, BSPointerHandle: from BSPointerHandleSmartPointer.h, labelled there
-// RefPlacement, RefPlacement::LoadGame, RefPlacement::reference, RefPlacement::position, RefPlacement::angle, RefPlacement::unk1C, HandleFor, CreateRefHandle17e640, g_nullHandle219e55c, a_*, handle: GUESS(low); the record has the layout of the one the merged 0x192040 writes
-// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// RefPlacement, RefPlacement::LoadGame, RefPlacement::reference, RefPlacement::position, RefPlacement::angle, RefPlacement::unk1C, HandleFor, CreateRefHandle17e640, g_nullHandle219e55c, a_*, handle, formID: GUESS(low); the record has the layout of the one the merged 0x192040 writes
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); without the number the name list puts behind it
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

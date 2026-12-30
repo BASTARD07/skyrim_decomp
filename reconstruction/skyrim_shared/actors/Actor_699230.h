@@ -31,6 +31,7 @@
 // Slot01 through Slot0D, unk*: GUESS(low); undeclared virtual functions and unknown ranges
 // savedForm, number, elementSize, unused, bits, bit, casterVisitor, casterIndex, proceed: GUESS(low); parameter and local names
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0E of forms; through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

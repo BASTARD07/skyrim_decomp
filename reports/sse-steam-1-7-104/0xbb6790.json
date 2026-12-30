@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "66066f1352521b5fe4769d70655f953be16c31c4cdeccdbc8b06fe990cab3e35",
+        "object_sha256": "0aa32313c52a0a12cefc44e67b08da1cb9a7d1f91444b8cf97f974abc14bccdd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSDirectAtModifier_bb6740.h",
@@ -47,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a85246dc7c0089b8a792bea82847e4c2a57d8a65",
+    "base_sha": "cba4dd162df5845995554d7d431863cc9c742b2d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -58,7 +58,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "65f45e325a4d4779b7f14aec1e52915816c94669",
+    "head_sha": "23184393b4131b7b7d326df13c4e353c73fd6811",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +71,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692647605,
+    "run_id": 52785440123,
     "rva": "0xbb6790",
     "schema": 2,
-    "source_sha256": "43475b37aece5aac7ec02d26feea5c3573c64462c8b75d95727259921a68141d",
+    "source_sha256": "7c7fcfaa6b2ae95d9df44f855d1f1a89398dae266aed3569fdfc026c5eef7555",
     "status": "pass",
     "symbols": [
       "?Update@BSDirectAtModifier@@QEAAXAEBVhkbContext@@M@Z"
@@ -110,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "8e803bee3c8f6514dcba6fd2a288b4decfffe4ca17319fcf8d4f00001cf2cd79",
           "code_sections": 1,
-          "object_sha256": "66066f1352521b5fe4769d70655f953be16c31c4cdeccdbc8b06fe990cab3e35"
+          "object_sha256": "0aa32313c52a0a12cefc44e67b08da1cb9a7d1f91444b8cf97f974abc14bccdd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSDirectAtModifier_bb6790.cpp",
-          "source_revision": "43475b37aece5aac7ec02d26feea5c3573c64462c8b75d95727259921a68141d"
+          "source_revision": "7c7fcfaa6b2ae95d9df44f855d1f1a89398dae266aed3569fdfc026c5eef7555"
         },
         "symbol_map_sha256": "2efaab86c73aad39e1358335521db11bf47ae377e097df0a1d7cfad6a8d344c0",
         "target": {
@@ -186,7 +186,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSDirectAtModifier_bb6790.cpp",
-    "digest": "43475b37aece5aac7ec02d26feea5c3573c64462c8b75d95727259921a68141d",
+    "digest": "7c7fcfaa6b2ae95d9df44f855d1f1a89398dae266aed3569fdfc026c5eef7555",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSDirectAtModifier_bb6740.h",

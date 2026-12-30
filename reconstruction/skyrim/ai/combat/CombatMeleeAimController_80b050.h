@@ -9,8 +9,8 @@
 // aimLocation, maxDistance, trackLastSeen, minDistance, CombatController_80b050::inventory, CombatInventory::reach: GUESS(low); the Fallout source has AimLocation, fMinDistance, pInventory and reach; maxDistance and trackLastSeen have no counterpart there
 // CombatUtilities::CalculateDistanceSquared, a_attacker, a_target: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatUtilities: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, only what this function uses
-// NiPoint3, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount: GUESS(low); NG has the count as _refCount
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // CombatAimController::Slot01..CombatAimController::Slot07, CombatAimController::Update, CombatAimController::GetAttackerRef, CombatAimController::GetTargetRef, kAiming, g_currentAITime: GUESS(low); Update is slot 8
 // CombatActorRef, CombatActorLock, CombatController, Actor: from the shared header CombatActorRef.h, labelled there
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
@@ -24,13 +24,9 @@
 #pragma once
 
 #include "CombatActorRef.h"
+#include "../../../declarations/NiRefObject.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 // A game setting: a virtual table, the value and the setting's name.
@@ -137,13 +133,6 @@ public:
 };
 static_assert(offsetof(CombatController_80b050, inventory) == 0x10, "CombatController_80b050::inventory offset");
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 enum class PRIORITY : std::uint32_t
