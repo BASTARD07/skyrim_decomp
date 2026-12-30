@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20745b386ed1e68c8c91f7d6f45d58d776fb369050d03e76b7854f931d3952ce.json",
+  "versions": [
+    {
+      "sha256": "20745b386ed1e68c8c91f7d6f45d58d776fb369050d03e76b7854f931d3952ce",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?RemoveEntityBatch@hkpWorld@@QEAAXPEAPEAVhkpEntity@@H@Z",
+        "?queueOperation@hkpWorld@@QEAAXAEBUBaseOperation@hkWorldOperation@@@Z",
+        "?g_monitorStreamTlsSlot@@3IA",
+        "?g_timerList19f5158@@3QBDB",
+        "?g_timer19f5168@@3QBDB",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?g_timer19f5178@@3QBDB",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "?g_timer19f5188@@3QBDB",
+        "?removePairs@hkpTypedBroadPhaseDispatcher@@QEBAXPEAVhkpBroadPhaseHandlePair@@H@Z",
+        "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?g_timer19f5198@@3QBDB",
+        "?fireEntityRemoved@hkpWorldCallbackUtil@@SAXPEAVhkpWorld@@PEAVhkpEntity@@@Z",
+        "?fireEntityRemoved@hkpEntityCallbackUtil@@SAXPEAVhkpEntity@@@Z",
+        "?Functionb5e890@hkpWorld@@QEAAXPEAVhkpEntity@@@Z",
+        "?Free@VertexIndexBuffer@@QEAAXXZ",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?g_timerEndList_afe840@@3QBDB",
+        "?ExecutePendingOperations@hkpWorld@@QEAAXXZ",
+        "?ExecutePendingBodyOperations@hkpWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}
