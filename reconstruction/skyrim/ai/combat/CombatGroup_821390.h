@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatTarget, CombatTarget::targetHandle, ActorHandle, BSPointerHandle, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // CombatGroup::Function821390, BSPointerHandle::handle, CombatTarget::unk04, a_handle, result, entry, i: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

@@ -4,7 +4,7 @@
 // BSTArrayAllocatorFunctor, IAllocatorFunctor: EXE_RTTI
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFaceGenAnimationData, BSFaceGenAnimationData::ReserveSharedList, ArrayCore, ArrayCore::ReserveFirst, SharedList423c60, SharedList423c60::Reserve, Release, owner, count, kInitialEntries423c60, g_faceGenShared31e1128: GUESS(low)
-// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared and labelled in the included bscore/BSTArray.h
+// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>

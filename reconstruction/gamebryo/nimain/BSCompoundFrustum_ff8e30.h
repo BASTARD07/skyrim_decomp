@@ -5,7 +5,7 @@
 // BSCompoundFrustum, CopyForPortal, RemoveEmptyGroups, BSPortal, BSOcclusionPlane, InsidePlanes, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, NiFrustumPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
 // planes, functionOperators, freePlane, freeOp, type, edgeFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // planeIndex, unrecovered00, unrecovered04, unrecovered30: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include "../../generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"

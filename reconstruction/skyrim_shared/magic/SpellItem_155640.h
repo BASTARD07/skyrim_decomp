@@ -7,7 +7,7 @@
 // effects, data, chargeTime, spellmakingChargeTime, baseEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tailData, flagsLow, flagBit24, flagsHigh: GUESS(low)
 // unknown20, unk30, unk70, unk90: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>

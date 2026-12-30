@@ -8,7 +8,7 @@
 // Function246fe0: GUESS(low); the name the merged unit skyrim_shared/actors/Character_68ebb0.h uses
 // g_secondsSinceLastFrame3275608: GUESS(low); the name the merged unit bsscript/GameFunctions_350030.h uses
 // ActorProcess::Function6f6130, BSHandleRefObject::unk08, BSHandleRefObject::unk0C, RACE_DATA::unk00, RACE_DATA::HasFaceGenHead, RACE_DATA::kFaceGenHeadBit, LipTaskPointer, LipTaskPointer::operator=, LipTaskPointer::ptr, a_actor, a_task, a_other, HighProcessData::unk000, TESObjectREFR::unk40, Actor::unkA0, TESRace::unk000, TESRace::unk10C, ActorProcess::unk00: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h

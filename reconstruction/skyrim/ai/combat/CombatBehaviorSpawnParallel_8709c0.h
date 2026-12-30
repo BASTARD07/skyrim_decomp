@@ -5,7 +5,7 @@
 // CombatBehaviorSpawnParallel::SaveGame, CombatBehaviorThread: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveValue, BGSSaveGameBuffer::SaveVariable: from the merged header BGSSaveGameBuffer.h, labelled there
 // SaveThread8732f0, SaveThreads, CombatBehaviorSpawnParallel::threads, CombatBehaviorSpawnParallel::flags, CombatBehaviorSpawnParallel::unk1C, CombatBehaviorSpawnParallel::child, a_buffer, a_thread, a_threads: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

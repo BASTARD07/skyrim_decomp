@@ -1,5 +1,4 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
-// The listing comes from the contributor-owned pack.
 // Code origin: original reconstruction from the pinned image listing; declarations adapted from
 // CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -12,13 +11,11 @@
 // TESObjectREFR, BSAnimationGraphEvent, NiAVObject, BGSLocation, NiPoint3, TESObjectCELL, TESTopicInfo, BGSAnimationSequencer, BGSKeyword, TESPackage, BGSScene, DialogueResponse, BGSDialogueBranch, ActorCause, ExtraDataList, TrapData, TrapEntry, TargetEntry, MagicCaster, MagicTarget, TESActorBase, BSFaceGenNiNode, BSFaceGenAnimationData, NiNode, BSAnimationUpdateData, Explosion, Projectile, BSAnimNoteReceiver, TESAmmo, BGSDecalGroup: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsIntimidated_1405D1E00: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown20, unknown98: GUESS(low)
-// BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
-#include "../../bscore/BSTArray.h"
 
 struct BSAnimationGraphEvent;
 class NiAVObject;

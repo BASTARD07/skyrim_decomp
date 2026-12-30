@@ -4,7 +4,7 @@
 // planes, functionOperators, freePlane, freeOp, prethreaded, type: CRASHLOGGER_PDB(59818@2026.10.24)
 // planeIndex, unrecovered04, unrecovered30, unrecoveredC0: GUESS(low) STANDIN
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

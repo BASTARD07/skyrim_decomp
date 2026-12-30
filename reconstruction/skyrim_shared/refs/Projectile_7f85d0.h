@@ -7,7 +7,7 @@
 // Projectile::Manager::Function7f85d0, Projectile::Manager::Function804040, Projectile::Manager::Function804210, Projectile::Manager::unk00, ObjectRefHandle::unk00, a_handles, a_functor, a_mode, guard, managerFunctor: GUESS(low)
 // PendingFunctor, ManagerFunctor, ManagerFunctor::manager: GUESS(low) STANDIN; the first functor carries nothing, the second one the manager
 // BSSpinLock: from bscore/BSSpinLock.h, labelled there
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

@@ -8,7 +8,7 @@
 // BSTaskThread: SYMBOLS(fo4-pdb)
 // Sleep, SetEvent, ReleaseSemaphore: OBSERVED; the kernel32 imports
 // ResumeThreads, kPauseThreads, taskEvent, pauseSemaphore, threads, pausedCount, pauseRequests, threadCount, unk00: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

@@ -10,7 +10,7 @@ TESBoundObject* BGSPackageDataObjectList::Function451d90() const
 {
     TESBoundObject* base = nullptr;
     if (items.size != 0) {
-        const ObjectListEntry& entry = static_cast<ObjectListEntry*>(items.data)[0];
+        const ObjectListEntry& entry = items[0];
         base = entry.object;
         if (!base) {
             ObjectRefHandlePtr refr(entry.handle);

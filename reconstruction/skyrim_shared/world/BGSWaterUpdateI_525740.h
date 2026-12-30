@@ -8,7 +8,7 @@
 // TrackedBody, TrackedBody::unk00, TrackedBody::handle, LOADED_REF_DATA::unk00, BGSWaterUpdateI::unk00, TESObjectREFR::unk30, kNoWaterHeight: GUESS(low); the tracked entries hold the handle of their reference at 0x20
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>

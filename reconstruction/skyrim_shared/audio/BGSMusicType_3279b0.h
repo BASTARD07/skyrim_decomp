@@ -9,7 +9,7 @@
 // BSIMusicTrack::unk02, ::unk03, ::unk04, ::unk05, ::unk06, ::unk07: GUESS(low); slot placeholders
 // BGSMusicType::unk00, ::unk0C, ::unk18: GUESS(low); unused regions of the subobject
 // BGSMusicType::DoUpdate: SIBLING(fo4-private@1b765c70, author-permission)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>

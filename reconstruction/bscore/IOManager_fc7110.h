@@ -4,7 +4,7 @@
 // IOManager, BSTArrayAllocatorFunctor: EXE_RTTI
 // IOManager::QueueTask, IOManager::tasks, IOTask, IAllocatorFunctor, TaskArray, TaskArray::Reserve, TaskArrayBase, AddSlot, Slot01, Slot02, unk*: GUESS(low)
 // PushBack, allocator, base, size, storage: GUESS(low)
-// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; declared and labelled in the included bscore/BSTArray.h
+// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>

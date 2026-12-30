@@ -2,7 +2,7 @@
 // Code origin: the compared body is adapted from the Fallout 4 decompilation; types, offsets and callees follow the pinned image listing
 // Adapted bodies: TESQuest::~TESQuest, from TESQuest::~TESQuest (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_4_f4.cpp:174, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_4_f4.cpp:174
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_4_f4.cpp:85 (PromoteTaskPointer::~PromoteTaskPointer resembles it; the names QueuedPromoteQuestTask and PromoteTaskPointer are used there; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, BGSStoryManagerTreeForm, TESFullName, BaseFormComponent: EXE_RTTI

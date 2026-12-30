@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_0_o2.cpp:530 BSCompoundFrustum::Process, :501 OverlapsActivePlanes (CC0-1.0)
 // BSCompoundFrustum, BSCompoundFrustum::Process, planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, type, onPass, onFail, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged BSCompoundFrustum_ff79c0.h has no Process; the array is a flat struct here
+// BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, type, onPass, onFail, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged BSCompoundFrustum_ff79c0.h has no Process
 // NiAVObject, worldBound, NiBound, center, radius, NiPlane, normal, constant, NiPoint3, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the object is reduced to the bound this function reads
 // NiBound::radiusAsInt: GUESS(low); mirrors the integer view of the radius in momusdigital/f4_decomp@ac7151ed
 // OverlapsActivePlanes, passed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSCompoundFrustumOperator::planeIndex: GUESS(low); as in the merged BSCompoundFrustum_ff79c0.h
 // PlaneSide, kNoSide, kPositiveSide, kNegativeSide, WhichSide: GUESS(low); as in the merged gamebryo/nimain/BSMultiBoundSphere_fe5810.h
 // planeIndex, kPlaneCount, side, bound, distance, currentOp, GetDistance, IsNotInside, a_plane, a_point, a_bound, a_planes, a_target, unk000: GUESS(low)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); declared and labelled in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
