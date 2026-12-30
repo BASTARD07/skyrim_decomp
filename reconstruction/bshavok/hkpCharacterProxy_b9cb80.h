@@ -18,7 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "bshavok/hkHeapArray_b96a60.h"
 #include "bshavok/hkVector4_1081450.h"
