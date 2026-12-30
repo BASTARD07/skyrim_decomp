@@ -90,7 +90,7 @@ public:
 
     NiPoint3 center;  // 00
 
-    // guess: the image clears the radius of a new sphere as a whole number
+    // guess: the radius of a new sphere is cleared as a whole number
     union
     {
         float        radius;      // 0C
@@ -130,7 +130,7 @@ static_assert(offsetof(NiSkinData, boneData) == 0x50, "NiSkinData::boneData");
 class NiSkinInstance
 {
 public:
-    void Functionf09cb0(NiBound* a_bound) const;  // compared: 0xf09cb0
+    void Functionf09cb0(NiBound* a_bound) const;  // drafted, not matched: 0xf09cb0
 
     std::uint8_t   unk00[0x10];
     NiSkinData*    skinData;              // 10

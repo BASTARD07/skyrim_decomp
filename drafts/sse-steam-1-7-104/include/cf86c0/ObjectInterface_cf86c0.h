@@ -203,7 +203,7 @@ public:
 
     static constexpr std::uint32_t kManagedBitIndex = 6;  // set while the value holds a reference to an object
 
-    GString ToString() const;  // compared: 0xcf86c0
+    GString ToString() const;  // drafted, not matched: 0xcf86c0
 
     ValueType GetType() const { return static_cast<ValueType>(type & kTypeMask); }
 

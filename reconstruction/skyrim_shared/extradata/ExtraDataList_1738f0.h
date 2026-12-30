@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ExtraDataList, BSExtraData, ExtraCellGrassData: EXE_RTTI
@@ -6,7 +6,8 @@
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, data, capacity, size, grassHandles, addGrassTask, AddCellGrassTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveExtraDataByType, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::DropGrassTask1738f0, recordKind, NiPointer::operator=, NiPointer::ptr, a_object, previous, remaining, list, writerOwner, readerCount, held, owner, kind, grass: GUESS(low)
-// AddCellGrassTask::IncRefCount, AddCellGrassTask::DecRefCount, AddCellGrassTask::refCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); names only
+// AddCellGrassTask::IncRefCount, AddCellGrassTask::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names that its NiRefObject uses for the same steps
+// AddCellGrassTask::refCount: GUESS(low)
 // Adapted bodies: none known. The origin check reports the small helpers cited below as similar to the sibling bodies named there; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 (NiPointer::operator= resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 (BSWriteLockGuard::BSWriteLockGuard resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; community headers; CrashLogger PDB names; the merged headers named below).
+// Source exposure: mixed (binary-analysis of the pinned image; community headers; CrashLogger PDB names; the merged headers named below; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::clouds, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::flags, Sky::Mode, kNone, kInterior, kSkyDomeOnly, kFull, Sky::ResetWeather, NiTexture::IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

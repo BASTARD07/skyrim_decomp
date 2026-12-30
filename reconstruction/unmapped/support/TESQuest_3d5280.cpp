@@ -19,6 +19,7 @@ void TESQuest::Function3d5280(BGSBaseAlias* alias)
     TESForm* form = FindAliasData(alias->GetID());
     aliasForms.RemoveElement(alias->GetID());
     if ((alias->flags & BGSBaseAlias::kReserves) && form) {
+        // NOTE: original does not test whether a count was found; without one the subtraction wraps around and that count is stored.
         std::uint32_t reservations = 0;
         g_reservedFormCounts209cc28.Find(form->GetFormID(), reservations);
         const std::uint32_t remaining = --reservations;
