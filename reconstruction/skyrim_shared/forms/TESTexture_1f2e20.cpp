@@ -10,7 +10,7 @@
 #include <cstdio>
 #include <cstring>
 
-#include "bscore/BSStringSetText_1271c0.h"
+#include "bscore/BSString_1271c0.h"
 
 // From the C library.
 extern "C" __declspec(dllimport) int isalpha(int a_character);
