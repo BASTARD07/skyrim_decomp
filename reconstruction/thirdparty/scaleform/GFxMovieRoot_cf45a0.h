@@ -14,6 +14,7 @@
 #include "GASFnCall_d0c840.h"
 #include "GFxValue_9911b0.h"
 #include "GRefCountImpl.h"
+#include "GFxSprite_cf45a0.h"
 
 // The game's side of a script function: it is called when a script calls the function.
 class GFxFunctionHandler : public GRefCountImpl
@@ -97,41 +98,6 @@ public:
 
 // Makes a value refer to a function (callee at 0xd0d660).
 void SetAsFunctiond0d660(GASValue* a_value, const BoundFunction& a_function);
-
-// A sprite. Partial view: the slots after the last one are left out.
-class GFxSprite
-{
-public:
-    virtual ~GFxSprite();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
-};
 
 // A running movie. Partial view: the virtual functions after CreateFunction are left out, and those before it have only their places.
 class GFxMovieRoot

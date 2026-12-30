@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9adfc0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "two forms of the walk over the variables; callees returning a number instead of a bool scored lower"
+      ],
+      "still_differs": "the start of the function, and where the locals are kept; about 75% of the instructions",
+      "suspected_cause": "the return types of the callees and the guard type are not known",
+      "best_similarity": 25.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6167c69a8eb7f9bd81b5a6a51828b5eab931eb937b8fa6545f9978975e97c27.json",
+  "versions": [
+    {
+      "sha256": "d6167c69a8eb7f9bd81b5a6a51828b5eab931eb937b8fa6545f9978975e97c27",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?UpdateHints@LoadOrder@@QEAAXXZ",
+        "??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@AEBV01@@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?Show@SidePanel_15f6f10@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@_NE@Z",
+        "?g_disableModText@@3QBDB",
+        "?g_enableModText@@3QBDB",
+        "?Localize@@YAPEBDPEBD@Z",
+        "?SetHintText@UI_bottomBar@@QEAAXIPEBD@Z",
+        "?g_unlikeText@@3QBDB",
+        "?g_likeText@@3QBDB",
+        "?HideHint@UI_bottomBar@@QEAAXI@Z",
+        "?ShowHint@UI_bottomBar@@QEAAXI@Z",
+        "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

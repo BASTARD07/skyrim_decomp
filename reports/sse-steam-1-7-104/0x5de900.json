@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e2cec8a8330398efdf9e635d4a26d4e48f37494800fb9b899a7d87f3f5cb9dc1",
+        "object_sha256": "99422cbc08975b2339c1e452ca7ebb601329f263e83d781cbf34467902a69e40",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -45,6 +45,7 @@
           "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h",
+          "reconstruction/skyrim_shared/tempeffects/ReferenceEffectController_5d6b70.h",
           "reconstruction/skyrim_shared/tempeffects/ReferenceEffect_36d190.h",
           "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.cpp",
           "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.h",
@@ -54,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -65,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +79,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52699007736,
     "rva": "0x5de900",
     "schema": 2,
-    "source_sha256": "4e75a6dd4106e34a635781585db139eea87c96700bb1ab178fb61741a93f4724",
+    "source_sha256": "9ba04c1c1804099902f8eab57d50fba030d1a99948af89711df1d0ea111efefb",
     "status": "pass",
     "symbols": [
       "?Update@ShaderReferenceEffect@@UEAA_NM@Z"
@@ -117,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "dbeb843dbf5295e49b2bb3768da4cce16674dc8e8510c4e056c49773f9cef1fc",
           "code_sections": 4,
-          "object_sha256": "e2cec8a8330398efdf9e635d4a26d4e48f37494800fb9b899a7d87f3f5cb9dc1"
+          "object_sha256": "99422cbc08975b2339c1e452ca7ebb601329f263e83d781cbf34467902a69e40"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -214,7 +215,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.cpp",
-          "source_revision": "4e75a6dd4106e34a635781585db139eea87c96700bb1ab178fb61741a93f4724"
+          "source_revision": "9ba04c1c1804099902f8eab57d50fba030d1a99948af89711df1d0ea111efefb"
         },
         "symbol_map_sha256": "1954f5d70502dac3e7941d128cdafdbd98e6196c361b4257dc891511283bb8e4",
         "target": {
@@ -227,7 +228,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.cpp",
-    "digest": "4e75a6dd4106e34a635781585db139eea87c96700bb1ab178fb61741a93f4724",
+    "digest": "9ba04c1c1804099902f8eab57d50fba030d1a99948af89711df1d0ea111efefb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -245,6 +246,7 @@
       "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR_785fe0.h",
+      "reconstruction/skyrim_shared/tempeffects/ReferenceEffectController_5d6b70.h",
       "reconstruction/skyrim_shared/tempeffects/ReferenceEffect_36d190.h",
       "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.cpp",
       "reconstruction/skyrim_shared/tempeffects/ShaderReferenceEffect_5de900.h",

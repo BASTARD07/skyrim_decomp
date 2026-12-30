@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc94595bdc1a214d98a55b2839971f5a707263a4f53a71444cff5182d51b1a28.json",
+  "versions": [
+    {
+      "sha256": "dc94595bdc1a214d98a55b2839971f5a707263a4f53a71444cff5182d51b1a28",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "?sub_1408E7530@MapMenu_99ee30@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function996a00@MapCamera@@QEBA_NXZ",
+        "?g_interfaceStrings21a05c8@@3PEBVInterfaceStrings@@EB",
+        "?PlaySound@@YAXPEBD@Z",
+        "?Function996a20@MapCamera@@QEAAXXZ",
+        "?g_localMapWasShown3258c10@@3_NA",
+        "?Function99e640@MapMenu_99ee30@@QEAAX_N@Z",
+        "?Function99dac0@MapMenu_99ee30@@QEAAXXZ",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?g_menuControlsSingleton@@3PEAVMenuControls@@EA",
+        "?UnregisterHandler@MenuControls@@QEAAXPEAVMenuEventHandler@@@Z",
+        "?g_menuManager219e5c0@@3PEAVMenuManager@@EA",
+        "?g_mapFadeTimeSetting20bc370@@3VSetting@@A",
+        "?Function98dd00@@YAX_N0M0M@Z",
+        "?Function9a0020@@YAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

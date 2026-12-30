@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "three forms of the recursive walk over a type description: a switch, a chain of tests, other settings"
+      ],
+      "still_differs": "the frame is larger by 0x10 bytes, and two arguments stay in memory in the target; about 44% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 56.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "about 120 orders of the members, helpers"
       ],
       "still_differs": "one member is cleared one step earlier",

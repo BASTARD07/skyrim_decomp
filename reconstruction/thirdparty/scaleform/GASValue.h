@@ -11,8 +11,9 @@
 // GASValue, DropRefs, ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
 // kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
+// extensions, unk559: GUESS(low); after the built-in name whose member changes it
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
-// GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
+// GASObjectInterface::GetScriptObjectType, kMovieClip, a_type, a_string: GUESS(low)
 // GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectMember::GASObjectMember, GASObjectMember::operator=, GASObjectMember::GetMemberValue, GASObjectFunctionReference, GASObjectFunctionReference::GASObjectFunctionReference, GASObjectFunctionReference::operator=, GASObjectFunctionReference::~GASObjectFunctionReference, kWeakFrame, kWeakFunction, Init, SetLocalFrame, function, localFrame, flags, GASMemberKey, name, FindMemberIndexSensitive, FindMemberIndexInsensitive, AssignFunctionValue, operator=, propertyFlags, resolver, members: GUESS(low)
 #pragma once
 
@@ -72,6 +73,7 @@ public:
     // Makes a value with only its type tag set; the value bytes are written by the caller.
     explicit GASValue(ValueType a_type) : type(static_cast<std::uint8_t>(a_type)) {}
     explicit GASValue(GFxASCharacter* a_character);  // callee at 0xd0bc90
+    explicit GASValue(const GASString& a_string) : type(kString), stringNode(a_string.node) { stringNode->AddRef(); }
     ~GASValue();                                     // callee at 0xd0be30
 
     void SetInteger(std::int32_t a_value)
@@ -199,7 +201,8 @@ public:
     std::uint64_t     unk540;                   // 540
     std::uint64_t     unk548;                   // 548
     GASObject*        globalObject;             // 550
-    std::uint64_t     unk558;                   // 558
+    std::uint8_t      extensions;               // 558; 1 when the extensions of the script language are on, 2 when they are off
+    std::uint8_t      unk559[7];                // 559
     std::uint64_t     unk560;                   // 560
 };
 static_assert(sizeof(GASGlobalContext) == 0x568, "GASGlobalContext size");
@@ -247,11 +250,12 @@ public:
     virtual bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags);  // 03
     virtual void GASObjectInterface_04(void);                                                                                      // 04
     virtual void GASObjectInterface_05(void);                                                                                      // 05
-    virtual void GASObjectInterface_06(void);                                                                                      // 06
+    virtual bool GASObjectInterface_06(GASStringContext* a_context, const GASString& a_name);                                      // 06
     virtual void GASObjectInterface_07(void);                                                                                      // 07
     virtual void GASObjectInterface_08(void);                                                                                      // 08
     virtual void GASObjectInterface_09(void);                                                                                      // 09
-    virtual void GASObjectInterface_0A(void);                                                                                      // 0A
+    virtual bool GASObjectInterface_0A(GASStringContext* a_context, const GASString& a_name, const GASValue& a_value,
+                                       const GASPropFlags& a_flags);                                                               // 0A
     virtual bool FindMember(GASStringContext* a_context, const GASString& a_name, GASValue* a_value);                              // 0B
     virtual void GASObjectInterface_0C(void);                                                                                      // 0C
     virtual void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object);                                             // 0D
@@ -275,6 +279,8 @@ public:
     explicit GASObject(GASEnvironment* a_env);  // callee at 0xd10f50
 
     bool SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags) override;  // 03, callee at 0xd13d30
+    bool GASObjectInterface_0A(GASStringContext* a_context, const GASString& a_name, const GASValue& a_value,
+                               const GASPropFlags& a_flags) override;                                                              // 0A, callee at 0xd14300
     bool FindMember(GASStringContext* a_context, const GASString& a_name, GASValue* a_value) override;                              // 0B, callee at 0xd12990
     void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object) override;                                             // 0D, callee at 0xcf8630
 

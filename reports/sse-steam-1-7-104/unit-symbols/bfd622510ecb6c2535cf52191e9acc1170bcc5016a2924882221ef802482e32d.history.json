@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bfd622510ecb6c2535cf52191e9acc1170bcc5016a2924882221ef802482e32d.json",
+  "versions": [
+    {
+      "sha256": "bfd622510ecb6c2535cf52191e9acc1170bcc5016a2924882221ef802482e32d",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?ConvertToLimitsbacb10@hkpConstraintInstance_bacb10@@QEAAPEAV1@XZ",
+        "?addReference@hkReferencedObject@@QEBAXXZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkpRagdollLimitsData@@QEAA@XZ",
+        "?setConeLimitStabilization@hkpRagdollLimitsData@@QEAAX_N@Z",
+        "??0hkpHingeLimitsData_bacb10@@QEAA@XZ",
+        "??0hkpConstraintInstance_bacb10@@QEAA@PEAVhkpEntity@@0PEAVhkpConstraintData@@W4ConstraintPriority@0@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ"
+      ]
+    }
+  ]
+}

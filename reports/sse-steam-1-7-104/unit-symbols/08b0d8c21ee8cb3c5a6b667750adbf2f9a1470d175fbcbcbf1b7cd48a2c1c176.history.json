@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/08b0d8c21ee8cb3c5a6b667750adbf2f9a1470d175fbcbcbf1b7cd48a2c1c176.json",
+  "versions": [
+    {
+      "sha256": "08b0d8c21ee8cb3c5a6b667750adbf2f9a1470d175fbcbcbf1b7cd48a2c1c176",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "?LoadSkeletonFile@BehaviorFileLoader@@SAPEAVhkReferencedObject@@PEBD0AEAVhkbAssetLoader@@AEAVhkbCharacter@@@Z",
+        "?g_class32612d0@@3VhkClass@@B",
+        "?g_class32705e0@@3VhkClass@@B",
+        "?GetName@hkClass@@QEBAPEBDXZ",
+        "?findObjectByType@hkRootLevelContainer_b2ef70@@QEBAPEAXPEBDPEBX@Z",
+        "?g_class3270700@@3VhkClass@@B",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkaRagdollInstance@@QEAA@AEBV?$hkArray@PEAVhkReferencedObject@@@@0PEBUhkaSkeleton@@AEBV?$hkArray@H@@@Z",
+        "?SetRagdoll@hkbRagdollDriver@@QEAAXPEAVhkaRagdollInstance@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?g_class3270100@@3VhkClass@@B",
+        "?addReference@hkReferencedObject@@QEBAXXZ",
+        "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ",
+        "??3hkaRagdollInstance@@SAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

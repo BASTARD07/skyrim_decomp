@@ -51,6 +51,7 @@
 #include "bsmain/Setting_86b5d0.h"
 #include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
+#include "../pathfinding/BSTSmartPointerIntrusiveRefCount_68e150.h"
 
 class Actor;
 class BSAnimationGraphEvent;
@@ -71,28 +72,6 @@ using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ActorHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
-
-// Takes and gives back shares of an object that counts them in _refCount.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-    static T* Acquire(T* a_object)
-    {
-        if (a_object) {
-            // the count is shared across threads
-            _InterlockedIncrement(reinterpret_cast<long*>(&a_object->_refCount));
-        }
-        return a_object;
-    }
-
-    static void Release(T* a_object)
-    {
-        // the count is shared across threads
-        if (a_object && _InterlockedDecrement(reinterpret_cast<long*>(&a_object->_refCount)) == 0) {
-            delete a_object;
-        }
-    }
-};
 
 // Keeps a counted object alive while it is held. The copy constructor is explicit, so `a = b` initialization and
 // return by value go through the converting constructor. That it is explicit is inferred: the 2013 map lists both

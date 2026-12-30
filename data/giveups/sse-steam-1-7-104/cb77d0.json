@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "about five forms on the merged span search; 64-bit indices and a plain clearing loop gained most"
+      ],
+      "still_differs": "the start of the function and the registers; about 48% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 52.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "other forms of the bounds"
       ],
       "still_differs": "the target works out one sum twice",

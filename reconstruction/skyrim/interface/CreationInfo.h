@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
 // CollectionInfo_5902a0: from MarketplaceContentCollection_5902a0.h, labelled there
-// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
+// CreationInfo, HasId, GetUnkD5, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD5, unkD6, liked, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, unk128, unk140, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -28,11 +28,17 @@ public:
     // True when the text is this content's identifier.
     bool HasId(CreationsString a_id);  // callee at 0x1189f0
 
+    // The byte at 0xD5, which the load order page hands to its side panel.
+    std::uint8_t GetUnkD5() const { return unkD5; }
+
     std::uint8_t    unk00[0x80];  // 00
     CreationsString contentId;    // 80
     std::uint8_t    unk90[0x20];  // 90
     std::uint64_t   unkB0;        // B0
-    std::uint8_t    unkB8[0x21];  // B8
+    std::uint8_t    unkB8[0x1D];  // B8
+    std::uint8_t    unkD5;        // D5
+    std::uint8_t    unkD6[0x02];  // D6
+    bool            liked;        // D8; guess: the load order page offers to take a like back while it is set
     bool            unkD9;        // D9
     std::uint8_t    unkDA[0x04];  // DA
     bool            unkDE;        // DE
@@ -43,10 +49,13 @@ public:
     std::uint8_t    unkE6[0x1A];  // E6
     std::uint64_t   unk100;       // 100, used when unk108 is not set
     std::uint64_t   unk108;       // 108, kNotSet when there is none
-    std::uint8_t    unk110[0x60]; // 110
+    std::uint8_t    unk110[0x18];  // 110
+    std::vector<std::string> unk128;  // 128
+    std::uint8_t    unk140[0x30];  // 140
 };
 static_assert(offsetof(CreationInfo, contentId) == 0x80, "CreationInfo::contentId");
 static_assert(offsetof(CreationInfo, unk100) == 0x100, "CreationInfo::unk100");
+static_assert(offsetof(CreationInfo, unk128) == 0x128, "CreationInfo::unk128");
 static_assert(sizeof(CreationInfo) == 0x170, "CreationInfo size");
 
 class CollectionInfo_5902a0;

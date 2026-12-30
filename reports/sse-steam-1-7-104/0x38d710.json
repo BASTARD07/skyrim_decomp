@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "86304201c9628f2b784a3e64bb55e988d2d4ba7c2d7158e17b0f30bf904486b3",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.cpp",
+          "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.h",
+          "reconstruction/skyrim_shared/perks/TESObjectREFR_38d550.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "806df0b93c3801b626cba02ee9ed039e37eb82270f45fb0896884a61d457e98c",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "3dfaaf3e4badf712ccd4d01f2e0ffbfb1d88237a1ab2cdd6b7abe73cde01f70d",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52699007736,
+    "rva": "0x38d710",
+    "schema": 2,
+    "source_sha256": "9aafbfa7f5de9255615e9046ed5c83bc2683e79aa44579e839ef912d5c548682",
+    "status": "pass",
+    "symbols": [
+      "?MultiplyActorValueMult@BGSEntryPointPerkEntry@@SAXPEAVTESObjectREFR@@IEPEAPEAXPEAVBGSEntryPointFunctionData@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "806df0b93c3801b626cba02ee9ed039e37eb82270f45fb0896884a61d457e98c",
+      "normalized_sha256": "3dfaaf3e4badf712ccd4d01f2e0ffbfb1d88237a1ab2cdd6b7abe73cde01f70d",
+      "rva": 3725072,
+      "size": 210
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon, screened by a second gemini-4-neon run, assembled and checked by Claude Sonnet 5.5",
+  "function_id": "sse-steam-1-7-104-0x38d710",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d14b8f5b476689d52f6c1ddf4bc8e099a2f4ab4876dd47012b3ed0eebb6b4b0d",
+          "code_sections": 1,
+          "object_sha256": "86304201c9628f2b784a3e64bb55e988d2d4ba7c2d7158e17b0f30bf904486b3"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 206,
+          "code_bytes_total": 210,
+          "eh": {
+            "bytes": 124,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 18,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 52,
+          "unwind_chained_entries": 6,
+          "unwind_entries": 7
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3725072,
+          "size": 210,
+          "symbol": "?MultiplyActorValueMult@BGSEntryPointPerkEntry@@SAXPEAVTESObjectREFR@@IEPEAPEAXPEAVBGSEntryPointFunctionData@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.cpp",
+          "source_revision": "9aafbfa7f5de9255615e9046ed5c83bc2683e79aa44579e839ef912d5c548682"
+        },
+        "symbol_map_sha256": "7c1853dae059733fea8280c747acb01a2c8af15aafe24889eaa0a32a1a207b21",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x38d710"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.cpp",
+    "digest": "9aafbfa7f5de9255615e9046ed5c83bc2683e79aa44579e839ef912d5c548682",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.cpp",
+      "reconstruction/skyrim_shared/perks/BGSEntryPointPerkEntry_38d710.h",
+      "reconstruction/skyrim_shared/perks/TESObjectREFR_38d550.h"
+    ]
+  },
+  "submitter": "taylorturnerit",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7c1853dae059733fea8280c747acb01a2c8af15aafe24889eaa0a32a1a207b21.json",
+    "sha256": "7c1853dae059733fea8280c747acb01a2c8af15aafe24889eaa0a32a1a207b21"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

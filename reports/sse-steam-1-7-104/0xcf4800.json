@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,12 +25,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2c84ad5e8d8684d1762a2a3fcabebfe140bfa1d97fb7b180db4ba4bb07f80550",
+        "object_sha256": "743a37c0c996b3abda9bc6e2c4fcc0a2157172270a59f37ca8a63cb3230b787b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",
           "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.cpp",
           "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.h",
+          "reconstruction/thirdparty/scaleform/GFxSprite_cf45a0.h",
           "reconstruction/thirdparty/scaleform/GFxValue_9911b0.h",
           "reconstruction/thirdparty/scaleform/PagedStackcf69d0.h"
         ]
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "d2f3749ef48b0dfe38efbbc45fd6abca212c9930",
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "eafbadf9a928c17ca727034b0ad9a22770946c43f24b9313cb271482d5044b48",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52672019632,
+    "run_id": 52699007736,
     "rva": "0xcf4800",
     "schema": 2,
-    "source_sha256": "87bace5ec32b4aa98ecebe5fa45b58137b30ae8814ed708d210c1855063be670",
+    "source_sha256": "93393070f938b8794d1189c2d18e274dd23bfbf0c6c96b5919db08b5e6a4d7d3",
     "status": "pass",
     "symbols": [
       "?CreateObject@GFxMovieRoot@@UEAAXPEAVGFxValue@@PEBDPEBV2@I@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e5d96b07b2d7fcd5ca627822e1f535a57c3c448457000099c5fcdae5eab5627d",
           "code_sections": 1,
-          "object_sha256": "2c84ad5e8d8684d1762a2a3fcabebfe140bfa1d97fb7b180db4ba4bb07f80550"
+          "object_sha256": "743a37c0c996b3abda9bc6e2c4fcc0a2157172270a59f37ca8a63cb3230b787b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.cpp",
-          "source_revision": "87bace5ec32b4aa98ecebe5fa45b58137b30ae8814ed708d210c1855063be670"
+          "source_revision": "93393070f938b8794d1189c2d18e274dd23bfbf0c6c96b5919db08b5e6a4d7d3"
         },
         "symbol_map_sha256": "b44974f62b6516efed1d302c517e790f5f19311044997acdf676331df629a3ef",
         "target": {
@@ -180,12 +181,13 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.cpp",
-    "digest": "87bace5ec32b4aa98ecebe5fa45b58137b30ae8814ed708d210c1855063be670",
+    "digest": "93393070f938b8794d1189c2d18e274dd23bfbf0c6c96b5919db08b5e6a4d7d3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",
       "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.cpp",
       "reconstruction/thirdparty/scaleform/GFxMovieRoot_cf4800.h",
+      "reconstruction/thirdparty/scaleform/GFxSprite_cf45a0.h",
       "reconstruction/thirdparty/scaleform/GFxValue_9911b0.h",
       "reconstruction/thirdparty/scaleform/PagedStackcf69d0.h"
     ]

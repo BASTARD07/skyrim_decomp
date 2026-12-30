@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxSprite_cf45a0.h"
 
 class GASEnvironment;
 class GFxValue;
@@ -24,40 +25,6 @@ class GASValue
 {
 public:
     std::uint8_t unk00[0x20];  // 00
-};
-
-class GFxSprite
-{
-public:
-    virtual ~GFxSprite();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
 };
 
 class GFxMovieRoot

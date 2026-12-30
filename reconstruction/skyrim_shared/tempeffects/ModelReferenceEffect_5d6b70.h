@@ -20,6 +20,7 @@
 
 #include "../refs/BSPointerHandleLookup.h"
 #include "TESObjectREFR_2f6900.h"
+#include "ReferenceEffectController_5d6b70.h"
 
 class BSFixedString
 {
@@ -165,27 +166,6 @@ static_assert(offsetof(NiAVObject, controllers) == 0x18, "NiAVObject::controller
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual NiAVObject* GetAttachRoot();  // 0F
-};
 
 class BSTempEffect
 {

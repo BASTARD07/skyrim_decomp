@@ -1,15 +1,17 @@
-// Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
+// Source exposure: mixed (pinned image listing, CrashLogger names and community declarations; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original declarations with labelled names and interface order.
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // impl, TESLoadGameEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSmartPointer, BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, g_player, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>
+#include "BSTSmartPointer_9dc350.h"
 
 enum class BSEventNotifyControl : std::uint32_t { kContinue };
 
@@ -31,16 +33,6 @@ public:
 };
 
 struct TESLoadGameEvent;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
 
 void ReportMissingEventName();
 
@@ -139,17 +131,6 @@ namespace BSScript
         virtual IObjectHandlePolicy* GetObjectHandlePolicy() = 0;
     };
 }
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* get() const noexcept { return pointer; }
-    T* operator->() const noexcept { return pointer; }
-
-private:
-    T* pointer;  // 000
-};
 
 // Other interface subobjects precede this unit's event sink.
 class SkyrimVMEventPrefix

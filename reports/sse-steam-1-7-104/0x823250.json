@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "24478ad9585ca1b3c5310510e6a1055083c57c96de268cf8f82c03d55ebc81d3",
+        "object_sha256": "357c3f79fc83c24128861f479b310ec6bbb8e2075a3cdd59cddd58abb356c1fe",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
           "reconstruction/gamebryo/nimain/NiAVObject_1061340.h",
+          "reconstruction/gamebryo/nimain/NiObject_201d80.h",
           "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
           "reconstruction/skyrim/ai/combat/CombatEquipment_823250.cpp",
           "reconstruction/skyrim/ai/combat/CombatEquipment_823250.h",
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7264a6f197ce2db328e8c33a85ceede4aa3175d0",
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f8cf561b17a370767c19a3e8bb8edd981ab6e8bd",
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630116977,
+    "run_id": 52699007736,
     "rva": "0x823250",
     "schema": 2,
-    "source_sha256": "0a00ac6a35d61140536f7e89a36b7d13770862d097f24672082fd923a8a8c243",
+    "source_sha256": "d0cccb637fe8cd75c787ba17c5b71a188ae5702925181be91458f9908061486e",
     "status": "pass",
     "symbols": [
       "??0CombatEquipment@@QEAA@XZ"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "c43217aaccf379058d68572b7d18a3c6bb002c709812ecaa527c3d7550bb7395",
           "code_sections": 4,
-          "object_sha256": "24478ad9585ca1b3c5310510e6a1055083c57c96de268cf8f82c03d55ebc81d3"
+          "object_sha256": "357c3f79fc83c24128861f479b310ec6bbb8e2075a3cdd59cddd58abb356c1fe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatEquipment_823250.cpp",
-          "source_revision": "0a00ac6a35d61140536f7e89a36b7d13770862d097f24672082fd923a8a8c243"
+          "source_revision": "d0cccb637fe8cd75c787ba17c5b71a188ae5702925181be91458f9908061486e"
         },
         "symbol_map_sha256": "94d421d09e963f6d0dc3239efcc48b4e05edfc7c4aeddcc12a91c34435da77bd",
         "target": {
@@ -203,11 +204,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatEquipment_823250.cpp",
-    "digest": "0a00ac6a35d61140536f7e89a36b7d13770862d097f24672082fd923a8a8c243",
+    "digest": "d0cccb637fe8cd75c787ba17c5b71a188ae5702925181be91458f9908061486e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",
       "reconstruction/gamebryo/nimain/NiAVObject_1061340.h",
+      "reconstruction/gamebryo/nimain/NiObject_201d80.h",
       "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
       "reconstruction/skyrim/ai/combat/CombatEquipment_823250.cpp",
       "reconstruction/skyrim/ai/combat/CombatEquipment_823250.h",

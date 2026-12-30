@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "about three forms of a product with an inverse, on the merged inverse"
+      ],
+      "still_differs": "the target keeps many more values in vector registers; about 79% of the instructions",
+      "suspected_cause": "another matrix helper",
+      "best_similarity": 21.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "other forms of the product"
       ],
       "still_differs": "the target works on the four columns side by side",
