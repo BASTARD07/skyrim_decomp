@@ -9,7 +9,7 @@
         "several hundred source forms scored with a direct compile",
         "helpers for the cache and the search"
       ],
-      "still_differs": "the target uses a frame pointer and keeps the status in one more register",
+      "still_differs": "the steps and their order agree, but the locals are laid out in another way",
       "suspected_cause": "the class of the search object",
       "best_similarity": 54.27,
       "similarity_basis": "aligned matching bytes of the last compare",

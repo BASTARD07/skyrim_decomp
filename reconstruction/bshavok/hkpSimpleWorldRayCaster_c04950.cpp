@@ -16,10 +16,10 @@ float hkpSimpleWorldRayCaster::AddBroadPhaseHandle(const hkpBroadPhaseHandle* a_
     if (shape) {
         if (filter->IsCollisionEnabled(input[a_castIndex], *body)) {
             const auto* transform = body->motion;
-            shapeInput.from.quad = transform->Local(input[a_castIndex].from);
-            shapeInput.to.quad = transform->Local(input[a_castIndex].to);
+            shapeInput.from.quad = ToLocal(*transform, input[a_castIndex].from);
+            shapeInput.to.quad = ToLocal(*transform, input[a_castIndex].to);
             shapeInput.collisionFilterInfo = input[a_castIndex].filterInfo;
-            const hkBool hit = shape->castRay(shapeInput, *result);
+            const hkBool hit = shape->CastRayImpl(shapeInput, *result);
             if (hit) {
                 result->rootCollidable = body;
                 const __m128 normal = result->normal;

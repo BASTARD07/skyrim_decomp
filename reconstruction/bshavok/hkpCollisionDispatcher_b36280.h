@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CreateNullAgentb3cbd0, GetPenetrationsb3cbb0, GetClosestPointsb3cba0, LinearCastb3cbc0, CreateNullb36440, DestroyNullb36450, ProcessNullb36460, i, j: GUESS(low)
 // hkpCollisionDispatcher and its parts: from bshavok/hkpCollisionDispatcher_b345a0.h, labelled there
+// kDefaultPriority: GUESS(low)
 #pragma once
 
 #include "hkpCollisionDispatcher_b345a0.h"

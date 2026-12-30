@@ -1,10 +1,10 @@
-// Source exposure: mixed (pinned image listing; community declarations, CrashLogger PDB names and sibling decompilation code through Sweep3Axisc111d0.h).
+// Source exposure: mixed (pinned image listing; community declarations, CrashLogger PDB names and sibling decompilation code through hkpBroadPhase_c111d0.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// 0xc111d0 Sweep3Axisc111d0::ShiftNodes
+// 0xc111d0 hkp3AxisSweep::ShiftNodes
 // Adapted bodies: none
-#include "Sweep3Axisc111d0.h"
+#include "hkpBroadPhase_c111d0.h"
 
 // One when the first place is before the second, else zero.
 inline std::uint32_t IsBefore(std::int32_t a_first, std::int32_t a_second)
@@ -14,7 +14,7 @@ inline std::uint32_t IsBefore(std::int32_t a_first, std::int32_t a_second)
 
 // Moves the places of every box up for the end points of a box that was put into the lists: one step for
 // each new end point that comes before the place.
-void Sweep3Axisc111d0::ShiftNodes(hkpBpNode* a_nodes, std::int32_t a_numNodes, const hkpBpNode& a_inserted)
+void hkp3AxisSweep::ShiftNodes(hkpBpNode* a_nodes, std::int32_t a_numNodes, const hkpBpNode& a_inserted)
 {
     // For each place, the last places that the two new end points of its axis leave alone.
     hkpBpNode low;

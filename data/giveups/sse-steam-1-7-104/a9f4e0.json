@@ -9,7 +9,7 @@
         "several hundred source forms scored with a direct compile",
         "the steps of a merged unit"
       ],
-      "still_differs": "the product loads its operands in another order",
+      "still_differs": "the best form scored by direct compile still takes the operands of the product in another order; the similarity here is from the last project compare, not from that form",
       "suspected_cause": "the quaternion class",
       "best_similarity": 2.6,
       "similarity_basis": "aligned matching bytes of the last compare",

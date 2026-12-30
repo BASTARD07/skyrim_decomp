@@ -6,9 +6,9 @@
 // Adapted bodies: none
 #include "hkpMoppRayBundleMachine_b92ca0.h"
 
-// The code counts in units of this many per world unit of its scale.
+// guess: the scale of the code is for 16-bit fractions; this brings it to whole units.
 constexpr float kMoppUnitsPerWorldUnit = 1.0f / 65536.0f;
-// The first byte of a program that has no header of its own.
+// guess: a program that starts with this byte is walked in another way; what the byte means is not known here.
 constexpr std::uint8_t kTermFirstByte = 0xD;
 
 // Brings one coordinate of the four rays into the units of the code: from the origin of the code, then scaled.
@@ -49,10 +49,10 @@ hkVector4Comparison hkpMoppRayBundleMachine::QueryBundle(const hkpShapeContainer
     ToCodeUnits<0xAA>(rays.from[2], rays.to[2], from[2], to[2], a_code->offset, state.scale);
     rays.mask = a_mask;
     input = &a_input;
-    hits = g_noHits325b810;
+    hits.mask = g_masks_325b810[0];
     state.unk30 = nullptr;
     state.primitiveOffset = 0;
     unkE0 = (data[0] != kTermFirstByte) - 1;
-    QueryBundleOnCode(*this, state, data, rays, 0);
+    QueryBundleOnCode(state, data, rays, 0);
     return hits;
 }

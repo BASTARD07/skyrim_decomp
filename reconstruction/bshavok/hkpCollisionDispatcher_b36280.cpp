@@ -54,6 +54,7 @@ void hkpCollisionDispatcher::Initialize_b36280()
     Functionb3ca60();
     collisionAgentRegistered = false;
 
+    // guess: the call above registers agents and may change the priorities, so the two tables of the second kind start over.
     if (debugAgent3Table) {
         for (std::int32_t i = 0; i < 32; i++) {
             for (std::int32_t j = 0; j < 32; j++) {

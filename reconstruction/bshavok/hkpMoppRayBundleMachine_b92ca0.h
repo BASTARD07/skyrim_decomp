@@ -4,8 +4,9 @@
 // hkpShapeRayBundleCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only declared there, the members are from the listing
 // from, to: CRASHLOGGER_PDB(59818@2026.10.24); it gives these names to the members of hkpShapeRayCastInput
 // MoppBundleRays, MoppBundleState: GUESS(low) STANDIN; only what these functions need is declared
-// mask, offset, primitiveOffset, scale, unk30, QueryBundleOnCode, a_machine, a_state, a_data, a_rays, a_depth, ToCodeUnits, Axis, a_start, a_end, a_from, a_to, a_offset, a_scale: GUESS(low); the offsets and sizes come with the listing
-// g_noHits325b810, kMoppUnitsPerWorldUnit, kTermFirstByte: GUESS(low)
+// mask, offset, primitiveOffset, scale, unk30, ToCodeUnits, Axis, a_start, a_end, a_from, a_to, a_offset, a_scale: GUESS(low); the offsets and sizes come with the listing
+// g_masks_325b810: GUESS(low); as in bshavok/FreeFunction_bf8300.h
+// kMoppUnitsPerWorldUnit, kTermFirstByte: GUESS(low)
 // hkpMoppRayBundleMachine, QueryBundle, hkVector4Comparison, MoppCodeData: declared and labelled in the included headers
 #pragma once
 
@@ -36,8 +37,4 @@ struct MoppBundleState
 };
 static_assert(sizeof(MoppBundleState) == 0x40, "MoppBundleState size");
 
-extern const hkVector4Comparison g_noHits325b810;  // data at 0x325b810
-
-// The walk itself, a member of the machine that the merged header does not declare.
-void QueryBundleOnCode(hkpMoppRayBundleMachine& a_machine, const MoppBundleState& a_state, const std::uint8_t* a_data, const MoppBundleRays& a_rays,
-    std::int32_t a_depth);  // callee at 0xb92e60
+extern const __m128 g_masks_325b810[];  // the table of lane masks; the first one has no lane set
