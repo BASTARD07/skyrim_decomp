@@ -96,7 +96,9 @@ public:
         bool computeWorldFromModel, bool useCharacterWorldFromModel, std::int32_t poseMatchingBone0, std::int32_t poseMatchingBone1, std::int32_t poseMatchingBone2);
 
     float                     m_ragdollBlendOutTime;             // 10
-    std::uint8_t              unk14[0x3C];                       // 14
+    std::uint8_t              unk14[0x9];                        // 14
+    bool                      unk1D;                             // 1D
+    std::uint8_t              unk1E[0x32];                       // 1E
     hkbWorldFromModelModeData m_worldFromModelModeDataInternal;  // 50
     hkArray<std::int32_t>     reportingWhenKeyframed;            // 58
     std::uint8_t              unk68[0x18];                       // 68

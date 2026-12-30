@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dc63b48749ef96a05fe657f32e39f2e3a4026aed0d7ddb9c671ebc4c74dbf21.json",
+  "versions": [
+    {
+      "sha256": "9dc63b48749ef96a05fe657f32e39f2e3a4026aed0d7ddb9c671ebc4c74dbf21",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3c8efa35",
+        "__imp_TlsGetValue",
+        "?setUpLegs@hkbFootIkDriver@@QEAAXAEBVhkbContext@@PEBUhkaSkeleton@@@Z",
+        "?g_footIkInterface@@3PEAVBGSFootIkRaycastInterfaceDB@@EA",
+        "??0Setup@hkaFootPlacementIkSolver@@QEAA@XZ",
+        "?Functionacaea0@hkbContext@@QEBAAEBUhkVector4@@XZ",
+        "cosf",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkaFootPlacementIkSolver@@QEAA@AEBUSetup@0@@Z"
+      ]
+    }
+  ]
+}
