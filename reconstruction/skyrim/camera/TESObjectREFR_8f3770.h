@@ -18,8 +18,7 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    // volatile: the community declaration uses an atomic reference counter at this field, and the observed handle release
-    // uses an interlocked decrement.
+    // volatile: atomic counter in the community declaration; the observed release is an interlocked decrement.
     volatile long refCount;
 };
 
