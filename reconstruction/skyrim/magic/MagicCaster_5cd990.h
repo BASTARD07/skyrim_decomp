@@ -5,15 +5,16 @@
 // MagicCaster: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster::PrepareSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual slot 0x1B the compared function fills, which CrashLogger calls Func27_14054F7C0; the merged header skyrim/magic/ActorMagicCaster.h declares the same address as ActorMagicCaster::PlaySpellSound with a guessed name
 // MagicCaster::~MagicCaster, MagicCaster::CastSpellImmediate, MagicCaster::FindTouchTarget, MagicCaster::RequestCastImpl, MagicCaster::StartChargeImpl, MagicCaster::StartReadyImpl, MagicCaster::StartCastImpl, MagicCaster::FinishCastImpl, MagicCaster::InterruptCastImpl, MagicCaster::SpellCast, MagicCaster::CheckCast, MagicCaster::GetCasterStatsObject, MagicCaster::GetCasterAsActor, MagicCaster::GetCasterObjectReference, MagicCaster::GetMagicNode, MagicCaster::ClearMagicNode, MagicCaster::SetCurrentSpellImpl, MagicCaster::SelectSpellImpl, MagicCaster::DeselectSpellImpl, MagicCaster::SetSkipCheckCast, MagicCaster::SetCastingTimerForCharge, MagicCaster::GetCastingSource, MagicCaster::GetIsDualCasting, MagicCaster::SetDualCasting, MagicCaster::SaveGame, MagicCaster::LoadGame, MagicCaster::FinishLoadGame, MagicCaster::AdjustActiveEffect, MagicCaster::sounds, MagicCaster::currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sounds at 0x08, currentSpell at 0x28
-// a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor, a_depleteEnergy, a_doCast, a_arg2, a_dualCast, a_effectStrength, a_reason, a_useBaseValueForCost, a_outCaster, a_set, a_buf, a_sound, a_activeEffect, a_power, a_arg3, a_soundHandle, a_descriptor, a_flags, a_node: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor, a_depleteEnergy, a_doCast, a_arg2, a_dualCast, a_effectStrength, a_reason, a_useBaseValueForCost, a_outCaster, a_set, a_buf, a_sound, a_activeEffect, a_power, a_arg3, a_soundHandle, a_descriptor, a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem, MagicSystem::CannotCastReason, MagicSystem::SoundID, MagicSystem::CastingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTArray::operator[], BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::SetObjectToFollow, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor, BGSSoundDescriptorForm, BSISoundDescriptor, TESForm, TESObjectREFR, TESObjectREFR::Get3D2, MagicItem, MagicItem::GetAVEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; the descriptor base sits at 0x20 of the sound form
+// BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size, BSTArray::operator[], BSSoundHandle::SetObjectToFollow, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor, BGSSoundDescriptorForm, BSISoundDescriptor, TESForm, TESObjectREFR, TESObjectREFR::Get3D2, MagicItem, MagicItem::GetAVEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; the descriptor base sits at 0x20 of the sound form
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the BSTArray index parameter
 // EffectSetting, EffectSetting::GetSound, a_id: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in the merged unit skyrim_shared/magic/EffectSetting_14b570.h
 // BSSoundHandle::Functioncc9dd0: GUESS(low); as in the merged unit bsaudio/BSSoundHandle_cc9dd0.h; presumably releases the sound the handle held
-// Actor, NiNode, NiAVObject, BGSSaveGameBuffer, BGSLoadGameBuffer, ActiveEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, NiNode, BGSSaveGameBuffer, BGSLoadGameBuffer, ActiveEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Slot00 to TESObjectREFR::Slot6F: GUESS(low); virtual slots whose names are not needed here
-// BSTArray::unk0C, BSTArray::unk14, BSSoundHandle::unk04, MagicCaster::unk20, MagicCaster::unk30, TESForm::unk08, sound, effect, handle: GUESS(low)
+// BSTArray::unk0C, BSTArray::unk14, MagicCaster::unk20, MagicCaster::unk30, TESForm::unk08, sound, effect, handle: GUESS(low)
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: BSTArray::operator[] (include/RE/B/BSTArray.h:469, MIT; its assert dropped, the data member indexed directly)
 // MagicSystem::CastingType, MagicSystem::Delivery, kConcentration, kAimed, MagicItem::GetCastingType, MagicItem::GetDelivery, BGSProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::State, kNone, desiredTarget, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, MagicCaster::FinishCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,10 +24,10 @@
 #include <cstddef>
 #include <cstdint>
 #include "TESObjectREFR_5cd6b0.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class Actor;
 class NiNode;
-class NiAVObject;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class ActiveEffect;
@@ -62,15 +63,6 @@ public:
     std::uint32_t unk14;     // 14
 };
 
-class BSSoundHandle
-{
-public:
-    bool Functioncc9dd0();                         // external: 0xcc9dd0
-    void SetObjectToFollow(NiAVObject* a_node);    // external: 0xcc9bb0
-
-    std::uint32_t soundID;     // 00
-    std::uint8_t  unk04[0x8];  // 04
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 class BSAudioManager

@@ -23,7 +23,8 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
-(`19.00.23506`, `vs2015u1`), or VS 2005 (`14.00.50727`, `vs2005`). `init` lists none.
+(`19.00.23506`, `vs2015u1`), VS 2005 (`14.00.50727`, `vs2005`), or VS 2017 15.4 (`19.11.25548`, `vs2017-15.4`).
+`init` lists none.
 
 A polling bot installs one it lacks by itself, when a PR needs it. **Running the bot is your acceptance of Microsoft's
 licence terms for that compiler** (the ones linked below): the bot passes `--accept-license` for you. To turn this off,
@@ -34,7 +35,9 @@ SHA-256. It needs no administrator rights, changes nothing outside `bot-toolchai
 `msiextract` (VS 2015) or `cabextract` (VS 2005) on the service's PATH; the bot installs no packages. Each compiler is
 tried once: after a failure, delete `bot-toolchains/msvc-<id>.failed` and restart the bot to try again; restart it too
 after installing a missing tool or the default compiler. An install stopped with the service is done again at the next start. The log lines start with
-`compiler install:`. Only these three have an installer.
+`compiler install:`. The bot installs only the first three. VS 2017 15.4 it does not install: a person installs it
+with `setup --toolchain vs2017-15.4 --accept-vs2017-license` (the Visual Studio 2017 Build Tools terms,
+https://go.microsoft.com/fwlink/?LinkId=831113; needs git) and names its folder under `"toolchains"` as below.
 
 To install one by hand instead, after a person has read and accepted Microsoft's
 [licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/) (VS 2005: `License/License.htm`

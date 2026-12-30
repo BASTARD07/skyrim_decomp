@@ -10,7 +10,7 @@
 // Merges the islands of two entities now, or queues the merge while the world is locked for critical operations.
 void hkpWorldOperationUtil::mergeIslands(hkpWorld_b5b0b0* a_world, hkpEntity_b5b0b0* a_entityA, hkpEntity_b5b0b0* a_entityB)
 {
-    hkpWorld_b5c280* world = static_cast<hkpWorld_b5c280*>(static_cast<void*>(a_world));
+    hkpWorld* world = static_cast<hkpWorld*>(static_cast<void*>(a_world));
     hkpSimulationIsland_b5b0b0* islandA = a_entityA->simulationIsland;
     hkpSimulationIsland_b5b0b0* islandB = a_entityB->simulationIsland;
     if (world->criticalOperationsLockCount) {

@@ -9,7 +9,7 @@
 // TESObjectLAND::Function2aaa70, TESObjectLAND::GetTexturePercent, TESObjectLAND::GetQuadTexture, TESObjectLAND::GetDefaultQuadTexture, LandCoords, LandCoords::quadrant, LandCoords::offsetX, LandCoords::offsetY, LandCoords::vertex, LandCoords::vertices, LandCoords::upperTriangle, LandCoords::mirrored, LandCoords::unk00, LandCoords::unk24, LandCoords::unk30, LandCoords::unk38, LandCoords::unk39, LandCoords::unk3A, LandCoords::unk3B, LandCoords::unk4E, LoadedLandData::unk2D48, OBJ_LAND::unk01, TESChildCell::vtable, kTextureLayers, kBlendLayers, kVerticesPerQuadrant, kPercentScale, kFullShare, position, mode, texture, coords, total, best, bestLayer, layer, share, quadrant, vertex: GUESS(low)
 // TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject: EXE_RTTI
-// TESObjectLAND::GetGeometryAt, normal, faceNormal: GUESS(low)
+// TESObjectLAND::GetGeometryAt, TESObjectLAND::GetHeightAt, height, LoadedLandData::unk4970, LoadedLandData::heightOffset, normal, faceNormal: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
@@ -97,7 +97,11 @@ public:
         // 4890
         TESLandTexture* defQuadTextures[4];
         TESLandTexture* quadTextures[4][kTextureLayers];
+        std::uint8_t    unk4970[0x50];
+        // 49C0, added to every height
+        float           heightOffset;
     };
+    static_assert(0x49C0 == offsetof(LoadedLandData, heightOffset), "the height offset");
     static_assert(0x1230 == offsetof(LoadedLandData, percents), "the texture shares");
     static_assert(0x4890 == offsetof(LoadedLandData, defQuadTextures), "the base textures");
     static_assert(0x48B0 == offsetof(LoadedLandData, quadTextures), "the layer textures");
@@ -111,6 +115,9 @@ public:
 
     // Gives the normal of the land under a point; false when the point is not on the land.
     bool GetNormalAtPosition(const NiPoint3& position, NiPoint3& normal, NiPoint3& faceNormal);  // compared: 0x2b1af0
+
+    // Gives the height of the land under a point, or a default height and false when the point is not on the land.
+    bool GetHeightAt(const NiPoint3& position, float& height);  // compared: 0x2b04b0
 
     // callee at 0x2b1b70, not compared here
     bool ComputeNormalAtPosition(const LandCoords& coords, NiPoint3& normal, NiPoint3& faceNormal);

@@ -2260,6 +2260,11 @@ SECOND_TOOLCHAINS = {
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
                         licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
+    # `bot=False`: no authorization lets a PR bot accept this licence for its owner (docs/authorizations.md).
+    '19.11.25548': dict(alias='vs2017-15.4', recipe='reconstruction/recipes/msvc-19.11.25548-o2.json',
+                        what='the Visual Studio 2017 15.4 compiler (pad library ranges)',
+                        licence='https://go.microsoft.com/fwlink/?LinkId=831113', flag='--accept-vs2017-license',
+                        installer='vs2017_toolset.py', bot=False),
 }
 
 
@@ -2308,6 +2313,8 @@ def install_second_toolchain(ctx, toolset, accept):
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
     sdk = info['installer'] == 'vs2005_sdk.py'
     unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if info['installer'] == 'vs2017_toolset.py':
+        unpacker = package = 'git'
     if not ctx.windows and not ctx.which(unpacker):
         raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
                    f'install {package} (brew install {package}, or apt install {package}) and rerun')
@@ -2320,8 +2327,8 @@ def install_second_toolchain(ctx, toolset, accept):
            '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
-            'about 1.5 GB on disk)')
+    size = '' if unpacker == 'git' else f' (about {11 if sdk else 16} MB read, about 1.5 GB on disk)'
+    ctx.say(f'reading the compiler packages from Microsoft into {dest}{size}')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
@@ -2466,7 +2473,7 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1), `vs2005` and `vs2017-15.4`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
@@ -5935,7 +5942,8 @@ def cmd_go(ctx, args):
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
                                     accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
-                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False),
+                                    accept_vs2017_license=getattr(args, 'accept_vs2017_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -6128,7 +6136,9 @@ def parser():
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
                    '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
-                   'or `vs2005` (msvc-14.00.50727-*)')
+                   '`vs2005` (msvc-14.00.50727-*) or `vs2017-15.4` (msvc-19.11.25548-*)')
+    s.add_argument('--accept-vs2017-license', action='store_true',
+                   help='a person has read and accepted the VS 2017 Build Tools licence (for --toolchain vs2017-15.4)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--accept-vs2005-license', action='store_true',
@@ -6244,9 +6254,10 @@ def parser():
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
     s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
-                   'or `vs2005`')
+                   '`vs2005` or `vs2017-15.4`')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-vs2005-license', action='store_true')
+    s.add_argument('--accept-vs2017-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

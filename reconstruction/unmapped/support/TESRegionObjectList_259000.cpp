@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h; the public Fallout 4 sibling, for two resemblances; one name from the public Fallout: New Vegas sibling).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x259000 TESRegionObjectList::`scalar deleting destructor'
 // CI hash: 0x259000 ??_GTESRegionObjectList@@UEAAPEAXI@Z
-// Adapted bodies: none
+// Adapted bodies: RemoveHead in the header, as described there
 #include "TESRegionObjectList_259000.h"
 
 // emission helper, not compared

@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ReanimateEffect, ReanimateEffect::Update, ReanimateEffect::unk98, CommandEffect, CommandEffect::Update, CommandEffect::commandedActor, ActiveEffect, ActiveEffect::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 04 and the members of RE/R/ReanimateEffect.h and RE/C/CommandEffect.h; the RTTI of the vftables holding 0x5da5b0 and 0x5c4970 agrees
+// ReanimateEffect, ReanimateEffect::Update, ReanimateEffect::unk98, CommandEffect, CommandEffect::Update, CommandEffect::commandedActor, ActiveEffect::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 04 and the members of RE/R/ReanimateEffect.h and RE/C/CommandEffect.h; the RTTI of the vftables holding 0x5da5b0 and 0x5c4970 agrees
+// ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ValueModifierEffect_5e6dd0.h
 // ActorState, ActorState::actorState1, ActorState::ActorState1, ActorState1::lifeState, ActorState::GetLifeState, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kReanimate, MagicTarget, ActorValueOwner, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; base offsets are those RE/A/Actor.h gives for builds after 1.6.629
 // TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the sizes are declared
-// ActiveEffect::Slot01 to ActiveEffect::Slot03, ActiveEffect::unk08, ActorState1::unk00, ActorState1::unk25, ActorState::unk0C, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08: STANDIN GUESS(low)
+// ActorState1::unk00, ActorState1::unk25, ActorState::unk0C, TESForm::unk08, TESObjectREFR::unk30, MagicTarget::unk08: STANDIN GUESS(low)
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -13,6 +14,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "ValueModifierEffect_5e6dd0.h"
 
 class TESForm
 {
@@ -79,17 +81,6 @@ static_assert(offsetof(Actor, actorState1) == 0xC8, "Actor::actorState1 offset")
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
 
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Update(float a_delta);  // 04
-
-    std::uint8_t unk08[0x88];  // 08
-};
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");
 
 class CommandEffect : public ActiveEffect

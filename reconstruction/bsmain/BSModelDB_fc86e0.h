@@ -2,21 +2,24 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSModelDB, DBTraits, Create, ArgsType, eLODFadeMult, uiLoadLevel, bPrepareAfterLoad, bFaceGenModel, bUseErrorMarker, bPerformProcess, BSModelProcessor, PostCreate, ErrorObjectName: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiRefObject, DeleteThis, IncRefCount, DecRefCount, uiCount, m_uiRefCount, NiObject, IsNode, IsGeometry, IsNiGeometry, NiAVObject, NiNode, SetAt, NiPointer, m_pObject, Acquire, Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiRefObject, DeleteThis, IncRefCount, DecRefCount, uiCount, m_uiRefCount, NiObject, IsNode, IsGeometry, IsNiGeometry, NiAVObject, NiNode, SetAt, Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // NiStream, GetObjectCount, GetObjectAt, m_kTopObjects, NiTLargeArray, GetSize, GetAt, m_pBase, m_uiSize, BSStream, KillObjectRefMap, FreeAllObjects, Load, pObjectRefMap, spNodeReferences, BSNodeReferences, NiBinaryStream, BSResourceNiBinaryStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTexture, QLoadLevel, SetLoadLevel, BSResource, ErrorCode, EC_NONE, StreamBase, Stream, Location, DecRef, uiFlags, GetOrCreateStream, BSTSmartPointer, pPtr, QLength, QString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MEM_CONTEXT, MC_FILE_MODELDB, AutoMemContext, Enter, Leave, the parameters with the prefixes ap, ar, au, ae, a and ab: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSShaderResourceManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, kTable, pPrevious, Slot<number>, unk<offset>: GUESS(low); names chosen here
-// NiObjectNET, name, controllers, extra, extraDataSize, NiPoint3, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessModel, g_pShaderResourceManager, g_pModelProcessor, g_uiLoadLevel_tls_0x9e0, g_eMemContext_tls_0x768, eOldMemContext, ObjectRefMap, ObjectRefTable, kRefCountStep, kRefCountMask, kTable, Slot<number>, unk<offset>: GUESS(low); names chosen here
+// NiObjectNET, name, controllers, extra, extraDataSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lodMode, flags02: CRASHLOGGER_PDB(59818@2026.10.24)
 // maxExtraData, children, childrenSize: GUESS(low); layout and names as in the merged gamebryo/nimain/NiAVObject.h
 // _absoluteCurrentPos, _readFn, _writeFn, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // MemoryManager: from bscore/MemoryManager.h, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 holds the same helper as NiPointer::operator= (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 holds the same helper as NiPointer::~NiPointer (found by the origin check; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 holds the same helper as NiPointer::operator= (found by the origin check; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:33 holds the same helper as AutoMemContext::~AutoMemContext (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (found by the origin check; CC0-1.0)
@@ -24,15 +27,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ba4d20.cpp:30 holds the same helper as StreamBase::DecRef (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 holds the same helper as NiRefObject::IncRefCount (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c8d700.cpp:187 holds the same helper as NiAVObject::operator new (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 holds the same helper as NiPointer::Acquire (found by the origin check; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 holds the same helper as NiPointer::Release (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 holds the same helper as NiPointer::Acquire (found by the origin check; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 holds the same helper as NiPointer::Release (found by the origin check; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cb0000_c_o2.cpp:256 holds the same helper as NiRefObject::DecRefCount (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryusagetracker.cpp:7 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/modelloader.cpp:3773 resembles BSStream::~BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:17429 resembles BSStream::BSStream (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstddef>
@@ -41,6 +44,8 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
+#include "../gamebryo/nimain/NiPoint3_331c458.h"
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
 // What the memory that a thread asks for is used for.
 enum MEM_CONTEXT : std::uint32_t
@@ -154,31 +159,6 @@ public:
     std::uint32_t unk2C;            // 2C
 };
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;    // 00
-    NiPoint3 translate;  // 24
-    float scale;         // 30
-};
-
-struct NiBound
-{
-    NiPoint3 center;  // 0
-    float radius;     // C
-};
-
 // Something with a place in a scene.
 class NiAVObject : public NiObjectNET
 {
@@ -240,45 +220,6 @@ public:
     std::uint16_t childrenSize;  // 122
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
-
-// Holds one reference to an object. Assignment takes the new reference before it drops the old one.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pPrevious = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    T* get() const { return m_pObject; }
-
-private:
-    static T* Acquire(T* apObject)
-    {
-        if (apObject) {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-
-    static void Release(T* apObject)
-    {
-        if (apObject) {
-            apObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;  // 00
-};
 
 namespace BSResource
 {

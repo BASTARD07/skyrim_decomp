@@ -64,6 +64,12 @@ def _start(toolset):
     import contrib
     from verifier import runners
     info = contrib.SECOND_TOOLCHAINS.get(toolset)
+    if info and not info.get('bot', True):
+        _seen.add(toolset)
+        _log(f'compiler install: {toolset} is not installed by the bot; its PRs are left to other bots, or run '
+             f'`contrib.py setup --toolchain {info["alias"]} {info["flag"]}`, then name the folder under "toolchains" '
+             'in the runners config (no restart needed)')
+        return
     path = runners.config_path()
     config = runners.load() if info else None
     host = next((h for h in (config or {}).get('hosts', {}).values() if h['backend'] == 'local'), None)

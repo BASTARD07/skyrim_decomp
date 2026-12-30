@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; merged headers of this repository; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiAVObject, BSGeometry, NiSkinInstance, BSShaderMaterial, BSLightingShaderMaterialBase, BSShaderProperty, BSLightingShaderProperty, NiColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the members and leading virtual slots the compared code uses are declared
+// NiAVObject, BSGeometry, NiSkinInstance, BSShaderMaterial, BSLightingShaderMaterialBase, BSShaderProperty, BSLightingShaderProperty, NiColor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the members and leading virtual slots the compared code uses are declared
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // name, parent, NiAVObject::flags, skinInstance, vertexDesc, specularColor, specularColorScale, BSShaderProperty::flags, material: CRASHLOGGER_PDB(59818@2026.10.24)
-// DeleteThis, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, NiNode, NiSwitchNode, BSFadeNode, NiRTTI, SetAppCulled, kHidden, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AsFadeNode, NiNode, SetAppCulled, kHidden, red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EShaderPropertyFlag8, kSpecular, kModelSpaceNormals, kEyeReflect, kVertexColors, kTreeAnim, SetFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValidateGeometryFlags, HasFlag, GetSpecularColor, LightingMaterial, GetRootObject, HasTexCoords, HasTangents, HasVertexColors, GetAttributeOffset, VertexAttribute, kColor, kTexCoordMask, kTangentMask: GUESS(low)
 // PrintMessage, kShaderWarning, g_colorBlack, g_noTexCoordsMessage, a_channel, a_format, a_attribute, a_color, a_scale: GUESS(low)
@@ -13,26 +14,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../gamebryo/nimain/NiObject.h"
 
-class BSFadeNode;
-class NiNode;
-class NiRTTI;
 class NiSkinInstance;
-class NiSwitchNode;
 
-// The engine's base object, up to the last virtual function called here.
-class NiObject
-{
-public:
-    virtual ~NiObject();                       // 00
-    virtual void          DeleteThis();        // 01
-    virtual const NiRTTI* GetRTTI() const;     // 02
-    virtual NiNode*       AsNode();            // 03
-    virtual NiSwitchNode* AsSwitchNode();      // 04
-    virtual BSFadeNode*   AsFadeNode();        // 05
-
-    std::uint8_t unk08[0x8];  // 08
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiAVObject : public NiObject
