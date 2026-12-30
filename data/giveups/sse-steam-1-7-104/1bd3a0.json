@@ -8,9 +8,9 @@
       "tried": [
         "a volatile count, a plain read through a cast, the world space call kept without a use"
       ],
-      "still_differs": "equal only when the reference count is read as a plain number; about 3% of the instructions",
+      "still_differs": "equal only when the reference count is read as a plain number; about 1% of the instructions",
       "suspected_cause": "the count is not volatile in the original; a use of the world space is missing",
-      "best_similarity": 97.0,
+      "best_similarity": 99.0,
       "similarity_basis": "share of equal instructions in a local variant checker",
       "model": "claude-code",
       "harness": "sr.cmd",
