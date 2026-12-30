@@ -10,7 +10,7 @@
 // TESObjectARMO::Function27eae0, BipedAnim::PutWeapon, BipedAnim::PutLight, BipedAnim::Function21ad20, ActorProcess::Function7206c0, ActorProcess::AddEquippedObject: GUESS(low); as named in the corresponding merged units
 // ExtraDataList::GetCanNotWear: SYMBOLS(tesv-2013-map); as named in the merged ExtraDataList_1647c0 unit
 // operator new: the global allocation function at 0x10b9f0 (the pack names it Function10b9f0)
-// a_npc, a_actor, a_biped, a_entry, actor, process, extra, node, result, pObject, a_root, a_object, a_slot, a_form, a_weapon, a_light, a_eitherHand, a_leftHand, a_inLeftHand, kActorCharacter: GUESS(low)
+// a_npc, a_actor, a_biped, a_entry, actor, process, extra, node, result, pObject, a_root, a_object, a_slot, a_form, a_weapon, a_light, a_eitherHand, a_leftHand, a_inLeftHand: GUESS(low)
 #pragma once
 
 #include <cstddef>
