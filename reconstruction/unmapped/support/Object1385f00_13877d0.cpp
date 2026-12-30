@@ -38,6 +38,7 @@ void Object1385f00::Slot03()
         CompositeBase130a390::Slot03();
     }
     for (auto* child = children.empty() ? InlineChildren(this) : children.data(); child != Function12fc3a0(this); ++child) {
+        // NOTE: original quirk: the answer is not used here.
         UpdateChild(child->Get());
     }
     Slot07();

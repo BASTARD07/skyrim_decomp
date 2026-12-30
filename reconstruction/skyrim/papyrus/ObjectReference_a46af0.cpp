@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the Fallout 4 sibling decompilation through the merged unit; the pinned image listing).
+// Source exposure: mixed (community declarations; the address library; CrashLogger PDB names; the executable's RTTI; the Fallout 4 sibling decompilation through the merged unit; the pinned image listing).
 // Code origin: the checks and the queueing follow the merged papyrus::ObjectReference::MoveTo (skyrim/papyrus/ObjectReference_a46420.cpp); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
