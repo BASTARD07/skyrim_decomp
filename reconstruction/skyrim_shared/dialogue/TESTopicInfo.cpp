@@ -5,18 +5,18 @@
 // Adapted bodies: none for the newly submitted functions.
 // TESTopicInfo::DeleteFromTopic: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveTopicInfo: GUESS(low)
-// Included headers: BSStringT, BSString, DynamicMemoryManagementPol from bscore/BSStringT_630bb0.h and bscore/BSStringT_10d660.h; ResponseListWrapper, TESResponse from skyrim_shared/quest/ResponseListWrapper_3f1080.h; AutoMemContext and MemoryManager from bscore/AutoMemContext.h and bscore/MemoryManager.h; BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer, BSHandleRefObject from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
+// Included headers: BSStringT, BSString, DynamicMemoryManagementPol from bscore/BSStringT_630bb0.h and bscore/BSStringT_10d660.h; ResponseListWrapper, TESResponse from skyrim_shared/quest/ResponseListWrapper_3f1080.h; AutoMemContext and MemoryManager from bscore/AutoMemContext.h and bscore/MemoryManager.h; BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, NiPointer, BSHandleRefObject from skyrim_shared/refs/BSPointerHandleLookup.h; BSTArray, BSSpinLock, BSTEventSink from bscore/BSTArray_3ac6e0.h, bscore/BSSpinLock.h and bscore/BSTEventSink.h; all labelled there
 // GetResponseList: GUESS(low); callee at 0x3f3300
 // GetResponseText: GUESS(low); callee at 0x3eccf0
 // g_sharedResponsePrefix: GUESS(low); data at 0x1863c10
 // CreateRefHandle: GUESS(low); callee at 0x2f60c0, here a free function for the typed handle
 // MenuTopicManager, lastSpeaker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_menuTopicManager31df408: GUESS(low); data at 0x31df408
-// ScriptEventSourceHolder, BSTEventSource, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ScriptEventSourceHolder, BSTEventSource, BSTEventSource::SendEvent, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ScriptEventSourceHolder::topicInfoSource: GUESS(low); named after the event
 // GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
-// IStackCallbackFunctor, TESTopicInfoEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectPtr, IntrusivePtr, CallbackPtr, finishedCallback, speaker, formID, kind, funct: GUESS(low) STANDIN; partial views as in bsscript/SkyrimVM_9df7d0.h
+// IStackCallbackFunctor, TESTopicInfoEvent: GUESS(low) STANDIN; partial stand-ins; the community header declares a different callback interface and only forward-declares the event
+// ObjectPtr, ObjectPtr::Retain, IntrusivePtr, CallbackPtr, finishedCallback, speaker, formID, kind, funct: GUESS(low) STANDIN; partial views as in bsscript/SkyrimVM_9df7d0.h
 // TopicResultCallBack: EXE_RTTI
 // OnComplete: GUESS(low)
 // PlayerCharacter, PlayerCharacter::singleton, PlayerCharacter::Function75c2c0: GUESS(low); as in skyrim_shared/actors/PlayerCharacter_75c2c0.h
@@ -38,6 +38,9 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSStringT_630bb0.h"
+#include "bscore/BSTArray_3ac6e0.h"
+#include "bscore/BSTEventSink.h"
+#include "bscore/BSSpinLock.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/quest/ResponseListWrapper_3f1080.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -122,15 +125,15 @@ public:
     ObjectPtr() {}
     ObjectPtr(const ObjectPtr& a_other) : pointer(a_other.pointer)
     {
-        pointer->IncRefCount();
-        pointer = a_other.pointer;
+        if (pointer) {
+            pointer->IncRefCount();
+        }
     }
 
     template <class Manager>
     ObjectPtr(const BSPointerHandleSmartPointer<Manager>& a_other) : pointer(a_other.get())
     {
-        pointer->IncRefCount();
-        pointer = a_other.get();
+        pointer = Retain(pointer);
     }
 
     ~ObjectPtr()
@@ -142,6 +145,16 @@ public:
 
     T* get() const { return pointer; }
     explicit operator bool() const { return pointer != nullptr; }
+
+private:
+    // Retains the shared reference and returns the same pointer.
+    static T* Retain(T* a_pointer)
+    {
+        if (a_pointer) {
+            a_pointer->IncRefCount();
+        }
+        return a_pointer;
+    }
 
 public:
     T* pointer;  // 00
@@ -175,8 +188,13 @@ class BSTEventSource
 public:
     void SendEvent(const Event* a_event);  // callee at 0x3f4800
 
-    std::uint8_t unk00[0x58];
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
+static_assert(sizeof(BSTEventSource<void>) == 0x58, "BSTEventSource size");
 
 class ScriptEventSourceHolder
 {
@@ -254,7 +272,9 @@ void TESTopicInfo::Function3f2630(BSString* a_text, bool a_stopAfterFirst)
     for (TESResponse* response = responseList->head; response; response = response->next) {
         *a_text += GetResponseText(response);
         if (response->next) {
-            // literal: OBSERVED; compared inline
+            // The separator is three characters and the inlined append uses that length directly; the extern form was
+            // tried and does not match because it counts the length at run time.
+            // literal: OBSERVED; length folded
             *a_text += " | ";
         }
         if (a_stopAfterFirst) {
