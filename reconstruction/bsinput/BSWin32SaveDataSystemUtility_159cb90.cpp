@@ -11,11 +11,6 @@
 #include "BSWin32SaveDataSystemUtility_159cb90.h"
 #include "skyrim_shared/saveload/BSSaveDataSystemUtility_159afa0.h"
 
-inline const char* SaveBuffer159cb90::GetFileName() const
-{
-    return SaveFileName159afa0{ fileName }.ValueOr(g_text1909270);
-}
-
 inline BSSystemFile::Error SaveBuffer159cb90::WriteTo(BSSystemFile& a_file, std::uint64_t& a_written)
 {
     return a_file.Write(VFunc14(), static_cast<std::uint32_t>(VFunc0A()), a_written);
@@ -27,7 +22,7 @@ void BSWin32SaveDataSystemUtility::Function159c460(SaveBufferPtr159cb90& a_buffe
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(a_buffer.ptr->GetFileName(), 2, 2, false, 0);
+        SaveDiskFile159c460 file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -44,7 +39,7 @@ void BSWin32SaveDataSystemUtility::Function159c580(SaveBufferPtr159cb90& a_buffe
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(a_buffer.ptr->GetFileName(), 2, 2, false, 0);
+        SaveDiskFile159c460 file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -62,9 +57,7 @@ void BSWin32SaveDataSystemUtility::Unk_11(void* a_arg1, const SavePayload159cb90
 
     {
         SaveBuffer159cb90* raw = buf.ptr;
-        const char* path = raw->GetFileName();
-
-        BSFile159cb90 file(path, 0, 0x2800, false);
+        BSFile159cb90 file(SaveNameOr(raw->fileName, g_text1909270), 0, 0x2800, false);
         if (file.Open(0, false)) {
             raw->VFunc13(file.UpdateFileSize());
             std::uint32_t size = file.UpdateFileSize();

@@ -30,4 +30,4 @@ return a_file.Write(VFunc14(), static_cast<std::uint32_t>(VFunc0A()), a_written)
 
 The caller uses the low 32 bits. The match does not establish the original return type.
 
-The two sources of file names differ. The buffer holds an inline array. The save utility at 0x159afa0 holds a nullable pointer and already used empty text when that pointer was null. Both now use `SaveFileName159afa0::ValueOr`. The null check belongs to that shared member. Only the utility needs it, as in the [ruling on checks used by another caller](https://github.com/Mudcrab-Team/skyrim_decomp/issues/7517#issuecomment-8232554078). Storing the pointer in the name object preserved the published hash of 0x159afa0.
+The file holds its name in an inline array. The save utility at 0x159afa0 stores a pointer that can be null. `SaveNameOr` takes the pointer by const reference. Only the utility needs the fallback. Compare that caller too: the two writes alone could not distinguish the parameter types.

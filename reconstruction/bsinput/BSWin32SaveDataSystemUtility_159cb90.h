@@ -9,7 +9,7 @@
 // BSFile::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); see bssystem/Archive_eb4ba0.h
 // a_arg1, a_payload, a_out, a_mode, a_bufSize, a_flag, a_size, a_buf, a_sizes, a_count, a_event: GUESS(low) STANDIN
 // SaveDiskFile159c460, Function159c460, Function159c580, Functionebebb0, VFunc0A, a_path, a_access, a_open, a_bytes: GUESS(low) STANDIN
-// GetFileName, WriteTo, a_file, a_written, a_buffer, SaveBuffer159cb90::fileName: GUESS(low) STANDIN; the buffer's field name and 260-byte bound follow BSFile::fileName by analogy
+// WriteTo, a_file, a_written, a_buffer, BSFile159cb90, unk168: GUESS(low) STANDIN; the save buffer's file base is inferred from the close call and the filename offset
 // BSSystemFile, Write, Error, kSuccess: from bssystem/StreamBuffer_ed7360.h, labelled there
 #pragma once
 
@@ -20,10 +20,13 @@
 
 extern const char g_text1909270[];  // external: 0x1909270
 
-class SaveBuffer159cb90
+class BSFile159cb90
 {
 public:
-    virtual ~SaveBuffer159cb90();  // 00
+    using ReadFn = std::uint32_t (*)(BSFile159cb90*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+
+    BSFile159cb90(const char* a_name, std::uint32_t a_mode, std::uint32_t a_bufSize, bool a_flag);
+    virtual ~BSFile159cb90();
     virtual void VFunc01();
     virtual void VFunc02();
     virtual void VFunc03();
@@ -42,17 +45,38 @@ public:
     virtual void VFunc10();
     virtual void VFunc11();
     virtual void VFunc12();
+
+    void Functionebebb0();
+    bool Open(std::uint64_t a_mode, bool a_flag);
+    std::uint32_t UpdateFileSize();
+
+    std::uint32_t Read(void* a_buf, std::uint32_t a_size, std::uint32_t* a_sizes, std::uint32_t a_count)
+    {
+        std::uint32_t read = readFn10(this, a_buf, a_size, a_sizes, a_count);
+        currentPos08 += read;
+        return read;
+    }
+
+    std::uint32_t currentPos08;
+    std::uint32_t unk0C;
+    ReadFn readFn10;
+    std::uint8_t unk18[0x4C];
+    char fileName[260];
+    std::uint8_t unk168[0x18];
+};
+static_assert(offsetof(BSFile159cb90, currentPos08) == 0x08, "BSFile159cb90::currentPos08 offset");
+static_assert(offsetof(BSFile159cb90, readFn10) == 0x10, "BSFile159cb90::readFn10 offset");
+static_assert(offsetof(BSFile159cb90, fileName) == 0x64, "BSFile159cb90::fileName offset");
+static_assert(sizeof(BSFile159cb90) == 0x180, "BSFile159cb90 size");
+
+class SaveBuffer159cb90 : public BSFile159cb90
+{
+public:
     virtual void VFunc13(std::uint32_t a_size);   // 13 (0x98)
     virtual void* VFunc14();                      // 14 (0xA0)
 
-    void Functionebebb0();
-    const char* GetFileName() const;
     BSSystemFile::Error WriteTo(BSSystemFile& a_file, std::uint64_t& a_written);
-
-    std::uint8_t unk08[0x5C];
-    char fileName[260];
 };
-static_assert(offsetof(SaveBuffer159cb90, fileName) == 0x64, "SaveBuffer159cb90::fileName offset");
 
 struct SaveBufferPtr159cb90
 {
@@ -86,33 +110,6 @@ struct SaveEventSource159cb90
 {
     void SendEvent(const SaveEvent159cb90* a_event);
 };
-
-class BSFile159cb90
-{
-public:
-    using ReadFn = std::uint32_t (*)(BSFile159cb90*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-
-    BSFile159cb90(const char* a_name, std::uint32_t a_mode, std::uint32_t a_bufSize, bool a_flag);
-    virtual ~BSFile159cb90();
-
-    bool Open(std::uint64_t a_mode, bool a_flag);
-    std::uint32_t UpdateFileSize();
-
-    std::uint32_t Read(void* a_buf, std::uint32_t a_size, std::uint32_t* a_sizes, std::uint32_t a_count)
-    {
-        std::uint32_t read = readFn10(this, a_buf, a_size, a_sizes, a_count);
-        currentPos08 += read;
-        return read;
-    }
-
-    std::uint32_t currentPos08;
-    std::uint32_t unk0C;
-    ReadFn readFn10;
-    std::uint8_t unk18[0x168];
-};
-static_assert(offsetof(BSFile159cb90, currentPos08) == 0x08, "BSFile159cb90::currentPos08 offset");
-static_assert(offsetof(BSFile159cb90, readFn10) == 0x10, "BSFile159cb90::readFn10 offset");
-static_assert(sizeof(BSFile159cb90) == 0x180, "BSFile159cb90 size");
 
 class SaveDiskFile159c460 : public BSSystemFile
 {
