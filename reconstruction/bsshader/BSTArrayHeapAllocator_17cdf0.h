@@ -4,8 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayBase, BSTArrayBase::size, BSTArrayHeapAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::~BSTArrayBase: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
-// BSTArrayHeapAllocator::unknown0C: GUESS(low); alignment padding, pad0C in the unit headers this replaces
-// BSTArrayBase::unknown04: GUESS(low); alignment padding, pad04 in the unit headers this replaces
+// BSTArrayHeapAllocator::unknown0C: GUESS(low); alignment padding
+// BSTArrayBase::unknown04: GUESS(low); four bytes whose use is not recovered
 #pragma once
 
 #include <cstdint>

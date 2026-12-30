@@ -64,8 +64,6 @@
 
 extern "C" float sqrtf(float a_value);                // C runtime
 extern "C" void* memcpy(void* a_to, const void* a_from, size_t a_size);  // C runtime
-extern "C" long  _InterlockedIncrement(long* a_value);  // intrinsic: adds one across threads
-extern "C" long  _InterlockedDecrement(long* a_value);  // intrinsic: takes one off across threads
 
 // The square root of a float, as the C++ library's own overload has it.
 inline float SquareRoot(float a_value)

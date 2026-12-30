@@ -14,8 +14,6 @@
 
 class NiNode;
 
-class NiNode;
-
 struct NiTransform
 {
     // 00

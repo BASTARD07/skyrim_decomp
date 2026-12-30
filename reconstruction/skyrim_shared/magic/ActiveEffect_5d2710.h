@@ -4,8 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::EvaluateConditions, ActiveEffect::spell, ActiveEffect::effect, ActiveEffect::displacementSpell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets and slot per NG, partial layout
 // ActiveEffectNode, item, next, Effect, MagicItem: STANDIN GUESS(low); list node of the active effect list as the code walks it
-// ActiveEffect::unknown08: GUESS(low); alignment padding, pad08 in the unit headers this replaces
-// ActiveEffect::unknown50: GUESS(low); alignment padding, pad50 in the unit headers this replaces
+// ActiveEffect::unknown08, ActiveEffect::unknown50: GUESS(low); storage whose members are not recovered
 // ActiveEffect::unk00 and the other numbered slots: GUESS(low)
 #pragma once
 

@@ -9,6 +9,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_f4.cpp:100 resembles BSTSmartPointerIntrusiveRefCount::Release (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
+#include <intrin.h>
+
+// RULE-EXCEPTION: R1, bscore/BSTSmartPointer_194880.h defines this name too, but its smart pointer omits the converting
+// constructor that units here need for const smart pointers.
 // Takes and gives back shares of an object that counts them in _refCount.
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

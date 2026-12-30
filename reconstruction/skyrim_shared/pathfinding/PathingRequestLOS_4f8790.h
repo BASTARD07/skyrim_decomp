@@ -5,7 +5,7 @@
 // BSTSmartPointer, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathingRequest::unk08, PathingRequestLOS::unk100, RefCounted80, RefCounted80::~RefCounted80, BSTSmartPointer::~BSTSmartPointer: GUESS(low); the pointed-to object keeps its count at 0x80, as the listing's release reads it; ::unk108, ::unk120, ::unk08, ::refCount, ::pad84
 // BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ::capacity
-// BSTArrayHeapAllocator::Free, BSTArrayBase::unknown04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository; ::pad0C
+// BSTArrayHeapAllocator::Free, BSTArrayBase::unknown04, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_8_f4_mbsscraparray-bstarray.cpp:249 resembles BSTArray::~BSTArray (similar body; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140a26f60.cpp:122 resembles BSTArray::clear (similar body; whether the original draft used it is not recorded; CC0-1.0)

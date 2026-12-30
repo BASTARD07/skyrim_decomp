@@ -5,7 +5,7 @@
 // GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; GASRefCountBase is reduced to a virtual destructor and the members of its collector base; GetEnvironment is slot 0x1C as declared there
 // GFxSprite, GASEnvironment: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite::GetEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; GetEnvironment is slot 0x1C as declared there
-// GASEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// GASEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
 // GFxSprite::Slot01 and the other numbered slots: GUESS(low)
 #pragma once
 

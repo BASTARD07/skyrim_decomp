@@ -11,8 +11,6 @@
 
 class UI_Text3;
 
-class UI_Text3;
-
 struct UI_Text3Point
 {
     float x;  // 0

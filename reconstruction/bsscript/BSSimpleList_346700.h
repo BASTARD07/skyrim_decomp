@@ -19,7 +19,9 @@ class BSSimpleList
 {
 public:
     BSSimpleList() : m_item(), m_pkNext(0) {}
-    ~BSSimpleList();  // compared: 0x346700 for T = SCRIPT_REFERENCED_OBJECT*
+    ~BSSimpleList();  // compared for each T below
+    // 0x346700 SCRIPT_REFERENCED_OBJECT*, 0x346780 SCRIPT_LOCAL_OBJECT*
+    // 0x346800 SCRIPT_GLOBAL_OBJECT*, 0x346880 SCRIPT_EVENT_OBJECT*
     void RemoveAll(void (*pfnDelete)(BSSimpleList*, void*), void* pData);
 
     T m_item;                // 0

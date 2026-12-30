@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling decompilation f4_decomp, cited for a resemblance only; sibling symbol files).
+// Source exposure: mixed (the pinned image listing; sibling decompilation f3_decomp, cited for a resemblance only; sibling symbol files).
 // Code origin: original reconstruction and declaration view; adapted bodies listed below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
