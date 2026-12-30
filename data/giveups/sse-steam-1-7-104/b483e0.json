@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read listing and identified shape"
+      ],
+      "still_differs": "target collector update uses register-heavy float compare/copy path; prior give-up stands",
+      "suspected_cause": "target collector update uses register-heavy float compare/copy path; prior give-up stands",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
