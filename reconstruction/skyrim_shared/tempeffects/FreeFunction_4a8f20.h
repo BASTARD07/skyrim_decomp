@@ -1,0 +1,12 @@
+// Source exposure: mixed (merged headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: CC0-1.0
+// SetParameter4a8f20, a_data, a_index, a_value: GUESS(low); the name as in the included condition header
+// BSFixedStringCS: from the included header, labelled there
+#pragma once
+
+#include "../conditions/TESConditionItem_4a73f0.h"
+#include "../../bscore/BSFixedStringCS_14dd760.h"
+
+// Stores one parameter of a condition function.
+void SetParameter4a8f20(FUNCTION_DATA& a_data, std::uint32_t a_index, void* a_value);  // compared: 0x4a8f20

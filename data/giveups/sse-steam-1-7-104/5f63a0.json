@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "two kinds of shared pointer",
+        "other compilers and flags"
+      ],
+      "still_differs": "the draft empties a temporary first that the target does not",
+      "suspected_cause": "another version of the standard library",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
