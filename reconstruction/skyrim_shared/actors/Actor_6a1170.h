@@ -13,7 +13,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:61 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_8_o2.cpp:287 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 resembles Actor::GetActorBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, BSHandleRefObject, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, IAnimationGraphManagerHolder, TESActorBaseData, TESBoundObject, TESActorBase, OBJ_REFR, BOUND_DATA, Setting, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, TESDeathEvent, BSTEventSource, BSTEventSink, BSTArray, BSSpinLock, ScriptEventSourceHolder, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function uses is declared
+// TESForm, BSHandleRefObject, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, IAnimationGraphManagerHolder, TESActorBaseData, TESBoundObject, TESActorBase, OBJ_REFR, BOUND_DATA, Setting, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, TESDeathEvent, BSTEventSource, BSTEventSink, BSTArray, ScriptEventSourceHolder, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function uses is declared
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included bscore/BSSpinLock.h
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it AIProcess
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // BSTAnimationEventSink: STANDIN GUESS(low); the event sink base of a reference, BSTEventSink of animation graph events in CommonLibSSE-NG
@@ -34,7 +35,7 @@
 // ActorSmartPointer, ObjectRefSmartPointer, BSPointerHandleSmartPointer::value_type, NiPointer::Attach: GUESS(low)
 // BSPointerHandleManagerInterface::value_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESBoundObject::boundData, BOUND_DATA::boundMin, BOUND_DATA::boundMax, Actor::GetActorBase, ActorState::actorState1, ActorState::actorState2, BSHandleRefObject::kRefCountMask, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
+// BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same names; declared in the included bscore/BSSpinLock.h
 // ExtraDataList::data: CRASHLOGGER_PDB(59818@2026.10.24); BaseExtraList
 // ExtraDataList::lockOwner, ExtraDataList::lockCount, ExtraDataList::presence, refCount: GUESS(low); members named as in merged units
 // g_playerHandle3230774, g_player3230778, g_nullHandle219e55c: GUESS(low); as in the merged units
@@ -55,6 +56,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSSpinLock.h"
 
 class Actor;
 class BSExtraData;
@@ -530,12 +532,6 @@ struct BSTArray
     std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
     std::uint32_t unk14;     // 14
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
 };
 
 // The sinks of one kind of event, those waiting to be added or removed while an event is being sent, and their lock.

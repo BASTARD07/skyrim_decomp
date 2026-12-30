@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9836e7117bf8c8267e0988765dc6932a47f87036b8e2a8b79bafa298d03d579a",
+        "object_sha256": "592de005d19d34e4c71cfa6817bd451180ec2d5666c8e063dae207f749470a63",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52750139714,
     "rva": "0x8142c0",
     "schema": 2,
-    "source_sha256": "50e7875f31614276c26115c910c6ad7ddefbea0ba83c15ae832d1ca331f0ffc4",
+    "source_sha256": "084b32a2e8cbbd5f011d36ece50a9262423cf784ebc8f9ab4a7099945512b629",
     "status": "pass",
     "symbols": [
       "?ClearResult@CombatCoverSearch_8142c0@@QEAAXXZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "0f578c61837a6d808ebef3c2d5a54935042625a8c89c89af3ba5699882093220",
           "code_sections": 1,
-          "object_sha256": "9836e7117bf8c8267e0988765dc6932a47f87036b8e2a8b79bafa298d03d579a"
+          "object_sha256": "592de005d19d34e4c71cfa6817bd451180ec2d5666c8e063dae207f749470a63"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatCoverSearch_8142c0.cpp",
-          "source_revision": "50e7875f31614276c26115c910c6ad7ddefbea0ba83c15ae832d1ca331f0ffc4"
+          "source_revision": "084b32a2e8cbbd5f011d36ece50a9262423cf784ebc8f9ab4a7099945512b629"
         },
         "symbol_map_sha256": "974ea0970582d41dfd670071f0b58074367688614e35118839b2dc6e85438c6d",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatCoverSearch_8142c0.cpp",
-    "digest": "50e7875f31614276c26115c910c6ad7ddefbea0ba83c15ae832d1ca331f0ffc4",
+    "digest": "084b32a2e8cbbd5f011d36ece50a9262423cf784ebc8f9ab4a7099945512b629",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",

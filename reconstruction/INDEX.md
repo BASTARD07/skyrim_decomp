@@ -87539,6 +87539,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/wrappers/FreeFunction_1048a70` | `Function1048a70` (GUESS) | `sse-steam-1-7-104` / `0x1048a70` / 34 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1048a70.json` | matched | full | - |
 | `bshavok/bhkWorldCinfo_1048aa0` | `Function1048aa0` (GUESS) | `sse-steam-1-7-104` / `0x1048aa0` / 109 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1048aa0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1048b20` | `Function1048b20` (GUESS) | `sse-steam-1-7-104` / `0x1048b20` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1048b20.json` | matched | full | - |
+| `bshavok/bhkWorld_1048b60` | `Function1048b60` (GUESS) | `sse-steam-1-7-104` / `0x1048b60` / 783 | `o2-fpfast-reconstruction` | `reports/sse-steam-1-7-104/0x1048b60.json` | matched | full | - |
 | `unmapped/leaves/LeafForward1049110` | `LeafForward1049110::Forward` (GUESS) | `sse-steam-1-7-104` / `0x1049110` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1049110.json` | matched | family | open |
 | `bshavok/bhkWorld_1049120` | `Function1049120` (GUESS) | `sse-steam-1-7-104` / `0x1049120` / 265 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x1049120.json` | matched | full | - |
 | `gamebryo/nimain/Owner1049300` | `Function1049300` (GUESS) | `sse-steam-1-7-104` / `0x1049300` / 80 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x1049300.json` | matched | full | - |

@@ -4,7 +4,7 @@
 // BucketTable, BucketTable::GetSingleton, BucketTable::buckets, BucketTable::locks, BucketTable::initialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BucketTable::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24); there GetBucketTable
 // BSStringPool, BSStringPool::Entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock_eb2af0: GUESS(low) STANDIN; the class BSSpinLock of BSSpinLock.h, which declares neither its constructor nor its destructor
+// BSSpinLock_eb2af0: GUESS(low) STANDIN; the class BSSpinLock of BSSpinLock.h, which declares no destructor
 // BSSpinLock_eb2af0::_owningThread, BSSpinLock_eb2af0::_lockCount: GUESS(low); members of BSSpinLock in CommonLibSSE-NG
 // BucketTable::kBucketCount, BucketTable::kLockCount, table: GUESS(low)
 #pragma once

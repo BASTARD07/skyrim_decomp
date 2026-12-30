@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "228658653032bafc27a903a19193d01a61e964cf98d916842b55dac4f5e1752d",
+        "object_sha256": "9cd22a2abbd2195d5be3e91c7a3aa22cedc7372baab95cd9ca56bd2044917c78",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f37e56d7220bcf3882997cb94fce9518aa369416",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3c4caa3b48a046ff30a5226c769b182037fce985",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52679816231,
+    "run_id": 52750139714,
     "rva": "0x667270",
     "schema": 2,
-    "source_sha256": "0ff3361399a0752e9461133036637d63fc9ce90a315df2276339a998634b5f56",
+    "source_sha256": "21e2303a6fa337c0c1cb0dcc2a10c9e306ac702fc7176a6f915d3fb1e0277321",
     "status": "pass",
     "symbols": [
       "?Function667270@TaskQueueInterface@@QEAAXXZ"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "ed0a43cdf565cd5c42459fc8a69bbe4325cf953b421f6f2b0bac42457a0a222d",
           "code_sections": 2,
-          "object_sha256": "228658653032bafc27a903a19193d01a61e964cf98d916842b55dac4f5e1752d"
+          "object_sha256": "9cd22a2abbd2195d5be3e91c7a3aa22cedc7372baab95cd9ca56bd2044917c78"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsmain/TaskQueueInterface_667270.cpp",
-          "source_revision": "0ff3361399a0752e9461133036637d63fc9ce90a315df2276339a998634b5f56"
+          "source_revision": "21e2303a6fa337c0c1cb0dcc2a10c9e306ac702fc7176a6f915d3fb1e0277321"
         },
         "symbol_map_sha256": "019f9d39484ed10d1547d78a2cf749a10487a60693f5cdc6620dc699e48afe7d",
         "target": {
@@ -196,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsmain/TaskQueueInterface_667270.cpp",
-    "digest": "0ff3361399a0752e9461133036637d63fc9ce90a315df2276339a998634b5f56",
+    "digest": "21e2303a6fa337c0c1cb0dcc2a10c9e306ac702fc7176a6f915d3fb1e0277321",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",

@@ -5,7 +5,8 @@
 // Function553160, a_stream: GUESS(low)
 // BSAnimationGraphManager: EXE_RTTI STANDIN
 // BSAnimationGraphEventSink, BSAnimationGraphManager::Restore, BSAnimationGraphManager::BSAnimationGraphManager, BSAnimationGraphManager::~BSAnimationGraphManager: GUESS(low)
-// BSTArray, BSTSmallArray, BSSpinLock, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BShkbAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTSmallArray, BSAnimationGraphVariableCache, AnimVariableCacheInfo, BSAnimationGraphChannel, BShkbAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // IAnimationStreamRead, IAnimationStreamRead::ReadFlag: EXE_RTTI; from AnimationStreamLoadGame_5d84e0.h, labelled there
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, BSTSmartPointerIntrusiveRefCount::Release, BSIntrusiveRefCounted, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTSmartPointer_8f9eb0.h
 // BSFixedString, NiAVObject, BSScrapArray, BShkbAnimationGraph, BSAnimationGraphChannel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,6 +17,7 @@
 
 #include "../../bscore/BSTSmartPointer_8f9eb0.h"
 #include "AnimationStreamLoadGame_5d84e0.h"
+#include "../../bscore/BSSpinLock.h"
 
 class BSFixedString;
 class NiAVObject;
@@ -56,12 +58,6 @@ struct BSTSmallArray
     std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(BSTSmallArray<void*>) == 0x18, "BSTSmallArray size");
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
 
 struct BSAnimationGraphVariableCache
 {

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/03e5420938bf3d3e5a178b77643ece92b40f8f064035e6de0bbbe2a542939ba6.json",
+  "versions": [
+    {
+      "sha256": "03e5420938bf3d3e5a178b77643ece92b40f8f064035e6de0bbbe2a542939ba6",
+      "base": null,
+      "added": [
+        "?LocationCleared@TESObjectCELL@@QEAA_NXZ",
+        "?GetLocation@TESObjectCELL@@QEAAPEAVBGSLocation@@XZ",
+        "?CellRank@TESObjectCELL@@QEAAHXZ",
+        "?GetRank@ExtraDataList@@QEAAHXZ"
+      ]
+    }
+  ]
+}
