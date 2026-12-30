@@ -3,18 +3,16 @@
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESSellEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, Actor, BSHandleRefObject, IFunctionArguments, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESSellEvent, TESForm, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, Actor, BSHandleRefObject, IFunctionArguments, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SingleActorArgument: EXE_RTTI
 // EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations, ScriptEventName, ReportMissingEventName: GUESS(low)
 // BSHandleRefObject::ReleaseHandle, ObjectPtr::Retain: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
 #include "../bscore/BSFixedString.h"
-#include "../skyrim_shared/forms/TESForm.h"
 
 using VMHandle = std::uint64_t;
 
@@ -45,6 +43,15 @@ namespace BSScript
         virtual bool operator()(VariableArray& a_arguments) const = 0;
     };
 }
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+private:
+    std::uint8_t unk008[0x18];
+};
 
 class BSHandleRefObject
 {
@@ -194,6 +201,7 @@ public:
         impl->SendEvent(a_handle, *a_event, a_args);
         RelayEvent(a_handle, a_event, a_args, nullptr);
     }
+
 
     std::uint8_t unk128[0xe8];
     IVirtualMachine* impl;  // 210
