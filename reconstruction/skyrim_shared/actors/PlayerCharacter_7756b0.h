@@ -444,6 +444,7 @@ public:
 };
 static_assert(sizeof(Actor) == 0x2B8, "Actor size");
 
+// This form as an actor, or nothing when it is of another kind.
 inline Actor* TESForm::AsActor()
 {
     return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;

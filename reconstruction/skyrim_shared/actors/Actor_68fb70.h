@@ -28,7 +28,7 @@
 // Actor::Function684450, Actor::Function691aa0, Actor::Function6a6050, Actor::Function6c98c0, ActorProcess::Function6eb4e0, ActorProcess::Function6fd9a0, ActorProcess::Function6fd9c0, ActorProcess::Function6f5520, ActorProcess::Function6eab20, BGSScene::Function3a8060, FleePackage::Function7baad0, PackageTarget::Function4a5c90: GUESS(low); purposes in the comments are inferred
 // ActorRefPtr, ObjectRefPtr, kPackageContext, TestBit, g_player3230778, Slot3B to SlotE2, unk*, a_flags, a_bit, a_actor, a_target, a_arg3, a_reference, a_handle, a_location, a_size, a_drawn, a_unequipped, a_alerted, a_index, a_start, current, saved: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h; BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
-// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/TESForm.h
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 

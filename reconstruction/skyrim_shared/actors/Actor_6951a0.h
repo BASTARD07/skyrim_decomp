@@ -35,7 +35,8 @@
 // g_processLevelLock3242780, g_processLists219e570, g_player3230778, g_dataHandler219ded8, gBGSSaveLoadGame, g_calendar21a05d0, g_nullHandle219e55c, Text_191c218, CreateRefHandleId: GUESS(low); globals and callee as in the merged units
 // currentThread, attempts, sleeps, acquired, level, damage, running, reevaluatePackage, inCombat, sneakVariable, a_*: GUESS(low); local and parameter names
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formFlags, TESForm::RemoveChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm::RemoveChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
