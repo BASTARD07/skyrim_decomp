@@ -1,6 +1,6 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the named Fallout 4 sibling body; differences from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xac9dd0 hkbRagdollDriver::saveRagdollPoseHiResLocal
 // CI hash: 0xac9dd0 ?saveRagdollPoseHiResLocal@hkbRagdollDriver@@QEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9c662d895a98b8833572cf740d2bd668e3232f1f4a2dac42662a39dce2117a5.json",
+  "versions": [
+    {
+      "sha256": "e9c662d895a98b8833572cf740d2bd668e3232f1f4a2dac42662a39dce2117a5",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?LoadFromReader@@YAPEAVhkResource@@PEAVhkStreamReader@@PEAUErrorInfo_c2c330@@PEAVhkClassNameRegistry@@ULoadOptions@@@Z",
+        "?g_text1a10778@@3QBDB",
+        "?Assign@StringPtr_c2c330@@QEAAXPEBD@Z",
+        "?g_text1a10790@@3QBDB",
+        "?g_typeRegistry3260f70@@3PEAVhkBuiltinTypeRegistry@@EA",
+        "??0hkStringPtr@@QEAA@XZ",
+        "?DetectFormat@hkSerializeUtil@@SAXPEAVhkStreamReader@@AEAUFormatDetails@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AllocateFromNewSlab@hkLifoAllocator@@QEAAPEAXH@Z",
+        "??0hkPooledAllocator@@QEAA@XZ",
+        "?Initialize@hkPooledAllocator@@QEAAXPEAVhkMemoryAllocator@@00HPEAXH@Z",
+        "??0hkDataWorldDict_c5b960@@QEAA@PEAVhkMemoryAllocator@@@Z",
+        "?Functionc2ca20@@YAHPEAVhkStreamReader@@PEAVhkDataWorldDict_c5b960@@PEAUErrorInfo_c2c330@@PEAVhkClassNameRegistry@@@Z",
+        "?getContents@hkDataWorldDict_c5b960@@QEBA?AVhkDataObject@@XZ",
+        "?LoadPackfile@@YAPEAVhkResource@@AEBVhkDataObject@@PEAVhkClassNameRegistry@@@Z",
+        "??1hkDataObject@@QEAA@XZ",
+        "??1hkDataWorldDict_c5b960@@UEAA@XZ",
+        "?FreeAll@hkPooledAllocator@@QEAAXXZ",
+        "??1LargeBlockMap_c76bc0@@QEAA@XZ",
+        "??1hkMemoryAllocator@@UEAA@XZ",
+        "?BlockFree@hkLifoAllocator@@UEAAXPEAXH@Z",
+        "?LoadAndPatch@TagfilePatch_c2c330@@SAHPEAX0PEAUErrorInfo_c2c330@@0@Z",
+        "?Functionc2c5e0@@YAPEAVhkResource@@PEAVhkStreamReader@@AEAUFormatDetails@@PEAUErrorInfo_c2c330@@PEAVhkTypeInfoRegistry@@ULoadOptions@@@Z",
+        "?g_text1a107a8@@3QBDB",
+        "??1hkStringPtr@@QEAA@XZ"
+      ]
+    }
+  ]
+}

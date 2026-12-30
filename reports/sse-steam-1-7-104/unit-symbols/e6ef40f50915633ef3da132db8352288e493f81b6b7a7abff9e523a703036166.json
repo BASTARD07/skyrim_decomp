@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?packGlyph@GlyphQueue@Render@Scaleform@@AEAAPEAUGlyphNode@23@IIPEAUGlyphSlot@23@@Z": {
+      "rva": 15339360,
+      "size": 591
+    },
+    "?initNewSlot@GlyphQueue@Render@Scaleform@@AEAAPEAUGlyphSlot@23@PEAUGlyphBand@23@II@Z": {
+      "rva": 15336720,
+      "size": null
+    },
+    "?PackGlyphInNode_ea0f60@Render@Scaleform@@YAPEAUGlyphNode@12@PEAVGlyphQueue@12@IIPEAU312@@Z": {
+      "rva": 15338944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?packGlyph@GlyphQueue@Render@Scaleform@@AEAAPEAUGlyphNode@23@IIPEAUGlyphSlot@23@@Z",
+        "rva": "0xea0f60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?initNewSlot@GlyphQueue@Render@Scaleform@@AEAAPEAUGlyphSlot@23@PEAUGlyphBand@23@II@Z",
+        "rva": "0xea0510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PackGlyphInNode_ea0f60@Render@Scaleform@@YAPEAUGlyphNode@12@PEAVGlyphQueue@12@IIPEAU312@@Z",
+        "rva": "0xea0dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

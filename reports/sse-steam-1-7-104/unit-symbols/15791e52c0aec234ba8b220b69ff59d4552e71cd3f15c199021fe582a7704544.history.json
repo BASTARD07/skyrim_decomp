@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/15791e52c0aec234ba8b220b69ff59d4552e71cd3f15c199021fe582a7704544.json",
+  "versions": [
+    {
+      "sha256": "15791e52c0aec234ba8b220b69ff59d4552e71cd3f15c199021fe582a7704544",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function148c4b0@@YAIPEBURecord_148c4b0@@PEAUWriter_148c4b0@@@Z",
+        "??0Name148bd30@@QEAA@AEBU0@@Z",
+        "?WriteUInt16_9bb300@StorageWriter_148c4b0@@QEAA?AW4ErrorCode@BSStorageDefs@@G@Z",
+        "??1Name148bd30@@QEAA@XZ",
+        "?Reserve@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@_K@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?ExtractArray@Value_148c4b0@@QEBAXAEAV?$BSScrapArray@UValue_148c4b0@@@@@Z",
+        "?WriteValue_148bb00@@YAXPEAUWriter_148c4b0@@AEBUValue_148c4b0@@@Z",
+        "??1Value_148c4b0@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@UValue_148c4b0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0674018fc82cddc2c33e622dc45e2411a8888d9f973c43807788d526c1c41681.json",
+  "versions": [
+    {
+      "sha256": "0674018fc82cddc2c33e622dc45e2411a8888d9f973c43807788d526c1c41681",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12ec3d0@@YAX_KW4BNetResult@BSPlatform@@PEAUBufferContext_12ec3d0@@@Z",
+        "?FindRequest_12ec3d0@@YAPEAVBSAsyncRequestBase@BSPlatform@@_K@Z",
+        "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KV?$shared_ptr@X@std@@1@Z@std@@@BSPlatform@@@8",
+        "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "?g_memMgrState_12ec3d0@@3IA",
+        "?g_memMgr_12ec3d0@@3PAEA",
+        "?MemMgrEnsure_12ec3d0@@YAXPEAXPEAI@Z",
+        "?MemMgrAlloc_12ec3d0@@YAPEAXPEAX_KI_N@Z",
+        "??$_Setpd@PEADUBufferDeleter_12ec3d0@@@?$shared_ptr@D@std@@AEAAXPEADUBufferDeleter_12ec3d0@@@Z",
+        "memcpy",
+        "?RemoveRequest_12ec3d0@@YAX_K@Z",
+        "??1BufferContext_12ec3d0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?_Xbad_function_call@std@@YAXXZ",
+        "??1?$shared_ptr@D@std@@QEAA@XZ",
+        "??1?$shared_ptr@X@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3f800000000000000000000000000000": {
+      "rva": 25078656,
+      "size": null
+    },
+    "?BuildRelativeMatrix_1515570@@YAXPEBXPEBUTransform_1515570@@PEAUMatrix4_1515570@@@Z": {
+      "rva": 22107504,
+      "size": 515
+    },
+    "?InvertRotation_1515570@@YAXPEBXPEAUInvTransform_1515570@@@Z": {
+      "rva": 16636960,
+      "size": null
+    },
+    "?g_origin_1515570@@3UVec3_1515570@@A": {
+      "rva": 34406236,
+      "size": null
+    },
+    "?D3DXMatrixMultiply_1515570@@YAPEAUMatrix4_1515570@@PEAU1@PEBU1@1@Z": {
+      "rva": 22715518,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3f800000000000000000000000000000",
+        "rva": "0x17eab80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildRelativeMatrix_1515570@@YAXPEBXPEBUTransform_1515570@@PEAUMatrix4_1515570@@@Z",
+        "rva": "0x1515570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InvertRotation_1515570@@YAXPEBXPEAUInvTransform_1515570@@@Z",
+        "rva": "0xfddc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_origin_1515570@@3UVec3_1515570@@A",
+        "rva": "0x20cff5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?D3DXMatrixMultiply_1515570@@YAPEAUMatrix4_1515570@@PEAU1@PEBU1@1@Z",
+        "rva": "0x15a9c7e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

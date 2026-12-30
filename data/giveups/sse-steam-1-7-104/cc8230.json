@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc8230",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read listing only; observed packed float cross-product/normalize with rsqrt and shuffle sequence"
+      ],
+      "still_differs": "not attempted; shape excluded as register-heavy SIMD",
+      "suspected_cause": "packed vector math with mass shuffle/rsqrt scheduling",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

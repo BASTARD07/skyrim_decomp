@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function2133c0@@YAPEAVMultiBoundAABB_2133c0@@PEBUBoundInput_2133c0@@PEBUVec3_2133c0@@@Z": {
+      "rva": 2175936,
+      "size": 577
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?g_allocatorState_2133c0@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_allocator_2133c0@@3VAllocator_2133c0@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?EnsureInit_cde810@Allocator_2133c0@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate_cde250@Allocator_2133c0@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0MultiBoundShape_2133c0@@QEAA@XZ": {
+      "rva": 16666544,
+      "size": null
+    },
+    "??_7MultiBoundAABB_2133c0@@6B@": {
+      "rva": 25166048,
+      "size": null
+    },
+    "?g_zeroPoint_2133c0@@3UVec3_2133c0@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "??_7MultiBoundOBB_2133c0@@6B@": {
+      "rva": 25166432,
+      "size": null
+    },
+    "?g_identityMatrix_2133c0@@3UMatrix3_2133c0@@B": {
+      "rva": 34401688,
+      "size": null
+    },
+    "?Validate_fd0af0@MultiBoundOBB_2133c0@@QEAA_NXZ": {
+      "rva": 16583408,
+      "size": null
+    },
+    "?SetEulerAngles_ede280@Matrix3_2133c0@@QEAAXMMM@Z": {
+      "rva": 15590016,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1MultiBoundAABB_2133c0@@UEAA@XZ": {
+      "rva": 2177344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2133c0@@YAPEAVMultiBoundAABB_2133c0@@PEBUBoundInput_2133c0@@PEBUVec3_2133c0@@@Z",
+        "rva": "0x2133c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocatorState_2133c0@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_2133c0@@3VAllocator_2133c0@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureInit_cde810@Allocator_2133c0@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate_cde250@Allocator_2133c0@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MultiBoundShape_2133c0@@QEAA@XZ",
+        "rva": "0xfe4fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MultiBoundAABB_2133c0@@6B@",
+        "rva": "0x18000e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint_2133c0@@3UVec3_2133c0@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MultiBoundOBB_2133c0@@6B@",
+        "rva": "0x1800260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityMatrix_2133c0@@3UMatrix3_2133c0@@B",
+        "rva": "0x20ced98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Validate_fd0af0@MultiBoundOBB_2133c0@@QEAA_NXZ",
+        "rva": "0xfd0af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEulerAngles_ede280@Matrix3_2133c0@@QEAAXMMM@Z",
+        "rva": "0xede280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MultiBoundAABB_2133c0@@UEAA@XZ",
+        "rva": "0x213940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

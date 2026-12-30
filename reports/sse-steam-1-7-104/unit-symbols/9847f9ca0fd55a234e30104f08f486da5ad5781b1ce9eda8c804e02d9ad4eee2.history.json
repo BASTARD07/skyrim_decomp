@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9847f9ca0fd55a234e30104f08f486da5ad5781b1ce9eda8c804e02d9ad4eee2.json",
+  "versions": [
+    {
+      "sha256": "9847f9ca0fd55a234e30104f08f486da5ad5781b1ce9eda8c804e02d9ad4eee2",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "??0SocketOp_1480d70@@QEAA@PEAVSession_1480d70@@_K111PEB_WGAEBQEAXAEBV?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@@Z",
+        "__security_cookie",
+        "??0Composite_1480d70@@QEAA@XZ",
+        "??0Node_1480d70@@QEAA@XZ",
+        "??_7SocketOp_1480d70@@6BPrimaryBase130a390@@@",
+        "??_7SocketOp_1480d70@@6BSecondaryBase130a390@@@",
+        "??_7SocketOp_1480d70@@6B@",
+        "?CountWideCharacters_128ebf0@RecordUpdates@@SA_KPEB_W@Z",
+        "?AssignWide@HostText_1480d70@@QEAAXPEB_W_K@Z",
+        "??_7?$CopyableCallable@UConnectReply_1480d70@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?DestroyCallable_1480d70@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@6B@",
+        "?Connect@Session_1480d70@@QEAA?AVAsyncOperationProxy@bnet@@PEB_WGAEBQEAXAEBV?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@3@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "__security_check_cookie",
+        "??1Composite_1480d70@@UEAA@XZ",
+        "??1Node_1480d70@@UEAA@XZ",
+        "??1HostText_1480d70@@QEAA@XZ",
+        "??1?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@bnet@@UEAA@XZ",
+        "??1AsyncOperationProxy@bnet@@QEAA@XZ",
+        "??1?$HeapBlock@D@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_SteamInternal_ContextInit": {
+      "rva": 24941520,
+      "size": null
+    },
+    "__imp_ShellExecuteA": {
+      "rva": 24938560,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function611c50@@YAIPEAUStoreHandler_611c50@@V?$function@$$A6A_NHH@Z@std@@@Z": {
+      "rva": 6364240,
+      "size": 570
+    },
+    "?g_steamFriendsContext_611c50@@3PAPEAXA": {
+      "rva": 34292592,
+      "size": null
+    },
+    "?g_steamUtilsContext_611c50@@3PAPEAXA": {
+      "rva": 34296496,
+      "size": null
+    },
+    "?GetStoreAppId_1274f30@@YAIXZ": {
+      "rva": 19353392,
+      "size": null
+    },
+    "?GetStoreAppName_1274ef0@@YAPEBDXZ": {
+      "rva": 19353328,
+      "size": null
+    },
+    "?g_steamStoreFormat_611c50@@3QBDB": {
+      "rva": 26242128,
+      "size": null
+    },
+    "?Format@BSString@@QEAAHPEBDZZ": {
+      "rva": 1208720,
+      "size": null
+    },
+    "?g_emptyText1b58020@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?g_openVerb1906c64@@3QBDB": {
+      "rva": 26242148,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "?_Reset_move@?$_Func_class@_NHH@std@@IEAAX$$QEAV12@@Z": {
+      "rva": 6365376,
+      "size": null
+    },
+    "??1?$function@$$A6A_NHH@Z@std@@QEAA@XZ": {
+      "rva": 6365280,
+      "size": null
+    },
+    "??1BSString@@QEAA@XZ": {
+      "rva": 1103520,
+      "size": null
+    },
+    "??1?$_Func_class@_NHH@std@@QEAA@XZ": {
+      "rva": 6365232,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_SteamInternal_ContextInit",
+        "rva": "0x17c93d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ShellExecuteA",
+        "rva": "0x17c8840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function611c50@@YAIPEAUStoreHandler_611c50@@V?$function@$$A6A_NHH@Z@std@@@Z",
+        "rva": "0x611c50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_steamFriendsContext_611c50@@3PAPEAXA",
+        "rva": "0x20b4370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_steamUtilsContext_611c50@@3PAPEAXA",
+        "rva": "0x20b52b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStoreAppId_1274f30@@YAIXZ",
+        "rva": "0x1274f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStoreAppName_1274ef0@@YAPEBDXZ",
+        "rva": "0x1274ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_steamStoreFormat_611c50@@3QBDB",
+        "rva": "0x1906c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Format@BSString@@QEAAHPEBDZZ",
+        "rva": "0x127190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyText1b58020@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_openVerb1906c64@@3QBDB",
+        "rva": "0x1906c64",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reset_move@?$_Func_class@_NHH@std@@IEAAX$$QEAV12@@Z",
+        "rva": "0x6120c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$function@$$A6A_NHH@Z@std@@QEAA@XZ",
+        "rva": "0x612060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSString@@QEAA@XZ",
+        "rva": "0x10d6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$_Func_class@_NHH@std@@QEAA@XZ",
+        "rva": "0x612030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

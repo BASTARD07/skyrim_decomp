@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3d3e46cdab802172b7813bfcacdafcee837d7748a0e53e57d27d30431bf7a5a.json",
+  "versions": [
+    {
+      "sha256": "a3d3e46cdab802172b7813bfcacdafcee837d7748a0e53e57d27d30431bf7a5a",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?_Init@?$_Hash@V?$_Uset_traits@PEAUElement_58f890@@V?$_Uhash_compare@PEAUElement_58f890@@U?$hash@PEAUElement_58f890@@@std@@U?$equal_to@PEAUElement_58f890@@@3@@std@@V?$allocator@PEAUElement_58f890@@@3@$0A@@std@@@std@@IEAAX_K@Z",
+        "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z",
+        "??3@YAXPEAX_K@Z",
+        "?deallocate@?$allocator@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@std@@@std@@QEAAXQEAV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@2@_K@Z",
+        "??$_Fill_unchecked@PEAV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@std@@V12@@std@@YAXPEAV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@0@0AEBV10@@Z",
+        "?_Xlength@?$vector@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@std@@V?$allocator@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@PEAUElement_58f890@@@std@@@std@@U_Iterator_base0@2@@std@@@2@@std@@CAXXZ"
+      ]
+    }
+  ]
+}

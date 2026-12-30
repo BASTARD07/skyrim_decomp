@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f22d7c26b8e92f204f28ed3f3b649970561cae940d773933af99a21f7f84c629.json",
+  "versions": [
+    {
+      "sha256": "f22d7c26b8e92f204f28ed3f3b649970561cae940d773933af99a21f7f84c629",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function73d930@@YAXPEAUMountInteraction_73d930@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_73d930@@@@SA_NAEAV?$BSPointerHandle@UActor_73d930@@@@AEAV?$NiPointer@UActor_73d930@@@@@Z",
+        "?GetMount_78c890@@YA_NPEAUMountInteraction_73d930@@AEAV?$NiPointer@UActor_73d930@@@@@Z",
+        "?g_bWantMountedWeaponAnims_73d930@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?SetGraphBool_553560@AnimGraphHolder_73d930@@QEAA_NAEBVBSFixedStringCS@@_N@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_iWantMountedWeaponAnims_73d930@@3QBDB",
+        "?IsFlag_6ab8e0@Actor_73d930@@QEAA_NXZ",
+        "?SetGraphInt_553580@AnimGraphHolder_73d930@@QEAA_NAEBVBSFixedStringCS@@H@Z",
+        "?UpdateMount_701cf0@@YAXPEAUActorProcess_73d930@@PEAUActor_73d930@@@Z",
+        "?IsCharacter_673b40@Actor_73d930@@QEAA_NXZ",
+        "?Check_300cf0@@YA_NPEAUActor_73d930@@0_N1@Z",
+        "?GetExtra_300440@@YAPEAXPEAUActor_73d930@@@Z",
+        "?Attach_681de0@@YAXPEAUActor_73d930@@0PEAXII1_N@Z",
+        "?g_player_73d930@@3PEAUActor_73d930@@EA",
+        "?g_playerCtrl_73d930@@3PEAUPlayerCtrl_73d930@@EA",
+        "?OnPlayerMount_75ddc0@@YAXPEAUPlayerCtrl_73d930@@AEAV?$NiPointer@UActor_73d930@@@@@Z",
+        "?GetMovement_6a51b0@@YAPEAPEAUMovement_73d930@@PEAUActor_73d930@@@Z",
+        "?GetRotX_692ea0@@YAMPEAUActor_73d930@@@Z",
+        "?SetRotX_692eb0@@YAXPEAUActor_73d930@@M@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@UActor_73d930@@@@@@QEAA@XZ",
+        "??1?$NiPointer@UActor_73d930@@@@QEAA@XZ",
+        "??1BSFixedStringCS@@QEAA@XZ"
+      ]
+    }
+  ]
+}

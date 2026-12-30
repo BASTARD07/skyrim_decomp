@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b6a61855803f38de4cc4d6f92839066ef9ce9b908c010bce91afedcee861e51c.json",
+  "versions": [
+    {
+      "sha256": "b6a61855803f38de4cc4d6f92839066ef9ce9b908c010bce91afedcee861e51c",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "__CxxFrameHandler3",
+        "?Function58d370@@YAXPEAVContentInfo@@@Z",
+        "?g_marketplaceContents_58d370@@3V?$BSTArray@PEAVMarketplaceContent@@VBSTArrayHeapAllocator@@@@A",
+        "??0Key_58d370@@QEAA@XZ",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?Parse@Key_58d370@@QEAAXPEBD@Z",
+        "??1BSString@@QEAA@XZ",
+        "??1Key_58d370@@QEAA@XZ",
+        "?CheckContent_58d370@@YA_NPEAVContentInfo@@PEBUElement58f0e0@@@Z",
+        "?NotifyContent_58d370@@YAXPEAVContentInfo@@@Z",
+        "?UpdateContent_58d370@@YAXPEAVMarketplaceContent@@PEAVContentInfo@@@Z",
+        "??1Text_58d370@@QEAA@XZ"
+      ]
+    }
+  ]
+}

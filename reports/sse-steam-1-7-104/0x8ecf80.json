@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5e14e1c42eacdf68d9546b3a64faa96d692b86552f73cf09123aa35abf8def95",
+        "object_sha256": "7623711bd7405286341f4f89a642a3f1ae26174482dec3520b33d35b4cccee3b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSIntrusiveRefCounted.h",
@@ -58,7 +58,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
+    "base_sha": "ddded3662eb05ee6bef9a8cdb354904d6cc5ee8e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -69,7 +69,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "21e90c19ed8a4a2082433a64ceb80974a64f455a",
+    "head_sha": "c4fca1653f6a8f649a831f2acf7947dc4886c748",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -82,10 +82,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52702419979,
+    "run_id": 52727185238,
     "rva": "0x8ecf80",
     "schema": 2,
-    "source_sha256": "30a1f669eb521a74f8b93bb342e529fd492d7c929a98611bd4770da4070f0edc",
+    "source_sha256": "eccad3d77c6e6e36efd20801e5e90fed0d04c1e6501f9ecf3868237919151d59",
     "status": "pass",
     "symbols": [
       "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@AEBV?$BSScrapArray@U?$BSTTuple@V?$BSPointerHandle@VTESObjectREFR@@@@M@@@@I@Z"
@@ -121,7 +121,7 @@
         "candidate": {
           "code_section_sha256": "0951cd86b5ea1181b95ecb7098abbfcd0292d6e981663e0dede2353c0bae24e6",
           "code_sections": 7,
-          "object_sha256": "5e14e1c42eacdf68d9546b3a64faa96d692b86552f73cf09123aa35abf8def95"
+          "object_sha256": "7623711bd7405286341f4f89a642a3f1ae26174482dec3520b33d35b4cccee3b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -231,7 +231,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathUtilities_8ecf80.cpp",
-          "source_revision": "30a1f669eb521a74f8b93bb342e529fd492d7c929a98611bd4770da4070f0edc"
+          "source_revision": "eccad3d77c6e6e36efd20801e5e90fed0d04c1e6501f9ecf3868237919151d59"
         },
         "symbol_map_sha256": "3a4df1d5c796ee2d8640ddb9f35dae37c7f826afe7fffcfebc630e29ca4df720",
         "target": {
@@ -244,7 +244,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathUtilities_8ecf80.cpp",
-    "digest": "30a1f669eb521a74f8b93bb342e529fd492d7c929a98611bd4770da4070f0edc",
+    "digest": "eccad3d77c6e6e36efd20801e5e90fed0d04c1e6501f9ecf3868237919151d59",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSIntrusiveRefCounted.h",

@@ -5,7 +5,7 @@
 // BShkNonTransformController: EXE_RTTI STANDIN; declared again because the merged headers of the class have no return value for slot 0x1 or stop at the destructor
 // BShkNonTransformController::Func1_1403C2120: CRASHLOGGER_PDB(59818@2026.10.24); slot 0x1, a plain member in the merged gamebryo/nianimation/BShkNonTransformController_422250.h
 // BShkNonTransformController::~BShkNonTransformController, BShkNonTransformController::Unk_02, BShkNonTransformController::InitFromPayload, a_payload, a_context: GUESS(low); as in that header
-// NonTransformInitData, NonTransformInitData::unk00, NonTransformInitData::context, NonTransformInitData::id, NonTransformInitData::payload: GUESS(low) STANDIN; declared again because the merged BShkNonTransformController_422250.h keeps the type name as plain bytes
+// NonTransformInitData, NonTransformInitData::text, NonTransformInitData::unk34, NonTransformInitData::context, NonTransformInitData::id, NonTransformInitData::payload: GUESS(low) STANDIN; declared again because the merged BShkNonTransformController_422250.h keeps the type name as plain bytes
 // NonTransformInitData::typeName, BShkNonTransformController::Functionbdd020, kNonTransformControllerFactorySize, a_data, controller: GUESS(low)
 // CreateByName, HashKeyce25f0, Interface, Size, Manager, Entry, a_name, manager, object, hash, entry, key, hashOut: GUESS(low)
 // BSTCreateFactoryManager_81cd0, IBSTCreator, BSFixedString: from bssystem/BSTCreateFactoryManager_81cd0.h, bssystem/AutoRegisterFactory.h and bscore/BSFixedString.h, labelled there
@@ -49,14 +49,17 @@ inline Interface* CreateByName(const BSFixedString& a_name)
     return object;
 }
 
+class hkStringPtr;
+
 // What a controller is set up from.
 struct NonTransformInitData
 {
-    std::uint64_t unk00;           // 00
-    void*         context;         // 08
-    std::uint32_t id;              // 10
-    char          typeName[0x40];  // 14, the name the kind of controller is registered under
-    std::uint8_t  payload[0x04];   // 54
+    const hkStringPtr* text;            // 00, the text that describes the controller
+    void*              context;         // 08
+    std::uint32_t      id;              // 10
+    char               typeName[0x20];  // 14, the name the kind of controller is registered under
+    char               unk34[0x20];     // 34, the last part of the text
+    char               payload[0x40];   // 54, the middle part of the text
 };
 static_assert(offsetof(NonTransformInitData, typeName) == 0x14, "typeName offset");
 static_assert(offsetof(NonTransformInitData, payload) == 0x54, "payload offset");

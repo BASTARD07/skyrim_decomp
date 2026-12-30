@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5da8b41db5e3b63978ef1df1a48d99a97e68566acd564f97794b33965c2c0046.json",
+  "versions": [
+    {
+      "sha256": "5da8b41db5e3b63978ef1df1a48d99a97e68566acd564f97794b33965c2c0046",
+      "base": null,
+      "added": [
+        "__xmm@43480000434800004348000043480000",
+        "__imp_TlsGetValue",
+        "__real@3c23d70a",
+        "__real@3e4ccccd",
+        "__real@40000000",
+        "__real@3f800000",
+        "__real@3ecccccd",
+        "?fireGun@hkpBallGun@@UEAAXPEAVhkpWorld@@AEBUhkTransform@@@Z",
+        "??0HavokBodySettings@@QEAA@XZ",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "??0hkpSphereShape@@QEAA@M@Z",
+        "?SetMassFromShape_badb60@@YAXPEBXMAEAUHavokBodySettings@@@Z",
+        "?GetLaunchVelocity@FreeFunction_ba6de0@@YAXAEBUhkVector4@@00MAEAU2@@Z",
+        "??0hkpRigidBody@@QEAA@AEBUHavokBodySettings@@@Z",
+        "?RemoveReference@hkReferencedObject@@QEBAXXZ",
+        "?AddEntity@hkpWorld@@QEAAPEAVhkpEntity@@PEAV2@H@Z",
+        "?SetCapacity@?$hkQueue@PEAVhkpEntity@@@@QEAAXH@Z",
+        "?RemoveEntity@hkpWorld@@QEAAHAEAHPEAVhkpEntity@@@Z",
+        "?CastSphere@@YAHPEAVhkpWorld@@AEBUhkVector4@@M1AEAUShotHit@@@Z"
+      ]
+    }
+  ]
+}

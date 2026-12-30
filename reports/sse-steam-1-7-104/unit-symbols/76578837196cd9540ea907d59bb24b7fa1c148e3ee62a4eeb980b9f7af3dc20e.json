@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$_Insert_range@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@std@@@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VString_58e7e0@@@std@@@std@@@1@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@1@1Uforward_iterator_tag@1@@Z": {
+      "rva": 5826528,
+      "size": 571
+    },
+    "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z": {
+      "rva": 1109072,
+      "size": null
+    },
+    "??$_Ucopy@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@std@@@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAPEAVString_58e7e0@@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@1@0PEAV2@@Z": {
+      "rva": 5827104,
+      "size": null
+    },
+    "?_Umove_if_noexcept@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXPEAVString_58e7e0@@00@Z": {
+      "rva": 1146496,
+      "size": null
+    },
+    "?_Umove@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAPEAVString_58e7e0@@PEAV3@00@Z": {
+      "rva": 1146656,
+      "size": null
+    },
+    "?_Change_array@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXQEAVString_58e7e0@@_K1@Z": {
+      "rva": 1146288,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Set@String_58e7e0@@QEAA_NPEBDI@Z": {
+      "rva": 1103632,
+      "size": null
+    },
+    "??1String_58e7e0@@QEAA@XZ": {
+      "rva": 1103520,
+      "size": null
+    },
+    "?_Xlength@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@CAXXZ": {
+      "rva": 1146256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$_Insert_range@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@std@@@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VString_58e7e0@@@std@@@std@@@1@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@1@1Uforward_iterator_tag@1@@Z",
+        "rva": "0x58e7e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z",
+        "rva": "0x10ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Ucopy@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@std@@@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAPEAVString_58e7e0@@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VString_58e7e0@@@std@@@std@@@1@0PEAV2@@Z",
+        "rva": "0x58ea20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Umove_if_noexcept@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXPEAVString_58e7e0@@00@Z",
+        "rva": "0x117e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Umove@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAPEAVString_58e7e0@@PEAV3@00@Z",
+        "rva": "0x117f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@AEAAXQEAVString_58e7e0@@_K1@Z",
+        "rva": "0x117db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@String_58e7e0@@QEAA_NPEBDI@Z",
+        "rva": "0x10d710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1String_58e7e0@@QEAA@XZ",
+        "rva": "0x10d6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@VString_58e7e0@@V?$allocator@VString_58e7e0@@@std@@@std@@CAXXZ",
+        "rva": "0x117d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

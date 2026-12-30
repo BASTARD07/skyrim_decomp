@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6169e78bf3fd2591521ef15741c1e5ae9530f66af20a3944d77353f7c4ce3410.json",
+  "versions": [
+    {
+      "sha256": "6169e78bf3fd2591521ef15741c1e5ae9530f66af20a3944d77353f7c4ce3410",
+      "base": null,
+      "added": [
+        "?Activate@hkbStateMachine@@UEAAXAEBVhkbContext@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?g_file19e3b18@@3QBDB",
+        "?g_noEvent19e3ad8@@3QBDB",
+        "?Printf@hkStringBuf@@QEAAXPEBDZZ",
+        "?g_emptyInterval19e3b40@@3QBDB",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "?FindStartState@hkbStateMachine@@QEAAHAEBVhkbContext@@@Z",
+        "?Functionaf7e60@hkbStateMachine@@QEAAXH_NAEBVhkbContext@@0@Z",
+        "?sub_140A1CB80@hkbStateMachine@@QEAAXAEBVhkbContext@@H@Z"
+      ]
+    }
+  ]
+}

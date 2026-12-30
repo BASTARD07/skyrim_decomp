@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f872b887048c30b720243431866e980b908a3ab6c32215cb8eb0689c7be3fd29.json",
+  "versions": [
+    {
+      "sha256": "f872b887048c30b720243431866e980b908a3ab6c32215cb8eb0689c7be3fd29",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1f8090@@YAXAEAV?$BSTArray@V?$SmartPtr_1f8090@VChildNode_1f8090@@@@VBSTArrayHeapAllocator@@@@AEAVAttachInput_1f8090@@@Z",
+        "??_7AttachTechniquesFunctor@BGSAttachTechniquesUtil@@6B@",
+        "?ProcessTechniques@AttachInput_1f8090@@QEAA_NAEAVProcessTechniquesFunctor@BGSAttachTechniquesUtil@@@Z",
+        "?g_zeroPoint331c458_1f8090@@3UPoint3_1f8090@@B",
+        "?g_identityMatrix20ced98@@3UMatrix3_1f8090@@B",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??_7ProcessTechniquesFunctor@BGSAttachTechniquesUtil@@6B@",
+        "?SetAttachedArt@AttachInput_1f8090@@QEAAXPEAVRefObj_1f8090@@@Z",
+        "??1?$SmartPtr_1f8090@VRootNode_1f8090@@@@QEAA@XZ",
+        "??1?$SmartPtr_1f8090@VChildNode_1f8090@@@@QEAA@XZ",
+        "??1AttachTechniquesFunctor@BGSAttachTechniquesUtil@@UEAA@XZ",
+        "??1?$SmartPtr_1f8090@VRefObj_1f8090@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

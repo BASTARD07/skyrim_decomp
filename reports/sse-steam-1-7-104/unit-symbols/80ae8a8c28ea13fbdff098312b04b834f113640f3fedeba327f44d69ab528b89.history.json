@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80ae8a8c28ea13fbdff098312b04b834f113640f3fedeba327f44d69ab528b89.json",
+  "versions": [
+    {
+      "sha256": "80ae8a8c28ea13fbdff098312b04b834f113640f3fedeba327f44d69ab528b89",
+      "base": null,
+      "added": [
+        "__imp_WinHttpCloseHandle",
+        "__imp_GetLastError",
+        "__imp_WinHttpReadData",
+        "?Function14474f0@@YAXPEAUHttpRequest_14474f0@@IPEBX@Z",
+        "?CloseRequest_14474f0@@YAXPEAUHttpRequest_14474f0@@@Z",
+        "?Resize@?$InlineVector127af60@E$0BPKA@@@QEAAX_K@Z",
+        "?ReadHeaders_14474f0@@YAIPEAXPEAUBuffer13434a0@@@Z",
+        "?g_winHttpQueryDataAvailable_14474f0@@3Q6AHPEAXPEAI@ZEA",
+        "?SendNextChunk_14474f0@@YA_NPEAUHttpRequest_14474f0@@@Z",
+        "?ReceiveResponse_14474f0@@YAXPEAUHttpRequest_14474f0@@@Z",
+        "?OnRequestError_14474f0@@YAXPEAUHttpRequest_14474f0@@PEBX@Z",
+        "?GetChunkSize_14474f0@@YA_KPEAUHttpRequest_14474f0@@_K@Z"
+      ]
+    }
+  ]
+}

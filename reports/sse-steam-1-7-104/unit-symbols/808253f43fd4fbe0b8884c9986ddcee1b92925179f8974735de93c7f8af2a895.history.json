@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/808253f43fd4fbe0b8884c9986ddcee1b92925179f8974735de93c7f8af2a895.json",
+  "versions": [
+    {
+      "sha256": "808253f43fd4fbe0b8884c9986ddcee1b92925179f8974735de93c7f8af2a895",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function782900@@YAXPEAUProcessLists_782900@@@Z",
+        "?HasNoWitnesses@Crime_782900@@QEBA_NXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_782900@@@@SA_NAEBV?$BSPointerHandle@UActor_782900@@@@AEAV?$NiPointer@UActor_782900@@@@@Z",
+        "?IsViolent@Crime_782900@@QEBA_NXZ",
+        "?ClearWitnesses@Crime_782900@@QEAAXXZ",
+        "??_G?$BSSimpleList@PEAUCrime_782900@@@@QEAAPEAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1Crime_782900@@QEAA@XZ",
+        "?kNoneText17e3be0@@3QBDB",
+        "?g_crimeGoldRemoved20af9f8@@3PEBDEB",
+        "?g_lastWitnessKilled20af9e0@@3PEBDEB",
+        "?kFormatText192d5d8@@3QBDB",
+        "?FormatString_782900@@YAHPEAD_KPEBDZZ",
+        "?ShowNotification_782900@@YAXPEBD0_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@UActor_782900@@@@@@QEAA@XZ",
+        "??1?$NiPointer@UActor_782900@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

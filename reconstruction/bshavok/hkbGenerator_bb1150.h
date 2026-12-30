@@ -30,6 +30,12 @@ class hkbNode;
 class hkbProjectData;
 class hkbRagdollDriver;
 class hkbVariableBindingSet;
+class hkpWorld;
+class hkpWorldObject;
+struct hkContainerHeapAllocator;
+// ContainerArray.h declares the template; it cannot be included beside the allocator that some units of this header bring.
+template <class T, class Allocator, class Word>
+struct ContainerArray;
 
 class hkbCharacterSetup : public hkReferencedObject
 {
@@ -53,7 +59,9 @@ class hkbCharacter : public hkReferencedObject
 public:
     ~hkbCharacter() override;  // 00
 
-    virtual void Unk_03();  // 03
+    // guess: gathers the bodies of the world near a point.
+    virtual void Unk_03(const hkVector4& a_position, float a_distance, hkpWorld* a_world, ContainerArray<hkpWorldObject*, hkContainerHeapAllocator, std::uint64_t>& a_bodies,
+        std::int32_t a_filterInfo, bool a_excludeSelf, bool a_charactersOnly);  // 03
     virtual void Unk_04();  // 04
 
     hkArray<hkbCharacter*> nearbyCharacters;           // 10

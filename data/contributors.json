@@ -127,6 +127,15 @@
       "verified_matches": 430,
       "matched_bytes": 124023
     },
+    "donttouchmyhentai": {
+      "handle": "donttouchmyhentai",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 99,
+      "matched_bytes": 5742
+    },
     "dovasins": {
       "handle": "dovasins",
       "false_claims": 0,
@@ -142,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 362,
-      "matched_bytes": 121891
+      "verified_matches": 376,
+      "matched_bytes": 131104
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -187,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 282,
-      "matched_bytes": 159949
+      "verified_matches": 305,
+      "matched_bytes": 179323
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -295,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 153,
-      "matched_bytes": 14775
+      "verified_matches": 154,
+      "matched_bytes": 15011
     },
     "paultony7": {
       "handle": "paultony7",
@@ -385,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 324,
-      "matched_bytes": 9957
+      "verified_matches": 326,
+      "matched_bytes": 11195
     },
     "sirenbrink": {
       "handle": "sirenbrink",
@@ -538,8 +547,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8370,
-      "matched_bytes": 1347333
+      "verified_matches": 8459,
+      "matched_bytes": 1400390
     },
     "yn1046": {
       "handle": "yn1046",
