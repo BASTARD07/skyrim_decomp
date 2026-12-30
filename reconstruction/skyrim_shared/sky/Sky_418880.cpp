@@ -1,10 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image; community headers).
+// Source exposure: mixed (binary-analysis of the pinned image; community headers; sibling names and bodies through Sky_418880.h, named there).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x418880 Sky::Function418880
 // CI hash: 0x418880 ?Function418880@Sky@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: none in this file; the two array helpers in Sky_418880.h are declared there
 #include "Sky_418880.h"
 
 // Collects the cloud textures of the world map: puts the sky on the weather of the map for a moment and keeps the textures
