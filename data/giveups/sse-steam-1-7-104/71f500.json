@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: parameter types, helpers by reference, member function"
+      ],
+      "still_differs": "two saved registers use the first two home slots, which the target leaves unused; about 3% of the instructions",
+      "suspected_cause": "two further by-value parameters",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

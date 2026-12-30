@@ -45,6 +45,22 @@
         "kind": "none"
       },
       "similarity_basis": "aligned matching bytes of the shared draft, from a fresh compare"
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 30 forms with a helper on the race data"
+      ],
+      "still_differs": "the last false result is set by a conditional move, where the target branches; about 9% of the instructions",
+      "suspected_cause": "form of the last test",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
