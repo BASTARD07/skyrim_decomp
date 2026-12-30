@@ -14,7 +14,7 @@
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 in BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
 // TESObjectREFR, Actor: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
 // CombatTarget, CombatGroup: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what the compared function reads is declared
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

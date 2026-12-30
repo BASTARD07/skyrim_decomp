@@ -4,7 +4,7 @@
 // TESObjectLAND, TESChildCell, TESFile: EXE_RTTI
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_LAND, flags, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::Function2aa9b0, TESObjectLAND::Function2aeef0, LandReadBuffer, unk00, unk08, unk10, unk18, unk20, unk28, point, unk3C, unk40, unk48, a_source, a_buffer, a_kind, scratch, kFlagLoaded: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

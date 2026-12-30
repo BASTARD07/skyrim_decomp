@@ -15,6 +15,7 @@
 // a_actor, a_shout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of ActorEquipManager::EquipShout there
 // TESFullName::Slot01, TESFullName::Slot02, TESFullName::Slot03, TESFullName::Slot04: GUESS(low)
 // result, actor, shout, shoutName, console: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

@@ -10,6 +10,7 @@
 // TESObjectLAND::GetNormalAtPosition, TESObjectLAND::ComputeNormalAtPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject: EXE_RTTI
 // TESObjectLAND::GetGeometryAt, normal, faceNormal: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

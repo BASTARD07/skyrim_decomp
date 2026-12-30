@@ -12,6 +12,7 @@
 // g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_currentTime1976be0, g_maxAdvance1976e9c, g_lastValueA20bac3c, g_lastValueB20bac40, g_lastValueC20bac44, g_lastValueD20bac48, g_lastValueE20bac4c: GUESS(low); the data at the addresses in their names
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

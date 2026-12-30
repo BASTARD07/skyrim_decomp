@@ -42,7 +42,7 @@
 // kLOS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a value of COL_LAYER there
 // g_detectionViewConeSetting, g_tes32303b8, g_player3230778, g_actor31df300, kWorldToHavok, kDegToRad, kFullTurn, kCellAttached, Slot*, unk*: GUESS(low)
 // NiAVObject, NiPoint3: from gamebryo/nimain/NiAVObject_fd90b0.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h; Setting: from bsmain/Setting_675110.h; labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

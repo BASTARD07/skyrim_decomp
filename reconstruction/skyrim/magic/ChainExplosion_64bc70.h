@@ -12,6 +12,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Explosion::sourceFiles, Explosion::formFlags, Explosion::formID, Explosion::inGameFormFlags, Explosion::formType, Explosion::objectReference, Explosion::angle, Explosion::location, Explosion::parentCell, Explosion::loadedData, Explosion::refScale, Explosion::modelState, Explosion::preDestroyed, Explosion::startKeyTime, Explosion::endKeyTime, Explosion::hitKeyTime, Explosion::radius, Explosion::imodRadius, Explosion::actorCause, Explosion::magicCaster, Explosion::weaponSource, Explosion::negativeVelocity, Explosion::damage, Explosion::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object, the angle and the location are there members of OBJ_REFR
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

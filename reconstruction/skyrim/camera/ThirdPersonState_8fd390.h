@@ -20,7 +20,8 @@
 // Actor::ModifyRotationZ: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::Unk_6F: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3, NiAVObject::Unk_02..Unk_29, unknown08, unknown18, unknownC000: GUESS(low)
-// TESForm: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>

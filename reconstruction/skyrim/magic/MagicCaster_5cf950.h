@@ -12,7 +12,7 @@
 // kLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPostCreationModification::Function5cfcc0: GUESS(low) STANDIN; the second virtual of the callback, named by its address
 // fUnk40: GUESS(low) STANDIN; starts at one
-// Unk01 to Unk6F, unknown08, unk30: GUESS(low) STANDIN
+// Unk01 to Unk14, Unk3B to Unk6F, unknown08, unk30: GUESS(low) STANDIN
 // Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, operator= are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18
@@ -22,6 +22,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

@@ -19,8 +19,8 @@
 // TESObjectCELL::unk30, TESObjectCELL::unk38, TESObjectCELL::unk42, TESObjectCELL::unk44, TESObjectCELL::unk48, TESObjectCELL::unk68, TESObjectCELL::unk70, TESObjectCELL::unk78, TESObjectCELL::unk7C, TESObjectCELL::unk80, TESObjectCELL::unk88: GUESS(low)
 // TESObjectCELL::unkB8, TESObjectCELL::unkC0, TESObjectCELL::unkD8, TESObjectCELL::unkF0, TESObjectCELL::unk108, TESObjectCELL::unk130, TESObjectCELL::unk140: GUESS(low)
 // CellReferenceTable_2c39d0::unk00, CellReferenceTable_2c39d0::unk08, CellReferenceTable_2c39d0::unk10, BSTArrayView_2c39d0, BSTArrayView_2c39d0::unk00: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
-// formFlags: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm::formFlags: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same member
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

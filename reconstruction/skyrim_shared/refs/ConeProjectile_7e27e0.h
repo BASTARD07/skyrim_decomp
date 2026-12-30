@@ -20,7 +20,7 @@
 // commandList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a BSTArray there
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the array classes
 // ArrayStorage, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

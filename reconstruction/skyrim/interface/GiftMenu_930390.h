@@ -14,6 +14,7 @@
 // GiftMenu::Function930390, GiftBuyer::Function90f870, ItemList::SortArray, ItemList::SortItems, ItemList::ForEachItem, ItemList::InvalidateListData, ItemSorter903340, ItemSorter903200, ItemSorter9030c0, QuickSortItems, Prepare, PrepareAll, kListMethodName196f638: GUESS(low)
 // numValues, values, ascending, changedObjects, a_*, unk*: GUESS(low)
 // InventoryEntryData, StandardItemData, objDesc, StandardItemData::owner, ItemList::Item::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

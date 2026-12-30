@@ -11,6 +11,7 @@
 // ObjectRefHandlePtr: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
 // PathingRequest::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequest::unk00C to PathingRequest::unk0F8: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

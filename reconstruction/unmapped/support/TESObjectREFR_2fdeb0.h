@@ -9,7 +9,7 @@
 // BSAnimationUpdateData::unkFunctionPtr is named a function pointer by CommonLibSSE-NG and typed void* there; it has a function pointer type here
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BGSTextureSet, NiAVObject, NiNode, TESModel, TESObjectARMA, BIPOBJECT::item, BIPOBJECT::addon, BIPOBJECT::part, BIPOBJECT::skinTexture, BIPOBJECT::partClone, BIPOBJECT::unk28, BIPOBJECT::unk30, BIPOBJECT::unk38, BIPOBJECT::unk40, BIPOBJECT::unk48, BIPOBJECT::unk50, BIPOBJECT::unk58, BIPOBJECT::weaponManager, BIPOBJECT::unk68, BIPOBJECT::unk70, BipedAnim::refCount, BipedAnim::root, BSHandleRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

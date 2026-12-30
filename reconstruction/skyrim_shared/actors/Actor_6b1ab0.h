@@ -16,7 +16,7 @@
 // VisitGraphs6b7c40: GUESS(low); after the merged unit gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

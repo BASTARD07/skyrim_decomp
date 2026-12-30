@@ -6,6 +6,7 @@
 // ExtraGuardedRefData::GuardInfo, ExtraGuardedRefData::GuardInfo::guard, ExtraGuardedRefData::GuardInfo::unk4, ExtraGuardedRefData::GuardInfo::unk8, ExtraGuardedRefData::guards, BSExtraData, BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraGuardedRefData::Function1866b0, ExtraGuardedRefData::FindGuard, ExtraGuardedRefData::SetGuard, ExtraGuardedRefData::GuardArray, a_guards, a_index, info, GetGuard, ExtraGuardedRefData::GuardPredicate, ExtraGuardedRefData::GuardPredicate::check, ExtraGuardedRefData::GuardPredicate::formID, a_predicate, a_info, kNoIndex, a_guard, a_value, a_flag, a_formID, formID, index, size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from BSTArray_3aa130.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

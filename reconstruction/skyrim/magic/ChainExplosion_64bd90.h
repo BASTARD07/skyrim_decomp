@@ -5,6 +5,7 @@
 // ChainExplosion: EXE_RTTI STANDIN; only the members the compared code uses are declared
 // ChainExplosion::ProcessTarget, ChainExplosion::FindNextTarget, ChainExplosion::LaunchProjectile, hCurrentTarget, fTimer, bWaiting, afDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk000, unk17C, unk198: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

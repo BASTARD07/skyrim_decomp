@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCamera, TESCamera, TESCameraState, FirstPersonState, ThirdPersonState, Actor, TESObjectREFR, NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Actor::GetHeading, a_ignoreRaceSettings, CameraState, kFirstPerson, kThirdPerson, kTotal, TESCameraState::id, TESCamera::currentState, PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::yaw, FirstPersonState::sittingRotation, ThirdPersonState::freeRotation, PlayerCamera::unk120: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCamera::UpdateYawFromTarget, IsThirdPersonOrLater, a_state, unk08, unk1C, unk20, unk30, unk38, unk40: GUESS(low)
+// PlayerCamera::UpdateYawFromTarget, IsThirdPersonOrLater, a_state, Slot3B to SlotA3, unk08, unk1C, unk20, unk30, unk38, unk40: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

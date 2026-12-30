@@ -8,6 +8,7 @@
 // BSPointerHandle, NiPointer, BSHandleRefObject, AutoMemContext, MemoryManager: from the included headers, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e90000_8_f4_mbstarrayheap-bstarray-bsuntypedpointerhandle.cpp:369 resembles BSSimpleList::operator delete (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

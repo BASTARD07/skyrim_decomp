@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases the handle lookup needs
 // ReferencePromoter, ReferencePromoter::PromoteAll, ReferencePromoter::Promote_204ba0, kPromoteContext, a_references, a_reference, a_owner, a_unk, ReferencePointer: GUESS(low); one caller passes a quest and its promotedRefs, and the merged QueuedPromoteReferencesTask_204160.h uses the same object
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

@@ -7,6 +7,7 @@
 // FleePackage::RemoveTarget: GUESS(low)
 // RemoveValue, a_array, a_item: GUESS(low)
 // targets, fleeToHandle, a_target, a_reference, a_handle, unk20, unk48, unkF8: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

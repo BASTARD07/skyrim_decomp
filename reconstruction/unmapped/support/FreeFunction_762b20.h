@@ -10,6 +10,7 @@
 // Obj762ac0: STANDIN GUESS(low); partial view, only what this function uses
 // OBJ_REFR::objectReference, OBJ_REFR::angle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there with location
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"

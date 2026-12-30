@@ -6,6 +6,7 @@
 // RefPtr17ebe0, TESObjectREFR::Slot3B to TESObjectREFR::Slot98, AIProcess::unk000, a_actor, a_target, a_arg: GUESS(low)
 // AIProcess::ProcessKill_High, AIProcess::ProcessActivate_High, AIProcess::EnterCombat: GUESS(low); the names the cited Fallout 4 file gives to the counterparts, as members of another class
 // AIProcess: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names of the Fallout 4 functions in the same places
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

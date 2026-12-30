@@ -6,6 +6,7 @@
 // HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
 // BSPointerHandleSmartPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor, ownerHandle, unk00, candidate, owner: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

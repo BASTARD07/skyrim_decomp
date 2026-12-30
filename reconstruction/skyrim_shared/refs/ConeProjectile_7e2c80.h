@@ -15,6 +15,7 @@
 // BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 // ConeProjectile::Function7e2c80, NiCollisionObject::GetSceneObject, SetCollector, GetHitOwner, collidable, owner, collisionObject, GetHitCollisionObject, GetHitObject, kCollisionObjectKey: GUESS(low)
 // hkpCollidable_9bd4f602::unk00, NiCollisionObject::unk00, ConeProjectile::unk030, a_object, a_collector, a_hit, a_ignored, a_world, a_pick, collector, shooterHandle, shooterRef, others, object, ref, i: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

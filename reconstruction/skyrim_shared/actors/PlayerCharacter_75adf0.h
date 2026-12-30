@@ -7,7 +7,7 @@
 // PlayerCharacter::ResolveHandle75adf0, PlayerTargetLock: GUESS(low); names describe the handle lookup and temporary ownership
 // PlayerCharacter::unk8A4, unk30To8A4, unk8A8: GUESS(low); names based on offsets, following PlayerCharacter_75eb40.h for the actor handle
 // BSPointerHandle, BSHandleRefObject, NiPointer, BSPointerHandleLock, HandleManager18ff80: from the shared headers, labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

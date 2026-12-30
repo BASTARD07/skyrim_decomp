@@ -13,6 +13,7 @@
 // PauseResourceCaching_63bf40: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; AppResourceCaching::Pause there
 // Function3c5850, Function96ada0, Function96ab10, g_player3230778, g_methodName197f018, Smaller, unk*, Slot*, a_*, picked, index, menu, headParts, answer: GUESS(low)
 // GFxValue, GArray, FxResponseArgsList, FxDelegate, FxDelegateHandler, IMenu: from skyrim/interface/IMenu_945050.h; BSTArray, BSScrapArrayAllocator, BSTArrayHeapAllocator: from bscore/BSTArray_3c39c0.h; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

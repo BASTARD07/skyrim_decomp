@@ -18,6 +18,7 @@
 // Actor::ActorSlotAF, Actor::ActorSlotB0, Actor::ActorSlotB1, Actor::ActorSlotB2, Actor::ActorSlotB3, Actor::ActorSlotB4, Actor::ActorSlotB5, Actor::ActorSlotB6, Actor::ActorSlotB7, Actor::ActorSlotB8, Actor::ActorSlotB9, Actor::ActorSlotBA, Actor::ActorSlotBB, Actor::ActorSlotBC, Actor::ActorSlotBD, Actor::ActorSlotBE, Actor::ActorSlotBF, Actor::ActorSlotC0, Actor::ActorSlotC1, Actor::ActorSlotC2, Actor::ActorSlotC3, Actor::ActorSlotC4, Actor::ActorSlotC5, Actor::ActorSlotC6, Actor::ActorSlotC7, Actor::ActorSlotC8, Actor::ActorSlotC9, Actor::ActorSlotCA, Actor::ActorSlotCB, Actor::ActorSlotCC, Actor::ActorSlotCD, Actor::ActorSlotCE, Actor::ActorSlotCF, Actor::ActorSlotD0, Actor::ActorSlotD1: GUESS(low)
 // Actor::ActorSlotD2, Actor::ActorSlotD3, Actor::ActorSlotD4, Actor::ActorSlotD5, Actor::ActorSlotD6, Actor::ActorSlotD7, Actor::ActorSlotD8, Actor::ActorSlotD9, Actor::ActorSlotDA, Actor::ActorSlotDB, Actor::ActorSlotDC, Actor::ActorSlotDD, Actor::ActorSlotDF, Actor::ActorSlotE0, Actor::ActorSlotE1, Actor::ActorSlotE2, ActionInput::ActionSlot01, ActionInput::ActionSlot02, ActionInput::ActionSlot03, BGSActionData::ActionSlot04: GUESS(low)
 // SettingT, GameSettingCollection: declared and labelled in the included bsmain/SettingT.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

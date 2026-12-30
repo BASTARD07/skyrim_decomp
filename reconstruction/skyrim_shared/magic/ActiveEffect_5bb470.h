@@ -6,8 +6,8 @@
 // ActiveEffect::RefreshConditionState: STANDIN GUESS(low); the name of the merged unit skyrim/magic/ActiveEffect_5bb6c0.h, which declares it without arguments while this unit declares it with two, a_delta and a_forceUpdate, as the listing passes them; the CrashLogger table has EvaluateConditions_Impl
 // a_delta, a_forceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::CheckDisplacementSpellOnTarget, ::GetFlag, ConditionStatus, kNotAvailable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kHasConditionsBit, GetCasterHandle, GetCasterHandle::unk00, GetCasterHandle::unk38, GetCasterHandle::unk58, GetCasterHandle::unk74, Effect::unk00, displacementSpell, spell, found, a_displacementSpell, a_spell, a_effect, a_visitor, a_bit, g_activeEffectConditionUpdateInterval: GUESS(low); names chosen here
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// kHasConditionsBit, GetCasterHandle, ActiveEffect::unk00, ActiveEffect::unk38, ActiveEffect::unk58, ActiveEffect::unk74, Effect::unk00, displacementSpell, spell, found, a_displacementSpell, a_spell, a_effect, a_visitor, a_bit, g_activeEffectConditionUpdateInterval: GUESS(low); names chosen here
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

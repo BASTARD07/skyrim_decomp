@@ -33,7 +33,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:452 resembles BSPathingRequest::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // IsFlying, NiPoint3::NiPoint3, GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TypeString, angle, location: GUESS(low)
-// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/forms/TESForm.h
+// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

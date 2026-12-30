@@ -12,6 +12,7 @@
 // TESObjectREFR::UpdateChildActivates: GUESS(low); the name the merged skyrim_shared/refs/TESObjectREFR_302d50.cpp gives it
 // TESObjectCELL::UpdateActivatingRefs, g_ui219e5c0, ObjectRefHandlePtr, TESObjectCELL::unk30, LOADED_CELL_DATA::unk000, UI::unk000: GUESS(low)
 // node, previous, reference, data: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

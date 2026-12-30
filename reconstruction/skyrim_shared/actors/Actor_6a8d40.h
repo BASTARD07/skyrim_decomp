@@ -35,7 +35,7 @@
 // OBJ_REFR, ActorState, MagicTarget, ActorValueOwner, BSTEventSink, BSPathingRequest, BSPathingGoal, BSPathingLocation, BSTSmartPointer, BSFixedString, NiPoint3: from the included headers, labelled there
 // a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMediator::DoAction, SetFlyState, StopFlight, PathingRequestFly::flightIdle, MovementControllerNPC::GetInterface, arInterfaceType, kActionFlyStart, kActionHoverStart, kActionHoverStop: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

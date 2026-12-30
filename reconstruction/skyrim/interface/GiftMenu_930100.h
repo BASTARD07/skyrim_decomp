@@ -22,6 +22,7 @@
 // FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, ActorHandle, ActorPointer930100, a_heapAddr, a_newCapacity, a_item, a_items, a_count, a_object, a_other: GUESS(low)
 // a_args, a_newSize, a_params, a_movieView, a_methodName, a_value, GiftMenu::unk58, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GiftMenu::unk74: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

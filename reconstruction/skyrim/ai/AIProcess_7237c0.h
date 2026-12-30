@@ -34,6 +34,7 @@
 // FixedStrings::movementDirection, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body was written from the listing
 // IAnimationGraphManagerHolder::SetGraphVariable: GUESS(medium); an overload named after its neighbours in the CrashLogger PDB
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

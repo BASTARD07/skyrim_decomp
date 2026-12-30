@@ -24,6 +24,7 @@
 // TESObjectREFR::AddMasterParticleAddonNodes, DeactivateAll: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTPrimitiveSet, NiTPrimitiveSet::_data, NiTPrimitiveSet::_capacity, NiTPrimitiveSet::_size, sequenceArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_crc, a_easeInTime, a_easeOutTime, a_node, a_object, a_other, a_partnerSequence, a_priority, a_startOver, a_transition, a_value, a_xTurn, a_yTurn, a_zTurn: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>

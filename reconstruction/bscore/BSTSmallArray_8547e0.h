@@ -4,6 +4,7 @@
 // BSTSmallArray: from bscore/BSTSmallArray_19aa30.h, labelled there; its destructor is the compared body
 // NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image shows only that the counted object is at 0x20 of the element's object
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "bscore/BSTSmallArray_19aa30.h"

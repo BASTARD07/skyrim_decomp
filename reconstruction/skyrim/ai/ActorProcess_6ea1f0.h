@@ -9,7 +9,7 @@
 // ObjectstoAcquire::~ObjectstoAcquire: GUESS(low); as in the merged skyrim/ai/AIProcess_6ed650.h
 // ActorProcess::RemoveReferenceByFormID, AcquireRefPtr, a_formID, ref, entry, object, node, previous, unk00, unk14, unk26: GUESS(low); from what the function does
 // BSSimpleList: from bscore/BSSimpleList_3033e0.h; BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h and its include; labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

@@ -9,6 +9,7 @@
 // ActorRefPtr, dispelEffect, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, a_dispelEffect: GUESS(low)
 // MagicTarget, ForEachActiveEffectVisitor, Accept, VisitEffects, ForEachResult: from skyrim_shared/magic/MagicTarget_5d2ed0.h, labelled there
 // BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

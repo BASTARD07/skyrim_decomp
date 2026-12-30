@@ -16,6 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_6_f4.cpp:228
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140837c90.cpp:120
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61 and the last five sibling sources above, for BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSTSmartPointer::Release (found by the author's similarity scan after drafting; the bodies were not opened while drafting; nothing was adapted from them)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

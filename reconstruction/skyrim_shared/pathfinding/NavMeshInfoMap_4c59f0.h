@@ -20,7 +20,7 @@
 // KeySet29c8f0, g_keySet20b31d8, unk18: GUESS(low); as in the merged unmapped/support/KeySet29c8f0_882c0.h
 // NavmeshInfoArray: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_1_f4_mbstarray.cpp:120 resembles iterator::operator++ (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

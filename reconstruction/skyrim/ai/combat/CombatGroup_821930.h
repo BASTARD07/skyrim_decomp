@@ -11,6 +11,7 @@
 // gPlayerCharacter: from skyrim_shared/actors/Character_6a01c0.h, labelled there
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 // ActorHandlePtr, unk030, unk10, BSTArray::unk0C, unk14, a_lhs, a_rhs: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

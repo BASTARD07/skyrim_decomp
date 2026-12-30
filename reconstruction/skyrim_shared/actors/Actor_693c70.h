@@ -33,7 +33,7 @@
 // InitPackageLocation693c70, IsHeldInPlace, IsImmobile, OnlySwims, Swims, Flies, Walks, IsSittingOrSleeping, GetMoverRadius, SetPositionAndController, SetAllowsWalking, SetAllowsSwimming, kCanWalk, kCanSwim, Visitor, CompareDistance: GUESS(low)
 // BGSVisitProceduresInitActorLocation::location, hasPosition, searchNearby, canPlace, GetPosition, GetCell, BGSAIWorldLocation::GetWorldSpace, BGSAIWorldLocation::GetRadius, HasHeading, the slots of BGSAIWorldLocation: GUESS(low)
 // Slot<index>, unk<offset>, and parameter names not listed above: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

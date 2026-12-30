@@ -4,9 +4,11 @@
 // AIProcess, AIProcess::SetupSpecialIdle, AIProcess::GetPackageThatIsRunning, AIProcess::AddToProcedureIndexRunning, AIProcess::SetTargetForPackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, TESObjectREFR, TESPackage, PlayerCharacter, TESIdleForm, TESObjectREFR::PauseCurrentDialogue, currentProcess, target, a_actor, a_action, a_idle, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AIProcess::ProcessGreet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
+// Slot3B to Slot4E: GUESS(low); virtual slots this function does not use, numbered in hex
 // Function718750, Function7c2fe0, AsActor718750, GetFlag204, packType, g_greetDelay20a02c8, g_player3230778, unk<offset>: GUESS(low)
 // a_delta, a_checkConditions, a_skipStop, a_type, a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, a_package, a_arg2, a_ref: GUESS(low)
 // Script_tls_0x658: GUESS(low); as in the merged skyrim_shared/conditions/ConditionFunctions_338240.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

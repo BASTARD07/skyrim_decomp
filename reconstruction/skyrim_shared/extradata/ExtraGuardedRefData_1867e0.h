@@ -7,6 +7,7 @@
 // BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayBase, BSTArrayBase::count, GuardArray, GuardArray::data, GuardArray::capacity, GuardArray::size, GuardArray::QBuffer, GuardArray::RemoveAt: GUESS(low) STANDIN
 // ExtraGuardedRefData::Function1867e0, ExtraGuardedRefData::FindGuard, ExtraGuardedRefData::GuardPredicate, ExtraGuardedRefData::GuardPredicate::check, ExtraGuardedRefData::GuardPredicate::formID, a_predicate, a_info, kNoIndex, a_guard, a_formID, a_index, formID, index, size, behind, moved: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

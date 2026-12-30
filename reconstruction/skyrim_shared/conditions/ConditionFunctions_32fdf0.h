@@ -9,6 +9,7 @@
 // g_format18381f0, g_format1838218: GUESS(low); the format the ratio is printed with and the message for a missing actor
 // TESObjectREFR::unk20, a_thisObj, a_param1, a_param2, a_result, actor, other, own, log, kThreatArgument: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

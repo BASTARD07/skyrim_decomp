@@ -25,9 +25,9 @@
 // TESNPC::InitParts, TESNPC::usFarDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_biped, a_initWorn: GUESS(low)
 // ActorState, ActorValueOwner, IPostAnimationChannelUpdateFunctor, BSHandleRefObject, NiAVObject, NiPoint3, NiPointer, Setting: from the included headers, labelled there
-// TESForm, BaseFormComponent, TESFileContainer: EXE_RTTI; through skyrim_shared/forms/TESForm.h
-// TESForm::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/forms/TESForm.h
-// TESForm::Activate: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same name
+// TESForm::Activate: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

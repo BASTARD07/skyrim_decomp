@@ -14,7 +14,7 @@
 // BGSDefaultObjectManager::kTotal: OBSERVED; the number of objects this build makes room for, not one of the community header's totals
 // BSHandleRefObject, ActorRefPtr, ActorHandle, NiPointer: from skyrim/ai/BSPointerHandleManagerInterface.h, labelled there
 // BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer.h, labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

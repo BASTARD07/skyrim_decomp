@@ -9,7 +9,7 @@
 // ActorProcess::RemoveReference, a_ref, a_out, handle, entry, object, node, previous, HandleOf6ea540, unk00, unk14, unk26: GUESS(low); from what the function does
 // CreateRefHandle17e640, g_invalidHandle219e55c: GUESS(low); as in the merged units that use them
 // BSSimpleList: from bscore/BSSimpleList.h; BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h and its include; labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

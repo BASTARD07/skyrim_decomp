@@ -8,6 +8,7 @@
 // ExteriorCellLoader, ExteriorCellLoader::Function2a2680, g_exteriorCellLoader, a_formID: GUESS(low) STANDIN; as in skyrim_shared/world/ExteriorCellLoader_2a1aa0.h
 // g_tes32303b8, TeleportCellCollection, cells, count, limit, TeleportDoorList, CollectCells, a_collection: GUESS(low)
 // BSTArray, BSTArrayBase, BSScrapArrayAllocator: from the included header, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

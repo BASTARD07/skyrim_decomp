@@ -16,6 +16,7 @@
 // g_identityMatrix20ced98: from gamebryo/nianimation/NiTransformController_f69c90.h, labelled there
 // Function301a50, unk30, unk60, unk18, unk40, unk64, unk138, unk28, unk38, handle, previous, a_context, a_handle, a_out, a_size, a_transform, a_targetBound, a_planes, a_bound, room, ref, shape, bound, box, context, transform, CreateMultiBound190fa0: GUESS(low)
 // Adapted bodies: none
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>

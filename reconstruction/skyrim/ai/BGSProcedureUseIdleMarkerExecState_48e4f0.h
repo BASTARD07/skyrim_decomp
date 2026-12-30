@@ -12,6 +12,7 @@
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BGSProcedureUseIdleMarkerExecState::newPackage, BGSProcedureUseIdleMarkerExecState::target, BGSProcedureUseIdleMarkerExecState::currentIdle, BGSProcedureUseIdleMarkerExecState::packageIdleNumber, BGSProcedureUseIdleMarkerExecState::pathRequest, BGSProcedureUseIdleMarkerExecState::skipMovement, BGSProcessContext::params, ProcessParams, ProcessParams::actor, g_aiMarkerDestinationRadius209f9d8: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // TESObjectREFR::GetDistanceSquared: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

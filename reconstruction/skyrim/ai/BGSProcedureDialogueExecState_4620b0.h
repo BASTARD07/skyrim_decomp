@@ -11,7 +11,8 @@
 // GetActor, GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
 // kForceGreetingBit, IsFadeForced, kFadeForcedBit, kPlayerGreetingSubtype, DialogueActorPointer, IsFadingIn, g_playerHandle3230774, g_player3230778, g_fadeEnabled20d663c: GUESS(low)
 // a_actor, a_context, a_flag, a_forceGreet, a_topic, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)
-// unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
+// Slot3B to SlotD9, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

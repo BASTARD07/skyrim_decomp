@@ -14,6 +14,7 @@
 // ChainExplosion::FindNextTarget, ChainExplosion::SetCurrentTarget, hCurrentTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_processLists219e570, CreateRefHandle17e4b0, a_outHandle, a_ref: GUESS(low); spelled as merged units declare them
 // HandleOf, handle, hPastTargets, unk060, unk0B8: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

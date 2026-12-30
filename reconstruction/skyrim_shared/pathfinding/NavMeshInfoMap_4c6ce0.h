@@ -22,6 +22,7 @@
 // The local BSTScatterTable combines the sibling's hash policy, kernel and map operations.
 // NavmeshInfoArray, AppendIfAbsent, key, refCount, SetEntry, g_memoryContext_tls_0x768, _entries, table, unk*, a_*, available, bucket, candidate, cursor, found, freeEntry, home, index, mask, previous: GUESS(low)
 // BSTArray, BSReadWriteLock, MemoryManager: declared in the included headers
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

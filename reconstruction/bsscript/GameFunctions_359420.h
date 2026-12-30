@@ -8,16 +8,17 @@
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares; Script derives from TESForm there (RE/S/Script.h)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::CanBeMoved: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim/ai/BGSAIWorldLocationRefRadius_448430.h
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at 0x1c3680, declared as in the merged header skyrim_shared/refs/TESObjectREFR.h; through skyrim_shared/forms/TESForm.h
+// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at 0x1c3680, declared as in the merged header skyrim_shared/refs/TESObjectREFR.h; declared in the included skyrim_shared/forms/TESForm.h
 // g_dataHandler219ded8: GUESS(low); named and typed as in the merged unit bsscript/ConsoleFunctions_371b90.h
 // TaskQueueInterface: STANDIN GUESS(low); presumably CommonLibSSE-NG's task queue, which the global appears to be; only the member the compared code uses is declared
 // TaskQueueInterface::Function6675a0, a_kind, a_ref: GUESS(low); declared as in the merged unit bsscript/GameFunctions_364530.h, which reads the arguments after the reference as a variable list
 // TaskQueueInterface::kMoveToMarkerTask: GUESS(low); the task kind this command queues
 // g_taskQueue3242650: GUESS(low); named and typed as in the merged unit skyrim_shared/actors/Character_551e40.h
 // g_format183dfe0: GUESS(low); the console message for a reference that cannot be moved
-// marker, offsetX, offsetY, offsetZ, log: GUESS(low); the Slot names are virtual slots whose names are unknown
+// marker, offsetX, offsetY, offsetZ, log: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

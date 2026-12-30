@@ -4,6 +4,7 @@
 // QueuedHead_198150: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; the merged bssystem/QueuedHead.h has the constructor view without the virtual functions
 // TESObjectREFR, OBJ_REFR::objectReference, GetBaseObject, TESNPC, DBTraits::ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // BSFaceGenManager_198150, g_global219e5e0, QueueHead, GetFaceGenPath, RequestModel_fc8e80, LoadModels, model, state, priority, kPlayerFormID, kMaxPath, Slot01 to Slot08 and every name not listed above: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"

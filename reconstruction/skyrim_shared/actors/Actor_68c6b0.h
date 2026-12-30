@@ -8,6 +8,7 @@
 // Actor::Function68c6b0, Actor::GetCommandedActor, ActorProcess::Function726eb0, ActorProcess::Function6fd9a0, ActorProcess::Function6e9840, Character::Function684450, Function852840, g_combatManager3254a78, g_player3230778, g_nullHandle219e55c, kFrenzied, kHelpsAllies, kHelpsFriendsAndAllies: GUESS(low)
 // a_other, a_value, unk<offset>, Slot<number>: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

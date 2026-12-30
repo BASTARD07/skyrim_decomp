@@ -6,7 +6,7 @@
 // BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, BSScript::AnimationEventArguments: EXE_RTTI
 // ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, GetAnimationEventName, SendAnimationEvent, LookupFormByID, sender, tag, vm, entry, previous, EntryRef, data, ScriptEventName, ReportMissingEventName: GUESS(low)
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>

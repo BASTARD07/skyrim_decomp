@@ -32,6 +32,7 @@
 // CanOpenDoors, kOpensDoors, kUnk3, kUnk4, kFightsInWater, kUnk6, kUnk10: GUESS(low)
 // BSPathingRequest::searchParameters, BSPathingLocation::flags, kUnreachable: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetBoundRadius, BSPathingSearchParameters::flags, BSPathingSearchParameters::preferredCostFactor, BSPathingSearchParameters::tangentSmoothingFactor, BSPathingSearchParameters::retryCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

@@ -6,7 +6,7 @@
 // ActorKnowledge::QueueDetection, DetectionQueue, Enqueue, g_detectionQueue3250828, ActorProcess::NoteDetectionQueued, stamp, queuedAt, knowledge, g_unqueuedTime17f4248, queuedBefore, unk*: GUESS(low)
 // HandleManager18ff80: from skyrim_shared/refs/HandleManager18ff80.h, labelled there
 // BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESForm: EXE_RTTI; through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>

@@ -17,6 +17,7 @@
 // Pathing_4d9c30, BuildLowPath, SpaceOf, AddDoor, a_info, a_links, a_door, a_arrival, a_searchDoors, goalMesh: GUESS(low)
 // BuildNavmeshInfoPathUsingPrecomputedPaths: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_doorLocks, a_goal, a_goalMesh, a_start, a_startMesh: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "Pathing_4d98d0.h"

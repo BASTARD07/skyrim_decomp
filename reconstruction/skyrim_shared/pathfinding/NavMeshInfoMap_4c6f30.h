@@ -16,6 +16,7 @@
 // NavmeshInfoArray, NavmeshInfoArray::Remove, IndexOf, Lookup, HashKey, BSTScatterTable::RemoveAt, GetPathingCell, key, refCount, g_memoryContext_tls_0x768, _entries, table, unk*, a_*, count, current, found, bucketHash, i, index, previous: GUESS(low)
 // NavMeshInfoMap::RemoveFromCell: GUESS(low); removes a navmesh from its cell list
 // BSTArray, BSReadWriteLock: declared in the included headers
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

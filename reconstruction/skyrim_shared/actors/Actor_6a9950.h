@@ -19,7 +19,8 @@
 // Slot<number>, unk<offset>: GUESS(low); slots and members that the compared code does not use
 // BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSScrapArray.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operatornew (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
-// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/forms/TESForm.h
+// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

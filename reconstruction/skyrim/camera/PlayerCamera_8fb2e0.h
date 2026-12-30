@@ -10,6 +10,7 @@
 // IsThirdPersonFamily, unk164, unk158, unk15C, unk88, unk20, unkBED, unk00, unk08, unk10, unk1C, unk30, unk38, unk40, unk49, unk89, unk140, unk165: GUESS(low)
 // g_playerCamera3230740, g_player3230778, g_playerControls31a5698, g_vats31a5720, g_secondsSinceLastFrame3275608: GUESS(low)
 // fDefaultWorldFOV, fLookingSpeed, fPitchZeroBlendTime: OBSERVED; the name strings the three setting objects hold
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>

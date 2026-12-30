@@ -31,6 +31,7 @@
 // BSContainer::ForEachResult, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask, TESObjectREFR, NiPointer, NiPointer::~NiPointer, Entry::next, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceTable, ReferenceTable::Entry, ReferenceTable::ConstIterator, ReferenceTable::GetOccupied, ReferenceTable::BeginImpl, ReferenceTable::EndImpl, ReferenceTable::ForEach, ReferenceTable::capacity, ReferenceTable::entries, Entry::key, BSHandleRefObject::refCount, NiPointer::Retain, NiPointer::ptr: GUESS(low); as the merged CellReferenceTable_2ceac0.h names them
 // current, end, first, last, start, occupied, it, result, a_start, a_end, a_current, a_other, a_object, a_visit, a_scale, BSHandleRefObject::unk0C, ReferenceTable::unk00, ReferenceTable::unk08, ReferenceTable::unk0C, ReferenceTable::unk10, ReferenceTable::unk18: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cfloat>
