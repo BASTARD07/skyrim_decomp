@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; FO4 sibling source resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function676f60, ActorProcess676f60, ActorSub676f60, ActorExtra676f60, ActorFlags676f60, OnClear1, GetSub, ClearSub, GetExtra, ApplyExtra, SlotA7, flags, extra, process, unk00, unk08, unk70, unk100: GUESS(low)
