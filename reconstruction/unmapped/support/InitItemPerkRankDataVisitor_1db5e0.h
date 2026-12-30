@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; one CrashLogger PDB name; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the forms and the three lookups are those of the included skyrim_shared/forms/BGSSkillPerkTreeNode_645aa0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InitItemPerkRankDataVisitor: EXE_RTTI

@@ -8,7 +8,8 @@
 #include "hkaSkeleton_bf2340.h"
 
 // Carries a point from the space of a bone into the space around it: turns it by the unit quaternion, then adds the
-// translation. It has a body of its own because PackedVector::Rotate multiplies the side part in the other order.
+// translation. PackedVector::Rotate has the same steps, but takes its parameters by reference and has the two factors of
+// the dot product the other way round.
 static inline __m128 RotateAndMove(__m128 a_rotation, __m128 a_vector, __m128 a_translation)
 {
     const __m128 side = PackedVector::Cross(a_rotation, a_vector);

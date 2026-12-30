@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h; the public Fallout 4 sibling, for two resemblances).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 PDB names; fo4-private declarations through bscore/BSSimpleList_258f80.h; the public Fallout 4 sibling, for two resemblances; one name from the public Fallout: New Vegas sibling).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the project's earlier draft of 0x2b04b0; the Fallout 4 sibling only as a resemblance the origin check reports, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; the project's earlier draft of 0x2b04b0; the Fallout 4 sibling only as a resemblance the origin check reports, not opened; through TESWorldSpace_30de30.h, the public Fallout 3 and New Vegas siblings).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, TESObjectCELL::IsInteriorCell, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the function needs is declared
-// TESWorldSpace::GetDefaultLandHeight: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, TESObjectCELL::IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the function needs is declared
+// TESWorldSpace, GetDefaultLandHeight: from TESWorldSpace_30de30.h, labelled there
 // kInterior, kHeightMode, kNoLandHeight, kGridSquareSize, kInverseGridSquareSize, LowerHeight: GUESS(low)
 // unk000, unk041: GUESS(low); parts that are not known, named by offset
 // straight, offsetX, offsetY, second, slopeX, slopeY: GUESS(low)
@@ -14,12 +14,7 @@
 #include <cstdint>
 
 #include "TESObjectLAND_2aaa70.h"
-
-class TESWorldSpace
-{
-public:
-    float GetDefaultLandHeight();  // callee at 0x30de30, not compared here
-};
+#include "TESWorldSpace_30de30.h"
 
 class TESObjectCELL
 {

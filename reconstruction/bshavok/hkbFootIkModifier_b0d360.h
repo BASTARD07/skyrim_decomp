@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbFootIkModifier: EXE_RTTI STANDIN; the merged hkbFootIkModifier_b0ad40.h has the whole class but cannot be included beside the solver's header, so its members stand here again
-// legs, raycastDistanceUp, raycastDistanceDown, originalGroundHeightMS, lockFeetWhenPlanted, internalLegData, isSetUp: OBSERVED; as in hkbFootIkModifier_b0ad40.h
+// legs, raycastDistanceUp, raycastDistanceDown, originalGroundHeightMS, lockFeetWhenPlanted, internalLegData, isSetUp: OBSERVED; as in hkbFootIkModifier_b0ad40.h, where the two flags lockFeetWhenPlanted and isSetUp are plain bool
 // Leg, kneeAxisLS, footEndLS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, maxKneeAngleDegrees, minKneeAngleDegrees, hipIndex, kneeIndex, ankleIndex: OBSERVED; as in hkbFootIkModifier_b0ad40.h
 // InternalLegData, groundPosition, footIkSolver: OBSERVED; as in hkbFootIkModifier_b0ad40.h
 // setUpLegs, a_context, a_skeleton: GUESS(low); as the merged hkbFootIkDriver_ad42b0.h names the same step of the driver
