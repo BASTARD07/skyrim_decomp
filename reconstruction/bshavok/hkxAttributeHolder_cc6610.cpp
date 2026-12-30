@@ -6,6 +6,10 @@
 // CI hash: 0xcc6610 ??4AttributeGroup@hkxAttributeHolder@@QEAAAEAU01@AEBU01@@Z
 // Adapted bodies: none.
 // Destruct, Construct, SetSize, a_data, a_count, a_array, a_size: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2.cpp:5880 resembles Destruct (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp:2133 resembles Construct (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp:2281 resembles Construct (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_8_o2.cpp:416 resembles Construct (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "hkxAttributeHolder_cc6610.h"
 
 // Destroys a number of attributes, the last one first.
