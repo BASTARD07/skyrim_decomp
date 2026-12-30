@@ -9,7 +9,7 @@
 // findObjectByType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in unmapped/support/hkRootLevelContainer_b2ef70.h
 // hkbRagdollDriver, hkbCharacter: EXE_RTTI STANDIN; only what this function needs is declared
 // ragdollDriver, setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetRagdoll, GetRagdoll, SetDriverBytes, a_unk1C, a_unk1D, unk1C, unk1D: GUESS(low); hkbRagdollDriver_ac6a00.h calls the first SetWorld, but this function hands it a ragdoll
+// SetRagdoll, GetRagdoll, SetDriverBytes, a_unk1C, a_unk1D, unk1C, unk1D, unk38: GUESS(low); hkbRagdollDriver_ac6a00.h calls the first SetWorld, but this function hands it a ragdoll
 // AnimationContainer_be6520, skeletons, numSkeletons, unk00, unk10, g_class32705e0, g_class3270700, typeName, prevObject: GUESS(low) STANDIN
 // hkaRagdollInstance, hkaSkeleton: declared and labelled in hkaRagdollInstance_bf34e0.h; hkbAssetLoader: in hkbAssetLoader_b2c290.h
 #pragma once

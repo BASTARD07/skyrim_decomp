@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SampleMap_85fa50, Function85fa50, SampleSource85fa50, SourceList85fa50, SourcePoint85fa50, SampleQuery85fa50, Sample85fa50, a_key, a_query, a_x, a_y, a_z, a_radius, x, y, z, GetId, id, weight, object, items, table, lock, out, unk00, unk08, unk0C, unk10, unk14, unk18, unk28, radius, one, zero: GUESS(low) STANDIN
+// SampleMap_85fa50, Function85fa50, SampleSource85fa50, SourceList85fa50, SourcePoint85fa50, SampleQuery85fa50, Sample85fa50, a_key, a_query, a_x, a_y, a_z, a_radius, x, y, z, GetId, id, weight, object, items, table, lock, out, unk00, unk08, unk0C, unk10, unk14, radius, one, zero: GUESS(low) STANDIN
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSTArrayBase: from bscore/BSTArray_ce0a20.h, labelled there; CombatScatterTable853270: from skyrim/ai/combat/CombatScatterTable853270.h; BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h
 #pragma once
 

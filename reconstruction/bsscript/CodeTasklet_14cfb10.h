@@ -1,6 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the names and the bit position of the merged CodeTasklet_14d2fa0.h, which come from the Fallout 4 sibling; through the included headers, the sources named there).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; BSBitReader::GetBitPosition is adapted from the merged unmapped/support/CodeTasklet_14d2fa0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142770000_3_f4.cpp:745 through that header, for BSBitReader::GetBitPosition (CC0-1.0)
+// Adapted bodies: BSBitReader::GetBitPosition, from the merged unmapped/support/CodeTasklet_14d2fa0.h, which adapted it from momusdigital/f4_decomp (CC0-1.0)
 // CodeTasklet: EXE_RTTI; declared or labelled in the included header
 // BSBitReader, GetBitPosition, pPtr, uiBitOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in unmapped/support/CodeTasklet_14d2fa0.h
 // ReadBits, ReadFixedBits, a_start, a_count, kBitCount, g_endAfterCallError, g_invalidAfterCallError: GUESS(low); the texts are not repeated here

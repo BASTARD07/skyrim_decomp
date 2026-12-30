@@ -55,7 +55,7 @@ public:
 };
 static_assert(offsetof(BGSSaveLoadManager, characterNames) == 0x78, "BGSSaveLoadManager::characterNames offset");
 
-// Is called with every file that is found.
+// What the search for save files works for; only its manager is known.
 struct SaveFileVisitor_62a300
 {
     BGSSaveLoadManager* manager;  // 00
