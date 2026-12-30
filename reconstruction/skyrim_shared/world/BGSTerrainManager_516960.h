@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources through the included AutoMemContext.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSTerrainManager, lodTreesHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // worldSpace, rootNode, minCellX, minCellY, maxLevel, minLevel, rootLevel, segmentedBlockLevel, treeLevel, needsImmediateUpdate, hasLOD, updateNodes, nextUpdateNode, immediateUpdates: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
