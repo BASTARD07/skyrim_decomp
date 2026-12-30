@@ -36,12 +36,12 @@ static_assert(offsetof(QuadVariableSetbd6920, quadVariableValues) == 0x20, "Quad
 inline const VariableIndexEntry* FindEntry(const VariableIndexTable& a_table, const BSFixedString& a_variableName)
 {
     std::uint32_t hash;
-    HashKeyce25f0(&hash, a_variableName._data);
+    HashKeyce25f0(&hash, a_variableName.value);
     if (a_table.entries) {
         const VariableIndexEntry* entry = &a_table.entries[hash & (a_table.capacity - 1)];
         if (entry->next) {
             do {
-                if (entry->key._data == a_variableName._data) {
+                if (entry->key.value == a_variableName.value) {
                     return entry;
                 }
                 entry = entry->next;

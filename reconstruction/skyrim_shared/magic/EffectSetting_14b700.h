@@ -17,9 +17,9 @@
 // compared code needs; the layouts of the stand-ins are not claimed to match the game.
 
 #include "../forms/TESForm_2b68d0.h"
+#include "../../bscore/BSFixedString.h"
 
 inline BaseFormComponent::~BaseFormComponent() {}
-class BSFixedString { public: BSFixedString(); ~BSFixedString(); const char* value; };
 class TESFullName : public BaseFormComponent { public: ~TESFullName() override {} void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual std::uint32_t GetFullNameLength() const; virtual const char* GetFullName() const; BSFixedString fullName; };
 class BGSKeywordForm : public BaseFormComponent { public: ~BGSKeywordForm() override; void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; void** keywords; std::uint32_t numKeywords; };
 struct TESCondition { void* head; void Clear(); void Resolve(TESForm*); };

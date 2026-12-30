@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::IsDead, Actor::baseObject, Actor::data, Actor::extraList, Actor::actorState1, ActorState::ActorState1, SIT_SLEEP_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // BSSoundHandle, BSSoundHandle::IsValid, ::Play, ::Stop, ::SetPosition, ::SetObjectToFollow: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSAudioManager::BuildSoundDataFromDescriptor, BSFixedString::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSAudioManager::BuildSoundDataFromDescriptor: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function6af480, g_awakeSoundTag_6af480, GetExtraSoundHandle_6af480: GUESS(low)
+// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiAVObject;
 class BSISoundDescriptor;
@@ -18,16 +20,6 @@ struct NiPoint3
     float x;
     float y;
     float z;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-
-private:
-    const char* _data;
 };
 
 struct BSSoundHandle

@@ -6,12 +6,12 @@
 // GetUpStartHandler, bhkWorld: EXE_RTTI
 // GetUpStartHandler::Handle, IHandlerFunctor::Handle: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG names this slot ExecuteHandler
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
-// IHandlerFunctor, BSIntrusiveRefCounted, BSFixedString, FixedStrings, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GetUpEndHandler_7cec80.h
+// IHandlerFunctor, BSIntrusiveRefCounted, FixedStrings, TaskQueueInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GetUpEndHandler_7cec80.h
 // TESObjectREFR, OBJ_REFR, BSHandleRefObject, IAnimationGraphManagerHolder, Actor, MagicTarget, ActorValueOwner, ActorState, ActorState1, ActorState2, TESObjectCELL, NiPoint3, NiQuaternion, hkQuaternion, hkpCharacterStateType, KNOCK_STATE_ENUM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because no merged header has an actor with both the graph variables and StopCombat beside a controller with the pitch timer
 // bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the closest merged view, bshavok/bhkCharacterController_675110.h, has the members but neither the slot that sets the position nor TurnTo and SetWorld
 // BSAnimationGraphEvent, BSFixedStringCI, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings::GetSingleton, iGetUpType, TaskQueueInterface::GetSingleton, GetGraphVariableImpl2, GetGraphVariableInt, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, StopCombat, GetCharController, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_handler, wantState, calculatePitchTimer, pitchAngle, rollAngle, kInAir, kSwimming, objectReference, angle, location, parentCell, actorState1, actorState2, knockState, reanimating, kGetUp, vec, w, x, y, z, TESObjectREFR::data, a_variableName, a_out, a_parameter, a_target, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_handler, wantState, calculatePitchTimer, pitchAngle, rollAngle, kInAir, kSwimming, objectReference, angle, location, parentCell, actorState1, actorState2, knockState, reanimating, kGetUp, vec, w, x, y, z, TESObjectREFR::data, a_variableName, a_out, a_parameter, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::SetWorld, bhkCharacterController::SetPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bshavok/bhkCharacterController_67f7b0.h
 // TurnTo: GUESS(low); as in the merged bshavok/bhkCharacterController_1066290.h, which takes the four numbers as a vector
 // Function668e60, ToHkQuaternion, kWorldToHavok, singleton: GUESS(low); as in the merged units for them
@@ -19,6 +19,7 @@
 // kGetUpReanimated, kGetUpPlain, kGetUpSwimming: GUESS(low); named after what the function does for each number
 // a_actor, a_object, a_world, a_rotation, a_position, Handler, Parameter, strings, getUpType, world, controller, current, halfAngle, halfTurn, rotation, scaled, refCount, unk*, Slot*: GUESS(low)
 // hkVector4, TESForm, NiRefObject, BSTEventSink: from the included headers, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -28,6 +29,7 @@
 #include "declarations/BSTEventSink.h"
 #include "declarations/NiRefObject.h"
 #include "declarations/TESForm.h"
+#include "../../bscore/BSFixedString.h"
 
 class BSAnimationGraphEvent;
 class BSFixedStringCI;
@@ -35,11 +37,6 @@ class TESBoundObject;
 class bhkWorld;
 
 // A text kept once in the shared pool.
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 // The shared table of names. Partial view: only the one used here is named.
 class FixedStrings

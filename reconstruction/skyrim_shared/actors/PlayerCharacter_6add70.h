@@ -3,19 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, PlayerCharacter, IAnimationGraphManagerHolder: EXE_RTTI
 // Character::GetPitch: CRASHLOGGER_PDB(59818@2026.10.24); the unit file is named for PlayerCharacter by the queue, the PDB places the function in Character
-// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl1, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSFixedString, OBJ_REFR::angle, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl1, IAnimationGraphManagerHolder::GetGraphVariableImpl3, OBJ_REFR::angle, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter (an empty stand-in for the class the queue named), TESForm::unk18, TESForm::unk1B, BSHandleRefObject::refCount08, BSHandleRefObject::unk0C, AnimationGraphEventSink, Character::unk40Block, Character::angleX, AnimationVariableNames1544f0, AnimationVariableNames1544f0::unk00, AnimationVariableNames1544f0::pitchName550, AnimationVariableNames1544f0::unk558, AnimationVariableNames1544f0::flagName5B0, Function1544f0, IAnimationGraphManagerHolder::SlotNN: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    // 00
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class IAnimationGraphManagerHolder
 {

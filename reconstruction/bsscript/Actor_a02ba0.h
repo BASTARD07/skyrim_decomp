@@ -2,31 +2,25 @@
 // Code origin: original reconstruction from the pinned image listing; class and member names adapted from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, BSFixedString, BSAnimationGraphManager, IAnimationGraphManagerHolder, BSTSmartPointer, IVirtualMachine: EXE_RTTI
+// Actor, BSAnimationGraphManager, IAnimationGraphManagerHolder, BSTSmartPointer, IVirtualMachine: EXE_RTTI
 // WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
-// IAnimationGraphManagerHolder::GetAnimationGraphManager, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetAnimationGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SetSubGraphFloatVariable, BSFixedStringCI, SetSubGraphFloatVarRequest, BSAnimationGraphManager::Functiona0b040, BSAnimationGraphManager::refCount, kText19957d8, Slot00, Slot01, animGraphHolder, ptr, name, value, unk0C, unk00: GUESS(low) STANDIN
 // Observed offsets: Actor::animGraphHolder (0x38), BSAnimationGraphManager::refCount (0x08), SetSubGraphFloatVarRequest::name (0x00), SetSubGraphFloatVarRequest::value (0x08), SetSubGraphFloatVarRequest::unk0C (0x0C)
+// BSFixedString: EXE_RTTI; declared in the included bscore/BSFixedString.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../bscore/BSFixedString.h"
 
 namespace BSScript
 {
     class IVirtualMachine;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    BSFixedString(const BSFixedString& a_rhs);  // callee at 0xeb1040
-    ~BSFixedString();                           // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class BSFixedStringCI : public BSFixedString

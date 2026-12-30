@@ -6,7 +6,7 @@
 // Actor::KillImpl, a_attacker, a_damage, a_sendEvent, a_ragdollInstant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x10E; CrashLogger gives 0x6a9e50 the same name
 // TESForm, TESNPC, TESRace, BGSLocation, TESPackage, TESObjectCELL, BGSScene, TESObjectREFR, Actor, PlayerCharacter, ExtraDataList, TESFullName, NiAVObject, NiPoint3, hkVector4, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // AIProcess, MagicTarget, ActorValueOwner, ActorState, CombatController, CombatGroup, CombatManager, CombatMember, bhkCharacterController, BSAnimationGraphManager, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// BSSoundHandle, BSSpinLock, BSSpinLockGuard, BSTSmartPointer, BSFixedString, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSDefaultObjectManager, BSTEventSource, TESDeathEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSSoundHandle, BSSpinLock, BSSpinLockGuard, BSTSmartPointer, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BGSDefaultObjectManager, BSTEventSource, TESDeathEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ActorEquipManager, BSFaceGenAnimationData, Calendar, TES, ProcessLists, PlayerCamera, VATS, BGSStoryEventManager, ScriptEventSourceHolder, hkRefPtr, RefrInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ActorValue, ACTOR_VALUE_MODIFIER, ACTOR_LIFE_STATE, SIT_SLEEP_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddChange, GetCurrentScene, PauseCurrentDialogue, IsChild, GetFaceGenAnimationData, Get3D2, IsDead, GetHeading, DetachCharController, GetCombatGroup, StopCombat, GetCollisionFilterInfo, Length3, GetBaseObject, GetObject, sinks, pendingRegisters, pendingUnregisters, notifying, postUpdateDispelList, flags, data, lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -43,6 +43,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:44 resembles NiPoint3::operator*= (found by the origin check after drafting; not opened, nothing adapted; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:90 resembles NiPoint3::operator*=; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiMatrix3.cpp:187 resembles NiMatrix3::operator*; CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened, nothing adapted; MIT)
 // Community source: powerof3/CommonLibSSE@654e55f src/RE/N/NiMatrix3.cpp:159 resembles NiMatrix3::SetZRotation; powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 resembles BGSDefaultObjectManager::GetObject (found by the origin check after drafting; not opened, nothing adapted; GPL-3.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include "BSPointerHandleManagerInterface.h"
@@ -52,13 +53,13 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class BGSEquipSlot;
 class BGSLocation;
 class BGSLocationRefType;
 class BSFaceGenAnimationData;
-class BSFixedString;
 class CombatGroup;
 class Crime;
 class NiAVObject;
@@ -1151,13 +1152,6 @@ public:
 };
 
 // A name the game keeps once.
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 
 class BGSAction : public TESForm
 {

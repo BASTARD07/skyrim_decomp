@@ -4,12 +4,14 @@
 // SkyrimVM: EXE_RTTI
 // HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // impl, TESContainerChangedEvent, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, oldContainer, newContainer, baseObj, itemCount, reference, uniqueID, IObjectHandlePolicy, GetHandleForObject, EmptyHandle, matchesFilter, SendAndRelayEvent, TESForm, LookupByID, AsReference1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, GetUniqueItemHandle, findReference, local event-name identifiers, inventory argument and filter fields, ScriptEventName, ReportMissingEventName: GUESS(low)
+// BSTEventSink, BSTEventSource, ProcessEvent, BSEventNotifyControl, IVirtualMachine, SendEvent, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, oldContainer, newContainer, baseObj, itemCount, reference, uniqueID, IObjectHandlePolicy, GetHandleForObject, EmptyHandle, matchesFilter, SendAndRelayEvent, TESForm, LookupByID, AsReference1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, GetUniqueItemHandle, findReference, local event-name identifiers, inventory argument and filter fields, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ContainerChangedEventArguments, ContainerEventArguments, SkyrimVM::InventoryEventFilter: EXE_RTTI
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSFixedString.h"
 
 enum class BSEventNotifyControl : std::uint32_t { kContinue };
 
@@ -90,16 +92,6 @@ struct TESContainerChangedEvent
     std::int32_t itemCount;      // 00C
     std::uint32_t reference;     // 010
     std::uint16_t uniqueID;      // 014
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
 };
 
 void ReportMissingEventName();

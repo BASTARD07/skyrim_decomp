@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:622
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:917 (BGSPackageDataBool::Set)
 // TESCustomPackageData, TESPackageData, IPackageData, BGSPackageDataFloat, BGSPackageDataBool, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IAITarget, BGSProcedureBase, BGSProcedureFollowTo: EXE_RTTI
-// TESCustomPackageData::data, procedureTree, nameMap, templateParent, version, alwaysRecheckConditions, TESPackage, BSFixedString, TESObjectREFR, Actor, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCustomPackageData::data, procedureTree, nameMap, templateParent, version, alwaysRecheckConditions, TESPackage, TESObjectREFR, Actor, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSPackageDataList, uids, dataSize, nextUID, BGSProcedureBase::ParameterArray, BGSPackageDataLocationWrapper: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetPackageThatIsRunning: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/AIProcess_6e9b70.h
 // CreateEscortFollowerPackage, PackageTarget, SetTargType, SetTargReference, AIWorldLocationContext, AllocateLocation, GetInstanceDataThatIsRunning, ActorPackageData, BGSProcedureTreeProcedure, SetProcedure, SetPointerMode, SetIndexMode, SetParam, PresizeAndNull, GetParameterCount, SetFlag0, bProtectLeader, PACKAGE_DATA, cPackType, pOwnerQuest, CreatePackageData, BGSPackageDataList::Add, Set: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -13,24 +13,17 @@
 // ObjectRefHandle, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // g_followToName18cc648, g_targetTypeName31e91d8, g_floatTypeName, g_boolTypeName, kBoolValue, kAnyUID, kReferenceTarget, kCustomPackage, Slot*, unk*, a_*: GUESS(low)
 // followTo, procedure, item, target, location, targetData, destination, process, package, instance, context, minRadius, maxRadius, flag4, rideHorse, flag6: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class AIProcess;
 class BGSPackageDataNameMap;
 class IAIWorldLocation;
 class TESQuest;
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);  // callee at 0xeb0f90
-    ~BSFixedString();                   // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 
 // The registered name of the procedure, and the registered type names of the package data and of the tree item.
 extern const char          g_followToName18cc648[];   // data at 0x18cc648

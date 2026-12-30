@@ -2,23 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::ArchiveStream, BSResource::Stream, BSResource::StreamBase: EXE_RTTI
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this constructor uses is declared
 // StreamBase::totalSize, StreamBase::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SharedSourceec6690, SharedSourcePtrec6690, ArchiveStream::source, ArchiveStream::startOffset, ArchiveStream::currentOffset, ArchiveStream::name, a_source, a_offset, a_size, a_name: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);  // callee at 0xeb1040
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
+#include "../bscore/BSFixedString.h"
 
 namespace BSResource
 {

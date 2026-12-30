@@ -11,7 +11,6 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator+=, NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // g_zeroPoint331c458: GUESS(low); named as in the merged unit gamebryo/nimain/NiPoint3_331c458.h
 // kLookAtHeightFactor: GUESS(low); the share of the height at which an actor without a usable bone is looked at
-// BSFixedString, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the function the compared code calls is declared
 // TESRace::GetBodyPartData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/actors/TESRace.h
 // defaultBodyPartData: GUESS(low); named as in the merged unit skyrim_shared/actors/TESRace.h
@@ -25,17 +24,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // a_flag, a_name, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::angle, TESObjectREFR::location, BodyPartType, kHead, kLookAt: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// A shared string; null when empty.
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 struct NiPoint3
 {

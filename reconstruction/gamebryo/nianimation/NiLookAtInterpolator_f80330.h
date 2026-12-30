@@ -4,10 +4,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiLookAtInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
 // Axis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetFlip, SetAxis, kFlip, kAxisMask, flags: GUESS(low)
 // kX, kY, kZ: GUESS(low); X, Y and Z in the Fallout 4 decompilation
 // lookAt, lookAtName, transformValue, interpolators: GUESS(low); m_pkLookAt, m_kLookAtName, m_kTransformValue and m_aspInterpolators in the Fallout 4 decompilation
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -16,17 +16,10 @@
 #include "gamebryo/nianimation/NiInterpolator.h"
 #include "gamebryo/nimain/NiPointer_ef9cc0.h"
 #include "gamebryo/nimain/NiQuatTransform.h"
+#include "../../bscore/BSFixedString.h"
 
 class NiAVObject;
 
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class NiLookAtInterpolator : public NiInterpolator

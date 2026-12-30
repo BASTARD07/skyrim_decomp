@@ -9,7 +9,6 @@
 // Functionbca010: GUESS(low); CrashLogger gives this address only an address-based name on BShkbAnimationGraph
 // ProjectDBData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the table the functions search is declared
 // variableIndices, VariableIndexTable, VariableIndexEntry, Find, FindEntry, capacity, sentinel, entries, key, index, next, hash, entry: STANDIN GUESS(low); a chained hash table from a variable name to its index
-// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the stored pointer is declared
 // HashKeyce25f0, hashOut: GUESS(low); the name most merged units give this callee
 // hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbVariableValue, i, f: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,20 +18,17 @@
 // hkQuaternion, m_vec: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWordVariable, GetQuadVariable, a_member, T: GUESS(low)
 // a_graph, unk000, unk00, unk10, unk20: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bshavok/hkVector4.h"
+#include "../../bscore/BSFixedString.h"
 
 class hkbBehaviorGraph;
 
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // Hashes the eight bytes of a pointer key into the out word.
@@ -55,12 +51,12 @@ struct VariableIndexTable
     const VariableIndexEntry* FindEntry(const BSFixedString& a_variableName) const
     {
         std::uint32_t hash;
-        HashKeyce25f0(&hash, a_variableName._data);
+        HashKeyce25f0(&hash, a_variableName.value);
         if (entries) {
             const VariableIndexEntry* entry = &entries[hash & (capacity - 1)];
             if (entry->next) {
                 do {
-                    if (entry->key._data == a_variableName._data) {
+                    if (entry->key.value == a_variableName.value) {
                         return entry;
                     }
                     entry = entry->next;

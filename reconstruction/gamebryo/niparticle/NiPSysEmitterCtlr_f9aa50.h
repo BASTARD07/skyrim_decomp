@@ -2,24 +2,26 @@
 // Code origin: original reconstruction from the pinned image listing; the declarations are taken from the merged reconstruction/gamebryo/niparticle/NiPSysEmitterCtlr_f9bf90.h, reduced to what this constructor needs.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysEmitterCtlr, NiPSysModifierCtlr, NiInterpolator: EXE_RTTI
-// NiRefObject, NiObject, NiPointer, BSFixedString, DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiPointer, DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTSet, NiTPrimitiveSet, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the member at 0x80 is such a set is a guess
 // NiMalloc, NiFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the engine heap functions NG declares beside its collections
 // visibilityInterpolator, scaledLastTime, unk74: GUESS(low); the names the merged NiPSysEmitterCtlr.h uses for these offsets
 // modifierName, modifier: GUESS(low); the names the merged unit 0xfa0cf0 uses
-// unk0C, unk10, unk68, unk78, unk79, unk80, text, a_modifierName, a_string, count, initialSize, sizeInBytes, memory: GUESS(low)
+// unk0C, unk10, unk68, unk78, unk79, unk80, a_modifierName, count, initialSize, sizeInBytes, memory: GUESS(low)
 // Adapted bodies: as named in the .cpp file. NiTSet::~NiTSet and NiRefObject::DecRefCount resemble CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTSet.h:29 (NiTSet::~NiTSet), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount) (MIT); those bodies were not opened. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (NiPointer::~NiPointer resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Partial declaration of NiPSysEmitterCtlr for this unit: units of its other functions still keep their own (open R1 work).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_0_f4.cpp:232 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 // The engine heap functions.
 void* NiMalloc(std::size_t sizeInBytes);
@@ -70,16 +72,6 @@ public:
     }
 
     T* _ptr;
-};
-
-// The engine's pooled string.
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_string);
-    ~BSFixedString();
-
-    const char* text;  // 00
 };
 
 // The direct base; its constructor and destructor are out of line.

@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and sizes; the pinned image listing; two Fallout 4 sibling bodies named below by the origin check after drafting, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiSourceTexture, NiTexture, NiObject, NiRefObject, FormatPrefs, BSFixedString, BSResource, StreamBase, Stream, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiSourceTexture, NiTexture, NiObject, NiRefObject, FormatPrefs, BSResource, StreamBase, Stream, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // formatPrefs, name, prev, next, unk40, rendererTexture, pixelLayout, alphaFormat, mipMapped, DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::Copy, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSourceTexture::NiSourceTexture: named as in the merged gamebryo/nimain/NiSourceTexture.cpp
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // NiSourceTexture::CreateFromFile, external, ddxFile, unk50, unk51, unk54, unk56, unk0C, StreamBase::unk08, kRefCountStep: GUESS(low)
@@ -12,6 +12,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_4_f4.cpp:96 (similar body: StreamBase::DecRef, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_e_o2.cpp:719 (similar body: BSTSmartPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: none known. The origin check reports StreamBase::DecRef as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_4_f4.cpp:96 and BSTSmartPointer::operator= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_e_o2.cpp:719 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <intrin.h>
@@ -19,16 +21,7 @@
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);  // callee at 0xeb0f90
-    ~BSFixedString();                            // callee at 0xeb1100
-    void Copy(const BSFixedString& a_other);     // callee at 0xeb11e0
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 namespace BSResource
 {
