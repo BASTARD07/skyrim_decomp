@@ -1,13 +1,13 @@
-// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; project units named below).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// Adapted bodies: none known.
+// Source exposure: mixed (pinned image listing; the project's earlier draft of 0x2cb4f0; CommonLibSSE-NG declarations; CrashLogger PDB names; project units named below).
+// Code origin: adapted from the project's earlier draft of 0x2cb4f0 (drafts/sse-steam-1-7-104) and written from the pinned image listing; names as labelled below.
+// Adapted bodies: TESObjectCELL::ClearGrassFade, from the project's earlier draft of 0x2cb4f0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESForm, TESFullName, BaseFormComponent, ExtraDataList, CellGrassData, BSInstanceTriShape, Setting, Setting::GetBool, Setting::data, Data::b, BSTArray, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::extraList, CellGrassData::grassModelKey, CellGrassData::triShape, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::ClearGrassFade: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL, TESForm, TESFullName, BaseFormComponent, ExtraDataList, CellGrassData, Setting, Setting::GetBool, Setting::data, Data::b, BSTArray, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::extraList, CellGrassData::grassTypeKey, CellGrassData::grassModelKey, BSReadWriteLock, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::ClearGrassFade, BSMultiStreamInstanceTriShape, BSMultiStreamInstanceTriShape::instanceGroups, InstanceGroup, CellGrassData::triShape, CellGrassData::instanceGroupIndicies, CellGrassData::instanceGroupFadeAlphas: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray::AddN, BSGrassShaderProperty, BSGrassShaderProperty::EnsureScaleCount, BSGrassShaderProperty::scales, g_groupLock332e210: GUESS(low); the names merged units already use for these
-// ExtraDataList::GetGrassHandles, CellGrassData::instanceIndices, CellGrassData::fades, BSInstanceTriShape::shaderProperty, BSInstanceTriShape::instances, GrassLock, GrassUnlock, g_grassFadeSetting20794e8, SetAt: GUESS(low)
-// TESForm::unk08, Setting::name, ExtraDataList::unk00, CellGrassData::unk00, BSInstanceTriShape::unk000, BSInstanceTriShape::unk130, BSGrassShaderProperty::unk000, TESObjectCELL::unk30: GUESS(low)
+// ExtraDataList::GetGrassHandles, BSMultiStreamInstanceTriShape::shaderProperty, GrassLock, GrassUnlock, g_grassFadeSetting20794e8: GUESS(low)
+// TESForm::unk08, Setting::name, BSReadWriteLock::writerOwner, BSReadWriteLock::readerCount, ExtraDataList::list, ExtraDataList::_lock, BSMultiStreamInstanceTriShape::unk000, BSMultiStreamInstanceTriShape::unk130, BSGrassShaderProperty::unk000, TESObjectCELL::unk30: GUESS(low)
 // handles, grass, shape, property, index, instance, slot, value, count, zero, create, lock: GUESS(low)
 #pragma once
 
@@ -23,17 +23,6 @@ class BSTArray
 public:
     // Appends count copies of the value; returns the index of the first.
     std::uint32_t AddN(const T& value, std::uint32_t count);
-
-    // Stores the value at the index, growing the array with copies of it when the index lies past
-    // the end.
-    void SetAt(std::uint32_t index, const T& value)
-    {
-        if (size > index) {
-            data[index] = value;
-        } else {
-            AddN(value, index - size + 1);
-        }
-    }
 
     T* data;
     // 08
@@ -64,8 +53,10 @@ public:
     BSTArray<float> scales;
 };
 
-// The shape that draws the instances of one grass type in a cell.
-class BSInstanceTriShape
+class InstanceGroup;
+
+// The shape that draws the instance groups of one grass type in a cell.
+class BSMultiStreamInstanceTriShape
 {
 public:
     std::uint8_t unk000[0x128];
@@ -73,31 +64,41 @@ public:
     BSGrassShaderProperty* shaderProperty;
     std::uint8_t unk130[0x30];
     // 160
-    BSTArray<void*> instances;
+    BSTArray<InstanceGroup*> instanceGroups;
 };
-static_assert(offsetof(BSInstanceTriShape, instances) == 0x160, "the instance array sits at 0x160");
+static_assert(offsetof(BSMultiStreamInstanceTriShape, instanceGroups) == 0x160, "the instance group array sits at 0x160");
 
 struct CellGrassData
 {
-    std::uint64_t unk00;
+    std::uint64_t grassTypeKey;
     // 08
     const char* grassModelKey;
     // 10
-    NiPointer<BSInstanceTriShape> triShape;
+    NiPointer<BSMultiStreamInstanceTriShape> triShape;
     // 18
-    BSTArray<std::uint32_t> instanceIndices;
+    BSTArray<std::uint32_t> instanceGroupIndicies;
     // 30
-    BSTArray<float> fades;
+    BSTArray<float> instanceGroupFadeAlphas;
 };
-static_assert(offsetof(CellGrassData, fades) == 0x30, "the fade array sits at 0x30");
+static_assert(offsetof(CellGrassData, instanceGroupFadeAlphas) == 0x30, "the group fade array sits at 0x30");
+
+struct BSReadWriteLock
+{
+    std::uint32_t writerOwner;
+    std::uint32_t readerCount;
+};
 
 class ExtraDataList
 {
 public:
     BSTArray<CellGrassData*>* GetGrassHandles(bool create);
 
-    std::uint8_t unk00[0x18];
+    // 00
+    std::uint64_t list[0x3];
+    // 18
+    BSReadWriteLock _lock;
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "the list and lock make an extra data list");
 
 class Setting
 {
