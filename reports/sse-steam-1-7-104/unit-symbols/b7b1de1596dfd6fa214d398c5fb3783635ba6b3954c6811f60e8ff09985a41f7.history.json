@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7b1de1596dfd6fa214d398c5fb3783635ba6b3954c6811f60e8ff09985a41f7.json",
+  "versions": [
+    {
+      "sha256": "b7b1de1596dfd6fa214d398c5fb3783635ba6b3954c6811f60e8ff09985a41f7",
+      "base": null,
+      "added": [
+        "?sub_1408C8ED0@StatsNode@@QEAA_NXZ",
+        "?Function5564e0@SimpleAnimationGraphManagerHolder@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

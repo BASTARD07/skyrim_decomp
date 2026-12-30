@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fbde183d85bc41169535b16ec1cdb0b6650d96ef34147ec5025f52a0705194ce",
+        "object_sha256": "74c528aa043c867ad5cbaab33ff9a09cd25b6c0b2075e8c74f7428ffe8fe6421",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.cpp",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.h",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_23f0c0.h",
@@ -41,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "891de77630e9cdc02b78adac537590be8fe6567c",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52700639288,
+    "run_id": 52793033290,
     "rva": "0x2343b0",
     "schema": 2,
-    "source_sha256": "c7359f4c37e2d478309bd6fa12b422a6699972aa5f507fc455d538cbb63102e2",
+    "source_sha256": "22caf8e1c70ba096c5ff601bf0a1d47807695dfe42364d0380ca14313994041f",
     "status": "pass",
     "symbols": [
       "?Check2343b0@InventoryChanges@@QEAA_NI@Z"
@@ -97,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e2338fb9015c5a9975341b339f4a744baaeeb39cadee763ceec159900d0f9291",
           "code_sections": 2,
-          "object_sha256": "fbde183d85bc41169535b16ec1cdb0b6650d96ef34147ec5025f52a0705194ce"
+          "object_sha256": "74c528aa043c867ad5cbaab33ff9a09cd25b6c0b2075e8c74f7428ffe8fe6421"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.cpp",
-          "source_revision": "c7359f4c37e2d478309bd6fa12b422a6699972aa5f507fc455d538cbb63102e2"
+          "source_revision": "22caf8e1c70ba096c5ff601bf0a1d47807695dfe42364d0380ca14313994041f"
         },
         "symbol_map_sha256": "8354a8b284119a7b012d50078772e38ad71833c877327e761190b80b875f6769",
         "target": {
@@ -204,9 +207,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.cpp",
-    "digest": "c7359f4c37e2d478309bd6fa12b422a6699972aa5f507fc455d538cbb63102e2",
+    "digest": "22caf8e1c70ba096c5ff601bf0a1d47807695dfe42364d0380ca14313994041f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm_6b3a20.h",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.cpp",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_2343b0.h",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_23f0c0.h",

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a7f2f7a09b9c56e57f62da4be7f9bf0bae60fff7c4f1f428555a0f668bea255f.json",
+  "versions": [
+    {
+      "sha256": "a7f2f7a09b9c56e57f62da4be7f9bf0bae60fff7c4f1f428555a0f668bea255f",
+      "base": null,
+      "added": [
+        "??1hkpBroadPhaseBorder@@UEAA@XZ",
+        "??_7hkpBroadPhaseBorder@@6BhkReferencedObject@@@",
+        "??_7hkpBroadPhaseBorder@@6BhkpWorldDeletionListener@@@",
+        "??_7hkpBroadPhaseBorder@@6BhkpPhantomOverlapListener@@@",
+        "??_7hkpBroadPhaseBorder@@6BhkpWorldPostSimulationListener@@@",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "??_7hkpWorldPostSimulationListener@@6B@",
+        "??_7hkpPhantomOverlapListener@@6B@",
+        "??_7hkpWorldDeletionListener@@6B@",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

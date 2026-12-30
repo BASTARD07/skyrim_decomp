@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?PrepareTransfer@PlayerCharacter_75a180@@QEAAXXZ": {
+      "rva": 7709056,
+      "size": 512
+    },
+    "?Function301090@Ref_75a180@@QEAAPEAUDestination_75a180@@XZ": {
+      "rva": 3149968,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_75a180@@@@SA_NAEBV?$BSPointerHandle@URef_75a180@@@@AEAV?$NiPointer@URef_75a180@@@@@Z": {
+      "rva": 1568000,
+      "size": null
+    },
+    "?g_manager219e570@@3PEAUManager_75a180@@EA": {
+      "rva": 35251568,
+      "size": null
+    },
+    "?Function781620@Manager_75a180@@QEAAXPEAURef_75a180@@_N1@Z": {
+      "rva": 7869984,
+      "size": null
+    },
+    "?Function285a30@PlayerCharacter_75a180@@QEAA_NXZ": {
+      "rva": 2644528,
+      "size": null
+    },
+    "?Function6d3660@PlayerCharacter_75a180@@QEAAXI@Z": {
+      "rva": 7157344,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@UMount_75a180@@@@SA_NAEBV?$BSPointerHandle@UMount_75a180@@@@AEAV?$NiPointer@UMount_75a180@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?Function6ac8e0@PlayerCharacter_75a180@@QEAAXPEAUMount_75a180@@@Z": {
+      "rva": 6998240,
+      "size": null
+    },
+    "?Function772a10@Pending_75a180@@QEAAXXZ": {
+      "rva": 7809552,
+      "size": null
+    },
+    "?Function191880@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ": {
+      "rva": 1644672,
+      "size": null
+    },
+    "?Function191890@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ": {
+      "rva": 1644688,
+      "size": null
+    },
+    "?Function191a00@Destination_75a180@@QEAAPEAXXZ": {
+      "rva": 1645056,
+      "size": null
+    },
+    "?Function1918a0@Destination_75a180@@QEAAPEAUCell_75a180@@XZ": {
+      "rva": 1644704,
+      "size": null
+    },
+    "?Function2be600@Cell_75a180@@QEAAHXZ": {
+      "rva": 2876928,
+      "size": null
+    },
+    "?Function2be610@Cell_75a180@@QEAAXI_N@Z": {
+      "rva": 2876944,
+      "size": null
+    },
+    "?g_world32303b8@@3PEAUWorld_75a180@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a2200@World_75a180@@QEAA_NPEAUCell_75a180@@_N@Z": {
+      "rva": 1712640,
+      "size": null
+    },
+    "?Function2c3dc0@Cell_75a180@@QEAAXXZ": {
+      "rva": 2899392,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_75a180@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@UMount_75a180@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    },
+    "??1?$NiPointer@URef_75a180@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareTransfer@PlayerCharacter_75a180@@QEAAXXZ",
+        "rva": "0x75a180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function301090@Ref_75a180@@QEAAPEAUDestination_75a180@@XZ",
+        "rva": "0x301090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_75a180@@@@SA_NAEBV?$BSPointerHandle@URef_75a180@@@@AEAV?$NiPointer@URef_75a180@@@@@Z",
+        "rva": "0x17ed00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_manager219e570@@3PEAUManager_75a180@@EA",
+        "rva": "0x219e570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function781620@Manager_75a180@@QEAAXPEAURef_75a180@@_N1@Z",
+        "rva": "0x781620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function285a30@PlayerCharacter_75a180@@QEAA_NXZ",
+        "rva": "0x285a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6d3660@PlayerCharacter_75a180@@QEAAXI@Z",
+        "rva": "0x6d3660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@UMount_75a180@@@@SA_NAEBV?$BSPointerHandle@UMount_75a180@@@@AEAV?$NiPointer@UMount_75a180@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6ac8e0@PlayerCharacter_75a180@@QEAAXPEAUMount_75a180@@@Z",
+        "rva": "0x6ac8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function772a10@Pending_75a180@@QEAAXXZ",
+        "rva": "0x772a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function191880@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ",
+        "rva": "0x191880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function191890@Destination_75a180@@QEAAPEAUPoint_75a180@@XZ",
+        "rva": "0x191890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function191a00@Destination_75a180@@QEAAPEAXXZ",
+        "rva": "0x191a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1918a0@Destination_75a180@@QEAAPEAUCell_75a180@@XZ",
+        "rva": "0x1918a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2be600@Cell_75a180@@QEAAHXZ",
+        "rva": "0x2be600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2be610@Cell_75a180@@QEAAXI_N@Z",
+        "rva": "0x2be610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_world32303b8@@3PEAUWorld_75a180@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a2200@World_75a180@@QEAA_NPEAUCell_75a180@@_N@Z",
+        "rva": "0x1a2200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2c3dc0@Cell_75a180@@QEAAXXZ",
+        "rva": "0x2c3dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_75a180@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@UMount_75a180@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@URef_75a180@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

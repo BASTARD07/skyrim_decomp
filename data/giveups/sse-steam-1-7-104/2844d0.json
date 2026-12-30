@@ -22,6 +22,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried nested destination checks, a cached actor base and a result variable in both polarities."
+      ],
+      "still_differs": "The zone paths and fallback return share different branches.",
+      "suspected_cause": "The original access checks may have a separate helper boundary.",
+      "best_similarity": 52.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

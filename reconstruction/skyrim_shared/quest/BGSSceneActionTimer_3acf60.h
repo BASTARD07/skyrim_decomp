@@ -7,12 +7,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f2.cpp:245 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SceneActionResultsCallBack: EXE_RTTI
-// BGSScene, BGSScene::parentQuest, BGSScene::formID, TESQuest, TESQuest::formID, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSScene, BGSScene::parentQuest, BGSScene::formID, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/TESForm.h
 // SendSceneAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSceneActionTimer_3acf60::EndAction, BGSSceneActionTimer_3acf60::IsDone, BGSSceneActionTimer_3acf60::ending, BGSSceneActionTimer_3acf60::started: GUESS(low); EndAction, IsDone, bEnding and bStarted of BGSSceneActionTimer in momusdigital/f4_decomp
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_369a810, g_369ac98: GUESS(low); the heap and its state, named by their addresses
-// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, SceneActionResultsCallBack::SceneActionResultsCallBack, SceneActionResultsCallBack::sceneID, SceneActionResultsCallBack::actionID, IEventCallback, IEventCallback::refCount, IEventCallback::AddRef, IEventCallback::Release, BSTSmartPointer::ptr, SceneActionEvent, SceneActionEvent::callback, SceneActionEvent::sceneID, SceneActionEvent::actionID, SceneActionEvent::questID, SceneActionEvent::actorID, SceneEventSource, SceneEventSource::Send_3ad4e0, ReferenceEvents, ReferenceEvents::ReferenceEvents, ReferenceEvents::~ReferenceEvents, ReferenceEvents::GetSingleton, ReferenceEvents::sceneActions, BGSScene::unk00, TESQuest::unk00, BGSSceneActionTimer_3acf60, BGSSceneActionTimer_3acf60::Slot00, BGSSceneActionTimer_3acf60::Slot01, BGSSceneActionTimer_3acf60::Slot02, BGSSceneActionTimer_3acf60::Slot03, BGSSceneActionTimer_3acf60::Slot04, BGSSceneActionTimer_3acf60::actorID, BGSSceneActionTimer_3acf60::unk0C, BGSSceneActionTimer_3acf60::flags, BGSSceneActionTimer_3acf60::index, BGSSceneActionTimer_3acf60::unk1C, kRunning, kUnfinished, a_sceneID, a_actionID, a_questID, a_actorID, a_callback, a_event, a_scene, event, callback, actor, quest, action, scene, held, singleton: GUESS(low)
+// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, SceneActionResultsCallBack::SceneActionResultsCallBack, SceneActionResultsCallBack::sceneID, SceneActionResultsCallBack::actionID, IEventCallback, IEventCallback::refCount, IEventCallback::AddRef, IEventCallback::Release, BSTSmartPointer::ptr, SceneActionEvent, SceneActionEvent::callback, SceneActionEvent::sceneID, SceneActionEvent::actionID, SceneActionEvent::questID, SceneActionEvent::actorID, SceneEventSource, SceneEventSource::Send_3ad4e0, ReferenceEvents, ReferenceEvents::ReferenceEvents, ReferenceEvents::~ReferenceEvents, ReferenceEvents::GetSingleton, ReferenceEvents::sceneActions, BGSScene::unk00, BGSSceneActionTimer_3acf60, BGSSceneActionTimer_3acf60::Slot00, BGSSceneActionTimer_3acf60::Slot01, BGSSceneActionTimer_3acf60::Slot02, BGSSceneActionTimer_3acf60::Slot03, BGSSceneActionTimer_3acf60::Slot04, BGSSceneActionTimer_3acf60::actorID, BGSSceneActionTimer_3acf60::unk0C, BGSSceneActionTimer_3acf60::flags, BGSSceneActionTimer_3acf60::index, BGSSceneActionTimer_3acf60::unk1C, kRunning, kUnfinished, a_sceneID, a_actionID, a_questID, a_actorID, a_callback, a_event, a_scene, event, callback, actor, quest, action, scene, held, singleton: GUESS(low)
 // a_ptr: GUESS(low); the constructor from a pointer; CommonLibSSE-NG calls that parameter a_rhs
 // a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of the BSTSmartPointer constructors there
 // a_size, a_alignment, a_aligned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of MemoryManager::Allocate and MemoryManager::Reallocate there
@@ -20,14 +21,15 @@
 // ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
 // ReferenceEvents::formProcessed, ReferenceEvents::activate, ReferenceEvents::activeEffect, ReferenceEvents::actorLocation, ReferenceEvents::bookRead, ReferenceEvents::cellAttach, ReferenceEvents::cellFullyLoaded, ReferenceEvents::cellDecals, ReferenceEvents::combat, ReferenceEvents::containerChanged, ReferenceEvents::death, ReferenceEvents::destructionStage, ReferenceEvents::enterBleedout, ReferenceEvents::equip, ReferenceEvents::formDelete, ReferenceEvents::furniture, ReferenceEvents::grabRelease, ReferenceEvents::hit, ReferenceEvents::initScript, ReferenceEvents::loadGame, ReferenceEvents::lockChanged, ReferenceEvents::magicEffectApply, ReferenceEvents::magicWardHit, ReferenceEvents::moveAttach, ReferenceEvents::objectLoaded, ReferenceEvents::translation, ReferenceEvents::openClose, ReferenceEvents::package, ReferenceEvents::perkEntryRun, ReferenceEvents::questInit, ReferenceEvents::questStage, ReferenceEvents::questStageItem, ReferenceEvents::questStartStop, ReferenceEvents::reset, ReferenceEvents::resolveTemplates, ReferenceEvents::scene: GUESS(low); after the event types of the bases of ScriptEventSourceHolder in CommonLibSSE-NG, in their order
 // ArrayStorage, EventSource, EventSource::unk48, EventSource::unk4C, EventSource::unk51, EventSource::unk52, EventSource::unk54, ArrayStorage::unk0C, ArrayStorage::unk14: GUESS(low)
-// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in TESQuest and BGSScene, sourceFiles is a struct of one pointer there
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, here in BGSScene, sourceFiles is a struct of one pointer there
 // phases, actors, actorFlags, actorProgressionFlags, actions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); arrays of BGSScene
-// TESQuest::unk00, TESQuest::unk1B, TESQuest::unk1C, BGSScene::unk00, BGSScene::unk1B, BGSScene::unk1C: GUESS(low)
+// BGSScene::unk00, BGSScene::unk1B, BGSScene::unk1C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bsscript/TESForm.h"
 
 // The engine heap.
 class MemoryManager
@@ -203,19 +205,6 @@ inline void SendSceneAction(std::uint32_t a_sceneID, std::uint32_t a_actionID, s
     const SceneActionEvent event = { a_callback, a_sceneID, a_actionID, a_questID, a_actorID };
     events.sceneActions.Send_3ad4e0(event);
 }
-
-class TESQuest
-{
-public:
-    std::uint64_t unk00;            // 00
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 
 class BGSScene
 {

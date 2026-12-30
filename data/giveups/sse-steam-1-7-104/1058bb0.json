@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 200 forms of the shape test and its helpers"
+      ],
+      "still_differs": "the target joins the two paths without a body before it tests the shape; about 20% of the instructions",
+      "suspected_cause": "helper that returns the shape",
+      "best_similarity": 80.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

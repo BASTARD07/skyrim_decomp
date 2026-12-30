@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "about 15 forms: references, index types, helper accessors, loop counters"
+      ],
+      "still_differs": "the draft keeps a pointer to the segment, the target reads the array again; an earlier record has a closer draft that this one did not start from; about 64% of the instructions",
+      "suspected_cause": "array class with checked access",
+      "best_similarity": 36.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

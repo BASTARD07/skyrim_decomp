@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: operators, colour by value, reference or pointer, component locals"
+      ],
+      "still_differs": "the scale of the specular colour is in another register and the products are the other way round; about 8% of the instructions",
+      "suspected_cause": "colour multiplication",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

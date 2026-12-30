@@ -19,7 +19,7 @@
 // FormID, formID, TESObjectCELL, TESWorldSpace, GetFormID, IsInteriorCell, kIsInteriorCell, GetCoordinates, cellFlags, cellGameFlags, worldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetKeyForCell: GUESS(low); as in the merged BGSWorldLocation.h
 // TESObjectCELL::HasFormFlag13, kFormFlag13, unk20, unk44: GUESS(low); what the flag stands for is not known
-// BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the plain count that the included smart pointer works on
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // PathingCellMap, PathingCellTableTraits, PathingCellMap::SetAt, PathingCellMap::Remove, PathingCellMap::unk00, PathingCellMap::table, TableType, RecentCellArray, RecentCellArray::RemoveFast, RecentCellArray::begin, RecentCellArray::operator[], Element, Pathing::FindRecentCell, kNoCell: GUESS(low)
 // PathingCellTableEntry, PathingCellTableEntry::GetKey, PathingCellTableEntry::Assign, pNext, KeyType, ValueType, EntryType, HashPolicy, StorageType, HashKey: GUESS(low); as in the included bscore/BSTScatterTable.h, with a destructor
 // BSPathing::unk08, BSPathing::unk10: GUESS(low)
@@ -39,6 +39,7 @@
 #include "bscore/BSTScatterTable.h"
 #include "bscore/Unlockce0980.h"
 #include "../forms/TESForm.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -99,11 +100,6 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
 
-// The reference count that shared engine objects carry as a base class.
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t _refCount;  // 00
-};
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
 // Sent when a cell is attached to the loaded area or taken out of it.

@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7ca49c85438f4c27aa6c58035fba668b7474728bbc4d3d1ade0d576aac712c71",
+        "object_sha256": "43c01664030c7523763123c5da8affc357ae940f032e4fac27612a58dd3cf4d5",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSString_10d710.h",
           "reconstruction/bscore/BSTArray_ce0980.h",
           "reconstruction/bscore/MemoryManager.h",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "b9fc83da611e82f2d1a9d89732b42aef9ed6d5c9",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "3f5e0b9a3e30b448f8cdf9145a8b9acd9e0434e7",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52800075675,
     "rva": "0xa6c840",
     "schema": 2,
-    "source_sha256": "ba0cfc483acc7863acd1be2710da848ebe5a17c6ab84bcfb063a9c2facd3b448",
+    "source_sha256": "3dc8bf6239efc4bf605d275a1a6c06d0d5d5cfb8ca9ba93d503a462f8291f1d8",
     "status": "pass",
     "symbols": [
       "?_Do_call@?$_Func_impl_no_alloc@ULambdae0fe5a86@@XW4BNetResult@BSPlatform@@_KVBSContentId@3@@std@@EEAAX$$QEAW4BNetResult@BSPlatform@@$$QEA_K$$QEAVBSContentId@4@@Z"
@@ -88,10 +89,13 @@
     "unit": "reconstruction/std/Lambdae0fe5a86_a6c840.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0xa6c840",
   "match_record_schema": 2,
   "matchers": [
+    {
+      "handle": "fullclogdestroyer"
+    },
     {
       "handle": "david581"
     },
@@ -116,7 +120,7 @@
         "candidate": {
           "code_section_sha256": "d1ce42631d22ee22ffa5b95bc135974565c5b32708c15816e6286f93239ed2f1",
           "code_sections": 1,
-          "object_sha256": "7ca49c85438f4c27aa6c58035fba668b7474728bbc4d3d1ade0d576aac712c71"
+          "object_sha256": "43c01664030c7523763123c5da8affc357ae940f032e4fac27612a58dd3cf4d5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/std/Lambdae0fe5a86_a6c840.cpp",
-          "source_revision": "ba0cfc483acc7863acd1be2710da848ebe5a17c6ab84bcfb063a9c2facd3b448"
+          "source_revision": "3dc8bf6239efc4bf605d275a1a6c06d0d5d5cfb8ca9ba93d503a462f8291f1d8"
         },
         "symbol_map_sha256": "a78f657d75327cf6b87738a8d95dded3f9dc5c1d92509726c093b18508772537",
         "target": {
@@ -209,9 +213,10 @@
   ],
   "source": {
     "compiled": "reconstruction/std/Lambdae0fe5a86_a6c840.cpp",
-    "digest": "ba0cfc483acc7863acd1be2710da848ebe5a17c6ab84bcfb063a9c2facd3b448",
+    "digest": "3dc8bf6239efc4bf605d275a1a6c06d0d5d5cfb8ca9ba93d503a462f8291f1d8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSString_10d710.h",
       "reconstruction/bscore/BSTArray_ce0980.h",
       "reconstruction/bscore/MemoryManager.h",
@@ -224,7 +229,7 @@
       "reconstruction/unmapped/support/Objecta69f30_a686f0.h"
     ]
   },
-  "submitter": "david581",
+  "submitter": "fullclogdestroyer",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/a78f657d75327cf6b87738a8d95dded3f9dc5c1d92509726c093b18508772537.json",
     "sha256": "a78f657d75327cf6b87738a8d95dded3f9dc5c1d92509726c093b18508772537"

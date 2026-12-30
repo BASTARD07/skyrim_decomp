@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0x6a65b0 Actor::Function6a65b0
 // CI hash: 0x6a65b0 ?Function6a65b0@Actor@@QEBAXAEAV?$BSTSmartPointer@VIMovementParameters@@@@@Z
+// 0x6a6750 Actor::MakeMovementParametersRun
+// CI hash: 0x6a6750 ?MakeMovementParametersRun@Actor@@QEAAXAEAV?$BSTSmartPointer@VIMovementParameters@@@@@Z
 // Adapted bodies: none
 #include "Actor_6a65b0.h"
 
@@ -16,5 +18,13 @@ void Actor::Function6a65b0(BSTSmartPointer<IMovementParameters>& a_parameters) c
     // 0x4E: the memory context the function sets; what it stands for is not known
     const AutoMemContext context(0x4E);
     a_parameters = new MovementParameters(1.0f, Reciprocal6a65b0(race, &RACE_DATA::accelerate), Reciprocal6a65b0(race, &RACE_DATA::decelerate), 1.0f,
+        Reciprocal6a65b0(race, &RACE_DATA::angleAccelerate));
+}
+
+// The same with speeds of two instead of one.
+void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters>& a_parameters)
+{
+    const AutoMemContext context(0x4E);
+    a_parameters = new MovementParameters(2.0f, Reciprocal6a65b0(race, &RACE_DATA::accelerate), Reciprocal6a65b0(race, &RACE_DATA::decelerate), 2.0f,
         Reciprocal6a65b0(race, &RACE_DATA::angleAccelerate));
 }

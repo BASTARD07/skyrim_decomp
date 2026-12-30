@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <cstring>
 #include "bscore/BSTSmartPointer_6c5220.h"
+#include "../refs/BSPointerHandleLookup.h"
 
 // MagicTargetPrefix: STANDIN GUESS(low); invented prefix name for the MagicTarget-shaped receiver subobject at 0xa0, sized only.
 // flags, postUpdateDispelList: GUESS(low); spellings follow NG's MagicTarget fields, the prefix above is invented.
@@ -69,6 +70,7 @@ extern std::uint32_t g_collectedNodeCount;
 class NiAVObject;
 class TESForm;
 class TESObjectREFR;
+class TESBoundObject;
 
 struct LOADED_REF_DATA
 {
@@ -90,7 +92,7 @@ void Function21a4b0(BipedAnim* a_biped, TESForm* a_form, bool a_flag);
 extern __declspec(thread) TESObjectREFR* g_clonedReference_tls_0x5f8;
 extern __declspec(thread) NiAVObject* g_cloned3D_tls_0x5f0;
 
-class TESObjectREFR
+class TESForm
 {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
@@ -128,8 +130,21 @@ public:
     virtual void Slot94(); virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98();
     virtual void Slot99(); virtual void Slot9A(); virtual void Slot9B(); virtual void Slot9C(); virtual void Slot9D();
     virtual void Slot9E(); virtual void Slot9F(); virtual void SlotA0(); virtual void SlotA1();
+    std::uint8_t unknown08[8];
+    std::uint32_t flags10;
+    std::uint8_t unknown14[0x1A - 0x14];
+    std::uint8_t formType;
+    std::uint8_t unknown1B[0x20 - 0x1B];
 };
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    bool ActivateRef(TESObjectREFR* a_activator, std::uint8_t a_arg2, TESBoundObject* a_object, std::int32_t a_count, bool a_defaultProcessingOnly);
+    std::uint8_t unknown30[0x68 - 0x30];
+};
+static_assert(sizeof(TESObjectREFR) == 0x68, "TESObjectREFR size");
 class Actor : public TESObjectREFR
 {
 public:
@@ -151,16 +166,94 @@ public:
 
 extern Actor* g_actor31df300;
 
+class BSSoundHandle
+{
+public:
+    ~BSSoundHandle() {}
+    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
+    bool IsValid() const;
+    bool IsPlaying() const;
+    bool Play();
+
+    std::uint32_t soundID;
+    bool assumeSuccess;
+    std::uint8_t unk05[3];
+    std::uint32_t state;
+};
+static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+
+class ActorProcess
+{
+public:
+    ObjectRefHandle& Function725300(ObjectRefHandle& a_handle) const;
+};
+
+class ExtraDataList
+{
+public:
+    void Function164a90(BSSoundHandle* a_out);
+    void SetCreatureAwakeSound(const BSSoundHandle& a_handle);
+
+    void* unk00;
+    void* data;
+    void* presence;
+    std::uint32_t unk18;
+    std::uint32_t unk1C;
+};
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+
+class BSISoundDescriptor
+{
+};
+
+class BGSSoundDescriptorForm
+{
+public:
+    std::uint8_t unknown00[0x20];
+    BSISoundDescriptor descriptor;
+};
+
+BGSSoundDescriptorForm* Function5e9ae0();
+
+class BSAudioManager
+{
+public:
+    static BSAudioManager* GetSingleton();
+    bool BuildSoundDataFromDescriptor(BSSoundHandle& a_handle, BSISoundDescriptor& a_descriptor, std::uint32_t a_flags);
+};
+
+struct ControlMap
+{
+    std::uint8_t unknown00[0x120];
+    std::uint32_t flags120;
+};
+extern ControlMap* g_controlMap31a5690;
+
+struct PlayerCamera
+{
+    std::uint8_t unknown00[0x28];
+    void* unk28;
+    std::uint8_t unknown30[0xE8 - 0x30];
+    void* unkE8;
+};
+extern PlayerCamera* g_playerCamera31a5478;
+
+class Character : public Actor
+{
+public:
+    std::int32_t Function68cbc0();
+};
+
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
-class PlayerCharacter : public Actor
+class PlayerCharacter : public Character
 {
 public:
     virtual std::uint8_t Slot8() const;
     void Function1e6030(bool a_set);
 
-    std::uint32_t pad08;    // 08
-    std::uint32_t pad0C;    // 0C
-    std::uint32_t flags10;  // 10
     void Function75d390();
     static float Function41f410(float a_value, bool a_flag);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
@@ -168,16 +261,19 @@ public:
     Actor* AsActor();
     NiAVObject* GetCurrent3D() const;
     void Function2ef830(TESForm* a_form, bool a_flag);
+    bool Function760600();
 
-    std::uint8_t pad14[0x1A - 0x14];
-    std::uint8_t formType;
-    std::uint8_t unknown1B[0x68 - 0x1B];
     LOADED_REF_DATA* loadedData;
-    std::uint8_t unknown70[0x98 - 0x70];
+    ExtraDataList extraList;
+    std::uint8_t unknown90[0x98 - 0x90];
     std::uint64_t unknown98;   // 98
     // magicTarget: GUESS(low); the target adds 0xa0 to the receiver and passes that address to the callee.
     MagicTargetPrefix magicTarget;  // a0
-    std::uint8_t padB8[0x7ec - 0xb8];  // b8
+    std::uint8_t unknownB8[0xE8 - 0xB8];
+    std::uint32_t flagsE8;
+    std::uint8_t unknownEC[0xF8 - 0xEC];
+    ActorProcess* processF8;
+    std::uint8_t unknown100[0x7ec - 0x100];
     // selectionEntries: GUESS(low); 15 records of 12 bytes ending at selectedIndex, base inferred from stride and bound.
     SelectionEntry selectionEntries[15];  // 7ec
     // selectedIndex: GUESS(low); measured offset, invented name.
@@ -185,6 +281,10 @@ public:
     std::uint8_t pad8A4[0x8f4 - 0x8a4];  // 8a4
     // sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG names the runtime word, the offset here is measured.
     std::uint32_t sleepSeconds;  // 8f4
+    std::uint8_t unknown8F8[0xBE8 - 0x8F8];
+    std::uint8_t flagsBE8;
+    std::uint8_t flagsBE9;
+    std::uint8_t unknownBEA[0xBF0 - 0xBEA];
 };
 static_assert(offsetof(PlayerCharacter, formType) == 0x1A, "formType offset");
 static_assert(offsetof(PlayerCharacter, loadedData) == 0x68, "loadedData offset");
@@ -192,7 +292,11 @@ static_assert(offsetof(PlayerCharacter, flags10) == 0x10, "flags offset");
 static_assert(offsetof(PlayerCharacter, magicTarget) == 0xa0, "receiver subobject offset");
 static_assert(offsetof(PlayerCharacter, sleepSeconds) == 0x8f4, "runtime word offset");
 static_assert(offsetof(PlayerCharacter, selectedIndex) == 0x8a0, "selected index offset");
-static_assert(sizeof(PlayerCharacter) == 0x8f8, "PlayerCharacter size");
+static_assert(offsetof(PlayerCharacter, extraList) == 0x70, "extra list offset");
+static_assert(offsetof(PlayerCharacter, flagsE8) == 0xE8, "flags offset");
+static_assert(offsetof(PlayerCharacter, processF8) == 0xF8, "process offset");
+static_assert(offsetof(PlayerCharacter, flagsBE9) == 0xBE9, "player flags offset");
+static_assert(sizeof(PlayerCharacter) == 0xBF0, "PlayerCharacter size");
 
 inline NiAVObject* PlayerCharacter::GetCurrent3D() const
 {

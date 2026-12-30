@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: own string class, std::string, helper by value"
+      ],
+      "still_differs": "two saved registers are one home slot lower; about 5% of the instructions",
+      "suspected_cause": "string constructor",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

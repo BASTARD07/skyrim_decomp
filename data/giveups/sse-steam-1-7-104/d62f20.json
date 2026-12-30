@@ -44,6 +44,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/d62f20-sprite-environment-lifetime.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "16 forms that mix the sprite and its held copy"
+      ],
+      "still_differs": "the top index is read through the sprite in the target and through the held copy in the draft; about 13% of the instructions",
+      "suspected_cause": "holder of the sprite",
+      "best_similarity": 87.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

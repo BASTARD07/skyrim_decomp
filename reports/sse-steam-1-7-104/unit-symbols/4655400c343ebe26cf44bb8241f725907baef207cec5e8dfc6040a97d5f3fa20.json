@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@40c90fdb": {
+      "rva": 25089696,
+      "size": null
+    },
+    "?Function26cf70@TESEffectShader@@QEAAMM@Z": {
+      "rva": 2543472,
+      "size": 41
+    },
+    "?Function26cfa0@TESEffectShader@@QEAAMM@Z": {
+      "rva": 2543520,
+      "size": 41
+    },
+    "sinf": {
+      "rva": 22714606,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@40c90fdb",
+        "rva": "0x17ed6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function26cf70@TESEffectShader@@QEAAMM@Z",
+        "rva": "0x26cf70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function26cfa0@TESEffectShader@@QEAAMM@Z",
+        "rva": "0x26cfa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "sinf",
+        "rva": "0x15a98ee",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
