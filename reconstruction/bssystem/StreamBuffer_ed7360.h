@@ -7,7 +7,8 @@
 // StreamBuffer::WriteAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SYMBOLS(tesv-2013-map)
 // kNone, kNotExist, kInvalidPath, kFileError, BSSystemFile::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSystemFile::Error, kSuccess, kBadHandle, kFileMissing, kBadPath, kLocked, kStickyBits, StreamBuffer::FlushBuffer, StreamBuffer::flags: GUESS(medium)
-// unk04, handle, pathID, stream, startPos, endPos, pos, bufferSize, buffer: GUESS(medium); a_path, a_access, a_open, a_flag, a_size: GUESS(low) as in BSLog_ff9f50.h
+// unk04, handle, pathID, stream, startPos, endPos, pos, bufferSize, buffer: GUESS(medium)
+// a_path, a_access, a_open, a_flag, a_size: GUESS(low); as in BSLog_ff9f50.h
 #pragma once
 
 #include <cstddef>

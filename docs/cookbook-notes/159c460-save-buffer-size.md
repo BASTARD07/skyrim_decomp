@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: integer-width-or-cast
 - Best score: 269/269 (aligned_matching_bytes)
-- Attempts: 9
+- Attempts: 10
 
 ## What differed
 
