@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_0_o2.cpp:530 BSCompoundFrustum::Process, :501 OverlapsActivePlanes (CC0-1.0)
 // BSCompoundFrustum, BSCompoundFrustum::Process, planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, type, onPass, onFail, BSTArray, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24); declared again as in the merged BSCompoundFrustum_ff79c0.h, which has no Process
+// BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, type, onPass, onFail, BSTArray, NiFrustumPlanes, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24); declared again because the merged BSCompoundFrustum_ff79c0.h has no Process; the array is a flat struct here
 // NiAVObject, worldBound, NiBound, center, radius, NiPlane, normal, constant, NiPoint3, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the object is reduced to the bound this function reads
-// NiBound::radiusAsInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there m_iRadiusAsInt
+// NiBound::radiusAsInt: GUESS(low); mirrors the integer view of the radius in momusdigital/f4_decomp@ac7151ed
 // BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OverlapsActivePlanes, planeIndex, passed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// OverlapsActivePlanes, passed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSCompoundFrustumOperator::planeIndex: GUESS(low); as in the merged BSCompoundFrustum_ff79c0.h
-// bit, plane, distance, currentOp, GetDistance, IsNotInside, a_plane, a_point, a_bound, a_planes, a_target, unk0C, unk14, unk000: GUESS(low)
+// PlaneSide, kNoSide, kPositiveSide, kNegativeSide, WhichSide: GUESS(low); as in the merged gamebryo/nimain/BSMultiBoundSphere_fe5810.h
+// planeIndex, kPlaneCount, side, bound, distance, currentOp, GetDistance, IsNotInside, a_plane, a_point, a_bound, a_planes, a_target, unk0C, unk14, unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,6 +19,14 @@
 #include "generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
 
 class NiCamera;
+
+// Where a bound lies relative to a plane.
+enum class PlaneSide : std::int32_t
+{
+    kNoSide = 0,
+    kPositiveSide = 1,
+    kNegativeSide = 2
+};
 
 struct NiPoint3
 {
