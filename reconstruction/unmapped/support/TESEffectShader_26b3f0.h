@@ -9,7 +9,8 @@
 // TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, TESForm::LoadData: GUESS(low); as in the included merged skyrim_shared/forms/TESForm_262b20.h
 // AutoMemContext, AutoScrapBuffer::QPtr: SYMBOLS(fo4-pdb); as in the included headers
 // AutoScrapBuffer: CRASHLOGGER_PDB(59818@2026.10.24); as in the included header
-// EffectShaderData, EffectShaderData::flags, EffectShaderData::unk00, TESForm, ClearData, LoadObjectBound, SetFormEditorID, BaseFormComponent, TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetFormType, isBigEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the included headers
+// EffectShaderData, EffectShaderData::flags, EffectShaderData::unk00, ClearData, LoadObjectBound, SetFormEditorID, BaseFormComponent, TESFile, GetCurrentSubRecordType, SeekNextSubrecord, ReadData, GetFormType, isBigEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the included headers
+// TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // kScratchAlignment, Function26d190, Obj26d2a0, Function26d2a0, SwapEndian, GetChunkSize, formVersion, kEditorIDReadLimit, kFormTextContext: GUESS(low); as in the included headers
 // TESEffectShader::unk210, unk218, a_file, a_set: GUESS(low)
 // kDATA, kEDID, kICO2, kICON, kNAM7, kNAM8, kNAM9, kOBND, kVMAD, kEffectShaderForm, kFlagsVersion, WithBits, a_flags, a_set, a_bits, chunk, before, flags, old, withFirst, withSecond, context, buffer, editorID: GUESS(low)

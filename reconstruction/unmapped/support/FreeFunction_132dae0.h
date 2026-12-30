@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // SearchPlayerBundles_132dae0, SendSearchPlayerBundles: GUESS(low); named after the request name that the function records
-// bnet::ICopyableCallable, BSPlatform::BSAsyncRequest, BSPlatform::BNetResult, bnet::Callback, bnet::HttpResponseInfo, bnet::AsyncOperationProxy, BSPlatform::BSContentId, BSPlatform::BSUserContent, bnet::impl::StdAllocator: EXE_RTTI; as in the included headers
+// bnet::ICopyableCallable, BSPlatform::BSAsyncRequest, BSPlatform::BNetResult, bnet::Callback, bnet::HttpResponseInfo, bnet::AsyncOperationProxy, bnet::UniquePtr, BSPlatform::BSContentId, BSPlatform::BSUserContent, bnet::impl::StdAllocator: EXE_RTTI; as in the included headers
 // bnet::impl::FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); as in the included header
 // BundleSearchParams, unk358, unk398, text, unk450, unk5F0, unk630: GUESS(low); as in the merged header of this class, where the first list has another type
-// UniquePtr, RegisterRequest, NameRequest, GetService, Service_12e8b90, kInvalidRequest, Obj1252f90, Function1252f90, GetText, Buffer126ded0, Buffer1281dd0, FixedList, push_back, SetDefaults_133d920, BSTArray, data, size, InlineString, bnet::Optional, SearchParams, Function, Params: GUESS(low); as in the included headers
+// RegisterRequest, NameRequest, GetService, Service_12e8b90, kInvalidRequest, Obj1252f90, Function1252f90, GetText, Buffer126ded0, Buffer1281dd0, FixedList, push_back, SetDefaults_133d920, InlineString, bnet::Optional, SearchParams, Function, Params: GUESS(low); as in the included headers
 // ContentIdIterator, ContentIds_132dae0, Begin, End, Items, pItem, BundleAgent_132dae0, unk00, client, Handler_1af00f0, Destroy_133b860, FoundCallback_132dae0, gRequestName_1aef6e8: GUESS(low)
-// BundlesCallback, ListBundlesResponse, Mods: GUESS(low); as in the merged unit of the search for the default bundles
+// bnet::Mods::ListBundlesResponse: EXE_RTTI; as in the merged unmapped/support/FreeFunction_132d020.h
+// BSTArray, data, size: from bscore/BSTArray.h, labelled there
+// BundlesCallback, Mods: GUESS(low); as in the merged unit of the search for the default bundles
 // a_other, a_item, a_agent, a_ids, a_callback, a_params, a_service, a_callable, number, params, proxy, it: GUESS(low)
 #pragma once
 
