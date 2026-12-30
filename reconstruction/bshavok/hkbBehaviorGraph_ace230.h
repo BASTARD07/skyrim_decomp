@@ -3,8 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
 // NodeIndexMap, GraphNode, NodeInfo: GUESS(low) STANDIN; only what these functions need is declared
-// GetWithDefault, FillMemory, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, SetTime, unk10, cloneState, unk00, frequency, localTime, unk48, node, unk60, otherIndex, unk6C, numParents, firstParent, unk78, isGenerator, unk86, usesOtherIndex, unk8A, PropagateToParents, GetNodeTemplate, GetNodeInfo, nodeInfos, nodeToIndex, parents: GUESS(low); offsets and sizes are from the listing
+// GetWithDefault, FillMemory, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, SetTime, unk10, cloneState, unk00, node, unk60, otherIndex, unk6C, numParents, firstParent, unk78, isGenerator, unk86, usesOtherIndex, unk8A, PropagateToParents, GetNodeTemplate, GetNodeInfo, nodeInfos, nodeToIndex, parents: GUESS(low); offsets and sizes are from the listing
+// Functionacdfe0, a_generator, a_localTime, unk50, syncInfo, hkbGeneratorSyncInfo::localTime: GUESS(low)
 // Adapted bodies: none
+// hkbGeneratorSyncInfo: GUESS(low) STANDIN; declared again because bshavok/hkbGeneratorSyncInfo_adc6b0.h brings another hkbBehaviorGraph
+// syncPoints, baseFrequency, playbackSpeed, numSyncPoints, isCyclic, isMirrored, isAdditive: OBSERVED; member names and offsets in the image's reflection data
+// SyncMarker, id, time: GUESS(low); as in bshavok/hkbGeneratorSyncInfo_adc6b0.h
 #pragma once
 
 #include <cstddef>
@@ -56,13 +60,32 @@ public:
     std::int8_t  cloneState;   // 42
 };
 
+// A place in the cycle of a generator that others can line up with.
+struct SyncMarker
+{
+    std::int32_t id;    // 00
+    float        time;  // 04
+};
+
+// What a generator reports about its cycle.
+struct hkbGeneratorSyncInfo
+{
+    SyncMarker  syncPoints[8];  // 00
+    float       baseFrequency;  // 40
+    float       localTime;      // 44
+    float       playbackSpeed;  // 48
+    std::int8_t numSyncPoints;  // 4C
+    hkBool      isCyclic;       // 4D
+    bool        isMirrored;     // 4E
+    bool        isAdditive;     // 4F
+};
+static_assert(sizeof(hkbGeneratorSyncInfo) == 0x50, "hkbGeneratorSyncInfo size");
+
 // What a graph keeps about one of its nodes.
 struct NodeInfo
 {
-    std::uint8_t unk00[0x40];     // 00
-    float        frequency;       // 40
-    float        localTime;       // 44
-    std::uint8_t unk48[0x10];     // 48
+    hkbGeneratorSyncInfo syncInfo;  // 00
+    std::uint8_t unk50[0x8];      // 50
     GraphNode*   node;            // 58
     std::uint8_t unk60[0x8];      // 60
     std::int32_t otherIndex;      // 68
@@ -81,6 +104,8 @@ class hkbBehaviorGraph
 {
 public:
     void       PropagateToParents(float a_time, const GraphNode* a_node);
+    // guess: moves the clips below a generator to a local time.
+    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // callee at 0xacdfe0
     GraphNode* GetNodeTemplate(GraphNode* a_node);  // callee at 0xace660
     // The running copy of a node is listed under the node that it was made of.
     NodeInfo& GetNodeInfo(GraphNode* a_node)
