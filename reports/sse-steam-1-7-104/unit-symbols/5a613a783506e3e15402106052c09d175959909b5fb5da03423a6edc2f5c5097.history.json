@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a613a783506e3e15402106052c09d175959909b5fb5da03423a6edc2f5c5097.json",
+  "versions": [
+    {
+      "sha256": "5a613a783506e3e15402106052c09d175959909b5fb5da03423a6edc2f5c5097",
+      "base": null,
+      "added": [
+        "?Function1076180@bhkRagdollController@@QEAAX_N@Z",
+        "?AddConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z",
+        "?RemoveConstraint@bhkWorld@@QEAAXPEAVhkpConstraintInstance@@@Z"
+      ]
+    }
+  ]
+}

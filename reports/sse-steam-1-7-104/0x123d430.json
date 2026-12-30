@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "60a09ff66a333764c80a0fce95eb04949bed072a1d625168dc488c9e6a4f86a5",
+        "object_sha256": "d1ea84655d70fa6c1af9b92cd09c7013ab5d340a37fd2f899a70c91bd3a1ecf2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -49,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52825180293,
     "rva": "0x123d430",
     "schema": 2,
-    "source_sha256": "35e5ee274d3e52b2f7bde8ed050f83a088b4d7ffc56509f661150e2bcff938fc",
+    "source_sha256": "20a116ab72e3c55736c6241d806e922dacd0aef74f4d2e4fdd7bf43bb2a4400e",
     "status": "pass",
     "symbols": [
       "??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAAXPEBV?$AStarNode@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@AEAV?$BSTArray@UBSPathSmootherPOVNode@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSPathSmootherPOVLink@@VBSScrapArrayAllocator@@@@@Z"
@@ -92,15 +92,15 @@
     "unit": "reconstruction/skyrim_shared/pathfinding/AStarSearch_123d430.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x123d430",
   "match_record_schema": 2,
   "matchers": [
     {
-      "handle": "schmuck176"
+      "handle": "fullclogdestroyer"
     },
     {
-      "handle": "fullclogdestroyer"
+      "handle": "schmuck176"
     },
     {
       "handle": "redwatchwanderer"
@@ -129,7 +129,7 @@
         "candidate": {
           "code_section_sha256": "489b6425f352e82837e98fcf4bacae8decbe31e32c04a68131d06c97eacdac8a",
           "code_sections": 5,
-          "object_sha256": "60a09ff66a333764c80a0fce95eb04949bed072a1d625168dc488c9e6a4f86a5"
+          "object_sha256": "d1ea84655d70fa6c1af9b92cd09c7013ab5d340a37fd2f899a70c91bd3a1ecf2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -218,7 +218,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/AStarSearch_123d430.cpp",
-          "source_revision": "35e5ee274d3e52b2f7bde8ed050f83a088b4d7ffc56509f661150e2bcff938fc"
+          "source_revision": "20a116ab72e3c55736c6241d806e922dacd0aef74f4d2e4fdd7bf43bb2a4400e"
         },
         "symbol_map_sha256": "2ba3e4f7572771cd6ad38971e121527a105ea6272d79369382b5b3c0b7631b65",
         "target": {
@@ -231,7 +231,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/AStarSearch_123d430.cpp",
-    "digest": "35e5ee274d3e52b2f7bde8ed050f83a088b4d7ffc56509f661150e2bcff938fc",
+    "digest": "20a116ab72e3c55736c6241d806e922dacd0aef74f4d2e4fdd7bf43bb2a4400e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -250,7 +250,7 @@
       "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "schmuck176",
+  "submitter": "fullclogdestroyer",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/2ba3e4f7572771cd6ad38971e121527a105ea6272d79369382b5b3c0b7631b65.json",
     "sha256": "2ba3e4f7572771cd6ad38971e121527a105ea6272d79369382b5b3c0b7631b65"

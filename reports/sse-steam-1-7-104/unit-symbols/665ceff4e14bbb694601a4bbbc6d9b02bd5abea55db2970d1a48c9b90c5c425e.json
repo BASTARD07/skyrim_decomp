@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3a83126f": {
+      "rva": 28687812,
+      "size": null
+    },
+    "?Function9a0760@@YAXXZ": {
+      "rva": 10094432,
+      "size": 287
+    },
+    "?g_worldSceneGraph@@3V?$NiPointer@VSceneGraph@@@@A": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?g_timer_3258d50@@3VBSTimer_c2860@@A": {
+      "rva": 52792656,
+      "size": null
+    },
+    "?g_color33d3ee8@@3UNiColorA@@A": {
+      "rva": 54345448,
+      "size": null
+    },
+    "?g_setting20bc5d0@@3VSetting@@A": {
+      "rva": 34325968,
+      "size": null
+    },
+    "?g_setting20bc5b8@@3VSetting@@A": {
+      "rva": 34325944,
+      "size": null
+    },
+    "?g_setting20bc5e8@@3VSetting@@A": {
+      "rva": 34325992,
+      "size": null
+    },
+    "?g_color33d3ef8@@3UNiColorA@@A": {
+      "rva": 54345464,
+      "size": null
+    },
+    "?g_setting20bc600@@3VSetting@@A": {
+      "rva": 34326016,
+      "size": null
+    },
+    "?Functionce8430@BSTimer@@QEBA_JXZ": {
+      "rva": 13534256,
+      "size": null
+    },
+    "?g_perfFreq_9c33f0@@3MA": {
+      "rva": 52909536,
+      "size": null
+    },
+    "?Update@BSTimer@@QEAAXI@Z": {
+      "rva": 13514416,
+      "size": null
+    },
+    "?g_object3258d40@@3V?$NiPointer@VNiAVObject@@@@A": {
+      "rva": 52792640,
+      "size": null
+    },
+    "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "?g_textureTransformCurrentBuffer@@3IA": {
+      "rva": 34433488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3a83126f",
+        "rva": "0x1b5bdc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9a0760@@YAXXZ",
+        "rva": "0x9a0760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_worldSceneGraph@@3V?$NiPointer@VSceneGraph@@@@A",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timer_3258d50@@3VBSTimer_c2860@@A",
+        "rva": "0x3258d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_color33d3ee8@@3UNiColorA@@A",
+        "rva": "0x33d3ee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc5d0@@3VSetting@@A",
+        "rva": "0x20bc5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc5b8@@3VSetting@@A",
+        "rva": "0x20bc5b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc5e8@@3VSetting@@A",
+        "rva": "0x20bc5e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_color33d3ef8@@3UNiColorA@@A",
+        "rva": "0x33d3ef8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20bc600@@3VSetting@@A",
+        "rva": "0x20bc600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce8430@BSTimer@@QEBA_JXZ",
+        "rva": "0xce8430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_perfFreq_9c33f0@@3MA",
+        "rva": "0x32755e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@BSTimer@@QEAAXI@Z",
+        "rva": "0xce36b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object3258d40@@3V?$NiPointer@VNiAVObject@@@@A",
+        "rva": "0x3258d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_textureTransformCurrentBuffer@@3IA",
+        "rva": "0x20d69d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "fb3c80ce8fc95a4f01ccf3f903662dc151c352f3cd359ee143e64fcbcd8b3a09",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSTimer_c2860.h",
+          "reconstruction/bscore/BSTimer_ce8350.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+          "reconstruction/bsmain/Main.h",
+          "reconstruction/bsmain/Main_655a10.h",
+          "reconstruction/bsmain/SettingT.h",
+          "reconstruction/bsscript/ConsoleFunctions_372510.h",
+          "reconstruction/bsshader/BSShaderManager_14ec290.h",
+          "reconstruction/contrib_bsshaderaccumulator/BSShaderAccumulator.h",
+          "reconstruction/gamebryo/nimain/HighActorCuller_73c350.h",
+          "reconstruction/gamebryo/nimain/NiColorA_10d40.h",
+          "reconstruction/gamebryo/nimain/NiNode_ee1330.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/interface/FreeFunction_9a0760.cpp",
+          "reconstruction/skyrim/interface/FreeFunction_9a0760.h",
+          "reconstruction/unmapped/leaves/Unk14ec000_14ec000.h",
+          "reconstruction/unmapped/support/GrassManager_208c20.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a1a54996675b3fad376fe4e08f76fb9d8c2bebf6f24c1124bbf0d0735c0cf437",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5867cce42f069557951c03646cc0d09c1321452408156e9d48e75e5e9f2d540e",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52825180293,
+    "rva": "0x9a0760",
+    "schema": 2,
+    "source_sha256": "d866daaa2ea058efa19e03b0680878d156163d841250ab1b1a23ede14c148717",
+    "status": "pass",
+    "symbols": [
+      "?Function9a0760@@YAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a1a54996675b3fad376fe4e08f76fb9d8c2bebf6f24c1124bbf0d0735c0cf437",
+      "normalized_sha256": "5867cce42f069557951c03646cc0d09c1321452408156e9d48e75e5e9f2d540e",
+      "rva": 10094432,
+      "size": 287
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/FreeFunction_9a0760.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x9a0760",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "0352b48f1d81fbc9451d142fc966b7d4a64479ae8d97eebdfce44464348dacb0",
+          "code_sections": 1,
+          "object_sha256": "fb3c80ce8fc95a4f01ccf3f903662dc151c352f3cd359ee143e64fcbcd8b3a09"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 100,
+          "code_bytes_exact": 187,
+          "code_bytes_total": 287,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 23,
+            "REL32_1": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10094432,
+          "size": 287,
+          "symbol": "?Function9a0760@@YAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/FreeFunction_9a0760.cpp",
+          "source_revision": "d866daaa2ea058efa19e03b0680878d156163d841250ab1b1a23ede14c148717"
+        },
+        "symbol_map_sha256": "665ceff4e14bbb694601a4bbbc6d9b02bd5abea55db2970d1a48c9b90c5c425e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x9a0760"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/FreeFunction_9a0760.cpp",
+    "digest": "d866daaa2ea058efa19e03b0680878d156163d841250ab1b1a23ede14c148717",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSTimer_c2860.h",
+      "reconstruction/bscore/BSTimer_ce8350.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+      "reconstruction/bsmain/Main.h",
+      "reconstruction/bsmain/Main_655a10.h",
+      "reconstruction/bsmain/SettingT.h",
+      "reconstruction/bsscript/ConsoleFunctions_372510.h",
+      "reconstruction/bsshader/BSShaderManager_14ec290.h",
+      "reconstruction/contrib_bsshaderaccumulator/BSShaderAccumulator.h",
+      "reconstruction/gamebryo/nimain/HighActorCuller_73c350.h",
+      "reconstruction/gamebryo/nimain/NiColorA_10d40.h",
+      "reconstruction/gamebryo/nimain/NiNode_ee1330.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/interface/FreeFunction_9a0760.cpp",
+      "reconstruction/skyrim/interface/FreeFunction_9a0760.h",
+      "reconstruction/unmapped/leaves/Unk14ec000_14ec000.h",
+      "reconstruction/unmapped/support/GrassManager_208c20.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/665ceff4e14bbb694601a4bbbc6d9b02bd5abea55db2970d1a48c9b90c5c425e.json",
+    "sha256": "665ceff4e14bbb694601a4bbbc6d9b02bd5abea55db2970d1a48c9b90c5c425e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

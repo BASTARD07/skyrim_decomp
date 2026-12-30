@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/804adf46c8d282f90b4553e6e297f9c07f3867bf6815dfbfb284d88dc8cf1787.json",
+  "versions": [
+    {
+      "sha256": "804adf46c8d282f90b4553e6e297f9c07f3867bf6815dfbfb284d88dc8cf1787",
+      "base": null,
+      "added": [
+        "?PickGeometry@@YA_NAEBVNiPoint3@@0AEAVNiPick@@PEAVBSGeometry@@@Z",
+        "?ms_BSTriShapeRTTI@@3VNiRTTI@@B",
+        "?g_shaderResourceManager@@3PEAVBSShaderResourceManager@@EA",
+        "?AddRecord_f22f60@NiPick@@QEAAPEAUNiPickRecord_f22000@@PEAVNiAVObject@@@Z"
+      ]
+    }
+  ]
+}
