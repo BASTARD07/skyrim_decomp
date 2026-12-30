@@ -10,7 +10,8 @@
 
 namespace
 {
-    // Sets the style of the text, then looks a picture up and draws it between the four edges.
+    // Sets the style of the text, then looks a picture up and draws it between the four edges. It takes the search and not the
+    // picture, because the search comes after the style.
     inline void DrawPicture(Font160e910* a_font, float a_left, float a_top, float a_right, float a_bottom, UIPicture* (*a_find)(std::int32_t), std::int32_t a_picture)
     {
         const UIRect bounds(a_left, a_top, a_right, a_bottom);

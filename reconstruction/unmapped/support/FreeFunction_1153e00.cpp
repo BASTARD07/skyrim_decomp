@@ -12,12 +12,7 @@ float GetExtentSum1153e00(const hkArray<Corner_1153e00>& a_corners)
 {
     if (a_corners._size != 0) {
         hkHeapArray<__m128> points;
-        const std::int32_t wanted = a_corners._size * 2;
-        const std::int32_t capacity = points._capacityAndFlags & hkArrayUtil::kCapacityMask;
-        if (capacity < wanted) {
-            const std::int32_t doubled = 2 * capacity;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator::getAllocator(), &points, wanted < doubled ? doubled : wanted, sizeof(__m128));
-        }
+        hkArrayResize::Reserve(points, a_corners._size * 2);
         for (std::int32_t i = 0; i < a_corners._size; ++i) {
             hkArrayOps::PushBack(points, a_corners._data[i].face->vertices[a_corners._data[i].index]->position);
             // The next corner of a triangle: 1, 2, 0.
