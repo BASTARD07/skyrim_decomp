@@ -48,14 +48,11 @@ namespace SkyrimScript
     static_assert(sizeof(MoveToFunctor) == 0x40, "MoveToFunctor size");
 }
 
-class BSFixedString;
-
 namespace papyrus
 {
     class ObjectReference
     {
     public:
         static bool MoveTo(VM* a_vm, std::uint32_t a_stackId, TESObjectREFR* a_self, TESObjectREFR* a_target, float a_x, float a_y, float a_z, bool a_matchRotation);
-        static bool MoveToNode(VM* a_vm, std::uint32_t a_stackId, TESObjectREFR* a_self, TESObjectREFR* a_target, const BSFixedString& a_nodeName);  // compared: 0xa46af0
     };
 }
