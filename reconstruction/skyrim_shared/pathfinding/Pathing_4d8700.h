@@ -2,16 +2,17 @@
 // Code origin: declarations from the pinned image listing and the cited sources; the bodies named under Adapted bodies come from the sibling; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSPathfindingTemporary's constructor and destructor and BSPathingGoal::SetLocation follow the first sibling file below (CC0-1.0); the NiPoint3 copy constructor and operator= have the component-wise bodies of the ones in BSPathingLocation.h
+// Adapted bodies: BSPathfindingTemporary's constructor and destructor and BSPathingGoal::SetLocation follow the first sibling file below (CC0-1.0); the NiPoint3 copy constructor and operator= have the component-wise bodies of the ones in BSPathingLocation.h; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:142 (BSPathfindingTemporary; BSPathingGoal::SetLocation stands there too)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_9_f4_mbsscraparray-bstarray.cpp:266 (the parameters and types of the request overload)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_d_f4.cpp:32 resembles BSPathfindingTemporary::BSPathfindingTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140eb6810.cpp:274 resembles BSPathfindingTemporary::~BSPathfindingTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSIntrusiveRefCounted, BSTSmartPointer, BSTArray, BSTSmallArray, BSScrapArray: from bscore/BSScrapArray.h, labelled there
-// NiPoint3, x, y, z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR, GetBoundMin, GetBoundMax, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots before the bounds are named by number
 // BSNavmesh, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSNavmeshInfo, BSPathingAvoidNode, BSPathingLockData, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); declared only
@@ -35,6 +36,7 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSNavmeshInfo;
 class BSPathingAvoidNode;
@@ -45,27 +47,6 @@ class MovementMessage;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
-struct NiPoint3
-{
-    // Starts at the origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    // Copies component by component.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    // Assigns component by component.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // The part of the world a location belongs to. Partial view.

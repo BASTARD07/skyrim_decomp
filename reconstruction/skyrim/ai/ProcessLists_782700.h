@@ -5,34 +5,21 @@
 // Crime::crimeID, Crime::unk4C, CrimeListNode, CrimeListNode::item, CrimeListNode::next, CrimeListNode::Empty: GUESS(low) STANDIN
 // ProcessLists::unk00, kLastCheckedCrimeType, ProcessLists::GetCrimeByID, ProcessLists::GetCrimeIndex, ProcessLists::HasOtherViolentCrime, a_type, a_crimeID, a_crime, a_faction, a_exclude: GUESS(low)
 // ProcessLists::GetNumberOfCrimes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there GetNumberofCrimes
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, ActorRefPtr, Crime::criminal, Crime::unk10, CrimeListNode::CountCrimes, a_criminal: GUESS(low)
+// ActorRefPtr, Crime::criminal, Crime::unk10, CrimeListNode::CountCrimes, a_criminal: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 class TESFaction;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

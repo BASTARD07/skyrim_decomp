@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f3738b48cb1e3ebdd67e6685b0e6075a492fdaff4a2a511fff8504f2ed998a7.json",
+  "versions": [
+    {
+      "sha256": "7f3738b48cb1e3ebdd67e6685b0e6075a492fdaff4a2a511fff8504f2ed998a7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function16eaf0@ExtraDataList@@QEAAXPEAVActor@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?GetByType@ExtraDataList@@AEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?GetCrimeToReactTo@ActorProcess@@QEBAPEAVCrime@@XZ",
+        "?SetCrimeToReactTo@ActorProcess@@QEAAXPEAVCrime@@@Z",
+        "?g_nullHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXPEAIPEAVActor@@@Z",
+        "?RemoveId@Crime@@QEAAXAEBI@Z",
+        "?RemoveAll@?$BSSimpleList@PEAUCrime@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z",
+        "??_G?$BSSimpleList@PEAUCrime@@@@QEAAPEAXI@Z",
+        "?RemoveExtra17fa30@ExtraDataList@@AEAAXPEAVBSExtraData@@_N@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

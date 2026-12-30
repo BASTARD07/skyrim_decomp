@@ -11,7 +11,8 @@
 // IsActorAtRefTarget, ActivateRef, headTrackTarget, headTracked, IsDeleted, GetSitSleepState, GetParentCell, GetWaterHeight, GetFloat, TESDataHandler::GetSingleton, PackageLocation::kInCell, CombatGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathToReference, TESObjectREFR::GetDistanceBetweenSquared, GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // PTYPE_ESCORT, PTYPE_EAT, PTYPE_AMBUSH: GUESS(low); after kEscort, kEat and kAmbush of PACKAGE_PROCEDURE_TYPE, which have the same values in CommonLibSSE-NG
-// SetTarget, ClearRunOncePackage, hourLastProcessed, dateLastProcessed, cachedValues, CachedValues, Setting: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetTarget, ClearRunOncePackage, hourLastProcessed, dateLastProcessed, cachedValues, CachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // ActorPackage::packageLock, ActorPackage::data, ActorPackageData, ActorPackage::target, currentProcedureIndex, packageStartTime, modifiedInterruptFlag, actorPackageFlags, preferredSpeed, runOncePackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentProcessType: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/Actor.h
 // BSPathingRequest, start, goal, restrictions, searchParameters, actorAttributes, movementActorAvoidanceParameters, defaultParameters, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, BSNavmeshInfo, pathingCell, BSPathingCell, IMovementParameters, triangle, BSPathingLocation::flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -24,7 +25,7 @@
 // GetSandboxLocationValue: GUESS(low); as in the merged skyrim/ai/TESPackage_4972b0.h
 // ComputeSpeedIndex, SetMovementSpeed: GUESS(low); as in the merged unmapped/support/BGSProcedureTravelExecState_489d20.h
 // fAIFindBedChairsDistance, fIdleMarkerAngleTolerance: GUESS(low); the name that each setting holds in the image
-// UpdateHeadTrackTarget, ClearHeadTrackTargets, ForgetTarget, AddBedChair734960, ReferenceCallback, iAmount, kSearchFlag1, kDeletedBit, kHeadTrackTypes, fValue, pName: GUESS(low); names chosen here
+// UpdateHeadTrackTarget, ClearHeadTrackTargets, ForgetTarget, AddBedChair734960, ReferenceCallback, iAmount, kSearchFlag1, kDeletedBit, kHeadTrackTypes: GUESS(low); names chosen here
 // g_invalidHandle219e55c, g_dataHandler219ded8, g_player3230778, CreateRefHandle17e640, unk<offset>, Slot<number>: GUESS(low); names chosen here, and members and slots that the compared code does not use
 // ap<name>, ar<name>, af<name>, ai<name>, aui<name>, ab<name>, asp<name>, a<name>: GUESS(low); the parameters, after the sibling where it names them
 // BSSimpleList: from bscore/BSSimpleList.h; BSScrapArray, BSTArray, BSTSmallArray, BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSScrapArray.h; MemoryManager: from bscore/MemoryManager.h; NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; BSHandleRefObject, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h; all labelled there
@@ -45,6 +46,7 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "combat/Setting.h"
 
 class AIProcess;
 class Actor;
@@ -666,19 +668,6 @@ public:
         ReferenceCallback apCallback, std::int64_t aiContext);  // external: 0x1ba6c0
 };
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    // The number of this setting.
-    float GetFloat() const { return fValue; }
-
-    float fValue;         // 08
-    std::uint32_t unk0C;  // 0C
-    const char* pName;    // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting fAIFindBedChairsDistance;  // external: 0x209f888

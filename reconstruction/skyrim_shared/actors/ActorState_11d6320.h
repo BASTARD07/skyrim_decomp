@@ -4,22 +4,16 @@
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiMatrix3::operator* (src/RE/N/NiMatrix3.cpp)
 // ActorState: EXE_RTTI
 // ActorState::~ActorState, ActorState::Slot01, ActorState::Slot02, ActorState::Slot03, ActorState::GetFirstAngles, ActorState::Slot05, ActorState::Slot06, ActorState::GetSecondAngles, ActorState::GetCombinedAngles, ActorState::GetCombinedHeading: GUESS(low); the slot order is that of the merged unit of 0x11d5f80
-// NiPoint3, x, y, z, NiPoint3::NiPoint3, NiMatrix3, entry, NiMatrix3::operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3, entry, NiMatrix3::operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiMatrix3::FromEulerAnglesZXY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiMatrix3::ToEulerAnglesZXY: SYMBOLS(tesv-2013-map)
 // g_zeroPoint331c458, a_angles: GUESS(low); the zero point is named as in skyrim_shared/actors/ActorState_11d6040.h (added in this PR)
 // a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458

@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the look-up"
+      ],
+      "still_differs": "the name and the count use other places",
+      "suspected_cause": "the look-up method of the class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

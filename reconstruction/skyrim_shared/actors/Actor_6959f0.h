@@ -13,7 +13,8 @@
 // currentThread, sleeps, acquired, kFastSpins, a_milliseconds: GUESS(low); the locals of the merged unit skyrim_shared/actors/Actor_688ba0.h
 // ACTOR_LIFE_STATE, ACTOR_VALUE_MODIFIER, PACKAGE_TYPE, PROCESS_TYPE: CRASHLOGGER_PDB(59818@2026.10.24); from the generated headers
 // Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, ActorState1, AIProcess, TESPackage, PACKAGE_DATA, TESObjectCELL, BaseExtraList, ExtraDataList, ProcessLists, TESDataHandler, PlayerCharacter, Calendar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// MovementControllerAI, MovementControllerNPC, IMovementControllerRegisterInterface, BSIntrusiveRefCounted, IMovementMessageInterface, IMovementMotionDrivenControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// MovementControllerAI, MovementControllerNPC, IMovementControllerRegisterInterface, IMovementMessageInterface, IMovementMotionDrivenControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // ObjectRefHandle, ActorHandle: STANDIN GUESS(low); as the merged units name the handles; CommonLibSSE-NG has the second name for its handle template on Actor
 // MovetoMiddleLow, PauseCurrentDialogue, IsDead, IsInCombat, a_notEssential, SetLifeState, GetActorValueModifier, GetHour, GetLifeState, InterruptCast, GetOccupiedFurniture, a_restoreMagicka, a_skipDialogue, currentProcess, processLevel, parentCell, extraList, boolBits, boolFlags, voiceTimer, movementController, actorState1, actorState2, sitSleepState, flyState, lifeState, knockState, meleeAttackState, packData, packFlags, packType, formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger spells the function MoveToMiddleLow; the members of the actor lie 8 bytes further on in this build
 // BSExtraData, PresenceBitfield, data, presence, SpellDispelData, postUpdateDispelList, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this build has a table in BaseExtraList, as the community header notes
@@ -45,6 +46,7 @@
 #include "../../generated/crashlogger_pdb/types/ACTOR_VALUE_MODIFIER.h"
 #include "../../generated/crashlogger_pdb/types/PACKAGE_TYPE.h"
 #include "../../generated/crashlogger_pdb/types/PROCESS_TYPE.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
@@ -230,12 +232,6 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    std::uint32_t refCount;  // 00
 };
 
 class MovementControllerAI :

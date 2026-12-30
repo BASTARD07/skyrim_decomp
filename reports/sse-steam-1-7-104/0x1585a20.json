@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,29 +25,30 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "76864aef42d56ecdb1a71e42890171f818184a3c1a22e24277ec6ccb8b8fa045",
+        "object_sha256": "7ab4794256a045c86de8da3395f89acb817da8a4f0f5df2494ec189456ee855a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsshader/ImageSpaceEffectNoise_15851f0.h",
           "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.cpp",
-          "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.h"
+          "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b45bbbcc9ed19fcbd376fbb20f4c9e6965c4944",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "3a7c904c87ad68c4c88ca89a8b413e29f76c3800",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52612939306,
+    "run_id": 52777302655,
     "rva": "0x1585a20",
     "schema": 2,
-    "source_sha256": "9ebd229411ad1b7eba953f2b1c34498df16c1493592f290db94a68ef09436743",
+    "source_sha256": "b17179d184cf9003b1ce8868ae7326bf31296ce465f9525bd7b2b9419a4e07bf",
     "status": "pass",
     "symbols": [
       "?Function1585a20@ImageSpaceEffectNoise_1585a20@@QEAAXXZ"
@@ -92,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8facbaf8b92a4428cba9189b660dd2aed3cc2e41d7be061f5520cdb2971b3fc3",
           "code_sections": 1,
-          "object_sha256": "76864aef42d56ecdb1a71e42890171f818184a3c1a22e24277ec6ccb8b8fa045"
+          "object_sha256": "7ab4794256a045c86de8da3395f89acb817da8a4f0f5df2494ec189456ee855a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.cpp",
-          "source_revision": "9ebd229411ad1b7eba953f2b1c34498df16c1493592f290db94a68ef09436743"
+          "source_revision": "b17179d184cf9003b1ce8868ae7326bf31296ce465f9525bd7b2b9419a4e07bf"
         },
         "symbol_map_sha256": "3bbc6c19a4d2dbf99ec73eae93cdef2080f5757e9d9f08b4511d2b94e8c94c08",
         "target": {
@@ -174,12 +175,13 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.cpp",
-    "digest": "9ebd229411ad1b7eba953f2b1c34498df16c1493592f290db94a68ef09436743",
+    "digest": "b17179d184cf9003b1ce8868ae7326bf31296ce465f9525bd7b2b9419a4e07bf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsshader/ImageSpaceEffectNoise_15851f0.h",
       "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.cpp",
-      "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.h"
+      "reconstruction/bsshader/ImageSpaceEffectNoise_1585a20.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h"
     ]
   },
   "submitter": "computergiraffics",

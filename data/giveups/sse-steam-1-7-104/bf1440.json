@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of hkQsTransform::setMul"
+      ],
+      "still_differs": "the loop walks the other pointer and two shuffles stand earlier",
+      "suspected_cause": "the multiply method of the transform",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

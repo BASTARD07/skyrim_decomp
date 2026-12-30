@@ -5,9 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_7_f4.cpp:99 resembles REFRSyncController::CopyMembers (found by the origin check after the unit was written; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFRSync::REFRSyncController, NiTimeController: EXE_RTTI STANDIN; a view with the constructor that the merged REFRSyncController_305930.h does not have
-// CreateClone, CopyMembers, NiCloningProcess, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CreateClone, CopyMembers, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk48, unk50, unk58, unk60, unk84, unk90, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_dest, a_cloning, a_size, kCloneContext: GUESS(low)
+// unk48, unk50, unk58, unk60, unk84, unk90, a_dest, a_cloning, a_size, kCloneContext: GUESS(low)
 // AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through reconstruction/bscore/AutoMemContext.h
 #pragma once
 
@@ -17,17 +18,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiObjectNET;
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class NiTimeController : public NiObject
 {

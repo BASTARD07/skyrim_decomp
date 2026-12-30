@@ -3,7 +3,7 @@
 // Code origin: original partial declarations from the labelled sources and observed use.
 // Draft: published near miss drafts/sse-steam-1-7-104/3373a0.cpp of this project, finished here
 // Adapted bodies: none.
-// Script: STANDIN SYMBOLS(tesv-2013-map)
+// Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through bsscript/Script_34cf30.h
 // Script::GetCannibalConditionFunction: SYMBOLS(tesv-2013-map)
 // TESObjectREFR, Actor, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget, TESObjectREFR::GetMagicTarget, Actor::GetCannibal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,6 +29,7 @@
 #include "gamebryo/nimain/NiPointer.h"
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "Script_34cf30.h"
 
 class MagicTarget;
 
@@ -177,13 +178,6 @@ public:
 // The player's actor.
 class PlayerCharacter : public Actor
 {
-};
-
-// The holder of the script condition callbacks.
-class Script
-{
-public:
-    static bool GetCannibalConditionFunction(TESObjectREFR* a_thisObj, void*, void*, double& a_result);
 };
 
 extern NiPointer<PlayerCharacter> g_player3230778;

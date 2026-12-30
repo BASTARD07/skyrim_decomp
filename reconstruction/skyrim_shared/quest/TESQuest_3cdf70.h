@@ -6,7 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_4_f4.cpp:85 (PromoteTaskPointer::~PromoteTaskPointer resembles it; the names QueuedPromoteQuestTask and PromoteTaskPointer are used there; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, BGSStoryManagerTreeForm, TESFullName: EXE_RTTI
-// BaseFormComponent, TESForm, TESForm::formType, TESFullName::fullName, BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTHashMap, BSReadWriteLock, RE::QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, TESCondition, RE::BSString, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases, TESQuest::refAliasMap, TESQuest::aliasAccessLock, TESQuest::data, TESQuest::eventID, TESQuest::executedStages, TESQuest::objectives, TESQuest::objConditions, TESQuest::storyManagerConditions, TESQuest::branchedDialogue, TESQuest::topics, TESQuest::scenes, TESQuest::textGlobals, TESQuest::currentStage, TESQuest::alreadyRun, TESQuest::formEditorID, TESQuest::promotedRefs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent, TESForm, TESForm::formType, TESFullName::fullName, BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTHashMap, RE::QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, TESCondition, RE::BSString, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases, TESQuest::refAliasMap, TESQuest::aliasAccessLock, TESQuest::data, TESQuest::eventID, TESQuest::executedStages, TESQuest::objectives, TESQuest::objConditions, TESQuest::storyManagerConditions, TESQuest::branchedDialogue, TESQuest::topics, TESQuest::scenes, TESQuest::textGlobals, TESQuest::currentStage, TESQuest::alreadyRun, TESQuest::formEditorID, TESQuest::promotedRefs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // TESQuest::promoteTask, TESQuest::startEventData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::aliasedLocMap: GUESS(low); unk0A0 in CommonLibSSE-NG, pAliasedLocMap in momusdigital/f4_decomp
 // QUEST_DATA::type: GUESS(low); questType in CommonLibSSE-NG
@@ -19,6 +20,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESForm
 {
@@ -210,14 +212,6 @@ public:
     Entry*        entries;   // 28
 };
 static_assert(sizeof(BranchedDialogueMap) == 0x30, "BranchedDialogueMap size");
-
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();  // callee at 0xce3230
-
-    std::uint64_t unk00;  // 00
-};
 
 struct QUEST_DATA
 {

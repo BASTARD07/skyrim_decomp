@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f584234d17602f7fb299f78839bf051a7f87fff585f0de6b891ec949bbea8ba1",
+        "object_sha256": "12d17586f91df37c85dfc3bf45dbe29a0aa2ca1f6e4d6d7c3bbab377ebd0d6da",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
@@ -35,24 +35,25 @@
           "reconstruction/skyrim/ai/combat/CombatInventoryItem.h",
           "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.cpp",
           "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.h",
-          "reconstruction/skyrim/ai/combat/CombatObject.h"
+          "reconstruction/skyrim/ai/combat/CombatObject.h",
+          "reconstruction/skyrim/ai/combat/Setting.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52777302655,
     "rva": "0x82efd0",
     "schema": 2,
-    "source_sha256": "0fe8aa8e6a4ea3aa4ecad8bf24df654c5777f81b9762cc2ef9a05254f18e961c",
+    "source_sha256": "1e5af4d30d5b99c52b1224bcdab87351dba4cb0793a554922ec6bf02d64361e8",
     "status": "pass",
     "symbols": [
       "?CheckShouldEquip@CombatInventoryItemShout@@UEAA_NPEAVCombatController@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "79c46347b4d9a0f6a3ff9a8af3264288288d212e234e02c5e799ab32222c5eaa",
           "code_sections": 3,
-          "object_sha256": "f584234d17602f7fb299f78839bf051a7f87fff585f0de6b891ec949bbea8ba1"
+          "object_sha256": "12d17586f91df37c85dfc3bf45dbe29a0aa2ca1f6e4d6d7c3bbab377ebd0d6da"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.cpp",
-          "source_revision": "0fe8aa8e6a4ea3aa4ecad8bf24df654c5777f81b9762cc2ef9a05254f18e961c"
+          "source_revision": "1e5af4d30d5b99c52b1224bcdab87351dba4cb0793a554922ec6bf02d64361e8"
         },
         "symbol_map_sha256": "ecb0b4147aee8e7f09979f2cfef30ca185025c4024f5712270fa485c1f9b2bc8",
         "target": {
@@ -209,7 +210,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.cpp",
-    "digest": "0fe8aa8e6a4ea3aa4ecad8bf24df654c5777f81b9762cc2ef9a05254f18e961c",
+    "digest": "1e5af4d30d5b99c52b1224bcdab87351dba4cb0793a554922ec6bf02d64361e8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",
@@ -217,7 +218,8 @@
       "reconstruction/skyrim/ai/combat/CombatInventoryItem.h",
       "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.cpp",
       "reconstruction/skyrim/ai/combat/CombatInventoryItemShout_82efd0.h",
-      "reconstruction/skyrim/ai/combat/CombatObject.h"
+      "reconstruction/skyrim/ai/combat/CombatObject.h",
+      "reconstruction/skyrim/ai/combat/Setting.h"
     ]
   },
   "submitter": "computergiraffics",

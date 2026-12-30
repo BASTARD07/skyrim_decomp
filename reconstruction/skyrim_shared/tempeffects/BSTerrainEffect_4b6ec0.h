@@ -9,7 +9,8 @@
 // BSTEventSink::ProcessEvent, BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectPointer, NiObjectPointer::ptr, NiObjectPointer::get, NiObjectPointer::Release, a_object, a_source: GUESS(low)
 // a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ModelID::unk00, ModelID::unk04, ModelID::unk08: GUESS(low)
 // BSTempEffect, NiObject: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 // BSTArray: from bscore/IOManager.h, labelled there
@@ -32,6 +33,7 @@
 
 #include "../../bscore/IOManager.h"
 #include "BSTempEffect.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiAVObject : public NiObject
 {
@@ -89,15 +91,6 @@ struct NiQuaternion
     float x;  // 04
     float y;  // 08
     float z;  // 0C
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // Names the model of an effect.

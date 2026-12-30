@@ -1,19 +1,14 @@
 // Source exposure: mixed (CrashLogger PDB names and the contributor-owned pack).
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
-// WeaponEnchantmentController, WeaponEnchantmentController::GetParticleAttachExtent, AIProcess, AIProcess::GetCurrentWeapon, Actor, Actor::currentProcess, NiAVObject, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
-// WeaponEnchantmentController::Slot00 to WeaponEnchantmentController::Slot0E, WeaponEnchantmentController::GetAttachRoot, WeaponEnchantmentController::caster, WeaponEnchantmentController::target, WeaponEnchantmentController::unk18, MagicCaster, MagicCaster::Slot00 to MagicCaster::Slot14, MagicCaster::GetCastingSource, InventoryEntryData, InventoryEntryData::object, TESForm, TESForm::unk00, TESForm::formType, Actor::unk00, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiAVObject::Functionee0930, NiAVObject::unk00, NiAVObject::worldTranslate, NiAVObject::unkAC, NiAVObject::worldBoundCenter, NiAVObject::worldBoundRadius, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_leftHand, a_data: GUESS(low)
+// WeaponEnchantmentController, WeaponEnchantmentController::GetParticleAttachExtent, AIProcess, AIProcess::GetCurrentWeapon, Actor, Actor::currentProcess, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// WeaponEnchantmentController::Slot00 to WeaponEnchantmentController::Slot0E, WeaponEnchantmentController::GetAttachRoot, WeaponEnchantmentController::caster, WeaponEnchantmentController::target, WeaponEnchantmentController::unk18, MagicCaster, MagicCaster::Slot00 to MagicCaster::Slot14, MagicCaster::GetCastingSource, InventoryEntryData, InventoryEntryData::object, TESForm, TESForm::unk00, TESForm::formType, Actor::unk00, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiAVObject::Functionee0930, NiAVObject::unk00, NiAVObject::worldTranslate, NiAVObject::unkAC, NiAVObject::worldBoundCenter, NiAVObject::worldBoundRadius, a_leftHand, a_data: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct NiUpdateData

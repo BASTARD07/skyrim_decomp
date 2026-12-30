@@ -14,8 +14,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:134 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fe3e0.cpp:92 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:504 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, IAnimationGraphManagerHolder, MenuTopicManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
-// AIProcess, BaseExtraList, ExtraDataList, BSTEventSink, BSSimpleList, BSSimpleList::Node, BSFaceGenAnimationData, SubtitleManager, BSSoundHandle, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, MenuTopicManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// AIProcess, BaseExtraList, ExtraDataList, BSSimpleList, BSSimpleList::Node, BSFaceGenAnimationData, SubtitleManager, BSSoundHandle, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // NiAVObject, TESTopic, TESQuest, TESObjectCELL, BSExtraData, DialogueResponse, ExtraSayToTopicInfo, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, MenuOpenCloseEvent, PositionPlayerEvent, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // DialogueItem, DialogueItem::responses, DialogueItem::currentResponse, DialogueItem::info, DialogueItem::topic, DialogueItem::quest, DialogueItem::speaker, DialogueItem::extraData: CRASHLOGGER_PDB(59818@2026.10.24)
 // Dialogue: CRASHLOGGER_PDB(59818@2026.10.24); forward-declared only
@@ -24,9 +26,10 @@
 // MenuTopicManager::selectedResponseNode, MenuTopicManager::dialogueList, MenuTopicManager::rootTopicInfo, MenuTopicManager::lastSelectedDialogue, MenuTopicManager::speaker, MenuTopicManager::lastSpeaker, MenuTopicManager::currentTopicInfo, MenuTopicManager::lastTopicInfo, MenuTopicManager::isGreetingPlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::PauseCurrentDialogue, Actor::SetSpeakingDone, Actor::kSoundFileDone, Actor::kVoiceFileDone, Actor::kDoNotRunSayToCallback, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::myKiller, Actor::checkMyDeadBodyTimer, Actor::voiceTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::GetFaceGenAnimationData, TESObjectREFR::Get3D2, TESObjectREFR::CreateRefHandle, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 // ActorState::actorState1, ActorState::actorState2, MagicTarget::postUpdateDispelList, MagicTarget::flags, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, BSSimpleList::_listHead, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSink::ProcessEvent, AIProcess::ClearActionHeadtrackTarget, BSFaceGenAnimationData::Reset, BSSoundHandle::IsValid, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, a_defaultHold, a_timer, a_resetExpression, a_resetModifierAndPhoneme, a_resetCustom, a_closeEyes, a_set, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::ClearActionHeadtrackTarget, BSFaceGenAnimationData::Reset, BSSoundHandle::IsValid, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, a_defaultHold, a_timer, a_resetExpression, a_resetModifierAndPhoneme, a_resetCustom, a_closeEyes, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END, DialogueItem::RunResult, AIProcess::ClearLipAnim, Actor::GetHeadingTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fAIWaitingforScriptCallback: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; the image stores the same name with this object
 // DialogueItem::NextResponse, TESTopicInfo::RunResultScript: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -34,7 +37,7 @@
 // ActorHandle, ObjectRefHandle, ActorHandlePtr, ObjectRefHandlePtr: GUESS(low); local names for the shared handle and smart pointers
 // AsActor, GetActorHandle, IsVoiceTimeOver, GetResponse, GetCurrentDialogueItem, RemoveSubtitle: GUESS(low); roles inferred from use
 // Function<address>, Slot<number>, unk<offset>, g_<name><address>: GUESS(low)
-// BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSTSmartPointerIntrusiveRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointerIntrusiveRefCount::Acquire, BSTSmartPointerIntrusiveRefCount::Release: SYMBOLS(tesv-2013-map)
 // BSTSmartPointer, BSTSmartPointer::get, BSTSmartPointer::_ptr, a_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -52,6 +55,10 @@
 #include "skyrim_shared/forms/TESForm_2e1810.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
 #include "../pathfinding/BSTSmartPointerIntrusiveRefCount_68e150.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class Actor;
 class BSAnimationGraphEvent;
@@ -99,25 +106,10 @@ public:
 };
 static_assert(sizeof(BSTSmartPointer<void*>) == 0x8, "BSTSmartPointer size");
 
-// Reader-writer lock layout embedded in ExtraDataList; not locked directly by this unit.
-struct BSReadWriteLock
-{
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 template <class Event>
 class BSTEventSource;
-
-// Hears about one kind of event.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual std::int32_t ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 // A singly linked list whose first node is part of the list.
 template <class T>
@@ -276,20 +268,6 @@ public:
 static_assert(offsetof(ExtraDataList, _lock) == 0x18, "ExtraDataList::_lock offset");
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
-// Owns the animation graphs of an object.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-// What is placed, and where.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    float           angle[3];         // 08
-    float           location[3];      // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // An object placed in the world.

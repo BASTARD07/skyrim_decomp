@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a52a5d29936b0280c09ae99329e97840bab76d9eb9f5ef8acf926168cf754cfe",
+        "object_sha256": "f765aebc1d83d69c06760d2cbfb9572387e682c5c0ee2bb6c955c67410d9db95",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -39,6 +39,7 @@
           "reconstruction/bsscaleform/GFxMovieView_907130.h",
           "reconstruction/bsscaleform/GFxValue.h",
           "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim/interface/IMenu_99bbf0.h",
           "reconstruction/skyrim/interface/MapMenu_99bbf0.h",
           "reconstruction/skyrim/interface/MapMenu_99ee30.cpp",
@@ -50,18 +51,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "891de77630e9cdc02b78adac537590be8fe6567c",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +75,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52700639288,
+    "run_id": 52777302655,
     "rva": "0x99ee30",
     "schema": 2,
-    "source_sha256": "9dff543c5e505dc6c7aafb3b98989dfe76fd7f85c3da237f5c56c3c3dddf3f0b",
+    "source_sha256": "65a411ab446db4fd91610262067de22fa89244385d756821a77489f4f6a0c861",
     "status": "pass",
     "symbols": [
       "?sub_1408E7530@MapMenu_99ee30@@QEAAXXZ"
@@ -106,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d8c47d958d38a0e5d052930784c74085c924ebce2b674780fe5892cea3b4592a",
           "code_sections": 2,
-          "object_sha256": "a52a5d29936b0280c09ae99329e97840bab76d9eb9f5ef8acf926168cf754cfe"
+          "object_sha256": "f765aebc1d83d69c06760d2cbfb9572387e682c5c0ee2bb6c955c67410d9db95"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/MapMenu_99ee30.cpp",
-          "source_revision": "9dff543c5e505dc6c7aafb3b98989dfe76fd7f85c3da237f5c56c3c3dddf3f0b"
+          "source_revision": "65a411ab446db4fd91610262067de22fa89244385d756821a77489f4f6a0c861"
         },
         "symbol_map_sha256": "dc94595bdc1a214d98a55b2839971f5a707263a4f53a71444cff5182d51b1a28",
         "target": {
@@ -205,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/MapMenu_99ee30.cpp",
-    "digest": "9dff543c5e505dc6c7aafb3b98989dfe76fd7f85c3da237f5c56c3c3dddf3f0b",
+    "digest": "65a411ab446db4fd91610262067de22fa89244385d756821a77489f4f6a0c861",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -217,6 +218,7 @@
       "reconstruction/bsscaleform/GFxMovieView_907130.h",
       "reconstruction/bsscaleform/GFxValue.h",
       "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim/interface/IMenu_99bbf0.h",
       "reconstruction/skyrim/interface/MapMenu_99bbf0.h",
       "reconstruction/skyrim/interface/MapMenu_99ee30.cpp",

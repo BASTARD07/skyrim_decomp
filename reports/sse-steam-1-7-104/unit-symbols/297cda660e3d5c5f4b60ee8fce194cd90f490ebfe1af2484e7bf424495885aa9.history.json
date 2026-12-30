@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/297cda660e3d5c5f4b60ee8fce194cd90f490ebfe1af2484e7bf424495885aa9.json",
+  "versions": [
+    {
+      "sha256": "297cda660e3d5c5f4b60ee8fce194cd90f490ebfe1af2484e7bf424495885aa9",
+      "base": null,
+      "added": [
+        "__real@3eaaaa9f",
+        "?IsGoal@CombatPathingGoalPolicyExitWater_8bd280@@QEAA_NPEBUPathingTriangle8bd280@@@Z"
+      ]
+    }
+  ]
+}

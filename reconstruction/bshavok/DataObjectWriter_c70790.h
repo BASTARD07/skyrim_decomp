@@ -13,6 +13,7 @@
 // hkArray, hkArrayUtil, hkMemoryAllocator, hkContainerHeapAllocator: from bshavok/hkReferencedObject_af3a50.h, labelled there
 // hkDataWorld: EXE_RTTI
 // GetWorld: GUESS(low); the name of the merged TagfileArchive_c6d750.h
+// GetNumMembers, GetAllMembers: GUESS(low); the names of the merged TagfileWriter_c6d670.h
 #pragma once
 
 #include "FreeFunction_aaa600.h"
@@ -87,7 +88,8 @@ public:
     }
 
     // Changes the number of elements and constructs the new ones.
-    void setSize(int a_numElements)
+    // force-inline, as the constructor above: Havok marks its small array helpers that way.
+    __forceinline void setSize(int a_numElements)
     {
         const int capacity = _capacityAndFlags & hkArray<T>::kCapacityMask;
         if (capacity < a_numElements) {
@@ -144,6 +146,8 @@ public:
     hkDataWorld*     GetWorld() const;                                                // callee at 0xc5b450
     int              GetNumDeclaredMembers() const;                                   // callee at 0xc5b490
     void             GetAllDeclaredMembers(hkTempArray<MemberInfo>& a_members) const;  // callee at 0xc5b4c0
+    int              GetNumMembers() const;                                           // callee at 0xc5b530
+    void             GetAllMembers(hkTempArray<MemberInfo>& a_members) const;          // callee at 0xc5b560
 
     void* impl;  // 00
 };

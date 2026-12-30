@@ -3,20 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatController_563690: STANDIN GUESS(low); see the comment at the class
 // currentArea: CRASHLOGGER_PDB(59818@2026.10.24); the name the PDB gives CombatController's area at 0x98
-// BSPathingRequest, BSPathingLocation, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, location, flags, zDelta, goalRadius: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the goal of BSPathingRequest starts at 0x48 there, its location at 0x58, its radius at 0x8C
+// BSPathingRequest, BSPathingLocation, location, flags, zDelta, goalRadius: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the goal of BSPathingRequest starts at 0x48 there, its location at 0x58, its radius at 0x8C
 // CombatArea: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController_563690::Function563690, CombatArea::CheckLocation, CombatArea::Slot01 to CombatArea::Slot0A, BSPathingLocation::Function563690Flag2, BSPathingLocation::position, BSPathingLocation::unk0C, BSPathingLocation::unk2B, CombatController_563690::unk00, BSPathingRequest::unk00, unk90, unkBA, a_request, a_position, a_radius: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct BSPathingLocation
 {

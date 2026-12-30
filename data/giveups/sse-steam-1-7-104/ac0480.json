@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged hkMapBase::nextUsed, a copy of the mask"
+      ],
+      "still_differs": "the walk of the merged map class gives a shorter function",
+      "suspected_cause": "the iterator of this map",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

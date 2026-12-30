@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "50907b4b16977328ad855ad88219bda67b74e60fd78990e534e277d114d2dce6",
+        "object_sha256": "98a5ef97a5b6ce600a58c5a7dc7ae575435c368a88a6efd1d69f3fd5c76e365b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -45,24 +45,25 @@
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616430.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_618000.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadHistory.h",
-          "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h"
+          "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "bcbb28b5cd04f999444dc1418da99db53cf073b4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "a03ce76473cd1da025a5e78cd16321927c493edd",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52792573659,
     "rva": "0x616430",
     "schema": 2,
-    "source_sha256": "6e5c8d973051a373e76958aca3144859f7451e8325d2c5e4a75855bca353b8e0",
+    "source_sha256": "2307523978a13a62d5b1eae7d378317b3adc6009bff563a0b1554c9236b50f2d",
     "status": "pass",
     "symbols": [
       "?Function616430@BGSSaveLoadGame@@QEAAXPEAVTESForm@@_N@Z"
@@ -107,14 +108,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5d75eecdb790c844ac61617a18852cf3b1e28ef05afff69b9820ef680cc6e703",
           "code_sections": 3,
-          "object_sha256": "50907b4b16977328ad855ad88219bda67b74e60fd78990e534e277d114d2dce6"
+          "object_sha256": "98a5ef97a5b6ce600a58c5a7dc7ae575435c368a88a6efd1d69f3fd5c76e365b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616430.cpp",
-          "source_revision": "6e5c8d973051a373e76958aca3144859f7451e8325d2c5e4a75855bca353b8e0"
+          "source_revision": "2307523978a13a62d5b1eae7d378317b3adc6009bff563a0b1554c9236b50f2d"
         },
         "symbol_map_sha256": "98cad33a313602550c1447cf28fa51221a07dcc1d5c42d429da71cb4c48c7269",
         "target": {
@@ -210,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616430.cpp",
-    "digest": "6e5c8d973051a373e76958aca3144859f7451e8325d2c5e4a75855bca353b8e0",
+    "digest": "2307523978a13a62d5b1eae7d378317b3adc6009bff563a0b1554c9236b50f2d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -228,7 +229,8 @@
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_616430.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_618000.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadHistory.h",
-      "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h"
+      "reconstruction/skyrim_shared/saveload/BGSSaveLoadReferencesMap_631740.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e510.h"
     ]
   },
   "submitter": "redwatchwanderer",

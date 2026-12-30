@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the locals"
+      ],
+      "still_differs": "the target keeps the flag on the stack and the value in a register, the draft the other way round",
+      "suspected_cause": "the insert method of the set",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

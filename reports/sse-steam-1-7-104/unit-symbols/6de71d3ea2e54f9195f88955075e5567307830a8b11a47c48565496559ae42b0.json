@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$_Sort_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@0_JUEntryOrder_13df8c0@@@Z": {
+      "rva": 20839072,
+      "size": 428
+    },
+    "??$_Partition_by_median_guess_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YA?AU?$pair@PEAUEntry_13df8c0@@PEAU1@@0@PEAUEntry_13df8c0@@0UEntryOrder_13df8c0@@@Z": {
+      "rva": 20837264,
+      "size": null
+    },
+    "??$_Insertion_sort_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAPEAUEntry_13df8c0@@PEAU1@0UEntryOrder_13df8c0@@@Z": {
+      "rva": 20835728,
+      "size": null
+    },
+    "??$_Make_heap_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@0UEntryOrder_13df8c0@@@Z": {
+      "rva": 20836192,
+      "size": null
+    },
+    "??$_Pop_heap_hole_by_index@PEAUEntry_13df8c0@@U1@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@_J1$$QEAU1@UEntryOrder_13df8c0@@@Z": {
+      "rva": 20838592,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$_Sort_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@0_JUEntryOrder_13df8c0@@@Z",
+        "rva": "0x13dfaa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Partition_by_median_guess_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YA?AU?$pair@PEAUEntry_13df8c0@@PEAU1@@0@PEAUEntry_13df8c0@@0UEntryOrder_13df8c0@@@Z",
+        "rva": "0x13df390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Insertion_sort_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAPEAUEntry_13df8c0@@PEAU1@0UEntryOrder_13df8c0@@@Z",
+        "rva": "0x13ded90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Make_heap_unchecked@PEAUEntry_13df8c0@@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@0UEntryOrder_13df8c0@@@Z",
+        "rva": "0x13def60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Pop_heap_hole_by_index@PEAUEntry_13df8c0@@U1@UEntryOrder_13df8c0@@@std@@YAXPEAUEntry_13df8c0@@_J1$$QEAU1@UEntryOrder_13df8c0@@@Z",
+        "rva": "0x13df8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Timed view blending with an early completion check, a bounded fraction and state-based camera calls."
+      ],
+      "still_differs": "The float interpolation and camera state checks differ.",
+      "suspected_cause": "Compiler keeps the end time live and emits different clamp logic.",
+      "best_similarity": 63.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

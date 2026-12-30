@@ -1,17 +1,19 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatTargetSelectorStandard, CombatTargetSelector, CombatObject, NiRefObject: EXE_RTTI
+// CombatTargetSelectorStandard, CombatTargetSelector, CombatObject: EXE_RTTI
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // AITimer, AITimer::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::SaveGame, CombatTargetSelectorStandard::SaveGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::SaveGame, CombatTargetSelectorStandard::SaveGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveGameBuffer, TESForm, ActorHandle, HandleManager18ff80, ActorPointer18ff80: from the merged headers skyrim_shared/saveload/HandleManager18ff80_442be0.h and BGSSaveGameBuffer_17ad80.h, labelled there
-// NiRefObject::refCount, NiRefObject::unk0C, CombatTargetSelector::unk10, CombatTargetSelector::target, CombatTargetSelector::unk1C, CombatTargetSelector::unk20, CombatTargetSelectorStandard::unk28, a_buffer: GUESS(low)
+// CombatTargetSelector::unk10, CombatTargetSelector::target, CombatTargetSelector::unk1C, CombatTargetSelector::unk20, CombatTargetSelectorStandard::unk28, a_buffer: GUESS(low)
 #pragma once
 
 #include "../../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
 
 struct AITimer
 {
@@ -19,16 +21,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 
 class CombatObject : public NiRefObject

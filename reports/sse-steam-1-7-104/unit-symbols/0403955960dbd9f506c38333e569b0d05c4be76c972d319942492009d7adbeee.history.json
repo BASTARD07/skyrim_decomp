@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0403955960dbd9f506c38333e569b0d05c4be76c972d319942492009d7adbeee.json",
+  "versions": [
+    {
+      "sha256": "0403955960dbd9f506c38333e569b0d05c4be76c972d319942492009d7adbeee",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionc46ac0@@YA?AUhkSimdReal@@AEBVhkVectorN@@000@Z",
+        "?SetSub@hkVectorN@@QEAAXAEBV1@0@Z",
+        "?Dot@LocalVectorN@@QEBA?AUhkSimdReal@@AEBVhkVectorN@@@Z",
+        "?LengthSquared@LocalVectorN@@QEBA?AUhkSimdReal@@XZ",
+        "?g_memoryRouterTlsSlot@@3IA"
+      ]
+    }
+  ]
+}

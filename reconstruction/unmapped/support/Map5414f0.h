@@ -2,15 +2,14 @@
 // Code origin: written from the pinned image listing after the merged unit 0x7c82f0 (unmapped/support/Map7c82f0), with the shared types of these maps.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Map5414f0: GUESS(low) STANDIN; it stands for the BSTHashMap instantiations themselves, because the merged template declares no lookup that copies a value out
-// ShareInto5414f0, T: GUESS(low)
-// Find, a_key, a_out, a_target, a_source, previous, incoming, hash, found, entry: GUESS(low)
+// ShareInto5414f0, T, Find, a_key, a_out, a_target, a_source, previous, incoming, hash, found, entry: GUESS(low)
 // HashKeyce25f0: from the included header bsinput/BSInputDevice_d6eeb0.h, labelled there; CommonLibSSE-NG calls it CRC32Calculator::SizeOf64
 // Shared5414f0, Shared9f1430, Shared14ca0d0, Shared14ca1a0, Part540f60: GUESS(low) STANDIN; members follow the calls and the size of the release
 // Shared14ca0d0::~Shared14ca0d0: GUESS(low); the merged unit FreeFunction_1491e00 compares the same address as a free function
 // unk00, unk08, unk10, unk38, unk40, unk50: GUESS(low)
 // BSTHashMap, table: from the included header bsscript/BSTScatterTableBase_9bad10.h, labelled there
-// BSTSmartPointer, BSIntrusiveRefCounted: from the included header bscore/BSTSmartPointer.h, labelled there
-// KeySet29c8f0, FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
+// BSTSmartPointer, BSIntrusiveRefCounted, KeySet29c8f0, FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
+// Adapted bodies: Map7c82f0::Find, reconstruction/unmapped/support/Map7c82f0.cpp, MIT; its loop is that of UIntMap3df830::Find, reconstruction/bssystem/UIntMap3df830_3df830.cpp, CC0-1.0.
 #pragma once
 
 #include <cstddef>
@@ -112,3 +111,27 @@ public:
     bool Find(const void* const& a_key, BSTSmartPointer<T>& a_out) const;  // compared: 0x5414f0, 0x9f1430, 0x14ca0d0 and 0x14ca1a0
 };
 static_assert(sizeof(Map5414f0<Shared5414f0>) == 0x30, "Map5414f0 size");
+
+// Looks a key up in a chained scatter table and shares its value with a_out; returns whether the key was there.
+template <class T>
+// noinline: own bodies at 0x5414f0, 0x9f1430, 0x14ca0d0 and 0x14ca1a0, compared in Map5414f0.cpp; the image calls them out of line
+__declspec(noinline) bool Map5414f0<T>::Find(const void* const& a_key, BSTSmartPointer<T>& a_out) const
+{
+    std::uint32_t hash;
+    HashKeyce25f0(&hash, a_key);
+    bool found = false;
+    if (table.entries) {
+        const auto* entry = &table.entries[hash & (table.capacity - 1)];
+        if (entry->next) {
+            do {
+                if (entry->key == a_key) {
+                    ShareInto5414f0(a_out, entry->value);
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != table.sentinel);
+        }
+    }
+    return found;
+}

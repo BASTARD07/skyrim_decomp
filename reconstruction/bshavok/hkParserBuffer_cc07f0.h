@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there; for a resemblance only, not opened: the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkParserBuffer: EXE_RTTI
 // hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
-// SetUnsignedArraySize, CharArray, streamPosition, current, buffer, reader, unk38: GUESS(low); offsets and sizes are from the listing
+// SetUnsignedArraySize, CharArray, streamPosition, hkParserTextMark, mark, tokenStart, position, current, buffer, reader, unk38: GUESS(low); offsets and sizes are from the listing
 // ReadMore, a_request, Slot01, Slot02, Slot03, Read, a_output, a_count, Expand, a_extra, start, capacity, needed, doubled: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_1_f4.cpp:218 resembles hkParserBuffer::hkParserBuffer (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -60,6 +61,13 @@ struct CharArray : public hkArray<char>
     }
 };
 
+// Where the current token starts in the text, and how much of the text is used up; LexBuffer_cc0b50 has the same two members.
+struct hkParserTextMark
+{
+    std::int32_t tokenStart;  // 00
+    std::int32_t position;    // 04
+};
+
 class hkParserBuffer : public hkReferencedObject
 {
 public:
@@ -67,7 +75,11 @@ public:
     virtual ~hkParserBuffer();
     int ReadMore(int a_request);
 
-    std::int64_t    streamPosition;  // 10
+    union
+    {
+        std::int64_t     streamPosition;  // 10, both halves at once; the name is from before the halves were known
+        hkParserTextMark mark;            // 10
+    };
     char*           current;         // 18
     CharArray       buffer;          // 20
     hkStreamReader* reader;          // 30

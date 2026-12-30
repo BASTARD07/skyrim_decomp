@@ -3,7 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementStateFollowPath, MovementAgent, IMovementState: EXE_RTTI
-// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiMatrix3::ToEulerAngles, SetMatrixFromAngles120e350: GUESS(low); the names the merged units skyrim/camera/FirstPersonState_8f5970.h and skyrim_shared/actors/ActorState_11d66f0.h use
 // NiMatrix3::operator*, IMovementState::Slot01 to IMovementState::Slot07, MovementAgent::owner, MovementAgent::unk08, MovementStateFollowPath::controller, InterfaceSource, InterfaceSource::Slot01, InterfaceSource::Slot02, InterfaceSource::GetInterface, InterfaceId, g_interfaceId3351160, MovementTransformSource, MovementTransformSource::GetTransform, IMovementState::Function11d66a0, a_out, a_id, a_transform, a_other, a_matrix: GUESS(low)
 // a_x, a_y, a_z: GUESS(low)
@@ -11,15 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiMatrix3
 {

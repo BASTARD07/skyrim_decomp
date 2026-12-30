@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there; sibling sources through the origin check).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESWorldSpace, Actor, SetLastRiddenMount, QLastRiddenMount, ActorState, bhkCharacterController, MovementControllerNPC, IMovementInterface, PlayerCamera, cameraTarget, NiPoint3, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, TESWorldSpace, Actor, SetLastRiddenMount, QLastRiddenMount, ActorState, bhkCharacterController, MovementControllerNPC, IMovementInterface, PlayerCamera, cameraTarget, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::IsAnOwner, BGSDynamicPersistenceManager, DemoteReference, PromoteReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorHandle, ActorHandlePtr, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
@@ -16,24 +17,10 @@
 
 #include "skyrim_shared/refs/BSPointerHandle_4792c0.h"
 #include "../forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSFixedString;
 class TESWorldSpace;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Tells whether two handles name the same actor.
 inline bool operator==(const ActorHandle& a_lhs, const ActorHandle& a_rhs)

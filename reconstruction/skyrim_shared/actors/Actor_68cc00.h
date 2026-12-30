@@ -1,10 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations; sibling names through merged units; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, AIProcess, ActorPackage, ActorPackageData, BGSSoundDescriptorForm, BGSStoryTeller, BSAudioManager, BSSoundHandle, BSString, DialogueResponse, ExtraDataList, IMovementState, MenuTopicManager, MovementControllerNPC, NiPoint3, TESPackage, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what this function uses is declared
-// Dialogue, BaseExtraList, BSReadWriteLock, _extraData, _lock, _writerThread, presence: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
+// Actor, AIProcess, ActorPackage, ActorPackageData, BGSSoundDescriptorForm, BGSStoryTeller, BSAudioManager, BSSoundHandle, BSString, DialogueResponse, ExtraDataList, IMovementState, MenuTopicManager, MovementControllerNPC, TESPackage, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what this function uses is declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Dialogue, BaseExtraList, _extraData, _lock, presence: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // UpdateInDialogue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
-// PauseCurrentDialogue, Get3D1, Get3D2, SetSpeakingDone, StopMoving, IsMoving, NiAVObject, TESIdleForm, TESForm, BGSDialogueBranch, x, y, z, extraList, boolBits, currentProcess, voiceTimer, movementController, emotionValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PauseCurrentDialogue, Get3D1, Get3D2, SetSpeakingDone, StopMoving, IsMoving, NiAVObject, TESIdleForm, TESForm, BGSDialogueBranch, extraList, boolBits, currentProcess, voiceTimer, movementController, emotionValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BOOL_BITS, kSoundFileDone, kVoiceFileDone, kForceGreetingPlayer, kUseEmotion: CRASHLOGGER_PDB(59818@2026.10.24); the bits of Actor::BOOL_BITS
 // EmotionType, voice, speakerIdle, voiceSound, useEmotion, text, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // emotionType, listenerIdle, length: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -39,18 +41,14 @@
 #include "../../bscore/BSCriticalSection_5eec80.h"
 #include "../../bscore/BSFixedString.h"
 #include "../../bsmain/Setting_24ebc0.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class BGSDialogueBranch;
 class NiAVObject;
 class TESIdleForm;
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "point size");
 
 // Refers to a playing sound.
@@ -225,11 +223,6 @@ struct BaseExtraList
 };
 static_assert(sizeof(BaseExtraList) == 0x18, "base extra list size");
 
-struct BSReadWriteLock
-{
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x08, "read-write lock size");
 
 class ExtraDataList

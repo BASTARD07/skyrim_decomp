@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms of the lookup, after about 25 for its twin 0xd7ad60"
+      ],
+      "still_differs": "the key text has another register, and the jump at the end of the chain goes elsewhere; about 5% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 95.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

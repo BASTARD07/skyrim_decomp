@@ -10,8 +10,9 @@
 // MissileProjectile::ProcessImpacts, Projectile::ProcessImpacts, ProcessBounce, ProcessImpale, ProcessStick, SetFirstProjectile, SetLastProjectile, ImpactData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // firstProjectile, lastProjectile: GUESS(low); the Fallout source has spFirstProjectile and spLastProjectile
 // impacts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG gives 098 and 0A0 for it, here it is at 0A0
-// Function7fbfa0, BSSimpleList, IsEmpty, IsFlagSet, kHitScan, kPassedThrough, kFrameTime, g_vats31a5720, unk00, unk0B0, unk19C, unk1A8, unk1CC, unk1D8, a_flag, a_projectile: GUESS(low); kHitScan, unk00 and unk1A8 are not the members of those names in NG
-// item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of a list node in NG
+// Function7fbfa0, IsFlagSet, kHitScan, kPassedThrough, kFrameTime, g_vats31a5720, unk00, unk0B0, unk19C, unk1A8, unk1CC, unk1D8, a_flag, a_projectile: GUESS(low); kHitScan, unk00 and unk1A8 are not the members of those names in NG
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through bscore/BSSimpleList.h
+// BSSimpleList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); through bscore/BSSimpleList.h
 // commandList, cameraShot, safetyTime, cameraTime, castingAfterKillDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of VATS
 // VATS::mode, VATS::cameraShotQueue: CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG has VATSMode and unk28 at these places
 // ArrayStorage::data, ArrayStorage::capacity, ArrayStorage::size: GUESS(low); after _data, _capacity and _size of the array classes in CommonLibSSE-NG
@@ -20,18 +21,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSSimpleList.h"
 
 class Projectile;
-
-template <class T>
-class BSSimpleList
-{
-public:
-    bool IsEmpty() const { return !next && !item; }
-
-    T             item;  // 00
-    BSSimpleList* next;  // 08
-};
 
 struct ImpactData;
 

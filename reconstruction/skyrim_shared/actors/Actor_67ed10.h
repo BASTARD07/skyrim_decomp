@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_e_f2.cpp:111
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:611 resembles iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:607 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, OBJ_REFR, TESNPC, TESActorBaseData, TESFaction, BaseExtraList, BSReadWriteLock, ExtraDataList, ExtraFactionChanges, PackageLocation, TESCondition, BSExtraData, PresenceBitfield, FACTION_RANK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, OBJ_REFR, TESNPC, TESActorBaseData, TESFaction, BaseExtraList, ExtraDataList, ExtraFactionChanges, PackageLocation, TESCondition, BSExtraData, PresenceBitfield, FACTION_RANK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // Actor::CalculateCurrentVendorFaction, vendorFaction, calculateVendorFactionTimer, AITimeStamp, timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::unk88, TESNPC::actorData, TESActorBaseData::factions, TESFaction::vendorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,13 +15,14 @@
 // ExtraDataList::GetFactionChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageLocation::IsAtLocation, AITimeStamp::IsSet, AITimeStamp::GetElapsedTime, AITimeStamp::SetNow, Actor::GetFactions, iterator, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// FactionRankArray, FactionRankArray::data, FactionRankArray::capacity, FactionRankArray::size, lockOwner, lockCount, ArraySize, ArraySize::size, FactionArray, begin, end, capacity, inlineData, heapData, count, Release, Function1dc190, Function1dc3e0, ExtraFactionChanges::factions: GUESS(low)
+// FactionRankArray, FactionRankArray::data, FactionRankArray::capacity, FactionRankArray::size, ArraySize, ArraySize::size, FactionArray, begin, end, capacity, inlineData, heapData, count, Release, Function1dc190, Function1dc3e0, ExtraFactionChanges::factions: GUESS(low)
 // g_hour3244174, g_clock324430c, g_neverTime17f4248, g_vendorFactionInterval20b6800: GUESS(low)
 // unk00, unk04, unk0C, unk14, unk48, unk90, unkA0, a_base, a_changes, a_actor, a_radius, a_other, a_item, a_factions: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
 
 class Actor;
 class BGSListForm;
@@ -130,11 +132,6 @@ struct BaseExtraList
 };
 static_assert(sizeof(BaseExtraList) == 0x10, "BaseExtraList size");
 
-struct BSReadWriteLock
-{
-    std::uint32_t lockOwner;  // 00
-    std::int32_t  lockCount;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 class ExtraDataList
