@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xcc6610 hkxAttributeHolder::AttributeGroup::operator=
+// CI hash: 0xcc6610 ??4AttributeGroup@hkxAttributeHolder@@QEAAAEAU01@AEBU01@@Z
 // Adapted bodies: none.
 // Destruct, Construct, SetSize, a_data, a_count, a_array, a_size: GUESS(low)
 #include "hkxAttributeHolder_cc6610.h"
