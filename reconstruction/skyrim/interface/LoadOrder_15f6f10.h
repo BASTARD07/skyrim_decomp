@@ -9,7 +9,7 @@
 #include "OfflineLoadOrder_15def90.h"
 
 // The keys of the hint texts.
-extern const char g_disableModText[];  // data at 0x1b58630, "DisableMod"
-extern const char g_enableModText[];   // data at 0x1b58640, "EnableMod"
-extern const char g_unlikeText[];      // data at 0x1b5a094, "Unlike"
-extern const char g_likeText[];        // data at 0x1b5a070, "Like"
+extern const char g_disableModText[];  // data at 0x1b58630
+extern const char g_enableModText[];   // data at 0x1b58640
+extern const char g_unlikeText[];      // data at 0x1b5a094
+extern const char g_likeText[];        // data at 0x1b5a070

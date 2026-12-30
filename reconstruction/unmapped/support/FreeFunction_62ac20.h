@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FreeFunction_62ac20, VisitSaveFiles62ac20, SaveFileVisitor_62a300, manager, a_pattern, a_visitor: GUESS(low) STANDIN; the names of skyrim_shared/saveload/SaveThread_62a300.h, declared again because its array and table headers cannot be included next to the ones used here
 // BGSSaveLoadManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the table is needed here
-// BSWin32SaveDataSystemUtility: EXE_RTTI STANDIN; the merged headers for it leave out the arguments of slot 0C
+// BSWin32SaveDataSystemUtility: EXE_RTTI STANDIN; the merged headers that give slot 0C its arguments, BGSSaveLoadManager_622290.h and BSWin32SaveDataSystemUtility_623080.h, have entry types of their own
 // GetSaveDataSystemUtility, characterNames, NameTable62ac20, HasKey, unk00, a_table, a_key, a_entries, a_count, a_entry, a_name: GUESS(low)
 // Function159ab20, Function159af20, Function159aea0, Function62e960: GUESS(low); the names that the merged units give these functions
 // SaveEntryArray62b820: from SaveEntryArray62b820_62b820.h; BSSaveDataSystemUtility::Entry: from bssystem/BSSaveDataSystemUtility_159acc0.h; Key_62b390, ScatterTableTraits_62b390, SetAtImpl: from ScatterTableTraits_62b390.h; BSFixedString: from bscore/BSFixedString.h; labelled there

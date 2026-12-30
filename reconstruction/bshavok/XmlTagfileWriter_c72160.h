@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // XmlTagfileWriter_c72160: GUESS(low); the class that writes a tagfile as text. The merged XmlArrayWriter_c71ce0.h is a view of its first member only
-// hkOstream: EXE_RTTI STANDIN; the merged declarations do not have its constructor together with printf
+// hkOstream: EXE_RTTI STANDIN; the layout of the merged hkOstream_aaee40.h, which has neither this constructor nor printf
+// writer: GUESS(low); as in that header
 // hkDataWorld: EXE_RTTI STANDIN; the slots of TagfileArchive_c6d750.h, whose object and class types have no names in common with DataObjectWriter_c70790.h
-// WriteContents, WriteClass, WriteObjectNow, indentation, objects, StreamTarget_c72160, GetWorld, GetName, FindObject, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, printf, a_target, a_format, a_handle, a_object, a_class, a_stream, unk00: GUESS(low)
+// WriteContents, WriteClass, WriteObjectNow, indentation, objects, StreamTarget_c72160, GetWorld, GetName, FindObject, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, printf, a_target, a_format, a_handle, a_object, a_class, a_stream: GUESS(low)
 // g_xmlHeader, g_openTagfileFormat, g_openObjectFormat, g_closeObjectFormat, g_closeTagfile: GUESS(low)
 // CharBuffer_c71500, DataObjectWriter_c70790, DataObject_c70790, DataClass_c70790, DataHandle_c70790: from the included headers, labelled there
 #pragma once
@@ -18,16 +19,16 @@
 // Where the characters of a text stream go.
 class StreamTarget_c72160;
 
-class hkOstream
+class hkOstream : public hkReferencedObject
 {
 public:
     explicit hkOstream(StreamTarget_c72160* a_target);  // callee at 0xaaeca0
-    ~hkOstream();                                       // callee at 0xaaeed0
+    ~hkOstream() override;                              // callee at 0xaaeed0
     hkOstream& printf(const char* a_format, ...);       // callee at 0xaaf360
 
-    std::uint8_t unk00[0x20];  // 00
+    hkReferencedObject* writer;  // 10
 };
-static_assert(sizeof(hkOstream) == 0x20, "hkOstream size");
+static_assert(offsetof(hkOstream, writer) == 0x10, "hkOstream::writer offset");
 
 // What holds data objects and their classes.
 class hkDataWorld : public hkReferencedObject

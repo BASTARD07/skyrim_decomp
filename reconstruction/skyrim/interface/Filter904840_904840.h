@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Filter904840, Function904840, a_entry: GUESS(low) STANDIN; the names of FreeFunction_902cf0.h, which declares only the function
-// vendor, unk08, acceptsStolen, ignoreKeywords: GUESS(low); from the use of their values
+// vendor, unk08, acceptsStolen: GUESS(low); from the use of their values
+// ignoreKeywords: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of the parameter that gets the value, as labelled in Actor_67eba0.h
 // InventoryEntryData, object, extraLists, IsQuestObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because InventoryEntryData_9457b0.h brings an extra data list that cannot be included next to Actor_67eba0.h
 // countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function940d00, Function229900, GetCountDelta, SetCountDelta, a_player, a_owner, a_default, a_count, unk14: GUESS(low)

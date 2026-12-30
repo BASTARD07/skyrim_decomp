@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; names from momusdigital/f4_decomp@ac7151ed; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BehaviorFileLoader, LoadSkeletonFile, a_folder, a_rigName, a_loader, a_character: GUESS(low) STANDIN; the names of BehaviorFileLoader_be5c80.h, declared again because its hkbCharacterSetup leaves out the mappers
@@ -9,7 +9,7 @@
 // findObjectByType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in unmapped/support/hkRootLevelContainer_b2ef70.h
 // hkbRagdollDriver, hkbCharacter: EXE_RTTI STANDIN; only what this function needs is declared
 // ragdollDriver, setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetRagdoll, GetRagdoll, unk1C, unk1D: GUESS(low); hkbRagdollDriver_ac6a00.h calls the first SetWorld, but this function hands it a ragdoll
+// SetRagdoll, GetRagdoll, SetDriverBytes, a_unk1C, a_unk1D, unk1C, unk1D: GUESS(low); hkbRagdollDriver_ac6a00.h calls the first SetWorld, but this function hands it a ragdoll
 // AnimationContainer_be6520, skeletons, numSkeletons, unk00, unk10, g_class32705e0, g_class3270700, typeName, prevObject: GUESS(low) STANDIN
 // hkaRagdollInstance, hkaSkeleton: declared and labelled in hkaRagdollInstance_bf34e0.h; hkbAssetLoader: in hkbAssetLoader_b2c290.h
 #pragma once
@@ -91,6 +91,15 @@ public:
             return nullptr;
         }
         return ragdollDriver->GetRagdoll();
+    }
+
+    // Sets the two bytes of its driver; nothing without a driver.
+    void SetDriverBytes(bool a_unk1C, bool a_unk1D)
+    {
+        if (ragdollDriver) {
+            ragdollDriver->unk1D = a_unk1D;
+            ragdollDriver->unk1C = a_unk1C;
+        }
     }
 
     std::uint8_t       unk10[0x20];    // 10
