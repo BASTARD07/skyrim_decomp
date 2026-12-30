@@ -1,12 +1,14 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// TESObjectREFR, TESObjectREFR::Function2f57f0, TESObjectREFR::IsWater, TESObjectREFR::Get3D2, OBJ_REFR, LOADED_REF_DATA, FlagBitOf: GUESS(low)
+// OBJ_REFR: from skyrim_shared/refs/OBJ_REFR_2e1810.h, labelled there
+// TESObjectREFR, TESObjectREFR::Function2f57f0, TESObjectREFR::IsWater, TESObjectREFR::Get3D2, LOADED_REF_DATA, FlagBitOf: GUESS(low)
 // Obj52c060, Obj52c060::Function52c060, g_obj21a05e8: GUESS(low); callee and global named from their addresses only
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "OBJ_REFR_2e1810.h"
 
 class NiAVObject;
 
@@ -17,11 +19,6 @@ struct LOADED_REF_DATA
 };
 static_assert(sizeof(LOADED_REF_DATA) == 0x2A, "loaded reference data size");
 
-struct OBJ_REFR
-{
-    void*        objectReference;  // 00
-    std::uint8_t unk08[0x18];
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "obj ref size");
 
 inline bool FlagBitOf(std::uint16_t word, std::uint32_t bit)

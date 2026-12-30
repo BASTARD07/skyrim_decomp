@@ -3,14 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::ObjectReference::PushActorAway, AIProcess::KnockExplosion, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
-// IVirtualMachine, IVirtualMachine::TraceStack, Severity, Severity::kError, AIProcess, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, OBJ_REFR, OBJ_REFR::location, TESObjectREFR::data, Actor::currentProcess, a_actor, a_location, a_magnitude: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess is at 0xF0 there (before the 1.6.629 layout change), at 0xF8 in the compared code; TraceStack is slot 02
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// IVirtualMachine, IVirtualMachine::TraceStack, Severity, Severity::kError, AIProcess, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_REFR::location, TESObjectREFR::data, Actor::currentProcess, a_actor, a_location, a_magnitude: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess is at 0xF0 there (before the 1.6.629 layout change), at 0xF8 in the compared code; TraceStack is slot 02
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // Actor::Function6af250: GUESS(low); the merged units skyrim/ai/BGSProcedureOrbit_477f70.h and skyrim/ai/BGSProcedureEscort_4656c0.h name the call at 0x6af250 Function6af250 on their Character stand-in; it is declared here on Actor, the type the compared code passes
-// IVirtualMachine::Slot01, OBJ_REFR::unk00, TESForm::unk08, TESObjectREFR::unk20, Actor::unk60, kText19ab8b0, kText19ab8e0, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_force, loc, position, process: GUESS(low)
+// IVirtualMachine::Slot01, TESForm::unk08, TESObjectREFR::unk20, Actor::unk60, kText19ab8b0, kText19ab8e0, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_force, loc, position, process: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 enum class Severity : std::uint32_t
 {
@@ -25,23 +28,8 @@ public:
     virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
 };
 
-class NiPoint3
-{
-public:
-    // Builds a point from its three coordinates.
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-struct OBJ_REFR
-{
-    std::uint8_t unk00[0x14];  // 00
-    NiPoint3     location;     // 14
-};
 static_assert(offsetof(OBJ_REFR, location) == 0x14, "OBJ_REFR::location offset");
 
 class TESForm

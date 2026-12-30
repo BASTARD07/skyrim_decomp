@@ -1,47 +1,23 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below, some of them from the sibling body that the .cpp cites.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (similar body: BSHandleRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (similar body: BSHandleRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (similar body: BSHandleRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (similar body: BSHandleRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Adapted bodies: none; the cited bodies are only look-alikes
-// BSPointerHandle, BSHandleRefObject, kRefCountMask, TESForm, TESObjectREFR, ObjectRefHandle, CombatSearchDoor, doorHandle, linkedDoorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSPointerHandle, kRefCountMask, TESForm, TESObjectREFR, ObjectRefHandle, CombatSearchDoor, doorHandle, linkedDoorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// unk08, a_out, unk09, unk0A, handle, g_invalidHandle219e55c, CreateRefHandle17e640, a_reference, GetRefHandle, a_door, a_linkedDoor, SearchDoorArray, Function822070, unk0C: GUESS(low)
+// unk08, a_out, unk09, unk0A, handle, g_invalidHandle219e55c, CreateRefHandle17e640, a_reference, GetRefHandle, a_door, a_linkedDoor, SearchDoorArray, Function822070: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include <new>
 
 #include "bscore/BSTArray_ce0a20.h"
 #include "gamebryo/nimain/NiPointer_f55f10.h"
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 template <class T>

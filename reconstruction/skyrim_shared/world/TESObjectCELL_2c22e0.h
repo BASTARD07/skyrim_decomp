@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; the FNV, Fallout 3 and Fallout 4 siblings, named only through the origin check's resemblance report; the merged skyrim_shared/world/CellReferenceTable_2ceac0.h and TESObjectCELL_2bfb10.h of this folder, read for shapes).
 // Code origin: original reconstruction from the pinned image listing; the table walk, the counted pointer and the lock follow the shapes of the merged CellReferenceTable_2ceac0.h and TESObjectCELL_2bfb10.h of this folder, with an iterator step of its own.
-// Adapted bodies: BSSpinLock::Unlock, the same as in the merged TESObjectCELL_2bfb10.h, which adapted it from reconstruction/bscore/BSSpinLock.h (from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, the NiPointer members and ReferenceTable::GetOccupied, BeginImpl, EndImpl and ForEach, the same as in the merged CellReferenceTable_2ceac0.h, which names their origins. The origin check reports NiPoint3::NiPoint3, NiPoint3::operator+ and NiPoint3::operator* as the same as CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13, src/RE/N/NiPoint3.cpp:28 and :43 (MIT), one-line bodies written here; those files were not opened
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: BSSpinLock::Unlock, the same as in the merged TESObjectCELL_2bfb10.h, which adapted it from reconstruction/bscore/BSSpinLock.h (from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, the NiPointer members and ReferenceTable::GetOccupied, BeginImpl, EndImpl and ForEach, the same as in the merged CellReferenceTable_2ceac0.h, which names their origins. The origin check reports NiPoint3::NiPoint3, NiPoint3::operator+ and NiPoint3::operator* as the same as CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h:13, src/RE/N/NiPoint3.cpp:28 and :43 (MIT), one-line bodies written here; those files were not opened; BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -28,8 +28,9 @@
 // g_zeroPoint331c458: GUESS(low); the name the merged bsaudio units give this global
 // TESObjectCELL::GetReferenceCenter, ReferenceBoundsVisitor, ReferenceBoundsVisitor::count, ReferenceBoundsVisitor::min, ReferenceBoundsVisitor::max, ReferenceBoundsVisitor::cell, TESObjectCELL::unk000, TESObjectCELL::unk0B8: GUESS(low)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, threadID, a_pauses, a_center, a_ref, count, min, max, visitor: GUESS(low)
-// BSContainer::ForEachResult, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask, TESObjectREFR, NiPointer, NiPointer::~NiPointer, Entry::next, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReferenceTable, ReferenceTable::Entry, ReferenceTable::ConstIterator, ReferenceTable::GetOccupied, ReferenceTable::BeginImpl, ReferenceTable::EndImpl, ReferenceTable::ForEach, ReferenceTable::capacity, ReferenceTable::entries, Entry::key, BSHandleRefObject::refCount, NiPointer::Retain, NiPointer::ptr: GUESS(low); as the merged CellReferenceTable_2ceac0.h names them
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSContainer::ForEachResult, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, TESObjectREFR, NiPointer, NiPointer::~NiPointer, Entry::next, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceTable, ReferenceTable::Entry, ReferenceTable::ConstIterator, ReferenceTable::GetOccupied, ReferenceTable::BeginImpl, ReferenceTable::EndImpl, ReferenceTable::ForEach, ReferenceTable::capacity, ReferenceTable::entries, Entry::key, NiPointer::Retain, NiPointer::ptr: GUESS(low); as the merged CellReferenceTable_2ceac0.h names them
 // current, end, first, last, start, occupied, it, result, a_start, a_end, a_current, a_other, a_object, a_visit, a_scale, BSHandleRefObject::unk0C, ReferenceTable::unk00, ReferenceTable::unk08, ReferenceTable::unk0C, ReferenceTable::unk10, ReferenceTable::unk18: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
@@ -39,6 +40,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include "../forms/TESForm.h"
+#include "../refs/BSHandleRefObject.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -78,33 +80,6 @@ namespace BSContainer
         kContinue = 1
     };
 }
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    // 08
-    long refCount;
-    std::uint32_t unk0C;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
