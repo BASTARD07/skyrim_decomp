@@ -151,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 428,
-      "matched_bytes": 149298
+      "verified_matches": 440,
+      "matched_bytes": 151916
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -565,8 +565,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 268,
-      "matched_bytes": 17389
+      "verified_matches": 271,
+      "matched_bytes": 18559
     }
   }
 }
