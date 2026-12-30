@@ -4,7 +4,8 @@
 // FileSortRecord, GetFile: GUESS(low) STANDIN; made up after the sort of the records by their files; the real names are not known
 // id, number, name, files, size, time, isAchievementSafe: GUESS(low); after the names of the values that Functiona6f1c0 puts there
 // ContentIda6f1c0, NumberedTexta6f1c0, FileNamea6f1c0, FileLista6f1c0, RecordNamea6f1c0, RecordFilesa6f1c0, ContentRecordsa6f1c0, Add: GUESS(low) STANDIN; classes of main with the functions that are called on them
-// Functiona70130, Function125af80, Function125b030, Functionce7e80, a_id, a_kind, a_text, a_number, a_name, a_files, a_size, a_time, a_isAchievementSafe, a_index, a_count, a_record, a_other, index: GUESS(low)
+// Functiona70130, Function125af80, Function125b030, Functionce7e80, a_id, a_kind, a_text, a_number, a_name, a_files, a_size, a_time, a_isAchievementSafe, a_index, a_count, a_record, a_other, a_to, index: GUESS(low)
+// CopyTo: SYMBOLS(tesv-2013-map); the name that the array has for this step
 // BSPlatform, TextPair, NumberedText, BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, AddUninitialized, QAllocSize, kNoIndex: from bscore/BSUserContent_584ba0.h, labelled there
 // BSStringT, DynamicMemoryManagementPol, Set, BSFixedString: from bscore/BSStringT_10d660.h and bscore/BSFixedString_eb1040.h, labelled there
 #pragma once
@@ -22,6 +23,8 @@ struct ContentIda6f1c0 : BSPlatform::TextPair
     explicit ContentIda6f1c0(const char* a_text);     // callee at 0x125ac30
     ContentIda6f1c0(const ContentIda6f1c0& a_other);  // callee at 0x584b00
     ~ContentIda6f1c0();                               // callee at 0x125ad10
+
+    ContentIda6f1c0& operator=(const ContentIda6f1c0& a_other);  // callee at 0x58ef50
 
     void Function125af80(std::uint32_t a_kind, const char* a_text);  // callee at 0x125af80
     bool Function125b030() const;  // callee at 0x125b030
@@ -56,6 +59,13 @@ class RecordNamea6f1c0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 public:
     ~RecordNamea6f1c0();  // callee at 0x10d6a0
 
+    // Takes over a copy of the other title's characters.
+    RecordNamea6f1c0& operator=(const RecordNamea6f1c0& a_other)
+    {
+        Set(a_other);
+        return *this;
+    }
+
     // Takes over a copy of the characters.
     RecordNamea6f1c0& operator=(const BSStringT& a_other)
     {
@@ -69,6 +79,9 @@ class RecordFilesa6f1c0 : public FileLista6f1c0
 {
 public:
     ~RecordFilesa6f1c0();  // callee at 0x1c6510
+
+    // Makes a_to a copy of this list; false without memory.
+    bool CopyTo(RecordFilesa6f1c0& a_to) const;  // callee at 0x581c10
 };
 
 // What the store keeps about one piece of content. The copy constructor is the implicit one.  // compared: 0xa74320
@@ -77,9 +90,12 @@ struct FileSortRecord
     FileSortRecord(ContentIda6f1c0 a_id, NumberedTexta6f1c0 a_number, const char* a_name, const FileLista6f1c0& a_files,
         std::int64_t a_size, std::int64_t a_time, bool a_isAchievementSafe);  // callee at 0xa6dbd0
 
-    // NOTE: original assigns everything but the last flag, as the accepted body of 0xa6de20 shows.
-    FileSortRecord& operator=(const FileSortRecord& a_other);  // callee at 0xa6de20
-    const char* GetFile() const;                                     // callee at 0xa6e040
+    // Copies a record except for its last flag.
+    // NOTE: original leaves isAchievementSafe as it was.
+    FileSortRecord& operator=(const FileSortRecord& a_other);  // compared: 0xa6de20
+
+    // The first file name that is the name of a plugin, or an empty text.
+    const char* GetFile() const;  // compared: 0xa6e040
 
     ContentIda6f1c0    id;                 // 00
     NumberedTexta6f1c0 number;             // 28; the version
