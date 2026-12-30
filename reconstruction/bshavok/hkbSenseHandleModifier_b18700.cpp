@@ -25,7 +25,7 @@ namespace
         SetTransformedInversePosition(local, a_body->transform, a_position);
         if (a_body->localFrame) {
             a_collector.Functionb27b50(a_body);
-            a_body->localFrame->Function06(local, a_maxDistance, a_collector);
+            a_body->localFrame->GetNearbyFrames(local, a_maxDistance, a_collector);
         }
     }
 }
@@ -49,7 +49,7 @@ void hkbSenseHandleModifier::Functionb18700(const hkVector4& a_position, float a
                 }
             }
         } else {
-            Functionb18940(this, a_position, a_maxDistance, unkA8._ptr->unk20, collector);
+            considerHandle(a_position, a_maxDistance, unkA8._ptr->unk20, collector);
         }
         const hkbHandle& closest = collector.unk10;
         if (closest.unk10) {

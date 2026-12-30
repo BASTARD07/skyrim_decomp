@@ -20,6 +20,20 @@ inline float Dot3_1128c20(const __m128& a_first, const __m128& a_second)
     return result;
 }
 
+// Gives a corner that was not found the plane numbers of another one; false when that was not found either.
+inline bool FillFrom1128c20(Corner_1128c20& a_corner, const Corner_1128c20& a_other)
+{
+    if (a_corner.a == -1) {
+        if (a_other.a == -1) {
+            return false;
+        }
+        a_corner.a = a_other.a;
+        a_corner.b = a_other.b;
+        a_corner.c = a_other.c;
+    }
+    return true;
+}
+
 std::int32_t Extremes1128c20(const hkVector4& a_direction, const hkArray<hkVector4>& a_planes, std::int32_t a_first, std::int32_t a_second, Corner_1128c20& a_low, Corner_1128c20& a_high)
 {
     a_low.a = a_low.b = -1;
@@ -56,23 +70,9 @@ std::int32_t Extremes1128c20(const hkVector4& a_direction, const hkArray<hkVecto
             a_low.c = corner.c;
         }
     }
-    if (a_low.a == -1) {
-        if (a_high.a != -1) {
-            a_low.a = a_high.a;
-            a_low.b = a_high.b;
-            a_low.c = a_high.c;
-        } else {
-            return 1;
-        }
-    }
-    if (a_high.a == -1) {
-        if (a_low.a != -1) {
-            a_high.a = a_low.a;
-            a_high.b = a_low.b;
-            a_high.c = a_low.c;
-        } else {
-            return 1;
-        }
+    // When only one end was found, both ends are the same corner.
+    if (!FillFrom1128c20(a_low, a_high) || !FillFrom1128c20(a_high, a_low)) {
+        return 1;
     }
     return 0;
 }

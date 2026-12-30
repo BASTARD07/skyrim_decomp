@@ -26,7 +26,7 @@ void ConvertListener_b97c10::Convert(void*& a_object, const hkClass*& a_class)
         a_class = &g_class_3271960;
     } else if (g_class_3262830.isSuperClass(*a_class).value) {
         const SourceHeightField_b97c10* const source = static_cast<const SourceHeightField_b97c10*>(a_object);
-        if (source->shapeType == 2) {
+        if (source->useProjectionBasedHeight == 2) {
             StorageHeightField_b97c10* const copy = new StorageHeightField_b97c10(source);
             created.pushBack(copy);
             a_object = copy;
@@ -34,7 +34,7 @@ void ConvertListener_b97c10::Convert(void*& a_object, const hkClass*& a_class)
         }
     } else if (g_class_3264830.isSuperClass(*a_class).value) {
         OwnerLink_b97c10* const link = static_cast<OwnerLink_b97c10*>(a_object);
-        if (link->child && static_cast<OwnerLink_b97c10*>(link->child)->back == link) {
+        if (link->child && link->child->back == link) {
             a_object = nullptr;
             a_class = nullptr;
         }

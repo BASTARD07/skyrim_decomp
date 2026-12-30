@@ -24,7 +24,6 @@ float GetExtentSum1153e00(const hkArray<Corner_1153e00>& a_corners)
         }
         hkAabb box;
         ComputeAabbaa7bb0(points._data, points._size, box);
-        points._size = 0;
         const __m128 diagonal = _mm_sub_ps(box.max, box.min);  // the three sizes
         const __m128 xy = _mm_add_ss(_mm_shuffle_ps(diagonal, diagonal, 0x55), diagonal);  // adds the second lane
         const __m128 sum = _mm_add_ss(_mm_shuffle_ps(diagonal, diagonal, 0xAA), xy);  // adds the third lane

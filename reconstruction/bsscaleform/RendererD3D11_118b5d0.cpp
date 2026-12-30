@@ -5,10 +5,26 @@
 // CI hash: 0x118b5d0 ?DrawLineStrip@RendererD3D11_118b5d0@@QEAAXII@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
-// kLineStrip, shader, buffer, vertexCount, target: GUESS(low)
+// kLineStrip, BindVertices, a_buffer, a_first, a_count, shader, vertexCount, target: GUESS(low)
 #include "RendererD3D11_118b5d0.h"
 
 #include <cstring>
+
+namespace
+{
+    // Copies a range of the vertices into the buffer and binds it; false when the buffer cannot be locked.
+    inline bool BindVertices(HkpObj_118d6b0& a_buffer, std::uint32_t a_first, std::uint32_t a_count)
+    {
+        std::uint8_t* const target = a_buffer.LockRange(a_count, a_buffer.vertexStride);
+        if (!target) {
+            return false;
+        }
+        std::memcpy(target, a_buffer.vertexData + a_buffer.vertexStride * a_first, a_buffer.vertexStride * a_count);
+        a_buffer.deviceContext->Unmap(a_buffer.buffer, 0);
+        a_buffer.deviceContext->IASetVertexBuffers(0, 1, &a_buffer.buffer, &a_buffer.lastStride, &a_buffer.lastPos);
+        return true;
+    }
+}
 
 namespace
 {
@@ -34,13 +50,8 @@ void RendererD3D11_118b5d0::DrawLineStrip(std::uint32_t a_firstVertex, std::uint
     Function11884f0(this, &unk51C);
     context->UpdateSubresource(constantBuffer, 0, nullptr, constants, 0, 0);
 
-    HkpObj_118d6b0&     buffer = vertices;
     const std::uint32_t vertexCount = a_lineCount + 1;
-    std::uint8_t* const target = buffer.LockRange(vertexCount, buffer.vertexStride);
-    if (target) {
-        std::memcpy(target, buffer.vertexData + buffer.vertexStride * a_firstVertex, buffer.vertexStride * vertexCount);
-        buffer.deviceContext->Unmap(buffer.buffer, 0);
-        buffer.deviceContext->IASetVertexBuffers(0, 1, &buffer.buffer, &buffer.lastStride, &buffer.lastPos);
+    if (BindVertices(vertices, a_firstVertex, vertexCount)) {
         context->IASetPrimitiveTopology(kLineStrip);
         context->Draw(vertexCount, vertices.firstVertex);
         lineCount += a_lineCount;

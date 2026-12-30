@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // Recipe reason: Havok was built with the older compiler and without exception handling.
 // Adapted bodies: none
-// kLowPairs, kHighPairs, kEvenLanes, kOddLanes, ToPoints, a_coordinates, a_points, zero, firstXY, secondXY, firstZ, secondZ, shape, from, to, ray, hits, hit, result: GUESS(low)
+// kLowPairs, kHighPairs, kEvenLanes, kOddLanes, ToPoints, CastRays, a_shape, a_from, a_to, a_coordinates, a_points, zero, firstXY, secondXY, firstZ, secondZ, from, to, ray, hits, hit, result: GUESS(low)
 #include "hkpShape_b36930.h"
 
 namespace
@@ -34,31 +34,36 @@ namespace
         a_points[2].quad = _mm_shuffle_ps(secondXY, secondZ, kEvenLanes);  // the even lanes
         a_points[3].quad = _mm_shuffle_ps(secondXY, secondZ, kOddLanes);  // the odd lanes
     }
+
+    // Casts the rays that the mask picks at a shape; the bits of the answer are the lanes of those that hit.
+    inline std::int32_t CastRays(const hkpShape_b36930& a_shape, const hkVector4* a_from, const hkVector4* a_to, const hkpShapeRayBundleCastInput& a_input, hkpShapeRayBundleCastOutput& a_output, const hkVector4Comparison& a_mask)
+    {
+        hkpShapeRayCastInput ray;
+        ray.filterInfo = a_input.filterInfo;
+        ray.rayShapeCollectionFilter = a_input.rayShapeCollectionFilter;
+        std::int32_t hits = 0;
+        for (std::int32_t i = 0; i < 4; ++i) {
+            if (a_mask.IsSet(i)) {
+                ray.from.quad = a_from[i].quad;
+                ray.to.quad = a_to[i].quad;
+                const hkBool hit = a_shape.CastRay(ray, a_output.outputs[i]);
+                if (hit) {
+                    hits |= g_laneBits[i];
+                }
+            }
+        }
+        return hits;
+    }
 }
 
 // Casts the rays that the mask picks one after another; the answer is a mask of those that hit.
 hkVector4Comparison hkpShape_b36930::CastRayBundle(const hkpShapeRayBundleCastInput& a_input, hkpShapeRayBundleCastOutput& a_output, const hkVector4Comparison& a_mask) const
 {
-    const hkpShape_b36930* const shape = this;
     hkVector4 from[4];
     hkVector4 to[4];
     ToPoints(a_input.from, from);
     ToPoints(a_input.to, to);
-    hkpShapeRayCastInput ray;
-    ray.filterInfo = a_input.filterInfo;
-    ray.rayShapeCollectionFilter = a_input.rayShapeCollectionFilter;
-    std::int32_t hits = 0;
-    for (std::int32_t i = 0; i < 4; ++i) {
-        if (a_mask.IsSet(i)) {
-            ray.from.quad = from[i].quad;
-            ray.to.quad = to[i].quad;
-            const hkBool hit = shape->CastRay(ray, a_output.outputs[i]);
-            if (hit) {
-                hits |= g_laneBits[i];
-            }
-        }
-    }
     hkVector4Comparison result;
-    result.mask = g_masks_325b810[hits];
+    result.mask = g_masks_325b810[CastRays(*this, from, to, a_input, a_output, a_mask)];
     return result;
 }

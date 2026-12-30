@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_3fa250.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_3fa250.h and bshavok/hkBool.h, the sibling and other sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x111c8a0 Combine111c8a0
