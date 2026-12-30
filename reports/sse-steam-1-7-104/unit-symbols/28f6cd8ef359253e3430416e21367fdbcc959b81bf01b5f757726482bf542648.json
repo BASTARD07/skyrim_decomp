@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Convert@ConvertListener@hkpHavokSnapshot@@UEAAXAEAPEAXAEAPEBVhkClass@@@Z": {
+      "rva": 12155920,
+      "size": 555
+    },
+    "?g_class_3271520@@3VhkClass@@B": {
+      "rva": 52892960,
+      "size": null
+    },
+    "?isSuperClass@hkClass@@QEBA?AUhkClassBool@@AEBV1@@Z": {
+      "rva": 11212576,
+      "size": null
+    },
+    "?g_class_3271620@@3VhkClass@@B": {
+      "rva": 52893216,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpStorageMeshShape@@QEAA@PEBVhkpMeshShape@@@Z": {
+      "rva": 12748048,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?g_class_3271790@@3VhkClass@@B": {
+      "rva": 52893584,
+      "size": null
+    },
+    "?g_class_3271960@@3VhkClass@@B": {
+      "rva": 52894048,
+      "size": null
+    },
+    "??0hkpStorageExtendedMeshShape@@QEAA@PEBVhkpExtendedMeshShape@@@Z": {
+      "rva": 12751328,
+      "size": null
+    },
+    "?g_class_3262830@@3VhkClass@@B": {
+      "rva": 52832304,
+      "size": null
+    },
+    "??0StorageHeightField_b97c10@@QEAA@PEBUSourceHeightField_b97c10@@@Z": {
+      "rva": 11832208,
+      "size": null
+    },
+    "?g_class_3262880@@3VhkClass@@B": {
+      "rva": 52832384,
+      "size": null
+    },
+    "?g_class_3264830@@3VhkClass@@B": {
+      "rva": 52840496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Convert@ConvertListener@hkpHavokSnapshot@@UEAAXAEAPEAXAEAPEBVhkClass@@@Z",
+        "rva": "0xb97c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3271520@@3VhkClass@@B",
+        "rva": "0x3271520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?isSuperClass@hkClass@@QEBA?AUhkClassBool@@AEBV1@@Z",
+        "rva": "0xab1720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3271620@@3VhkClass@@B",
+        "rva": "0x3271620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpStorageMeshShape@@QEAA@PEBVhkpMeshShape@@@Z",
+        "rva": "0xc28510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3271790@@3VhkClass@@B",
+        "rva": "0x3271790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3271960@@3VhkClass@@B",
+        "rva": "0x3271960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpStorageExtendedMeshShape@@QEAA@PEBVhkpExtendedMeshShape@@@Z",
+        "rva": "0xc291e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3262830@@3VhkClass@@B",
+        "rva": "0x3262830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StorageHeightField_b97c10@@QEAA@PEBUSourceHeightField_b97c10@@@Z",
+        "rva": "0xb48b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3262880@@3VhkClass@@B",
+        "rva": "0x3262880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_class_3264830@@3VhkClass@@B",
+        "rva": "0x3264830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "67b7ea7e6a1b0b0a29a5103940c06ed6f5f8be2daa2da4d57cdbeb1710af1a34",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/hkBool.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkReferencedObject_af3a50.h",
+          "reconstruction/bshavok/hkaRagdollInstance_bf34e0.h",
+          "reconstruction/bshavok/hkbFootIkDriverInfo_af9710.h",
+          "reconstruction/bshavok/hkbFootIkDriver_ad42b0.cpp",
+          "reconstruction/bshavok/hkbFootIkDriver_ad42b0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c4991207e8eb2aa0d4606e56e1b0623d6540f098",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "d05e98f4c6aa58189acef9129dffe38123274eb3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d05566490b0c9b8de27e71f286d5f8a4798be0c3e42b20782badcff9c5c0683c",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b226413957bdff1eda58272d595c5c05b8ac654ba45ea188b7c3107caffa49fd",
+    "os": "windows",
+    "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52723741452,
+    "rva": "0xad42b0",
+    "schema": 2,
+    "source_sha256": "2288831a1f57040c5d058f7d800cb537279d41579b26ef6aba293055ec94fa87",
+    "status": "pass",
+    "symbols": [
+      "?setUpLegs@hkbFootIkDriver@@QEAAXAEBVhkbContext@@PEBUhkaSkeleton@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d05566490b0c9b8de27e71f286d5f8a4798be0c3e42b20782badcff9c5c0683c",
+      "normalized_sha256": "b226413957bdff1eda58272d595c5c05b8ac654ba45ea188b7c3107caffa49fd",
+      "rva": 11354800,
+      "size": 671
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/hkbFootIkDriver_ad42b0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xad42b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json",
+    "sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "3b70c851f2a434ebe205ff3e8d63935c3d1f6a9357afc22eaed4ac6ec4058602",
+          "code_sections": 1,
+          "object_sha256": "67b7ea7e6a1b0b0a29a5103940c06ed6f5f8be2daa2da4d57cdbeb1710af1a34"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 40,
+          "code_bytes_exact": 631,
+          "code_bytes_total": 671,
+          "eh": {
+            "bytes": 72,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 10
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 48,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 11354800,
+          "size": 671,
+          "symbol": "?setUpLegs@hkbFootIkDriver@@QEAAXAEBVhkbContext@@PEBUhkaSkeleton@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/hkbFootIkDriver_ad42b0.cpp",
+          "source_revision": "2288831a1f57040c5d058f7d800cb537279d41579b26ef6aba293055ec94fa87"
+        },
+        "symbol_map_sha256": "9dc63b48749ef96a05fe657f32e39f2e3a4026aed0d7ddb9c671ebc4c74dbf21",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xad42b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/hkbFootIkDriver_ad42b0.cpp",
+    "digest": "2288831a1f57040c5d058f7d800cb537279d41579b26ef6aba293055ec94fa87",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/hkBool.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkReferencedObject_af3a50.h",
+      "reconstruction/bshavok/hkaRagdollInstance_bf34e0.h",
+      "reconstruction/bshavok/hkbFootIkDriverInfo_af9710.h",
+      "reconstruction/bshavok/hkbFootIkDriver_ad42b0.cpp",
+      "reconstruction/bshavok/hkbFootIkDriver_ad42b0.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/9dc63b48749ef96a05fe657f32e39f2e3a4026aed0d7ddb9c671ebc4c74dbf21.json",
+    "sha256": "9dc63b48749ef96a05fe657f32e39f2e3a4026aed0d7ddb9c671ebc4c74dbf21"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

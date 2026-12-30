@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetCellRange_b4a220@@YA?AUhkBool@@AEAVhkAabb@@AEBVhkpTriSampledHeightFieldCollection@@AEAH222@Z": {
+      "rva": 11837984,
+      "size": 392
+    },
+    "?Functionb4a980@hkpTriSampledHeightFieldCollection@@QEBAPEBVhkpSampledHeightFieldShape@@XZ": {
+      "rva": 11839872,
+      "size": null
+    },
+    "?g_identityTransform@@3VhkTransform@@B": {
+      "rva": 52799568,
+      "size": null
+    },
+    "?g_vectorMaskXyz325b860@@3T__m128@@B": {
+      "rva": 52803680,
+      "size": null
+    },
+    "__xmm@47800000478000004780000047800000": {
+      "rva": 34352928,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetCellRange_b4a220@@YA?AUhkBool@@AEAVhkAabb@@AEBVhkpTriSampledHeightFieldCollection@@AEAH222@Z",
+        "rva": "0xb4a220",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb4a980@hkpTriSampledHeightFieldCollection@@QEBAPEBVhkpSampledHeightFieldShape@@XZ",
+        "rva": "0xb4a980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityTransform@@3VhkTransform@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vectorMaskXyz325b860@@3T__m128@@B",
+        "rva": "0x325b860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@47800000478000004780000047800000",
+        "rva": "0x20c2f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

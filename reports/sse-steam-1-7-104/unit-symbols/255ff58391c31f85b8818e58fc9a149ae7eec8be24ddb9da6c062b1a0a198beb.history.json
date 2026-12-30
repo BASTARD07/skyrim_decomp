@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/255ff58391c31f85b8818e58fc9a149ae7eec8be24ddb9da6c062b1a0a198beb.json",
+  "versions": [
+    {
+      "sha256": "255ff58391c31f85b8818e58fc9a149ae7eec8be24ddb9da6c062b1a0a198beb",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?SetAnimationGraphManager721850@ActorProcess@@QEAA_NAEBVBSAnimationGraphManagerPtr@@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?GetEquippedLeftHand@ActorProcess@@QEBAPEAVTESForm@@XZ",
+        "?GetEquippedItemTypeId@@YAGPEAVTESForm@@@Z",
+        "?GetEquippedRightHand@ActorProcess@@QEBAPEAVTESForm@@XZ",
+        "?Function7338f0@MiddleHighProcessData@@QEAAXXZ",
+        "??1BSAnimationGraphManagerPtr@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

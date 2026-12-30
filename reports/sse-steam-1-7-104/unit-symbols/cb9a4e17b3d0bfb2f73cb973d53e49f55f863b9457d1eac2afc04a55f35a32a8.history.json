@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb9a4e17b3d0bfb2f73cb973d53e49f55f863b9457d1eac2afc04a55f35a32a8.json",
+  "versions": [
+    {
+      "sha256": "cb9a4e17b3d0bfb2f73cb973d53e49f55f863b9457d1eac2afc04a55f35a32a8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0Request12f8cf0@@QEAA@$$QEAU0@$$QEAUOptions12f8cf0@@$$QEAV?$set@UStdSetNodes12ff310@@U?$less@UStdSetNodes12ff310@@@std@@V?$HookAllocator12ff310@UStdSetNodes12ff310@@@@@std@@_N@Z",
+        "?Append@FixedText1259dd0@@QEAAXPEBD_K@Z",
+        "?Append@FixedText125a110@@QEAAXPEBD_K@Z",
+        "?Append@Text1259ff0_12f8cf0@@QEAAXPEBD_K@Z",
+        "?Append@FixedText1259ee0@@QEAAXPEBD_K@Z",
+        "??0Connection12f9430@@QEAA@$$QEAU0@@Z",
+        "?_Buyheadnode@?$_Tree_comp_alloc@V?$_Tset_traits@UStdSetNodes12ff310@@U?$less@UStdSetNodes12ff310@@@std@@V?$HookAllocator12ff310@UStdSetNodes12ff310@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@UStdSetNodes12ff310@@PEAX@2@XZ",
+        "??1Options12f8cf0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

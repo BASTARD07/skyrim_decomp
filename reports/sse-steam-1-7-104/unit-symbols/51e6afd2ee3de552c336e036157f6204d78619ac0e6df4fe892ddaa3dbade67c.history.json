@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/51e6afd2ee3de552c336e036157f6204d78619ac0e6df4fe892ddaa3dbade67c.json",
+  "versions": [
+    {
+      "sha256": "51e6afd2ee3de552c336e036157f6204d78619ac0e6df4fe892ddaa3dbade67c",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "?Arbitrate@MovementArbitrationVectorAdd@@UEAA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z",
+        "?g_unk331c460@@3MB",
+        "?g_unk331c458@@3MB",
+        "?g_unk331c45c@@3MB",
+        "?Function120e310@@YAXPEAXPEAUVec3_120e310@@@Z",
+        "?Function1250bf0@@YA_NAEAVWeightedModifierVisitor_12509b0@@AEAUMovementVector_12509b0@@@Z",
+        "atan2f"
+      ]
+    }
+  ]
+}

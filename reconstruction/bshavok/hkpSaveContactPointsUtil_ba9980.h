@@ -6,6 +6,7 @@
 // saveContactPointsOfEntities, loadContactPoints, isSelected, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
 // hkpWorld, hkpEntity, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // userData, collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// saveContactPoints, saveContactPoint, SaveInput, a_system: GUESS(low)
 // loadContactPoint, a_entry, a_bodyA, a_bodyB, a_collisionInput, a_agent: GUESS(low)
 // hkpCollidable, hkpProcessCollisionInput, AgentEntry: as in the merged bshavok/hkpWorld_b5e5d0.h, hkpWorld_b59800.h and hkpConstraintCollisionFilter_b71a50.h, labelled there
 // hkPointerMap, hkReferencedObject, hkMemoryAllocator, hkContainerHeapAllocator: from the included header, labelled there
@@ -19,6 +20,7 @@
 
 class hkpWorld;
 class hkpSerializedAgentNnEntry;
+class hkpPhysicsSystemWithContacts;
 struct hkpProcessCollisionInput;
 struct AgentEntry;
 
@@ -48,6 +50,7 @@ class hkpSaveContactPointsUtil
 {
 public:
     struct Input;
+    struct SaveInput;
     struct Island;
 
     // Decides for which objects the util does its work.
@@ -66,4 +69,11 @@ public:
     // Puts one saved entry back into the agent that the two objects share; zero when it could not.
     static std::int32_t loadContactPoint(const Input& a_input, hkpSerializedAgentNnEntry* a_entry, hkpEntity* a_bodyA, hkpEntity* a_bodyB,
         hkpProcessCollisionInput* a_collisionInput, AgentEntry* a_agent);  // callee at 0xba9d30
+
+    // Saves the contacts of a list of objects that are in the same world, one entry for each pair.
+    static void saveContactPoints(const SaveInput& a_input, hkpEntity* const* a_entities, int a_numEntities, hkpPhysicsSystemWithContacts& a_system);  // compared: 0xba9670
+
+    // Writes what the agent of a pair knows into an entry; zero when it could.
+    static std::int32_t saveContactPoint(const SaveInput& a_input, AgentEntry* a_agent, hkpProcessCollisionInput* a_collisionInput,
+        hkpSerializedAgentNnEntry* a_entry);  // callee at 0xba9a60
 };

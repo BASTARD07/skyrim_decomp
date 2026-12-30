@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a531f7068706db23f7fbdffb0713ebc079319ef077cb19666b884851c9749d9c.json",
+  "versions": [
+    {
+      "sha256": "a531f7068706db23f7fbdffb0713ebc079319ef077cb19666b884851c9749d9c",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@41c80000",
+        "?IsClear@ObstacleSet12250c0@@QEBA_NAEBUNiPoint3@@0_NAEAM@Z",
+        "?GetHitTimes12479b0@@YA_NAEBUObstacle12250c0@@AEBUNiPoint3@@1AEAM2@Z"
+      ]
+    }
+  ]
+}

@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 235 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 230 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 523 | 502 | 96.0% | 8 | 0 | 13 | 0 | 4719 |
-| B: Shaders and materials | 561 | 537 | 95.7% | 6 | 0 | 18 | 0 | 22074 |
+| B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
 | C: Batching, passes, camera, culling | 379 | 363 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
-| D: Image space, sky, water system | 875 | 845 | 96.6% | 11 | 0 | 19 | 0 | 30671 |
+| D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 31490 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2475 | 2373 | 95.9% | 42 | 0 | 60 | 0 | 65037 |
+| **Total A-E** | 2475 | 2374 | 95.9% | 40 | 0 | 61 | 0 | 65856 |
 | Adjacent, not assigned | 1387 | 1330 | 95.9% | 32 | 0 | 25 | 0 | 42453 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -195,7 +195,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 76 | 73 | 1 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| B2 Shader properties and their controllers | 241 | 228 | 3 | 0 | 10 | 0 | absent from the ready queue (9) | bsshader |
+| B2 Shader properties and their controllers | 241 | 229 | 2 | 0 | 10 | 0 | absent from the ready queue (9) | bsshader |
 | B3 Shader materials and texture sets | 183 | 177 | 2 | 0 | 4 | 0 | absent from the ready queue (3) | bsshader |
 | B4 Sky and water shaders, properties and materials | 61 | 59 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
 
@@ -206,7 +206,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShader | B1 | 20 | 19 | 0 | 0 | 1 | 0 | 70 |
 | BSComputeShader | B1 | 7 | 6 | 1 | 0 | 0 | 0 | 5 |
 | GetLightingShaderDefines | B1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| BSEffectShaderProperty | B2 | 66 | 56 | 1 | 0 | 9 | 0 | 55 |
+| BSEffectShaderProperty | B2 | 66 | 57 | 0 | 0 | 9 | 0 | 55 |
 | BSLightingShaderProperty | B2 | 39 | 38 | 0 | 0 | 1 | 0 | 97 |
 | BSGrassShaderProperty | B2 | 15 | 14 | 1 | 0 | 0 | 0 | 23 |
 | OnLoadTextureSet | B2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -250,7 +250,7 @@ Scope: image space, sky, weather, fog, water.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | D2 Image space: manager, effects and image-space shaders | 709 | 701 | 1 | 0 | 7 | 0 | absent from the ready queue (7) | bsshader |
-| D3 Sky, sun, clouds, weather and fog | 116 | 101 | 8 | 0 | 7 | 0 | absent from the ready queue (7) | skyrim_shared |
+| D3 Sky, sun, clouds, weather and fog | 116 | 101 | 7 | 0 | 8 | 0 | absent from the ready queue (8) | skyrim_shared |
 | D4 Water system, displacement and reflections | 50 | 43 | 2 | 0 | 5 | 0 | absent from the ready queue (3) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
@@ -265,7 +265,7 @@ Scope: image space, sky, weather, fog, water.
 | Sky | D3 | 50 | 42 | 4 | 0 | 4 | 0 | 145 |
 | Sun | D3 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
 | Clouds | D3 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
-| Precipitation | D3 | 7 | 4 | 2 | 0 | 1 | 0 | 0 |
+| Precipitation | D3 | 7 | 4 | 1 | 0 | 2 | 0 | 0 |
 | TESWeather | D3 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | Stars | D3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterSystem | D4 | 20 | 17 | 1 | 0 | 2 | 0 | 0 |

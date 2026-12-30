@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@41000000": {
+      "rva": 28687992,
+      "size": null
+    },
+    "__real@40800000": {
+      "rva": 28687976,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__real@40400000": {
+      "rva": 28687968,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?Combine111c8a0@@YAXPEAUhkVector4@@AEBUMergeSettings111c8a0@@MPEBU1@PEBUEdge111c8a0@@22AEAUMergeGroup111c8a0@@@Z": {
+      "rva": 17942688,
+      "size": 591
+    },
+    "?Measure1118ea0@@YAMAEBUMergeSettings111c8a0@@AEBUhkVector4@@PEBU2@22@Z": {
+      "rva": 17927840,
+      "size": null
+    },
+    "?Less111f750@@YA?AUhkBool@@AEBUEntry111c8a0@@0@Z": {
+      "rva": 17954640,
+      "size": null
+    },
+    "?Sort111f970@@YAXPEAUEntry111c8a0@@HHP6A?AUhkBool@@AEBU1@1@Z@Z": {
+      "rva": 17955184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@41000000",
+        "rva": "0x1b5be78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40800000",
+        "rva": "0x1b5be68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40400000",
+        "rva": "0x1b5be60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Combine111c8a0@@YAXPEAUhkVector4@@AEBUMergeSettings111c8a0@@MPEBU1@PEBUEdge111c8a0@@22AEAUMergeGroup111c8a0@@@Z",
+        "rva": "0x111c8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Measure1118ea0@@YAMAEBUMergeSettings111c8a0@@AEBUhkVector4@@PEBU2@22@Z",
+        "rva": "0x1118ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Less111f750@@YA?AUhkBool@@AEBUEntry111c8a0@@0@Z",
+        "rva": "0x111f750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sort111f970@@YAXPEAUEntry111c8a0@@HHP6A?AUhkBool@@AEBU1@1@Z@Z",
+        "rva": "0x111f970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
