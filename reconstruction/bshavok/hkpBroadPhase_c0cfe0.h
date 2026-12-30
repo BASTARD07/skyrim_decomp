@@ -12,6 +12,7 @@
 // SetBitsBasedOnXInterval: GUESS(low); the FNV sibling spells it hkp3AxisSweep_setBitsBasedOnXInterval
 // a_numNodes, a_x, a_queryNode, a_queryIndex, a_bits: GUESS(low)
 // a_markers, a_node, a_nodeIndex, a_other, minYZ, maxYZ: GUESS(low); a_pairsOut has its label above, among the names from the community headers
+// ShiftNodes, a_nodes, a_numNodes, a_inserted: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -209,6 +210,8 @@ public:
     static void EndOverlapCheckMarker(hkpBpMarker* a_markers, const hkpBpNode& a_node, std::uint32_t a_nodeIndex, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10da0, matched as CollisionFilterLog::OnRemoved in bshavok/CollisionFilterLog_c10da0
     static void BeginOverlap(const hkpBpNode& a_node, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10e90, matched as PairCollector_c10e90<1>::Add in bshavok/PairCollector_c10e90
     static void EndOverlap(const hkpBpNode& a_node, const hkpBpNode& a_other, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut);  // callee at 0xc10f10, matched as PairCollector_c10e90<2>::Add in bshavok/PairCollector_c10e90
+    // Moves the places of every box up for the end points of a box that was put into the lists.
+    void ShiftNodes(hkpBpNode* a_nodes, std::int32_t a_numNodes, const hkpBpNode& a_inserted);  // compared: 0xc111d0
 
     // Sets a bit for every box whose ends on the x axis overlap those of the query box.
     void SetBitsBasedOnXInterval(std::int32_t a_numNodes, std::int32_t a_x, const hkpBpNode& a_queryNode, BpInt a_queryIndex, std::uint32_t* a_bits) const;  // callee at 0xc11660
