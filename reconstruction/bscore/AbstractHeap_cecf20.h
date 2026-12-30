@@ -2,13 +2,10 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_f_o2.cpp:8
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_f_o2.cpp:151 (the name AddBlockToFreeList)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_e_o2.cpp:292 (HeapBlock::GetNext)
-// Adapted bodies: HeapBlock::GetNext follows the cited one; AbstractHeap::RemoveFreeEnd and AbstractHeap::ReturnUnusedPages are the two halves of the cited CleanEnd (CC0-1.0).
-// HeapBlock, GetSize, IsFree, uiHeader, pPrev, AbstractHeap, CleanEnd, GetNext, RemoveBlockFromFreeList, AddBlockToFreeList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// HeapBlock, GetSize, IsFree, uiHeader, pPrev, AbstractHeap, CleanEnd, RemoveBlockFromFreeList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // iPageSize, iInitialSize, iCurrentSize, iMemAllocated, pMemHeap, iNumBlocks, pBlockHead, pBlockTail, bAllowDecommits: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CleanExtraPages, a_block, a_mem, a_currentSize, a_freeBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kSizeMask, kFreeBit, kBlockAlignment, GetEnd, GetSpace, RemoveFreeEnd, ReturnUnusedPages, UnkNN, unkNN: GUESS(low) STANDIN; NN is the number of the virtual slot or the offset
+// kSizeMask, kFreeBit, kBlockAlignment, GetEnd, GetSpace, UnkNN, unkNN: GUESS(low) STANDIN; NN is the number of the virtual slot or the offset
 #pragma once
 
 #include <cstddef>
@@ -27,9 +24,6 @@ public:
 
     // The address behind the block's data.
     const char* GetEnd() const { return reinterpret_cast<const char*>(this + 1) + GetSize(); }
-
-    // The block that follows in memory.
-    HeapBlock* GetNext() { return reinterpret_cast<HeapBlock*>(reinterpret_cast<char*>(this + 1) + GetSize()); }
 
     // The room the header and the rounded data take.
     std::uint64_t GetSpace() const
@@ -67,16 +61,10 @@ public:
     virtual void Unk11();     // 11
     virtual std::size_t CleanExtraPages(void* a_mem, std::size_t a_currentSize, std::size_t a_freeBytes);  // 12
 
-    // Drops the free blocks at the end of the heap and returns whole unused pages when the heap allows it.
-    void CleanEnd();  // compared: 0xcecf20
+    void CleanEnd();
 
-protected:
+private:
     void RemoveBlockFromFreeList(HeapBlock* a_block);  // callee at 0xced140
-    void AddBlockToFreeList(HeapBlock* a_block);       // callee at 0xced080
-
-    // The two halves of CleanEnd. MemoryHeap_cecc40.cpp uses them too.
-    inline void RemoveFreeEnd();
-    inline void ReturnUnusedPages();
 
     std::uint8_t  unk08[0x38];      // 08
     std::uint32_t iPageSize;        // 40
@@ -93,49 +81,4 @@ protected:
     std::uint8_t  unkA0[4];         // A0
     bool          bAllowDecommits;  // A4
 };
-
-// Drops the free blocks at the end of the heap.
-inline void AbstractHeap::RemoveFreeEnd()
-{
-    char* end = pMemHeap + iMemAllocated;
-    HeapBlock* block = pBlockTail;
-    HeapBlock* first = pBlockHead;
-    while (block)
-    {
-        if (!block->IsFree() || block->GetEnd() != end)
-        {
-            break;
-        }
-        RemoveBlockFromFreeList(block);
-        end -= block->GetSpace();
-        --iNumBlocks;
-        if (first == block)
-        {
-            block = nullptr;
-            pBlockHead = nullptr;
-            break;
-        }
-        block = block->pPrev;
-    }
-    pBlockTail = block;
-    iMemAllocated = end - pMemHeap;
-}
-
-// Returns whole unused pages when the heap allows it.
-inline void AbstractHeap::ReturnUnusedPages()
-{
-    if (iPageSize)
-    {
-        // The heap never shrinks below the size it started with.
-        std::uint64_t excess = iCurrentSize - iMemAllocated;
-        if (iCurrentSize - excess < iInitialSize)
-        {
-            excess = iCurrentSize - iInitialSize;
-        }
-        if (excess >= iPageSize && bAllowDecommits)
-        {
-            iCurrentSize -= CleanExtraPages(pMemHeap, iCurrentSize, excess);
-        }
-    }
-}
 static_assert(sizeof(AbstractHeap) == 0xA8, "the members up to the free lists");
