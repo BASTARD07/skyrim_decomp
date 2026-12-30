@@ -31264,6 +31264,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/CellMopp_3fa4e0` | `CellMopp::Function3fa4e0` (GUESS) | `sse-steam-1-7-104` / `0x3fa4e0` / 441 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3fa4e0.json` | matched | full | - |
 | - | `CellMopp::BuildLandCollision` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x3fa6a0` / 1514 | - | - | mapped | - | - |
 | `bshavok/CellMopp_3fac90` | `CellMopp::Function3fac90` (GUESS) | `sse-steam-1-7-104` / `0x3fac90` / 271 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x3fac90.json` | matched | full | - |
+| `bshavok/CellMopp_3fadb0` | `CellMopp::Function3fadb0` (GUESS) | `sse-steam-1-7-104` / `0x3fadb0` / 276 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3fadb0.json` | matched | full | - |
 | `unmapped/support/CellMopp_3faed0` | `CellMopp::Function3faed0` (GUESS) | `sse-steam-1-7-104` / `0x3faed0` / 147 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3faed0.json` | matched | full | - |
 | `unmapped/support/Obj3fb230` | `Function3fb230` (GUESS) | `sse-steam-1-7-104` / `0x3fb230` / 62 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3fb230.json` | matched | full | - |
 | `bshavok/HeightFieldWeldingTasklet_3fb280` | `Function3fb280` (GUESS) | `sse-steam-1-7-104` / `0x3fb280` / 35 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0x3fb280.json` | matched | full | - |
