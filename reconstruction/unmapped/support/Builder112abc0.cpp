@@ -7,8 +7,8 @@
 // Adapted bodies: none.
 #include "Builder112abc0.h"
 
-// Summarizes a nonempty batch. The provider returns at most kMaxProperties
-// properties per item.
+// Summarizes a nonempty batch. guess: the provider returns at most
+// kMaxProperties properties per item, as the summary has room for no more.
 void Builder112abc0::Summarize(const Batch112abc0& a_batch, Summary112abc0& a_summary)
 {
     const auto* item = a_batch.items;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing; the included bscore/MemoryContextScope.h, labelled there).
+// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; one name from the public Fallout: New Vegas sibling; the pinned image listing; the included bscore/MemoryContextScope.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the position type comes from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332

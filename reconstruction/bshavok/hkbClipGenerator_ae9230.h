@@ -4,7 +4,7 @@
 // hkaAnimationBinding: EXE_RTTI STANDIN; the merged bshavok/hkaAnimationBinding.h has the whole class but stands on another node header
 // hkaAnimation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // animation, duration, originalSkeletonName: OBSERVED; the member names in the image's class descriptions, as in the merged bshavok/hkaAnimationBinding.h
-// kModeLooping, g_maxEchoes20c2520, unk10: GUESS(low)
+// g_maxEchoes20c2520, unk10: GUESS(low)
 // hkbClipGenerator, startEcho, AnimationControl, hkReferencedObject, hkStringPtr: from bshavok/hkbClipGenerator_ae8210.h, labelled there
 #pragma once
 
@@ -30,9 +30,6 @@ public:
     hkaAnimation* animation;             // 18
 };
 static_assert(offsetof(hkaAnimationBinding, animation) == 0x18, "hkaAnimationBinding::animation offset");
-
-// A clip that begins again at its end.
-constexpr std::uint8_t kModeLooping = 1;
 
 // How many fading copies a clip may have.
 extern const std::int8_t g_maxEchoes20c2520;

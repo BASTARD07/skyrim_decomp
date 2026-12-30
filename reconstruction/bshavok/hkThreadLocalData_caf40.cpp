@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; names from the 2013 linker map; the sibling sources that hkThreadLocalData.h names).
 // Code origin: written from the pinned image listing after the unit of 0xcaf00, which has the same form.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

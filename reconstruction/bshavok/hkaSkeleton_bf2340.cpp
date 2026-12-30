@@ -7,7 +7,8 @@
 // Adapted bodies: RotateAndMove, from PackedVector::Rotate of bshavok/PackedVector_b4fba0.h (CC0-1.0)
 #include "hkaSkeleton_bf2340.h"
 
-// Turns a vector by a unit quaternion and adds the translation. PackedVector::Rotate takes the two products in the other order.
+// Carries a point from the space of a bone into the space around it: turns it by the unit quaternion, then adds the
+// translation. It has a body of its own because PackedVector::Rotate multiplies the side part in the other order.
 static inline __m128 RotateAndMove(__m128 a_rotation, __m128 a_vector, __m128 a_translation)
 {
     const __m128 side = PackedVector::Cross(a_rotation, a_vector);
