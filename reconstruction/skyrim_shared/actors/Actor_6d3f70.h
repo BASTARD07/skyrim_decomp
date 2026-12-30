@@ -8,8 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_1_o2.cpp:791 (the member names of CastPowerItem; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:209 (the name MagicItem::Unload, through the merged skyrim_shared/magic/MagicItem_150df0.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (named by the origin check after the code was written; nothing was adapted from it; CC0-1.0)
-// MagicItem, SpellItem, MagicTarget, ActorValueOwner, ActorState, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, TESObjectREFR, Actor, MagicCaster: EXE_RTTI; partial views
-// MagicSystem, CastingSource, SpellType, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem, SpellItem, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, TESObjectREFR, Actor, MagicCaster: EXE_RTTI; partial views
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// MagicSystem, CastingSource, SpellType, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, BSExtraData, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // TESObjectREFR::GetMagicCaster, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::actorState1, ActorState::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain words here
 // Actor::RemoveSpell, Actor::DeselectSpell, Actor::SlotTypes, kTotal, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::myKiller, Actor::checkMyDeadBodyTimer, Actor::voiceTimer, Actor::underWaterTimer, Actor::thiefCrimeStamp, Actor::actionValue, Actor::timerOnAction, Actor::editorLocCoord, Actor::editorLocRot, Actor::editorLocForm, Actor::editorLocation, Actor::actorMover, Actor::combatController, Actor::vendorFaction, Actor::emotionValue, Actor::intimidateBribeDayStamp, Actor::addedSpells, Actor::magicCasters, Actor::selectedSpells, Actor::selectedPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -35,6 +38,8 @@
 #include "../../gamebryo/nimain/NiPoint3_331c458.h"
 #include "../forms/TESForm_6b3a20.h"
 #include "../refs/BSPointerHandle_4792c0.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class ActiveEffect;
 class ActorMagicCaster;
@@ -222,39 +227,14 @@ public:
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
 // Partial view: the slots after the first are left out.
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-// Partial view: the slots after the first are left out.
 class IPostAnimationChannelUpdateFunctor
 {
 public:
     virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
-// The pieces of extra data and which kinds there are.
-class BaseExtraList
-{
-public:
-    struct PresenceBitfield;
-
-    virtual ~BaseExtraList();  // 00
-
-    BSExtraData*      data;      // 08
-    PresenceBitfield* presence;  // 10
-};
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
 
-// The extra data of a reference.
-class ExtraDataList
-{
-public:
-    BaseExtraList           _extraData;  // 00
-    mutable BSReadWriteLock _lock;       // 18
-};
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // Which object a reference places, and where.

@@ -6,7 +6,8 @@
 // TESObjectREFR::GetReferencePositionInSpace, ReferencePositionInSpace, position, space, a_ref: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, which defines the function
 // TESObjectREFR, Actor, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, Character: STANDIN EXE_RTTI; partial views with their full base lists
 // PlayerCharacter: STANDIN EXE_RTTI; partial view, only its first base is declared
-// OBJ_REFR, objectReference, angle, location, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, ExtraDataList, _extraData, ExtraDataList::_lock, BSAnimationGraphEvent, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, objectReference, angle, location, BSAnimationGraphEvent, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, Get3D2, IsDead, GetScale, GetParentCell, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members after the extra data list are 8 higher in this build
 // SpellDispelData, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, boolBits, updateTargetTimer, criticalStage, currentProcess, boolFlags, AIProcess, ActorHandle, DetectionState, a_target, a_priority: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState2, talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered, ActorState2::unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -37,6 +38,7 @@
 #include "skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "skyrim_shared/forms/TESForm_262b20.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class AIProcess;
 class Actor;
@@ -76,23 +78,6 @@ struct ReferencePositionInSpace
 };
 static_assert(sizeof(ReferencePositionInSpace) == 0x18, "ReferencePositionInSpace size");
 
-class BaseExtraList
-{
-public:
-    struct PresenceBitfield;
-
-    virtual ~BaseExtraList();  // 00
-
-    BSExtraData*      data;      // 08
-    PresenceBitfield* presence;  // 10
-};
-
-class ExtraDataList
-{
-public:
-    BaseExtraList   _extraData;  // 00
-    BSReadWriteLock _lock;       // 18
-};
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // A placed reference.

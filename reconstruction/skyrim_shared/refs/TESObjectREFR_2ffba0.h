@@ -1,19 +1,19 @@
 // Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
-// TESBoundObject, TESHealthForm: EXE_RTTI
-// TESObjectREFR, Actor, ActorValueOwner, ActorState1, BSExtraData, ExtraHealth, ExtraDataList, FormType, ExtraDataType, ActorValue, ACTOR_LIFE_STATE, lifeState, health, extraList, formType, actorState1, GetByType, GetActorValue, ActorCharacter, kHealth, kEssentialDown: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESHealthForm: EXE_RTTI
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESObjectREFR, Actor, ActorValueOwner, ActorState1, ExtraHealth, ExtraDataList, ExtraDataType, ActorValue, ACTOR_LIFE_STATE, lifeState, health, extraList, formType, actorState1, GetByType, GetActorValue, ActorCharacter, kHealth, kEssentialDown: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // Function2ffba0, GetFormHealth, objectReference, flagsLow, flagsHigh, valueOwner, g_fullHealth1b5bf14, g_noHealth17e2820, Slot00 to Slot05, unk*: GUESS(low)
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
+#include "../extradata/BSExtraData.h"
+#include "../forms/TESForm_6b3a20.h"
 
 enum class ExtraDataType : std::uint32_t
 {
@@ -30,13 +30,6 @@ enum class ACTOR_LIFE_STATE : std::uint32_t
     kEssentialDown = 7
 };
 
-class BSExtraData
-{
-public:
-    void* unk00;  // 00
-    void* unk08;  // 08
-};
-
 class ExtraHealth : public BSExtraData
 {
 public:
@@ -50,12 +43,6 @@ public:
     BSExtraData* GetByType(ExtraDataType a_type) const;  // callee at 0x17e840
 
     void* unk00;  // 00
-};
-
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();  // 00
 };
 
 class TESHealthForm

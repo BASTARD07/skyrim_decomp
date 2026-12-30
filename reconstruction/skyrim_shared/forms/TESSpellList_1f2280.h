@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESSpellList, TESSpellList::LoadGame, TESSpellList::SpellData, BaseFormComponent, TESForm, SpellItem, TESLevSpell, TESShout, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadForm, BGSLoadFormBuffer, BGSLoadFormBuffer::HasChange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESSpellList, TESSpellList::LoadGame, TESSpellList::SpellData, TESForm, SpellItem, TESLevSpell, TESShout, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadForm, BGSLoadFormBuffer, BGSLoadFormBuffer::HasChange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // actorEffects, spells, levSpells, shouts, numSpells, numlevSpells, numShouts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::LoadFormID: GUESS(low); names and members as in the merged units, bsscript/ScriptLocals_3426b0.h among them
 // SpellAllocation, kSpellArray, kChangeSpellList, apLoadGameBuffer, a_bytes, a_block, a_bit, unk<offset>: GUESS(low); names chosen here
@@ -15,6 +16,7 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
+#include "../../declarations/BaseFormComponent.h"
 
 // A form of the game's data.
 class TESForm
@@ -106,12 +108,6 @@ inline void operator delete[](void* a_block, SpellAllocation)
 {
     MemoryManager::Instance().Deallocate(a_block, false);
 }
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // The spells and shouts that a form gives.
 class TESSpellList : public BaseFormComponent

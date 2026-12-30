@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public Fallout 4 sibling decompilation, for names; names taken from merged units of this project, some of them from sibling symbol files).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, TESObjectREFR, TESBoundObject, TESRace, TESFaction, BGSScene, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, TESRace, TESFaction, BGSScene, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
 // Actor::StartCombat, Actor::AttackPlayerOnSight, ActorProcess::IsArrested, ActorProcess::ClearRunOncePackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetShouldAttackActor: SYMBOLS(tesv-2013-map); as named in the merged unit bsscript/Script_330e90.h
 // Actor::GetCrimeFaction: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -12,7 +13,7 @@
 // Actor::{BoolBits, BoolFlags}, kDead, kAttackOnSight: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::EndCurrentPackage: GUESS(low); as in the merged units that call or define them
 // Actor::{CanFightWhileRidden, GetMovementSpeedFactor, GetUnarmedReach, FactionAttacksPlayerOnSight, GetBestWeaponEntry, GetAggression, GetConfidence, IsRunningCombatOverride, UpdateAfterCombatStart, HasBoolBit, HasBoolFlag}: GUESS(low); roles read from the callees
-// TESBoundObject::formType, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
 // InventoryEntryData, InventoryEntryData::{object, extraLists, countDelta}: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorEquipManager::EquipEntry: GUESS(low)
@@ -36,11 +37,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_2_f2.cpp:532 resembles TESRace::HasFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::IsBeingRidden, GetLifeState, TESFaction::IsPlayerEnemy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetDistanceBetweenSquared, ACTOR_ACTION_TYPE, ObjectRefHandle, ObjectRefHandle::handle, TESRace::flags2: GUESS(low)
+// TESForm::formType, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../forms/TESForm_6b3a20.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -102,17 +105,6 @@ public:
     bool IsPlayerEnemy() const;  // callee at 0x3b4a90
 };
 
-enum class FormType : std::uint8_t
-{
-    Weapon = 0x29,
-};
-
-class TESBoundObject
-{
-public:
-    std::uint8_t unk00[0x1A];  // 00
-    FormType     formType;     // 1A
-};
 static_assert(offsetof(TESBoundObject, formType) == 0x1A, "TESBoundObject::formType offset");
 
 class InventoryEntryData

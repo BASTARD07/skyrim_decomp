@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and sibling sources through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the inlined search for an entry is the merged one in InventoryChanges_23f0c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectREFR::GetContainer, TESContainer, TESContainer::~TESContainer, containerObjects, numContainerObjects, ContainerObject, ContainerObject::count, ::obj, TESBoundObject, formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// unk00, total, container, objects, object, entry, node, extra, reference, numObjects, i: GUESS(low)
+// TESObjectREFR, TESObjectREFR::GetContainer, TESContainer, TESContainer::~TESContainer, containerObjects, numContainerObjects, ContainerObject, ContainerObject::count, ::obj, formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// total, container, objects, object, entry, node, extra, reference, numObjects, i: GUESS(low)
 // InventoryChanges, InventoryEntryData, BSSimpleList: from InventoryChanges_23f0c0.h, labelled there
 #pragma once
 
@@ -10,14 +11,8 @@
 #include <cstdint>
 
 #include "InventoryChanges_23f0c0.h"
+#include "../forms/TESForm_6b3a20.h"
 
-// An object that can be placed in the world or carried. Partial view: only its form ID.
-class TESBoundObject
-{
-public:
-    std::uint8_t  unk00[0x14];  // 00
-    std::uint32_t formID;       // 14
-};
 static_assert(offsetof(TESBoundObject, formID) == 0x14, "TESBoundObject::formID offset");
 
 // An object that a container holds from the start.

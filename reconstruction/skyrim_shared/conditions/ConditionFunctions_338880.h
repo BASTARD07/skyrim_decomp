@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsPlayerActionActive: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESObjectREFR, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // PLAYER_ACTION: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); int-sized as the merged unit skyrim_shared/actors/PlayerCharacter_7559b0.h declares it
 // PlayerCharacter::IsActionInList: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as the merged unit skyrim_shared/actors/PlayerCharacter_7559b0.h declares it
 // g_player3230778: GUESS(low); the spelling of the merged units bsscript/Actor_6abc00.h and bsscript/Actor_9ff9b0.h
@@ -16,14 +17,10 @@
 #include <cstdint>
 
 #include "Script.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 enum class PLAYER_ACTION : std::int32_t
 {
-};
-
-class TESObjectREFR
-{
-public:
 };
 
 class PlayerCharacter : public TESObjectREFR
