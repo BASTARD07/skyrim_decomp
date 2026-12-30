@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, AIProcess, ActorValueOwner, BSReadWriteLock, ExtraDataList, LockForRead, MagicTarget, RestoreActorValue, TESAmmo, TESNPC, TESObjectARMO, TESForm, TESObjectREFR, TESObjectWEAP, TESRace, UnlockForRead: CRASHLOGGER_PDB(59818@2026.10.24)
 // Func139, GetEquippedWeapon: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BaseExtraList, BSReadLockGuard, ExtraDataType, GetActorValue, GetBaseActorValue, GetPermanentActorValue, IsAMount, IsDisabled, IsInvulnerable, ModActorValue, OBJ_REFR, SetBaseActorValue, _extraData, _lock, actorState1, boolFlags, currentProcess, data, extraList, formFlags, formID, kInteraction, movementController, objectReference, presence, race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseExtraList, BSReadLockGuard, ExtraDataType, GetActorValue, GetBaseActorValue, GetPermanentActorValue, IsAMount, IsDisabled, IsInvulnerable, OBJ_REFR, SetBaseActorValue, _extraData, _lock, actorState1, boolFlags, currentProcess, data, extraList, formFlags, formID, kInteraction, movementController, objectReference, presence, race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorBase, Function1573e0, Functiona010d0, IVirtualMachine, MovementController6a4470, Slot00 to SlotE5, gap08, gap10, gap18, gap20, gap48, gap90, gap98, gapA8, gapC0, gapCC, gap100, gap158, gap200, lock, lockCount, magicTarget, writerThread: GUESS(low)
 // animationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function721330, Function721400, Function721640, Function721350, gap00: GUESS(low)
@@ -14,11 +14,7 @@
 #include <cstdint>
 
 #include "ActorBase.h"
-
-namespace BSScript
-{
-    class IVirtualMachine;
-}
+#include "../../bsscript/ActorValueOwner_6921a0.h"
 
 class MovementController6a4470;
 class TESAmmo;
@@ -27,18 +23,6 @@ class TESObjectWEAP;
 class TESRace;
 class TESNPC;
 class AIProcess;
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_av);
-    virtual float GetPermanentActorValue(std::int32_t a_av);
-    virtual float GetBaseActorValue(std::int32_t a_av);
-    virtual void SetBaseActorValue(std::int32_t a_av, float a_value);
-    virtual void ModActorValue(std::int32_t a_av, float a_value);
-    virtual void RestoreActorValue(std::uint32_t a_modifier, std::int32_t a_av, float a_value);
-};
 
 class Actor : public ActorBase, public ActorValueOwner
 {

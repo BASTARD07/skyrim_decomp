@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "BSHandleRefObject_67e8d0.h"
 
 class BSFixedString
 {
@@ -69,28 +70,6 @@ class AIProcess
 {
 public:
     void Function6ffeb0(std::int32_t index, std::uint16_t value);
-};
-
-class TESForm
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();  // 00
-
-    std::uint8_t unk08[8];  // 08
-};
-
-class BSTEventSink
-{
-public:
-    virtual void Unk_00();  // 00
 };
 
 class TESObjectREFR :

@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../extradata/BSReadLockGuard_16e240.h"
 
 struct NiPoint3
 {
@@ -53,33 +54,6 @@ public:
 };
 static_assert(offsetof(ExtraStartingPosition, startPosition) == 0x10, "startPosition offset");
 static_assert(offsetof(ExtraStartingPosition, location) == 0x28, "location offset");
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& owner) : held(&owner) { held->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (held) {
-            held->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
 
 class ExtraDataList
 {

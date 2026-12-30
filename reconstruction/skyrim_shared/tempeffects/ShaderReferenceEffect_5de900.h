@@ -24,6 +24,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../refs/TESObjectREFR_785fe0.h"
 #include "ShaderReferenceEffect_5e05e0.h"
+#include "ReferenceEffectController_5d6b70.h"
 
 extern const NiRTTI NiRTTI_BSFadeNode;
 
@@ -120,28 +121,6 @@ public:
     virtual float GetAlpha();  // E2
 
     float Function6d45e0();  // callee at 0x6d45e0
-};
-
-// Tells an effect where it is attached.
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();  // 00
-    virtual void Slot01();                 // 01
-    virtual void Slot02();                 // 02
-    virtual void Slot03();                 // 03
-    virtual void Slot04();                 // 04
-    virtual void Slot05();                 // 05
-    virtual void Slot06();                 // 06
-    virtual void Slot07();                 // 07
-    virtual void Slot08();                 // 08
-    virtual void Slot09();                 // 09
-    virtual void Slot0A();                 // 0A
-    virtual void Slot0B();                 // 0B
-    virtual void Slot0C();                 // 0C
-    virtual void Slot0D();                 // 0D
-    virtual void Slot0E();                 // 0E
-    virtual NiAVObject* GetAttachRoot();   // 0F
 };
 
 // A colour with alpha.

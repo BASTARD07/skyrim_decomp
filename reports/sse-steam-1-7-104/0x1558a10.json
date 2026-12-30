@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "f6a714e0622159e255f57f0d5e7aad98443f82ee9e0a4832d1a7647519a9a651",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.cpp",
+          "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.h",
+          "reconstruction/bsshader/NiPointer_21fea0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7a65b9e69687059b365575f98c45b0fc974adaa2c2c4539297a4b3a7f8add115",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "8a463bc0b09cdaa1bbb63da66bd001ae36a1f5f0e3228e6027d2a907349d60be",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52699007736,
+    "rva": "0x1558a10",
+    "schema": 2,
+    "source_sha256": "3a761c9364e15c979e0426a7ad2cb30a1b7ecca1d05c402a134c52913eda709d",
+    "status": "pass",
+    "symbols": [
+      "?CopyFrom@BSDistantTreeShaderProperty@@QEAAXAEBV1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7a65b9e69687059b365575f98c45b0fc974adaa2c2c4539297a4b3a7f8add115",
+      "normalized_sha256": "8a463bc0b09cdaa1bbb63da66bd001ae36a1f5f0e3228e6027d2a907349d60be",
+      "rva": 22383120,
+      "size": 93
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "alphatech-development with Claude Code",
+  "function_id": "sse-steam-1-7-104-0x1558a10",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "70a43697824af493f2fdda1c4af1f6cde3cd1e630eb9a4dee5d6e61a1cddbf4f",
+          "code_sections": 1,
+          "object_sha256": "f6a714e0622159e255f57f0d5e7aad98443f82ee9e0a4832d1a7647519a9a651"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 89,
+          "code_bytes_total": 93,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22383120,
+          "size": 93,
+          "symbol": "?CopyFrom@BSDistantTreeShaderProperty@@QEAAXAEBV1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.cpp",
+          "source_revision": "3a761c9364e15c979e0426a7ad2cb30a1b7ecca1d05c402a134c52913eda709d"
+        },
+        "symbol_map_sha256": "18648ccf707501a6eb0ccee70f2fb739c16588d8f6f4cf01994312d617c5707b",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1558a10"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.cpp",
+    "digest": "3a761c9364e15c979e0426a7ad2cb30a1b7ecca1d05c402a134c52913eda709d",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.cpp",
+      "reconstruction/bsshader/BSDistantTreeShaderProperty_1558a10.h",
+      "reconstruction/bsshader/NiPointer_21fea0.h"
+    ]
+  },
+  "submitter": "alphatech-development",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/18648ccf707501a6eb0ccee70f2fb739c16588d8f6f4cf01994312d617c5707b.json",
+    "sha256": "18648ccf707501a6eb0ccee70f2fb739c16588d8f6f4cf01994312d617c5707b"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
