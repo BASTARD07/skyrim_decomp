@@ -9,7 +9,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntityListener, hkpEntity, EntityAddedCallback, EntityRemovedCallback, EntityShapeSetCallback, EntitySetMotionTypeCallback, EntityDeletedCallback, a_entity, NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkEntityListener: EXE_RTTI
-// Slot06, Slot07, Slot08, GetListedObject, AddObject, objectMask, unk0C, objects, a_object, ObjectRing, ObjectRing::Iterator, Begin, End, node, a_node, a_rhs, a_place, found, place, end, nextNode, previousNode, held, sentinel, FreeNode, ObjectRing::EnsureSentinel, ObjectRing::PushFront, ObjectRing::Find, ObjectRing::Erase, NewNode, CreateNode, kListenerMemoryContext: GUESS(low)
+// Slot06, Slot07, Slot08, GetListedObject, AddObject, RemoveObject, objectMask, unk0C, objects, a_object, ObjectRing, ObjectRing::Iterator, Begin, End, node, a_node, a_rhs, a_place, found, place, end, nextNode, previousNode, held, sentinel, FreeNode, ObjectRing::EnsureSentinel, ObjectRing::PushFront, ObjectRing::Find, ObjectRing::Erase, NewNode, CreateNode, kListenerMemoryContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -184,7 +184,8 @@ public:
     virtual void         Slot08();                             // 08
     virtual NiRefObject* GetListedObject(hkpEntity* a_entity);  // 09, at 0x1081f00: the engine object of a body, or null when its kind is not wanted
 
-    void AddObject(NiRefObject* a_object);  // compared: 0x1081cb0
+    void AddObject(NiRefObject* a_object);     // compared: 0x1081cb0
+    void RemoveObject(NiRefObject* a_object);  // compared: 0x1081df0
 
     std::uint32_t objectMask;  // 08
     std::uint8_t  unk0C;       // 0C

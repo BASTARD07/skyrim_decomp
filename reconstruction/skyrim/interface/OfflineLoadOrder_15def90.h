@@ -58,10 +58,13 @@ class LoadOrder : public UI_page
 {
 public:
     void UpdateHints();                                           // compared: 0x15f6f10
+    void Function15f7c00();                                       // compared: 0x15f7c00
     bool HitTest(const UIPoint& a_point, UIHit* a_hit) override;  // compared: 0x15f6600
 
     LoadOrderBox* list;            // 68
-    std::uint64_t unk70[0x3];      // 70
+    std::uint32_t focus;           // 70
+    std::uint32_t unk74;           // 74
+    std::uint64_t unk78[0x2];      // 78
     bool          usesOtherPanel;  // 88
     std::uint8_t  unk89[0xF];      // 89
     SidePanel_15f6f10* sidePanel;  // 98
