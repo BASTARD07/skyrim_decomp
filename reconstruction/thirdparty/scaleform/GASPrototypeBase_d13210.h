@@ -30,7 +30,7 @@ class FunctionValued13210 : public GASValue
 {
 public:
     explicit FunctionValued13210(const BoundFunction& a_function);  // callee at 0xd0baa0
-    explicit FunctionValued13210(const ConversionMethoddb5180& a_function);
+    explicit FunctionValued13210(const ConversionMethoddb5180& a_function);  // callee at 0xd0baa0
 };
 static_assert(sizeof(FunctionValued13210) == 0x20, "FunctionValued13210 size");
 

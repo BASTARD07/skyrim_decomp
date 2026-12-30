@@ -13,7 +13,7 @@
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
 // IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
 // GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
-// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectFunctionReference, kWeakFrame, kWeakFunction, Init, SetLocalFrame, localFrame, GASMemberKey, FindMemberIndexSensitive, FindMemberIndexInsensitive, AssignFunctionValue, operator=, propertyFlags, resolver, members: GUESS(low)
+// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectMember::GASObjectMember, GASObjectMember::operator=, GASObjectMember::GetMemberValue, GASObjectFunctionReference, GASObjectFunctionReference::GASObjectFunctionReference, GASObjectFunctionReference::operator=, GASObjectFunctionReference::~GASObjectFunctionReference, kWeakFrame, kWeakFunction, Init, SetLocalFrame, function, localFrame, flags, GASMemberKey, name, FindMemberIndexSensitive, FindMemberIndexInsensitive, AssignFunctionValue, operator=, propertyFlags, resolver, members: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"

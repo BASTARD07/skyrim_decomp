@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers and CrashLogger PDB names through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd12b80 GASPrototypeBase::Functiond12b80
 // CI hash: 0xd12b80 ?Functiond12b80@GASPrototypeBase@@QEAA_NPEAVGASObject@@PEAVGASStringContext@@AEBVGASString@@PEAVGASValue@@_N@Z
 // FindMemberEntrySensitive, FindMemberEntryInsensitive: GUESS(low) STANDIN; entry lookups for Functiond12b80, with the absent result as null
