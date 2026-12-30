@@ -8,8 +8,8 @@
 // unk00, unk08, unk10, unk18, ptr, currentPos08, readFn10, SendEvent, VFunc0B, Function159aad0, VFunc13, VFunc14: GUESS(low) STANDIN
 // BSFile::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); see bssystem/Archive_eb4ba0.h
 // a_arg1, a_payload, a_out, a_mode, a_bufSize, a_flag, a_size, a_buf, a_sizes, a_count, a_event: GUESS(low) STANDIN
-// SaveDiskFile159c460, Function159c460, Function159c580, Functionebebb0, VFunc0A, a_path, a_access, a_open, a_bytes: GUESS(low) STANDIN
-// WriteTo, a_file, a_written, a_buffer, BSFile159cb90, unk168: GUESS(low) STANDIN; the save buffer's file base is inferred from the close call and the filename offset
+// Function159c460, Function159c580, Functionebebb0, VFunc0A: GUESS(low) STANDIN
+// WriteTo, a_file, a_written, a_buffer, BSFile159cb90, unk168: GUESS(low) STANDIN; the file base is inferred from NiFile::Functionebebb0 and the offset of BSFile::fileName
 // BSSystemFile, Write, Error, kSuccess: from bssystem/StreamBuffer_ed7360.h, labelled there
 #pragma once
 
@@ -75,7 +75,10 @@ public:
     virtual void VFunc13(std::uint32_t a_size);   // 13 (0x98)
     virtual void* VFunc14();                      // 14 (0xA0)
 
-    BSSystemFile::Error WriteTo(BSSystemFile& a_file, std::uint64_t& a_written);
+    BSSystemFile::Error WriteTo(BSSystemFile& a_file, std::uint64_t& a_written)
+    {
+        return a_file.Write(VFunc14(), static_cast<std::uint32_t>(VFunc0A()), a_written);
+    }
 };
 
 struct SaveBufferPtr159cb90
@@ -109,13 +112,6 @@ static_assert(sizeof(SaveEvent159cb90) == 0x28, "SaveEvent159cb90 size");
 struct SaveEventSource159cb90
 {
     void SendEvent(const SaveEvent159cb90* a_event);
-};
-
-class SaveDiskFile159c460 : public BSSystemFile
-{
-public:
-    SaveDiskFile159c460(const char* a_path, std::uint32_t a_access, std::uint32_t a_open, bool a_flag, std::uint64_t a_bytes);
-    ~SaveDiskFile159c460();
 };
 
 class BSWin32SaveDataSystemUtility

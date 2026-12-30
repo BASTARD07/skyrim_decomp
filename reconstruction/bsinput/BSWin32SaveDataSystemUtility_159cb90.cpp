@@ -11,18 +11,13 @@
 #include "BSWin32SaveDataSystemUtility_159cb90.h"
 #include "skyrim_shared/saveload/BSSaveDataSystemUtility_159afa0.h"
 
-inline BSSystemFile::Error SaveBuffer159cb90::WriteTo(BSSystemFile& a_file, std::uint64_t& a_written)
-{
-    return a_file.Write(VFunc14(), static_cast<std::uint32_t>(VFunc0A()), a_written);
-}
-
 void BSWin32SaveDataSystemUtility::Function159c460(SaveBufferPtr159cb90& a_buffer, const SavePayload159cb90* a_payload)
 {
     std::uint16_t status = 0;
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
+        BSSystemFile file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -39,7 +34,7 @@ void BSWin32SaveDataSystemUtility::Function159c580(SaveBufferPtr159cb90& a_buffe
     a_buffer.ptr->Functionebebb0();
 
     {
-        SaveDiskFile159c460 file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
+        BSSystemFile file(SaveNameOr(a_buffer.ptr->fileName, g_text1909270), 2, 2, false, 0);
         std::uint64_t written = 0;
         if (a_buffer.ptr->WriteTo(file, written) != BSSystemFile::Error::kSuccess) {
             status = 2;
@@ -50,7 +45,7 @@ void BSWin32SaveDataSystemUtility::Function159c580(SaveBufferPtr159cb90& a_buffe
     unk08.SendEvent(&event);
 }
 
-// Opens the save file for the buffer returned by Function159aad0, reads its contents into the buffer, sends a SaveEvent159cb90, and deletes the buffer.
+// The PDB prototype omits both arguments. Function159aad0 takes the first, and the completion event takes the second.
 void BSWin32SaveDataSystemUtility::Unk_11(void* a_arg1, const SavePayload159cb90* a_payload)
 {
     SaveBufferPtr159cb90 buf = Function159aad0(a_arg1, false);
