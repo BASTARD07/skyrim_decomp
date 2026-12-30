@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline lookups that return null, by value and by reference",
+        "an out parameter",
+        "the entry first and then its object"
+      ],
+      "still_differs": "the null test of the ingredient on the path of a wrong index",
+      "suspected_cause": "an inlined lookup that returns null",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

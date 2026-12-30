@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "member order, constants and locals"
+      ],
+      "still_differs": "the original clears wide fields with constants and keeps two narrow zeros; 199 of 213 bytes long",
+      "suspected_cause": "locals that stay alive",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -80,6 +80,10 @@ struct StoredRefHandle
 class PathingRequestFly : public PathingRequest
 {
 public:
+    PathingRequestFly();  // callee at 0x4f5230
+
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0, the engine heap
+
     StoredRefHandle actorHandle;      // 100
     TESIdleForm*    idle;             // 108
     float           idleTargetSpeed;  // 110
@@ -97,8 +101,6 @@ class PathingRequestFlyHover : public PathingRequestFly
 public:
     PathingRequestFlyHover();  // callee at 0x4f60c0
     ~PathingRequestFlyHover() override;
-
-    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0, the engine heap
 
     NiPoint3                                       hoverPoint;  // 128
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> goals;       // 138
