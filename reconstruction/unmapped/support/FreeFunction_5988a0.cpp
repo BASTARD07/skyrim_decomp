@@ -13,21 +13,21 @@ void Function5988a0(Info_5988a0 a_info, void* a_callback)
 {
     g_lastPercent3210fbc = 0;
     // literal: OBSERVED; empty string
-    g_name3210f50.Set("");
-    g_unk3210f60 = a_info.unk00;
-    g_unk3210f64 = a_info.unk04;
+    g_text3210f50.Set("");
+    g_unk3210f60.unk00 = a_info.unk00;
+    g_unk3210f60.unk04 = a_info.unk04;
     // literal: OBSERVED; empty string
-    g_text3210f68.Set(a_info.str08.pString ? a_info.str08.pString : "");
+    g_unk3210f60.str08.Set(a_info.str08.pString ? a_info.str08.pString : "");
     // literal: OBSERVED; empty string
-    g_text3210f78.Set(a_info.str18.pString ? a_info.str18.pString : "");
+    g_unk3210f60.str18.Set(a_info.str18.pString ? a_info.str18.pString : "");
     g_callback20b43c0 = a_callback;
     Handler_598020* const handler = a_info.GetHandler();
     if (handler) {
-        handler->Slot03(&g_name3210f50);
+        handler->Slot03(&g_text3210f50);
     }
     Function598760(0x16u, -1);
 
-    if (Function5f3e70(g_table32049c0, g_callback20b43c0) == kTableReady) {
+    if (Function5f3e70(g_table32049c0, g_callback20b43c0) == kState101) {
         const std::uint32_t steps = ++g_steps3210fc0;
         if (steps > 2) {
             const float share = static_cast<float>(steps - 1) / static_cast<float>(g_stepCount3210fc8);
@@ -37,7 +37,7 @@ void Function5988a0(Info_5988a0 a_info, void* a_callback)
             // NOTE: original hands over every argument as a text; for the number only the lower half of the word is set
             arguments.push_back(percent.text);
             // literal: OBSERVED; empty string
-            arguments.push_back(g_text3210f78.pString ? g_text3210f78.pString : "");
+            arguments.push_back(g_unk3210f60.str18.pString ? g_unk3210f60.str18.pString : "");
             SendEvent_598760(kProgressEvent, arguments, false);
         }
     }

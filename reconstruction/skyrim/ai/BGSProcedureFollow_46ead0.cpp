@@ -5,6 +5,7 @@
 // 0x46ead0 BGSProcedureFollow::InitExecState
 // CI hash: 0x46ead0 ?InitExecState@BGSProcedureFollow@@UEBAXAEAVBGSProcessContext@@@Z
 // Adapted bodies: BGSProcedureFollow::InitExecState, from BGSProcedureFollowTo::InitExecState of the merged skyrim/ai/BGSProcedureFollowTo_46f1f0.cpp, which follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f4.cpp:741 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f4.cpp:741 (the merged BGSProcedureFollowTo::InitExecState, which this body follows, adapts it; CC0-1.0)
 #include "BGSProcedureFollow_46ead0.h"
 
 // Sets up the follow state: looks for a target that names a live reference, stores the handle of the first target, tells the actor's

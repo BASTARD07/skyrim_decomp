@@ -5,6 +5,7 @@
 // 0x55cc60 DragonCameraState::HandleLookInput
 // CI hash: 0x55cc60 ?HandleLookInput@DragonCameraState@@QEAAXAEBUNiPoint2@@@Z
 // Adapted bodies: DragonCameraState::HandleLookInput, from HorseCameraState::HandleLookInput of the merged skyrim/camera/HorseCameraState_8f71e0.cpp, which adapts momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_7_f2.cpp:186 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_7_f2.cpp:186 (the merged HorseCameraState::HandleLookInput, which this body follows, adapts it; CC0-1.0)
 #include "DragonCameraState_55cc60.h"
 
 // Turns the look input into camera rotation; without a controller the pitch follows the player's own; it stays within limits, and looking down moves the camera back.
