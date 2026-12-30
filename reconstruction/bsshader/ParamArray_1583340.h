@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis (the pinned image listing); sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (binary-analysis (the pinned image listing); sibling source f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0
@@ -6,7 +6,7 @@
 // ImageSpaceEffect: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); size 0x90 and an out-of-line destructor, the callee at 0x1553a30, which the target calls
 // ParamArray, ParamArray::SetAt, ImageSpaceEffectParam, params: STANDIN GUESS(low); the array of the NiTArray shape at 28 (vtable, data, capacity, free index, size, growth) with its set-at routine inlined, as read from the listing
 // _data, _capacity, _freeIdx, _size, _growthSize: GUESS(low); the names follow NG's NiTArray members, here public
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_8_o2.cpp:257 resembles ParamArray::operator[] (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412c0000_8_o2.cpp:257 resembles ParamArray::operator[] (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstdint>

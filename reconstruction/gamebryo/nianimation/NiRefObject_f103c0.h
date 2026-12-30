@@ -6,7 +6,7 @@
 // MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitNiMemoryManager, refCount, unk0C: GUESS(low)
 // MemoryManager: STANDIN GUESS(low); a reduced view of the engine heap
-// NiRefObject: STANDIN EXE_RTTI; reduced views declaring only what this unit uses
+// NiRefObject: STANDIN EXE_RTTI; a reduced view, only what the units use is declared
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,7 @@ class MemoryManager
 public:
     void* Allocate(std::uint32_t byteCount, std::int32_t alignment, bool alignmentRequired);
 };
-// The engine memory manager and its once-init state; each unit declares only the members it uses.
+// The engine memory manager and its once-init state; only the members the units use are declared.
 extern MemoryManager g_memoryManager369a810;
 extern std::uint32_t g_memoryManagerState369ac98;
 void InitNiMemoryManager(MemoryManager* manager, std::uint32_t* state);

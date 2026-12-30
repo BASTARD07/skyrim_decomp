@@ -10,10 +10,3 @@
 #include <cstddef>
 #include <cstdint>
 #include "BSSimpleList_14d290.h"
-
-extern "C" {
-    extern std::uint32_t MemMgrGuard_369ac98;
-    extern std::uint8_t MemMgrInst_369a810[1];
-    void __cdecl MemMgrEnsure_cde810(void* self, std::uint32_t* state);
-    void* __cdecl MemMgrAlloc_cde250(void* self, std::size_t size, std::uint32_t align, bool alignReq);
-}

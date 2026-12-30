@@ -4,9 +4,10 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/niviscontroller.cpp:92
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0
-// NiTransformController, NiTransformController::IsTargetOfType: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name, identity with this function unproven
+// NiTransformController, NiTransformController::IsTargetOfType: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name, identity with the compared functions unproven
 // NiRTTI, NiObjectNET: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the units cite more than one sibling, which one a declaration follows is not recorded
 // NiRTTI, NiObjectNET, m_pcName, GetRTTI: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; the units cite more than one sibling, which one a declaration follows is not recorded
+// g_011f4428_arg1, m_pkBase: GUESS(low)
 // NiObjectNET::Unk0 and the other numbered slots: GUESS(low)
 #pragma once
 

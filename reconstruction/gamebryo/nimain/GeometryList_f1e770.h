@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image and labelled declarations; local pinned-image analysis and labelled declarations).
-// Code origin: reconstructed from the local image using the declarations below; reconstructed from the local listing and the sources named below.
+// Code origin: reconstructed from the local image and listing, using the declarations and sources named below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAccumulator, NiBackToFrontAccumulator, BSGeometry, itemsList, numItems, maxItems, items, depths, currItem: CRASHLOGGER_PDB(59818@2026.10.24)

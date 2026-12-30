@@ -5,8 +5,8 @@
 // S_EffectArray, SetSize, ImageSpaceEffect, m_effectTextures, ImageSpaceTexture, m_00, m_01, m_02, m_04, m_08, m_0c, FourFloatVector, x, y, z, w, S_00b5a590_Matrix, m_10, m_20, m_30, m_40: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
 // Adapted helpers: ImageSpaceTexture, S_00b5a590_Matrix
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectradialblur.cpp:287
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectradialblur.cpp:203 resembles ImageSpaceTexture::ImageSpaceTexture (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectradialblur.cpp:266 resembles S_00b5a590_Matrix::S_00b5a590_Matrix (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectradialblur.cpp:203 resembles ImageSpaceTexture::ImageSpaceTexture (similar body; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectradialblur.cpp:266 resembles S_00b5a590_Matrix::S_00b5a590_Matrix (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 struct S_EffectArray

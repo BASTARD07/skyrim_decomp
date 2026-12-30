@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code declarations; the pinned image listing; sibling source f4_decomp, only named by the origin check).
+// Source exposure: mixed (sibling game-code declarations; the pinned image listing; sibling source f4_decomp, cited for a resemblance only).
 // Code origin: adapted from the sibling list header, then checked against the image listing; adapted bodies listed below from fo4-private@1b765c70.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,13 +7,20 @@
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low); the heap singleton, its init guard and its allocation call
 // Adapted bodies: BSSimpleList::AddTail (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210), listed in the header.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14048f420.cpp:54 resembles BSSimpleList::AddTail (similar body; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 class TESPackage;
+
+extern "C" {
+    extern std::uint32_t MemMgrGuard_369ac98;
+    extern std::uint8_t MemMgrInst_369a810[1];
+    void __cdecl MemMgrEnsure_cde810(void* self, std::uint32_t* state);
+    void* __cdecl MemMgrAlloc_cde250(void* self, std::size_t size, std::uint32_t align, bool alignReq);
+}
 
 template <class T>
 class BSSimpleList
