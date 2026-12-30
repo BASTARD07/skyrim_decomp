@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "763fcfc8244c66c049cc954369fe3b9fc84c7dcb8e0b43ee0b67bbbb01632bd1",
+        "object_sha256": "411d9b3866dd4cf0e11054b4c4402a4afef55033a75b79db3631accec471d418",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/leaves/RecordUpdates.h",
@@ -49,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9cdd7bbd99aaebdd1de4b22efa45bf27e471abe3",
+    "base_sha": "532d5e6cebb2f120a1af8f25c7923ce1d4d260c6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0f314bb7fce0415a8c65bb3bf09f2460e3ad7e03",
+    "head_sha": "50befa777891c919fdd7da6fcbe0068a7998a52f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52624570552,
+    "run_id": 52807071712,
     "rva": "0x131c130",
     "schema": 2,
-    "source_sha256": "756a731e4d5f45ea35eb5773500d62f77db90522fe1f6f52a754fd8a2fe0cdf2",
+    "source_sha256": "ae3bcc56440244e8575ffc1da465ff269234672562c6f0d06077c6fa9039a9f4",
     "status": "pass",
     "symbols": [
       "?Function131c130@@YA?AV?$UniquePtr13126d0@VOperation_13ca480@@@@AEBV?$shared_ptr@VSession@@@std@@AEBQEBUInput13203c0@@AEBQEAVClient13126d0@@AEBVSettingsRef@@$$QEAV?$UniquePtr13126d0@UResponse13203c0@@@@@Z"
@@ -112,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "87361fad92627dfb4ee5e3bee854f034e5409877322e82db7fde4f06f2c8e9da",
           "code_sections": 1,
-          "object_sha256": "763fcfc8244c66c049cc954369fe3b9fc84c7dcb8e0b43ee0b67bbbb01632bd1"
+          "object_sha256": "411d9b3866dd4cf0e11054b4c4402a4afef55033a75b79db3631accec471d418"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_131c130.cpp",
-          "source_revision": "756a731e4d5f45ea35eb5773500d62f77db90522fe1f6f52a754fd8a2fe0cdf2"
+          "source_revision": "ae3bcc56440244e8575ffc1da465ff269234672562c6f0d06077c6fa9039a9f4"
         },
         "symbol_map_sha256": "091505ae9303afbb38a2607b76772ba0a8b215ad8cc0d1b80fcdc25cfd250e73",
         "target": {
@@ -188,7 +188,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_131c130.cpp",
-    "digest": "756a731e4d5f45ea35eb5773500d62f77db90522fe1f6f52a754fd8a2fe0cdf2",
+    "digest": "ae3bcc56440244e8575ffc1da465ff269234672562c6f0d06077c6fa9039a9f4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/leaves/RecordUpdates.h",

@@ -22,6 +22,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "implemented wrapper plus direct indexed shout loop",
+        "tested reference loop variable",
+        "tested unsigned loop index",
+        "tested early return form"
+      ],
+      "still_differs": "Full code size matched, but two target unwind entries had no candidate counterpart and the value and frame-pointer home slots were swapped",
+      "suspected_cause": "The source shape gives a different schedule and unwind layout around the shout-level loop.",
+      "best_similarity": 83.98,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

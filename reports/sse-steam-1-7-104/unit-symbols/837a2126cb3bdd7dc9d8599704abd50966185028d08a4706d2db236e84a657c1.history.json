@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/837a2126cb3bdd7dc9d8599704abd50966185028d08a4706d2db236e84a657c1.json",
+  "versions": [
+    {
+      "sha256": "837a2126cb3bdd7dc9d8599704abd50966185028d08a4706d2db236e84a657c1",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateMultiBound190d30@@YAPEAVBSMultiBound@@V?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "??2BSMultiBoundAABB@@SAPEAX_K@Z",
+        "??0BSMultiBoundAABB@@QEAA@XZ",
+        "?Function301a50@TESObjectREFR@@QEAAPEAUNiPoint3@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSMultiBoundOBB@@QEAA@XZ",
+        "?g_identityMatrix20ced98@@3UNiMatrix3@@B",
+        "?GetTransform@TESObjectREFR@@QEBAXAEAUNiTransform@@@Z",
+        "??0BSMultiBound@@QEAA@XZ",
+        "??1ScopedMemoryContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

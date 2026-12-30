@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a scratch owner derived from the shared temporary output, local track copies, explicit release and two ownership guards."
+      ],
+      "still_differs": "The pointer remains cached with explicit release but the cleanup boundaries differ. An owner guard adds stack storage.",
+      "suspected_cause": "The compiler may need to see the graph track constructor to establish whether its buffer escapes.",
+      "best_similarity": 75.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -16,6 +16,7 @@
 // TESObjectREFR, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, currentWaterType, relevantWaterHeight, cachedRadius, LOADED_REF_DATA::flags, TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, TESWaterForm, BSAnimationGraphEvent, MagicCaster, MagicSystem, CastingSource, kLeftHand, kRightHand, kOther: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback, AddObjectToContainer, a_object, a_extraList, a_count, a_fromRefr, GetMagicCaster, a_source, InitHavok, Load3D, a_backgroundLoading, ShouldBackgroundClone, Get3D1, a_firstPerson, Get3D2, SetObjectReference, GetLinearVelocity, a_velocity, AsProjectile, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_fallback is a cell there, but the function at 0x2dfa60 tests its form type, so it is declared as any form
 // PopulateGraphProjectsToLoad, apRoot3D, arProjects, BSStaticStringT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the class table of the image has the function in slot 72, where CommonLibSSE-NG lists that name
+// Set3D, a_queue3DTasks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CanBeMoved, ActivateRef, a_activator, a_arg2, a_defaultProcessingOnly, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInventoryChanges, GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged TESObjectREFR_22b2c0.h gives the first an unused form type, which the callers here do not pass
 // SetPositionBase: GUESS(low); the name the merged units give this callee
@@ -29,12 +30,13 @@
 // g_invalidHandle219e55c: GUESS(low); it has the name and type of many merged units, such as bsscript/GameFunctions_356ff0.h
 // HasSearchableBase, Function2eeb70, Function2fd880, a_root, a_sink: GUESS(low); the names of the merged units bsscript/TESObjectREFR_2fd880.h and skyrim_shared/refs/TESObjectREFR_2eeb70.h
 // Function2e6870, a_alias, a_reference, a_axis, a_coordinate, kHavokReady, kRadiusOverrideBit, handle: GUESS(low)
-// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B to Unk6C, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk8E, Unk90 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
+// Unk3B to Unk3C, Unk3E to Unk59, Unk5B, Unk5D to Unk65, Unk67 to Unk69, Unk6B, Unk6E, Unk73 to Unk7D, Unk7F to Unk83, Unk85, Unk87 to Unk8E, Unk90 to Unk96, Unk98 to UnkA1, unk00, unk90, unk9C: GUESS(low)
 // BGSRefAlias, InventoryChanges, NiAVObject, Projectile, TESContainer, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // GetCurrentLocation, BGSLocation, IsTemporary, kTemporaryBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit is the record flag kTemporary there
 // Function2e7310, Function290e50: GUESS(low)
 // IsDisabled, HasChildRefs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // UsesDistant3D: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESObjectREFR_2f3e70.h
+// Function2ebb20: GUESS(low)
 // Function291110, Function2e6600, Function303590, Function3037b0: GUESS(low); the names of the merged units that hold these functions
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -56,6 +58,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSSpinLock.h"
 #include "../../declarations/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
@@ -190,7 +193,7 @@ public:
     virtual void Unk69();  // 69
     virtual NiAVObject* Load3D(bool a_backgroundLoading);  // 6A
     virtual void Unk6B();  // 6B
-    virtual void Unk6C();  // 6C
+    virtual void Set3D(NiAVObject* a_object, bool a_queue3DTasks);  // 6C
     virtual bool ShouldBackgroundClone() const;  // 6D
     virtual void Unk6E();  // 6E
     virtual NiAVObject* Get3D1(bool a_firstPerson) const;  // 6F
@@ -288,6 +291,7 @@ public:
     float GetDistanceBetweenSquared(const TESObjectREFR* a_from, bool a_skipDisabled, bool a_anyWorldspace) const;  // callee at 0x2f41e0
 
     bool              CanBeMoved();                                      // callee at 0x2e73a0
+    void              Function2ebb20(NiAVObject* a_object);              // callee at 0x2ebb20
     bool              Function290e50() const;                            // callee at 0x290e50
     static bool       Function291110(TESObjectREFR* a_ref);              // callee at 0x291110
     bool              Function2e6600() const;                            // callee at 0x2e6600; tells whether the reference is anything but an actor
@@ -313,7 +317,7 @@ public:
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
     ExtraDataList    extraList;     // 70
-    std::uint64_t    unk90;         // 90
+    BSSpinLock       unk90;         // 90
     std::uint16_t    refScale;      // 98
     std::int8_t      modelState;    // 9A
     bool             preDestroyed;  // 9B
