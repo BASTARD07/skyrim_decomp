@@ -6,7 +6,8 @@
 // Slot8: GUESS(low)
 // Function75d390, Function5d2080, unknown98, Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // member, padding, Function1e6030, flags10: GUESS(low); storage names invented for the measured member offset
-// Function67c210, AnimationGraphEventSink67c210, IAnimationGraphManagerHolder67c210, MovementControllerNPC67c210, MovementInterface67c210, FixedStrings67c210, g_movementInterfaceName324f0b0, graphHolder, eventSink, movementController, name568, name570, Function1544f0: GUESS(low)
+// Function67c210, AnimationGraphEventSink67c210, IAnimationGraphManagerHolder67c210, MovementControllerNPC67c210, MovementInterface67c210, FixedStrings67c210, g_movementInterfaceName324f0b0, graphHolder, eventSink, name568, name570, Function1544f0: GUESS(low)
+// movementController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -158,7 +159,7 @@ public:
     virtual ~AnimationGraphEventSink67c210();
     void ProcessEvent(const BSAnimationGraphEvent* a_event, void* a_source);
 };
-class FixedStrings67c210;
+struct FixedStrings67c210;
 class IAnimationGraphManagerHolder67c210
 {
 public:
