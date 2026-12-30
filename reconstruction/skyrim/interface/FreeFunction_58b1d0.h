@@ -79,7 +79,7 @@ public:
     void Function15bd960(ContentVersion58b1d0 a_value);  // callee at 0x15bd960
     void Function15bd8b0(bool a_value);                  // callee at 0x15bd8b0
     void Function15bd7d0(bool a_value);                  // callee at 0x15bd7d0
-    void Function15bd630(const char* a_tag);             // callee at 0x15bd630
+    bool Function15bd630(const char* a_tag);             // compared: 0x15bd630
     void Function15bd790(bool a_isWorkInProgress);       // callee at 0x15bd790
     void Function15bd8e0(bool a_value);                  // callee at 0x15bd8e0
     void Function15bd8d0(bool a_value);                  // callee at 0x15bd8d0

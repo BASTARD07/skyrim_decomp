@@ -11,6 +11,8 @@
 // TESForm, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::GetObject, objects, objectInit, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/Actor_675110.h
 // kObjectCount, a_object, a_visitor, Slot04: GUESS(low)
 // BGSActionData::~BGSActionData, BGSActionData::unk5C, unk14, unk2C, a_priority, a_source, a_action, a_target, a_request: GUESS(low)
+// Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); those bodies were not opened while drafting
+// Adapted bodies: BGSActionData::BGSActionData, BGSActionData::~BGSActionData, TESActionData::TESActionData and BGSDefaultObjectManager::GetObject repeat the ones of the merged bsscript/Actor_675110.h
 #pragma once
 
 #include <cstddef>

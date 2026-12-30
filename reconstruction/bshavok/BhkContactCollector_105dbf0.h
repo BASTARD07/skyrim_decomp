@@ -90,7 +90,7 @@ public:
     BhkContactCollector_105dbf0(float a_size, std::uint32_t a_id);  // compared: 0x105dbf0
     ~BhkContactCollector_105dbf0();                                // compared: 0x105dc50
 
-    void Create(float a_size, std::uint32_t a_id);  // callee at 0x105e320
+    void Create(float a_size, std::uint32_t a_id);  // callee at 0x105e320, compared in BhkContactCollector_105e320.cpp
 
     hkpAllCdPointCollector collector;  // 000
     NiPointer<NiRefObject> phantom;    // 220

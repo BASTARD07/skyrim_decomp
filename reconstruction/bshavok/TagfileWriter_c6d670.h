@@ -6,7 +6,7 @@
 // DataClass_c6d670::GetName, DataObject_c6d670::GetClass, WriteObjectNow, WriteObjectData, classNames, unk50, a_entry: GUESS(low)
 // hkCachedHashMap, Functionab5ab0: from the included headers, labelled there
 // DataObject_c6d670: STANDIN GUESS(low); hkDataObject with the two functions the merged hkDataObjectImpl_c5bbc0.h leaves out
-// DataObject_c6d670::GetHandle, DataObject_c6d670::IsEmpty, impl, a_impl, a_other: GUESS(low)
+// DataObject_c6d670::operator!=, DataObject_c6d670::GetHandle, DataObject_c6d670::IsEmpty, impl, a_impl, a_other: GUESS(low)
 // hkDataClassImpl, hkDataObjectImpl: EXE_RTTI STANDIN; declared only
 // PairMapc6bf10, StreamWriterAb7940, WriteSigned_c6d4a0: from the included headers, labelled there
 #pragma once
@@ -38,6 +38,8 @@ public:
     explicit DataObject_c6d670(hkDataObjectImpl* a_impl);  // callee at 0xc5a8f0
     DataObject_c6d670(const DataObject_c6d670& a_other);   // callee at 0xc5a910
     ~DataObject_c6d670();                                  // callee at 0xc5aa10
+
+    bool operator!=(const DataObject_c6d670& a_other) const;  // callee at 0xc5a9f0
 
     PairMapc6bf10::Key GetHandle() const;  // callee at 0xc5adb0, compared as DataObject_c5adb0::GetHandle
     int                IsEmpty() const;    // callee at 0xc5ae30, compared as StateQueries::IsEmpty_c5ae30

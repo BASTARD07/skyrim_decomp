@@ -43,6 +43,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "an inline setter and a getter that returns a smart pointer"
+      ],
+      "still_differs": "two registers in the test of the path",
+      "suspected_cause": "an accessor of the path",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

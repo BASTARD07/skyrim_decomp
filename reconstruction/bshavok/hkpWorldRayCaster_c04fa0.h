@@ -8,7 +8,8 @@
 // AddRayHit, hkpShapeRayCastCollectorOutput, earlyOutHitFraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in hkpClosestRayHitCollector_b3a200.h
 // CastRayWithCollectorImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in hkpFastMeshShape_c79340.h
 // RayTransform, RayShape: GUESS(low) STANDIN; the rotation and translation of the body and the part of its shape interface needed to cast the ray
-// x, y, z, translation, Local, a_point, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, handle, body, hit, ray, transform: GUESS(low)
+// CastRayImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in hkpBvTreeAgent_c7c550.h
+// x, y, z, translation, Local, Rotate, a_point, a_direction, alongX, alongY, alongZ, a_output, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, handle, body, hit, ray, transform: GUESS(low)
 // RotationMath, RotateInverse: declared and labelled in RotationMath.h
 #pragma once
 
@@ -26,20 +27,30 @@ public:
 
 struct RayTransform
 {
-    __m128 x;
-    __m128 y;
-    __m128 z;
-    __m128 translation;
+    hkVector4 x;            // 00
+    hkVector4 y;            // 10
+    hkVector4 z;            // 20
+    hkVector4 translation;  // 30
 
     // Transform a world point into the shape's frame.
     __m128 Local(const hkVector4& a_point) const
     {
-        return RotationMath::RotateInverse(x, y, z, _mm_sub_ps(a_point.quad, translation));  // measure from the shape's origin
+        return RotationMath::RotateInverse(x.quad, y.quad, z.quad, _mm_sub_ps(a_point.quad, translation.quad));  // measure from the shape's origin
+    }
+
+    // Turns a direction of the shape's frame into the world.
+    __m128 Rotate(const __m128& a_direction) const
+    {
+        const __m128 alongY = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, 0x55), y.quad);  // the second coordinate times its axis
+        const __m128 alongX = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, 0x00), x.quad);  // the first coordinate times its axis
+        const __m128 alongZ = _mm_mul_ps(_mm_shuffle_ps(a_direction, a_direction, 0xAA), z.quad);  // the third coordinate times its axis
+        return _mm_add_ps(_mm_add_ps(alongY, alongX), alongZ);                                // the sum of the three
     }
 };
 
 struct hkpCdBody;
 struct hkpShapeRayCastCollectorOutput;
+struct hkpWorldRayCastOutput;
 
 class hkpRayHitCollector
 {
@@ -56,7 +67,7 @@ struct RayShape : hkReferencedObject
     virtual void Unk_05();
     virtual void Unk_06();
     virtual void Unk_07();
-    virtual void Unk_08();
+    virtual hkBool CastRayImpl(const hkpShapeRayCastInput& a_input, hkpWorldRayCastOutput& a_output) const;  // 08
     virtual void CastRayWithCollectorImpl(const hkpShapeRayCastInput&, const hkpCdBody&, hkpRayHitCollector&) const = 0;  // 09
 };
 

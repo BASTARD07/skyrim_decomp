@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f45c8cf41d9f54850de13802090d32980441106e95cd26b791325b1c8925b41b",
+        "object_sha256": "9ef8692976412afad30a6d776f8a9077778e90f859f4b3aec7b16df0be6d28d9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscript/Actor_a0e5a0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "817bea1bc6c15f99d026d4cb78e66d08d3401345",
+    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bed0521e8665786cd9918eabd44bea33b211933f",
+    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52638399974,
+    "run_id": 52655150320,
     "rva": "0xa0e5a0",
     "schema": 2,
-    "source_sha256": "33947d6be7f1e6fc84996f31567a8a309909bc88512d5205ae37c535d349d47f",
+    "source_sha256": "0dc45b979942cab57011845da6858fa1c403edc22459a397ceffe9e2a476ac64",
     "status": "pass",
     "symbols": [
       "?Kill_Papyrus_impl@Actor@@QEAAXPEAV1@_NPEAVIVirtualMachine@BSScript@@I@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "252431dce214618b06574845005b720f1b8fa96cf80d315e191ce70ed23fa5a9",
           "code_sections": 1,
-          "object_sha256": "f45c8cf41d9f54850de13802090d32980441106e95cd26b791325b1c8925b41b"
+          "object_sha256": "9ef8692976412afad30a6d776f8a9077778e90f859f4b3aec7b16df0be6d28d9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/Actor_a0e5a0.cpp",
-          "source_revision": "33947d6be7f1e6fc84996f31567a8a309909bc88512d5205ae37c535d349d47f"
+          "source_revision": "0dc45b979942cab57011845da6858fa1c403edc22459a397ceffe9e2a476ac64"
         },
         "symbol_map_sha256": "544affd23c5a87cbc3e807c10feeecce9e97ef0da416fa05a55deb7a6d7aceab",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/Actor_a0e5a0.cpp",
-    "digest": "33947d6be7f1e6fc84996f31567a8a309909bc88512d5205ae37c535d349d47f",
+    "digest": "0dc45b979942cab57011845da6858fa1c403edc22459a397ceffe9e2a476ac64",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscript/Actor_a0e5a0.cpp",

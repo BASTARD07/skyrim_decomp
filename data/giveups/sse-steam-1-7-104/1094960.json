@@ -40,6 +40,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an early return, one loop, a helper for the elements"
+      ],
+      "still_differs": "it matches only with a test before the loop that the loop makes again",
+      "suspected_cause": "a loop of the original vector library",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
