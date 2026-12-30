@@ -14,6 +14,7 @@
 // PathingRequestFlyAction::Function4f5b00, threshold_6c2d40, scale_6c2d40: GUESS(low); the names their merged units use
 // actionType, PathingRequestFlyAction::target, targetLocation, formEntry, g_actorMediator3230a38, kTotal, a_direction, a_unk20, a_source, a_action, a_receiver, unkNN: GUESS(low)
 // Actor, NiPoint3, FLY_STATE, TESIdleForm, BSTSingletonImplicit, BSTSingletonSDM, BSFixedString, BSTEventSink: from Actor_6c5220.h; BSTSmartPointer, PathingRequest, BSPathingGoal, ActorMover: from Actor_6b6a90.h; labelled there
+// BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
 
 #include <cmath>
@@ -71,6 +72,7 @@ public:
     static constexpr std::size_t kTotal = 372;
 
     static BGSDefaultObjectManager* GetSingleton();  // callee at 0x1c8530
+    static TESForm* GetDefaultObject(std::int32_t a_idx);  // callee at 0x154440
 
     bool IsObjectInitialized(std::int32_t a_idx) const { return objectInit[a_idx]; }
 

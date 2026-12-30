@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the turn speed set in both branches",
+        "the ratio declared earlier"
+      ],
+      "still_differs": "one sum goes to another register",
+      "suspected_cause": "the vector method for the length",
+      "best_similarity": 90.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

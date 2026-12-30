@@ -39,6 +39,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "the merged list classes",
+        "all flag sets"
+      ],
+      "still_differs": "one temporary stands in another place on the stack",
+      "suspected_cause": "the class of the temporary",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
