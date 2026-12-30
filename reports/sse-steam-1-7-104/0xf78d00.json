@@ -26,19 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "be1cc3e8b4b1832c858fb4ab5ecdc16c1d8165cea8ebae48598e47489d45b678",
+        "object_sha256": "28cac0fa9d784114ca41305fbb83308fcfc97c3be7d4d3de316ee5ed5baff189",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.cpp",
           "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.h",
           "reconstruction/gamebryo/nianimation/NiBSplineInterpolator.h",
-          "reconstruction/gamebryo/nianimation/NiInterpolator.h"
+          "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+          "reconstruction/gamebryo/nimain/NiStream_f06bd0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "15aeddc28a99c2e524311639400707003ed0698e",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "108e4db407a1d80ff6f252f29af1138ade67ddc0",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52631670362,
+    "run_id": 52793033290,
     "rva": "0xf78d00",
     "schema": 2,
-    "source_sha256": "6319bed969856950ff3318e5125def68334e3d34e4148bc64eb84fc4cd105226",
+    "source_sha256": "e4b6ee8da8e9968d2470482fa9e782d0ae2aa316cacc32aea6aebd8decf9fbd9",
     "status": "pass",
     "symbols": [
       "?LoadBinary@NiBSplineCompFloatInterpolator@@UEAAXAEAVNiStream@@@Z"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "f1749ab0caca3dc8adb3b03649b9c01cefeaca6805e7a5e2651144cfd84eb993",
           "code_sections": 1,
-          "object_sha256": "be1cc3e8b4b1832c858fb4ab5ecdc16c1d8165cea8ebae48598e47489d45b678"
+          "object_sha256": "28cac0fa9d784114ca41305fbb83308fcfc97c3be7d4d3de316ee5ed5baff189"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.cpp",
-          "source_revision": "6319bed969856950ff3318e5125def68334e3d34e4148bc64eb84fc4cd105226"
+          "source_revision": "e4b6ee8da8e9968d2470482fa9e782d0ae2aa316cacc32aea6aebd8decf9fbd9"
         },
         "symbol_map_sha256": "e9eeea884e427622457b0e22404f8c477fd2c6df03b40164417f498ce7c8a45e",
         "target": {
@@ -184,13 +185,14 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.cpp",
-    "digest": "6319bed969856950ff3318e5125def68334e3d34e4148bc64eb84fc4cd105226",
+    "digest": "e4b6ee8da8e9968d2470482fa9e782d0ae2aa316cacc32aea6aebd8decf9fbd9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.cpp",
       "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78cc0.h",
       "reconstruction/gamebryo/nianimation/NiBSplineInterpolator.h",
-      "reconstruction/gamebryo/nianimation/NiInterpolator.h"
+      "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+      "reconstruction/gamebryo/nimain/NiStream_f06bd0.h"
     ]
   },
   "submitter": "awarebayes",

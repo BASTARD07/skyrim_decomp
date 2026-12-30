@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f72de2a0e48d273fac1c6dbdd5cb5f37bebb37224a412403514f8d5267345efe",
+        "object_sha256": "d5e039e8e8a41a3b5e0d0154bbc554fe5464571e863f2057d284f51e8ce82452",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -36,7 +36,9 @@
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/BSTSmartPointer_739a40.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
           "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
           "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
@@ -44,6 +46,7 @@
           "reconstruction/skyrim_shared/actors/BipedAnim_739a40.h",
           "reconstruction/skyrim_shared/actors/Character_678cc0.cpp",
           "reconstruction/skyrim_shared/actors/Character_678cc0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
           "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h"
         ]
@@ -51,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +65,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +78,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52793033290,
     "rva": "0x678cc0",
     "schema": 2,
-    "source_sha256": "ca6f3156ae787b0c70603c177ab0ce8b546c200ce0c1603c8b4a62d9b0e774a0",
+    "source_sha256": "48a4e2c550a6e2fb34860337fd2c108c766cdc0209973512a04e175284b86429",
     "status": "pass",
     "symbols": [
       "?InitializeChairBedQuickAnim@Actor@@QEAA_NAEAVTESObjectREFR@@I_N@Z"
@@ -114,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "5d0212e136aab65b8e030b5e149d931fb0f53e7eb80ef50840733111ab874bf0",
           "code_sections": 4,
-          "object_sha256": "f72de2a0e48d273fac1c6dbdd5cb5f37bebb37224a412403514f8d5267345efe"
+          "object_sha256": "d5e039e8e8a41a3b5e0d0154bbc554fe5464571e863f2057d284f51e8ce82452"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Character_678cc0.cpp",
-          "source_revision": "ca6f3156ae787b0c70603c177ab0ce8b546c200ce0c1603c8b4a62d9b0e774a0"
+          "source_revision": "48a4e2c550a6e2fb34860337fd2c108c766cdc0209973512a04e175284b86429"
         },
         "symbol_map_sha256": "62800c6dfba649c4c81200aac34c0f90d742ae95cc251f049f6e6fd75f58dfe8",
         "target": {
@@ -213,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Character_678cc0.cpp",
-    "digest": "ca6f3156ae787b0c70603c177ab0ce8b546c200ce0c1603c8b4a62d9b0e774a0",
+    "digest": "48a4e2c550a6e2fb34860337fd2c108c766cdc0209973512a04e175284b86429",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -222,7 +225,9 @@
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/BSTSmartPointer_739a40.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiAVObject_6a30c0.h",
       "reconstruction/gamebryo/nimain/NiPoint3_7ab700.h",
       "reconstruction/gamebryo/nimain/NiPointer_2df840.h",
@@ -230,6 +235,7 @@
       "reconstruction/skyrim_shared/actors/BipedAnim_739a40.h",
       "reconstruction/skyrim_shared/actors/Character_678cc0.cpp",
       "reconstruction/skyrim_shared/actors/Character_678cc0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
       "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_4792c0.h"
     ]

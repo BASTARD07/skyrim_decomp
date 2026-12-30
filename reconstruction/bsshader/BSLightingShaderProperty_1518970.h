@@ -8,14 +8,16 @@
 // EShaderPropertyFlag, kModelSpaceNormals, kMultipleTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, GetType, OnLoadTextureSet, textureSet, textures, a_textureSet, a_other: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // specularColor, diffuseTexture, diffuseRenderTargetSourceIndex, normalTexture, rimSoftLightingTexture, specularBackLightingTexture, textureClampMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream, header, groups, nifMaxVersion, nifMaxUserDefinedVersion, BSStreamHeader, version, author, processScript, exportScript, inputFilePath, NiPointer, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// inputFilePath, NiPointer, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// BSStreamHeader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // GetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
 // BaseLinkObject, ShareLoadedMaterial, loadedMaterial: GUESS(low); the first is the name the merged bsshader/BSWaterShaderProperty.h gives 0x14e7430, the second a method of its own for the steps three properties share
 // MemoryManager, GetThreadScrapHeap, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged bscore/MemoryManager.h lacks the second
 // Instance, SetUpOnce, g_memoryManager369a810, g_memoryManagerState369ac98: GUESS(low); the shape of the merged bscore/MemoryManager.h; most merged units give the two globals these names
 // a_flag, a_material, a_size, a_alignment, a_alignmentRequired, texCoordOffset, texCoordScale, hashKey, unk30, unk34, unk48, unk58, unk80: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_fileName, a_checkSpecular, a_object, a_makeOwn, a_state, a_reserved, ptr, BSStreamHeader::unkC4, unk2C, unk44, unk54, unk74: GUESS(low)
+// a_fileName, a_checkSpecular, a_object, a_makeOwn, a_state, a_reserved, ptr, unk2C, unk44, unk54, unk74: GUESS(low)
 // AutoMemContext, BSFixedString, NiColor, BSIntrusiveRefCounted, ScrapHeap, NiObject, NiRefObject: declared in the included headers
 // BSShaderMaterial::Feature, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower, BSLightingShaderMaterialBase::unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET::maxSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -31,6 +33,7 @@
 #include "../bscore/ScrapHeap_cdfc60.h"
 #include "../gamebryo/nimain/NiColor_ef2e80.h"
 #include "../gamebryo/nimain/NiObject.h"
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 class BSRenderPass;
 class BSEffectShaderData;
@@ -105,31 +108,8 @@ public:
 };
 static_assert(sizeof(BSShaderTextureSet) == 0x58, "BSShaderTextureSet size");
 
-// What stands at the start of such a file.
-struct BSStreamHeader
-{
-    std::uint32_t version;            // 00
-    char          author[64];         // 04
-    char          processScript[64];  // 44
-    char          exportScript[64];   // 84
-    std::uint32_t unkC4;              // C4
-};
 static_assert(sizeof(BSStreamHeader) == 0xC8, "BSStreamHeader size");
 
-// Reads or writes a file of engine objects (partial view: the virtual functions after the destructor are not declared).
-class NiStream
-{
-public:
-    virtual ~NiStream();  // 00
-
-    NiObject* GetObjectFromLinkID();  // callee at 0xee5390
-
-    BSStreamHeader header;                    // 008
-    std::uint64_t  groups[6];                 // 0D0; a small array of object groups
-    std::uint32_t  nifMaxVersion;             // 100
-    std::uint32_t  nifMaxUserDefinedVersion;  // 104
-    char           inputFilePath[260];        // 108
-};
 static_assert(offsetof(NiStream, inputFilePath) == 0x108, "NiStream::inputFilePath offset");
 
 class BSShaderMaterial : public BSIntrusiveRefCounted

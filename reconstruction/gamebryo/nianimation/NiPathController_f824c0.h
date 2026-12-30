@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPathController, NiTimeController, NiObject, NiRefObject: EXE_RTTI
 // NiPathController::LinkObject, NiStream::GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiObject, NiPointer, _refCount, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiPointer, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // lastPathIdx, lastPctIdx, partialLength, totalLength, maxBankAngle, smoothing, followAxis, maxCurvature, flags: SYMBOLS(fo4-pdb)
 // NiPosData, NiFloatData, keyCount, keys, keyType, g_posKeyCurvatureTable331df50, TestBit, Functionf841c0, unk10, unk14, unk4A, unk054, unk7E, unk84, unk0C: GUESS(low)
 // _InterlockedIncrement, _InterlockedDecrement: GUESS(low)
@@ -16,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "NiPointer_f61340.h"
+#include "../nimain/NiStream_f06bd0.h"
 
 class NiRefObject
 {
@@ -39,13 +41,6 @@ public:
 
 class NiObject : public NiRefObject
 {
-};
-
-class NiStream
-{
-public:
-    // Returns the object the next link id in the stream names.
-    NiObject* GetObjectFromLinkID();
 };
 
 // One routine per key type, each computing a curvature value from a key array and its key count.

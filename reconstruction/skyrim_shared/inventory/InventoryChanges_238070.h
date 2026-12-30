@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing, except the list's Remove, RemoveHead and RemoveAll, which are adapted; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, InventoryChanges::entryList, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList, BSExtraData, TESBoundObject, TESBoundObject::formType, FormType, FormType::Armor, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
 // ExtraDataList::~ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::data: GUESS(low); the name merged units use for the first record
 // BSSimpleList238070: STANDIN SYMBOLS(tesv-2013-map); BSSimpleList there
@@ -15,10 +17,12 @@
 // InventoryChanges::Function238070, ExtraDataList::IsEmpty: GUESS(low) STANDIN
 // DestroyCallback, a_value, a_destroy, a_context, following, a_node, node, previous, entryNode, extraNode, entry, extra, type, unk00, unk10: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0).
+// TESForm::formType, FormType::Armor, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_6b3a20.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm_6b3a20.h"
 
 class BSExtraData;
 
@@ -100,19 +104,6 @@ public:
 };
 static_assert(sizeof(BSSimpleList238070<void*>) == 0x10, "list node size");
 
-enum class FormType : std::uint8_t
-{
-    Armor = 0x1A,
-    Weapon = 0x29
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit reads the form type.
-class TESBoundObject
-{
-public:
-    std::uint8_t unk00[0x1A];  // 00
-    FormType     formType;     // 1A
-};
 static_assert(offsetof(TESBoundObject, formType) == 0x1A, "form type offset");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit reads the first record and deletes the list.

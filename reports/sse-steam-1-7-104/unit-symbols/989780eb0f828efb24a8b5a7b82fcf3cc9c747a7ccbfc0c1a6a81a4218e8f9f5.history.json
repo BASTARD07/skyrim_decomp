@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/989780eb0f828efb24a8b5a7b82fcf3cc9c747a7ccbfc0c1a6a81a4218e8f9f5.json",
+  "versions": [
+    {
+      "sha256": "989780eb0f828efb24a8b5a7b82fcf3cc9c747a7ccbfc0c1a6a81a4218e8f9f5",
+      "base": null,
+      "added": [
+        "__RTDynamicCast",
+        "??_R0?AVBaseFormComponent@@@8",
+        "??_R0?AVTESImageSpaceModifiableForm@@@8",
+        "?CopyComponent@TESImageSpaceModifiableForm@@UEAAXPEAVBaseFormComponent@@@Z"
+      ]
+    }
+  ]
+}
