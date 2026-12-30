@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e441dff025eb35084f51ce4ed3b79e5b6f4aacdac84095a1ae5667985ae4a6b0",
+        "object_sha256": "8f7b31b1745b09b8f825c8d2376b87e5e9197b1f7ea575cc887f337bf99678f4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/ArrayReference.h",
@@ -43,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1068ac014a685f05ff02898762c43ad70273e54f",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "c8e5f1ba55b9b03c71c163fb0e5c3143cc3c195c",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52682358829,
+    "run_id": 52750139714,
     "rva": "0xbc00b0",
     "schema": 2,
-    "source_sha256": "0e095797a2829b74070226897e6d7d73108da5174984800a5e52b9211b91fe02",
+    "source_sha256": "9ef4a3ecd73f2ca13d7480109a05b936368ebd59338704d25a2d79dfdaeba9d0",
     "status": "pass",
     "symbols": [
       "??0BSAnimationGraphManager@@QEAA@AEBV?$BSTArray@V?$ArrayReference@VBShkbAnimationGraph@@@@VBSScrapArrayAllocator@@@@I@Z"
@@ -86,9 +86,16 @@
     "unit": "reconstruction/unmapped/support/BSAnimationGraphManager_bc00b0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
   "function_id": "sse-steam-1-7-104-0xbc00b0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "unwit1"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -99,14 +106,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f991303b624fc645fef7005048a7e1168a57bd1a9721bdb4eb2838a93748afb4",
           "code_sections": 11,
-          "object_sha256": "e441dff025eb35084f51ce4ed3b79e5b6f4aacdac84095a1ae5667985ae4a6b0"
+          "object_sha256": "8f7b31b1745b09b8f825c8d2376b87e5e9197b1f7ea575cc887f337bf99678f4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -221,7 +228,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/BSAnimationGraphManager_bc00b0.cpp",
-          "source_revision": "0e095797a2829b74070226897e6d7d73108da5174984800a5e52b9211b91fe02"
+          "source_revision": "9ef4a3ecd73f2ca13d7480109a05b936368ebd59338704d25a2d79dfdaeba9d0"
         },
         "symbol_map_sha256": "2757825c718abedbf8ebde87acfee6428108f35c80671cd03c2d3539719b8015",
         "target": {
@@ -234,7 +241,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/BSAnimationGraphManager_bc00b0.cpp",
-    "digest": "0e095797a2829b74070226897e6d7d73108da5174984800a5e52b9211b91fe02",
+    "digest": "9ef4a3ecd73f2ca13d7480109a05b936368ebd59338704d25a2d79dfdaeba9d0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/ArrayReference.h",
@@ -246,7 +253,7 @@
       "reconstruction/unmapped/support/BSAnimationGraphManager_bc00b0.h"
     ]
   },
-  "submitter": "unwit1",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/2757825c718abedbf8ebde87acfee6428108f35c80671cd03c2d3539719b8015.json",
     "sha256": "2757825c718abedbf8ebde87acfee6428108f35c80671cd03c2d3539719b8015"

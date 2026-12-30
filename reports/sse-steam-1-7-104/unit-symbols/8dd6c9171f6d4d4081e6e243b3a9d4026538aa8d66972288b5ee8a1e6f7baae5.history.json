@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8dd6c9171f6d4d4081e6e243b3a9d4026538aa8d66972288b5ee8a1e6f7baae5.json",
+  "versions": [
+    {
+      "sha256": "8dd6c9171f6d4d4081e6e243b3a9d4026538aa8d66972288b5ee8a1e6f7baae5",
+      "base": null,
+      "added": [
+        "?IsAttached@PathingCell@@QEAA_NXZ",
+        "?GetCell@PathingCell@@QEAAPEAVTESObjectCELL@@XZ"
+      ]
+    }
+  ]
+}

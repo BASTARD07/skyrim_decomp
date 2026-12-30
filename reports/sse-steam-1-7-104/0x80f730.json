@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "26c6387ad6ecb8b06c294626053997492a305aff35387b451e12ca9c399b9d45",
+        "object_sha256": "642385e4db64d03ededab801e31d37814012ffe0b1686afaad96dd71a15da405",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -54,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -65,7 +65,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +78,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52750139714,
     "rva": "0x80f730",
     "schema": 2,
-    "source_sha256": "76b2ab86d8464c10938361fcac8e675e29ca65f4212d14857470c77f0115b518",
+    "source_sha256": "525ba0d5b9b16b27934ab82e376ab77a423c59ef78a91665d2fc560ad32a9e16",
     "status": "pass",
     "symbols": [
       "?Update@CombatAreaHoldPosition@@UEAAXXZ"
@@ -117,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "e0e334eee93959be35f7bdc378f4fa6616dd76912cee069bc7c3b8badee8c152",
           "code_sections": 3,
-          "object_sha256": "26c6387ad6ecb8b06c294626053997492a305aff35387b451e12ca9c399b9d45"
+          "object_sha256": "642385e4db64d03ededab801e31d37814012ffe0b1686afaad96dd71a15da405"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -209,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatAreaHoldPosition_80f730.cpp",
-          "source_revision": "76b2ab86d8464c10938361fcac8e675e29ca65f4212d14857470c77f0115b518"
+          "source_revision": "525ba0d5b9b16b27934ab82e376ab77a423c59ef78a91665d2fc560ad32a9e16"
         },
         "symbol_map_sha256": "9deb0fecf6c4972d727395926496170c526aa59dd7f53800de4cd8ce6214add5",
         "target": {
@@ -222,7 +222,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatAreaHoldPosition_80f730.cpp",
-    "digest": "76b2ab86d8464c10938361fcac8e675e29ca65f4212d14857470c77f0115b518",
+    "digest": "525ba0d5b9b16b27934ab82e376ab77a423c59ef78a91665d2fc560ad32a9e16",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

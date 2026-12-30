@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "766049e85e2be118e19a689af784c8cfb59895c1422fa245b967a0ab5260dbc9",
+        "object_sha256": "6c7e44a6b360a7d14910d51d30910e3252c0e0dd0a81ba5cc74a34c4593520b9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSCriticalSection_5eec80.h",
@@ -47,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ddded3662eb05ee6bef9a8cdb354904d6cc5ee8e",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c4fca1653f6a8f649a831f2acf7947dc4886c748",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52727185238,
+    "run_id": 52750139714,
     "rva": "0x62cd70",
     "schema": 2,
-    "source_sha256": "9ca2add10a81c93b4c37b93567bc59091c9bee92fbb773e2e3876352513fc6e9",
+    "source_sha256": "ecf859359b283ea94527c5805ac580767030e4a70cafb6a8d4e1bfdbc416d06b",
     "status": "pass",
     "symbols": [
       "?Run@LoadGameMissingContentCallBack@@UEAAXW4Message@IMessageBoxCallback@@@Z"
@@ -110,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "ef39c82dce7b5f74d8cbf4b9fb4f12d46be615082e2ec6dbec4c14b91916d5fa",
           "code_sections": 3,
-          "object_sha256": "766049e85e2be118e19a689af784c8cfb59895c1422fa245b967a0ab5260dbc9"
+          "object_sha256": "6c7e44a6b360a7d14910d51d30910e3252c0e0dd0a81ba5cc74a34c4593520b9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/LoadGameMissingContentCallBack_62cd70.cpp",
-          "source_revision": "9ca2add10a81c93b4c37b93567bc59091c9bee92fbb773e2e3876352513fc6e9"
+          "source_revision": "ecf859359b283ea94527c5805ac580767030e4a70cafb6a8d4e1bfdbc416d06b"
         },
         "symbol_map_sha256": "ac5a90c03912c3a16eed5ae8dd39441ba97b47a65b9ebdcd0ad319cf237a6c4f",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/LoadGameMissingContentCallBack_62cd70.cpp",
-    "digest": "9ca2add10a81c93b4c37b93567bc59091c9bee92fbb773e2e3876352513fc6e9",
+    "digest": "ecf859359b283ea94527c5805ac580767030e4a70cafb6a8d4e1bfdbc416d06b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSCriticalSection_5eec80.h",

@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// BGSMoviePlayer, MoviePlayer, BSTEventSink, BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock, BSMusicEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying, RemoveEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSMoviePlayer, MoviePlayer, BSTEventSink, BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSMusicEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying, RemoveEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // InputEvent, BSIMusicType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMoviePlayer::ctor: CRASHLOGGER_PDB(59818@2026.10.24); the label the PDB carries for this RVA
@@ -13,13 +14,14 @@
 // Function11b24e0, a_flag: GUESS(low); as in the merged BGSMoviePlayer.h
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // HasFlag, a_bit, a_size, unk000, g_moviePlayer33508d0: GUESS(low)
-// g_inputEventSource, unknown08, unknownB8, owningThread, lockCount: GUESS(low)
+// g_inputEventSource, unknown08, unknownB8: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
 #include "bscore/MemoryManager.h"
+#include "../../bscore/BSSpinLock.h"
 
 class InputEvent;
 class BSIMusicType;
@@ -54,14 +56,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray stride");
-
-struct BSSpinLock
-{
-    BSSpinLock() : owningThread(0), lockCount(0) {}
-
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
 
 template <class T>
 class BSTEventSource;

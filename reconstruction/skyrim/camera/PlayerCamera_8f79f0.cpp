@@ -13,7 +13,6 @@ PlayerCamera::PlayerCamera() :
     unk120(nullptr),
     rigidBody{ nullptr },
     objectFadeHandle(0),
-    lock{ 0, 0 },
     worldFOV(g_worldFOV20cf9e0),
     firstPersonFOV(g_firstPersonFOV20cf9f8),
     pos{ 0.0f, 0.0f, 0.0f },

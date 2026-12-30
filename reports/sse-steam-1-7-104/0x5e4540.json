@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0a7f626090de43043e80f0306a5805d6b692a0a64f1bbf6ef3e97c87d0bff1f2",
+        "object_sha256": "f77d14d72137d2fdb349b4602bffa4729ecfbcc594b7f55fb6ea95a1bd79548c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -61,7 +61,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -72,7 +72,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -85,10 +85,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52750139714,
     "rva": "0x5e4540",
     "schema": 2,
-    "source_sha256": "b14f3a7781577883f5fa516bbd47fad2fd1ff2a26da015f104e29a1f9068a589",
+    "source_sha256": "5ebd4ca1aa8721c690345a362cac58fcb9dca38288f583483ae192c4acab2edf",
     "status": "pass",
     "symbols": [
       "?FinishLoadGame@SummonCreatureEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
@@ -124,7 +124,7 @@
         "candidate": {
           "code_section_sha256": "c513d6398fd8db31c867a230d7cdaad537ebe0068308f52c55a992624fee58c5",
           "code_sections": 3,
-          "object_sha256": "0a7f626090de43043e80f0306a5805d6b692a0a64f1bbf6ef3e97c87d0bff1f2"
+          "object_sha256": "f77d14d72137d2fdb349b4602bffa4729ecfbcc594b7f55fb6ea95a1bd79548c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -216,7 +216,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/SummonCreatureEffect_5e4540.cpp",
-          "source_revision": "b14f3a7781577883f5fa516bbd47fad2fd1ff2a26da015f104e29a1f9068a589"
+          "source_revision": "5ebd4ca1aa8721c690345a362cac58fcb9dca38288f583483ae192c4acab2edf"
         },
         "symbol_map_sha256": "6a69c6737c29be7f525c54f42d18b9dfc1c6449c30ffe229df49e6384520da28",
         "target": {
@@ -229,7 +229,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/SummonCreatureEffect_5e4540.cpp",
-    "digest": "b14f3a7781577883f5fa516bbd47fad2fd1ff2a26da015f104e29a1f9068a589",
+    "digest": "5ebd4ca1aa8721c690345a362cac58fcb9dca38288f583483ae192c4acab2edf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

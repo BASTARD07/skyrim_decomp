@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "5c7f5dcf7b632afc3d04a622a6e80eeb197d75353c898261122289fd6af9a66d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/Nurbs_cb7b90.h",
+          "reconstruction/bshavok/Nurbs_cb7b90_cb5190.cpp",
+          "reconstruction/bshavok/Nurbs_cb7b90_cb5190.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c8aa3e1d7a185d7669ec0881d3be6badaa83efd1",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "b9c1e22d3a618137222c9806a8d20eac802d1a1b6e10bc2ac7eabad1ec831415",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "881818560aaa571ff84971ebc9e58ab04f990c56",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "fa88b7416bdbbce018c6316d82f1e778bd20d0a2d70142b1f96f9e8a5bdaad46",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "2704f777b2c1b63a4fc382e58295e7420fde7eea6d70379bdab7baf994563129",
+    "os": "windows",
+    "recipe_sha256": "bcf2cf96a935accf5c0f0a8f49cd7d709158ecf47e08011aa84ee97dda38f667",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52758761447,
+    "rva": "0xcb5190",
+    "schema": 2,
+    "source_sha256": "5f906e8b08e90f906f77c655514693131331b04347ccb7b43085aeee534256cc",
+    "status": "pass",
+    "symbols": [
+      "?KnotRemovalError@Nurbs_cb7b90@@SAMHHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@MHH@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "fa88b7416bdbbce018c6316d82f1e778bd20d0a2d70142b1f96f9e8a5bdaad46",
+      "normalized_sha256": "2704f777b2c1b63a4fc382e58295e7420fde7eea6d70379bdab7baf994563129",
+      "rva": 13324688,
+      "size": 816
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/Nurbs_cb7b90_cb5190.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xcb5190",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23506-o2-noeh.json",
+    "sha256": "bcf2cf96a935accf5c0f0a8f49cd7d709158ecf47e08011aa84ee97dda38f667"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1d3c326ed04eaa4e3a52a0f0917c0a106ddb9c1d6bd4b43be249592b7108d2b0",
+          "code_sections": 1,
+          "object_sha256": "5c7f5dcf7b632afc3d04a622a6e80eeb197d75353c898261122289fd6af9a66d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 64,
+          "code_bytes_exact": 752,
+          "code_bytes_total": 816,
+          "eh": {
+            "bytes": 108,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 16
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 60,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 13324688,
+          "size": 816,
+          "symbol": "?KnotRemovalError@Nurbs_cb7b90@@SAMHHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@MHH@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "af95dbbf1bb783b0d31924456aa2f257837ea07ccd9f8b9d3cf86defa0b08255",
+          "compiler_version": "19.00.23506 for x64 (toolset dir 14.00.23506, VS 2015 Update 1 packages of Microsoft's vs2015.1.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "bcf2cf96a935accf5c0f0a8f49cd7d709158ecf47e08011aa84ee97dda38f667"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/Nurbs_cb7b90_cb5190.cpp",
+          "source_revision": "5f906e8b08e90f906f77c655514693131331b04347ccb7b43085aeee534256cc"
+        },
+        "symbol_map_sha256": "f11343ac9da50677e689099156460118c6f5226eeb8904b140aaf723a440466e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xcb5190"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/Nurbs_cb7b90_cb5190.cpp",
+    "digest": "5f906e8b08e90f906f77c655514693131331b04347ccb7b43085aeee534256cc",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/Nurbs_cb7b90.h",
+      "reconstruction/bshavok/Nurbs_cb7b90_cb5190.cpp",
+      "reconstruction/bshavok/Nurbs_cb7b90_cb5190.h"
+    ]
+  },
+  "submitter": "fullclogdestroyer",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/f11343ac9da50677e689099156460118c6f5226eeb8904b140aaf723a440466e.json",
+    "sha256": "f11343ac9da50677e689099156460118c6f5226eeb8904b140aaf723a440466e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23506.sha256",
+    "sha256": "b9c1e22d3a618137222c9806a8d20eac802d1a1b6e10bc2ac7eabad1ec831415"
+  }
+}

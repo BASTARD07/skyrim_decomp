@@ -27,10 +27,15 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "37e9e4d1c7011eff2b3206ba521cd9d30a9709742433033ec537504caea0043b",
+        "object_sha256": "a85537cbaf048bbb8b2547a5039e45db127dde69d59e31845adb061ed4cf771d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/ContainerArray.h",
           "reconstruction/bshavok/FreeFunction_aa7040.h",
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkgpTriangulatorType_1157040.cpp",
           "reconstruction/bshavok/hkgpTriangulatorType_1157040.h"
@@ -39,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a39ada285a8ef1de60891a8cb72bae4fa1aeb01a",
+    "base_sha": "c8aa3e1d7a185d7669ec0881d3be6badaa83efd1",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "b9c1e22d3a618137222c9806a8d20eac802d1a1b6e10bc2ac7eabad1ec831415",
     "conclusion": "success",
@@ -50,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "d073975e054da62564efe321fbde54e2267b51a7",
+    "head_sha": "881818560aaa571ff84971ebc9e58ab04f990c56",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +68,10 @@
     "recipe_sha256": "a0e96ac26b484a81019629297df6693b6e30763c7dadcc42afa942d01660769e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52745873480,
+    "run_id": 52758761447,
     "rva": "0x1157480",
     "schema": 2,
-    "source_sha256": "82ab99f5d40d6d5631cb436b56de3323658a2dadf42a493ad5e36b895c7f9474",
+    "source_sha256": "a35237cfd4319eb62173ac0c2dcdad3bc26c33af0be8cab18a07c4ff7246eff2",
     "status": "pass",
     "symbols": [
       "?locateVertex@hkgpTriangulatorType@@QEBA?AULocation@1@HH@Z"
@@ -102,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "b603a46e46be33196fe43c47d77e82b328f8bbe33bf48d73786aa2de55f81ea4",
           "code_sections": 1,
-          "object_sha256": "37e9e4d1c7011eff2b3206ba521cd9d30a9709742433033ec537504caea0043b"
+          "object_sha256": "a85537cbaf048bbb8b2547a5039e45db127dde69d59e31845adb061ed4cf771d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkgpTriangulatorType_1157040.cpp",
-          "source_revision": "82ab99f5d40d6d5631cb436b56de3323658a2dadf42a493ad5e36b895c7f9474"
+          "source_revision": "a35237cfd4319eb62173ac0c2dcdad3bc26c33af0be8cab18a07c4ff7246eff2"
         },
         "symbol_map_sha256": "fd97ebec04b9c7d1dd64821bcf47f143c324e251c82b04584d9cc710b1e5fdd2",
         "target": {
@@ -183,10 +188,15 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkgpTriangulatorType_1157040.cpp",
-    "digest": "82ab99f5d40d6d5631cb436b56de3323658a2dadf42a493ad5e36b895c7f9474",
+    "digest": "a35237cfd4319eb62173ac0c2dcdad3bc26c33af0be8cab18a07c4ff7246eff2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/ContainerArray.h",
       "reconstruction/bshavok/FreeFunction_aa7040.h",
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkgpTriangulatorType_1157040.cpp",
       "reconstruction/bshavok/hkgpTriangulatorType_1157040.h"

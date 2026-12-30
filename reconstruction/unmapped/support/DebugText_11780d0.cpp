@@ -9,8 +9,6 @@
 // Starts without lines, empties the global list of lines and computes the layout.
 DebugText::DebugText()
 {
-    lock.owningThread = 0;
-    lock.lockCount = 0;
     ResetLines();
     // NOTE: original clears the layout first and then computes all of it.
     lineHeight = 0;

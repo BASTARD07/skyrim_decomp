@@ -11,10 +11,6 @@
 BSAnimationGraphManager::BSAnimationGraphManager(const BSTArray<ArrayReference<BShkbAnimationGraph>, BSScrapArrayAllocator>& a_graphs, std::uint32_t a_capacity) :
     variableCache(updateLock, a_capacity)
 {
-    updateLock.owningThread = 0;
-    updateLock.lockCount = 0;
-    dependentManagerLock.owningThread = 0;
-    dependentManagerLock.lockCount = 0;
     activeGraph = 0;
 
     CopyGraphs(a_graphs, graphs);
