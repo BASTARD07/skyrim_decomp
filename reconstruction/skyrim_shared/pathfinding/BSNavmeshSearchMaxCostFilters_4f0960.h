@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; the Fallout 4 PDB symbol file; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; the Fallout 4 PDB symbol file; CrashLogger PDB; community declarations through the included headers).
 // Code origin: declarations after the cited sibling, as in the matched 0x11ba150 (reconstruction/skyrim_shared/pathfinding/BSPathing_11ba150.h), checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f5_mbstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:512 (the filters; the filter set is at line 581; only declarations were used; CC0-1.0)
 // BSNavmeshSearchMaxCostFilters, BSNavmeshSearchFilters, INavmeshSearchFilterSet: STANDIN EXE_RTTI
-// CanCrossEdge, NavmeshSearchTraversalData, BSPathingRequest, BSPathingAvoidNodeArray, BSPathingLockData, BSNavmeshInfo, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CanCrossEdge, NavmeshSearchTraversalData, BSPathingRequest, BSPathingAvoidNodeArray, BSNavmeshInfo, BSFastNavmeshEdgeHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NavmeshSearchHighLevelSolutionFilter, rHighLevelSolution, BSNavmeshArrayLock, Navmeshes, LockMeshes, NavmeshSearchLedgeFilter, NavmeshSearchDistFromCenterFilter, rCenter, fSqrRadius, NavmeshSearchDoorFilter, spActorLockData, bCanOpenDoors, IgnoreLocks, NavmeshSearchBadNodeFilter, rBadNodes, fBadNodeCostMultiplier: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, BSNavmeshFlagFilters, FlagCostsA, uiMustHaveFlags, uiCantHaveFlags, NavmeshSearchTriangleFlagFilter, FlagFilters, NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingLockData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
 // BSNavmesh: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, as in BSPathing_11ba150.h
 // BSScrapArray, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // BSTSmallArray, BSTSmallArray::~BSTSmallArray: from bscore/BSTSmallArray_19aa30.h, labelled there
@@ -14,7 +15,7 @@
 // maxCost (for MaxCostFilter.fMaxCost): SYMBOLS(fo4-pdb); as in the merged BSNavmeshSearchMaxCostFilters_4f09e0.h
 // AvoidNodesPointer, Release, nodes, a_nodes, a_data, a_inOutCost, a_request, a_navMeshes, a_badNodes: GUESS(low)
 // Adapted bodies: none
-// Partial declarations for this unit: BSPathing_11ba150.h, BSNavmeshSearchHideFilter_4ee7d0.h, BSNavmeshSearchMaxCostFilters_4f09e0.h, BSNavmeshSearch_4f1250.h and BSNavmeshSearch_11ffbc0.h keep their own (open R1 work).
+// Partial declarations for this unit; of the filter classes, BSPathing_11ba150.h, BSNavmeshSearchHideFilter_4ee7d0.h, BSNavmeshSearchMaxCostFilters_4f09e0.h, BSNavmeshSearch_4f1250.h and BSNavmeshSearch_11ffbc0.h keep their own, and other units also declare BSNavmesh and BSPathingLockData (open R1 work).
 #pragma once
 
 #include <cstddef>
@@ -32,7 +33,7 @@ struct NavmeshSearchTraversalData;
 template <class T>
 class BSScrapArray;
 
-// A navmesh. Partial view: only the count and the destructor matter here.
+// A navmesh. Partial view: only the count and the destructor matter here; the virtual function after it is left out.
 class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
@@ -75,7 +76,7 @@ struct BSNavmeshArrayLock
 struct NavmeshSearchHighLevelSolutionFilter
 {
     const BSScrapArray<const BSNavmeshInfo*>& rHighLevelSolution;  // 000
-    BSNavmeshArrayLock                  LockMeshes;          // 008
+    BSNavmeshArrayLock                        LockMeshes;          // 008
 };
 
 // Has no members; it only stands for a rule.
