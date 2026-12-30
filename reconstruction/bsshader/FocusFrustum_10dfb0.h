@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, sibling declarations, CrashLogger PDB names, the Fallout 4 sibling, named by the origin check only, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; LIGHT_CREATE_PARAMS is the community declaration, NiPoint3 and the pointer list follow the siblings labelled below.
+// Code origin: original reconstruction from the pinned image listing; LIGHT_CREATE_PARAMS is the community declaration, NiPoint3 and the pointer list follow the siblings and two layouts follow the CrashLogger PDB headers, all labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LIGHT_CREATE_PARAMS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // view structs, padding: GUESS(low); shapes measured from the listing

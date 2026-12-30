@@ -23,7 +23,7 @@
 // activeLights, shadowCasterLights, sceneGraphIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // queue arrays, padding: GUESS(low); shapes measured from the listing
 // Code origin: original reconstruction from the pinned image listing; the sibling container shapes (BSTArray, NiPointer) are named in the units that include this
-// Shared by the shadow units: the light, array and scope classes below sit ahead of ShadowSceneNode
+// Shared by the shadow units: the light, array and scope classes, here or in the included headers, sit ahead of ShadowSceneNode
 // ShadowSceneNode_R5P: GUESS(low); the unit name only; the shadow declarations for the pool split, a header of its own so the units merged against the earlier headers keep their closure
 #pragma once
 

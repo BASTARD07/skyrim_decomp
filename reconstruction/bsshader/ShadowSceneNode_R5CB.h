@@ -30,7 +30,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_9_o2.cpp:299 resembles NiPointer::NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Shared by the shadow units: the light, array and scope classes below sit ahead of ShadowSceneNode
+// Shared by the shadow units: the light, array and scope classes, here or in the included headers, sit ahead of ShadowSceneNode
 // ShadowSceneNode_R5CB: GUESS(low); the unit name only; the shadow declarations of the fifth round, batch C, a header of its own so the units merged against the earlier headers keep their closure
 #pragma once
 

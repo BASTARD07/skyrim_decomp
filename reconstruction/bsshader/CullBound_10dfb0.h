@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling declarations, CrashLogger PDB names, the Fallout 4 sibling, named by the origin check only, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; NiPlane is a stand-in taken from the sibling labelled below.
+// Code origin: original reconstruction from the pinned image listing; NiPlane and the scope destructor follow the siblings labelled below.
 // view structs, padding: GUESS(low); shapes measured from the listing
 // NiPlane: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the constructor is out of line
 // g_memoryContext, MemoryContextScope: GUESS(low); a per-thread allocation category saved, set and restored; the scope destructor body is listed below
