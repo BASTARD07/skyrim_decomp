@@ -555,6 +555,7 @@ record.build_match_records(sys.argv[1], json.load(sys.stdin), sys.argv[2])
 """
 
 
+RECORD_LINT_SHOWN = 20  # lint findings a fault report lists; the bot's log has them all
 HASH_ERROR_TITLE = 'hash check could not complete'  # tools/ci_target_hash_check.py ERROR_TITLE
 
 
@@ -564,6 +565,12 @@ def refusal_reason(raw):
     line = stderr_tail(raw, 1000).split(' [entry ')[0]  # the suffix `check.validate_match` puts on every message
     found = re.fullmatch(r"(?:\w+(?:Error|Exit): )?(?:CI confirmation: |Match record: )?([A-Za-z ,;'()-]{1,120})", line)
     return found[1] if found else ''
+
+
+def lint_lines(raw):
+    """The source-lint findings in the stderr of a refused record (`record.lint_findings`), uncensored."""
+    lines = (line.strip() for line in raw.decode(errors='replace').splitlines())
+    return list(dict.fromkeys(line for line in lines if line.startswith('reconstruction/')))
 
 
 def stderr_tail(raw, limit=160):
@@ -8122,6 +8129,7 @@ class Bot:
             raise Stop('no hash run evidence to build records from')
         out, failed, built = self.work / 'records' / tag, set(), set()
         why = {}  # rva -> the record step's own reason, for the PR status
+        lint = {}  # rva -> the censored source-lint findings behind a refusal, for the log and the fault report
         # A carried function has no hash row to build a record from; its own accepted record moves to the new text.
         reasons = {**(state.get('carried') or {}), **(state.get('carried-c') or {})}
         carried = {int(r) for r in reasons} & set(rvas)
@@ -8208,6 +8216,10 @@ class Bot:
             if built_run.returncode or not made.is_file():
                 print(f'{stamp()} record 0x{rva:x} refused (exit {built_run.returncode}): {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
                 why[rva] = refusal_reason(built_run.stderr) or "the record step failed; its error is in the bot's log"
+                if found := lint_lines(built_run.stderr):
+                    private = leakgrep.load_private(Path(self.root) / '.local/leakgrep-private.txt')
+                    lint[rva] = self.censored_block('\n'.join(found), private)
+                    print('\n'.join(f'  {line}' for line in lint[rva]), file=sys.stderr, flush=True)
                 return rva, False  # the validator's refusal leaves the function drafted
             return rva, True
         for job in jobs:
@@ -8239,6 +8251,7 @@ class Bot:
         why.update(dict.fromkeys(missing, 'no compare task of this run holds it'))
         failed |= missing
         state.set('record_why', {r: text for r, text in why.items() if text})
+        state.set('record_lint', lint)
         return out, failed
 
     # ---- one PR head ----
@@ -8991,6 +9004,19 @@ class Bot:
         print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
         return None
 
+    def included_lint(self, name, build, changed):
+        """Source-lint findings of a file the PR does not change, said so that its author knows where to look.
+
+        Only a file that itself includes one of `changed` counts: any other finding was on main before the PR."""
+        try:
+            closure = check_source_digest.fresh_closure(self.tree, name)
+        except ValueError:  # it resolves only through its includer, so nothing shows that the PR reaches it
+            return []
+        if not set(closure) & set(changed):
+            return []
+        return [f'{line} (this PR does not change that file; it changes a file which that one includes)'
+                for line in lint_reconstruction.lint_file(self.tree, name, build)]
+
     def hand_vtables(self, image, closure, reports, sides):
         """Finding lines for the virtual tables the PR sets up by hand in one unit, from the symbols its compares verified.
         `sides()` gives the texts of the PR's files now and at the base."""
@@ -9037,7 +9063,10 @@ class Bot:
 
         `unchanged` are accepted functions whose definition the PR leaves as it was. The source and origin
         findings are about the text the PR wrote, so they are not held against those functions; the binding
-        check stays, because it says whether the compare evidence is of the unit as pushed.
+        check stays, because it says whether the compare evidence is of the unit as pushed. So does the source lint
+        of the files the PR leaves alone, when a unit of the PR includes them and they include a file the PR changes:
+        the record step refuses a record over a finding there (#7085, #6236). A function that only needs main merged
+        gets that said alone, because this tree lacks main's side of a file both changed; the next head is linted again.
         """
         import check
         import prereview
@@ -9059,6 +9088,7 @@ class Bot:
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
         moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
+        broken = functools.cache(lambda name: self.included_lint(name, build, changed))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -9066,6 +9096,7 @@ class Bot:
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
             if image is not None:
                 unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence], sides)
+            included = [line for name in sorted(set(closure) - set(changed)) for line in broken(name)]
             for rva in rvas:
                 if rva not in passed:
                     continue
@@ -9078,6 +9109,8 @@ class Bot:
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
                 lines = ([] if rva in unchanged else list(unit_lines)) + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]
+                if not old_base_only({rva: lines}):
+                    lines = included + lines
                 if lines:
                     out[rva] = lines
         if bot_side:
@@ -10475,13 +10508,21 @@ class Bot:
             # Not done: the next tick runs the record step again. Raising makes `attempt` count the error, so
             # the same refusal on this head three times opens the circuit breaker instead of looping.
             state.drop('done')  # a head left done by an older run is looked at again
-            why = decision.get('record_why') or {}
-            detail = [f'0x{int(r):x}: {why.get(r) or why.get(str(r)) or "the record step gave no reason"}'
-                      for r in decision.get('record_refused') or ()]
-            raise Stop('record could not be written for accepted functions; merge blocked, retrying',
-                       detail='\n'.join(detail))
+            raise self.record_fault(state, decision)
         self.mark_done(state)
         return summary
+
+    def record_fault(self, state, decision):
+        """The Stop for accepted functions without a record: the reason for each, then the lint findings behind them."""
+        why, lint = decision.get('record_why') or {}, int_keys(state.get('record_lint'))
+        refused = [int(r) for r in decision.get('record_refused') or ()]
+        detail = [f'0x{r:x}: {why.get(r) or why.get(str(r)) or "the record step gave no reason"}' for r in refused]
+        found = list(dict.fromkeys(line for r in refused for line in lint.get(r) or ()))
+        detail += found[:RECORD_LINT_SHOWN]
+        if len(found) > RECORD_LINT_SHOWN:
+            detail.append(f"({len(found) - RECORD_LINT_SHOWN} more lint findings in the bot's log)")
+        return Stop('record could not be written for accepted functions; merge blocked, retrying',
+                    detail='\n'.join(detail))
 
     def process_tooling(self, pr, state, started, files=()):
         """A PR with no reconstruction/ file: label it for the maintainer agent and say so; never merge it."""
