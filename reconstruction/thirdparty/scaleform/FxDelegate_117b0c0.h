@@ -5,7 +5,7 @@
 // Adapted bodies: the release of one entry of momusdigital/f4_decomp@ac7151ed (CC0-1.0); the string and table types follow the accepted StringHandle_d07300.h of this folder.
 // FxDelegate, CallbackHash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, GMemoryHeap::Free, GRefCountImpl, GRefCountImpl::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
-// StringData, StringData::Release, StringKey, HandlerReference, CallbackNode, CallbackEntry, CallbackTable, GetData, IsEmpty, Clear, Add, SetCapacity: GUESS(low) STANDIN
+// StringData, StringData::Release, StringKey, HandlerReference, CallbackNode, CallbackEntry, CallbackTable, GetData, IsEmpty, ReleaseParts, Clear, Add, SetCapacity: GUESS(low) STANDIN
 // kFlagMask, kEmpty, size, refCount, text, next, hash, key, bits, object, node, entryCount, sizeMask, table, entries, a_memAddr, a_node, a_hash, a_capacity: GUESS(low) STANDIN
 // handler, callback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -91,6 +91,17 @@ public:
             static constexpr std::ptrdiff_t kEmpty = -2;
 
             bool IsEmpty() const { return next == kEmpty; }
+
+            // Lets go of the object and of the text of the name.
+            // noexcept: the exception data of 0x117b0c0 ends the program when either release throws.
+            void ReleaseParts() noexcept
+            {
+                if (node.handler.object)
+                {
+                    node.handler.object->Release();  // callee at 0xcf3250
+                }
+                node.key.GetData()->Release();
+            }
 
             // Destroys what the entry holds and marks it as free.
             void Clear()

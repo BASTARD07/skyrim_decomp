@@ -20,11 +20,7 @@ FxDelegate::CallbackHash::~CallbackHash()
             CallbackEntry* entry = &table->entries[i];
             if (!entry->IsEmpty())
             {
-                if (entry->node.handler.object)
-                {
-                    entry->node.handler.object->Release();  // callee at 0xcf3250
-                }
-                entry->node.key.GetData()->Release();
+                entry->ReleaseParts();
                 entry->next = CallbackEntry::kEmpty;
             }
         }
