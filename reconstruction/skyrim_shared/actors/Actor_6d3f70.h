@@ -9,16 +9,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_o2.cpp:209 (the name MagicItem::Unload, through the merged skyrim_shared/magic/MagicItem_150df0.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (named by the origin check after the code was written; nothing was adapted from it; CC0-1.0)
 // MagicItem, SpellItem, MagicTarget, ActorValueOwner, ActorState, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, TESObjectREFR, Actor, MagicCaster: EXE_RTTI; partial views
-// MagicSystem, CastingSource, SpellType, kLeftHand, kSpell, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingSource, SpellType, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetMagicCaster, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::actorState1, ActorState::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain words here
 // Actor::RemoveSpell, Actor::DeselectSpell, Actor::SlotTypes, kTotal, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::myKiller, Actor::checkMyDeadBodyTimer, Actor::voiceTimer, Actor::underWaterTimer, Actor::thiefCrimeStamp, Actor::actionValue, Actor::timerOnAction, Actor::editorLocCoord, Actor::editorLocRot, Actor::editorLocForm, Actor::editorLocation, Actor::actorMover, Actor::combatController, Actor::vendorFaction, Actor::emotionValue, Actor::intimidateBribeDayStamp, Actor::addedSpells, Actor::magicCasters, Actor::selectedSpells, Actor::selectedPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicItem::GetNoDualCastModifications, Actor::SetDualCasting, a_dualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicCaster::GetCastingSource, MagicCaster::currentSpell, a_desiredTarget, a_loadCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicCaster::CastSpell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/magic/MagicCaster_5ca260.h
-// AIProcess::SetDualCasting: GUESS(low); the name the merged skyrim/ai/ActorProcess_6f5120.cpp gives it
-// Actor::Function6d6930, Unk01 to Unk14, Unk54 to Unk5E, MagicCaster::unk08: GUESS(low)
-// AIProcess, ActorMover, BGSLocation, TESFaction, TESObjectCELL, LOADED_REF_DATA, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, CombatController, ActorMagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); AIProcess, CombatController and ActorMagicCaster are partial views, the others are only named here
+// AIProcess, ActorMover, BGSLocation, TESFaction, TESObjectCELL, LOADED_REF_DATA, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, CombatController, ActorMagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CombatController is a partial view, the others are only named here
 // BGSStoryEventManager, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent, BGSStoryEventManager::AddEvent_Impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::Dispel: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSCureEvent, BGSCureEvent::uiIndex: SYMBOLS(tesv-2013-map)
@@ -44,6 +39,7 @@
 class ActiveEffect;
 class ActorMagicCaster;
 class ActorMover;
+class AIProcess;
 class BGSLocation;
 class BSExtraData;
 class TESFaction;
@@ -55,16 +51,11 @@ struct bhkCharacterMoveFinishEvent;
 
 namespace MagicSystem
 {
-    // Only the source used here.
-    enum class CastingSource
-    {
-        kLeftHand = 0
-    };
+    enum class CastingSource;
 
     // Only the kinds used here.
     enum class SpellType
     {
-        kSpell = 0,
         kDisease = 1,
         kPower = 2
     };
@@ -100,18 +91,6 @@ public:
     virtual void Slot51();  // 51
     virtual void Slot52();  // 52
     virtual MagicSystem::SpellType GetSpellType() const;  // 53
-    virtual void Unk54();  // 54
-    virtual void Unk55();  // 55
-    virtual void Unk56();  // 56
-    virtual void Unk57();  // 57
-    virtual void Unk58();  // 58
-    virtual void Unk59();  // 59
-    virtual void Unk5A();  // 5A
-    virtual void Unk5B();  // 5B
-    virtual void Unk5C();  // 5C
-    virtual void Unk5D();  // 5D
-    virtual void Unk5E();  // 5E
-    virtual bool GetNoDualCastModifications() const;  // 5F
 
     bool IsPermanent() const;  // callee at 0x150310
     void Unload(bool a_flag);  // callee at 0x150df0
@@ -122,51 +101,11 @@ class SpellItem : public MagicItem
 {
 };
 
-// What casts magic for its owner. Partial view: the slots after the one used and the members after the spell are left out.
+// What casts magic for its owner. Partial view: only the call made here.
 class MagicCaster
 {
 public:
-    virtual ~MagicCaster();  // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void Unk0A();  // 0A
-    virtual void Unk0B();  // 0B
-    virtual void Unk0C();  // 0C
-    virtual void Unk0D();  // 0D
-    virtual void Unk0E();  // 0E
-    virtual void Unk0F();  // 0F
-    virtual void Unk10();  // 10
-    virtual void Unk11();  // 11
-    virtual void Unk12();  // 12
-    virtual void Unk13();  // 13
-    virtual void Unk14();  // 14
-    virtual MagicSystem::CastingSource GetCastingSource() const;  // 15
-
     void StopCasting();  // callee at 0x5cd2f0
-    bool CastSpell(MagicItem* a_spell, TESObjectREFR* a_desiredTarget, bool a_loadCast);  // callee at 0x5ca260
-
-    std::uint8_t unk08[0x20];   // 08
-    MagicItem*   currentSpell;  // 28
-};
-static_assert(offsetof(MagicCaster, currentSpell) == 0x28, "MagicCaster::currentSpell offset");
-
-// What casts magic for an actor. Partial view: its own members are left out.
-class ActorMagicCaster : public MagicCaster
-{
-};
-
-// What an actor is doing. Partial view: only the call made here.
-class AIProcess
-{
-public:
-    void SetDualCasting(bool a_dualCasting);  // callee at 0x6f6400
 };
 
 // The fight an actor is in. Partial view: only the call made here.
@@ -393,20 +332,7 @@ public:
         };
     };
 
-    bool RemoveSpell(SpellItem* a_spell);              // compared: 0x6d3f70
-    bool Function6d6930(TESObjectREFR* a_desiredTarget);  // compared: 0x6d6930
-
-    // Notes for the actor's process whether a spell is cast with both hands; some spells take no part in it.
-    // The merged skyrim_shared/actors/Character_6d6ad0.cpp compares the separate copy of this body at 0x6d6ad0.
-    void SetDualCasting(bool a_dualCasting)
-    {
-        if (currentProcess) {
-            const MagicItem* const spell = selectedSpells[0];
-            if (spell && !spell->GetNoDualCastModifications()) {
-                currentProcess->SetDualCasting(a_dualCasting);
-            }
-        }
-    }
+    bool RemoveSpell(SpellItem* a_spell);  // compared: 0x6d3f70
 
     // Forgets that a power was used.
     void RemoveCastPower(SpellItem* a_spell)
