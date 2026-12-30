@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 50 early return, nested, helper and flag type forms"
+      ],
+      "still_differs": "the original keeps the flag in a register and has the failure block behind the zone test",
+      "suspected_cause": "an inlined validity check",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
