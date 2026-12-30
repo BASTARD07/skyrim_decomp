@@ -33,6 +33,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "50 forms: both arm orders, difference helpers, bit-field and enum types"
+      ],
+      "still_differs": "the block that sets the result stands before the last test instead of after it",
+      "suspected_cause": "a comparison helper whose last branch has no effect",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

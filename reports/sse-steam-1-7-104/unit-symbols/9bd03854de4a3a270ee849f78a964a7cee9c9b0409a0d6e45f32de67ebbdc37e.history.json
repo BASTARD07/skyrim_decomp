@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bd03854de4a3a270ee849f78a964a7cee9c9b0409a0d6e45f32de67ebbdc37e.json",
+  "versions": [
+    {
+      "sha256": "9bd03854de4a3a270ee849f78a964a7cee9c9b0409a0d6e45f32de67ebbdc37e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?QueueThread@CombatBehaviorController@@QEAAXPEAVCombatBehaviorThread@@@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?EraseOrdered@?$QueueArray86e1c0@PEAVCombatBehaviorThread@@@@QEAAXII@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
