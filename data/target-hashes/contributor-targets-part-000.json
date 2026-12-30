@@ -9807,13 +9807,6 @@
       "window": true
     },
     {
-      "rva": 4429872,
-      "size": 311,
-      "extent_source": "local-function-table",
-      "class": "BSFaceGenNiNode",
-      "window": true
-    },
-    {
       "rva": 4430192,
       "size": 1133,
       "extent_source": "local-function-table",
@@ -11574,12 +11567,6 @@
       "window": true
     },
     {
-      "rva": 5153424,
-      "size": 417,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5154784,
       "size": 44,
       "extent_source": "local-function-table",
@@ -12385,13 +12372,6 @@
       "window": true
     },
     {
-      "rva": 5475392,
-      "size": 290,
-      "extent_source": "local-function-table",
-      "class": "BGSStoryManagerQuestNode",
-      "window": true
-    },
-    {
       "rva": 5475696,
       "size": 211,
       "extent_source": "local-function-table",
@@ -12577,12 +12557,6 @@
     {
       "rva": 5537008,
       "size": 1195,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5538448,
-      "size": 299,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18999,6 +18973,30 @@
     {
       "rva": 8081920,
       "size": 625,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8084016,
+      "size": 335,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8084368,
+      "size": 726,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8085328,
+      "size": 406,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8085744,
+      "size": 444,
       "extent_source": "local-function-table",
       "window": true
     }
