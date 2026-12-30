@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatManager, combatGroups, lock, localActorTargetingMap, combatThreatMap, musicStartedTimeStamp, musicStopTimer, musicUpdateTimer, combatCount, groupCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTArray, NiTPrimitiveArray, AITimeStamp, AITimer, CombatGroup, CombatThreatMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSReadWriteLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members are declared
-// BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // NiTArray::size, CombatManager::unk30, CombatManager::unk38, CombatManager::unk40, CombatManager::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatManager::Release, ReleaseGroups, Function816f60, Function5673f0, NiFree, g_combatManager3254a78, data, maxSize, elementCount, growBy: GUESS(low); g_combatManager3254a78 and NiFree are names of merged units
 // Adapted bodies: none known in the declarations below. The origin check reports them as similar; those files were not opened while drafting and nothing was adapted from them then.
@@ -15,6 +14,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../bscore/BSReadWriteLock.h"
 
 class CombatGroup;
 class CombatThreatMap;
@@ -52,12 +52,6 @@ struct AITimer
 {
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-struct BSReadWriteLock
-{
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
 };
 
 void Function816f60();  // callee at 0x816f60, declared only

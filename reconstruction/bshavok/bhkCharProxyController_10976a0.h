@@ -10,12 +10,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a00000_o2.cpp:5464 resembles AddByteOffset (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_1_f4.cpp:157 resembles bhkCharacterController::HasFlag (found by the origin check; not opened for this file; CC0-1.0)
-// bhkCharProxyController, bhkCharacterController, bhkICharOrientationController, hkpCharacterProxyListener, hkpCharacterContext, hkpListShape, hkpCapsuleShape, hkpConvexShape, hkpShape, hkpShapeContainer, hkpSimpleShapePhantom, hkpRigidBody, bhkShape, bhkSimpleShapePhantom, bhkCollisionFilter, hkReferencedObject, NiRefObject: EXE_RTTI STANDIN; partial views
+// bhkCharProxyController, bhkCharacterController, bhkICharOrientationController, hkpCharacterProxyListener, hkpCharacterContext, hkpListShape, hkpCapsuleShape, hkpConvexShape, hkpShape, hkpShapeContainer, hkpSimpleShapePhantom, hkpRigidBody, bhkShape, bhkSimpleShapePhantom, bhkCollisionFilter, hkReferencedObject: EXE_RTTI STANDIN; partial views
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // hkpWorldObject, hkpWorld, world, hkVector4, quad, hkArray, _data, _size, _capacityAndFlags, hkTransform, rotation, translation, hkContactPoint, position, separatingNormal, hkpMotion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpRootCdPoint, contact, rootCollidableA, shapeKeyA, rootCollidableB, shapeKeyB, hkpCollidable, GetOwner, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, hkpTypedBroadPhaseHandle, objectQualityType, collisionFilterInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpSurfaceConstraintInfo, plane, velocity, staticFriction, extraUpStaticFriction, extraDownStaticFriction, dynamicFriction, priority, hkpSimplexSolverInput, maxSurfaceVelocity, upVector, deltaTime, minDeltaTime, constraints, numConstraints: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessConstraintsCallback, a_proxy, a_manifold, a_input, hkpCharacterProxy, GetNumChildShapes, ChildInfo, childInfo, vertexA, vertexB, hkpShapeType, kCapsule, kList, kKeyframed, kFixed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// COL_LAYER, kAnimStatic, kClutter, kWeapon, kProjectile, kProps, kTrap, kCharController, sensorField, supportNorm, orientationCtrl, context, flags, shapes, currentState, previousState, hkpCharacterStateType, referencedObject, _refCount, memSizeAndFlags, referenceCount, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// COL_LAYER, kAnimStatic, kClutter, kWeapon, kProjectile, kProps, kTrap, kCharController, sensorField, supportNorm, orientationCtrl, context, flags, shapes, currentState, previousState, hkpCharacterStateType, referencedObject, memSizeAndFlags, referenceCount, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CHARACTER_FLAGS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); FlagBit uses the corresponding bit positions and appends Bit to each name.
 // supportCount, zNormal, IsHurtfulBody, ProcessHurtfulBody, GetMass: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext: SYMBOLS(fo4-pdb)
@@ -30,6 +31,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../declarations/NiRefObject.h"
 
 // Four floats in one register. A whole vector is written with one aligned store, as in the merged
 // bshavok/hkpLinearParametricCurve_b73210.h; that view is not included because it brings its own hkArray.
@@ -434,15 +436,6 @@ struct hkpCharacterContext
     std::uint8_t          unk28[0x10];    // 28
 };
 static_assert(sizeof(hkpCharacterContext) == 0x38, "hkpCharacterContext size");
-
-// The counted first base of the engine's objects.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-
-    std::uint32_t _refCount;  // 08
-};
 
 // Bit positions derived from the CHARACTER_FLAGS masks.
 enum FlagBit : std::uint32_t

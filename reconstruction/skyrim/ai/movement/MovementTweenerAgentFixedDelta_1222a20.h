@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_f_o2.cpp:750
 // MovementTweenerAgentFixedDelta, MovementTweenerAgent, MovementAgent, BSPathingStreamWrite: EXE_RTTI
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiMatrix3, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3, NiMatrix3::entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // MovementTweenerAgentFixedDelta::SaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the adapted body, its name is a guess
 // MovementAgent::SaveGame, BSPathingStreamWrite::WriteFloat, BSPathingStreamWrite::WritePoint, NiMatrix3::GetColumn, a_stream, a_value, a_point, a_column, MovementAgent::Slot01 to MovementAgent::Slot0A, MovementAgent::unk08, MovementAgent::unk10, MovementAgent::unk18, MovementAgent::unk20: GUESS(low)
 // MovementTweenerAgentFixedDelta::unk28, MovementTweenerAgentFixedDelta::unk2C, MovementTweenerAgentFixedDelta::unk50, MovementTweenerAgentFixedDelta::unk54 to MovementTweenerAgentFixedDelta::unkA4: GUESS(low); offsets read from the listing
@@ -12,15 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiMatrix3
 {

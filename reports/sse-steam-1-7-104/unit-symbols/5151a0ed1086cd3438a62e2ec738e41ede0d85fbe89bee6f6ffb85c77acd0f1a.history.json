@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5151a0ed1086cd3438a62e2ec738e41ede0d85fbe89bee6f6ffb85c77acd0f1a.json",
+  "versions": [
+    {
+      "sha256": "5151a0ed1086cd3438a62e2ec738e41ede0d85fbe89bee6f6ffb85c77acd0f1a",
+      "base": null,
+      "added": [
+        "?HasBeenAttacked@Actor@@QEBA_NXZ",
+        "?HasBeenAttacked@AIProcess@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

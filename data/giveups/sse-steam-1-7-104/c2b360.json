@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the options by value and by reference"
+      ],
+      "still_differs": "the target gives the options to the constructor at 0xc753c0, whose merged declaration takes nothing",
+      "suspected_cause": "the parameters of 0xc753c0",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

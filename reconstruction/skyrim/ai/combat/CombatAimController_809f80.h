@@ -2,8 +2,8 @@
 // Code origin: adapted from the Fallout 4 decompilation cited below; layouts, offsets, slots and constants from the pinned image listing
 // Adapted bodies: CombatAimController::CombatAimController from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f4.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_f_f4.cpp:115
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_c_f5.cpp:160 resembles AITimer::Start (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -11,36 +11,21 @@
 // CombatAimController::CombatAimController, AITimer::Start, startTime, duration: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatController::RegisterAimController: GUESS(low); the source calls it without a name
 // aimLocation, a_combatController, a_priority, a_aimLocation: GUESS(low); the Fallout source has AimLocation, apCombatController and aePriority
-// NiPoint3, NiRefObject, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRefObject::refCount: GUESS(low); NG has the count as _refCount
 // g_zeroPoint331c458, NiRefObject::ms_totalObjects, kAiming, g_currentAITime, Actor, ActorHandle, handle: GUESS(low); the constant at 0x331c458 and the object count at 0x331c620
-// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiPoint3
 // CombatController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only what this function uses
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class CombatAimController;
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;      // 0x331c458

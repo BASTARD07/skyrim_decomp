@@ -11,7 +11,7 @@
 // ActorState::SetSitSleepState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::IsInSittingSleepingState, ActorProcess, ActorProcess::CreateFollownoEscort, ActorProcess::ProcessGreet, Actor::GetCurrentProcessType, Actor::GetProcessLevel, Actor::GetActorHandle, ActorProcess::Function6fe7c0, ActorProcess::Function6fe6b0, ActorProcess::SetTarget, g_actor31df300, ExtraDataList::Function16e090, ExtraDataList::Function16e0c0, CreateRefHandle17e4b0, g_invalidHandle219e55c, g_subtitleManager21a05b0, g_player3230778, g_playerHandle3230774: GUESS(low); names as in the merged units for these addresses
 // TESObjectREFR::Function1e5f10, TESObjectREFR::Function300c30, TESObjectREFR::Function300c60, ActorProcess::Function6f4030, SubtitleManager::Function983e80: GUESS(low); placeholders after the addresses
-// ActorState::StateSlot<number>, DialogueItem::topicInfo, TESObjectREFR::IsUnreferenced, GetStoredHandle, RunResults, RunAtOnce, CanGreet, Function6f3e70, a_process, BSExtraData, writerThread, lock, a_reference, a_outHandle, handle, TESForm::kActorType, TESForm::unk08, TESObjectREFR::AsActor, a_topic, a_forceSubtitle, a_actor, a_speaker, a_target, a_info, a_topicInfo, a_stop, a_queue, a_sayCallback, a_keepSeat, a_force, a_item, a_type, a_parent, a_list, a_sound, a_includeProtected, a_flag, a_subtitle, a_rhs, unk<offset>, Slot<number>: GUESS(low); names chosen here
+// ActorState::StateSlot<number>, DialogueItem::topicInfo, TESObjectREFR::IsUnreferenced, GetStoredHandle, RunResults, RunAtOnce, CanGreet, Function6f3e70, a_process, BSExtraData, a_reference, a_outHandle, handle, TESForm::kActorType, TESForm::unk08, TESObjectREFR::AsActor, a_topic, a_forceSubtitle, a_actor, a_speaker, a_target, a_info, a_topicInfo, a_stop, a_queue, a_sayCallback, a_keepSeat, a_force, a_item, a_type, a_parent, a_list, a_sound, a_includeProtected, a_flag, a_subtitle, a_rhs, unk<offset>, Slot<number>: GUESS(low); names chosen here
 // TESObjectCELL, TESObjectCELL::cellFlags, TESWorldSpace, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover, BSPathingRequest, BSTSmartPointer, ActorProcess::SetMovementSpeed, Actor::IsPathingComplete, Actor::GetPathingRequest6a5bc0, TESObjectCELL::kInterior, a_speedIdx, a_request: GUESS(low); names as in the merged units for these addresses, else chosen here
 // BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -23,7 +23,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_f4.cpp:902 resembles ActorState::GetLifeState (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:14898 resembles TESObjectCELL::IsInterior (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2d300.cpp:140 resembles TESObjectCELL::IsInterior (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// ExtraDataList, BaseExtraList, BSReadWriteLock, ExtraDataList::_extraData, ExtraDataList::_lock, data, presence, extraList, Actor::EndInterruptPackage, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, BaseExtraList, ExtraDataList::_extraData, ExtraDataList::_lock, data, presence, extraList, Actor::EndInterruptPackage, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // ActorProcess::GetPackageThatIsRunning, ActorProcess::IsGreetingPlayer, Actor::GetActorMover: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged units
 // TESObjectREFR::IsDisabled (TESForm::IsDisabled here), TESObjectREFR::GetWorldspace (spelled GetWorldSpace here): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::ClearLipAnim (ActorProcess::ClearLipAnim here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -37,6 +38,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class Actor;
 class BSFixedString;
@@ -106,14 +108,6 @@ public:
 
     BSExtraData*      data;      // 08
     PresenceBitfield* presence;  // 10
-};
-
-// The lock that guards a reference's extra data.
-class BSReadWriteLock
-{
-public:
-    std::uint32_t writerThread;  // 00
-    std::uint32_t lock;          // 04
 };
 
 // The extra data attached to a reference.

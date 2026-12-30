@@ -6,7 +6,7 @@
 // BSAudioManager::Functioncd0040: GUESS(low); the suffix is the address
 // SOUND_MSG::Unk24, a_type, a_target, a_number, a_payload, a_object, a_vector: GUESS(low)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRefObject, NiPointer, NiPointer::NiPointer, NiPointer::_ptr, NiPointer::Attach, NiRefObject::IncRefCount: declared in the included gamebryo/nimain/NiPointer_4cb130.h, labelled there
 #pragma once
 
@@ -14,16 +14,10 @@
 #include <cstdint>
 
 #include "../gamebryo/nimain/NiPointer_4cb130.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiAVObject : public NiRefObject
 {
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 enum class SOUND_MSG : std::uint32_t

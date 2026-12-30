@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a80d4251d16d162abd3f7998ad67228db46d558a5d92f7e04b4401a548bc23b2.json",
+  "versions": [
+    {
+      "sha256": "a80d4251d16d162abd3f7998ad67228db46d558a5d92f7e04b4401a548bc23b2",
+      "base": null,
+      "added": [
+        "?SetActorCause@Hazard@@QEAAXPEAUActorCause@@@Z",
+        "?SetActorCause@TESObjectREFR@@QEAAXPEAUActorCause@@@Z",
+        "?nullHandle@@3IA"
+      ]
+    }
+  ]
+}

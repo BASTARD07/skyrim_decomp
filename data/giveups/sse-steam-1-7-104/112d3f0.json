@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "5 more forms: a helper that tests one grid, counted inner loop with a flag or an index test after it"
+      ],
+      "still_differs": "the test of the inner loop stays at its head",
+      "suspected_cause": "another loop form of the original",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

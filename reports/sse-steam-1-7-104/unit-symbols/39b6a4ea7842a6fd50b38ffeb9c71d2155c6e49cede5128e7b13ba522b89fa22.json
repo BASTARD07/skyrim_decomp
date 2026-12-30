@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "??0hkTrackerLayoutCalculator@@QEAA@PEAVhkReferencedObject@@@Z": {
+      "rva": 11286112,
+      "size": 539
+    },
+    "??_7hkTrackerLayoutCalculator@@6B@": {
+      "rva": 27002240,
+      "size": null
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "??0NamedObjectMap_ac2b20@@QEAA@UNamedObjectMapAllocator_ac2b20@@@Z": {
+      "rva": 11228512,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?g_arrayName19bf370@@3QBDB": {
+      "rva": 26997616,
+      "size": null
+    },
+    "??_7hkTrackerArrayLayoutHandler@@6B@": {
+      "rva": 27002272,
+      "size": null
+    },
+    "?addHandler@hkTrackerLayoutCalculator@@QEAAXPEBDPEAVhkTrackerLayoutHandler@@@Z": {
+      "rva": 11281600,
+      "size": null
+    },
+    "?g_name19bf378@@3QBDB": {
+      "rva": 26997624,
+      "size": null
+    },
+    "?removeReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?g_refPtrName19c06b0@@3QBDB": {
+      "rva": 27002544,
+      "size": null
+    },
+    "??_7hkTrackerRefPtrLayoutHandler@@6B@": {
+      "rva": 27002328,
+      "size": null
+    },
+    "?g_stringPtrName19bf3f8@@3QBDB": {
+      "rva": 26997752,
+      "size": null
+    },
+    "??_7hkTrackerStringPtrLayoutHandler@@6B@": {
+      "rva": 27002384,
+      "size": null
+    },
+    "?g_cachedHashMapName19c06c0@@3QBDB": {
+      "rva": 27002560,
+      "size": null
+    },
+    "??_7hkTrackerCachedHashMapLayoutHandler@@6B@": {
+      "rva": 27002440,
+      "size": null
+    },
+    "??_7hkTrackerStringMapLayoutHandler@@6B@": {
+      "rva": 27002496,
+      "size": null
+    },
+    "?g_stringMapName19c06d0@@3QBDB": {
+      "rva": 27002576,
+      "size": null
+    },
+    "?g_storageStringMapName@@3QBDB": {
+      "rva": 27002592,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkTrackerLayoutCalculator@@QEAA@PEAVhkReferencedObject@@@Z",
+        "rva": "0xac3660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerLayoutCalculator@@6B@",
+        "rva": "0x19c0580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NamedObjectMap_ac2b20@@QEAA@UNamedObjectMapAllocator_ac2b20@@@Z",
+        "rva": "0xab5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_arrayName19bf370@@3QBDB",
+        "rva": "0x19bf370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerArrayLayoutHandler@@6B@",
+        "rva": "0x19c05a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addHandler@hkTrackerLayoutCalculator@@QEAAXPEBDPEAVhkTrackerLayoutHandler@@@Z",
+        "rva": "0xac24c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_name19bf378@@3QBDB",
+        "rva": "0x19bf378",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_refPtrName19c06b0@@3QBDB",
+        "rva": "0x19c06b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerRefPtrLayoutHandler@@6B@",
+        "rva": "0x19c05d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stringPtrName19bf3f8@@3QBDB",
+        "rva": "0x19bf3f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerStringPtrLayoutHandler@@6B@",
+        "rva": "0x19c0610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cachedHashMapName19c06c0@@3QBDB",
+        "rva": "0x19c06c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerCachedHashMapLayoutHandler@@6B@",
+        "rva": "0x19c0648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkTrackerStringMapLayoutHandler@@6B@",
+        "rva": "0x19c0680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stringMapName19c06d0@@3QBDB",
+        "rva": "0x19c06d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_storageStringMapName@@3QBDB",
+        "rva": "0x19c06e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

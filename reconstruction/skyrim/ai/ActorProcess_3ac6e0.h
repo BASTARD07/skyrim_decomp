@@ -7,8 +7,9 @@
 // ActorPackage, ActorPackage::pPackage, CurrentPackage, SetCurrentPackage, ClearCurrentDataforProcess, SetupNewPackage, StartNewPackage, apPackage, apActor, UpdateDeferredHideDismemberedLimbs, afDeltaTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetProcedureIndexRunning, HasRunOncePackage, SetTarget, ComputeLastTimeProcessed: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit AIProcess207Pass has the last one as UpdateTimeBits
 // GetTarget: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_6e9330.h
+// CachedValues, cachedValues: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function725300: GUESS(low); named after its address, as its merged unit has it
-// ActorPackage::unk00, unk10, unk28, unkB8: GUESS(low)
+// ActorPackage::unk00, unk10, unk28, unk58, unkB8: GUESS(low)
 // BSPointerHandle, BSTArray: from the included headers, labelled there
 #pragma once
 
@@ -20,6 +21,7 @@
 
 class Actor;
 class BGSEquipSlot;
+struct CachedValues;
 class TESForm;
 class TESObjectREFR;
 class TESPackage;
@@ -71,11 +73,14 @@ public:
     MiddleHighProcessData*   middleHigh;     // 008
     std::uint64_t            unk10;          // 010
     ActorPackage             CurrentPackage;  // 018
-    std::uint64_t            unk28[15];      // 028
+    std::uint64_t            unk28[5];       // 028
+    CachedValues*            cachedValues;   // 050
+    std::uint64_t            unk58[9];       // 058
     BSTArray<EquippedObject> equippedForms;  // 0A0
     std::uint8_t             unkB8[0x7F];    // 0B8
     PROCESS_TYPE             processLevel;   // 137
 };
 static_assert(offsetof(ActorProcess, CurrentPackage) == 0x18, "ActorProcess::CurrentPackage offset");
+static_assert(offsetof(ActorProcess, cachedValues) == 0x50, "ActorProcess::cachedValues offset");
 static_assert(offsetof(ActorProcess, equippedForms) == 0xA0, "ActorProcess::equippedForms offset");
 static_assert(offsetof(ActorProcess, processLevel) == 0x137, "ActorProcess::processLevel offset");

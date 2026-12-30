@@ -1,19 +1,14 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSLight, BSLight::luminance, BSLight::pointLight, BSLight::light, NiLight, NiAVObject, NiPoint3, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// UpdateLuminance, GetLargest, Limit, a_color, a_maximum, a_minimum, a_object, a_value, ambient, blue, diffuse, distance, fraction, green, largest, position, radius, raised, red, unk00, unk14, unk45, unkAC, x, y, z: GUESS(low)
+// BSLight, BSLight::luminance, BSLight::pointLight, BSLight::light, NiLight, NiAVObject, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// UpdateLuminance, GetLargest, Limit, a_color, a_maximum, a_minimum, a_object, a_value, ambient, blue, diffuse, distance, fraction, green, largest, position, radius, raised, red, unk00, unk14, unk45, unkAC: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct NiColor
 {

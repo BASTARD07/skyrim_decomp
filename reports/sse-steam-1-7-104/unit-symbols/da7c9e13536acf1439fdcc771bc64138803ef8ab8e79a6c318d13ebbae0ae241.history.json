@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da7c9e13536acf1439fdcc771bc64138803ef8ab8e79a6c318d13ebbae0ae241.json",
+  "versions": [
+    {
+      "sha256": "da7c9e13536acf1439fdcc771bc64138803ef8ab8e79a6c318d13ebbae0ae241",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@38d1b717",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RefreshConditionState@ActiveEffect@@QEAAXM_N@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??RefreshConditionState@ActiveEffect@@QEAAXM_N@Z@4HA",
+        "?checkConditionsRate@?1??RefreshConditionState@ActiveEffect@@QEAAXM_N@Z@4MB",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "?VisitEffects@MagicTarget@@QEAAXAEAVForEachActiveEffectVisitor@1@@Z",
+        "_Init_thread_footer",
+        "_Init_thread_header",
+        "?g_activeEffectConditionUpdateInterval@@3VSetting@@A",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??_7FindAppropriateDisplaceEffect@?A0x0b13ec4d@@6B@",
+        "??1FindAppropriateDisplaceEffect@?A0x0b13ec4d@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -13,6 +13,8 @@
 class hkVectorN
 {
 public:
+    // Holds nothing.
+    hkVectorN() : data(nullptr), size(0), flags(0) {}
     hkVectorN(std::int32_t a_size);
     hkVectorN(const float* a_values, std::int32_t a_size);
 

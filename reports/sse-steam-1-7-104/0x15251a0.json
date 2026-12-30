@@ -27,18 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "dfd895aafc5905a44d689d564cd2fb50af33a18b8235ee7729a809f61f218e50",
+        "object_sha256": "ff800ca150defb6da8666a7af08c692c0594ac8e049d3c8909ba3b8b51162ba7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.cpp",
           "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.h",
-          "reconstruction/bsshader/NiSourceTexture_1524ab0.h"
+          "reconstruction/bsshader/NiSourceTexture_1524ab0.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "16fc952a519f00630c977992fb9275f5278d4524",
+    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bd3f0b62f3cb5a29dd73b431a26f5801b3bb7b64",
+    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52654491410,
+    "run_id": 52768857652,
     "rva": "0x15251a0",
     "schema": 2,
-    "source_sha256": "15fb7c6f2eaf89fc2a0dd093c03d4bf223fc47cc5564bcff0281a254fb9a340b",
+    "source_sha256": "a26167d5f97db9e8d5ff0f04641237e9be069ee0a30c2a43917f6f0c57d583c9",
     "status": "pass",
     "symbols": [
       "??1BSLightingShaderMaterialEye@@UEAA@XZ"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "5d3ab7f13a023ab56b5aab9ffdbd9d1ac11ea12cefae71200e63b0ae10a68735",
           "code_sections": 1,
-          "object_sha256": "dfd895aafc5905a44d689d564cd2fb50af33a18b8235ee7729a809f61f218e50"
+          "object_sha256": "ff800ca150defb6da8666a7af08c692c0594ac8e049d3c8909ba3b8b51162ba7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.cpp",
-          "source_revision": "15fb7c6f2eaf89fc2a0dd093c03d4bf223fc47cc5564bcff0281a254fb9a340b"
+          "source_revision": "a26167d5f97db9e8d5ff0f04641237e9be069ee0a30c2a43917f6f0c57d583c9"
         },
         "symbol_map_sha256": "d8c62d5fd7d657cbe61192602363143591531a872693ef00de0095a15e4f4bf2",
         "target": {
@@ -194,12 +195,13 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.cpp",
-    "digest": "15fb7c6f2eaf89fc2a0dd093c03d4bf223fc47cc5564bcff0281a254fb9a340b",
+    "digest": "a26167d5f97db9e8d5ff0f04641237e9be069ee0a30c2a43917f6f0c57d583c9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.cpp",
       "reconstruction/bsshader/BSLightingShaderMaterialEye_15251a0.h",
-      "reconstruction/bsshader/NiSourceTexture_1524ab0.h"
+      "reconstruction/bsshader/NiSourceTexture_1524ab0.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
     ]
   },
   "submitter": "alphatech-development",

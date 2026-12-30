@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/46d6c9658a3fab693c93b690283d3be2d60cb5bd49c2e853c3fac6583f15a6dd.json",
+  "versions": [
+    {
+      "sha256": "46d6c9658a3fab693c93b690283d3be2d60cb5bd49c2e853c3fac6583f15a6dd",
+      "base": null,
+      "added": [
+        "?Function82ce60@CombatInventoryItem@@QEAAMXZ",
+        "?combatSettings@@3PAPEAVSetting@@A"
+      ]
+    }
+  ]
+}

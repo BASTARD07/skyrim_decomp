@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkShape_1088a70, bhkSphereRepShape_1088a70, bhkConvexShape_1088a70, bhkCapsuleShape_1088a70: STANDIN EXE_RTTI; the merged declarations of these shapes have no constructor or do not declare the virtual functions
 // hkpCapsuleShape_1088a70: STANDIN EXE_RTTI; hkpCapsuleShape, which has no merged declaration
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there is no shared declaration of it
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // bhkShape::filterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // materialID, removeReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateShape, shape, kShapeMemoryContext, kHavokScale, unk28, vertexA, vertexB, a_vertexA, a_vertexB, a_radius, a_size, a_ptr: GUESS(low)
@@ -17,6 +17,7 @@
 #include "bhkSerializable_1082510.h"
 #include "hkReferencedObjectInlineView.h"
 #include "hkpBoxShape_b37030.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The Havok shape itself. Havok objects come from the heap of the calling thread's memory router and record
 // their own size, so that the deallocation can give it back.
@@ -43,13 +44,6 @@ public:
 };
 static_assert(sizeof(hkpCapsuleShape_1088a70) == 0x50, "hkpCapsuleShape_1088a70 size");
 
-// A point in game units.
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // The wrapper of a shape. Every class of the family counts the objects made of it.

@@ -53,6 +53,9 @@ static_assert(sizeof(hkGskCache16) == 0x10, "hkGskCache16 size");
 
 struct hkpContactPointProperties
 {
+    // guess: the constructor, from the listing of 0xc31ac0.
+    hkpContactPointProperties() : impulseApplied(0.0f), internalSolverData(0.0f) {}
+
     float         impulseApplied;      // 00
     float         internalSolverData;  // 04
     std::uint64_t userData;            // 08
@@ -77,6 +80,9 @@ struct hkpProcessCollisionData
     // The time of impact of the pair.
     struct ToiInfo
     {
+        // guess: the constructor. The time starts at the largest real of the library, a little under the largest float.
+        ToiInfo() : time{3.40282e38f} {}
+
         hkContactPoint                                 contactPoint;        // 00
         hkPadSpu<float>                                time;                // 20
         hkPadSpu<float>                                seperatingVelocity;  // 24
@@ -133,6 +139,7 @@ public:
 // A copy of the parts of the output that processing one more pair changes.
 struct CollisionOutputBackup_c31fb0
 {
+    explicit CollisionOutputBackup_c31fb0(const hkpProcessCollisionOutput& a_output);  // compared: 0xc31ac0
     void Restore(const void* a_unusedA, const void* a_unusedB, hkpProcessCollisionOutput& a_output, hkpContactMgr* a_contactMgr) const;  // compared: 0xc31fb0
 
     hkpProcessCdPoint*                       firstFreeContactPoint;  // 0000
