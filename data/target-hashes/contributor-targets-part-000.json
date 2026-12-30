@@ -5485,13 +5485,6 @@
       "window": true
     },
     {
-      "rva": 2864688,
-      "size": 415,
-      "extent_source": "local-function-table",
-      "class": "TESObjectCELL",
-      "window": true
-    },
-    {
       "rva": 2877904,
       "size": 348,
       "extent_source": "local-function-table",
@@ -15766,13 +15759,6 @@
       "window": true
     },
     {
-      "rva": 6659744,
-      "size": 688,
-      "extent_source": "local-function-table",
-      "class": "Main",
-      "window": true
-    },
-    {
       "rva": 6661584,
       "size": 365,
       "extent_source": "local-function-table",
@@ -16020,13 +16006,6 @@
       "rva": 6776336,
       "size": 242,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6779760,
-      "size": 873,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
       "window": true
     },
     {
@@ -16417,13 +16396,6 @@
       "size": 4844,
       "extent_source": "local-function-table",
       "class": "Character",
-      "window": true
-    },
-    {
-      "rva": 6944688,
-      "size": 266,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -19000,6 +18972,34 @@
       "size": 756,
       "extent_source": "local-function-table",
       "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8061888,
+      "size": 726,
+      "extent_source": "local-function-table",
+      "class": "PlayerControls",
+      "window": true
+    },
+    {
+      "rva": 8069040,
+      "size": 284,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8069920,
+      "size": 436,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8070368,
+      "size": 383,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
       "window": true
     }
   ]
