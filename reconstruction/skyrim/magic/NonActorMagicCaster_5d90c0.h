@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NonActorMagicCaster, ExtraMagicCaster, BSExtraData, TESObjectREFR: EXE_RTTI
-// NonActorMagicCaster::LoadGame, NonActorMagicCaster::unk58, NonActorMagicCaster::blameActor, BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, NonActorMagicCaster::unk64, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NonActorMagicCaster, ExtraMagicCaster, TESObjectREFR: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// NonActorMagicCaster::LoadGame, NonActorMagicCaster::unk58, NonActorMagicCaster::blameActor, NonActorMagicCaster::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem, MagicSystem, MagicSystem::CastingType, MagicSystem::Delivery: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this unit uses
 // MagicItem::GetCastingType, MagicItem::GetDelivery, kConcentration, kAimed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::Slot01 to MagicItem::Slot56, CasterRegistry5d9820, CasterRegistry5d9820::GetSingleton, CasterRegistry5d9820::Add, CasterRegistry5d9820::singleton, GetActorHandle, a_source: GUESS(low)
@@ -12,6 +13,7 @@
 
 #include "CommandEffect_5c4b10.h"
 #include "MagicCaster_5cd200.h"
+#include "../../skyrim_shared/extradata/BSExtraData.h"
 
 namespace MagicSystem
 {
@@ -145,16 +147,6 @@ inline std::uint32_t GetActorHandle(Actor* a_actor)
     CreateRefHandle(&handle, a_actor);
     return handle.nativeHandle;
 }
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();             // 00
-    virtual std::uint32_t GetType() const;  // 01
-    virtual bool IsNotEqual(const BSExtraData* a_rhs) const;  // 02
-
-    BSExtraData* next;  // 08
-};
 
 class ExtraMagicCaster : public BSExtraData, public MagicCaster
 {

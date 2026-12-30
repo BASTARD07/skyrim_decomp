@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraTextDisplayData, displayName, displayNameText, ownerQuest, ownerInstance, temperFactor: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSMessage, TESQuest, TESForm, TESFullName, TESFullName::GetFullName, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// BGSMessage, TESQuest, TESForm, TESFullName, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // TESForm::GetFullName: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSString::Set: SIBLING(fo4-private@1b765c70, author-permission); as the merged header bscore/BSStringT_10d660.h labels it
 // Setting, f, s, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
@@ -10,7 +11,6 @@
 // ExtraTextDisplayData::Function189b40, TemperGrade, g_temperGrades, minimum, weaponName, armorName, Function18e210, Function399c40, g_nameSuffixFormat, g_nameWithSuffixFormat, TextString, a_result, a_object, a_temper, unk00, unk04, unk1B: GUESS(low)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unlock118990: from the included header, labelled there
-// BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFullName::Unk01, TESFullName::Unk02, TESFullName::Unk03, TESFullName::Unk04: GUESS(low); slots not used here
 #pragma once
 
@@ -18,6 +18,7 @@
 #include <cstdint>
 
 #include "../../bscore/Unlock118990.h"
+#include "BSExtraData.h"
 
 class BSString
 {
@@ -89,14 +90,6 @@ class BGSMessage : public TESForm, public TESFullName
 };
 
 class TESQuest;
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
 
 class ExtraTextDisplayData : public BSExtraData
 {

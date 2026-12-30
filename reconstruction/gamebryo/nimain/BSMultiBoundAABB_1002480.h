@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (FO4 symbol file; community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); destructor and the 0x10 byte header only
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSMultiBoundShape, unk10, pad14: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtuals before slot 0x2D are placeholders
 // BSMultiBoundShape::SetCenter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x2D
 // BSMultiBoundShape::CopyMembers: GUESS(low); direct base call at its own address, name follows the FO4 CopyMembers convention
@@ -13,17 +13,7 @@
 
 #include <cstdint>
 #include "NiPoint3_fe54f0.h"
-
-class NiCloningProcess;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
+#include "NiObject.h"
 
 class BSMultiBoundShape : public NiObject
 {

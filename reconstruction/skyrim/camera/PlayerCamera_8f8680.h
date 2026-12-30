@@ -9,7 +9,9 @@
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, TESCameraState::camera, TESCameraState::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::freeRotation, FirstPersonState::sittingRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, Setting::Data, Setting::data, Setting::name, Setting::GetBool, Setting::GetFloat, b, f, BSSpinLock, BSSpinLock::_owningThread, BSSpinLock::_lockCount, BSSpinLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetHeading, Actor::currentProcess, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint2, NiMatrix3, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::world, NiNode, bhkRigidBody, BSHandleRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetHeading, Actor::currentProcess, NiPoint2::x, NiPoint2, NiTransform::translate, NiAVObject::world, NiNode, bhkRigidBody, BSHandleRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // PlayerCamera::PopParentCameraState, PlayerCamera::SetCameraState, PlayerControls::IsCamSwitchControlsEnabled, PlayerControlsData, PlayerControlsData::moveInputVec, PlayerControlsData::lookInputVec, PlayerControlsData::prevMoveVec, PlayerControlsData::prevLookVec, PlayerControlsData::unk20, PlayerControlsData::autoMove, PlayerControlsData::running, PlayerControlsData::unk26: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsOnFlyingMount, AIProcess::RandomlyPlaySpecialIdles: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::singleton: STANDIN GUESS(low); the global pointer other merged units bind under this name
@@ -37,6 +39,7 @@
 
 #include <intrin.h>
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 extern "C" __declspec(dllimport) std::uint32_t __stdcall GetCurrentThreadId();
 
@@ -221,15 +224,6 @@ struct NiPoint2
     float y;  // 04
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct NiQuaternion
 {
     float w;  // 00
@@ -238,17 +232,6 @@ struct NiQuaternion
     float z;  // 0C
 };
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3  translate;  // 24
-    float     scale;      // 30
-};
 static_assert(offsetof(NiTransform, translate) == 0x24, "translate offset");
 
 class NiAVObject

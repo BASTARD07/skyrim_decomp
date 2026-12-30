@@ -5,7 +5,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSImpactManager::PlayImpactDataSounds, ImpactSoundData: CRASHLOGGER_PDB(59818@2026.10.24)
 // SoundHandlePool: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3, NiAVObject, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // impactData, position, objectToFollow, playSound1, playSound2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlaySound, PlayFromPool: GUESS(low)
 // soundHandle1, soundHandle2: GUESS(low); CommonLibSSE-NG calls them sound1 and sound2
@@ -14,23 +15,12 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
 #include "../audio/BGSImpactData.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
-class NiAVObject;
 class NiPoint3;
 
-// RULE-EXCEPTION: R1, the merged views of this class belong to units that declare other parts of the forms used here.
-class BSSoundHandle
-{
-public:
-    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
-
-    std::uint32_t soundID;  // 00
-    bool assumeSuccess;     // 04
-    std::uint32_t state;    // 08
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 // RULE-EXCEPTION: R1, the merged BGSImpactManager has neither these functions nor the nested types.
