@@ -19,7 +19,7 @@ class TESQuest;
 class BGSStoryTeller
 {
 public:
-    // Whether the quest is in one of the lists of quests that are on their way.
+    // Whether the quest is in one of three quest lists of the story teller.
     bool Function539830(TESQuest* a_quest) const  // own body at 0x539830
     {
         return infoClearQuests.Find(a_quest) != BSTArrayBase::kNoIndex

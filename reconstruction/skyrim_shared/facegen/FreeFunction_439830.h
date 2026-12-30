@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTransform, NiAVObject, NiAVObject::name, NiAVObject::world, NiAVObject::GetObjectByName, NiExtraData, BSFaceGenModelExtraData, BSFaceGenModelExtraData::m_model, BSFaceGenModelExtraData::bones: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
 // NiSkinData, NiSkinData::bones, NiSkinInstance, NiSkinInstance::skinData, NiSkinInstance::rootParent, NiSkinInstance::boneWorldTransforms, BSGeometry, BSGeometry::skinInstance, BSFaceGenModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// The merged NiAVObject_f23b90.h has the object name as a plain pointer and no lookup by name, so these are views of their own.
+// The merged NiAVObject_f23b90.h has the object name as a plain pointer and no lookup by name, so these are views of their own; the two extra data classes have no
+// virtual functions here because the function calls none.
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString: from the included bscore/BSFixedString.h, labelled there
 // GetEmptyString: GUESS(low); as in the merged units that call it

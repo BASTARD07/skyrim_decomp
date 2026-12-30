@@ -13,7 +13,9 @@
 // BSNavmesh::Function11deea0, IsDoor, Meets, edge, a_edgeHandle, a_data, a_cost, a_fromFlags, a_toFlags, a_navmesh, a_triangle, a_lockData, unk04, unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_4_o2.cpp:720 resembles BSNavmeshFlagFilters::CanTraverse (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_2_f4_mnipoint3copy-nipoint3ops.cpp:588 resembles BSNavmeshTriangle::IsDoor (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// The matched units of 0x11deea0 and 0x11b8e30 return a plain pointer and name the mesh BSNavmesh11b8e30; the types here follow the sibling and this caller.
+// The matched unit of 0x11deea0 returns void*; this caller compares the result with the elements of a list of BSNavmeshInfo pointers.
+// The matched unit of 0x11b8e30 calls the mesh type BSNavmesh11b8e30; here it is BSNavmesh.
+// BSNavmeshFlagFilters::CanTraverse has only its name from the sibling; its body was written from the listing.
 #pragma once
 
 #include <cstddef>

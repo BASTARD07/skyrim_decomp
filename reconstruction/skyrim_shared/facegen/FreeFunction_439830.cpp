@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-root-includes.json
+// The older compiler: the image calls GetObjectByName at two places, and 19.16 joins the two calls in every form that was tried.
 // 0x439830 Function439830
 // CI hash: 0x439830 ?Function439830@@YAXPEAVNiAVObject@@0PEAVBSGeometry@@@Z
 // Adapted bodies: none

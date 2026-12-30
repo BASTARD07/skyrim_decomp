@@ -52,7 +52,8 @@ struct BSIntrusiveRefCounted
     volatile std::uint32_t _refCount;  // volatile: CommonLibSSE-NG declares this count volatile (RE/B/BSIntrusiveRefCounted.h)
 };
 
-// Declared again, as in the merged menu units: the handler of a menu's input.
+// Declared again, as in the merged menu units: the handler of a menu's input. Only the first slot of its table is declared; this unit
+// calls none of the others.
 class MenuEventHandler : public BSIntrusiveRefCounted
 {
 public:
@@ -116,7 +117,7 @@ public:
     bool LoadMovie(IMenu* a_menu, GPtr<GFxMovieView>& a_viewOut, const char* a_fileName, ScaleModeType a_mode, float a_backGroundAlpha);  // callee at 0x116fda0
 };
 
-// guess: the object whose counter tells whether the game is paused.
+// The object whose counter at 0x168 the matched 0x11696e0 tests; what it counts is not established.
 class Unk11696e0
 {
 public:
