@@ -4,6 +4,7 @@
 // ConditionCheckParams, actionRef, targetRef, quest, questStartEvent, packageDataList, ConditionCheckParams::unk28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/TESIdleForm_3ba2c0.h
 // scopeActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); pScopeActor there; as in the merged skyrim_shared/conditions/TESConditionItem_4a7b10.h
 // a_subject, a_target, a_owner: GUESS(low); the parameters of the constructor in the merged skyrim_shared/forms/TESIdleForm_3ba2c0.h
+// ConditionCheckParams::SetQuest4a6710, a_quest: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,7 +19,10 @@ class TESQuest;
 // too, each beside partial views of the form classes; this header has nothing else, so that it can stand beside any of them.
 struct ConditionCheckParams
 {
+    ConditionCheckParams();  // callee at 0x4a6630
     ConditionCheckParams(TESObjectREFR* a_subject, TESObjectREFR* a_target, TESForm* a_owner);  // external: 0x4a6660
+
+    void SetQuest4a6710(TESQuest* a_quest);  // callee at 0x4a6710
 
     TESObjectREFR*       actionRef;        // 00
     TESObjectREFR*       targetRef;        // 08

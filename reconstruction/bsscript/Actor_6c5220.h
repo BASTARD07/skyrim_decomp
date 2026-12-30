@@ -84,6 +84,8 @@
 // ExtraDataList::DropTextDisplayFrom: GUESS(low); the name of the merged skyrim_shared/extradata/ExtraDataList_163110.h
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
+// ActorState::SetAttackState, Character::StopAttack6c8830: GUESS(low)
+// ActorState::GetAttackState, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, Actor::DetachArrow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>
@@ -872,6 +874,14 @@ enum class FLY_STATE : std::uint32_t
 };
 
 // How an actor stands, lives and flies, packed into two words.
+// The attack states this header's users name.
+enum class ATTACK_STATE_ENUM : std::uint32_t
+{
+    kNone = 0,
+    kBowAttached = 9,
+    kBowDrawn = 10
+};
+
 class ActorState : public IMovementState
 {
 public:
@@ -880,6 +890,10 @@ public:
     std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // guess: 0 stands for neither sitting nor sleeping
 
     void Function6e1ab0(bool a_switch1);  // callee at 0x6e1ab0
+
+    // The attack state is the top four bits of the first state word.
+    ATTACK_STATE_ENUM GetAttackState() const { return static_cast<ATTACK_STATE_ENUM>(actorState1 >> 28); }
+    void SetAttackState(ATTACK_STATE_ENUM a_state) { actorState1 = (actorState1 & 0x0FFFFFFF) | (static_cast<std::uint32_t>(a_state) << 28); }
 
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
@@ -934,7 +948,9 @@ public:
     virtual void SlotBB(); virtual void SlotBC(); virtual void SlotBD(); virtual void SlotBE(); virtual void SlotBF();
     virtual void SlotC0(); virtual void SlotC1(); virtual void SlotC2(); virtual void SlotC3(); virtual void SlotC4();
     virtual void SlotC5(); virtual void SlotC6(); virtual void SlotC7(); virtual void SlotC8(); virtual void SlotC9();
-    virtual void SlotCA(); virtual void SlotCB(); virtual void SlotCC(); virtual void SlotCD(); virtual void SlotCE();
+    virtual void SlotCA(); virtual void SlotCB(); virtual void SlotCC(); virtual void SlotCD();
+    virtual void DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped);  // CE
+
     virtual void SlotCF(); virtual void SlotD0(); virtual void SlotD1(); virtual void SlotD2(); virtual void SlotD3();
     virtual void SlotD4(); virtual void SlotD5(); virtual void SlotD6(); virtual void SlotD7(); virtual void SlotD8();
     virtual void SlotD9(); virtual void SlotDA(); virtual void SlotDB(); virtual void SlotDC(); virtual void SlotDD();
@@ -1143,6 +1159,8 @@ public:
     std::uint32_t Function6a6dd0() const;  // callee at 0x6a6dd0, the place of the movement type for the way the character moves
     bool Function6ae740(Movement::MaxSpeeds* a_speeds);  // compared: 0x6ae740
     void SetSelectedPower(TESForm* a_newPower);  // compared: 0x6d6e90
+    // Ends the character's attack: a drawn bow is lowered (with its arrow put away); any other attack is stopped through an idle action.
+    void StopAttack6c8830();  // compared: 0x6c8830
 };
 
 inline Actor* TESObjectREFR::AsActor() { return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr; }
