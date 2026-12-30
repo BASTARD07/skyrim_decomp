@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (for three resemblances only, not opened: the public Fallout 4 sibling decompilation; the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1418af720.cpp:29 resembles hkbEventProperty::hkbEventProperty (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1418aa040.cpp:43 resembles hkbEventProperty::operator= (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
