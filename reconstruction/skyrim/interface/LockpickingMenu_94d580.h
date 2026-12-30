@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LockpickingMenu, IMenu, MenuEventHandler, BSTEventSink, MenuOpenCloseEvent: EXE_RTTI
+// LockpickingMenu, IMenu, MenuEventHandler, MenuOpenCloseEvent: EXE_RTTI
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // GFxMovieView, GFxMovieView::Display, IMenu::uiMovie, IMenu::PostDisplay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UI3DSceneManager, UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot07, Slot08, VSlot00, VSlot25, unk08, unk18, unk20, unk28, gap38, gap48, sceneHidden, flag11E, pass, target, clear, g_uiSceneManager3230a00: GUESS(low)
@@ -10,6 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "GFxMovieView_901020.h"
+#include "../../bscore/BSTEventSink.h"
 
 class UI3DSceneManager
 {
@@ -50,13 +52,6 @@ public:
 };
 
 class MenuOpenCloseEvent;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventSink<MenuOpenCloseEvent>
 {

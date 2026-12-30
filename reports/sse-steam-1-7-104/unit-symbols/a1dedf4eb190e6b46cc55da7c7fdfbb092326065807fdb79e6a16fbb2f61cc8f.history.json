@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a1dedf4eb190e6b46cc55da7c7fdfbb092326065807fdb79e6a16fbb2f61cc8f.json",
+  "versions": [
+    {
+      "sha256": "a1dedf4eb190e6b46cc55da7c7fdfbb092326065807fdb79e6a16fbb2f61cc8f",
+      "base": null,
+      "added": [
+        "?ApplyPerksFromBase@Actor@@QEAAXXZ",
+        "?ApplyPerksFromBase@AIProcess@@QEAAXPEAVActor@@@Z"
+      ]
+    }
+  ]
+}

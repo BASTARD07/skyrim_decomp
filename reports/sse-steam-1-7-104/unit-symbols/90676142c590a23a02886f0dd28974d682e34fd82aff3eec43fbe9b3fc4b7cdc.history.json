@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90676142c590a23a02886f0dd28974d682e34fd82aff3eec43fbe9b3fc4b7cdc.json",
+  "versions": [
+    {
+      "sha256": "90676142c590a23a02886f0dd28974d682e34fd82aff3eec43fbe9b3fc4b7cdc",
+      "base": null,
+      "added": [
+        "?LoadGame@CombatMagicCasterWard@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadGame@CombatMagicCaster@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?Load@AITimer@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
+      ]
+    }
+  ]
+}

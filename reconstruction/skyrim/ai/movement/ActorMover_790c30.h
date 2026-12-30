@@ -8,8 +8,8 @@
 // Slot<number>, unk<offset>, fAngleTolerance, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetFloat, fValue, pName: GUESS(low)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// GetFloat: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (found by the origin check; CC0-1.0)
@@ -33,6 +33,7 @@
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
+#include "../combat/Setting.h"
 
 class NiPoint3
 {
@@ -336,18 +337,6 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // external: 0x6a51b0
 };
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return fValue; }
-
-    float fValue;         // 08
-    std::uint32_t unk0C;  // 0C
-    const char* pName;    // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting fDefaultAngleTolerance;  // external: 0x20a0e90, in degrees
