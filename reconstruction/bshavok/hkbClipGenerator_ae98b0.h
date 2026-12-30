@@ -32,7 +32,7 @@ inline void ConstructElements(T* a_data, std::int32_t a_count)
 
 // Makes the size a_size; elements that go are destroyed and new ones get the default state.
 template <class T>
-// forced inline: the original has no call to it, and plain inline leaves one.
+// forced inline: Havok declares the small helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
 __forceinline void SetSize(hkArray<T>& a_array, std::int32_t a_size)
 {
     hkArrayResize::Reserve(a_array, a_size);

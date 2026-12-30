@@ -88,7 +88,7 @@ public:
     }
 
     // Changes the number of elements and constructs the new ones.
-    // force-inline, as the constructor above: without it the compiler calls it in a function that sizes two arrays.
+    // force-inline, as the constructor above: Havok marks its small array helpers that way.
     __forceinline void setSize(int a_numElements)
     {
         const int capacity = _capacityAndFlags & hkArray<T>::kCapacityMask;

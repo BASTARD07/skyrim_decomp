@@ -48,7 +48,7 @@ struct hkClipTrigger
 {
     // A trigger at the start of the clip that sends no event.
     hkClipTrigger() : localTime(0.0f), relativeToEndOfClip(false), acyclic(false), isAnnotation(false) {}
-    // hot path: the library copies a trigger without a call when it closes a gap in its list.
+    // forced inline: guess: the library wants the copy of a small array element without a call, as in the merged bshavok/hkArrayResize.h
     __forceinline hkClipTrigger& operator=(const hkClipTrigger& a_other)
     {
         localTime = a_other.localTime;

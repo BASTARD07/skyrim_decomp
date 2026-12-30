@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataClassImpl, hkDataObjectImpl: EXE_RTTI STANDIN; only what these functions need is declared
-// name, owner, type, unk18, size, unk28, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, GetMemberInfo, FindMember, GetClass, hkDataObjectMember, GetType, object: GUESS(low); offsets and sizes are from the listing
+// name, owner, type, unk18, size, unk28, Unk00, Unk01, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, GetMemberInfo, FindMember, GetClass, hkDataObjectMember, GetType, object: GUESS(low); offsets and sizes are from the listing
 // MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkDataClassImpl (hkDataRefCounted); hkDataObjectImpl (hkDataRefCounted)
 // AsInt, AsReal, AsVec, AsObject, AsString, SetInt, SetReal, SetVector, SetObject, SetString: GUESS(low)
 // Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
+// getName: from bshavok/FreeFunction_c750a0.h, labelled there
 #pragma once
 
 #include <cstddef>

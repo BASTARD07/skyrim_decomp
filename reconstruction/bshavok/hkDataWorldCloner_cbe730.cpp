@@ -20,6 +20,7 @@ void hkDataWorldCloner::CopyMemberClasses(hkTempArray<MemberInfo>& a_members, co
     a_srcClass.GetAllMembers(sourceMembers);
 
     for (int i = 0; i < a_srcClass.GetNumMembers(); ++i) {
+        // unk18 of a member description holds the class of its value, if it has one.
         const hkDataClassImpl* const sourceClass = static_cast<const hkDataClassImpl*>(sourceMembers[i].unk18);
         if (sourceClass && !a_members[i].unk18) {
             a_members[i].unk18 = CopyClass(sourceClass->getName());

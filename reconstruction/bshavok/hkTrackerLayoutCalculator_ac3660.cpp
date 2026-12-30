@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "hkTrackerLayoutCalculator_ac3660.h"
 
-// Starts with no layouts and registers one handler for each kind of container; the calculator keeps them.
+// Starts with no layouts and registers one handler for each kind of type; the calculator keeps them.
 hkTrackerLayoutCalculator::hkTrackerLayoutCalculator(hkReferencedObject* a_nodeCache) :
     unk30(a_nodeCache),
     namedObjects(NamedObjectMapAllocator_ac2b20())
