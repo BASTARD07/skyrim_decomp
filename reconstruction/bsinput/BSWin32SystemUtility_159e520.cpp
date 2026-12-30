@@ -11,8 +11,7 @@
 
 namespace
 {
-    constexpr std::int32_t kResultOK = 1;           // guess: the value of a request that worked
-    constexpr std::int32_t kTicketCapacity = 0x104;
+    constexpr std::int32_t kResultOK = 1;  // guess: the value of a request that worked
 }
 
 // Steam's answer to the request for a ticket. First notes whether the player's country is outside a list of seven, then takes
@@ -30,7 +29,7 @@ void BSWin32SystemUtility::OnEncryptedAppTicket(EncryptedAppTicketResponse_t* a_
                    // literal: OBSERVED; compared inline; country codes
                    std::strcmp(country, "JP") == 0);
         if (!a_ioFailure && a_response && a_response->m_eResult == kResultOK) {
-            SteamUser()->GetEncryptedAppTicket(&gUnk143699EE0, kTicketCapacity, &gUnk143699FE4);
+            SteamUser()->GetEncryptedAppTicket(gUnk143699EE0, sizeof(gUnk143699EE0), &gUnk143699FE4);
             if (*GetSteamAppsSlot(&g_steamAppsSlot) != nullptr) {
                 const int dlcCount = (*GetSteamAppsSlot(&g_steamAppsSlot))->GetDLCCount();
                 for (int i = 0; i < dlcCount; ++i) {

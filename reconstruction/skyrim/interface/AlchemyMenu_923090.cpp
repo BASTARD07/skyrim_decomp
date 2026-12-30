@@ -31,7 +31,7 @@ bool CraftingSubMenus::AlchemyMenu::ProcessUserEvent(BSFixedString* a_control)
         data->bodyText.Set(g_text20b0190, 0);
         data->buttonText.AddText(g_buttonText20abc90);
         data->buttonText.AddText(g_buttonText20abca8);
-        data->callback = new QuitMenuCallback923090(MenuPtr923090(this));
+        data->callback = new QuitMenuCallback(MenuPtr923090(this));
         data->type = kMessageBoxType;
         data->unk48 = kMessageBoxUnk48;
         QueueMessageBox962a90(data);

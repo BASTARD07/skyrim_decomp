@@ -19,9 +19,9 @@ void LoadGameDifferentLoadOrderCallBack::Run(Message a_msg)
     if (a_msg == Message::kUnk1) {
         if (g_saveLoadManager3223e60->unk2F0) {
             g_state3223e68 = kLoadState;
-            g_loadOrderNames322ffc0.unk18.Release();
-            g_loadOrderNames322ffc0.unk00.Release();
-            g_loadOrderNames322ffc0.unk30.Release();
+            g_loadOrderNames322ffc0.unk18.Clear(true);
+            g_loadOrderNames322ffc0.unk00.Clear(true);
+            g_loadOrderNames322ffc0.unk30.Clear(true);
             g_main3230530->resetGame = true;
             return;
         }

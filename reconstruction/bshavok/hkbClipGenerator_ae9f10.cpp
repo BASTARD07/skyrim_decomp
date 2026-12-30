@@ -8,8 +8,23 @@
 // Adapted bodies: none
 #include "hkbClipGenerator_ae9f10.h"
 
+namespace
+{
+    // When a trigger is due, within the part of the clip that is played. An acyclic trigger keeps its own time, which may lie in a
+    // later round; that of a cyclic one can be given from the end of the clip and is kept inside the round.
+    inline float GetTriggerTime(const hkClipTrigger& a_trigger, float a_length)
+    {
+        if (a_trigger.acyclic) {
+            return a_trigger.localTime;
+        }
+        float time = a_trigger.relativeToEndOfClip ? a_length + a_trigger.localTime : a_trigger.localTime;
+        time = (time < 0.0f ? 0.0f : time);
+        return a_length < time ? a_length : time;
+    }
+}
+
 // Sends the cyclic triggers whose time lies between the two times of one round of the clip. The end counts only when the caller
-// says so. A trigger can be timed from the end of the clip; its time is kept inside the clip.
+// says so.
 void hkbClipGenerator::processCyclicTriggersNoLoop(float a_beginLocalTime, float a_endLocalTime, bool a_endInclusive,
     hkbEventQueue& a_eventQueue, const hkbContext& a_context)
 {
@@ -39,15 +54,8 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float a_beginLocalTime, float
             if (graphData && GetEventInfo(*graphData, id).IsSilent()) {
                 continue;
             }
-            float time;
-            if (trigger.acyclic) {
-                time = trigger.localTime;
-            } else {
-                time = trigger.relativeToEndOfClip ? length + trigger.localTime : trigger.localTime;
-                time = (time < 0.0f ? 0.0f : time);
-                time = (length < time ? length : time);
-            }
-            // NOTE: original adds the cropped start and takes it away again.
+            const float time = GetTriggerTime(trigger, length);
+            // NOTE: original takes the time into the uncropped clip and back, which rounds it.
             const float placed = (cropStartAmountLocalTime + time) - cropStartAmountLocalTime;
             if (!trigger.acyclic && begin <= placed && ((a_endInclusive && end >= placed) || (!a_endInclusive && end > placed))) {
                 const hkbBehaviorGraph& graph = *a_context.character->behaviorGraph;
