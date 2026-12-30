@@ -1,9 +1,10 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names through the included headers; the pinned image listing and its exception data).
 // Code origin: original reconstruction from the pinned image listing; the refusal follows Connection146b780::Send146b780 in the merged unmapped/support/Connection146b780.cpp (CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
-// WebSocketJob146d930, FrameSender146d930, LockedFrameSender146d930, PeerHandle146d930, Peer146d930, FrameReply146d930, Lock14671f0, Function146d930, sender, held, peer, handle, closed, unk1A0, unk2223, unk2230, Slot00, Slot01, Slot02, Slot03, Slot04, g_text1b1cf10: GUESS(low) STANDIN
+// WebSocketJob146d930, FrameSender146d930, LockedFrameSender146d930, PeerHandle146d930, Peer146d930, FrameReply146d930, Lock14671f0, Function146d930, sender, held, peer, handle, target, lock, closed, unk1A0, unk2223, unk2238, Slot00, Slot01, Slot02, Slot03, Slot04, g_text1b1cf10: GUESS(low) STANDIN
 // a_payload, a_kind, a_queue, a_callback, locked, proxy, refusal, kLevel: GUESS(low)
-// WebSocketJob146dc10, FrameBytes146dc10, FrameKind146dc10, ErrorInfo146b780, HeldLock146b780, CallbackQueue1435cf0, bnet::AsyncOperationProxy, bnet::Callback, bnet::EmptyReply1302780, Function146d190, Text_1b00840, kDisconnectedError: declared and labelled in the included headers
+// GetId: GUESS(low)
+// ControlBlock1467070, WebSocketJob146dc10, FrameBytes146dc10, FrameKind146dc10, ErrorInfo146b780, HeldLock146b780, CallbackQueue1435cf0, bnet::AsyncOperationProxy, bnet::Callback, bnet::EmptyReply1302780, Function146d190, Text_1b00840, kDisconnectedError: declared and labelled in the included headers
 #pragma once
 
 #include <atomic>
@@ -38,13 +39,15 @@ struct LockedFrameSender146d930
 };
 static_assert(sizeof(LockedFrameSender146d930) == 0x10, "LockedFrameSender146d930 size");
 
-// Refers to a sender that another thread can remove.
+// Refers to a sender that another thread can remove. The merged SharedHandle1467070 returns a pointer that does not show how the lock is given back.
 struct PeerHandle146d930
 {
-    LockedFrameSender146d930 Lock14671f0() const;  // callee at 0x14671f0, declared only
+    LockedFrameSender146d930 Lock14671f0() const;  // callee at 0x14671f0, merged as SharedHandle1467070::Lock
 
-    std::uint64_t unk00[2];  // 00
+    FrameSender146d930*  target;  // 00
+    ControlBlock1467070* lock;    // 08
 };
+static_assert(sizeof(PeerHandle146d930) == 0x10, "PeerHandle146d930 size");
 
 // What the job asks whether the connection is still usable. guess: slot 4 says that it is not.
 class Peer146d930
@@ -66,6 +69,9 @@ public:
     // connection and returns an operation that has ended with that error.
     bnet::AsyncOperationProxy Function146d930(const FrameBytes146dc10& a_payload, FrameKind146dc10 a_kind, CallbackQueue1435cf0* a_queue,
                                               const FrameReply146d930* a_callback);  // compared: 0x146d930
+
+    // The number of the job.
+    std::uint64_t GetId() const { return id; }
 
     std::uint8_t      unk1A0[0x2222 - sizeof(WebSocketJob146dc10)];  // after the lock
     // atomic: guess, another thread sets it when the connection goes down.

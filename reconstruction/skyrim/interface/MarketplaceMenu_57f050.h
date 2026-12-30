@@ -5,7 +5,7 @@
 // ConfirmResetCallback: EXE_RTTI
 // MenuEventHandler, MenuControls, ControlMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged headers with them bring menu or string classes of their own
 // MenuControls::UnregisterHandler, ControlMap::AllowTextInput, ControlMap::PopInputContext, textEntryCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MenuEventHandler::Unk_01, MarketplaceMovieView57f050, Release45, Slot18 to Slot44, unk40, unk48, showMessage, unk4A, unk50, unk000, GetMovieView, a_handler, a_allow, a_context, a_manager: GUESS(low)
+// MarketplaceMovieView57f050, Release45, Slot18 to Slot44, unk40, unk48, showMessage, unk4A, unk50, unk000, GetMovieView, a_handler, a_allow, a_context, a_manager: GUESS(low)
 // MarketplacePart57f050: GUESS(low) STANDIN; presumably MarketplaceDataProducer, because the merged destructor of that class (unmapped/support/MarketplaceDataProducer_590ea0.h) makes the calls that the function here makes
 // MarketplacePart57f050::Function590ff0, Function15bb9b0, Function626e00: GUESS(low)
 // g_platform31e0138, g_menuControls31dfd78, g_controlMap31a5690, g_contentManager57fb30, ContentManager57fb30, g_saveLoadManager3223e60: GUESS(low); named as in the merged headers that declare them with other types
@@ -77,7 +77,7 @@ public:
     virtual void Release45();  // 45
 };
 
-// Gets the input while the menu is open.
+// Gets the input while the menu is open. The slots after the destructor are left out.
 class MenuEventHandler
 {
 public:

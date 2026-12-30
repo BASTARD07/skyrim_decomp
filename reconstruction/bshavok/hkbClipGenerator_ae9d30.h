@@ -6,12 +6,6 @@
 // localTime, event, relativeToEndOfClip, acyclic, isAnnotation, triggers, animationName: OBSERVED; member names and offsets in the image's reflection data
 // processAcyclicTriggers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in bshavok/hkbClipGenerator_ae8210.h
 // hkbBehaviorGraph, hkbCharacter, hkbContext, character, behavior, eventQueue, behaviorGraph, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because bshavok/hkbBehaviorGraph.h has no GetNodeClone and bshavok/hkbEventQueue.h no graph in its context
-// processCyclicTriggersNoLoop, a_beginLocalTime, a_endLocalTime, a_endInclusive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkbClipGenerator_ae9b60.h
-// GetHkaDefaultAnimationControl_140A0D770: GUESS(low); as in that header
-// hkaDefaultAnimationControl: EXE_RTTI STANDIN; declared again because bshavok/hkaDefaultAnimationControl_bf5ca0.h brings another hkReferencedObject
-// hkaDefaultAnimationControl::cropStartAmountLocalTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in that header
-// cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, animationControl: OBSERVED; member names and offsets in the image's reflection data
-// unk6C: GUESS(low)
 // GetNodeClone: GUESS(low); as in bshavok/hkbEventQueue.h
 // hkbEventInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element type of eventInfos; declared again because the merged hkbBehaviorGraphData_b005c0.h leaves its one member unnamed and without a start value
 // flags: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -101,15 +95,6 @@ public:
 };
 static_assert(sizeof(hkbClipTriggerArray) == 0x20, "hkbClipTriggerArray size");
 
-// Plays the animation of a clip. Partial view: the part of the clip that is left out at its start.
-class hkaDefaultAnimationControl : public hkReferencedObject
-{
-public:
-    std::uint8_t unk10[0x8C];               // 10
-    float        cropStartAmountLocalTime;  // 9C
-};
-static_assert(offsetof(hkaDefaultAnimationControl, cropStartAmountLocalTime) == 0x9C, "hkaDefaultAnimationControl::cropStartAmountLocalTime offset");
-
 class hkbClipGenerator : public hkbGenerator
 {
 public:
@@ -117,23 +102,7 @@ public:
     void processAcyclicTriggers(float a_beginTime, float a_endTime, hkbEventQueue& a_eventQueue,
         const hkbContext& a_context);  // compared: 0xae9d30
 
-    // The length of the clip after the cropping.
-    float GetHkaDefaultAnimationControl_140A0D770() const;  // callee at 0xae9710
-
-    // Sends the triggers passed within one round of the clip.
-    void processCyclicTriggersNoLoop(float a_beginLocalTime, float a_endLocalTime, bool a_endInclusive, hkbEventQueue& a_eventQueue,
-        const hkbContext& a_context);  // compared: 0xae9f10
-
-    hkStringPtr                   animationName;             // 48
-    hkRefPtr<hkbClipTriggerArray> triggers;                  // 50
-    float                         cropStartAmountLocalTime;  // 58
-    float                         cropEndAmountLocalTime;    // 5C
-    float                         startTime;                 // 60
-    float                         playbackSpeed;             // 64
-    float                         enforcedDuration;          // 68
-    std::uint8_t                  unk6C[0x1C];               // 6C
-    hkaDefaultAnimationControl*   animationControl;          // 88
+    hkStringPtr                   animationName;  // 48
+    hkRefPtr<hkbClipTriggerArray> triggers;       // 50
 };
 static_assert(offsetof(hkbClipGenerator, triggers) == 0x50, "hkbClipGenerator::triggers offset");
-static_assert(offsetof(hkbClipGenerator, enforcedDuration) == 0x68, "hkbClipGenerator::enforcedDuration offset");
-static_assert(offsetof(hkbClipGenerator, animationControl) == 0x88, "hkbClipGenerator::animationControl offset");
