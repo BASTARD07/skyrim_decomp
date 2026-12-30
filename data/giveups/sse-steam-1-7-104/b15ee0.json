@@ -9,7 +9,7 @@
         "several hundred source forms scored with a direct compile",
         "other element classes and call forms"
       ],
-      "still_differs": "in one address the base and the index are swapped, inside the merged array class",
+      "still_differs": "one address in the copy of the elements is formed in another way inside the merged array class",
       "suspected_cause": "the assign method of the array",
       "best_similarity": 98.73,
       "similarity_basis": "aligned matching bytes of the last compare",

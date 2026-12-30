@@ -10,7 +10,8 @@
 // Agent3FuncsIntern_c31020: declared and labelled in Agent3FuncsIntern_c31020.h
 // CreateFunc, GetPenetrationsFunc, GetClosestPointFunc, LinearCastFunc: GUESS(low); aliases as in hkpCollisionDispatcher_c7b460.h
 // Functionb34e40, Initialize_b36280, a_default, a_factory, Agent3Entry, i, j, unk78, unk84, unk218, unk14B4, unk26E0: GUESS(low); only fields the functions use are modelled
-// numAgent2Types, agent2Types, agent2TypesPred, agent3Types, agent3TypesPred, DebugEntry::priority, unk00, unk01, unk2A4, Functionb3ca60: GUESS(low)
+// numAgent2Types, agent2Types, agent2TypesPred, agent3Types, agent3TypesPred, DebugEntry::priority: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk00, unk01, unk2A4, Functionb3ca60: GUESS(low)
 // hkBool: declared and labelled in hkBool.h
 #pragma once
 

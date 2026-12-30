@@ -4,7 +4,8 @@
 // a_input, a_bodyA, a_bodyB, a_shapeA, a_shapeB, a_keyA, a_keyB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollisionInput_c7d670: STANDIN GUESS(low); a view of hkpCollisionInput with three more members
 // filter, convexListFilter, createPredictiveAgents: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpNullAgent, GetNullAgent: GUESS(low); the callee at 0xb3cbe0 returns the address of the null agent object
+// hkpNullAgent: EXE_RTTI STANDIN; declared again because the merged bshavok/hkpNullAgent_d4d10.h brings another hkpCollisionAgent
+// GetNullAgent: GUESS(low); the callee at 0xb3cbe0 returns the address of the null agent object
 // hkpBvTreeAgent, hkpShapeBuffer, hkpShapeContainer, hkpCollisionFilter_c7c550: from bshavok/hkpBvTreeAgent_c7c550.h, labelled there
 // CreateAgentFunc_c7d670, CreateAgent_c7d670, treeShape, a_manager, a_typeA, a_typeB, a_owner: GUESS(low)
 // hkpCollisionAgent and the names of its slots: from bshavok/hkpTransformAgent_c8a1e0.h; hkpShape, hkpCdBody, hkpCollisionInput, hkpCollisionDispatcher, hkpCollisionFilter, hkArrayBase, hkBool: from bshavok/hkpWorld_b5a190.h; labelled there

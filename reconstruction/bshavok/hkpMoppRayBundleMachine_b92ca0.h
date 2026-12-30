@@ -4,9 +4,9 @@
 // hkpShapeRayBundleCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only declared there, the members are from the listing
 // from, to: CRASHLOGGER_PDB(59818@2026.10.24); it gives these names to the members of hkpShapeRayCastInput
 // MoppBundleRays, MoppBundleState: GUESS(low) STANDIN; only what these functions need is declared
-// mask, offset, primitiveOffset, scale, unk30, ToCodeUnits, Axis, a_start, a_end, a_from, a_to, a_offset, a_scale: GUESS(low); the offsets and sizes come with the listing
+// mask, offset, primitiveOffset, scale, unk30, ToCodeUnits, Lanes, a_start, a_end, a_from, a_to, a_offset, a_scale: GUESS(low); the offsets and sizes come with the listing
 // g_masks_325b810: GUESS(low); as in bshavok/FreeFunction_bf8300.h
-// kMoppUnitsPerWorldUnit, kTermFirstByte: GUESS(low)
+// kMoppUnitsPerWorldUnit, kOtherWalkFirstByte: GUESS(low)
 // hkpMoppRayBundleMachine, QueryBundle, hkVector4Comparison, MoppCodeData: declared and labelled in the included headers
 #pragma once
 

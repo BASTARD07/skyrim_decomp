@@ -9,13 +9,13 @@
 // guess: the scale of the code is for 16-bit fractions; this brings it to whole units.
 constexpr float kMoppUnitsPerWorldUnit = 1.0f / 65536.0f;
 // guess: a program that starts with this byte is walked in another way; what the byte means is not known here.
-constexpr std::uint8_t kTermFirstByte = 0xD;
+constexpr std::uint8_t kOtherWalkFirstByte = 0xD;
 
 // Brings one coordinate of the four rays into the units of the code: from the origin of the code, then scaled.
-template <int Axis>
+template <int Lanes>
 inline void ToCodeUnits(hkVector4& a_start, hkVector4& a_end, const hkVector4& a_from, const hkVector4& a_to, const hkVector4& a_offset, const hkVector4& a_scale)
 {
-    const __m128 offset = _mm_shuffle_ps(a_offset.quad, a_offset.quad, Axis);  // this coordinate of the origin in every lane
+    const __m128 offset = _mm_shuffle_ps(a_offset.quad, a_offset.quad, Lanes);  // this coordinate of the origin in every lane
     a_start.quad = _mm_sub_ps(a_from.quad, offset);                            // the start of each ray from the origin
     a_end.quad = _mm_sub_ps(a_to.quad, offset);                                // the end of each ray from the origin
     a_start.quad = _mm_mul_ps(a_start.quad, a_scale.quad);                     // in the units of the code
@@ -52,7 +52,7 @@ hkVector4Comparison hkpMoppRayBundleMachine::QueryBundle(const hkpShapeContainer
     hits.mask = g_masks_325b810[0];
     state.unk30 = nullptr;
     state.primitiveOffset = 0;
-    unkE0 = (data[0] != kTermFirstByte) - 1;
+    unkE0 = (data[0] != kOtherWalkFirstByte) - 1;
     QueryBundleOnCode(state, data, rays, 0);
     return hits;
 }

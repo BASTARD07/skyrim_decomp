@@ -8,7 +8,7 @@
       "tried": [
         "other forms of the box"
       ],
-      "still_differs": "the target clears one member of the input early",
+      "still_differs": "the input of the cast is set up by other steps",
       "suspected_cause": "a constructor of the cast input",
       "best_similarity": 19.51,
       "similarity_basis": "aligned matching bytes of the last compare",

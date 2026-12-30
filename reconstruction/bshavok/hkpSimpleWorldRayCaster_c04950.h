@@ -75,7 +75,7 @@ struct hkpWorldRayCastOutput
 static_assert(offsetof(hkpWorldRayCastOutput, rootCollidable) == 0x50, "hkpWorldRayCastOutput::rootCollidable offset");
 
 // Casts one ray and keeps the nearest hit. The accepted hkpSimpleWorldRayCaster_c043b0.h types the member at 18 as a hit collector,
-// which has none of the fields that this function writes.
+// which has none of the fields that this function writes; the accepted hkpWorld_b598c0.h brings another broad phase.
 class hkpSimpleWorldRayCaster : public hkpBroadPhaseCastCollector
 {
 public:

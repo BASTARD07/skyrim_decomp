@@ -9,7 +9,7 @@
         "several hundred source forms scored with a direct compile",
         "vector steps as helpers"
       ],
-      "still_differs": "the movement of the second body is read first",
+      "still_differs": "the movements of the two bodies are worked out in another order",
       "suspected_cause": "the method that makes the relative movement",
       "best_similarity": 78.89,
       "similarity_basis": "aligned matching bytes of the last compare",

@@ -8,7 +8,8 @@
 
 #include "hkpCollisionDispatcher_b345a0.h"
 
-// The functions of the agent that does nothing, named by their addresses.
+// The functions of the agent that does nothing, with the signatures of the tables they go into. They are merged without a class of
+// their own, as LeafAddressb3cbd0, Objb3cbb0, Objb3cba0, Objb3cbc0, Functionb36440, Objb36450 and Functionb36460.
 hkpCollisionAgent* CreateNullAgentb3cbd0(const hkpCdBody&, const hkpCdBody&, const hkpCollisionInput&, hkpContactMgr*);                                       // callee at 0xb3cbd0
 void GetPenetrationsb3cbb0(const hkpCdBody&, const hkpCdBody&, const hkpCollisionInput&, hkpCdBodyPairCollector&);                                             // callee at 0xb3cbb0
 void GetClosestPointsb3cba0(const hkpCdBody&, const hkpCdBody&, const hkpCollisionInput&, hkpCdPointCollector&);                                               // callee at 0xb3cba0
