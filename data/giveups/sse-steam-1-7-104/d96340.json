@@ -21,6 +21,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/d96340.cpp"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "6 forms of the release: count in a local, static helper, three spellings"
+      ],
+      "still_differs": "the destructor of the function reference",
+      "suspected_cause": "another release helper",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

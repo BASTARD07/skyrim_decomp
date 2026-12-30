@@ -5,7 +5,7 @@
 // MagicCaster::~MagicCaster, MagicCaster::CastSpellImmediate, MagicCaster::FindTouchTarget, MagicCaster::RequestCastImpl, MagicCaster::StartChargeImpl, MagicCaster::StartReadyImpl, MagicCaster::StartCastImpl, MagicCaster::FinishCastImpl, MagicCaster::InterruptCastImpl, MagicCaster::SpellCast, MagicCaster::CheckCast, MagicCaster::GetCasterStatsObject, MagicCaster::GetCasterAsActor, MagicCaster::GetCasterObjectReference, MagicCaster::GetMagicNode, MagicCaster::ClearMagicNode, MagicCaster::SetCurrentSpellImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::sounds, MagicCaster::desiredTarget, MagicCaster::currentSpell, MagicCaster::state, MagicCaster::castingTimer, MagicCaster::currentSpellCost, MagicCaster::magnitudeOverride, MagicCaster::nextTargetUpdate, MagicCaster::projectileTimer, MagicCaster::SetCurrentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArrayBase::size, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // MagicItem, TESObjectREFR, Actor, NiNode, MagicSystem, CannotCastReason: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SoundArray, Allocate, Reallocate, ResetEntries, Reserve, Resize, kCasterSoundCount, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_first: GUESS(low)
 // Adapted bodies: none
@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class Actor;
 class MagicItem;
@@ -48,12 +49,6 @@ public:
     std::uint32_t size;  // 00
 };
 
-struct BSSoundHandle
-{
-    std::uint32_t soundID;        // 0
-    bool          assumeSuccess;  // 4
-    std::uint32_t state;          // 8
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 // The sounds a caster keeps playing.

@@ -26,7 +26,7 @@ public:
     void SetSizeAndClear(std::int32_t a_size);
 
     void   SetSizeUninitialized(std::int32_t a_size);  // callee at 0xc46c50
-    void   SetZero();                                  // callee at 0xc46540
+    void   SetZero();                                  // callee at 0xc46540, compared in a unit of its own
     hkBool IsOk() const;                               // callee at 0xc465c0
 
     hkBool IsApproxEqual(const hkVectorN& a_other, float a_tolerance) const;  // compared: 0xc46210

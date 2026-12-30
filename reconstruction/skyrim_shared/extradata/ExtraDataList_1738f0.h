@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ExtraDataList, BSExtraData, ExtraCellGrassData: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataType, kCellGrassData, _lock, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList, ExtraCellGrassData: EXE_RTTI
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList::GetByType, ExtraDataType, kCellGrassData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, data, capacity, size, grassHandles, addGrassTask, AddCellGrassTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // RemoveExtraDataByType, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,19 +18,12 @@
 #include <intrin.h>
 
 #include "bscore/BSReadWriteLock.h"
+#include "BSExtraData.h"
 
 // Extra data kinds; only the one used here.
 enum class ExtraDataType : std::uint32_t
 {
     kCellGrassData = 0xA7
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
 };
 
 struct BSTArrayHeapAllocator

@@ -1,12 +1,15 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InvisibilityEffect, ValueModifierEffect, ActiveEffect, Actor: EXE_RTTI
+// InvisibilityEffect, Actor: EXE_RTTI
+// ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ValueModifierEffect_5e6dd0.h
+// ValueModifierEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/ValueModifierEffect_5e6dd0.h
 // ActiveEffect::Revert, InvisibilityEffect::Revert, BGSLoadFormBuffer, Actor::SetRefraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot00 to SlotC2, EffectSlot00 to EffectSlot0A, LoadedActorRef5c9030, LoadedActorRef5c9030::Function637520, actorRef, refData, gap00, effectData, buffer, enable, strength: GUESS(low)
+// Slot00 to SlotC2, LoadedActorRef5c9030, LoadedActorRef5c9030::Function637520, actorRef, refData, gap00, buffer, enable, strength: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include "ValueModifierEffect_5e6dd0.h"
 
 class Actor
 {
@@ -224,30 +227,6 @@ public:
     std::uint8_t         gap00[0x28];
     // 0x28
     LoadedActorRef5c9030 actorRef;
-};
-
-class ActiveEffect
-{
-public:
-    virtual void EffectSlot00();
-    virtual void EffectSlot01();
-    virtual void EffectSlot02();
-    virtual void EffectSlot03();
-    virtual void EffectSlot04();
-    virtual void EffectSlot05();
-    virtual void EffectSlot06();
-    virtual void EffectSlot07();
-    virtual void EffectSlot08();
-    virtual void EffectSlot09();
-    virtual void EffectSlot0A();
-    // slot 0x0B
-    virtual void Revert(BGSLoadFormBuffer* buffer);
-
-    std::uint64_t effectData[0x11];
-};
-
-class ValueModifierEffect : public ActiveEffect
-{
 };
 
 class InvisibilityEffect : public ValueModifierEffect

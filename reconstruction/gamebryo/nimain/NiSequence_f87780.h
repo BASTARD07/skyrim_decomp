@@ -68,7 +68,7 @@ class ControllerArray : public NiTArrayfa3e90<SequenceObject_f87780>
 {
 public:
     // noinline: own body at 0xf87da0, compared in unmapped/support/NiTArrayfa3e90_f87da0.cpp; the image calls it out of line
-    __declspec(noinline) void SetAt(std::uint32_t a_index, const NiPointer<SequenceObject_f87780>& a_element)
+    __declspec(noinline) void SetAt(std::uint32_t a_index, const NiPointer<SequenceObject_f87780>& a_element)  // callee at 0xf87da0
     {
         NiTArrayfa3e90<SequenceObject_f87780>::SetAt(a_index, a_element);
     }

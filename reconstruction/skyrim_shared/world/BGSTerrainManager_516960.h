@@ -1,8 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; sibling sources through the included AutoMemContext.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSTerrainManager, unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// worldSpace, rootNode, minCellX, minCellY, maxLevel, minLevel, rootLevel, segmentedBlockLevel, treeLevel, unk30, unk31, lodTreesHidden, unk33, needsImmediateUpdate, unk35, hasLOD, unk37, unk38, unk40, unk48, unk50, unk58, updateNodes, nextUpdateNode, unk7C, immediateUpdates, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8: CRASHLOGGER_PDB(59818@2026.10.24); the PDB gives the class the size 0xD0, the library 0xC8
+// BGSTerrainManager, lodTreesHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// worldSpace, rootNode, minCellX, minCellY, maxLevel, minLevel, rootLevel, segmentedBlockLevel, treeLevel, needsImmediateUpdate, hasLOD, updateNodes, nextUpdateNode, immediateUpdates: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// unk00, unk30, unk31, unk33, unk35, unk37, unk38, unk40, unk48, unk50, unk58, unk7C, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8: GUESS(low); parts that are not known, named by offset
+// The CrashLogger PDB gives the class the size 0xD0, the CommonLibSSE-NG header 0xC8; the size here is that of the PDB.
 // SetFrustum_f04850: CRASHLOGGER_PDB(59818@2026.10.24); NiCullingProcess::SetFrustum there
 // BGSTerrainManager::Function516960, SubmitCameraEntry_511590, Function5057e0, a_process, a_frustum, a_camera, a_target: GUESS(low); the second name as in gamebryo/nimain/NiCamera_511590.h
 // NiCamera, NiFrustum, viewFrustum: CRASHLOGGER_PDB(59818@2026.10.24); in the generated type headers

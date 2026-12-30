@@ -1,11 +1,14 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BeamProjectile, Projectile, TESObjectREFR, TESForm, BSHandleRefObject, BSTEventSink, BSTEventSource, BSProceduralGeomEvent, BeamProjectileImpactEvent, BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the constructor uses
 // TESForm::formType, _refCount, BSTEventSink::ProcessEvent, a_event, a_eventSource, BSEventNotifyControl, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kBeamProjectileForm, BeamProjectile::unk240, a_launchData, unk08, unk0C, unk14, unk1B, unk90, unk9C, unkB0, unkE4, unkE8, unkF0, unk118, unk148, unk150, unk16C, unk188, unk1AC, unk1B0, unk1B4, unk1D8, unk1D9, unk1DA: GUESS(low)
-// TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, spell, castingSource, avEffect, projectileDBFiles, muzzleFlashDBHandle, power, speedMult, range, livingTime, weaponDamage, transparency, explosionTimer, weaponSource, ammoSource, distanceMoved, decidedDecalWidth, scale, flags, LaunchData, forceConeOfFire: CRASHLOGGER_PDB(59818@2026.10.24); their types are in the generated type headers
+// TESObjectREFR::data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, impacts, velocity, linearVelocity, light, actorCause, shooter, desiredTarget, sndHandle, sndCountdown, explosion, spell, castingSource, avEffect, projectileDBFiles, power, speedMult, range, livingTime, weaponDamage, transparency, explosionTimer, weaponSource, ammoSource, distanceMoved, scale, flags, LaunchData, forceConeOfFire: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets are those of the pinned image
+// muzzleFlashDBHandle, decidedDecalWidth: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// The types of the generated type headers are labelled there.
 #pragma once
 
 #include <cstddef>

@@ -1,30 +1,24 @@
 // Source exposure: mixed (Fallout 4 sibling decompilation; community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: written from the pinned image listing; the class order and the member names follow the Fallout 4 decompilation, the form follows the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.
-// Adapted bodies: BSTSmartPointer and the state change, from skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.h and .cpp
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: the state change, from skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.cpp; BSTSmartPointer is in the included bscore/BSScrapArray.h, where the constructor follows CommonLibSSE-NG and the destructor bscore/BSTSmartPointer.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); BSTSmartPointer is in the included bscore/BSScrapArray.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); BSTSmartPointer is in the included bscore/BSScrapArray.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, IPathFollowerState, PathFollowerStatePlayIdle: EXE_RTTI
 // MovementAgentPathFollowerStandard::sub_1410BD970: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::NiPoint3::a_rhs, BSTSmartPointer, BSTSmartPointer::BSTSmartPointer::a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // PathFollowerStateUpdateData, PathIdleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MovementAgent::movementState, IMovementState: CRASHLOGGER_PDB(59818@2026.10.24)
 // playIdleState, state, storedIdle, currentState: GUESS(low); shortened from the member names of the Fallout 4 decompilation
-// GetPoint, PathFollowerStatePlayIdle::Function1245800, IncRef, DecRef, Slot01, Slot02, Slot03, Slot04, BSTSmartPointer::ptr, StoredIdlePointer, StoredIdlePointer::data, kPlayingIdle, g_zeroPoint331c458, unk08, unk0C, unk10, unk60, unk11C, unk138, a_update, a_idle, a_point, a_value, a_result, point, value, self, held: GUESS(low)
+// GetPoint, PathFollowerStatePlayIdle::Function1245800, IncRef, DecRef, Slot01, Slot02, Slot03, Slot04, StoredIdlePointer, StoredIdlePointer::data, kPlayingIdle, g_zeroPoint331c458, unk08, unk0C, unk10, unk60, unk11C, unk138, a_update, a_idle, a_point, a_value, a_result, point, value, self: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../bscore/BSScrapArray.h"
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // The origin.
@@ -32,30 +26,6 @@ extern NiPoint3 g_zeroPoint331c458;
 
 struct PathFollowerStateUpdateData;
 struct PathIdleData;
-
-// Holds one reference of an interface that counts through its own virtual functions.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (ptr) {
-            ptr->IncRef();
-        }
-    }
-
-    ~BSTSmartPointer()
-    {
-        // The last holder deletes the object.
-        T* const held = ptr;
-        if (held && held->DecRef() == 0) {
-            delete held;
-        }
-    }
-
-    T* ptr;  // 00
-};
 
 class IMovementPlayIdleResult
 {

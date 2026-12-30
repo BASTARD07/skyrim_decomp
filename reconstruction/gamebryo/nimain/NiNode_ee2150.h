@@ -140,7 +140,7 @@ public:
 
     // Writes one entry and keeps the count of entries that are not empty. The callers here use the copy at 0xee3840.
     // noinline: own body at 0xee3840, compared in unmapped/support/NiTArrayfa3e90_ee3840.cpp; the image calls it out of line
-    __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element)
+    __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element)  // callee at 0xee3840
     {
         static const T null;  // one empty entry for every call
         if (a_index >= _freeIdx) {

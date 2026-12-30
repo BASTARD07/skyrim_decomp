@@ -3,39 +3,43 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TraverseScenegraphGeometries, ShaderPropertyOf, IsLightingProperty and NiNode::ChildAt, after gamebryo/nimain/NiAVObject_43da10.h; BSShaderProperty::HasFlag, after bsshader/BSLightingShaderProperty_1519430.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_6_o2.cpp:723 resembles TraverseScenegraphGeometries (reported by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// NiRefObject, NiObject, NiObjectNET, NiAVObject, NiNode, NiPointer, NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout is whole, but only the leading virtual functions are declared; simplified here: name is a BSFixedString there, _refCount is volatile there, and children is a NiTObjectArray there, whose base has an allocator parameter
-// DeleteThis, GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, NiSwitchNode, BSFadeNode, BSMultiBoundNode, _ptr, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET, NiAVObject, NiNode, NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout is whole, but only the leading virtual functions are declared; simplified here: name is a BSFixedString there and children is a NiTObjectArray there, whose base has an allocator parameter
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// GetRTTI, AsNode, AsGeometry, BSFadeNode, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, userData, fadeAmount, lastUpdatedFrameCounter, flags02, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTimeController, NiExtraData, NiCollisionObject, TESObjectREFR, entry, x, y, z, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiMatrix3, NiPoint3, NiTransform, NiBound, VertexDesc: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their data
+// NiTimeController, NiExtraData, NiCollisionObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VertexDesc: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their data
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk03C, unk10A, lodMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiProperty, NiShadeProperty, BSGeometry, BSShaderProperty, BSLightingShaderProperty, BSEffectShaderProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual functions they add, and the lighting property's members after emissiveColor, are left out
-// NiRTTI, name, baseRTTI, NiColor, red, green, blue, NiRTTI_BSLightingShaderProperty, NiRTTI_BSEffectShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// name, NiColor, red, green, blue, NiRTTI_BSLightingShaderProperty, NiRTTI_BSEffectShaderProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/nimain/NiObject.h
 // States, State, kProperty, kEffect, kTotal, modelBound, properties, skinInstance, rendererData, unk20, vertexDesc, type, TriShape, desc, NiSkinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); type is an enumeration there
 // RenderPassArray, head, BSRenderPass, alpha, lastRenderPassState, flags, renderPassList, unk48, debugRenderPassList, unk58, fadeNode, effectData, lightData, material, unk80, BSEffectShaderData, BSShaderPropertyLightData, BSShaderMaterial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); effectData is a counted pointer and flags an enumeration there, both plain here
 // Data, unk00, unk08, unk088, unk0B8, unk0C8, unk0D8, unk0E8, emissiveColor, unk90, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EShaderPropertyFlag8, kOwnEmit, kExternalEmittance, kEffectLighting, SetFlags, a_flag, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the enum is a byte there and 32 bits wide here
 // emittanceColor: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries, a_object: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in a namespace there, where the walk takes a std::function
-// SetEmissiveColor, SetEmittanceColor, HasFlag, ShareEmittanceColorVisitor, sharedColor, Visitor, a_visitor, a_geometry, a_property, a_color, visitResult, geometry, node, childCount, property, ShaderPropertyOf, IsLightingProperty, IsEffectProperty, ChildAt, a_index, unk0C: GUESS(low)
+// SetEmissiveColor, SetEmittanceColor, HasFlag, ShareEmittanceColorVisitor, sharedColor, Visitor, a_visitor, a_geometry, a_property, a_color, visitResult, geometry, node, childCount, property, ShaderPropertyOf, IsLightingProperty, IsEffectProperty, ChildAt, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
+#include "NiPoint3_331c458.h"
+#include "NiPointer_194880.h"
 
 class BSEffectShaderData;
-class BSFadeNode;
-class BSGeometry;
-class BSMultiBoundNode;
 class BSRenderPass;
 class BSShaderMaterial;
 class BSShaderPropertyLightData;
 class NiCollisionObject;
 class NiExtraData;
-class NiNode;
 class NiSkinInstance;
-class NiSwitchNode;
 class NiTimeController;
 class TESObjectREFR;
 
@@ -48,13 +52,6 @@ namespace BSGraphics
         std::uint64_t desc;  // 00
     };
 }
-
-class NiRTTI
-{
-public:
-    const char*   name;      // 00
-    const NiRTTI* baseRTTI;  // 08
-};
 
 // The type records of the two shader property classes that hold an emittance color.
 extern const NiRTTI NiRTTI_BSLightingShaderProperty;
@@ -69,38 +66,9 @@ public:
 };
 static_assert(sizeof(NiColor) == 0xC, "NiColor size");
 
-// An object that counts the references held to it.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-// The engine's base object, up to the last virtual function called here.
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI*     GetRTTI() const;     // 02
-    virtual NiNode*           AsNode();            // 03
-    virtual NiSwitchNode*     AsSwitchNode();      // 04
-    virtual BSFadeNode*       AsFadeNode();        // 05
-    virtual BSMultiBoundNode* AsMultiBoundNode();  // 06
-    virtual BSGeometry*       AsGeometry();        // 07
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-// A counted pointer; nothing here takes or drops a reference.
-template <class T>
-class NiPointer
-{
-public:
-    T* _ptr;  // 00
-};
 
 class NiObjectNET : public NiObject
 {
@@ -113,31 +81,8 @@ public:
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3  translate;  // 24
-    float     scale;      // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
-struct NiBound
-{
-    NiPoint3 center;  // 00
-    float    radius;  // 0C
-};
 static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 class NiAVObject : public NiObjectNET

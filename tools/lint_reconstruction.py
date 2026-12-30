@@ -94,7 +94,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
-from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
+from rva_headers import PAD_RANGES, XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -1220,8 +1220,9 @@ def free_function_header_problems(blob, name, header):
     return [f'{name}: header must declare a free function with a name-origin label']
 
 
-def vs2005_range_problems(root, name, area, cls, cpp_text=None):
-    """The finding when the unit of `name` is built with VS 2005 and claims anything outside the admitted range.
+def compiler_range_problems(root, name, area, cls, cpp_text=None):
+    """The finding when the unit of `name` is built with a compiler admitted for some ranges only (VS 2005,
+    VS 2017 15.4) and claims anything outside them.
     Linting either file reads the .cpp, and the header only when the .cpp names such a recipe, so a change to the
     header alone is held too. `cpp_text` is the .cpp when the caller has it already."""
     # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
@@ -1229,14 +1230,20 @@ def vs2005_range_problems(root, name, area, cls, cpp_text=None):
     def read(f):
         return f.read_bytes().decode('utf-8-sig', 'replace') if f.is_file() else ''
     cpp = read(files[0]) if cpp_text is None else cpp_text
-    if '/msvc-14.00.50727-' not in recipe_built_with(cpp):
+    recipe = recipe_built_with(cpp)
+    for toolset, what, spans in (('14.00.50727', 'the XAPOBase range', (XAPOBASE_RANGE,)),
+                                 ('19.11.25548', 'the pad library ranges', PAD_RANGES)):
+        if f'/msvc-{toolset}-' in recipe:
+            break
+    else:
         return []
     pair = [cpp, read(files[1])]
     rvas = claimed_rvas(pair) | {int(rva, 16) for text in pair for rva in CI_HASH_RVA.findall(text)}
-    if rvas and all(rva in XAPOBASE_RANGE for rva in rvas):
+    if rvas and all(any(rva in span for span in spans) for rva in rvas):
         return []
-    return [f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
-            f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md']
+    bounds = ' and '.join(f'0x{span.start:x} to 0x{span.stop:x}' for span in spans)
+    return [f'{name}: the msvc-{toolset} recipes are for functions of {what} only ({bounds}); '
+            'see docs/authorizations.md']
 
 
 def recipe_built_with(cpp):
@@ -1347,7 +1354,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     exposure = re.search(r'Source exposure:\s*([a-z-]+)', header)
     if not exposure or exposure.group(1) not in EXPOSURE:
         problems.append(f'{name}: header comment needs "Source exposure: <{"|".join(EXPOSURE)}>"')
-    problems += vs2005_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
+    problems += compiler_range_problems(root, name, area, cls, text if ext == 'cpp' else None)
     if ext == 'cpp':
         if not COMPARED_LINE.search(header) and not re.search(r'\bRVA 0x[0-9a-fA-F]+', header):
             problems.append(f'{name}: for each compared function, add or move its "// 0x<rva> <Name>" line '

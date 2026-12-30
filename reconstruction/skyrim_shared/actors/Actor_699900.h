@@ -16,7 +16,10 @@
 // boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer, thiefCrimeStamp, actionValue, timerOnAction, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, movementController, combatController, vendorFaction, calculateVendorFactionTimer, emotionType, emotionValue, intimidateBribeDayStamp, addedSpells, magicCasters, selectedSpells, selectedPower, race, equippedWeight, boolFlags, avStorage, exclusiveBranch, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, lastUpdate, lastSeenTime, biped, armorRating, armorBaseFactorSum, soundCallBackSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets are those of the pinned image
 // actorState1, actorState2, FLY_STATE, FLY_STATE::kNone, FLY_STATE::kPerching, ActorState::GetFlyState, ActorState::IsFlying, TESNPC::weight, TESNPC::race, RACE_DATA, RACE_DATA::flags, TESRace::data, PROCESS_TYPE, PROCESS_TYPE::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bit ranges of actorState1 are from the same header
 // ActorHandle, ObjectRefHandle, BSPointerHandle, BSTSmartPointer, BSIntrusiveRefCounted, MovementControllerNPC, BipedAnim, ActorMagicCaster, ActorMover, BGSScene, BGSLocation, TESPackage, TESFaction, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Actor::SetProcessLevel, Actor::UpdateCachedValueData_1405ED420, AIProcess::LoadGame, ActorState::sub_14063C5F0, CombatController, CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::stance, CombatController::startedCombat, CombatController::combatStyle, CombatController::stoppedCombat, CombatController::ignoringCombat, CombatController::inactive, CombatController::lowMovementDelta, CombatController::aimControllers, CombatController::aimControllerLock, CombatController::currentAimController, CombatController::previousAimController, CombatController::areas, CombatController::currentArea, CombatController::targetSelectors, CombatController::currentTargetSelector, CombatController::previousTargetSelector, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget, NiNPShortPoint3, LocalMap, LocalMap::actorValues, LocalMap::entries: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::SetProcessLevel, Actor::UpdateCachedValueData_1405ED420, AIProcess::LoadGame, ActorState::sub_14063C5F0, NiNPShortPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatController, CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::startedCombat, CombatController::combatStyle, CombatController::stoppedCombat, CombatController::ignoringCombat, CombatController::inactive, CombatController::aimControllers, CombatController::aimControllerLock, CombatController::currentAimController, CombatController::previousAimController, CombatController::areas, CombatController::currentArea, CombatController::targetSelectors, CombatController::currentTargetSelector, CombatController::previousTargetSelector, CombatController::handleCount, CombatController::cachedAttacker, CombatController::cachedTarget, LocalMap, LocalMap::actorValues, LocalMap::entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets are those of the pinned image
+// CombatController::unk34, CombatController::unk4C: GUESS(low)
+// Actor::LoadGame: the CrashLogger PDB gives this address the name of a script function template, which does not fit a virtual function of Actor
 // CombatController::LoadGame, MovementControllerNPC::LoadGame, MovementControllerNPC::SetFlying: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorValueStorage, Modifiers, Modifiers::LoadGame, Modifiers::fModifiers, BipedAnim::RemoveAllParts, ProcessLists, ProcessLists::GetSystemTimeClock: as in the merged units skyrim_shared/actors/Modifiers_6e2ac0.h, unmapped/support/BipedAnim_217e30.h and skyrim/ai/ProcessLists.h, labelled there
 // ActorValueStorage::LoadGame, Actor::Function6d5480, Actor::VisitMagicCasters, ActorState::LoadGame, ActorState::RestoreLifeState, AddedSpellArray::ReserveMore, AddedSpellArray::Add, AddedSpellArray::QAllocSize, CreateRefHandle, TESRace::CanFly, TestBit, MakeHandle, LoadForm: GUESS(low)
@@ -547,7 +550,7 @@ public:
     ActorHandle        attackerHandle;          // 28
     ActorHandle        targetHandle;            // 2C
     ActorHandle        previousTargetHandle;    // 30
-    unsigned char      stance;                  // 34
+    unsigned char      unk34;                   // 34
     bool               startedCombat;           // 35
     unsigned char      unk36;                   // 36
     unsigned char      unk37;                   // 37
@@ -557,7 +560,7 @@ public:
     bool               ignoringCombat;          // 42
     bool               inactive;                // 43
     AITimer            unk44;                   // 44
-    float              lowMovementDelta;        // 4C
+    float              unk4C;                   // 4C
     CombatArrayStorage aimControllers;          // 50
     BSSpinLock         aimControllerLock;       // 68
     void*              currentAimController;    // 70
