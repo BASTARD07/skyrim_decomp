@@ -5,32 +5,19 @@
 // Adapted bodies: none
 #include "Main_659ea0.h"
 
-namespace
-{
-    inline void* CallVFunc380(Player659* a_player)
-    {
-        auto** vtbl = *reinterpret_cast<void***>(a_player);
-        using Fn = void* (*)(Player659*);
-        return reinterpret_cast<Fn>(vtbl[0x380 / 8])(a_player);
-    }
-}
-
-// Updates player frame state, checks cell transition outside interior cells, and notifies active listeners.
+// Updates player frame state, checks cell transition outside interior cells, and invokes the follow-up handler.
 void Main::Function659ea0()
 {
     if (g_system31a5478->unk28 == g_system31a5478->unkD0) {
-        if (CallVFunc380(g_player3230778)) {
+        if (g_player3230778->VFunc380()) {
             g_player3230778->Function746a10(g_deltaTime3275608, freezeTime);
         }
     } else {
         if (!g_skipFlag32303b3) {
-            if (CallVFunc380(g_player3230778)) {
+            if (g_player3230778->VFunc380()) {
                 Player659* const player = g_player3230778;
                 const float delta = g_deltaTime3275608;
-                auto** const vtbl = *reinterpret_cast<void***>(player);
-                using Fn = void (*)(Player659*, float);
-                const float scale = g_system31a5720->Function8082d0();
-                reinterpret_cast<Fn>(vtbl[0x568 / 8])(player, delta * scale);
+                player->VFunc568(delta * g_system31a5720->Function8082d0());
             }
 
             Cell659* const cell = g_player3230778->parentCell;
