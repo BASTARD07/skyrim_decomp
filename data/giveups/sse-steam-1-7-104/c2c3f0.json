@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "callee-missing",
+      "tried": [
+        "one skeleton with free functions"
+      ],
+      "still_differs": "everything after the first calls; about 78% of the instructions",
+      "suspected_cause": "the signature and the types of the callees",
+      "best_similarity": 22.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

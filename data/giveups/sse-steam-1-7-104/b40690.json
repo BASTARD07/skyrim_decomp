@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "two forms: one loop, and two loops with a helper for the bit test, which gained most"
+      ],
+      "still_differs": "the registers of the three parameters, and one is kept in its home slot; about 51% of the instructions",
+      "suspected_cause": "the shape of the loop over the children",
+      "best_similarity": 49.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
