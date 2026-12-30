@@ -6,7 +6,7 @@
 // SetCameraRoot, a_root, Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk38, unk2C: GUESS(low)
 // End, GetRotation, GetTranslation, a_nextState, a_rotation, a_translation, NiPoint3, NiQuaternion, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetEulerAnglesZYX, a_z, a_y, a_x, target: GUESS(low); the first four as in the merged NiMatrix3_ede280.h, where the name is GUESS(medium)
+// SetEulerAnglesZYX, a_z, a_y, a_x, target: GUESS(low); the first four as in the merged NiMatrix3_ede280.h
 // FromRotation: GUESS(low); as in the merged NiTransform_3508d0.h
 // GetNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // CameraNode: STANDIN GUESS(low); a node of the scene, of which only the rotation is used here
