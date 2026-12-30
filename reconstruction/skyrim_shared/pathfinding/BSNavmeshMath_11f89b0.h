@@ -31,6 +31,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_3_o2.cpp:43
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2.cpp:5763
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_9_f2_mnipoint3math-nipoint3.cpp:55
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006a0000_od.cpp:2275 resembles NiPoint2::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>

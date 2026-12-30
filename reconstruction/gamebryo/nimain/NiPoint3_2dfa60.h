@@ -20,6 +20,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 resembles NiPoint3::SqrLength (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint2, NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, a_scalar, NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiPoint3::SqrLength, NiPoint3::Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:73 resembles NiPoint3::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:30 resembles NiPoint3::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 // A place or direction in the plane.
