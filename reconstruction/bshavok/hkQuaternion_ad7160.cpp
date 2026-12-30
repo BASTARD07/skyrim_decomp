@@ -6,7 +6,8 @@
 // Adapted bodies: hkQuaternion::GetAxis follows the merged bshavok/FreeFunction_3fa250.h (GetAxis)
 #include "hkQuaternion_ad7160.h"
 
-// The axis of the turn, on the side that belongs to an angle of at most half a turn.
+// The axis of the turn, on the side that belongs to an angle of at most half a turn. The merged free GetAxis is the form that other
+// functions expand; its test with the store in it does not give this function.
 void hkQuaternion::GetAxis(hkVector4& a_axis) const
 {
     hkVector4 axis = vec;

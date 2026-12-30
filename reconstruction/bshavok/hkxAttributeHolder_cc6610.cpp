@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xcc6610 hkxAttributeHolder::AttributeGroup::operator=
 // Adapted bodies: none.
+// Destruct, Construct, SetSize, a_data, a_count, a_array, a_size: GUESS(low)
 #include "hkxAttributeHolder_cc6610.h"
 
 // Destroys a number of attributes, the last one first.
@@ -23,8 +24,8 @@ static inline void Construct(hkxAttributeHolder::Attribute* a_data, int a_count)
 }
 
 // Changes the number of attributes; those that go are destroyed and new ones are constructed.
-// forced inline: Havok declares the small helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
-__forceinline void SetSize(hkArray<hkxAttributeHolder::Attribute>& a_array, int a_size)
+// forced inline: guess: the library declares its small array helpers so, as the merged bshavok/HavokArrayCopy.h has its copy helpers
+static __forceinline void SetSize(hkArray<hkxAttributeHolder::Attribute>& a_array, int a_size)
 {
     a_array.reserve(a_size);
     Destruct(a_array._data + a_size, a_array._size - a_size);

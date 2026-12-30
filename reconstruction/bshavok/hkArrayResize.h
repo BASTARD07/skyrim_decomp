@@ -51,7 +51,7 @@ struct hkArrayResize
 
     // Copies a_count elements into memory that holds none yet.
     template <class T>
-    // __forceinline: Havok declares the construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
+    // __forceinline: guess: the library declares the construction helpers of its arrays so, as the merged bshavok/HavokArrayCopy.h has them
     static __forceinline void ConstructElements(T* a_to, std::int32_t a_count, const T* a_from)
     {
         for (std::int32_t i = 0; i < a_count; ++i) {

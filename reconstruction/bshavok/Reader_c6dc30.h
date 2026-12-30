@@ -47,7 +47,7 @@ private:
     hkHeapArray<const char*> m_names;           // 0D0
     std::int32_t         m_depth;           // 0E0
     hkXmlBuffer10        m_cachedTexts;     // 0E8
-    hkHeapArray<const void*> unk100;            // 100
+    hkHeapArray<const char*> unk100;            // 100, the names of the open elements
     hkXmlBuffer10        unk110;            // 110
     hkHeapArray<hkDataObject> unk128;           // 128
     const char*          m_nullName;        // 138, the name that stands for no object
