@@ -7,6 +7,9 @@
 // a_radius: GUESS(low)
 // a_type, a_collectionType, a_flag: GUESS(low)
 // kInvalid, kCollection, kUser: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: none known. The origin check reports hkpShape::hkpShape(hkFinishLoadedObjectFlag) as similar to momusdigital/f3_decomp@f5bac1b5
+// src/havok/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp:506 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp:506 resembles hkpShape::hkpShape (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
