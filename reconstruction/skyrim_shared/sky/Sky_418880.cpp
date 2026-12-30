@@ -7,12 +7,12 @@
 // Adapted bodies: none
 #include "Sky_418880.h"
 
-// Puts the sky on its default weather and keeps the textures that its cloud layers then have.
-// Does nothing when textures are kept already. The weather from before is saved first and put back at the end.
+// Collects the cloud textures of the world map: puts the sky on the weather of the map for a moment and keeps the textures
+// that its cloud layers then have. Does nothing when they are kept already. The state of the weather is saved first and put back at the end.
 void Sky::Function418880()
 {
-    if (storedCloudTextures.QSize() == 0) {
-        TESWeather* const weather = GetDefaultWeather();
+    if (storedWorldMapCloudTextures.QSize() == 0) {
+        TESWeather* const weather = GetWorldMapWeather();
 
         PerformWeatherStateOp(WSO_SAVE);
         SetMode(kFull);
@@ -29,13 +29,13 @@ void Sky::Function418880()
         lastWeatherUpdate = hour;
         flags |= kWeatherChanged;
         flags &= ~kWeatherForced;
-        Function411ec0(0.0f);
+        Update(0.0f);
 
         if (clouds) {
             for (std::int32_t i = 0; i < clouds->numLayers; ++i) {
                 const CloudShaderProperty* const property = clouds->clouds[i]->shaderProperty;
-                storedCloudTextures.AddFrom(property->texture);
-                storedCloudTextures.AddFrom(property->worldMapTexture);
+                storedWorldMapCloudTextures.AddFrom(property->baseTexture);
+                storedWorldMapCloudTextures.AddFrom(property->blendTexture);
             }
         }
         PerformWeatherStateOp(WSO_LOAD);

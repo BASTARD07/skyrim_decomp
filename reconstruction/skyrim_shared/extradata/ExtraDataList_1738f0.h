@@ -2,24 +2,27 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ExtraDataList, BSExtraData, ExtraCellGrassData: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::GetByType, ExtraDataType, kCellGrassData, _lock, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, data, capacity, size, grassHandles, addGrassTask, AddCellGrassTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // RemoveExtraDataByType, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::DropGrassTask1738f0, recordKind, NiPointer::operator=, NiPointer::ptr, a_object, previous, remaining, list, writerOwner, readerCount, held, owner, kind, grass: GUESS(low)
+// ExtraDataList::DropGrassTask1738f0, NiPointer::operator=, NiPointer::ptr, a_object, previous, remaining, list, kind, grass: GUESS(low)
 // AddCellGrassTask::IncRefCount, AddCellGrassTask::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names that its NiRefObject uses for the same steps
 // AddCellGrassTask::refCount: GUESS(low)
 // Adapted bodies: none known. The origin check reports the small helpers cited below as similar to the sibling bodies named there; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 (NiPointer::operator= resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 (BSWriteLockGuard::BSWriteLockGuard resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-// Extra data kinds; the enumerator names are not needed here.
+#include "bscore/BSReadWriteLock.h"
+
+// Extra data kinds; only the one used here.
 enum class ExtraDataType : std::uint32_t
 {
+    kCellGrassData = 0xA7
 };
 
 class BSExtraData
@@ -100,47 +103,12 @@ private:
 class ExtraCellGrassData : public BSExtraData
 {
 public:
-    // the kind the list files this record under (its type getter returns it)
-    static constexpr ExtraDataType recordKind = static_cast<ExtraDataType>(0xA7);
-
     // 10
     BSTArray                    grassHandles;
     // 28
     NiPointer<AddCellGrassTask> addGrassTask;
 };
 static_assert(0x28 == offsetof(ExtraCellGrassData, addGrassTask), "pending task follows the handles");
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockForWrite();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& owner) :
-        held(&owner)
-    {
-        held->LockForWrite();
-    }
-
-    ~BSWriteLockGuard()
-    {
-        if (held) {
-            held->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
-};
 
 class ExtraDataList
 {

@@ -1,14 +1,14 @@
 // Source exposure: mixed (binary-analysis of the pinned image; community headers; CrashLogger PDB names; the merged headers named below; Fallout 3 and FO4 sibling sources, cited for a resemblance only and found by the origin check after drafting).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::clouds, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::flags, Sky::Mode, kNone, kInterior, kSkyDomeOnly, kFull, Sky::ResetWeather, NiTexture::IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sky, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::clouds, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::flags, Sky::Mode, kNone, kInterior, kSkyDomeOnly, kFull, Sky::ResetWeather, NiTexture::IncRefCount, kWorldMapWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWeather, Calendar, Calendar::GetHour, NiTexture, NiPointer, Clouds, Clouds::clouds, Clouds::numLayers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// Sky::storedCloudTextures: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sky::storedWorldMapCloudTextures, Sky::Update: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::SetMode: as in the merged bsmain/TES_1a3f40.h, labelled there
 // Sky::PerformWeatherStateOp, Sky::WeatherStateOperation, WSO_SAVE, WSO_LOAD, WSO_CLEAR: as in the merged skyrim_shared/sky/Sky_4181d0.h, labelled there
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_ce0a20.h, labelled there; BGSDefaultObjectManager, TESForm: from skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
-// Sky::Function418880, Sky::Function411ec0, Sky::Function415660, WeatherWatcher21a36f0, watchedWeather, g_weatherWatcher21a36f0, g_calendar21a05d0, kWeatherForced, kWeatherChanged: GUESS(low); the last seven as in the merged skyrim_shared/sky/Sky_415540.h
-// CloudGeometry, CloudShaderProperty, shaderProperty, texture, worldMapTexture, TextureArray, TextureArray::AddFrom, TextureArray::BuildItems, GetDefaultWeather, kDefaultWeather, NiTexture::refCount, ptr, item, index, a_object, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
+// Sky::Function418880, Sky::Function415660, WeatherWatcher21a36f0, watchedWeather, g_weatherWatcher21a36f0, g_calendar21a05d0, kWeatherForced, kWeatherChanged: GUESS(low); all but the first as in the merged skyrim_shared/sky/Sky_415540.h
+// CloudGeometry, CloudShaderProperty, shaderProperty, baseTexture, blendTexture, TextureArray, TextureArray::AddFrom, TextureArray::BuildItems, GetWorldMapWeather, NiTexture::refCount, ptr, item, index, a_object, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
 // Adapted bodies: none known. The origin check reports the small helpers cited below as similar to the sibling bodies named there; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:496 (NiTexture::IncRefCount resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 (NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,13 +27,13 @@ class TESWeather : public TESForm
 {
 };
 
-// The weather that the sky falls back to; the table of default objects is built at the first use.
-inline TESWeather* GetDefaultWeather()
+// The weather that the world map shows; the table of default objects is built at the first use.
+inline TESWeather* GetWorldMapWeather()
 {
-    constexpr std::uint32_t kDefaultWeather = 185;
+    constexpr std::uint32_t kWorldMapWeather = 185;
 
     static BGSDefaultObjectManager defaults;  // data at 0x219d180
-    return static_cast<TESWeather*>(defaults.objectInit[kDefaultWeather] ? defaults.objects[kDefaultWeather] : nullptr);
+    return static_cast<TESWeather*>(defaults.objectInit[kWorldMapWeather] ? defaults.objects[kWorldMapWeather] : nullptr);
 }
 
 // The game's clock.
@@ -114,8 +114,8 @@ private:
 struct CloudShaderProperty
 {
     std::uint8_t unk00[0x98];
-    NiTexture*   texture;          // 98
-    NiTexture*   worldMapTexture;  // A0
+    NiTexture*   baseTexture;   // 98
+    NiTexture*   blendTexture;  // A0
 };
 
 // The mesh of a cloud layer.
@@ -164,7 +164,7 @@ public:
 
     void PerformWeatherStateOp(WeatherStateOperation a_operation);  // callee at 0x410900
     void SetMode(Mode a_mode);                                      // callee at 0x411660
-    void Function411ec0(float a_delta);                             // callee at 0x411ec0
+    void Update(float a_delta);                             // callee at 0x411ec0
     void ResetWeather();                                            // callee at 0x4154c0
     void Function415660();                                          // callee at 0x415660
 
@@ -182,10 +182,10 @@ public:
     std::uint8_t unk1BC[0x20];
     std::uint32_t flags;  // 1DC
     std::uint8_t  unk1E0[0xB8];
-    TextureArray  storedCloudTextures;  // 298
+    TextureArray  storedWorldMapCloudTextures;  // 298
 };
 static_assert(offsetof(Sky, currentWeather) == 0x48, "Sky::currentWeather");
 static_assert(offsetof(Sky, clouds) == 0x88, "Sky::clouds");
 static_assert(offsetof(Sky, currentGameHour) == 0x1B0, "Sky::currentGameHour");
 static_assert(offsetof(Sky, flags) == 0x1DC, "Sky::flags");
-static_assert(offsetof(Sky, storedCloudTextures) == 0x298, "Sky::storedCloudTextures");
+static_assert(offsetof(Sky, storedWorldMapCloudTextures) == 0x298, "Sky::storedWorldMapCloudTextures");
