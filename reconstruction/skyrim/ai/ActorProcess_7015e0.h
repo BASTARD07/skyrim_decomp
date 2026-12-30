@@ -5,7 +5,7 @@
 // ActorProcess, ActorProcess::GetReanimator: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, TESForm, HighProcessData, reanimateCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gap08, gap000, gap00, source: GUESS(low)
-// high: GUESS(low); the community header declares a member of this name and offset in AIProcess, the community name of this class
+// high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there, the community name of this class
 // BSPointerHandle, BSHandleRefObject, NiPointer, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header below
 #pragma once
 

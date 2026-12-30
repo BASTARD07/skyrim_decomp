@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the shared memory context and list headers; the Fallout 3 sibling, by the similarity check only).
+// Source exposure: mixed (the pinned image listing; community declarations; the shared memory context and list headers; the Fallout 3 sibling, opened by the author of the published draft).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below.
 // Draft: published near miss drafts/sse-steam-1-7-104/2d9280.cpp of this project, finished here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

@@ -11,7 +11,7 @@
 // Remove the actor's crimes, restarting each list when removal may have replaced its first item.
 void Function782350(ProcessLists* a_lists, const Actor* a_criminal)
 {
-    for (std::uint32_t type = 0; type < 7; ++type) {
+    for (std::uint32_t type = 0; type < ProcessLists::kCrimeTypeCount; ++type) {
         CrimeList* head = a_lists->globalCrimes[type];
         CrimeList* node = head;
         while (node && node->item) {
@@ -26,7 +26,7 @@ void Function782350(ProcessLists* a_lists, const Actor* a_criminal)
                 const auto victimHandle = crime->victim;
                 VictimRefPtr victim(victimHandle);
                 if (victim) {
-                    Actor* actor = victim->formType == 0x3E ? static_cast<Actor*>(victim.get()) : nullptr;
+                    Actor* actor = victim->formType == TESForm::kActorCharacter ? static_cast<Actor*>(victim.get()) : nullptr;
                     if (actor) {
                         actor->SetAngryWithPlayerFlag(false);
                     }

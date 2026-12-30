@@ -7,15 +7,20 @@
 // Adapted bodies: none
 #include "Character_671dc0.h"
 
+// The place of the action among the default objects; which one it is, is not known.
+constexpr std::uint32_t kAction110 = 110;
+
+// Asks the animation graphs for what the request names and carries the action out on its target.
 void Character::Function671dc0(const ActionRequest671dc0& a_request)
 {
     if (a_request.raise) {
-        graphHolder.Function6b7b30({ 1, false });
+        GraphVisitor_6b7b30 visitor;
+        Function6b7b30(visitor);
     }
     if (a_request.lower) {
-        graphHolder.Function6b8080({ false, false });
+        GraphVisitor_6b8080 visitor;
+        Function6b8080(visitor);
     }
-    ActionSource671dc0* const source = ActionSource671dc0::Get();
-    TESActionData action(ActionInput::ACTIONPRIORITY_2, this, source->ready ? source->action : nullptr, a_request.target);
+    TESActionData action(ActionInput::ACTIONPRIORITY_2, this, static_cast<BGSAction*>(BGSDefaultObjectManager::GetSingleton()->GetObject(kAction110)), a_request.target);
     action.Process();
 }

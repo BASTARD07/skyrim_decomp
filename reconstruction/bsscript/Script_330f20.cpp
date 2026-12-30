@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image, 2013 map, CommonLibSSE-NG@b93280e and existing tree declarations; a sibling symbol map).
+// Source exposure: mixed (pinned image, 2013 map, CommonLibSSE-NG@b93280e and existing tree declarations; a sibling symbol map; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the project's earlier draft of 0x330f20 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // Draft: published near miss drafts/sse-steam-1-7-104/330f20.cpp of this project, finished here

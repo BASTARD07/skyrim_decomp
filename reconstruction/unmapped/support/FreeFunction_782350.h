@@ -5,7 +5,7 @@
 // ProcessLists, ProcessLists::globalCrimes, Crime, Crime::crimeFaction, TESFaction, TESForm, TESForm::formType, TESObjectREFR, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Crime::criminal, Crime::victim, unk08, unk1B, unk00, unk10: GUESS(low)
 // ProcessLists::HasOtherViolentCrime, g_processLists219e570, TESFaction::SetPlayerEnemy, Actor::SetAngryWithPlayerFlag: GUESS(low)
-// a_lists, a_criminal, a_faction, a_exclude, a_enemy, a_angry, Function782350, CrimeList, ActorRefPtr, VictimRefPtr: GUESS(low)
+// a_lists, a_criminal, a_faction, a_exclude, a_enemy, a_angry, Function782350, CrimeList, kCrimeTypeCount, kActorCharacter, ActorRefPtr, VictimRefPtr: GUESS(low)
 // BSPointerHandle, BSHandleRefObject, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSSimpleList, MemoryManager: from the shared headers below
 #pragma once
 
@@ -15,6 +15,8 @@
 class TESForm
 {
 public:
+    static constexpr std::uint8_t kActorCharacter = 0x3E;
+
     virtual ~TESForm();
     std::uint8_t unk08[0x12];
     std::uint8_t formType;
@@ -53,11 +55,13 @@ using VictimRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface
 class ProcessLists
 {
 public:
+    static constexpr std::uint32_t kCrimeTypeCount = 7;
+
     // noexcept: it only walks the crime lists and calls nothing, so it cannot throw; the exception data of 0x782350 gives this call no state of its own
     // while a clean-up is live, and the later call of SetPlayerEnemy has one.
     bool HasOtherViolentCrime(const TESFaction* a_faction, const Crime* a_exclude) const noexcept;  // 0x782550
     std::uint8_t unk00[0xB0];
-    CrimeList* globalCrimes[7];
+    CrimeList*   globalCrimes[kCrimeTypeCount];
 };
 static_assert(offsetof(ProcessLists, globalCrimes) == 0xB0, "ProcessLists crime lists offset");
 
