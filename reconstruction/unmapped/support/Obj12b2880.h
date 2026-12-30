@@ -24,6 +24,7 @@ struct Action12b2880 {
 struct Callback12b2880 {
     void Function12b4070(Callback12b2880&& source);
 
+    // Release the old callback, distinguishing inline storage from an allocation, then move in the new one.
     Callback12b2880& operator=(Callback12b2880&& source)
     {
         if (this != &source) {

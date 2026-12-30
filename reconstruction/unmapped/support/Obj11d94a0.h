@@ -19,7 +19,7 @@ struct Waypoint11d94a0 {
 
 class Obj11d94a0 {
 public:
-    // An index at or beyond the final waypoint has no outgoing segment.
+    // Within the signed index range, the last waypoint and later indices have no outgoing segment.
     float SegmentLength(unsigned index)
     {
         if (static_cast<int>(index) >= static_cast<int>(points.QSize()) - 1) {
