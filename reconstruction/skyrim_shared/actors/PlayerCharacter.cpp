@@ -14,9 +14,13 @@
 // 0x697450 PlayerCharacter::Function697450
 // 0x2ef830 PlayerCharacter::Function2ef830
 // 0x760600 PlayerCharacter::Function760600
+// 0x67c210 PlayerCharacter::Function67c210
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
+#include "../../unmapped/support/FreeFunction_549640.h"
+#include "../../unmapped/support/FreeFunction_549720.h"
+#include "../../unmapped/support/FreeFunction_549800.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
 {
@@ -140,4 +144,38 @@ bool PlayerCharacter::Function760600()
             return true;
     }
     return false;
+}
+
+void PlayerCharacter::Function67c210()
+{
+    MovementInterface67c210* const movement = movementController->FindInterface(g_movementInterfaceName324f0b0);
+    if (!movement) {
+        return;
+    }
+    bool desired = true;
+    const bool current = movement->GetFlag();
+    const bool processFlag = processF8->Function7013e0();
+    bool second = false;
+    BSTSmartPointer<BSAnimationGraphManager> manager;
+    if (graphHolder.GetAnimationGraphManagerImpl(manager)) {
+        bool first = false;
+        FixedStrings67c210* strings = Function1544f0();
+        if (graphHolder.GetGraphVariableImpl3(strings->name568, first)) {
+            desired = !first;
+        }
+        strings = Function1544f0();
+        if (graphHolder.GetGraphVariableImpl3(strings->name570, second)) {
+            desired = !first && !second;
+        }
+    }
+    if (current != desired || processFlag != second) {
+        if (desired) {
+            eventSink.ProcessEvent(&Function549640(), nullptr);
+        } else if (second) {
+            eventSink.ProcessEvent(&Function549800(), nullptr);
+        } else {
+            eventSink.ProcessEvent(&Function549720(), nullptr);
+        }
+        processF8->Function701400(second);
+    }
 }
