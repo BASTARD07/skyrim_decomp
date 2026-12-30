@@ -15,6 +15,7 @@
 class TESFaction : public TESForm
 {
 public:
+    // Return the faction only for a faction form. The caller has checked the pointer.
     static TESFaction* FromForm(TESForm* a_candidate)
     {
         TESFaction* ownerFaction = nullptr;

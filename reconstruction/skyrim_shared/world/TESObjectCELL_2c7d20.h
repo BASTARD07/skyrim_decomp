@@ -14,6 +14,7 @@
 
 struct NiPoint3
 {
+    // Start the reference center at the origin.
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
     float x, y, z;
 };
@@ -22,6 +23,7 @@ class CellMopp : public NiRefObject_3fa430
 {
 public:
     CellMopp();  // 0x3fa430
+    // Allocate the collision data from the engine heap.
     static void* operator new(std::size_t a_bytes) { return MemoryManager::Instance().Allocate(a_bytes, 0, false); }
 
     void* unk10;
@@ -41,6 +43,7 @@ struct CellRoot
     std::uint8_t unk120[4];
     std::uint16_t count;
 
+    // Return a child within the occupied range, or null outside it.
     NiAVObject* GetAt(std::uint16_t a_index) const
     {
         return a_index < count ? children[a_index] : nullptr;
