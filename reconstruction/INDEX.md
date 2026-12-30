@@ -105383,6 +105383,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/buffers/CheckedCopy13deac0` | `CheckedCopy13deac0::Copy` (GUESS) | `sse-steam-1-7-104` / `0x13deac0` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13deac0.json` | matched | family | open |
 | `unmapped/support/FreeFunction_13deb70` | `Function13deb70` (GUESS) | `sse-steam-1-7-104` / `0x13deb70` / 34 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13deb70.json` | matched | full | - |
 | `unmapped/support/Element13deba0` | `Function13deba0` (GUESS) | `sse-steam-1-7-104` / `0x13deba0` / 481 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13deba0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_13ded90` | `Function13ded90` (GUESS) | `sse-steam-1-7-104` / `0x13ded90` / 450 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13ded90.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13df8c0` | `Function13df8c0` (GUESS) | `sse-steam-1-7-104` / `0x13df8c0` / 471 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13df8c0.json` | matched | full | - |
 | `std/Std_sort_13dfaa0` | `Function13dfaa0` (GUESS) | `sse-steam-1-7-104` / `0x13dfaa0` / 428 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13dfaa0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_13dfc50` | `Function13dfc50` (GUESS) | `sse-steam-1-7-104` / `0x13dfc50` / 205 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x13dfc50.json` | matched | full | - |
