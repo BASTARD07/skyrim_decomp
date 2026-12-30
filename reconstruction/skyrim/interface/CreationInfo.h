@@ -72,7 +72,7 @@ namespace MarketplaceEvent
         kResult_Success = 0
     };
 
-    // One value that comes with an event. Which member is meant depends on the event; only the four used here are listed.
+    // One value that comes with an event. Which member is meant depends on the event; only the six used here are listed.
     union MarketplaceEventDetail
     {
         const CreationsString*              id;           // 00

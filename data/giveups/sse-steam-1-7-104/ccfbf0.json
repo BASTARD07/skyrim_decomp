@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xccfbf0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "two forms: the iterator as a function and as a small class"
+      ],
+      "still_differs": "both smart pointers stay in memory, and the end of the table is computed in each round; about 69% of the instructions",
+      "suspected_cause": "the iterator type of the table",
+      "best_similarity": 31.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
