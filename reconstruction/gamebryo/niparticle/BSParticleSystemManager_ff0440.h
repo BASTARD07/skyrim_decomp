@@ -4,7 +4,7 @@
 // GetRTTI, AsNode, AsParticlesGeom, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/nimain/NiObject.h
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSParticleSystemManager, BSParticleSystemManager::Functionff0440: GUESS(low); the queue row's name
 // ParticleSystemNode, children, data, size, first, next, target, flag192, g_particlesRTTI, g_impactRTTI: GUESS(low); offsets and the call sequence read from the listing
 #pragma once

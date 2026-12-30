@@ -16,7 +16,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionBox, BuildFrustumPlanes, UpdateCorners, PruneFrustumPlanes, BSOcclusionShape, BSMultiBoundShape, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, unused1A0, unused1A8, facePlaneSlots, silhouetteIndices, silhouetteCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiCamera, NiTransform, NiFrustum, NiMatrix3, NiPoint3, x, y, z, world, viewFrustum, rotate, translate, scale, WorldPtToScreenPt3: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes, NiPlane, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, entry, worldToCam, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

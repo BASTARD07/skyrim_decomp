@@ -26,7 +26,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_a_f2.cpp:163 resembles NiPlane::WhichSide (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3, NiMatrix3, NiTransform, NiFrustum, NiPlane, NiFrustumPlanes, NiCamera, BSMultiBoundShape, entry, rotate, translate, scale, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, normal, constant, cullingPlanes, activePlanes, basePlaneStates, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // GetType, GetLength, Unk_27 to Unk_2B, GetWithinPoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual functions in slot order
 // BSOcclusionBox, BSOcclusionShape, IsPotentiallyVisible, UpdateCorners, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, NiCamera::viewFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiMatrix3::GetCol: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)

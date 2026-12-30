@@ -1,6 +1,6 @@
 // Source exposure: mixed (Fallout 4 sibling decompilation; community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: written from the pinned image listing; the class order and the member names follow the Fallout 4 decompilation, the form follows the merged unit skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.
-// Adapted bodies: BSTSmartPointer and the state change, from skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.h and .cpp; BSTSmartPointer is in the included bscore/BSScrapArray.h
+// Adapted bodies: the state change, from skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0380.cpp; BSTSmartPointer is in the included bscore/BSScrapArray.h, where the constructor follows CommonLibSSE-NG and the destructor bscore/BSTSmartPointer.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); BSTSmartPointer is in the included bscore/BSScrapArray.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_9_f4.cpp:103 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); BSTSmartPointer is in the included bscore/BSScrapArray.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

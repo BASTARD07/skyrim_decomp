@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiAdditionalGeometryData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // SetDataBlock: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAGDDataBlock: GUESS(low) STANDIN
 // FreeData, NiAlloc, NiFree, dataBlockSize, dataBlock, ownsData, unknown04, unknown10, unknown11, unknown12, unknown13: GUESS(low)
