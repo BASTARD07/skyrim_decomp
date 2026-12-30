@@ -687,6 +687,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/static/Static16000` | `Static16000::initializer` (GUESS) | `sse-steam-1-7-104` / `0x16000` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16000.json` | matched | family | open |
 | `unmapped/static/Static16060` | `Static16060::initializer` (GUESS) | `sse-steam-1-7-104` / `0x16060` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16060.json` | matched | family | open |
 | `unmapped/support/Obj16090` | `Function16090` (GUESS) | `sse-steam-1-7-104` / `0x16090` / 26 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16090.json` | matched | full | - |
+| `skyrim_shared/forms/ConcreteObjectFormFactory_160b0` | `Function160b0` (GUESS) | `sse-steam-1-7-104` / `0x160b0` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x160b0.json` | matched | full | - |
 | `unmapped/static/Static16230` | `Static16230::initializer` (GUESS) | `sse-steam-1-7-104` / `0x16230` / 39 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16230.json` | matched | family | open |
 | `unmapped/static/Static16260` | `Static16260::initializer` (GUESS) | `sse-steam-1-7-104` / `0x16260` / 116 | `o2-os` | `reports/sse-steam-1-7-104/0x16260.json` | matched | family | open |
 | `unmapped/static/Static162e0` | `Static162e0::initializer` (GUESS) | `sse-steam-1-7-104` / `0x162e0` / 116 | `o2-os` | `reports/sse-steam-1-7-104/0x162e0.json` | matched | family | open |
