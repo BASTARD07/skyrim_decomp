@@ -35,7 +35,7 @@ class hkDataClassImpl
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual const char* getName() const;  // 02
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
