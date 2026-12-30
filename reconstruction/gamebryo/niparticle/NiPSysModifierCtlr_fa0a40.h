@@ -8,12 +8,10 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // NiPSysModifierCtlr::SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiObject, NiInterpolator, NiTimeController, NiInterpController, NiSingleInterpController: STANDIN EXE_RTTI; no members, only the virtuals these units name
-// NiTimeController::SaveBinary, NiTimeController::Stop: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiTimeController::SaveBinary, NiTimeController::Stop, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsEqualBase: GUESS(low); address 0xf62f60, the base controller comparison the image calls first, bound by hint
 #pragma once
 #include <cstdint>
-#include "../nimain/NiStream_f06bd0.h"
 
 class NiStream;
 

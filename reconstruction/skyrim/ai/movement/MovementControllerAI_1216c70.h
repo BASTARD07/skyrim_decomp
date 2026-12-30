@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MovementControllerAI, IMovementControllerRegisterInterface: EXE_RTTI; the interface at 0 and the reference count base at 8
 // BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
-// MovementControllerAI::arbiters, MovementControllerAI::agents: CRASHLOGGER_PDB(59818@2026.10.24)
+// MovementControllerAI::dtor_deleting, MovementControllerAI::arbiters, MovementControllerAI::agents: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementControllerAI size: CRASHLOGGER_PDB(59818@2026.10.24); 0x120 bytes, as in the generated layout
 // MovementArbiterArray, MovementAgentArray, MovementControllerState48, MovementControllerAI::Shutdown1215690, MovementControllerAI::state48, storage, unk0C: GUESS(low)
 // Adapted bodies: none

@@ -18,8 +18,6 @@
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class Actor;
-
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class ConditionFunctions

@@ -12,7 +12,7 @@
 // IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // BSTArray, BSSemaphore, ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
-// BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, BSExtraData, LOADED_REF_DATA, AIProcess, NiAVObject, BGSAttackData, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, SpellDispelData, LOADED_REF_DATA, AIProcess, NiAVObject, BGSAttackData, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Get3D2, TESObjectREFR::IsDead, a_notEssential, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::postUpdateDispelList, MagicTarget::flags, ActorState::actorState1, ActorState::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -46,7 +46,6 @@
 class Actor;
 class AIProcess;
 class BGSAttackData;
-class BSExtraData;
 class NiAVObject;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;

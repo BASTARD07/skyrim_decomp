@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; sibling decompilation code through TESForm_39de90.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSKeyword, InventoryEntryData, BGSBipedObjectForm, a_slot, TESBoundObject, IsWorn, extraLists, countDelta, InventoryChanges, IItemChangeVisitor, Visit, a_entry, ShouldVisit, a_object, next, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, BGSBipedObjectForm, a_slot, TESBoundObject, IsWorn, extraLists, countDelta, InventoryChanges, IItemChangeVisitor, Visit, a_entry, ShouldVisit, a_object, next, object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // Unk_03, FillsBipedSlot, GetBipedObjectForm, ExtraListNode, item, GetCountDelta, kContinue, a_unk02, a_unk03: GUESS(low)
 #pragma once
@@ -12,7 +12,6 @@
 #include "../forms/TESForm_39de90.h"
 #include "../extradata/ExtraDataList_2ff700.h"
 
-class BGSKeyword;
 class InventoryEntryData;
 
 // What an item covers on the body of its wearer.

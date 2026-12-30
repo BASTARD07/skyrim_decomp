@@ -9,11 +9,6 @@
 #include <cstdint>
 #include "../nimain/NiStream_f06bd0.h"
 
-class NiBinaryStream;
-
-using ReadFn = std::uint32_t (*)(NiBinaryStream* a_stream, void* a_buffer, std::uint32_t a_bytes,
-    std::uint32_t* a_componentSizes, std::uint32_t a_count);
-
 class NiPSysFieldModifier
 {
 public:

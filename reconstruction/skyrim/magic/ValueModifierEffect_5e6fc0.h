@@ -9,7 +9,6 @@
 #include "../../bsscript/Actor_6c5220.h"
 
 // MagicTarget::GetOwnerActor: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee is compared elsewhere
-class Actor;
 // Actor::IsDead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x99
 // ActiveEffectFactory, ActiveEffectFactory::CheckTargetArgs: SYMBOLS(fo4-pdb); only the first member is read
 // CheckTargetArgs::target: GUESS(low)

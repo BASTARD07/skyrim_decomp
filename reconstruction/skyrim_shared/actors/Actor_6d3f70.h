@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (named by the origin check after the code was written; nothing was adapted from it; CC0-1.0)
 // MagicItem, SpellItem, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, TESObjectREFR, Actor, MagicCaster: EXE_RTTI; partial views
 // IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
-// MagicSystem, CastingSource, SpellType, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, BSExtraData, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingSource, SpellType, kDisease, kPower, MagicItem::GetSpellType, MagicItem::IsPermanent, ActiveEffect, SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // TESObjectREFR::GetMagicCaster, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -46,7 +46,6 @@ class ActorMagicCaster;
 class ActorMover;
 class AIProcess;
 class BGSLocation;
-class BSExtraData;
 class TESFaction;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;

@@ -22,7 +22,7 @@
 // TESObjectREFR::unk90, TESObjectREFR::unk9C, MagicTarget::unk11, MagicTarget::unk12, MagicTarget::unk14, Actor::unk0F4, Actor::unk100: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSExtraData, TESBoundObject, TESObjectCELL: EXE_RTTI
+// TESBoundObject, TESObjectCELL: EXE_RTTI
 // a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsStaggered: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Every other name comes from an included header and is labelled there.
@@ -42,7 +42,6 @@
 
 class AIProcess;
 class Actor;
-class BSExtraData;
 class DetectionState;
 class NiAVObject;
 class TESBoundObject;
