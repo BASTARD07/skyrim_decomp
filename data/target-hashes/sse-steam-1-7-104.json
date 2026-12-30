@@ -5,8 +5,8 @@
   "normalization_version": "relocation-masked-sha256-v1",
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
-  "normalizer_sha256": "6afa5ed779991255a57052fa9f1d9ef97982fc867094a9cefd2ffebf6b6512df",
-  "inventory_sha256": "88b61b362be4de1c739ea8a1476f5bb66a7f40e75b53504e40e3eafb2e7e62fb",
+  "normalizer_sha256": "409ef1aa7df4b3f5567ca13692861001ca4c8157786bb35dfdce4be89ac594d4",
+  "inventory_sha256": "0e9c29c38694053616e2b17fdbec1c67534d722238eb5e6fb982273a801f05fd",
   "offered_inventory_sha256": "722820bf5798709a0e40db9a858555f6e96ef7cdba9a9a5f2561e996fcd0a869",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
@@ -203,7 +203,7 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-016.thb",
-      "sha256": "cd57314416304ad3b5a419bbdaea479738c1698ff79195ffed4df3a3142ba957",
+      "sha256": "1cd1e94362c6edccea3183a8a9dd0d33f9837aa76c7ca68ca4a91cfaf674222f",
       "count": 3968
     },
     {
