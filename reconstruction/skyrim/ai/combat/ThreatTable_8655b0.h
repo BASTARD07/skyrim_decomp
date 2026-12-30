@@ -8,7 +8,7 @@
 // NiPoint3, x, y, z, NiRefObject::DeleteThis (CombatThreat::DeleteThis here): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PredictPath: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function565570, Tagged565570: from unmapped/support/FreeFunction_565570.h, labelled there; Intersects does what the merged Function863860 does
-// AnyShape, storage, Get, ForEachResult as the result of RegisterThreatsInView: GUESS(low)
+// AnyShape, kind, unk04, ForEachResult as the result of RegisterThreatsInView: GUESS(low)
 // Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h
 // fCombatThreatViewCone: the name the setting object has in the image
 // GetAngleDelta, startAngle, targetAngle, pfOutDir, angleDelta: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -77,18 +77,17 @@ public:
 };
 static_assert(offsetof(Actor, position) == 0x54, "Actor::position offset");
 
-// Room for one shape of any kind. 0x863ac0 builds shapes of six kinds in it, each with its type number in front.
-// guess: a first byte of 0xFF says that there is no shape yet.
-class AnyShape
+// guess: room for one shape of any kind; each shape starts with its type number, and a first byte of 0xFF says that there is none yet.
+struct AnyShape
 {
-public:
-    AnyShape() { storage[0] = 0xFF; }
+    AnyShape() : kind(0xFF) {}
 
-    // The shape, seen through the type number that every shape starts with.
-    const Tagged565570* Get() const { return reinterpret_cast<const Tagged565570*>(storage); }
-
-private:
-    alignas(4) std::uint8_t storage[0x38];  // 00
+    union
+    {
+        std::uint8_t kind;   // 00
+        Tagged565570 shape;  // 00
+    };
+    std::uint32_t unk04[13];  // 04
 };
 static_assert(sizeof(AnyShape) == 0x38, "AnyShape size");
 
@@ -106,7 +105,7 @@ public:
     {
         AnyShape path;
         if (PredictPath(a_time, &path)) {
-            return Function565570(path.Get(), a_shape);
+            return Function565570(&path.shape, a_shape);
         }
         return false;
     }

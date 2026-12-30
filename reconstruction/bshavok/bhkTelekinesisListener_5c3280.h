@@ -17,6 +17,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Community source: BSHandleRefObject::DecRefCount resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:13 (found by the origin check; not opened; nothing was adapted from it; MIT)
+// GetContactPoint: GUESS(low)
 // GetCharController: GUESS(low); 0x675310 is Function675310 of Actor on main, with a number as its result; here the result is used as the controller
 #pragma once
 
@@ -41,6 +42,9 @@ struct hkpCollisionEvent
 
 struct hkpContactPointEvent : public hkpCollisionEvent
 {
+    // The point where the two bodies touch.
+    hkContactPoint* GetContactPoint() const { return contactPoint; }
+
     std::int32_t    type;                    // 20
     hkContactPoint* contactPoint;            // 28
     void*           contactPointProperties;  // 30

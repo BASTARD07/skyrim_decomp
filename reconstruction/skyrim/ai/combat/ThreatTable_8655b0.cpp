@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x8655b0 ThreatTable::RegisterThreatsInView
 // CI hash: 0x8655b0 ?RegisterThreatsInView@ThreatTable@@QEAA?AW4ForEachResult@BSContainer@@UThreatsInView@@@Z
-// Adapted bodies: GetAngleDelta, from src/fallout_shared/globalfunc.cpp:2060 of fnv_decomp (CC0-1.0), taken through the merged CombatAimController_80a0b0.cpp that adapted it
+// Adapted bodies: GetAngleDelta, from src/fallout_shared/globalfunc.cpp:2060 of fnv_decomp (CC0-1.0), taken through the merged CombatAimController_80a0b0.cpp that adapted it; ThreatTable::Iterator, begin and end (in the header) follow the merged unmapped/support/FreeFunction_864b70.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc.cpp:2060
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_c_f5_mbstarray-nipoint3a-nipoint3copy-nipoint3math-nipoint3ops-nirefobjectctor.cpp:703 resembles GetAngleDelta (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410b32f0.cpp:333 resembles GetAngleDelta (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)

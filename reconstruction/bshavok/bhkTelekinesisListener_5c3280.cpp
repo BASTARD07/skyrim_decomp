@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x5c3280 bhkTelekinesisListener::ContactPointCallback
 // CI hash: 0x5c3280 ?ContactPointCallback@bhkTelekinesisListener@@UEAAXAEBUhkpContactPointEvent@@@Z
-// Adapted bodies: none.
+// Adapted bodies: IsKindOf and CastToCollisionObject (in the header) follow the merged bshavok/NiAVObject_1054aa0.h.
 #include "bhkTelekinesisListener_5c3280.h"
 
 // The collision object that a physics body names, or null.
@@ -43,8 +43,7 @@ void bhkTelekinesisListener::ContactPointCallback(const hkpContactPointEvent& a_
         if (actor) {
             bhkCharacterController* const controller = actor->GetCharController();
             if (controller && hkpRigidBody::IsHurtfulBody(thrown)) {
-                hkContactPoint* const contact = a_event.contactPoint;
-                controller->ProcessHurtfulBody(thrown, contact);
+                controller->ProcessHurtfulBody(thrown, a_event.GetContactPoint());
             }
         }
     }
