@@ -1002,6 +1002,37 @@ class CompareTests(Base):
             self.assertEqual(data['functions'][0]['attempts'], 1)
         self.assertEqual(data['run'], 2)
 
+    def test_compare_explains_changed_code_with_an_unchanged_function_body(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        unit = self.repo / 'reconstruction/forms/Synthetic.cpp'
+        unit.write_text('#include "Synthetic.h"\nint SyntheticSum() { return helper(); }\n')
+        obj = self.tmp / 'candidate.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(obj)
+        for value, as_json, explain in ((2, True, False), (3, True, True), (4, False, True),
+                                        (4, True, False), (1, True, False)):
+            with self.subTest(value=value, as_json=as_json):
+                unit.with_suffix('.h').write_text(f'inline int helper() {{ return {value}; }}\n')
+                candidate = bytearray(sp.CODE)
+                candidate[0x17] = value  # the synthetic increment, originally 1
+                obj.write_bytes(sp.coff_object(code=bytes(candidate)))
+                self.ctx_.as_json = as_json
+                self.ctx_.log.clear()
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    code = contrib.main(['compare', '--no-retry'], ctx=self.ctx_)
+                self.assertEqual(code, contrib.OK if value == 1 else contrib.FAILED)
+                if as_json:
+                    result = json.loads(output.getvalue())
+                    self.assertEqual(result['functions'][0]['attempts'], 1)
+                    self.assertEqual(result['progress'][rva]['no_improvement'], 0)
+                    messages = result['messages']
+                else:
+                    messages = output.getvalue().splitlines()
+                notes = [line for line in messages if 'No attempt counted' in line]
+                self.assertEqual(len(notes), int(explain))
+                if explain:
+                    self.assertIn(rva, notes[0])
+                    self.assertIn('function body', notes[0])
+                    self.assertIn('helper', notes[0])
 
     def test_a_model_without_a_give_up_record_is_refused(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])
