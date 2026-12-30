@@ -25,6 +25,9 @@ class hkNiTriStripsData
 public:
     ~hkNiTriStripsData();  // callee at 0x2f84d0, lets go of the counted object
 
+    // The exception states of 0x108b1e0 show that the class has one; which heap it uses is a guess.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
+
     NiRefObject*  unk00;  // 00
     std::uint32_t unk08;  // 08
     std::uint32_t unk0C;  // 0C
@@ -98,6 +101,8 @@ struct bhkNiTriStripsShapeCinfo : bhkShapeCinfo
 
     // The matching release, which does nothing; the image's failure path calls it at 0x108bb40.
     static void operator delete(void*, void*) {}
+    // The usual form, as in bhkRigidBodyCinfo of bhkRigidBody.h; the exception states of 0x108b1e0 show that the class has one.
+    static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
     std::uint32_t                          unk04;  // 04
     NiTLargeObjectArray<hkNiTriStripsData> unk08;  // 08
