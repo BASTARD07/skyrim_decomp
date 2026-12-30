@@ -10,8 +10,6 @@
 // InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CraftingSubMenu::Function9174d0: GUESS(low); CrashLogger lists it without a name under ConstructibleObjectMenu, but this menu calls it as well, so it is declared on their base
 // EnchantConstructMenu::Function926720, a_callback, a_entry: GUESS(low)
-// FilterFlag::EffectWeapon, EnchantmentEntry::data, EnchantmentEntry::magnitude, listEntries: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CraftingSubMenu::Function917610, EnchantConstructMenu::Function9272d0, EnchantConstructMenu::Function927750, EnchantConstructMenu::Function918960, EnchantConstructMenu::Function91ec10, EnchantConstructMenu::unk130, a_item, a_filter, a_fullRebuild, a_entries, a_flag: GUESS(low)
 // CraftingSubMenu::unk050, EnchantConstructMenu::unk100, Selections::unk00, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, Inventory3DManager::unk000, EnchantConstructMenu::unk21F, CategoryListEntry::unk12: GUESS(low)
 // g_inventory3DManager, g_string19739bc, g_string1973e78, g_string1973e88, g_string1973e98, g_string1973af0: GUESS(low)
 // BSTArray, BSIntrusiveRefCounted, FxDelegateArgs, FxDelegateHandler, GFxMovieView, CallbackProcessor, GFxValue: from bscore/BSTArray.h, bscore/BSIntrusiveRefCounted.h, skyrim/interface/FxResponseArgs_94bb30.h, skyrim/interface/IMenu.h and skyrim/interface/GFxValue_9a8880.h, labelled there
@@ -92,7 +90,6 @@ namespace CraftingSubMenus
         virtual void SetItemCardInfo(ItemCard* a_itemCard);       // 07
 
         void Function9174d0(InventoryEntryData* a_entry);  // callee at 0x9174d0
-        void Function917610(EnchantmentItem* a_item);      // callee at 0x917610
 
         GFxMovieView* view;          // 018
         TESFurniture* furniture;     // 020
@@ -110,7 +107,6 @@ namespace CraftingSubMenus
     public:
         enum class FilterFlag : std::uint32_t
         {
-            EffectWeapon = 0x10,
             EffectArmor = 0x20
         };
 
@@ -139,11 +135,7 @@ namespace CraftingSubMenus
         // An enchantment.
         class EnchantmentEntry : public CategoryListEntry
         {
-        public:
-            EnchantmentItem* data;       // 18
-            float            magnitude;  // 20
         };
-        static_assert(offsetof(EnchantmentEntry, magnitude) == 0x20, "EnchantmentEntry::magnitude offset");
 
         // What the player has chosen so far.
         struct Selections
@@ -171,21 +163,15 @@ namespace CraftingSubMenus
         bool ProcessUserEvent(BSFixedString* a_control) override;  // 05
         void SetItemCardInfo(ItemCard* a_itemCard) override;      // compared: 0x924080
 
-        void UpdateInterface();                                         // callee at 0x928890
-        void Function9272d0();                                          // callee at 0x9272d0
-        void Function927750(std::uint32_t a_filter, bool a_fullRebuild);  // callee at 0x927750
-        void Function918960(const BSTArray<BSTSmartPointer<CategoryListEntry>>& a_entries, bool a_flag);  // callee at 0x918960
+        void UpdateInterface();  // callee at 0x928890
 
         static void Function926720(const FxDelegateArgs& a_callback);  // compared: 0x926720
-        static void Function91ec10(const FxDelegateArgs& a_callback);  // compared: 0x91ec10
 
-        std::uint8_t        unk100[0x18];            // 100
-        BSTArray<BSTSmartPointer<CategoryListEntry>> listEntries;  // 118
-        std::uint8_t        unk130[0x40];            // 130
+        std::uint8_t        unk100[0x70];            // 100
         Selections          selected;                // 170
         InventoryEntryData* craftItemPreview;        // 1A0
         CreateEffectFunctor createEffectFunctor;     // 1A8
-        std::uint32_t       sliderEnchantmentIndex;  // 200
+        std::int32_t        sliderEnchantmentIndex;  // 200
         float               sliderMaxMagnitude;      // 204
         std::uint32_t       highlightIndex;          // 208
         Category            currentCategory;         // 20C
@@ -197,7 +183,6 @@ namespace CraftingSubMenus
         bool                hasHighlightedEntry;     // 21E
         std::uint8_t        unk21F;                  // 21F
     };
-    static_assert(offsetof(EnchantConstructMenu, listEntries) == 0x118, "EnchantConstructMenu::listEntries offset");
     static_assert(offsetof(EnchantConstructMenu, selected) == 0x170, "EnchantConstructMenu::selected offset");
     static_assert(offsetof(EnchantConstructMenu, craftItemPreview) == 0x1A0, "EnchantConstructMenu::craftItemPreview offset");
     static_assert(offsetof(EnchantConstructMenu, sliderEnchantmentIndex) == 0x200, "EnchantConstructMenu::sliderEnchantmentIndex offset");

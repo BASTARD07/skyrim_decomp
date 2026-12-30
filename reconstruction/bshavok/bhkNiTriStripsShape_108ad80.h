@@ -93,8 +93,6 @@ struct bhkNiTriStripsShapeCinfo : bhkShapeCinfo
     // No strips, and a scale of one.
     bhkNiTriStripsShapeCinfo() : unk04(0) { unk30.Set(1.0f, 1.0f, 1.0f, 0.0f); }
 
-    ~bhkNiTriStripsShapeCinfo() {}
-
     // Storage the caller has already taken from a heap. The image tests it for null before this record is built, which
     // the standard placement form does not do.
     static void* operator new(std::size_t, void* a_storage) { return a_storage; }

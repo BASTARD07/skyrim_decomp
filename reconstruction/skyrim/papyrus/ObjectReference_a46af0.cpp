@@ -7,6 +7,8 @@
 // Adapted bodies: papyrus::ObjectReference::MoveToNode, its checks and its queueing, from papyrus::ObjectReference::MoveTo of skyrim/papyrus/ObjectReference_a46420.cpp (CC0-1.0)
 #include "ObjectReference_a46af0.h"
 
+#include <cstdio>
+
 // Latent native: queues a functor that moves the reference to a named node of another one after rendering; a dead player is not moved.
 bool papyrus::ObjectReference::MoveToNode(VM* a_vm, std::uint32_t a_stackId, TESObjectREFR* a_self, TESObjectREFR* a_target, const BSFixedString& a_nodeName)
 {
@@ -29,7 +31,7 @@ bool papyrus::ObjectReference::MoveToNode(VM* a_vm, std::uint32_t a_stackId, TES
                     return g_skyrimVM21a36e0->QueuePostRenderCall(functor);
                 }
                 char message[0x104];
-                Function118990(message, sizeof(message), kText19ab4a0, a_nodeName.value ? a_nodeName.value : kText19ab490);
+                sprintf_s(message, sizeof(message), kText19ab4a0, a_nodeName.value ? a_nodeName.value : kText19ab490);
                 WritePapyrusLog(a_target, message, a_vm, a_stackId, Severity::kError);
             } else {
                 WritePapyrusLog(a_target, kText19ab460, a_vm, a_stackId, Severity::kError);

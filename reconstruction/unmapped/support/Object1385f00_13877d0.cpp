@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x13877d0 Object1385f00::Slot03
 // CI hash: 0x13877d0 ?Slot03@Object1385f00@@UEAAXXZ
-// Adapted bodies: UpdateChild, from SequentialComposite130a960::UpdateChild in unmapped/support/SequentialComposite130a960.h (CC0-1.0)
+// Adapted bodies: UpdateChild, from SequentialComposite130a960::UpdateChild in unmapped/support/SequentialComposite130a960.h (CC0-1.0); Function12fc3a0 of the header, from unmapped/support/FreeFunction_12fc3a0.cpp (CC0-1.0)
 // UpdateChild, a_child, child, target, now: GUESS(low)
 #include "Object1385f00_13877d0.h"
 
@@ -38,8 +38,7 @@ void Object1385f00::Slot03()
         ExclusiveGuard13877d0 guard(&lock);
         CompositeBase130a390::Slot03();
     }
-    // The cast is needed because the merged composite declares the room for its children as bytes.
-    for (auto* child = children.empty() ? reinterpret_cast<bnet::UniquePtr<PrimaryBase130a390>*>(inlineChildren) : children.data(); child != Function12fc3a0(this); ++child) {
+    for (auto* child = children.empty() ? InlineChildren(this) : children.data(); child != Function12fc3a0(this); ++child) {
         UpdateChild(child->Get());
     }
     Slot07();

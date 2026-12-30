@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged header has both the name lookup and the world transform next to the types of DelayFunctor_a48340.h
 // GetObjectByName, worldRotate, worldTranslate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the transform's members are written out here
-// papyrus::ObjectReference::MoveToNode: GUESS(medium); after the message about a missing node
+// papyrus::ObjectReference::MoveToNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// actor, isPlayer, root, node, position, angle, rotate, handle, functor, message: GUESS(low)
 // MoveToNodeFunctor: GUESS(low) STANDIN; MoveToFunctor of the merged ObjectReference_a46420.h, declared again for its allocation; members, constructor and labels as there
-// Function118990, kText19ab490, kText19ab4a0, kText19ab460, target, destination, offset, rotation, matchRotation, unk31, vm, a_dest, a_size, a_format, a_bytes: GUESS(low)
+// kText19ab490, kText19ab4a0, kText19ab460, target, destination, offset, rotation, matchRotation, unk31, vm, a_bytes: GUESS(low)
 // BSFixedString, NiObjectNET, NiMatrix3, MoveToFunctor, NiPoint3 and what else the function uses: declared and labelled in the included headers
 #pragma once
 
@@ -20,9 +21,6 @@
 extern const char kText19ab460[];  // data at 0x19ab460
 extern const char kText19ab490[];  // data at 0x19ab490
 extern const char kText19ab4a0[];  // data at 0x19ab4a0
-
-// noexcept: the exception data of 0xa46af0 has no state change at the call.
-int Function118990(char* a_dest, std::size_t a_size, const char* a_format, ...) noexcept;  // callee at 0x118990
 
 class NiAVObject : public NiObjectNET
 {
@@ -43,8 +41,8 @@ static_assert(offsetof(NiAVObject, worldTranslate) == 0xA0, "NiAVObject::worldTr
 
 namespace SkyrimScript
 {
-    // MoveToFunctor again, with the same table and members; the target allocates it through 0x10b9f0 here, where the merged
-    // MoveTo has the allocation inline, and takes the offset as one point. A derived class would set its table a second time.
+    // guess: the merged MoveToFunctor under another name. It has the same members, but another allocation function, and it takes the
+    // offset as one point; one class cannot have both forms until the merged one is changed.
     class MoveToNodeFunctor : public DelayFunctor
     {
     public:

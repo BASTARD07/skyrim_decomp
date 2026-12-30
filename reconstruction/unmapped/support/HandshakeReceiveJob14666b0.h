@@ -4,7 +4,7 @@
 // HandshakeReceiveJob14666b0, WebSocketStream14666b0, HandshakeCallback14666b0: GUESS(low) STANDIN; the classes are not identified, the log lines name the work
 // Slot00, Slot01, Slot02, Slot03, Slot04, IsTerminated, Receive: GUESS(low); virtual slots whose names are unknown. The log line for a true answer of slot 05 speaks of a terminated socket
 // stream, buffer, queue, callback, unk50, receiving, finished: GUESS(low) STANDIN
-// a_buffer, a_queue, a_callback, a_unk: GUESS(low)
+// a_buffer, a_queue, a_callback, a_unk, kLevel, kTerminated, number: GUESS(low)
 // g_receivingFormat1b1d220, g_cancelledFormat1b1d2b0, g_terminatedText1b1d268, gLogChannel_20d5020: GUESS(low) STANDIN; gLogChannel_20d5020 is the declaration of the merged WebSocketStep1466f70.h
 // PrimaryBase130a390, Payload146b780, ErrorInfo146b780, CallbackQueue1435cf0, bnet::AsyncOperationProxy, bnet::Callback, bnet::BaseCallback, bnet::UniquePtr: declared and labelled in the included headers
 #pragma once

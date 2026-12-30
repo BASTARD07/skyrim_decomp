@@ -62,7 +62,7 @@ public:
     static void operator delete(void* a_object) { MemoryManager::Instance().Deallocate(a_object, true); }
 
     // Moves the phantom to another collision group.
-    void SetFilterGroup(std::uint32_t a_group);  // compared: 0x3ffb10
+    void SetFilterGroup(std::uint32_t a_group);  // callee at 0x3ffb10
 
     hkpAllCdPointCollector      collector;    // 000
     WorldObjectReference3ffb10  phantom;      // 220

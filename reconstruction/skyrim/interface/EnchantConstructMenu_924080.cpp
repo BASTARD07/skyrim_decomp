@@ -7,7 +7,7 @@
 // CI hash: 0x926720 ?Function926720@EnchantConstructMenu@CraftingSubMenus@@SAXAEBVFxDelegateArgs@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Recipe reason: the rounding down of the number of charges is expanded in place, which matches only under the fast floating-point recipe.
-// kItemCardType, kCategoryCount, kNoEntry, chargeCount, usedCharge, menu, categoryNumber, newCategory, oldCategory, visible: GUESS(low)
+// kItemCardType, kCategoryCount, chargeCount, usedCharge, menu, categoryNumber, newCategory, oldCategory, visible: GUESS(low)
 #include "EnchantConstructMenu_924080.h"
 
 #include <cmath>
@@ -18,8 +18,6 @@ namespace
     constexpr double kItemCardType = 15.0;
     // The number of values of EnchantConstructMenu::Category plus one more that the callback lets through.
     constexpr std::uint32_t kCategoryCount = 5;
-    // The index while no effect has the slider.
-    constexpr std::uint32_t kNoEntry = 0xFFFFFFFF;
 }
 
 // Fills in the card of the new enchantment unless the disenchanting list is open: the kind of card, how many charges
@@ -46,7 +44,7 @@ void CraftingSubMenus::EnchantConstructMenu::SetItemCardInfo(ItemCard* a_itemCar
     }
     a_itemCard->obj.SetMember(g_string1973e78, GFxValue(static_cast<double>(chargeCount)));
     a_itemCard->obj.SetMember(g_string1973e88, GFxValue(static_cast<double>(usedCharge)));
-    if (sliderEnchantmentIndex != kNoEntry) {
+    if (sliderEnchantmentIndex != -1) {
         a_itemCard->obj.SetMember(g_string1973e98, GFxValue(true));
     }
 }
