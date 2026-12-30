@@ -22,6 +22,7 @@ void Projectile::SetLaunchVelocity7fe600()
     const float    vertical = std::sin(pitch) * launchSpeed;
     const float    headingSine = std::sin(data.angle.z);
     const float    headingCosine = std::cos(data.angle.z);
+    // How fast it goes along each axis before the heading turns it.
     const NiPoint3 parts(horizontal, horizontal, vertical);
     linearVelocity.x = parts.x * headingSine;
     linearVelocity.y = parts.y * headingCosine;

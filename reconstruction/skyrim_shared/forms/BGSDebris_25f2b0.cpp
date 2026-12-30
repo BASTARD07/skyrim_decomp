@@ -17,7 +17,7 @@ bool Function25f2b0(NiAVObject* a_root)
     }
     if (const bhkNiCollisionObject* const collision = dynamic_cast<bhkNiCollisionObject*>(static_cast<NiCollisionObject*>(a_root->collisionObject))) {
         if (bhkRigidBody* const body = dynamic_cast<bhkRigidBody*>(collision->body.get())) {
-            std::uint64_t created;
+            bool created;
             switch (static_cast<COL_LAYER>(body->GetRigidBodyCinfo(created)->rigidBody.collisionFilterInfo & 0x7F)) {
             case COL_LAYER::kWeapon:
             case COL_LAYER::kBiped:
