@@ -159,6 +159,7 @@ class JournalMenu : public IMenu, public MenuEventHandler, public BSTEventSink<B
 public:
     JournalMenu();  // compared: 0x9abaf0
     ~JournalMenu() override;
+    BSEventNotifyControl ProcessEvent(const BSSystemEvent* a_event, BSTEventSource<BSSystemEvent>* a_eventSource) override;
 
     Journal_QuestsTab questsTab;  // 48
     Journal_StatsTab statsTab;    // 80

@@ -1,9 +1,13 @@
 // Source exposure: mixed (community declarations; the merged bscore/BSScrapArray.h and bscore/BSTArray_ce0a20.h with their sources; the pinned image listing and its run-time type information; resemblance lines name sibling files).
-// Code origin: original reconstruction from the pinned image listing; the array views follow the merged bscore/BSScrapArray.h and bscore/BSTArray_ce0a20.h.
+// Code origin: original reconstruction from the pinned image listing, except the array bodies listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSScript, Internal, VirtualMachine, UpdateTasklets, vmTasks, errorLogger, memoryPagePolicy, handlePolicy, objectBindPolicy, freezeQuery, stackCallbackSaveInterface, profilePolicy, savePatcherInterface, typeInfoLock, linker, objectTypeMap, typeIDToObjectType, objectTypeToTypeID, typesToUnload, funcQueueLock, funcMsgPool, funcMsgQueue, overflowFuncMsgs, CodeTasklet, a_budget, BSTArray, BSScrapArray, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the code uses is declared
+// BSScript, Internal, VirtualMachine, UpdateTasklets, vmTasks, errorLogger, memoryPagePolicy, handlePolicy, objectBindPolicy, freezeQuery, stackCallbackSaveInterface, profilePolicy, savePatcherInterface, typeInfoLock, linker, objectTypeMap, typeIDToObjectType, objectTypeToTypeID, typesToUnload, funcQueueLock, funcMsgPool, funcMsgQueue, overflowFuncMsgs, CodeTasklet, a_budget, BSTArray, BSScrapArray, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the members that this function does not use carry the names of the community layout
+// Adapted bodies: BSScrapArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 and BSScrapArray::ConstructItems from src/BSCore/BSTArray.h:427, both through the merged bscore/BSTArray_ce0a20.h; size, empty, begin and end follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT), through the merged bscore/BSScrapArray.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through the merged bscore/BSTArray_ce0a20.h; the file itself was not opened)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (through the merged bscore/BSTArray_ce0a20.h; the file itself was not opened)
 // VMProcess: GUESS(low)
-// BSTArrayBase, IAllocatorFunctor, InitialReserve, AddUninitialized, BSTArrayAllocatorFunctor, BSScrapArrayAllocator, Deallocate, Allocate, Reallocate, empty, size, clear, begin, end, Add, capacity, ConstructItems, a_start, item: from the merged bscore/BSScrapArray.h and bscore/BSTArray_ce0a20.h, labelled there
+// Add, AddUninitialized, ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTArray_ce0a20.h
+// BSTArrayBase, IAllocatorFunctor, InitialReserve, BSTArrayAllocatorFunctor, BSScrapArrayAllocator, BSTArrayHeapAllocator, Deallocate, Allocate, Reallocate, empty, size, clear, begin, end, capacity, a_start, item: from the merged bscore/BSScrapArray.h and bscore/BSTArray_ce0a20.h, labelled there
 // a_source, a_item, a_functor, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_capacity, a_count, a_storage, storage, kNoRoom, index, unk<offset>, Slot<number>: GUESS(low)
 // _allocator, _data, _capacity, _size: from the merged bscore/BSScrapArray.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14160b530.cpp:19 resembles BSTArray::begin (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -80,7 +84,7 @@ public:
     T* begin() const { return empty() ? nullptr : static_cast<T*>(_data); }
     T* end() const { return empty() ? nullptr : static_cast<T*>(_data) + size(); }
 
-    // Forgets the elements, which need no destructor, and keeps the storage.
+    // Forgets the elements, which need no destructor, and keeps the storage. The general method of the container: it also serves arrays without storage.
     void clear()
     {
         if (_data) {

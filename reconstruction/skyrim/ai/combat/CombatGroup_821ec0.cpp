@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; public sibling decompilations, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the pinned image listing; public sibling decompilations, named by the origin check only).
 // Code origin: written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_8_f2.cpp:85 resembles CombatTarget::IsLost (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
@@ -11,7 +11,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x821ec0 CombatGroup::UpdateStealthPoints821ec0
 // CI hash: 0x821ec0 ?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: CombatTarget::IsLost (in the header) is the one of the merged unmapped/support/CombatGroup_821560.h
 #include "CombatGroup_821ec0.h"
 
 // The smaller and the larger of two numbers.

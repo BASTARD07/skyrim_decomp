@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x538c40 BGSStoryManagerQuestNode::Function538c40
 // CI hash: 0x538c40 ?Function538c40@BGSStoryManagerQuestNode@@QEBAIXZ
-// Adapted bodies: none
+// Adapted bodies: BGSStoryTeller::Function539830 (in the header) has the form of the merged unmapped/support/FreeFunction_539830.cpp
 #include "BGSStoryManagerQuestNode_538c40.h"
 
 // How many quests of the node the story teller has in one of its lists.

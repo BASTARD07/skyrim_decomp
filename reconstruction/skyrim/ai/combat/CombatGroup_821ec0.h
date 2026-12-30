@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the pinned image listing; public sibling decompilations, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: CombatTarget::IsLost is the one of the merged unmapped/support/CombatGroup_821560.h
 // CombatGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the members as CombatGroup_8180a0.h lays them out
 // CombatGroup::UpdateStealthPoints821ec0, IsOver, a_timer, a_passed, Min, Max: GUESS(low)
 // AITimer: from CombatGroup_8180a0.h, labelled there
-// CombatTarget, targetHandle, detectLevel, stealthPoints, unk0C, lastKnownTimeStamp, unk8C, unk94, unk98, unk9C, attackedMember, attackerCount, flags, kTargetLost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatTarget, targetHandle, detectLevel, stealthPoints, unk0C, lastKnownTimeStamp, unk8C, unk94, unk98, unk9C, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lastKnownLoc, unk28, unk40, searchLoc, unk70, unk88, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatGroup::detectionListener, CombatGroup::allyKilledTimer, CombatGroup::avoidThreathTimer, CombatGroup::unk50, CombatGroup::detectionDialogueTimers, CombatGroup::updateTimer, CombatGroup::musicThreatRatioTimer, CombatGroup::unkC0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in CombatGroup_8180a0.h
 // BGSWorldLocation: from CombatGroup_8180a0.h, labelled there
 // g_stealthDrainRate20a38c0, g_searchDelay20a38a8, g_initialSearchDelay20a3890, g_searchDelay9820a3860, g_searchDelay9c20a3878, g_stealthGainRate20a38d8, g_stealthMinimumGain20a38f0: GUESS(low)
@@ -15,7 +16,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
-// fCombatStealthPointMax: OBSERVED; the setting name in the image, as in unmapped/support/CombatGroup_821560.h
+// fCombatStealthPointMax: OBSERVED; the setting name in the image, as in unmapped/support/CombatGroup_821560.h, which types it as the base class Setting
+// CombatTarget::IsLost, kTargetLost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and body as in the merged unmapped/support/CombatGroup_821560.h
 #pragma once
 
 #include <cfloat>
