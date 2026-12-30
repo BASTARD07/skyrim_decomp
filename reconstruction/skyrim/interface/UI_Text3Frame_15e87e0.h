@@ -3,7 +3,7 @@
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0
 // UI_Text3Point, UI_Text3HitResult, UI_Text3Frame, x, y, element, unknown08, hitValue, UI_Text3Frame::left, top, right, bottom, parent, unknown00, unknown1c: GUESS(low)
-// UI_Text3: GUESS(low); name inherited from the matched twin at 0x15e87e0, no RTTI evidence for this address
+// The UI_Text3 prefix is a guess without RTTI evidence.
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; sibling decompilation f3_decomp; sibling source f4_decomp, cited for a resemblance only).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; sibling decompilation f3_decomp, cited for a resemblance only; sibling decompilation f4_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0

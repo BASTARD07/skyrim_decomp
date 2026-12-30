@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and the sources labelled below; names as labelled below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: CC0-1.0

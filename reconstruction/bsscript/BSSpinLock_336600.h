@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling decompilation f3_decomp, cited for a resemblance only; sibling symbol files).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction and declaration view; adapted bodies listed below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,7 +8,6 @@
 // GetCurrentThreadId: OBSERVED
 // BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
 // Adapted bodies: BSSpinLock::Unlock has the branches of the community body.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 #pragma once
 
 #include <cstddef>

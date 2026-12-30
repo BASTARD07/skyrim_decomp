@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing; sibling decompilations).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and the sources labelled below; names as labelled below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; GASRefCountBase is reduced to a virtual destructor and the members of its collector base; GetEnvironment is slot 0x1C as declared there
+// GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; GetEnvironment is slot 0x1C as declared there
 // GFxSprite, GASEnvironment: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite::GetEnvironment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; GetEnvironment is slot 0x1C as declared there
 // GASEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only

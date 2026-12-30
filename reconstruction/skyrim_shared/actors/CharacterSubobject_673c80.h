@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
+// SPDX-License-Identifier: CC0-1.0
 // CharacterBlockArg, CharacterSubobject, Process, VirtualSlot00, VirtualSlot01, VirtualSlot02, VirtualSlot03, VirtualSlot04, VirtualSlot05, VirtualSlot06, VirtualSlot07, VirtualSlot08, VirtualSlot09, VirtualSlot10, VirtualSlot11, VirtualSlot12, VirtualSlot13, VirtualSlot14, VirtualSlot15, VirtualSlot16, VirtualSlot17: GUESS(low)
 #pragma once
 

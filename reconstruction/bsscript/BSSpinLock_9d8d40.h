@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layouts; the pinned image listing; sibling decompilations, cited for a resemblance only).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling decompilation f4_decomp, cited for a resemblance only).
 // Code origin: reconstruction from the pinned image listing and the sources labelled below; adapted bodies listed below; names as labelled below.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -13,14 +13,9 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "SkyrimVMState_9dad40.h"
-
-// BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount: GUESS(low)
-// GetCurrentThreadId: OBSERVED
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-// A recursive spin lock. The merged bscore/BSSpinLock.h declares Lock without noexcept, which adds an unwind state here.
+// A recursive spin lock. The merged bscore/BSSpinLock.h declares Lock without noexcept, which adds an unwind state to the functions that take the lock.
 class BSSpinLock
 {
 public:

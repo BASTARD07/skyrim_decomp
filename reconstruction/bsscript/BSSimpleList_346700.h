@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; sibling game-code sources; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the private Fallout 4 sibling decompilation; sibling decompilation f3_decomp; sibling decompilation f4_decomp, cited for a resemblance only).
 // Code origin: list template adapted from the sibling source lines below; the instantiation is read from the pinned image listing.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
 // pfnDelete: GUESS(low)
-// Adapted bodies: BSSimpleList::RemoveAll and the destructor, listed in the header.
+// Adapted bodies: BSSimpleList::RemoveAll and the destructor follow the sibling lines cited below.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:49
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561
@@ -19,9 +19,9 @@ class BSSimpleList
 {
 public:
     BSSimpleList() : m_item(), m_pkNext(0) {}
-    ~BSSimpleList();  // compared for each T below
-    // 0x346700 SCRIPT_REFERENCED_OBJECT*, 0x346780 SCRIPT_LOCAL_OBJECT*
-    // 0x346800 SCRIPT_GLOBAL_OBJECT*, 0x346880 SCRIPT_EVENT_OBJECT*
+    // The destructor is compared for four element types: SCRIPT_REFERENCED_OBJECT* (at 0x346700),
+    // SCRIPT_LOCAL_OBJECT* (at 0x346780), SCRIPT_GLOBAL_OBJECT* (at 0x346800) and SCRIPT_EVENT_OBJECT* (at 0x346880).
+    ~BSSimpleList();
     void RemoveAll(void (*pfnDelete)(BSSimpleList*, void*), void* pData);
 
     T m_item;                // 0

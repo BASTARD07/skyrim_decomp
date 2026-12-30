@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; sibling decompilation f4_decomp).
 // Code origin: layout, offsets and callees come from the pinned image listing.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,13 +7,6 @@
 // IAIWorldLocation, IAIWorldLocation::LoadGame, AIWorldLocationFactory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HashPointer_ce25f0, GetLocationFactory_449860, a_out, a_key, IAIWorldLocation::Slot00 and the other numbered slots: GUESS(low)
 // a_buffer: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_4_o2.cpp:717
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:42 resembles BSTSmartPointer::~BSTSmartPointer (similar body; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_5_f4.cpp:573 resembles BSTSmartPointer::operator= (similar body; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_o2.cpp:709 resembles BSTSmartPointer::Release (similar body; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_7_o2.cpp:937
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_2_o2.cpp:1505
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_5_o2.cpp:697
 #pragma once
 
 #include <cstddef>
