@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7fcb305c2200b1403cdede48d6546032d185c95186e6c96fb6990547d2192ce.json",
+  "versions": [
+    {
+      "sha256": "f7fcb305c2200b1403cdede48d6546032d185c95186e6c96fb6990547d2192ce",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$CreateGenericPath@VCombatPathingGoalPolicyFlank_89bbd0@@VCombatPathingSearchPolicyFlank_89bbd0@@VCombatPathDestinationRef_8875c0@@@@YAPEAVCombatPath@@PEAVActor@@AEBVCombatPathingGoalPolicyFlank_89bbd0@@AEBVCombatPathingSearchPolicyFlank_89bbd0@@AEBVCombatPathDestinationRef_8875c0@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPathingSearchPolicyFlank_89bbd0@@QEAA@AEBV0@@Z",
+        "??0CombatPath@@QEAA@PEAVActor@@@Z",
+        "??_7?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank_89bbd0@@VCombatPathingSearchPolicyFlank_89bbd0@@@@VCombatPathDestinationRef_8875c0@@@@6B@",
+        "??1CombatPathingSearchPolicyFlank_89bbd0@@QEAA@XZ",
+        "?Function8da190@CombatPath@@QEAAXXZ",
+        "?Function8d95e0@CombatPath@@QEAAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank_89bbd0@@VCombatPathingSearchPolicyFlank_89bbd0@@@@QEAA@XZ",
+        "??1?$CombatPathRequest@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank_89bbd0@@VCombatPathingSearchPolicyFlank_89bbd0@@@@@@QEAA@XZ",
+        "??1CombatPathingGoalPolicyFlank_89bbd0@@QEAA@XZ",
+        "??1CombatPath@@UEAA@XZ"
+      ]
+    }
+  ]
+}

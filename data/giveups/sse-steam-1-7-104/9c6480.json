@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c6480",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "six forms"
+      ],
+      "still_differs": "the allocation, the copy of the id and the frame",
+      "suspected_cause": "another set of inline helpers",
+      "best_similarity": 44.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
