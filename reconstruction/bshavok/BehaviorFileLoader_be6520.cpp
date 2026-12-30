@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; names from momusdigital/f4_decomp@ac7151ed; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbe6520 BehaviorFileLoader::LoadSkeletonFile
@@ -30,11 +30,7 @@ hkReferencedObject* BehaviorFileLoader::LoadSkeletonFile(const char* a_folder, c
                     a_character.setup->animationToRagdollSkeletonMapper = mapper;
                 }
             }
-            // NOTE: original has used the driver above without this test.
-            if (a_character.ragdollDriver) {
-                a_character.ragdollDriver->unk1D = true;
-                a_character.ragdollDriver->unk1C = false;
-            }
+            a_character.SetDriverBytes(false, true);
         }
         if (animations && animations->numSkeletons > 0) {
             const hkaSkeleton* const ragdollSkeleton = a_character.GetRagdoll() ? a_character.GetRagdoll()->skeleton : nullptr;

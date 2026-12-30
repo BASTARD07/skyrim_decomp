@@ -73,6 +73,7 @@ namespace BSScript
             }
             }
 
+            // NOTE: original comes here after the error too, with a target that was not read.
             if (hasTarget) {
                 const Variable value = pStack->GetReturnValue();
                 SetVariable(target, value);

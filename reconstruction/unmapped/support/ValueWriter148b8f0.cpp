@@ -21,11 +21,11 @@ std::uint32_t ValueWriter148b8f0::WriteNamed(const char* a_name, const Value_148
     case kIntArray:
     case kFloatArray:
     case kBoolArray: {
-        ValueArray148b8f0 elements;
+        BSScrapArray<Value_148b670> elements;
         ExtractArray(a_value, elements);
-        storage->WriteValue<std::uint32_t>(elements.count.size);
-        for (std::uint32_t i = 0; i < elements.count.size; ++i) {
-            WriteValue(&elements.data[i]);
+        storage->WriteValue<std::uint32_t>(elements.size());
+        for (std::uint32_t i = 0; i < elements.size(); ++i) {
+            WriteValue(&elements[i]);
         }
         break;
     }

@@ -10,7 +10,7 @@
 namespace
 {
     // Whether the table has an entry for the key.
-    bool HasKey(const NameTable62ac20& a_table, const Key_62b390& a_key)
+    inline bool HasKey(const NameTable62ac20& a_table, const Key_62b390& a_key)
     {
         const std::uint32_t hash = NameTable62ac20::HashOf(a_key);
         if (a_table.kStorage.pTable) {
