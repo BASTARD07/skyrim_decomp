@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations and names from the 2013 symbol map through hkArray_b7afa0.h; FNV and Fallout 3 siblings through that header, for a resemblance only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// KeyedEntryList_abdb20, KeyedEntryabdb20, words, kWords, kKeyWord, unk00, entries, Remove, a_key, a_other: GUESS(low) STANDIN; neither the class nor its entries are identified
+// KeyedEntryList_abdb20, KeyedEntryabdb20, kWords, unk00, entries, Remove, a_key, a_other: GUESS(low) STANDIN; neither the class nor its entries are identified
 // hkArray, RemoveAt: from the included header, labelled there
 #pragma once
 

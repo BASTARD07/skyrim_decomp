@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through FreeFunction_126df0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; it follows the merged 0x126df0, which reads the same kind of file.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ParsedFile126900, key, name, buffer, size, parsed, next, Append: GUESS(low) STANDIN; the class is not identified
+// ParsedFile126900, key, name, buffer, size, parsed, next: GUESS(low) STANDIN; the class is not identified
 // Function126900, a_key, a_name, a_head: GUESS(low)
 // BSString, g_memoryManager, g_memoryManagerState: from the included headers, labelled there
 #pragma once

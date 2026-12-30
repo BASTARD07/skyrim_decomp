@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// TextRequestQueue_64a270, StartNext, TextRequest64a270, RequestArray64a270, StartRequest5fe750, OnRequestDone649de0, onFinished, requests, handle, text, kNoRequest, kStarted, kNotStarted, kDone, kRequestFailed, kBusy, kNothingToSend, HasRequests, Start, a_onFinished, a_second, unk<offset>: GUESS(low)
+// TextRequestQueue_64a270, StartNext, TextRequest64a270, RequestArray64a270, StartRequest5fe750, OnRequestDone649de0, onFinished, requests, handle, text, kNoRequest, kStarted, kNotStarted, kDone, kRequestFailed, kBusy, kNothingToSend, HasRequests, Start, a_onFinished, a_second, unk<offset>: GUESS(low); of unk88 and a_second only that they hold another function type than onFinished is known
 #pragma once
 
 #include <cstddef>

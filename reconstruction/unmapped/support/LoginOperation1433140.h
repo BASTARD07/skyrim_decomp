@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // LoginOperation1433140, LoginSequence1433140: GUESS(low) STANDIN; SessionOperation13203c0 of the merged FreeFunction_13203c0.h is the same class; declared again because its base there has no update
 // LoginBuffer1433140, LoginCallback1433140: GUESS(low) STANDIN; the kind of buffer and what the callback receives are not known, only the place of its result is
-// GetBuffer, GetOtherBuffer, unkE0, unk148, unk180, unk1B1, link, lock, callback, queues, stopWanted, Stop: GUESS(low)
+// GetBuffer, unkE0, unk148, unk180, unk1B1, link, lock, callback, queues, stopWanted, Stop: GUESS(low)
 // kSessionLost1433140, kCancelled13a56d0: GUESS(low)
 // SequentialComposite130a960, JobComposite130a960, ExclusiveGuard1421720, FinishedCallback13a56d0, CallbackQueues13a56d0, Holder1305a60, Lock13052c0, Node130a390, ChildBuffer130a390, bnet::ReplyData145e230, bnet::InlineReplyText, bnet::Callback, bnet::UniquePtr: declared and labelled in the included headers
 #pragma once
