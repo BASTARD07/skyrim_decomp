@@ -5,7 +5,7 @@
 // hkpDisplayBindingData::PhysicsSystem: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkpDisplayBindingData: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // FinishLoadedObject: GUESS(low); named for what the bodies do
-// bindings: GUESS(high); the name stands in the class descriptions of the image
+// bindings: OBSERVED; the name stands in the class descriptions of the image
 // system: GUESS(low)
 #pragma once
 

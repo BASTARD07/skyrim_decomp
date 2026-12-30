@@ -97,7 +97,7 @@ public:
     // Makes the movement parameters that belong to the rates of the race.
     void Function6a65b0(BSTSmartPointer<IMovementParameters>& a_parameters) const;  // compared: 0x6a65b0
     // The same at a run.
-    void MakeMovementParametersRun(BSTSmartPointer<IMovementParameters>& a_parameters) const;  // compared: 0x6a6750
+    void MakeMovementParametersRun(BSTSmartPointer<IMovementParameters>& a_parameters);  // compared: 0x6a6750
 
     std::uint8_t unkD0[0x128];  // 0D0
     TESRace*     race;          // 1F8

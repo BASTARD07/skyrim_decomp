@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced.
 // hkbBehaviorGraphInternalState: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view, only what the code uses is declared
 // hkbBehaviorGraphInternalState::FinishLoadedObject: GUESS(low); named for what the body does
-// nodeInternalStateInfos, variableValueSet: GUESS(high); the names stand in the class descriptions of the image
+// nodeInternalStateInfos, variableValueSet: OBSERVED; the names stand in the class descriptions of the image
 #pragma once
 
 #include <cstddef>
@@ -11,6 +11,7 @@
 
 #include "bshavok/hkReferencedObject_af3a50.h"
 
+// The merged hkbBehaviorGraph_acedd0.h has the same two members with the types of their elements; the code here needs only how they are released.
 class hkbBehaviorGraphInternalState : public hkReferencedObject
 {
 public:

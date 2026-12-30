@@ -8,5 +8,5 @@
 #include "BSTArray_ce0a20.h"
 #include "../unmapped/support/FreeFunction_5ac640.h"
 
-// out of line in the image: callee at 0x5ad990, which the merged BSTArray_5ad990.cpp compares under another name for the element
+// noinline: out of line in the image, callee at 0x5ad990, which the merged BSTArray_5ad990.cpp compares under another name for the element
 extern template std::uint32_t BSTArray<Item_5ac640, BSScrapArrayAllocator>::Add(const Item_5ac640&);
